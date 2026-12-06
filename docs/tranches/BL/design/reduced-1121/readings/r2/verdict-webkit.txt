@@ -1,0 +1,276 @@
+
+### 01 q7 · dialog
+- webkit reduce light
+    base: open 0->1 mid=11 ms=191 step=0.12 gap=19; close 1->0 mid=11 ms=198 step=0.11 gap=19; travel still/1->1 still
+    cure: open 0->1 mid=9 ms=158 step=0.13 gap=18; close 1->0 mid=10 ms=179 step=0.13 gap=19; travel still/1->1 still
+- webkit reduce dark
+    base: open 0->1 mid=11 ms=191 step=0.11 gap=18; close 1->0 mid=11 ms=199 step=0.11 gap=17; travel still/1->1 still
+    cure: open 0->1 mid=9 ms=155 step=0.13 gap=18; close 1->0 mid=9 ms=167 step=0.14 gap=19; travel still/1->1 still
+- webkit no-preference light
+    base: open 0->1 mid=25 ms=424 step=0.19 gap=19; close 1->0 mid=11 ms=198 step=0.11 gap=18; travel still/0.95->1 mid=18 ms=308 step=0.19 gap=19
+    cure: open 0->1 mid=25 ms=426 step=0.19 gap=19; close 1->0 mid=11 ms=199 step=0.11 gap=19; travel still/0.95->1 mid=18 ms=311 step=0.19 gap=19
+- webkit no-preference dark
+    base: open 0->1 mid=25 ms=427 step=0.17 gap=19; close 1->0 mid=11 ms=200 step=0.12 gap=19; travel still/0.95->1 mid=18 ms=310 step=0.17 gap=19
+    cure: open 0->1 mid=25 ms=427 step=0.18 gap=18; close 1->0 mid=11 ms=199 step=0.11 gap=17; travel still/0.95->1 mid=18 ms=310 step=0.18 gap=18
+
+### 01 q7 · sheet
+- webkit reduce light
+    base: open 0->1 mid=12 ms=201 step=0.10 gap=17; close 1->0 mid=12 ms=215 step=0.10 gap=18; travel still
+    cure: open 0->1 mid=9 ms=154 step=0.13 gap=17; close 1->0 mid=9 ms=168 step=0.13 gap=21; travel still
+- webkit reduce dark
+    base: open 0->1 mid=12 ms=209 step=0.10 gap=20; close 1->0 mid=13 ms=230 step=0.16 gap=28; travel still
+    cure: open 0->1 mid=9 ms=160 step=0.14 gap=18; close 1->0 mid=10 ms=176 step=0.13 gap=17; travel still
+- webkit no-preference light
+    base: open 1->1 still; close 1->1 still; travel mid=25 ms=424 [100% -> 0%]
+    cure: open 1->1 still; close 1->1 still; travel mid=25 ms=425 [100% -> 0%]
+- webkit no-preference dark
+    base: open 1->1 still; close 1->1 still; travel mid=25 ms=426 [100% -> 0%]
+    cure: open 1->1 still; close 1->1 still; travel mid=25 ms=425 [100% -> 0%]
+
+### 01 q7 · dsheet
+- webkit reduce light
+    base: open 0->1 mid=12 ms=202 step=0.10 gap=18; close 1->0 mid=12 ms=212 step=0.10 gap=17; travel still
+    cure: open 0->1 mid=9 ms=158 step=0.14 gap=18; close 1->0 mid=9 ms=166 step=0.14 gap=19; travel still
+- webkit reduce dark
+    base: open 0->1 mid=12 ms=214 step=0.10 gap=17; close 1->0 mid=13 ms=228 step=0.10 gap=18; travel still
+    cure: open 0->1 mid=9 ms=157 step=0.14 gap=19; close 1->0 mid=10 ms=177 step=0.14 gap=18; travel still
+- webkit no-preference light
+    base: open 1->1 still; close 1->1 still; travel mid=24 ms=401 [matrix(1, 0, 0, 1, 0, 450) -> none]
+    cure: open 1->1 still; close 1->1 still; travel mid=24 ms=407 [matrix(1, 0, 0, 1, 0, 450) -> none]
+- webkit no-preference dark
+    base: open 1->1 still; close 1->1 still; travel mid=24 ms=407 [matrix(1, 0, 0, 1, 0, 450) -> none]
+    cure: open 1->1 still; close 1->1 still; travel mid=24 ms=404 [matrix(1, 0, 0, 1, 0, 450) -> none]
+
+### 02 ri-fades · tooltip
+- webkit reduce light
+    base: open 0.024771->1 mid=12 ms=208 step=0.10 gap=17; close 1->0.017411 mid=6 ms=116 step=0.16 gap=17
+    cure: open 0.028531->1 mid=8 ms=145 step=0.15 gap=19; close 1->0.011446 mid=6 ms=117 step=0.17 gap=18
+- webkit reduce dark
+    base: open 0.021064->1 mid=11 ms=198 step=0.11 gap=19; close 1->0.011446 mid=6 ms=118 step=0.17 gap=19
+    cure: open 0.033625->1 mid=9 ms=160 step=0.13 gap=19; close 1->0.017411 mid=6 ms=117 step=0.17 gap=18
+- webkit no-preference light
+    base: open 0.021064->1 mid=11 ms=197 step=0.10 gap=17; close 1->0.017411 mid=6 ms=116 step=0.16 gap=19
+    cure: open 0.017411->1 mid=12 ms=208 step=0.11 gap=19; close 1->0.017411 mid=6 ms=116 step=0.18 gap=18
+- webkit no-preference dark
+    base: open 0.017411->1 mid=11 ms=195 step=0.11 gap=19; close 1->0.017411 mid=6 ms=116 step=0.22 gap=23
+    cure: open 0.017411->1 mid=12 ms=211 step=0.10 gap=18; close 1->0.011446 mid=6 ms=117 step=0.17 gap=18
+
+### 02 ri-fades · accordion
+- webkit reduce light
+    base: open 1->0->1 out: mid=0 ms=17 gap=17; back: mid=11 ms=200
+    cure: open 1->0->1 out: mid=0 ms=21 gap=21; back: mid=9 ms=163
+- webkit reduce dark
+    base: open 1->0->1 out: mid=0 ms=17 gap=17; back: mid=11 ms=200
+    cure: open 1->0->1 out: mid=0 ms=17 gap=17; back: mid=8 ms=150
+- webkit no-preference light
+    base: open 1->1 still
+    cure: open 1->1 still
+- webkit no-preference dark
+    base: open 1->1 still
+    cure: open 1->1 still
+
+### 03 fadeless · fadeless
+- webkit reduce light
+    base: slide 1->1 still; zoom 1->1 still
+    cure: slide 0.014227->1 mid=8 ms=149 step=0.25 gap=18; zoom 0.014227->1 mid=8 ms=149 step=0.25 gap=18
+- webkit reduce dark
+    base: slide 1->1 still; zoom 1->1 still
+    cure: slide 0.009982->1 mid=8 ms=150 step=0.28 gap=19; zoom 0.009982->1 mid=8 ms=150 step=0.28 gap=19
+- webkit no-preference light
+    base: slide 1->1 still; zoom 1->1 still
+    cure: slide 1->1 still; zoom 1->1 still
+- webkit no-preference dark
+    base: slide 1->1 still; zoom 1->1 still
+    cure: slide 1->1 still; zoom 1->1 still
+
+### 04 aurora · aurora
+- webkit reduce light
+    base: root 1->1 still
+    cure: root 0.00038->1 mid=9 ms=162 step=0.27 gap=21
+- webkit reduce dark
+    base: root 1->1 still
+    cure: root 0.00038->1 mid=9 ms=160 step=0.26 gap=20
+- webkit no-preference light
+    base: root 0->1 mid=26 ms=444 step=0.10 gap=20
+    cure: root 0.000682->1 mid=26 ms=450 step=0.10 gap=20
+- webkit no-preference dark
+    base: root 4.2e-05->1 mid=26 ms=445 step=0.10 gap=19
+    cure: root 0->1 mid=26 ms=445 step=0.10 gap=19
+
+### 05 specular · specular
+- webkit reduce light
+    base: disable 0.16->0 mid=0 ms=17 step=1.00 gap=17; enable 0->0.16 mid=0 ms=15 step=1.00 gap=15
+    cure: disable 0.16->0 mid=8 ms=150 step=0.29 gap=18; enable 0->0.16 mid=8 ms=149 step=0.29 gap=18
+- webkit reduce dark
+    base: disable 0.12->0 mid=0 ms=17 step=1.00 gap=17; enable 0->0.12 mid=0 ms=17 step=1.00 gap=17
+    cure: disable 0.12->0 mid=8 ms=150 step=0.27 gap=18; enable 0->0.12 mid=8 ms=150 step=0.32 gap=19
+- webkit no-preference light
+    base: disable 0.16->0 mid=0 ms=15 step=1.00 gap=15; enable 0->0.16 mid=11 ms=200 step=0.23 gap=17
+    cure: disable 0.16->0 mid=11 ms=200 step=0.23 gap=19; enable 0->0.16 mid=11 ms=201 step=0.23 gap=19
+- webkit no-preference dark
+    base: disable 0.12->0 mid=0 ms=17 step=1.00 gap=17; enable 0->0.12 mid=11 ms=200 step=0.21 gap=18
+    cure: disable 0.12->0 mid=11 ms=200 step=0.20 gap=18; enable 0->0.12 mid=11 ms=200 step=0.20 gap=18
+
+### 06 controls · pair
+- webkit reduce light
+    base: table fill mid=9 ms=168 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+    cure: table fill mid=9 ms=167 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+- webkit reduce dark
+    base: table fill mid=9 ms=167 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.1…]
+    cure: table fill mid=9 ms=168 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.1…]
+- webkit no-preference light
+    base: table fill mid=12 ms=216 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+    cure: table fill mid=12 ms=217 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+- webkit no-preference dark
+    base: table fill mid=12 ms=218 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.1…]
+    cure: table fill mid=12 ms=217 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.1…]
+
+### 06 controls · toggle
+- webkit reduce light
+    base: fill mid=0 ms=17 [rgba(0, 0, 0, 0) -> oklab(0.216115 0.003422 0.005081 / 0.2)]; label mid=0 ms=17 [rgb(124, 102, 80) -> rgb(28, 25, 23)]
+    cure: fill mid=8 ms=150 [rgba(0, 0, 0, 0) -> oklab(0.216115 0.003422 0.005081 / 0.2)]; label mid=6 ms=117 [rgb(124, 102, 80) -> rgb(28, 25, 23)]
+- webkit reduce dark
+    base: fill mid=0 ms=17 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.2)]; label mid=0 ms=17 [rgb(172, 160, 145) -> rgb(233, 230, 226)]
+    cure: fill mid=8 ms=149 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.2)]; label mid=6 ms=117 [rgb(172, 160, 145) -> rgb(233, 230, 226)]
+- webkit no-preference light
+    base: fill mid=11 ms=202 [rgba(0, 0, 0, 0) -> oklab(0.216115 0.003422 0.005081 / 0.2)]; label mid=9 ms=166 [rgb(124, 102, 80) -> rgb(28, 25, 23)]
+    cure: fill mid=11 ms=200 [rgba(0, 0, 0, 0) -> oklab(0.216115 0.003422 0.005081 / 0.2)]; label mid=9 ms=165 [rgb(124, 102, 80) -> rgb(28, 25, 23)]
+- webkit no-preference dark
+    base: fill mid=11 ms=202 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.2)]; label mid=9 ms=167 [rgb(172, 160, 145) -> rgb(233, 230, 226)]
+    cure: fill mid=11 ms=203 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.2)]; label mid=9 ms=169 [rgb(172, 160, 145) -> rgb(233, 230, 226)]
+
+### 06 controls · menurow
+- webkit reduce light
+    base: row 2 mid=0 ms=16 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+    cure: row 2 mid=8 ms=150 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+- webkit reduce dark
+    base: row 2 mid=0 ms=16 [rgba(0, 0, 0, 0) -> color(srgb 0.092767 0.050346 0.00879 /…]
+    cure: row 2 mid=8 ms=150 [rgba(0, 0, 0, 0) -> color(srgb 0.092767 0.050346 0.00879 /…]
+- webkit no-preference light
+    base: row 2 mid=4 ms=84 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+    cure: row 2 mid=4 ms=83 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+- webkit no-preference dark
+    base: row 2 mid=4 ms=83 [rgba(0, 0, 0, 0) -> color(srgb 0.092767 0.050346 0.00879 /…]
+    cure: row 2 mid=4 ms=81 [rgba(0, 0, 0, 0) -> color(srgb 0.092767 0.050346 0.00879 /…]
+
+### 07 vt-reduced · vt-rerank
+- webkit reduce light
+    base: no transition: the page swaps bare
+    cure: 2 anims on root; ms 150; gl-vt-fade-in,gl-vt-fade-out
+- webkit reduce dark
+    base: no transition: the page swaps bare
+    cure: 2 anims on root; ms 150; gl-vt-fade-in,gl-vt-fade-out
+- webkit no-preference light
+    base: 25 anims on root,row-Alder,row-Birch,row-Cedar,row-Dogwood; ms 250/300; -ua-mix-blend-mode-plus-lighter,-ua-view-transition-fade-in,
+    cure: 25 anims on root,row-Alder,row-Birch,row-Cedar,row-Dogwood; ms 300; -ua-mix-blend-mode-plus-lighter,-ua-view-transition-fade-in,
+- webkit no-preference dark
+    base: 25 anims on root,row-Alder,row-Birch,row-Cedar,row-Dogwood; ms 250/300; -ua-mix-blend-mode-plus-lighter,-ua-view-transition-fade-in,
+    cure: 25 anims on root,row-Alder,row-Birch,row-Cedar,row-Dogwood; ms 300; -ua-mix-blend-mode-plus-lighter,-ua-view-transition-fade-in,
+
+### 07 vt-reduced · vt-zoom
+- webkit reduce light
+    base: zoom: no transition: the page swaps bare || back: no transition: the page swaps bare
+    cure: zoom: 2 anims on root; ms 150; gl-vt-fade-in,gl-vt-fade-out || back: 2 anims on root; ms 150; gl-vt-fade-in,gl-vt-fade-out
+- webkit reduce dark
+    base: zoom: no transition: the page swaps bare || back: no transition: the page swaps bare
+    cure: zoom: 2 anims on root; ms 150; gl-vt-fade-in,gl-vt-fade-out || back: 2 anims on root; ms 150; gl-vt-fade-in,gl-vt-fade-out
+- webkit no-preference light
+    base: zoom: 12 anims on gl-route-window,root,row-Alder,row-Birch,row-Cedar,row-Dogwood; ms 250/300/42/570/670/720; -ua-view-transition-group-anim-gl-route-window,-ua-view-tran || back: 11 anims on gl-route-window,root,row-Alder,row-Birch,row-Cedar,row-Dogwood; ms 250/300; -ua-view-transition-group-anim-gl-route-window,-ua-view-tran
+    cure: zoom: 12 anims on gl-route-window,root,row-Alder,row-Birch,row-Cedar,row-Dogwood; ms 0/300/42/570/670/720; -ua-view-transition-group-anim-gl-route-window,-ua-view-tran || back: 11 anims on gl-route-window,root,row-Alder,row-Birch,row-Cedar,row-Dogwood; ms 0/250/300; -ua-view-transition-group-anim-gl-route-window,-ua-view-tran
+- webkit no-preference dark
+    base: zoom: 12 anims on gl-route-window,root,row-Alder,row-Birch,row-Cedar,row-Dogwood; ms 250/300/42/570/670/720; -ua-view-transition-group-anim-gl-route-window,-ua-view-tran || back: 11 anims on gl-route-window,root,row-Alder,row-Birch,row-Cedar,row-Dogwood; ms 250/300; -ua-view-transition-group-anim-gl-route-window,-ua-view-tran
+    cure: zoom: 12 anims on gl-route-window,root,row-Alder,row-Birch,row-Cedar,row-Dogwood; ms 0/300/42/570/670/720; -ua-view-transition-group-anim-gl-route-window,-ua-view-tran || back: 11 anims on gl-route-window,root,row-Alder,row-Birch,row-Cedar,row-Dogwood; ms 0/250/300; -ua-view-transition-group-anim-gl-route-window,-ua-view-tran
+
+### 09 gm12-fading · dock-vs
+- webkit reduce light
+    base: root shows the site's ring in 10 of 10 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+    cure: root shows the site's ring in 0 of 10 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+- webkit reduce dark
+    base: root shows the site's ring in 10 of 10 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+    cure: root shows the site's ring in 0 of 10 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+- webkit no-preference light
+    base: root shows the site's ring in 0 of 0 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+    cure: root shows the site's ring in 0 of 0 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+- webkit no-preference dark
+    base: root shows the site's ring in 0 of 0 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+    cure: root shows the site's ring in 0 of 0 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+
+### 09 gm12-fading · dock-vf
+- webkit reduce light
+    base: seat filter after a fold 'brightness(0.5)' priority ''
+    cure: seat filter after a fold 'brightness(0.5)' priority 'important'
+- webkit reduce dark
+    base: seat filter after a fold 'brightness(0.5)' priority ''
+    cure: seat filter after a fold 'brightness(0.5)' priority 'important'
+- webkit no-preference light
+    base: seat filter after a fold 'brightness(0.5)' priority 'important'
+    cure: seat filter after a fold 'brightness(0.5)' priority 'important'
+- webkit no-preference dark
+    base: seat filter after a fold 'brightness(0.5)' priority 'important'
+    cure: seat filter after a fold 'brightness(0.5)' priority 'important'
+
+### 10 submenu · submenu
+- webkit reduce light
+    base: menu firm sub None
+    cure: menu firm sub firm
+- webkit reduce dark
+    base: menu firm sub None
+    cure: menu firm sub firm
+- webkit no-preference light
+    base: menu firm sub None
+    cure: menu firm sub firm
+- webkit no-preference dark
+    base: menu firm sub None
+    cure: menu firm sub firm
+
+### 11 expandable · expand
+- webkit reduce light
+    base: close: root at home 1->1 still; panel 1->0.011446->1 out: mid=6 ms=117 gap=18; back: mid=0 ms=17
+    cure: close: root at home 1->0->1 out: mid=0 ms=17 gap=17; back: mid=7 ms=134; panel 1->0.017411->1 out: mid=6 ms=116 gap=18; back: mid=0 ms=17
+- webkit reduce dark
+    base: close: root at home 1->1 still; panel 1->0.023529->1 out: mid=6 ms=116 gap=18; back: mid=0 ms=16
+    cure: close: root at home 1->0->1 out: mid=0 ms=18 gap=18; back: mid=7 ms=133; panel 1->0.023529->1 out: mid=6 ms=116 gap=19; back: mid=0 ms=18
+- webkit no-preference light
+    base: close: root at home 1->1 still; panel 1->0.0598->1 out: mid=6 ms=115 gap=18; back: mid=0 ms=18
+    cure: close: root at home 1->1 still; panel 1->0.0598->1 out: mid=6 ms=116 gap=18; back: mid=0 ms=17
+- webkit no-preference dark
+    base: close: root at home 1->1 still; panel 1->0.046814->1 out: mid=6 ms=118 gap=18; back: mid=0 ms=14
+    cure: close: root at home 1->1 still; panel 1->0.05325->1 out: mid=6 ms=117 gap=19; back: mid=0 ms=16
+
+### 12 plate-ring · dock-ps
+- webkit reduce light
+    base: edge copies' shadow out none in none; their strength out mid=7 ms=123 [opacity(1) -> opacity(0.04181)], in mid=7 ms=123 [opacity(0) -> opacity(0.95819)]
+    cure: edge copies' shadow out rgb(200, 0, 0) 0px 0px 0px 3px inset in rgb(200, 0, 0) 0px 0px 0px 3px inset; their strength out mid=7 ms=126 [opacity(1) -> opacity(0.04181)], in mid=7 ms=126 [opacity(0) -> opacity(0.95819)]
+- webkit reduce dark
+    base: edge copies' shadow out none in none; their strength out mid=7 ms=117 [opacity(1) -> opacity(0.071249)], in mid=7 ms=117 [opacity(0) -> opacity(0.928751)]
+    cure: edge copies' shadow out rgb(200, 0, 0) 0px 0px 0px 3px inset in rgb(200, 0, 0) 0px 0px 0px 3px inset; their strength out mid=7 ms=121 [opacity(1) -> opacity(0.071249)], in mid=7 ms=121 [opacity(0) -> opacity(0.928751)]
+- webkit no-preference light
+    base: edge copies' shadow out absent in absent; their strength out absent, in absent
+    cure: edge copies' shadow out absent in absent; their strength out absent, in absent
+- webkit no-preference dark
+    base: edge copies' shadow out absent in absent; their strength out absent, in absent
+    cure: edge copies' shadow out absent in absent; their strength out absent, in absent
+
+### reading: sheet-animate · scrim
+- webkit reduce light
+    base: show 0.066413->1 mid=8 ms=152 step=0.26 gap=19; hide 1->0.008295->1 out: mid=7 ms=132 gap=18; back: mid=0 ms=19
+    cure: show 0.014227->1 mid=8 ms=150 step=0.25 gap=18; hide 1->0.006495->1 out: mid=7 ms=134 gap=19; back: mid=0 ms=16
+- webkit reduce dark
+    base: show 0.014227->1 mid=8 ms=150 step=0.26 gap=19; hide 1->0.007366->1 out: mid=7 ms=132 gap=18; back: mid=0 ms=18
+    cure: show 0.006205->1 mid=8 ms=150 step=0.22 gap=18; hide 1->0.005684->1 out: mid=7 ms=135 gap=18; back: mid=0 ms=15
+- webkit no-preference light
+    base: show 0.003166->1 mid=32 ms=549 step=0.07 gap=18; hide 1->0.00359->1 out: mid=10 ms=184 gap=19; back: mid=0 ms=17
+    cure: show 0.001518->1 mid=32 ms=550 step=0.07 gap=19; hide 1->0.003145->1 out: mid=10 ms=185 gap=19; back: mid=0 ms=16
+- webkit no-preference dark
+    base: show 0.002326->1 mid=32 ms=550 step=0.07 gap=19; hide 1->0.004066->1 out: mid=10 ms=183 gap=18; back: mid=0 ms=17
+    cure: show 0.002326->1 mid=32 ms=550 step=0.07 gap=18; hide 1->0.00359->1 out: mid=10 ms=184 gap=19; back: mid=0 ms=16
+
+### 08 vt-clock · vt-rerank, with motion: each animation's pseudo-element and duration
+- webkit base: group(root) 250; old(root) 250; old(root) 250; new(root) 250; new(root) 250; group(row-Alder) 300; old(row-Alder) 300; old(row-Alder) 300; new(row-Alder) 300; new(row-Alder) 300; group(row-Birch) 300; old(row-Birch) 300; old(row-Birch) 300; new(row-Birch) 300; new(row-Birch) 300; group(row-Cedar) 300; old(row-Cedar) 300; old(row-Cedar) 300; new(row-Cedar) 300; new(row-Cedar) 300; group(row-Dogwood) 300; old(row-Dogwood) 300; old(row-Dogwood) 300; new(row-Dogwood) 300; new(row-Dogwood) 300
+- webkit cure: group(root) 300; old(root) 300; old(root) 300; new(root) 300; new(root) 300; group(row-Alder) 300; old(row-Alder) 300; old(row-Alder) 300; new(row-Alder) 300; new(row-Alder) 300; group(row-Birch) 300; old(row-Birch) 300; old(row-Birch) 300; new(row-Birch) 300; new(row-Birch) 300; group(row-Cedar) 300; old(row-Cedar) 300; old(row-Cedar) 300; new(row-Cedar) 300; new(row-Cedar) 300; group(row-Dogwood) 300; old(row-Dogwood) 300; old(row-Dogwood) 300; new(row-Dogwood) 300; new(row-Dogwood) 300
+
+### reading: the OS scheme flip (row 163)
+- webkit base from light: flipped False->True; worst frame 30.0 ms; frames over 17 ms: 13; long tasks: []
+- webkit base from dark: flipped True->False; worst frame 30.0 ms; frames over 17 ms: 12; long tasks: []
+- webkit cure from light: flipped False->True; worst frame 28.0 ms; frames over 17 ms: 13; long tasks: []
+- webkit cure from dark: flipped True->False; worst frame 28.0 ms; frames over 17 ms: 11; long tasks: []

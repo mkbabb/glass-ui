@@ -113,3 +113,17 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
 - **The invitation is live on rc.5 with the capsule** held still (Pages 8aa802fb). The desk's independent live check passed the dock in every cell, and the desk is at zero seats.
 - **04:50: glass takes the two seats** for the 11.2.1 controls lane (B10, `wf_2ef21e81-40e`) and surfaces lane (`wf_67a9a2db-352`). Glass now holds six: the dwell fold r7, reduced, menus, sheets, controls and surfaces.
 - **Still to launch for 11.2.1:** B5 (the dock, after the dwell fold lands), B9 (the rings, after menus' Tooltip and controls' Button rows) and B12 (the demo).
+- **The 11.2.1 Reduce Motion lane** (`wf_7532c1fe-e33`) closed after three rounds. Twelve of its thirteen rows hold as code in both engines, and the unit suite fails the base's 39 and no others. Among the rows:
+  - the 150 ms reduced fades;
+  - fadeless entrances fade;
+  - Aurora's entrance;
+  - the specular light;
+  - Gregg's control colours;
+  - one view-transition clock;
+  - GM-12's data-fading root cure;
+  - the submenu plate;
+  - ExpandableContainer's return;
+  - the plate ring;
+  - the authored fades.
+- **Row 07**, the reduced page cross-fade, strips a page's own view-transition names. That changes a shared header's glass and stacking in one frame at each end.
+- **Round 4** (04:57), narrow, takes the root: a page's own names stay under the mark and cross in place. Run `wf_c43c5bf0-795`.

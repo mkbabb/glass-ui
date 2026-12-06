@@ -1,0 +1,331 @@
+
+### c2-out
+- chromium reduce
+- chromium no-preference
+
+### c2-named
+- chromium reduce
+- chromium no-preference
+
+### c-ctl
+- chromium reduce
+    move tg.translate: light mid=0 ms=8 | mid=0 ms=8; dark mid=0 ms=8 | mid=0 ms=9
+    move tg.__box: light mid=0 ms=8 | mid=0 ms=8; dark mid=0 ms=8 | mid=0 ms=9
+    move ii.translate: light mid=0 ms=8 | mid=0 ms=8; dark mid=0 ms=8 | mid=0 ms=9
+    move ii.__box: light mid=0 ms=8 | mid=0 ms=8; dark mid=0 ms=8 | mid=0 ms=9
+    move plain.translate: light mid=0 ms=8 | mid=0 ms=8; dark mid=0 ms=8 | mid=0 ms=9
+    move plain.__box: light mid=0 ms=8 | mid=0 ms=8; dark mid=0 ms=8 | mid=0 ms=9
+- chromium no-preference
+    move tg.translate: light mid=36 ms=308 | mid=36 ms=308; dark mid=36 ms=308 | mid=36 ms=309
+    move tg.__box: light mid=35 ms=301 | mid=35 ms=300; dark mid=35 ms=300 | mid=35 ms=301
+    move ii.translate: light mid=36 ms=308 | mid=36 ms=308; dark mid=36 ms=308 | mid=36 ms=309
+    move ii.__box: light mid=35 ms=301 | mid=35 ms=300; dark mid=35 ms=300 | mid=35 ms=301
+    move plain.translate: light mid=36 ms=308 | mid=36 ms=308; dark mid=36 ms=308 | mid=36 ms=309
+    move plain.__box: light mid=35 ms=301 | mid=35 ms=300; dark mid=35 ms=300 | mid=35 ms=301
+
+### toggle
+- chromium reduce
+    pickB b.background-color: light mid=0 ms=8 | mid=15 ms=133; dark mid=0 ms=8 | mid=15 ms=133
+    pickB b.color: light mid=0 ms=8 | mid=13 ms=117; dark mid=0 ms=8 | mid=12 ms=108
+    pickB b.border-color: light mid=0 ms=8 | mid=15 ms=133; dark mid=0 ms=8 | mid=15 ms=133
+    pickB b.box-shadow: light still | still; dark still | still
+    pickB b.__box: light still | still; dark still | still
+    pickB a.background-color: light mid=0 ms=8 | mid=14 ms=125; dark mid=0 ms=8 | mid=14 ms=125
+    pickB a.color: light mid=0 ms=8 | mid=13 ms=117; dark mid=0 ms=8 | mid=12 ms=108
+    pickB a.border-color: light mid=0 ms=8 | mid=14 ms=125; dark mid=0 ms=8 | mid=14 ms=125
+    pickB a.box-shadow: light still | still; dark still | still
+    pickB a.__box: light still | still; dark still | still
+- chromium no-preference
+    pickB b.background-color: light mid=22 ms=192 | mid=22 ms=191; dark mid=22 ms=192 | mid=22 ms=192
+    pickB b.color: light mid=18 ms=158 | mid=18 ms=159; dark mid=18 ms=158 | mid=18 ms=160
+    pickB b.border-color: light mid=22 ms=192 | mid=22 ms=191; dark mid=22 ms=192 | mid=22 ms=192
+    pickB b.box-shadow: light still | still; dark still | still
+    pickB b.__box: light still | still; dark still | still
+    pickB a.background-color: light mid=21 ms=183 | mid=21 ms=183; dark mid=21 ms=183 | mid=21 ms=183
+    pickB a.color: light mid=18 ms=158 | mid=18 ms=159; dark mid=18 ms=158 | mid=18 ms=160
+    pickB a.border-color: light mid=21 ms=183 | mid=21 ms=183; dark mid=21 ms=183 | mid=21 ms=183
+    pickB a.box-shadow: light still | still; dark still | still
+    pickB a.__box: light still | still; dark still | still
+
+### toggle-still
+- chromium reduce
+    pickC c.background-color: light mid=0 ms=8 | mid=15 ms=133; dark mid=0 ms=8 | mid=15 ms=133
+    pickC c.color: light mid=0 ms=8 | mid=13 ms=117; dark mid=0 ms=8 | mid=12 ms=108
+    pickC c.border-color: light mid=0 ms=8 | mid=15 ms=133; dark mid=0 ms=8 | mid=15 ms=133
+    pickC c.box-shadow: light still | still; dark still | still
+    pickC c.__box: light still | still; dark still | still
+- chromium no-preference
+    pickC c.background-color: light mid=0 ms=8 | mid=0 ms=7; dark mid=0 ms=8 | mid=0 ms=8
+    pickC c.color: light mid=0 ms=8 | mid=0 ms=7; dark mid=0 ms=8 | mid=0 ms=8
+    pickC c.border-color: light mid=0 ms=8 | mid=0 ms=7; dark mid=0 ms=8 | mid=0 ms=8
+    pickC c.box-shadow: light still | still; dark still | still
+    pickC c.__box: light still | still; dark still | still
+
+### menurow
+- chromium reduce
+    key:ArrowDown r1.background-color: light mid=0 ms=8 | mid=15 ms=133; dark mid=0 ms=8 | mid=15 ms=134
+    key:ArrowDown r1.color: light still | still; dark still | still
+    key:ArrowDown r1.border-color: light still | still; dark still | still
+    key:ArrowDown r1.box-shadow: light still | still; dark still | still
+    key:ArrowDown r1.__box: light still | still; dark still | still
+    key:ArrowDown r2.background-color: light mid=0 ms=8 | mid=15 ms=133; dark mid=0 ms=8 | mid=15 ms=134
+    key:ArrowDown r2.color: light still | still; dark still | still
+    key:ArrowDown r2.border-color: light still | still; dark still | still
+    key:ArrowDown r2.box-shadow: light still | still; dark still | still
+    key:ArrowDown r2.__box: light still | still; dark still | still
+- chromium no-preference
+    key:ArrowDown r1.background-color: light mid=22 ms=190 | mid=22 ms=192; dark mid=22 ms=192 | mid=22 ms=191
+    key:ArrowDown r1.color: light still | still; dark still | still
+    key:ArrowDown r1.border-color: light still | still; dark still | still
+    key:ArrowDown r1.box-shadow: light still | still; dark still | still
+    key:ArrowDown r1.__box: light still | still; dark still | still
+    key:ArrowDown r2.background-color: light mid=8 ms=75 | mid=8 ms=75; dark mid=8 ms=73 | mid=8 ms=75
+    key:ArrowDown r2.color: light still | still; dark still | still
+    key:ArrowDown r2.border-color: light still | still; dark still | still
+    key:ArrowDown r2.box-shadow: light still | still; dark still | still
+    key:ArrowDown r2.__box: light still | still; dark still | still
+
+### pair
+- chromium reduce
+    table table.background-color: light mid=17 ms=150 | mid=17 ms=151; dark mid=17 ms=149 | mid=17 ms=150
+    table table.color: light mid=0 ms=9 | mid=17 ms=151; dark mid=0 ms=8 | mid=17 ms=150
+    table table.border-color: light mid=0 ms=9 | mid=17 ms=151; dark mid=0 ms=8 | mid=17 ms=150
+    table table.box-shadow: light still | still; dark still | still
+    table table.__box: light still | still; dark still | still
+    table chart.background-color: light mid=17 ms=150 | mid=17 ms=151; dark mid=16 ms=141 | mid=16 ms=142
+    table chart.color: light mid=0 ms=9 | mid=17 ms=151; dark mid=0 ms=8 | mid=17 ms=150
+    table chart.border-color: light mid=0 ms=9 | mid=17 ms=151; dark mid=0 ms=8 | mid=17 ms=150
+    table chart.box-shadow: light still | still; dark still | still
+    table chart.__box: light still | still; dark still | still
+- chromium no-preference
+    table table.background-color: light mid=24 ms=209 | mid=25 ms=218; dark mid=24 ms=209 | mid=24 ms=208
+    table table.color: light mid=24 ms=209 | mid=25 ms=218; dark mid=25 ms=216 | mid=24 ms=208
+    table table.border-color: light mid=24 ms=209 | mid=25 ms=218; dark mid=25 ms=216 | mid=24 ms=208
+    table table.box-shadow: light still | still; dark still | still
+    table table.__box: light still | still; dark still | still
+    table chart.background-color: light mid=24 ms=209 | mid=25 ms=218; dark mid=24 ms=208 | mid=23 ms=200
+    table chart.color: light mid=24 ms=209 | mid=25 ms=218; dark mid=25 ms=216 | mid=24 ms=208
+    table chart.border-color: light mid=24 ms=209 | mid=25 ms=218; dark mid=25 ms=216 | mid=24 ms=208
+    table chart.box-shadow: light still | still; dark still | still
+    table chart.__box: light still | still; dark still | still
+
+### cb
+- chromium reduce
+    check face.background-color: light mid=0 ms=8 | mid=14 ms=125; dark mid=0 ms=8 | mid=15 ms=134
+    check face.border-color: light mid=0 ms=8 | mid=14 ms=125; dark mid=0 ms=8 | mid=14 ms=125
+    check face.__box: light still | still; dark still | still
+    check mark.opacity: light 0->1 mid=0 ms=8 step=1.00 gap=8 | 0->1 mid=14 ms=125 step=0.20 gap=9; dark 0->1 mid=0 ms=8 step=1.00 gap=8 | 0->1 mid=14 ms=125 step=0.19 gap=10
+    check mark.scale: light 1->1 still | 1->1 still; dark 1->1 still | 1->1 still
+    check mark.__box: light still | still; dark still | still
+- chromium no-preference
+    check face.background-color: light mid=23 ms=200 | mid=23 ms=200; dark mid=24 ms=208 | mid=25 ms=216
+    check face.border-color: light mid=23 ms=200 | mid=23 ms=200; dark mid=23 ms=200 | mid=24 ms=208
+    check face.__box: light still | still; dark still | still
+    check mark.opacity: light 0->1 mid=23 ms=200 step=0.13 gap=10 | 0->1 mid=23 ms=200 step=0.14 gap=10; dark 0->1 mid=23 ms=200 step=0.12 gap=9 | 0->1 mid=23 ms=200 step=0.11 gap=10
+    check mark.scale: light 0.6->1 mid=15 ms=282 step=0.12 gap=10 | 0.6->1 mid=15 ms=283 step=0.11 gap=10; dark 0.6->1 mid=15 ms=283 step=0.11 gap=9 | 0.6->1 mid=15 ms=283 step=0.11 gap=10
+    check mark.__box: light mid=21 ms=208 | mid=22 ms=208; dark mid=21 ms=208 | mid=22 ms=208
+
+### field
+- chromium reduce
+    focus field.border-color: light still | still; dark still | still
+    focus field.outline-color: light mid=0 ms=7 | mid=15 ms=133; dark mid=0 ms=8 | mid=15 ms=133
+    focus field.box-shadow: light mid=0 ms=7 | mid=15 ms=133; dark mid=0 ms=8 | mid=15 ms=133
+    focus field.background-color: light still | still; dark still | still
+    focus field.__box: light still | still; dark still | still
+- chromium no-preference
+    focus field.border-color: light still | still; dark still | still
+    focus field.outline-color: light mid=34 ms=292 | mid=34 ms=292; dark mid=34 ms=292 | mid=34 ms=292
+    focus field.box-shadow: light mid=34 ms=292 | mid=34 ms=292; dark mid=34 ms=292 | mid=34 ms=292
+    focus field.background-color: light still | still; dark still | still
+    focus field.__box: light still | still; dark still | still
+
+### tab
+- chromium reduce
+    tab b.color: light mid=0 ms=8 | mid=14 ms=125; dark mid=0 ms=8 | mid=14 ms=125
+    tab b.__box: light still | still; dark still | still
+    tab a.color: light mid=0 ms=8 | mid=15 ms=133; dark mid=0 ms=8 | mid=15 ms=133
+    tab a.__box: light still | still; dark still | still
+- chromium no-preference
+    tab b.color: light mid=23 ms=200 | mid=23 ms=200; dark mid=23 ms=200 | mid=23 ms=200
+    tab b.__box: light still | still; dark still | still
+    tab a.color: light mid=24 ms=208 | mid=24 ms=208; dark mid=24 ms=208 | mid=24 ms=208
+    tab a.__box: light still | still; dark still | still
+
+### trig
+- chromium reduce
+    hover:.expandable-container [data-part="trigger"] trig.color: light mid=0 ms=8 | mid=12 ms=108; dark mid=0 ms=8 | mid=12 ms=108
+    hover:.expandable-container [data-part="trigger"] trig.__box: light still | still; dark still | still
+- chromium no-preference
+    hover:.expandable-container [data-part="trigger"] trig.color: light mid=20 ms=175 | mid=20 ms=175; dark mid=20 ms=175 | mid=20 ms=175
+    hover:.expandable-container [data-part="trigger"] trig.__box: light still | still; dark still | still
+
+### vt-rerank
+- chromium reduce
+    rerank row.opacity: light 1->1 still | 1->1 still; dark 1->1 still | 1->1 still
+    rerank row.__box: light mid=0 ms=8 | mid=0 ms=8; dark mid=0 ms=8 | mid=0 ms=8
+    vt light base: rerank: no transition
+    vt light cure: rerank: new(root) gl-vt-fade-in 150; old(root) gl-vt-fade-out 150
+    vt dark base: rerank: no transition
+    vt dark cure: rerank: new(root) gl-vt-fade-in 150; old(root) gl-vt-fade-out 150
+- chromium no-preference
+    rerank row.opacity: light 1->1 still | 1->1 still; dark 1->1 still | 1->1 still
+    rerank row.__box: light mid=0 ms=8 | mid=0 ms=8; dark mid=0 ms=8 | mid=0 ms=8
+    vt light base: rerank: group(row-Birch) -ua-view-transition-group-anim-row-Birch 300; group(row-Dogwood) -ua-view-transition-group-anim-row-Dogwood 300; group(row-Cedar) -ua-view-transition-group-anim-row-Cedar 300; group(root) -ua-view-transition-group-anim-root 250; group(row-Alder) -ua-view-transition-group-anim-row-Alder 300; new(root) -ua-view-transition-fade-in 250; new(root) -ua-mix-blend-mode-plus-lighter 250; old(root) -ua-view-transition-fade-out 250; old(root) -ua-mix-blend-mode-plus-lighter 250; new(row-Alder) -ua-view-transition-fade-in 300; new(row-Alder) -ua-mix-blend-mode-plus-lighter 300; old(row-Alder) -ua-view-transition-fade-out 300; old(row-Alder) -ua-mix-blend-mode-plus-lighter 300; new(row-Birch) -ua-view-transition-fade-in 300; new(row-Birch) -ua-mix-blend-mode-plus-lighter 300; old(row-Birch) -ua-view-transition-fade-out 300; old(row-Birch) -ua-mix-blend-mode-plus-lighter 300; new(row-Cedar) -ua-view-transition-fade-in 300; new(row-Cedar) -ua-mix-blend-mode-plus-lighter 300; old(row-Cedar) -ua-view-transition-fade-out 300; old(row-Cedar) -ua-mix-blend-mode-plus-lighter 300; new(row-Dogwood) -ua-view-transition-fade-in 300; new(row-Dogwood) -ua-mix-blend-mode-plus-lighter 300; old(row-Dogwood) -ua-view-transition-fade-out 300; old(row-Dogwood) -ua-mix-blend-mode-plus-lighter 300
+    vt light cure: rerank: group(row-Birch) -ua-view-transition-group-anim-row-Birch 300; group(root) -ua-view-transition-group-anim-root 300; group(row-Alder) -ua-view-transition-group-anim-row-Alder 300; group(row-Dogwood) -ua-view-transition-group-anim-row-Dogwood 300; group(row-Cedar) -ua-view-transition-group-anim-row-Cedar 300; new(root) -ua-view-transition-fade-in 300; new(root) -ua-mix-blend-mode-plus-lighter 300; old(root) -ua-view-transition-fade-out 300; old(root) -ua-mix-blend-mode-plus-lighter 300; new(row-Alder) -ua-view-transition-fade-in 300; new(row-Alder) -ua-mix-blend-mode-plus-lighter 300; old(row-Alder) -ua-view-transition-fade-out 300; old(row-Alder) -ua-mix-blend-mode-plus-lighter 300; new(row-Birch) -ua-view-transition-fade-in 300; new(row-Birch) -ua-mix-blend-mode-plus-lighter 300; old(row-Birch) -ua-view-transition-fade-out 300; old(row-Birch) -ua-mix-blend-mode-plus-lighter 300; new(row-Cedar) -ua-view-transition-fade-in 300; new(row-Cedar) -ua-mix-blend-mode-plus-lighter 300; old(row-Cedar) -ua-view-transition-fade-out 300; old(row-Cedar) -ua-mix-blend-mode-plus-lighter 300; new(row-Dogwood) -ua-view-transition-fade-in 300; new(row-Dogwood) -ua-mix-blend-mode-plus-lighter 300; old(row-Dogwood) -ua-view-transition-fade-out 300; old(row-Dogwood) -ua-mix-blend-mode-plus-lighter 300
+    vt dark base: rerank: group(row-Alder) -ua-view-transition-group-anim-row-Alder 300; group(root) -ua-view-transition-group-anim-root 250; group(row-Cedar) -ua-view-transition-group-anim-row-Cedar 300; group(row-Birch) -ua-view-transition-group-anim-row-Birch 300; group(row-Dogwood) -ua-view-transition-group-anim-row-Dogwood 300; new(root) -ua-view-transition-fade-in 250; new(root) -ua-mix-blend-mode-plus-lighter 250; old(root) -ua-view-transition-fade-out 250; old(root) -ua-mix-blend-mode-plus-lighter 250; new(row-Alder) -ua-view-transition-fade-in 300; new(row-Alder) -ua-mix-blend-mode-plus-lighter 300; old(row-Alder) -ua-view-transition-fade-out 300; old(row-Alder) -ua-mix-blend-mode-plus-lighter 300; new(row-Birch) -ua-view-transition-fade-in 300; new(row-Birch) -ua-mix-blend-mode-plus-lighter 300; old(row-Birch) -ua-view-transition-fade-out 300; old(row-Birch) -ua-mix-blend-mode-plus-lighter 300; new(row-Cedar) -ua-view-transition-fade-in 300; new(row-Cedar) -ua-mix-blend-mode-plus-lighter 300; old(row-Cedar) -ua-view-transition-fade-out 300; old(row-Cedar) -ua-mix-blend-mode-plus-lighter 300; new(row-Dogwood) -ua-view-transition-fade-in 300; new(row-Dogwood) -ua-mix-blend-mode-plus-lighter 300; old(row-Dogwood) -ua-view-transition-fade-out 300; old(row-Dogwood) -ua-mix-blend-mode-plus-lighter 300
+    vt dark cure: rerank: group(row-Dogwood) -ua-view-transition-group-anim-row-Dogwood 300; group(row-Alder) -ua-view-transition-group-anim-row-Alder 300; group(root) -ua-view-transition-group-anim-root 300; group(row-Birch) -ua-view-transition-group-anim-row-Birch 300; group(row-Cedar) -ua-view-transition-group-anim-row-Cedar 300; new(root) -ua-view-transition-fade-in 300; new(root) -ua-mix-blend-mode-plus-lighter 300; old(root) -ua-view-transition-fade-out 300; old(root) -ua-mix-blend-mode-plus-lighter 300; new(row-Alder) -ua-view-transition-fade-in 300; new(row-Alder) -ua-mix-blend-mode-plus-lighter 300; old(row-Alder) -ua-view-transition-fade-out 300; old(row-Alder) -ua-mix-blend-mode-plus-lighter 300; new(row-Birch) -ua-view-transition-fade-in 300; new(row-Birch) -ua-mix-blend-mode-plus-lighter 300; old(row-Birch) -ua-view-transition-fade-out 300; old(row-Birch) -ua-mix-blend-mode-plus-lighter 300; new(row-Cedar) -ua-view-transition-fade-in 300; new(row-Cedar) -ua-mix-blend-mode-plus-lighter 300; old(row-Cedar) -ua-view-transition-fade-out 300; old(row-Cedar) -ua-mix-blend-mode-plus-lighter 300; new(row-Dogwood) -ua-view-transition-fade-in 300; new(row-Dogwood) -ua-mix-blend-mode-plus-lighter 300; old(row-Dogwood) -ua-view-transition-fade-out 300; old(row-Dogwood) -ua-mix-blend-mode-plus-lighter 300
+
+### vt-zoom
+- chromium reduce
+    zoom win.opacity: light 1->1 still | 1->1 still; dark 1->1 still | 1->1 still
+    zoom win.__box: light still | still; dark still | still
+    back card.opacity: light 1->1 still | 1->1 still; dark 1->1 still | 1->1 still
+    back card.__box: light still | still; dark still | still
+    vt light base: zoom: no transition || back: no transition
+    vt light cure: zoom: new(root) gl-vt-fade-in 150; old(root) gl-vt-fade-out 150 || back: new(root) gl-vt-fade-in 150; old(root) gl-vt-fade-out 150
+    vt dark base: zoom: no transition || back: no transition
+    vt dark cure: zoom: new(root) gl-vt-fade-in 150; old(root) gl-vt-fade-out 150 || back: new(root) gl-vt-fade-in 150; old(root) gl-vt-fade-out 150
+- chromium no-preference
+    zoom win.opacity: light 1->1 still | 1->1 still; dark 1->1 still | 1->1 still
+    zoom win.__box: light still | still; dark still | still
+    back card.opacity: light 1->1 still | 1->1 still; dark 1->1 still | 1->1 still
+    back card.__box: light still | still; dark still | still
+    vt light base: zoom: group(root) -ua-view-transition-group-anim-root 250; group(gl-route-window) -ua-view-transition-group-anim-gl-route-window 670; new(root) gl-vt-route-in 570; old(root) gl-vt-route-out 570; old(root) gl-route-recede 720; old(row-Alder) gl-vt-slide-out 300; old(row-Birch) gl-vt-slide-out 300; old(row-Cedar) gl-vt-slide-out 300; old(row-Dogwood) gl-vt-slide-out 300; new(gl-route-window) gl-vt-route-in 42; old(gl-route-window) gl-vt-route-out 42; old(gl-route-window) gl-route-inhale 42 || back: group(root) -ua-view-transition-group-anim-root 250; group(gl-route-window) -ua-view-transition-group-anim-gl-route-window 250; new(root) gl-vt-route-in 250; new(root) gl-route-recover 250; old(root) gl-vt-route-out 250; new(gl-route-window) gl-route-cut-in 250; old(gl-route-window) gl-route-cut 250; new(row-Alder) gl-vt-slide-in 300; new(row-Birch) gl-vt-slide-in 300; new(row-Cedar) gl-vt-slide-in 300; new(row-Dogwood) gl-vt-slide-in 300
+    vt light cure: zoom: group(gl-route-window) -ua-view-transition-group-anim-gl-route-window 670; group(root) -ua-view-transition-group-anim-root 0; new(root) gl-vt-route-in 570; old(root) gl-vt-route-out 570; old(root) gl-route-recede 720; old(row-Alder) gl-vt-slide-out 300; old(row-Birch) gl-vt-slide-out 300; old(row-Cedar) gl-vt-slide-out 300; old(row-Dogwood) gl-vt-slide-out 300; new(gl-route-window) gl-vt-route-in 42; old(gl-route-window) gl-vt-route-out 42; old(gl-route-window) gl-route-inhale 42 || back: group(root) -ua-view-transition-group-anim-root 0; group(gl-route-window) -ua-view-transition-group-anim-gl-route-window 250; new(root) gl-vt-route-in 250; new(root) gl-route-recover 250; old(root) gl-vt-route-out 250; new(gl-route-window) gl-route-cut-in 250; old(gl-route-window) gl-route-cut 250; new(row-Alder) gl-vt-slide-in 300; new(row-Birch) gl-vt-slide-in 300; new(row-Cedar) gl-vt-slide-in 300; new(row-Dogwood) gl-vt-slide-in 300
+    vt dark base: zoom: group(gl-route-window) -ua-view-transition-group-anim-gl-route-window 670; group(root) -ua-view-transition-group-anim-root 250; new(root) gl-vt-route-in 570; old(root) gl-vt-route-out 570; old(root) gl-route-recede 720; old(row-Alder) gl-vt-slide-out 300; old(row-Birch) gl-vt-slide-out 300; old(row-Cedar) gl-vt-slide-out 300; old(row-Dogwood) gl-vt-slide-out 300; new(gl-route-window) gl-vt-route-in 42; old(gl-route-window) gl-vt-route-out 42; old(gl-route-window) gl-route-inhale 42 || back: group(root) -ua-view-transition-group-anim-root 250; group(gl-route-window) -ua-view-transition-group-anim-gl-route-window 250; new(root) gl-vt-route-in 250; new(root) gl-route-recover 250; old(root) gl-vt-route-out 250; new(gl-route-window) gl-route-cut-in 250; old(gl-route-window) gl-route-cut 250; new(row-Alder) gl-vt-slide-in 300; new(row-Birch) gl-vt-slide-in 300; new(row-Cedar) gl-vt-slide-in 300; new(row-Dogwood) gl-vt-slide-in 300
+    vt dark cure: zoom: group(root) -ua-view-transition-group-anim-root 0; group(gl-route-window) -ua-view-transition-group-anim-gl-route-window 670; new(root) gl-vt-route-in 570; old(root) gl-vt-route-out 570; old(root) gl-route-recede 720; old(row-Alder) gl-vt-slide-out 300; old(row-Birch) gl-vt-slide-out 300; old(row-Cedar) gl-vt-slide-out 300; old(row-Dogwood) gl-vt-slide-out 300; new(gl-route-window) gl-vt-route-in 42; old(gl-route-window) gl-vt-route-out 42; old(gl-route-window) gl-route-inhale 42 || back: group(root) -ua-view-transition-group-anim-root 0; group(gl-route-window) -ua-view-transition-group-anim-gl-route-window 250; new(root) gl-vt-route-in 250; new(root) gl-route-recover 250; old(root) gl-vt-route-out 250; new(gl-route-window) gl-route-cut-in 250; old(gl-route-window) gl-route-cut 250; new(row-Alder) gl-vt-slide-in 300; new(row-Birch) gl-vt-slide-in 300; new(row-Cedar) gl-vt-slide-in 300; new(row-Dogwood) gl-vt-slide-in 300
+
+### c-vtd
+- chromium reduce
+    swap film.view-transition-name: light still | still; dark still | still
+    swap film.opacity: light 1->1 still | 1->1 still; dark 1->1 still | 1->1 still
+    swap film.__box: light still | still; dark still | still
+    vt light base: swap: new(root) vd-in 377; old(root) vd-out 377
+    vt light cure: swap: new(root) vd-in 377; old(root) vd-out 377
+    vt dark base: swap: new(root) vd-in 377; old(root) vd-out 377
+    vt dark cure: swap: new(root) vd-in 377; old(root) vd-out 377
+- chromium no-preference
+    swap film.view-transition-name: light still | still; dark still | still
+    swap film.opacity: light 1->1 still | 1->1 still; dark 1->1 still | 1->1 still
+    swap film.__box: light still | still; dark still | still
+    vt light base: swap: group(root) -ua-view-transition-group-anim-root 377; group(film) -ua-view-transition-group-anim-film 377; new(root) vd-in 377; old(root) vd-out 377
+    vt light cure: swap: group(root) -ua-view-transition-group-anim-root 377; group(film) -ua-view-transition-group-anim-film 377; new(root) vd-in 377; old(root) vd-out 377
+    vt dark base: swap: group(film) -ua-view-transition-group-anim-film 377; group(root) -ua-view-transition-group-anim-root 377; new(root) vd-in 377; old(root) vd-out 377
+    vt dark cure: swap: group(film) -ua-view-transition-group-anim-film 377; group(root) -ua-view-transition-group-anim-root 377; new(root) vd-in 377; old(root) vd-out 377
+
+### dock-vs
+- chromium reduce
+    collapse root.box-shadow: light still | mid=16 ms=167; dark still | mid=18 ms=158
+    collapse root.__box: light mid=0 ms=8 | mid=0 ms=7; dark mid=0 ms=8 | mid=0 ms=8
+    collapse glass.box-shadow: light still | still; dark still | still
+    collapse glass.filter: light mid=15 ms=133 | mid=13 ms=134; dark mid=15 ms=134 | mid=15 ms=133
+    collapse glass.__box: light still | still; dark still | still
+    after light base: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+    after light cure: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+    after dark base: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+    after dark cure: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+- chromium no-preference
+    collapse root.box-shadow: light still | still; dark still | still
+    collapse root.__box: light mid=32 ms=275 | mid=32 ms=275; dark mid=31 ms=268 | mid=32 ms=275
+    after light base: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+    after light cure: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+    after dark base: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+    after dark cure: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+
+### dock-vf
+- chromium reduce
+    collapse seat.filter: light mid=16 ms=167 | mid=18 ms=160; dark mid=18 ms=166 | mid=17 ms=167
+    collapse seat.__box: light mid=0 ms=8 | mid=0 ms=10; dark mid=0 ms=8 | mid=0 ms=8
+    after light base: {"rootShadow": "", "rootPriority": "", "rootFading": false, "rootComputed": "color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px", "seatFilter": "brightness(0.5)", "seatPriority": ""}
+    after light cure: {"rootShadow": "", "rootPriority": "", "rootFading": false, "rootComputed": "color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px", "seatFilter": "brightness(0.5)", "seatPriority": "import
+    after dark base: {"rootShadow": "", "rootPriority": "", "rootFading": false, "rootComputed": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.12) 0px 0px 12px 0px", "seatFilter": "brightness(0.5)", "seatPriority": ""}
+    after dark cure: {"rootShadow": "", "rootPriority": "", "rootFading": false, "rootComputed": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.12) 0px 0px 12px 0px", "seatFilter": "brightness(0.5)", "seatPriority": "im
+- chromium no-preference
+    collapse seat.filter: light still | still; dark still | still
+    collapse seat.__box: light mid=32 ms=275 | mid=32 ms=275; dark mid=32 ms=273 | mid=31 ms=267
+    after light base: {"rootShadow": "", "rootPriority": "", "rootFading": false, "rootComputed": "color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px", "seatFilter": "brightness(0.5)", "seatPriority": "import
+    after light cure: {"rootShadow": "", "rootPriority": "", "rootFading": false, "rootComputed": "color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 0px 12px 0px", "seatFilter": "brightness(0.5)", "seatPriority": "import
+    after dark base: {"rootShadow": "", "rootPriority": "", "rootFading": false, "rootComputed": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.12) 0px 0px 12px 0px", "seatFilter": "brightness(0.5)", "seatPriority": "im
+    after dark cure: {"rootShadow": "", "rootPriority": "", "rootFading": false, "rootComputed": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.12) 0px 0px 12px 0px", "seatFilter": "brightness(0.5)", "seatPriority": "im
+
+### c-vsi
+- chromium reduce
+    collapse root.box-shadow: light still | still; dark still | still
+    collapse root.__box: light mid=0 ms=9 | mid=0 ms=8; dark mid=0 ms=8 | mid=0 ms=7
+    collapse glass.box-shadow: light still | still; dark still | still
+    collapse glass.__box: light still | still; dark still | still
+    collapse glass2.box-shadow: light still | still; dark still | still
+    collapse glass2.__box: light still | still; dark still | still
+    after light base: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+    after light cure: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "important", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+    after dark base: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+    after dark cure: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "important", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+- chromium no-preference
+    collapse root.box-shadow: light still | still; dark still | still
+    collapse root.__box: light mid=32 ms=275 | mid=32 ms=275; dark mid=32 ms=273 | mid=32 ms=275
+    after light base: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "important", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+    after light cure: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "important", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+    after dark base: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "important", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+    after dark cure: {"rootShadow": "rgb(0, 160, 0) 0px 0px 0px 3px", "rootPriority": "important", "rootFading": false, "rootComputed": "rgb(0, 160, 0) 0px 0px 0px 3px", "seatFilter": "", "seatPriority": ""}
+
+### deck
+- chromium reduce
+    turn s0.opacity: light 1->0 mid=0 ms=8 step=1.00 gap=8 | 1->0 mid=17 ms=150 step=0.19 gap=10; dark 1->0 mid=0 ms=8 step=1.00 gap=8 | 1->0 mid=17 ms=148 step=0.19 gap=10
+    turn s0.visibility: light mid=0 ms=8 | mid=0 ms=8; dark mid=0 ms=8 | mid=0 ms=10
+    turn s0.translate: light still | still; dark still | still
+    turn s0.transform: light mid=0 ms=8 | still; dark mid=0 ms=8 | still
+    turn s0.__box: light mid=0 ms=8 | still; dark mid=0 ms=8 | still
+    turn s1.opacity: light 0->1 mid=0 ms=8 step=1.00 gap=8 | 0->1 mid=17 ms=150 step=0.19 gap=10; dark 0->1 mid=0 ms=8 step=1.00 gap=8 | 0->1 mid=17 ms=148 step=0.19 gap=10
+    turn s1.visibility: light mid=0 ms=8 | mid=0 ms=8; dark mid=0 ms=8 | mid=0 ms=8
+    turn s1.translate: light still | still; dark still | still
+    turn s1.transform: light mid=0 ms=8 | still; dark mid=0 ms=8 | still
+    turn s1.__box: light mid=0 ms=8 | still; dark mid=0 ms=8 | still
+- chromium no-preference
+    turn s0.opacity: light 1->0 mid=35 ms=300 step=0.08 gap=10 | 1->0 mid=35 ms=298 step=0.08 gap=10; dark 1->0 mid=35 ms=302 step=0.09 gap=10 | 1->0 mid=35 ms=300 step=0.08 gap=10
+    turn s0.visibility: light still | still; dark still | still
+    turn s0.translate: light still | still; dark still | still
+    turn s0.transform: light mid=77 ms=650 | mid=77 ms=650; dark mid=77 ms=651 | mid=77 ms=649
+    turn s0.__box: light mid=77 ms=650 | mid=77 ms=650; dark mid=77 ms=651 | mid=77 ms=649
+    turn s1.opacity: light 0->1 mid=35 ms=300 step=0.08 gap=10 | 0->1 mid=35 ms=298 step=0.08 gap=10; dark 0->1 mid=35 ms=302 step=0.09 gap=10 | 0->1 mid=35 ms=300 step=0.08 gap=10
+    turn s1.visibility: light mid=0 ms=9 | mid=0 ms=8; dark mid=0 ms=10 | mid=0 ms=10
+    turn s1.translate: light still | still; dark still | still
+    turn s1.transform: light mid=77 ms=650 | mid=77 ms=650; dark mid=77 ms=651 | mid=77 ms=649
+    turn s1.__box: light mid=77 ms=650 | mid=77 ms=650; dark mid=77 ms=651 | mid=77 ms=649
+
+### deck-clocks
+- chromium reduce
+    turn s0.visibility: light mid=0 ms=8 | mid=0 ms=10; dark mid=0 ms=8 | mid=0 ms=8
+    turn s0.opacity: light 1->0 mid=0 ms=8 step=1.00 gap=8 | 1->0 mid=17 ms=150 step=0.19 gap=10; dark 1->0 mid=0 ms=8 step=1.00 gap=8 | 1->0 mid=17 ms=151 step=0.22 gap=10
+    turn s0.transition-property: light still | still; dark still | still
+    turn s0.transition-duration: light still | still; dark still | still
+    turn s0.transition-delay: light still | mid=0 ms=8; dark still | mid=0 ms=7
+    turn s0.__box: light mid=0 ms=8 | still; dark mid=0 ms=8 | still
+- chromium no-preference
+    turn s0.visibility: light still | still; dark still | still
+    turn s0.opacity: light 1->0 mid=35 ms=300 step=0.08 gap=10 | 1->0 mid=35 ms=300 step=0.08 gap=10; dark 1->0 mid=35 ms=300 step=0.08 gap=10 | 1->0 mid=35 ms=299 step=0.07 gap=10
+    turn s0.transition-property: light still | still; dark still | still
+    turn s0.transition-duration: light still | still; dark still | still
+    turn s0.transition-delay: light mid=0 ms=9 | mid=0 ms=10; dark mid=0 ms=8 | mid=0 ms=7
+    turn s0.__box: light mid=41 ms=350 | mid=41 ms=350; dark mid=41 ms=350 | mid=41 ms=348
+
+### staff
+- chromium reduce
+    wait line.opacity: light 0.55->0.55 still | 0.55->0.577433 mid=71 ms=2425 step=2.19 gap=10; dark 0.55->0.55 still | 0.55->0.577433 mid=71 ms=2425 step=2.19 gap=10
+    wait line.__box: light still | still; dark still | still
+- chromium no-preference
+    wait line.opacity: light 0.55->0.55 still | 0.55->0.55 still; dark 0.55->0.55 still | 0.55->0.55 still
+    wait line.__box: light still | still; dark still | still
+
+### le
+- chromium reduce
+    enter le.opacity: light 0->1 mid=0 ms=8 step=1.00 gap=8 | 0->1 mid=17 ms=150 step=0.19 gap=10; dark 0->1 mid=0 ms=7 step=1.00 gap=7 | 0->1 mid=17 ms=150 step=0.20 gap=10
+    enter le.translate: light still | still; dark still | still
+    enter le.scale: light still | still; dark still | still
+    enter le.filter: light still | still; dark still | still
+    enter le.__box: light still | still; dark still | still
+- chromium no-preference
+    enter le.opacity: light 0->1 mid=39 ms=333 step=0.09 gap=10 | 0->1 mid=39 ms=333 step=0.09 gap=10; dark 0->1 mid=39 ms=333 step=0.09 gap=10 | 0->1 mid=39 ms=333 step=0.10 gap=10
+    enter le.translate: light mid=39 ms=333 | mid=39 ms=333; dark mid=39 ms=333 | mid=39 ms=333
+    enter le.scale: light mid=39 ms=333 | mid=39 ms=333; dark mid=39 ms=333 | mid=39 ms=333
+    enter le.filter: light mid=39 ms=333 | mid=39 ms=333; dark mid=39 ms=333 | mid=39 ms=333
+    enter le.__box: light mid=33 ms=283 | mid=33 ms=283; dark mid=33 ms=283 | mid=33 ms=283

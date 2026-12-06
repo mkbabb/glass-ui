@@ -1,0 +1,25 @@
+== tests/composables/useViewTransition.test.ts
+     × runs the native transition, which the stylesheet makes a cross-fade in place 1ms
+     × types the transition gl-reduced beside the caller's own types 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed (14)
+== tests/styles/route-motion.test.ts
+     × sums every composited pair to 1 at every t, not only the root's 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+== tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+     × never writes the dock root's own style: the shadow stands down by an attribute 4ms
+     × keeps the priority of a box-shadow the root's own style gives with !important 4ms
+     × keeps the priority of a filter a seat's own style gives with !important 3ms
+     × cross-fades a ring the plate's own style gives with its edges 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 16 passed (20)
+== tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts
+     × cross-fades the pair's one cast between the root's old box and its new one 18ms
+     × leaves a dock without the slot to fade as it did, each glass copy with its own shadow 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)

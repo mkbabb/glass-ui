@@ -1,0 +1,188 @@
+
+### 01 q7 · dialog
+
+### 01 q7 · sheet
+
+### 01 q7 · dsheet
+
+### 02 ri-fades · tooltip
+
+### 02 ri-fades · accordion
+
+### 03 fadeless · fadeless
+
+### 04 aurora · aurora
+
+### 05 specular · specular
+- chromium reduce light
+    base: disable 0.16->0 mid=0 ms=8 step=1.00 gap=8; enable 0->0.16 mid=0 ms=8 step=1.00 gap=8
+    cure: disable 0.16->0 mid=17 ms=150 step=0.15 gap=10; enable 0->0.16 mid=17 ms=150 step=0.15 gap=10
+- chromium reduce dark
+    base: disable 0.12->0 mid=0 ms=9 step=1.00 gap=9; enable 0->0.12 mid=0 ms=8 step=1.00 gap=8
+    cure: disable 0.12->0 mid=17 ms=150 step=0.15 gap=10; enable 0->0.12 mid=17 ms=151 step=0.14 gap=10
+- chromium no-preference light
+    base: disable 0.16->0 mid=0 ms=8 step=1.00 gap=8; enable 0->0.16 mid=23 ms=200 step=0.11 gap=10
+    cure: disable 0.16->0 mid=23 ms=200 step=0.11 gap=10; enable 0->0.16 mid=23 ms=200 step=0.13 gap=10
+- chromium no-preference dark
+    base: disable 0.12->0 mid=0 ms=10 step=1.00 gap=10; enable 0->0.12 mid=23 ms=200 step=0.11 gap=10
+    cure: disable 0.12->0 mid=23 ms=198 step=0.12 gap=10; enable 0->0.12 mid=23 ms=199 step=0.12 gap=10
+- webkit reduce light
+    base: disable 0.16->0 mid=0 ms=17 step=1.00 gap=17; enable 0->0.16 mid=0 ms=16 step=1.00 gap=16
+    cure: disable 0.16->0 mid=8 ms=150 step=0.32 gap=19; enable 0->0.16 mid=8 ms=150 step=0.29 gap=17
+- webkit reduce dark
+    base: disable 0.12->0 mid=0 ms=16 step=1.00 gap=16; enable 0->0.12 mid=0 ms=16 step=1.00 gap=16
+    cure: disable 0.12->0 mid=8 ms=152 step=0.29 gap=19; enable 0->0.12 mid=8 ms=148 step=0.29 gap=19
+- webkit no-preference light
+    base: disable 0.16->0 mid=0 ms=17 step=1.00 gap=17; enable 0->0.16 mid=11 ms=200 step=0.24 gap=19
+    cure: disable 0.16->0 mid=11 ms=200 step=0.23 gap=19; enable 0->0.16 mid=11 ms=200 step=0.21 gap=19
+- webkit no-preference dark
+    base: disable 0.12->0 mid=0 ms=17 step=1.00 gap=17; enable 0->0.12 mid=11 ms=200 step=0.23 gap=19
+    cure: disable 0.12->0 mid=11 ms=200 step=0.21 gap=19; enable 0->0.12 mid=11 ms=199 step=0.22 gap=17
+
+### 06 controls · pair
+- chromium reduce light
+    base: table fill mid=17 ms=150 [rgba(0, 0, 0, 0) -> color(srgb 0.20397 0.148263 0.0829736 …]
+    cure: table fill mid=17 ms=150 [rgba(0, 0, 0, 0) -> color(srgb 0.20397 0.148263 0.0829736 …]
+- chromium reduce dark
+    base: table fill mid=17 ms=150 [rgba(0, 0, 0, 0) -> oklab(0.926146 0.00162765 0.00610709 /…]
+    cure: table fill mid=17 ms=150 [rgba(0, 0, 0, 0) -> oklab(0.926146 0.00162765 0.00610709 /…]
+- chromium no-preference light
+    base: table fill mid=25 ms=217 [rgba(0, 0, 0, 0) -> color(srgb 0.20397 0.148263 0.0829736 …]
+    cure: table fill mid=25 ms=217 [rgba(0, 0, 0, 0) -> color(srgb 0.20397 0.148263 0.0829736 …]
+- chromium no-preference dark
+    base: table fill mid=24 ms=208 [rgba(0, 0, 0, 0) -> oklab(0.926146 0.00162765 0.00610709 /…]
+    cure: table fill mid=24 ms=209 [rgba(0, 0, 0, 0) -> oklab(0.926146 0.00162765 0.00610709 /…]
+- webkit reduce light
+    base: table fill mid=9 ms=169 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+    cure: table fill mid=9 ms=167 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+- webkit reduce dark
+    base: table fill mid=9 ms=167 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.1…]
+    cure: table fill mid=9 ms=167 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.1…]
+- webkit no-preference light
+    base: table fill mid=12 ms=217 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+    cure: table fill mid=13 ms=234 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+- webkit no-preference dark
+    base: table fill mid=13 ms=234 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.1…]
+    cure: table fill mid=13 ms=233 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.1…]
+
+### 06 controls · toggle
+- chromium reduce light
+    base: fill mid=0 ms=8 [rgba(0, 0, 0, 0) -> oklab(0.216114 0.00343135 0.00508514 /…]; label mid=0 ms=8 [rgb(124, 102, 80) -> rgb(28, 25, 23)]
+    cure: fill mid=15 ms=135 [rgba(0, 0, 0, 0) -> oklab(0.216114 0.00343135 0.00508514 /…]; label mid=13 ms=115 [rgb(124, 102, 80) -> rgb(28, 25, 23)]
+- chromium reduce dark
+    base: fill mid=0 ms=9 [rgba(0, 0, 0, 0) -> oklab(0.926146 0.00162765 0.00610709 /…]; label mid=0 ms=9 [rgb(172, 160, 145) -> rgb(233, 230, 226)]
+    cure: fill mid=15 ms=133 [rgba(0, 0, 0, 0) -> oklab(0.926146 0.00162765 0.00610709 /…]; label mid=12 ms=108 [rgb(172, 160, 145) -> rgb(233, 230, 226)]
+- chromium no-preference light
+    base: fill mid=22 ms=192 [rgba(0, 0, 0, 0) -> oklab(0.216114 0.00343135 0.00508514 /…]; label mid=19 ms=168 [rgb(124, 102, 80) -> rgb(28, 25, 23)]
+    cure: fill mid=22 ms=190 [rgba(0, 0, 0, 0) -> oklab(0.216114 0.00343135 0.00508514 /…]; label mid=18 ms=158 [rgb(124, 102, 80) -> rgb(28, 25, 23)]
+- chromium no-preference dark
+    base: fill mid=22 ms=193 [rgba(0, 0, 0, 0) -> oklab(0.926146 0.00162765 0.00610709 /…]; label mid=18 ms=159 [rgb(172, 160, 145) -> rgb(233, 230, 226)]
+    cure: fill mid=22 ms=193 [rgba(0, 0, 0, 0) -> oklab(0.926146 0.00162765 0.00610709 /…]; label mid=18 ms=158 [rgb(172, 160, 145) -> rgb(233, 230, 226)]
+- webkit reduce light
+    base: fill mid=0 ms=18 [rgba(0, 0, 0, 0) -> oklab(0.216115 0.003422 0.005081 / 0.2)]; label mid=0 ms=18 [rgb(124, 102, 80) -> rgb(28, 25, 23)]
+    cure: fill mid=8 ms=150 [rgba(0, 0, 0, 0) -> oklab(0.216115 0.003422 0.005081 / 0.2)]; label mid=6 ms=117 [rgb(124, 102, 80) -> rgb(28, 25, 23)]
+- webkit reduce dark
+    base: fill mid=0 ms=16 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.2)]; label mid=0 ms=16 [rgb(172, 160, 145) -> rgb(233, 230, 226)]
+    cure: fill mid=8 ms=149 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.2)]; label mid=6 ms=119 [rgb(172, 160, 145) -> rgb(233, 230, 226)]
+- webkit no-preference light
+    base: fill mid=11 ms=199 [rgba(0, 0, 0, 0) -> oklab(0.216115 0.003422 0.005081 / 0.2)]; label mid=9 ms=167 [rgb(124, 102, 80) -> rgb(28, 25, 23)]
+    cure: fill mid=11 ms=198 [rgba(0, 0, 0, 0) -> oklab(0.216115 0.003422 0.005081 / 0.2)]; label mid=9 ms=167 [rgb(124, 102, 80) -> rgb(28, 25, 23)]
+- webkit no-preference dark
+    base: fill mid=11 ms=200 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.2)]; label mid=9 ms=166 [rgb(172, 160, 145) -> rgb(233, 230, 226)]
+    cure: fill mid=11 ms=200 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.2)]; label mid=9 ms=168 [rgb(172, 160, 145) -> rgb(233, 230, 226)]
+
+### 06 controls · toggle-still
+- chromium reduce light
+    base: an item whose own layered rule sets transition: none: fill mid=0 ms=9 [rgba(0, 0, 0, 0) -> oklab(0.216114 0.00343135 0.00508514 /…]
+    cure: an item whose own layered rule sets transition: none: fill mid=0 ms=8 [rgba(0, 0, 0, 0) -> oklab(0.216114 0.00343135 0.00508514 /…]
+- chromium reduce dark
+    base: an item whose own layered rule sets transition: none: fill mid=0 ms=9 [rgba(0, 0, 0, 0) -> oklab(0.926146 0.00162765 0.00610709 /…]
+    cure: an item whose own layered rule sets transition: none: fill mid=0 ms=9 [rgba(0, 0, 0, 0) -> oklab(0.926146 0.00162765 0.00610709 /…]
+- chromium no-preference light
+    base: an item whose own layered rule sets transition: none: fill mid=0 ms=10 [rgba(0, 0, 0, 0) -> oklab(0.216114 0.00343135 0.00508514 /…]
+    cure: an item whose own layered rule sets transition: none: fill mid=0 ms=8 [rgba(0, 0, 0, 0) -> oklab(0.216114 0.00343135 0.00508514 /…]
+- chromium no-preference dark
+    base: an item whose own layered rule sets transition: none: fill mid=0 ms=7 [rgba(0, 0, 0, 0) -> oklab(0.926146 0.00162765 0.00610709 /…]
+    cure: an item whose own layered rule sets transition: none: fill mid=0 ms=8 [rgba(0, 0, 0, 0) -> oklab(0.926146 0.00162765 0.00610709 /…]
+- webkit reduce light
+    base: an item whose own layered rule sets transition: none: fill mid=0 ms=17 [rgba(0, 0, 0, 0) -> oklab(0.216115 0.003422 0.005081 / 0.2)]
+    cure: an item whose own layered rule sets transition: none: fill mid=0 ms=16 [rgba(0, 0, 0, 0) -> oklab(0.216115 0.003422 0.005081 / 0.2)]
+- webkit reduce dark
+    base: an item whose own layered rule sets transition: none: fill mid=0 ms=16 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.2)]
+    cure: an item whose own layered rule sets transition: none: fill mid=0 ms=17 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.2)]
+- webkit no-preference light
+    base: an item whose own layered rule sets transition: none: fill mid=0 ms=17 [rgba(0, 0, 0, 0) -> oklab(0.216115 0.003422 0.005081 / 0.2)]
+    cure: an item whose own layered rule sets transition: none: fill mid=0 ms=17 [rgba(0, 0, 0, 0) -> oklab(0.216115 0.003422 0.005081 / 0.2)]
+- webkit no-preference dark
+    base: an item whose own layered rule sets transition: none: fill mid=0 ms=16 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.2)]
+    cure: an item whose own layered rule sets transition: none: fill mid=0 ms=17 [rgba(0, 0, 0, 0) -> oklab(0.926152 0.001586 0.006089 / 0.2)]
+
+### 06 controls · menurow
+- chromium reduce light
+    base: row 2 mid=0 ms=9 [rgba(0, 0, 0, 0) -> color(srgb 0.20397 0.148263 0.0829736 …]
+    cure: row 2 mid=8 ms=74 [rgba(0, 0, 0, 0) -> color(srgb 0.20397 0.148263 0.0829736 …]
+- chromium reduce dark
+    base: row 2 mid=0 ms=8 [rgba(0, 0, 0, 0) -> color(srgb 0.0927547 0.0503523 0.00879…]
+    cure: row 2 mid=8 ms=75 [rgba(0, 0, 0, 0) -> color(srgb 0.0927547 0.0503523 0.00879…]
+- chromium no-preference light
+    base: row 2 mid=8 ms=75 [rgba(0, 0, 0, 0) -> color(srgb 0.20397 0.148263 0.0829736 …]
+    cure: row 2 mid=8 ms=74 [rgba(0, 0, 0, 0) -> color(srgb 0.20397 0.148263 0.0829736 …]
+- chromium no-preference dark
+    base: row 2 mid=8 ms=73 [rgba(0, 0, 0, 0) -> color(srgb 0.0927547 0.0503523 0.00879…]
+    cure: row 2 mid=8 ms=75 [rgba(0, 0, 0, 0) -> color(srgb 0.0927547 0.0503523 0.00879…]
+- webkit reduce light
+    base: row 2 mid=0 ms=17 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+    cure: row 2 mid=4 ms=85 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+- webkit reduce dark
+    base: row 2 mid=0 ms=16 [rgba(0, 0, 0, 0) -> color(srgb 0.092767 0.050346 0.00879 /…]
+    cure: row 2 mid=4 ms=85 [rgba(0, 0, 0, 0) -> color(srgb 0.092767 0.050346 0.00879 /…]
+- webkit no-preference light
+    base: row 2 mid=4 ms=83 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+    cure: row 2 mid=4 ms=92 [rgba(0, 0, 0, 0) -> color(srgb 0.203993 0.148252 0.08296 /…]
+- webkit no-preference dark
+    base: row 2 mid=4 ms=84 [rgba(0, 0, 0, 0) -> color(srgb 0.092767 0.050346 0.00879 /…]
+    cure: row 2 mid=4 ms=84 [rgba(0, 0, 0, 0) -> color(srgb 0.092767 0.050346 0.00879 /…]
+
+### 07 vt-reduced · vt-rerank
+
+### 07 vt-reduced · vt-zoom
+
+### 09 gm12-fading · dock-vs
+- chromium reduce light
+    base: root shows the site's ring in 15 of 15 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+    cure: root shows the site's ring in 0 of 15 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+- chromium reduce dark
+    base: root shows the site's ring in 16 of 16 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+    cure: root shows the site's ring in 0 of 16 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+- chromium no-preference light
+    base: root shows the site's ring in 0 of 0 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+    cure: root shows the site's ring in 0 of 0 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+- chromium no-preference dark
+    base: root shows the site's ring in 0 of 0 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+    cure: root shows the site's ring in 0 of 0 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+- webkit reduce light
+    base: root shows the site's ring in 10 of 10 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+    cure: root shows the site's ring in 0 of 10 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+- webkit reduce dark
+    base: root shows the site's ring in 10 of 10 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+    cure: root shows the site's ring in 0 of 10 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+- webkit no-preference light
+    base: root shows the site's ring in 0 of 0 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+    cure: root shows the site's ring in 0 of 0 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+- webkit no-preference dark
+    base: root shows the site's ring in 0 of 0 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+    cure: root shows the site's ring in 0 of 0 frames with copies up; after: style 'rgb(0, 160, 0) 0px 0px 0px 3px' fading=False
+
+### 09 gm12-fading · dock-vf
+
+### 10 submenu · submenu
+
+### 11 expandable · expand
+
+### 12 plate-ring · dock-ps
+
+### reading: sheet-animate · scrim
+
+### 08 vt-clock · vt-rerank, with motion: each animation's pseudo-element and duration
+
+### reading: the OS scheme flip (row 163)

@@ -1,0 +1,201 @@
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index b3f7a90..ecd2f39 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -188,6 +188,10 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
+   what its copy there showed, or from its start if it began since. The page's own are
+   never paused, played, finished or set to a time; the region shows them where the
+   page's clock has them, as its copy did. A write the page makes meanwhile is not copied.
++  While the fade runs the root carries `data-fading`, and its own shadow stands down by
++  a rule (the glass copies carry it), so the dock's `style` is never written: a
++  `box-shadow` you give it there shows again when the fade ends, its `!important` kept,
++  as is a seat's own `filter` and its `!important`.
+ - Interactive controls preserve a 44px coarse-pointer target floor and a complete
+   focus-visible ring.
+ 
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index 60dcf6b..0c061ed 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -958,17 +958,11 @@ export function useDockExpandedSize(
+         pair: Pair | null;
+     } | null = null;
+     let fading: { runs: Animation[]; adopt: () => void; follow: () => void; done: () => void } | null = null;
+-    /** The root's own `box-shadow` (its style's, or "") while a fade holds the shadow off. */
+-    let ownShadow: string | null = null;
+-    const shadowBack = (root: HTMLElement) => {
+-        // A shadow the page has written there since (its write drops the priority) is the page's.
+-        if (ownShadow === null || root.style.getPropertyPriority("box-shadow") !== "important") return;
+-        if (ownShadow) root.style.setProperty("box-shadow", ownShadow);
+-        else root.style.removeProperty("box-shadow");
+-    };
+-    /** Each fade in where a region stands, with the filter its own style had before and the
+-     *  one the fade wrote there. */
+-    let regionFades: Array<[el: HTMLElement | SVGElement, fade: Animation, own: string, wrote: string]> = [];
++    /** Each fade in where a region stands, with the filter its own style had before, the
++     *  one the fade wrote there, and the priority its own had. */
++    let regionFades: Array<
++        [el: HTMLElement | SVGElement, fade: Animation, own: string, wrote: string, priority: string]
++    > = [];
+     /** The region each region copy was made from, and each of glass's own animations the
+      *  region has run since (a rim's glide): the time the copy holds one that was running
+      *  at, `0` for one begun after the copy was made, `null` for one the copy holds still. */
+@@ -1050,6 +1044,11 @@ export function useDockExpandedSize(
+         ownFilters();
+         for (const [el] of regionFades) void getComputedStyle(el).filter;
+         for (const [, animation] of regionFades) animation.cancel();
++        // An `!important` the face's own filter had comes back once its fade has gone, as
++        // it would outrank the fade.
++        for (const [el, , own, , priority] of regionFades) {
++            if (priority && el.style.getPropertyValue("filter") === own) el.style.setProperty("filter", own, priority);
++        }
+         regionFades = [];
+         handed = [];
+     }
+@@ -1107,7 +1106,7 @@ export function useDockExpandedSize(
+ 
+         // The posture's own shadow and ink, and the strength a host's rule gives the plate (a
+         // veil that hides it), with a running fade's stand-down lifted for the read.
+-        shadowBack(root);
++        root.removeAttribute("data-fading");
+         plate.style.removeProperty("visibility");
+         const capsulePlate = pair ? capsulePlateOf(root) : null;
+         capsulePlate?.style.removeProperty("visibility");
+@@ -1339,8 +1338,8 @@ export function useDockExpandedSize(
+         if (!enter) return;
+         plate.style.setProperty("visibility", "hidden");
+         capsulePlate?.style.setProperty("visibility", "hidden");
+-        ownShadow = root.style.getPropertyValue("box-shadow");
+-        root.style.setProperty("box-shadow", "none", "important");
++        // The root's shadow stands down by a rule (layers.css), so its own style stays the page's.
++        root.setAttribute("data-fading", "");
+         // THE PAIR'S CAST. Beside a capsule the root casts one shadow for both bodies, and it
+         // takes its new box at once, so the cast cross-fades as the glass does: a copy that
+         // draws the shadow alone fades out at the box the root had and one fades in at the box
+@@ -1448,8 +1447,9 @@ export function useDockExpandedSize(
+             if (left) drop(left);
+             for (const el of facesOf(region)) {
+                 const own = el.style.getPropertyValue("filter");
++                const priority = el.style.getPropertyPriority("filter");
+                 const fade = fadeIn(el, kept);
+-                regionFades.push([el, fade, own, el.style.getPropertyValue("filter")]);
++                regionFades.push([el, fade, own, el.style.getPropertyValue("filter"), priority]);
+             }
+         }
+ 
+@@ -1499,8 +1499,7 @@ export function useDockExpandedSize(
+                 letGo();
+                 plate.style.removeProperty("visibility");
+                 capsulePlate?.style.removeProperty("visibility");
+-                shadowBack(root);
+-                ownShadow = null;
++                root.removeAttribute("data-fading");
+                 for (const pane of panes()) hold(pane, null, 1);
+             },
+         };
+diff --git a/src/components/dock/styles/layers.css b/src/components/dock/styles/layers.css
+index bc6ca6a..3a0bb7f 100644
+--- a/src/components/dock/styles/layers.css
++++ b/src/components/dock/styles/layers.css
+@@ -170,6 +170,13 @@
+         }
+     }
+ 
++    /* While the reduced-motion fade runs, its copies carry the dock's shadow and the dock's
++       own stands down: by a rule, so a `box-shadow` in the dock's own style is never written
++       and wins again when the fade ends. */
++    .glass-dock[data-fading] {
++        box-shadow: none !important;
++    }
++
+     :where(.glass-dock, .dock-layer-group) .dock-layer:not(.is-active):not(.is-leaving) {
+         opacity: 0;
+         visibility: hidden;
+diff --git a/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts
+index 5660ebb..69ca5d9 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts
+@@ -212,8 +212,9 @@ describe("the reduced-motion fade beside a capsule", () => {
+         const [folded, open] = [d.shadowAt("folded"), d.shadowAt("open")];
+         expect(folded).not.toBe(open);
+         d.change("folded", "open");
+-        expect(d.root.style.getPropertyValue("box-shadow")).toBe("none");
+-        expect(d.root.style.getPropertyPriority("box-shadow")).toBe("important");
++        // The root's own shadow stands down by a rule while the fade runs; its style is not written.
++        expect(d.root.hasAttribute("data-fading")).toBe(true);
++        expect(d.root.style.getPropertyValue("box-shadow")).toBe("");
+         const [out, into] = copiesOf(d.root, "cast");
+         expect(copiesOf(d.root, "cast")).toHaveLength(2);
+         expect(placed(out!)).toEqual(["200px", "100px"]);
+@@ -230,6 +231,7 @@ describe("the reduced-motion fade beside a capsule", () => {
+         expect(strength(into!)).toBeLessThan(1);
+         for (let i = 0; i < 12; i++) frame();
+         expect(d.root.querySelectorAll("[data-copy]")).toHaveLength(0);
++        expect(d.root.hasAttribute("data-fading")).toBe(false);
+         expect(d.root.style.getPropertyValue("box-shadow")).toBe("");
+     });
+ 
+@@ -308,6 +310,6 @@ describe("the reduced-motion fade beside a capsule", () => {
+         expect(copiesOf(d.root, "cast")).toHaveLength(0);
+         const shadows = copiesOf(d.root, "glass").map((el) => el.style.boxShadow);
+         expect(shadows.sort()).toEqual([folded, open].sort());
+-        expect(d.root.style.getPropertyValue("box-shadow")).toBe("none");
++        expect(d.root.hasAttribute("data-fading")).toBe(true);
+     });
+ });
+diff --git a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+index 1b3fc5f..68da967 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+@@ -571,6 +571,51 @@ describe("the reduced-motion fade on a change back", () => {
+         expect(d.root.style.getPropertyValue("box-shadow")).toBe("0 0 0 1px rgb(0, 0, 160)");
+     });
+ 
++    it("never writes the dock root's own style: the shadow stands down by an attribute", () => {
++        const d = fold();
++        d.root.style.setProperty("box-shadow", "0 0 0 3px rgb(0, 160, 0)");
++        frame();
++        d.change("folded");
++        expect(d.root.hasAttribute("data-fading")).toBe(true);
++        expect(d.root.style.getPropertyValue("box-shadow")).toBe("0 0 0 3px rgb(0, 160, 0)");
++        let frameCount = 0;
++        while (copies(d.root) > 0 && frameCount < 60) {
++            expect(d.root.style.getPropertyPriority("box-shadow")).toBe("");
++            frame();
++            frameCount++;
++        }
++        frame();
++        expect(d.root.hasAttribute("data-fading")).toBe(false);
++    });
++
++    it("keeps the priority of a box-shadow the root's own style gives with !important", () => {
++        const d = fold();
++        d.root.style.setProperty("box-shadow", "0 0 0 3px rgb(0, 160, 0)", "important");
++        frame();
++        d.change("folded");
++        let frameCount = 0;
++        while (copies(d.root) > 0 && frameCount < 60) {
++            frame();
++            frameCount++;
++        }
++        frame();
++        expect(`${d.root.style.getPropertyValue("box-shadow")} ${d.root.style.getPropertyPriority("box-shadow")}`).toBe("0 0 0 3px rgb(0, 160, 0) important");
++    });
++
++    it("keeps the priority of a filter a seat's own style gives with !important", () => {
++        const d = fold();
++        d.icon.style.setProperty("filter", "brightness(0.9)", "important");
++        frame();
++        d.change("folded");
++        let frameCount = 0;
++        while (copies(d.root) > 0 && frameCount < 60) {
++            frame();
++            frameCount++;
++        }
++        frame();
++        expect(`${d.icon.style.getPropertyValue("filter")} ${d.icon.style.getPropertyPriority("filter")}`).toBe("brightness(0.9) important");
++    });
++
+     it("keeps the overlap's look as its ease showed it when a change that is not a change back lets it go", () => {
+         const d = fold();
+         frame();

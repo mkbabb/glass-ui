@@ -1,0 +1,1166 @@
+diff --git a/src/components/_shared/disclosure/disclosure.css b/src/components/_shared/disclosure/disclosure.css
+index 4dc3438..f987ace 100644
+--- a/src/components/_shared/disclosure/disclosure.css
++++ b/src/components/_shared/disclosure/disclosure.css
+@@ -170,7 +170,7 @@
+ @layer components {
+     @media (prefers-reduced-motion: reduce) {
+         .disclosure-content {
+-            animation-duration: var(--duration-fast) !important;
++            animation-duration: 150ms !important;
+             animation-timing-function: var(--exit-curve) !important;
+         }
+ 
+diff --git a/src/components/_shared/field/control.css b/src/components/_shared/field/control.css
+index 24b7d6c..e365dc7 100644
+--- a/src/components/_shared/field/control.css
++++ b/src/components/_shared/field/control.css
+@@ -320,12 +320,17 @@
+     }
+ 
+     /* PRM. The engagement rungs still ARRIVE — a focus ring that never paints is
+-       an accessibility defect, not a courtesy — they just arrive at once. Paired
+-       with the live arm above deliberately: a reduce arm that passes on a tree
+-       with no transitions at all proves nothing. */
++       an accessibility defect, not a courtesy — and fade in on the control clock: the
++       list the reduced-motion layer runs (utilities/a11y-overrides.css). Paired with
++       the live arm above deliberately: a reduce arm that passes on a tree with no
++       transitions at all proves nothing. */
+     @media (prefers-reduced-motion: reduce) {
+         .field-control {
+-            --field-control-duration: 0.01ms;
++            --transition-reduced:
++                background-color var(--duration-control) var(--ease-standard),
++                border-color var(--duration-control) var(--ease-standard),
++                box-shadow var(--duration-control) var(--ease-standard),
++                outline-color var(--duration-control) var(--ease-standard);
+         }
+     }
+ }
+diff --git a/src/components/_shared/menu/menu.css b/src/components/_shared/menu/menu.css
+index c37f69f..f833c77 100644
+--- a/src/components/_shared/menu/menu.css
++++ b/src/components/_shared/menu/menu.css
+@@ -9,6 +9,12 @@
+     .glass-menu-row {
+         --menu-row-bg: var(--glass-plate-quiet);
+         --menu-row-lift: -1px;
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            color var(--duration-control) var(--ease-standard),
++            border-color var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard);
+         min-block-size: max(2rem, var(--touch-target, 2.75rem));
+         /* THE FULL LEG SET IS LOAD-BEARING, and this rule is where it is decided.
+            `transition` is a SHORTHAND: it RESETS the property list. This rule sits in
+diff --git a/src/components/aurora/Aurora.vue b/src/components/aurora/Aurora.vue
+index cb6a962..d8dc575 100644
+--- a/src/components/aurora/Aurora.vue
++++ b/src/components/aurora/Aurora.vue
+@@ -399,17 +399,16 @@ defineExpose({
+         opacity: 1;
+     }
+ 
++    /* Under reduced motion the entrance, the field's arrival and a ground change fade over
++       150 ms, as nothing here travels. The clocks are `!important`: the reduced-motion
++       layer (`utilities/a11y-overrides.css`) comes later and zeroes every normal one. */
+     @media (prefers-reduced-motion: reduce) {
+-        .aurora-root {
+-            animation: none;
++        .aurora-root,
++        .aurora-placeholder[data-aurora-ground-fade] {
++            animation-duration: 150ms !important;
+         }
+         .aurora-canvas-layer {
+-            transition-duration: 1ms;
+-        }
+-
+-        /* A ground change is a cut. */
+-        .aurora-placeholder[data-aurora-ground-fade] {
+-            animation: none;
++            transition-duration: 150ms !important;
+         }
+     }
+ 
+diff --git a/src/components/deck/styles/turn.css b/src/components/deck/styles/turn.css
+index 2fcbba7..66cfc52 100644
+--- a/src/components/deck/styles/turn.css
++++ b/src/components/deck/styles/turn.css
+@@ -188,16 +188,27 @@
+         }
+     }
+ 
+-    /* ── PRM — the turn becomes a cut ───────────────────────────────────────── */
++    /* ── PRM — the turn becomes a cross-fade in place ─────────────────────────
++       Every slide holds its place, whatever its state, and the one that leaves keeps its
++       visibility until its fade is done. The clocks are `!important` so the reduced-motion
++       fallback, a later layer, does not zero them. */
+     @media (prefers-reduced-motion: reduce) {
+-        .deck-stage[data-register="turn"] .deck-slide,
+-        .deck-stage[data-register="turn"] .deck-slide[data-state="active"] {
++        .deck-stage[data-register="turn"] .deck-slide[data-state] {
+             --turn-x: 0px;
+             --turn-s: 1;
+             --turn-r: 0deg;
+             transition:
+-                opacity var(--duration-fast) var(--ease-out),
+-                visibility 0s linear 0s;
++                opacity 150ms var(--ease-out),
++                visibility 0s linear 150ms !important;
++        }
++        .deck-stage[data-register="turn"] .deck-slide[data-state="active"] {
++            transition:
++                opacity 150ms var(--ease-out),
++                visibility 0s linear 0s !important;
++        }
++        /* No tone dip, so the leaving slide never darkens in one frame. */
++        .deck-stage[data-register="turn"] .deck-slide::after {
++            opacity: 0;
+         }
+     }
+ }
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index b3f7a90..aaaea3c 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -188,6 +188,12 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
+   what its copy there showed, or from its start if it began since. The page's own are
+   never paused, played, finished or set to a time; the region shows them where the
+   page's clock has them, as its copy did. A write the page makes meanwhile is not copied.
++  While the fade runs the root carries `data-fading`, and its own shadow stands down by
++  a rule (the glass copies carry it), so the dock's `style` is never written: a
++  `box-shadow` you give it there is the dock's again when the fade ends, its
++  `!important` kept, as is a seat's own `filter` with its `!important`. A `box-shadow`
++  given there with `!important` outranks the rule, so it paints on the dock through the
++  fade, beside the copies'.
+ - Interactive controls preserve a 44px coarse-pointer target floor and a complete
+   focus-visible ring.
+ 
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index 60dcf6b..cd5be7f 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -182,6 +182,13 @@ function roundedPath(o: Rounded, box: DOMRect, k: number): string {
+     );
+ }
+ 
++/** The inset layers of a computed `box-shadow`, or `none`: the plate's own clip cuts any
++ *  other, so an inset one (a host's ring on `.dock-plate`) is all of it that paints. */
++function insetOf(shadow = ""): string {
++    const layers = shadow.split(/,(?![^(]*\))/).filter((layer) => /\binset\b/.test(layer));
++    return layers.length ? layers.map((layer) => layer.trim()).join(", ") : "none";
++}
++
+ /** Clip the overlaps out of a copy placed at `box`, keeping its shadow round it. */
+ function clipOut(el: HTMLElement, overlaps: Rounded[], box: DOMRect, k: number): void {
+     const m = 400;
+@@ -280,7 +287,7 @@ function bodyOf(el: HTMLElement): Body {
+         corners: CORNERS.map((corner) => style.getPropertyValue(corner)),
+         radius: style.borderRadius,
+         look: Object.fromEntries(
+-            ["background-color", "border-color", "backdrop-filter", "--dock-expand-t"].map(
++            ["background-color", "border-color", "backdrop-filter", "--dock-expand-t", "box-shadow"].map(
+                 (property) => [property, style.getPropertyValue(property)] as const,
+             ),
+         ),
+@@ -893,7 +900,7 @@ export function useDockExpandedSize(
+             rounds: new Map(carried(root).map((el) => [el, getComputedStyle(el).borderRadius] as const)),
+             shadow: style.boxShadow,
+             plate: Object.fromEntries(
+-                ["background-color", "border-color", "backdrop-filter", "--dock-expand-t"].map(
++                ["background-color", "border-color", "backdrop-filter", "--dock-expand-t", "box-shadow"].map(
+                     (property) => [property, ink?.getPropertyValue(property) ?? ""] as const,
+                 ),
+             ),
+@@ -958,17 +965,11 @@ export function useDockExpandedSize(
+         pair: Pair | null;
+     } | null = null;
+     let fading: { runs: Animation[]; adopt: () => void; follow: () => void; done: () => void } | null = null;
+-    /** The root's own `box-shadow` (its style's, or "") while a fade holds the shadow off. */
+-    let ownShadow: string | null = null;
+-    const shadowBack = (root: HTMLElement) => {
+-        // A shadow the page has written there since (its write drops the priority) is the page's.
+-        if (ownShadow === null || root.style.getPropertyPriority("box-shadow") !== "important") return;
+-        if (ownShadow) root.style.setProperty("box-shadow", ownShadow);
+-        else root.style.removeProperty("box-shadow");
+-    };
+-    /** Each fade in where a region stands, with the filter its own style had before and the
+-     *  one the fade wrote there. */
+-    let regionFades: Array<[el: HTMLElement | SVGElement, fade: Animation, own: string, wrote: string]> = [];
++    /** Each fade in where a region stands, with the filter its own style had before, the
++     *  one the fade wrote there, and the priority its own had. */
++    let regionFades: Array<
++        [el: HTMLElement | SVGElement, fade: Animation, own: string, wrote: string, priority: string]
++    > = [];
+     /** The region each region copy was made from, and each of glass's own animations the
+      *  region has run since (a rim's glide): the time the copy holds one that was running
+      *  at, `0` for one begun after the copy was made, `null` for one the copy holds still. */
+@@ -1050,6 +1051,11 @@ export function useDockExpandedSize(
+         ownFilters();
+         for (const [el] of regionFades) void getComputedStyle(el).filter;
+         for (const [, animation] of regionFades) animation.cancel();
++        // An `!important` the face's own filter had comes back once its fade has gone, as
++        // it would outrank the fade.
++        for (const [el, , own, , priority] of regionFades) {
++            if (priority && el.style.getPropertyValue("filter") === own) el.style.setProperty("filter", own, priority);
++        }
+         regionFades = [];
+         handed = [];
+     }
+@@ -1107,7 +1113,7 @@ export function useDockExpandedSize(
+ 
+         // The posture's own shadow and ink, and the strength a host's rule gives the plate (a
+         // veil that hides it), with a running fade's stand-down lifted for the read.
+-        shadowBack(root);
++        root.removeAttribute("data-fading");
+         plate.style.removeProperty("visibility");
+         const capsulePlate = pair ? capsulePlateOf(root) : null;
+         capsulePlate?.style.removeProperty("visibility");
+@@ -1186,7 +1192,9 @@ export function useDockExpandedSize(
+                 if (part === "cast") el.style.setProperty("border-color", "transparent");
+                 el.style.setProperty("background", "transparent");
+                 el.style.setProperty("backdrop-filter", "none");
+-                el.style.setProperty("box-shadow", part === "cast" && look ? look.shadow : "none");
++                // An edge carries the plate's own inset shadow, so it cross-fades with the edge.
++                const own = part === "edge" ? insetOf(look ? look.plate["box-shadow"] : ink.boxShadow) : "none";
++                el.style.setProperty("box-shadow", part === "cast" && look ? look.shadow : own);
+                 el.style.setProperty("--glass-grain-opacity", "0");
+             }
+             place(el, box);
+@@ -1339,8 +1347,8 @@ export function useDockExpandedSize(
+         if (!enter) return;
+         plate.style.setProperty("visibility", "hidden");
+         capsulePlate?.style.setProperty("visibility", "hidden");
+-        ownShadow = root.style.getPropertyValue("box-shadow");
+-        root.style.setProperty("box-shadow", "none", "important");
++        // The root's shadow stands down by a rule (layers.css), so its own style stays the page's.
++        root.setAttribute("data-fading", "");
+         // THE PAIR'S CAST. Beside a capsule the root casts one shadow for both bodies, and it
+         // takes its new box at once, so the cast cross-fades as the glass does: a copy that
+         // draws the shadow alone fades out at the box the root had and one fades in at the box
+@@ -1448,8 +1456,9 @@ export function useDockExpandedSize(
+             if (left) drop(left);
+             for (const el of facesOf(region)) {
+                 const own = el.style.getPropertyValue("filter");
++                const priority = el.style.getPropertyPriority("filter");
+                 const fade = fadeIn(el, kept);
+-                regionFades.push([el, fade, own, el.style.getPropertyValue("filter")]);
++                regionFades.push([el, fade, own, el.style.getPropertyValue("filter"), priority]);
+             }
+         }
+ 
+@@ -1499,8 +1508,7 @@ export function useDockExpandedSize(
+                 letGo();
+                 plate.style.removeProperty("visibility");
+                 capsulePlate?.style.removeProperty("visibility");
+-                shadowBack(root);
+-                ownShadow = null;
++                root.removeAttribute("data-fading");
+                 for (const pane of panes()) hold(pane, null, 1);
+             },
+         };
+diff --git a/src/components/dock/styles/controls/icon-button.css b/src/components/dock/styles/controls/icon-button.css
+index e3fe565..93d57db 100644
+--- a/src/components/dock/styles/controls/icon-button.css
++++ b/src/components/dock/styles/controls/icon-button.css
+@@ -23,6 +23,12 @@
+     }
+ 
+     .dock-icon-button {
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            color var(--duration-control) var(--ease-standard),
++            opacity var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard);
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+diff --git a/src/components/dock/styles/controls/tab-button.css b/src/components/dock/styles/controls/tab-button.css
+index 0162b9d..4a6897a 100644
+--- a/src/components/dock/styles/controls/tab-button.css
++++ b/src/components/dock/styles/controls/tab-button.css
+@@ -10,6 +10,10 @@
+ 
+ @layer components {
+     .dock-tab-button {
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            color var(--duration-control) var(--ease-standard);
+         display: inline-flex;
+         align-items: center;
+         flex-shrink: 0;
+diff --git a/src/components/dock/styles/controls/triggers.css b/src/components/dock/styles/controls/triggers.css
+index 3931eb7..7f817f0 100644
+--- a/src/components/dock/styles/controls/triggers.css
++++ b/src/components/dock/styles/controls/triggers.css
+@@ -21,6 +21,12 @@
+     .dock-trigger,
+     .dock-select-trigger,
+     .dock-dropdown-trigger {
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            color var(--duration-control) var(--ease-standard),
++            opacity var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard);
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+diff --git a/src/components/dock/styles/layers.css b/src/components/dock/styles/layers.css
+index bc6ca6a..182f5f1 100644
+--- a/src/components/dock/styles/layers.css
++++ b/src/components/dock/styles/layers.css
+@@ -170,6 +170,14 @@
+         }
+     }
+ 
++    /* While the reduced-motion fade runs, its copies carry the dock's shadow and the dock's
++       own stands down: by a rule, so a `box-shadow` in the dock's own style is never written
++       and wins again when the fade ends. One given there with `!important` outranks the
++       rule and paints through the fade. */
++    .glass-dock[data-fading] {
++        box-shadow: none !important;
++    }
++
+     :where(.glass-dock, .dock-layer-group) .dock-layer:not(.is-active):not(.is-leaving) {
+         opacity: 0;
+         visibility: hidden;
+diff --git a/src/components/dock/styles/run.css b/src/components/dock/styles/run.css
+index 4ea6f4b..f90b3e4 100644
+--- a/src/components/dock/styles/run.css
++++ b/src/components/dock/styles/run.css
+@@ -1159,9 +1159,10 @@
+ /* A RUN UNDER REDUCED MOTION, in the reduced-motion layer: normal declarations more
+    specific than its zero clock, so a site's own transition on a seat, in its own
+    stylesheet, still wins, as the layer promises (utilities/a11y-overrides.css).
+-   - The seats' plates cross-fade over `--dock-fade-reduced` on `--exit-curve`: the seat
+-     the destination leaves and the one it reaches, wherever each sits in the run, and
+-     what a seat holds. What it holds takes the fade at the weight of one attribute, so a
++   - The seats' plates cross-fade over `--dock-fade-reduced` on `--exit-curve`, a seat's
++     ink with its plate: the seat the destination leaves and the one it reaches, wherever
++     each sits in the run, and what a seat holds (its plate only, so an icon that takes
++     its ink from the seat follows it and never chases it). What it holds takes the fade at the weight of one attribute, so a
+      component's own rule in this layer keeps its fade there (the disclosure chevron's
+      cross-fade, utilities/a11y-overrides.css).
+    - The open seat's exchange eases on the same clock, as a table column's width does
+@@ -1176,7 +1177,11 @@
+    took the chevron's cross-fade off every dock Select. */
+ @layer reduced-motion {
+     @media (prefers-reduced-motion: reduce) {
+-        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat],
++        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat] {
++            transition:
++                background-color var(--dock-fade-reduced) var(--exit-curve),
++                color var(--dock-fade-reduced) var(--exit-curve);
++        }
+         :where(.glass-dock .dock-layers > .dock-run) [data-glass-dock-seat] * {
+             transition: background-color var(--dock-fade-reduced) var(--exit-curve);
+         }
+@@ -1184,13 +1189,15 @@
+         .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
+             transition:
+                 inline-size var(--dock-fade-reduced) var(--exit-curve),
+-                background-color var(--dock-fade-reduced) var(--exit-curve);
++                background-color var(--dock-fade-reduced) var(--exit-curve),
++                color var(--dock-fade-reduced) var(--exit-curve);
+         }
+ 
+         .glass-dock.vertical :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
+             transition:
+                 block-size var(--dock-fade-reduced) var(--exit-curve),
+-                background-color var(--dock-fade-reduced) var(--exit-curve);
++                background-color var(--dock-fade-reduced) var(--exit-curve),
++                color var(--dock-fade-reduced) var(--exit-curve);
+         }
+     }
+ }
+diff --git a/src/components/expandable-container/ExpandableContainer.vue b/src/components/expandable-container/ExpandableContainer.vue
+index 6806018..3f3ce22 100644
+--- a/src/components/expandable-container/ExpandableContainer.vue
++++ b/src/components/expandable-container/ExpandableContainer.vue
+@@ -14,6 +14,7 @@
+                 :data-leaving="placed && !open ? '' : undefined"
+                 :data-origin="grown ? '' : undefined"
+                 :data-hold="holding ? '' : undefined"
++                :data-returned="returned ? '' : undefined"
+                 :data-surface="open ? surface : undefined"
+                 :role="open ? 'dialog' : undefined"
+                 :aria-label="open ? expandLabel : undefined"
+@@ -230,6 +231,8 @@ const phase = ref<"collapsed" | "opening" | "open" | "closing">(open.value ? "op
+    Without an origin the panel comes in place as before. */
+ const grown = ref(false);
+ const holding = ref(false);
++/* Back home under reduced motion, where it would appear whole, it fades in (`styles.css`). */
++const returned = ref(false);
+ const from = shallowRef<OriginBox | null>(null);
+ const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+ 
+@@ -308,6 +311,7 @@ function settle(run: number) {
+     if (run !== leave || open.value) return;
+     placed.value = false;
+     phase.value = "collapsed";
++    returned.value = readReducedMotion();
+     grown.value = false;
+     from.value = null;
+     clearFrame(panelEl.value);
+@@ -358,6 +362,7 @@ watch(
+         }
+         if (isOpen) {
+             leave++;
++            returned.value = false;
+             placed.value = true;
+             syncRootOverflowLock(true);
+         }
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index 0561961..f766930 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -170,8 +170,9 @@
+     }
+ 
+     @media (prefers-reduced-motion: reduce) {
++        /* The trigger's colour fades on the control clock (utilities/a11y-overrides.css). */
+         .expandable-container [data-part="trigger"] {
+-            transition: none;
++            --transition-reduced: color var(--duration-control) var(--ease-standard);
+         }
+ 
+         /* The spatial leg drops; the arrival and the departure still read. A 0.12s
+@@ -188,6 +189,11 @@
+         .expandable-container[data-state="expanded"][data-leaving] {
+             transition: background-color 0.12s var(--exit-curve) !important;
+         }
++
++        /* Back in its place it fades in on the same clock, where it would appear whole. */
++        .expandable-container[data-returned]:not([data-state="expanded"]) {
++            animation: expandable-container-arrive 0.12s var(--exit-curve) !important;
++        }
+     }
+ }
+ 
+diff --git a/src/components/menu/DropdownMenuSubContent.vue b/src/components/menu/DropdownMenuSubContent.vue
+index fae4d93..f81874e 100644
+--- a/src/components/menu/DropdownMenuSubContent.vue
++++ b/src/components/menu/DropdownMenuSubContent.vue
+@@ -1,7 +1,7 @@
+ <script setup lang="ts">
+ import { computed, useAttrs, type HTMLAttributes } from "vue";
+ import type { DismissableContentEmits } from "../_shared/interaction";
+-import { overlayContentAttrs, useDockParticipation } from "../_shared/overlay";
++import { overlayContentAttrs, useDockParticipation, useSheetWidth } from "../_shared/overlay";
+ import { useMenuFamily, useMenuPart } from "./context";
+ 
+ export interface DropdownMenuSubContentProps {
+@@ -42,6 +42,9 @@ const menuRoot = useMenuFamily().injectRoot();
+    opening a submenu inside a dock-owned menu read as "the pointer left the
+    dock". Same seam as its parent; the family cannot have two answers. */
+ const dock = useDockParticipation();
++/* A dock menu's submenu at sheet width wears its menu's firm plate. */
++const sheetWidth = useSheetWidth(() => menuRoot?.open.value ?? false);
++const firm = computed(() => sheetWidth.value && "data-glass-dock-portal" in dock.portalAttrs.value);
+ const contentAttrs = computed(() =>
+     overlayContentAttrs({
+         role: "menu",
+@@ -61,6 +64,7 @@ const contentAttrs = computed(() =>
+             :side-offset="sideOffset"
+             :align-offset="alignOffset"
+             :avoid-collisions="true"
++            :data-plate="firm ? 'firm' : undefined"
+             :inert="menuRoot?.open.value ? undefined : ''"
+             @escape-key-down="emit('escapeKeyDown', $event)"
+             @pointer-down-outside="emit('pointerDownOutside', $event)"
+diff --git a/src/components/music-staff/styles.css b/src/components/music-staff/styles.css
+index a5f4ee4..6b98bfe 100644
+--- a/src/components/music-staff/styles.css
++++ b/src/components/music-staff/styles.css
+@@ -293,11 +293,13 @@
+         }
+     }
+ 
+-    /* A loading surface must still signal busy; opacity is the safe channel. */
++    /* A loading surface must still signal busy; opacity is the safe channel. The
++       breath is `!important` so the reduced-motion fallback, a later layer, does not
++       stop it. */
+     @media (prefers-reduced-motion: reduce) {
+         .music-staff[data-mode="loading"] .music-staff__line {
+             animation: music-staff-breath 5.2s var(--ease-standard)
+-                calc(260ms * var(--_music-staff-rule-index)) infinite alternate;
++                calc(260ms * var(--_music-staff-rule-index)) infinite alternate !important;
+         }
+ 
+         .music-staff__playhead { transition-duration: var(--duration-fast); }
+diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
+index 4244d61..869bb74 100644
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -46,8 +46,8 @@
+ // continuous across the register change, a slide's included.
+ //
+ // REDUCED MOTION: the box lands on its rung at once, and the sheet fades in and out
+-// instead, over the travel row's exit clock held to at most `--duration-fast`,
+-// on `--exit-curve`, as a sliding sheet does. The box holds where it stands while it
++// instead, over the travel row's exit clock held to at most 150 ms, on `--exit-curve`,
++// as a sliding sheet does. The box holds where it stands while it
+ // fades out.
+ //
+ // THE FRAME CLOCK. What script moves on the page's frames (the spring's legs, the floor's
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 92bfffb..5ef731e 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -226,6 +226,8 @@
+ 
+     /* ── The tab buttons ── */
+     .segmented-tab {
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --transition-reduced: color var(--duration-control) var(--ease-standard);
+         position: relative;
+         /* One rung over the indicator (`z-index: 0`), inside the strip's own context. */
+         z-index: 1;
+diff --git a/src/composables/motion/core/useViewTransition.ts b/src/composables/motion/core/useViewTransition.ts
+index 9f6e7b1..d01846e 100644
+--- a/src/composables/motion/core/useViewTransition.ts
++++ b/src/composables/motion/core/useViewTransition.ts
+@@ -15,9 +15,11 @@
+ // `src/styles/view-transition.css`
+ // (the `.gl-list-item` group recipe + `--vt-*` tokens).
+ //
+-// Unsupported engines and reduced motion share one immediate state-update path;
+-// neither captures snapshots. The paired CSS PRM rule is a defensive floor for
+-// direct native callers outside this helper.
++// An unsupported engine takes the immediate state-update path and captures no
++// snapshot. Under reduced motion the native transition runs typed `gl-reduced`, and
++// the paired CSS makes it the page cross-faded in place, with no element lifted out.
++// A direct native caller's transition gets the same fade of the page, its own named
++// groups held still.
+ //
+ // Consumers performing re-rank and dialog reveal import `startViewTransition` from
+ // `@mkbabb/glass-ui/motion-core`, call `startViewTransition(() => render())`,
+@@ -78,7 +80,8 @@ export function supportsViewTransitions(): boolean {
+ 
+ /**
+  * `prefers-reduced-motion: reduce` matchMedia probe. SSR/no-matchMedia returns
+- * false because no reduced-motion preference is available.
++ * false because no reduced-motion preference is available. Under it a transition
++ * is typed `gl-reduced` (view-transition.css).
+  */
+ function prefersReducedMotion(): boolean {
+     if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+@@ -134,20 +137,18 @@ export function startViewTransition(
+             ? undefined
+             : (document as DocumentWithViewTransition);
+ 
+-    // The single instant path covers no API and reduced motion. Run `mutate`
+-    // directly (awaited so an
++    // The single instant path covers no API. Run `mutate` directly (awaited so an
+     // async navigation completes before `finished` resolves), NO snapshot. The
+     // `async` IIFE normalizes BOTH a sync-throwing AND an async-rejecting `mutate`
+     // into one settled promise (the function boundary catches the sync throw), so
+     // `finished` settles cleanly in every case — a `Promise.resolve(mutate())`
+     // alone would let a SYNCHRONOUS throw escape before the chain attaches.
+-    if (
+-        !doc ||
+-        typeof doc.startViewTransition !== "function" ||
+-        prefersReducedMotion()
+-    ) {
++    if (!doc || typeof doc.startViewTransition !== "function") {
+         return runInstant(mutate);
+     }
++    const types = prefersReducedMotion()
++        ? [...(options?.types ?? []), "gl-reduced"]
++        : options?.types;
+ 
+     // The typed object overload arrived after the callback API. A callback-only
+     // implementation may throw on an object instead of ignoring `types`, so gate
+@@ -156,8 +157,8 @@ export function startViewTransition(
+     let vt: ViewTransitionLike;
+     try {
+         vt =
+-            options?.types?.length && supportsViewTransitionTypes()
+-                ? doc.startViewTransition({ update: mutate, types: options.types })
++            types?.length && supportsViewTransitionTypes()
++                ? doc.startViewTransition({ update: mutate, types })
+                 : doc.startViewTransition(mutate);
+     } catch {
+         return runInstant(mutate);
+diff --git a/src/composables/motion/spring/exitClock.ts b/src/composables/motion/spring/exitClock.ts
+index 132891a..96e43ed 100644
+--- a/src/composables/motion/spring/exitClock.ts
++++ b/src/composables/motion/spring/exitClock.ts
+@@ -1,7 +1,7 @@
+ // The clock a mounted surface leaves on, read from the stylesheet at the close: its row's
+ // exit duration (`--spring-<row>-exit-duration`, 0.6 × its entrance) on `--exit-curve`.
+-// Under reduced motion it is held to at most `--duration-fast` (200 ms), and it carries
+-// the entrance's fade as well as the exit. The spring mount kernel and the sheet's detent
++// Under reduced motion it is held to at most 150 ms, and it carries the entrance's fade as
++// well as the exit. The spring mount kernel and the sheet's detent
+ // engine both run on it.
+ 
+ import type { SpringPresetName } from "./springPresets";
+@@ -9,6 +9,10 @@ import type { SpringPresetName } from "./springPresets";
+ /** The most one frame advances a clock glass ticks itself: one 30 Hz frame, in ms. */
+ const FRAME_CAP_MS = 1000 / 30;
+ 
++/** The longest a fade runs under reduced motion, in ms: the bound the reduced-motion layer
++ *  holds tw-animate's fades to (`utilities/a11y-overrides.css`). */
++const REDUCED_FADE_MS = 150;
++
+ /** How far the frame at `now` advances a clock whose last time is `last`: the time between
+  *  them, held to one 30 Hz frame. It keeps nothing from frame to frame. A page painting at
+  *  30 Hz or faster runs a motion on the wall clock, a lone long frame covers at most 33 ms
+@@ -68,7 +72,7 @@ export function readReducedClock(host?: Element | null): ExitClock | null {
+ }
+ 
+ /** The row's exit clock, `stretch` times its duration, and the exit curve, read from the
+- *  stylesheet. Under reduced motion the clock is held to at most `--duration-fast`. Null
++ *  stylesheet. Under reduced motion the clock is held to at most 150 ms. Null
+  *  where no stylesheet resolves them. */
+ export function readExitClock(
+     row: SpringPresetName,
+@@ -77,11 +81,11 @@ export function readExitClock(
+ ): ExitClock | null {
+     if (typeof document === "undefined" || !document.body) return null;
+     const probe = document.createElement("div");
+-    probe.style.cssText = `position:absolute;visibility:hidden;transition-duration:var(--spring-${row}-exit-duration);transition-timing-function:var(--exit-curve);animation-duration:var(--duration-fast)`;
++    probe.style.cssText = `position:absolute;visibility:hidden;transition-duration:var(--spring-${row}-exit-duration);transition-timing-function:var(--exit-curve)`;
+     document.body.appendChild(probe);
+     const cs = getComputedStyle(probe);
+     const exitMs = msOf(cs.transitionDuration.trim()) * stretch;
+-    const ms = reduced ? Math.min(exitMs, msOf(cs.animationDuration.trim())) : exitMs;
++    const ms = reduced ? Math.min(exitMs, REDUCED_FADE_MS) : exitMs;
+     const ease = bezierOf(cs.transitionTimingFunction);
+     probe.remove();
+     return ms > 0 && ease ? { ms, ease } : null;
+diff --git a/src/composables/motion/spring/useSpringMount.ts b/src/composables/motion/spring/useSpringMount.ts
+index d735f94..7783645 100644
+--- a/src/composables/motion/spring/useSpringMount.ts
++++ b/src/composables/motion/spring/useSpringMount.ts
+@@ -16,7 +16,7 @@
+ // spring without a visual jump.
+ //
+ // REDUCED MOTION: the entrance and the exit are a tween of the position on `--exit-curve`
+-// over the row's exit clock held to at most `--duration-fast` (200 ms), which the host
++// over the row's exit clock held to at most 150 ms, which the host
+ // reads as an opacity fade with no travel. A drag still tracks the pointer, and its
+ // release snaps (`useSpring`'s `respectReducedMotion`).
+ //
+diff --git a/src/styles/glass-specular-track.css b/src/styles/glass-specular-track.css
+index b4a012b..7677628 100644
+--- a/src/styles/glass-specular-track.css
++++ b/src/styles/glass-specular-track.css
+@@ -12,13 +12,14 @@
+ 
+ /* ── Reduced-motion: pin the specular STATIC ───────────────────────────────
+    The MANDATORY guard. Under `prefers-reduced-motion: reduce` the catch-light
+-   paints static at rest position — no pointer-tracking, no transition. */
++   paints static at rest position, with no pointer-tracking; only its opacity fades
++   (glass/material.css). */
+ @layer components {
+     @media (prefers-reduced-motion: reduce) {
+         .glass-specular-track::before {
+             --specular-x: 50%;
+             --specular-y: 50%;
+-            transition: none;
++            transition-property: opacity;
+         }
+     }
+ 
+diff --git a/src/styles/glass/control-bit.css b/src/styles/glass/control-bit.css
+index 4a9f75a..03448dc 100644
+--- a/src/styles/glass/control-bit.css
++++ b/src/styles/glass/control-bit.css
+@@ -254,6 +254,11 @@
+     }
+ 
+     .control-bit__face {
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            border-color var(--duration-control) var(--ease-standard),
++            outline-color var(--duration-control) var(--ease-standard);
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+@@ -365,11 +370,12 @@
+     }
+ 
+     /* ONE reduced-motion arm for the whole triad (the radio hand-rolled its own).
+-       The mark still resolves its state — the entrance becomes a static swap. */
++       The mark still resolves its state — the entrance becomes a fade on the control
++       clock, the list the reduced-motion layer runs (utilities/a11y-overrides.css). */
+     @media (prefers-reduced-motion: reduce) {
+         .control-bit__mark {
+             scale: 1;
+-            transition: opacity var(--duration-fast) var(--ease-standard);
++            --transition-reduced: opacity var(--duration-control) var(--ease-standard);
+         }
+     }
+ 
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index a0558a3..cce523a 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -109,6 +109,12 @@
+         background-color: var(--control-surface-fill);
+         border: 1px solid var(--control-surface-border);
+         backdrop-filter: var(--control-surface-blur);
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --transition-reduced:
++            --control-surface-fill var(--duration-control) var(--ease-standard),
++            --control-surface-rim var(--duration-control) var(--ease-standard),
++            background-color var(--duration-control) var(--ease-standard),
++            color var(--duration-control) var(--ease-standard);
+         transition:
+             --control-surface-fill var(--engage-control-engage-release)
+                 var(--ease-standard),
+diff --git a/src/styles/glass/liquid-enter.css b/src/styles/glass/liquid-enter.css
+index 7a33a4f..23c19cb 100644
+--- a/src/styles/glass/liquid-enter.css
++++ b/src/styles/glass/liquid-enter.css
+@@ -207,7 +207,8 @@
+ /* ── Reduced-motion carve (the vestibular floor — WCAG 2.3.3) ──
+    Under `prefers-reduced-motion: reduce` the entrance keeps the FADE and drops the
+    transform + squish + bounce + blur + stagger + cast in ONE arm (opacity is not a
+-   vestibular trigger). One calm paint on the short clock, delay → 0. This mirrors the
++   vestibular trigger). One calm paint on 150 ms, delay → 0, `!important` so the
++   reduced-motion fallback, a later layer, does not cut it. This mirrors the
+    `.glass-reveal` PRM precedent. `--motion-weight → 0` already zeroes the arc; this
+    carve is the belt-and-suspenders floor that also drops the keyframe channels
+    outright. */
+@@ -215,9 +216,7 @@
+     @media (prefers-reduced-motion: reduce) {
+         .liquid-enter,
+         .liquid-enter.is-cel {
+-            animation: gl-liquid-enter-reduced var(--duration-fast) var(--ease-out)
+-                both;
+-            animation-delay: 0s;
++            animation: gl-liquid-enter-reduced 150ms var(--ease-out) both !important;
+         }
+         .liquid-enter.is-cel > .cartoon-cast {
+             /* the cast still appears (its ink is a legibility asset) but does not fly */
+diff --git a/src/styles/glass/material.css b/src/styles/glass/material.css
+index 612a026..a2770d1 100644
+--- a/src/styles/glass/material.css
++++ b/src/styles/glass/material.css
+@@ -324,7 +324,6 @@
+     /* A disabled armed surface cannot wake the light. */
+     .glass-specular-track:is(:disabled, [data-disabled], [aria-disabled="true"])::before {
+         --specular-intensity: var(--glass-specular-intensity-rest, 0);
+-        transition: none;
+     }
+ 
+     /* The state light. A selected, checked, on, pressed, expanded or current rung,
+@@ -403,6 +402,26 @@
+             :where(.button.glass-capsule)
+         ):not(.glass-specular-track):is(:disabled, [data-disabled], [aria-disabled="true"])::before {
+         --specular-intensity: 0;
+-        transition: none;
++    }
++
++    /* Under reduced motion the light still fades, centred and still, as it is an opacity:
++       its clock is `!important`, since the reduced-motion layer comes later and zeroes
++       every normal one. */
++    @media (prefers-reduced-motion: reduce) {
++        .glass-specular-track::before,
++        :is(
++                .glass-wash,
++                .glass-quiet,
++                .glass-resting,
++                .glass-floating,
++                .glass-overlay,
++                .dock-icon-button,
++                .dock-tab-button,
++                .dock-select-trigger,
++                .dock-dropdown-trigger,
++                :where(.button.glass-capsule)
++            )::before {
++            transition-duration: 150ms !important;
++        }
+     }
+ }
+diff --git a/src/styles/glass/reveal.css b/src/styles/glass/reveal.css
+index ae347b4..acac678 100644
+--- a/src/styles/glass/reveal.css
++++ b/src/styles/glass/reveal.css
+@@ -384,7 +384,7 @@
+  * their endpoints (scale → none, translate → none) and the blur-settle to none —
+  * ZERO transform/blur frames. The OPACITY fade SURVIVES (opacity is not a vestibular
+  * trigger; the surface fades, never flies, never disappears). The fade rides
+- * `--exit-curve` over at most `--duration-fast` (200 ms) both ways: an exit whose
++ * `--exit-curve` over at most 150 ms both ways: an exit whose
+  * register clock is shorter keeps it. The side slide does not travel either: a closing
+  * surface keeps its place under the fade. The clocks are
+  * `!important`: the reduced-motion fallback (utilities/a11y-overrides.css) is a later
+@@ -400,7 +400,7 @@
+                `glass-floating` backdrop-filter plate blur is UNTOUCHED. */
+             filter: blur(0);
+             transition-property: opacity, display, overlay;
+-            transition-duration: var(--duration-fast) !important;
++            transition-duration: 150ms !important;
+             transition-timing-function: var(--exit-curve) !important;
+         }
+         .glass-reveal[data-state="closed"] {
+@@ -411,9 +411,9 @@
+                opacity transition from where the surface stands, the hold keyframe keeping
+                the node for reka until it lands. */
+             transition-property: opacity, display, overlay;
+-            transition-duration: min(var(--reveal-exit-clock), var(--duration-fast)) !important;
++            transition-duration: min(var(--reveal-exit-clock), 150ms) !important;
+             transition-timing-function: var(--exit-curve) !important;
+-            animation-duration: min(var(--reveal-exit-clock), var(--duration-fast)) !important;
++            animation-duration: min(var(--reveal-exit-clock), 150ms) !important;
+         }
+         .glass-reveal[data-state="closed"][data-side] {
+             translate: none;
+@@ -425,7 +425,7 @@
+         }
+         .glass-reveal.glass-reveal[data-reveal="menu"][data-state="open"] {
+             transition-property: opacity, display, overlay;
+-            transition-duration: var(--duration-fast) !important;
++            transition-duration: 150ms !important;
+             transition-timing-function: var(--exit-curve) !important;
+             @starting-style {
+                 opacity: 0;
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index acb8104..23c0012 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -18,7 +18,7 @@
+    glass/dissolve.css; the Vue fade classes, transitions.css). `[data-allow-motion]` is
+    not carved: a user who asks for reduced motion outranks a per-element allowance.
+ 
+-   Two kinds of motion become fades in this layer itself, by rules more specific than
++   Three kinds of motion become fades in this layer itself, by rules that follow
+    the fallback, so a still glyph or a utility class never cuts where a fade can stand:
+    - tw-animate's `animate-in` and `animate-out` (and `sheet-animate`, glass's pair of
+      them) keep their animation on its own clock, no longer than 150 ms. Their slide,
+@@ -27,7 +27,14 @@
+      is matched only while its state holds, so an element that runs another animation
+      and carries the variant keeps the fallback until the variant is the one running.
+    - A disclosure chevron (`DisclosureChevron`) holds still and cross-fades its two
+-     faces on the control clock instead of turning. */
++     faces on the control clock instead of turning.
++   - A control (a control surface, a menu row, a dock control, a checkbox, radio or
++     switch face and mark, a field, a tab, the enlarged view's trigger) runs the list its
++     own stylesheet states as `--transition-reduced`: its fill, rim, label and shadow on
++     the control clock, and no press, lift or size. The list replaces any other layered
++     one, a utility's included, so nothing a utility moves travels; a site's own rule
++     outside any layer still wins. While the scheme flips its colours change with the
++     page. The rule weighs nothing, so a dock run's own reduced fade (run.css) outranks it. */
+ @layer reduced-motion {
+     @media (prefers-reduced-motion: reduce) {
+         *,
+@@ -58,6 +65,19 @@
+             --tw-exit-scale: 1;
+             --tw-exit-rotate: 0;
+         }
++        /* One that names no fade fades all the same, so it never lands in one frame. */
++        :is(.animate-in, [data-state$="open"][class*="open]:animate-in"]):not(
++                [class*="fade-in"],
++                [class*="enter-opacity"]
++            ) {
++            --tw-enter-opacity: 0;
++        }
++        :is(.animate-out, [data-state="closed"][class*="closed]:animate-out"]):not(
++                [class*="fade-out"],
++                [class*="exit-opacity"]
++            ) {
++            --tw-exit-opacity: 0;
++        }
+ 
+         [data-slot="disclosure-chevron"] {
+             rotate: none;
+@@ -71,6 +91,25 @@
+         [data-slot="disclosure-chevron"][data-turned] > [data-face="turned"] {
+             opacity: 1;
+         }
++
++        :where(:root:not([data-glass-scheme-flip]))
++            :where(
++                .control-surface,
++                .interactive-item,
++                .glass-menu-row,
++                .dock-icon-button,
++                .dock-tab-button,
++                .dock-trigger,
++                .dock-select-trigger,
++                .dock-dropdown-trigger,
++                .control-bit__face,
++                .control-bit__mark,
++                .field-control,
++                .segmented-tab,
++                .expandable-container [data-part="trigger"]
++            ) {
++            transition: var(--transition-reduced);
++        }
+     }
+ }
+ 
+diff --git a/src/styles/utilities/base.css b/src/styles/utilities/base.css
+index 7932ee7..812b91f 100644
+--- a/src/styles/utilities/base.css
++++ b/src/styles/utilities/base.css
+@@ -202,6 +202,12 @@
+         scale: 1;
+         border-radius: var(--radius-lg);
+         user-select: none;
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            color var(--duration-control) var(--ease-standard),
++            border-color var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard);
+         transition:
+             background-color var(--engage-control-engage-release) var(--ease-standard),
+             color var(--engage-control-engage-release) var(--ease-standard),
+diff --git a/src/styles/view-transition.css b/src/styles/view-transition.css
+index 3d638e7..b7e2d43 100644
+--- a/src/styles/view-transition.css
++++ b/src/styles/view-transition.css
+@@ -20,28 +20,51 @@
+  * fallback — no CSS counterpart is needed because a non-supporting engine simply
+  * never generates the `::view-transition*` pseudo tree.
+  *
+- * Reduced-motion: `animation: none` on every VT pseudo. The native swap still
+- * runs (state mutates instantly), just without motion — the correct PRM degrade.
++ * Reduced motion: the page cross-fades in place over 150 ms (the block below).
+  */
+ 
+ @layer components {
++    /* Under reduced motion a view transition is the page cross-faded in place over 150 ms,
++       and nothing travels, scales or blurs: every group holds still, and the root's two
++       snapshots fade on one linear clock whose halves sum to 1 at every frame. One that
++       glass starts is typed `gl-reduced`, and while it runs no element is lifted into a
++       group of its own, so the page fades whole. One a page starts itself keeps its names,
++       each group shown still at its new place. */
+     @media (prefers-reduced-motion: reduce) {
++        html:active-view-transition-type(gl-reduced) * {
++            view-transition-name: none !important;
++        }
+         ::view-transition-group(*),
+         ::view-transition-old(*),
+         ::view-transition-new(*) {
+             animation: none !important;
+         }
++        ::view-transition-old(root),
++        ::view-transition-new(root) {
++            animation: gl-vt-fade-in 150ms linear both !important;
++            mix-blend-mode: plus-lighter !important;
++        }
++        ::view-transition-old(root) {
++            animation-name: gl-vt-fade-out !important;
++        }
+     }
+ 
+-    /* Shared group class — consumers add `view-transition-class: gl-list-item` on
+-     * each tracked element plus a unique `view-transition-name` per element. */
+-    ::view-transition-group(.gl-list-item) {
+-        /* The root sets the pair (`--vt-duration`, `--vt-ease`: 0.3 s on
+-           `--ease-apple`, scroll-tokens.css); a page that unsets both gets the
+-           present spring on its own clock. */
++    /* ONE CLOCK for every view transition the route grammar does not type: the root's
++     * cross-fade and each named group (a `gl-list-item` row's included) ride the same
++     * pair, where the root took the engine's own 0.25 s beside the rows' 0.3 s. Each
++     * snapshot takes its group's clock. The root sets the pair (`--vt-duration`,
++     * `--vt-ease`: 0.3 s on `--ease-apple`, scroll-tokens.css); a page that unsets both
++     * gets the present spring on its own clock. Consumers add `view-transition-class:
++     * gl-list-item` on each tracked element plus a unique `view-transition-name`. */
++    ::view-transition-group(*) {
+         animation-duration: var(--vt-duration, var(--spring-present-duration));
+         animation-timing-function: var(--vt-ease, var(--spring-present));
+     }
++    /* A typed route's root group draws nothing (its two boxes are one), and its pair keeps
++       the route's own clocks, so it takes no clock and the route ends with its pair. */
++    html:active-view-transition-type(route, zoom, lateral, collapse)::view-transition-group(root) {
++        animation-duration: 0s;
++    }
+ 
+     /* ═══ THE TYPED ROUTE GRAMMAR ═══════════════════════════════════════════════════
+      *
+@@ -360,6 +383,9 @@
+  * their OWN keyframes, which touch `translate` and `filter` and never `opacity`. */
+ @keyframes gl-vt-route-in  { from { opacity: 0; } }
+ @keyframes gl-vt-route-out { to   { opacity: 0; } }
++/* The reduced pair states both ends, so a half the grammar holds at 0 still fades. */
++@keyframes gl-vt-fade-in  { from { opacity: 0; } to { opacity: 1; } }
++@keyframes gl-vt-fade-out { from { opacity: 1; } to { opacity: 0; } }
+ 
+ /* ── The route grammar's channels. Not one of them writes `opacity`. ── */
+ 
+diff --git a/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts
+index 5660ebb..69ca5d9 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts
+@@ -212,8 +212,9 @@ describe("the reduced-motion fade beside a capsule", () => {
+         const [folded, open] = [d.shadowAt("folded"), d.shadowAt("open")];
+         expect(folded).not.toBe(open);
+         d.change("folded", "open");
+-        expect(d.root.style.getPropertyValue("box-shadow")).toBe("none");
+-        expect(d.root.style.getPropertyPriority("box-shadow")).toBe("important");
++        // The root's own shadow stands down by a rule while the fade runs; its style is not written.
++        expect(d.root.hasAttribute("data-fading")).toBe(true);
++        expect(d.root.style.getPropertyValue("box-shadow")).toBe("");
+         const [out, into] = copiesOf(d.root, "cast");
+         expect(copiesOf(d.root, "cast")).toHaveLength(2);
+         expect(placed(out!)).toEqual(["200px", "100px"]);
+@@ -230,6 +231,7 @@ describe("the reduced-motion fade beside a capsule", () => {
+         expect(strength(into!)).toBeLessThan(1);
+         for (let i = 0; i < 12; i++) frame();
+         expect(d.root.querySelectorAll("[data-copy]")).toHaveLength(0);
++        expect(d.root.hasAttribute("data-fading")).toBe(false);
+         expect(d.root.style.getPropertyValue("box-shadow")).toBe("");
+     });
+ 
+@@ -308,6 +310,6 @@ describe("the reduced-motion fade beside a capsule", () => {
+         expect(copiesOf(d.root, "cast")).toHaveLength(0);
+         const shadows = copiesOf(d.root, "glass").map((el) => el.style.boxShadow);
+         expect(shadows.sort()).toEqual([folded, open].sort());
+-        expect(d.root.style.getPropertyValue("box-shadow")).toBe("none");
++        expect(d.root.hasAttribute("data-fading")).toBe(true);
+     });
+ });
+diff --git a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+index 1b3fc5f..e794291 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.fade.test.ts
+@@ -571,6 +571,51 @@ describe("the reduced-motion fade on a change back", () => {
+         expect(d.root.style.getPropertyValue("box-shadow")).toBe("0 0 0 1px rgb(0, 0, 160)");
+     });
+ 
++    it("never writes the dock root's own style: the shadow stands down by an attribute", () => {
++        const d = fold();
++        d.root.style.setProperty("box-shadow", "0 0 0 3px rgb(0, 160, 0)");
++        frame();
++        d.change("folded");
++        expect(d.root.hasAttribute("data-fading")).toBe(true);
++        expect(d.root.style.getPropertyValue("box-shadow")).toBe("0 0 0 3px rgb(0, 160, 0)");
++        let frameCount = 0;
++        while (copies(d.root) > 0 && frameCount < 60) {
++            expect(d.root.style.getPropertyPriority("box-shadow")).toBe("");
++            frame();
++            frameCount++;
++        }
++        frame();
++        expect(d.root.hasAttribute("data-fading")).toBe(false);
++    });
++
++    it("keeps the priority of a box-shadow the root's own style gives with !important", () => {
++        const d = fold();
++        d.root.style.setProperty("box-shadow", "0 0 0 3px rgb(0, 160, 0)", "important");
++        frame();
++        d.change("folded");
++        let frameCount = 0;
++        while (copies(d.root) > 0 && frameCount < 60) {
++            frame();
++            frameCount++;
++        }
++        frame();
++        expect(`${d.root.style.getPropertyValue("box-shadow")} ${d.root.style.getPropertyPriority("box-shadow")}`).toBe("0 0 0 3px rgb(0, 160, 0) important");
++    });
++
++    it("keeps the priority of a filter a seat's own style gives with !important", () => {
++        const d = fold();
++        d.icon.style.setProperty("filter", "brightness(0.9)", "important");
++        frame();
++        d.change("folded");
++        let frameCount = 0;
++        while (copies(d.root) > 0 && frameCount < 60) {
++            frame();
++            frameCount++;
++        }
++        frame();
++        expect(`${d.icon.style.getPropertyValue("filter")} ${d.icon.style.getPropertyPriority("filter")}`).toBe("brightness(0.9) important");
++    });
++
+     it("keeps the overlap's look as its ease showed it when a change that is not a change back lets it go", () => {
+         const d = fold();
+         frame();
+@@ -600,6 +645,21 @@ describe("the reduced-motion fade on a change back", () => {
+         expect(filtersOf(hold?.getAnimations()[0])).toEqual(["opacity(1)", "opacity(0)"]);
+     });
+ 
++    it("cross-fades a ring the plate's own style gives with its edges", () => {
++        const d = fold();
++        const live = d.root.querySelector<HTMLElement>(".dock-plate:not([data-copy])");
++        live?.style.setProperty("box-shadow", "rgba(0, 0, 0, 0.2) 0px 2px 8px 0px, rgb(200, 0, 0) 0px 0px 0px 3px inset");
++        frame();
++        d.change("folded");
++        const edges = [...d.root.querySelectorAll<HTMLElement>('[data-copy="edge"]')];
++        // Both edges, the one that leaves and the one that comes, carry the ring and only the
++        // ring: the plate's own clip cuts the outer layer, so no copy draws it.
++        expect(edges).toHaveLength(2);
++        for (const edge of edges) expect(edge.style.getPropertyValue("box-shadow")).toBe("rgb(200, 0, 0) 0px 0px 0px 3px inset");
++        expect(filtersOf(edges[0]?.getAnimations()[0])).toEqual(["opacity(1)", "opacity(0)"]);
++        expect(filtersOf(edges[1]?.getAnimations()[0])).toEqual(["opacity(0)", "opacity(1)"]);
++    });
++
+     it("keeps the veil's tier each plate copy was cut at, and eases the overlap's", () => {
+         const d = fold();
+         frame();
+diff --git a/tests/composables/useViewTransition.test.ts b/tests/composables/useViewTransition.test.ts
+index feb0d67..b50204c 100644
+--- a/tests/composables/useViewTransition.test.ts
++++ b/tests/composables/useViewTransition.test.ts
+@@ -193,9 +193,10 @@ describe("startViewTransition — async update (A-4b)", () => {
+     });
+ });
+ 
+-describe("startViewTransition — JS-level reduced-motion instant-path (A-4b)", () => {
+-    it("takes the only instant path under PRM without capturing a snapshot", async () => {
++describe("startViewTransition — under reduced motion", () => {
++    it("runs the native transition, which the stylesheet makes a cross-fade in place", async () => {
+         const restore = stubReducedMotion(true);
++        vi.spyOn(CSS, "supports").mockReturnValue(false);
+         try {
+             const native = vi.fn((cb: () => void) => {
+                 cb();
+@@ -207,13 +208,31 @@ describe("startViewTransition — JS-level reduced-motion instant-path (A-4b)",
+             const result = startViewTransition(mutate);
+             await result.finished;
+ 
+-            // The instant path ran mutate directly and NEVER called the native API.
++            // The native API ran the mutation, so the page fades rather than swapping bare.
+             expect(mutate).toHaveBeenCalledTimes(1);
+-            expect(native).not.toHaveBeenCalled();
+-            expect(result.transitioned).toBe(false);
++            expect(native).toHaveBeenCalledTimes(1);
++            expect(result.transitioned).toBe(true);
+         } finally {
+             restore();
+         }
+     });
+ 
++    it("types the transition gl-reduced beside the caller's own types", () => {
++        const restore = stubReducedMotion(true);
++        vi.spyOn(CSS, "supports").mockReturnValue(true);
++        try {
++            const native = vi.fn((arg: unknown) => {
++                (arg as { update: () => void }).update();
++                return { finished: Promise.resolve() };
++            });
++            docMut.startViewTransition = native;
++
++            startViewTransition(vi.fn(), { types: ["forward"] });
++
++            // The stylesheet lifts no element out of a transition so typed.
++            expect(native.mock.calls[0]?.[0]).toMatchObject({ types: ["forward", "gl-reduced"] });
++        } finally {
++            restore();
++        }
++    });
+ });
+diff --git a/tests/styles/route-motion.test.ts b/tests/styles/route-motion.test.ts
+index ad654bf..575a288 100644
+--- a/tests/styles/route-motion.test.ts
++++ b/tests/styles/route-motion.test.ts
+@@ -204,6 +204,7 @@ const COMPOSITED_PAIRS: ReadonlyArray<readonly [string, string, string]> = [
+     ["root cross-fade", "gl-vt-route-out", "gl-vt-route-in"],
+     ["the window's handover", "gl-vt-route-out", "gl-vt-route-in"],
+     ["the collapse cut", "gl-route-cut", "gl-route-cut-in"],
++    ["the reduced cross-fade", "gl-vt-fade-out", "gl-vt-fade-in"],
+ ];
+ 
+ function worstSumError(outName: string, inName: string): number {

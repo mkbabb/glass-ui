@@ -1,0 +1,47 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/reduced-1121/trees/r3b
+
+ ❯ tests/composables/useViewTransition.test.ts (15 tests | 2 failed) 7ms
+     × runs the native transition, marked until it settles, which the stylesheet makes a cross-fade in place 1ms
+     × holds the mark until the last of two overlapping transitions settles 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/useViewTransition.test.ts > startViewTransition — under reduced motion > runs the native transition, marked until it settles, which the stylesheet makes a cross-fade in place
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ tests/composables/useViewTransition.test.ts:214:28
+    212|             // The native API ran the mutation, so the page fades rath…
+    213|             expect(mutate).toHaveBeenCalledTimes(1);
+    214|             expect(native).toHaveBeenCalledTimes(1);
+       |                            ^
+    215|             expect(result.transitioned).toBe(true);
+    216|             expect(isMarked()).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/composables/useViewTransition.test.ts > startViewTransition — under reduced motion > holds the mark until the last of two overlapping transitions settles
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/composables/useViewTransition.test.ts:238:32
+    236|             settles[0]?.();
+    237|             await first.finished;
+    238|             expect(isMarked()).toBe(true);
+       |                                ^
+    239|             settles[1]?.();
+    240|             await second.finished;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 passed (15)
+   Start at  04:09:43
+   Duration  309ms (transform 70ms, setup 34ms, import 75ms, tests 7ms, environment 97ms)
+

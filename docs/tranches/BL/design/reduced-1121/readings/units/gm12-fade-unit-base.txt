@@ -1,0 +1,67 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/reduced-1121/trees/base
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.fade.test.ts (19 tests | 3 failed) 145ms
+     × never writes the dock root's own style: the shadow stands down by an attribute 6ms
+     × keeps the priority of a box-shadow the root's own style gives with !important 5ms
+     × keeps the priority of a filter a seat's own style gives with !important 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/dockMorphMeasure.fade.test.ts > the reduced-motion fade on a change back > never writes the dock root's own style: the shadow stands down by an attribute
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.fade.test.ts:579:52
+    577|         frame();
+    578|         d.change("folded");
+    579|         expect(d.root.hasAttribute("data-fading")).toBe(true);
+       |                                                    ^
+    580|         expect(d.root.style.getPropertyValue("box-shadow")).toBe("0 0 …
+    581|         let frameCount = 0;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/custom/dock/dockMorphMeasure.fade.test.ts > the reduced-motion fade on a change back > keeps the priority of a box-shadow the root's own style gives with !important
+AssertionError: expected '0 0 0 3px rgb(0, 160, 0) ' to be '0 0 0 3px rgb(0, 160, 0) important' // Object.is equality
+
+Expected: "0 0 0 3px rgb(0, 160, 0) important"
+Received: "0 0 0 3px rgb(0, 160, 0) "
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.fade.test.ts:602:116
+    600|         }
+    601|         frame();
+    602|         expect(`${d.root.style.getPropertyValue("box-shadow")} ${d.roo…
+       |                                                                                                                    ^
+    603|     });
+    604|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/custom/dock/dockMorphMeasure.fade.test.ts > the reduced-motion fade on a change back > keeps the priority of a filter a seat's own style gives with !important
+AssertionError: expected 'brightness(0.9) ' to be 'brightness(0.9) important' // Object.is equality
+
+Expected: "brightness(0.9) important"
+Received: "brightness(0.9) "
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.fade.test.ts:616:108
+    614|         }
+    615|         frame();
+    616|         expect(`${d.icon.style.getPropertyValue("filter")} ${d.icon.st…
+       |                                                                                                            ^
+    617|     });
+    618|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 16 passed (19)
+   Start at  00:39:07
+   Duration  675ms (transform 95ms, setup 57ms, import 97ms, tests 145ms, environment 237ms)
+

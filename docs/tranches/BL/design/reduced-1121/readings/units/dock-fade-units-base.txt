@@ -1,0 +1,125 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/reduced-1121/trees/base
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts (5 tests | 2 failed) 74ms
+     × cross-fades the pair's one cast between the root's old box and its new one 33ms
+     × leaves a dock without the slot to fade as it did, each glass copy with its own shadow 5ms
+ ❯ tests/components/custom/dock/dockMorphMeasure.fade.test.ts (20 tests | 4 failed) 185ms
+     × never writes the dock root's own style: the shadow stands down by an attribute 8ms
+     × keeps the priority of a box-shadow the root's own style gives with !important 7ms
+     × keeps the priority of a filter a seat's own style gives with !important 6ms
+     × cross-fades a ring the plate's own style gives with its edges 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts > the reduced-motion fade beside a capsule > cross-fades the pair's one cast between the root's old box and its new one
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts:216:52
+    214|         d.change("folded", "open");
+    215|         // The root's own shadow stands down by a rule while the fade …
+    216|         expect(d.root.hasAttribute("data-fading")).toBe(true);
+       |                                                    ^
+    217|         expect(d.root.style.getPropertyValue("box-shadow")).toBe("");
+    218|         const [out, into] = copiesOf(d.root, "cast");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts > the reduced-motion fade beside a capsule > leaves a dock without the slot to fade as it did, each glass copy with its own shadow
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts:313:52
+    311|         const shadows = copiesOf(d.root, "glass").map((el) => el.style…
+    312|         expect(shadows.sort()).toEqual([folded, open].sort());
+    313|         expect(d.root.hasAttribute("data-fading")).toBe(true);
+       |                                                    ^
+    314|     });
+    315| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/components/custom/dock/dockMorphMeasure.fade.test.ts > the reduced-motion fade on a change back > never writes the dock root's own style: the shadow stands down by an attribute
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.fade.test.ts:579:52
+    577|         frame();
+    578|         d.change("folded");
+    579|         expect(d.root.hasAttribute("data-fading")).toBe(true);
+       |                                                    ^
+    580|         expect(d.root.style.getPropertyValue("box-shadow")).toBe("0 0 …
+    581|         let frameCount = 0;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/components/custom/dock/dockMorphMeasure.fade.test.ts > the reduced-motion fade on a change back > keeps the priority of a box-shadow the root's own style gives with !important
+AssertionError: expected '0 0 0 3px rgb(0, 160, 0) ' to be '0 0 0 3px rgb(0, 160, 0) important' // Object.is equality
+
+Expected: "0 0 0 3px rgb(0, 160, 0) important"
+Received: "0 0 0 3px rgb(0, 160, 0) "
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.fade.test.ts:602:116
+    600|         }
+    601|         frame();
+    602|         expect(`${d.root.style.getPropertyValue("box-shadow")} ${d.roo…
+       |                                                                                                                    ^
+    603|     });
+    604|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/components/custom/dock/dockMorphMeasure.fade.test.ts > the reduced-motion fade on a change back > keeps the priority of a filter a seat's own style gives with !important
+AssertionError: expected 'brightness(0.9) ' to be 'brightness(0.9) important' // Object.is equality
+
+Expected: "brightness(0.9) important"
+Received: "brightness(0.9) "
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.fade.test.ts:616:108
+    614|         }
+    615|         frame();
+    616|         expect(`${d.icon.style.getPropertyValue("filter")} ${d.icon.st…
+       |                                                                                                            ^
+    617|     });
+    618|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/components/custom/dock/dockMorphMeasure.fade.test.ts > the reduced-motion fade on a change back > cross-fades a ring the plate's own style gives with its edges
+AssertionError: expected 'none' to be 'rgb(200, 0, 0) 0px 0px 0px 3px inset' // Object.is equality
+
+Expected: "rgb(200, 0, 0) 0px 0px 0px 3px inset"
+Received: "none"
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.fade.test.ts:658:85
+    656|         // ring: the plate's own clip cuts the outer layer, so no copy…
+    657|         expect(edges).toHaveLength(2);
+    658|         for (const edge of edges) expect(edge.style.getPropertyValue("…
+       |                                                                                     ^
+    659|         expect(filtersOf(edges[0]?.getAnimations()[0])).toEqual(["opac…
+    660|         expect(filtersOf(edges[1]?.getAnimations()[0])).toEqual(["opac…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 19 passed (25)
+   Start at  01:08:43
+   Duration  676ms (transform 194ms, setup 126ms, import 199ms, tests 259ms, environment 363ms)
+

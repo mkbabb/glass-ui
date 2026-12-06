@@ -1,0 +1,82 @@
+diff --git a/src/components/deck/styles/turn.css b/src/components/deck/styles/turn.css
+index 2fcbba7..66cfc52 100644
+--- a/src/components/deck/styles/turn.css
++++ b/src/components/deck/styles/turn.css
+@@ -188,16 +188,27 @@
+         }
+     }
+ 
+-    /* ── PRM — the turn becomes a cut ───────────────────────────────────────── */
++    /* ── PRM — the turn becomes a cross-fade in place ─────────────────────────
++       Every slide holds its place, whatever its state, and the one that leaves keeps its
++       visibility until its fade is done. The clocks are `!important` so the reduced-motion
++       fallback, a later layer, does not zero them. */
+     @media (prefers-reduced-motion: reduce) {
+-        .deck-stage[data-register="turn"] .deck-slide,
+-        .deck-stage[data-register="turn"] .deck-slide[data-state="active"] {
++        .deck-stage[data-register="turn"] .deck-slide[data-state] {
+             --turn-x: 0px;
+             --turn-s: 1;
+             --turn-r: 0deg;
+             transition:
+-                opacity var(--duration-fast) var(--ease-out),
+-                visibility 0s linear 0s;
++                opacity 150ms var(--ease-out),
++                visibility 0s linear 150ms !important;
++        }
++        .deck-stage[data-register="turn"] .deck-slide[data-state="active"] {
++            transition:
++                opacity 150ms var(--ease-out),
++                visibility 0s linear 0s !important;
++        }
++        /* No tone dip, so the leaving slide never darkens in one frame. */
++        .deck-stage[data-register="turn"] .deck-slide::after {
++            opacity: 0;
+         }
+     }
+ }
+diff --git a/src/components/music-staff/styles.css b/src/components/music-staff/styles.css
+index a5f4ee4..6b98bfe 100644
+--- a/src/components/music-staff/styles.css
++++ b/src/components/music-staff/styles.css
+@@ -293,11 +293,13 @@
+         }
+     }
+ 
+-    /* A loading surface must still signal busy; opacity is the safe channel. */
++    /* A loading surface must still signal busy; opacity is the safe channel. The
++       breath is `!important` so the reduced-motion fallback, a later layer, does not
++       stop it. */
+     @media (prefers-reduced-motion: reduce) {
+         .music-staff[data-mode="loading"] .music-staff__line {
+             animation: music-staff-breath 5.2s var(--ease-standard)
+-                calc(260ms * var(--_music-staff-rule-index)) infinite alternate;
++                calc(260ms * var(--_music-staff-rule-index)) infinite alternate !important;
+         }
+ 
+         .music-staff__playhead { transition-duration: var(--duration-fast); }
+diff --git a/src/styles/glass/liquid-enter.css b/src/styles/glass/liquid-enter.css
+index 7a33a4f..23c19cb 100644
+--- a/src/styles/glass/liquid-enter.css
++++ b/src/styles/glass/liquid-enter.css
+@@ -207,7 +207,8 @@
+ /* ── Reduced-motion carve (the vestibular floor — WCAG 2.3.3) ──
+    Under `prefers-reduced-motion: reduce` the entrance keeps the FADE and drops the
+    transform + squish + bounce + blur + stagger + cast in ONE arm (opacity is not a
+-   vestibular trigger). One calm paint on the short clock, delay → 0. This mirrors the
++   vestibular trigger). One calm paint on 150 ms, delay → 0, `!important` so the
++   reduced-motion fallback, a later layer, does not cut it. This mirrors the
+    `.glass-reveal` PRM precedent. `--motion-weight → 0` already zeroes the arc; this
+    carve is the belt-and-suspenders floor that also drops the keyframe channels
+    outright. */
+@@ -215,9 +216,7 @@
+     @media (prefers-reduced-motion: reduce) {
+         .liquid-enter,
+         .liquid-enter.is-cel {
+-            animation: gl-liquid-enter-reduced var(--duration-fast) var(--ease-out)
+-                both;
+-            animation-delay: 0s;
++            animation: gl-liquid-enter-reduced 150ms var(--ease-out) both !important;
+         }
+         .liquid-enter.is-cel > .cartoon-cast {
+             /* the cast still appears (its ink is a legibility asset) but does not fly */

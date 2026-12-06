@@ -1,0 +1,51 @@
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 1a8a795..fad12fc 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -18,7 +18,7 @@
+    glass/dissolve.css; the Vue fade classes, transitions.css). `[data-allow-motion]` is
+    not carved: a user who asks for reduced motion outranks a per-element allowance.
+ 
+-   Two kinds of motion become fades in this layer itself, by rules more specific than
++   Three kinds of motion become fades in this layer itself, by rules more specific than
+    the fallback, so a still glyph or a utility class never cuts where a fade can stand:
+    - tw-animate's `animate-in` and `animate-out` (and `sheet-animate`, glass's pair of
+      them) keep their animation on its own clock, no longer than 150 ms. Their slide,
+@@ -27,7 +27,11 @@
+      is matched only while its state holds, so an element that runs another animation
+      and carries the variant keeps the fallback until the variant is the one running.
+    - A disclosure chevron (`DisclosureChevron`) holds still and cross-fades its two
+-     faces on the control clock instead of turning. */
++     faces on the control clock instead of turning.
++   - A control (a control surface, a menu row, a dock control) keeps its own transition
++     list, so a `transition: none` stays none, on clocks that hold its fill, rim, label
++     and shadow to the control clock and its press, lift and size to zero. While the
++     scheme flips its colours change with the page. */
+ @layer reduced-motion {
+     @media (prefers-reduced-motion: reduce) {
+         *,
+@@ -84,6 +88,24 @@
+         [data-slot="disclosure-chevron"][data-turned] > [data-face="turned"] {
+             opacity: 1;
+         }
++
++        :root:not([data-glass-scheme-flip])
++            :is(
++                .control-surface,
++                .interactive-item,
++                .glass-menu-row,
++                .dock-icon-button,
++                .dock-tab-button,
++                .dock-select-trigger,
++                .dock-dropdown-trigger
++            ) {
++            transition-duration: revert-layer;
++            --engage-control-engage-release: min(var(--duration-control), 150ms);
++            --dock-motion-fast: min(var(--duration-control), 150ms) var(--ease-standard);
++            --dock-press-spring: 0s linear;
++            --spring-dock-duration: 0s;
++            --transition-liquid-spatial-duration: 0s;
++        }
+     }
+ }
+ 
