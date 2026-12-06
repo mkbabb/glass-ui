@@ -1,0 +1,27 @@
+GM-12 patch id: row 5e86d0bcf652dfd8 landed 5e86d0bcf652dfd8
+M-26 patch id: row e5404329f6817d00 landed e5404329f6817d00
+cure on 24cb192d1: applies
+cured tree 2da281b2bb34f4702791a6ca1ffcc397d8a1a43b
+cure reversed on the cured head: applies
+GM-12 reversed on 24cb192d1: FAILS: error: patch failed: src/components/dock/styles/run.css:649
+GM-12 reversed under the cure: FAILS: error: patch failed: src/components/dock/styles/run.css:649
+   GM-12's README.md hunks reversed under the cure: applies
+   the cure on 24cb192d1 less GM-12's README.md hunks: applies
+   GM-12's GlassDock.vue hunks reversed under the cure: applies
+   the cure on 24cb192d1 less GM-12's GlassDock.vue hunks: applies
+   GM-12's dockMorphMeasure.ts hunks reversed under the cure: FAILS: error: patch failed: src/components/dock/composables/dockMorphMeasure.ts:121
+   GM-12's dockMorphMeasure.ts hunks do not reverse on 24cb192d1
+   GM-12's run.css hunks reversed under the cure: FAILS: error: patch failed: src/components/dock/styles/run.css:649
+   GM-12's run.css hunks do not reverse on 24cb192d1
+M-26 reversed on 24cb192d1: applies
+M-26 reversed under the cure: FAILS: error: patch failed: tests/components/custom/dock/GlassDock.capsule.test.ts:1
+   M-26's README.md hunks reversed under the cure: applies
+   the cure on 24cb192d1 less M-26's README.md hunks: applies
+   M-26's useDockState.ts hunks reversed under the cure: FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:503
+   the cure on 24cb192d1 less M-26's useDockState.ts hunks: FAILS: error: patch failed: src/components/dock/composables/useDockState.ts:504
+   M-26's GlassDock.vue hunks reversed under the cure: applies
+   the cure on 24cb192d1 less M-26's GlassDock.vue hunks: applies
+   M-26's GlassDock.capsule.test.ts hunks reversed under the cure: FAILS: error: patch failed: tests/components/custom/dock/GlassDock.capsule.test.ts:1
+   the cure on 24cb192d1 less M-26's GlassDock.capsule.test.ts hunks: FAILS: error: tests/components/custom/dock/GlassDock.capsule.test.ts: No such file or directory
+   M-26's dockMorphMeasure.ts hunks reversed under the cure: applies
+   the cure on 24cb192d1 less M-26's dockMorphMeasure.ts hunks: applies

@@ -1,0 +1,44 @@
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 9e2ed26..4b9daa7 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -114,6 +114,8 @@ let pointerWatchers = 0;
+    in. Two focus moves place nothing: the fold's own hand-off (`handFocus`), and the
+    window giving focus back to the element that had it before an app or tab switch. */
+ let keyed = false;
++let nav = false;
++let lastFocus: Element | null = null;
+ let keyFocus: Element | null = null;
+ let handing = false;
+ let returnTo: Element | null = null;
+@@ -178,15 +180,19 @@ const POINTER_RECORD: ReadonlyArray<readonly [string, (e: Event) => void]> = [
+                 k.key === "Control" ||
+                 k.key === "Alt" ||
+                 k.key === "Meta";
+-            if (!bare && !k.metaKey && !k.ctrlKey && !k.altKey) keyed = true;
++            if (bare || k.metaKey || k.ctrlKey || k.altKey) return;
++            keyed = true;
++            nav = k.key === "Tab" || k.key.startsWith("Arrow") || k.key === "Home" || k.key === "End";
+         },
+     ],
+     [
+         "focusin",
+         (e) => {
+             const at = hitOf(e);
+-            if (at !== returnTo) keyFocus = keyed && !handing ? at : null;
++            const onward = !!keyFocus && keyFocus === lastFocus;
++            if (at !== returnTo) keyFocus = keyed && !handing && (nav || onward) ? at : null;
+             returnTo = null;
++            lastFocus = at;
+         },
+     ],
+     [
+@@ -233,6 +239,8 @@ function watchPointer(): () => void {
+         }
+         forgetPointer();
+         keyed = false;
++        nav = false;
++        lastFocus = null;
+         keyFocus = null;
+         returnTo = null;
+     };

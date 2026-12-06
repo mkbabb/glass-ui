@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/k7h
+
+ ❯ tests/components/custom/dock/k7-adv.test.ts (4 tests | 1 failed) 72ms
+   × 2. Escape with the keyboard's focus on the persistent seat folds the dock at once 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/k7-adv.test.ts > 2. Escape with the keyboard's focus on the persistent seat folds the dock at once
+AssertionError: folded 50 ms after Escape: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/k7-adv.test.ts:103:55
+    101|     keyOn(d.seat("Home"), "Escape");
+    102|     await d.wait(50);
+    103|     expect(d.expanded(), "folded 50 ms after Escape").toBe(false);
+       |                                                       ^
+    104| });
+    105|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 49 passed (50)
+   Start at  04:33:47
+   Duration  1.59s (transform 749ms, setup 123ms, import 1.43s, tests 407ms, environment 521ms)
+

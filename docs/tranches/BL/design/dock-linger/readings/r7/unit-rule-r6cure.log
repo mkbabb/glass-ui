@@ -1,0 +1,251 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/r6
+
+ × tests/components/custom/dock/k6-park.test.ts > after Escape parks focus on its persistent seat, a hover and a leave still fold it 34ms
+   → folded within the longest wait of the leave: expected true to be false // Object.is equality
+ × tests/components/custom/dock/k6-park.test.ts > after a fold parks focus on its persistent seat and a key is pressed, a hover and a leave still fold it 8ms
+   → folded within the longest wait of the leave: expected true to be false // Object.is equality
+ × tests/components/custom/dock/k6-park.test.ts > a scroll key after a mouse press on a control of its face leaves it to fold 5ms
+   → folded within the longest wait of the leave: expected true to be false // Object.is equality
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > the linger is half the dwell, from 400 ms to six seconds 2ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a sweep past folds 400 ms after the leave 28ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > four seconds inside lingers two seconds 7ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a minute inside lingers six seconds 5ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > coming back within the wait cancels it, and the time inside adds up 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a dock opened by focus folds by its focus dwell 6ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > focus in a menu of its own counts as time inside 5ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > focus resting in it holds it when the last hold lets go; its leaving starts the linger 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > focus resting in a menu of its own holds it; leaving the menu for the page folds it 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > the focus a press leaves on a control does not hold it 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > Meta after a mouse press leaves the focus the pointer's 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > Shift after a mouse press leaves the focus the pointer's 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > Meta+S after a mouse press leaves the focus the pointer's 5ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > Ctrl+S after a mouse press leaves the focus the pointer's 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > Alt+S after a mouse press leaves the focus the pointer's 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a key pressed while an earlier dock was mounted is forgotten once no dock is 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > focus that left through a menu of its own is not counted in a later opening 5ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > the last hold's release, with the pointer gone, starts the linger of its dwell 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > the focus an overlay hands back to its trigger after a mouse closed it does not cancel the linger 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > after a pointer pick, the ringed focus a select hands back holds nothing once the pointer leaves 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > an open menu of its own that takes no hold keeps it open; it folds a linger after the menu closes 6ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a pointer that leaves onto a menu of its own folds within a wait of its close 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a hint that focus handed back opened does not keep the dock open past the longest wait 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a hint that focus handed back opened does not hold the dock: the leave folds it by the dwell 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a pointer that leaves onto a hint of its own folds by the dwell, with the hint still open 3ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a linger that lapses under a resting pointer folds nothing; the leave starts it again 2ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > keyboard focus in a dock inside a shadow root holds it too 1ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a press in the release's grace starts the idle window again, never an earlier linger 1ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a dock no pointer or focus has reached keeps the idle window on its release 3ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a dock mounted open folds six seconds after mount, and by its dwell once visited 6ms
+ × tests/components/custom/dock/GlassDock.linger.test.ts > PageDown over the focus a press left places nothing 6ms
+   → folded 300 ms after the leave: expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.linger.test.ts > Space over the focus a press left places nothing 4ms
+   → folded 300 ms after the leave: expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.linger.test.ts > Enter over the focus a press left places nothing 6ms
+   → folded 300 ms after the leave: expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.linger.test.ts > ArrowDown over the focus a press left places nothing 3ms
+   → folded 300 ms after the leave: expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.linger.test.ts > k over the focus a press left places nothing 5ms
+   → folded 300 ms after the leave: expected true to be false // Object.is equality
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a key that moves focus makes it the keyboard's, after a press too 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a field a key types into holds it, however focus reached it 4ms
+ ✓ tests/components/custom/dock/GlassDock.linger.test.ts > a pointer's press ends the keyboard's hold, even on the focus it had 4ms
+ × tests/components/custom/dock/GlassDock.linger.test.ts > the window giving focus back places nothing, and keeps the keyboard's 4ms
+   → folded 450 ms after the leave: expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.linger.test.ts > the fold's hand-off to the persistent seat does not open it again 5ms
+   → still folded after the hand-off: expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.linger.test.ts > Escape hands focus to the persistent seat and stays folded; then the dwell 4ms
+   → Escape folded it, and it stays folded: expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.linger.test.ts > a key pressed with focus parked on the persistent seat places nothing 8ms
+   → folded 550 ms after the leave: expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.linger.test.ts > focus the keyboard puts on the persistent seat holds it until it folds 6ms
+   → folded 450 ms after the leave: expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > PageDown over the focus a press left places nothing
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > Space over the focus a press left places nothing
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > Enter over the focus a press left places nothing
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > ArrowDown over the focus a press left places nothing
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > k over the focus a press left places nothing
+AssertionError: folded 300 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger.test.ts:136:66
+    134|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    135|     await d.wait(100);
+    136|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    137| }
+    138|
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:520:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > the window giving focus back places nothing, and keeps the keyboard's
+AssertionError: folded 450 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger.test.ts:136:66
+    134|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    135|     await d.wait(100);
+    136|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    137| }
+    138|
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:570:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > the fold's hand-off to the persistent seat does not open it again
+AssertionError: still folded after the hand-off: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:592:61
+    590|     await d.wait(100);
+    591|     expect(document.activeElement, "focus handed to Home").toBe(d.seat…
+    592|     expect(d.expanded(), "still folded after the hand-off").toBe(false…
+       |                                                             ^
+    593| });
+    594|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > Escape hands focus to the persistent seat and stays folded; then the dwell
+AssertionError: Escape folded it, and it stays folded: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:609:67
+    607|     await d.wait(50);
+    608|     expect(document.activeElement, "focus handed to Home").toBe(d.seat…
+    609|     expect(d.expanded(), "Escape folded it, and it stays folded").toBe…
+       |                                                                   ^
+    610|     await d.hoverOpen();
+    611|     await d.wait(1000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > a key pressed with focus parked on the persistent seat places nothing
+AssertionError: folded 550 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger.test.ts:136:66
+    134|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    135|     await d.wait(100);
+    136|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    137| }
+    138|
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:627:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > focus the keyboard puts on the persistent seat holds it until it folds
+AssertionError: folded 450 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger.test.ts:136:66
+    134|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    135|     await d.wait(100);
+    136|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    137| }
+    138|
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:644:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  tests/components/custom/dock/k6-park.test.ts > after Escape parks focus on its persistent seat, a hover and a leave still fold it
+AssertionError: folded within the longest wait of the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/k6-park.test.ts:68:73
+     66|     d.leave();
+     67|     await d.wait(DOCK_COLLAPSE_DELAY_MS + 50);
+     68|     expect(d.expanded(), "folded within the longest wait of the leave"…
+       |                                                                         ^
+     69| });
+     70|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  tests/components/custom/dock/k6-park.test.ts > after a fold parks focus on its persistent seat and a key is pressed, a hover and a leave still fold it
+AssertionError: folded within the longest wait of the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/k6-park.test.ts:83:73
+     81|     d.leave();
+     82|     await d.wait(DOCK_COLLAPSE_DELAY_MS + 50);
+     83|     expect(d.expanded(), "folded within the longest wait of the leave"…
+       |                                                                         ^
+     84| });
+     85|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  tests/components/custom/dock/k6-park.test.ts > a scroll key after a mouse press on a control of its face leaves it to fold
+AssertionError: folded within the longest wait of the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/k6-park.test.ts:105:73
+    103|     window.dispatchEvent(new KeyboardEvent("keydown", { key: "PageDown…
+    104|     await d.wait(DOCK_COLLAPSE_DELAY_MS);
+    105|     expect(d.expanded(), "folded within the longest wait of the leave"…
+       |                                                                         ^
+    106| });
+    107|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  13 failed | 33 passed (46)
+   Start at  03:49:38
+   Duration  1.08s (transform 652ms, setup 79ms, import 1.07s, tests 253ms, environment 335ms)
+

@@ -127,3 +127,16 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
   - the authored fades.
 - **Row 07**, the reduced page cross-fade, strips a page's own view-transition names. That changes a shared header's glass and stacking in one frame at each end.
 - **Round 4** (04:57), narrow, takes the root: a page's own names stay under the mark and cross in place. Run `wf_c43c5bf0-795`.
+- **The dwell fold's round 7** (`wf_a2a0ac78-b1e`) does not hold.
+  - B10 and B11 are cured at their roots: scroll keys after a click fold at about 410 ms, and Escape no longer reopens a persistent-face dock.
+  - B12: a menu, select or popover the mouse opened and Escape closed, with the pointer still on the dock, holds the dock until the next press. rc.5 folds it in 6 s.
+  - The critic read a narrowing on k7h: only navigation keys place keyboard focus. All eight Escape cells fold, and the keyboard holds stay.
+- **Ruling (05:03):** by the ruling made at round 7's launch, **the fold is not in 11.2.0; it moves to 11.2.1.**
+  - Round 8 (`bl-1121-dock-linger-r8.js`, k7h's narrowing plus N22 to N25) is queued for the next free seat.
+  - The atlas letter is corrected: the figure dock's 6 s hold stays through 11.2.0.
+- **11.2.0 final's close launched (05:03):** `bl-1120-close.js`, run `wf_347e62ee-78b`.
+  - It writes the version and CHANGELOG fold, row 213's spec sweep, the src README corrections, the record corrections and the letters.
+  - It reads the candidate, with atlas's check:boxes and /sci at mount.
+  - D12's merges are moot: release/11.2.0 holds v11.1.4, and master holds nothing outside docs/ that release/11.2.0 lacks.
+  - master (159 ahead, private paths in history) is never merged into the release branch. The orchestrator merges release/11.2.0 into master locally after the tag. 11.1.5: none. Q-4: its default (D7).
+- **Trees left by refused deletions:** dock-linger k7, k7b0, k7h, k7stk, .k7stk-x (about 115 MB), on top of rounds 5 and 6's. They are listed for the owner.

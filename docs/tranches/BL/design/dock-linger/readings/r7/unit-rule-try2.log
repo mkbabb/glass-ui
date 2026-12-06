@@ -1,0 +1,47 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/r6
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (43 tests | 1 failed) 194ms
+   × after Escape hands focus to the persistent seat, it stays folded, and folds by the dwell 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > after Escape hands focus to the persistent seat, it stays folded, and folds by the dwell
+AssertionError: focus handed to Home: expected <button type="button" …(6)></button> to be <button aria-label="Home"></button> // Object.is equality
+
+- Expected
++ Received
+
+  <button
+-   aria-label="Home"
++   aria-label="Options"
++   class="dock-icon-button glass-capsule-hover"
++   data-glass-dock-seat=""
++   data-press-armed=""
++   style="--dock-press-t: 0.0000; --flex-vel: 0.0000;"
++   tabindex="0"
++   type="button"
+  >
+-   H
++   
++   o
++   
+  </button>
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:600:60
+    598|     await d.wait(50);
+    599|     await d.wait(50);
+    600|     expect(document.activeElement, "focus handed to Home").toBe(d.seat…
+       |                                                            ^
+    601|     expect(d.expanded(), "Escape folded it, and it stays folded").toBe…
+    602|     await d.hoverOpen();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 45 passed (46)
+   Start at  03:42:50
+   Duration  846ms (transform 523ms, setup 78ms, import 798ms, tests 238ms, environment 212ms)
+
