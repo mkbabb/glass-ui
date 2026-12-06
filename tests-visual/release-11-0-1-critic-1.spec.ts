@@ -45,21 +45,31 @@ async function snap(page: Page, clip: { x: number; y: number; width: number; hei
     return PNG.sync.read(buf);
 }
 
-/** The ink that differs between two captures: per row, the first and last differing column. */
-function plateOf(a: PNG, b: PNG, threshold = 2) {
-    const rows: Array<[number, number] | null> = [];
+/**
+ * The ink that differs between two captures: per row, the first and last differing column.
+ * A pixel differs when its three channels move by more than `threshold` in all. Between two
+ * captures of one page the ground itself can differ by up to 6 (WebKit, light: faint pixels
+ * across the whole capture in bands of rows, in some runs only), so the plate is read above
+ * that, and is the unbroken run of inked rows around the row with the most ink: a band of
+ * the ground's noise above or below it is not the plate.
+ */
+function plateOf(a: PNG, b: PNG, threshold = 8) {
+    const rows: Array<[number, number, number] | null> = [];
     for (let y = 0; y < a.height; y++) {
-        let lo = -1, hi = -1;
+        let lo = -1, hi = -1, n = 0;
         for (let x = 0; x < a.width; x++) {
             const i = (y * a.width + x) * 4;
             const d = Math.abs(a.data[i] - b.data[i]) + Math.abs(a.data[i + 1] - b.data[i + 1]) + Math.abs(a.data[i + 2] - b.data[i + 2]);
-            if (d > threshold) { if (lo < 0) lo = x; hi = x; }
+            if (d > threshold) { if (lo < 0) lo = x; hi = x; n++; }
         }
-        rows.push(lo < 0 ? null : [lo, hi]);
+        rows.push(lo < 0 ? null : [lo, hi, n]);
     }
-    const ys = rows.map((r, y) => (r ? y : -1)).filter((y) => y >= 0);
-    if (!ys.length) return null;
-    const top = ys[0], bottom = ys[ys.length - 1];
+    let densest = -1;
+    rows.forEach((r, y) => { if (r && (densest < 0 || r[2] > rows[densest]![2])) densest = y; });
+    if (densest < 0) return null;
+    let top = densest, bottom = densest;
+    while (rows[top - 1]) top--;
+    while (rows[bottom + 1]) bottom++;
     const H = bottom - top + 1;
     const mid = rows[Math.round((top + bottom) / 2)]!;
     const W = mid[1] - mid[0] + 1;

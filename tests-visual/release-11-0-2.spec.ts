@@ -1155,15 +1155,55 @@ async function countRoLoops(page: Page): Promise<void> {
 }
 const roLoops = (page: Page) => page.evaluate(() => (window as unknown as { __roLoops: number }).__roLoops);
 
+/** Counts the page's loads, so a cell can tell a reload that came while it sampled. */
+function countLoads(page: Page): { loads: number } {
+    const seen = { loads: 0 };
+    page.on("load", () => seen.loads++);
+    return seen;
+}
+
+/**
+ * A frame sampler keeps its frames on `window`, so a reload under the cell (a dev server
+ * that finds a dependency mid-run reloads the page) takes them with it, and the cell read
+ * `undefined`. `sample` returns null when the frames are gone; a sample that lost them,
+ * or ran across a load, runs again once on the reloaded page after `ready`. A second
+ * reload fails the cell by name. `reloads` counts the samples that ran again.
+ */
+async function sampleAcrossReload<T>(
+    seen: { loads: number },
+    reloads: { count: number },
+    ready: () => Promise<void>,
+    sample: () => Promise<T | null | undefined>,
+): Promise<T> {
+    for (let attempt = 0; ; attempt++) {
+        const before = seen.loads;
+        let frames: T | null | undefined = null;
+        try {
+            frames = await sample();
+        } catch (e) {
+            if (!/context was destroyed|navigat/i.test(String(e))) throw e;
+        }
+        if (frames != null && seen.loads === before) return frames;
+        if (attempt > 0) throw new Error("the page reloaded under the frame sampler twice");
+        reloads.count++;
+        await ready();
+    }
+}
+
 /** Hovers every visible seat in turn and samples each dock root's box every frame. */
 async function hoverHolds(page: Page, info: { annotations: { type: string; description?: string }[] }, query: string): Promise<void> {
     await page.setViewportSize({ width: 1440, height: 900 });
     await countRoLoops(page);
+    const seen = countLoads(page);
+    const reloads = { count: 0 };
+    const ready = async () => {
+        await page.locator("body[data-ready='1'] [data-witness='dock'] .dock-plate").first().waitFor();
+        await page.evaluate(() => document.fonts.ready);
+        await page.mouse.move(8, 8);
+        await page.waitForTimeout(1200);
+    };
     await page.goto(`/tests-visual/release-11-0-2/hover-harness.html?${query}`);
-    await page.locator("body[data-ready='1'] [data-witness='dock'] .dock-plate").first().waitFor();
-    await page.evaluate(() => document.fonts.ready);
-    await page.mouse.move(8, 8);
-    await page.waitForTimeout(1200);
+    await ready();
     const kinds = await page.evaluate(() =>
         [...document.querySelectorAll<HTMLElement>("[data-witness^='dock'] [data-seat]")]
             .filter((e) => {
@@ -1175,41 +1215,43 @@ async function hoverHolds(page: Page, info: { annotations: { type: string; descr
     expect(kinds.length).toBeGreaterThan(0);
     const shifts: { seat: string; frames: number; moved: string[] }[] = [];
     for (const kind of kinds) {
-        await page.evaluate(() => {
-            const roots = [...document.querySelectorAll<HTMLElement>("[data-witness^='dock']")];
-            const read = () =>
-                roots
-                    .map((root) => {
-                        const r = root.getBoundingClientRect();
-                        return [r.left, r.top, r.width, r.height].map((v) => Math.round(v * 1000) / 1000).join(",");
-                    })
-                    .join(" ");
-            const w = window as unknown as { __frames: string[]; __stop: boolean; __gen: number };
-            const gen = (w.__gen = (w.__gen ?? 0) + 1);
-            const frames = (w.__frames = [read()]);
-            w.__stop = false;
-            const tick = () => {
-                if (gen !== w.__gen) return;
-                frames.push(read());
-                if (!w.__stop) requestAnimationFrame(tick);
-            };
-            requestAnimationFrame(tick);
-        });
-        const box = (await page.locator(`[data-witness^='dock'] [data-seat='${kind}']`).first().boundingBox())!;
-        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 6 });
-        // Past the tooltip's 700 ms open delay, so an opening tooltip is sampled.
-        await page.waitForTimeout(1000);
-        await page.mouse.move(8, 8, { steps: 6 });
-        await page.waitForTimeout(600);
-        const frames = await page.evaluate(() => {
-            const w = window as unknown as { __frames: string[]; __stop: boolean };
-            w.__stop = true;
-            return w.__frames;
+        const frames = await sampleAcrossReload(seen, reloads, ready, async () => {
+            await page.evaluate(() => {
+                const roots = [...document.querySelectorAll<HTMLElement>("[data-witness^='dock']")];
+                const read = () =>
+                    roots
+                        .map((root) => {
+                            const r = root.getBoundingClientRect();
+                            return [r.left, r.top, r.width, r.height].map((v) => Math.round(v * 1000) / 1000).join(",");
+                        })
+                        .join(" ");
+                const w = window as unknown as { __frames: string[]; __stop: boolean; __gen: number };
+                const gen = (w.__gen = (w.__gen ?? 0) + 1);
+                const frames = (w.__frames = [read()]);
+                w.__stop = false;
+                const tick = () => {
+                    if (gen !== w.__gen) return;
+                    frames.push(read());
+                    if (!w.__stop) requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+            });
+            const box = (await page.locator(`[data-witness^='dock'] [data-seat='${kind}']`).first().boundingBox())!;
+            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 6 });
+            // Past the tooltip's 700 ms open delay, so an opening tooltip is sampled.
+            await page.waitForTimeout(1000);
+            await page.mouse.move(8, 8, { steps: 6 });
+            await page.waitForTimeout(600);
+            return page.evaluate(() => {
+                const w = window as unknown as { __frames?: string[]; __stop: boolean };
+                w.__stop = true;
+                return w.__frames ?? null;
+            });
         });
         const moved = [...new Set(frames.filter((f) => f !== frames[0]))];
         shifts.push({ seat: kind, frames: frames.length, moved: moved.length ? [frames[0]!, ...moved.slice(0, 4)] : [] });
     }
-    info.annotations.push({ type: "hover", description: JSON.stringify({ shifts, roLoops: await roLoops(page) }) });
+    info.annotations.push({ type: "hover", description: JSON.stringify({ shifts, roLoops: await roLoops(page), reloads: reloads.count }) });
     expect(shifts.filter((s) => s.moved.length), "no seat's hover moves the dock's box").toEqual([]);
     for (const s of shifts) expect(s.frames).toBeGreaterThan(20);
 }
@@ -1491,8 +1533,8 @@ async function foldFrames(page: Page, dir: "expand" | "collapse") {
     await page.waitForTimeout(2400);
     return page.evaluate(
         () =>
-            (window as unknown as { __frames: { morphing: boolean; t: number; window: number; items: { id: string; o: number; out: number }[] }[] })
-                .__frames,
+            (window as unknown as { __frames?: { morphing: boolean; t: number; window: number; items: { id: string; o: number; out: number }[] }[] })
+                .__frames ?? null,
     );
 }
 
@@ -1502,12 +1544,23 @@ for (const orientation of ["horizontal", "vertical"])
             await page.setViewportSize({ width, height: 900 });
             const fails: string[] = [];
             const worst = { out: 0, step: -1 };
+            const seen = countLoads(page);
+            const reloads = { count: 0 };
             for (const theme of ["light", "dark"]) {
                 await page.goto(`/tests-visual/release-11-0-2/fold-content-harness.html?orientation=${orientation}&theme=${theme}`);
                 await page.locator(".fc-dock .dock-plate").waitFor();
                 await page.waitForTimeout(600);
                 for (const dir of ["expand", "collapse"] as const) {
-                    const frames = await foldFrames(page, dir);
+                    // A reload puts the dock back at its folded mount, so a fold's sample opens it first.
+                    const ready = async () => {
+                        await page.locator(".fc-dock .dock-plate").waitFor();
+                        await page.waitForTimeout(600);
+                        if (dir === "collapse") {
+                            await page.evaluate(() => (window as unknown as { __expand: () => void }).__expand());
+                            await page.waitForTimeout(2400);
+                        }
+                    };
+                    const frames = await sampleAcrossReload(seen, reloads, ready, () => foldFrames(page, dir));
                     expect(frames.some((f) => f.morphing), `${theme} ${dir} morphs`).toBe(true);
                     frames.forEach((f, i) =>
                         f.items.forEach((it, k) => {
@@ -1522,7 +1575,7 @@ for (const orientation of ["horizontal", "vertical"])
                     );
                 }
             }
-            info.annotations.push({ type: "fold", description: JSON.stringify({ worst, fails: fails.slice(0, 20) }) });
+            info.annotations.push({ type: "fold", description: JSON.stringify({ worst, fails: fails.slice(0, 20), reloads: reloads.count }) });
             expect(fails).toEqual([]);
         });
     }

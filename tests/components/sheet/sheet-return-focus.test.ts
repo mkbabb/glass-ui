@@ -33,6 +33,7 @@ describe("SheetContent returns focus without a scroll", () => {
         await nextTick();
         await nextTick();
         const trigger = document.querySelector<HTMLElement>(".t-trigger")!;
+        const scope = document.querySelector<HTMLElement>(".t-sheet")!;
         (document.querySelector(".t-inside") as HTMLElement | null)?.focus();
         const calls: unknown[][] = [];
         const orig = HTMLElement.prototype.focus;
@@ -42,9 +43,17 @@ describe("SheetContent returns focus without a scroll", () => {
         });
         shown.value = false;
         for (let i = 0; i < 4; i++) await nextTick();
-        await new Promise((r) => setTimeout(r, 20));
+        // The content's unmount hands focus back: wait for the hand-back, not a clock. Then
+        // wait for reka's focus scope to finish its unmount, which clears this attribute in
+        // the same timeout as its own deferred focus, so a later focus in the close is
+        // still under the spy.
+        await vi.waitFor(() =>
+            expect(calls.length, "the close hands focus back to the trigger").toBeGreaterThan(0),
+        );
+        await vi.waitFor(() =>
+            expect(scope.hasAttribute("data-focus-scope-unmounting"), "the scope's unmount ends").toBe(false),
+        );
         spy.mockRestore();
-        expect(calls.length, "the close hands focus back to the trigger").toBeGreaterThan(0);
         for (const args of calls) expect(args[0], "focus options").toMatchObject({ preventScroll: true });
         try {
             wrapper.unmount();
