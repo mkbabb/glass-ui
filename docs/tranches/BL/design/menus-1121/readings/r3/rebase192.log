@@ -1,0 +1,21 @@
+Rebasing (12/16)Stopped at 5e7cb51...  # 192 (with 109): a Select's phone sheet never covers its trigger
+You can amend the commit now, with
+
+  git commit --amend 
+
+Once you are satisfied with your changes, run
+
+  git rebase --continue
+Rebasing (13/16)Auto-merging src/components/select/SelectContent.vue
+CONFLICT (content): Merge conflict in src/components/select/SelectContent.vue
+error: could not apply 5f25958... 108: a Select's phone sheet names the field it sets
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+Could not apply 5f25958... # 108: a Select's phone sheet names the field it sets
+[detached HEAD 1a1c49e] 108: a Select's phone sheet names the field it sets
+ 3 files changed, 115 insertions(+), 2 deletions(-)
+ create mode 100644 tests/components/select/sheet-name.test.ts
+Rebasing (14/16)Rebasing (15/16)Rebasing (16/16)Successfully rebased and updated refs/heads/master.

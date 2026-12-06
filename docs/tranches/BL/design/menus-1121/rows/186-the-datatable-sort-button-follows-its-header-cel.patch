@@ -1,0 +1,76 @@
+From f3a43e5ad4f0f9ef1a57a14e0989cd5b6b6f1a37 Mon Sep 17 00:00:00 2001
+From: menus <menus@local>
+Date: Sun, 6 Dec 2026 03:46:01 -0500
+Subject: [PATCH] 186: the DataTable sort button follows its header cell's
+ alignment
+
+---
+ src/components/data-table/DataTable.vue |  7 ++++---
+ src/components/data-table/styles.css    | 22 ++++++++++++++++------
+ 2 files changed, 20 insertions(+), 9 deletions(-)
+
+diff --git a/src/components/data-table/DataTable.vue b/src/components/data-table/DataTable.vue
+index f578a11..d9b5662 100644
+--- a/src/components/data-table/DataTable.vue
++++ b/src/components/data-table/DataTable.vue
+@@ -524,11 +524,12 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                                     v-if="col.sortable"
+                                     type="button"
+                                     class="data-table-sort focus-ring"
+-                                    :data-align="col.align ?? 'left'"
+                                     @click="toggleSort(col)"
+                                 >
+-                                    <span>{{ col.label }}</span>
+-                                    <span aria-hidden="true">{{ sortIndicator(col) }}</span>
++                                    <span
++                                        >{{ col.label
++                                        }}<span aria-hidden="true">{{ sortIndicator(col) }}</span></span
++                                    >
+                                 </button>
+                                 <template v-else>{{ col.label }}</template>
+                             </FoldClip>
+diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
+index 42d64fc..72976d9 100644
+--- a/src/components/data-table/styles.css
++++ b/src/components/data-table/styles.css
+@@ -269,24 +269,34 @@
+ 
+     /* The sort button is the header's target: the control height on a fine pointer and
+        the touch floor on a coarse one (36 and 44 px), through `--control-floor`. Its
+-       focus ring is drawn inside it, so a header that clips its cells cannot cut it. */
++       focus ring is drawn inside it, so a header that clips its cells cannot cut it.
++       It fills the cell, and its label and arrow are one line of text across it in the
++       cell's own alignment, so a column's `align` and a `headerClass` that aligns the
++       head both move the label over the column's values. */
+     .data-table-sort {
+-        display: inline-flex;
++        display: flex;
++        align-items: center;
+         width: 100%;
+         min-block-size: max(2.25rem, var(--control-floor));
+-        align-items: center;
+-        gap: 0.25rem;
+-        justify-content: flex-start;
+         border: 0;
+         border-radius: var(--radius-sm);
+         padding: 0;
+         background: none;
+         color: inherit;
+         font: inherit;
+-        text-align: left;
++        text-align: inherit;
+         cursor: pointer;
+     }
+ 
++    .data-table-sort > span {
++        flex: 1 1 auto;
++    }
++
++    /* The arrow keeps its 4 px from the label. */
++    .data-table-sort > span > span {
++        margin-inline-start: 0.25rem;
++    }
++
+     .data-table .data-table-sort:focus-visible {
+         outline-offset: calc(-1 * var(--focus-ring-width));
+     }

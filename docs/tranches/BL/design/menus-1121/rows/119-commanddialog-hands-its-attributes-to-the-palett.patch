@@ -1,0 +1,101 @@
+From 3a919b9a9a6453e151df85de03ed03c191b55a96 Mon Sep 17 00:00:00 2001
+From: menus <menus@local>
+Date: Sun, 6 Dec 2026 03:46:01 -0500
+Subject: [PATCH] 119: CommandDialog hands its attributes to the palette inside
+ it
+
+---
+ src/components/command/CommandDialog.vue      |  7 ++-
+ .../components/command/CommandDialog.test.ts  | 49 +++++++++++++++++++
+ 2 files changed, 55 insertions(+), 1 deletion(-)
+
+diff --git a/src/components/command/CommandDialog.vue b/src/components/command/CommandDialog.vue
+index 2c3a7e5..97d8592 100644
+--- a/src/components/command/CommandDialog.vue
++++ b/src/components/command/CommandDialog.vue
+@@ -1,5 +1,5 @@
+ <script setup lang="ts">
+-import { computed, provide } from "vue";
++import { computed, provide, useAttrs } from "vue";
+ import Command from "./Command.vue";
+ import { COMMAND_INPUT_REGISTER } from "./register";
+ import Dialog from "../dialog/Dialog.vue";
+@@ -33,6 +33,10 @@ const props = withDefaults(defineProps<CommandDialogProps>(), {
+     unmountOnHide: undefined,
+ });
+ const emit = defineEmits<CommandDialogEmits>();
++/* The attributes a host sets on the dialog are the palette's: `ignore-filter`,
++ * `multiple`, `filter-function` and the rest of reka's combobox options reach the
++ * inner Command, whose own attribute forward hands them to reka. */
++const attrs = useAttrs();
+ // The search row is the plate's header here, not a field (register.ts).
+ provide(COMMAND_INPUT_REGISTER, "palette");
+ 
+@@ -61,6 +65,7 @@ const dialogProps = computed(() => {
+ /* The palette's own `open` axis, controlled by the dialog when the dialog has an
+  * owner and left to reka when it does not. */
+ const commandProps = computed(() => ({
++    ...attrs,
+     modelValue: props.modelValue,
+     ...(props.open === undefined ? {} : { open: props.open }),
+ }));
+diff --git a/tests/components/command/CommandDialog.test.ts b/tests/components/command/CommandDialog.test.ts
+index 0e3239a..a574155 100644
+--- a/tests/components/command/CommandDialog.test.ts
++++ b/tests/components/command/CommandDialog.test.ts
+@@ -50,6 +50,55 @@ describe("CommandDialog", () => {
+         wrapper.unmount();
+     });
+ 
++    it("hands its attributes to the palette inside it", async () => {
++        const Host = defineComponent({
++            components: {
++                CommandDialog,
++                CommandInput,
++                CommandItem,
++                CommandList,
++                DialogDescription,
++                DialogTitle,
++            },
++            setup() {
++                return { open: ref(true), picked: ref<string[]>([]) };
++            },
++            template: `
++                <CommandDialog v-model="picked" v-model:open="open" ignore-filter multiple>
++                    <DialogTitle class="sr-only">Places</DialogTitle>
++                    <DialogDescription class="sr-only">Find a place.</DialogDescription>
++                    <CommandInput />
++                    <CommandList>
++                        <CommandItem value="wake">Wake County</CommandItem>
++                        <CommandItem value="durham">Durham County</CommandItem>
++                    </CommandList>
++                </CommandDialog>
++            `,
++        });
++        const wrapper = mount(Host, {
++            attachTo: document.body,
++            global: { stubs: { teleport: false } },
++        });
++        await nextTick();
++        expect(wrapper.findComponent({ name: "ComboboxRoot" }).props()).toMatchObject({
++            ignoreFilter: true,
++            multiple: true,
++        });
++
++        const input = document.querySelector<HTMLInputElement>('[data-slot="command-input"] input, input')!;
++        input.value = "wkae";
++        input.dispatchEvent(new Event("input", { bubbles: true }));
++        await nextTick();
++        await nextTick();
++        // The host's own ranking decides; the palette filters nothing out.
++        expect(document.querySelectorAll('[role="option"]')).toHaveLength(2);
++
++        document.querySelector<HTMLElement>('[role="option"]')!.click();
++        await nextTick();
++        expect(wrapper.vm.picked).toEqual(["wake"]);
++        wrapper.unmount();
++    });
++
+     /* THE UNCONTROLLED ARM — the one the component always claimed to have and the
+      * one that could not open. `CommandDialogProps extends DialogProps`, so `open`
+      * / `modal` / `unmountOnHide` are bare optional booleans: Vue casts each

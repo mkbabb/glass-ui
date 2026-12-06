@@ -1,0 +1,11 @@
+/* The witness page's own frame: unlayered, so it never reaches into glass's layers. */
+html[data-page="white"] body { background: #fff; }
+html[data-page="black"] body { background: #000; }
+html[data-page="cream"] body { background: #f6efe3; }
+.m-page { min-block-size: 100vh; padding: 48px 16px; display: grid; gap: 24px; align-content: start; justify-items: start; }
+.m-center { place-items: center; align-content: center; }
+.m-btn { padding: 8px 14px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; }
+.m-behind { position: fixed; inset: 0; z-index: 0; padding: 24px; font: 700 44px/1.1 system-ui, sans-serif; color: #111; pointer-events: none; overflow: hidden; }
+html.dark .m-behind { color: #111; }
+.m-front { position: relative; z-index: 1; }
+.m-tall { block-size: 300vh; }

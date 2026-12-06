@@ -1,0 +1,99 @@
+From 93d482b04ba5b506a0bd4f48208e59e969489182 Mon Sep 17 00:00:00 2001
+From: menus <menus@local>
+Date: Sun, 6 Dec 2026 03:46:01 -0500
+Subject: [PATCH] 118: a focus handed back to the Tooltip's trigger after a
+ pointer or touch close leaves the tooltip shut
+
+---
+ src/components/tooltip/Tooltip.vue        |  5 +++++
+ tests/components/tooltip.contract.test.ts | 25 +++++++++++++++++++----
+ 2 files changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/src/components/tooltip/Tooltip.vue b/src/components/tooltip/Tooltip.vue
+index f5facc8..28c1314 100644
+--- a/src/components/tooltip/Tooltip.vue
++++ b/src/components/tooltip/Tooltip.vue
+@@ -26,12 +26,17 @@ defineSlots<{ default?: () => unknown }>();
+ </script>
+ 
+ <template>
++    <!-- A hint opens on a pointer over its trigger or on keyboard focus. A focus handed
++       back after a pointer or touch close (a Dialog's, a Sheet's or a menu's) leaves it
++       shut, as does a tap's own focus; one handed back after Escape opens it, since that
++       reader is on the keyboard. -->
+     <RekaTooltipRoot
+         data-slot="tooltip"
+         :open="open"
+         :default-open="defaultOpen"
+         :delay-duration="delayDuration"
+         :disabled="disabled"
++        ignore-non-keyboard-focus
+         @update:open="emit('update:open', $event)"
+     >
+         <slot />
+diff --git a/tests/components/tooltip.contract.test.ts b/tests/components/tooltip.contract.test.ts
+index e33657d..67afa2f 100644
+--- a/tests/components/tooltip.contract.test.ts
++++ b/tests/components/tooltip.contract.test.ts
+@@ -79,7 +79,7 @@ describe("Tooltip composition contract", () => {
+         const wrapper = mount(TooltipFixture, { attachTo: document.body });
+         const trigger = wrapper.get("button");
+ 
+-        await trigger.trigger("focus");
++        (trigger.element as HTMLElement).focus();
+         await vi.runAllTimersAsync();
+         await nextTick();
+ 
+@@ -87,6 +87,22 @@ describe("Tooltip composition contract", () => {
+         expect(trigger.attributes("aria-describedby")).toBeTruthy();
+     });
+ 
++    it("opens on no focus that is not keyboard focus", async () => {
++        vi.useFakeTimers();
++        const wrapper = mount(TooltipFixture, { attachTo: document.body });
++        const trigger = wrapper.get("button");
++
++        // A focus event on a trigger that does not hold focus, as a script's focus after
++        // a pointer close reaches it: the trigger does not match `:focus-visible`.
++        await trigger.trigger("focus");
++        await vi.runAllTimersAsync();
++        await nextTick();
++
++        expect(trigger.attributes("data-state")).toBe("closed");
++        expect(trigger.attributes("aria-describedby")).toBeUndefined();
++        wrapper.unmount();
++    });
++
+     it("does not synthesize hover for a touch pointer", async () => {
+         vi.useFakeTimers();
+         const wrapper = mount(TooltipFixture);
+@@ -108,7 +124,7 @@ describe("Tooltip composition contract", () => {
+         });
+         const trigger = wrapper.get("button");
+ 
+-        await trigger.trigger("focus");
++        (trigger.element as HTMLElement).focus();
+         await vi.runAllTimersAsync();
+         await nextTick();
+         expect(trigger.attributes("aria-describedby")).toBeTruthy();
+@@ -161,17 +177,18 @@ describe("Tooltip composition contract", () => {
+             global: { stubs: { teleport: false } },
+         });
+         const trigger = wrapper.get("button");
+-        await trigger.trigger("focus");
++        (trigger.element as HTMLElement).focus();
+         await vi.runAllTimersAsync();
+         await nextTick();
+ 
+         expect(
+             wrapper.getComponent(RekaTooltipProvider).props("content"),
+         ).toBeUndefined();
++        // The keyboard-focus rule is the root's own, whatever a consumer passes.
+         expect(wrapper.getComponent(RekaTooltipRoot).props()).toMatchObject({
+             disableClosingTrigger: undefined,
+             disableHoverableContent: undefined,
+-            ignoreNonKeyboardFocus: undefined,
++            ignoreNonKeyboardFocus: true,
+         });
+         expect(trigger.element.tagName).toBe("BUTTON");
+         expect(wrapper.getComponent(RekaTooltipContent).props()).toMatchObject({

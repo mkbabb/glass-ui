@@ -1,0 +1,368 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/menus-1121/trees/r2-base
+
+ ❯ tests/components/menu/contract.test.ts (13 tests | 2 failed) 428ms
+     × closes on the current page's row and sends it no select 28ms
+     × reads the current page's row from a render function's ariaCurrent too 22ms
+ ❯ tests/components/easing.contract.test.ts (34 tests | 2 failed) 583ms
+     × names a seeded curve that is a catalogue curve, and calls any other seed custom 18ms
+     × keeps the plot's role='img' — the selector value.js reads 8ms
+ ❯ tests/components/select/sheet-name.test.ts (3 tests | 2 failed) 214ms
+     × from the trigger's aria-label 89ms
+     × from a label for the trigger 62ms
+stderr | tests/components/command/CommandDialog.test.ts > CommandDialog > hands its attributes to the palette inside it
+[Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected String | Number | Null, got Array  
+  at <CommandDialog modelValue= [] onUpdate:modelValue=fn<onUpdate:modelValue> open=true  ... > 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected String | Number | Null, got Array  
+  at <Command modelValue= [] open=true onUpdate:open=fn  ... > 
+  at <Primitive ref=fn<forwardRef> as-child=false as=undefined  ... > 
+  at <DismissableLayer tabindex="-1" onKeydown=fn<handleKeyDown> inert=undefined  ... > 
+  at <PrimitiveSlot tabindex="-1" onKeydown=fn<handleKeyDown> inert=undefined  ... > 
+  at <Primitive ref_key="currentRef" ref=Ref< undefined > tabindex="-1"  ... > 
+  at <FocusScope as-child="" loop="" trapped=true  ... > 
+  at <DialogContentImpl as=undefined forceMount=true trapFocus=false  ... > 
+  at <DialogContentModal key=0 ref=fn<ref> present=true  ... > 
+  at <Presence present=true force-mount=true inert=undefined  ... > 
+  at <DialogContent onEscapeKeyDown= [ [Function (anonymous)], [Function: refuse] ] onPointerDownOutside= [ [Function (anonymous)], [Function (anonymous)] ] onFocusOutside= [ [Function (anonymous)], [Function: focusOutside] ]  ... > 
+  at <Teleport disabled=false defer=false forceMount=true  ... > 
+  at <DialogPortal force-mount=true > 
+  at <DialogContent surface="glass" dismiss="deliberate" class="command-dialog__content" > 
+  at <DialogRoot data-slot="dialog" open=true onUpdate:open=fn  ... > 
+  at <Dialog origin=undefined open=true onUpdate:open=fn > 
+  at <CommandDialog modelValue= [] onUpdate:modelValue=fn<onUpdate:modelValue> open=true  ... > 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected String | Number | Null, got Array  
+  at <Command modelValue= [] open=true onUpdate:open=fn  ... > 
+  at <Primitive ref=fn<forwardRef> as-child=false as=undefined  ... > 
+  at <DismissableLayer tabindex="-1" onKeydown=fn<handleKeyDown> inert=undefined  ... > 
+  at <PrimitiveSlot tabindex="-1" onKeydown=fn<handleKeyDown> inert=undefined  ... > 
+  at <Primitive ref_key="currentRef" ref=Ref< Proxy({ asChild: [Getter/Setter], as: [Getter/Setter] }) > tabindex="-1"  ... > 
+  at <FocusScope as-child="" loop="" trapped=true  ... > 
+  at <DialogContentImpl as=undefined forceMount=true trapFocus=false  ... > 
+  at <DialogContentModal key=0 ref=fn<ref> present=true  ... > 
+  at <Presence present=true force-mount=true inert=undefined  ... > 
+  at <DialogContent onEscapeKeyDown= [ [Function (anonymous)], [Function: refuse] ] onPointerDownOutside= [ [Function (anonymous)], [Function (anonymous)] ] onFocusOutside= [ [Function (anonymous)], [Function: focusOutside] ]  ... > 
+  at <Teleport disabled=false defer=false forceMount=true  ... > 
+  at <DialogPortal force-mount=true > 
+  at <DialogContent surface="glass" dismiss="deliberate" class="command-dialog__content" > 
+  at <DialogRoot data-slot="dialog" open=true onUpdate:open=fn  ... > 
+  at <Dialog origin=undefined open=true onUpdate:open=fn > 
+  at <CommandDialog modelValue= [] onUpdate:modelValue=fn<onUpdate:modelValue> open=true  ... > 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+ ❯ tests/components/command/CommandDialog.test.ts (3 tests | 2 failed) 117ms
+     × hands its attributes to the palette inside it 27ms
+     × opens uncontrolled and hands reka no `open: false` 20ms
+ ❯ tests/composables/motion/useElementMorph.test.ts (8 tests | 3 failed) 27ms
+     × runs on its row's settle clock rather than four responses 4ms
+     × lets the plate leave from the frame on screen before a reveal from a new trigger 7ms
+     × lets a plate at rest leave before it blooms again 2ms
+ ❯ tests/components/tooltip.contract.test.ts (8 tests | 2 failed) 91ms
+     × opens on no focus that is not keyboard focus 7ms
+     × filters retired provider, root, trigger, and positioning props 14ms
+ ❯ tests/styles/z-tooltip-rung.test.ts (4 tests | 4 failed) 6ms
+     × is above --z-popover 3ms
+     × is above --z-modal 1ms
+     × is above --z-fullscreen 1ms
+     × is above --z-toast 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/easing.contract.test.ts > EasingPicker product contract > names a seeded curve that is a catalogue curve, and calls any other seed custom
+AssertionError: expected 'custom' to be 'ease-in-out' // Object.is equality
+
+Expected: "ease-in-out"
+Received: "custom"
+
+ ❯ tests/components/easing.contract.test.ts:133:49
+    131|             props: { initial: { points: [...bezierPresets["ease-in-out…
+    132|         });
+    133|         expect(named.attributes("data-preset")).toBe("ease-in-out");
+       |                                                 ^
+    134|         named.unmount();
+    135|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  tests/components/easing.contract.test.ts > G-E10 SEAM+NO-META — one published seam, and no tranche archaeology > keeps the plot's role='img' — the selector value.js reads
+AssertionError: the consumer addendum this assertion cites must exist: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/easing.contract.test.ts:809:11
+    807|             ),
+    808|             "the consumer addendum this assertion cites must exist",
+    809|         ).toBe(true);
+       |           ^
+    810|     });
+    811|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  tests/components/tooltip.contract.test.ts > Tooltip composition contract > opens on no focus that is not keyboard focus
+AssertionError: expected 'instant-open' to be 'closed' // Object.is equality
+
+Expected: "closed"
+Received: "instant-open"
+
+ ❯ tests/components/tooltip.contract.test.ts:101:50
+     99|         await nextTick();
+    100|
+    101|         expect(trigger.attributes("data-state")).toBe("closed");
+       |                                                  ^
+    102|         expect(trigger.attributes("aria-describedby")).toBeUndefined();
+    103|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  tests/components/tooltip.contract.test.ts > Tooltip composition contract > filters retired provider, root, trigger, and positioning props
+AssertionError: expected { defaultOpen: false, …(6) } to match object { …(3) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "disableClosingTrigger": undefined,
+    "disableHoverableContent": undefined,
+-   "ignoreNonKeyboardFocus": true,
++   "ignoreNonKeyboardFocus": undefined,
+  }
+
+ ❯ tests/components/tooltip.contract.test.ts:188:63
+    186|         ).toBeUndefined();
+    187|         // The keyboard-focus rule is the root's own, whatever a consu…
+    188|         expect(wrapper.getComponent(RekaTooltipRoot).props()).toMatchO…
+       |                                                               ^
+    189|             disableClosingTrigger: undefined,
+    190|             disableHoverableContent: undefined,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  tests/components/tooltip.contract.test.ts > Tooltip composition contract > filters retired provider, root, trigger, and positioning props
+ FAIL  tests/components/command/CommandDialog.test.ts > CommandDialog > hands its attributes to the palette inside it
+ FAIL  tests/components/command/CommandDialog.test.ts > CommandDialog > opens uncontrolled and hands reka no `open: false`
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  tests/styles/z-tooltip-rung.test.ts > the tooltip's z rung > is above --z-popover
+AssertionError: expected 120 to be greater than 130
+ ❯ tests/styles/z-tooltip-rung.test.ts:15:33
+     13| describe("the tooltip's z rung", () => {
+     14|     it.each(["popover", "modal", "fullscreen", "toast"])("is above --z…
+     15|         expect(rung("tooltip")).toBeGreaterThan(rung(name));
+       |                                 ^
+     16|     });
+     17| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  tests/styles/z-tooltip-rung.test.ts > the tooltip's z rung > is above --z-modal
+AssertionError: expected 120 to be greater than 140
+ ❯ tests/styles/z-tooltip-rung.test.ts:15:33
+     13| describe("the tooltip's z rung", () => {
+     14|     it.each(["popover", "modal", "fullscreen", "toast"])("is above --z…
+     15|         expect(rung("tooltip")).toBeGreaterThan(rung(name));
+       |                                 ^
+     16|     });
+     17| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  tests/styles/z-tooltip-rung.test.ts > the tooltip's z rung > is above --z-fullscreen
+AssertionError: expected 120 to be greater than 150
+ ❯ tests/styles/z-tooltip-rung.test.ts:15:33
+     13| describe("the tooltip's z rung", () => {
+     14|     it.each(["popover", "modal", "fullscreen", "toast"])("is above --z…
+     15|         expect(rung("tooltip")).toBeGreaterThan(rung(name));
+       |                                 ^
+     16|     });
+     17| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  tests/styles/z-tooltip-rung.test.ts > the tooltip's z rung > is above --z-toast
+AssertionError: expected 120 to be greater than 160
+ ❯ tests/styles/z-tooltip-rung.test.ts:15:33
+     13| describe("the tooltip's z rung", () => {
+     14|     it.each(["popover", "modal", "fullscreen", "toast"])("is above --z…
+     15|         expect(rung("tooltip")).toBeGreaterThan(rung(name));
+       |                                 ^
+     16|     });
+     17| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+ FAIL  tests/composables/motion/useElementMorph.test.ts > useElementMorph > runs on its row's settle clock rather than four responses
+AssertionError: expected 1680 to be close to 580, received difference is 1100, but expected 5e-7
+ ❯ tests/composables/motion/useElementMorph.test.ts:201:53
+    199|         morph.play();
+    200|         // `--spring-bloom-settle` is 0.58s; four responses were 1680 …
+    201|         expect(morph.measurement.value?.durationMs).toBeCloseTo(580, 6…
+       |                                                     ^
+    202|         morph.cancel();
+    203|         document.body.replaceChildren();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
+
+ FAIL  tests/composables/motion/useElementMorph.test.ts > useElementMorph > lets the plate leave from the frame on screen before a reveal from a new trigger
+AssertionError: expected 'translate(-120.91754454586196px, -104…' to be 'translate(-125.5864497658309px, -108.…' // Object.is equality
+
+Expected: "translate(-125.5864497658309px, -108.26418083261285px) scale(0.6391193972246239, 0.6752074575021614)"
+Received: "translate(-120.91754454586196px, -104.23926253953617px) scale(0.6525357915348795, 0.6872822123813914)"
+
+ ❯ tests/composables/motion/useElementMorph.test.ts:281:54
+    279|         // The plate fades where it stands, frame by frame, to nothing…
+    280|         expect(leaving.length).toBeGreaterThan(4);
+    281|         for (const f of leaving) expect(f.transform).toBe(live.transfo…
+       |                                                      ^
+    282|         for (let i = 1; i < leaving.length; i++) {
+    283|             expect(leaving[i].opacity).toBeLessThan(leaving[i - 1].opa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/19]⎯
+
+ FAIL  tests/composables/motion/useElementMorph.test.ts > useElementMorph > lets a plate at rest leave before it blooms again
+AssertionError: expected '0' to be '1' // Object.is equality
+
+Expected: "1"
+Received: "0"
+
+ ❯ tests/composables/motion/useElementMorph.test.ts:308:39
+    306|         sourceRef.value = second;
+    307|         morph.play();
+    308|         expect(surface.style.opacity).toBe("1");
+       |                                       ^
+    309|         const frames = framesUntil(raf, surface, 5000, seat.transform);
+    310|         expect(frames[0].transform).toBe("translate(0px, 0px) scale(1,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/19]⎯
+
+ FAIL  tests/components/command/CommandDialog.test.ts > CommandDialog > hands its attributes to the palette inside it
+AssertionError: expected { modelValue: [], open: true, …(17) } to match object { ignoreFilter: true, multiple: true }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ignoreFilter": true,
+-   "multiple": true,
++   "ignoreFilter": false,
++   "multiple": false,
+  }
+
+ ❯ tests/components/command/CommandDialog.test.ts:83:73
+     81|         });
+     82|         await nextTick();
+     83|         expect(wrapper.findComponent({ name: "ComboboxRoot" }).props()…
+       |                                                                         ^
+     84|             ignoreFilter: true,
+     85|             multiple: true,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/19]⎯
+
+ FAIL  tests/components/select/sheet-name.test.ts > a Select's phone sheet names its field > from the trigger's aria-label
+AssertionError: expected undefined to be 'Easing' // Object.is equality
+
+- Expected:
+"Easing"
+
++ Received:
+undefined
+
+ ❯ tests/components/select/sheet-name.test.ts:56:43
+     54|         const plate = await openWith(() => h(SelectTrigger, { "aria-la…
+     55|         const line = plate.querySelector<HTMLElement>("[data-slot='sel…
+     56|         expect(line?.textContent?.trim()).toBe("Easing");
+       |                                           ^
+     57|         expect(plate.getAttribute("aria-labelledby")).toBe(line!.id);
+     58|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/19]⎯
+
+ FAIL  tests/components/select/sheet-name.test.ts > a Select's phone sheet names its field > from a label for the trigger
+AssertionError: expected undefined to be 'Curve' // Object.is equality
+
+- Expected:
+"Curve"
+
++ Received:
+undefined
+
+ ❯ tests/components/select/sheet-name.test.ts:66:87
+     64|             () => [h("label", { for: "curve-field" }, "Curve")],
+     65|         );
+     66|         expect(plate.querySelector("[data-slot='select-name']")?.textC…
+       |                                                                                       ^
+     67|     });
+     68|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/19]⎯
+
+ FAIL  tests/components/menu/contract.test.ts > DropdownMenu contract > closes on the current page's row and sends it no select
+AssertionError: expected [ 'here' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "here",
++ ]
+
+ ❯ tests/components/menu/contract.test.ts:160:29
+    158|         await nextTick();
+    159|         const vm = wrapper.vm as unknown as { executed: string[]; open…
+    160|         expect(vm.executed).toEqual([]);
+       |                             ^
+    161|         expect(vm.open).toBe(false);
+    162|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/19]⎯
+
+ FAIL  tests/components/menu/contract.test.ts > DropdownMenu contract > reads the current page's row from a render function's ariaCurrent too
+AssertionError: expected [ 'here' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "here",
++ ]
+
+ ❯ tests/components/menu/contract.test.ts:179:26
+    177|         document.body.querySelector<HTMLElement>('[role="menuitem"]')!…
+    178|         await nextTick();
+    179|         expect(executed).toEqual([]);
+       |                          ^
+    180|     });
+    181|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/19]⎯
+
+
+ Test Files  7 failed | 2 passed (9)
+      Tests  17 failed | 62 passed (79)
+   Start at  03:17:54
+   Duration  4.21s (transform 1.51s, setup 431ms, import 3.14s, tests 1.48s, environment 1.68s)
+

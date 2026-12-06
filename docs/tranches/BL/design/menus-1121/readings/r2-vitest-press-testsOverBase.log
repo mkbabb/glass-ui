@@ -1,0 +1,55 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/menus-1121/trees/r2-base
+
+ ❯ tests/composables/motion/useDockCtaReceive.test.ts (3 tests | 1 failed) 21ms
+     × reports fine-path geometry and completion inside the selected spring band 7ms
+ ❯ tests/composables/motion/press.test.ts (10 tests | 1 failed) 57ms
+     × holds a press through a pointerleave that keeps the pointer on the control 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/press.test.ts > useLiquidPress > holds a press through a pointerleave that keeps the pointer on the control
+AssertionError: expected 0 to be greater than 0.95
+ ❯ tests/composables/motion/press.test.ts:53:44
+     51|         mounted.result.handlers.onPointerleave(leave(host, { x: 20, y:…
+     52|         await settle();
+     53|         expect(mounted.result.value.value).toBeGreaterThan(0.95);
+       |                                            ^
+     54|
+     55|         // The button comes up elsewhere: the press lets go.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/composables/motion/useDockCtaReceive.test.ts > useDockCtaReceive observables > reports fine-path geometry and completion inside the selected spring band
+AssertionError: expected { phase: 'receiving', …(16) } to match object { phase: 'completed', …(3) }
+(13 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "latencyMs": 430,
++   "latencyMs": null,
+    "path": "fine",
+-   "phase": "completed",
+-   "withinBand": true,
++   "phase": "receiving",
++   "withinBand": null,
+  }
+
+ ❯ tests/composables/motion/useDockCtaReceive.test.ts:141:42
+    139|         await Promise.resolve();
+    140|
+    141|         expect(result.observables.value).toMatchObject({
+       |                                          ^
+    142|             phase: "completed",
+    143|             path: "fine",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 11 passed (13)
+   Start at  03:29:53
+   Duration  405ms (transform 136ms, setup 95ms, import 136ms, tests 78ms, environment 227ms)
+

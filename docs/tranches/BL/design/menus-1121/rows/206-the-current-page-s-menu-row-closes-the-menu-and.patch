@@ -1,0 +1,110 @@
+From bb50644f6286a2dbd8f4ec01a3de398459736c58 Mon Sep 17 00:00:00 2001
+From: menus <menus@local>
+Date: Sun, 6 Dec 2026 03:46:01 -0500
+Subject: [PATCH] 206: the current page's menu row closes the menu and sends no
+ select
+
+---
+ src/components/menu/DropdownMenuItem.vue | 10 ++++-
+ tests/components/menu/contract.test.ts   | 54 +++++++++++++++++++++++-
+ 2 files changed, 62 insertions(+), 2 deletions(-)
+
+diff --git a/src/components/menu/DropdownMenuItem.vue b/src/components/menu/DropdownMenuItem.vue
+index a323f27..316d653 100644
+--- a/src/components/menu/DropdownMenuItem.vue
++++ b/src/components/menu/DropdownMenuItem.vue
+@@ -29,6 +29,14 @@ defineSlots<{ default?: () => unknown }>();
+ const attrs = useAttrs();
+ const forwardedAttrs = computed(() => fixedHostAttrs(attrs));
+ const ItemComp = useMenuPart("Item");
++
++/* The row for the page the reader is on (`aria-current="page"`, or `ariaCurrent` from a
++   render function) takes no choice: the menu closes as on any pick and sends no `select`,
++   so a nav menu does not reload the page it is already on. */
++function onSelect(event: Event): void {
++    if ((attrs["aria-current"] ?? attrs.ariaCurrent) === "page") return;
++    emit("select", event);
++}
+ </script>
+ 
+ <template>
+@@ -41,7 +49,7 @@ const ItemComp = useMenuPart("Item");
+         data-slot="menu-item"
+         :data-inset="inset ? '' : undefined"
+         :class="cn('menu__item interactive-item glass-menu-row', props.class)"
+-        @select="emit('select', $event)"
++        @select="onSelect"
+     >
+         <slot />
+     </component>
+diff --git a/tests/components/menu/contract.test.ts b/tests/components/menu/contract.test.ts
+index 8f720b1..c2b5a81 100644
+--- a/tests/components/menu/contract.test.ts
++++ b/tests/components/menu/contract.test.ts
+@@ -1,6 +1,6 @@
+ import { mount } from "@vue/test-utils";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+-import { defineComponent, nextTick, ref } from "vue";
++import { defineComponent, h, nextTick, ref } from "vue";
+ import {
+     ContextMenu,
+     DropdownMenu,
+@@ -127,6 +127,58 @@ describe("DropdownMenu contract", () => {
+         await vi.waitFor(() => expect(document.activeElement).toBe(trigger.element));
+     });
+ 
++    it("closes on the current page's row and sends it no select", async () => {
++        const Host = defineComponent({
++            components: { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger },
++            setup() {
++                return { open: ref(false), executed: ref<string[]>([]) };
++            },
++            template: `
++                <DropdownMenu :open="open" @update:open="open = $event">
++                    <DropdownMenuTrigger as-child>
++                        <button type="button">Sections</button>
++                    </DropdownMenuTrigger>
++                    <DropdownMenuContent>
++                        <DropdownMenuItem aria-current="page" @select="executed.push('here')">Introduction</DropdownMenuItem>
++                        <DropdownMenuItem @select="executed.push('next')">Methods</DropdownMenuItem>
++                    </DropdownMenuContent>
++                </DropdownMenu>
++            `,
++        });
++        const wrapper = mount(Host, {
++            attachTo: document.body,
++            global: { stubs: { teleport: false } },
++        });
++        mounted.push(wrapper);
++        await openClickMenu(wrapper);
++
++        const [current] = document.body.querySelectorAll<HTMLElement>('[role="menuitem"]');
++        expect(current!.getAttribute("aria-current")).toBe("page");
++        current!.click();
++        await nextTick();
++        const vm = wrapper.vm as unknown as { executed: string[]; open: boolean };
++        expect(vm.executed).toEqual([]);
++        expect(vm.open).toBe(false);
++    });
++
++    it("reads the current page's row from a render function's ariaCurrent too", async () => {
++        const executed: string[] = [];
++        const Host = defineComponent(() => () =>
++            h(DropdownMenu, {}, () => [
++                h(DropdownMenuTrigger, { asChild: true }, () => h("button", { type: "button" }, "Sections")),
++                h(DropdownMenuContent, {}, () => [
++                    h(DropdownMenuItem, { ariaCurrent: "page", onSelect: () => executed.push("here") }, () => "Introduction"),
++                ]),
++            ]),
++        );
++        const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
++        mounted.push(wrapper);
++        await openClickMenu(wrapper);
++        document.body.querySelector<HTMLElement>('[role="menuitem"]')!.click();
++        await nextTick();
++        expect(executed).toEqual([]);
++    });
++
+     it("keeps the context branch to one pointer-anchored portal", async () => {
+         const wrapper = mountMenu("context");
+         const trigger = wrapper.get("button");

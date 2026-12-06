@@ -1,0 +1,189 @@
+From 40f3fdd3d09c6f8e4dd72773a464fd78c029d763 Mon Sep 17 00:00:00 2001
+From: menus <menus@local>
+Date: Sun, 6 Dec 2026 03:46:01 -0500
+Subject: [PATCH] 108: a Select's phone sheet names the field it sets
+
+---
+ src/components/select/SelectContent.vue    | 36 ++++++++++-
+ src/styles/glass/overlay-plate.css         |  6 ++
+ tests/components/select/sheet-name.test.ts | 75 ++++++++++++++++++++++
+ 3 files changed, 115 insertions(+), 2 deletions(-)
+ create mode 100644 tests/components/select/sheet-name.test.ts
+
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index d703fbd..12140fa 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -17,7 +17,7 @@ export interface SelectContentEmits {
+ </script>
+ 
+ <script setup lang="ts">
+-import { computed, shallowRef, useAttrs, watch } from "vue";
++import { computed, shallowRef, useAttrs, useId, watch } from "vue";
+ import {
+     injectSelectRootContext,
+     SelectContent as RekaSelectContent,
+@@ -85,7 +85,9 @@ const { sheet, layer: outsideLayer } = useOverlayOutside(
+  * trigger, never the sheet. */
+ const SHEET_GAP = 8;
+ const EDGE = 16;
+-const seat = shallowRef<{ seated: boolean; padTop: number; foot: number } | null>(null);
++const seat = shallowRef<{ seated: boolean; padTop: number; foot: number; name: string } | null>(
++    null,
++);
+ const restingTrigger = () => restingAnchor(selectRoot?.triggerElement.value);
+ watch(
+     () => sheet.value && (selectRoot?.open.value ?? false),
+@@ -99,10 +101,30 @@ watch(
+             seated,
+             padTop: shown && !seated ? Math.max(EDGE, trigger.bottom + SHEET_GAP) : EDGE,
+             foot: seated ? Math.max(EDGE, trigger.top - SHEET_GAP) : height,
++            name: fieldName(selectRoot?.triggerElement.value),
+         };
+     },
+     { flush: "sync", immediate: true },
+ );
++
++/* A sheet covers the page the field sits in, its label often with it, so it says which
++ * field it sets: the trigger's own name, from `aria-label`, `aria-labelledby` or a
++ * `<label>` for it, set over the list and naming the listbox. A trigger with no name
++ * gets no line. */
++const nameId = useId();
++function fieldName(trigger: HTMLElement | null | undefined): string {
++    if (!trigger) return "";
++    const own = trigger.getAttribute("aria-label")?.trim();
++    if (own) return own;
++    const named = (trigger.getAttribute("aria-labelledby") ?? "")
++        .split(/\s+/)
++        .map((id) => (id ? trigger.ownerDocument.getElementById(id)?.textContent?.trim() : ""))
++        .filter(Boolean)
++        .join(" ");
++    if (named) return named;
++    return (trigger as HTMLButtonElement).labels?.[0]?.textContent?.trim() ?? "";
++}
++const sheetName = computed(() => (sheet.value ? (seat.value?.name ?? "") : ""));
+ const viewportFoot = {
+     getBoundingClientRect: () => {
+         const width = document.documentElement.clientWidth;
+@@ -218,6 +240,7 @@ const dock = useDockParticipation({
+             :data-seated="sheet && seat?.seated ? '' : undefined"
+             :data-plate="sheet ? 'firm' : undefined"
+             :data-open-input="openInput?.input.value"
++            :aria-labelledby="sheetName ? nameId : undefined"
+             :class="
+                 cn(
+                     'relative z-popover overflow-hidden text-popover-foreground glass-reveal',
+@@ -231,6 +254,15 @@ const dock = useDockParticipation({
+             @pointer-down-outside="onPointerDownOutside"
+             @keydown="openInput?.mark('keyboard')"
+         >
++            <div
++                v-if="sheetName"
++                :id="nameId"
++                aria-hidden="true"
++                data-slot="select-name"
++                class="menu__label"
++            >
++                {{ sheetName }}
++            </div>
+             <SelectScrollButton direction="up" />
+             <!-- The viewport is the scroll port AND the fade port: one element, so the
+                  edge feather reads the SAME scroll state reka scrolls. Its inset and
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index 2b99fd5..06b6bd3 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -423,6 +423,12 @@
+     [data-slot="select-content"][data-form="sheet"][data-seated] {
+         inline-size: var(--reka-popper-anchor-width);
+     }
++    /* The sheet's line naming its field sits over the rows' text. */
++    [data-slot="select-name"] {
++        padding-block: 0.5rem 0.125rem;
++        padding-inline: calc(var(--overlay-viewport-inset) + 1.75rem)
++            calc(var(--overlay-viewport-inset) + 0.5rem);
++    }
+     [data-slot="select-viewport"] [role="option"] {
+         border-radius: var(--overlay-option-radius);
+     }
+diff --git a/tests/components/select/sheet-name.test.ts b/tests/components/select/sheet-name.test.ts
+new file mode 100644
+index 0000000..fa7d27a
+--- /dev/null
++++ b/tests/components/select/sheet-name.test.ts
+@@ -0,0 +1,75 @@
++// A Select's phone sheet says which field it sets: the trigger's own name, over the list,
++// naming the listbox. The anchored form has its label beside it and adds no line.
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, h, nextTick, ref, type VNode } from "vue";
++
++import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@glass/components/select";
++
++const mounted: { unmount(): void }[] = [];
++afterEach(() => {
++    for (const w of mounted.splice(0)) w.unmount();
++    vi.restoreAllMocks();
++});
++
++function narrow(matches: boolean) {
++    vi.spyOn(window, "matchMedia").mockImplementation(
++        (query: string) =>
++            ({
++                matches: query === "(width < 30rem)" ? matches : false,
++                media: query,
++                onchange: null,
++                addEventListener: () => {},
++                removeEventListener: () => {},
++                addListener: () => {},
++                removeListener: () => {},
++                dispatchEvent: () => false,
++            }) as unknown as MediaQueryList,
++    );
++}
++
++async function openWith(trigger: () => VNode, before: () => VNode[] = () => []) {
++    const open = ref(false);
++    const Host = defineComponent(() => () => [
++        ...before(),
++        h(Select, { modelValue: "a", open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
++            trigger(),
++            h(SelectContent, {}, () => [
++                h(SelectItem, { value: "a" }, () => "Linear"),
++                h(SelectItem, { value: "b" }, () => "Spring"),
++            ]),
++        ]),
++    ]);
++    mounted.push(mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } }));
++    for (let i = 0; i < 3; i++) await nextTick();
++    open.value = true;
++    await vi.waitFor(() => expect(document.querySelector("[data-slot='select-content']")).not.toBeNull());
++    for (let i = 0; i < 3; i++) await nextTick();
++    return document.querySelector<HTMLElement>("[data-slot='select-content']")!;
++}
++
++describe("a Select's phone sheet names its field", () => {
++    it("from the trigger's aria-label", async () => {
++        narrow(true);
++        const plate = await openWith(() => h(SelectTrigger, { "aria-label": "Easing" }, () => h(SelectValue)));
++        const line = plate.querySelector<HTMLElement>("[data-slot='select-name']");
++        expect(line?.textContent?.trim()).toBe("Easing");
++        expect(plate.getAttribute("aria-labelledby")).toBe(line!.id);
++    });
++
++    it("from a label for the trigger", async () => {
++        narrow(true);
++        const plate = await openWith(
++            () => h(SelectTrigger, { id: "curve-field" }, () => h(SelectValue)),
++            () => [h("label", { for: "curve-field" }, "Curve")],
++        );
++        expect(plate.querySelector("[data-slot='select-name']")?.textContent?.trim()).toBe("Curve");
++    });
++
++    it("adds no line to the anchored form", async () => {
++        narrow(false);
++        const plate = await openWith(() => h(SelectTrigger, { "aria-label": "Easing" }, () => h(SelectValue)));
++        expect(plate.querySelector("[data-slot='select-name']")).toBeNull();
++        expect(plate.hasAttribute("aria-labelledby")).toBe(false);
++    });
++});

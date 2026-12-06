@@ -152,3 +152,14 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
   - D15's hold;
   - the iPhone and Safari reads (the hand-over's touch half, the frost sampler's WebKit lead).
 - **The dwell fold's round 8**, for 11.2.1, launched in the sheets seat (05:10): `wf_c092cdb3-028`.
+- **The 11.2.1 menus lane** (`wf_3efb905d-18a`) closed after three rounds. Its ready rows hold, among them:
+  - the half-fill current row, and a press on it closes the menu;
+  - the chosen row in view, and named seeded curves;
+  - one icon column, and the phone sheet's name;
+  - forced colours, and the settle clock;
+  - the Tooltip opening on keyboard focus only (B9's wider root);
+  - CommandDialog's attrs, and the Command list containing its scroll;
+  - headerClass, the phone sheet clear of its trigger, and the tooltip over a popover.
+- **Row 190** (the firm plate, about 0.2 to 0.8 alpha on every floating surface) breaks value.js's own ink, at about 1.4:1. It goes to 11.3.0 for the owner's look, with a value.js note first.
+- The minors (G-RC1-4/5, G-CH-1/2, PagerDots' #count) are routed to B16.
+- **The 11.2.1 demo lane** (B12) launched in the menus seat (06:00): `wf_8b388fa3-b8f`.

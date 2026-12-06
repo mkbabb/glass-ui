@@ -1,0 +1,72 @@
+From 82b67cecc8577c57f5397433dc1f2a236b40c9a6 Mon Sep 17 00:00:00 2001
+From: menus <menus@local>
+Date: Sun, 6 Dec 2026 03:46:00 -0500
+Subject: [PATCH] 104: a seeded curve that is a catalogue curve keeps its name
+
+---
+ src/components/easing/usePicker.ts       | 17 +++++++++++++++--
+ tests/components/easing.contract.test.ts | 16 ++++++++++++++++
+ 2 files changed, 31 insertions(+), 2 deletions(-)
+
+diff --git a/src/components/easing/usePicker.ts b/src/components/easing/usePicker.ts
+index c75caf0..88d0ef3 100644
+--- a/src/components/easing/usePicker.ts
++++ b/src/components/easing/usePicker.ts
+@@ -142,6 +142,15 @@ export interface UseEasingPickerReturn {
+ 
+ const PRESET_NAMES = Object.keys(bezierPresets);
+ 
++/** The catalogue curve whose four points are these, if one is. */
++function catalogueName(points: BezierPoints): string | undefined {
++    return PRESET_NAMES.find((name) =>
++        bezierPresets[name as keyof typeof bezierPresets].every(
++            (value, i) => Math.abs(value - points[i]!) < 1e-9,
++        ),
++    );
++}
++
+ /** SVG-space leader anchors: handle 0 leaves the curve's start, handle 1 its end. */
+ const LEADER_ANCHORS: readonly CurvePoint[] = [
+     { x: 0, y: 1 },
+@@ -263,8 +272,12 @@ export function useEasingPicker(
+ 
+     // A seeded quad is authored input like any other: it goes through the SAME clamp
+     // the pointer and the keyboard go through, so an out-of-band `initial` is
+-    // normalized once at construction rather than rendered and corrected later.
+-    if (seedPoints) {
++    // normalized once at construction rather than rendered and corrected later. A seed
++    // that is a catalogue curve is that curve, under its name.
++    const seedName = seedPoints && catalogueName(seedPoints);
++    if (seedName) {
++        selectPreset(seedName);
++    } else if (seedPoints) {
+         setHandle(0, seedPoints[0], seedPoints[1]);
+         setHandle(1, seedPoints[2], seedPoints[3]);
+     }
+diff --git a/tests/components/easing.contract.test.ts b/tests/components/easing.contract.test.ts
+index 488d2ea..8cc22dc 100644
+--- a/tests/components/easing.contract.test.ts
++++ b/tests/components/easing.contract.test.ts
+@@ -125,6 +125,22 @@ describe("EasingPicker product contract", () => {
+         wrapper.unmount();
+     });
+ 
++    it("names a seeded curve that is a catalogue curve, and calls any other seed custom", () => {
++        const named = mount(EasingPicker, {
++            attachTo: document.body,
++            props: { initial: { points: [...bezierPresets["ease-in-out"]] } },
++        });
++        expect(named.attributes("data-preset")).toBe("ease-in-out");
++        named.unmount();
++
++        const custom = mount(EasingPicker, {
++            attachTo: document.body,
++            props: { initial: { points: [0.3, 0.2, 0.4, 0.9] } },
++        });
++        expect(custom.attributes("data-preset")).toBe("custom");
++        custom.unmount();
++    });
++
+     it("normalizes an out-of-band `initial` through the same clamp the pointer uses", () => {
+         const wrapper = mount(EasingPicker, {
+             attachTo: document.body,

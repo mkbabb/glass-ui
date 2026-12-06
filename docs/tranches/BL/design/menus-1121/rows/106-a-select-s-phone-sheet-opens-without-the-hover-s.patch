@@ -1,0 +1,100 @@
+From 0d68dfaf62d5aba3b609204a5932bc6927443c8e Mon Sep 17 00:00:00 2001
+From: menus <menus@local>
+Date: Sun, 6 Dec 2026 04:47:39 -0500
+Subject: [PATCH] 106: a Select's phone sheet opens without the hover scroll
+ buttons, and cn keeps each class string's result
+
+---
+ src/components/_shared/class-names.ts       | 16 ++++++++++++-
+ src/components/select/SelectContent.vue     |  8 +++++--
+ tests/components/select/sheet-plate.test.ts | 25 +++++++++++++++++++++
+ 3 files changed, 46 insertions(+), 3 deletions(-)
+
+diff --git a/src/components/_shared/class-names.ts b/src/components/_shared/class-names.ts
+index 05be6fd..7bd6578 100644
+--- a/src/components/_shared/class-names.ts
++++ b/src/components/_shared/class-names.ts
+@@ -39,9 +39,23 @@ export type ClassValue =
+  * `tests/components/_shared/classNames.test.ts` reads the roster to hold it.]
+  */
+ export function cn(...inputs: ClassValue[]): string {
+-    return dedupClasses(joinClassValues(...inputs));
++    const joined = joinClassValues(...inputs);
++    let out = deduped.get(joined);
++    if (out === undefined) {
++        out = dedupClasses(joined);
++        if (deduped.size >= DEDUPED_MAX) deduped.clear();
++        deduped.set(joined, out);
++    }
++    return out;
+ }
+ 
++/* The same joined string always comes out the same, and a component's classes repeat
++ * across its instances and renders, so each result is kept: a list of eighteen rows walks
++ * the conflict table once, not eighteen times. The store is bounded; when it fills it
++ * starts again. */
++const DEDUPED_MAX = 1024;
++const deduped = new Map<string, string>();
++
+ /** Normalize Vue-compatible class values without shipping a runtime class helper. */
+ export function joinClassValues(...inputs: ClassValue[]): string {
+     const classes: string[] = [];
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index 12140fa..7b08f99 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -263,7 +263,11 @@ const dock = useDockParticipation({
+             >
+                 {{ sheetName }}
+             </div>
+-            <SelectScrollButton direction="up" />
++            <!-- The scroll buttons serve a mouse resting over the anchored list. The phone
++                 sheet scrolls by touch and wheel, and its fade edges show there is more, so it
++                 opens without them: on an overflowing sheet they were a mount in its first
++                 frame and a row of its room. -->
++            <SelectScrollButton v-if="!sheet" direction="up" />
+             <!-- The viewport is the scroll port AND the fade port: one element, so the
+                  edge feather reads the SAME scroll state reka scrolls. Its inset and
+                  the option corner derived from it are precompiled together in
+@@ -281,7 +285,7 @@ const dock = useDockParticipation({
+             >
+                 <slot />
+             </RekaSelectViewport>
+-            <SelectScrollButton direction="down" />
++            <SelectScrollButton v-if="!sheet" direction="down" />
+         </RekaSelectContent>
+     </RekaSelectPortal>
+ </template>
+diff --git a/tests/components/select/sheet-plate.test.ts b/tests/components/select/sheet-plate.test.ts
+index 9f665c2..0668e79 100644
+--- a/tests/components/select/sheet-plate.test.ts
++++ b/tests/components/select/sheet-plate.test.ts
+@@ -118,3 +118,28 @@ describe("a dock menu at sheet width takes the firm plate", () => {
+         expect(plate!.hasAttribute("data-plate")).toBe(false);
+     });
+ });
++
++describe("the Select sheet form opens without the hover scroll buttons", () => {
++    async function scrollButtons(phone: boolean) {
++        narrow(phone);
++        const open = ref(false);
++        const Host = defineComponent(() => () =>
++            h(Select, { modelValue: "a", open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
++                h(SelectTrigger, { "aria-label": "Pick" }, () => h(SelectValue)),
++                h(SelectContent, {}, () => [h(SelectItem, { value: "a" }, () => "A")]),
++            ]),
++        );
++        // A stub renders whether or not the list overflows, which jsdom cannot lay out.
++        mounted.push(mount(Host, { attachTo: document.body, global: { stubs: { teleport: false, SelectScrollButton: true } } }));
++        await settleOpen();
++        open.value = true;
++        await settleOpen();
++        return document.querySelectorAll("select-scroll-button-stub").length;
++    }
++
++    it("renders none in the sheet form and both in the anchored form", async () => {
++        expect(await scrollButtons(true)).toBe(0);
++        for (const w of mounted.splice(0)) w.unmount();
++        expect(await scrollButtons(false)).toBe(2);
++    });
++});

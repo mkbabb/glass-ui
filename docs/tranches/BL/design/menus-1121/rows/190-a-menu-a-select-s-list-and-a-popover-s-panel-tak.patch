@@ -1,0 +1,79 @@
+From 61976330a2286b4fdb9ad453f2018d2c62117ec9 Mon Sep 17 00:00:00 2001
+From: menus <menus@local>
+Date: Sun, 6 Dec 2026 03:46:01 -0500
+Subject: [PATCH] 190: a menu, a Select's list and a Popover's panel take the
+ firm plate's level and muted ink, so the page behind never reads through
+
+---
+ src/styles/glass/surface-axis.css | 43 +++++++++++++++++++++++++++----
+ 1 file changed, 38 insertions(+), 5 deletions(-)
+
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index c723b1d..eb771c9 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -105,26 +105,59 @@
+        lightness, which holds over a black page on the highlighted row, the darkest
+        ground the plate takes. `:where()` keeps the seat at zero specificity, so the
+        bright-backdrop lift and the contrast-color() flip in ladder.css still win
+-       where they engage. */
++       where they engage.
++
++       At every width a menu, a Select's list and a Popover's panel take the firm
++       level and its muted ink as well, and keep their own rung and blur. At glass's
++       level their plate passed 78 to 82 % of the page behind it: a dark headline read
++       through a light menu, and a dark menu over a light page set its row names at
++       1.3:1. Their level sits at zero specificity, so a site's own level wins, and the
++       brackets firm them with the firm plate. */
+     [data-plate="firm"] {
+         --glass-veil-tier: var(--glass-veil-overlay);
+         --glass-level: 0.25;
+         backdrop-filter: var(--glass-blur-overlay);
+     }
+-    :where([data-plate="firm"]) {
++    :where(
++        .glass-overlay-plate[data-reveal="menu"],
++        .glass-overlay-plate[data-reveal="overlay"],
++        [data-slot="select-content"]
++    ) {
++        --glass-level: 0.25;
++    }
++    :where(
++        [data-plate="firm"],
++        .glass-overlay-plate[data-reveal="menu"],
++        .glass-overlay-plate[data-reveal="overlay"],
++        [data-slot="select-content"]
++    ) {
+         --muted-foreground: hsl(28 25% 22%);
+         --muted-foreground-strong: var(--muted-foreground);
+     }
+-    :where(.dark [data-plate="firm"]) {
++    :where(
++        .dark
++            :is(
++                [data-plate="firm"],
++                .glass-overlay-plate[data-reveal="menu"],
++                .glass-overlay-plate[data-reveal="overlay"],
++                [data-slot="select-content"]
++            )
++    ) {
+         --muted-foreground: var(--on-glass-muted-strong);
+     }
+     @media (prefers-contrast: more) {
+-        [data-plate="firm"] {
++        [data-plate="firm"],
++        .glass-overlay-plate[data-reveal="menu"],
++        .glass-overlay-plate[data-reveal="overlay"],
++        [data-slot="select-content"] {
+             --glass-level: 0.1;
+         }
+     }
+     @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+-        [data-plate="firm"] {
++        [data-plate="firm"],
++        .glass-overlay-plate[data-reveal="menu"],
++        .glass-overlay-plate[data-reveal="overlay"],
++        [data-slot="select-content"] {
+             --glass-level: 0;
+             backdrop-filter: none;
+         }

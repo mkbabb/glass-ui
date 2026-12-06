@@ -1,0 +1,192 @@
+From 7cf345acd56b7f02ee64f97c8f1f49b12c4fd717 Mon Sep 17 00:00:00 2001
+From: menus <menus@local>
+Date: Sun, 6 Dec 2026 03:46:01 -0500
+Subject: [PATCH] 247: a tooltip stands above a popover, a Dialog and a toast;
+ the double click that opens a confirm leaves it open
+
+---
+ src/components/dialog/DialogContent.vue       | 20 ++++-
+ src/styles/tokens/scheme-motion.css           |  5 +-
+ .../dialog/dialog-trailing-press.test.ts      | 90 +++++++++++++++++++
+ tests/styles/z-tooltip-rung.test.ts           | 17 ++++
+ 4 files changed, 130 insertions(+), 2 deletions(-)
+ create mode 100644 tests/components/dialog/dialog-trailing-press.test.ts
+ create mode 100644 tests/styles/z-tooltip-rung.test.ts
+
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index f745df8..fd3b4e7 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -310,6 +310,24 @@ function refuse(event: Event) {
+     event.preventDefault();
+     rebuffCount.value += 1;
+ }
++// A double click opens a confirm on its first press and lands its second on the scrim a few
++// ms later. WebKit has armed reka's outside press by then (Chromium has not), so the opening
++// gesture dismissed its own confirm. `deliberate` refuses an outside press for one
++// double-click window from the open, with no rebuff cue; Esc and every later press dismiss.
++const DOUBLE_CLICK_MS = 500;
++let openedAt = -Infinity;
++watch(
++    () => dialogRoot.open.value,
++    (open) => {
++        if (open) openedAt = performance.now();
++    },
++    { immediate: true, flush: "sync" },
++);
++function refuseOutside(event: Event) {
++    if (props.dismiss === "deliberate" && performance.now() - openedAt < DOUBLE_CLICK_MS)
++        event.preventDefault();
++    else refuse(event);
++}
+ 
+ const forwarded = useForwardPropsEmits(delegatedProps, emits);
+ 
+@@ -405,7 +423,7 @@ const contentClass = computed(() =>
+             :data-scroll="props.scroll ? '' : undefined"
+             :data-motion="motionAxis.dataMotion.value"
+             @escape-key-down="refuse"
+-            @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event) || refuse($event)"
++            @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event) || refuseOutside($event)"
+             @focus-outside="shadow.focusOutside"
+             @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
+         >
+diff --git a/src/styles/tokens/scheme-motion.css b/src/styles/tokens/scheme-motion.css
+index ec23316..cb0a807 100644
+--- a/src/styles/tokens/scheme-motion.css
++++ b/src/styles/tokens/scheme-motion.css
+@@ -182,11 +182,14 @@
+        W-OVERLAY, D-16). The hover arm of the popover union has always painted
+        `z-popover`, because a hover preview IS a popover here (one sealed
+        component, two reka roots); a rung nobody stands on is not a rung. */
+-    --z-tooltip: 120;
+     --z-popover: 130;
+     --z-modal: 140;
+     --z-fullscreen: 150;
+     --z-toast: 160;
++    /* A hint names its trigger, and its trigger can sit in any surface above: a popover,
++       a modal Dialog, a fullscreen layer or a toast. So it stands above all of them. At
++       120 a hint from a control inside a popover or a Dialog opened under the plate. */
++    --z-tooltip: 170;
+     --z-toggle: 999;
+     --z-max: 9999;
+ }
+diff --git a/tests/components/dialog/dialog-trailing-press.test.ts b/tests/components/dialog/dialog-trailing-press.test.ts
+new file mode 100644
+index 0000000..4ecdbc0
+--- /dev/null
++++ b/tests/components/dialog/dialog-trailing-press.test.ts
+@@ -0,0 +1,90 @@
++// The trailing press of a double click. A double click opens a confirm on its first press
++// and lands its second on the scrim a few ms later; `deliberate` refuses that press for one
++// double-click window from the open, and a later outside press dismisses as before. `free`
++// takes the same press as a dismissal.
++
++import { mount, type VueWrapper } from "@vue/test-utils";
++import { defineComponent, h, nextTick, shallowRef } from "vue";
++import { afterEach, describe, expect, it, vi } from "vitest";
++
++import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@glass/components/dialog";
++
++let clock = 1000;
++let current: VueWrapper | null = null;
++
++function host(dismiss: "free" | "deliberate") {
++    const open = shallowRef(false);
++    const closed = vi.fn();
++    const Host = defineComponent({
++        setup: () => () =>
++            h(
++                Dialog,
++                {
++                    open: open.value,
++                    "onUpdate:open": (next: boolean) => {
++                        if (!next) closed();
++                        open.value = next;
++                    },
++                },
++                () => [
++                    h(DialogContent, { dismiss }, () => [
++                        h(DialogTitle, () => "Delete the row?"),
++                        h(DialogDescription, () => "It cannot be undone."),
++                    ]),
++                ],
++            ),
++    });
++    current = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
++    return { open, closed };
++}
++
++const press = () =>
++    document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true }));
++
++async function opened(t: ReturnType<typeof host>) {
++    t.open.value = true;
++    await nextTick();
++    await nextTick();
++    // reka arms its outside press a task after the open.
++    await new Promise((resolve) => setTimeout(resolve, 20));
++}
++
++afterEach(() => {
++    try {
++        current?.unmount();
++    } catch {
++        /* a portal torn down mid-exit */
++    }
++    current = null;
++    vi.restoreAllMocks();
++});
++
++describe("the press that ends the opening double click", () => {
++    it("leaves a deliberate confirm open, and a later outside press dismisses it", async () => {
++        vi.spyOn(performance, "now").mockImplementation(() => clock);
++        clock = 1000;
++        const t = host("deliberate");
++        await opened(t);
++
++        clock = 1120;
++        press();
++        await new Promise((resolve) => setTimeout(resolve, 20));
++        expect(t.closed).not.toHaveBeenCalled();
++        expect(t.open.value).toBe(true);
++
++        clock = 1700;
++        press();
++        await vi.waitFor(() => expect(t.closed).toHaveBeenCalledTimes(1));
++    });
++
++    it("dismisses a free dialog on the same press", async () => {
++        vi.spyOn(performance, "now").mockImplementation(() => clock);
++        clock = 1000;
++        const t = host("free");
++        await opened(t);
++
++        clock = 1120;
++        press();
++        await vi.waitFor(() => expect(t.closed).toHaveBeenCalledTimes(1));
++    });
++});
+diff --git a/tests/styles/z-tooltip-rung.test.ts b/tests/styles/z-tooltip-rung.test.ts
+new file mode 100644
+index 0000000..97f5db0
+--- /dev/null
++++ b/tests/styles/z-tooltip-rung.test.ts
+@@ -0,0 +1,17 @@
++// A hint stands above every surface its trigger can sit in.
++import { readFileSync } from "node:fs";
++import { resolve } from "node:path";
++import { describe, expect, it } from "vitest";
++
++const css = readFileSync(resolve(__dirname, "../../src/styles/tokens/scheme-motion.css"), "utf8");
++const rung = (name: string): number => {
++    const match = new RegExp(`--z-${name}:\\s*(-?\\d+);`).exec(css);
++    if (!match) throw new Error(`--z-${name} is not declared`);
++    return Number(match[1]);
++};
++
++describe("the tooltip's z rung", () => {
++    it.each(["popover", "modal", "fullscreen", "toast"])("is above --z-%s", (name) => {
++        expect(rung("tooltip")).toBeGreaterThan(rung(name));
++    });
++});

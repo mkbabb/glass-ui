@@ -1,0 +1,86 @@
+From 0f888e239591f5b8da458fd623ac80c795f15085 Mon Sep 17 00:00:00 2001
+From: menus <menus@local>
+Date: Sun, 6 Dec 2026 03:46:01 -0500
+Subject: [PATCH] 110: the highlighted row shows under forced colours; the
+ spectrum thumb reads --corner-shape-thumb; two test headers lose their stamps
+
+---
+ src/components/_shared/menu/menu.css            | 11 +++++++++++
+ src/styles/glass/squircle.css                   |  3 +++
+ src/styles/theme/radius.css                     |  6 +++---
+ tests/components/select/open-input.test.ts      |  2 +-
+ tests/styles/overlay-plate-inline-bound.test.ts |  2 +-
+ 5 files changed, 19 insertions(+), 5 deletions(-)
+
+diff --git a/src/components/_shared/menu/menu.css b/src/components/_shared/menu/menu.css
+index f62bfb0..5a7c14e 100644
+--- a/src/components/_shared/menu/menu.css
++++ b/src/components/_shared/menu/menu.css
+@@ -70,6 +70,17 @@
+         outline: none;
+     }
+ 
++    /* UNDER FORCED COLOURS the system paints every row's background, so the highlight's
++       fill is gone and, after a pointer open, so is the ring. The row the list is on
++       takes the system's highlight colour as an outline instead. */
++    @media (forced-colors: active) {
++        [data-open-input="pointer"] .glass-menu-row:focus-visible,
++        .glass-menu-row[data-highlighted] {
++            outline: 2px solid Highlight;
++            outline-offset: -2px;
++        }
++    }
++
+     /* G7 HOVER GUARD at the menu-row seat. `:hover` latches on a coarse pointer and
+        stays latched until something else is tapped, so an unguarded hover rung paints a
+        tapped row as permanently pointed-at. The touch answer here is `[data-highlighted]`
+diff --git a/src/styles/glass/squircle.css b/src/styles/glass/squircle.css
+index 92fae06..207658a 100644
+--- a/src/styles/glass/squircle.css
++++ b/src/styles/glass/squircle.css
+@@ -47,6 +47,9 @@
+         .configurator {
+             corner-shape: var(--corner-shape-panel);
+         }
++        .glass-slider[data-variant="spectrum"] .slider-thumb {
++            corner-shape: var(--corner-shape-thumb);
++        }
+     }
+ }
+ /* `.floating-panel` (its recipe RETIRED with
+diff --git a/src/styles/theme/radius.css b/src/styles/theme/radius.css
+index 2f88842..e4ef04b 100644
+--- a/src/styles/theme/radius.css
++++ b/src/styles/theme/radius.css
+@@ -277,8 +277,8 @@
+        overlay utility (0-consumer clean break). */
+     /* The spectrum slider's track-height thumb reads as a SQUIRCLE
+        (the iOS color-picker idiom). It rides the same --corner-k-squircle
+-       vocabulary; @supports-gated in [2026-08-08 · BK #35 W-SLIDER:
+-       ~~Slider.vue~~ → slider/styles.css] over a --radius-* round
+-       fallback. A consumer dials it to round (a circular knob) or to soft. */
++       vocabulary; @supports-gated in glass/squircle.css, the one register
++       of corner-shape forks, over a --radius-* round fallback. A consumer
++       dials it to round (a circular knob) or to soft. */
+     --corner-shape-thumb:   superellipse(var(--corner-k-squircle));
+ }
+diff --git a/tests/components/select/open-input.test.ts b/tests/components/select/open-input.test.ts
+index 2af5df6..213d5d1 100644
+--- a/tests/components/select/open-input.test.ts
++++ b/tests/components/select/open-input.test.ts
+@@ -1,4 +1,4 @@
+-// O-214 — after a pointer open, the highlight alone marks the checked row.
++// After a pointer open, the highlight alone marks the checked row.
+ //
+ // reka focuses the checked row by script on every open, and the engines report that
+ // focus as `:focus-visible` after a pointer open (the trigger's own mouse focus was
+diff --git a/tests/styles/overlay-plate-inline-bound.test.ts b/tests/styles/overlay-plate-inline-bound.test.ts
+index 0ca730b..50bc146 100644
+--- a/tests/styles/overlay-plate-inline-bound.test.ts
++++ b/tests/styles/overlay-plate-inline-bound.test.ts
+@@ -1,4 +1,4 @@
+-// O-212 with O-213's overlay cap — ONE inline bound for the plate and the rows inside it.
++// One inline bound for the plate and the rows inside it.
+ //
+ // 11.0.0 capped the Select plate at `min(22rem, 100vw - 2rem)` while the viewport inside
+ // was forced to the trigger's width, so a trigger wider than 22rem pushed every row past

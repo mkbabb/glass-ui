@@ -1,0 +1,200 @@
+From 389dbae1a80ef6e6e0eab5c253f95d13b89940e9 Mon Sep 17 00:00:00 2001
+From: menus <menus@local>
+Date: Sun, 6 Dec 2026 03:04:55 -0500
+Subject: [PATCH] 120: every :has() rule names a subject; the grasp register
+ keys on its host
+
+---
+ src/components/dock/GlassDock.vue |  4 +-
+ src/styles/glass/grasp.css        | 24 ++++----
+ tests/styles/has-subject.test.ts  | 96 +++++++++++++++++++++++++++++++
+ 3 files changed, 111 insertions(+), 13 deletions(-)
+ create mode 100644 tests/styles/has-subject.test.ts
+
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index 9db401c..642f41f 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -672,7 +672,7 @@ defineExpose({
+             reads their presence, so nothing here needs a releasing flag. The edge is
+             `graspHeld` (a pointer down on a descendant), never the posture count.
+         -->
+-        <div class="dock-plate" aria-hidden="true" :data-held="graspHeld || undefined">
++        <div class="dock-plate glass-grasp-host" aria-hidden="true" :data-held="graspHeld || undefined">
+             <template v-if="grasping">
+                 <span class="glass-grasp-carrier" data-grasp="rest"></span>
+                 <span
+@@ -844,7 +844,7 @@ defineExpose({
+             <div ref="capsuleEl" class="dock-persistent dock-capsule" @keydown="onFullKeydown">
+                 <slot name="capsule" />
+             </div>
+-            <div class="dock-plate dock-capsule-plate" aria-hidden="true" :data-held="graspHeld || undefined">
++            <div class="dock-plate dock-capsule-plate glass-grasp-host" aria-hidden="true" :data-held="graspHeld || undefined">
+                 <template v-if="grasping">
+                     <span class="glass-grasp-carrier" data-grasp="rest"></span>
+                     <span
+diff --git a/src/styles/glass/grasp.css b/src/styles/glass/grasp.css
+index 3197470..c4e9b73 100644
+--- a/src/styles/glass/grasp.css
++++ b/src/styles/glass/grasp.css
+@@ -14,12 +14,14 @@
+    and 1.625× blur for minutes at a time with nobody touching anything. Direct
+    manipulation or nothing.
+ 
+-   THE OPT-IN IS THE CARRIERS, NOT A CLASS LIST. A consumer mounts the two filter-only
+-   carriers as DIRECT CHILDREN of the plate it wants graspable and flips `[data-held]`
+-   on that same plate. Every rule below is gated on `:has(> .glass-grasp-carrier[data-
+-   grasp="grasp"])`, so it needs no rung class to reach a surface — which is why it can
+-   reach the SHIPPED consumer at all, the dock's `.dock-plate`, a composed plate
+-   carrying no rung class. It is INERT on a
++   THE OPT-IN IS THE CARRIERS ON A HOST. A host carries `.glass-grasp-host`, mounts the
++   two filter-only carriers as DIRECT CHILDREN of itself and flips `[data-held]` on
++   itself. Every rule below is gated on `:has(> .glass-grasp-carrier[data-grasp=
++   "grasp"])`, so it needs no rung class to reach a surface — which is why it can reach
++   the SHIPPED consumer at all, the dock's `.dock-plate`, a composed plate carrying no
++   rung class. The host class is each rule's subject: a `:has()` with no subject is
++   tested against every element of the page on every insertion, and this one only
++   against hosts. It is INERT on a
+    surface that has not mounted the carriers: the host's filter is suppressed only
+    where a carrier is actually there to carry it, so a bare `[data-held]` cannot
+    flatten a naive binding.
+@@ -96,7 +98,7 @@
+        BOX under `:hover`/`:active`/`[data-held]`, so on a vertical dock it is armed for
+        the whole grasp. Nothing in the register depends on the answer; the horizontal
+        dock carries no such hint. */
+-    :has(> .glass-grasp-carrier[data-grasp="grasp"]) {
++    .glass-grasp-host:has(> .glass-grasp-carrier[data-grasp="grasp"]) {
+         backdrop-filter: none;
+     }
+ 
+@@ -116,7 +118,7 @@
+        plate: `@utility glass-plate` composes both names as the veil's alpha (the clamp
+        in glass/veil.css), and a host that paints a tinted mix instead declares
+        `--glass-veil-rest: 1` and scales its strength by the rung. */
+-    [data-held]:has(> .glass-grasp-carrier[data-grasp="grasp"]) {
++    .glass-grasp-host[data-held]:has(> .glass-grasp-carrier[data-grasp="grasp"]) {
+         --glass-veil-rung: calc(var(--glass-veil-rest) * 0.6);
+     }
+ 
+@@ -179,16 +181,16 @@
+        spring is within 0.1 %, and a fade on it would last twice as long. The ink lerps across the same envelope and lands on
+        `--glass-veil-rest` — the SAME value the plate resolves once the carriers
+        unmount, so the unmount is value-identical and there is no step at the end. */
+-    :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"])
++    .glass-grasp-host:not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"])
+         > .glass-grasp-carrier[data-grasp="rest"] {
+         opacity: 1;
+     }
+-    :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"])
++    .glass-grasp-host:not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"])
+         > .glass-grasp-carrier[data-grasp="grasp"] {
+         opacity: 0;
+         transition: opacity calc(0.21s * var(--motion-tempo)) var(--ease-standard);
+     }
+-    :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"]) {
++    .glass-grasp-host:not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"]) {
+         --glass-veil-rung: var(--glass-veil-rest);
+         transition: --glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard);
+     }
+diff --git a/tests/styles/has-subject.test.ts b/tests/styles/has-subject.test.ts
+new file mode 100644
+index 0000000..b84a68c
+--- /dev/null
++++ b/tests/styles/has-subject.test.ts
+@@ -0,0 +1,96 @@
++// Every `:has()` rule names a subject: a `:has()` the engine cannot tie to a class,
++// an attribute, an id or a type is tested against every element of the page, and each
++// insertion anywhere restyles through it.
++import { readdirSync, readFileSync, statSync } from "node:fs";
++import { join, resolve } from "node:path";
++import { describe, expect, it } from "vitest";
++
++const SRC = resolve(__dirname, "../../src");
++
++function cssFiles(dir: string): string[] {
++    return readdirSync(dir).flatMap((name) => {
++        const path = join(dir, name);
++        if (statSync(path).isDirectory()) return cssFiles(path);
++        return path.endsWith(".css") ? [path] : [];
++    });
++}
++
++/** Removes every balanced `name(...)` group from a compound. */
++function strip(compound: string, name: string): string {
++    let out = compound;
++    for (let at = out.indexOf(`${name}(`); at !== -1; at = out.indexOf(`${name}(`)) {
++        let depth = 0;
++        let end = at + name.length;
++        for (; end < out.length; end += 1) {
++            if (out[end] === "(") depth += 1;
++            if (out[end] === ")" && --depth === 0) break;
++        }
++        out = out.slice(0, at) + out.slice(end + 1);
++    }
++    return out;
++}
++
++/** A compound the engine can key a rule on, or reject it by its ancestors. */
++const keyed = (compound: string): boolean =>
++    /[.#[]|^[a-z]|:root/i.test(strip(strip(compound, ":has"), ":not"));
++
++/** Splits at top-level commas, or at top-level combinators. */
++function split(selector: string, at: RegExp): string[] {
++    const parts: string[] = [];
++    let depth = 0;
++    let current = "";
++    for (const char of selector) {
++        if (char === "(" || char === "[") depth += 1;
++        if (char === ")" || char === "]") depth -= 1;
++        if (depth === 0 && at.test(char)) {
++            if (current.trim()) parts.push(current.trim());
++            current = "";
++            continue;
++        }
++        current += char;
++    }
++    if (current.trim()) parts.push(current.trim());
++    return parts;
++}
++
++function unbounded(css: string): string[] {
++    const text = css.replace(/\/\*[\s\S]*?\*\//g, "");
++    const found: string[] = [];
++    for (const [, prelude] of text.matchAll(/([^{};]+)\{/g)) {
++        if (prelude.trim().startsWith("@") || !prelude.includes(":has(")) continue;
++        for (const complex of split(prelude, /,/)) {
++            const compounds = split(complex, /[\s>+~]/);
++            compounds.forEach((compound, i) => {
++                if (!compound.includes(":has(")) return;
++                const last = compounds.length - 1;
++                // Keyed itself; or the rule's subject is keyed and this compound only
++                // qualifies it; or a keyed compound encloses it.
++                const bound =
++                    keyed(compound) ||
++                    (i < last && keyed(compounds[last]!)) ||
++                    (i > 0 && keyed(compounds[i - 1]!));
++                if (!bound) found.push(complex.replace(/\s+/g, " "));
++            });
++        }
++    }
++    return found;
++}
++
++describe(":has() rules", () => {
++    it("each name a subject the engine can key the rule on", () => {
++        const offenders = cssFiles(SRC).flatMap((file) =>
++            unbounded(readFileSync(file, "utf8")).map(
++                (selector) => `${file.slice(SRC.length + 1)}: ${selector}`,
++            ),
++        );
++        expect(offenders, offenders.join("\n")).toEqual([]);
++    });
++
++    it("reads a subjectless rule as one", () => {
++        expect(unbounded(":has(> .x) { color: red }")).toHaveLength(1);
++        expect(unbounded(":not([data-held]):has(> .x) { color: red }")).toHaveLength(1);
++        expect(unbounded(".host:has(> .x) { color: red }")).toHaveLength(0);
++        expect(unbounded(":not([a]):has(> .x) > .x { color: red }")).toHaveLength(0);
++        expect(unbounded(".b > :not(svg, :has(svg)) { color: red }")).toHaveLength(0);
++    });
++});
