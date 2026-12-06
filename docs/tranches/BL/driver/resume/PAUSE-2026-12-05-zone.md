@@ -51,3 +51,14 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
   - `BM/driver/bm-13-field.js` from `wf_a687947a-972`: rounds 1 and 2 replay and build 3 reruns, reading its partial work.
 - The wedding desk paused at 04:41 (`wf_581c47a6-2d2`; its record is `~/Documents/wedding-venue-scout/RESUME-2026-11-30.md`) and holds 0 seats.
 - Glass holds 0 seats.
+
+## 2026-12-05 23:26 to 23:27: resumed after the reboot
+
+- The owner rebooted (uptime from about 13:00). The kernel zone reads 1,477, and the guard admits runs. CI on `3c9481d29` is green.
+- The owner, at about 23:25: "Continue. Re-deploy all workflows."
+- **Resumed by run ID:**
+  - the dwell fold's round 4 (`wf_890d3ea7-727`, task `wumlk8ddv`): build 4 replays and critic 4 reruns;
+  - B21 (`wf_a687947a-972`, task `wttqy3zxz`): build 3 reruns, told the census critic's truncation-order reading.
+- **Ruling (23:27):** rc.5 is cut now from the ten landed rows, without waiting on the dwell fold. About 19 hours went to the zone pause, and atlas's 9 December is the bound. The dwell fold lands for 11.2.0 final if its round 4 holds, else 11.2.1. The rc.5 release seat was launched as an Opus agent; its record goes to `driver/release/rc5/RECORD.md`.
+- **The census's round 2 launched:** `bl-1200-census-r2.js`, taking round 1's seven items.
+- After the reboot this session is `glass-ui-c6`. The only peer listed is `glass-ui-cb`; atlas, Home Assistant and value.js have not reappeared yet. Glass holds four seats: the dwell fold's critic, B21, the rc.5 seat and the census.
