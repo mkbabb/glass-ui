@@ -326,6 +326,55 @@
         );
     }
 
+    /* A quiet Button that toggles shows it is on: the persistent fill under the tone's
+       ink, which a hover cannot mint. A pointer and a press still answer on it: each
+       adds its own step over the on fill, as it does over the clear one (0.12, 0.17 and
+       0.24 where off is 0, 0.05 and 0.12). A disabled toggle keeps its fill under the
+       disabled ink. A toggle that is loading draws neither, so it reads as off. Under
+       forced colours the fill paints as the page, and the on mark is the 2px Highlight
+       edge every pressed control takes (styles/accessibility.css). */
+    .button[data-emphasis="quiet"][aria-pressed="true"]:not([data-loading]) {
+        background: color-mix(
+            in oklab,
+            var(--button-tone) calc(var(--fill-selected) * 100%),
+            transparent
+        );
+    }
+
+    .button[data-emphasis="quiet"][aria-pressed="true"]:not(
+            :disabled,
+            [aria-disabled="true"],
+            [data-loading]
+        ) {
+        --button-ink: var(--button-tone);
+    }
+
+    @media (hover: hover) {
+        .button[data-emphasis="quiet"][aria-pressed="true"]:hover:not(
+                :disabled,
+                [aria-disabled="true"],
+                [data-loading]
+            ) {
+            background: color-mix(
+                in oklab,
+                var(--button-tone) calc((var(--fill-selected) + var(--fill-hover)) * 100%),
+                transparent
+            );
+        }
+    }
+
+    .button[data-emphasis="quiet"][aria-pressed="true"]:active:not(
+            :disabled,
+            [aria-disabled="true"],
+            [data-loading]
+        ) {
+        background: color-mix(
+            in oklab,
+            var(--button-tone) calc(2 * var(--fill-selected) * 100%),
+            transparent
+        );
+    }
+
     /* Under reduced motion a press keeps the box's size (`useLiquidPress` writes no
        scale there), so the glass arms show it as a fill step past the hover, the way a
        dock seat's press climbs past its hover. In light the plate takes one rung more of

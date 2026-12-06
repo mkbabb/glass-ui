@@ -286,6 +286,22 @@
         font: inherit;
         text-align: inherit;
         cursor: pointer;
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            color var(--duration-fast) var(--ease-standard);
+    }
+
+    /* A pointer over a sort header lifts it as a row does: the transient fill and the
+       full ink. Fenced to a fine pointer, where a hover does not latch on a tap. */
+    @media (hover: hover) {
+        .data-table-sort:hover {
+            color: var(--foreground);
+            background-color: color-mix(
+                in oklab,
+                var(--foreground) calc(var(--fill-hover) * 100%),
+                transparent
+            );
+        }
     }
 
     .data-table-sort > span {
