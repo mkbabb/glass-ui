@@ -73,3 +73,18 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
   - **Ruling (00:20):** the demo's Heart preset changes the order of its exactly-equal terms, so its partial sums at N 3, 6 and 7 draw the equal rings in another order. The full curve is the same and sites' paint is unchanged. It lands as built (the build's option 1), since keeping glass's own DFT for the demo would undo the wave.
 - **B11, the 11.2.1 reduced-motion lane, launched (00:20)** in B21's seat: `bl-1121-reduced.js`. It carries its plan rows plus 11.2.0's reduced-motion residuals: GM-12's doubled shadow (the critic's alt.diff) and end steps, Gregg's two cuts, the bare route swap, atlas's exits and the capsule plate's shadow.
 - **Glass seats:** the rc.5 release seat, dwell-fold round 5, the census round 2 critic and B11.
+
+## 2026-12-06 00:29 to 00:32: 11.2.0-rc.5 is published
+
+- **11.2.0-rc.5 is on npm under `next`, with provenance.**
+  - Release run 47612668733; tag v11.2.0-rc.5 (object `982d0c78c`) on `24cb192d1`.
+  - Integrity `sha512-MTYma1Ne…GqKJPg==`, shasum `b371ffbc…`. latest 11.1.4.
+  - Version and CHANGELOG `f13257fad`; ratchet 3178230 to 3233902 `24cb192d1`.
+  - Every release step passed with no failed cell. gate:exits ran 498 passed, 90 skipped, 0 failed, the same as rc.4 part for part.
+  - The demo's 11 routes are clean, and all 15 canvases draw. Record: `release/rc5/RECORD.md`.
+- **Told at 00:31:** the wedding desk (`glass-ui-cb`). Atlas, Home Assistant and value.js have not reappeared since the reboot; their letters wait in `release/rc5/LETTERS-PENDING.md`.
+- **For 11.2.0 final:**
+  - the dwell fold (round 5 in flight);
+  - the CHANGELOG's 11.2.0 section folding rc.1 to rc.5;
+  - a note that the sheet row removes the undocumented `data-past-edge` attribute;
+  - then close-1120 by the totality plan, ahead of atlas's 9 December.
