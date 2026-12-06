@@ -169,3 +169,7 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
   - Units are 61/61. The patch applies on the 11.2.0 close's candidate.
   - **Ready for 11.2.1**, with N27 to N29 (two test cases, two text fixes) made in the landing commit. See dock-linger/LANDING.md.
 - **The 11.2.1 dock lane** (B5, `bl-1121-dock.js`) launched in the fold's seat (06:35). It stacks over the fold and carries the audit's dock rows, DOCK-BYTES and CAPSULE-RADIUS.
+- **The reduced lane's round 4** (`wf_c43c5bf0-795`, ended 07:13) leaves row 07 a trade.
+  - The fade keeps a page's names, but the browser's crossing lifts an overlapped named element. In WebKit it also blanks glass inside a named element (fourier's header dock), in one frame at each end.
+  - Ruling: rows 01-06 and 08-13 land in 11.2.1. **Row 07 goes to the owner** (the bare swap or the fade with those cuts, plus the critic's translate/scale/rotate guard).
+- **The 11.2.1 rings lane** (B9, `bl-1121-rings.js`) launched in the reduced lane's seat (07:14). It stacks over the ready menus, fold, reduced and sheets rows.

@@ -413,3 +413,110 @@ Either way, the witness is `c3-strip` in both engines, light and dark, both moti
 ### Trees and files
 
 `trees/crit3-base` (30M) and `trees/crit3-cure` (31M) are still on disk. Every reading from them is taken, but Claude Code's permission check refused their removal twice, and I did not get around it, so they are not logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. I ask the orchestrator to remove them and log the two lines. `tools/tree.sh` remakes each from `24cb192d1`, the cure with `rows/*.patch` in order. My tools are in `tools/critic-r3/` and my readings in `readings/critic-r3/`. I wrote nothing else.
+
+## Round 4
+
+Critic: `claude-opus-5-5`, from 06:39 to 07:14 on 2026-12-06 by this Mac's clock. I did not write the lane.
+
+**What I read.** LANDING, ROOT (its round-4 section, rows 07 and 08, and the consumers), SITES, CHANGELOG-11.2.1 and this critique's round 3 in full; all thirteen row patches and `cure.patch` in full. On the cure: `view-transition.css` whole, `useViewTransition.ts`, `useRouteTransition.ts`, and Aurora's entrance keyframes. In the consumers, each from `origin/master`: fourier's router and `AppDock.vue`'s header rules, daraksha's `pageTransition.ts`, atlas's `useGalleryReveal.ts` and its crest's naming, and every `::view-transition-*` rule and every `startViewTransition(` and `routeTransition(` call in all seven.
+
+**Base.** `release/11.2.0` in `~/Programming/.glass-release-1120`, read with `git log` at 06:41 and 07:12: head `24cb192d1`. The dwell fold has not landed (`12642144…` at 07:12).
+
+**Trees** (each an archive of `24cb192d1` with `docs/` left out, its own git root, `node_modules` a link, made by `tools/tree.sh`):
+- `trees/crit4-base`, and `trees/crit4-cure` with the thirteen rows applied in order. `git diff` of the cure against its root is `cure.patch` byte for byte (`5e8352d0…`), and every row's sha256 is LANDING's.
+- Rows 01 to 06 and 08 to 13 are round 3's bytes once index and hunk lines are left out; only row 07 changed. So round 3's readings of the other twelve stand, and I did not run their cells again.
+- `trees/crit4-alt`: the cure with a three-line guard on the marked pictures (B2, `tools/critic-r4/alt-guard.diff`).
+
+**Stack** (`tools/critic-r4/stack.sh`, `readings/critic-r4/stack.txt`, 06:45): each other lane's current `cure.patch` applies alone over the base and with this lane's in both orders, and the dwell fold, the menus lane and the sheets lane apply with it in all four of LANDING's orders. No other recent patch touches a file row 07 or 08 changes.
+
+**Witnesses.** Every browser run was guarded, WebKit's under `--exclusive webkit`, one at a time; the guard refused or stopped none. Chromium is Playwright's headless shell 149.0.7827.55, WebKit Playwright's WebKit 26.5, not Safari. No cell errored, crashed or relaunched its browser.
+- **The lane's own cells.** My page is the lane's `tools/r4/slim` with three mounts added (`tools/critic-r4/slim`), built from each tree's source. `probe-k4.mjs` is the lane's `probe-c4.mjs` with one change: each glass cell also shoots a clip of the bare ground below it. `probe-lane.mjs` is the lane's, unchanged. Chromium ran 06:47 to 06:50 and WebKit 06:50 to 06:54, each over `c3-strip`, `c4-fhdr`, `c3-overlap` and the eight view-transition cells, light and dark, both motions (`readings/critic-r4/k4-*.json`, `lane-*.json`, `verdict-lane-*.txt`).
+- **My cells.**
+  - `c5-own`: a page's own unlayered rule that moves a named card's pictures, a 300 ms rise with no reduced-motion guard, crossed by glass's `startViewTransition`.
+  - `c5-uglass`: `c3-strip` with the header left unnamed, so its glass rides the root's pictures.
+  - `c5-chrome`: a rail named with glass's `gl-route-chrome` class under a glass `route`.
+  - Readings: `k5-*.json`, then `alt-*.json` and `alt2-*.json` on the guard tree.
+- **Units** (guarded, two workers):
+  - The two view-transition test files, the route census and the no-resurrection gate pass 56 of 56 on the cure (`units-cure-vt.txt`).
+  - The whole suite on the cure ran 06:56 to 06:58: 2985 tests, 39 failing in 12 files. They are the base archive's 39 to the line and no other (`suite-cure-only.txt` and `suite-base-only.txt` are empty, against `readings/units/suite-base-fails.txt`).
+
+**Row 07's claims, read.** My readings agree with ROOT and LANDING to the decimal on every cell they name, in both engines, light and dark:
+- Under Reduce Motion, `c2-kf`, `c2-named` and `c-vtd` read the same on both trees, as do the lane's crossings: `c2-route`'s card pair sums to 1 within 0.000 at 150 ms, finishing at 166 to 177 ms, and `route-bare` at 161 to 174.
+- `c3-overlap`: the mark is on for one sampled frame (47 ms) and off before the page's call, whose transition runs no animation and ends at 74 to 81 ms (base 81 to 92). So record (a) holds.
+- `c4-fhdr` in Chromium: the dock holds through the crossing, 10.3 at (108.7, 32, 101.3) before, at each hold and after.
+- With motion, row 07 changes nothing. `vt-zoom`, `vt-rerank` and `vt-cb` read the same on both trees but for row 08's clocks.
+
+So round 3's B1 is met in Chromium for glass inside a named element, and LANDING's record lines (a) to (d) are made. What remains is below.
+
+**Consumers**, read-only from `origin/master`: sci-report `bbcbd503`, value.js `b447e4304`, keyframes `fae4b7c4`, fourier `8fa4188`, daraksha `2ae018b`, gaggle `648b2b05`, Home Assistant `a820751bb`. Under Reduce Motion only fourier's router and atlas's gallery reveal reach glass's crossing; daraksha's reduced path and keyframes' page change are their own.
+
+### Verdict
+
+The lane does not hold as landed. Row 07's code does what ROOT says. But under Reduce Motion it still changes, in one frame at each end of the crossing, things that held still on 11.2.0, and the outward lines say the opposite and put no question to the owner (B1). It also lets a page's own picture motion run under Reduce Motion, where 11.2.0 ran none (B2). Rows 01 to 06 and 08 to 13 hold, as round 3 read them.
+
+### Blocking
+
+**B1. Under Reduce Motion the crossing still cuts what held still, the record understates it, and the trade is not put to the owner.**
+
+On the base under Reduce Motion glass's page change is one bare swap, and everything outside the changed body holds still. On the cure the body fades, but two things now change in one frame as the crossing starts and again as it ends:
+- **A named element that a later sibling overlaps, in both engines.** `c3-strip`'s overlap is yellow before the crossing, green from its first frame, and yellow after. In Chromium it stays green to the last frame; in WebKit it crosses back by then. On the base under Reduce Motion it is yellow throughout. The engine paints every named group above the page while a transition runs; with motion that is 11.2.0's too.
+- **Glass inside a named element, in WebKit.** Its glass paints nothing for the crossing.
+  - `c3-strip`: at the crossing's last frame the glass clip reads 12.8 at (121.1, 30.2, 118.7), and the bare ground below it reads 12.8 at (121.1, 30.2, 118.7) in the same frame. At rest the glass reads 10.3 at (108.5, 32, 101.5).
+  - **fourier's header (`c4-fhdr`).** Its rules hide the old picture and hold the new one, so the change lands at once.
+    - The dock reads 10.3 at (108.7, 32, 101.3) before the crossing. From the first frame to the last it reads 12.8 at (121.4, 30.2, 118.4), the bare ground. After the crossing it reads 10.3 again.
+    - Dark reads 9.9, then 12.8, then 9.9.
+    - So the dock's glass goes in one frame as the crossing starts, and comes back in one frame as it ends. On the base under Reduce Motion it reads 10.3 throughout.
+  - With motion the base reads the same, so fourier's dock already does this in WebKit with motion on. Safari is unread.
+- **Glass left unnamed** shifts less (`c5-uglass`):
+  - WebKit: 10.3 before, then 11.4 at (109.3, 33.4, 101.1) from the first frame, then 10.3 after.
+  - Chromium: spread 0.3 before and 0.2 during, mean (135.3, 21, 127.4) against (133, 21.1, 130).
+  - These are the engines' own snapshots of glass, as with motion.
+
+The record says otherwise:
+- SITES' opening: "so what's the same on both pages holds still", and in WebKit glass "reads a little sharper until the fade ends".
+- SITES' fourier paragraph: the header "shows the live dock the whole way through, never dimmed or doubled", and in WebKit the dock's glass "reads a little sharper during the fade and settles when it ends".
+- The CHANGELOG line: "so what the two pages share holds still".
+- ROOT calls the overlap "the cost the critic named for this way". It is not: round 3 named a moving named element showing at its new place at once, and said nothing that held still would cut. The readings show that was wrong, and the owner has not seen the trade.
+- LANDING names no question for him.
+
+To clear it:
+- Put the trade to the owner in LANDING, beside repin-leave's glide. Under Reduce Motion, 11.2.0 swaps the page bare. 11.2.1 fades it over 150 ms, but in Playwright WebKit it takes the glass off a named element (fourier's dock) for the fade and gives it back in one frame, and in both engines it lifts a named element above a later sibling that overlaps it for the fade. Say that Safari is unread.
+- Correct SITES' opening and fourier paragraphs, the CHANGELOG line and ROOT's round-4 section to say what the readings show.
+- No code is needed unless he rules for the bare swap.
+
+**B2. A page's own rule that moves a named picture now moves under Reduce Motion when glass starts the transition.**
+
+In `c5-own`, under Reduce Motion, in both engines, light and dark:
+- On the base no transition runs.
+- On the cure the page's rise runs on its own 300 ms clock: the new picture's translate is 40px at the first frame, 7.9px at the middle and 0 at the end. With motion both trees run it the same.
+- The cause is the cure's own rule, by design: "its own rule for a picture still wins". 11.2.0 never ran a page's view-transition motion under Reduce Motion: glass's calls took the instant path, and the floor stopped a page's own.
+- SITES says "the transition runs and nothing in it moves" and "nothing travels, grows or blurs".
+- No consumer at its head puts such a rule on a transition glass starts. fourier's header rules hide and hold, atlas has none, and daraksha's moving pictures ride glass only with motion on. So nothing ships red.
+
+To clear it, take one of two ways:
+- **A guard on the marked pictures,** beside the three longhands: `translate: none !important; scale: none !important; rotate: none !important;`. I read it on `trees/crit4-alt` in both engines, light and dark, both motions (`alt2-*.json`):
+  - Under Reduce Motion the page's card holds still (translate `none`) while its opacity leg fades: 0.80 at the middle, on the page's own clock.
+  - With motion the rise runs as before.
+  - `c4-fhdr` and `c3-strip` read as the cure.
+  - A first form that also set `transform: none !important` was folded by the build into `transform:none!important` alone, dropping the other three (`alt-*.json`: the rise ran). So a `transform` leg is unread, and whichever form lands, its built output needs reading.
+- **Or say it outward and to the owner:** in SITES and the CHANGELOG, that a site's own rules for a named picture still run with Reduce Motion on, motion included; and put it to the owner with B1.
+
+### Notes (not blocking)
+
+- **ROOT's unread note on `gl-route-chrome` is read** (`c5-chrome`, both engines, light and dark).
+  - Under Reduce Motion the mark's rule wins: the rail's pictures run 150 ms. With motion they run 42 ms on both trees.
+  - ROOT's "No consumer uses the class at its head" holds for the consumers. Glass's own demo shell names its rail and footer with it (`demo/shell/AppShell.vue:249`, `:282`).
+- **`routeTransition` reads the media query itself** (`useRouteTransition.ts:112-114`), where the substrate has its own `prefersReducedMotion()` (`useViewTransition.ts:84`, not exported). The two say the same today; one shared reader would be one fewer.
+- **LANDING's stack line names the surfaces lane as `11c9106d…`.** It has been `c1deb5fb…` since 06:31. It still shares no file with this lane and applies in both orders.
+- **`c2-kf` reads max(old+new) = 2.000 under Reduce Motion on both trees.** That is keyframes' own new picture over its old held at 1, under normal blend: 11.2.0's and keyframes'.
+- **Atlas's gallery reveal under Reduce Motion.** Every card's crest is named in the gallery and one on the dashboard. So the others fade out alone at their places, and the one that pairs shows at the dashboard's place from the first frame, stretched to its width, and crosses there. That is the moving-element cost round 3 named. Unread on atlas, which is on glass 7.0.0 at its head.
+
+### What round 5 needs
+
+- B1: the owner's question in LANDING, and the corrected SITES (opening and fourier), CHANGELOG and ROOT lines.
+- B2: the guard, with its built CSS read and `c5-own`, `c4-fhdr` and `c3-strip` in both engines, light and dark, both motions. Or the outward lines, with the question to the owner.
+- The notes' record lines: the surfaces lane's hash, and ROOT's `gl-route-chrome` note.
+
+### Trees and files
+
+`trees/crit4-base` (31M), `trees/crit4-cure` (31M) and `trees/crit4-alt` (30M) are still on disk, and so they are not logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Every reading from them is taken. Claude Code's permission check refused their removal twice, and I did not get around it. I ask the orchestrator to remove them and log the three lines. `tools/tree.sh` remakes each: the cure from `rows/*.patch` in order, and `crit4-alt` from `cure.patch` with `tools/critic-r4/alt-guard.diff`. `trees/crit3-base` and `trees/crit3-cure` are the build seat's now, and I left them. My tools are in `tools/critic-r4/` and my readings in `readings/critic-r4/`. I wrote nothing else.

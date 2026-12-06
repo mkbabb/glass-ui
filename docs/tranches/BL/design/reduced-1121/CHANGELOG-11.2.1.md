@@ -30,13 +30,15 @@ submenu's plate at phone width, and the view-transition clock.
   it now fades where it cut. A rule of your own in an unlayered stylesheet still wins. A
   `transition: none` set in a cascade layer (a utility class, say) now gives way to the fade.
 
-- **Under reduced motion a view transition glass starts cross-fades the page in place over 150 ms.**
+- **Under reduced motion a view transition glass starts crosses the page in place over 150 ms.**
   `startViewTransition` and `routeTransition` used to swap the page bare under reduced motion. The
-  transition now runs, and while it runs `<html>` carries `data-glass-view-transition`: no element is
-  lifted into a group of its own, so nothing travels, scales or blurs, and the old page fades out as the
-  new one fades in, on one linear clock. This holds where the engine has no transition types. A
-  transition a page starts itself with `document.startViewTransition` carries no mark and runs as it did
-  on 11.2.0.
+  transition now runs and no group moves: the old page fades out as the new one fades in, and each named
+  element crosses in place on the same linear clock, its two pictures under `plus-lighter`, so what the
+  two pages share holds still. A page keeps its names and its own rules for a named picture.
+  `routeTransition` names no window or label under reduced motion, and a `gl-list-item` row that comes or
+  goes fades in place. This holds where the engine has no transition types. A transition a page starts
+  itself with `document.startViewTransition` runs as it did on 11.2.0, also when it begins inside one
+  of glass's.
 
 - **Every view transition the route grammar does not type runs on one clock.** A plain
   `startViewTransition` cross-faded the page on the browser's 0.25 s beside its list rows' 0.3 s. The

@@ -1,5 +1,5 @@
 diff --git a/src/composables/motion/core/useViewTransition.ts b/src/composables/motion/core/useViewTransition.ts
-index 9f6e7b1..a2f20c8 100644
+index 9f6e7b1..26a40d6 100644
 --- a/src/composables/motion/core/useViewTransition.ts
 +++ b/src/composables/motion/core/useViewTransition.ts
 @@ -15,9 +15,12 @@
@@ -11,25 +11,28 @@ index 9f6e7b1..a2f20c8 100644
 -// direct native callers outside this helper.
 +// An unsupported engine takes the immediate state-update path and captures no
 +// snapshot. Under reduced motion the native transition runs with `<html>` marked
-+// `data-glass-view-transition` until it settles, and the paired CSS makes a marked
-+// transition the page cross-faded in place, with no element lifted out. A direct
-+// native caller outside this helper carries no mark, and the paired CSS PRM rule
-+// stays its defensive floor.
++// `data-glass-view-transition` until it settles or is skipped, and the paired CSS
++// crosses each pair of a marked transition in place, no group travelling. A direct
++// native caller outside this helper carries no mark, even one that skips this
++// helper's transition mid-flight, and the paired CSS PRM rule stays its floor.
  //
  // Consumers performing re-rank and dialog reveal import `startViewTransition` from
  // `@mkbabb/glass-ui/motion-core`, call `startViewTransition(() => render())`,
-@@ -98,6 +101,18 @@ function supportsViewTransitionTypes(): boolean {
+@@ -98,6 +101,21 @@ function supportsViewTransitionTypes(): boolean {
      );
  }
  
 +/* The mark is counted, so when one of these transitions skips another the mark holds
-+   until the last of them settles. */
++   until the last of them settles. Each transition gives its share back once. */
 +let marked = 0;
 +function markOwnTransition(): () => void {
 +    const root = document.documentElement;
++    let held = true;
 +    marked++;
 +    root.setAttribute("data-glass-view-transition", "");
 +    return () => {
++        if (!held) return;
++        held = false;
 +        if (--marked === 0) root.removeAttribute("data-glass-view-transition");
 +    };
 +}
@@ -37,7 +40,7 @@ index 9f6e7b1..a2f20c8 100644
  function runInstant(mutate: () => void | Promise<void>): ViewTransitionResult {
      const finished = (async () => mutate())().then(
          () => undefined,
-@@ -134,20 +149,16 @@ export function startViewTransition(
+@@ -134,20 +152,16 @@ export function startViewTransition(
              ? undefined
              : (document as DocumentWithViewTransition);
  
@@ -61,7 +64,7 @@ index 9f6e7b1..a2f20c8 100644
  
      // The typed object overload arrived after the callback API. A callback-only
      // implementation may throw on an object instead of ignoring `types`, so gate
-@@ -160,6 +171,7 @@ export function startViewTransition(
+@@ -160,17 +174,17 @@ export function startViewTransition(
                  ? doc.startViewTransition({ update: mutate, types: options.types })
                  : doc.startViewTransition(mutate);
      } catch {
@@ -69,9 +72,14 @@ index 9f6e7b1..a2f20c8 100644
          return runInstant(mutate);
      }
      // fail-explicit: befitting — 'ready' rejects 'Transition was skipped' on a
-@@ -167,10 +179,7 @@ export function startViewTransition(
-     // otherwise unread, so there is no real failure to surface.
-     vt.ready?.catch(() => {});
+-    // rapid re-trigger; the swallow prevents an unhandled pageerror; 'ready' is
+-    // otherwise unread, so there is no real failure to surface.
+-    vt.ready?.catch(() => {});
++    // rapid re-trigger; the handler prevents an unhandled pageerror; 'ready' is
++    // otherwise unread, so there is no real failure to surface. A skipped
++    // transition never animates, so it gives up the mark then, before the
++    // transition that skipped it captures the page.
++    vt.ready?.catch(release);
      return {
 -        finished: vt.finished.then(
 -            () => undefined,
@@ -81,36 +89,62 @@ index 9f6e7b1..a2f20c8 100644
          transitioned: true,
      };
  }
+diff --git a/src/composables/motion/route/useRouteTransition.ts b/src/composables/motion/route/useRouteTransition.ts
+index 2d4184b..839a197 100644
+--- a/src/composables/motion/route/useRouteTransition.ts
++++ b/src/composables/motion/route/useRouteTransition.ts
+@@ -107,7 +107,12 @@ export function routeTransition(options: RouteTransitionOptions): {
+ 
+     const named: NamedElement[] = [];
+     let sourceNamed = false;
+-    if (nav !== "route") {
++    // Under reduced motion nothing travels, so no window or label is named: the page
++    // crosses in place (`view-transition.css`).
++    const reduced =
++        typeof window !== "undefined" &&
++        !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
++    if (nav !== "route" && !reduced) {
+         const sourceMark = nameElement(source, ROUTE_WINDOW_NAME);
+         sourceNamed = sourceMark.length > 0;
+         named.push(...sourceMark);
 diff --git a/src/styles/view-transition.css b/src/styles/view-transition.css
-index 3d638e7..5dcea9b 100644
+index 3d638e7..c3eb4eb 100644
 --- a/src/styles/view-transition.css
 +++ b/src/styles/view-transition.css
-@@ -20,17 +20,34 @@
+@@ -20,17 +20,40 @@
   * fallback — no CSS counterpart is needed because a non-supporting engine simply
   * never generates the `::view-transition*` pseudo tree.
   *
 - * Reduced-motion: `animation: none` on every VT pseudo. The native swap still
 - * runs (state mutates instantly), just without motion — the correct PRM degrade.
-+ * Reduced motion: `animation: none` on every VT pseudo, and a transition of glass's
-+ * own is the page cross-faded in place over 150 ms (the block below).
++ * Reduced motion: no group animates, and a transition of glass's own crosses each
++ * pair in place over 150 ms (the block below).
   */
  
  @layer components {
-+    /* Under reduced motion no group animates. A transition glass starts marks `<html>`
-+       while it runs (`data-glass-view-transition`, useViewTransition.ts), and a marked one
-+       is the page cross-faded in place over 150 ms, nothing travelling, scaling or
-+       blurring: no element is lifted into a group of its own, and the root's two snapshots
-+       fade on one linear clock whose halves sum to 1 at every frame. A transition a page
-+       starts itself is unmarked and keeps its own names and rules. */
++    /* Under reduced motion no group animates, so nothing travels or scales. A transition
++       glass starts marks `<html>` while it runs (`data-glass-view-transition`,
++       useViewTransition.ts), and in a marked one no group moves and each picture keeps the
++       engine's own fade on a 150 ms linear clock, so each pair crosses in place, its halves
++       summing to 1 at every frame. A page keeps its names, so what it names keeps its paint,
++       and its own rule for a picture still wins, as with motion; only the root's pair is
++       glass's whatever the type. A transition a page starts itself is unmarked: no
++       animation, its own rules on top. The clock is set by longhands, which leave the
++       engine's fade named. */
      @media (prefers-reduced-motion: reduce) {
-+        html[data-glass-view-transition] * {
-+            view-transition-name: none !important;
-+        }
          ::view-transition-group(*),
-         ::view-transition-old(*),
-         ::view-transition-new(*) {
+-        ::view-transition-old(*),
+-        ::view-transition-new(*) {
++        html:not([data-glass-view-transition])::view-transition-old(*),
++        html:not([data-glass-view-transition])::view-transition-new(*) {
              animation: none !important;
          }
++        html[data-glass-view-transition]::view-transition-old(*),
++        html[data-glass-view-transition]::view-transition-new(*) {
++            animation-duration: 150ms;
++            animation-timing-function: linear;
++            animation-fill-mode: both;
++        }
 +        html[data-glass-view-transition]::view-transition-old(root),
 +        html[data-glass-view-transition]::view-transition-new(root) {
 +            animation: gl-vt-fade-in 150ms linear both !important;
@@ -122,7 +156,23 @@ index 3d638e7..5dcea9b 100644
      }
  
      /* Shared group class — consumers add `view-transition-class: gl-list-item` on
-@@ -360,6 +377,9 @@
+@@ -334,9 +357,12 @@
+     }
+ 
+     /* Added / removed members — the `:only-child` trick from the group guide: a
+-     * member present in only ONE of the old/new states slides instead of cross-fades. */
+-    ::view-transition-new(.gl-list-item):only-child { animation-name: gl-vt-slide-in; }
+-    ::view-transition-old(.gl-list-item):only-child { animation-name: gl-vt-slide-out; }
++     * member present in only ONE of the old/new states slides instead of cross-fades;
++     * under reduced motion it fades in place with the rest. */
++    @media (prefers-reduced-motion: no-preference) {
++        ::view-transition-new(.gl-list-item):only-child { animation-name: gl-vt-slide-in; }
++        ::view-transition-old(.gl-list-item):only-child { animation-name: gl-vt-slide-out; }
++    }
+ }
+ 
+ /* The dock COLLAPSE View-Transitions recipe is RETIRED. The
+@@ -360,6 +386,9 @@
   * their OWN keyframes, which touch `translate` and `filter` and never `opacity`. */
  @keyframes gl-vt-route-in  { from { opacity: 0; } }
  @keyframes gl-vt-route-out { to   { opacity: 0; } }
@@ -132,11 +182,53 @@ index 3d638e7..5dcea9b 100644
  
  /* ── The route grammar's channels. Not one of them writes `opacity`. ── */
  
+diff --git a/tests/composables/useRouteTransition.test.ts b/tests/composables/useRouteTransition.test.ts
+index d6b5d4b..7f5ee3a 100644
+--- a/tests/composables/useRouteTransition.test.ts
++++ b/tests/composables/useRouteTransition.test.ts
+@@ -122,6 +122,37 @@ describe("routeTransition — one window at a time", () => {
+         expect(nameDuring).toBe("");
+     });
+ 
++    it("names nothing under reduced motion, where nothing travels", async () => {
++        stubNativeTransition();
++        const original = window.matchMedia;
++        window.matchMedia = ((query: string) => ({
++            matches: query.includes("reduce"),
++        })) as unknown as typeof window.matchMedia;
++        try {
++            document.body.innerHTML = `<a id="cell"><span data-route-label>x</span></a><article id="page"></article>`;
++            const source = document.querySelector<HTMLElement>("#cell")!;
++            const label = document.querySelector<HTMLElement>("[data-route-label]")!;
++            const target = document.querySelector<HTMLElement>("#page")!;
++
++            const during: string[] = [];
++            const { finished } = routeTransition({
++                nav: "zoom",
++                source,
++                target: () => target,
++                mutate: () => {
++                    during.push(nameOf(source), nameOf(label));
++                },
++            });
++            await Promise.resolve();
++            during.push(nameOf(target));
++            await finished;
++
++            expect(during).toEqual(["", "", ""]);
++        } finally {
++            window.matchMedia = original;
++        }
++    });
++
+     it("restores a name the caller already owned rather than clearing it", async () => {
+         stubNativeTransition();
+         document.body.innerHTML = `<a id="cell"></a>`;
 diff --git a/tests/composables/useViewTransition.test.ts b/tests/composables/useViewTransition.test.ts
-index feb0d67..eaa12e2 100644
+index feb0d67..0820f60 100644
 --- a/tests/composables/useViewTransition.test.ts
 +++ b/tests/composables/useViewTransition.test.ts
-@@ -193,27 +193,64 @@ describe("startViewTransition — async update (A-4b)", () => {
+@@ -193,27 +193,88 @@ describe("startViewTransition — async update (A-4b)", () => {
      });
  });
  
@@ -171,11 +263,11 @@ index feb0d67..eaa12e2 100644
 +            settle();
 +            await result.finished;
 +            expect(isMarked()).toBe(false);
-         } finally {
-             restore();
-         }
-     });
- 
++        } finally {
++            restore();
++        }
++    });
++
 +    it("holds the mark until the last of two overlapping transitions settles", async () => {
 +        const restore = stubReducedMotion(true);
 +        try {
@@ -198,6 +290,30 @@ index feb0d67..eaa12e2 100644
 +        }
 +    });
 +
++    it("gives up the mark as soon as the transition is skipped", async () => {
++        const restore = stubReducedMotion(true);
++        try {
++            let skip!: () => void;
++            docMut.startViewTransition = (cb: () => void) => {
++                cb();
++                return {
++                    ready: new Promise<void>((_, reject) => {
++                        skip = () => reject(new DOMException("Transition was skipped", "AbortError"));
++                    }),
++                    finished: new Promise<void>(() => {}),
++                };
++            };
++
++            startViewTransition(() => {});
++            expect(isMarked()).toBe(true);
++            skip();
++            await Promise.resolve();
++            expect(isMarked()).toBe(false);
+         } finally {
+             restore();
+         }
+     });
+ 
 +    it("leaves <html> unmarked with motion on", async () => {
 +        docMut.startViewTransition = (cb: () => void) => {
 +            cb();

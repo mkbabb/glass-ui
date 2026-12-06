@@ -1,0 +1,94 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/reduced-1121/trees/crit3-base
+
+ ❯ tests/composables/useViewTransition.test.ts (16 tests | 3 failed) 9ms
+     × runs the native transition, marked until it settles, which the stylesheet makes a cross-fade in place 2ms
+     × holds the mark until the last of two overlapping transitions settles 1ms
+     × gives up the mark as soon as the transition is skipped 0ms
+ ❯ tests/composables/useRouteTransition.test.ts (11 tests | 1 failed) 12ms
+     × names nothing under reduced motion, where nothing travels 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/useRouteTransition.test.ts > routeTransition — one window at a time > names nothing under reduced motion, where nothing travels
+AssertionError: expected [ 'gl-route-window', …(2) ] to deeply equal [ '', '', '' ]
+
+- Expected
++ Received
+
+  [
+-   "",
+-   "",
+-   "",
++   "gl-route-window",
++   "gl-route-label",
++   "gl-route-window",
+  ]
+
+ ❯ tests/composables/useRouteTransition.test.ts:150:28
+    148|             await finished;
+    149|
+    150|             expect(during).toEqual(["", "", ""]);
+       |                            ^
+    151|         } finally {
+    152|             window.matchMedia = original;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/composables/useViewTransition.test.ts > startViewTransition — under reduced motion > runs the native transition, marked until it settles, which the stylesheet makes a cross-fade in place
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ tests/composables/useViewTransition.test.ts:214:28
+    212|             // The native API ran the mutation, so the page fades rath…
+    213|             expect(mutate).toHaveBeenCalledTimes(1);
+    214|             expect(native).toHaveBeenCalledTimes(1);
+       |                            ^
+    215|             expect(result.transitioned).toBe(true);
+    216|             expect(isMarked()).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/composables/useViewTransition.test.ts > startViewTransition — under reduced motion > holds the mark until the last of two overlapping transitions settles
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/composables/useViewTransition.test.ts:238:32
+    236|             settles[0]?.();
+    237|             await first.finished;
+    238|             expect(isMarked()).toBe(true);
+       |                                ^
+    239|             settles[1]?.();
+    240|             await second.finished;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/composables/useViewTransition.test.ts > startViewTransition — under reduced motion > gives up the mark as soon as the transition is skipped
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/composables/useViewTransition.test.ts:262:32
+    260|
+    261|             startViewTransition(() => {});
+    262|             expect(isMarked()).toBe(true);
+       |                                ^
+    263|             skip();
+    264|             await Promise.resolve();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 23 passed (27)
+   Start at  06:05:33
+   Duration  462ms (transform 209ms, setup 88ms, import 223ms, tests 21ms, environment 327ms)
+

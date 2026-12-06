@@ -1,0 +1,61 @@
+diff --git a/src/styles/glass-specular-track.css b/src/styles/glass-specular-track.css
+index b4a012b..7677628 100644
+--- a/src/styles/glass-specular-track.css
++++ b/src/styles/glass-specular-track.css
+@@ -12,13 +12,14 @@
+ 
+ /* ── Reduced-motion: pin the specular STATIC ───────────────────────────────
+    The MANDATORY guard. Under `prefers-reduced-motion: reduce` the catch-light
+-   paints static at rest position — no pointer-tracking, no transition. */
++   paints static at rest position, with no pointer-tracking; only its opacity fades
++   (glass/material.css). */
+ @layer components {
+     @media (prefers-reduced-motion: reduce) {
+         .glass-specular-track::before {
+             --specular-x: 50%;
+             --specular-y: 50%;
+-            transition: none;
++            transition-property: opacity;
+         }
+     }
+ 
+diff --git a/src/styles/glass/material.css b/src/styles/glass/material.css
+index 612a026..a2770d1 100644
+--- a/src/styles/glass/material.css
++++ b/src/styles/glass/material.css
+@@ -324,7 +324,6 @@
+     /* A disabled armed surface cannot wake the light. */
+     .glass-specular-track:is(:disabled, [data-disabled], [aria-disabled="true"])::before {
+         --specular-intensity: var(--glass-specular-intensity-rest, 0);
+-        transition: none;
+     }
+ 
+     /* The state light. A selected, checked, on, pressed, expanded or current rung,
+@@ -403,6 +402,26 @@
+             :where(.button.glass-capsule)
+         ):not(.glass-specular-track):is(:disabled, [data-disabled], [aria-disabled="true"])::before {
+         --specular-intensity: 0;
+-        transition: none;
++    }
++
++    /* Under reduced motion the light still fades, centred and still, as it is an opacity:
++       its clock is `!important`, since the reduced-motion layer comes later and zeroes
++       every normal one. */
++    @media (prefers-reduced-motion: reduce) {
++        .glass-specular-track::before,
++        :is(
++                .glass-wash,
++                .glass-quiet,
++                .glass-resting,
++                .glass-floating,
++                .glass-overlay,
++                .dock-icon-button,
++                .dock-tab-button,
++                .dock-select-trigger,
++                .dock-dropdown-trigger,
++                :where(.button.glass-capsule)
++            )::before {
++            transition-duration: 150ms !important;
++        }
+     }
+ }

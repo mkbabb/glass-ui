@@ -1,0 +1,8 @@
+03-fadeless then 06-controls (src/styles/utilities/a11y-overrides.css ): applies
+06-controls then 03-fadeless (src/styles/utilities/a11y-overrides.css ): applies
+06-controls then 11-expandable (src/components/expandable-container/styles.css ): applies
+11-expandable then 06-controls (src/components/expandable-container/styles.css ): applies
+07-vt-reduced then 08-vt-clock (src/styles/view-transition.css ): applies
+08-vt-clock then 07-vt-reduced (src/styles/view-transition.css ): fails at 07-vt-reduced.patch
+09-gm12-fading then 12-plate-ring (src/components/dock/composables/dockMorphMeasure.ts tests/components/custom/dock/dockMorphMeasure.fade.test.ts ): applies
+12-plate-ring then 09-gm12-fading (src/components/dock/composables/dockMorphMeasure.ts tests/components/custom/dock/dockMorphMeasure.fade.test.ts ): applies

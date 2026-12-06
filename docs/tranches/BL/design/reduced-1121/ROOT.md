@@ -1,10 +1,10 @@
 # The 11.2.1 reduced-motion lane: root
 
-Round 1 (build) from 00:19, round 2 (build) from 02:11 and round 3 (build) from 03:48, 2026-12-06. The owner's law: nothing changes instantly, ever; under Reduce Motion a change fades rather than moving, and never cuts. P6 bounds a reduced fade at 150 ms.
+Round 1 (build) from 00:19, round 2 (build) from 02:11, round 3 (build) from 03:48 and round 4 (build) from 04:57, 2026-12-06. The owner's law: nothing changes instantly, ever; under Reduce Motion a change fades rather than moving, and never cuts. P6 bounds a reduced fade at 150 ms.
 
-**Base.** `release/11.2.0` read with `git log` in `~/Programming/.glass-release-1120` at 00:20, 01:27, 02:11, 02:53, 03:10, 03:53 and 04:19: its head is `24cb192d1` each time, the newest tag `v11.2.0-rc.5` (rc.5's bundle-ratchet rebind, after `f13257fad`, rc.5's version). The dwell fold (`design/dock-linger/cure.patch`, `b89421b3…` at 04:19) has not landed. Every tree here is an archive of `24cb192d1` with docs/ left out, its own git root, `node_modules` a link to the main checkout's (`tools/tree.sh`). Round 3's trees: `trees/r3b` (the base) and `trees/r3c` (the cure, one commit per row; `readings/r3b/cure-log.txt`).
+**Base.** `release/11.2.0` read with `git log` in `~/Programming/.glass-release-1120` at 00:20, 01:27, 02:11, 02:53, 03:10, 03:53, 04:19, 04:57, 05:17 and 06:32: its head is `24cb192d1` each time, the newest tag `v11.2.0-rc.5` (rc.5's bundle-ratchet rebind, after `f13257fad`, rc.5's version). The dwell fold (`design/dock-linger/cure.patch`, `b89421b3…` at 04:19, `12642144…` at 06:31) has not landed. Every tree here is an archive of `24cb192d1` with docs/ left out, its own git root, `node_modules` a link to the main checkout's (`tools/tree.sh`). Round 4's trees are the round-3 critic's, kept: `trees/crit3-base` (the base) and `trees/crit3-cure` (the cure, one commit per row on its branch `r4e`; `git -C trees/crit3-cure log r4e`).
 
-**Rows.** Thirteen rows, cut by `tools/r3/cut.sh` into `rows/` and `cure.patch` (LANDING has the table). Round 1's twelve rows are kept in `readings/round1-rows/`, round 2's thirteen and its `cure.patch` in `readings/round2-rows/`.
+**Rows.** Thirteen rows, cut by `tools/r4/cut.sh` into `rows/` and `cure.patch` (LANDING has the table). Round 1's twelve rows are kept in `readings/round1-rows/`, round 2's thirteen and its `cure.patch` in `readings/round2-rows/`, round 3's in `readings/round3-rows/`.
 
 | item | row | state |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Round 1 (build) from 00:19, round 2 (build) from 02:11 and round 3 (build) from 
 | Aurora's entrance in one frame (P0) | 04 `aurora` | built |
 | specular's disabled held state that cuts | 05 `specular` | built |
 | Gregg's pass 45, rc.4's toggle-group line, placement row 241's control members | 06 `controls` | rebuilt in round 2 (B1); the Vue fade's list kept in round 3 (B2) |
-| row 162 (O-350's view-transition half, L5) and value.js's report of fourier's bare route swap | 07 `vt-reduced` | rebuilt in round 2 (B3) and round 3 (B1): glass's own transitions only |
+| row 162 (O-350's view-transition half, L5) and value.js's report of fourier's bare route swap | 07 `vt-reduced` | rebuilt in round 2 (B3), round 3 (B1: glass's own transitions only) and round 4 (B1: a page's names kept, each pair crossing in place) |
 | row 171 (view transitions on one clock) | 08 `vt-clock` | built |
 | GM-12's root cure (the round-17 critic's `alt.diff`) with a seat filter's priority | 09 `gm12-fading` | built; its record corrected (round 2's B2), the stylesheet case named in round 3 |
 | repin-ink round 2's submenu | 10 `submenu` | built |
@@ -29,6 +29,68 @@ Round 1 (build) from 00:19, round 2 (build) from 02:11 and round 3 (build) from 
 | GM-12's two named residuals | not built | design below; for the orchestrator's re-book to the 11.2.1 dock lane (B5) |
 | atlas's row 250, its way in | not built | design below; needs the owner's word (B5) |
 | repin-leave's reduced glide | not built | the owner's question |
+
+## Round 4: the critic's blocking item
+
+The orchestrator's ruling (04:57): a narrow round on row 07 and the records, and no other row's code. Rows 01 to 06 and 09 to 13 are round 3's bytes; row 08's body is round 3's, and only its context lines move with 07.
+
+**B1 (row 07's name strip changed how a page's own names paint, in one frame at each end of glass's reduced crossing).** The cure takes the critic's first way, at the root:
+- A page keeps its names under glass's mark. Under Reduce Motion `routeTransition` names no window and no label, since nothing travels (`useRouteTransition.ts`); those are the only names glass writes.
+- No group animates under Reduce Motion (11.2.0's floor, `animation: none !important` on every group). In a marked transition each picture keeps the engine's own fade and blend, on a 150 ms linear clock set by three longhands at normal priority (`animation-duration`, `animation-timing-function`, `animation-fill-mode`). Each named pair then crosses in place under `plus-lighter`, its halves summing to 1 on every frame, and a picture with no partner fades out or in alone, as the engine does with motion. A page's own rule for a picture still wins (fourier's header).
+- The root's pair stays glass's at any priority: `gl-vt-fade-out` and `gl-vt-fade-in` at 150 ms under `plus-lighter`, `!important`, so a typed route's root clocks give way.
+- The `.gl-list-item` slides for a row that comes or goes now apply with motion only; under Reduce Motion such a row fades in place with the rest.
+- The mark comes off as soon as glass's transition is skipped (`ready` rejects), as well as on `finished` (record (a) below).
+
+Four cuts, each read in both engines, led there (`readings/r4/first-cut/`, `second-cut/`, `third-cut/`; the final cut's readings are in `readings/r4/`):
+- The first put `gl-vt-fade-out` and `gl-vt-fade-in` on every picture by the `animation` shorthand, as the critic wrote it. The shorthand also replaces the engine's blend animation, so every named pair blended `normal`: in Chromium `c3-strip`'s overlap read (58, 170, 0) at the crossing's middle against (1, 160, 0) at its ends.
+- The second added `plus-lighter` for every picture with a partner. In Playwright WebKit it crashed the page in `vt-zoom` and `vt-cb` under Reduce Motion, light and dark: four cells of 64 (`second-cut/lane-webkit.json`, its `crashes`; below).
+- The third moved the clock onto the groups (`animation: none 150ms linear !important`), so each picture kept the engine's fade and took the clock by inheritance. The probe page's build minified that rule to `animation:none!important`, dropping the clock, so every named picture ran for 0 ms and nothing crossed (`third-cut/`). `tools/r4/ua-clock.mjs` (`readings/r4/ua-clock.txt`, Chromium) shows the rule as written running the engine's fade at 150 ms, and the rule as built running none. A site's bundler could make the same change.
+- The fourth, the final cure, sets the clock on the pictures by longhands, which the build keeps as written (`animation-duration:.15s;animation-timing-function:linear;animation-fill-mode:both`).
+
+**The WebKit crash (second cut).** The lane probe reads every view-transition animation's timing on every frame (`document.getAnimations()`, `getComputedTiming()`).
+- On the second cut's page with that reader the zoom crashed each time; without it, it did not (`tools/r4/wk-zoom.mjs`; `second-cut/wk-zoom-anims.json`, `wk-zoom.json`). Taking out the pictures' fade stopped it; taking out the pair's blend, the root's fade or the floor did not, and the fade with no condition on the mark still crashed (`second-cut/wk-zoom-unconditioned.json`).
+- On a page of its own (`tools/r4/wk-mark.mjs`, `readings/r4/wk-mark.json`), two named rows that leave, a fade on every picture keyed to an attribute on `<html>`, and the same reader crashed the page in all three variants (the attribute off at `finished`, never, or 300 ms later). It crashed in none of the nine where the rows stay or nothing reads. `wk-crash.mjs` and `wk-sel.mjs`, with three rows, the fade on the old pictures alone, or other selectors, did not crash (`wk-crash.json`, `wk-crash-read.json`, `wk-sel.json`). I could not narrow the trigger further.
+- On the final cure no picture but the root's carries an animation of glass's. With the reader the zoom does not crash (`readings/r4/wk-zoom-anims-final.json`), and the whole WebKit lane ran its 64 cells with no crash and no error (`lane-webkit.json`). Safari is unread.
+- Two diagnostic runs stopped on the way. The guard killed `wk-zoom.mjs` with the reader at its 10-minute limit ("[guarded] KILLED: timeout after 10 min"), where a crashed page's close hung. I stopped the run queued after it, the same probe with a second reader. I did not run either again as it stood. Each close in the probes was bounded to 3 s first, and the one rerun of `wk-zoom.mjs` finished in 7 minutes (05:48 to 05:55).
+
+**The witnesses.** The ruling asked for `c3-strip` in Chromium and Playwright WebKit, light and dark, both motions, with `c2-kf`, `c2-named` and `c-vtd` as in round 3. `tools/r4/probe-c4.mjs` holds the crossing at its first, middle and last frames by `Animation.currentTime` on the round-3 critic's page. It adds a middle hold to `c3-strip` and one new mount, `c4-fhdr`: fourier's header rules as written, `view-transition-name: app-header`, and the dock 260 px wide on one page and 420 on the other. `tools/r4/probe-lane.mjs` is the critic's lane probe, with its dangling reads caught and a page crash recorded. The final cure was read with Chromium from 06:22 to 06:25 and WebKit from 06:25 to 06:28, each in one guarded run, WebKit's under `--exclusive webkit`. No run errored, crashed or relaunched (`readings/r4/chain-*.log`).
+
+`c3-strip`, light (dark reads the same way). The glass's spread and mean colour, then the overlap, each before the crossing, at its first, middle and last frames, and after it:
+
+| | the glass | the overlap |
+| --- | --- | --- |
+| Base, either engine, Reduce Motion | no transition: 10.3 at (108.5, 32, 101.5) throughout | yellow throughout |
+| Base, Chromium, with motion | 10.3, 10.3, 7.7 (134.7, 75, 124.3), 10.3, 10.3 | yellow, green, green, green, yellow |
+| Cure, Chromium, Reduce Motion | 10.3, 10.3, 10.4, 10.3, 10.3 | yellow, green, green, green, yellow |
+| Base, WebKit, with motion | 10.3, 10.3, 12.0, 12.8, 10.3 | yellow, green, (185, 192, 0), yellow, yellow |
+| Cure, WebKit, Reduce Motion | 10.3, 10.3, 11.9, 12.8, 10.3 | yellow, green, (116, 180, 0), yellow, yellow |
+
+- In Chromium the glass holds through the crossing on the cure, more closely than with motion on the base. The overlap turns green at the first frame and back at the end on the cure, as on the base with motion: the engine paints a named group above the page while a transition runs, so the named wrapper's child shows over its later sibling.
+- In WebKit the glass reads sharper through the crossing (12.8 at the last frame) and returns to 10.3 after, on the cure as on the base with motion: WebKit's new picture of a named element paints its backdrop-filter without what lies behind it. The overlap turns green at the first frame and crosses back to yellow by the last, as with motion.
+- So the one-frame changes the critic read in the glass are gone in Chromium. What remains in each engine is that engine's way with any named element in a transition, and it matches 11.2.0 with motion. Under Reduce Motion 11.2.0 runs no transition and swaps the page bare, so on a page with a named element that one of its later siblings overlaps, the cure trades that bare swap for these changes. That is the cost the critic named for this way.
+
+`c4-fhdr`, fourier's header, light (dark the same way):
+- Chromium, Reduce Motion, cure: fourier's rules hold. The old picture is `display: none` and the new one has no animation, so the header shows the live new dock from the first frame: 11.6 at the first and last frames, 11.7 at the middle, 11.6 after. The dock's width changes at the first frame, as fourier's rules ask, and as the base's bare swap changes it. With motion the header's group morphs the dock on both trees, and its middle frame reads about 10.2 at (142, 78, 134).
+- WebKit, Reduce Motion, cure: 12.8 to 13 from the first frame to the last, then 11.6 after, as on the base with motion, which is the same sharper glass.
+
+`c2-kf`, `c2-named` and `c-vtd` read the same on both trees in both engines under Reduce Motion, light and dark, as in round 3. keyframes' own new picture rises over the old one held at 1, and `finished` comes at 173 to 182 ms. A page's own call with a named card runs no animation and ends in 20 to 25 ms. daraksha's `vd-out` and `vd-in` run at 377 ms, the film named throughout.
+
+The lane's other cells under Reduce Motion, cure, both engines, light and dark; on the base none of them runs a transition:
+- `c2-route`: the card's pair crosses in place on the engine's fade at 150 ms under `plus-lighter`, its halves summing to 1 within 0.000 on every frame; `finished` at 159 to 173 ms. `route-bare`: the root's pair at 150 ms, `finished` at 165 to 174 ms.
+- `vt-rerank`: the root's pair and each row's pair cross in place over 150 ms.
+- `vt-zoom` and `vt-cb`: the rows leave, each fading out alone over 150 ms on the engine's fade, and on the way back each fades in alone. No window or label is named.
+
+**Row 08 over the new 07.** With motion it reads as in round 3. A re-rank's root runs 250 ms on the base and 300 on the cure, its rows 300 on both. The zoom's root group runs 0 on the cure. `route-bare` finishes at 259 to 275 ms on the base and 214 to 227 on the cure; `c2-route` at 265 to 276 and 315 to 327. Under Reduce Motion 08's group clock does not reach the crossing: the floor sets every group's animation to none, and each picture takes the 150 ms longhands.
+
+**A note, unread.** Under Reduce Motion the pictures of an element with `view-transition-class: gl-route-chrome` may take the grammar's 42 ms handover clock in place of 150 ms, since that rule comes later in the sheet, if the engine ranks its class selector level with the mark's attribute. Either clock is linear and in place. No consumer uses the class at its head.
+
+**Record (a): a page's own call that begins inside glass's.** In `c3-overlap` glass's update is held 300 ms, and about 62 ms in the page calls `document.startViewTransition` with a named card. On round 3's cure that transition carried the mark. The root change alone does not cover it, since the mark would still be on. The skip does: the page's call skips glass's transition, glass's `ready` rejects, and glass gives up the mark there, before the page's transition captures. On the final cure, in both engines, light and dark, under Reduce Motion, the mark is on for one sampled frame (45 to 48 ms) and off before the page's call. The page's transition then runs no animation, its card named, and ends at 74 to 81 ms, as on the base (81 to 92). With motion nothing is marked. The unit test "gives up the mark as soon as the transition is skipped" holds it. SITES' sentence needs no exception, and says so.
+
+**Record (d).** The critic's line described the strip: with fourier's header unnamed, its rules lapse and the dock crosses as a picture. On the root cure the header keeps its name and its rules, so the old dock is hidden and the live new dock shows at full strength from the first frame (`c4-fhdr`), and no two docks show at part strength. SITES says what the cure does. A named element with no picture rules of its own, such as atlas's gallery crest, does cross in place, at part strength for the 150 ms wherever it differs between the two pages.
+
+**Records (b) and (c).** SITES and the CHANGELOG describe the crossing without the mark's name. LANDING's stack line takes the sheets lane's `3f2edd4a…` and the other lanes' patches as they stood at 06:31.
+
+**For the orchestrator, with motion (11.2.0's; nothing built).** The typed route grammar's root pair reads `mix-blend-mode: normal` on both trees in both engines (`c2-route` and `route-bare` with motion, `lane-*.json`). The grammar's `animation-name` replaces the engine's own blend animation, so the pair is not under `plus-lighter` as `view-transition.css` says, and at 0.5 and 0.5 the two halves cover three quarters of the page. A `mix-blend-mode: plus-lighter` on the typed root pair would match the comment. It changes what every site sees with motion, so it is for a lane that owns the grammar.
 
 ## Round 3: the critic's blocking items
 
@@ -86,6 +148,8 @@ The family grew with placement row 241's members: the checkbox, radio and switch
 Beside these, the round-1 critic's notes are taken up: row 08's re-clocking of a consumer's unclocked named group with motion on (fourier's `viz-canvas-stage`, atlas's gallery crest) is in SITES and the consumers below; the engines with the callback API and no typed transitions (Safari 18.0 and 18.1) are named in row 07 below, and the source no longer claims the strip reaches a page's own call; the Aurora field's arrival, which armed in the critic's WebKit run, is in row 04's readings.
 
 ## How each row was read
+
+Round 4: `tools/r4/` (`probe-c4.mjs`, `probe-lane.mjs`, `chain.sh`, and `sum-c4.py`, `sum-overlap.py`, `sum-runs.py`, `verdict-lane.py` to read them), on the round-3 critic's page with `c4-fhdr` added, built into each tree's `slim-dist-r4`; the round 4 section above has the runs. Readings in `readings/r4/`.
 
 Round 3: the round-2 critic's page and probe, with two new cells (`vt-cb`, `route-bare`), in `tools/r3/` (`slim`, `build.sh`, `probe.mjs`, `chain.sh`, `sum-runs.py` for the cells that sample themselves, `verdict.py` for the rest), built into each tree's `slim-dist-r3`. Eighteen cells (rows 06 and 07 and the critic's B1 to B3), each tree, light and dark, under Reduce Motion and with motion: Chromium in one guarded run (03:59 to 04:02, 144 contexts, no error), then WebKit in two under `guarded --exclusive webkit` (LANDING). Readings in `readings/r3b/`.
 
@@ -170,13 +234,18 @@ Round 3 read every cell above again on `r3b` and `r3c` in both engines (`reading
 
 A switch's thumb (`switch/styles.css`, its own reduced `transition: none`) still lands at its new end in one frame under Reduce Motion on both trees, while its track fades. A cross-fade of two thumbs is a design for the switch's next lane; I name it here and built nothing.
 
-### 07 `vt-reduced`: under reduced motion a view transition glass starts cross-fades the page in place over 150 ms
+### 07 `vt-reduced`: under reduced motion a view transition glass starts crosses the page in place over 150 ms
 
 **Cause.** `startViewTransition` took its instant path under Reduce Motion (`useViewTransition.ts`), and `routeTransition` rides it, so glass's own transitions swapped the page bare (row 162, and the report value.js read on fourier's router).
 
-**Cure** (`useViewTransition.ts`, `view-transition.css`, the unit test's reduced cases and the route census's new pair; +90 −23): under Reduce Motion the native transition runs, and `<html>` carries `data-glass-view-transition` from the call until `finished` settles, counted across overlapping transitions. While it is marked, no element is lifted into a group of its own (`view-transition-name: none !important`), and the root's two snapshots fade on 150 ms linear keyframes that state both ends, under `plus-lighter`, so they sum to 1 on every frame. Every other group keeps 11.2.0's `animation: none`. A page's own native call is not marked and runs as on 11.2.0. The mark needs no transition types, so it holds in engines with the callback API alone.
+**Cure** (`useViewTransition.ts`, `useRouteTransition.ts`, `view-transition.css`, the two composables' tests and the route census's pair; +173 −32). Under Reduce Motion the native transition runs, and `<html>` carries `data-glass-view-transition` from the call until `finished` settles or the transition is skipped, counted across overlapping transitions.
+- `routeTransition` names no window and no label under Reduce Motion.
+- No group animates (11.2.0's floor). In a marked transition each picture keeps the engine's own fade on a 150 ms linear clock, so each named pair crosses in place under `plus-lighter` and a picture with no partner fades alone. The root's pair is glass's `gl-vt-fade-out` and `gl-vt-fade-in` at 150 ms under `plus-lighter`, `!important`.
+- A page keeps its names and its own picture rules. The `.gl-list-item` slides for a row that comes or goes apply with motion only.
+- A page's own native call is not marked and runs as on 11.2.0, also when it begins inside one of glass's.
+- The mark needs no transition types, so it holds in engines with the callback API alone.
 
-**Readings.** A list re-rank, a route's zoom and collapse, a `route` with one named group and one with none, and the zoom in the callback form: on the base no transition runs; on the cure two animations, the root's `gl-vt-fade-out` and `gl-vt-fade-in`, 150 ms, and nothing else, `finished` at 164 to 166 ms. keyframes' page change, a page's own call with a named element, and daraksha's crossing read the same on both trees (round 3's B1). The name strip restyles the page at the start and the end of each reduced transition of glass's own; on atlas's pages that cost is for row 163's trace to see, and it is unread.
+**Readings.** Round 4's section above has every cell; LANDING has the units. Under Reduce Motion on the base no transition runs in `vt-rerank`, `vt-zoom`, `vt-cb`, `c2-route` or `route-bare`. On the cure the root's pair and each named pair cross in place over 150 ms, and `c2-route` and `route-bare` finish at 159 to 174 ms. keyframes' page change, a page's own call with a named element, and daraksha's crossing read the same on both trees.
 
 ### 08 `vt-clock`: every view transition the grammar does not type rides one clock
 
@@ -239,18 +308,20 @@ A switch's thumb (`switch/styles.css`, its own reduced `transition: none`) still
 
 Read only, each from its `origin/master`, not fetched: sci-report `bbcbd503`, value.js `b447e4304`, keyframes `fae4b7c4`, fourier `8fa4188`, daraksha `2ae018b`, gaggle `648b2b05`, Home Assistant `a820751bb`. atlas's live line `~/Programming/.u-build/lv-atlas` does not exist.
 
-- fourier (`web/src/router/index.ts:69`, `routeTransition({ nav: "route" })`) routes through glass, and value.js's report of a bare route swap was read there: under Reduce Motion its route changes cross-fade over 150 ms where they swapped bare, its header's name (`app-header`) set aside for the fade. With motion, a route change with the canvas stage on either side (`viz-canvas-stage`, `VisualizationView.vue:903`, on `/w/`, `/v/` and the gallery) ends at the stage's new 0.3 s, about 50 ms later (`c2-route`), and any other ends with its 0.2 s fade, about 50 ms sooner (`route-bare`). Its router opens no transition until `finished`.
-- daraksha: nothing it shows changes. Its route changes under Reduce Motion take its own in-page crossing, and its dress crossing (`Layer.vue:526`) is a native call under Reduce Motion, unmarked, run by its own `@layer base` rule (`c-vtd`). With motion `Layer.vue:527` calls glass's `startViewTransition`, unmarked, and its unlayered 377 ms group clock outranks row 08's.
+- fourier (`web/src/router/index.ts:69`, `routeTransition({ nav: "route" })`) routes through glass, and value.js's report of a bare route swap was read there: under Reduce Motion its route changes cross-fade over 150 ms where they swapped bare. Its header keeps its name (`app-header`) and its own picture rules, so the live new dock shows at full strength from the first frame, at its new width where the route changes it (`c4-fhdr`). In Playwright WebKit the dock's glass reads sharper through the crossing and settles after it, as it does there with motion on 11.2.0. With motion, a route change with the canvas stage on either side (`viz-canvas-stage`, `VisualizationView.vue:903`, on `/w/`, `/v/` and the gallery) ends at the stage's new 0.3 s, about 50 ms later (`c2-route`), and any other ends with its 0.2 s fade, about 50 ms sooner (`route-bare`). Its router opens no transition until `finished`.
+- daraksha: nothing it shows changes. Its route changes under Reduce Motion take its own in-page crossing, and its dress crossing (`Layer.vue:526`) is a native call under Reduce Motion, unmarked, run by its own `@layer base` rule (`c-vtd`). With motion `Layer.vue:527` calls glass's `startViewTransition`, unmarked, and its unlayered 377 ms group clock outranks row 08's. Were its reduced crossing to go through glass's `startViewTransition`, the film would keep its name and stay its own group, crossing in place over 150 ms unless its own rules clock it; that path is unread.
 - keyframes: its page change (`useSceneTransition.ts:127`) is keyframes.js's own native call, unmarked, so under Reduce Motion its new page fades in over the old one held at 1, as on 11.2.0 (`c2-kf`). With motion it is typed `lateral kf-page`: row 08 takes the root group's 250 ms off it, so `finished` comes with its own groups. Its embed's theme flip clocks its root group at 377 ms. Its one `Switch` fades its track under Reduce Motion; the thumb still jumps.
 - value.js: its router changes panes with no view transition; its embed's theme flip (`EmbedApp.vue:59`) is skipped under Reduce Motion and clocks its root group at 377 ms with motion, so rows 07 and 08 change nothing it shows. Its `PaletteCardMenu.vue:146` opens a `DropdownMenuSubContent`; inside a dock at 390 it wears the firm plate.
-- atlas (at the commit above, on glass 7.0.0): the gallery's step into a dashboard (`useGalleryReveal.ts:35`) calls glass's `startViewTransition`, so under Reduce Motion it cross-fades over 150 ms, the crest's name set aside, where it swapped bare; with motion the crest (`GalleryCard.vue:76`) moves to 0.3 s.
+- atlas (at the commit above, on glass 7.0.0): the gallery's step into a dashboard (`useGalleryReveal.ts:35`) calls glass's `startViewTransition`, so under Reduce Motion it cross-fades over 150 ms where it swapped bare, the crest keeping its name and crossing in place, at part strength for the 150 ms where it differs between the two pages (unread on atlas); with motion the crest (`GalleryCard.vue:76`) moves to 0.3 s.
 - Home Assistant and gaggle make no view transition.
 - No consumer puts a layered transition class or `transition-none` on a family control (B1), a `box-shadow` in a dock's `style`, a seat filter, or a shadow on `.dock-plate`, so rows 06's cost, 09 and 12 change nothing any of them shows today.
 
 ## WebKit, units and type-check
 
-LANDING's Witnesses section has WebKit's figures for every row, the whole suite on `c3` (2982 tests, the base's 39 failures to the line and no other) and the src type-check (clean).
+LANDING's Witnesses section has WebKit's figures for every row, the whole suite on the final cure (2985 tests, the base's 39 failures to the line and no other) and the src type-check (clean).
 
 ## Trees and readings
 
 Deleted, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`: round 1's `trees/base`, `cure` and `cure2` (01:29); round 2's first cure `trees/c2` twice (02:22, a tree whose first patch path failed, and 02:36, once row 06 was rebuilt); the round-1 critic's `trees/crit-base` and `crit-cure` (02:45); round 2's `trees/b2` and `trees/c3` (03:10), once every reading was taken; the round-2 critic's `trees/crit2-base` and `crit2-cure` (03:54, at that critic's ask); round 3's `trees/r3b` and `trees/r3c` (04:20), once every reading was taken. `tools/tree.sh r3b 24cb192d1` remakes the base, `tools/tree.sh r3c 24cb192d1 <rows/*.patch, absolute paths>` the cure, `tools/r3/build.sh` each page; `tools/r3/cut.sh`, `pairs.sh`, `stack.sh` and `stack3.sh` read the two trees.
+
+Round 4 deleted no tree, so it logged no line. It reused the round-3 critic's `trees/crit3-base` and `trees/crit3-cure` (33M each), which are still on disk: the permission check refuses `rm -rf` on a lane tree. Inside each are the critic's page and build (`slim-c3`, `slim-dist-c3`) and round 4's (`slim-r4`, `slim-dist-r4`). The cure's branches are `master` (round 3's cure), `r4` (the first cut), `r4b` (the second), `r4c` and `r4d` (the third) and `r4e` (the final cure, which `rows/` and `cure.patch` are cut from). Every reading from them is taken. I ask the orchestrator to remove both trees and log the two lines. `tools/tree.sh` remakes each from `24cb192d1`, the cure with `rows/*.patch` in order; `tools/r4/build.sh` builds the page, and `tools/r4/chain.sh <engine>` reads it. Round 4's tools are in `tools/r4/` and its readings in `readings/r4/`.

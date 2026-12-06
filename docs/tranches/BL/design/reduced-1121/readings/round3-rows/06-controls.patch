@@ -1,0 +1,312 @@
+diff --git a/src/components/_shared/field/control.css b/src/components/_shared/field/control.css
+index 24b7d6c..2588515 100644
+--- a/src/components/_shared/field/control.css
++++ b/src/components/_shared/field/control.css
+@@ -320,12 +320,17 @@
+     }
+ 
+     /* PRM. The engagement rungs still ARRIVE — a focus ring that never paints is
+-       an accessibility defect, not a courtesy — they just arrive at once. Paired
+-       with the live arm above deliberately: a reduce arm that passes on a tree
+-       with no transitions at all proves nothing. */
++       an accessibility defect, not a courtesy — and fade in on the control clock: the
++       list the reduced-motion layer runs (utilities/a11y-overrides.css). Paired with
++       the live arm above deliberately: a reduce arm that passes on a tree with no
++       transitions at all proves nothing. */
+     @media (prefers-reduced-motion: reduce) {
+         .field-control {
+-            --field-control-duration: 0.01ms;
++            --_transition-reduced:
++                background-color var(--duration-control) var(--ease-standard),
++                border-color var(--duration-control) var(--ease-standard),
++                box-shadow var(--duration-control) var(--ease-standard),
++                outline-color var(--duration-control) var(--ease-standard);
+         }
+     }
+ }
+diff --git a/src/components/_shared/menu/menu.css b/src/components/_shared/menu/menu.css
+index c37f69f..7f21b1c 100644
+--- a/src/components/_shared/menu/menu.css
++++ b/src/components/_shared/menu/menu.css
+@@ -9,6 +9,12 @@
+     .glass-menu-row {
+         --menu-row-bg: var(--glass-plate-quiet);
+         --menu-row-lift: -1px;
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --_transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            color var(--duration-control) var(--ease-standard),
++            border-color var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard);
+         min-block-size: max(2rem, var(--touch-target, 2.75rem));
+         /* THE FULL LEG SET IS LOAD-BEARING, and this rule is where it is decided.
+            `transition` is a SHORTHAND: it RESETS the property list. This rule sits in
+diff --git a/src/components/dock/styles/controls/icon-button.css b/src/components/dock/styles/controls/icon-button.css
+index e3fe565..05f9c2d 100644
+--- a/src/components/dock/styles/controls/icon-button.css
++++ b/src/components/dock/styles/controls/icon-button.css
+@@ -23,6 +23,12 @@
+     }
+ 
+     .dock-icon-button {
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --_transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            color var(--duration-control) var(--ease-standard),
++            opacity var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard);
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+diff --git a/src/components/dock/styles/controls/tab-button.css b/src/components/dock/styles/controls/tab-button.css
+index 0162b9d..b5f5f9a 100644
+--- a/src/components/dock/styles/controls/tab-button.css
++++ b/src/components/dock/styles/controls/tab-button.css
+@@ -10,6 +10,10 @@
+ 
+ @layer components {
+     .dock-tab-button {
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --_transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            color var(--duration-control) var(--ease-standard);
+         display: inline-flex;
+         align-items: center;
+         flex-shrink: 0;
+diff --git a/src/components/dock/styles/controls/triggers.css b/src/components/dock/styles/controls/triggers.css
+index 3931eb7..80098e2 100644
+--- a/src/components/dock/styles/controls/triggers.css
++++ b/src/components/dock/styles/controls/triggers.css
+@@ -21,6 +21,12 @@
+     .dock-trigger,
+     .dock-select-trigger,
+     .dock-dropdown-trigger {
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --_transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            color var(--duration-control) var(--ease-standard),
++            opacity var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard);
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+diff --git a/src/components/dock/styles/run.css b/src/components/dock/styles/run.css
+index 4ea6f4b..f90b3e4 100644
+--- a/src/components/dock/styles/run.css
++++ b/src/components/dock/styles/run.css
+@@ -1159,9 +1159,10 @@
+ /* A RUN UNDER REDUCED MOTION, in the reduced-motion layer: normal declarations more
+    specific than its zero clock, so a site's own transition on a seat, in its own
+    stylesheet, still wins, as the layer promises (utilities/a11y-overrides.css).
+-   - The seats' plates cross-fade over `--dock-fade-reduced` on `--exit-curve`: the seat
+-     the destination leaves and the one it reaches, wherever each sits in the run, and
+-     what a seat holds. What it holds takes the fade at the weight of one attribute, so a
++   - The seats' plates cross-fade over `--dock-fade-reduced` on `--exit-curve`, a seat's
++     ink with its plate: the seat the destination leaves and the one it reaches, wherever
++     each sits in the run, and what a seat holds (its plate only, so an icon that takes
++     its ink from the seat follows it and never chases it). What it holds takes the fade at the weight of one attribute, so a
+      component's own rule in this layer keeps its fade there (the disclosure chevron's
+      cross-fade, utilities/a11y-overrides.css).
+    - The open seat's exchange eases on the same clock, as a table column's width does
+@@ -1176,7 +1177,11 @@
+    took the chevron's cross-fade off every dock Select. */
+ @layer reduced-motion {
+     @media (prefers-reduced-motion: reduce) {
+-        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat],
++        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat] {
++            transition:
++                background-color var(--dock-fade-reduced) var(--exit-curve),
++                color var(--dock-fade-reduced) var(--exit-curve);
++        }
+         :where(.glass-dock .dock-layers > .dock-run) [data-glass-dock-seat] * {
+             transition: background-color var(--dock-fade-reduced) var(--exit-curve);
+         }
+@@ -1184,13 +1189,15 @@
+         .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
+             transition:
+                 inline-size var(--dock-fade-reduced) var(--exit-curve),
+-                background-color var(--dock-fade-reduced) var(--exit-curve);
++                background-color var(--dock-fade-reduced) var(--exit-curve),
++                color var(--dock-fade-reduced) var(--exit-curve);
+         }
+ 
+         .glass-dock.vertical :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
+             transition:
+                 block-size var(--dock-fade-reduced) var(--exit-curve),
+-                background-color var(--dock-fade-reduced) var(--exit-curve);
++                background-color var(--dock-fade-reduced) var(--exit-curve),
++                color var(--dock-fade-reduced) var(--exit-curve);
+         }
+     }
+ }
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index 0561961..4a63cb1 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -170,8 +170,9 @@
+     }
+ 
+     @media (prefers-reduced-motion: reduce) {
++        /* The trigger's colour fades on the control clock (utilities/a11y-overrides.css). */
+         .expandable-container [data-part="trigger"] {
+-            transition: none;
++            --_transition-reduced: color var(--duration-control) var(--ease-standard);
+         }
+ 
+         /* The spatial leg drops; the arrival and the departure still read. A 0.12s
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 92bfffb..455abfc 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -226,6 +226,8 @@
+ 
+     /* ── The tab buttons ── */
+     .segmented-tab {
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --_transition-reduced: color var(--duration-control) var(--ease-standard);
+         position: relative;
+         /* One rung over the indicator (`z-index: 0`), inside the strip's own context. */
+         z-index: 1;
+diff --git a/src/styles/glass/control-bit.css b/src/styles/glass/control-bit.css
+index 4a9f75a..4ee7932 100644
+--- a/src/styles/glass/control-bit.css
++++ b/src/styles/glass/control-bit.css
+@@ -254,6 +254,11 @@
+     }
+ 
+     .control-bit__face {
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --_transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            border-color var(--duration-control) var(--ease-standard),
++            outline-color var(--duration-control) var(--ease-standard);
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+@@ -365,11 +370,12 @@
+     }
+ 
+     /* ONE reduced-motion arm for the whole triad (the radio hand-rolled its own).
+-       The mark still resolves its state — the entrance becomes a static swap. */
++       The mark still resolves its state — the entrance becomes a fade on the control
++       clock, the list the reduced-motion layer runs (utilities/a11y-overrides.css). */
+     @media (prefers-reduced-motion: reduce) {
+         .control-bit__mark {
+             scale: 1;
+-            transition: opacity var(--duration-fast) var(--ease-standard);
++            --_transition-reduced: opacity var(--duration-control) var(--ease-standard);
+         }
+     }
+ 
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index a0558a3..9405282 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -109,6 +109,12 @@
+         background-color: var(--control-surface-fill);
+         border: 1px solid var(--control-surface-border);
+         backdrop-filter: var(--control-surface-blur);
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --_transition-reduced:
++            --control-surface-fill var(--duration-control) var(--ease-standard),
++            --control-surface-rim var(--duration-control) var(--ease-standard),
++            background-color var(--duration-control) var(--ease-standard),
++            color var(--duration-control) var(--ease-standard);
+         transition:
+             --control-surface-fill var(--engage-control-engage-release)
+                 var(--ease-standard),
+diff --git a/src/styles/transitions.css b/src/styles/transitions.css
+index f195124..3885580 100644
+--- a/src/styles/transitions.css
++++ b/src/styles/transitions.css
+@@ -134,7 +134,9 @@
+         .pane-swap-leave-active,
+         .metric-swap-enter-active,
+         .metric-swap-leave-active {
+-            /* Fades are safe — keep them but shorten */
++            /* Fades are safe — keep them but shorten. The list is stated too, so a
++               control's reduced list (utilities/a11y-overrides.css) never drops the fade. */
++            transition-property: opacity !important;
+             transition-duration: 0.1s !important;
+         }
+ 
+@@ -143,7 +145,6 @@
+         .metric-swap-enter-active,
+         .metric-swap-leave-active {
+             /* Keep opacity transition, eliminate transform motion */
+-            transition-property: opacity !important;
+             transition-duration: 0.15s !important;
+             animation-duration: 0.01ms !important;
+         }
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 1a8a795..4fc4538 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -18,7 +18,7 @@
+    glass/dissolve.css; the Vue fade classes, transitions.css). `[data-allow-motion]` is
+    not carved: a user who asks for reduced motion outranks a per-element allowance.
+ 
+-   Two kinds of motion become fades in this layer itself, by rules more specific than
++   Three kinds of motion become fades in this layer itself, by rules that follow
+    the fallback, so a still glyph or a utility class never cuts where a fade can stand:
+    - tw-animate's `animate-in` and `animate-out` (and `sheet-animate`, glass's pair of
+      them) keep their animation on its own clock, no longer than 150 ms. Their slide,
+@@ -27,7 +27,14 @@
+      is matched only while its state holds, so an element that runs another animation
+      and carries the variant keeps the fallback until the variant is the one running.
+    - A disclosure chevron (`DisclosureChevron`) holds still and cross-fades its two
+-     faces on the control clock instead of turning. */
++     faces on the control clock instead of turning.
++   - A control (a control surface, a menu row, a dock control, a checkbox, radio or
++     switch face and mark, a field, a tab, the enlarged view's trigger) runs the list its
++     own stylesheet states as `--_transition-reduced`: its fill, rim, label and shadow on
++     the control clock, and no press, lift or size. The list replaces any other layered
++     one, a utility's included, so nothing a utility moves travels; a site's own rule
++     outside any layer still wins. While the scheme flips its colours change with the
++     page. The rule weighs nothing, so a dock run's own reduced fade (run.css) outranks it. */
+ @layer reduced-motion {
+     @media (prefers-reduced-motion: reduce) {
+         *,
+@@ -84,6 +91,25 @@
+         [data-slot="disclosure-chevron"][data-turned] > [data-face="turned"] {
+             opacity: 1;
+         }
++
++        :where(:root:not([data-glass-scheme-flip]))
++            :where(
++                .control-surface,
++                .interactive-item,
++                .glass-menu-row,
++                .dock-icon-button,
++                .dock-tab-button,
++                .dock-trigger,
++                .dock-select-trigger,
++                .dock-dropdown-trigger,
++                .control-bit__face,
++                .control-bit__mark,
++                .field-control,
++                .segmented-tab,
++                .expandable-container [data-part="trigger"]
++            ) {
++            transition: var(--_transition-reduced);
++        }
+     }
+ }
+ 
+diff --git a/src/styles/utilities/base.css b/src/styles/utilities/base.css
+index 7932ee7..f4f519b 100644
+--- a/src/styles/utilities/base.css
++++ b/src/styles/utilities/base.css
+@@ -202,6 +202,12 @@
+         scale: 1;
+         border-radius: var(--radius-lg);
+         user-select: none;
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --_transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            color var(--duration-control) var(--ease-standard),
++            border-color var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard);
+         transition:
+             background-color var(--engage-control-engage-release) var(--ease-standard),
+             color var(--engage-control-engage-release) var(--ease-standard),
