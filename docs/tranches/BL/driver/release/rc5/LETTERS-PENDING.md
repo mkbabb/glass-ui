@@ -18,7 +18,7 @@
   - change the HF-9 spec's lines 563 and 565 to read the sheet's top instead of its height;
   - drop the two md carries (EntityDetail's phone seat; sci's /usf Show all);
   - keep the 22 caption floors for the 768 to 1258 px mouse band.
-- Not in rc.5, and not in 11.2.0 final: the dwell fold. Its round 7 found one more path where a key keeps the dock open, so it moves to 11.2.1, and the figure dock's 6 s hold goes then. G-1, the 4 px on open, is in 11.2.1 too, with the 150 px default. (Revised 2026-12-06 05:30; the 11.2.0 close's LETTERS.md supersedes these letters for the sites not yet told.)
+- Not in rc.5, and not in 11.2.0 final: the dwell fold. Its round 7 found one more path where a key keeps the dock open, so it moves to 11.2.1, and the figure dock's 6 s hold goes then. G-1, the 4 px on open, is in 11.2.1 too, with the 150 px default. (Revised 2026-12-06 05:01; the 11.2.0 close's LETTERS.md supersedes these letters for the sites not yet told.)
 - Film the entity sheet's drag close at 390 on rc.5 and send it, as you offered.
 
 ## Home Assistant (was hassio-config-5d)
