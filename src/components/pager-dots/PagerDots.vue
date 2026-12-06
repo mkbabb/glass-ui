@@ -677,6 +677,9 @@ const liveMessage = computed(() => {
         height: var(--pager-hit-cell);
         padding: 0;
         border: 0;
+        /* Round, so the keyboard ring is a circle round the dot's cell (24 px, 44 px on a
+           coarse pointer) where it was a square. */
+        border-radius: var(--radius-pill);
         cursor: pointer;
         background: transparent;
         -webkit-touch-callout: none;

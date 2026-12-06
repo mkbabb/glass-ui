@@ -565,6 +565,8 @@ defineExpose({ value });
         min-block-size: 1.5rem;
         padding: 0;
         border: 0;
+        /* Round at rest, so the focus ring follows the disc and focus changes no shape. */
+        border-radius: var(--radius-pill);
         background: none;
         cursor: pointer;
     }
@@ -592,7 +594,6 @@ defineExpose({ value });
         outline: var(--focus-ring-width) solid
             color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
         outline-offset: 2px;
-        border-radius: var(--radius-pill);
     }
 
     .tl__disc {
