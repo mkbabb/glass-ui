@@ -267,7 +267,8 @@
         --_transition-reduced:
             background-color var(--duration-control) var(--ease-standard),
             border-color var(--duration-control) var(--ease-standard),
-            outline-color var(--duration-control) var(--ease-standard);
+            outline-color var(--duration-control) var(--ease-standard),
+            box-shadow var(--duration-control) var(--ease-standard);
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -288,12 +289,17 @@
            the resting material, which is exactly what `box-shadow` delivery did on
            all three members. */
         box-shadow: var(--glass-rim-top), var(--glass-rim-bottom);
+        /* The ring at rest (`.focus-ring`), on the face that carries it. */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
         /* Longhand legs on the FACE element. The host declares none, so no shorthand
            anywhere in this lane can clobber `.tap-squish`'s scale leg. */
         transition:
             background-color var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard),
-            outline-color var(--duration-fast) var(--ease-standard);
+            outline-color var(--duration-fast) var(--ease-standard),
+            /* the focus glow below comes and goes with the ring */
+            box-shadow var(--duration-fast) var(--ease-standard);
     }
 
     /* ENGAGEMENT (D8) — the lane shipped ZERO hover rules across all three members
@@ -344,11 +350,12 @@
        unreachable through its own typed surface: it keyed `[aria-invalid="true"]`
        while exposing no `invalid` prop, so nothing in the library or the demo ever
        set it. The ancestor arm serves RadioGroup's root `invalid` with zero
-       threading through the item. Declared AFTER the focus rule so the destructive
-       recolour reaches the outline at equal specificity. */
+       threading through the item. The ring rests clear on every face, so the arm
+       names the ring's colour on its face rather than the outline's: the focus rule
+       above draws the destructive ring, and nothing draws it at rest. */
     :is(.control-bit[data-invalid], [data-invalid] .control-bit) .control-bit__face {
+        --focus-ring-color: var(--destructive);
         border-color: var(--destructive);
-        outline-color: var(--destructive);
     }
 
     /* THE MARK (D4) — always mounted, state-keyed. The defect it cures: both

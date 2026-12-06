@@ -166,6 +166,16 @@
        `./menu`, and the class spellings are `.menu__*`. The four consumer
        MIGRATION tables fire at #76 (RT-89-F); glass-ui's own rows are
        `MIGRATION.md` §8.0.0.] */
+    /* The ring at rest, clear, so focus tweens its ink (`.focus-ring`). The tween weighs
+       nothing, so a dock trigger's own transition list keeps the dock ring as it is. */
+    .menu__trigger {
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: var(--focus-ring-width);
+    }
+    :where(.menu__trigger) {
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+
     .menu__trigger:focus-visible {
         /* The trigger's KEYBOARD FOCUS INDICATOR (A11Y · G-FOCUS-VISIBLE). The
            only focus statement this family carried was a bare `outline: none` —

@@ -201,7 +201,8 @@
     background: var(--glass-slider-track-background, var(--muted-medium));
     transition:
         background var(--duration-fast) var(--ease-standard),
-        border-color var(--duration-fast) var(--ease-standard);
+        border-color var(--duration-fast) var(--ease-standard),
+        outline-color var(--duration-instant) var(--ease-standard);
 }
 
 /* The fill COMPOSES `.glass-liquid-fill`; this bridges the slider's one consumer
@@ -317,7 +318,8 @@
     /* The ring a hover or a hold draws on the thumb tweens on the fast clock. */
     transition:
         transform var(--spring-press-duration) var(--spring-press),
-        box-shadow var(--duration-fast) var(--ease-standard);
+        box-shadow var(--duration-fast) var(--ease-standard),
+        outline-color var(--duration-instant) var(--ease-standard);
 }
 
 /* THE THUMB IS PLACED FROM ONE RECTANGLE, the root's. reka places it at `p%` of the
@@ -377,6 +379,15 @@
    `:focus-within`: the latter matches pointer focus too, so grabbing the track with a
    mouse painted the keyboard ring. No `:focus-within` fallback pairs with it — that
    would paint back the very ring this predicate removes. */
+/* Each ring rests clear at its place (`.focus-ring`), so focus tweens its ink: the
+   track's, a range's ends' and the spectrum thumb's. */
+.glass-slider:not([data-variant="spectrum"]) .slider-track,
+.glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb,
+.glass-slider[data-variant="spectrum"] .slider-thumb {
+    outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+    outline-offset: 2px;
+}
+
 .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track {
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: 2px;
@@ -703,6 +714,11 @@
     .glass-loupe:not([data-engaged]),
     .glass-loupe-clone {
         transition-duration: 0s;
+    }
+    /* A ring's ink still fades: it moves nothing. */
+    .slider-track,
+    .slider-thumb {
+        transition: outline-color var(--duration-instant) var(--ease-standard);
     }
     .glass-loupe-clone {
         filter: none;

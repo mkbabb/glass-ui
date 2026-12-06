@@ -44,6 +44,12 @@
     .disclosure-trigger {
         border-radius: var(--radius-control);
         touch-action: manipulation;
+        /* The ring at rest, clear, so focus tweens its ink (`.focus-ring`). */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+    }
+    :where(.disclosure-trigger) {
+        transition: outline-color var(--duration-instant) var(--ease-standard);
     }
 
     /* The house keyboard ring, on `outline`. The 30% `--focus-ring-shadow`
@@ -78,7 +84,8 @@
         transition:
             background-color var(--duration-control) var(--ease-standard),
             color var(--duration-control) var(--ease-standard),
-            box-shadow var(--duration-control) var(--ease-standard);
+            box-shadow var(--duration-control) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     .disclosure-group-trigger:hover:not(:disabled, [data-disabled]) {

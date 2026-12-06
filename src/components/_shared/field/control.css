@@ -127,13 +127,13 @@
         font: inherit;
         font-size: max(var(--type-small), var(--field-text-floor));
 
-        /* The ring's RESTING colour, at ZERO alpha. `outline-color`'s initial
-           value is `currentColor` — fully opaque `--foreground` — so without
-           this the transition below ran the ring from opaque INK down to the
-           0.48 rung: the ring flashed in at full mass and faded back (measured
-           mid-flight at 0.571). Interpolation is premultiplied, so a zero-alpha
-           start fades IN without passing through a colour. */
-        outline-color: transparent;
+        /* The ring at rest (`.focus-ring`): clear, at its width and place, so it fades
+           in and out. `outline-color`'s initial value is `currentColor`, opaque ink, so
+           a ring with no resting colour flashed in at full mass and faded back.
+           Interpolation is premultiplied, so a zero-alpha start fades in without passing
+           through a colour. */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
 
         transition:
             background-color var(--field-control-duration)

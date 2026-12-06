@@ -79,7 +79,14 @@
            keyboard user landed on an unmarked plate with nothing to show where
            they were. The plate now takes the house focus ring, `:focus-visible`
            only (a pointer-opened panel must not paint the keyboard ring), drawn as
-           the same outline `.focus-ring` draws. */
+           the same outline `.focus-ring` draws, at rest clear. */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+    }
+    /* Its tween weighs nothing, so the rung it composes keeps its own list, which
+       carries the ring's leg (glass/ladder.css). */
+    :where(.popover-content) {
+        transition: outline-color var(--duration-instant) var(--ease-standard);
     }
     .popover-content:focus-visible {
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
@@ -146,6 +153,28 @@
         outline-offset: 2px;
     }
 
+    /* THE RING AT REST. Every ring rests as a clear outline of its own width and place,
+       so focus tweens its ink in and out rather than cutting it, and no width or offset
+       moves. A rule that draws a ring reads its resting style from `--_focus-ring-rest`:
+       solid, or none under forced colours, where the clear ink would be painted in the
+       system's. The tween weighs nothing: a control that writes its own `transition`
+       lists `outline-color` in it, and this serves the rest. */
+    :root {
+        --_focus-ring-rest: solid;
+    }
+    @media (forced-colors: active) {
+        :root {
+            --_focus-ring-rest: none;
+        }
+    }
+    .focus-ring {
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+    }
+    :where(.focus-ring) {
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+
     /* ── Hairline-accent — 0.5px catch-light + under-shadow pair ──
        Composes the canonical `--border-hairline` token (tokens.css §
        Glass-decorative). Adopt at any surface that wants the canonical
@@ -202,12 +231,17 @@
             background-color var(--duration-control) var(--ease-standard),
             color var(--duration-control) var(--ease-standard),
             border-color var(--duration-control) var(--ease-standard),
-            box-shadow var(--duration-control) var(--ease-standard);
+            box-shadow var(--duration-control) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
+        /* The ring at rest (`.focus-ring`). */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
         transition:
             background-color var(--engage-control-engage-release) var(--ease-standard),
             color var(--engage-control-engage-release) var(--ease-standard),
             border-color var(--engage-control-engage-release) var(--ease-standard),
             box-shadow var(--engage-control-engage-release) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard),
             /* The SPATIAL scale leg rides the
                spring-derived `--transition-liquid-spatial` DEFAULT (the inversion:
                weight is now the vocabulary, not a per-site --motion-weight opt-in;
@@ -236,6 +270,7 @@
                 color var(--engage-control-engage-attack) var(--ease-standard),
                 border-color var(--engage-control-engage-attack) var(--ease-standard),
                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
+                outline-color var(--duration-instant) var(--ease-standard),
                 scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
         }
     }
@@ -317,6 +352,7 @@
             box-shadow var(--engage-control-engage-release) var(--ease-standard),
             color var(--engage-control-engage-release) var(--ease-standard),
             opacity var(--engage-control-engage-release) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard),
             /* The scale leg reads the shared
                `--transition-liquid-spatial` vocabulary token (it resolves to
                `--spring-press`) on that row's OWN clock — the clock fence: a spring

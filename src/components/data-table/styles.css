@@ -288,7 +288,8 @@
         cursor: pointer;
         transition:
             background-color var(--duration-fast) var(--ease-standard),
-            color var(--duration-fast) var(--ease-standard);
+            color var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     /* A pointer over a sort header lifts it as a row does: the transient fill and the
@@ -313,6 +314,7 @@
         margin-inline-start: 0.25rem;
     }
 
+    .data-table .data-table-sort,
     .data-table .data-table-sort:focus-visible {
         outline-offset: calc(-1 * var(--focus-ring-width));
     }
@@ -330,7 +332,9 @@
 
     .data-table-row-interactive {
         cursor: pointer;
-        transition: background-color var(--duration-fast) var(--ease-standard);
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     /* A selectable card's mark tweens with its fill. The card's own list outranks the
@@ -339,7 +343,8 @@
         transition:
             background-color var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard),
-            box-shadow var(--duration-fast) var(--ease-standard);
+            box-shadow var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     .data-table-row-interactive:hover,

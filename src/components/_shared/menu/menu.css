@@ -14,7 +14,8 @@
             background-color var(--duration-control) var(--ease-standard),
             color var(--duration-control) var(--ease-standard),
             border-color var(--duration-control) var(--ease-standard),
-            box-shadow var(--duration-control) var(--ease-standard);
+            box-shadow var(--duration-control) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
         min-block-size: max(2rem, var(--touch-target, 2.75rem));
         /* THE FULL LEG SET IS LOAD-BEARING, and this rule is where it is decided.
            `transition` is a SHORTHAND: it RESETS the property list. This rule sits in
@@ -38,6 +39,7 @@
             color var(--engage-control-engage-release) var(--ease-standard),
             border-color var(--engage-control-engage-release) var(--ease-standard),
             box-shadow var(--engage-control-engage-release) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard),
             translate var(--spring-dock-duration) var(--spring-dock),
             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
         translate: 0 0;
@@ -56,6 +58,7 @@
             color var(--engage-control-engage-attack) var(--ease-standard),
             border-color var(--engage-control-engage-attack) var(--ease-standard),
             box-shadow var(--engage-control-engage-attack) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard),
             translate var(--spring-dock-duration) var(--spring-dock),
             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
     }
@@ -71,9 +74,11 @@
     /* ONE INDICATOR after a pointer open. The listbox focuses its checked row by
        script, which the engines report as `:focus-visible`; a list opened by a pointer
        is marked `data-open-input="pointer"` (select/openInput.ts), so the highlight
-       fill alone marks the row until a key is pressed inside the list. */
+       fill alone marks the row until a key is pressed inside the list. The ring keeps
+       its clear resting outline rather than `none`, which would reset its colour to the
+       words' ink, so the first key fades the ring in from clear. */
     [data-open-input="pointer"] .glass-menu-row:focus-visible {
-        outline: none;
+        outline-color: transparent;
     }
 
     /* UNDER FORCED COLOURS the system paints every row's background, so the highlight's
@@ -106,6 +111,7 @@
                 color var(--engage-control-engage-attack) var(--ease-standard),
                 border-color var(--engage-control-engage-attack) var(--ease-standard),
                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
+                outline-color var(--duration-instant) var(--ease-standard),
                 translate var(--spring-dock-duration) var(--spring-dock),
                 scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
         }

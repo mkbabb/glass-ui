@@ -229,7 +229,9 @@
     /* ── The tab buttons ── */
     .segmented-tab {
         /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
-        --_transition-reduced: color var(--duration-control) var(--ease-standard);
+        --_transition-reduced:
+            color var(--duration-control) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
         position: relative;
         /* One rung over the indicator (`z-index: 0`), inside the strip's own context. */
         z-index: 1;
@@ -266,7 +268,9 @@
            the token that table certifies — and the 36:1 is honoured on the LIFT
            channel, where the active label's step to full ink is the whole budget. */
         color: color-mix(in oklab, var(--muted-foreground), var(--glass-capsule-warm) 12%);
-        transition: color var(--duration-fast) var(--ease-standard);
+        transition:
+            color var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     @media (min-width: 640px) {
@@ -353,7 +357,9 @@
            — a colour shift is a bezier ease, never a spring), matching the pill tab
            buttons. The INDICATOR glide is the only channel on the calibrated spring
            clock. */
-        transition: color var(--duration-fast) ease;
+        transition:
+            color var(--duration-fast) ease,
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     .segmented-tabs--underline.segmented-tabs--vertical .segmented-tab {
@@ -362,7 +368,11 @@
 
     /* The house ring (utilities/base.css), drawn just inside the tab's own stadium: the
        strip's trim is narrower than a ring drawn outside it, and an overflowing strip
-       clips at its edge. */
+       clips at its edge. It rests clear at its place, so focus tweens its ink. */
+    .segmented-tab {
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: calc(-1 * var(--focus-ring-width));
+    }
     .segmented-tab:focus-visible {
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: calc(-1 * var(--focus-ring-width));
@@ -380,6 +390,7 @@
        the strip's padding box, where the strip clips it. The tab draws the ring inside
        its own box, in its padding: the browser's ring reaches 2 px (Chromium) or 3 px
        (WebKit) past the offset it is given, so 4 px in leaves it whole. */
+    .segmented-tabs--underline .segmented-tab,
     .segmented-tabs--underline .segmented-tab:focus-visible {
         outline-offset: -4px;
     }

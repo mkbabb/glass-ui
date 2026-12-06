@@ -116,6 +116,7 @@
             --card-fill var(--engage-control-engage-release) var(--ease-standard),
             box-shadow var(--engage-control-engage-release) var(--ease-standard),
             border-color var(--engage-control-engage-release) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard),
             /* the SPATIAL leg rides the press spring, never the light clock */
             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
     }
@@ -125,6 +126,10 @@
        a ring that the thing it rings can delete is not a ring. The glow leg is
        legal here because this rule owns the COMPLETE resting list (C-7) — it
        appends to `--card-cast` instead of replacing it. */
+    .card[role="option"] {
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+    }
     .card[role="option"]:focus-visible {
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;

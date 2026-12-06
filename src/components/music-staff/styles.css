@@ -65,6 +65,13 @@
         color: var(--_music-staff-ink);
     }
 
+    /* The ring rests clear at its place (`.focus-ring`), so focus tweens its ink. */
+    .music-staff__window {
+        outline: 2px var(--_focus-ring-rest) transparent;
+        outline-offset: 3px;
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+
     .music-staff__window:focus-visible {
         outline: 2px solid var(--_music-staff-accent);
         outline-offset: 3px;

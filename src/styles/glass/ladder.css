@@ -56,7 +56,8 @@
        element, reading the rung's tier token declared beside it. A rung's own rule
        therefore carries exactly what is genuinely per-rung: its blur, its border ink,
        its shadow stack. There is no second chromatic axis mixing the plate toward the
-       same ink the veil already writes. */
+       same ink the veil already writes. Each rung's list carries the focus ring's ink
+       leg, so a ring drawn on a plate (`.focus-ring`) tweens in and out. */
 
     .glass-wash {
         position: relative;
@@ -64,7 +65,8 @@
         border-radius: var(--radius-ctx);
         transition:
             background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press);
+            box-shadow var(--spring-press-duration) var(--spring-press),
+            outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-wash);
         /* The rung border ink feeds the accent-composed
            `--glass-border-accent` (rim group above); byte-identical at 0%. */
@@ -90,7 +92,8 @@
         border-radius: var(--radius-ctx);
         transition:
             background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press);
+            box-shadow var(--spring-press-duration) var(--spring-press),
+            outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-quiet);
         --glass-border-rung: var(--glass-border-quiet);
         border: 1px solid var(--glass-border-accent);
@@ -106,7 +109,8 @@
         border-radius: var(--radius-ctx);
         transition:
             background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press);
+            box-shadow var(--spring-press-duration) var(--spring-press),
+            outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-resting);
         --glass-border-rung: var(--glass-border-resting);
         border: 1px solid var(--glass-border-accent);
@@ -134,7 +138,8 @@
         border-radius: var(--radius-ctx);
         transition:
             background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press);
+            box-shadow var(--spring-press-duration) var(--spring-press),
+            outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-floating);
         --glass-border-rung: var(--glass-border-floating);
         border: 1px solid var(--glass-border-accent);
@@ -153,7 +158,8 @@
         border-radius: var(--radius-ctx);
         transition:
             background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press);
+            box-shadow var(--spring-press-duration) var(--spring-press),
+            outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-overlay);
         --glass-border-rung: var(--glass-border-overlay);
         border: 1px solid var(--glass-border-accent);

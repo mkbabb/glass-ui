@@ -182,8 +182,12 @@
         block-size: calc(var(--sortable-grip-glyph) + var(--space-atom) * 2);
         border-radius: var(--radius-pill);
         color: oklch(from var(--foreground) l c h / var(--ink-perimeter));
+        /* The ring at rest (`.focus-ring`). */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
         transition:
             color var(--spring-press-duration) var(--spring-press),
+            outline-color var(--duration-instant) var(--ease-standard),
             scale var(--spring-press-duration) var(--spring-press);
     }
 

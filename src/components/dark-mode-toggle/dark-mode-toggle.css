@@ -15,10 +15,14 @@
         background: transparent;
         opacity: 0.8;
         cursor: pointer;
+        /* The ring at rest (`.focus-ring`). */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
         transition:
             opacity var(--duration-fast) var(--ease-standard),
             background-color var(--duration-fast) var(--ease-standard),
-            box-shadow var(--duration-fast) var(--ease-standard);
+            box-shadow var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     @media (hover: hover) {

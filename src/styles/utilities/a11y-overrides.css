@@ -28,8 +28,11 @@
      and carries the variant keeps the fallback until the variant is the one running.
    - A disclosure chevron (`DisclosureChevron`) holds still and cross-fades its two
      faces on the control clock instead of turning.
+   - A focus ring's ink fades in and out on its own clock, as it does with motion on: a
+     colour fade moves nothing.
    - A control (a control surface, a menu row, a dock control, a checkbox, radio or
-     switch face and mark, a switch's thumb, a field, a tab, the enlarged view's trigger)
+     switch face and mark, a switch's thumb, a field, a tab, a scroller, the enlarged
+     view's trigger)
      runs the list its own stylesheet states as `--_transition-reduced`: its fill, rim,
      label and shadow on the control clock, and no press, lift or size. The list
      replaces any other layered one, a utility's included, so nothing a utility moves
@@ -95,6 +98,28 @@
             opacity: 1;
         }
 
+        /* A ring's ink fades as well: it moves nothing. A ring whose control states its
+           own reduced list (below, which comes later and wins) carries the leg there. */
+        :where(:root:not([data-glass-scheme-flip]))
+            :where(
+                .focus-ring,
+                .disclosure-trigger,
+                .menu__trigger,
+                .popover-content,
+                .input-bar,
+                .card[role="option"],
+                .command__input-wrapper,
+                [data-slot="dialog-close"],
+                .dark-mode-toggle-button,
+                .sortable-handle,
+                .tl__mark,
+                .constellation,
+                .music-staff__window
+            ),
+        :where(:root:not([data-glass-scheme-flip])) .command__input-wrapper::after {
+            transition: outline-color var(--duration-instant) var(--ease-standard);
+        }
+
         :where(:root:not([data-glass-scheme-flip]))
             :where(
                 .control-surface,
@@ -111,6 +136,7 @@
                 .switch__thumb,
                 .field-control,
                 .segmented-tab,
+                .fading-scroll,
                 .expandable-container [data-part="trigger"]
             ) {
             transition: var(--_transition-reduced);

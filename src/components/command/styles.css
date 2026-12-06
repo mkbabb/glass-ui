@@ -45,6 +45,9 @@
         flex: none;
         block-size: var(--control-h-md);
         border-radius: var(--radius-pill);
+        /* The ring at rest (`.focus-ring`). Its tween rides the control surface's list. */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
     }
 
     /* A field shows the Select trigger's ring (`.focus-ring`, utilities/base.css) on its own
@@ -73,6 +76,18 @@
         position: relative;
     }
 
+    /* The palette's ring (below) rests clear on its own layer, so focus tweens its ink. */
+    .command__input-wrapper[data-register="palette"]::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border-radius: calc(var(--radius-card) - 4px);
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: calc(-1 * var(--focus-ring-width));
+        pointer-events: none;
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+
     /* THE PALETTE'S ROW DRAWS THE FIELD'S KEYBOARD RING. In the dialog the field is
        borderless with no plate of its own and sets `outline: 0`; a ring on the field's own
        box would run into the plate's clipped edge, blind to its corner. The row draws the
@@ -83,13 +98,7 @@
        perimeter and edge rungs it drew before read 2.5:1 in light; the token reads 8.5:1
        in both schemes. A field draws its ring on its own edge (above). */
     .command__input-wrapper[data-register="palette"]:has(.command__input:focus-visible)::after {
-        content: "";
-        position: absolute;
-        inset: 4px;
-        border-radius: calc(var(--radius-card) - 4px);
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
-        outline-offset: calc(-1 * var(--focus-ring-width));
-        pointer-events: none;
     }
 
     @media (forced-colors: active) {

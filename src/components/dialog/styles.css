@@ -142,6 +142,10 @@
         color: var(--foreground);
         cursor: pointer;
         isolation: isolate;
+        /* The ring at rest (`.focus-ring`). */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+        transition: outline-color var(--duration-instant) var(--ease-standard);
     }
 
     :where([data-slot="dialog-close"])::before {

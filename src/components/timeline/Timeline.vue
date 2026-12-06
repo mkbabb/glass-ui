@@ -569,6 +569,10 @@ defineExpose({ value });
         border-radius: var(--radius-pill);
         background: none;
         cursor: pointer;
+        /* The ring at rest (`.focus-ring`). */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+        transition: outline-color var(--duration-instant) var(--ease-standard);
     }
 
     /* WCAG 2.5.5's 44px, where a finger is the pointer. One value read from one

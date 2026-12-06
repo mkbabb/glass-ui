@@ -115,6 +115,7 @@
             box-shadow var(--engage-control-engage-release) var(--ease-standard),
             color var(--engage-control-engage-release) var(--ease-standard),
             opacity var(--engage-control-engage-release) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard),
             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
     }
 
@@ -123,7 +124,7 @@
        from the scale the Button is drawn at, and the leg is back the frame script stops,
        so a site's own `scale` eases in and out around a press. */
     .button[data-pressing] {
-        transition-property: background-color, border-color, box-shadow, color, opacity;
+        transition-property: background-color, border-color, box-shadow, color, opacity, outline-color;
     }
 
     /* A glass Button is a positioned box, so a part placed absolutely inside it

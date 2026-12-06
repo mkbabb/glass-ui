@@ -68,10 +68,10 @@
    is re-clocked onto the RELEASE channel: its hover is a colour on the page's thread,
    which keeps five frames at 30 fps only at 167 ms or more (motion canon, P0a). */
 @utility transition-control {
-    transition-property: background-color, color, box-shadow, border-color, --control-surface-fill;
+    transition-property: background-color, color, box-shadow, border-color, --control-surface-fill, outline-color;
     transition-duration:
         var(--duration-control), var(--duration-control), var(--duration-control),
-        var(--duration-control), var(--engage-control-engage-release);
+        var(--duration-control), var(--engage-control-engage-release), var(--duration-instant);
     transition-timing-function: var(--ease-standard);
 }
 

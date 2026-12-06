@@ -52,52 +52,6 @@
     .fading-scroll {
         /* The base mask is axis-specialized by the modifier classes below. The
            default-x case uses the inline ramp; the y case the block ramp. */
-        mask-image: linear-gradient(
-            to right,
-            transparent 0,
-            black var(--fade-start),
-            black calc(100% - var(--fade-end)),
-            transparent 100%
-        );
-    }
-    .fading-scroll--x {
-        overflow-x: auto;
-        mask-image: linear-gradient(
-            to right,
-            transparent 0,
-            black var(--fade-start),
-            black calc(100% - var(--fade-end)),
-            transparent 100%
-        );
-    }
-    .fading-scroll--y {
-        overflow-y: auto;
-        mask-image: linear-gradient(
-            to bottom,
-            transparent 0,
-            black var(--fade-start),
-            black calc(100% - var(--fade-end)),
-            transparent 100%
-        );
-    }
-
-    /* The port is a Tab stop. Its ring is the house ring, drawn inside the port, since
-       the mask clips whatever paints outside the port's box. While it is focused, four
-       more mask layers hold the ring's band opaque along each edge, so the fade keeps
-       its place and the ring shows whole. */
-    .fading-scroll:focus-visible {
-        outline: var(--focus-ring-width) solid var(--focus-ring-color);
-        outline-offset: calc(-1 * var(--focus-ring-width));
-        mask-size:
-            100% 100%,
-            100% var(--focus-ring-width),
-            100% var(--focus-ring-width),
-            var(--focus-ring-width) 100%,
-            var(--focus-ring-width) 100%;
-        mask-position: 0 0, top, bottom, left, right;
-        mask-repeat: no-repeat;
-    }
-    .fading-scroll--x:focus-visible {
         mask-image:
             linear-gradient(
                 to right,
@@ -111,7 +65,23 @@
             linear-gradient(black, black),
             linear-gradient(black, black);
     }
-    .fading-scroll--y:focus-visible {
+    .fading-scroll--x {
+        overflow-x: auto;
+        mask-image:
+            linear-gradient(
+                to right,
+                transparent 0,
+                black var(--fade-start),
+                black calc(100% - var(--fade-end)),
+                transparent 100%
+            ),
+            linear-gradient(black, black),
+            linear-gradient(black, black),
+            linear-gradient(black, black),
+            linear-gradient(black, black);
+    }
+    .fading-scroll--y {
+        overflow-y: auto;
         mask-image:
             linear-gradient(
                 to bottom,
@@ -124,6 +94,35 @@
             linear-gradient(black, black),
             linear-gradient(black, black),
             linear-gradient(black, black);
+    }
+
+    /* The port is a Tab stop. Its ring is the house ring, drawn inside the port, since
+       the mask clips whatever paints outside the port's box. Four more mask layers hold
+       the ring's band opaque along each edge, so the fade keeps its place and the ring
+       shows whole. At rest the ring is clear (`.focus-ring`) and the bands have no
+       size; focus opens the bands as it inks the ring, on the ring's clock. */
+    .fading-scroll {
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: calc(-1 * var(--focus-ring-width));
+        mask-size: 100% 100%, 100% 0, 100% 0, 0 100%, 0 100%;
+        mask-position: 0 0, top, bottom, left, right;
+        mask-repeat: no-repeat;
+        /* Its legs under reduced motion too (utilities/a11y-overrides.css). */
+        --_transition-reduced:
+            outline-color var(--duration-instant) var(--ease-standard),
+            mask-size var(--duration-instant) var(--ease-standard);
+        transition:
+            outline-color var(--duration-instant) var(--ease-standard),
+            mask-size var(--duration-instant) var(--ease-standard);
+    }
+    .fading-scroll:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        mask-size:
+            100% 100%,
+            100% var(--focus-ring-width),
+            100% var(--focus-ring-width),
+            var(--focus-ring-width) 100%,
+            var(--focus-ring-width) 100%;
     }
 
     /* The NATIVE primary path: drive the per-edge customs off a `scroll(self)`
