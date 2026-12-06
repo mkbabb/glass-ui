@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/controls-1121/trees/base
+
+ ❯ tests/components/sortable-list.contract.test.ts (6 tests | 1 failed) 57ms
+     × shows a grip in a bare handle, and a slotted glyph in its place 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sortable-list.contract.test.ts > SortableList transaction contract > shows a grip in a bare handle, and a slotted glyph in its place
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sortable-list.contract.test.ts:69:43
+     67|
+     68|         const bare = wrapper.get('[data-sortable-id="a"] button');
+     69|         expect(bare.find("svg").exists()).toBe(true);
+       |                                           ^
+     70|         expect(bare.get("svg").attributes("aria-hidden")).toBe("true");
+     71|         const slotted = wrapper.get('[data-sortable-id="b"] button');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  05:31:18
+   Duration  666ms (transform 251ms, setup 51ms, import 253ms, tests 57ms, environment 174ms)
+

@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: controls <controls@local>
+Date: Sun, 6 Dec 2026 05:06:49 -0500
+Subject: [PATCH 06/22] 197: a Timeline disc's hover swell and fill tween
+
+---
+ src/components/timeline/Timeline.vue | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/src/components/timeline/Timeline.vue b/src/components/timeline/Timeline.vue
+index e2e9f7e..35acb39 100644
+--- a/src/components/timeline/Timeline.vue
++++ b/src/components/timeline/Timeline.vue
+@@ -601,6 +601,11 @@ defineExpose({ value });
+         border: 1px solid
+             color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), oklch(0 0 0 / 0));
+         transform: scaleX(var(--stretch, 1)) scaleY(calc(1 / var(--stretch, 1)));
++        /* The hover's swell and fill ease on the control family's clock, which never
++           overshoots. */
++        transition:
++            scale var(--engage-control-engage-release) var(--ease-standard),
++            background-color var(--engage-control-engage-release) var(--ease-standard);
+     }
+ 
+     /* The crossing window is the disc's ONLY animated window: the swell rides the
+@@ -727,6 +732,11 @@ defineExpose({ value });
+         .tl__mark:hover .tl__disc {
+             scale: 1;
+         }
++
++        /* The disc holds its size, and its fill still fades, on the control clock. */
++        .tl__disc {
++            transition: background-color var(--duration-control) var(--ease-standard) !important;
++        }
+     }
+ }
+ </style>

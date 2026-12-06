@@ -1,0 +1,58 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: controls <controls@local>
+Date: Sun, 6 Dec 2026 05:05:57 -0500
+Subject: [PATCH 04/22] 240: a static Chip carries a role that claims no
+ control, so a status chip can announce
+
+---
+ src/components/chip/Chip.vue           | 10 ++++++----
+ tests/components/chip.contract.test.ts | 10 ++++++++++
+ 2 files changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/src/components/chip/Chip.vue b/src/components/chip/Chip.vue
+index 429c99f..a71e4ce 100644
+--- a/src/components/chip/Chip.vue
++++ b/src/components/chip/Chip.vue
+@@ -43,15 +43,17 @@ const controlAttrs = computed(() =>
+         ),
+     ),
+ );
++/* A static chip claims no control, so a role that names one is dropped; any other role
++   passes, as a status chip's `role="status"`. */
++const CONTROL_ROLE = /^(button|checkbox|combobox|gridcell|link|menuitem\w*|option|radio|scrollbar|searchbox|slider|spinbutton|switch|tab|textbox|treeitem)$/i;
+ const staticAttrs = computed(() =>
+     Object.fromEntries(
+         Object.entries(attrs).filter(
+-            ([key]) =>
++            ([key, value]) =>
+                 key !== "style" &&
+                 !/^on/i.test(key) &&
+-                !/^(role|tabindex|aria-pressed|data-state|name|required)$/i.test(
+-                    key,
+-                ),
++                !(key === "role" && CONTROL_ROLE.test(String(value))) &&
++                !/^(tabindex|aria-pressed|data-state|name|required)$/i.test(key),
+         ),
+     ),
+ );
+diff --git a/tests/components/chip.contract.test.ts b/tests/components/chip.contract.test.ts
+index 209b7ca..0d8bdaf 100644
+--- a/tests/components/chip.contract.test.ts
++++ b/tests/components/chip.contract.test.ts
+@@ -24,6 +24,16 @@ describe("Chip semantic modes", () => {
+         expect(click).not.toHaveBeenCalled();
+     });
+ 
++    it("carries a role that claims no control, as a status chip's", () => {
++        const wrapper = mount(Chip, {
++            attrs: { role: "status", "aria-live": "polite" },
++            slots: { default: "Synced" },
++        });
++        expect(wrapper.element.tagName).toBe("SPAN");
++        expect(wrapper.attributes("role")).toBe("status");
++        expect(wrapper.attributes("aria-live")).toBe("polite");
++    });
++
+     it("uses Toggle semantics only for selectable mode", async () => {
+         const wrapper = mount(Chip, {
+             props: { mode: "selectable", modelValue: false },

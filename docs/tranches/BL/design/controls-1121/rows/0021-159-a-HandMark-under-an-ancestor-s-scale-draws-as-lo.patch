@@ -1,0 +1,74 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: controls <controls@local>
+Date: Sun, 6 Dec 2026 07:10:45 -0500
+Subject: [PATCH 21/22] 159: a HandMark under an ancestor's scale draws as long
+ as its words
+
+---
+ src/components/handmark/HandMark.vue          | 19 ++++++++++++++-----
+ .../custom/handmark/measure-frame.ts          |  8 +++++++-
+ 2 files changed, 21 insertions(+), 6 deletions(-)
+
+diff --git a/src/components/handmark/HandMark.vue b/src/components/handmark/HandMark.vue
+index 902eb2c..d556f60 100644
+--- a/src/components/handmark/HandMark.vue
++++ b/src/components/handmark/HandMark.vue
+@@ -242,6 +242,15 @@ function measure(): void {
+     if (rects.length === 0) return;
+     const fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+     const origin = (frames.value[0] ?? el).getBoundingClientRect();
++    // Client rects carry every ancestor's scale, and the ink is drawn in the mark's own px.
++    // The scale on each axis is read off a 100px box laid in the mark: an inline box's
++    // `offsetWidth` is whole pixels (WebKit's encloses the box), too coarse to divide by.
++    const unit = el.appendChild(document.createElement("span"));
++    unit.style.cssText = "position: absolute; width: 100px; height: 100px; visibility: hidden";
++    const { width: kx100, height: ky100 } = unit.getBoundingClientRect();
++    unit.remove();
++    const kx = kx100 / 100 || 1;
++    const ky = ky100 / 100 || 1;
+     const { index, line } = place(el, rects[0].y);
+     const seed = props.seed ?? markSeed((el.textContent ?? "").trim(), index);
+ 
+@@ -254,10 +263,10 @@ function measure(): void {
+     const next: Mark[] = [];
+     for (const r of rects) {
+         const frame: Frame = {
+-            x: r.x - origin.left,
+-            y: r.y - origin.top,
+-            width: r.width,
+-            height: r.height,
++            x: (r.x - origin.left) / kx,
++            y: (r.y - origin.top) / ky,
++            width: r.width / kx,
++            height: r.height / ky,
+         };
+         const g = geometryFor(frame, fs, seed + next.length);
+         next.push({ ...g, box: { width: up(frame.width), height: up(frame.height) } });
+@@ -265,7 +274,7 @@ function measure(): void {
+     marks.value = next;
+     reserve.value =
+         props.shape === "circle"
+-            ? Math.max(0, ringReserve({ x: 0, y: 0, width: rects[0].width, height: rects[0].height }, fs))
++            ? Math.max(0, ringReserve({ x: 0, y: 0, width: rects[0].width / kx, height: rects[0].height / ky }, fs))
+             : 0;
+ }
+ 
+diff --git a/tests/components/custom/handmark/measure-frame.ts b/tests/components/custom/handmark/measure-frame.ts
+index 4bd58f7..068e709 100644
+--- a/tests/components/custom/handmark/measure-frame.ts
++++ b/tests/components/custom/handmark/measure-frame.ts
+@@ -79,7 +79,13 @@ export function installMeasure(lines: Line[]): void {
+     patch(Range.prototype, "getClientRects", function (this: Range) {
+         return engineRects(this, rects);
+     });
+-    patch(Element.prototype, "getBoundingClientRect", () => domRect(0, 0, 900, 400));
++    // The frame is unscaled: a box that sets its own px size measures that size, and every
++    // other element measures the 900 × 400 frame.
++    patch(Element.prototype, "getBoundingClientRect", function (this: HTMLElement) {
++        const w = parseFloat(this.style?.width ?? "");
++        const h = parseFloat(this.style?.height ?? "");
++        return w > 0 && h > 0 ? domRect(0, 0, w, h) : domRect(0, 0, 900, 400);
++    });
+     patch(Element.prototype, "getClientRects", () => list(rects));
+ }
+ 

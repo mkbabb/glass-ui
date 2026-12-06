@@ -189,3 +189,15 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
   - the loading Button's slot, with R2-1's two contract sentences in the landing commit.
 - **For the 11.2.1 close (N12):** the whole 11.2.1 stack's demo is 506,425 B eager against the boot-graph ceiling of 503,808.
 - **The 11.3.0 API lane** (B16, `bl-m1-api.js`) launched in the demo seat (08:30). It also takes the minors the menus lane routed: G-RC1-4/5, the Command search engine and PagerDots' #count.
+- **The 11.2.1 controls lane** (`wf_2ef21e81-40e`, ended 09:08) holds after fixes. 22 rows land in 11.2.1:
+  - the drag-morph release, with the dock switcher's click;
+  - the sortable drop and the Button's one-writer press;
+  - Timeline's drain and its fades, and PagerDots' slide;
+  - HandMark under a scale, and no selection from the padding;
+  - the Tabs cancel, Chip's role and Input's enterkeyhint;
+  - the Slider's tap hover and right press, and DarkModeToggle's merged handlers;
+  - the primary Button's hover over a host fill;
+  - the fling interrupt, with the critic's three-line rebase fix at landing.
+- **The 11.3.0 marks and depth lane** (T-17, `bl-1130-t17.js`) launched in the controls seat (09:09).
+  - It builds TextMark, depth and parallax, the Card elevations, the sites' booked rows and Constellation's live props.
+  - It writes DESIGN-ASKS.md for the three design-gated items (the Metric voice, LF-7's grasp blur, C-28's one-edge Input), for one Fable design seat.

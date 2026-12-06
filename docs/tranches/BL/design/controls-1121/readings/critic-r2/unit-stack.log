@@ -1,0 +1,33 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/controls-1121/trees/cr2stack
+
+ ❯ tests/components/custom/dock/DockLayerGroup.tab-click.test.ts (2 tests | 1 failed) 45ms
+   × leaves a press that travelled past the slop to the drag 9ms
+(node:32460) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/DockLayerGroup.tab-click.test.ts > leaves a press that travelled past the slop to the drag
+AssertionError: expected 'c' to be 'a' // Object.is equality
+
+Expected: "a"
+Received: "c"
+
+ ❯ tests/components/custom/dock/DockLayerGroup.tab-click.test.ts:66:26
+     64|     clickThroughSwitcher(tabs[2]!, 10, 70, 10, 20);
+     65|     await nextTick();
+     66|     expect(active.value).toBe("a");
+       |                          ^
+     67|     w.unmount();
+     68| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 49 passed (50)
+      Tests  1 failed | 444 passed | 1 expected fail | 1 skipped (447)
+   Start at  07:51:29
+   Duration  14.58s (transform 1.08s, setup 1.38s, import 6.16s, tests 10.77s, environment 5.78s)
+

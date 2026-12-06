@@ -1,0 +1,79 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: controls <controls@local>
+Date: Sun, 6 Dec 2026 05:25:04 -0500
+Subject: [PATCH 14/22] 239: a finger's tap leaves no hover paint on a Slider
+ in a browser that hovers, until a mouse or pen moves over it
+
+---
+ src/components/slider/Slider.vue | 10 ++++++++++
+ src/components/slider/styles.css |  7 ++++---
+ 2 files changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 64257c5..5c713c0 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -229,6 +229,13 @@ let replaying = false;
+ let pressHost: HTMLElement | null = null;
+ const HELD_EVENTS = ["pointermove", "pointerup", "pointercancel", "lostpointercapture"] as const;
+ 
++/* A finger's tap leaves the slider `:hover` in a browser that hovers, so the hover paint
++   waits, keyed to the last pointer's type, until a mouse or pen moves over it again. */
++const touched = ref(false);
++function onMove(event: PointerEvent): void {
++    if (event.pointerType !== "touch") touched.value = false;
++}
++
+ function onPress(event: PointerEvent): void {
+     // Only the main button takes a value, as for the grab: reka slides on any button, and
+     // after a right press in WebKit no release ever comes to end that slide. On a Mac a
+@@ -237,6 +244,7 @@ function onPress(event: PointerEvent): void {
+         event.stopPropagation();
+         return;
+     }
++    touched.value = event.pointerType === "touch";
+     stopped.delete(event.pointerId);
+     leftToPage = false;
+     const finger = event.pointerType === "touch" || event.pointerType === "pen";
+@@ -805,6 +813,7 @@ onMounted(() => {
+         :data-inverted="props.inverted || undefined"
+         :data-focus-veil="veiled || undefined"
+         :data-motion="motionAxis.dataMotion.value"
++        :data-touch="touched || undefined"
+         :style="hostStyle"
+         v-bind="forwarded"
+         :model-value="own"
+@@ -814,6 +823,7 @@ onMounted(() => {
+         @pointercancel="onLetGo"
+         @lostpointercapture="onLetGo"
+         @pointerdown="onPointerDown"
++        @pointermove="onMove"
+         @focusin="onFocusIn"
+         @keydown.capture="onKeyDownCapture"
+     >
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 3e463b4..e92d192 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -360,9 +360,10 @@
+    HOVER ONLY, where the pointer hovers. A mouse that holds the slider is over it, so its
+    held fill keeps this strength. A touch has no approach, but a tap leaves the slider
+    `:hover` until the next tap lands elsewhere, so on a screen that does not hover the
+-   rule is off and the fill stays at the rest strength. */
++   rule is off and the fill stays at the rest strength; on one that does, a slider a finger
++   pressed last (`data-touch`) waits for a mouse or pen to move over it. */
+ @media (hover: hover) {
+-    .glass-slider:not([data-variant="spectrum"]):hover .slider-range {
++    .glass-slider:not([data-variant="spectrum"]):not([data-touch]):hover .slider-range {
+         --liquid-fill-strength: 100%;
+     }
+ }
+@@ -490,7 +491,7 @@
+ 
+ /* Where the pointer hovers, as the fill's approach above: a tap would leave the ring. */
+ @media (hover: hover) {
+-    .glass-slider[data-variant="spectrum"]:hover .slider-thumb {
++    .glass-slider[data-variant="spectrum"]:not([data-touch]):hover .slider-thumb {
+         box-shadow:
+             0 0 0 4px var(--surface-tint-8),
+             var(--shadow-sm);

@@ -1,0 +1,4 @@
+/* The witness page's own frame: unlayered, so it never reaches into glass's layers. */
+.m-page { min-block-size: 100vh; padding: 48px 32px; display: grid; gap: 28px; align-content: start; justify-items: start; }
+.m-text { font: 16px/1.5 system-ui, sans-serif; max-inline-size: 60ch; }
+.m-wide { inline-size: min(100%, 56rem); }

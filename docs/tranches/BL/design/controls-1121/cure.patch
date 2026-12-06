@@ -1,0 +1,1514 @@
+diff --git a/src/components/button/Button.vue b/src/components/button/Button.vue
+index a0d5aeb..d104c90 100644
+--- a/src/components/button/Button.vue
++++ b/src/components/button/Button.vue
+@@ -95,10 +95,6 @@ const hostAttrs = computed(() => ({
+         !nativeButton.value && activationBlocked.value ? "true" : undefined,
+ }));
+ 
+-// The pressed element itself, so `useLiquidPress` derives its cap off the LIVE
+-// `--motion-weight` at this host rather than off the static default. The half-wire —
+-// an option the primitive documents and the one consumer never passed — is gone; a
+-// silent static path is a fallback masking an unthreaded primitive.
+ const hostEl = ref<HTMLElement | null>(null);
+ function captureHost(value: Element | ComponentPublicInstance | null): void {
+     hostEl.value = asElement(value as HTMLElement | ComponentPublicInstance | null);
+@@ -106,10 +102,12 @@ function captureHost(value: Element | ComponentPublicInstance | null): void {
+ 
+ const barShape = useBarShape(hostEl);
+ 
++// A press is a uniform shrink, the same on both axes, from the scale the Button is drawn at.
+ const press = useLiquidPress({
+     el: hostEl,
+     disabled: () => activationBlocked.value,
+     pressVar: "--glass-btn-press-t",
++    squish: false,
+ });
+ const hostStyle = computed<CSSProperties>(() => press.pressStyle.value);
+ const hostClass = computed(() =>
+@@ -170,6 +168,7 @@ function guardDisabledActivation(event: MouseEvent): void {
+         data-control-target=""
+         :data-loading="loading || undefined"
+         :data-press-armed="press.armed ? '' : undefined"
++        :data-pressing="hostStyle.scale ? '' : undefined"
+         :aria-busy="loading || undefined"
+         v-bind="hostAttrs"
+         :class="hostClass"
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 9cdcc39..59f3009 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -103,6 +103,14 @@
+             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+     }
+ 
++    /* While script writes a press's `scale`, on every frame, the scale leg leaves the
++       list: with it the paint chased the spring and trailed the release. The press starts
++       from the scale the Button is drawn at, and the leg is back the frame script stops,
++       so a site's own `scale` eases in and out around a press. */
++    .button[data-pressing] {
++        transition-property: background-color, border-color, box-shadow, color, opacity;
++    }
++
+     /* A glass Button is a positioned box, so a part placed absolutely inside it
+        anchors to it and a `z-index` on it applies outside flex and grid. */
+     .button.glass-capsule {
+@@ -215,6 +223,21 @@
+             --glass-veil-rung: calc(var(--glass-veil-rest) + var(--button-hover-veil));
+         }
+ 
++        /* A host that gives the plate its own fill (`--glass-capsule-fill`, a solid
++           primary) hides the veil's step, so that fill steps 8% toward the foreground, as
++           the dark plate's does below. With no host fill the mix is invalid and the plate
++           keeps the veil's step; the destructive tone's fill holds the veil and steps with it. */
++        .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):not(
++                [data-tone="destructive"]
++            ):hover:not(:disabled, [aria-disabled="true"], [data-loading]) {
++            --_button-host-hover: color-mix(
++                in oklab,
++                var(--glass-capsule-fill),
++                var(--foreground) 8%
++            );
++            background-color: var(--_button-host-hover, var(--glass-capsule-rest));
++        }
++
+         /* In dark a deeper veil reads as a hole, so the plate lifts toward the
+            foreground instead, by the 8% the dock seat's dark hover uses
+            (tokens/dark-arm.css). One mix on the capsule's rest fill
+diff --git a/src/components/chip/Chip.vue b/src/components/chip/Chip.vue
+index 429c99f..a71e4ce 100644
+--- a/src/components/chip/Chip.vue
++++ b/src/components/chip/Chip.vue
+@@ -43,15 +43,17 @@ const controlAttrs = computed(() =>
+         ),
+     ),
+ );
++/* A static chip claims no control, so a role that names one is dropped; any other role
++   passes, as a status chip's `role="status"`. */
++const CONTROL_ROLE = /^(button|checkbox|combobox|gridcell|link|menuitem\w*|option|radio|scrollbar|searchbox|slider|spinbutton|switch|tab|textbox|treeitem)$/i;
+ const staticAttrs = computed(() =>
+     Object.fromEntries(
+         Object.entries(attrs).filter(
+-            ([key]) =>
++            ([key, value]) =>
+                 key !== "style" &&
+                 !/^on/i.test(key) &&
+-                !/^(role|tabindex|aria-pressed|data-state|name|required)$/i.test(
+-                    key,
+-                ),
++                !(key === "role" && CONTROL_ROLE.test(String(value))) &&
++                !/^(tabindex|aria-pressed|data-state|name|required)$/i.test(key),
+         ),
+     ),
+ );
+diff --git a/src/components/dark-mode-toggle/DarkModeToggle.vue b/src/components/dark-mode-toggle/DarkModeToggle.vue
+index f43d776..c75f3b1 100644
+--- a/src/components/dark-mode-toggle/DarkModeToggle.vue
++++ b/src/components/dark-mode-toggle/DarkModeToggle.vue
+@@ -1,5 +1,5 @@
+ <script setup lang="ts">
+-import { computed, ref, useAttrs, watchEffect } from "vue";
++import { computed, mergeProps, ref, useAttrs, watchEffect } from "vue";
+ import { useGlobalDark } from "../../composables/dark";
+ import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+ import { cn } from "../_shared/class-names";
+@@ -23,6 +23,8 @@ const button = ref<HTMLElement | null>(null);
+ const press = useLiquidPress({ el: button, squish: false });
+ const { isDark, toggleDark, setDisableTransitions } = useGlobalDark();
+ 
++/* A wrapper's own pointer, key and blur handlers run first, then the press's: the two
++   are chained, never one written over the other. */
+ const forwardedAttrs = computed(() => {
+     const { class: _class, type: _type, ...rest } = attrs;
+     return {
+@@ -45,7 +47,7 @@ watchEffect(() => setDisableTransitions(props.disableTransitions));
+         :data-size="props.size"
+         :data-press-armed="press.armed.value ? '' : undefined"
+         :style="press.pressStyle.value"
+-        v-bind="{ ...forwardedAttrs, ...press.handlers }"
++        v-bind="mergeProps(forwardedAttrs, press.handlers)"
+         @click="toggleDark"
+     >
+         <svg viewBox="0 0 472.39 472.39" aria-hidden="true">
+diff --git a/src/components/dock/styles/shell.css b/src/components/dock/styles/shell.css
+index 77ccad6..35c54e5 100644
+--- a/src/components/dock/styles/shell.css
++++ b/src/components/dock/styles/shell.css
+@@ -13,7 +13,14 @@
+  * carve is isomorphic (same layer, same source order → ZERO visual delta). */
+ 
+ @layer components {
++    /* A field inside the dock keeps its own selection (the dock takes none, below). */
++    .glass-dock :is(input, textarea, [contenteditable]) {
++        user-select: text;
++    }
++
+     .glass-dock {
++        /* A drag or a double press on the dock selects no text. */
++        user-select: none;
+         /* The dock's backdrop re-points onto the SHARED
+            `--glass-blur-resting` (the unified 7px material), so the dock reads the
+            SAME `blur(7px)` radius leg as the ordinary `.button`, the
+diff --git a/src/components/handmark/HandMark.vue b/src/components/handmark/HandMark.vue
+index 902eb2c..d556f60 100644
+--- a/src/components/handmark/HandMark.vue
++++ b/src/components/handmark/HandMark.vue
+@@ -242,6 +242,15 @@ function measure(): void {
+     if (rects.length === 0) return;
+     const fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+     const origin = (frames.value[0] ?? el).getBoundingClientRect();
++    // Client rects carry every ancestor's scale, and the ink is drawn in the mark's own px.
++    // The scale on each axis is read off a 100px box laid in the mark: an inline box's
++    // `offsetWidth` is whole pixels (WebKit's encloses the box), too coarse to divide by.
++    const unit = el.appendChild(document.createElement("span"));
++    unit.style.cssText = "position: absolute; width: 100px; height: 100px; visibility: hidden";
++    const { width: kx100, height: ky100 } = unit.getBoundingClientRect();
++    unit.remove();
++    const kx = kx100 / 100 || 1;
++    const ky = ky100 / 100 || 1;
+     const { index, line } = place(el, rects[0].y);
+     const seed = props.seed ?? markSeed((el.textContent ?? "").trim(), index);
+ 
+@@ -254,10 +263,10 @@ function measure(): void {
+     const next: Mark[] = [];
+     for (const r of rects) {
+         const frame: Frame = {
+-            x: r.x - origin.left,
+-            y: r.y - origin.top,
+-            width: r.width,
+-            height: r.height,
++            x: (r.x - origin.left) / kx,
++            y: (r.y - origin.top) / ky,
++            width: r.width / kx,
++            height: r.height / ky,
+         };
+         const g = geometryFor(frame, fs, seed + next.length);
+         next.push({ ...g, box: { width: up(frame.width), height: up(frame.height) } });
+@@ -265,7 +274,7 @@ function measure(): void {
+     marks.value = next;
+     reserve.value =
+         props.shape === "circle"
+-            ? Math.max(0, ringReserve({ x: 0, y: 0, width: rects[0].width, height: rects[0].height }, fs))
++            ? Math.max(0, ringReserve({ x: 0, y: 0, width: rects[0].width / kx, height: rects[0].height / ky }, fs))
+             : 0;
+ }
+ 
+diff --git a/src/components/infinite-scroll/InfiniteScroll.vue b/src/components/infinite-scroll/InfiniteScroll.vue
+index 16a9f3b..6a3ded8 100644
+--- a/src/components/infinite-scroll/InfiniteScroll.vue
++++ b/src/components/infinite-scroll/InfiniteScroll.vue
+@@ -62,24 +62,28 @@ const announcement = computed(() =>
+              THIS row, which is why the register carries a root-level leave arm: Vue
+              measures the leave clock on the transitioned element itself, so the row
+              holds the fade and the descendant arm draws the ring's mass home inside
+-             it. -->
++             it. A slotted loading block (a site's skeleton rows) takes the row's
++             width and place, where the page it stands for lands; only the default
++             ring is centred and spaced. -->
+         <Transition name="glass-dot-ring">
+-            <div v-if="isLoading" class="flex justify-center py-4">
++            <div v-if="isLoading">
+                 <slot name="loading">
+-                    <DotRing class="text-muted-foreground" />
++                    <DotRing class="mx-auto my-4 block text-muted-foreground" />
+                 </slot>
+             </div>
+         </Transition>
+ 
+         <!-- End of list. No longer a `v-else-if` off the loading row: that row is now
+              wrapped in a <Transition> and an else-branch cannot chain across it. The
+-             predicate carries the same condition it always did, spelled out. -->
+-        <div
+-            v-if="!isLoading && !hasMore"
+-            class="py-4 text-center text-small text-muted-foreground"
+-        >
+-            <slot name="end" />
+-        </div>
++             predicate carries the same condition it always did, spelled out. It fades in. -->
++        <Transition name="fade">
++            <div
++                v-if="!isLoading && !hasMore"
++                class="py-4 text-center text-small text-muted-foreground"
++            >
++                <slot name="end" />
++            </div>
++        </Transition>
+ 
+         <!-- Polite announce of the loading→exhausted transitions (the sentinel is
+              aria-hidden; the state flips were otherwise silent to AT). -->
+diff --git a/src/components/input/types.ts b/src/components/input/types.ts
+index ced64b4..30b698e 100644
+--- a/src/components/input/types.ts
++++ b/src/components/input/types.ts
+@@ -24,7 +24,9 @@ export interface InputNativeAttrs {
+     // unions is what pushes `defineProps` past `tsc`'s complexity bound (TS2590,
+     // reproduced at this seat), and it was never able to type the real grammar.
+     autocomplete?: string;
+-    enterkeyhint?: InputHTMLAttributes["enterkeyhint"];
++    // Vue declares `enterkeyhint` on its input attributes from 3.5.25 only, so an index
++    // into them fails the type check under an older 3.5 pin; the HTML enum is owned here.
++    enterkeyhint?: "enter" | "done" | "go" | "next" | "previous" | "search" | "send";
+     form?: string;
+     inputmode?: InputHTMLAttributes["inputmode"];
+     list?: string;
+diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
+index 2841309..95b3247 100644
+--- a/src/components/pager-dots/PagerDots.vue
++++ b/src/components/pager-dots/PagerDots.vue
+@@ -174,8 +174,13 @@ function flipBed(delta: number): void {
+         : second.offsetLeft - first.offsetLeft;
+     const offset = delta * pitch;
+     for (const el of bedDotEls.values()) {
++        // From where the pip is painted, so a hop while the last one still travels starts
++        // there; such a pip sets off at once, as a delay restarted under it held it still.
++        const [x = "0", y = "0"] = (getComputedStyle(el).translate || "0").split(" ");
++        const from = parseFloat(vertical.value ? y : x) || 0;
++        el.toggleAttribute("data-retarget", from !== 0);
+         el.dataset.flip = "";
+-        el.style.setProperty("--pip-flip", `${offset.toFixed(2)}px`);
++        el.style.setProperty("--pip-flip", `${(offset + from).toFixed(2)}px`);
+     }
+     requestAnimationFrame(() => {
+         for (const el of bedDotEls.values()) {
+@@ -190,7 +195,8 @@ watch(
+     (next, prev) => {
+         windowStart.value = next;
+         nextPolicy.value = "recentre";
+-        void nextTick(() => flipBed((prev ?? next) - next));
++        // A pip's new cell is `next − prev` cells back from where it was drawn.
++        void nextTick(() => flipBed(next - (prev ?? next)));
+     },
+ );
+ 
+@@ -581,6 +587,9 @@ const liveMessage = computed(() => {
+     .pager-dots[data-orientation="vertical"] .goo-dot {
+         translate: 0 var(--pip-flip, 0px);
+     }
++    .goo-dot[data-retarget] {
++        transition-delay: 0s;
++    }
+     .goo-dot[data-flip] {
+         transition: none;
+     }
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 3196fbe..5c713c0 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -229,7 +229,22 @@ let replaying = false;
+ let pressHost: HTMLElement | null = null;
+ const HELD_EVENTS = ["pointermove", "pointerup", "pointercancel", "lostpointercapture"] as const;
+ 
++/* A finger's tap leaves the slider `:hover` in a browser that hovers, so the hover paint
++   waits, keyed to the last pointer's type, until a mouse or pen moves over it again. */
++const touched = ref(false);
++function onMove(event: PointerEvent): void {
++    if (event.pointerType !== "touch") touched.value = false;
++}
++
+ function onPress(event: PointerEvent): void {
++    // Only the main button takes a value, as for the grab: reka slides on any button, and
++    // after a right press in WebKit no release ever comes to end that slide. On a Mac a
++    // Control-click is the secondary click, and its context menu takes the release too.
++    if (event.button > 0 || (event.ctrlKey && /Mac|iPhone|iPad|iPod/.test(navigator.platform))) {
++        event.stopPropagation();
++        return;
++    }
++    touched.value = event.pointerType === "touch";
+     stopped.delete(event.pointerId);
+     leftToPage = false;
+     const finger = event.pointerType === "touch" || event.pointerType === "pen";
+@@ -798,6 +813,7 @@ onMounted(() => {
+         :data-inverted="props.inverted || undefined"
+         :data-focus-veil="veiled || undefined"
+         :data-motion="motionAxis.dataMotion.value"
++        :data-touch="touched || undefined"
+         :style="hostStyle"
+         v-bind="forwarded"
+         :model-value="own"
+@@ -807,6 +823,7 @@ onMounted(() => {
+         @pointercancel="onLetGo"
+         @lostpointercapture="onLetGo"
+         @pointerdown="onPointerDown"
++        @pointermove="onMove"
+         @focusin="onFocusIn"
+         @keydown.capture="onKeyDownCapture"
+     >
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 3e463b4..e92d192 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -360,9 +360,10 @@
+    HOVER ONLY, where the pointer hovers. A mouse that holds the slider is over it, so its
+    held fill keeps this strength. A touch has no approach, but a tap leaves the slider
+    `:hover` until the next tap lands elsewhere, so on a screen that does not hover the
+-   rule is off and the fill stays at the rest strength. */
++   rule is off and the fill stays at the rest strength; on one that does, a slider a finger
++   pressed last (`data-touch`) waits for a mouse or pen to move over it. */
+ @media (hover: hover) {
+-    .glass-slider:not([data-variant="spectrum"]):hover .slider-range {
++    .glass-slider:not([data-variant="spectrum"]):not([data-touch]):hover .slider-range {
+         --liquid-fill-strength: 100%;
+     }
+ }
+@@ -490,7 +491,7 @@
+ 
+ /* Where the pointer hovers, as the fill's approach above: a tap would leave the ring. */
+ @media (hover: hover) {
+-    .glass-slider[data-variant="spectrum"]:hover .slider-thumb {
++    .glass-slider[data-variant="spectrum"]:not([data-touch]):hover .slider-thumb {
+         box-shadow:
+             0 0 0 4px var(--surface-tint-8),
+             var(--shadow-sm);
+diff --git a/src/components/sortable-list/README.md b/src/components/sortable-list/README.md
+index 5932776..1752a0f 100644
+--- a/src/components/sortable-list/README.md
++++ b/src/components/sortable-list/README.md
+@@ -22,7 +22,8 @@ identity, native button handles, focus retention, and polite transaction announc
+ - **`SortableList`** — a native `ul` container that emits `reorder` only when a transaction commits.
+ - **`SortableItem`** — a native `li` keyed by a stable `id`; `disabled` excludes it from reordering.
+ - **`SortableHandle`** — a native `button` drag affordance: 32px on a fine pointer, 44px on a coarse
+-  one (the `[data-control-target]` floor).
++  one (the `[data-control-target]` floor). A bare handle shows a vertical grip; a slotted glyph
++  takes its place.
+ 
+ Space or Enter lifts and drops; Arrow keys, Home, and End propose a position; Escape cancels.
+ Pointer and touch gestures use the same proposal/commit/cancel transaction.
+diff --git a/src/components/sortable-list/SortableHandle.vue b/src/components/sortable-list/SortableHandle.vue
+index 927fbf0..577463a 100644
+--- a/src/components/sortable-list/SortableHandle.vue
++++ b/src/components/sortable-list/SortableHandle.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts">
+ import "./styles.css";
+ import { computed, useAttrs, type ButtonHTMLAttributes } from "vue";
++import { GripVertical } from "@lucide/vue";
+ 
+ import { useSortableItemContext } from "./context";
+ 
+@@ -30,6 +31,7 @@ const accessibleLabel = computed(
+         :disabled="item.binding.disabled.value"
+         :aria-label="accessibleLabel"
+     >
+-        <slot />
++        <!-- A bare handle shows the grip; a slotted glyph takes its place. -->
++        <slot><GripVertical class="sortable-handle__grip" aria-hidden="true" /></slot>
+     </button>
+ </template>
+diff --git a/src/components/sortable-list/drag.ts b/src/components/sortable-list/drag.ts
+index 91fa141..df503ad 100644
+--- a/src/components/sortable-list/drag.ts
++++ b/src/components/sortable-list/drag.ts
+@@ -40,6 +40,8 @@ import { shallowRef, type ShallowRef } from "vue";
+ type InputMode = "keyboard" | "pointer";
+ 
+ const VACANCY_ATTR = "data-sortable-vacancy";
++/** On both lists for the two frames a drop lands in (`landStill`). */
++const LANDING_ATTR = "data-sortable-landing";
+ const LIFTED_ATTR = "data-sortable-lifted";
+ const ARMED_ATTR = "data-sortable-armed";
+ /** The reversal clock: a cancel is not a proposal, so the vacancy closes on `press`. */
+@@ -166,6 +168,21 @@ export function createDragController(deps: DragControllerDeps): DragController {
+         }
+     }
+ 
++    /** A drop closes the gap in the frame the reorder lands: both lists hold their rows'
++     *  and their own spatial transitions until a frame has painted the new order, so no
++     *  row glides home from the slot it was parted to, a row past where it stays. */
++    function landStill(receiver: InstanceHandle | null): void {
++        const hosts = [container(), receiver?.getContainer() ?? null].filter(
++            (el): el is HTMLElement => el instanceof HTMLElement,
++        );
++        for (const host of hosts) host.setAttribute(LANDING_ATTR, "");
++        requestAnimationFrame(() =>
++            requestAnimationFrame(() => {
++                for (const host of hosts) host.removeAttribute(LANDING_ATTR);
++            }),
++        );
++    }
++
+     /**
+      * Open the vacancy at `final` for a subject lifted from `source`. Rows between the
+      * two travel one pitch toward the source's old slot; the subject's own slot travels
+@@ -438,6 +455,7 @@ export function createDragController(deps: DragControllerDeps): DragController {
+         const target = nextProposal.target;
+         const targetIndex = nextProposal.index;
+         const targetSize = target ? target.getItems().length + 1 : list.length;
++        landStill(target);
+         cleanup();
+ 
+         if (target) {
+diff --git a/src/components/sortable-list/styles.css b/src/components/sortable-list/styles.css
+index 2acc974..f06f45e 100644
+--- a/src/components/sortable-list/styles.css
++++ b/src/components/sortable-list/styles.css
+@@ -153,6 +153,16 @@
+         pointer-events: none;
+     }
+ 
++    /* A drop lands where it is let go (drag.ts, `landStill`): the gap closes with no travel,
++       and the receiving list's fill still fades. */
++    .sortable-list[data-sortable-landing] {
++        transition: background-color var(--spring-press-duration) var(--spring-press);
++    }
++
++    .sortable-list[data-sortable-landing] .sortable-item {
++        transition: none;
++    }
++
+     /* A cancel is a reversal, not a proposal: the vacancy closes on the shorter row. */
+     .sortable-list[data-sortable-closing] .sortable-item {
+         transition-duration: var(--spring-press-duration);
+@@ -177,6 +187,12 @@
+             scale var(--spring-press-duration) var(--spring-press);
+     }
+ 
++    /* The grip a bare handle shows. */
++    .sortable-handle__grip {
++        inline-size: var(--sortable-grip-glyph);
++        block-size: var(--sortable-grip-glyph);
++    }
++
+     @media (hover: hover) {
+         .sortable-handle:hover {
+             color: var(--foreground);
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 92bfffb..7965222 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -63,6 +63,8 @@
+         grid-auto-columns: 1fr;
+         padding: var(--bouncy-track-trim);
+         border-radius: var(--bouncy-track-radius);
++        /* A drag that starts on the strip selects none of its labels. */
++        user-select: none;
+         /* The warm-glass quiet surface + the rim + the iOS-27
+            sunken recess now live in the SHARED `.glass-capsule-track` register (the SFC
+            composes it onto the pill track). The track is a thin warm-glass quiet capsule
+diff --git a/src/components/timeline/Timeline.vue b/src/components/timeline/Timeline.vue
+index e2e9f7e..9bc5ee6 100644
+--- a/src/components/timeline/Timeline.vue
++++ b/src/components/timeline/Timeline.vue
+@@ -144,10 +144,17 @@ const advancing = computed<boolean>(() => !travel.isSettled.value);
+  * A span absorbs at most its OWN effective progress, so the paint never claims
+  * more than the data does — the travel is smooth, the rest state is exact.
+  */
++// Each span's progress when the front last rested on the value. Until it rests again a
++// span holds the larger of that and its new progress, so a falling progress drains with
++// the front rather than clamping in one frame.
++let rested: number[] = [];
+ const fills = computed<number[]>(() => {
+     let remaining = travel.value.value * ownedWidth.value;
++    const effs = list.value.map((seg) => fillFor(seg as TimelineSegment) ?? 0);
++    const resting = Math.abs(travel.value.value - value.value) < 1e-4;
++    if (resting) rested = effs;
+     return spans.value.map((span, i) => {
+-        const eff = fillFor(list.value[i] as TimelineSegment) ?? 0;
++        const eff = resting ? (effs[i] ?? 0) : Math.max(effs[i] ?? 0, rested[i] ?? 0);
+         const own = span.width * eff;
+         const taken = remaining <= 0 ? 0 : Math.min(remaining, own);
+         remaining -= taken;
+@@ -370,17 +377,19 @@ defineExpose({ value });
+             </li>
+         </ul>
+ 
+-        <div v-if="$slots.detail" class="tl__detail" :key="effective?.key ?? 'idle'">
+-            <slot
+-                name="detail"
+-                :segment="effective"
+-                :source="source"
+-                :current="props.current ?? null"
+-                :hovered="hovered"
+-                :value="value"
+-                :progress="valueText"
+-            />
+-        </div>
++        <Transition name="tl-detail" type="transition">
++            <div v-if="$slots.detail" :key="effective?.key ?? 'idle'" class="tl__detail">
++                <slot
++                    name="detail"
++                    :segment="effective"
++                    :source="source"
++                    :current="props.current ?? null"
++                    :hovered="hovered"
++                    :value="value"
++                    :progress="valueText"
++                />
++            </div>
++        </Transition>
+     </div>
+ </template>
+ 
+@@ -601,6 +610,11 @@ defineExpose({ value });
+         border: 1px solid
+             color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), oklch(0 0 0 / 0));
+         transform: scaleX(var(--stretch, 1)) scaleY(calc(1 / var(--stretch, 1)));
++        /* The hover's swell and fill ease on the control family's clock, which never
++           overshoots. */
++        transition:
++            scale var(--engage-control-engage-release) var(--ease-standard),
++            background-color var(--engage-control-engage-release) var(--ease-standard);
+     }
+ 
+     /* The crossing window is the disc's ONLY animated window: the swell rides the
+@@ -694,6 +708,16 @@ defineExpose({ value });
+         grid-column: 1;
+         animation: tl-detail var(--spring-dock-duration) var(--spring-dock) both;
+     }
++
++    /* The pane it replaces fades out under it, in the same cell. The fade is a filter, so
++       it starts from whatever the pane shows, its own arrival included. */
++    .tl__detail.tl-detail-leave-active {
++        transition: filter var(--duration-fast) var(--ease-standard);
++    }
++
++    .tl__detail.tl-detail-leave-to {
++        filter: opacity(0);
++    }
+ }
+ 
+ @keyframes tl-detail {
+@@ -720,13 +744,25 @@ defineExpose({ value });
+             animation: none;
+         }
+ 
++        /* The pane arrives, and the one it replaces leaves, in place on 150 ms: the pane
++           swap's own reduced fade (transitions.css). */
+         .tl__detail {
+-            animation-duration: 0.01ms;
++            --tl-dir: 0;
++            animation-duration: 0.15s !important;
++        }
++
++        .tl__detail.tl-detail-leave-active {
++            transition-duration: 0.15s !important;
+         }
+ 
+         .tl__mark:hover .tl__disc {
+             scale: 1;
+         }
++
++        /* The disc holds its size, and its fill still fades, on the control clock. */
++        .tl__disc {
++            transition: background-color var(--duration-control) var(--ease-standard) !important;
++        }
+     }
+ }
+ </style>
+diff --git a/src/composables/dom/index.ts b/src/composables/dom/index.ts
+index 4894421..031bada 100644
+--- a/src/composables/dom/index.ts
++++ b/src/composables/dom/index.ts
+@@ -36,8 +36,8 @@
+ export * from "./useResizeObserver";
+ export * from "./useTouchGate";
+ // useDragVelocity — drag-window-gated velocity bridge
+-// (writes `--atom-drag-v`, no-idle-rAF teardown) the slider weight-train + any
+-// pull-to-smear atom reads. The ONE honest bridge (not `usePointerVelocityField`,
++// (writes `--atom-drag-v` and `--flex-vel`, no-idle-rAF teardown) the slider's loupe
++// and any pull-to-smear atom read. The ONE honest bridge (not `usePointerVelocityField`,
+ // the wrong push-API shape).
+ export * from "./useDragVelocity";
+ export * from "./useTokenColor";
+diff --git a/src/composables/dom/useDragVelocity.ts b/src/composables/dom/useDragVelocity.ts
+index 7e5c36e..bed296c 100644
+--- a/src/composables/dom/useDragVelocity.ts
++++ b/src/composables/dom/useDragVelocity.ts
+@@ -1,8 +1,8 @@
+ // UseDragVelocity: the ONE honest velocity bridge.
+ //
+-// The slider weight-train (anticipation → saturating smear → follow-through) needs
+-// a LIVE drag velocity the fill `transform` + the inert `.cartoon-cast` `translate`
+-// can read as a CSS var. The renderer-side `usePointerVelocityField` is the WRONG
++// A drag that answers its own speed in CSS (the slider's loupe backs off during a fast
++// throw by `--flex-vel`; a site's own smear can read `--atom-drag-v`) needs a LIVE drag
++// velocity as a CSS var. The renderer-side `usePointerVelocityField` is the WRONG
+ // shape: it is a no-own-rAF PUSH-API physics model that returns JS refs
+ // (`PointerVec2`) and emits NO CSS var, built for the WebGPU/Canvas viz family that
+ // already owns a frame loop. A slider has no renderer and no frame loop. So this is
+@@ -19,16 +19,16 @@
+ // THE BOUNDED SMEAR (challenge #3 R3). The raw px/frame velocity is normalized then
+ // SATURATED through `tanh(k·v)` and clamped at `clamp` (~0.7) before it is written to
+ // `--atom-drag-v` (0..1). Mass WINS past a threshold: a faster pull does not ratchet
+-// the smear unboundedly (the tight-springy rubber-band failure inverted). The CSS
+-// recipe reads `--atom-drag-v` for the fill stretch + the cast lag.
++// the smear unboundedly (the tight-springy rubber-band failure inverted). No glass rule
++// reads `--atom-drag-v` now that the slider's fill keeps its shape; it stays for sites.
+ //
+ // PRM-SAFE. Under `prefers-reduced-motion: reduce` the gate early-returns: it sets
+ // `--atom-drag-v: 0` once on grab and never opens the rAF — the value still tracks
+ // (reka owns it), it just does not smear.
+ //
+-// COMPOSITOR-ONLY. This composable writes exactly ONE CSS var; it never reads layout,
+-// never touches `box-shadow`, never animates a paint property. The MOVEMENT the var
+-// drives is `transform`/`scale`/`translate` in the consuming CSS — the §L7 paint-fence.
++// COMPOSITOR-ONLY. This composable writes two CSS vars from one measurement; it never
++// reads layout, never touches `box-shadow`, never animates a paint property. The
++// MOVEMENT the vars drive is `transform`/`scale`/`translate` in the consuming CSS.
+ 
+ import { onMounted, onScopeDispose, readonly, ref, type Ref } from "vue";
+ 
+@@ -84,13 +84,13 @@ function prefersReducedMotion(): boolean {
+ /**
+  * The drag-window-gated velocity bridge — writes `--atom-drag-v` (0..1, bounded by a
+  * saturating `tanh`) on the host while a pointer drag is live, and tears the rAF DOWN
+- * on release (the no-idle-cost contract). The slider weight-train is its first
+- * consumer; any pull-to-smear atom reads the same var.
++ * on release (the no-idle-cost contract). The slider's loupe reads `--flex-vel`; any
++ * pull-to-smear atom reads `--atom-drag-v`.
+  *
+  * @example
+  * ```ts
+  * const { dragging, detach } = useDragVelocity({ host: getRootEl })
+- * // CSS: .slider-range { transform: scaleX(calc(1 + 0.08 * var(--atom-drag-v))) }
++ * // CSS: .my-handle { scale: calc(1 + 0.08 * var(--atom-drag-v)) 1 }
+  * ```
+  */
+ export function useDragVelocity(
+diff --git a/src/composables/motion/morph/useDragMorph.ts b/src/composables/motion/morph/useDragMorph.ts
+index 49f793c..557eac8 100644
+--- a/src/composables/motion/morph/useDragMorph.ts
++++ b/src/composables/motion/morph/useDragMorph.ts
+@@ -61,7 +61,6 @@
+ import { Draggable, SpringProgress } from "@mkbabb/keyframes.js";
+ import {
+     computed,
+-    nextTick,
+     onScopeDispose,
+     readonly,
+     ref,
+@@ -191,19 +190,88 @@ export function useDragMorph<V = string>(
+     // (`play`) — both deferred to first gesture-arm, NOT setup.
+     let spring: SpringProgress | null = null;
+     let unsubscribe: (() => void) | null = null;
++    // From the press until the surface is seated the spring draws the surface, `held` px
++    // off its base on the morph axis; `seat` runs each frame after the release.
++    let following = false;
++    let held = 0;
++    let seatFrame = 0;
++    // How long a base the commit has not moved yet holds the surface where it rests.
++    const ANSWER_MS = 400;
++    let answerBy = 0;
++    let answered = false;
++
++    function place(v: number): void {
++        held = v - dragOrigin.value;
++        if (axisOf() === "y") morph.offset(0, held);
++        else morph.offset(held, 0);
++    }
++
+     // Fire the single commit once the released spring has settled, ONLY after a real
+     // gesture (not the settled-on-mount emit). Called per frame and at the release: a
+     // release already on its snap centre, or one snapped by PRM, has no frame after it.
+     function commitIfSettled(s: SpringProgress): void {
+         if (!hasGestured || dragging.value || !s.settled || committed) return;
+-        const value = nearestValue(s.value);
+-        if (value == null) return;
+         committed = true;
+         hasGestured = false;
+-        params.onSnap(value);
+-        // The model update seats the indicator's base translate while the morph lock is
+-        // held; then release the gesture delta without a jump.
+-        void nextTick(() => morph.clear());
++        answered = false;
++        answerBy = performance.now() + ANSWER_MS;
++        const value = nearestValue(s.value);
++        if (value != null) params.onSnap(value);
++    }
++
++    // Where the surface's base is, without the gesture's offset. The surface stays where the
++    // spring draws it whatever its base does under it: from the release until the seat, each
++    // change to the surface's attributes (a model write re-rendering its base) is met here
++    // before the frame paints (`watcher`), and again on every frame (`seat`).
++    let watcher: MutationObserver | null = null;
++    function rebase(): number | null {
++        const el = (params.surface ?? params.handle).value;
++        if (!el) return null;
++        const drawn = el.style.transform;
++        el.style.transform = "";
++        const box = el.getBoundingClientRect();
++        el.style.transform = drawn;
++        const base = axisOf() === "y" ? box.top + box.height / 2 : box.left + box.width / 2;
++        if (Math.abs(base - dragOrigin.value) >= 0.5) {
++            dragOrigin.value = base;
++            // A base that moves after the release and before the commit is the owner's newer
++            // choice (a click or a write while the fling flies): it wins, and the fling
++            // chooses nothing.
++            if (!committed && hasGestured && !dragging.value && spring) {
++                committed = true;
++                hasGestured = false;
++                spring.target = base;
++            }
++            answered = committed;
++            if (spring) place(spring.value);
++        }
++        watcher?.takeRecords();
++        return base;
++    }
++
++    // Once the commit is made, a base under the surface seats it, and the lock on the base's
++    // own transition lifts a frame later. A base the commit has not moved holds the surface
++    // for ANSWER_MS (an owner that writes the model after an async step); any other base (a
++    // value the owner chose instead, or the old one after that wait) takes it on the spring.
++    function seat(now: number): void {
++        seatFrame = 0;
++        const s = spring;
++        const base = rebase();
++        if (!s || base === null) return;
++        if (committed && s.settled && Math.abs(s.value - base) < 0.5) {
++            place(base);
++            watcher?.disconnect();
++            seatFrame = requestAnimationFrame(() => {
++                seatFrame = 0;
++                following = false;
++                held = 0;
++                morph.clear();
++            });
++            return;
++        }
++        const waiting = !answered && s.settled && now < answerBy;
++        if (committed && !waiting && Math.abs(s.target - base) >= 0.5) s.target = base;
++        seatFrame = requestAnimationFrame(seat);
+     }
+ 
+     function ensureSpring(): SpringProgress {
+@@ -216,11 +284,7 @@ export function useDragMorph<V = string>(
+         spring = s;
+         unsubscribe = s.subscribe((v: number) => {
+             position.value = v;
+-            if (hasGestured) {
+-                const delta = v - dragOrigin.value;
+-                if (axisOf() === "y") morph.offset(0, delta);
+-                else morph.offset(delta, 0);
+-            }
++            if (following) place(v);
+             // Drive the squish off the NORMALIZED live position (the "tanh" law).
+             // PRM-gated — no deform.
+             if (!(respectPRM && prefersReducedMotion())) {
+@@ -324,6 +388,7 @@ export function useDragMorph<V = string>(
+     // re-binds the correct pointer axis.
+     function reattach(): void {
+         handleEl?.removeEventListener("pointerdown", onPointerDownCapture, true);
++        handleEl?.removeEventListener("click", onClickCapture, true);
+         handleEl = null;
+         detachDrag?.();
+         detachDrag = null;
+@@ -332,6 +397,7 @@ export function useDragMorph<V = string>(
+         if (!node) return;
+         handleEl = node;
+         node.addEventListener("pointerdown", onPointerDownCapture, true);
++        node.addEventListener("click", onClickCapture, true);
+         armDraggable(node);
+     }
+ 
+@@ -340,40 +406,102 @@ export function useDragMorph<V = string>(
+     // flip AND re-reads the snap centers: kf reads `snap` at construction.
+     function armDraggable(node: HTMLElement): void {
+         detachDrag?.();
++        const centres = targetsOf().map((t) => t.center);
++        [lo, hi] = centres.length
++            ? [Math.min(...centres), Math.max(...centres)]
++            : [-Infinity, Infinity];
+         draggable = new Draggable({
+             spring: ensureSpring(),
+             axis: axisOf(),
+-            snap: targetsOf().map((t) => t.center),
+-            transform: (coord) => coord - grabOffset,
++            snap: centres,
++            transform: (coord) => band(coord - grabOffset),
+         });
+         detachDrag = draggable.attach(node);
+     }
+ 
++    // A pull past the first or last snap centre moves the surface a few px, never more,
++    // so it stays inside its strip.
++    const BAND_PX = 4;
++    let lo = -Infinity;
++    let hi = Infinity;
++    function band(c: number): number {
++        const edge = c > hi ? hi : c < lo ? lo : c;
++        return edge === c ? c : edge + BAND_PX * Math.tanh((c - edge) / BAND_PX);
++    }
++
++    // A press on a control inside the handle (a tab of a switcher whose whole list is the
++    // handle) that travels less than TAP_PX by its release is a tap on that control.
++    // Pointer capture sends the click it ends in to the handle, so the click goes on to the
++    // control, and the spring chooses nothing. Each press forgets the last tap, so a tap
++    // whose click never came sends nothing on.
++    const TAP_PX = 8;
++    let pressed: Element | null = null;
++    let tapped: Element | null = null;
++    let pressX = 0;
++    let pressY = 0;
++    const travelled = (e: PointerEvent): boolean =>
++        Math.hypot(e.clientX - pressX, e.clientY - pressY) >= TAP_PX;
++
++    function onClickCapture(click: MouseEvent): void {
++        const control = tapped;
++        tapped = null;
++        if (!control || click.target !== click.currentTarget) return;
++        click.stopPropagation();
++        control.dispatchEvent(new MouseEvent("click", click));
++    }
++
+     // In the capture phase, so it runs before the Draggable's own listener seats the
+     // spring through `transform`.
+     function onPointerDownCapture(e: PointerEvent): void {
++        tapped = null;
+         // A second pointer does not re-seat a gesture in flight.
+         if (dragging.value) return;
+         const handle = e.currentTarget as HTMLElement;
+         const el = (params.surface ?? params.handle).value;
+         if (!el) return;
++        if (seatFrame) cancelAnimationFrame(seatFrame);
++        seatFrame = 0;
++        watcher?.disconnect();
+         dragging.value = true;
+         committed = false;
+         hasGestured = true;
+-        // Lock first, so a selection glide in flight resolves to the settled box.
+-        morph.offset(0, 0);
+-        const box = el.getBoundingClientRect();
++        following = true;
++        const control = e.target instanceof Element ? e.target.closest("button, [role]") : null;
++        pressed = control !== handle && handle.contains(control) ? control : null;
++        pressX = e.clientX;
++        pressY = e.clientY;
++        // Lock first, so a selection glide in flight resolves to the settled box. A surface
++        // the last gesture still draws off its base is taken where it is drawn.
+         const vertical = axisOf() === "y";
++        if (vertical) morph.offset(0, held);
++        else morph.offset(held, 0);
++        const box = el.getBoundingClientRect();
+         const center = vertical ? box.top + box.height / 2 : box.left + box.width / 2;
+-        dragOrigin.value = center;
++        dragOrigin.value = center - held;
+         grabOffset = (vertical ? e.clientY : e.clientX) - center;
+         armDraggable(handle);
+         // While dragging, the squish is live; on settle the watcher releases it
+         // to 1 via the normalized-position drive (the travel decays to 0).
+     }
+ 
+-    function onPointerUpCapture(): void {
++    // While held the surface is under the pointer, frame for frame: the Draggable aims the
++    // spring at each move, and the spring is seated there at once. The release alone hands
++    // the spring a velocity, so nothing jumps when the hand lets go.
++    function onFollow(e: PointerEvent): void {
++        if (pressed && travelled(e)) pressed = null;
++        if (dragging.value && draggable?.dragging) spring?.snap();
++    }
++
++    function onPointerUpCapture(event: PointerEvent): void {
+         if (!dragging.value) return;
++        // A cancelled drag chooses nothing: the surface returns to where it was taken.
++        if (event.type === "pointercancel" && spring) spring.target = dragOrigin.value;
++        tapped = event.type === "pointerup" && !travelled(event) ? pressed : null;
++        pressed = null;
++        if (tapped) {
++            committed = true;
++            hasGestured = false;
++        }
+         // The kf Draggable already re-seated the spring from `(value,
+         // releaseVelocity)` AND snapped it toward the nearest declared target on its
+         // own pointerup (the native `DragOptions.snap` fling). We only flip the flag
+@@ -386,7 +514,13 @@ export function useDragMorph<V = string>(
+         // that same centre, which kf treats as an unchanged target: the spring is left
+         // unsettled and never ticks, so the gesture would never finish. Settle it in place.
+         if (!spring.settled && spring.value === spring.target) spring.snap();
++        const el = (params.surface ?? params.handle).value;
++        if (el) {
++            watcher ??= new MutationObserver(() => rebase());
++            watcher.observe(el, { attributes: true, attributeFilter: ["style", "class"] });
++        }
+         commitIfSettled(spring);
++        seatFrame ||= requestAnimationFrame(seat);
+     }
+ 
+     // The kf Draggable owns the per-gesture pointermove/up; we mirror dragging
+@@ -396,11 +530,13 @@ export function useDragMorph<V = string>(
+     // the flag honest).
+     function bindWindowUp(): void {
+         if (typeof window === "undefined") return;
++        window.addEventListener("pointermove", onFollow);
+         window.addEventListener("pointerup", onPointerUpCapture);
+         window.addEventListener("pointercancel", onPointerUpCapture);
+     }
+     function unbindWindowUp(): void {
+         if (typeof window === "undefined") return;
++        window.removeEventListener("pointermove", onFollow);
+         window.removeEventListener("pointerup", onPointerUpCapture);
+         window.removeEventListener("pointercancel", onPointerUpCapture);
+     }
+@@ -418,7 +554,13 @@ export function useDragMorph<V = string>(
+     bindWindowUp();
+ 
+     function detach(): void {
++        if (seatFrame) cancelAnimationFrame(seatFrame);
++        seatFrame = 0;
++        watcher?.disconnect();
++        following = false;
++        held = 0;
+         handleEl?.removeEventListener("pointerdown", onPointerDownCapture, true);
++        handleEl?.removeEventListener("click", onClickCapture, true);
+         handleEl = null;
+         detachDrag?.();
+         detachDrag = null;
+diff --git a/src/composables/motion/morph/useElementMorph.ts b/src/composables/motion/morph/useElementMorph.ts
+index ea4f96c..5f2ae81 100644
+--- a/src/composables/motion/morph/useElementMorph.ts
++++ b/src/composables/motion/morph/useElementMorph.ts
+@@ -150,7 +150,7 @@ export function useElementMorph(
+         if (el) {
+             el.style.transform = "";
+             el.style.transformOrigin = "";
+-            el.style.opacity = "";
++            if (opacityOn) el.style.opacity = "";
+             el.style.filter = "";
+         }
+         releaseLock?.();
+diff --git a/src/composables/motion/spring/useLiquidPress.ts b/src/composables/motion/spring/useLiquidPress.ts
+index 23405ba..743bdba 100644
+--- a/src/composables/motion/spring/useLiquidPress.ts
++++ b/src/composables/motion/spring/useLiquidPress.ts
+@@ -93,7 +93,9 @@ export interface UseLiquidPressOptions extends UseSpringPressOptions {
+      * `maxStretch` (the no-element fallback — still correct at rest weight, the
+      * universal coupling is just not weight-scaled for that surface). The press is
+      * the GENTLE register — a button has no size span, so the weight-coupled cap is a
+-     * lively settle, never a taffy-pull.
++     * lively settle, never a taffy-pull. A press that begins at rest also reads the
++     * scale the element is drawn at (a site's own `scale`, a hover's) and shrinks from
++     * it, rather than writing over it.
+      */
+     el?: Ref<HTMLElement | null>;
+     /** Disable every activation path. A held press is released when this becomes true. */
+@@ -172,6 +174,9 @@ export function useLiquidPress(
+     // mode (`squish: false`) presses on a uniform shrink alone (the calmer register).
+     // The pressed element's weight, read when a press begins (see `activate`).
+     let pressWeight = MOTION_WEIGHT_REST;
++    // The scale the element is drawn at when a press begins at rest (see `el`).
++    let restX = 1;
++    let restY = 1;
+     const squish: ReturnType<typeof useLiquidFlex> | null = squishOn
+         ? useLiquidFlex({
+               from: 0,
+@@ -211,6 +216,15 @@ export function useLiquidPress(
+             options.respectReducedMotion !== false &&
+             typeof matchMedia === "function" &&
+             matchMedia("(prefers-reduced-motion: reduce)").matches;
++        const drawn = options.el?.value;
++        if (drawn && press.value.value <= engageThreshold) {
++            const [x = NaN, y = NaN] = getComputedStyle(drawn)
++                .getPropertyValue("scale")
++                .split(" ")
++                .map((v) => parseFloat(v));
++            restX = Number.isFinite(x) ? x : 1;
++            restY = Number.isFinite(y) ? y : restX;
++        }
+         if (squishOn) {
+             const el = options.el?.value;
+             pressWeight = el ? motionWeightOf(el).weight : MOTION_WEIGHT_REST;
+@@ -268,8 +282,8 @@ export function useLiquidPress(
+         // 0.97 at full press) so the JS path AGREES with the CSS `.tap-squish` floor — the
+         // JS is the ENHANCEMENT (the reciprocal deform), not a competing shrink.
+         const shrink = 1 - t * shrinkDepth;
+-        const scaleX = (shrink * stretch).toFixed(4);
+-        const scaleY = (shrink / stretch).toFixed(4);
++        const scaleX = (restX * shrink * stretch).toFixed(4);
++        const scaleY = ((restY * shrink) / stretch).toFixed(4);
+         const style: CSSProperties = {
+             // The ONE press drive scalar the coupled brightness/specular leg reads. The
+             // var NAME is consumer-chosen so a surface routes it onto its own gleam token.
+diff --git a/src/composables/sidebar/types.ts b/src/composables/sidebar/types.ts
+index bcba557..6651a34 100644
+--- a/src/composables/sidebar/types.ts
++++ b/src/composables/sidebar/types.ts
+@@ -7,20 +7,15 @@ export interface TreeNode {
+ }
+ 
+ /**
+- * The flat-hierarchy fields shared by every flattened tree row. Both the
+- * sidebar's `TreeIndexEntry` and the demo windower's `FlatSection`
+- * (`demo/composables/virtual`) extend this — the four fields are declared ONCE,
+- * not redeclared independently ( type-reconcile).
++ * The flat-hierarchy fields shared by every flattened tree row. The sidebar's
++ * `TreeIndexEntry` extends this, and a site's own windowed rows can too: the four
++ * fields are declared once.
+  */
+ export interface SectionHierarchy {
+     depth: number;
+     /** ID of the root-level ancestor (self.id when depth === 0). */
+     rootId: string;
+-    /**
+-     * Direct parent ID (null for root nodes). [2026-09-22 · O-32 §3.4: the index used
+-     * to write self.id for roots and the root id at every depth; read `rootId` for the
+-     * root-level ancestor.]
+-     */
++    /** Direct parent ID (null for root nodes); `rootId` is the root-level ancestor. */
+     parentId: string | null;
+     /** Index within root-level nodes. */
+     rootIndex: number;
+@@ -72,8 +67,7 @@ export interface ScrollToOptions {
+     /**
+      * Tree index for resolving a target id to its root section index. When
+      * provided, `scrollTo` loads only up to the target's root section + buffer
+-     * (`rootIndex + 2`) instead of all content. Shares the same `TreeIndexEntry`
+-     * the windowing `FlatSection` hierarchy fields reconcile with.
++     * (`rootIndex + 2`) instead of all content.
+      */
+     treeIndex?: Map<string, TreeIndexEntry>;
+ }
+diff --git a/tests/components/chip.contract.test.ts b/tests/components/chip.contract.test.ts
+index 209b7ca..0d8bdaf 100644
+--- a/tests/components/chip.contract.test.ts
++++ b/tests/components/chip.contract.test.ts
+@@ -24,6 +24,16 @@ describe("Chip semantic modes", () => {
+         expect(click).not.toHaveBeenCalled();
+     });
+ 
++    it("carries a role that claims no control, as a status chip's", () => {
++        const wrapper = mount(Chip, {
++            attrs: { role: "status", "aria-live": "polite" },
++            slots: { default: "Synced" },
++        });
++        expect(wrapper.element.tagName).toBe("SPAN");
++        expect(wrapper.attributes("role")).toBe("status");
++        expect(wrapper.attributes("aria-live")).toBe("polite");
++    });
++
+     it("uses Toggle semantics only for selectable mode", async () => {
+         const wrapper = mount(Chip, {
+             props: { mode: "selectable", modelValue: false },
+diff --git a/tests/components/custom/handmark/measure-frame.ts b/tests/components/custom/handmark/measure-frame.ts
+index 4bd58f7..068e709 100644
+--- a/tests/components/custom/handmark/measure-frame.ts
++++ b/tests/components/custom/handmark/measure-frame.ts
+@@ -79,7 +79,13 @@ export function installMeasure(lines: Line[]): void {
+     patch(Range.prototype, "getClientRects", function (this: Range) {
+         return engineRects(this, rects);
+     });
+-    patch(Element.prototype, "getBoundingClientRect", () => domRect(0, 0, 900, 400));
++    // The frame is unscaled: a box that sets its own px size measures that size, and every
++    // other element measures the 900 × 400 frame.
++    patch(Element.prototype, "getBoundingClientRect", function (this: HTMLElement) {
++        const w = parseFloat(this.style?.width ?? "");
++        const h = parseFloat(this.style?.height ?? "");
++        return w > 0 && h > 0 ? domRect(0, 0, w, h) : domRect(0, 0, 900, 400);
++    });
+     patch(Element.prototype, "getClientRects", () => list(rects));
+ }
+ 
+diff --git a/tests/components/dark-mode-toggle.contract.test.ts b/tests/components/dark-mode-toggle.contract.test.ts
+index b0b0cbf..034ee82 100644
+--- a/tests/components/dark-mode-toggle.contract.test.ts
++++ b/tests/components/dark-mode-toggle.contract.test.ts
+@@ -50,4 +50,38 @@ describe("DarkModeToggle", () => {
+         expect(dark.isDark.value).toBe(true);
+         wrapper.unmount();
+     });
++
++    it("runs a wrapper's own pointer, key and blur handlers beside the press", async () => {
++        const calls: string[] = [];
++        const names = [
++            "onPointerdown",
++            "onPointerup",
++            "onPointercancel",
++            "onPointerleave",
++            "onPointerenter",
++            "onKeydown",
++            "onKeyup",
++            "onBlur",
++        ] as const;
++        const attrs = Object.fromEntries(names.map((n) => [n, () => calls.push(n)]));
++        const wrapper = mount(DarkModeToggle, { attrs, attachTo: document.body });
++        const button = wrapper.get("button");
++        await nextTick();
++
++        await button.trigger("pointerenter", { buttons: 0 });
++        await button.trigger("pointerdown", { button: 0, pointerType: "mouse" });
++        // The press still answers: its drive climbs while the button is down.
++        await new Promise((r) => setTimeout(r, 80));
++        const drive = Number(/--press-t:\s*([\d.]+)/.exec(button.attributes("style") ?? "")?.[1]);
++        expect(drive).toBeGreaterThan(0);
++        await button.trigger("pointerup");
++        await button.trigger("pointercancel");
++        await button.trigger("pointerleave");
++        await button.trigger("keydown", { key: "Enter" });
++        await button.trigger("keyup", { key: "Enter" });
++        await button.trigger("blur");
++
++        expect(calls).toEqual([...names.slice(4, 5), ...names.slice(0, 4), ...names.slice(5)]);
++        wrapper.unmount();
++    });
+ });
+diff --git a/tests/components/sortable-list.contract.test.ts b/tests/components/sortable-list.contract.test.ts
+index 7bdc073..9ee073a 100644
+--- a/tests/components/sortable-list.contract.test.ts
++++ b/tests/components/sortable-list.contract.test.ts
+@@ -51,6 +51,29 @@ function rowOrder(wrapper: ReturnType<typeof mountList>): string[] {
+ }
+ 
+ describe("SortableList transaction contract", () => {
++    it("shows a grip in a bare handle, and a slotted glyph in its place", () => {
++        const wrapper = mount(defineComponent({
++            components: { SortableHandle, SortableItem, SortableList },
++            setup: () => ({ items: initialItems() }),
++            template: `
++                <SortableList :items="items" :get-id="item => item.id" :get-label="item => item.label" label="Tasks">
++                    <SortableItem v-for="item in items" :key="item.id" :id="item.id">
++                        <SortableHandle v-if="item.id === 'a'" />
++                        <SortableHandle v-else><i class="own" /></SortableHandle>
++                    </SortableItem>
++                </SortableList>
++            `,
++        }));
++
++        const bare = wrapper.get('[data-sortable-id="a"] button');
++        expect(bare.find("svg").exists()).toBe(true);
++        expect(bare.get("svg").attributes("aria-hidden")).toBe("true");
++        const slotted = wrapper.get('[data-sortable-id="b"] button');
++        expect(slotted.find("svg").exists()).toBe(false);
++        expect(slotted.find(".own").exists()).toBe(true);
++        wrapper.unmount();
++    });
++
+     it("renders native list, listitem, and named button semantics", () => {
+         const wrapper = mountList("b");
+ 
+diff --git a/tests/components/ui/slider/secondary-press.test.ts b/tests/components/ui/slider/secondary-press.test.ts
+new file mode 100644
+index 0000000..9f37b74
+--- /dev/null
++++ b/tests/components/ui/slider/secondary-press.test.ts
+@@ -0,0 +1,60 @@
++// A press of any button but the main one takes no value: reka never sees it.
++import { mount } from "@vue/test-utils";
++import { nextTick } from "vue";
++import { afterEach, describe, expect, it } from "vitest";
++import { Slider } from "@glass/components/slider";
++
++const RECT = { left: 0, top: 0, right: 200, bottom: 20, x: 0, y: 0, width: 200, height: 20, toJSON: () => ({}) } as DOMRect;
++
++function press(target: Element, button: number, clientX: number, ctrlKey = false): void {
++    target.dispatchEvent(
++        new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerId: 4, pointerType: "mouse", button, buttons: button === 2 ? 2 : 1, clientX, clientY: 10, ctrlKey }),
++    );
++}
++
++function mountSlider() {
++    const wrapper = mount(Slider, { props: { modelValue: [40], "aria-label": "Volume" }, attachTo: document.body });
++    const root = wrapper.element as HTMLElement;
++    root.getBoundingClientRect = () => RECT;
++    const track = root.querySelector(".slider-track") as HTMLElement;
++    track.getBoundingClientRect = () => RECT;
++    return { wrapper, track };
++}
++
++describe("a slider's secondary press", () => {
++    afterEach(() => {
++        document.body.innerHTML = "";
++    });
++
++    it.each([1, 2])("takes no value from button %i, and the main button still does", async (button) => {
++        const { wrapper, track } = mountSlider();
++        await nextTick();
++
++        press(track, button, 170);
++        await nextTick();
++        expect(wrapper.emitted("update:modelValue")).toBeUndefined();
++        expect(wrapper.emitted("grab")).toBeUndefined();
++
++        press(track, 0, 170);
++        // A drag streams the model once per frame.
++        await new Promise((r) => requestAnimationFrame(r));
++        expect(wrapper.emitted("grab")).toHaveLength(1);
++        expect(wrapper.emitted("update:modelValue")?.at(-1)?.[0]).toEqual([85]);
++        wrapper.unmount();
++    });
++
++    it("takes no value from a Mac's Control-click", async () => {
++        Object.defineProperty(navigator, "platform", { value: "MacIntel", configurable: true });
++        try {
++            const { wrapper, track } = mountSlider();
++            await nextTick();
++            press(track, 0, 170, true);
++            await new Promise((r) => requestAnimationFrame(r));
++            expect(wrapper.emitted("update:modelValue")).toBeUndefined();
++            expect(wrapper.emitted("grab")).toBeUndefined();
++            wrapper.unmount();
++        } finally {
++            delete (navigator as { platform?: string }).platform;
++        }
++    });
++});
+diff --git a/tests/composables/motion/press.test.ts b/tests/composables/motion/press.test.ts
+index a46d7c0..8b8ef2b 100644
+--- a/tests/composables/motion/press.test.ts
++++ b/tests/composables/motion/press.test.ts
+@@ -116,13 +116,13 @@ describe("useLiquidPress", () => {
+         expect(mounted.result.pressStyle.value).toBe(restStyle);
+         expect(spy).not.toHaveBeenCalledWith(el);
+ 
+-        // A press still couples the cap to the element's weight, read once as the press
+-        // begins and never again while the spring moves.
++        // A press reads the element as it begins (the weight its cap couples to, and the
++        // scale it is drawn at) and never again while the spring moves.
+         mounted.result.press();
+         await settle(4);
+         expect(mounted.result.pressStyle.value.scale).toBeDefined();
+         const reads = spy.mock.calls.filter(([target]) => target === el).length;
+-        expect(reads).toBe(1);
++        expect(reads).toBe(2);
+         await settle(8);
+         void mounted.result.pressStyle.value;
+         expect(spy.mock.calls.filter(([target]) => target === el).length).toBe(reads);
+@@ -131,6 +131,26 @@ describe("useLiquidPress", () => {
+         el.remove();
+     });
+ 
++    // A site's own `scale` on the pressed element: the press shrinks from it, with no
++    // first frame back at 1.
++    it("shrinks from the scale the element is drawn at as the press begins", async () => {
++        const el = document.createElement("button");
++        el.style.setProperty("scale", "1.05");
++        document.body.appendChild(el);
++        const mounted = mountComposable(() =>
++            useLiquidPress({ el: ref(el), squish: false, response: 0.2, dampingFraction: 1 }),
++        );
++        const scaleOf = () => parseFloat(String(mounted.result.pressStyle.value.scale));
++
++        mounted.result.press();
++        await vi.advanceTimersByTimeAsync(16);
++        expect(scaleOf()).toBeGreaterThan(1.04);
++        await settle();
++        expect(scaleOf()).toBeCloseTo(1.05 * 0.97, 3);
++        mounted.unmount();
++        el.remove();
++    });
++
+     // The `:root` tempo is one shared value within a synchronous run: a scene of
+     // pressable controls mounting together reads it once at most.
+     it("reads the root tempo once for a scene of presses", async () => {
+diff --git a/tests/composables/motion/useDragMorph.seat.test.ts b/tests/composables/motion/useDragMorph.seat.test.ts
+new file mode 100644
+index 0000000..43d9356
+--- /dev/null
++++ b/tests/composables/motion/useDragMorph.seat.test.ts
+@@ -0,0 +1,116 @@
++// The release seat. A dragged surface stays where it lands until its owner's model moves
++// its base there, whether the owner writes at once or late; an owner that declines gets
++// the surface back on the spring. The surface keeps the opacity its owner writes.
++import { effectScope, nextTick, ref } from "vue";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { useDragMorph } from "@glass/composables/motion/morph/useDragMorph";
++
++const REST_LEFT = 541;
++const WIDTH = 190;
++const CENTERS = { a: 636, b: 826, c: 1016 };
++
++function fixture(answer: (value: string, base: { by: number }) => void) {
++    const base = { by: 0 };
++    const el = document.createElement("div");
++    document.body.appendChild(el);
++    // The owner's own paint, as the selection indicator writes it.
++    el.style.opacity = "1";
++    el.getBoundingClientRect = () => {
++        const left = REST_LEFT + base.by;
++        return { left, top: 0, width: WIDTH, height: 34, right: left + WIDTH, bottom: 34, x: left, y: 0, toJSON: () => ({}) } as DOMRect;
++    };
++    const onSnap = vi.fn((value: string) => answer(value, base));
++    const scope = effectScope();
++    scope.run(() =>
++        useDragMorph<string>({
++            handle: ref(el),
++            axis: "x",
++            snapTargets: () => [
++                { value: "a", center: CENTERS.a },
++                { value: "b", center: CENTERS.b },
++                { value: "c", center: CENTERS.c },
++            ],
++            onSnap,
++        }),
++    );
++    return { el, base, onSnap, stop: () => scope.stop() };
++}
++
++const event = (type: string, clientX: number) =>
++    new PointerEvent(type, { bubbles: true, clientX, clientY: 17, pointerId: 1 });
++
++const wait = async (ms: number) => {
++    await new Promise((r) => setTimeout(r, ms));
++    await nextTick();
++};
++
++const translateX = (el: HTMLElement) => {
++    const m = /translate\((-?[\d.]+)px/.exec(el.style.transform);
++    return m ? Number(m[1]) : 0;
++};
++
++// A drag from the first centre to the second, let go at rest there.
++async function dragToB(el: HTMLElement) {
++    el.dispatchEvent(event("pointerdown", CENTERS.a));
++    el.dispatchEvent(event("pointermove", CENTERS.b));
++    await wait(400);
++    el.dispatchEvent(event("pointerup", CENTERS.b));
++    await wait(100);
++}
++
++afterEach(() => {
++    document.body.innerHTML = "";
++});
++
++describe("useDragMorph: the release seat", () => {
++    it("seats the surface on an owner that writes at once, and keeps its opacity", async () => {
++        const { el, onSnap, stop } = fixture((_, base) => (base.by = CENTERS.b - CENTERS.a));
++        await dragToB(el);
++        await wait(100);
++        expect(onSnap.mock.calls).toEqual([["b"]]);
++        expect(el.style.transform).toBe("");
++        expect(el.style.opacity).toBe("1");
++        stop();
++    });
++
++    it("holds the surface where it landed until a late owner moves its base there", async () => {
++        const { el, base, onSnap, stop } = fixture(() => {});
++        await dragToB(el);
++        expect(onSnap.mock.calls).toEqual([["b"]]);
++        // The owner has not answered: the surface stays on the second centre.
++        expect(translateX(el)).toBeCloseTo(CENTERS.b - CENTERS.a, 0);
++        await wait(150);
++        expect(translateX(el)).toBeCloseTo(CENTERS.b - CENTERS.a, 0);
++        base.by = CENTERS.b - CENTERS.a;
++        await wait(100);
++        expect(el.style.transform).toBe("");
++        expect(el.style.opacity).toBe("1");
++        stop();
++    });
++
++    it("takes the surface back on the spring when the owner declines", async () => {
++        const { el, onSnap, stop } = fixture(() => {});
++        await dragToB(el);
++        expect(onSnap.mock.calls).toEqual([["b"]]);
++        await wait(200);
++        expect(translateX(el)).toBeCloseTo(CENTERS.b - CENTERS.a, 0);
++        await wait(1200);
++        expect(el.style.transform).toBe("");
++        expect(onSnap.mock.calls).toEqual([["b"]]);
++        stop();
++    });
++
++    it("lets an owner's choice made while the surface still travels win over the drag's", async () => {
++        const { el, base, onSnap, stop } = fixture(() => {});
++        el.dispatchEvent(event("pointerdown", CENTERS.a));
++        el.dispatchEvent(event("pointermove", CENTERS.a + 120));
++        el.dispatchEvent(event("pointerup", CENTERS.a + 120));
++        await wait(40);
++        // A click on the third option: the owner's model moves the base there.
++        base.by = CENTERS.c - CENTERS.a;
++        await wait(1500);
++        expect(onSnap).not.toHaveBeenCalled();
++        expect(el.style.transform).toBe("");
++        stop();
++    });
++});
+diff --git a/tests/composables/motion/useDragMorph.tap.test.ts b/tests/composables/motion/useDragMorph.tap.test.ts
+new file mode 100644
+index 0000000..87fff0e
+--- /dev/null
++++ b/tests/composables/motion/useDragMorph.tap.test.ts
+@@ -0,0 +1,97 @@
++// A tap on a control inside a drag handle. DockLayerGroup's whole switcher list is the
++// handle, so pointer capture sends the click a tap on a tab ends in to the list; the
++// click goes on to the tab. A drag past the tap's travel sends no click on.
++import { effectScope, ref } from "vue";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { useDragMorph } from "@glass/composables/motion/morph/useDragMorph";
++
++function fixture() {
++    const list = document.createElement("div");
++    list.setAttribute("role", "tablist");
++    const tabs = [0, 1, 2].map(() => {
++        const tab = document.createElement("button");
++        tab.setAttribute("role", "tab");
++        list.appendChild(tab);
++        return tab;
++    });
++    const indicator = document.createElement("div");
++    list.appendChild(indicator);
++    document.body.appendChild(list);
++    indicator.getBoundingClientRect = () =>
++        ({ left: 0, top: 0, width: 30, height: 30, right: 30, bottom: 30, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
++    const onSnap = vi.fn();
++    const scope = effectScope();
++    scope.run(() =>
++        useDragMorph<string>({
++            handle: ref(list),
++            surface: ref(indicator),
++            axis: "x",
++            snapTargets: () => [
++                { value: "one", center: 15 },
++                { value: "two", center: 45 },
++                { value: "three", center: 75 },
++            ],
++            onSnap,
++        }),
++    );
++    return { list, tabs, onSnap, stop: () => scope.stop() };
++}
++
++const pointer = (type: string, clientX: number) =>
++    new PointerEvent(type, { bubbles: true, clientX, clientY: 15, pointerId: 1 });
++
++afterEach(() => {
++    document.body.innerHTML = "";
++});
++
++describe("useDragMorph: a tap on a control inside the handle", () => {
++    it("sends the click the list receives on to the tab it pressed", () => {
++        const { list, tabs, stop } = fixture();
++        const clicked = vi.fn();
++        tabs[2]!.addEventListener("click", clicked);
++        tabs[2]!.dispatchEvent(pointer("pointerdown", 75));
++        list.dispatchEvent(pointer("pointerup", 75));
++        list.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: 75, clientY: 15 }));
++        expect(clicked).toHaveBeenCalledTimes(1);
++        stop();
++    });
++
++    it("sends no click on after a drag", () => {
++        const { list, tabs, stop } = fixture();
++        const clicked = vi.fn();
++        tabs[2]!.addEventListener("click", clicked);
++        tabs[2]!.dispatchEvent(pointer("pointerdown", 75));
++        window.dispatchEvent(pointer("pointermove", 60));
++        list.dispatchEvent(pointer("pointerup", 60));
++        list.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: 60, clientY: 15 }));
++        expect(clicked).not.toHaveBeenCalled();
++        stop();
++    });
++
++    it("sends no click on after a release 60 px from the press with no move between", () => {
++        const { list, tabs, stop } = fixture();
++        const clicked = vi.fn();
++        tabs[2]!.addEventListener("click", clicked);
++        tabs[2]!.dispatchEvent(pointer("pointerdown", 75));
++        list.dispatchEvent(pointer("pointerup", 15));
++        list.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: 15, clientY: 15 }));
++        expect(clicked).not.toHaveBeenCalled();
++        stop();
++    });
++
++    it("sends nothing on for a tap whose click an ancestor swallowed", () => {
++        const { list, tabs, stop } = fixture();
++        const second = vi.fn();
++        const third = vi.fn();
++        tabs[1]!.addEventListener("click", second);
++        tabs[2]!.addEventListener("click", third);
++        tabs[1]!.dispatchEvent(pointer("pointerdown", 45));
++        list.dispatchEvent(pointer("pointerup", 45));
++        tabs[2]!.dispatchEvent(pointer("pointerdown", 75));
++        list.dispatchEvent(pointer("pointerup", 75));
++        list.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: 75, clientY: 15 }));
++        expect(second).not.toHaveBeenCalled();
++        expect(third).toHaveBeenCalledTimes(1);
++        stop();
++    });
++});

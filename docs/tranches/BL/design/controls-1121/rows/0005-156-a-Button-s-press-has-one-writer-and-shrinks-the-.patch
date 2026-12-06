@@ -1,0 +1,168 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: controls <controls@local>
+Date: Sun, 6 Dec 2026 05:06:49 -0500
+Subject: [PATCH 05/22] 156: a Button's press has one writer and shrinks the
+ same on both axes
+
+---
+ src/components/button/Button.vue              |  7 +++--
+ src/components/button/styles.css              |  8 ++++++
+ .../motion/spring/useLiquidPress.ts           | 20 +++++++++++---
+ tests/composables/motion/press.test.ts        | 26 ++++++++++++++++---
+ 4 files changed, 51 insertions(+), 10 deletions(-)
+
+diff --git a/src/components/button/Button.vue b/src/components/button/Button.vue
+index a0d5aeb..d104c90 100644
+--- a/src/components/button/Button.vue
++++ b/src/components/button/Button.vue
+@@ -95,10 +95,6 @@ const hostAttrs = computed(() => ({
+         !nativeButton.value && activationBlocked.value ? "true" : undefined,
+ }));
+ 
+-// The pressed element itself, so `useLiquidPress` derives its cap off the LIVE
+-// `--motion-weight` at this host rather than off the static default. The half-wire —
+-// an option the primitive documents and the one consumer never passed — is gone; a
+-// silent static path is a fallback masking an unthreaded primitive.
+ const hostEl = ref<HTMLElement | null>(null);
+ function captureHost(value: Element | ComponentPublicInstance | null): void {
+     hostEl.value = asElement(value as HTMLElement | ComponentPublicInstance | null);
+@@ -106,10 +102,12 @@ function captureHost(value: Element | ComponentPublicInstance | null): void {
+ 
+ const barShape = useBarShape(hostEl);
+ 
++// A press is a uniform shrink, the same on both axes, from the scale the Button is drawn at.
+ const press = useLiquidPress({
+     el: hostEl,
+     disabled: () => activationBlocked.value,
+     pressVar: "--glass-btn-press-t",
++    squish: false,
+ });
+ const hostStyle = computed<CSSProperties>(() => press.pressStyle.value);
+ const hostClass = computed(() =>
+@@ -170,6 +168,7 @@ function guardDisabledActivation(event: MouseEvent): void {
+         data-control-target=""
+         :data-loading="loading || undefined"
+         :data-press-armed="press.armed ? '' : undefined"
++        :data-pressing="hostStyle.scale ? '' : undefined"
+         :aria-busy="loading || undefined"
+         v-bind="hostAttrs"
+         :class="hostClass"
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 9cdcc39..c2954bc 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -103,6 +103,14 @@
+             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+     }
+ 
++    /* While script writes a press's `scale`, on every frame, the scale leg leaves the
++       list: with it the paint chased the spring and trailed the release. The press starts
++       from the scale the Button is drawn at, and the leg is back the frame script stops,
++       so a site's own `scale` eases in and out around a press. */
++    .button[data-pressing] {
++        transition-property: background-color, border-color, box-shadow, color, opacity;
++    }
++
+     /* A glass Button is a positioned box, so a part placed absolutely inside it
+        anchors to it and a `z-index` on it applies outside flex and grid. */
+     .button.glass-capsule {
+diff --git a/src/composables/motion/spring/useLiquidPress.ts b/src/composables/motion/spring/useLiquidPress.ts
+index 23405ba..743bdba 100644
+--- a/src/composables/motion/spring/useLiquidPress.ts
++++ b/src/composables/motion/spring/useLiquidPress.ts
+@@ -93,7 +93,9 @@ export interface UseLiquidPressOptions extends UseSpringPressOptions {
+      * `maxStretch` (the no-element fallback — still correct at rest weight, the
+      * universal coupling is just not weight-scaled for that surface). The press is
+      * the GENTLE register — a button has no size span, so the weight-coupled cap is a
+-     * lively settle, never a taffy-pull.
++     * lively settle, never a taffy-pull. A press that begins at rest also reads the
++     * scale the element is drawn at (a site's own `scale`, a hover's) and shrinks from
++     * it, rather than writing over it.
+      */
+     el?: Ref<HTMLElement | null>;
+     /** Disable every activation path. A held press is released when this becomes true. */
+@@ -172,6 +174,9 @@ export function useLiquidPress(
+     // mode (`squish: false`) presses on a uniform shrink alone (the calmer register).
+     // The pressed element's weight, read when a press begins (see `activate`).
+     let pressWeight = MOTION_WEIGHT_REST;
++    // The scale the element is drawn at when a press begins at rest (see `el`).
++    let restX = 1;
++    let restY = 1;
+     const squish: ReturnType<typeof useLiquidFlex> | null = squishOn
+         ? useLiquidFlex({
+               from: 0,
+@@ -211,6 +216,15 @@ export function useLiquidPress(
+             options.respectReducedMotion !== false &&
+             typeof matchMedia === "function" &&
+             matchMedia("(prefers-reduced-motion: reduce)").matches;
++        const drawn = options.el?.value;
++        if (drawn && press.value.value <= engageThreshold) {
++            const [x = NaN, y = NaN] = getComputedStyle(drawn)
++                .getPropertyValue("scale")
++                .split(" ")
++                .map((v) => parseFloat(v));
++            restX = Number.isFinite(x) ? x : 1;
++            restY = Number.isFinite(y) ? y : restX;
++        }
+         if (squishOn) {
+             const el = options.el?.value;
+             pressWeight = el ? motionWeightOf(el).weight : MOTION_WEIGHT_REST;
+@@ -268,8 +282,8 @@ export function useLiquidPress(
+         // 0.97 at full press) so the JS path AGREES with the CSS `.tap-squish` floor — the
+         // JS is the ENHANCEMENT (the reciprocal deform), not a competing shrink.
+         const shrink = 1 - t * shrinkDepth;
+-        const scaleX = (shrink * stretch).toFixed(4);
+-        const scaleY = (shrink / stretch).toFixed(4);
++        const scaleX = (restX * shrink * stretch).toFixed(4);
++        const scaleY = ((restY * shrink) / stretch).toFixed(4);
+         const style: CSSProperties = {
+             // The ONE press drive scalar the coupled brightness/specular leg reads. The
+             // var NAME is consumer-chosen so a surface routes it onto its own gleam token.
+diff --git a/tests/composables/motion/press.test.ts b/tests/composables/motion/press.test.ts
+index a46d7c0..8b8ef2b 100644
+--- a/tests/composables/motion/press.test.ts
++++ b/tests/composables/motion/press.test.ts
+@@ -116,13 +116,13 @@ describe("useLiquidPress", () => {
+         expect(mounted.result.pressStyle.value).toBe(restStyle);
+         expect(spy).not.toHaveBeenCalledWith(el);
+ 
+-        // A press still couples the cap to the element's weight, read once as the press
+-        // begins and never again while the spring moves.
++        // A press reads the element as it begins (the weight its cap couples to, and the
++        // scale it is drawn at) and never again while the spring moves.
+         mounted.result.press();
+         await settle(4);
+         expect(mounted.result.pressStyle.value.scale).toBeDefined();
+         const reads = spy.mock.calls.filter(([target]) => target === el).length;
+-        expect(reads).toBe(1);
++        expect(reads).toBe(2);
+         await settle(8);
+         void mounted.result.pressStyle.value;
+         expect(spy.mock.calls.filter(([target]) => target === el).length).toBe(reads);
+@@ -131,6 +131,26 @@ describe("useLiquidPress", () => {
+         el.remove();
+     });
+ 
++    // A site's own `scale` on the pressed element: the press shrinks from it, with no
++    // first frame back at 1.
++    it("shrinks from the scale the element is drawn at as the press begins", async () => {
++        const el = document.createElement("button");
++        el.style.setProperty("scale", "1.05");
++        document.body.appendChild(el);
++        const mounted = mountComposable(() =>
++            useLiquidPress({ el: ref(el), squish: false, response: 0.2, dampingFraction: 1 }),
++        );
++        const scaleOf = () => parseFloat(String(mounted.result.pressStyle.value.scale));
++
++        mounted.result.press();
++        await vi.advanceTimersByTimeAsync(16);
++        expect(scaleOf()).toBeGreaterThan(1.04);
++        await settle();
++        expect(scaleOf()).toBeCloseTo(1.05 * 0.97, 3);
++        mounted.unmount();
++        el.remove();
++    });
++
+     // The `:root` tempo is one shared value within a synchronous run: a scene of
+     // pressable controls mounting together reads it once at most.
+     it("reads the root tempo once for a scene of presses", async () => {

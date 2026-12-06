@@ -1,0 +1,55 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: controls <controls@local>
+Date: Sun, 6 Dec 2026 05:07:44 -0500
+Subject: [PATCH 09/22] 174: a cancelled Tabs drag returns to its start, and a
+ dragged pill stays in its strip
+
+---
+ src/composables/motion/morph/useDragMorph.ts | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/src/composables/motion/morph/useDragMorph.ts b/src/composables/motion/morph/useDragMorph.ts
+index f872100..0ecb415 100644
+--- a/src/composables/motion/morph/useDragMorph.ts
++++ b/src/composables/motion/morph/useDragMorph.ts
+@@ -398,15 +398,29 @@ export function useDragMorph<V = string>(
+     // flip AND re-reads the snap centers: kf reads `snap` at construction.
+     function armDraggable(node: HTMLElement): void {
+         detachDrag?.();
++        const centres = targetsOf().map((t) => t.center);
++        [lo, hi] = centres.length
++            ? [Math.min(...centres), Math.max(...centres)]
++            : [-Infinity, Infinity];
+         draggable = new Draggable({
+             spring: ensureSpring(),
+             axis: axisOf(),
+-            snap: targetsOf().map((t) => t.center),
+-            transform: (coord) => coord - grabOffset,
++            snap: centres,
++            transform: (coord) => band(coord - grabOffset),
+         });
+         detachDrag = draggable.attach(node);
+     }
+ 
++    // A pull past the first or last snap centre moves the surface a few px, never more,
++    // so it stays inside its strip.
++    const BAND_PX = 4;
++    let lo = -Infinity;
++    let hi = Infinity;
++    function band(c: number): number {
++        const edge = c > hi ? hi : c < lo ? lo : c;
++        return edge === c ? c : edge + BAND_PX * Math.tanh((c - edge) / BAND_PX);
++    }
++
+     // A press on a control inside the handle (a tab of a switcher whose whole list is the
+     // handle) that travels less than TAP_PX by its release is a tap on that control.
+     // Pointer capture sends the click it ends in to the handle, so the click goes on to the
+@@ -472,6 +486,8 @@ export function useDragMorph<V = string>(
+ 
+     function onPointerUpCapture(event: PointerEvent): void {
+         if (!dragging.value) return;
++        // A cancelled drag chooses nothing: the surface returns to where it was taken.
++        if (event.type === "pointercancel" && spring) spring.target = dragOrigin.value;
+         tapped = event.type === "pointerup" && !travelled(event) ? pressed : null;
+         pressed = null;
+         if (tapped) {

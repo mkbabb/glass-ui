@@ -1,0 +1,75 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: controls <controls@local>
+Date: Sun, 6 Dec 2026 07:02:52 -0500
+Subject: [PATCH 12/22] 154: a sortable drop lands each row in its new slot, in
+ its own list or a sibling's, with no jump a row further
+
+---
+ src/components/sortable-list/drag.ts    | 18 ++++++++++++++++++
+ src/components/sortable-list/styles.css | 10 ++++++++++
+ 2 files changed, 28 insertions(+)
+
+diff --git a/src/components/sortable-list/drag.ts b/src/components/sortable-list/drag.ts
+index 91fa141..df503ad 100644
+--- a/src/components/sortable-list/drag.ts
++++ b/src/components/sortable-list/drag.ts
+@@ -40,6 +40,8 @@ import { shallowRef, type ShallowRef } from "vue";
+ type InputMode = "keyboard" | "pointer";
+ 
+ const VACANCY_ATTR = "data-sortable-vacancy";
++/** On both lists for the two frames a drop lands in (`landStill`). */
++const LANDING_ATTR = "data-sortable-landing";
+ const LIFTED_ATTR = "data-sortable-lifted";
+ const ARMED_ATTR = "data-sortable-armed";
+ /** The reversal clock: a cancel is not a proposal, so the vacancy closes on `press`. */
+@@ -166,6 +168,21 @@ export function createDragController(deps: DragControllerDeps): DragController {
+         }
+     }
+ 
++    /** A drop closes the gap in the frame the reorder lands: both lists hold their rows'
++     *  and their own spatial transitions until a frame has painted the new order, so no
++     *  row glides home from the slot it was parted to, a row past where it stays. */
++    function landStill(receiver: InstanceHandle | null): void {
++        const hosts = [container(), receiver?.getContainer() ?? null].filter(
++            (el): el is HTMLElement => el instanceof HTMLElement,
++        );
++        for (const host of hosts) host.setAttribute(LANDING_ATTR, "");
++        requestAnimationFrame(() =>
++            requestAnimationFrame(() => {
++                for (const host of hosts) host.removeAttribute(LANDING_ATTR);
++            }),
++        );
++    }
++
+     /**
+      * Open the vacancy at `final` for a subject lifted from `source`. Rows between the
+      * two travel one pitch toward the source's old slot; the subject's own slot travels
+@@ -438,6 +455,7 @@ export function createDragController(deps: DragControllerDeps): DragController {
+         const target = nextProposal.target;
+         const targetIndex = nextProposal.index;
+         const targetSize = target ? target.getItems().length + 1 : list.length;
++        landStill(target);
+         cleanup();
+ 
+         if (target) {
+diff --git a/src/components/sortable-list/styles.css b/src/components/sortable-list/styles.css
+index 2acc974..a33a2f7 100644
+--- a/src/components/sortable-list/styles.css
++++ b/src/components/sortable-list/styles.css
+@@ -153,6 +153,16 @@
+         pointer-events: none;
+     }
+ 
++    /* A drop lands where it is let go (drag.ts, `landStill`): the gap closes with no travel,
++       and the receiving list's fill still fades. */
++    .sortable-list[data-sortable-landing] {
++        transition: background-color var(--spring-press-duration) var(--spring-press);
++    }
++
++    .sortable-list[data-sortable-landing] .sortable-item {
++        transition: none;
++    }
++
+     /* A cancel is a reversal, not a proposal: the vacancy closes on the shorter row. */
+     .sortable-list[data-sortable-closing] .sortable-item {
+         transition-duration: var(--spring-press-duration);

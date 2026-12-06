@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/controls-1121/trees/base
+
+ ❯ tests/components/chip.contract.test.ts (14 tests | 1 failed) 30ms
+     × carries a role that claims no control, as a status chip's 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/chip.contract.test.ts > Chip semantic modes > carries a role that claims no control, as a status chip's
+AssertionError: expected undefined to be 'status' // Object.is equality
+
+- Expected:
+"status"
+
++ Received:
+undefined
+
+ ❯ tests/components/chip.contract.test.ts:33:44
+     31|         });
+     32|         expect(wrapper.element.tagName).toBe("SPAN");
+     33|         expect(wrapper.attributes("role")).toBe("status");
+       |                                            ^
+     34|         expect(wrapper.attributes("aria-live")).toBe("polite");
+     35|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  05:05:47
+   Duration  550ms (transform 165ms, setup 34ms, import 293ms, tests 30ms, environment 99ms)
+

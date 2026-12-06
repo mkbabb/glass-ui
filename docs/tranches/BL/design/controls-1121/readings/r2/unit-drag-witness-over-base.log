@@ -1,0 +1,73 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/controls-1121/trees/base
+
+ ❯ tests/composables/motion/useDragMorph.tap.test.ts (2 tests | 1 failed) 7ms
+     × sends the click the list receives on to the tab it pressed 6ms
+ ❯ tests/composables/motion/useDragMorph.seat.test.ts (3 tests | 3 failed) 1821ms
+     × seats the surface on an owner that writes at once, and keeps its opacity 612ms
+     × holds the surface where it landed until a late owner moves its base there 504ms
+     × takes the surface back on the spring when the owner declines 705ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/useDragMorph.seat.test.ts > useDragMorph: the release seat > seats the surface on an owner that writes at once, and keeps its opacity
+AssertionError: expected '' to be '1' // Object.is equality
+
+- Expected
++ Received
+
+- 1
+
+ ❯ tests/composables/motion/useDragMorph.seat.test.ts:72:34
+     70|         expect(onSnap.mock.calls).toEqual([["b"]]);
+     71|         expect(el.style.transform).toBe("");
+     72|         expect(el.style.opacity).toBe("1");
+       |                                  ^
+     73|         stop();
+     74|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/composables/motion/useDragMorph.seat.test.ts > useDragMorph: the release seat > holds the surface where it landed until a late owner moves its base there
+AssertionError: expected +0 to be close to 190, received difference is 190, but expected 0.5
+ ❯ tests/composables/motion/useDragMorph.seat.test.ts:81:32
+     79|         expect(onSnap.mock.calls).toEqual([["b"]]);
+     80|         // The owner has not answered: the surface stays on the second…
+     81|         expect(translateX(el)).toBeCloseTo(CENTERS.b - CENTERS.a, 0);
+       |                                ^
+     82|         await wait(150);
+     83|         expect(translateX(el)).toBeCloseTo(CENTERS.b - CENTERS.a, 0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/composables/motion/useDragMorph.seat.test.ts > useDragMorph: the release seat > takes the surface back on the spring when the owner declines
+AssertionError: expected +0 to be close to 190, received difference is 190, but expected 0.5
+ ❯ tests/composables/motion/useDragMorph.seat.test.ts:96:32
+     94|         expect(onSnap.mock.calls).toEqual([["b"]]);
+     95|         await wait(200);
+     96|         expect(translateX(el)).toBeCloseTo(CENTERS.b - CENTERS.a, 0);
+       |                                ^
+     97|         await wait(1200);
+     98|         expect(el.style.transform).toBe("");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/composables/motion/useDragMorph.tap.test.ts > useDragMorph: a tap on a control inside the handle > sends the click the list receives on to the tab it pressed
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ tests/composables/motion/useDragMorph.tap.test.ts:55:25
+     53|         list.dispatchEvent(pointer("pointerup", 75));
+     54|         list.dispatchEvent(new MouseEvent("click", { bubbles: true, cl…
+     55|         expect(clicked).toHaveBeenCalledTimes(1);
+       |                         ^
+     56|         stop();
+     57|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 1 passed (5)
+   Start at  07:16:35
+   Duration  2.10s (transform 74ms, setup 73ms, import 70ms, tests 1.83s, environment 209ms)
+

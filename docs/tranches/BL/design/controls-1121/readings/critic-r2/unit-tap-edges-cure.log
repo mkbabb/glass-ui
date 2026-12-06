@@ -1,0 +1,148 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/controls-1121/trees/cr2cure
+
+ ❯ tests/composables/motion/critic-tap-edges.test.ts (2 tests | 2 failed) 9ms
+     × a release 60 px from the press, with no move between, is no tap 7ms
+     × a tap whose click never reached the list leaves no redirect for the next tap 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/critic-tap-edges.test.ts > critic: the dock tap's edges > a release 60 px from the press, with no move between, is no tap
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      MouseEvent {
+        "AT_TARGET": 2,
+        "BUBBLING_PHASE": 3,
+        "CAPTURING_PHASE": 1,
+        "NONE": 0,
+        "altKey": false,
+        "button": 0,
+        "buttons": 0,
+        "clientX": 15,
+        "clientY": 15,
+        "ctrlKey": false,
+        "detail": 0,
+        "layerX": 0,
+        "layerY": 0,
+        "metaKey": false,
+        "movementX": 0,
+        "movementY": 0,
+        "offsetX": 0,
+        "offsetY": 0,
+        "pageX": 0,
+        "pageY": 0,
+        "region": "",
+        "relatedTarget": null,
+        "screenX": 0,
+        "screenY": 0,
+        "shiftKey": false,
+        "view": null,
+        Symbol(composed): false,
+        Symbol(bubbles): true,
+        Symbol(cancelable): false,
+        Symbol(defaultPrevented): false,
+        Symbol(eventPhase): 0,
+        Symbol(timeStamp): 235.979208,
+        Symbol(type): "click",
+        Symbol(dispatching): false,
+        Symbol(immediatePropagationStopped): false,
+        Symbol(propagationStopped): false,
+        Symbol(target): <button
+          role="tab"
+        />,
+        Symbol(currentTarget): null,
+        Symbol(isInPassiveEventListener): false,
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ tests/composables/motion/critic-tap-edges.test.ts:53:29
+     51|         list.dispatchEvent(pointer("pointerup", 15));
+     52|         list.dispatchEvent(new MouseEvent("click", { bubbles: true, cl…
+     53|         expect(clicked).not.toHaveBeenCalled();
+       |                             ^
+     54|         stop();
+     55|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/composables/motion/critic-tap-edges.test.ts > critic: the dock tap's edges > a tap whose click never reached the list leaves no redirect for the next tap
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      MouseEvent {
+        "AT_TARGET": 2,
+        "BUBBLING_PHASE": 3,
+        "CAPTURING_PHASE": 1,
+        "NONE": 0,
+        "altKey": false,
+        "button": 0,
+        "buttons": 0,
+        "clientX": 75,
+        "clientY": 15,
+        "ctrlKey": false,
+        "detail": 0,
+        "layerX": 0,
+        "layerY": 0,
+        "metaKey": false,
+        "movementX": 0,
+        "movementY": 0,
+        "offsetX": 0,
+        "offsetY": 0,
+        "pageX": 0,
+        "pageY": 0,
+        "region": "",
+        "relatedTarget": null,
+        "screenX": 0,
+        "screenY": 0,
+        "shiftKey": false,
+        "view": null,
+        Symbol(composed): false,
+        Symbol(bubbles): true,
+        Symbol(cancelable): false,
+        Symbol(defaultPrevented): false,
+        Symbol(eventPhase): 0,
+        Symbol(timeStamp): 239.7065,
+        Symbol(type): "click",
+        Symbol(dispatching): false,
+        Symbol(immediatePropagationStopped): false,
+        Symbol(propagationStopped): false,
+        Symbol(target): <button
+          role="tab"
+        />,
+        Symbol(currentTarget): null,
+        Symbol(isInPassiveEventListener): false,
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ tests/composables/motion/critic-tap-edges.test.ts:70:28
+     68|         list.dispatchEvent(pointer("pointerup", 75));
+     69|         list.dispatchEvent(new MouseEvent("click", { bubbles: true, cl…
+     70|         expect(second).not.toHaveBeenCalled();
+       |                            ^
+     71|         expect(third).toHaveBeenCalledTimes(1);
+     72|         stop();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  07:52:57
+   Duration  261ms (transform 34ms, setup 34ms, import 32ms, tests 9ms, environment 94ms)
+

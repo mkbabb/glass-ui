@@ -1,0 +1,116 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/controls-1121/trees/crbase
+
+ ❯ tests/components/sortable-list.contract.test.ts (6 tests | 1 failed) 50ms
+     × shows a grip in a bare handle, and a slotted glyph in its place 20ms
+ ❯ tests/components/chip.contract.test.ts (14 tests | 1 failed) 43ms
+     × carries a role that claims no control, as a status chip's 4ms
+(node:34839) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/dark-mode-toggle.contract.test.ts (3 tests | 1 failed) 101ms
+     × runs a wrapper's own pointer, key and blur handlers beside the press 85ms
+ ❯ tests/components/ui/slider/secondary-press.test.ts (2 tests | 2 failed) 30ms
+     × takes no value from button 1, and the main button still does 24ms
+     × takes no value from button 2, and the main button still does 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/chip.contract.test.ts > Chip semantic modes > carries a role that claims no control, as a status chip's
+AssertionError: expected undefined to be 'status' // Object.is equality
+
+- Expected:
+"status"
+
++ Received:
+undefined
+
+ ❯ tests/components/chip.contract.test.ts:33:44
+     31|         });
+     32|         expect(wrapper.element.tagName).toBe("SPAN");
+     33|         expect(wrapper.attributes("role")).toBe("status");
+       |                                            ^
+     34|         expect(wrapper.attributes("aria-live")).toBe("polite");
+     35|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/components/dark-mode-toggle.contract.test.ts > DarkModeToggle > runs a wrapper's own pointer, key and blur handlers beside the press
+AssertionError: expected [] to deeply equal [ 'onPointerenter', …(7) ]
+
+- Expected
++ Received
+
+- [
+-   "onPointerenter",
+-   "onPointerdown",
+-   "onPointerup",
+-   "onPointercancel",
+-   "onPointerleave",
+-   "onKeydown",
+-   "onKeyup",
+-   "onBlur",
+- ]
++ []
+
+ ❯ tests/components/dark-mode-toggle.contract.test.ts:84:23
+     82|         await button.trigger("blur");
+     83|
+     84|         expect(calls).toEqual([...names.slice(4, 5), ...names.slice(0,…
+       |                       ^
+     85|         wrapper.unmount();
+     86|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/components/sortable-list.contract.test.ts > SortableList transaction contract > shows a grip in a bare handle, and a slotted glyph in its place
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sortable-list.contract.test.ts:69:43
+     67|
+     68|         const bare = wrapper.get('[data-sortable-id="a"] button');
+     69|         expect(bare.find("svg").exists()).toBe(true);
+       |                                           ^
+     70|         expect(bare.get("svg").attributes("aria-hidden")).toBe("true");
+     71|         const slotted = wrapper.get('[data-sortable-id="b"] button');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/components/ui/slider/secondary-press.test.ts > a slider's secondary press > takes no value from button 1, and the main button still does
+ FAIL  tests/components/ui/slider/secondary-press.test.ts > a slider's secondary press > takes no value from button 2, and the main button still does
+AssertionError: expected [ [ [ 85 ] ] ] to be undefined
+
+- Expected:
+undefined
+
++ Received:
+[
+  [
+    [
+      85,
+    ],
+  ],
+]
+
+ ❯ tests/components/ui/slider/secondary-press.test.ts:30:54
+     28|         press(track, button, 170);
+     29|         await nextTick();
+     30|         expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+       |                                                      ^
+     31|         expect(wrapper.emitted("grab")).toBeUndefined();
+     32|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  5 failed | 20 passed (25)
+   Start at  06:21:30
+   Duration  1.09s (transform 505ms, setup 146ms, import 845ms, tests 224ms, environment 520ms)
+

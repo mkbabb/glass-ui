@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: controls <controls@local>
+Date: Sun, 6 Dec 2026 08:13:51 -0500
+Subject: [PATCH 10/22] 238 (interrupt): a choice the owner makes while a
+ dragged pill still flies wins over the fling's
+
+---
+ src/composables/motion/morph/useDragMorph.ts       |  8 ++++++++
+ tests/composables/motion/useDragMorph.seat.test.ts | 14 ++++++++++++++
+ 2 files changed, 22 insertions(+)
+
+diff --git a/src/composables/motion/morph/useDragMorph.ts b/src/composables/motion/morph/useDragMorph.ts
+index 0ecb415..557eac8 100644
+--- a/src/composables/motion/morph/useDragMorph.ts
++++ b/src/composables/motion/morph/useDragMorph.ts
+@@ -234,6 +234,14 @@ export function useDragMorph<V = string>(
+         const base = axisOf() === "y" ? box.top + box.height / 2 : box.left + box.width / 2;
+         if (Math.abs(base - dragOrigin.value) >= 0.5) {
+             dragOrigin.value = base;
++            // A base that moves after the release and before the commit is the owner's newer
++            // choice (a click or a write while the fling flies): it wins, and the fling
++            // chooses nothing.
++            if (!committed && hasGestured && !dragging.value && spring) {
++                committed = true;
++                hasGestured = false;
++                spring.target = base;
++            }
+             answered = committed;
+             if (spring) place(spring.value);
+         }
+diff --git a/tests/composables/motion/useDragMorph.seat.test.ts b/tests/composables/motion/useDragMorph.seat.test.ts
+index 247e6c9..43d9356 100644
+--- a/tests/composables/motion/useDragMorph.seat.test.ts
++++ b/tests/composables/motion/useDragMorph.seat.test.ts
+@@ -99,4 +99,18 @@ describe("useDragMorph: the release seat", () => {
+         expect(onSnap.mock.calls).toEqual([["b"]]);
+         stop();
+     });
++
++    it("lets an owner's choice made while the surface still travels win over the drag's", async () => {
++        const { el, base, onSnap, stop } = fixture(() => {});
++        el.dispatchEvent(event("pointerdown", CENTERS.a));
++        el.dispatchEvent(event("pointermove", CENTERS.a + 120));
++        el.dispatchEvent(event("pointerup", CENTERS.a + 120));
++        await wait(40);
++        // A click on the third option: the owner's model moves the base there.
++        base.by = CENTERS.c - CENTERS.a;
++        await wait(1500);
++        expect(onSnap).not.toHaveBeenCalled();
++        expect(el.style.transform).toBe("");
++        stop();
++    });
+ });

@@ -1,0 +1,39 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/controls-1121/trees/cure
+
+ ❯ tests/composables/motion/useDragMorph.seat.test.ts (4 tests | 1 failed) 4827ms
+     × lets an owner's choice made while the surface still travels win over the drag's 1547ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/useDragMorph.seat.test.ts > useDragMorph: the release seat > lets an owner's choice made while the surface still travels win over the drag's
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      "c",
+    ]
+
+
+Number of calls: 1
+
+ ❯ tests/composables/motion/useDragMorph.seat.test.ts:112:28
+    110|         base.by = CENTERS.c - CENTERS.a;
+    111|         await wait(1500);
+    112|         expect(onSnap).not.toHaveBeenCalled();
+       |                            ^
+    113|         expect(el.style.transform).toBe("");
+    114|         stop();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  08:15:21
+   Duration  5.13s (transform 39ms, setup 41ms, import 35ms, tests 4.83s, environment 124ms)
+

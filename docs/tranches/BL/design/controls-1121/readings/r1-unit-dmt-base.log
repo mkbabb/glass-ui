@@ -1,0 +1,45 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/controls-1121/trees/base
+
+(node:79415) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/dark-mode-toggle.contract.test.ts (3 tests | 1 failed) 111ms
+     × runs a wrapper's own pointer, key and blur handlers beside the press 88ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dark-mode-toggle.contract.test.ts > DarkModeToggle > runs a wrapper's own pointer, key and blur handlers beside the press
+AssertionError: expected [] to deeply equal [ 'onPointerenter', …(7) ]
+
+- Expected
++ Received
+
+- [
+-   "onPointerenter",
+-   "onPointerdown",
+-   "onPointerup",
+-   "onPointercancel",
+-   "onPointerleave",
+-   "onKeydown",
+-   "onKeyup",
+-   "onBlur",
+- ]
++ []
+
+ ❯ tests/components/dark-mode-toggle.contract.test.ts:84:23
+     82|         await button.trigger("blur");
+     83|
+     84|         expect(calls).toEqual([...names.slice(4, 5), ...names.slice(0,…
+       |                       ^
+     85|         wrapper.unmount();
+     86|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  05:03:41
+   Duration  595ms (transform 88ms, setup 47ms, import 101ms, tests 111ms, environment 209ms)
+

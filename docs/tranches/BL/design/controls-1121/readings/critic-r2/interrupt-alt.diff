@@ -1,0 +1,16 @@
+diff --git a/src/composables/motion/morph/useDragMorph.ts b/src/composables/motion/morph/useDragMorph.ts
+index b4775c0..deca669 100644
+--- a/src/composables/motion/morph/useDragMorph.ts
++++ b/src/composables/motion/morph/useDragMorph.ts
+@@ -235,6 +235,11 @@ export function useDragMorph<V = string>(
+         if (Math.abs(base - dragOrigin.value) >= 0.5) {
+             dragOrigin.value = base;
+             answered = committed;
++            if (!committed && hasGestured && !dragging.value && spring) {
++                committed = answered = true;
++                hasGestured = false;
++                spring.target = base;
++            }
+             if (spring) place(spring.value);
+         }
+         watcher?.takeRecords();

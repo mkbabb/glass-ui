@@ -1,0 +1,42 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/controls-1121/trees/base
+
+ ❯ tests/components/ui/slider/secondary-press.test.ts (2 tests | 2 failed) 37ms
+     × takes no value from button 1, and the main button still does 30ms
+     × takes no value from button 2, and the main button still does 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/secondary-press.test.ts > a slider's secondary press > takes no value from button 1, and the main button still does
+ FAIL  tests/components/ui/slider/secondary-press.test.ts > a slider's secondary press > takes no value from button 2, and the main button still does
+AssertionError: expected [ [ [ 85 ] ] ] to be undefined
+
+- Expected:
+undefined
+
++ Received:
+[
+  [
+    [
+      85,
+    ],
+  ],
+]
+
+ ❯ tests/components/ui/slider/secondary-press.test.ts:30:54
+     28|         press(track, button, 170);
+     29|         await nextTick();
+     30|         expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+       |                                                      ^
+     31|         expect(wrapper.emitted("grab")).toBeUndefined();
+     32|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  05:04:22
+   Duration  831ms (transform 289ms, setup 38ms, import 497ms, tests 37ms, environment 131ms)
+

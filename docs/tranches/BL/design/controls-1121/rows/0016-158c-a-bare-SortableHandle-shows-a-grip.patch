@@ -1,0 +1,98 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: controls <controls@local>
+Date: Sun, 6 Dec 2026 05:31:30 -0500
+Subject: [PATCH 16/22] 158c: a bare SortableHandle shows a grip
+
+---
+ src/components/sortable-list/README.md        |  3 ++-
+ .../sortable-list/SortableHandle.vue          |  4 +++-
+ src/components/sortable-list/styles.css       |  6 +++++
+ .../components/sortable-list.contract.test.ts | 23 +++++++++++++++++++
+ 4 files changed, 34 insertions(+), 2 deletions(-)
+
+diff --git a/src/components/sortable-list/README.md b/src/components/sortable-list/README.md
+index 5932776..1752a0f 100644
+--- a/src/components/sortable-list/README.md
++++ b/src/components/sortable-list/README.md
+@@ -22,7 +22,8 @@ identity, native button handles, focus retention, and polite transaction announc
+ - **`SortableList`** — a native `ul` container that emits `reorder` only when a transaction commits.
+ - **`SortableItem`** — a native `li` keyed by a stable `id`; `disabled` excludes it from reordering.
+ - **`SortableHandle`** — a native `button` drag affordance: 32px on a fine pointer, 44px on a coarse
+-  one (the `[data-control-target]` floor).
++  one (the `[data-control-target]` floor). A bare handle shows a vertical grip; a slotted glyph
++  takes its place.
+ 
+ Space or Enter lifts and drops; Arrow keys, Home, and End propose a position; Escape cancels.
+ Pointer and touch gestures use the same proposal/commit/cancel transaction.
+diff --git a/src/components/sortable-list/SortableHandle.vue b/src/components/sortable-list/SortableHandle.vue
+index 927fbf0..577463a 100644
+--- a/src/components/sortable-list/SortableHandle.vue
++++ b/src/components/sortable-list/SortableHandle.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts">
+ import "./styles.css";
+ import { computed, useAttrs, type ButtonHTMLAttributes } from "vue";
++import { GripVertical } from "@lucide/vue";
+ 
+ import { useSortableItemContext } from "./context";
+ 
+@@ -30,6 +31,7 @@ const accessibleLabel = computed(
+         :disabled="item.binding.disabled.value"
+         :aria-label="accessibleLabel"
+     >
+-        <slot />
++        <!-- A bare handle shows the grip; a slotted glyph takes its place. -->
++        <slot><GripVertical class="sortable-handle__grip" aria-hidden="true" /></slot>
+     </button>
+ </template>
+diff --git a/src/components/sortable-list/styles.css b/src/components/sortable-list/styles.css
+index a33a2f7..f06f45e 100644
+--- a/src/components/sortable-list/styles.css
++++ b/src/components/sortable-list/styles.css
+@@ -187,6 +187,12 @@
+             scale var(--spring-press-duration) var(--spring-press);
+     }
+ 
++    /* The grip a bare handle shows. */
++    .sortable-handle__grip {
++        inline-size: var(--sortable-grip-glyph);
++        block-size: var(--sortable-grip-glyph);
++    }
++
+     @media (hover: hover) {
+         .sortable-handle:hover {
+             color: var(--foreground);
+diff --git a/tests/components/sortable-list.contract.test.ts b/tests/components/sortable-list.contract.test.ts
+index 7bdc073..9ee073a 100644
+--- a/tests/components/sortable-list.contract.test.ts
++++ b/tests/components/sortable-list.contract.test.ts
+@@ -51,6 +51,29 @@ function rowOrder(wrapper: ReturnType<typeof mountList>): string[] {
+ }
+ 
+ describe("SortableList transaction contract", () => {
++    it("shows a grip in a bare handle, and a slotted glyph in its place", () => {
++        const wrapper = mount(defineComponent({
++            components: { SortableHandle, SortableItem, SortableList },
++            setup: () => ({ items: initialItems() }),
++            template: `
++                <SortableList :items="items" :get-id="item => item.id" :get-label="item => item.label" label="Tasks">
++                    <SortableItem v-for="item in items" :key="item.id" :id="item.id">
++                        <SortableHandle v-if="item.id === 'a'" />
++                        <SortableHandle v-else><i class="own" /></SortableHandle>
++                    </SortableItem>
++                </SortableList>
++            `,
++        }));
++
++        const bare = wrapper.get('[data-sortable-id="a"] button');
++        expect(bare.find("svg").exists()).toBe(true);
++        expect(bare.get("svg").attributes("aria-hidden")).toBe("true");
++        const slotted = wrapper.get('[data-sortable-id="b"] button');
++        expect(slotted.find("svg").exists()).toBe(false);
++        expect(slotted.find(".own").exists()).toBe(true);
++        wrapper.unmount();
++    });
++
+     it("renders native list, listitem, and named button semantics", () => {
+         const wrapper = mountList("b");
+ 

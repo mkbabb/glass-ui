@@ -1,0 +1,176 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/controls-1121/trees/cr2base
+
+ ❯ tests/components/sortable-list.contract.test.ts (6 tests | 1 failed) 46ms
+     × shows a grip in a bare handle, and a slotted glyph in its place 18ms
+ ❯ tests/components/chip.contract.test.ts (14 tests | 1 failed) 36ms
+     × carries a role that claims no control, as a status chip's 3ms
+ ❯ tests/composables/motion/useDragMorph.seat.test.ts (3 tests | 3 failed) 1826ms
+     × seats the surface on an owner that writes at once, and keeps its opacity 614ms
+     × holds the surface where it landed until a late owner moves its base there 505ms
+     × takes the surface back on the spring when the owner declines 706ms
+(node:28805) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/dark-mode-toggle.contract.test.ts (3 tests | 1 failed) 114ms
+     × runs a wrapper's own pointer, key and blur handlers beside the press 88ms
+ ❯ tests/components/ui/slider/secondary-press.test.ts (2 tests | 2 failed) 33ms
+     × takes no value from button 1, and the main button still does 26ms
+     × takes no value from button 2, and the main button still does 6ms
+ ❯ tests/composables/motion/useDragMorph.tap.test.ts (2 tests | 1 failed) 10ms
+     × sends the click the list receives on to the tab it pressed 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/chip.contract.test.ts > Chip semantic modes > carries a role that claims no control, as a status chip's
+AssertionError: expected undefined to be 'status' // Object.is equality
+
+- Expected:
+"status"
+
++ Received:
+undefined
+
+ ❯ tests/components/chip.contract.test.ts:33:44
+     31|         });
+     32|         expect(wrapper.element.tagName).toBe("SPAN");
+     33|         expect(wrapper.attributes("role")).toBe("status");
+       |                                            ^
+     34|         expect(wrapper.attributes("aria-live")).toBe("polite");
+     35|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/components/dark-mode-toggle.contract.test.ts > DarkModeToggle > runs a wrapper's own pointer, key and blur handlers beside the press
+AssertionError: expected [] to deeply equal [ 'onPointerenter', …(7) ]
+
+- Expected
++ Received
+
+- [
+-   "onPointerenter",
+-   "onPointerdown",
+-   "onPointerup",
+-   "onPointercancel",
+-   "onPointerleave",
+-   "onKeydown",
+-   "onKeyup",
+-   "onBlur",
+- ]
++ []
+
+ ❯ tests/components/dark-mode-toggle.contract.test.ts:84:23
+     82|         await button.trigger("blur");
+     83|
+     84|         expect(calls).toEqual([...names.slice(4, 5), ...names.slice(0,…
+       |                       ^
+     85|         wrapper.unmount();
+     86|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/components/sortable-list.contract.test.ts > SortableList transaction contract > shows a grip in a bare handle, and a slotted glyph in its place
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/sortable-list.contract.test.ts:69:43
+     67|
+     68|         const bare = wrapper.get('[data-sortable-id="a"] button');
+     69|         expect(bare.find("svg").exists()).toBe(true);
+       |                                           ^
+     70|         expect(bare.get("svg").attributes("aria-hidden")).toBe("true");
+     71|         const slotted = wrapper.get('[data-sortable-id="b"] button');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/composables/motion/useDragMorph.seat.test.ts > useDragMorph: the release seat > seats the surface on an owner that writes at once, and keeps its opacity
+AssertionError: expected '' to be '1' // Object.is equality
+
+- Expected
++ Received
+
+- 1
+
+ ❯ tests/composables/motion/useDragMorph.seat.test.ts:72:34
+     70|         expect(onSnap.mock.calls).toEqual([["b"]]);
+     71|         expect(el.style.transform).toBe("");
+     72|         expect(el.style.opacity).toBe("1");
+       |                                  ^
+     73|         stop();
+     74|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/composables/motion/useDragMorph.seat.test.ts > useDragMorph: the release seat > holds the surface where it landed until a late owner moves its base there
+AssertionError: expected +0 to be close to 190, received difference is 190, but expected 0.5
+ ❯ tests/composables/motion/useDragMorph.seat.test.ts:81:32
+     79|         expect(onSnap.mock.calls).toEqual([["b"]]);
+     80|         // The owner has not answered: the surface stays on the second…
+     81|         expect(translateX(el)).toBeCloseTo(CENTERS.b - CENTERS.a, 0);
+       |                                ^
+     82|         await wait(150);
+     83|         expect(translateX(el)).toBeCloseTo(CENTERS.b - CENTERS.a, 0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/composables/motion/useDragMorph.seat.test.ts > useDragMorph: the release seat > takes the surface back on the spring when the owner declines
+AssertionError: expected +0 to be close to 190, received difference is 190, but expected 0.5
+ ❯ tests/composables/motion/useDragMorph.seat.test.ts:96:32
+     94|         expect(onSnap.mock.calls).toEqual([["b"]]);
+     95|         await wait(200);
+     96|         expect(translateX(el)).toBeCloseTo(CENTERS.b - CENTERS.a, 0);
+       |                                ^
+     97|         await wait(1200);
+     98|         expect(el.style.transform).toBe("");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/composables/motion/useDragMorph.tap.test.ts > useDragMorph: a tap on a control inside the handle > sends the click the list receives on to the tab it pressed
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ tests/composables/motion/useDragMorph.tap.test.ts:55:25
+     53|         list.dispatchEvent(pointer("pointerup", 75));
+     54|         list.dispatchEvent(new MouseEvent("click", { bubbles: true, cl…
+     55|         expect(clicked).toHaveBeenCalledTimes(1);
+       |                         ^
+     56|         stop();
+     57|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/components/ui/slider/secondary-press.test.ts > a slider's secondary press > takes no value from button 1, and the main button still does
+ FAIL  tests/components/ui/slider/secondary-press.test.ts > a slider's secondary press > takes no value from button 2, and the main button still does
+AssertionError: expected [ [ [ 85 ] ] ] to be undefined
+
+- Expected:
+undefined
+
++ Received:
+[
+  [
+    [
+      85,
+    ],
+  ],
+]
+
+ ❯ tests/components/ui/slider/secondary-press.test.ts:30:54
+     28|         press(track, button, 170);
+     29|         await nextTick();
+     30|         expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+       |                                                      ^
+     31|         expect(wrapper.emitted("grab")).toBeUndefined();
+     32|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+
+ Test Files  6 failed | 3 passed (9)
+      Tests  9 failed | 91 passed (100)
+   Start at  07:49:44
+   Duration  3.02s (transform 603ms, setup 268ms, import 1.09s, tests 2.48s, environment 1.10s)
+
