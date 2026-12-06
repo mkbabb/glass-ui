@@ -103,3 +103,10 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
   - B7 and B8 are cured, and every witness bites on the base and holds on the cure in both engines. The sweep folds at about 0.41 s; 4.8 s inside, at about 2.42 s.
   - B9: a glass hint opened by the focus an overlay hands back after a mouse pick keeps the dock open. atlas's Rate path is worse than rc.5's 6 s. The critic read a one-token cure in both engines: portalOpen skips the hint.
 - **Round 6** (01:40), narrow and final: B9's read cure, a shorter CHANGELOG line (N15), doc comments without dockLinger (N16), and the Ctrl and Alt key cases (N17). Run `wf_f15da270-52f`. 11.2.0 final lands it if it holds; atlas's 9 December still stands.
+- **The dwell fold's round 6** (`wf_f15da270-52f`) does not hold.
+  - B9 is cured: a hint no longer holds the dock.
+  - B10: a key pressed after a mouse click turns the click's focus into the keyboard's, so the dock holds until the next press. rc.5 folds after about 6 s.
+  - B11: on a dock whose folded face is its persistent seat, the fold hands focus to that seat, and GlassDock's root focusin reopens it. This predates the row.
+- **Round 7** (03:28), the last for 11.2.0. It cures the rule rather than the path: only focus the keyboard placed holds the dock, and the hand-off's own focus neither reopens the dock nor holds it. It also runs a sweep of every key after a mouse click on both face types. Run `wf_a2a0ac78-b1e`.
+  - If it does not hold, 11.2.0 final ships without the fold, and the fold moves to 11.2.1.
+- **Trees:** the permission check refused deleting the round-6 trees (`dock-linger/trees/` r6, r6b0, r6x, r6stk and k6, k6b0, k6h, k6stk, about 230 MB). They are listed for the owner.

@@ -1,0 +1,62 @@
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 2de19fd..fc89b78 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -109,6 +109,10 @@ let pointerWatchers = 0;
+    clears it. A bare modifier, or a key held with Meta, Control or Alt (a shortcut, an
+    app switch), leaves it as it was. */
+ let keyed = false;
++/* The focus the keyboard placed: an element focus moved to after a key, or a field the
++   keyboard is typing in. Focus a pointer's press left, or that was there before the key,
++   is not it. */
++let keyFocus: Element | null = null;
+ 
+ function forgetPointer() {
+     pointerX = NaN;
+@@ -141,6 +145,7 @@ const POINTER_RECORD: ReadonlyArray<readonly [string, (e: Event) => void]> = [
+         "pointerdown",
+         (e) => {
+             keyed = false;
++            keyFocus = null;
+             if (hitOf(e)?.closest("select")) forgetPointer();
+         },
+     ],
+@@ -153,7 +158,16 @@ const POINTER_RECORD: ReadonlyArray<readonly [string, (e: Event) => void]> = [
+                 k.key === "Control" ||
+                 k.key === "Alt" ||
+                 k.key === "Meta";
+-            if (!bare && !k.metaKey && !k.ctrlKey && !k.altKey) keyed = true;
++            if (bare || k.metaKey || k.ctrlKey || k.altKey) return;
++            keyed = true;
++            const t = hitOf(e);
++            if (t?.matches("input, textarea, [contenteditable]")) keyFocus = t;
++        },
++    ],
++    [
++        "focusin",
++        (e) => {
++            keyFocus = keyed ? hitOf(e) : null;
+         },
+     ],
+     [
+@@ -192,6 +206,7 @@ function watchPointer(): () => void {
+         }
+         forgetPointer();
+         keyed = false;
++        keyFocus = null;
+     };
+ }
+ 
+@@ -665,9 +680,10 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         while (at?.shadowRoot?.activeElement) at = at.shadowRoot.activeElement;
+         return (
+             !pressOnly() &&
+-            keyed &&
+             !!at &&
+-            (!!rootEl.value?.contains(at) || isTeleportedTarget(at, dockId))
++            at === keyFocus &&
++            ((!!rootEl.value?.contains(at) && !at.closest(".dock-persistent")) ||
++                isTeleportedTarget(at, dockId))
+         );
+     };
+ 

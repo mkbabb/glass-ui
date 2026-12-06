@@ -1,0 +1,54 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-linger/trees/r6
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (30 tests | 2 failed) 138ms
+   × a pointer that leaves onto a menu of its own folds within a wait of its close 6ms
+   × a pointer that leaves onto a hint of its own folds by the dwell, with the hint still open 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > a pointer that leaves onto a menu of its own folds within a wait of its close
+AssertionError: folded within a wait (500 ms) of its close: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:376:72
+    374|     menu.remove();
+    375|     await d.wait(600);
+    376|     expect(d.expanded(), "folded within a wait (500 ms) of its close")…
+       |                                                                        ^
+    377| });
+    378|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > a pointer that leaves onto a hint of its own folds by the dwell, with the hint still open
+AssertionError: folded 550 ms after the leave: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ foldsAt tests/components/custom/dock/GlassDock.linger.test.ts:125:66
+    123|     expect(d.expanded(), `open ${ms - 50} ms after the leave`).toBe(tr…
+    124|     await d.wait(100);
+    125|     expect(d.expanded(), `folded ${ms + 50} ms after the leave`).toBe(…
+       |                                                                  ^
+    126| }
+    127|
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:407:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 28 passed (30)
+   Start at  02:31:22
+   Duration  959ms (transform 367ms, setup 49ms, import 542ms, tests 138ms, environment 123ms)
+

@@ -1,0 +1,682 @@
+{
+ "engine": "webkit",
+ "version": "26.5",
+ "results": [
+  {
+   "tree": "k6b0",
+   "cell": "sweep",
+   "scheme": "light",
+   "motion": "full",
+   "ms": 6016,
+   "foldWhere": "body",
+   "foldRing": false,
+   "morph": {
+    "frames": 74,
+    "between": 15,
+    "anims": 1
+   }
+  },
+  {
+   "tree": "k6b0",
+   "cell": "d4800",
+   "scheme": "light",
+   "motion": "full",
+   "ms": 6016,
+   "foldWhere": "body",
+   "foldRing": false,
+   "morph": {
+    "frames": 74,
+    "between": 15,
+    "anims": 1
+   }
+  },
+  {
+   "tree": "k6b0",
+   "cell": "rest",
+   "scheme": "light",
+   "motion": "full",
+   "openAfter8s": true
+  },
+  {
+   "tree": "k6b0",
+   "cell": "focus",
+   "scheme": "light",
+   "motion": "full",
+   "focusOut": "body",
+   "ms": 6015,
+   "foldWhere": "body",
+   "foldRing": false,
+   "morph": {
+    "frames": 74,
+    "between": 15,
+    "anims": 1
+   }
+  },
+  {
+   "tree": "k6b0",
+   "cell": "escape",
+   "scheme": "light",
+   "motion": "full",
+   "ms": 14,
+   "foldWhere": "dock:Bold",
+   "foldRing": true,
+   "morph": {
+    "frames": 75,
+    "between": 16,
+    "anims": 1
+   }
+  },
+  {
+   "tree": "k6b0",
+   "cell": "outside",
+   "scheme": "light",
+   "motion": "full",
+   "ms": 14,
+   "foldWhere": "body",
+   "foldRing": false,
+   "morph": {
+    "frames": 74,
+    "between": 15,
+    "anims": 2
+   }
+  },
+  {
+   "tree": "k6b0",
+   "cell": "kbreturn",
+   "scheme": "light",
+   "motion": "full",
+   "onShare": "dock:Share",
+   "afterBack": "dock:Share",
+   "ringAfterBack": true,
+   "ms": 6820,
+   "foldWhere": "dock:Share",
+   "foldRing": true
+  },
+  {
+   "tree": "k6b0",
+   "cell": "clickleave",
+   "scheme": "light",
+   "motion": "full",
+   "afterClick": "dock:Bold",
+   "ringAfterClick": false,
+   "ms": 6016,
+   "foldWhere": "dock:Bold",
+   "foldRing": false
+  },
+  {
+   "tree": "k6b0",
+   "cell": "menunohold",
+   "scheme": "light",
+   "motion": "full",
+   "leaves": [
+    "portal"
+   ],
+   "menuBeforePick": true,
+   "afterPick": "dock:Views",
+   "ringAfterPick": false,
+   "ms": null,
+   "note": "open 15000 ms after pick",
+   "outsideMs": 15
+  },
+  {
+   "tree": "k6b0",
+   "cell": "tipexit",
+   "scheme": "light",
+   "motion": "full",
+   "tipShown": true,
+   "stampsWithTip": 1,
+   "geometry": {
+    "hint": {
+     "x": 446,
+     "y": 320,
+     "width": 54.90625,
+     "height": 36.25
+    },
+    "dock": {
+     "x": 249.03125,
+     "y": 352,
+     "width": 797.84375,
+     "height": 56
+    }
+   },
+   "onHint": true,
+   "leaves": [
+    "portal"
+   ],
+   "ms": null,
+   "note": "open 12000 ms after leave",
+   "stampsAtEnd": 0,
+   "outsideMs": 14
+  },
+  {
+   "tree": "k6b0",
+   "cell": "infodone",
+   "scheme": "light",
+   "motion": "full",
+   "leaves": [
+    "portal"
+   ],
+   "openBeforeClose": true,
+   "afterClose": "dock:Info",
+   "ringAfterClose": false,
+   "hintAfterClose": true,
+   "stampsAfterClose": 1,
+   "ms": null,
+   "note": "open 15000 ms after done",
+   "atEnd": "dock:Info",
+   "ringAtEnd": false,
+   "hintAtEnd": true,
+   "stampsAtEnd": 1,
+   "outsideMs": 16,
+   "hintAfterOutside": true
+  },
+  {
+   "tree": "k6b0",
+   "cell": "ratepick",
+   "scheme": "light",
+   "motion": "full",
+   "leaves": [
+    "portal"
+   ],
+   "openBeforeClose": true,
+   "afterClose": "dock:Rate",
+   "ringAfterClose": true,
+   "hintAfterClose": true,
+   "stampsAfterClose": 1,
+   "ms": null,
+   "note": "open 15000 ms after pick",
+   "atEnd": "dock:Rate",
+   "ringAtEnd": true,
+   "hintAtEnd": true,
+   "stampsAtEnd": 1,
+   "outsideMs": 19,
+   "hintAfterOutside": true
+  },
+  {
+   "tree": "k6b0",
+   "cell": "persface",
+   "scheme": "light",
+   "motion": "full",
+   "afterClick": "dock2:One",
+   "firstFoldMs": 6007,
+   "afterFold": "dock2:Home",
+   "ringAfterFold": false,
+   "hintAfterFold": true,
+   "stampsAfterFold": 1,
+   "hintOnReopen": true,
+   "ms": 6009,
+   "foldWhere": "dock2:Home",
+   "atEnd": "dock2:Home",
+   "hintAtEnd": true,
+   "stampsAtEnd": 1,
+   "hintAfter1s": true
+  },
+  {
+   "tree": "k6b0",
+   "cell": "tipstay",
+   "scheme": "light",
+   "motion": "full",
+   "tipShown": true,
+   "stampsWithTip": 1,
+   "geometry": {
+    "hint": {
+     "x": 446,
+     "y": 320,
+     "width": 54.90625,
+     "height": 36.25
+    },
+    "dock": {
+     "x": 249.03125,
+     "y": 352,
+     "width": 797.84375,
+     "height": 56
+    }
+   },
+   "onHint": true,
+   "leaves": [
+    "portal"
+   ],
+   "ms": null,
+   "note": "open 12000 ms after leave",
+   "stampsAtEnd": 1,
+   "hintAtEnd": true,
+   "hintAfter1s": true,
+   "stampsAfter1s": 1,
+   "outsideMs": 14
+  },
+  {
+   "tree": "k6b0",
+   "cell": "escpers",
+   "scheme": "light",
+   "motion": "full",
+   "afterClick": "dock2:One",
+   "escFold": 6,
+   "afterFold": "dock2:Home",
+   "ringAfterFold": true,
+   "openAfterFold": true,
+   "onReopen": "dock2:Home",
+   "ms": 6008,
+   "foldWhere": "dock2:Home",
+   "atEnd": "dock2:Home",
+   "ringAtEnd": true,
+   "marks2": "open2@0 escape@1098 fold2@1104 open2@1117 leave2@1531 leave2@1864 leave2@3713 fold2@9721"
+  },
+  {
+   "tree": "k6b0",
+   "cell": "keypers",
+   "scheme": "light",
+   "motion": "full",
+   "afterClick": "dock2:One",
+   "firstFoldMs": 6007,
+   "afterFold": "dock2:Home",
+   "ringAfterFold": false,
+   "openAfterFold": true,
+   "afterKey": "dock2:Home",
+   "onReopen": "dock2:Home",
+   "ms": 6010,
+   "foldWhere": "dock2:Home",
+   "atEnd": "dock2:Home",
+   "ringAtEnd": true,
+   "marks2": "open2@0 leave2@1151 fold2@7158 open2@7172 leave2@8117 leave2@9964 fold2@15974"
+  },
+  {
+   "tree": "k6b0",
+   "cell": "scrollkey",
+   "scheme": "light",
+   "motion": "full",
+   "afterClick": "dock:Bold",
+   "ringAfterClick": false,
+   "afterKey": "dock:Bold",
+   "ringAfterKey": true,
+   "ms": 6016,
+   "foldWhere": "dock:Bold",
+   "foldRing": true,
+   "atEnd": "dock:Tools",
+   "ringAtEnd": true
+  },
+  {
+   "tree": "k6b0",
+   "cell": "persseat",
+   "scheme": "light",
+   "motion": "full",
+   "afterClick": "body",
+   "openAfterClick": false,
+   "afterKey": "body",
+   "onReopen": "body",
+   "ms": 6007,
+   "foldWhere": "body",
+   "atEnd": "body",
+   "ringAtEnd": false,
+   "marks2": "leave2@0 open2@891 leave2@2687 fold2@8694"
+  },
+  {
+   "tree": "k6b0",
+   "cell": "escsum",
+   "scheme": "light",
+   "motion": "full",
+   "afterClick": "dock:Bold",
+   "escFold": 13,
+   "afterFold": "dock:Tools",
+   "ringAfterFold": true,
+   "onReopen": "body",
+   "inertOnReopen": false,
+   "ms": 6014,
+   "foldWhere": "body",
+   "foldRing": false,
+   "atEnd": "body"
+  },
+  {
+   "tree": "k6b0",
+   "cell": "tabpers",
+   "scheme": "light",
+   "motion": "full",
+   "afterTab": "body",
+   "ringAfterTab": false,
+   "openAfterTab": false,
+   "onReopen": "body",
+   "ms": 6008,
+   "foldWhere": "body",
+   "atEnd": "body",
+   "ringAtEnd": false,
+   "marks2": "open2@0 leave2@1796 fold2@7804"
+  },
+  {
+   "tree": "k6",
+   "cell": "sweep",
+   "scheme": "light",
+   "motion": "full",
+   "ms": 415,
+   "foldWhere": "body",
+   "foldRing": false,
+   "morph": {
+    "frames": 75,
+    "between": 16,
+    "anims": 1
+   }
+  },
+  {
+   "tree": "k6",
+   "cell": "d4800",
+   "scheme": "light",
+   "motion": "full",
+   "ms": 2421,
+   "foldWhere": "body",
+   "foldRing": false,
+   "morph": {
+    "frames": 74,
+    "between": 15,
+    "anims": 1
+   }
+  },
+  {
+   "tree": "k6",
+   "cell": "rest",
+   "scheme": "light",
+   "motion": "full",
+   "openAfter8s": true
+  },
+  {
+   "tree": "k6",
+   "cell": "focus",
+   "scheme": "light",
+   "motion": "full",
+   "focusOut": "body",
+   "ms": 1521,
+   "foldWhere": "body",
+   "foldRing": false,
+   "morph": {
+    "frames": 74,
+    "between": 15,
+    "anims": 1
+   }
+  },
+  {
+   "tree": "k6",
+   "cell": "escape",
+   "scheme": "light",
+   "motion": "full",
+   "ms": 14,
+   "foldWhere": "dock:Bold",
+   "foldRing": true,
+   "morph": {
+    "frames": 75,
+    "between": 16,
+    "anims": 1
+   }
+  },
+  {
+   "tree": "k6",
+   "cell": "outside",
+   "scheme": "light",
+   "motion": "full",
+   "ms": 12,
+   "foldWhere": "body",
+   "foldRing": false,
+   "morph": {
+    "frames": 74,
+    "between": 15,
+    "anims": 2
+   }
+  },
+  {
+   "tree": "k6",
+   "cell": "kbreturn",
+   "scheme": "light",
+   "motion": "full",
+   "onShare": "dock:Share",
+   "afterBack": "dock:Share",
+   "ringAfterBack": true,
+   "ms": null,
+   "note": "open 9000 ms after done",
+   "escapeMs": 15
+  },
+  {
+   "tree": "k6",
+   "cell": "clickleave",
+   "scheme": "light",
+   "motion": "full",
+   "afterClick": "dock:Bold",
+   "ringAfterClick": false,
+   "ms": 414,
+   "foldWhere": "dock:Bold",
+   "foldRing": false
+  },
+  {
+   "tree": "k6",
+   "cell": "menunohold",
+   "scheme": "light",
+   "motion": "full",
+   "leaves": [
+    "portal"
+   ],
+   "menuBeforePick": true,
+   "afterPick": "dock:Views",
+   "ringAfterPick": false,
+   "ms": 415,
+   "foldWhere": "dock:Views",
+   "foldRing": false
+  },
+  {
+   "tree": "k6",
+   "cell": "tipexit",
+   "scheme": "light",
+   "motion": "full",
+   "tipShown": true,
+   "stampsWithTip": 1,
+   "geometry": {
+    "hint": {
+     "x": 446,
+     "y": 320,
+     "width": 54.90625,
+     "height": 36.25
+    },
+    "dock": {
+     "x": 249.03125,
+     "y": 352,
+     "width": 797.84375,
+     "height": 56
+    }
+   },
+   "onHint": true,
+   "leaves": [
+    "portal"
+   ],
+   "ms": 816,
+   "foldWhere": "body",
+   "foldRing": false,
+   "stampsAtEnd": 0
+  },
+  {
+   "tree": "k6",
+   "cell": "infodone",
+   "scheme": "light",
+   "motion": "full",
+   "leaves": [
+    "portal"
+   ],
+   "openBeforeClose": true,
+   "afterClose": "dock:Info",
+   "ringAfterClose": false,
+   "hintAfterClose": true,
+   "stampsAfterClose": 1,
+   "ms": 683,
+   "foldWhere": "dock:Info",
+   "foldRing": false,
+   "atEnd": "dock:Tools",
+   "ringAtEnd": false,
+   "hintAtEnd": false,
+   "stampsAtEnd": 0
+  },
+  {
+   "tree": "k6",
+   "cell": "ratepick",
+   "scheme": "light",
+   "motion": "full",
+   "leaves": [
+    "portal"
+   ],
+   "openBeforeClose": true,
+   "afterClose": "dock:Rate",
+   "ringAfterClose": true,
+   "hintAfterClose": true,
+   "stampsAfterClose": 1,
+   "ms": 341,
+   "foldWhere": "dock:Rate",
+   "foldRing": true,
+   "atEnd": "dock:Tools",
+   "ringAtEnd": true,
+   "hintAtEnd": false,
+   "stampsAtEnd": 0
+  },
+  {
+   "tree": "k6",
+   "cell": "persface",
+   "scheme": "light",
+   "motion": "full",
+   "afterClick": "dock2:One",
+   "firstFoldMs": 459,
+   "afterFold": "dock2:Home",
+   "ringAfterFold": false,
+   "hintAfterFold": true,
+   "stampsAfterFold": 1,
+   "hintOnReopen": true,
+   "ms": 911,
+   "foldWhere": "dock2:Home",
+   "atEnd": "dock2:Home",
+   "hintAtEnd": true,
+   "stampsAtEnd": 1,
+   "hintAfter1s": true
+  },
+  {
+   "tree": "k6",
+   "cell": "tipstay",
+   "scheme": "light",
+   "motion": "full",
+   "tipShown": true,
+   "stampsWithTip": 1,
+   "geometry": {
+    "hint": {
+     "x": 446,
+     "y": 320,
+     "width": 54.90625,
+     "height": 36.25
+    },
+    "dock": {
+     "x": 249.03125,
+     "y": 352,
+     "width": 797.84375,
+     "height": 56
+    }
+   },
+   "onHint": true,
+   "leaves": [
+    "portal"
+   ],
+   "ms": 818,
+   "foldWhere": "body",
+   "foldRing": false,
+   "stampsAtEnd": 1,
+   "hintAtEnd": true,
+   "hintAfter1s": false,
+   "stampsAfter1s": 0
+  },
+  {
+   "tree": "k6",
+   "cell": "escpers",
+   "scheme": "light",
+   "motion": "full",
+   "afterClick": "dock2:One",
+   "escFold": 6,
+   "afterFold": "dock2:Home",
+   "ringAfterFold": true,
+   "openAfterFold": true,
+   "onReopen": "dock2:Home",
+   "ms": null,
+   "note": "open 12000 ms after leave2",
+   "atEnd": "dock2:Home",
+   "ringAtEnd": true,
+   "outsideMs": 8,
+   "marks2": "open2@0 escape@1089 fold2@1095 open2@1108 leave2@1522 leave2@1857 leave2@3705 fold2@15775"
+  },
+  {
+   "tree": "k6",
+   "cell": "keypers",
+   "scheme": "light",
+   "motion": "full",
+   "afterClick": "dock2:One",
+   "firstFoldMs": 558,
+   "afterFold": "dock2:Home",
+   "ringAfterFold": false,
+   "openAfterFold": true,
+   "afterKey": "dock2:Home",
+   "onReopen": "dock2:Home",
+   "ms": null,
+   "note": "open 12000 ms after leave2",
+   "atEnd": "dock2:Home",
+   "ringAtEnd": true,
+   "outsideMs": 6,
+   "marks2": "open2@0 leave2@1098 fold2@1656 open2@1669 leave2@2630 leave2@4478 fold2@16546"
+  },
+  {
+   "tree": "k6",
+   "cell": "scrollkey",
+   "scheme": "light",
+   "motion": "full",
+   "afterClick": "dock:Bold",
+   "ringAfterClick": false,
+   "afterKey": "dock:Bold",
+   "ringAfterKey": true,
+   "ms": null,
+   "note": "open 12000 ms after leave",
+   "atEnd": "dock:Bold",
+   "ringAtEnd": true,
+   "outsideMs": 14
+  },
+  {
+   "tree": "k6",
+   "cell": "persseat",
+   "scheme": "light",
+   "motion": "full",
+   "afterClick": "body",
+   "openAfterClick": false,
+   "afterKey": "body",
+   "onReopen": "body",
+   "ms": 915,
+   "foldWhere": "body",
+   "atEnd": "body",
+   "ringAtEnd": false,
+   "marks2": "leave2@0 open2@891 leave2@2704 fold2@3619"
+  },
+  {
+   "tree": "k6",
+   "cell": "escsum",
+   "scheme": "light",
+   "motion": "full",
+   "afterClick": "dock:Bold",
+   "escFold": 14,
+   "afterFold": "dock:Tools",
+   "ringAfterFold": true,
+   "onReopen": "body",
+   "inertOnReopen": false,
+   "ms": 522,
+   "foldWhere": "body",
+   "foldRing": false,
+   "atEnd": "body"
+  },
+  {
+   "tree": "k6",
+   "cell": "tabpers",
+   "scheme": "light",
+   "motion": "full",
+   "afterTab": "body",
+   "ringAfterTab": false,
+   "openAfterTab": false,
+   "onReopen": "body",
+   "ms": 906,
+   "foldWhere": "body",
+   "atEnd": "body",
+   "ringAtEnd": false,
+   "marks2": "open2@0 leave2@1795 fold2@2701"
+  }
+ ]
+}

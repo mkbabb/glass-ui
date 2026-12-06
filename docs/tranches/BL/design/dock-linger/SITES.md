@@ -19,22 +19,25 @@ left. The rule is the same everywhere:
   button nor the focus a menu, select or popover hands back to its button after a mouse
   pick or close holds the dock, even where the browser draws a focus ring on it. So a dock
   you used with the mouse and moved away from still folds by the rule above.
-- A menu, select, popover or hint the dock opened keeps the dock open while it's open,
-  whichever way the pointer took to reach it. The pointer's time on it isn't counted, only
-  its time in the dock itself. When it closes with the pointer off the dock, the dock folds
-  within one wait, which after a pick off the dock can be as short as 0.4 s. That covers
-  two paths that left a dock open on rc.5 until the next press outside: a pointer that
-  leaves the dock across one of its hints, and a menu or select that takes no hold, reached
-  straight from the dock and picked with the mouse. A hold of yours that lets go with the
-  pointer off the dock starts the wait then too.
+- A menu, select or popover the dock opened keeps the dock open while it's open, whichever
+  way the pointer took to reach it. The pointer's time on it isn't counted, only its time in
+  the dock itself. When it closes with the pointer off the dock, the dock folds within one
+  wait, which after a pick off the dock can be as short as 0.4 s. So a menu or select that
+  takes no hold, reached straight from the dock and picked with the mouse, now lets the
+  dock fold, where rc.5 kept it open until the next press outside. A hold of yours that
+  lets go with the pointer off the dock starts the wait then too.
+- A hint holds nothing. A pointer that leaves the dock across one of its hints starts the
+  wait like any other leave, where rc.5 kept the dock open until the next press outside.
+  A hint that opens because focus came back to its button, after a mouse pick or close or
+  when the dock folds, doesn't keep the dock open either.
 - Unchanged: Escape and a press outside fold it at once through the same eased fold, and the
   hover still has to dwell before it opens one.
 - Unchanged as well: a dock that opens on a press (it folds on a press outside, Escape or
   focus leaving it), and a dock mounted open that no pointer or focus has reached yet, which
   folds six seconds after mount, or a short grace and six seconds after its last hold lets
-  go. One addition for both: a menu or popover of theirs that's still open when those six
-  seconds end now keeps the dock open until it closes, and the dock folds within six
-  seconds after that.
+  go. One addition for both: a menu, select or popover of theirs that's still open when
+  those six seconds end now keeps the dock open until it closes, and the dock folds within
+  six seconds after that.
 
 ## atlas
 
@@ -74,10 +77,11 @@ rule your own glass line had, with a higher top. Here is what each of your docks
   leaves, and glass waits half the time spent in the rail, from 0.4 s to 6 s, including
   when the pointer leaves across one of the rail's hints. Escape, a press outside and focus
   leaving still fold it as they do today.
-- **The rail's lists** (sections, dashboards and saved views) put focus back on their
-  button after a pick. After a mouse pick that focus no longer holds glass's dock, so once
-  your bloom lets go the rail folds by the wait, as your own bloom already reads it. After
-  a pick from the keyboard, focus on the button holds the rail until it leaves.
+- **The rail's lists** (dashboards and saved views) put focus back on their button after a
+  pick, and that focus opens the button's hint. After a mouse pick neither the focus nor
+  the hint holds glass's dock, so once your bloom lets go the rail folds by the wait, as
+  your own bloom already reads it. After a pick from the keyboard, focus on the button
+  holds the rail until it leaves.
 - **The reading dock** on a phone opens on a press, so it is unchanged. On a desk it never
   folds.
 - **The bar, the plate controls and the scene head** never fold. No change.
@@ -125,8 +129,8 @@ dock itself, so as soon as 0.4 s after. On rc.5 the button that menu handed focu
 kept the dock open until the next press outside. The view select works the same way: after
 a mouse pick it puts focus back on its button, and because that focus came from a click it
 doesn't hold the dock, so passing back over the dock and leaving folds it by the rule. The
-color input's hint does too: a pointer that leaves the dock across it folds the dock within
-one wait after the hint closes, where rc.5 kept it open until the next press outside. On a
+color input's hint holds nothing either: a pointer that leaves the dock across it starts the
+wait like any other leave, where rc.5 kept the dock open until the next press outside. On a
 phone the dock never folds, as now.
 
 If a smoke test of yours hovers the dock, moves away and checks it a few seconds later, it
@@ -143,16 +147,17 @@ Hi keyframes,
   pointer or focus spent in it, from 0.4 s to 6 s, where rc.5 waited six seconds every
   time. Keyboard focus resting in it holds it open.
 - **The transport dock** on a desk does the same. On a phone it never folds, as now.
-- **The hints on both docks**: a pointer that leaves either dock across one of its hints
-  now folds it within one wait after the hint closes. On rc.5 that dock stayed open until
+- **The hints on both docks** hold nothing: a pointer that leaves either dock across one of
+  its hints now starts the wait like any other leave. On rc.5 that dock stayed open until
   the next press outside.
 - **Your menus in those docks** hold the dock while open, as now. When a mouse closes one
   with the pointer off the dock, the dock now folds by the rule, counting only the time the
   pointer spent in the dock itself, so as soon as 0.4 s after. On rc.5 it stayed open
   until the next press outside. After a mouse pick, the scene, controls and channel selects
   put focus back on their button; that focus doesn't hold the dock, so passing back over
-  the dock and leaving folds it by the rule too. After a pick from the keyboard, focus on
-  the button holds the dock until it leaves.
+  the dock and leaving folds it by the rule too. The Editor surfaces hint that opens when
+  focus comes back to its button doesn't hold the dock either. After a pick from the
+  keyboard, focus on the button holds the dock until it leaves.
 - **The ribbon bar and the timeline** never fold. No change.
 
 A press outside or Escape still folds the chrome dock at once.
@@ -169,12 +174,13 @@ Hi fourier,
   on the way to the canvas folds it about 0.4 s later, and after a while in the dock it
   waits longer, up to 6 s. Keyboard focus resting in it holds it open. The Home, About and
   Controls hints open below their seats; if the pointer leaves the dock across one of them,
-  the dock now folds within one wait after the hint closes, where rc.5 kept it open until
-  the next press outside.
+  the dock now folds by the wait like any other leave, where rc.5 kept it open until the
+  next press outside.
 - **The Sections menu and the About popover** hold the dock while open, as now. When a
   mouse picks a section or closes About with the pointer off the dock, the dock now folds by
   the rule, counting only the time the pointer spent in the dock itself before the menu, so
-  as soon as 0.4 s after the pick. On rc.5 it stayed open until the next press outside.
+  as soon as 0.4 s after the pick. On rc.5 it stayed open until the next press outside. The
+  About hint that opens when focus comes back to its button doesn't keep the dock open.
 - **The stage dock** in its folded form opens on a press, so it is unchanged. Wide, it
   never folds.
 - **The paper's drawer header, the animation controls and the editor controls** never
