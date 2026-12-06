@@ -591,8 +591,7 @@ defineExpose({ value });
     }
 
     .tl__mark:focus-visible {
-        outline: var(--focus-ring-width) solid
-            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;
     }
 

@@ -21,9 +21,9 @@ describe("Command palette focus ring", () => {
         const body = bodyOf(css, RING);
         expect(body).toMatch(/inset:\s*4px/);
         expect(body).toMatch(/border-radius:\s*calc\(var\(--radius-card\) - 4px\)/);
-        // inside the plate the ring sits on the plate's tint, so it takes one rung more
-        // than the page's perimeter ink to hold 3:1
-        expect(body.replace(/\s+/g, " ")).toMatch(/outline: var\(--focus-ring-width\) solid color-mix\( in oklab, var\(--foreground\) calc\(\(var\(--ink-perimeter\) \+ var\(--ink-edge\)\) \* 100%\), transparent \);/);
+        // inside the plate the ring sits on the plate's tint, where the ring's own token
+        // holds 3:1
+        expect(body.replace(/\s+/g, " ")).toMatch(/outline: var\(--focus-ring-width\) solid var\(--focus-ring-color\);/);
         expect(body).toMatch(/outline-offset:\s*calc\(-1 \* var\(--focus-ring-width\)\)/);
         expect(bodyOf(css, `${ROW} {`)).toMatch(/position:\s*relative/);
     });

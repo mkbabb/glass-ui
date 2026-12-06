@@ -30,8 +30,8 @@
        so a second `box-shadow` here would be resolved by bundler source order and
        nothing else — the collision class #83 convicted at CURE-4.
 
-   3 · THE RING LIVES ON `outline`. Focus arrives as a real 2px outline at the
-       perimeter rung with a 2px offset, so it cannot be defeated by a
+   3 · THE RING LIVES ON `outline`. Focus arrives as a real 2px outline in the
+       ring's colour (`--focus-ring-color`) with a 2px offset, so it cannot be defeated by a
        `box-shadow: none` anywhere downstream, plus the house A1 halo in the ring
        slot. `outline: none` — which this file shipped, on the one element in a
        form a keyboard user must be able to find — is gone. */
@@ -220,12 +220,12 @@
         }
     }
 
-    /* ── FOCUS — an outline, not a shadow swap. The ring is the perimeter rung at
-       full mass with a 2px offset (so it reads OUTSIDE the border rather than
+    /* ── FOCUS — an outline, not a shadow swap. The ring is the house ring, the page's
+       ink at full strength, with a 2px offset (so it reads OUTSIDE the border rather than
        recolouring it), the border keeps its resting ink, and the A1 halo lands in
        the ring slot. Nothing about the resting silhouette moves. */
     .field-control:focus-visible {
-        outline: var(--focus-ring-width) solid var(--field-control-ink);
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;
         --control-edge-ring: 0 0 8px
             color-mix(in srgb, var(--focus-ring-color) 15%, transparent);

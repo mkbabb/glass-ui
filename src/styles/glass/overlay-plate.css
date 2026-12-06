@@ -196,20 +196,14 @@
            ring vanishes entirely.
 
            The recipe RESTATES `.focus-ring:focus-visible` (`utilities/base.css:144`, the
-           source of record — the `--ink-perimeter` 0.48 rung BK #80 measured at 3.0:1
-           against the retired shadow's 1.91:1) rather than composing the class, and the
+           source of record) rather than composing the class, and the
            reason is the cascade, not preference: `.focus-ring` is authored LATER than
            `dock/styles/index.css` at equal specificity, so putting the utility on the
            trigger would take the outline channel away from the DOCK ring on every dock
            dropdown — trading three rings for one wrong one. `border-radius` STAYS: it is
            the trigger's own rung, not part of the indicator, and an outline traces the
            border box without restating its shape. */
-        outline: var(--focus-ring-width) solid
-            color-mix(
-                in oklab,
-                var(--foreground) calc(var(--ink-perimeter) * 100%),
-                transparent
-            );
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: var(--focus-ring-width);
         border-radius: var(--radius-control);
     }

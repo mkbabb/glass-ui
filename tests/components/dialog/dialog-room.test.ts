@@ -181,7 +181,7 @@ describe("G-DLG-ROOM · the ✕ is a real target with real states", () => {
             dialogCss(),
             /:where\(\[data-slot="dialog-close"\]\):focus-visible\s*\{([^}]*)\}/,
         );
-        expect(declOf(focus, "outline")).toMatch(/^2px solid /);
+        expect(declOf(focus, "outline")).toBe("var(--focus-ring-width) solid var(--focus-ring-color)");
         expect(declOf(focus, "outline")).not.toMatch(/\bnone\b/);
         expect(declOf(focus, "outline-offset")).toBe("2px");
     });

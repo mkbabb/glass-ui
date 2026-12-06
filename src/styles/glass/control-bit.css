@@ -107,7 +107,7 @@
            L* 0.15 and a page at L* 0.99, and the token that tries is this defect
            re-minted at library scope. */
         --control-bit-fill: color-mix(in oklab, var(--foreground) 4%, transparent);
-        /* The PERIMETER rung — a control's own edge AND its focus ring, 0.48, 3.0:1
+        /* The PERIMETER rung — a control's own edge, 0.48, 3.0:1
            (tokens/color-radius.css §1.2). This retires `--control-ring`, whose only
            two readers were the two faces this register replaces. It was a
            COLOUR-VALUED ink at a hand-set alpha sitting beside the one-ink register,
@@ -315,7 +315,7 @@
         );
     }
 
-    /* FOCUS — PROPORTION A1 verbatim, ON THE FACE: a 2px perimeter-ink outline at
+    /* FOCUS — PROPORTION A1, ON THE FACE: the house ring (`--focus-ring-color`) at
        offset 2 PLUS the 8px @15% glow leg. `outline` is a channel nothing else in
        this cascade competes for, so the ring sits BESIDE the material instead of
        replacing it — the switch used to re-list `--glass-material-rim,
@@ -323,7 +323,7 @@
        delivery forced it to. The two rim legs here are byte-identical to the resting
        rule above; that identity is a gate clause, not a coincidence. */
     .control-bit:focus-visible .control-bit__face {
-        outline: 2px solid var(--control-bit-ink);
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;
         box-shadow:
             var(--glass-rim-top),

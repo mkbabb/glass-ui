@@ -126,7 +126,7 @@
        legal here because this rule owns the COMPLETE resting list (C-7) — it
        appends to `--card-cast` instead of replacing it. */
     .card[role="option"]:focus-visible {
-        outline: 2px solid oklch(from var(--foreground) l c h / var(--ink-perimeter));
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;
     }
 

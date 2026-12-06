@@ -373,8 +373,7 @@
    mouse painted the keyboard ring. No `:focus-within` fallback pairs with it — that
    would paint back the very ring this predicate removes. */
 .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track {
-    outline: var(--focus-ring-width) solid
-        color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: 2px;
 }
 
@@ -383,8 +382,7 @@
    screen. The focused end takes the house ring (`.focus-ring`, utilities/base.css)
    beside the track's; a single thumb keeps the track's ring alone. */
 .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
-    outline: var(--focus-ring-width) solid
-        color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: 2px;
 }
 
@@ -494,8 +492,7 @@
 
 /* The house ring is the ONE focus mark: an outline beside the thumb's own shadow. */
 .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible {
-    outline: var(--focus-ring-width) solid
-        color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: 2px;
     box-shadow: var(--shadow-sm);
 }

@@ -202,8 +202,7 @@ describe("Button §5 FOCUS — an indicator that exists and mutates nothing", ()
     it("the shared ring is an outline, and writes neither box-shadow nor radius", () => {
         const rule = live(BASE).match(/\.focus-ring:focus-visible\s*\{([\s\S]*?)\}/);
         expect(rule).not.toBeNull();
-        expect(rule![1]).toMatch(/outline:\s*var\(--focus-ring-width\)\s*solid/);
-        expect(rule![1]).toMatch(/var\(--ink-perimeter\)/);
+        expect(rule![1]).toMatch(/outline:\s*var\(--focus-ring-width\)\s*solid\s+var\(--focus-ring-color\);/);
         expect(rule![1]).not.toMatch(/box-shadow/);
         expect(rule![1]).not.toMatch(/border-radius/);
     });
