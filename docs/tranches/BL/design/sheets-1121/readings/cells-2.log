@@ -1,0 +1,66 @@
+== 02:02:28 tests/components/sheet/sheet-handover.test.ts on handover (435a42b)
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+== 02:02:32 tests/components/sheet/sheet-handover.test.ts from handover over rel's source
+     × rising below the top rung is the sheet's: its pan is held off and it drags 710ms
+     × falling at the top rung is the sheet's 704ms
+     × rising at the top rung is the list's: no drag, and its pan goes through 704ms
+     × moving mostly across the axis is not the sheet's 703ms
+     × on the grip is the sheet's from the press 702ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > rising below the top rung is the sheet's: its pan is held off and it drags
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > falling at the top rung is the sheet's
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > rising at the top rung is the list's: no drag, and its pan goes through
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > moving mostly across the axis is not the sheet's
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > on the grip is the sheet's from the press
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+== 02:02:36 tests/components/sheet/sheet-off-scrim.test.ts on offscrim (e2a9947)
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+== 02:02:38 tests/components/sheet/sheet-off-scrim.test.ts from offscrim over rel's source
+     × shows its scrim whole, with no fade, and takes it away with the sheet 42ms
+     × shows its scrim whole, with no fade, and takes it away with the sheet 12ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/sheet-off-scrim.test.ts > a side sheet with motion off > shows its scrim whole, with no fade, and takes it away with the sheet
+ FAIL  tests/components/sheet/sheet-off-scrim.test.ts > a detented sheet with motion off > shows its scrim whole, with no fade, and takes it away with the sheet
+ FAIL  tests/components/sheet/sheet-off-scrim.test.ts > a side sheet with motion off > shows its scrim whole, with no fade, and takes it away with the sheet
+ FAIL  tests/components/sheet/sheet-off-scrim.test.ts > a detented sheet with motion off > shows its scrim whole, with no fade, and takes it away with the sheet
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+== 02:02:39 tests/components/sheet/sheet-wheel.test.ts tests/components/sheet/sheet-armed-lost.test.ts tests/components/sheet/sheet-handover.test.ts tests/components/sheet/sheet-off-scrim.test.ts on cure (ca73c88)
+ Test Files  4 passed (4)
+      Tests  23 passed (23)
+== 02:02:44 tests/components/sheet/sheet-wheel.test.ts tests/components/sheet/sheet-armed-lost.test.ts tests/components/sheet/sheet-handover.test.ts tests/components/sheet/sheet-off-scrim.test.ts from cure over rel's source
+     × ends on a context menu the page leaves uncancelled 311ms
+     × settles a drag under way on a context menu the page leaves uncancelled 304ms
+     × ends on a native drag the page leaves uncancelled 303ms
+     × settles a drag under way on a native drag the page leaves uncancelled 302ms
+     × binds no wheel listener: its root lock holds the page 11ms
+     × binds no wheel listener: its root lock holds the page 9ms
+     × shows its scrim whole, with no fade, and takes it away with the sheet 51ms
+     × shows its scrim whole, with no fade, and takes it away with the sheet 12ms
+     × rising below the top rung is the sheet's: its pan is held off and it drags 712ms
+     × falling at the top rung is the sheet's 703ms
+     × rising at the top rung is the list's: no drag, and its pan goes through 704ms
+     × moving mostly across the axis is not the sheet's 701ms
+     × on the grip is the sheet's from the press 702ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/sheet-armed-lost.test.ts > an armed press on a detented sheet > ends on a context menu the page leaves uncancelled
+ FAIL  tests/components/sheet/sheet-armed-lost.test.ts > an armed press on a detented sheet > settles a drag under way on a context menu the page leaves uncancelled
+ FAIL  tests/components/sheet/sheet-armed-lost.test.ts > an armed press on a detented sheet > settles a drag under way on a native drag the page leaves uncancelled
+ FAIL  tests/components/sheet/sheet-armed-lost.test.ts > an armed press on a detented sheet > ends on a native drag the page leaves uncancelled
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > rising below the top rung is the sheet's: its pan is held off and it drags
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > falling at the top rung is the sheet's
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > rising at the top rung is the list's: no drag, and its pan goes through
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > moving mostly across the axis is not the sheet's
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > on the grip is the sheet's from the press
+ FAIL  tests/components/sheet/sheet-off-scrim.test.ts > a side sheet with motion off > shows its scrim whole, with no fade, and takes it away with the sheet
+ FAIL  tests/components/sheet/sheet-off-scrim.test.ts > a detented sheet with motion off > shows its scrim whole, with no fade, and takes it away with the sheet
+ FAIL  tests/components/sheet/sheet-off-scrim.test.ts > a side sheet with motion off > shows its scrim whole, with no fade, and takes it away with the sheet
+ FAIL  tests/components/sheet/sheet-off-scrim.test.ts > a detented sheet with motion off > shows its scrim whole, with no fade, and takes it away with the sheet
+ FAIL  tests/components/sheet/sheet-wheel.test.ts > SheetContent wheel, modal — a sliding side sheet > binds no wheel listener: its root lock holds the page
+ FAIL  tests/components/sheet/sheet-wheel.test.ts > SheetContent wheel, modal — a detented bottom sheet > binds no wheel listener: its root lock holds the page
+ Test Files  4 failed (4)
+      Tests  13 failed | 10 passed (23)
+== 02:02:48 done

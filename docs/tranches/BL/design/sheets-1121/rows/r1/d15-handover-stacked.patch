@@ -1,0 +1,254 @@
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index 5dd0eae..190f337 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -532,6 +532,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+                     disableOutsidePointerEvents: exitPress.blockOutside.value,
+                     ...leave.attrs,
+                     ...(dialogRoot.modal.value ? {} : { onWheel: keepWheel }),
++                    ...(detented ? { onTouchmove: sheetDetents.onTouchmove } : {}),
+                 }"
+                 :aria-modal="dialogRoot.modal.value ? 'true' : undefined"
+                 :force-mount="contentForceMount"
+diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
+index 344c679..88bf4f4 100644
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -146,6 +146,9 @@ export interface UseSheetDetentsReturn {
+     snapTo(fraction: number): void;
+     /** Bind on the sheet root; decides for itself whether the press is a drag. */
+     onPointerdown(event: PointerEvent): void;
++    /** Bind on the sheet root, not passive: keeps the browser's pan off a press the sheet
++     *  takes. */
++    onTouchmove(event: TouchEvent): void;
+ }
+ 
+ /** What the sheet hands the engine beside its options: the elements the open and the
+@@ -220,6 +223,11 @@ function axisCoord(side: SidePlacement, event: PointerEvent): number {
+     }
+ }
+ 
++/** The coordinate across the sheet's axis; only the size of its change is read. */
++function crossCoord(side: SidePlacement, event: PointerEvent): number {
++    return side === "left" || side === "right" ? event.clientY : event.clientX;
++}
++
+ /**
+  * One fraction of travel in pixels. `t` is a fraction OF THE VIEWPORT, so the span is
+  * the viewport — constant for the gesture, identical at every rung, and never measured
+@@ -248,9 +256,9 @@ function scrollIsAtLeadingEdge(from: EventTarget | null, root: HTMLElement): boo
+ export function useSheetDetents(
+     options: UseSheetDetentsOptions,
+ ): UseSheetDetentsReturn {
+-    const { t, size, opacity, present, dragging, snapTo, onPointerdown } =
++    const { t, size, opacity, present, dragging, snapTo, onPointerdown, onTouchmove } =
+         useSheetSlide(options, null);
+-    return { t, size, opacity, present, dragging, snapTo, onPointerdown };
++    return { t, size, opacity, present, dragging, snapTo, onPointerdown, onTouchmove };
+ }
+ 
+ /** The engine as the sheet runs it: `useSheetDetents` with the slide, and the floor. */
+@@ -734,7 +742,11 @@ export function useSheetSlide(
+     let velocity = 0; // fraction/s, toward-open positive
+     let span = 1;
+     let pressCoord = 0;
++    let pressAcross = 0;
+     let pressTime = 0;
++    // Whether the armed press is the sheet's. A press on the grip or the header is at once;
++    // one in the body is decided by its first move (`onPointermove`).
++    let taken = false;
+ 
+     function onPointerdown(event: PointerEvent) {
+         startDrag(event);
+@@ -756,7 +768,9 @@ export function useSheetSlide(
+         root = host;
+         pointerId = event.pointerId;
+         pressCoord = axisCoord(side(), event);
++        pressAcross = crossCoord(side(), event);
+         pressTime = event.timeStamp;
++        taken = from.closest(DRAG_HANDLES) !== null;
+         const doc = host.ownerDocument;
+         doc.addEventListener("pointermove", onPointermove, true);
+         doc.addEventListener("pointerup", onPointerup, true);
+@@ -792,8 +806,35 @@ export function useSheetSlide(
+         root?.setPointerCapture?.(event.pointerId);
+     }
+ 
++    /**
++     * A press in the body is the sheet's or what lies under the finger's, as on an iPhone
++     * sheet, and its first move decides for the rest of it. A move mostly across the axis
++     * is not the sheet's (a row of chips pans that way); toward dismissal it is; toward
++     * expansion it is while the sheet is below its top rung, and at the top rung the list
++     * scrolls. Once the press is the sheet's, its touchmoves are cancelled
++     * (`onTouchmove`), so the browser starts no pan of the body under it; one that is not
++     * is let go, and the browser pans.
++     */
++    function sheetTakes(event: PointerEvent): boolean {
++        const along = axisCoord(side(), event) - pressCoord;
++        const across = crossCoord(side(), event) - pressAcross;
++        if (Math.abs(along) <= Math.abs(across)) return false;
++        const rungs = ladder();
++        return along < 0 || t.value < rungs[rungs.length - 1]! - 1e-3;
++    }
++
++    function onTouchmove(event: TouchEvent) {
++        if (pointerId !== null && taken && event.cancelable) event.preventDefault();
++    }
++
+     function onPointermove(event: PointerEvent) {
+         if (event.pointerId !== pointerId) return;
++        if (!taken) {
++            if (axisCoord(side(), event) === pressCoord && crossCoord(side(), event) === pressAcross)
++                return;
++            if (!sheetTakes(event)) return releaseDrag();
++            taken = true;
++        }
+         if (!dragging.value) {
+             if (Math.abs(axisCoord(side(), event) - pressCoord) < DRAG_SLOP_PX) return;
+             // The move that crosses the slop is the drag's first: the sheet goes the whole way
+@@ -853,6 +894,7 @@ export function useSheetSlide(
+         doc.removeEventListener("contextmenu", onLost, true);
+         doc.removeEventListener("dragstart", onLost, true);
+         pointerId = null;
++        taken = false;
+         dragging.value = false;
+         root = null;
+     }
+@@ -948,5 +990,5 @@ export function useSheetSlide(
+         floorSpring = null;
+     });
+ 
+-    return { t, size, opacity, floor, present, dragging, snapTo, onPointerdown };
++    return { t, size, opacity, floor, present, dragging, snapTo, onPointerdown, onTouchmove };
+ }
+diff --git a/tests/components/sheet/sheet-floor-reopen.test.ts b/tests/components/sheet/sheet-floor-reopen.test.ts
+index d143942..fafb6ef 100644
+--- a/tests/components/sheet/sheet-floor-reopen.test.ts
++++ b/tests/components/sheet/sheet-floor-reopen.test.ts
+@@ -31,6 +31,7 @@ describe("a lowest rung lowered while the sheet leaves, then opened again mid-ex
+             dragging: ref(false),
+             snapTo: () => {},
+             onPointerdown: () => {},
++            onTouchmove: () => {},
+         };
+         const spy = vi.spyOn(detentsModule, "useSheetSlide").mockReturnValue(stand);
+         const open = ref(false);
+diff --git a/tests/components/sheet/sheet-handover.test.ts b/tests/components/sheet/sheet-handover.test.ts
+new file mode 100644
+index 0000000..f54534d
+--- /dev/null
++++ b/tests/components/sheet/sheet-handover.test.ts
+@@ -0,0 +1,113 @@
++// A press in a detented sheet's body is the sheet's or the list's, and its first move decides:
++// a press the sheet takes keeps the browser's pan off (its touchmoves are cancelled) and
++// drags; one it does not take is let go, so the list under the finger scrolls.
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { effectScope, nextTick, ref } from "vue";
++
++vi.mock("@glass/composables/motion/spring/exitClock", async (importOriginal) => {
++    const real = await importOriginal<typeof import("@glass/composables/motion/spring/exitClock")>();
++    return { ...real, readExitClock: () => ({ ms: 80, ease: (k: number) => k }) };
++});
++
++import { useSheetDetents } from "@glass/components/sheet/detents/use";
++
++const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
++afterEach(() => {
++    document.body.innerHTML = "";
++});
++
++async function mount(rest: number) {
++    const open = ref(false);
++    const scope = effectScope();
++    const api = scope.run(() =>
++        useSheetDetents({
++            open,
++            side: () => "bottom",
++            ladder: () => [0.55, 1],
++            detent: ref<number | null>(rest),
++            requestClose: () => {},
++        }),
++    )!;
++    const host = document.createElement("div");
++    const handle = document.createElement("div");
++    handle.dataset.slot = "sheet-detent-handle";
++    const body = document.createElement("div");
++    host.append(handle, body);
++    document.body.append(host);
++    host.addEventListener("pointerdown", api.onPointerdown);
++    const engine = api as { onTouchmove?: (event: TouchEvent) => void };
++    host.addEventListener("touchmove", (event) => engine.onTouchmove?.(event as TouchEvent));
++    open.value = true;
++    // The open has settled on its rung.
++    await wait(700);
++    const point = (el: Element, type: string, x: number, y: number) =>
++        el.dispatchEvent(
++            new PointerEvent(type, { pointerId: 1, button: 0, clientX: x, clientY: y, bubbles: true }),
++        );
++    /** A touchmove on `el`: whether the sheet cancelled it. */
++    const touch = (el: Element) => {
++        const event = new Event("touchmove", { bubbles: true, cancelable: true });
++        el.dispatchEvent(event);
++        return event.defaultPrevented;
++    };
++    return { api, scope, handle, body, point, touch };
++}
++
++describe("a detented sheet's body press", () => {
++    it("rising below the top rung is the sheet's: its pan is held off and it drags", async () => {
++        const { api, scope, body, point, touch } = await mount(0.55);
++        const t0 = api.t.value;
++        point(body, "pointerdown", 100, 500);
++        point(body, "pointermove", 100, 498);
++        expect(touch(body)).toBe(true);
++        for (const y of [490, 470, 440]) point(body, "pointermove", 100, y);
++        await nextTick();
++        expect(api.dragging.value).toBe(true);
++        expect(api.t.value).toBeGreaterThan(t0);
++        point(body, "pointerup", 100, 440);
++        scope.stop();
++    });
++
++    it("falling at the top rung is the sheet's", async () => {
++        const { api, scope, body, point, touch } = await mount(1);
++        point(body, "pointerdown", 100, 300);
++        point(body, "pointermove", 100, 303);
++        expect(touch(body)).toBe(true);
++        for (const y of [310, 330]) point(body, "pointermove", 100, y);
++        expect(api.dragging.value).toBe(true);
++        point(body, "pointerup", 100, 330);
++        scope.stop();
++    });
++
++    it("rising at the top rung is the list's: no drag, and its pan goes through", async () => {
++        const { api, scope, body, point, touch } = await mount(1);
++        point(body, "pointerdown", 100, 500);
++        point(body, "pointermove", 100, 498);
++        expect(touch(body)).toBe(false);
++        for (const y of [490, 470, 440]) point(body, "pointermove", 100, y);
++        expect(api.dragging.value).toBe(false);
++        expect(api.t.value).toBe(1);
++        scope.stop();
++    });
++
++    it("moving mostly across the axis is not the sheet's", async () => {
++        const { api, scope, body, point, touch } = await mount(0.55);
++        const t0 = api.t.value;
++        point(body, "pointerdown", 100, 500);
++        point(body, "pointermove", 104, 499);
++        expect(touch(body)).toBe(false);
++        for (const y of [490, 470, 440]) point(body, "pointermove", 110, y);
++        expect(api.dragging.value).toBe(false);
++        expect(api.t.value).toBe(t0);
++        scope.stop();
++    });
++
++    it("on the grip is the sheet's from the press", async () => {
++        const { api, scope, handle, point, touch } = await mount(0.55);
++        point(handle, "pointerdown", 100, 400);
++        expect(touch(handle)).toBe(true);
++        point(handle, "pointerup", 100, 400);
++        expect(api.dragging.value).toBe(false);
++        scope.stop();
++    });
++});

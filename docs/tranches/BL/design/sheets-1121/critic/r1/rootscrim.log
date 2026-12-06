@@ -1,0 +1,24 @@
+ src/components/dialog/ModalOverlay.vue | 1 -
+ 1 file changed, 1 deletion(-)
+      Tests  4 failed | 209 passed (213)
+     × keeps the sheet-animate fade keyframe and no opacity override when the alpha is null 3ms
+     × shows its scrim with no fade and takes it away at once 36ms
+     × shows its scrim with no fade and takes it away at once 7ms
+     × shows its scrim with no fade and takes it away at once 8ms
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > keeps the sheet-animate fade keyframe and no opacity override when the alpha is null
+ FAIL  tests/components/sheet/k-rootscrim.test.ts > a Dialog with motion off > shows its scrim with no fade and takes it away at once
+ FAIL  tests/components/sheet/k-rootscrim.test.ts > a detented sheet with motion off > shows its scrim with no fade and takes it away at once
+ FAIL  tests/components/sheet/k-rootscrim.test.ts > a side sheet with motion off > shows its scrim with no fade and takes it away at once
+ Test Files  2 failed | 28 passed (30)
+AssertionError: expected [ true, false, '', null ] to deeply equal [ true, false, '1', null ]
+AssertionError: expected false to be true // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+== the same cells on rel
+     × shows its scrim with no fade and takes it away at once 40ms
+     × shows its scrim with no fade and takes it away at once 14ms
+     × shows its scrim with no fade and takes it away at once 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ true, true, '', null ] to deeply equal [ true, false, '1', null ]
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+?? node_modules

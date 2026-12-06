@@ -1,0 +1,337 @@
+diff --git a/src/components/dialog/ModalOverlay.vue b/src/components/dialog/ModalOverlay.vue
+index 8fb6410..f1b3611 100644
+--- a/src/components/dialog/ModalOverlay.vue
++++ b/src/components/dialog/ModalOverlay.vue
+@@ -37,8 +37,8 @@ interface ModalOverlayProps {
+     class?: HTMLAttributes["class"];
+     /**
+      * The scrim's live opacity, driven off the SAME scalar its surface reads so the two
+-     * can never desync through an interrupt. When set, the scrim drops its
+-     * `sheet-animate` fade keyframe and takes this value instead.
++     * can never desync through an interrupt. Null where the surface does not move (its
++     * motion off): the scrim stands and goes with it, with no fade of its own.
+      *
+      * The scrim holds NO law of its own: a slide-dismissed surface hands it
+      * `scrimOpacity(position)` and a detented one hands it `scrimDetentOpacity(rung)`
+@@ -95,7 +95,6 @@ const root = useDialogRoot();
+             :class="
+                 cn(
+                     'fixed inset-0 z-overlay bg-overlay-scrim',
+-                    props.opacity == null ? 'sheet-animate' : '',
+                     props.class,
+                 )
+             "
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index 33fa2e6..07d3d9c 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -401,7 +401,9 @@ const exitPress = useExitPress(
+ // overflows, and holds nothing outside a list. So the sheet cancels a wheel that no box
+ // from the one under it up to the sheet can take, walking the event's composed path, so a
+ // scroller inside a component's open shadow root counts. A box that can take it scrolls,
+-// and a pinch (a wheel with ctrl) is the browser's.
++// and a pinch (a wheel with ctrl) is the browser's. A modal sheet binds none: its root lock
++// holds the page already, and a listener that can cancel puts every wheel in the sheet on
++// the main thread.
+ function scrollsBy(el: Element, dx: number, dy: number): boolean {
+     const style = getComputedStyle(el);
+     const scrolls = (overflow: string) => /auto|scroll|overlay/.test(overflow);
+@@ -528,6 +530,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+                     inert: closingInert,
+                     disableOutsidePointerEvents: exitPress.blockOutside.value,
+                     ...leave.attrs,
++                    ...(dialogRoot.modal.value ? {} : { onWheel: keepWheel }),
+                 }"
+                 :aria-modal="dialogRoot.modal.value ? 'true' : undefined"
+                 :force-mount="contentForceMount"
+@@ -536,7 +539,6 @@ const contentStyle = computed<CSSProperties>(() => ({
+                 :data-surface="props.surface"
+                 data-slot="sheet-content"
+                 @close-auto-focus="onCloseAutoFocus"
+-                @wheel="keepWheel"
+                 @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event)"
+                 @focus-outside="shadow.focusOutside"
+                 @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
+diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
+index 4244d61..6591d59 100644
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -761,6 +761,22 @@ export function useSheetSlide(
+         doc.addEventListener("pointermove", onPointermove, true);
+         doc.addEventListener("pointerup", onPointerup, true);
+         doc.addEventListener("pointercancel", onPointerup, true);
++        if (event.pointerType === "touch") return;
++        doc.addEventListener("contextmenu", onLost, true);
++        doc.addEventListener("dragstart", onLost, true);
++    }
++
++    /** A context menu or a native drag keeps a mouse's or a pen's release from the page, so
++     *  one the page leaves uncancelled ends the press as its release would, read once its
++     *  dispatch is over, as the hold reads it. A finger's press that a menu or a drag takes
++     *  ends on its `pointercancel`, and one a long press's menu leaves keeps its release. */
++    function onLost(event: Event) {
++        const id = pointerId;
++        setTimeout(() => {
++            if (event.defaultPrevented || id === null || pointerId !== id) return;
++            velocity = 0;
++            onPointerup({ pointerId: id } as PointerEvent);
++        }, 0);
+     }
+ 
+     /** The press has moved past the slop: from here it is the sheet's drag, measured from
+@@ -836,6 +852,8 @@ export function useSheetSlide(
+         doc.removeEventListener("pointermove", onPointermove, true);
+         doc.removeEventListener("pointerup", onPointerup, true);
+         doc.removeEventListener("pointercancel", onPointerup, true);
++        doc.removeEventListener("contextmenu", onLost, true);
++        doc.removeEventListener("dragstart", onLost, true);
+         pointerId = null;
+         dragging.value = false;
+         root = null;
+diff --git a/tests/components/dialog/ModalOverlay.test.ts b/tests/components/dialog/ModalOverlay.test.ts
+index 2a2b932..a27a755 100644
+--- a/tests/components/dialog/ModalOverlay.test.ts
++++ b/tests/components/dialog/ModalOverlay.test.ts
+@@ -1,9 +1,10 @@
+ import { mount } from "@vue/test-utils";
+ import { describe, expect, it } from "vitest";
+-import { defineComponent, h, nextTick, type PropType } from "vue";
++import { defineComponent, h, nextTick, ref, type PropType } from "vue";
+ import { DialogRoot } from "reka-ui";
+ import ModalOverlay from "@glass/components/dialog/ModalOverlay.vue";
+ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@glass/components/dialog";
++import { SheetContent } from "@glass/components/sheet";
+ 
+ const DialogHost = defineComponent({
+     props: { veil: { type: Boolean, default: false } },
+@@ -97,15 +98,42 @@ describe("ModalOverlay", () => {
+         wrapper.unmount();
+     });
+ 
+-    it("keeps the sheet-animate fade keyframe and no opacity override when the alpha is null", () => {
++    // Null comes only from a surface whose motion is off: its plate stands and goes at once,
++    // and a fade of the scrim's own would leave it dimming the page after the plate is gone.
++    it("takes no fade keyframe and no opacity override when the alpha is null", () => {
+         const wrapper = mount(AlphaHost, {
+             attachTo: document.body,
+             props: { alpha: null },
+         });
+         const overlay = document.querySelector("[data-state]") as HTMLElement;
+         expect(overlay).not.toBeNull();
+-        expect(overlay.classList.contains("sheet-animate")).toBe(true);
++        expect(overlay.classList.contains("sheet-animate")).toBe(false);
+         expect(overlay.style.opacity).toBe("");
+         wrapper.unmount();
+     });
++
++    it.each([
++        ["a Dialog", `<DialogContent motion="off"><DialogTitle>T</DialogTitle></DialogContent>`],
++        ["a side sheet", `<SheetContent side="right" motion="off"><DialogTitle>T</DialogTitle></SheetContent>`],
++        ["a detented sheet", `<SheetContent side="bottom" :detents="[0.5, 1]" motion="off"><DialogTitle>T</DialogTitle></SheetContent>`],
++    ])("under %s with motion off, stands whole and goes with the close", async (_name, inner) => {
++        const open = ref(false);
++        const Host = defineComponent({
++            components: { Dialog, DialogContent, DialogTitle, SheetContent },
++            setup: () => ({ open }),
++            template: `<Dialog :open="open">${inner}</Dialog>`,
++        });
++        const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
++        const scrim = () => document.querySelector<HTMLElement>('[data-slot="modal-scrim"]');
++        open.value = true;
++        await nextTick();
++        await nextTick();
++        expect(scrim()).not.toBeNull();
++        expect(scrim()!.classList.contains("sheet-animate")).toBe(false);
++        expect(scrim()!.style.opacity).toBe("");
++        open.value = false;
++        for (let tick = 0; tick < 3; tick += 1) await nextTick();
++        expect(scrim()).toBeNull();
++        wrapper.unmount();
++    });
+ });
+diff --git a/tests/components/sheet/sheet-armed-lost.test.ts b/tests/components/sheet/sheet-armed-lost.test.ts
+new file mode 100644
+index 0000000..2c818a3
+--- /dev/null
++++ b/tests/components/sheet/sheet-armed-lost.test.ts
+@@ -0,0 +1,129 @@
++// A press on a detented sheet's grip, header or settled body is armed until it moves past the
++// slop or ends. A context menu or a native drag keeps a mouse's release from the page (WebKit
++// sends none after a menu), so one the page leaves uncancelled ends the press as its release
++// would: a pointer that moves on with no button drags nothing, and a drag under way settles on
++// a rung. One the page cancels keeps the press, and the press's release ends it. A finger's
++// press keeps its drag through a long press's menu.
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { effectScope, nextTick, ref } from "vue";
++
++vi.mock("@glass/composables/motion/spring/exitClock", async (importOriginal) => {
++    const real = await importOriginal<typeof import("@glass/composables/motion/spring/exitClock")>();
++    return { ...real, readExitClock: () => ({ ms: 80, ease: (k: number) => k }) };
++});
++
++import { useSheetDetents } from "@glass/components/sheet/detents/use";
++
++const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
++afterEach(() => {
++    document.body.innerHTML = "";
++});
++
++async function openSheet() {
++    const open = ref(false);
++    const scope = effectScope();
++    const api = scope.run(() =>
++        useSheetDetents({
++            open,
++            side: () => "bottom",
++            ladder: () => [0.55, 1],
++            detent: ref<number | null>(0.55),
++            requestClose: () => {},
++        }),
++    )!;
++    const host = document.createElement("div");
++    const handle = document.createElement("div");
++    handle.dataset.slot = "sheet-detent-handle";
++    host.append(handle);
++    document.body.append(host);
++    host.addEventListener("pointerdown", api.onPointerdown);
++    open.value = true;
++    await wait(300);
++    const at = (type: string, y: number, buttons = 1, pointerType = "mouse") =>
++        handle.dispatchEvent(
++            new PointerEvent(type, { pointerId: 1, button: 0, buttons, pointerType, clientX: 100, clientY: y, bubbles: true }),
++        );
++    return { api, scope, handle, at };
++}
++
++const LOST = [
++    ["context menu", () => new MouseEvent("contextmenu", { bubbles: true, cancelable: true })],
++    ["native drag", () => new DragEvent("dragstart", { bubbles: true, cancelable: true })],
++] as const;
++
++describe("an armed press on a detented sheet", () => {
++    for (const [kind, make] of LOST) {
++        it(`ends on a ${kind} the page leaves uncancelled`, async () => {
++            const { api, scope, handle, at } = await openSheet();
++            try {
++                const t0 = api.t.value;
++                at("pointerdown", 400);
++                handle.dispatchEvent(make());
++                await wait(0);
++                // The release never comes; the pointer moves on with no button held.
++                for (const y of [380, 340, 300]) {
++                    at("pointermove", y, 0);
++                    await nextTick();
++                }
++                expect([api.dragging.value, api.t.value]).toEqual([false, t0]);
++            } finally {
++                scope.stop();
++            }
++        });
++
++        it(`stays armed under a ${kind} the page cancels, until its release`, async () => {
++            const { api, scope, handle, at } = await openSheet();
++            const cancel = (e: Event) => e.preventDefault();
++            document.addEventListener(make().type, cancel);
++            try {
++                at("pointerdown", 400);
++                handle.dispatchEvent(make());
++                await wait(0);
++                at("pointermove", 380);
++                await nextTick();
++                expect(api.dragging.value).toBe(true);
++                at("pointerup", 380, 0);
++                expect(api.dragging.value).toBe(false);
++            } finally {
++                document.removeEventListener(make().type, cancel);
++                scope.stop();
++            }
++        });
++
++        it(`settles a drag under way on a ${kind} the page leaves uncancelled`, async () => {
++            const { api, scope, handle, at } = await openSheet();
++            try {
++                at("pointerdown", 400);
++                at("pointermove", 380);
++                await nextTick();
++                expect(api.dragging.value).toBe(true);
++                handle.dispatchEvent(make());
++                await wait(0);
++                expect(api.dragging.value).toBe(false);
++                const held = api.t.value;
++                at("pointermove", 200, 0);
++                await nextTick();
++                expect(api.t.value).toBe(held);
++                await wait(600);
++                expect(api.t.value).toBeCloseTo(0.55, 2);
++            } finally {
++                scope.stop();
++            }
++        });
++
++        it(`keeps a finger's press through a ${kind} the page leaves uncancelled`, async () => {
++            const { api, scope, handle, at } = await openSheet();
++            try {
++                at("pointerdown", 400, 1, "touch");
++                handle.dispatchEvent(make());
++                await wait(0);
++                at("pointermove", 380, 1, "touch");
++                await nextTick();
++                expect(api.dragging.value).toBe(true);
++                at("pointerup", 380, 0, "touch");
++            } finally {
++                scope.stop();
++            }
++        });
++    }
++});
+diff --git a/tests/components/sheet/sheet-wheel.test.ts b/tests/components/sheet/sheet-wheel.test.ts
+index d2cd892..fc33ab3 100644
+--- a/tests/components/sheet/sheet-wheel.test.ts
++++ b/tests/components/sheet/sheet-wheel.test.ts
+@@ -2,7 +2,8 @@
+ // cancelled, so it never scrolls the page behind a sheet that holds no lock (a
+ // `modal={false}` sheet a mouse opened). A box in the sheet that can take the wheel
+ // scrolls, to its end, inside a component's open shadow root too; a pinch is the
+-// browser's; the page's own wheel is its own.
++// browser's; the page's own wheel is its own. A modal sheet, which the root lock holds,
++// binds no wheel listener at all.
+ 
+ import { mount } from "@vue/test-utils";
+ import { defineComponent, nextTick } from "vue";
+@@ -10,13 +11,13 @@ import { describe, expect, it } from "vitest";
+ import { Dialog, DialogFooter, DialogHeader, DialogTitle } from "@glass/components/dialog";
+ import { SheetContent } from "@glass/components/sheet";
+ 
+-async function mountSheet(props: string) {
++async function mountSheet(props: string, modal = false) {
+     const Harness = defineComponent({
+         components: { Dialog, SheetContent, DialogHeader, DialogTitle, DialogFooter },
+         template: `
+             <div>
+                 <p data-test-page>Page</p>
+-                <Dialog :open="true" :modal="false">
++                <Dialog :open="true" :modal="${modal}">
+                     <SheetContent ${props} data-sheet-test>
+                         <DialogHeader data-test-head>
+                             <DialogTitle>Filters</DialogTitle>
+@@ -118,3 +119,20 @@ describe.each([
+         }
+     });
+ });
++
++describe.each([
++    ["a sliding side sheet", 'side="right"'],
++    ["a detented bottom sheet", 'side="bottom" :detents="[0.5, 1]"'],
++])("SheetContent wheel, modal — %s", (_name, props) => {
++    it("binds no wheel listener: its root lock holds the page", async () => {
++        const wrapper = await mountSheet(props, true);
++        try {
++            size(q("[data-test-list]"), 200, 200, 0);
++            expect(wheel(q("[data-test-head]"), 120)).toBe(false);
++            expect(wheel(q("[data-test-foot]"), -120)).toBe(false);
++            expect(wheel(q("[data-test-row]"), 120)).toBe(false);
++        } finally {
++            wrapper.unmount();
++        }
++    });
++});

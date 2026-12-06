@@ -1,0 +1,151 @@
+== 02:37:17 tests/components/sheet/sheet-wheel.test.ts + attack on wheel
+     × shows its scrim whole with no fade, as the sheet's does on the cure 25ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/k-attack.test.ts > off-scrim edge: a Dialog with motion off > shows its scrim whole with no fade, as the sheet's does on the cure
+AssertionError: expected [ true, '' ] to deeply equal [ false, '1' ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 16 passed (17)
+== 02:37:22 tests/components/sheet/sheet-wheel.test.ts over rel's source
+     × binds no wheel listener: its root lock holds the page 9ms
+     × binds no wheel listener: its root lock holds the page 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/sheet-wheel.test.ts > SheetContent wheel, modal — a sliding side sheet > binds no wheel listener: its root lock holds the page
+ FAIL  tests/components/sheet/sheet-wheel.test.ts > SheetContent wheel, modal — a detented bottom sheet > binds no wheel listener: its root lock holds the page
+AssertionError: expected true to be false // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+== 02:37:24 tests/components/sheet/sheet-armed-lost.test.ts + attack on armed
+     × shows its scrim whole with no fade, as the sheet's does on the cure 28ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/k-attack.test.ts > off-scrim edge: a Dialog with motion off > shows its scrim whole with no fade, as the sheet's does on the cure
+AssertionError: expected [ true, '' ] to deeply equal [ false, '1' ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 12 passed (13)
+== 02:37:29 tests/components/sheet/sheet-armed-lost.test.ts over rel's source
+     × ends on a context menu the page leaves uncancelled 314ms
+     × settles a drag under way on a context menu the page leaves uncancelled 302ms
+     × ends on a native drag the page leaves uncancelled 303ms
+     × settles a drag under way on a native drag the page leaves uncancelled 302ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/sheet-armed-lost.test.ts > an armed press on a detented sheet > ends on a context menu the page leaves uncancelled
+AssertionError: expected [ true, 0.6691028587865637 ] to deeply equal [ false, 0.5388945254532304 ]
+ FAIL  tests/components/sheet/sheet-armed-lost.test.ts > an armed press on a detented sheet > settles a drag under way on a context menu the page leaves uncancelled
+ FAIL  tests/components/sheet/sheet-armed-lost.test.ts > an armed press on a detented sheet > settles a drag under way on a native drag the page leaves uncancelled
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/sheet/sheet-armed-lost.test.ts > an armed press on a detented sheet > ends on a native drag the page leaves uncancelled
+AssertionError: expected [ true, 0.669259795676114 ] to deeply equal [ false, 0.5390514623427807 ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+== 02:37:32 tests/components/sheet/sheet-handover.test.ts + attack on handover
+     × rising below the top rung, first move one pixel across, none along, then 60 px straight up, drags the sheet 711ms
+     × falling at the top rung, first move one pixel across, none along (mirrored), then 60 px straight down, drags the sheet 704ms
+     × rising below the top rung, first move one pixel across, one along (a tie), then 60 px straight up, drags the sheet 704ms
+     × falling at the top rung, first move one pixel across, one along (a tie) (mirrored), then 60 px straight down, drags the sheet 703ms
+     × rising below the top rung, first move two across, one along, then 60 px straight up, drags the sheet 702ms
+     × falling at the top rung, first move two across, one along (mirrored), then 60 px straight down, drags the sheet 704ms
+     × shows its scrim whole with no fade, as the sheet's does on the cure 26ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/k-attack.test.ts > D15 edge: a body drag whose first sample leans across > rising below the top rung, first move one pixel across, none along, then 60 px straight up, drags the sheet
+ FAIL  tests/components/sheet/k-attack.test.ts > D15 edge: a body drag whose first sample leans across > rising below the top rung, first move one pixel across, one along (a tie), then 60 px straight up, drags the sheet
+ FAIL  tests/components/sheet/k-attack.test.ts > D15 edge: a body drag whose first sample leans across > rising below the top rung, first move two across, one along, then 60 px straight up, drags the sheet
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+ FAIL  tests/components/sheet/k-attack.test.ts > D15 edge: a body drag whose first sample leans across > falling at the top rung, first move one pixel across, none along (mirrored), then 60 px straight down, drags the sheet
+ FAIL  tests/components/sheet/k-attack.test.ts > D15 edge: a body drag whose first sample leans across > falling at the top rung, first move one pixel across, one along (a tie) (mirrored), then 60 px straight down, drags the sheet
+ FAIL  tests/components/sheet/k-attack.test.ts > D15 edge: a body drag whose first sample leans across > falling at the top rung, first move two across, one along (mirrored), then 60 px straight down, drags the sheet
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+ FAIL  tests/components/sheet/k-attack.test.ts > off-scrim edge: a Dialog with motion off > shows its scrim whole with no fade, as the sheet's does on the cure
+AssertionError: expected [ true, '' ] to deeply equal [ false, '1' ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  7 failed | 5 passed (12)
+== 02:37:37 tests/components/sheet/sheet-handover.test.ts over rel's source
+     × rising below the top rung is the sheet's: its pan is held off and it drags 718ms
+     × falling at the top rung is the sheet's 704ms
+     × rising at the top rung is the list's: no drag, and its pan goes through 703ms
+     × moving mostly across the axis is not the sheet's 703ms
+     × on the grip is the sheet's from the press 703ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > rising below the top rung is the sheet's: its pan is held off and it drags
+AssertionError: expected false to be true // Object.is equality
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > falling at the top rung is the sheet's
+AssertionError: expected false to be true // Object.is equality
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > rising at the top rung is the list's: no drag, and its pan goes through
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > moving mostly across the axis is not the sheet's
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/sheet/sheet-handover.test.ts > a detented sheet's body press > on the grip is the sheet's from the press
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+== 02:37:41 tests/components/sheet/sheet-off-scrim.test.ts + attack on offscrim
+     × shows its scrim whole with no fade, as the sheet's does on the cure 27ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/k-attack.test.ts > off-scrim edge: a Dialog with motion off > shows its scrim whole with no fade, as the sheet's does on the cure
+AssertionError: expected [ true, '' ] to deeply equal [ false, '1' ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 8 passed (9)
+== 02:37:46 tests/components/sheet/sheet-off-scrim.test.ts over rel's source
+     × shows its scrim whole, with no fade, and takes it away with the sheet 32ms
+     × shows its scrim whole, with no fade, and takes it away with the sheet 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/sheet-off-scrim.test.ts > a side sheet with motion off > shows its scrim whole, with no fade, and takes it away with the sheet
+ FAIL  tests/components/sheet/sheet-off-scrim.test.ts > a detented sheet with motion off > shows its scrim whole, with no fade, and takes it away with the sheet
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/sheet/sheet-off-scrim.test.ts > a side sheet with motion off > shows its scrim whole, with no fade, and takes it away with the sheet
+ FAIL  tests/components/sheet/sheet-off-scrim.test.ts > a detented sheet with motion off > shows its scrim whole, with no fade, and takes it away with the sheet
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+== 02:37:47 attack on rel
+     × shows its scrim whole with no fade, as the sheet's does on the cure 24ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/k-attack.test.ts > off-scrim edge: a Dialog with motion off > shows its scrim whole with no fade, as the sheet's does on the cure
+AssertionError: expected [ true, '' ] to deeply equal [ false, '1' ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+== 02:37:53 attack on three
+     × shows its scrim whole with no fade, as the sheet's does on the cure 27ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/k-attack.test.ts > off-scrim edge: a Dialog with motion off > shows its scrim whole with no fade, as the sheet's does on the cure
+AssertionError: expected [ true, '' ] to deeply equal [ false, '1' ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+== 02:37:58 attack on cure
+     × rising below the top rung, first move one pixel across, none along, then 60 px straight up, drags the sheet 714ms
+     × falling at the top rung, first move one pixel across, none along (mirrored), then 60 px straight down, drags the sheet 704ms
+     × rising below the top rung, first move one pixel across, one along (a tie), then 60 px straight up, drags the sheet 703ms
+     × falling at the top rung, first move one pixel across, one along (a tie) (mirrored), then 60 px straight down, drags the sheet 703ms
+     × rising below the top rung, first move two across, one along, then 60 px straight up, drags the sheet 703ms
+     × falling at the top rung, first move two across, one along (mirrored), then 60 px straight down, drags the sheet 702ms
+     × shows its scrim whole with no fade, as the sheet's does on the cure 21ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/sheet/k-attack.test.ts > D15 edge: a body drag whose first sample leans across > rising below the top rung, first move one pixel across, none along, then 60 px straight up, drags the sheet
+ FAIL  tests/components/sheet/k-attack.test.ts > D15 edge: a body drag whose first sample leans across > rising below the top rung, first move one pixel across, one along (a tie), then 60 px straight up, drags the sheet
+ FAIL  tests/components/sheet/k-attack.test.ts > D15 edge: a body drag whose first sample leans across > rising below the top rung, first move two across, one along, then 60 px straight up, drags the sheet
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+ FAIL  tests/components/sheet/k-attack.test.ts > D15 edge: a body drag whose first sample leans across > falling at the top rung, first move one pixel across, none along (mirrored), then 60 px straight down, drags the sheet
+ FAIL  tests/components/sheet/k-attack.test.ts > D15 edge: a body drag whose first sample leans across > falling at the top rung, first move one pixel across, one along (a tie) (mirrored), then 60 px straight down, drags the sheet
+ FAIL  tests/components/sheet/k-attack.test.ts > D15 edge: a body drag whose first sample leans across > falling at the top rung, first move two across, one along (mirrored), then 60 px straight down, drags the sheet
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+ FAIL  tests/components/sheet/k-attack.test.ts > off-scrim edge: a Dialog with motion off > shows its scrim whole with no fade, as the sheet's does on the cure
+AssertionError: expected [ true, '' ] to deeply equal [ false, '1' ]
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+== 02:38:03 sheet dialog _shared select slider + public-surface on cure
+     × G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster 3ms
+     × has a built dist/ to accept 0ms
+     × ships exactly the style closure, the chunk sheets and the two generated members 0ms
+     × rejects packed CSS drift against the built artifact 0ms
+     × walks every shipped sheet from an export or a published chunk (U/B7b X3) 0ms
+     × keeps side-effect stylesheet imports out of the declarations 0ms
+     × keeps raw code-bearing sources out of the built artifact 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/public-surface.spec.ts > Row 8 package falsifiers > G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > has a built dist/ to accept
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > ships exactly the style closure, the chunk sheets and the two generated members
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > rejects packed CSS drift against the built artifact
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > walks every shipped sheet from an export or a published chunk (U/B7b X3)
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps side-effect stylesheet imports out of the declarations
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps raw code-bearing sources out of the built artifact
+ Test Files  1 failed | 49 passed (50)
+      Tests  7 failed | 431 passed (438)
+== 02:38:37 done
+?? node_modules

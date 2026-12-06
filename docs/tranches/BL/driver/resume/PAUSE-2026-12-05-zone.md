@@ -140,3 +140,15 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
   - D12's merges are moot: release/11.2.0 holds v11.1.4, and master holds nothing outside docs/ that release/11.2.0 lacks.
   - master (159 ahead, private paths in history) is never merged into the release branch. The orchestrator merges release/11.2.0 into master locally after the tag. 11.1.5: none. Q-4: its default (D7).
 - **Trees left by refused deletions:** dock-linger k7, k7b0, k7h, k7stk, .k7stk-x (about 115 MB), on top of rounds 5 and 6's. They are listed for the owner.
+- **The 11.2.1 sheets lane** (`wf_579a2a9b-457`) closed after three rounds.
+  - **Three rows are ready for 11.2.1**, in this order (`cure-without-d15.patch` f310ee71, 454/454 units, packed −453 B):
+    1. a modal sheet binds no wheel listener;
+    2. an uncancelled contextmenu or dragstart ends the armed press;
+    3. with motion off, the scrim stands and goes with its plate.
+  - **The D15 hand-over is parked.** It is held by atlas's trace reading (D15), and round 3 found three items: WebKit's cap read jumps a scrolled list, a leaning first move moves nothing, and a pen loses two drags. It takes a round only after atlas reads its trace or the owner rules.
+  - The atlas note's unsourced clause is cut, and the note waits for atlas's session.
+- **For the owner:**
+  - the motion-off scrim (a cut that matches the plate; it lands as cut unless he rules for a short fade);
+  - D15's hold;
+  - the iPhone and Safari reads (the hand-over's touch half, the frost sampler's WebKit lead).
+- **The dwell fold's round 8**, for 11.2.1, launched in the sheets seat (05:10): `wf_c092cdb3-028`.
