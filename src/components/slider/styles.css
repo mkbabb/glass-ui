@@ -373,7 +373,9 @@
    mouse painted the keyboard ring. No `:focus-within` fallback pairs with it — that
    would paint back the very ring this predicate removes. */
 .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track {
-    box-shadow: var(--focus-ring-shadow);
+    outline: var(--focus-ring-width) solid
+        color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+    outline-offset: 2px;
 }
 
 /* A RANGE RINGS ITS FOCUSED END TOO. With two thumbs the track's ring cannot say which
@@ -452,14 +454,6 @@
     box-shadow: inset 0 0 0 1px var(--destructive);
 }
 
-/* The invalid arm rides the SAME focus predicate as the valid one — two registers of
-   one ring cannot disagree about when the ring is owed. */
-.glass-slider[data-invalid]:has(:focus-visible) .slider-track {
-    box-shadow:
-        var(--focus-ring-shadow),
-        inset 0 0 0 1px var(--destructive);
-}
-
 .glass-slider[data-variant="spectrum"][data-held] .slider-thumb {
     box-shadow:
         0 0 0 6px var(--surface-tint-15),
@@ -498,12 +492,12 @@
     }
 }
 
-/* The house ring is the ONE focus mark, so the UA outline must be suppressed IN THE
-   SAME RULE — Chromium otherwise paints its accent over the accent-aware ring. Never a
-   bare `outline: none` without the ring beside it. */
+/* The house ring is the ONE focus mark: an outline beside the thumb's own shadow. */
 .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring-shadow), var(--shadow-sm);
+    outline: var(--focus-ring-width) solid
+        color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+    outline-offset: 2px;
+    box-shadow: var(--shadow-sm);
 }
 
 .glass-slider[data-orientation="vertical"] {
@@ -543,11 +537,9 @@
         forced-color-adjust: none;
         background: Highlight;
     }
-    /* Forced colours drop every box-shadow, the focus ring with them, so the focused
-       track (the valid and invalid arms) and the focused spectrum thumb draw a
-       system-colour outline instead. A range's focused end keeps its outline in
-       `Highlight` too: the thumb opts out of forced colours, so its ink is not swapped
-       for a system colour on its own. */
+    /* Under forced colours each ring is the system's `Highlight`: the focused track,
+       the focused spectrum thumb and a range's focused end. The thumbs opt out of
+       forced colours, so their ink is not swapped for a system colour on its own. */
     .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track,
     .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible,
     .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {

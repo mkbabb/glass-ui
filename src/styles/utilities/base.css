@@ -78,15 +78,13 @@
            suppression on a container reka programmatically FOCUSES on open — so a
            keyboard user landed on an unmarked plate with nothing to show where
            they were. The plate now takes the house focus ring, `:focus-visible`
-           only (a pointer-opened panel must not paint the keyboard ring), reading
-           the same `--focus-ring-shadow` register every other indicator reads.
-           `outline: none` survives ONLY paired with the ring that replaces it,
-           exactly as `.focus-ring` pairs them; `utilities/a11y-overrides.css`
-           restores a real outline for engines that drop box-shadows. */
+           only (a pointer-opened panel must not paint the keyboard ring), drawn as
+           the same outline `.focus-ring` draws. */
     }
     .popover-content:focus-visible {
-        outline: none;
-        box-shadow: var(--focus-ring-shadow);
+        outline: var(--focus-ring-width) solid
+            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+        outline-offset: 2px;
     }
 
     /* ── Scrollbar ── */
@@ -139,8 +137,8 @@
        The retired `--focus-ring-shadow` recipe carried a 0.30 ring measuring 1.91:1
        plus an 8px bloom whose whole job was rescuing it — the bloom is gone with the
        thing it was rescuing, and its own mass spread over 8px was sub-edge (1.17:1)
-       anyway. `--focus-ring-shadow` itself SURVIVES for its component-lane readers;
-       retiring it is each lane's own act, not this one's. */
+       anyway. No rule in the library reads `--focus-ring-shadow` now; it stays defined
+       for sites that read it. */
     .focus-ring:focus-visible {
         outline: var(--focus-ring-width) solid
             color-mix(

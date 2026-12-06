@@ -214,8 +214,9 @@
 
     /* The ONE house focus register — never a second ring minted beside it. */
     .sortable-handle:focus-visible {
-        outline: none;
-        box-shadow: var(--focus-ring-shadow);
+        outline: var(--focus-ring-width) solid
+            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+        outline-offset: 2px;
     }
 
     .sortable-handle:disabled {
