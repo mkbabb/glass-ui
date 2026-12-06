@@ -90,7 +90,7 @@ The `--spring-gentle` curve (ζ=0.85, < 1% overshoot) lives alongside as the pat
 
 ### §L3 — Tap Choreography
 
-Every interactive primitive squishes on press. Tap-squish is `transform: scale()`, not opacity, not bg-tint — opacity flips and bg-tints are interactive-rest indicators, not press feedback. No primitive may ship a press-feedback that is NOT squish-press.
+Every interactive primitive squishes on press. Tap-squish is `transform: scale()`, not opacity, not bg-tint — opacity flips and bg-tints are interactive-rest indicators, not press feedback. No primitive may ship a press-feedback that is NOT squish-press. A held slider is outside this rule: it shows its press in its ink, never in its shape, so its fill's end stays at the thumb (the slider keep-dock-open contract below).
 
 **Canonical rung — 0.96.** The single canonical press-scale is `0.96` (the iOS `.regular` control rung). Consumers reach for `--scale-press` and get the canonical squish. The substrate ships two adjacent rungs for outlier cases, but the default — and the rung every primitive should pick unless it has a documented reason — is `0.96`:
 
@@ -106,7 +106,7 @@ Every interactive primitive squishes on press. Tap-squish is `transform: scale()
 
 The `useTouchGate` composable mediates the pointer / touch event distinction so the squish fires on touchstart (immediate) on touch devices and on pointerdown (with hover-aware delay) on hover devices. The `useSpringOrchestrator` composable carries the release.
 
-**Tap-squish is universal.** Buttons squish. Sliders squish. Dock controls squish (deeper, per `--scale-press-dock`). Cards that opt into interactivity squish. Custom chips squish. A primitive that wants press feedback consumes the squish-press recipe; it does not invent a new press metaphor.
+**Tap-squish is universal.** Buttons squish. Dock controls squish (deeper, per `--scale-press-dock`). Cards that opt into interactivity squish. Custom chips squish. A primitive that wants press feedback consumes the squish-press recipe; it does not invent a new press metaphor. A slider does not squish: while it is held its fill and its thumb take a wash of the page's text colour at `--fill-selected`, easing in and out on the press spring, or at once under reduced motion, and neither changes shape.
 
 ### §L4 — Motion Tiers
 
@@ -1281,12 +1281,12 @@ default paint.
 
 ### Slider keep-dock-open contract
 
-`<Slider>` exposes `keepDockOpen?: boolean` (default `true`). When a Slider is a descendant of a `<GlassDock>`, the contract is bidirectional and pointer-anchored:
+A `<Slider>` inside a `<GlassDock>` always holds its dock; it has no prop to turn that off. The contract is pointer-anchored:
 
-1. **Acquire**—`pointerdown` on the slider thumb injects a `dockKeepOpen` token via the dock's `useDockState` provide tree. While the token is held, the dock's idle-collapse timer is suspended.
-2. **Release**—`pointerup` / `pointercancel` (attached at window scope so the gesture survives the cursor leaving the dock) drops the token.
-3. **Visual binding**—the Slider subscribes to the dock's reactive `dockHeld` flag (the OR-reduction of all currently-held tokens) and reflects it via `data-held` on its root, intensifying the thumb-halo via a denser `--surface-tint` rung in scoped CSS.
-4. **Substrate response**—`.glass-dock[data-held]` in `src/components/dock/styles/morph.css` tier-shades the dock background up while any descendant holds a token.
+1. **Acquire**—a press of the main mouse button on the slider takes both of its tokens at the press: a keep-open token, which suspends the dock's idle collapse, and the hand's token (`keepOpen("grasp")`, `useDockHold`). A touch or pen press takes the keep-open token alone at the press, and the hand's token only when the slide starts, about 10 px along the track; a press that turns out to be a swipe or a tap never takes it. Two fingers resting on the slider keep the dock open until the last of them lifts, and take no hand's token.
+2. **Release**—the release or cancel of the pointer that took the token, heard at window scope, so the gesture survives the pointer leaving the dock. Another finger's lift does not end it. A context menu that opens from the press ends it, unless the page cancels the menu.
+3. **Visual binding**—`data-held` on the slider's root is this slider's own hand, never the dock's posture count. While it is set, the fill and the thumb take the held wash (§L3); the thumb's own background stays as set.
+4. **Substrate response**—`.glass-dock[data-held]` in `src/components/dock/styles/morph.css` tier-shades the dock background up while any descendant holds the hand's token.
 
 The cross-substrate proof story WAS `demo/stories/compositions/dock-with-slider.vue` (K W7)—three cells exercising the contract: standard slider (Volume), `glass-pill` variant (Brightness), and a multi-slider mixer demonstrating multi-token reference-counting. That story has since been deleted; the contract below is the record.
 
