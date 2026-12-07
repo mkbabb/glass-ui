@@ -228,3 +228,6 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - The desk's run (`wf_dc244248-ab5`) holds at most 3 seats, so glass stays at 3 until the desk reports 0. Its last stages, the ship and the live check, take one seat each, likely after midnight.
   - Tonight the invitation ships rc.5's fallback: day and night and the song in the default run after a DockSeparator, and the dock centred with no reserve.
   - **Owed when the capsule fission publishes:** send the desk the version and one line on how to use it. The desk files it in the wedding repo at `design/owner-2026-12-06-2128/GLASS-RC6.md`.
+- **21:57, the desk's fourth seat:** the owner asked for a day schedule for the caterers and the other vendors. The desk took a fourth seat for about an hour.
+  - The 11.2.1 dock lane is paused during its critic 3, which reruns on resume.
+  - Glass runs 2 seats: the 11.2.0 close's critic 2 and the capsule fission's build 1.
