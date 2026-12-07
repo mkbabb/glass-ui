@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, useAttrs } from "vue";
+import { computed, onMounted, ref, useAttrs } from "vue";
+import { unrefElement } from "@vueuse/core";
 import { ComboboxContent as RekaComboboxContent, injectDialogRootContext } from "reka-ui";
 import { cn } from "../_shared/class-names";
 import { useDockParticipation } from "../_shared/overlay";
@@ -31,6 +32,34 @@ const dock = useDockParticipation();
    dialog's own exit takes it away with the plate. */
 const dialogRoot = injectDialogRootContext(null);
 const leaving = computed(() => (dialogRoot ? !dialogRoot.open.value : false));
+
+/* A palette opens with its chosen row in view. reka scrolls to that row when the palette
+   itself opens, but a list that mounts already open (a CommandDialog's palette, an inline
+   one) first scrolls its FIRST row into view as its rows register, then highlights the
+   chosen row without a scroll. So in the frame it first paints, after reka's mount work,
+   the list brings the checked row inside its padding at the nearest edge: no animation,
+   no focus moved, and no scroll but its own. */
+const listRef = ref();
+onMounted(() => {
+    requestAnimationFrame(() => {
+        const list = unrefElement(listRef);
+        if (list instanceof HTMLElement && list.isConnected) revealChecked(list);
+    });
+});
+
+function revealChecked(list: HTMLElement): void {
+    const row = list.querySelector<HTMLElement>('[role="option"][data-state="checked"]');
+    const box = list.getBoundingClientRect();
+    if (!row || !box.height || !list.offsetHeight) return;
+    // An entrance may scale the list while it mounts; its scroll is in its own pixels.
+    const scale = box.height / list.offsetHeight;
+    const style = getComputedStyle(list);
+    const rect = row.getBoundingClientRect();
+    const above = (rect.top - box.top) / scale - parseFloat(style.paddingTop);
+    const below = (rect.bottom - box.bottom) / scale + parseFloat(style.paddingBottom);
+    if (above < 0) list.scrollTop += above;
+    else if (below > 0) list.scrollTop += below;
+}
 </script>
 
 <template>
@@ -39,6 +68,7 @@ const leaving = computed(() => (dialogRoot ? !dialogRoot.open.value : false));
        wrapper div that used to sit inside is gone: it named nothing, and an extra
        node between a listbox and its options is a node the a11y tree has to walk. -->
     <RekaComboboxContent
+        ref="listRef"
         v-bind="{ ...forwardedAttrs, ...dock.portalAttrs.value }"
         data-slot="command-list"
         data-fade-start
