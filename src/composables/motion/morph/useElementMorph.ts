@@ -202,7 +202,7 @@ export function useElementMorph(
         if (el) {
             el.style.transform = "";
             el.style.transformOrigin = "";
-            el.style.opacity = "";
+            if (opacityOn) el.style.opacity = "";
             el.style.filter = "";
         }
         releaseLock?.();

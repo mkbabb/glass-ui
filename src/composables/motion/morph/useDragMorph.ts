@@ -61,7 +61,6 @@
 import { Draggable, SpringProgress } from "@mkbabb/keyframes.js";
 import {
     computed,
-    nextTick,
     onScopeDispose,
     readonly,
     ref,
@@ -191,19 +190,80 @@ export function useDragMorph<V = string>(
     // (`play`) — both deferred to first gesture-arm, NOT setup.
     let spring: SpringProgress | null = null;
     let unsubscribe: (() => void) | null = null;
+    // From the press until the surface is seated the spring draws the surface, `held` px
+    // off its base on the morph axis; `seat` runs each frame after the release.
+    let following = false;
+    let held = 0;
+    let seatFrame = 0;
+    // How long a base the commit has not moved yet holds the surface where it rests.
+    const ANSWER_MS = 400;
+    let answerBy = 0;
+    let answered = false;
+
+    function place(v: number): void {
+        held = v - dragOrigin.value;
+        if (axisOf() === "y") morph.offset(0, held);
+        else morph.offset(held, 0);
+    }
+
     // Fire the single commit once the released spring has settled, ONLY after a real
     // gesture (not the settled-on-mount emit). Called per frame and at the release: a
     // release already on its snap centre, or one snapped by PRM, has no frame after it.
     function commitIfSettled(s: SpringProgress): void {
         if (!hasGestured || dragging.value || !s.settled || committed) return;
-        const value = nearestValue(s.value);
-        if (value == null) return;
         committed = true;
         hasGestured = false;
-        params.onSnap(value);
-        // The model update seats the indicator's base translate while the morph lock is
-        // held; then release the gesture delta without a jump.
-        void nextTick(() => morph.clear());
+        answered = false;
+        answerBy = performance.now() + ANSWER_MS;
+        const value = nearestValue(s.value);
+        if (value != null) params.onSnap(value);
+    }
+
+    // Where the surface's base is, without the gesture's offset. The surface stays where the
+    // spring draws it whatever its base does under it: from the release until the seat, each
+    // change to the surface's attributes (a model write re-rendering its base) is met here
+    // before the frame paints (`watcher`), and again on every frame (`seat`).
+    let watcher: MutationObserver | null = null;
+    function rebase(): number | null {
+        const el = (params.surface ?? params.handle).value;
+        if (!el) return null;
+        const drawn = el.style.transform;
+        el.style.transform = "";
+        const box = el.getBoundingClientRect();
+        el.style.transform = drawn;
+        const base = axisOf() === "y" ? box.top + box.height / 2 : box.left + box.width / 2;
+        if (Math.abs(base - dragOrigin.value) >= 0.5) {
+            dragOrigin.value = base;
+            answered = committed;
+            if (spring) place(spring.value);
+        }
+        watcher?.takeRecords();
+        return base;
+    }
+
+    // Once the commit is made, a base under the surface seats it, and the lock on the base's
+    // own transition lifts a frame later. A base the commit has not moved holds the surface
+    // for ANSWER_MS (an owner that writes the model after an async step); any other base (a
+    // value the owner chose instead, or the old one after that wait) takes it on the spring.
+    function seat(now: number): void {
+        seatFrame = 0;
+        const s = spring;
+        const base = rebase();
+        if (!s || base === null) return;
+        if (committed && s.settled && Math.abs(s.value - base) < 0.5) {
+            place(base);
+            watcher?.disconnect();
+            seatFrame = requestAnimationFrame(() => {
+                seatFrame = 0;
+                following = false;
+                held = 0;
+                morph.clear();
+            });
+            return;
+        }
+        const waiting = !answered && s.settled && now < answerBy;
+        if (committed && !waiting && Math.abs(s.target - base) >= 0.5) s.target = base;
+        seatFrame = requestAnimationFrame(seat);
     }
 
     function ensureSpring(): SpringProgress {
@@ -216,11 +276,7 @@ export function useDragMorph<V = string>(
         spring = s;
         unsubscribe = s.subscribe((v: number) => {
             position.value = v;
-            if (hasGestured) {
-                const delta = v - dragOrigin.value;
-                if (axisOf() === "y") morph.offset(0, delta);
-                else morph.offset(delta, 0);
-            }
+            if (following) place(v);
             // Drive the squish off the NORMALIZED live position (the "tanh" law).
             // PRM-gated — no deform.
             if (!(respectPRM && prefersReducedMotion())) {
@@ -357,19 +413,32 @@ export function useDragMorph<V = string>(
         const handle = e.currentTarget as HTMLElement;
         const el = (params.surface ?? params.handle).value;
         if (!el) return;
+        if (seatFrame) cancelAnimationFrame(seatFrame);
+        seatFrame = 0;
+        watcher?.disconnect();
         dragging.value = true;
         committed = false;
         hasGestured = true;
-        // Lock first, so a selection glide in flight resolves to the settled box.
-        morph.offset(0, 0);
-        const box = el.getBoundingClientRect();
+        following = true;
+        // Lock first, so a selection glide in flight resolves to the settled box. A surface
+        // the last gesture still draws off its base is taken where it is drawn.
         const vertical = axisOf() === "y";
+        if (vertical) morph.offset(0, held);
+        else morph.offset(held, 0);
+        const box = el.getBoundingClientRect();
         const center = vertical ? box.top + box.height / 2 : box.left + box.width / 2;
-        dragOrigin.value = center;
+        dragOrigin.value = center - held;
         grabOffset = (vertical ? e.clientY : e.clientX) - center;
         armDraggable(handle);
         // While dragging, the squish is live; on settle the watcher releases it
         // to 1 via the normalized-position drive (the travel decays to 0).
+    }
+
+    // While held the surface is under the pointer, frame for frame: the Draggable aims the
+    // spring at each move, and the spring is seated there at once. The release alone hands
+    // the spring a velocity, so nothing jumps when the hand lets go.
+    function onFollow(): void {
+        if (dragging.value && draggable?.dragging) spring?.snap();
     }
 
     function onPointerUpCapture(): void {
@@ -386,7 +455,13 @@ export function useDragMorph<V = string>(
         // that same centre, which kf treats as an unchanged target: the spring is left
         // unsettled and never ticks, so the gesture would never finish. Settle it in place.
         if (!spring.settled && spring.value === spring.target) spring.snap();
+        const el = (params.surface ?? params.handle).value;
+        if (el) {
+            watcher ??= new MutationObserver(() => rebase());
+            watcher.observe(el, { attributes: true, attributeFilter: ["style", "class"] });
+        }
         commitIfSettled(spring);
+        seatFrame ||= requestAnimationFrame(seat);
     }
 
     // The kf Draggable owns the per-gesture pointermove/up; we mirror dragging
@@ -396,11 +471,13 @@ export function useDragMorph<V = string>(
     // the flag honest).
     function bindWindowUp(): void {
         if (typeof window === "undefined") return;
+        window.addEventListener("pointermove", onFollow);
         window.addEventListener("pointerup", onPointerUpCapture);
         window.addEventListener("pointercancel", onPointerUpCapture);
     }
     function unbindWindowUp(): void {
         if (typeof window === "undefined") return;
+        window.removeEventListener("pointermove", onFollow);
         window.removeEventListener("pointerup", onPointerUpCapture);
         window.removeEventListener("pointercancel", onPointerUpCapture);
     }
@@ -418,6 +495,11 @@ export function useDragMorph<V = string>(
     bindWindowUp();
 
     function detach(): void {
+        if (seatFrame) cancelAnimationFrame(seatFrame);
+        seatFrame = 0;
+        watcher?.disconnect();
+        following = false;
+        held = 0;
         handleEl?.removeEventListener("pointerdown", onPointerDownCapture, true);
         handleEl = null;
         detachDrag?.();
