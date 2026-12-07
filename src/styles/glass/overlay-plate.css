@@ -263,6 +263,33 @@
         height: 1rem;
     }
 
+    /* ONE ICON COLUMN. A checkable row (`data-indicator`) reserves a check column before
+       its content, which pushed its leading icon 24 px past the icons of the plain rows
+       beside it. Where its own row or any row of its group (a `group`, or the menu
+       itself for the rows set directly in it) leads with an icon, the check moves to the
+       trailing slot, before any shortcut, and the row starts where a plain row does. A
+       group with no icon keeps its check leading. */
+    :is(
+            .menu__item[data-indicator]:has(> svg),
+            :is([role="group"], [role="menu"]):has(
+                    > :is(.menu__item, .menu__sub-trigger) > svg:not(.menu__sub-chevron)
+                )
+                > .menu__item[data-indicator]
+        ) {
+        padding-inline-start: 0.5rem;
+
+        & > .menu__indicator {
+            position: static;
+            order: 1;
+            margin-inline-start: auto;
+        }
+
+        & > .menu__shortcut {
+            order: 2;
+            margin-inline-start: 0;
+        }
+    }
+
     .menu__radio-dot {
         display: inline-block;
         width: 0.5rem;
