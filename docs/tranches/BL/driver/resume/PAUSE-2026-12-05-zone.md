@@ -272,3 +272,6 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - **01:44, the desk dropped to 3 seats.** Glass resumed the 11.2.1 dock lane from its run id; critic 3 reruns. It was chosen over rings because it is nearer its close.
   - Glass holds 3: the capsule fission, the 11.2.1 landing and the dock lane.
   - Still paused: rings, the tenth dock pass, the API lane and T-17. They resume as the desk drops to 2 and then 0.
+- **02:41, the desk dropped to 2 seats; its print kit is done.** Glass resumed the rings lane from its run id, at build 2.
+  - Glass holds 4: the capsule fission (build 2, after critic 1's one item: a popover opened from a capsule seat stays open over the hidden seat after the fold), the landing (build 1), the dock lane (build 4, after critic 3 held with one item: row 01's lines overclaim for a run scrolled to its end) and rings.
+  - Still paused: the tenth dock pass, the API lane and T-17.
