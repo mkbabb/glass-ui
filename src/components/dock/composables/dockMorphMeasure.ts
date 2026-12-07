@@ -898,6 +898,7 @@ export function useDockExpandedSize(
             radius: style.borderRadius,
             corners: CORNERS.map((corner) => style.getPropertyValue(corner)),
             rounds: new Map(carried(root).map((el) => [el, getComputedStyle(el).borderRadius] as const)),
+            hidden: new Set(carried(root).filter((el) => getComputedStyle(el).visibility === "hidden")),
             shadow: style.boxShadow,
             plate: Object.fromEntries(
                 ["background-color", "border-color", "backdrop-filter", "--dock-expand-t", "box-shadow"].map(
@@ -959,6 +960,8 @@ export function useDockExpandedSize(
         radius: string;
         corners: string[];
         rounds: Map<HTMLElement, string>;
+        /** The carried regions not painted (a folded dock's capsule). */
+        hidden: Set<HTMLElement>;
         shadow: string;
         plate: Record<string, string>;
         /** Beside a capsule, the two bodies and the pair's cast (`pairOf`). */
@@ -1365,13 +1368,34 @@ export function useDockExpandedSize(
 
         // Each region the change moved fades out where it painted, as a copy, as it fades
         // in where it stands. A copy is inert, with no id or name, and keeps the radius it
-        // showed (a border rim takes the root's).
+        // showed (a border rim takes the root's). A region the change shows or hides (the
+        // capsule, which a folded dock hides) fades in where it stands or out where it
+        // painted, moved or not.
         const fadeNow = new Map(carried(root).map((region) => [region, fadeOf(facesOf(region)[0] ?? region)] as const));
         letGo();
         for (const region of carried(root)) {
             const from = paint.boxes.get(region);
             const at = region.getBoundingClientRect();
-            if (!from || from.width < 1 || from.height < 1 || near(at, from)) continue;
+            const shown = !paint.hidden.has(region);
+            const shows = getComputedStyle(region).visibility !== "hidden";
+            if (!shown && shows) {
+                // A copy of it still fading where it now stands (a change back) hands the
+                // region its strength.
+                const left = running.find(
+                    (el) => regionOf.get(el)?.[0] === region && near(el.getBoundingClientRect(), at),
+                );
+                const kept = left ? fadeOf(left) : 0;
+                if (left) drop(left);
+                for (const el of facesOf(region)) {
+                    const own = el.style.getPropertyValue("filter");
+                    const priority = el.style.getPropertyPriority("filter");
+                    const fade = fadeIn(el, kept);
+                    regionFades.push([el, fade, own, el.style.getPropertyValue("filter"), priority]);
+                }
+                continue;
+            }
+            if (!shown || !from || from.width < 1 || from.height < 1) continue;
+            if (shows && near(at, from)) continue;
             // A clone takes no animation: each one in the region (a rim's glide, a transition)
             // is set on the copy, so the copy paints what the region painted. Glass's own, and
             // any that is not running, are held where they stand, so nothing of glass's moves
@@ -1454,6 +1478,7 @@ export function useDockExpandedSize(
             }
             const kept = left ? fadeOf(left) : 0;
             if (left) drop(left);
+            if (!shows) continue;
             for (const el of facesOf(region)) {
                 const own = el.style.getPropertyValue("filter");
                 const priority = el.style.getPropertyPriority("filter");
