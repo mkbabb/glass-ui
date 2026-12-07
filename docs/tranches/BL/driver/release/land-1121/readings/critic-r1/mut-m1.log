@@ -1,0 +1,55 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/critic-r1
+
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts (49 tests | 2 failed) 426ms
+   × Escape with the keyboard's focus on the trailing persistent seat folds it at once 10ms
+   × Escape on the trailing persistent seat beside a capsule folds it at once 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > Escape with the keyboard's focus on the trailing persistent seat folds it at once
+AssertionError: folded 50 ms after Escape: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ trailingEscape tests/components/custom/dock/GlassDock.linger.test.ts:740:53
+    738|     vi.advanceTimersByTime(50);
+    739|     await nextTick();
+    740|     expect(expanded(), "folded 50 ms after Escape").toBe(false);
+       |                                                     ^
+    741|     return end;
+    742| }
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:745:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > Escape on the trailing persistent seat beside a capsule folds it at once
+AssertionError: folded 50 ms after Escape: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ trailingEscape tests/components/custom/dock/GlassDock.linger.test.ts:740:53
+    738|     vi.advanceTimersByTime(50);
+    739|     await nextTick();
+    740|     expect(expanded(), "folded 50 ms after Escape").toBe(false);
+       |                                                     ^
+    741|     return end;
+    742| }
+ ❯ tests/components/custom/dock/GlassDock.linger.test.ts:750:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 47 passed (49)
+   Start at  02:41:57
+   Duration  1.67s (transform 478ms, setup 65ms, import 784ms, tests 426ms, environment 238ms)
+

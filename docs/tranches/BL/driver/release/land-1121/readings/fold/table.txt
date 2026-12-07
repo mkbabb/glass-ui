@@ -1,0 +1,20 @@
+| cell | chromium, dark, reduce | chromium, light, full | webkit, dark, reduce | webkit, light, full |
+| --- | --- | --- | --- | --- |
+| sweep | 407 ms (0 f, 8 a) / 410 ms (0 f, 8 a) | 409 ms (31 f) / 410 ms (31 f) | 412 ms (0 f, 8 a) / 414 ms (0 f, 8 a) | 415 ms (16 f) / 415 ms (16 f) |
+| d4800 | 2,422 ms (0 f, 8 a) / 2,424 ms (0 f, 8 a) | 2,422 ms (31 f) / 2,422 ms (31 f) | 2,422 ms (0 f, 8 a) / 2,426 ms (0 f, 8 a) | 2,422 ms (15 f) / 2,423 ms (15 f) |
+| rest | open / open | open / open | open / open | open / open |
+| focus | 1,517 ms (0 f, 8 a) / 1,520 ms (0 f, 8 a) | 1,520 ms (32 f) / 1,523 ms (32 f) | 1,523 ms (0 f, 8 a) / 1,525 ms (0 f, 8 a) | 1,522 ms (15 f) / 1,524 ms (15 f) |
+| escape | 6 ms (0 f, 8 a) / 6 ms (0 f, 8 a) | 7 ms (31 f) / 9 ms (31 f) | 10 ms (0 f, 8 a) / 11 ms (0 f, 8 a) | 14 ms (16 f) / 14 ms (15 f) |
+| outside | 8 ms (0 f, 9 a) / 6 ms (0 f, 10 a) | 7 ms (31 f) / 7 ms (31 f) | 9 ms (0 f, 9 a) / 11 ms (0 f, 10 a) | 14 ms (15 f) / 13 ms (15 f) |
+| menuescin | 953 ms / 954 ms | 952 ms / 959 ms | 974 ms / 973 ms | 968 ms / 969 ms |
+| esctab | Esc 8 ms; 888 ms / Esc 7 ms; 892 ms | Esc 5 ms; 885 ms / Esc 6 ms; 887 ms | Esc 8 ms; 911 ms [Home focused by script after the Tab] / Esc 8 ms; 911 ms [Home focused by script after the Tab] | Esc 6 ms; 908 ms [Home focused by script after the Tab] / Esc 5 ms; 902 ms [Home focused by script after the Tab] |
+| menuarrowesc | open (outside 7) / open (outside 6) | open (outside 7) / open (outside 8) | open (outside 11) / open (outside 12) | open (outside 14) / open (outside 14) |
+| menuesc | not run | 698 ms / 705 ms | 715 ms / 716 ms | not run |
+| rateesc | not run | 881 ms / 891 ms | 922 ms / 212 ms | not run |
+| shareescin | not run | 955 ms / 958 ms | 980 ms / 977 ms | not run |
+| kbreturn | not run | open Esc 8 / open Esc 9 | open Esc 12 / open Esc 12 | not run |
+| k1-ArrowRight | not run | open (outside 8) / open (outside 8) | open (outside 11) / open (outside 11) | not run |
+| k1-Space | not run | 410 ms / 410 ms | 412 ms / 411 ms | not run |
+| k2-Escape | not run | 6 ms; 683 ms / 6 ms; 687 ms | 8 ms; 708 ms / 8 ms; 707 ms | not run |
+| field | not run | open (outside 8) (31 f) / open (outside 7) (31 f) | open (outside 12) (0 f, 8 a) / open (outside 14) (0 f, 8 a) | not run |
+| menutype | not run | 1,030 ms / 1,032 ms | 1,045 ms / 1,049 ms | not run |

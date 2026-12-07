@@ -1,0 +1,1069 @@
+
+Running 150 tests using 1 worker
+
+[1/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row stays inside it
+C1 narrow row {"column":[0,288],"shell":[0,288],"width":288,"docWidth":390}
+
+[2/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row with 16 px margins stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row with 16 px margins stays inside it
+C1 narrow row margins {"column":[0,288],"shell":[16,304],"width":288,"docWidth":390}
+
+  1) [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row with 16 px margins stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 272.5
+    Received:    304
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-af95d--px-margins-stays-inside-it-chromium-phone/error-context.md
+
+
+[3/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid stays inside it
+C1 narrow grid {"column":[0,288],"shell":[0,320],"width":320,"docWidth":390}
+
+  2) [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 288.5
+    Received:    320
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-b9b09-288-px-grid-stays-inside-it-chromium-phone/error-context.md
+
+
+[4/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid with 16 px margins stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid with 16 px margins stays inside it
+C1 narrow grid margins {"column":[0,288],"shell":[16,336],"width":320,"docWidth":390}
+
+  3) [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid with 16 px margins stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 272.5
+    Received:    336
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-690c8--px-margins-stays-inside-it-chromium-phone/error-context.md
+
+
+[5/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr stays inside it
+C1 narrow fr {"column":[0,288],"shell":[0,320],"width":320,"docWidth":390}
+
+  4) [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 288.5
+    Received:    320
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-0fc38-a-288-px-fr-stays-inside-it-chromium-phone/error-context.md
+
+
+[6/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr with 16 px margins stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr with 16 px margins stays inside it
+C1 narrow fr margins {"column":[0,288],"shell":[16,336],"width":320,"docWidth":390}
+
+  5) [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr with 16 px margins stays inside it 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 272.5
+    Received:    336
+
+      22 |             });
+      23 |             log(`narrow ${host}${margins ? " margins" : ""}`, r);
+    > 24 |             expect(r.shell[1]).toBeLessThanOrEqual(r.column[1] - (margins ? 16 : 0) + 0.5);
+         |                                ^
+      25 |         });
+      26 |
+      27 | test("shrink-late · a header given shrink after mount condenses on its host", async ({ page }) => {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/c1.spec.ts:24:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c1-narrow-·-a-f277f--px-margins-stays-inside-it-chromium-phone/error-context.md
+
+
+[7/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px column stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px column stays inside it
+C1 narrow column {"column":[0,288],"shell":[0,288],"width":288,"docWidth":390}
+
+[8/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px column with 16 px margins stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px column with 16 px margins stays inside it
+C1 narrow column margins {"column":[0,288],"shell":[16,272],"width":256,"docWidth":390}
+
+[9/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px block stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px block stays inside it
+C1 narrow block {"column":[0,288],"shell":[0,288],"width":288,"docWidth":390}
+
+[10/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px block with 16 px margins stays inside it
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px block with 16 px margins stays inside it
+C1 narrow block margins {"column":[0,288],"shell":[16,272],"width":256,"docWidth":390}
+
+[11/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:27:1 › shrink-late · a header given shrink after mount condenses on its host
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:27:1 › shrink-late · a header given shrink after mount condenses on its host
+C1 shrink-late {"condensed":"true"}
+
+[12/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense
+C1 two-line {"linesBefore":2,"linesAfter":2,"before":82.4,"after":68.2,"first":0.025000000000005684,"largest":1.1000000000000085,"path":[82.4,82.4,82.3,82.1,82,81.6,81.2,80.6,80,78.9,78,76.9]}
+
+[13/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense (Reduce Motion, read only)
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:43:5 › two-line · a two-line title's centre travels on the condense (Reduce Motion, read only)
+C1 two-line reduce {"linesBefore":2,"linesAfter":2,"before":82.4,"after":67.8,"first":14.575000000000003,"largest":14.575000000000003,"path":[67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8,67.8]}
+
+[14/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:69:1 › option · what the selectable Card's descendant-focus lift reaches
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:69:1 › option · what the selectable Card's descendant-focus lift reaches
+C1 option {"option":{"rung":"0 4px 20px color-mix(in srgb, light-dark","hasLift":false,"anyLift":false,"active":"option"},"rest":{"rung":"0 4px 20px color-mix(in srgb, light-dark","hasLift":false,"anyLift":true,"active":"press"}}
+
+[15/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:91:1 › opaque dark · a glass rung at level 0 samples no backdrop in dark
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:91:1 › opaque dark · a glass rung at level 0 samples no backdrop in dark
+C1 opaque dark {"dark":true,"self":"none","under":"none","live":"blur(20px) saturate(1.5)","regions":["none","none"]}
+
+[16/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:114:5 › close button · a non-modal dialog closed by its own close button returns focus to its opener
+
+[WebServer] 1:11:12 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:114:5 › close button · a non-modal dialog closed by its own close button returns focus to its opener
+C1 close-button dialog {"end":"opener"}
+
+[17/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:114:5 › close button · a non-modal sheet closed by its own close button returns focus to its opener
+
+[WebServer] 1:11:13 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:114:5 › close button · a non-modal sheet closed by its own close button returns focus to its opener
+C1 close-button sheet {"end":"opener"}
+
+[18/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px row
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px row
+C1 probe row 288 {"column":[0,288],"shell":[0,288],"width":288}
+
+[19/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px row with the candidate
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px row with the candidate
+C1 probe row 288 fix {"column":[0,288],"shell":[0,288],"width":288}
+
+[20/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px grid
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px grid
+C1 probe grid 288 {"column":[0,288],"shell":[0,320],"width":320}
+
+[21/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px grid with the candidate
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px grid with the candidate
+C1 probe grid 288 fix {"column":[0,288],"shell":[0,320],"width":320}
+
+[22/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px fr
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px fr
+C1 probe fr 288 {"column":[0,288],"shell":[0,320],"width":320}
+
+[23/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px fr with the candidate
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px fr with the candidate
+C1 probe fr 288 fix {"column":[0,288],"shell":[0,320],"width":320}
+
+[24/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px column with margins
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px column with margins
+C1 probe column 288 margins {"column":[0,288],"shell":[16,272],"width":256}
+
+[25/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px column with margins with the candidate
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px column with margins with the candidate
+C1 probe column 288 margins fix {"column":[0,288],"shell":[16,272],"width":256}
+
+[26/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px block with margins
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px block with margins
+C1 probe block 288 margins {"column":[0,288],"shell":[16,272],"width":256}
+
+[27/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px block with margins with the candidate
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 288 px block with margins with the candidate
+C1 probe block 288 margins fix {"column":[0,288],"shell":[16,272],"width":256}
+
+[28/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 345 px block with margins
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 345 px block with margins
+C1 probe block 345 margins {"column":[0,345],"shell":[16,329],"width":313}
+
+[29/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 345 px block with margins with the candidate
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 345 px block with margins with the candidate
+C1 probe block 345 margins fix {"column":[0,345],"shell":[16,329],"width":313}
+
+[30/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 345 px column with margins
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 345 px column with margins
+C1 probe column 345 margins {"column":[0,345],"shell":[16,329],"width":313}
+
+[31/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 345 px column with margins with the candidate
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 345 px column with margins with the candidate
+C1 probe column 345 margins fix {"column":[0,345],"shell":[16,329],"width":313}
+
+[32/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 600 px rowsib
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 600 px rowsib
+C1 probe rowsib 600 {"column":[0,600],"shell":[0,320],"width":320}
+
+[33/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 600 px rowsib with the candidate
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 600 px rowsib with the candidate
+C1 probe rowsib 600 fix {"column":[0,600],"shell":[0,320],"width":320}
+
+[34/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 600 px rowsib with margins
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 600 px rowsib with margins
+C1 probe rowsib 600 margins {"column":[0,600],"shell":[16,336],"width":320}
+
+[35/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 600 px rowsib with margins with the candidate
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:141:9 › probe · floor in a 600 px rowsib with margins with the candidate
+C1 probe rowsib 600 margins fix {"column":[0,600],"shell":[16,336],"width":320}
+
+[36/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:152:1 › probe · the condensing title's animation under Reduce Motion
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:152:1 › probe · the condensing title's animation under Reduce Motion
+C1 probe reduce-glide {"seen":["none/1e-05s/0","none/1e-05s/0","none/1e-05s/0","none/1e-05s/0"]}
+
+[37/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:171:5 › toast · a bottom-left toast sits at the bottom, inside the screen
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:171:5 › toast · a bottom-left toast sits at the bottom, inside the screen
+C1 toast bottom-left {"top":721.78125,"bottom":828,"left":16,"right":374,"vh":844,"vw":390}
+
+[38/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:171:5 › toast · a bottom-center toast sits at the bottom, inside the screen
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:171:5 › toast · a bottom-center toast sits at the bottom, inside the screen
+C1 toast bottom-center {"top":721.78125,"bottom":828,"left":16,"right":374,"vh":844,"vw":390}
+
+[39/150] [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:187:1 › probe · a rung inside Card's opaque tier (`[data-surface=opaque]`)
+[chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:187:1 › probe · a rung inside Card's opaque tier (`[data-surface=opaque]`)
+C1 probe undersurface {"level":"0","filter":"none"}
+
+[40/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:19:9 › stretch read · a opaque Card whose stretched action takes keyboard focus
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:19:9 › stretch read · a opaque Card whose stretched action takes keyboard focus
+C2 stretch opaque {"visible":true,"lifts":false,"rest":{"rung":"0 4px 20px color-mix(in srgb, light-dark","shadow":"rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.06) 0px -1px 0px 0px inset, color(srgb 0.","border":"oklab(0.216128 0.00350075 0.00518669 / 0.16)"},"focused":{"rung":"0 4px 20px color-mix(in srgb, light-dark","shadow":"rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.06) 0px -1px 0px 0px inset, color(srgb 0.","border":"oklab(0.216128 0.00350075 0.00518669 / 0.16)"}}
+
+[41/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:19:9 › stretch read · a opaque Card whose stretched action takes keyboard focus (dark)
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:19:9 › stretch read · a opaque Card whose stretched action takes keyboard focus (dark)
+C2 stretch opaque dark {"visible":true,"lifts":false,"rest":{"rung":"0 4px 20px color-mix(in srgb, color-mix(","shadow":"rgba(255, 255, 255, 0.08) 0px 1px 0px 0px inset, color(srgb 0.914 0.9 0.886 / 0.06) 0px -1px 0px 0px inset, color(srgb 0","border":"oklab(0.925196 0.00238398 0.00574207 / 0.16)"},"focused":{"rung":"0 4px 20px color-mix(in srgb, color-mix(","shadow":"rgba(255, 255, 255, 0.08) 0px 1px 0px 0px inset, color(srgb 0.914 0.9 0.886 / 0.06) 0px -1px 0px 0px inset, color(srgb 0","border":"oklab(0.925196 0.00238398 0.00574207 / 0.16)"}}
+
+[42/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:19:9 › stretch read · a glass Card whose stretched action takes keyboard focus
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:19:9 › stretch read · a glass Card whose stretched action takes keyboard focus
+C2 stretch glass {"visible":true,"lifts":false,"rest":{"rung":"0 4px 20px color-mix(in srgb, light-dark","shadow":"rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.06) 0px -1px 0px 0px inset, color(srgb 0.","border":"oklab(0.216128 0.00350075 0.00518669 / 0.16)"},"focused":{"rung":"0 4px 20px color-mix(in srgb, light-dark","shadow":"rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, color(srgb 0.11 0.098 0.09 / 0.06) 0px -1px 0px 0px inset, color(srgb 0.","border":"oklab(0.216128 0.00350075 0.00518669 / 0.16)"}}
+
+[43/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:19:9 › stretch read · a glass Card whose stretched action takes keyboard focus (dark)
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:19:9 › stretch read · a glass Card whose stretched action takes keyboard focus (dark)
+C2 stretch glass dark {"visible":true,"lifts":false,"rest":{"rung":"0 4px 20px color-mix(in srgb, color-mix(","shadow":"rgba(255, 255, 255, 0.08) 0px 1px 0px 0px inset, color(srgb 0.914 0.9 0.886 / 0.06) 0px -1px 0px 0px inset, color(srgb 0","border":"oklab(0.925196 0.00238398 0.00574207 / 0.16)"},"focused":{"rung":"0 4px 20px color-mix(in srgb, color-mix(","shadow":"rgba(255, 255, 255, 0.08) 0px 1px 0px 0px inset, color(srgb 0.914 0.9 0.886 / 0.06) 0px -1px 0px 0px inset, color(srgb 0","border":"oklab(0.925196 0.00238398 0.00574207 / 0.16)"}}
+
+[44/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier
+C2 inside {"opaque":{"self":"none","plain":{"filter":"none","fill":"color(srgb 0.994 0.96 0.926)"},"deep":{"filter":"blur(0px) saturate(1.71)","fill":"color(srgb 0.994 0.96 0.926)"},"search":{"filter":"none","fill":"color(srgb 0.20397 0.148263 0.0829736 / 0.18)"},"track":{"filter":"none","fill":"color(srgb 0.20397 0.148263 0.0829736 / 0.1)"},"field":{"filter":"none","fill":"rgba(0, 0, 0, 0)"},"control":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"},"pill":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"}},"tier":{"self":"none","plain":{"filter":"none","fill":"color(srgb 0.994 0.96 0.926)"},"deep":{"filter":"blur(0px) saturate(1.71)","fill":"color(srgb 0.994 0.96 0.926)"},"search":{"filter":"none","fill":"color(srgb 0.20397 0.148263 0.0829736 / 0.18)"},"track":{"filter":"none","fill":"color(srgb 0.20397 0.148263 0.0829736 / 0.1)"},"field":{"filter":"none","fill":"rgba(0, 0, 0, 0)"},"control":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"},"pill":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"}},"fieldHover":{}}
+
+  6) [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "blur(0px) saturate(1.71)"
+
+      61 |         for (const scope of ["opaque", "tier"]) {
+      62 |             expect((r as any)[scope].plain.filter).toBe("none");
+    > 63 |             expect((r as any)[scope].deep.filter).toBe("none");
+         |                                                   ^
+      64 |         }
+      65 |     });
+      66 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/c2.spec.ts:63:51
+
+    Error Context: tests-visual/test-results/surfaces1121-c2-inside-·-w-26cc2-late-and-Card-s-opaque-tier-chromium-phone/error-context.md
+
+
+[45/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier (dark)
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier (dark)
+C2 inside dark {"opaque":{"self":"none","plain":{"filter":"none","fill":"color(srgb 0.2074 0.165013 0.1326)"},"deep":{"filter":"blur(0px) saturate(1.8)","fill":"color(srgb 0.2074 0.165013 0.1326)"},"search":{"filter":"none","fill":"color(srgb 0.0927547 0.0503523 0.00879371 / 0.22)"},"track":{"filter":"none","fill":"color(srgb 0.0927547 0.0503523 0.00879371 / 0.14)"},"field":{"filter":"none","fill":"rgba(0, 0, 0, 0)"},"control":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"},"pill":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"}},"tier":{"self":"none","plain":{"filter":"none","fill":"color(srgb 0.2074 0.165013 0.1326)"},"deep":{"filter":"blur(0px) saturate(1.8)","fill":"color(srgb 0.2074 0.165013 0.1326)"},"search":{"filter":"none","fill":"color(srgb 0.0927547 0.0503523 0.00879371 / 0.22)"},"track":{"filter":"none","fill":"color(srgb 0.0927547 0.0503523 0.00879371 / 0.14)"},"field":{"filter":"none","fill":"rgba(0, 0, 0, 0)"},"control":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"},"pill":{"filter":"blur(14px) saturate(1.5)","fill":"rgba(0, 0, 0, 0)"}},"fieldHover":{}}
+
+  7) [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier (dark) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "blur(0px) saturate(1.8)"
+
+      61 |         for (const scope of ["opaque", "tier"]) {
+      62 |             expect((r as any)[scope].plain.filter).toBe("none");
+    > 63 |             expect((r as any)[scope].deep.filter).toBe("none");
+         |                                                   ^
+      64 |         }
+      65 |     });
+      66 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/c2.spec.ts:63:51
+
+    Error Context: tests-visual/test-results/surfaces1121-c2-inside-·-w-8fa07-nd-Card-s-opaque-tier-dark--chromium-phone/error-context.md
+
+
+[46/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:67:1 › reverse · a two-line title released three frames into its condense glides back without a jump
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:67:1 › reverse · a two-line title released three frames into its condense glides back without a jump
+C2 reverse {"before":{"c":82.4,"h":98.8},"after":{"c":82.4,"h":98.3},"steps":[0,0,0.1,0.2,0,0,0,0,0,0,0,0.1],"largest":0.2,"heightSteps":[0,0.1,0.1,21,0.1,0.1,0.2,0.3,0.5,0.6,0.7,1.2],"largestHeightStep":21}
+
+[47/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:95:1 › toggle · a header whose shrink is turned off and on twice holds one host listener and none on the page
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:95:1 › toggle · a header whose shrink is turned off and on twice holds one host listener and none on the page
+C2 toggle {"add":3,"remove":2,"document":0,"live":1,"condensed":"true"}
+
+[48/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:116:1 › nowrap read · body and heading lines inside a nowrap box
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:116:1 › nowrap read · body and heading lines inside a nowrap box
+C2 nowrap {"body":{"mode":"nowrap","style":"pretty","lines":1},"heading":{"mode":"nowrap","style":"balance","lines":1}}
+
+[49/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 345 px block with margins
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 345 px block with margins
+C2 floor-a block 345 margins {"width":320,"past":7}
+
+[50/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 345 px column with margins
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 345 px column with margins
+C2 floor-a column 345 margins {"width":320,"past":7}
+
+[51/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px block with margins
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px block with margins
+C2 floor-a block 288 margins {"width":288,"past":32}
+
+[52/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px column with margins
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px column with margins
+C2 floor-a column 288 margins {"width":288,"past":32}
+
+[53/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px row
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px row
+C2 floor-a row 288 {"width":288,"past":0}
+
+[54/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px column
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px column
+C2 floor-a column 288 {"width":288,"past":0}
+
+[55/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 600 px rowsib
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 600 px rowsib
+C2 floor-a rowsib 600 {"width":320,"past":-280}
+
+[56/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 600 px rowsib with margins
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 600 px rowsib with margins
+C2 floor-a rowsib 600 margins {"width":320,"past":-248}
+
+[57/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 600 px gridsib
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 600 px gridsib
+C2 floor-a gridsib 600 {"width":320,"past":-280}
+
+[58/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px grid
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px grid
+C2 floor-a grid 288 {"width":288,"past":0}
+
+[59/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px fr
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px fr
+C2 floor-a fr 288 {"width":288,"past":0}
+
+[60/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px row with margins
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px row with margins
+C2 floor-a row 288 margins {"width":288,"past":32}
+
+[61/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px grid with margins
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:145:5 › floor-a read · the base floor with the intrinsic size, a 288 px grid with margins
+C2 floor-a grid 288 margins {"width":288,"past":32}
+
+[62/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:157:5 › menu-close · a modal Dialog closed by a menu item inside it returns focus to its opener
+
+[WebServer] 1:11:25 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:157:5 › menu-close · a modal Dialog closed by a menu item inside it returns focus to its opener
+C2 menu-close modal {"seen":["body","opener"],"end":"opener"}
+
+[63/150] [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:157:5 › menu-close · a non-modal Dialog closed by a menu item inside it returns focus to its opener
+
+[WebServer] 1:11:27 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:157:5 › menu-close · a non-modal Dialog closed by a menu item inside it returns focus to its opener
+C2 menu-close non-modal {"seen":["body","opener"],"end":"opener"}
+
+[64/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header
+C3 kf Physics bake 260 {"header":[258,54.8],"labelTrack":0,"label":{"lines":["Physics"],"midWord":false,"ellipsis":true,"shows":"","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":197.7,"height":44,"lines":["Bake to keyframes"],"clipped":false}}
+
+  8) [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header 
+
+    Error: label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      119 |             const g = await headerRead(page);
+      120 |             log(`kf ${k.label} ${k.act} ${k.width}${k.size ? " sub" : ""}${fix ? " fix" : ""}`, g);
+    > 121 |             expect(g.label.ellipsis, "label ellipsis").toBe(false);
+          |                                                        ^
+      122 |             expect(g.label.overlap, "label overlaps the actions or chevron").toBe(false);
+      123 |             expect(g.label.pastHeading, "label runs past its track").toBe(false);
+      124 |             for (const c of [g.chevron, ...(g.action ? [g.action.centre] : [])]) {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/c3.spec.ts:121:56
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-kf-·-kf-Ph-7241b-ide-bake-in-a-260-px-header-chromium-phone/error-context.md
+
+
+[65/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header, the candidate
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header, the candidate
+C3 kf Physics bake 260 fix {"header":[258,54.8],"labelTrack":89.1,"label":{"lines":["Physics"],"midWord":false,"ellipsis":false,"shows":"Physics","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":96.9,"height":44,"lines":["Bake to","keyframes"],"clipped":false}}
+
+[66/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header
+C3 kf Physics to 260 {"header":[258,54.8],"labelTrack":50.6,"label":{"lines":["Physics"],"midWord":false,"ellipsis":true,"shows":"Phy","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+  9) [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header 
+
+    Error: label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      119 |             const g = await headerRead(page);
+      120 |             log(`kf ${k.label} ${k.act} ${k.width}${k.size ? " sub" : ""}${fix ? " fix" : ""}`, g);
+    > 121 |             expect(g.label.ellipsis, "label ellipsis").toBe(false);
+          |                                                        ^
+      122 |             expect(g.label.overlap, "label overlaps the actions or chevron").toBe(false);
+      123 |             expect(g.label.pastHeading, "label runs past its track").toBe(false);
+      124 |             for (const c of [g.chevron, ...(g.action ? [g.action.centre] : [])]) {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/c3.spec.ts:121:56
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-kf-·-kf-Ph-5307e-eside-to-in-a-260-px-header-chromium-phone/error-context.md
+
+
+[67/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header, the candidate
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header, the candidate
+C3 kf Physics to 260 fix {"header":[258,54.8],"labelTrack":89.1,"label":{"lines":["Physics"],"midWord":false,"ellipsis":false,"shows":"Physics","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":96.9,"height":44,"lines":["To","keyframes"],"clipped":false}}
+
+[68/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header
+C3 kf Stagger reel 260 {"header":[258,54.8],"labelTrack":49.8,"label":{"lines":["Stagger"],"midWord":false,"ellipsis":true,"shows":"Sta","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":78.2,"height":44,"lines":["Reel"],"clipped":false}}
+
+  10) [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header 
+
+    Error: label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      119 |             const g = await headerRead(page);
+      120 |             log(`kf ${k.label} ${k.act} ${k.width}${k.size ? " sub" : ""}${fix ? " fix" : ""}`, g);
+    > 121 |             expect(g.label.ellipsis, "label ellipsis").toBe(false);
+          |                                                        ^
+      122 |             expect(g.label.overlap, "label overlaps the actions or chevron").toBe(false);
+      123 |             expect(g.label.pastHeading, "label runs past its track").toBe(false);
+      124 |             for (const c of [g.chevron, ...(g.action ? [g.action.centre] : [])]) {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/c3.spec.ts:121:56
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-kf-·-kf-St-c76a2-ide-reel-in-a-260-px-header-chromium-phone/error-context.md
+
+
+[69/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header, the candidate
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header, the candidate
+C3 kf Stagger reel 260 fix {"header":[258,54.8],"labelTrack":90.6,"label":{"lines":["Stagger"],"midWord":false,"ellipsis":false,"shows":"Stagger","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":48,"height":44,"lines":["Reel"],"clipped":false}}
+
+[70/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header
+C3 kf Transform matrix icon 260 {"header":[258,54.8],"labelTrack":132,"label":{"lines":["Transform matrix"],"midWord":false,"ellipsis":true,"shows":"Transform","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":54,"height":54,"lines":[],"clipped":false}}
+
+  11) [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header 
+
+    Error: label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      119 |             const g = await headerRead(page);
+      120 |             log(`kf ${k.label} ${k.act} ${k.width}${k.size ? " sub" : ""}${fix ? " fix" : ""}`, g);
+    > 121 |             expect(g.label.ellipsis, "label ellipsis").toBe(false);
+          |                                                        ^
+      122 |             expect(g.label.overlap, "label overlaps the actions or chevron").toBe(false);
+      123 |             expect(g.label.pastHeading, "label runs past its track").toBe(false);
+      124 |             for (const c of [g.chevron, ...(g.action ? [g.action.centre] : [])]) {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/c3.spec.ts:121:56
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-kf-·-kf-ma-bb1e7-ide-icon-in-a-260-px-header-chromium-phone/error-context.md
+
+
+[71/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header, the candidate
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header, the candidate
+C3 kf Transform matrix icon 260 fix {"header":[258,54.8],"labelTrack":193.9,"label":{"lines":["Transform matrix"],"midWord":false,"ellipsis":false,"shows":"Transform matrix","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":44,"height":54,"lines":[],"clipped":false}}
+
+[72/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header
+C3 kf Spring Keyframes to 260 {"header":[258,54.8],"labelTrack":50.6,"label":{"lines":["Spring Keyframes"],"midWord":false,"ellipsis":true,"shows":"Spri","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+  12) [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header 
+
+    Error: label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      119 |             const g = await headerRead(page);
+      120 |             log(`kf ${k.label} ${k.act} ${k.width}${k.size ? " sub" : ""}${fix ? " fix" : ""}`, g);
+    > 121 |             expect(g.label.ellipsis, "label ellipsis").toBe(false);
+          |                                                        ^
+      122 |             expect(g.label.overlap, "label overlaps the actions or chevron").toBe(false);
+      123 |             expect(g.label.pastHeading, "label runs past its track").toBe(false);
+      124 |             for (const c of [g.chevron, ...(g.action ? [g.action.centre] : [])]) {
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/c3.spec.ts:121:56
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-kf-·-O-138-74101-eside-to-in-a-260-px-header-chromium-phone/error-context.md
+
+
+[73/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header, the candidate
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header, the candidate
+C3 kf Spring Keyframes to 260 fix {"header":[258,54.8],"labelTrack":205.6,"label":{"lines":["Spring Keyframes"],"midWord":false,"ellipsis":false,"shows":"Spring Keyframes","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":null,"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":48,"height":44,"lines":["To","keyframes"],"clipped":true}}
+
+[74/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf upright phone sheet: "Physics" beside bake in a 358 px header at the subheading rung
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf upright phone sheet: "Physics" beside bake in a 358 px header at the subheading rung
+C3 kf Physics bake 358 sub {"header":[356,46.5],"labelTrack":86.3,"label":{"lines":["Physics"],"midWord":false,"ellipsis":false,"shows":"Physics","overlap":false,"pastHeading":false,"lineHeight":30.528,"top":25},"sub":null,"line1":[25,55.5],"chevron":40.3,"action":{"centre":40.3,"width":197.7,"height":44,"lines":["Bake to keyframes"],"clipped":false}}
+
+[75/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf upright phone sheet: "Physics" beside bake in a 358 px header at the subheading rung, the candidate
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf upright phone sheet: "Physics" beside bake in a 358 px header at the subheading rung, the candidate
+C3 kf Physics bake 358 sub fix {"header":[356,46.5],"labelTrack":86.3,"label":{"lines":["Physics"],"midWord":false,"ellipsis":false,"shows":"Physics","overlap":false,"pastHeading":false,"lineHeight":30.528,"top":25},"sub":null,"line1":[25,55.5],"chevron":40.3,"action":{"centre":40.3,"width":197.7,"height":44,"lines":["Bake to keyframes"],"clipped":false}}
+
+[76/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 800 px column: nothing shown overlaps the action or chevron or runs past its track
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 800 px column: nothing shown overlaps the action or chevron or runs past its track
+C3 overlap 800 {"header":[798,54.8],"labelTrack":598.6,"label":{"lines":["Spring Keyframes"],"midWord":false,"ellipsis":false,"shows":"Spring Keyframes","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":{"lines":["--keyframes-spring-stiffness"],"midWord":false,"ellipsis":false,"shows":"--keyframes-spring-stiffness","overlap":false,"pastHeading":false,"lineHeight":13.75,"top":44},"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+[77/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 340 px column: nothing shown overlaps the action or chevron or runs past its track
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 340 px column: nothing shown overlaps the action or chevron or runs past its track
+C3 overlap 340 {"header":[338,54.8],"labelTrack":138.6,"label":{"lines":["Spring Keyframes"],"midWord":false,"ellipsis":true,"shows":"Sprin","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":{"lines":["--keyframes-spring-stiffness"],"midWord":false,"ellipsis":true,"shows":"--keyfram","overlap":false,"pastHeading":false,"lineHeight":13.75,"top":44},"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+  13) [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 340 px column: nothing shown overlaps the action or chevron or runs past its track 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      137 |         log(`overlap ${width}`, g);
+      138 |         for (const p of [g.label, g.sub!]) {
+    > 139 |             expect(p.ellipsis).toBe(false);
+          |                                ^
+      140 |             expect(p.overlap).toBe(false);
+      141 |             expect(p.pastHeading).toBe(false);
+      142 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/c3.spec.ts:139:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-overlap-·--2276f-vron-or-runs-past-its-track-chromium-phone/error-context.md
+
+
+[78/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 220 px column: nothing shown overlaps the action or chevron or runs past its track
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 220 px column: nothing shown overlaps the action or chevron or runs past its track
+C3 overlap 220 {"header":[218,54.8],"labelTrack":18.6,"label":{"lines":["Spring Keyframes"],"midWord":false,"ellipsis":true,"shows":"","overlap":false,"pastHeading":false,"lineHeight":38.832,"top":25},"sub":{"lines":["--keyframes-spring-stiffness"],"midWord":false,"ellipsis":true,"shows":"","overlap":false,"pastHeading":false,"lineHeight":13.75,"top":44},"line1":[25,63.8],"chevron":44.4,"action":{"centre":44.4,"width":135.4,"height":44,"lines":["To keyframes"],"clipped":false}}
+
+  14) [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 220 px column: nothing shown overlaps the action or chevron or runs past its track 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      137 |         log(`overlap ${width}`, g);
+      138 |         for (const p of [g.label, g.sub!]) {
+    > 139 |             expect(p.ellipsis).toBe(false);
+          |                                ^
+      140 |             expect(p.overlap).toBe(false);
+      141 |             expect(p.pastHeading).toBe(false);
+      142 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/c3.spec.ts:139:32
+
+    Error Context: tests-visual/test-results/surfaces1121-c3-overlap-·--424fa-vron-or-runs-past-its-track-chromium-phone/error-context.md
+
+
+[79/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 358 px column keeps one height in both modes
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 358 px column keeps one height in both modes
+C3 picker 358 {"bezier":{"picker":526,"controls":156,"chip":40,"below":542,"literal":"cubic-bezier(0.175, 0.885, 0.32, 1.275)","shape":"bar"},"steps":{"picker":526,"controls":156,"chip":40,"below":542,"literal":"steps(4, jump-end)","shape":null},"belowFrames":[542,542,542,542,542,542]}
+
+[80/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 240 px column keeps one height in both modes
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:149:5 › picker · the picker in a 240 px column keeps one height in both modes
+C3 picker 240 {"bezier":{"picker":514,"controls":262,"chip":40,"below":530,"literal":"cubic-bezier(0.175, 0.885, 0.32, 1.275)","shape":null},"steps":{"picker":514,"controls":262,"chip":40,"below":530,"literal":"steps(4, jump-end)","shape":null},"belowFrames":[530,530,530,530,530,530]}
+
+[81/150] [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:182:1 › kfhide · keyframes' rule still hides the literal chip
+[chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:182:1 › kfhide · keyframes' rule still hides the literal chip
+C3 kfhide {"display":"none","width":0,"codeIsChild":true}
+
+[82/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 345 px block with 16 px margins (inside)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 345 px block with 16 px margins (inside)
+R2 floor block 345 margins {"column":[0,345],"shell":[16,329],"width":313}
+
+[83/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 345 px column with 16 px margins (inside)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 345 px column with 16 px margins (inside)
+R2 floor column 345 margins {"column":[0,345],"shell":[16,329],"width":313}
+
+[84/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px block with 16 px margins (inside)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px block with 16 px margins (inside)
+R2 floor block 288 margins {"column":[0,288],"shell":[16,272],"width":256}
+
+[85/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px column with 16 px margins (inside)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px column with 16 px margins (inside)
+R2 floor column 288 margins {"column":[0,288],"shell":[16,272],"width":256}
+
+[86/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px row (inside)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px row (inside)
+R2 floor row 288 {"column":[0,288],"shell":[0,288],"width":288}
+
+[87/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px column (inside)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px column (inside)
+R2 floor column 288 {"column":[0,288],"shell":[0,288],"width":288}
+
+[88/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 600 px rowsib (floor)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 600 px rowsib (floor)
+R2 floor rowsib 600 {"column":[0,600],"shell":[0,320],"width":320}
+
+[89/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 600 px rowsib with 16 px margins (floor)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 600 px rowsib with 16 px margins (floor)
+R2 floor rowsib 600 margins {"column":[0,600],"shell":[16,336],"width":320}
+
+[90/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 600 px gridsib (floor)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 600 px gridsib (floor)
+R2 floor gridsib 600 {"column":[0,600],"shell":[0,320],"width":320}
+
+[91/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px grid (read)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px grid (read)
+R2 floor grid 288 {"column":[0,288],"shell":[0,320],"width":320}
+
+[92/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px fr (read)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px fr (read)
+R2 floor fr 288 {"column":[0,288],"shell":[0,320],"width":320}
+
+[93/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px row with 16 px margins (read)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px row with 16 px margins (read)
+R2 floor row 288 margins {"column":[0,288],"shell":[16,304],"width":288}
+
+[94/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px grid with 16 px margins (read)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:41:5 › floor · a detached studio in a 288 px grid with 16 px margins (read)
+R2 floor grid 288 margins {"column":[0,288],"shell":[16,336],"width":320}
+
+[95/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 345 px block with margins
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 345 px block with margins
+R2 probe-max block 345 margins {"column":[0,345],"shell":[16,329],"width":313}
+
+[96/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 345 px column with margins
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 345 px column with margins
+R2 probe-max column 345 margins {"column":[0,345],"shell":[16,329],"width":313}
+
+[97/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px block with margins
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px block with margins
+R2 probe-max block 288 margins {"column":[0,288],"shell":[16,272],"width":256}
+
+[98/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px column with margins
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px column with margins
+R2 probe-max column 288 margins {"column":[0,288],"shell":[16,272],"width":256}
+
+[99/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px row
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px row
+R2 probe-max row 288 {"column":[0,288],"shell":[0,288],"width":288}
+
+[100/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px column
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px column
+R2 probe-max column 288 {"column":[0,288],"shell":[0,288],"width":288}
+
+[101/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 600 px rowsib
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 600 px rowsib
+R2 probe-max rowsib 600 {"column":[0,600],"shell":[0,320],"width":320}
+
+[102/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 600 px rowsib with margins
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 600 px rowsib with margins
+R2 probe-max rowsib 600 margins {"column":[0,600],"shell":[16,336],"width":320}
+
+[103/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 600 px gridsib
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 600 px gridsib
+R2 probe-max gridsib 600 {"column":[0,600],"shell":[0,320],"width":320}
+
+[104/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px grid
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px grid
+R2 probe-max grid 288 {"column":[0,288],"shell":[0,320],"width":320}
+
+[105/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px fr
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px fr
+R2 probe-max fr 288 {"column":[0,288],"shell":[0,320],"width":320}
+
+[106/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px row with margins
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px row with margins
+R2 probe-max row 288 margins {"column":[0,288],"shell":[16,304],"width":288}
+
+[107/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px grid with margins
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:50:5 › probe · the candidate floor in a 288 px grid with margins
+R2 probe-max grid 288 margins {"column":[0,288],"shell":[16,336],"width":320}
+
+[108/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:55:1 › shrink-lost · a header that loses shrink stops reading and never reads the page
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:55:1 › shrink-lost · a header that loses shrink stops reading and never reads the page
+R2 shrink-lost {"condensed":"true","before":{"document":0,"window":0},"after":{"document":0,"window":0}}
+
+[109/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the condense, never jumps
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the condense, never jumps
+R2 two-line md condense {"lines":[2,2],"before":82.4,"after":68.2,"first":0.025000000000005684,"largest":1.2000000000000028,"path":[82.4,82.4,82.3,82.1,81.9,81.6,81.1,80.7,79.9,78.9]}
+
+[110/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the release, never jumps
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a md card's two-line title travels on the release, never jumps
+R2 two-line md release {"lines":[2,2],"before":68.1,"after":82,"first":0.06651687622070312,"largest":1.2000000000000028,"path":[68,68,68.1,68.2,68.5,68.8,69.2,69.8,70.5,71.4]}
+
+[111/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the condense, never jumps
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the condense, never jumps
+R2 two-line sm condense {"lines":[2,2],"before":78.4,"after":68.1,"first":0.025000000000005684,"largest":0.8000000000000114,"path":[78.4,78.4,78.3,78.2,78,77.8,77.5,77.1,76.5,75.9]}
+
+[112/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the release, never jumps
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:72:9 › two-line · a sm card's two-line title travels on the release, never jumps
+R2 two-line sm release {"lines":[2,2],"before":68,"after":78.1,"first":0.10387573242186932,"largest":0.7999999999999972,"path":[67.9,68,68,68.1,68.3,68.5,68.8,69.3,69.8,70.4]}
+
+[113/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:105:1 › reduce · under Reduce Motion the condensing title runs no animation and paints no keyframe
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:105:1 › reduce · under Reduce Motion the condensing title runs no animation and paints no keyframe
+R2 reduce {"before":82.4,"after":67.8,"seen":[{"c":67.8,"running":0,"name":"none"},{"c":67.8,"running":0,"name":"none"},{"c":67.8,"running":0,"name":"none"},{"c":67.8,"running":0,"name":"none"},{"c":67.8,"running":0,"name":"none"},{"c":67.8,"running":0,"name":"none"},{"c":67.8,"running":0,"name":"none"},{"c":67.8,"running":0,"name":"none"}]}
+
+[114/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:132:5 › print read · a light page under print emulation
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:132:5 › print read · a light page under print emulation
+R2 print light {"print":true,"root":{"color":"rgb(0, 0, 0)","background":"rgb(252, 241, 230)","scheme":"light","adjust":"economy"},"body":{"color":"rgb(28, 25, 23)","background":"rgb(251, 250, 248)","scheme":"light"},"heading":{"color":"rgb(28, 25, 23)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"text":{"color":"rgb(28, 25, 23)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"card":{"color":"rgb(28, 25, 23)","background":"color(srgb 0.994 0.96 0.926)","scheme":"light"},"cardText":{"color":"rgb(28, 25, 23)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"plate":{"color":"rgb(28, 25, 23)","background":"color(srgb 0.994 0.96 0.926)","scheme":"light","filter":"none"}}
+
+[115/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:132:5 › print read · a dark page under print emulation
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:132:5 › print read · a dark page under print emulation
+R2 print dark {"print":true,"root":{"color":"rgb(0, 0, 0)","background":"rgb(43, 34, 27)","scheme":"light","adjust":"economy"},"body":{"color":"rgb(233, 230, 226)","background":"rgb(11, 10, 9)","scheme":"light"},"heading":{"color":"rgb(233, 230, 226)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"text":{"color":"rgb(233, 230, 226)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"card":{"color":"rgb(233, 230, 226)","background":"color(srgb 0.2074 0.165013 0.1326)","scheme":"light"},"cardText":{"color":"rgb(233, 230, 226)","background":"rgba(0, 0, 0, 0)","scheme":"light"},"plate":{"color":"rgb(233, 230, 226)","background":"color(srgb 0.2074 0.165013 0.1326)","scheme":"light","filter":"none"}}
+
+[116/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:155:5 › tier · a glass rung inside Card's opaque tier samples no backdrop
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:155:5 › tier · a glass rung inside Card's opaque tier samples no backdrop
+R2 tier {"surface":"opaque","card":"none","rung":"none"}
+
+[117/150] [chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:155:5 › tier · a glass rung inside Card's opaque tier samples no backdrop (dark)
+[chromium-phone] › tests-visual/surfaces1121/r2.spec.ts:155:5 › tier · a glass rung inside Card's opaque tier samples no backdrop (dark)
+R2 tier dark {"surface":"opaque","card":"none","rung":"none"}
+
+[118/150] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (read)
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (read)
+R3 stretch {"visible":true,"rest":"0 4px 20px c","focused":"0 4px 20px c"}
+
+[119/150] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (dark) (read)
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus (dark) (read)
+R3 stretch dark {"visible":true,"rest":"0 4px 20px c","focused":"0 4px 20px c"}
+
+[120/150] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (read)
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (read)
+R3 stretch site {"visible":true,"rest":"0 4px 20px c","focused":"0 8px 24px c"}
+
+[121/150] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (dark) (read)
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:21:9 › stretch · an opaque Card whose stretched action takes keyboard focus, with the site's rule (dark) (read)
+R3 stretch site dark {"visible":true,"rest":"0 4px 20px c","focused":"0 8px 24px c"}
+
+[122/150] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 800 px column sits inline, never ellipsizes, its action and chevron on line 1
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 800 px column sits inline, never ellipsizes, its action and chevron on line 1
+R3 layer 800 {"header":54.8,"label":{"ellipsis":true,"hidden":false,"lines":1,"top":327,"line1":[327,365.8],"rects":1},"sub":{"ellipsis":true,"hidden":false,"lines":1,"top":346,"line1":[346,359.8],"rects":1},"chevron":346.4,"action":346.4}
+
+  15) [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 800 px column sits inline, never ellipsizes, its action and chevron on line 1 
+
+    Error: [data-slot="configurator-layer-trigger"] .configurator-section-label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      80 |         log(`layer ${width}`, { header, label: g[LABEL], sub: g[SUB], chevron: g[CHEVRON].centre, action: g[ACTION].centre });
+      81 |         for (const t of [LABEL, SUB]) {
+    > 82 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+         |                                                    ^
+      83 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      84 |         }
+      85 |         const [top, bottom] = g[LABEL].line1;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/r3.spec.ts:82:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-layer-·-a--64a4e-ction-and-chevron-on-line-1-chromium-phone/error-context.md
+
+
+[123/150] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 340 px column sits stacked, never ellipsizes, its action and chevron on line 1
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 340 px column sits stacked, never ellipsizes, its action and chevron on line 1
+R3 layer 340 {"header":54.8,"label":{"ellipsis":true,"hidden":true,"lines":1,"top":327,"line1":[327,365.8],"rects":1},"sub":{"ellipsis":true,"hidden":true,"lines":1,"top":346,"line1":[346,359.8],"rects":1},"chevron":346.4,"action":346.4}
+
+  16) [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 340 px column sits stacked, never ellipsizes, its action and chevron on line 1 
+
+    Error: [data-slot="configurator-layer-trigger"] .configurator-section-label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      80 |         log(`layer ${width}`, { header, label: g[LABEL], sub: g[SUB], chevron: g[CHEVRON].centre, action: g[ACTION].centre });
+      81 |         for (const t of [LABEL, SUB]) {
+    > 82 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+         |                                                    ^
+      83 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      84 |         }
+      85 |         const [top, bottom] = g[LABEL].line1;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/r3.spec.ts:82:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-layer-·-a--f9681-ction-and-chevron-on-line-1-chromium-phone/error-context.md
+
+
+[124/150] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 220 px column sits stacked, never ellipsizes, its action and chevron on line 1
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 220 px column sits stacked, never ellipsizes, its action and chevron on line 1
+R3 layer 220 {"header":54.8,"label":{"ellipsis":true,"hidden":true,"lines":1,"top":327,"line1":[327,365.8],"rects":1},"sub":{"ellipsis":true,"hidden":true,"lines":1,"top":346,"line1":[346,359.8],"rects":1},"chevron":346.4,"action":346.4}
+
+  17) [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 220 px column sits stacked, never ellipsizes, its action and chevron on line 1 
+
+    Error: [data-slot="configurator-layer-trigger"] .configurator-section-label ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      80 |         log(`layer ${width}`, { header, label: g[LABEL], sub: g[SUB], chevron: g[CHEVRON].centre, action: g[ACTION].centre });
+      81 |         for (const t of [LABEL, SUB]) {
+    > 82 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+         |                                                    ^
+      83 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      84 |         }
+      85 |         const [top, bottom] = g[LABEL].line1;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/r3.spec.ts:82:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-layer-·-a--ffae9-ction-and-chevron-on-line-1-chromium-phone/error-context.md
+
+
+[125/150] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 420 px column never ellipsize, its reset on line 1
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 420 px column never ellipsize, its reset on line 1
+R3 row 420 {"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(1)":{"ellipsis":true,"hidden":true,"lines":1,"top":27,"line1":[27,46.9],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(2)":{"ellipsis":true,"hidden":true,"lines":1,"top":27,"line1":[27,46.6],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(3)":{"ellipsis":true,"hidden":true,"lines":1,"top":32,"line1":[32,45.8],"rects":1},"[data-slot=\"configurator-reset\"]":{"centre":36}}
+
+  18) [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 420 px column never ellipsize, its reset on line 1 
+
+    Error: [data-slot="configurator-row"] > div:first-child > div:first-child > :nth-child(1) ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      102 |         log(`row ${width}`, g);
+      103 |         for (const t of parts) {
+    > 104 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+          |                                                    ^
+      105 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      106 |         }
+      107 |         const c = g['[data-slot="configurator-reset"]'].centre;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/r3.spec.ts:104:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-row-·-a-Co-41d58-lipsize-its-reset-on-line-1-chromium-phone/error-context.md
+
+
+[126/150] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 220 px column never ellipsize, its reset on line 1
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 220 px column never ellipsize, its reset on line 1
+R3 row 220 {"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(1)":{"ellipsis":true,"hidden":true,"lines":1,"top":27,"line1":[27,46.9],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(2)":{"ellipsis":true,"hidden":true,"lines":1,"top":27,"line1":[27,46.6],"rects":1},"[data-slot=\"configurator-row\"] > div:first-child > div:first-child > :nth-child(3)":{"ellipsis":true,"hidden":true,"lines":1,"top":32,"line1":[32,45.8],"rects":1},"[data-slot=\"configurator-reset\"]":{"centre":36}}
+
+  19) [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 220 px column never ellipsize, its reset on line 1 
+
+    Error: [data-slot="configurator-row"] > div:first-child > div:first-child > :nth-child(1) ellipsis
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      102 |         log(`row ${width}`, g);
+      103 |         for (const t of parts) {
+    > 104 |             expect(g[t].ellipsis, `${t} ellipsis`).toBe(false);
+          |                                                    ^
+      105 |             expect(g[t].hidden, `${t} hidden`).toBe(false);
+      106 |         }
+      107 |         const c = g['[data-slot="configurator-reset"]'].centre;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/r3.spec.ts:104:52
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-row-·-a-Co-f7c73-lipsize-its-reset-on-line-1-chromium-phone/error-context.md
+
+
+[127/150] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 358 px column shows whole, its copy glyph on line 1
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 358 px column shows whole, its copy glyph on line 1
+R3 easing 358 {"code":{"ellipsis":true,"hidden":true,"lines":1,"top":454.1,"line1":[454.1,467.9],"rects":1},"glyph":461,"chip":{"height":40,"pad":"0px","size":"max(calc(2.5rem  * 1.5), 2.75rem)","min":"40px"},"text":"cubic-bezier(0.175, 0.885, 0.32, 1.275)"}
+
+  20) [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 358 px column shows whole, its copy glyph on line 1 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      124 |         });
+      125 |         log(`easing ${width}`, { code: g[code], glyph: g[`${code} + svg`].centre, chip, text });
+    > 126 |         expect(g[code].ellipsis).toBe(false);
+          |                                  ^
+      127 |         expect(g[code].hidden).toBe(false);
+      128 |         expect(g[`${code} + svg`].centre).toBeGreaterThanOrEqual(g[code].line1[0]);
+      129 |         expect(g[`${code} + svg`].centre).toBeLessThanOrEqual(g[code].line1[1]);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/r3.spec.ts:126:34
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-easing-·-t-2b65c-le-its-copy-glyph-on-line-1-chromium-phone/error-context.md
+
+
+[128/150] [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 240 px column shows whole, its copy glyph on line 1
+[chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 240 px column shows whole, its copy glyph on line 1
+R3 easing 240 {"code":{"ellipsis":true,"hidden":true,"lines":1,"top":394.1,"line1":[394.1,407.9],"rects":1},"glyph":401,"chip":{"height":40,"pad":"0px","size":"max(calc(2.5rem  * 1.5), 2.75rem)","min":"40px"},"text":"cubic-bezier(0.175, 0.885, 0.32, 1.275)"}
+
+  21) [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 240 px column shows whole, its copy glyph on line 1 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      124 |         });
+      125 |         log(`easing ${width}`, { code: g[code], glyph: g[`${code} + svg`].centre, chip, text });
+    > 126 |         expect(g[code].ellipsis).toBe(false);
+          |                                  ^
+      127 |         expect(g[code].hidden).toBe(false);
+      128 |         expect(g[`${code} + svg`].centre).toBeGreaterThanOrEqual(g[code].line1[0]);
+      129 |         expect(g[`${code} + svg`].centre).toBeLessThanOrEqual(g[code].line1[1]);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack/tests-visual/surfaces1121/r3.spec.ts:126:34
+
+    Error Context: tests-visual/test-results/surfaces1121-r3-easing-·-t-06a67-le-its-copy-glyph-on-line-1-chromium-phone/error-context.md
+
+
+[129/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it
+
+[WebServer] 1:11:52 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it
+S1 focus-outside dialog {"frames":24,"during":["outside"],"end":"outside"}
+
+[130/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it
+
+[WebServer] 1:11:53 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it
+S1 focus-outside sheet {"frames":29,"during":["outside"],"end":"outside"}
+
+[131/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion)
+
+[WebServer] 1:11:54 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal dialog leaves focus where the person put it (Reduce Motion)
+S1 focus-outside dialog reduce {"frames":21,"during":["outside"],"end":"outside"}
+
+[132/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion)
+
+[WebServer] 1:11:55 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:16:5 › focus outside · a non-modal sheet leaves focus where the person put it (Reduce Motion)
+S1 focus-outside sheet reduce {"frames":20,"during":["outside"],"end":"outside"}
+
+[133/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:38:1 › card listen · a header without shrink adds no scroll listener; a shrinking one listens on its host
+S1 card-listen {"listens":{"document":0,"window":0,"host":1},"condensed":"true"}
+
+[134/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:54:1 › card anchor · a stuck shrinking header holds the host's scroll across its thresholds
+S1 card-anchor {"anchor":"none","flips":2,"moved":0,"firstMoved":[]}
+
+[135/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:92:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:92:1 › shell floor · a detached Configurator with 16 px margins stays inside a 345 px column
+S1 shell-floor block 345 {"column":[0,345],"shell":[16,329],"width":313,"min":"0px"}
+
+[136/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a block 600 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a block 600 px wide
+S1 shell-floor block 600 {"column":[0,600],"shell":[16,584],"width":568,"min":"0px"}
+
+[137/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 600 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 600 px wide
+S1 shell-floor center 600 {"column":[0,600],"shell":[140,460],"width":320,"min":"auto"}
+
+[138/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a row 600 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a row 600 px wide
+S1 shell-floor row 600 {"column":[0,600],"shell":[16,336],"width":320,"min":"auto"}
+
+[139/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 345 px wide
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:101:5 › shell floor · the studio keeps its floor in a center 345 px wide
+S1 shell-floor center 345 {"column":[0,345],"shell":[12.5,332.5],"width":320,"min":"auto"}
+
+[140/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal dialog returns focus to its opener
+
+[WebServer] 1:11:58 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal dialog returns focus to its opener
+S1 focus-back modal dialog {"took":"inner","end":"opener"}
+
+[141/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal sheet returns focus to its opener
+
+[WebServer] 1:11:59 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a modal sheet returns focus to its opener
+S1 focus-back modal sheet {"took":"inner","end":"opener"}
+
+[142/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal dialog returns focus to its opener
+
+[WebServer] 1:12:00 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal dialog returns focus to its opener
+S1 focus-back non-modal dialog {"took":"inner","end":"opener"}
+
+[143/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal sheet returns focus to its opener
+
+[WebServer] 1:12:01 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:114:9 › focus back · Escape from a field in a non-modal sheet returns focus to its opener
+S1 focus-back non-modal sheet {"took":"inner","end":"opener"}
+
+[144/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:134:1 › toast · a bottom toast sits at the bottom of the screen
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:134:1 › toast · a bottom toast sits at the bottom of the screen
+S1 toast bottom-right {"top":721.78125,"bottom":828,"left":16,"right":374,"vh":844,"vw":390}
+
+[145/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:147:1 › toast · a top toast sits at the top of the screen
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:147:1 › toast · a top toast sits at the top of the screen
+S1 toast top-right {"top":16,"bottom":122.21875,"vh":844}
+
+[146/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:160:1 › truncate · a display heading that wears truncate stays on one line
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:160:1 › truncate · a display heading that wears truncate stays on one line
+S1 truncate {"height":58.359375,"oneLine":58.359375,"whiteSpace":"nowrap","mode":"nowrap","style":"balance","lineStyle":"balance","overflow":true}
+
+[147/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:182:1 › opaque · a glass rung at level 0 samples no backdrop
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:182:1 › opaque · a glass rung at level 0 samples no backdrop
+S1 opaque {"self":["none","color(srgb 0.994 0.96 0.926)"],"under":["none","color(srgb 0.994 0.96 0.926)"],"live":["blur(20px) saturate(1.5)","color(srgb 0.20397 0.148263 0.0829736 / 0.18)"],"shell":"none","regions":[["configurator-stage","none","color(srgb 0.994 0.96 0.926)"],["configurator-aside","none","color(srgb 0.994 0.96 0.926)"]]}
+
+[148/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:205:1 › card press · a resting Card runs no shadow or edge transition from a focus or press inside it
+S1 card-press {"rest":[],"option":["option:box-shadow"]}
+
+[149/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the condense, never jumps
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the condense, never jumps
+S1 title-glide condense {"before":57.7,"after":48.6,"first":0.012500000000002842,"largest":0.7000000000000028,"path":[57.7,57.7,57.6,57.5,57.4,57.2,56.9,56.5]}
+
+[150/150] [chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the release, never jumps
+[chromium-phone] › tests-visual/surfaces1121/s1.spec.ts:238:5 › title glide · the condensing title's centre travels on the release, never jumps
+S1 title-glide release {"before":48.6,"after":57.5,"first":0.06198692321777344,"largest":0.7000000000000028,"path":[48.5,48.5,48.6,48.7,48.8,49,49.3,49.7]}
+
+  21 failed
+    [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px row with 16 px margins stays inside it 
+    [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid stays inside it 
+    [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px grid with 16 px margins stays inside it 
+    [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr stays inside it 
+    [chromium-phone] › tests-visual/surfaces1121/c1.spec.ts:16:9 › narrow · a detached studio in a 288 px fr with 16 px margins stays inside it 
+    [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier 
+    [chromium-phone] › tests-visual/surfaces1121/c2.spec.ts:37:5 › inside · what samples a backdrop inside an opaque plate and Card's opaque tier (dark) 
+    [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics today: "Physics" beside bake in a 260 px header 
+    [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Physics in O-138's frame: "Physics" beside to in a 260 px header 
+    [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf Stagger: "Stagger" beside reel in a 260 px header 
+    [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · kf matrix: "Transform matrix" beside icon in a 260 px header 
+    [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:115:9 › kf · O-138's third title: "Spring Keyframes" beside to in a 260 px header 
+    [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 340 px column: nothing shown overlaps the action or chevron or runs past its track 
+    [chromium-phone] › tests-visual/surfaces1121/c3.spec.ts:133:5 › overlap · the lane's layer in a 220 px column: nothing shown overlaps the action or chevron or runs past its track 
+    [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 800 px column sits inline, never ellipsizes, its action and chevron on line 1 
+    [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 340 px column sits stacked, never ellipsizes, its action and chevron on line 1 
+    [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:76:5 › layer · a ConfiguratorLayer header in a 220 px column sits stacked, never ellipsizes, its action and chevron on line 1 
+    [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 420 px column never ellipsize, its reset on line 1 
+    [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:97:5 › row · a ConfiguratorRow's labels in a 220 px column never ellipsize, its reset on line 1 
+    [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 358 px column shows whole, its copy glyph on line 1 
+    [chromium-phone] › tests-visual/surfaces1121/r3.spec.ts:115:5 › easing · the picker's literal in a 240 px column shows whole, its copy glyph on line 1 
+  129 passed (1.0m)

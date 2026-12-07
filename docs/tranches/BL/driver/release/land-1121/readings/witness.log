@@ -1,0 +1,78 @@
+== build 00:55:31
+  page slim rc=0 00:57:42
+  page w-src rc=0 00:57:46
+  page w-src rc=0 00:57:52
+  page slim-r4 rc=0 00:57:56
+  sheets page rc=0 00:58:02
+== build done 00:58:02
+== chromium 00:58:02
+fold chromium
+  rc=0 chromium-light-full.log 00:59:57
+  rc=0 chromium-dark-reduce.log 01:00:55
+menus chromium
+  rc=0 chromium-seat.log 01:02:01
+  rc=0 chromium-fade.log 01:02:09
+controls chromium
+  rc=0 chromium-light.log 01:03:32
+  rc=0 chromium-dark.log 01:04:10
+  rc=0 chromium-reduce.log 01:04:46
+reduced chromium
+  rc=0 lane-chromium.log 01:09:44
+  rc=0 c4-chromium.log 01:10:25
+sheets chromium
+  rc=0 chromium.log 01:11:02
+surfaces chromium
+  rc=1 chromium-phone.log 01:12:11
+    Error: expect(received).toBeLessThanOrEqual(expected)
+    Error: expect(received).toBeLessThanOrEqual(expected)
+    Error: expect(received).toBeLessThanOrEqual(expected)
+ 21 failed  129 passed (1.0m) 
+  rc=1 chromium-desktop.log 01:13:18
+    Error: expect(received).toBeLessThanOrEqual(expected)
+    Error: expect(received).toBeLessThanOrEqual(expected)
+    Error: expect(received).toBeLessThanOrEqual(expected)
+ 21 failed  129 passed (1.0m) 
+demo chromium
+  rc=0 mark-chromium.log 01:14:08
+  rc=0 served.txt 01:14:45
+== chromium done 01:14:45
+== webkit bundle queued 01:14:45
+[guarded] waiting for the 'webkit' lock
+== webkit 01:48:05
+fold webkit
+  rc=0 webkit-dark-reduce.log 01:50:01
+  rc=0 webkit-light-full.log 01:50:57
+menus webkit
+  rc=0 webkit-seat.log 01:51:49
+  rc=0 webkit-fade.log 01:51:54
+controls webkit
+  rc=0 webkit-light.log 01:53:15
+    "error": "Error: browserContext.newCDPSession: CDP session is only available in Chromium"
+  rc=0 webkit-dark.log 01:53:53
+  rc=0 webkit-reduce.log 01:54:28
+reduced webkit
+  rc=0 lane-webkit.log 02:00:19
+06:59:40 c2-route|stack|light|no-preference 15354ms ERROR TimeoutError: page.goto: Timeout 15000ms exceeded.
+  rc=0 c4-webkit.log 02:00:57
+sheets webkit
+  rc=0 webkit.log 02:01:31
+surfaces webkit
+  rc=1 webkit-phone.log 02:03:17
+    Error: expect(received).toBeLessThanOrEqual(expected)
+    Error: expect(received).toBeLessThanOrEqual(expected)
+    Error: expect(received).toBeLessThanOrEqual(expected)
+ 22 failed  128 passed (1.8m) 
+  rc=1 webkit-desktop.log 02:05:05
+    Error: expect(received).toBeLessThanOrEqual(expected)
+    Error: expect(received).toBeLessThanOrEqual(expected)
+    Error: expect(received).toBeLessThanOrEqual(expected)
+ 22 failed  128 passed (1.8m) 
+demo webkit
+  rc=0 mark-webkit.log 02:05:53
+== webkit done 02:05:53
+webkit bundle rc=0 02:05:59
+== webkit again queued 02:10:31
+[guarded] waiting for the 'webkit' lock
+  rc=0 c2route-webkit.log 02:27:01
+  rc=0 diag-phase-webkit.log 02:27:17
+webkit again rc=0 02:27:22

@@ -1,0 +1,122 @@
+accordion: cure 40
+aurora: cure 16
+c-ctl: cure 24
+c-ground: cure 16
+c-vsi: cure 16
+c-vtd: cure 16
+c2-kf: cure 4
+c2-named: cure 4
+c2-route: base 2, cure 2
+  reduce light run: head finished 0 ms; no animation | cure finished 180 ms; new(c2-card) -ua-mix-blend-mode-plus-lighter 150; new(c2-card) -ua-view-transition-fade-in 150; new(root) gl-vt-fade-in 150; old(c2-card) -ua-mix-blend-mode-plus-lighter 150; old(c2-card) -ua-view-transition-fade-out 150; old(root) gl-vt-fade-out 150 | base finished 0 ms; no animation -> base
+  reduce dark run: head finished 0 ms; no animation | cure finished 180 ms; new(c2-card) -ua-mix-blend-mode-plus-lighter 150; new(c2-card) -ua-view-transition-fade-in 150; new(root) gl-vt-fade-in 150; old(c2-card) -ua-mix-blend-mode-plus-lighter 150; old(c2-card) -ua-view-transition-fade-out 150; old(root) gl-vt-fade-out 150 | base finished 0 ms; no animation -> base
+c3-overlap: cure 4
+c3-strip: base 37, cure 243
+  reduce light equal.glass.firstMid: head True | cure False | base True -> base
+  reduce light equal.glass.midLast: head True | cure False | base True -> base
+  reduce light equal.overlap.beforeFirst: head True | cure False | base True -> base
+  reduce light equal.overlap.firstMid: head True | cure False | base True -> base
+  reduce light equal.overlap.lastAfter: head True | cure False | base True -> base
+  reduce light equal.overlap.midLast: head True | cure False | base True -> base
+  reduce light stats.first.overlap.rgb[0]: head 230 | cure 0 | base 230 -> base
+  reduce light stats.first.overlap.rgb[1]: head 200 | cure 160 | base 200 -> base
+  reduce light stats.last.overlap.rgb[0]: head 230 | cure 1 | base 230 -> base
+  reduce light stats.last.overlap.rgb[1]: head 200 | cure 160 | base 200 -> base
+  reduce light stats.mid.overlap.rgb[0]: head 230 | cure 1 | base 230 -> base
+  reduce light stats.mid.overlap.rgb[1]: head 200 | cure 161 | base 200 -> base
+  reduce light steps.start.held[len]: head None | cure 10 | base None -> base
+  reduce light steps.start.marked: head False | cure True | base False -> base
+  reduce light steps.toEnd.held: head 0 | cure 10 | base 0 -> base
+  reduce light steps.toEnd.marked: head False | cure True | base False -> base
+  reduce light steps.toMid.held: head 0 | cure 10 | base 0 -> base
+  reduce light steps.toMid.marked: head False | cure True | base False -> base
+  reduce dark equal.glass.firstMid: head True | cure False | base True -> base
+  reduce dark equal.glass.lastAfter: head True | cure False | base True -> base
+  reduce dark equal.glass.midLast: head True | cure False | base True -> base
+  reduce dark equal.overlap.beforeFirst: head True | cure False | base True -> base
+  reduce dark equal.overlap.firstMid: head True | cure False | base True -> base
+  reduce dark equal.overlap.lastAfter: head True | cure False | base True -> base
+  reduce dark equal.overlap.midLast: head True | cure False | base True -> base
+  reduce dark stats.first.overlap.rgb[0]: head 230 | cure 0 | base 230 -> base
+  reduce dark stats.first.overlap.rgb[1]: head 200 | cure 160 | base 200 -> base
+  reduce dark stats.last.overlap.rgb[0]: head 230 | cure 1 | base 230 -> base
+  reduce dark stats.last.overlap.rgb[1]: head 200 | cure 160 | base 200 -> base
+  reduce dark stats.mid.overlap.rgb[0]: head 230 | cure 1 | base 230 -> base
+  reduce dark stats.mid.overlap.rgb[1]: head 200 | cure 161 | base 200 -> base
+  reduce dark steps.start.held[len]: head None | cure 10 | base None -> base
+  reduce dark steps.start.marked: head False | cure True | base False -> base
+  reduce dark steps.toEnd.held: head 0 | cure 10 | base 0 -> base
+  reduce dark steps.toEnd.marked: head False | cure True | base False -> base
+  reduce dark steps.toMid.held: head 0 | cure 10 | base 0 -> base
+  reduce dark steps.toMid.marked: head False | cure True | base False -> base
+c4-fhdr: base 27, cure 175
+  reduce light equal.header.firstMid: head True | cure False | base True -> base
+  reduce light equal.header.lastAfter: head True | cure False | base True -> base
+  reduce light equal.header.midLast: head True | cure False | base True -> base
+  reduce light steps.start.held[0]: head None | cure gl-vt-fade-in::view-transition-new(root) | base None -> base
+  reduce light steps.start.held[1]: head None | cure gl-vt-fade-out::view-transition-old(root) | base None -> base
+  reduce light steps.start.marked: head False | cure True | base False -> base
+  reduce light steps.start.pics.oldAnim: head none | cure -ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter | base none -> base
+  reduce light steps.start.pics.oldDisplay: head block | cure none | base block -> base
+  reduce light steps.toEnd.marked: head False | cure True | base False -> base
+  reduce light steps.toEnd.pics.oldAnim: head none | cure -ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter | base none -> base
+  reduce light steps.toEnd.pics.oldDisplay: head block | cure none | base block -> base
+  reduce light steps.toMid.marked: head False | cure True | base False -> base
+  reduce light steps.toMid.pics.oldAnim: head none | cure -ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter | base none -> base
+  reduce light steps.toMid.pics.oldDisplay: head block | cure none | base block -> base
+  reduce dark equal.header.lastAfter: head True | cure False | base True -> base
+  reduce dark equal.header.midLast: head True | cure False | base True -> base
+  reduce dark steps.start.held[0]: head None | cure gl-vt-fade-in::view-transition-new(root) | base None -> base
+  reduce dark steps.start.held[1]: head None | cure gl-vt-fade-out::view-transition-old(root) | base None -> base
+  reduce dark steps.start.marked: head False | cure True | base False -> base
+  reduce dark steps.start.pics.oldAnim: head none | cure -ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter | base none -> base
+  reduce dark steps.start.pics.oldDisplay: head block | cure none | base block -> base
+  reduce dark steps.toEnd.marked: head False | cure True | base False -> base
+  reduce dark steps.toEnd.pics.oldAnim: head none | cure -ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter | base none -> base
+  reduce dark steps.toEnd.pics.oldDisplay: head block | cure none | base block -> base
+  reduce dark steps.toMid.marked: head False | cure True | base False -> base
+  reduce dark steps.toMid.pics.oldAnim: head none | cure -ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter | base none -> base
+  reduce dark steps.toMid.pics.oldDisplay: head block | cure none | base block -> base
+cb: cure 24
+deck: cure 40
+deck-clocks: cure 24
+dialog: base 2, cure 46
+  reduce light open plate.opacity: head 0->1 mid=16 ms=217 step=0.16 gap=42 | cure 0->1 mid=17 ms=217 step=0.09 gap=67 | base 0->1 mid=17 ms=232 step=0.14 gap=49 -> base
+  reduce dark open plate.opacity: head 0->1 mid=16 ms=208 step=0.14 gap=42 | cure 0->1 mid=16 ms=157 step=0.12 gap=25 | base 0->1 mid=17 ms=224 step=0.15 gap=33 -> base
+dock-ps: cure 24
+dock-vf: cure 8
+dock-vs: cure 14
+dsheet: cure 47, differs 1
+  reduce dark open plate.opacity: head 0->1 mid=7 ms=190 step=0.25 gap=33 | cure 0->1 mid=7 ms=175 step=0.19 gap=35 | base 0->1 mid=10 ms=258 step=0.19 gap=58 -> differs
+expand: cure 55, differs 1
+  no-preference light close panel.opacity: head 1->0.0473186->1 out: mid=13 ms=118 gap=10; back: mid=0 ms=8 | cure 1->0.00664089->1 out: mid=14 ms=125 gap=8; back: mid=0 ms=8 | base 1->0.00700833->1 out: mid=14 ms=125 gap=10; back: mid=0 ms=8 -> differs
+fadeless: cure 24
+field: cure 20
+le: cure 20
+menurow: cure 40
+pair: cure 40
+route-bare: base 2, cure 2
+  reduce light run: head finished 0 ms; no animation | cure finished 160 ms; new(root) gl-vt-fade-in 150; old(root) gl-vt-fade-out 150 | base finished 0 ms; no animation -> base
+  reduce dark run: head finished 0 ms; no animation | cure finished 180 ms; new(root) gl-vt-fade-in 150; old(root) gl-vt-fade-out 150 | base finished 0 ms; no animation -> base
+scrim: cure 16
+sheet: cure 47, differs 1
+  reduce dark close plate.opacity: head 1->2.79397e-10 mid=10 ms=167 step=0.20 gap=27 | cure 1->2.79397e-10 mid=13 ms=175 step=0.13 gap=24 | base 1->2.79397e-10 mid=16 ms=225 step=0.12 gap=25 -> differs
+specular: cure 8
+staff: cure 8
+submenu: cure 20
+tab: cure 16
+theme: cure 20
+toggle: cure 40
+toggle-still: cure 20
+tooltip: cure 48
+trig: cure 8
+vt-cb: base 2, cure 22
+  reduce light zoomCb vt: head no transition | cure new(root) gl-vt-fade-in 150; old(root) gl-vt-fade-out 150; old(row-Alder) -ua-view-transition-fade-out 150; old(row-Birch) -ua-view-transition-fade-out 150; old(row-Cedar) -ua-view-transition-fade-out 150; old(row-Dogwood) -ua-view-transition-fade-out 150 | base no transition -> base
+  reduce dark zoomCb vt: head no transition | cure new(root) gl-vt-fade-in 150; old(root) gl-vt-fade-out 150; old(row-Alder) -ua-view-transition-fade-out 150; old(row-Birch) -ua-view-transition-fade-out 150; old(row-Cedar) -ua-view-transition-fade-out 150; old(row-Dogwood) -ua-view-transition-fade-out 150 | base no transition -> base
+vt-rerank: base 2, cure 10
+  reduce light rerank vt: head no transition | cure new(root) gl-vt-fade-in 150; new(row-Alder) -ua-mix-blend-mode-plus-lighter 150; new(row-Alder) -ua-view-transition-fade-in 150; new(row-Birch) -ua-mix-blend-mode-plus-lighter 150; new(row-Birch) -ua-view-transition-fade-in 150; new(row-Cedar) -ua-mix-blend-mode-plus-lighter 150; new(row-Cedar) -ua-view-transition-fade-in 150; new(row-Dogwood) -ua-mix-blend-mode-plus-lighter 150; new(row-Dogwood) -ua-view-transition-fade-in 150; old(root) gl-vt-fade-out 150; old(row-Alder) -ua-mix-blend-mode-plus-lighter 150; old(row-Alder) -ua-view-transition-fade-out 150; old(row-Birch) -ua-mix-blend-mode-plus-lighter 150; old(row-Birch) -ua-view-transition-fade-out 150; old(row-Cedar) -ua-mix-blend-mode-plus-lighter 150; old(row-Cedar) -ua-view-transition-fade-out 150; old(row-Dogwood) -ua-mix-blend-mode-plus-lighter 150; old(row-Dogwood) -ua-view-transition-fade-out 150 | base no transition -> base
+  reduce dark rerank vt: head no transition | cure new(root) gl-vt-fade-in 150; new(row-Alder) -ua-mix-blend-mode-plus-lighter 150; new(row-Alder) -ua-view-transition-fade-in 150; new(row-Birch) -ua-mix-blend-mode-plus-lighter 150; new(row-Birch) -ua-view-transition-fade-in 150; new(row-Cedar) -ua-mix-blend-mode-plus-lighter 150; new(row-Cedar) -ua-view-transition-fade-in 150; new(row-Dogwood) -ua-mix-blend-mode-plus-lighter 150; new(row-Dogwood) -ua-view-transition-fade-in 150; old(root) gl-vt-fade-out 150; old(row-Alder) -ua-mix-blend-mode-plus-lighter 150; old(row-Alder) -ua-view-transition-fade-out 150; old(row-Birch) -ua-mix-blend-mode-plus-lighter 150; old(row-Birch) -ua-view-transition-fade-out 150; old(row-Cedar) -ua-mix-blend-mode-plus-lighter 150; old(row-Cedar) -ua-view-transition-fade-out 150; old(row-Dogwood) -ua-mix-blend-mode-plus-lighter 150; old(row-Dogwood) -ua-view-transition-fade-out 150 | base no transition -> base
+vt-zoom: base 4, cure 20
+  reduce light zoom vt: head no transition | cure new(root) gl-vt-fade-in 150; old(root) gl-vt-fade-out 150; old(row-Alder) -ua-view-transition-fade-out 150; old(row-Birch) -ua-view-transition-fade-out 150; old(row-Cedar) -ua-view-transition-fade-out 150; old(row-Dogwood) -ua-view-transition-fade-out 150 | base no transition -> base
+  reduce light back vt: head no transition | cure new(root) gl-vt-fade-in 150; new(row-Alder) -ua-view-transition-fade-in 150; new(row-Birch) -ua-view-transition-fade-in 150; new(row-Cedar) -ua-view-transition-fade-in 150; new(row-Dogwood) -ua-view-transition-fade-in 150; old(root) gl-vt-fade-out 150 | base no transition -> base
+  reduce dark zoom vt: head no transition | cure new(root) gl-vt-fade-in 150; old(root) gl-vt-fade-out 150; old(row-Alder) -ua-view-transition-fade-out 150; old(row-Birch) -ua-view-transition-fade-out 150; old(row-Cedar) -ua-view-transition-fade-out 150; old(row-Dogwood) -ua-view-transition-fade-out 150 | base no transition -> base
+  reduce dark back vt: head no transition | cure new(root) gl-vt-fade-in 150; new(row-Alder) -ua-view-transition-fade-in 150; new(row-Birch) -ua-view-transition-fade-in 150; new(row-Cedar) -ua-view-transition-fade-in 150; new(row-Dogwood) -ua-view-transition-fade-in 150; old(root) gl-vt-fade-out 150 | base no transition -> base

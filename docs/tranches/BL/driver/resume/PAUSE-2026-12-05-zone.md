@@ -275,3 +275,9 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - **02:41, the desk dropped to 2 seats; its print kit is done.** Glass resumed the rings lane from its run id, at build 2.
   - Glass holds 4: the capsule fission (build 2, after critic 1's one item: a popover opened from a capsule seat stays open over the hidden seat after the fold), the landing (build 1), the dock lane (build 4, after critic 3 held with one item: row 01's lines overclaim for a run scrolled to its end) and rings.
   - Still paused: the tenth dock pass, the API lane and T-17.
+- **The 11.2.1 landing** (`wf_2ca1f578-23d`, ended 03:10) holds after two record fixes.
+  - release/11.2.1 in ~/Programming/.glass-release-1121 carries 68 rows at one commit each, the boot-graph ceiling, the version and CHANGELOG, and the ratchet (3,254,548). The orchestrator added the CHANGELOG's corrected reduced-motion lead on top, at ac9de04cd.
+  - Every row reads as its lane's cure in both engines. The critic's own archive matches the branch file for file. 63 of the 68 rows match their patches exactly; the other 5 differ only by the corrections the lanes named.
+  - Nothing is pushed.
+  - The capsule fission, the dock lane and rings land on the branch as they close. Then the release seat runs.
+- **03:10, the tenth dock pass resumed** from its run id in the landing's seat, at harness-10. Glass holds 4: the fission, the dock lane, rings and the tenth pass. The desk holds 2.
