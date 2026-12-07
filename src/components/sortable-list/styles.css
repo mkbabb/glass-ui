@@ -153,6 +153,16 @@
         pointer-events: none;
     }
 
+    /* A drop lands where it is let go (drag.ts, `landStill`): the gap closes with no travel,
+       and the receiving list's fill still fades. */
+    .sortable-list[data-sortable-landing] {
+        transition: background-color var(--spring-press-duration) var(--spring-press);
+    }
+
+    .sortable-list[data-sortable-landing] .sortable-item {
+        transition: none;
+    }
+
     /* A cancel is a reversal, not a proposal: the vacancy closes on the shorter row. */
     .sortable-list[data-sortable-closing] .sortable-item {
         transition-duration: var(--spring-press-duration);
