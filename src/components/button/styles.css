@@ -49,7 +49,9 @@
         min-block-size: var(--button-size);
         align-items: center;
         justify-content: center;
-        gap: var(--space-atom);
+        /* The gap, named so the in-flight mark's slot can take it back while it opens. */
+        --_button-gap: var(--space-atom);
+        gap: var(--_button-gap);
         padding-inline: calc(var(--button-size) / 2 - var(--space-residue));
         /* ONE geometry for every cell. The edge is present and transparent at rest so
            a toned command re-points its COLOUR alone — an edge that exists only on the
@@ -120,10 +122,42 @@
     }
 
     /* The in-flight mark rides the glyph rung, so it occupies the label slot a leading
-       icon would and inherits the label ink through `currentColor`. */
+       icon would and inherits the label ink through `currentColor`.
+       Its slot opens when the work starts and closes when it ends, on the ring's own
+       clocks (`dot-ring.css`): from no width, with the gap after it taken back, so the
+       label moves by the mark and its gap over the fission instead of in one frame. The
+       ring fills the slot, so it grows and shrinks with it, and on the way out the
+       register's leave arms fade it and draw its mass home. Every leg is a transition,
+       so work that starts again during the leave turns the slot back from where it is.
+       The slot is its own box because in Playwright's WebKit the element that runs the
+       ring's keyframes did not transition its width or its margin. */
     .button > .button-mark {
         flex: none;
+        display: inline-flex;
+        justify-content: center;
         inline-size: var(--ui-glyph);
+        transition:
+            opacity var(--spring-dock-exit-duration) var(--exit-curve),
+            inline-size var(--spring-dock-duration) var(--spring-dock),
+            margin-inline-end var(--spring-dock-duration) var(--spring-dock);
+    }
+
+    .button-mark > .glass-dot-ring {
+        flex: none;
+        inline-size: 100%;
+    }
+
+    .button > .button-mark.glass-dot-ring-enter-from,
+    .button > .button-mark.glass-dot-ring-leave-to {
+        inline-size: 0;
+        margin-inline-end: calc(-1 * var(--_button-gap));
+    }
+
+    .button > .button-mark.glass-dot-ring-leave-active {
+        transition:
+            opacity var(--spring-dock-exit-duration) var(--exit-curve),
+            inline-size var(--spring-dock-exit-duration) var(--exit-curve),
+            margin-inline-end var(--spring-dock-exit-duration) var(--exit-curve);
     }
 
     /* ── The emphasis ladder — three channels, one rung each ──────────────────
@@ -303,13 +337,13 @@
     /* ── The box axis — four rungs, one derived pad, one gap pair, three type faces ── */
     .button[data-size="xs"] {
         --button-size: var(--control-h-xs);
-        gap: var(--space-residue);
+        --_button-gap: var(--space-residue);
         font-size: var(--control-text-sm);
     }
 
     .button[data-size="sm"] {
         --button-size: var(--control-h-sm);
-        gap: var(--space-residue);
+        --_button-gap: var(--space-residue);
         font-size: var(--control-text-sm);
     }
 
@@ -352,5 +386,30 @@
        which no cursor can resolve through. */
     .button[data-loading] {
         cursor: progress;
+    }
+}
+
+/* Under reduced motion the mark's slot still eases its width, so neither the label nor a
+   neighbour moves in one frame, and the ring fades in and out at its full size, open and
+   still. Both ways ride the ring's exit clock held to 150 ms, on `--exit-curve`. In the
+   reduced-motion layer, whose zero clock these rules outweigh
+   (utilities/a11y-overrides.css), so a site's own rule outside any layer still wins. */
+@layer reduced-motion {
+    @media (prefers-reduced-motion: reduce) {
+        .button > .button-mark {
+            overflow: clip;
+            transition-property: opacity, inline-size, margin-inline-end;
+            transition-duration: min(var(--spring-dock-exit-duration), 150ms);
+            transition-timing-function: var(--exit-curve);
+        }
+
+        .button > .button-mark.glass-dot-ring-enter-from {
+            opacity: 0;
+        }
+
+        .button-mark > .glass-dot-ring {
+            inline-size: var(--ui-glyph);
+            --dot-ring-extent: 1;
+        }
     }
 }

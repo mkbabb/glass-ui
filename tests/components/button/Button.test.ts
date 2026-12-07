@@ -23,6 +23,9 @@ const BASE = "src/styles/utilities/base.css";
 const read = (path: string): string => readFileSync(path, "utf8");
 /** The declarations only — a rule quoted inside a comment is not a rule. */
 const live = (path: string): string => read(path).replace(/\/\*[\s\S]*?\*\//g, "");
+/** Past Vue's next frame and the end of a transition that measures no clock. */
+const frames = (): Promise<void> =>
+    new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done))));
 
 describe("Button — the command contract", () => {
     it("defaults to an ordinary native command", () => {
@@ -243,7 +246,48 @@ describe("Button §5 STATE — three states that differ", () => {
 
         await wrapper.setProps({ loading: false });
         expect(button.attributes("aria-busy")).toBeUndefined();
-        expect(button.find(".glass-dot-ring").exists()).toBe(false);
+        // The mark leaves under its <Transition>, the clock its slot closes on, and is
+        // hidden once the leave ends.
+        const mark = button.get(".button-mark");
+        expect(mark.classes()).toContain("glass-dot-ring-leave-active");
+        await frames();
+        expect((mark.element as HTMLElement).style.display).toBe("none");
+    });
+
+    it("work that starts again while the mark leaves turns the same mark back", async () => {
+        const wrapper = mount(Button, { slots: { default: "Saving" } });
+        const button = wrapper.get("button");
+        expect(button.find(".button-mark").exists()).toBe(false);
+
+        await wrapper.setProps({ loading: true });
+        const mark = button.get(".button-mark").element;
+        const ring = button.get(".glass-dot-ring").element;
+        expect(mark.classList).toContain("glass-dot-ring-enter-from");
+        await frames();
+
+        await wrapper.setProps({ loading: false });
+        expect(mark.classList).toContain("glass-dot-ring-leave-active");
+        await wrapper.setProps({ loading: true });
+        // The same slot and ring, out of the leave: a new one would open from no width
+        // and move the label back by what the leaving one still held.
+        expect(button.findAll(".glass-dot-ring")).toHaveLength(1);
+        expect(button.get(".button-mark").element).toBe(mark);
+        expect(button.get(".glass-dot-ring").element).toBe(ring);
+        expect(mark.classList).not.toContain("glass-dot-ring-leave-active");
+        expect(mark.classList).not.toContain("glass-dot-ring-leave-to");
+        await frames();
+        expect((mark as HTMLElement).style.display).not.toBe("none");
+    });
+
+    it("an asChild command that is loading stays its child and shows no mark", () => {
+        const wrapper = mount({
+            components: { Button },
+            template: '<Button as-child loading><a href="/docs">Docs</a></Button>',
+        });
+        const link = wrapper.get("a");
+        expect(link.attributes("data-slot")).toBe("button");
+        expect(link.attributes("aria-busy")).toBe("true");
+        expect(wrapper.find(".glass-dot-ring").exists()).toBe(false);
     });
 
     it("a loading command still refuses to activate — including a form submit", () => {
@@ -272,8 +316,9 @@ describe("Button §5 STATE — three states that differ", () => {
     it("the surface cross-fade survives reduced motion", () => {
         // HEAD zeroed the WHOLE list under PRM on a component that declared no
         // transition of its own, so the rule existed only to clobber the composed
-        // surface legs that `base.css`'s own doctrine says survive PRM. The one
-        // reduced-motion rule here re-points the press's fill and leaves the list alone.
+        // surface legs that `base.css`'s own doctrine says survive PRM. The press's
+        // reduced-motion rule re-points its fill and leaves the list alone; the other
+        // eases the in-flight mark's slot (the next case).
         const css = live(STYLES);
         const prm = [...css.matchAll(/@media \(prefers-reduced-motion: reduce\)/g)].map((m) => {
             let depth = 0;
@@ -284,12 +329,29 @@ describe("Button §5 STATE — three states that differ", () => {
             }
             return css.slice(open);
         });
-        expect(prm).toHaveLength(1);
-        expect(prm[0]).not.toMatch(/transition/);
-        expect(prm[0]).toMatch(/--glass-veil-rung:/);
+        expect(prm).toHaveLength(2);
+        const press = prm.filter((block) => /--glass-veil-rung:/.test(block));
+        expect(press).toHaveLength(1);
+        expect(press[0]).not.toMatch(/transition/);
         const base = live(STYLES).match(/\.button\s*\{([\s\S]*?)\n    \}/);
         expect(base![1]).toMatch(/transition:[\s\S]*background-color/);
         expect(base![1]).toMatch(/scale var\(--transition-liquid-spatial-duration\)/);
+    });
+
+    it("under reduced motion the mark's slot eases its width and fades, in the reduced-motion layer", () => {
+        // The layer's zero clock would land the mark and its gap in one frame, moving the
+        // label and every neighbour; a rule in that layer outweighs it, and a site's own
+        // unlayered rule still outranks both.
+        const css = live(STYLES);
+        const layer = css.slice(css.indexOf("@layer reduced-motion"));
+        expect(layer).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
+        const slot = layer.match(/\.button > \.button-mark\s*\{([^}]*)\}/);
+        expect(slot![1]).toContain("transition-property: opacity, inline-size, margin-inline-end;");
+        expect(slot![1]).toContain("transition-duration: min(var(--spring-dock-exit-duration), 150ms);");
+        expect(slot![1]).toContain("transition-timing-function: var(--exit-curve);");
+        expect(layer).toMatch(/\.button-mark\.glass-dot-ring-enter-from\s*\{\s*opacity: 0;/);
+        // The ring keeps its size and stays open: nothing scales or fuses.
+        expect(layer).toMatch(/\.glass-dot-ring\s*\{[^}]*--dot-ring-extent: 1;/);
     });
 });
 
@@ -324,8 +386,10 @@ describe("Button §5 RUNG — four boxes, one derived pad, one gap pair, three f
         }
         // (b) every other pad and gap reads the rank series; no other calc, no breakpoint.
         expect(css).not.toMatch(/@media\s*\(max-width/);
+        // `gap` reads its rung through `--_button-gap`, which the loading mark's slot
+        // also reads; the rung itself is the `--_button-gap:` declarations.
         const others = (css.match(/(padding-inline|gap):[^;]*;/g) ?? []).filter(
-            (decl) => decl !== `padding-inline: ${STADIUM_PAD};`,
+            (decl) => decl !== `padding-inline: ${STADIUM_PAD};` && decl !== "gap: var(--_button-gap);",
         );
         expect(others.length).toBeGreaterThan(0);
         for (const decl of others) {
