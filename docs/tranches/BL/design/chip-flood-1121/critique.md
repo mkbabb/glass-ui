@@ -487,3 +487,247 @@ comments carry no ids.
     rebuilds a page.
 - `critic-r2/` (tools and `readings/`, with pictures) stays.
 - The build seat's `trees/t` is untouched.
+
+## Round 3
+
+Critic, round 3, 2026-12-07 from 09:42 to 10:16 EST by this Mac's clock. Model `claude-opus-5-5`.
+Nothing on any branch was changed, staged or committed.
+
+Read in full: `LANDING.md`, `ROOT.md`, `SITES.md`, `CHANGELOG-11.2.1.md`, `cure.patch` and `rows/0001…`
+(the same bytes, sha256 `21f804df…`), rounds 1 and 2 above, and the round 3 ask
+(`driver/bl-1121-chip-flood.js`, and the 08:31 line in `driver/resume/PAUSE-2026-12-05-zone.md`: every
+letter at 4.5:1 or above in dark, with the middle's strength yielding to the words; the rim whole;
+the light question named for the owner; S2; the head and rings hashes read again). Also the build
+seat's round 3 page and probe, the rings lane's round 5 LANDING and its value.js note, and the "Not
+yet" section of the landing's second part. From the house (apx/ui-r16 `dc150766c`, apx/ui-r17
+`756f7224f`): `tiles/chip.ts`, `tiles/css/rows.css`, `tiles/sheet_css.ts`, `core/sheet.ts`,
+`core/sheet.css`, `core/define.ts`, and the two renders.
+
+**Base.** release/11.2.1 at `63f2dc716` (08:55:32), read at 09:42 and again at 10:15, unmoved. The
+rings cure (`40c12c04…`) and this lane's cure (`21f804df…`) were unmoved at 10:15.
+
+**Tree.** `trees/c1`, reused. New branches:
+- `h3`: `base` and the head's delta outside `docs/` to `63f2dc716`, committed; its blobs match
+  `git ls-tree -r 63f2dc716` less `docs/`, one for one;
+- `rings5`: `git am` of the rings cure;
+- `row3`: `git am` of this lane's `cure.patch`.
+
+**Reads.** `critic-r3/`: the build seat's round 3 page (`tools/w`), `probe3.mjs` and `hfade3.mjs`,
+pointed at this tree, and my own `edge3.mjs`: for every selected Chip and its resting partner, the
+device pixels from each edge inward on the middle row and the centre column, and a cell's and an
+icon's corner diagonal. `run.sh` ran the reads, one run per engine; `units.sh` the unit files;
+`summ.py` makes the tables. Chromium 149.0.7827.55 and Playwright WebKit 26.5, headless, one browser
+per run, a fresh context per tree, scheme, width and mode, every page, context and browser closed in
+`finally`. `readings/guard.log` has each step:
+- Chromium ran 09:49-09:52;
+- WebKit queued at 09:52 under `guarded --exclusive webkit`, waited on the lock while two other
+  sessions' WebKit runs held it, was admitted at 10:08 and ran to 10:11;
+- the unit files ran 10:11-10:12, the house page's edge read at 10:12, and one trial (S1) at 10:13.
+
+No run was refused.
+
+### Verdict
+
+The row holds as a patch. On the current head, over the rings cure as it stands, every LANDING figure
+I read again stands in both engines:
+- the profile is RED on 11.2.1 and on rings and GREEN with the row, 29 selected Chips per scheme and
+  width;
+- every letter in dark reads 4.63:1 or more, and the house's names 6.82 to 7.01;
+- light, forced colours, the fade with motion on and under Reduce Motion, the ring, the units, the
+  bytes and the apply orders read as recorded.
+
+The cure is in the flood's own geometry, and its strength in dark is the one the 08:31 ask allows.
+There is no new public name, and the order (rings, then the row) is right.
+
+One claim in the note to the house is wrong (B1): it gives the house the step from rest of glass's
+own pills, not of its own. One effect of the inset in dark is not recorded (S1), and a one-line
+change avoids it. N1 to N5 are for the record.
+
+### Blocking
+
+**B1. SITES gives the house the step of glass's own pills, not of its pills.**
+- SITES: "On a dark band like yours its fill reads about 2 to 2.5:1 against an unlit pill's, where the
+  old middle read about 3 to 3.6:1, so lit and unlit still read apart."
+- Those are LANDING's `step` figures: glass's own pills at glass's own band in dark (25 %), on a
+  ground the colour of the house's card.
+- The house holds its band at 12 % in dark (`.dark .chip-form { --accent-band-strength: 12% }`,
+  `rows.css:241` on both live branches). Its tile sheet is unlayered (`sheet_css.ts`), so that rule
+  wins over glass's layered one, and the `house` page copies it.
+- Read on the `house` page: each lit pill's middle, and its ends, against the unlit Porch Light's
+  middle, WCAG ratio, dark (`c-profile.json`, `w-profile.json`):
+
+| Tree | Chromium, 390 and 1440 | WebKit, 390 and 1440 |
+|---|---|---|
+| 11.2.1 (v11.2.0's flood), middle / ends | 2.23-2.30 / 1.68-1.71 | 2.23-2.30 / 1.68-1.72 |
+| rings | the same | the same |
+| rings and the row, middle and ends | 1.62-1.67 | 1.63-1.67 |
+
+- So on the house's pills a lit pill now stands from an unlit one as 11.2.0's ends did, 1.6 to
+  1.7:1, not 2 to 2.5:1. The old middle was 2.2 to 2.3:1, not 3 to 3.6:1.
+- The note's closing question asks the house exactly this, so it should answer from its own figure.
+- **Ask.** SITES gives the house's figures, and LANDING's `step` adds the house's pills beside
+  glass's. The note can add that its names now read 6.8 to 7.0:1, so the 12 % it set against the old
+  light has room to rise if a lit pill should stand further from an unlit one. I did not read what
+  band that would take.
+
+### Should fix
+
+**S1. In dark the inset turns a selected Chip's lit rim into a darker hairline.**
+- The inset cures a light fault: there the wash over the rim clipped it to white. In dark nothing
+  clips. The rim's legs in dark are light (8 % white on the top, 6 % and 4 % of the page's light ink
+  at the bottom and on the left). On the rings rows the wash lay over them, so a selected Chip's top
+  edge read as a catch-light above its fill.
+- With the row the outer CSS pixel keeps the band and the legs without the wash, and reads below the
+  fill. `edge3`, mean channel, Chromium, 390, dark; the outer CSS pixel, then the pixels 1 to 3 px
+  inside:
+
+| Chip | rings | rings and the row |
+|---|---|---|
+| untoned pill on the page: top edge | 113-114, then 101-104 | 90, then 95-96 |
+| the same: left end / right end | 96-102, then 97-99 / 92-95, then 96-98 | 80-82, then 94-96 / 75-76, then 94-96 |
+| plant pill on the dark band: left / right end | 97, then 92 / 91, then 91-92 | 78, then 91 / 73, then 91 |
+| the house's plant pill (12 % band): left / right end | 72, then 72 / 70, then 73 | 63, then 72 / 57, then 72 |
+
+- Over every selected pill read in dark (27 per width), with the row the round ends' outer pixel
+  sits 7 to 14 levels below the fill at the left end and 14 to 21 at the right (no rim leg there),
+  at 390 and 1440, in Chromium and WebKit. On rings it sits 0 to 5 below. On the house's pills, 8 to
+  12 at the left and up to 18 at the right.
+- It is a hairline, and the edge still parts from the ground (LANDING's dark line holds). But in the
+  owner's default scheme a lit Chip now carries a darker outline where its glass edge was lit, and
+  LANDING, ROOT and SITES name only the light edge. Pictures, at six times:
+  `critic-r3/readings/shots/end-band-plant-{rings5,row3}-dark-390.png`.
+- **A trial**, injected over the row and not built in the tree (`c-trial-inset0.json`, Chromium,
+  dark, 390 and 1440): `inset: 0` in the dark rule that already sets `--_chip-flood: 25%`. The
+  pills' outer pixel comes back within 0 to 2 levels of the fill at both ends, and the top edge
+  reads 109 over 95-96 again. The wash inside is unchanged, so the profile and the words do not move.
+  Light keeps `inset: 1px` and its whole rim.
+- **Ask.** Either take the inset in light only, by that one declaration, read again in both engines,
+  or record the dark hairline in LANDING, ROOT and the note's list of what the house will see, with
+  the pictures, for the owner.
+
+### Notes
+
+- **N1. The rings lane's LANDING names an earlier cut of this row.** It reads this lane's
+  `cure.patch` as `77d876e8…` (08:56). The file is now `21f804df…` (09:01), the cut over the rings
+  cure `40c12c04…`, which the landing's second part also names. The landing should take the file as
+  it stands.
+- **N2. The dark step from rest, for glass's own pills.** With the row a selected pill reads 1.82 to
+  2.80:1 against its resting partner in both engines (2.53 to 4.11 on rings), under 3:1 for every
+  tone on every ground. The words still step from the muted ink to the page's ink. That is the cost
+  the 08:31 ask accepts, and LANDING states it. The owner should see it beside rider 1.
+- **N3. value.js.**
+  - The replica's easing tile reads 2.84:1 in dark with the row (2.77 in WebKit), and 2.08 to 2.45
+    on rings.
+  - value.js strokes each tile's curve in its own gradient's midpoint (`GradientEasingEditor.vue:150`,
+    `--motion-accent`), so no single figure stands for it.
+  - ROOT's rider 3 asks value.js's note to carry this. The only value.js note is the rings lane's,
+    which still says a dark selected tag reads "under 4:1 where the glow is brightest"; with the row
+    it reads 5.60 throughout. That note wants the row's figure and rider 3 once both land.
+- **N4. Where the 19 to 23 levels were read.** The note's figure is along the pill's middle line. The
+  house's render reads red 84 at the ends and 105 in the middle there (`plantspage-0-390-default.png`,
+  device row 67), while its own report read 82 and 91, off that line. "Along the middle of the
+  pill" would keep the two from looking at odds.
+- **N5. Two edges that hold.** In light every selected Chip read, deep green and the demo's tones
+  included, is white inside its rim with the row (mean channel 255), as the CHANGELOG says. A cell's
+  and an icon's corner keeps the same unwashed band as its sides (2 device pixels at 390, 1 at 1440),
+  so the inherited radius does not widen it.
+
+### What held
+
+All on `63f2dc716`, as `h3` (11.2.1, v11.2.0's flood), `rings5` and `row3`.
+
+**Apply** (scratch index in the tree):
+- the row alone over `h3` fails (`glass-chip.css:22`, `a11y-overrides.css:32`);
+- the rings cure, then the row, applies; so do the twelve rings rows in order, then the row;
+- less 145 or 236 the row fails; less 141, 143, 147 or 235 it applies; less any other row the rings
+  stack fails first;
+- sci70 (`6a3d937f…`) applies over the row.
+
+**The profile** (29 selected Chips per scheme and width; d long / short, worst sRGB channel):
+
+| Engine | Scheme, width | h3 and rings5 | row3 |
+|---|---|---|---|
+| Chromium | dark 1440 | 29 RED: 18.9-27.3 / 12.3-20.2 | 0.1-0.5 / ≤ 0.2 |
+| Chromium | dark 390 | 29 RED: 19.3-27.9 / 12.7-20.2 | 0.0-0.7 / ≤ 0.3 |
+| Chromium | light 1440, 390 | 16 RED: up to 22.4, 21.1 | 0.0 / 0.0 |
+| WebKit | dark 1440 | 29 RED: 18.9-27.1 / 12.3-19.9 | 0.1-0.4 / ≤ 0.5 |
+| WebKit | dark 390 | 29 RED: 19.1-27.9 / 12.6-20.2 | 0.1-0.5 / ≤ 0.5 |
+| WebKit | light 1440, 390 | 16 RED: up to 22.2, 21.1 | 0.0 / 0.0 |
+
+At rest the row changes nothing.
+
+**Words in dark** (lowest best letter pixel over the three grounds and both widths, Chromium /
+WebKit):
+- untoned 5.60 / 5.58; plant green 4.68 / 4.63, its icon's glyph 4.63 / 4.50 (rider 7's 4.497);
+- air 4.73, lamp 4.81, amber 5.00, Legendre 5.60, Fourier 5.93, deep green 6.27 (WebKit within 0.05);
+- the easing tile 2.84 / 2.77. On rings: untoned 4.18, plant green 3.39.
+
+Light reads the same on rings and with the row. The house's names in dark: plants 6.82, lamps 6.92
+to 7.01, the car 6.86, in both engines; 17.49 in light.
+
+**Forced colours** (Chromium): rings and the row read the same at every Chip, 21.00 best.
+
+**The fade** (`fade`, 390; flood steps, first → last frame in ms):
+
+| Engine | Motion | h3, rings5 | row3 |
+|---|---|---|---|
+| Chromium | on | 34, 62-76 → 344-359 | 34, 61-64 → 345-347 |
+| Chromium | Reduce Motion | cut | 12-13, 6-14 → 112-115 |
+| WebKit | on | 17-18, 61-80 → 347-361 | 17-18, 62-66 → 348-362 |
+| WebKit | Reduce Motion | cut | 7, 11-15 → 129-131 |
+
+**The house's cards** (`hfade`, a shadow root, Reduce Motion): as built it cuts on both trees.
+Paired with `:host`, the row fades in 12-13 steps by 113-118 ms in Chromium and 6-7 steps by 116-129
+ms in WebKit, light and dark; rings cuts either way.
+
+**The ring**: `h3` 0 / 0 at 0.48. `rings5` and `row3` 11 / 11 in Chromium and 5-6 / 5 in WebKit,
+motion on and Reduce Motion, light and dark.
+
+**Units.** 92 test files (the build seat's list, and every test that reads the Chip, `glass-chip.css`,
+`a11y-overrides.css` or the reduced-motion layer), `vitest run --maxWorkers=2`, on `rings5` and `row3`:
+- 83 files pass, 5 fail and 4 are skipped;
+- 1,159 cases pass, 12 fail, 3 are expected fails and 13 are skipped;
+- the same fail set on both (`unit-failset-*.txt`): cases that read a built `dist/`, a built demo
+  or `docs/`, none of them in the tree.
+
+**Bytes.** The witness sheet is 347,727 B on `h3`, 357,617 B on `rings5` and 358,064 B with the row
+(+447 B); gzipped 57,365 → 57,416 B (+51), as LANDING has it. The built wash sits in
+`@supports (color: color-mix(in lab, red, red))` after `linear-gradient(var(--accent-band) 0 0)`, the
+form the gradient's fallback had.
+
+**The dark arm in the house.** The house puts `dark` on a box inside each shadow root
+(`define.ts:109`), so `.dark .glass-chip[data-mode="selectable"]::after` reaches its pills.
+
+**The house's render.** On the middle row of `plantspage-0-390-default.png` the Shelf 1 pill reads
+red 83-84 at its ends and 105 in its middle, as the replica reads 84 and 105 on 11.2.1.
+
+**Semver.** No public name: `--_chip-flood` and `--_transition-reduced` are private. A patch.
+
+**Census** (origin/master):
+- value.js `b447e4304`: the easing strip, TagChipSet and SearchFilterBar; it pins 11.1.0;
+- keyframes `fae4b7c4`: static Chips only;
+- sci-report `bbcbd503`, fourier `8fa4188`, daraksha `2ae018b` and gaggle `648b2b05`: no Chip;
+- the house pins 11.2.0 on apx/ui-r16 and 11.1.4 on apx/ui-r17, whose flood is the same radial
+  gradient (`v11.1.4:src/styles/glass/glass-chip.css:43`).
+
+**Writing.** LANDING, ROOT, SITES, the CHANGELOG lines and the patch pass the register lint. The patch's
+comments carry no ids.
+
+### Not run
+
+- S1's trial in WebKit, with the words, or in the tree's own build: it is a read of one injected
+  rule.
+- The band in dark that would give the house's pills the old step with its names above 4.5:1 (B1).
+- Forced colours in WebKit (Playwright WebKit does not force the palette), a device, Safari, a headed
+  browser.
+- The full unit suite and the library build.
+
+### Trees
+
+- `trees/c1` remains (39 MB), one tree across three rounds, checked out at `row3`; no process holds
+  it. This round's branches are `h3`, `rings5` and `row3`, with the builds `w-dist-h3`,
+  `w-dist-rings5` and `w-dist-row3` (0.6 MB each) and `w-src` (a copy of `critic-r3/w`).
+- The brief says the permission check refuses `rm -rf` on lane trees, so I did not try it. Nothing is
+  in `DELETED.tsv`, since nothing was deleted. `critic-r3/build.sh <branch>` rebuilds a page.
+- `critic-r3/` (5.4 MB: tools, `readings/` and pictures) stays.
+- The build seat's `trees/t` is untouched.

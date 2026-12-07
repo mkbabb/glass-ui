@@ -1,4 +1,4 @@
-From 0cfaba7505a66bea4c7ce488d1611c2bdb6180ad Mon Sep 17 00:00:00 2001
+From b5b5e200bf3bd9e072ce7458789d5568785eeeba Mon Sep 17 00:00:00 2001
 From: Mike Babb <mike7400@gmail.com>
 Date: Mon, 7 Dec 2026 06:59:05 -0500
 Subject: [PATCH] fix(chip): a selected Chip's flood is even from end to end,
@@ -6,20 +6,23 @@ Subject: [PATCH] fix(chip): a selected Chip's flood is even from end to end,
 
 The flood over a selected Chip was a radial gradient centred on the box, so a long
 Chip read brighter in its middle than at its ends, most in dark. It is now one even
-wash at the strength its centre had, on every shape and length, under the words,
-with the same delayed fade in and out. It is painted as an image, so forced colours
-drop it as they dropped the gradient.
+wash on every shape and length, with the same delayed fade in and out. It lies inside
+the capsule's rim, which a full wash lifted to white in light, and under the words.
+In light it keeps the strength its centre had. In dark it is a quarter of the band:
+at the centre's strength a selected Chip's words read 3.1 to 3.8:1, and now they read
+4.5:1 or more with no tone and with a tone as light as a pale green or amber. It is
+painted as an image, so forced colours drop it as they dropped the gradient.
 
 Under reduced motion a Chip's fill, rim and ink fade on the control clock and its
 ring on its own, and the flood fades with the fill, where the fill, ink and flood
 changed in one frame.
 ---
- src/styles/glass/glass-chip.css         | 23 ++++++++++++++++-------
- src/styles/utilities/a11y-overrides.css |  9 ++++++---
- 2 files changed, 22 insertions(+), 10 deletions(-)
+ src/styles/glass/glass-chip.css         | 38 +++++++++++++++++++------
+ src/styles/utilities/a11y-overrides.css |  9 ++++--
+ 2 files changed, 36 insertions(+), 11 deletions(-)
 
 diff --git a/src/styles/glass/glass-chip.css b/src/styles/glass/glass-chip.css
-index 9f5810b..d4bdc8c 100644
+index 9f5810b..b16b190 100644
 --- a/src/styles/glass/glass-chip.css
 +++ b/src/styles/glass/glass-chip.css
 @@ -22,6 +22,13 @@
@@ -36,23 +39,28 @@ index 9f5810b..d4bdc8c 100644
      }
  
      .dark .glass-chip {
-@@ -56,9 +63,12 @@
+@@ -56,24 +63,39 @@
          color: var(--foreground);
      }
  
 -    /* The flood is light added over the band. It lies under the words, in the Chip's
 -       own stacking context (`isolation: isolate` above): over them it washed a dark
 -       ink to 2 to 3:1 in light. */
-+    /* The flood is light added over the band, one even wash of the band at 60 %, so a
-+       selected Chip reads the same from end to end at any length and shape: a wash
-+       centred on the box lit a long Chip's middle above its ends. It is an image, so
-+       forced colours drop it. It lies under the words, in the Chip's own stacking
-+       context (`isolation: isolate` above): over them it washed a dark ink to 2 to
-+       3:1 in light. */
++    /* The flood is light added over the band, one even wash of it, so a selected Chip
++       reads the same from end to end at any length and shape: a wash centred on the
++       box lit a long Chip's middle above its ends. It is an image, so forced colours
++       drop it. It lies inside the capsule's 1px rim, which a wash over it lifted to
++       white in light, and under the words, in the Chip's own stacking context
++       (`isolation: isolate` above): over them it washed a dark ink to 2 to 3:1 in
++       light. In light the wash is the band at 60 %. In dark it is a quarter of the
++       band, so the page's ink reads 4.5:1 over the band of a light tone: at 60 % an
++       untoned Chip's words read 3.8:1 and a pale green one's 3.1:1. */
      .glass-chip[data-mode="selectable"]::after {
++        --_chip-flood: 60%;
          content: "";
          position: absolute;
-@@ -66,14 +76,13 @@
+-        inset: 0;
++        inset: 1px;
          z-index: -1;
          border-radius: inherit;
          pointer-events: none;
@@ -61,17 +69,26 @@ index 9f5810b..d4bdc8c 100644
 -            color-mix(in oklab, var(--accent-band) 60%, oklch(0.9 0.05 75 / 0)),
 -            oklch(0.9 0.05 75 / 0) 72%
 +        background: linear-gradient(
-+            color-mix(in oklab, var(--accent-band) 60%, oklch(0.9 0.05 75 / 0)) 0 0
++            color-mix(
++                    in oklab,
++                    var(--accent-band) var(--_chip-flood),
++                    oklch(0.9 0.05 75 / 0)
++                )
++                0 0
          );
          mix-blend-mode: plus-lighter;
          opacity: var(--chip-flood-t);
          transition: opacity var(--duration-normal) var(--ease-out) 60ms;
 +        --_transition-reduced: opacity var(--duration-control) var(--ease-standard);
++    }
++
++    .dark .glass-chip[data-mode="selectable"]::after {
++        --_chip-flood: 25%;
      }
  
      .glass-chip--cell,
 diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
-index 843c391..0b92236 100644
+index 8760947..03007b3 100644
 --- a/src/styles/utilities/a11y-overrides.css
 +++ b/src/styles/utilities/a11y-overrides.css
 @@ -32,7 +32,7 @@
@@ -83,7 +100,7 @@ index 843c391..0b92236 100644
       runs the list its own stylesheet states as `--_transition-reduced`: its fill, rim,
       label and shadow on the control clock, and no press, lift or size. The list
       replaces any other layered one, a utility's included, so nothing a utility moves
-@@ -134,8 +134,11 @@
+@@ -137,8 +137,11 @@
                  .field-control,
                  .segmented-tab,
                  .fading-scroll,

@@ -3,7 +3,9 @@
 // frontend/src/tiles/chip.ts `chipAttrs`, capsule.ts, and the rules of tiles/css/rows.css for these
 // parts, copied as written), on the house's card in each scheme. Plants: three pills, each alone on
 // its line, in the plant glow. Lamps: a wrapping row in the rig's evening glows, and one lamp off.
-// A lit icon Chip in the lit ink. [data-w] = "house:<case>:<on|off>".
+// A lit icon Chip that is not a lamp: the car's cabin (car.ts), its glyph the house's `glyph("car")`
+// in the Chip's ink above the flood (bubble.css `.bubble > .glyph`, marks.css `.glyph`), in the
+// air tone (theme_house.ts `air-bright`). [data-w] = "house:<case>:<on|off>".
 import { chipVariants } from "@glass/components/chip";
 
 type Tile = { w: string; name: string; tone?: string; warn?: boolean };
@@ -36,7 +38,8 @@ const attrs = (shape: "pill" | "icon", t: Tile) => {
         style: on ? { "--tone": toned, "--glass-fill-tint": toned, "--glass-fill-strength": "var(--chip-glass-strength, 12%)" } : { "--tone": toned },
     };
 };
-const ICON: Tile = { w: "icon", name: "Car", tone: "oklch(0.86 0.14 85)" };
+const ICON: Tile = { w: "icon", name: "Car", tone: "oklch(0.84 0.11 180)" };
+const CAR = ["M4 16.5v-3.2l2-4.8a2 2 0 0 1 1.9-1.3h8.2a2 2 0 0 1 1.9 1.3l2 4.8v3.2", "M3.5 13.3h17M4 16.5h16", "M7.5 16.5v2M16.5 16.5v2"];
 </script>
 <template>
     <div class="m-page" data-ready>
@@ -55,7 +58,7 @@ const ICON: Tile = { w: "icon", name: "Car", tone: "oklch(0.86 0.14 85)" };
                 </button>
             </div>
             <div class="switches">
-                <button type="button" v-bind="attrs('icon', ICON)" aria-label="Car"><span class="h-glyph" /></button>
+                <button type="button" v-bind="attrs('icon', ICON)" class="bubble" aria-label="Car"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path v-for="d in CAR" :key="d" :d="d" /></svg></button>
             </div>
         </div>
     </div>
@@ -95,4 +98,8 @@ const ICON: Tile = { w: "icon", name: "Car", tone: "oklch(0.86 0.14 85)" };
 .tile > :is(.capsule-lead, .tile-name) { position: relative; z-index: 1; }
 .switches > .tile[data-state="on"] > .tile-name { color: var(--accent-ink); }
 .dark .chip-form { --accent-band-strength: 12%; }
+/* marks.css and bubble.css, as written, for the car's glyph */
+.bubble { position: relative; }
+.glyph { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.bubble > .glyph { inline-size: 24px; block-size: 24px; position: relative; z-index: 1; }
 </style>
