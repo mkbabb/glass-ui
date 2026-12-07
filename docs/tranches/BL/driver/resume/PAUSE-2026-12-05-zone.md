@@ -313,3 +313,10 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - **The landing's second part:** round 1's critic held after fixes, with two blocking items: a hidden capsule seat taking a quick press as the dock opens, and a folded card or rounded root's oval cast. Round 2 committed both cures and a CHANGELOG line to the release head (`c19ea82d7`), and its critic is reading it.
 - **Rings round 4** is at its critic. **The tenth pass** is at its source seat.
 - Glass holds 4: the landing, rings, the Chip and the tenth pass. The desk holds 2.
+- **Rings round 4 ended at about 08:40.** It cured round 3's B1: the destructive quiet toggle that is on now reads 4.83 to 5.99. Its critic did not hold, on two new items:
+  - B1: the Button is on neither reduced-motion list, so 144, 145 and 147's colour steps land in one frame under Reduce Motion.
+  - B2: the destructive primary and secondary Buttons read under 4.5 (1.29 to 2.59 in light), the same on the base. Row 145 had claimed their re-measure.
+  - **08:41, round 5, the last, added.** The bound goes to 5. Round 4's resume text is now fixed in the driver (`FIXED`), so its cache cannot drift.
+  - The rulings: B1 is cured with `.button`'s own reduced list. B2: 145 narrows to its quiet and text arms, and the primary and secondary words are booked for the owner, because seating them in light changes their look. S1 is seated or narrowed. S2 gets a forced-colours mark for an on toggle. S3, N2 and N3 go into the record.
+  - The round-5 critic blocks only on faults the lane adds or on false claims; a fault that reads the same on the base is booked. Rounds 1 to 4 are cached.
+- Glass holds 4: the landing, rings round 5, Chip round 3 and the tenth pass. The desk holds 2.

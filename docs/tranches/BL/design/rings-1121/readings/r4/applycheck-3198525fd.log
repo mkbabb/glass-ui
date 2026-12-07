@@ -1,0 +1,26 @@
+# base r4 (base: release/11.2.1 at 3198525fd (five dock commits over fb4c2e290), )
+# each row's smallest stack (alone, or the earlier rows it needs)
+137 alone
+138 on 137
+140 on 137 138
+139 alone
+141 alone
+142 alone
+143 alone
+144 alone
+147 alone
+145 on 144
+235 on 137 138 139
+236 on 137 138 140 139 142 144
+# 236 over 137, 138, 140, 139, 142 and 144, without 235: applies
+# 236 alone: FAIL at 0012-236-every-focus-ring-tweens-its-ink: error: patch failed: src/components/card/styles.css:125 
+# the rows in order: applies
+# cure.patch: applies
+# sci70-1121 (6a3d937f8654) alone: applies
+#   sci70 then rings: applies
+#   rings then sci70: applies
+# chip-flood cure.patch (820f809725db, cut over the rings rows) alone: FAIL at cure.patch: error: patch failed: src/styles/glass/glass-chip.css:22 
+#   chip-flood then rings: FAIL at cure.patch: error: patch failed: src/styles/glass/glass-chip.css:22 
+#   rings then chip-flood: applies
+#   rings, chip-flood, then sci70: applies
+#   rings, sci70, then chip-flood: applies

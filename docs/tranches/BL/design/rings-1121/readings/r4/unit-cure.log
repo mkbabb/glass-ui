@@ -1,0 +1,28 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/rings-1121/trees/cure
+
+(node:83840) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/design/drive-tokens.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/design/drive-tokens.test.ts [ tests/design/drive-tokens.test.ts ]
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/rings-1121/trees/cure/docs/design/tunable-anim.md'
+ ❯ read tests/design/drive-tokens.test.ts:30:39
+     28| // ───────────────────────────────────────────────────────────────────…
+     29|
+     30| const read = (rel: string): string => readFileSync(join(process.cwd(),…
+       |                                       ^
+     31|
+     32| /** The `| drive | token | … |` rows between `## Kind 5` and the next …
+ ❯ tests/design/drive-tokens.test.ts:67:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 56 passed (57)
+      Tests  693 passed | 2 expected fail (695)
+   Start at  06:58:38
+   Duration  19.83s (transform 1.91s, setup 2.05s, import 11.58s, tests 9.65s, environment 8.81s)
+

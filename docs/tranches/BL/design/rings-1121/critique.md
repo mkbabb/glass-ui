@@ -301,3 +301,126 @@ Critic, 2026-12-07, browser reads 06:31 to 06:40 EST, written at 06:46. Model `c
 
 - The permission check refused `rm -rf` on my tree at 06:46, so it remains: `trees/crit3`, 37 MB (its own git root with branches `base`, `cure`, `whole`, `seat-base` and `seat-cure`, `node_modules` as a link, and the two page builds `w-dist-base` and `w-dist-cure`). No process holds it. It is not logged in `DELETED.tsv`, since it is not deleted. Whoever clears lane trees can remove it; to read again, rebuild it from `git archive fb4c2e290` and `rows/`, and build the page with `critic-r3/build.sh`.
 - `critic-r3/` (788 KB) stays: the probes, scripts, mount and readings.
+
+## Round 4
+
+Critic, 2026-12-07 from 07:30 EST, written at 08:40. Model `claude-opus-5-5`. Verdict: **does not hold**. Two blocking items, three should-fix items, four notes.
+
+### How it was read
+
+- Base: release/11.2.1 at `3198525fd`, its head at 07:30 and not tagged. In `trees/crit3` (round 3's critic tree, reused, its own git root) branch `base4` is `fb4c2e290` less `docs/` with the diff to `3198525fd` (less `docs/`) applied. Its top tree equals `git ls-tree 3198525fd` less `docs`, and it is the tree of the seat's `trees/base` branch `r4` (`4dd34aab`).
+- The twelve row patches applied with `git am` (branch `cure4`) and `cure.patch` applied alone (branch `whole4`) both give tree `252b2917`. My base-to-cure diff equals the seat's `3f4ec68..r4` diff. Every sha256 in LANDING matches; `cure.patch` is 48 files, 783 +, 263 -.
+- Each stack in LANDING's table was checked in a scratch index over `base4`: each row applies on the rows it names, and fails with any one of them dropped. The landing order holds over `3198525fd`: the Chip flood's `cure.patch` (`820f8097…`) applies after this cure and not alone or before it; item 70 (`6a3d937f…`) applies alone, before, after, and after either order of the two (`critic-r4/readings/applycheck.log`).
+- I read LANDING, ROOT, SITES, the CHANGELOG lines, rounds 1 to 3 of this file and all twelve patches in full. Round 4 changed two files against round 3's cure, `button/styles.css` and the comment in `value-marks.css` (`git diff r3 r4` in `trees/cure`).
+- Witnesses are in `critic-r4/`. The page is the seat's `tools/w` with one mount of mine, `c4.vue`:
+  - `dlg`: the glass Dialog over a page of cards (as `dialog.vue` draws it), holding a destructive quiet Button that is off, one that is on, and a destructive text Button;
+  - `dlg2`: the same plate with a site's confirm footer, a neutral text Cancel and a destructive Button at the default emphasis, as value.js's delete dialogs draw them;
+  - `txt`: a destructive text Button on the page and on a light card, and a destructive quiet Button on the card, at rest and held;
+  - `tw`: each animation frame's ink and fill for 700 ms as a pointer enters, presses, releases and leaves a destructive quiet Button, as `aria-pressed` flips on and off on a destructive quiet toggle (pointer away), as a secondary Button is pressed from its hover, and as a destructive text Button is pressed; `twc`, the press from rest on a coarse pointer (Chromium's mobile emulation), neutral and destructive;
+  - `dps`: a live destructive primary and secondary Button on the page and on a light card, at rest, hovered and held; on the third builds `dlg2` also holds a destructive primary in the footer;
+  - `fc`: forced colours (Chromium), a quiet toggle that is on beside one that is off, each box's painted pixels with its words made clear.
+- `seat-r4-probe.mjs` is the seat's `tools/r4/probe.mjs` pointed at my builds, for its `q` and `qc` cells.
+- Contrast is the seat's method: the words made clear with transitions off, and the lowest ratio of their computed ink over every ground pixel.
+- Chromium 149 and WebKit 26.5 (Playwright 1.61.1), headless, one browser per run, a fresh context per tree, scheme and cell, everything closed in `finally`. Chromium ran 07:42 to 07:50 in two guarded runs (`reads.sh`, then the seat's cells), and again 08:06 to 08:08 for `dps` (`reads-c.sh`, with its two page builds). My first chain queued WebKit first at 07:38; it waited for the lock behind other sessions and was stopped at 07:43 before it was admitted, so that Chromium could run first with nothing of mine overlapping. The second wait (07:47 to 08:05) was stopped the same way, before admission, to fold `dps` in; WebKit was queued again at 08:09 (`reads-wk.sh`). WebKit was admitted at about 08:36 and ran to 08:39 (`readings/reads-wk.log`).
+- Units (`vitest run --maxWorkers=2` over the 57 files round 3's critic listed as reading a touched file, guarded light, on `cure4` over `3198525fd`): 693 pass and 2 expected fails; the one failing file is `tests/design/drive-tokens.test.ts`, which needs `docs/`. That is the seat's fail set. `vue-tsc --noEmit` passes on `cure4` (`readings/unit-cure4.log`, `typecheck-cure4.log`).
+- Consumers, read only at origin/master: value.js `b447e4304`, keyframes `fae4b7c4`, fourier `8fa4188`, daraksha `2ae018b`, atlas `bbcbd503`; gaggle `origin/tranche-c` (`7183cdee`); Home Assistant `hassos/master` (`e191ce167`).
+
+### Round 3's items
+
+- B1: cured. My read of the seat's `q` and `qc` cells on my builds over `3198525fd` (`readings/seat-q-chromium.json`) gives LANDING's Chromium figures to the hundredth: a destructive toggle that is on reads 5.75, 5.40 and 4.90 on a light card (rest, hovered, held) and 5.99, 5.50 and 4.83 on a dark page; held on a coarse pointer, the same; a disabled toggle that is on 9.36 to 12.80. My own `txt` cell agrees: a destructive quiet Button off on a light card reads 5.10 at rest and 5.70 held. The comment, the commit message and the CHANGELOG line say what is read, on a page or a card (but see S1 for the 5.1:1 line).
+- S1 (the glyph note) and S2 (the grow-light edge): SITES says both as read.
+- N1 to N5: as ROOT says. N1: 236 applies on its six rows and needs each of them; 235 is not among them. N6: the correction text is in ROOT; specular's record still does not carry it, which only whoever keeps that record can change.
+
+### Blocking
+
+**B1. Under Reduce Motion a Button's ink and fill change in one frame, and 144, 145 and 147 add four such steps.**
+
+- The reduced-motion layer zeroes every clock and gives a colour fade back only to the members of its list, each through `--_transition-reduced` (`a11y-overrides.css`). The reduced lane's row 06 put the controls on it (a control surface, a menu row, the dock's controls, the switch family, a field, a tab), and this lane's 236 gave every ring an `outline-color` leg there, on the reason its CHANGELOG line gives: "a fade moves nothing". `.button` is on neither list. Its own `transition` loses to the layer, and the ring rule that matches it through `.focus-ring` sets `transition: outline-color` alone. So a Button's background and colour change at once under Reduce Motion.
+- On the base that already cuts a Button's hover and press fills. This cure adds steps that only cut:
+  - 145: a destructive quiet Button's ink steps from the resting ink to the engaged one as a pointer enters, presses or leaves, and as it turns on;
+  - 144: a quiet toggle's on fill as `aria-pressed` flips, both ways;
+  - 145: a quiet Button held on a touch screen takes the engaged ink (the neutral tone's muted ink to the full ink);
+  - 147: the reduced-motion press, whose whole purpose is a step a person can see, is a bigger step from the hover that lands in one frame.
+- Reading (`tw` and `twc`, each frame's computed ink and fill; frames between the first value and the last):
+
+| Step | Chromium, motion on, base / cure | Chromium, Reduce Motion, base / cure | WebKit, motion on, base / cure | WebKit, Reduce Motion, base / cure |
+|---|---|---|---|---|
+| a destructive quiet Button's ink as the pointer enters (145) | no step / 21-22 | no step / one frame | no step / 11 | no step / one frame |
+| its ink as the pointer leaves (145) | no step / 21 | no step / one frame | no step / 10 | no step / one frame |
+| a destructive quiet toggle's fill as it turns on (144) | no step / 22 | no step / one frame | no step / 11 | no step / one frame |
+| its ink as it turns on (145) | no step / 21-22 | no step / one frame | no step / 10-11 | no step / one frame |
+| its fill as it turns off (144) | no step / 21 | no step / one frame | no step / 10 | no step / one frame |
+| its ink as it turns off (145) | no step / 21 | no step / one frame | no step / 10 | no step / one frame |
+| a neutral quiet Button's ink held on a touch screen (145) | no step / 18 | no step / one frame | not read (no coarse pointer) | not read (no coarse pointer) |
+| a destructive one's (145) | no step / 21-22 | no step / one frame | not read (no coarse pointer) | not read (no coarse pointer) |
+| a secondary Button's fill pressed from its hover (147) | no step / no step | one frame / one frame | no step / no step | one frame / one frame |
+| a destructive quiet Button's fill as the pointer enters (older) | 22 / 22 | one frame / one frame | 11 / 11 | one frame / one frame |
+
+  Light and dark read the same. With motion on, each new step fades over 18 to 22 frames in Chromium and 10 or 11 in WebKit; under Reduce Motion each lands in one frame on the cure in both engines, and the base's fills land in one frame too.
+- The owner's rule is that nothing changes instantly, and after 11.2.1 the Button would be the one control whose colours still cut under Reduce Motion, beside the controls row 06 fades.
+- Cure at the root, in two files the cure already touches: give `.button` its `--_transition-reduced` (background-color, colour, border-colour and shadow on the control clock, `outline-color` on the ring's, no `scale`), and put `.button` on the layer's list in `a11y-overrides.css`. Then read the hover, the press, the on flip and the coarse press frame by frame under Reduce Motion in both engines and both schemes, and say in 147's line that the press step fades.
+
+**B2. 145 leaves half of its item unread: a destructive primary or secondary Button's words read under 4.5, in both schemes.**
+
+- Row 145 is O-379 (b), (c) and (e) (`RELEASE-TRAIN.md`, row 145: "disabled and destructive ink"). O-379 (c) reads: "destructive quiet and text 4.28 and 4.27 in light (primary and secondary need a re-measure off the rim)". The lane read the quiet and text arms and the disabled Buttons (`tools/w/mounts/inks.vue`); no reading in the record has a live destructive primary or secondary. The commit's subject says the destructive words read.
+- I read them (`dps`, `readings/chromium-3.json` and `webkit-2.json`). At those emphases the words are `--destructive` at full chroma over the capsule mixed toward the tone, red on red glass. Rest, hovered and held, on the cure; the base reads the same but for the light Dialog, whose plate 141 lightens:
+
+| Destructive Button | Chromium, light | Chromium, dark | WebKit, light | WebKit, dark |
+|---|---|---|---|---|
+| primary, page | 2.49, 1.88, 1.88 | 4.43, 3.57, 3.57 | 2.50, 1.87, 1.87 | 4.47, 3.60, 3.60 |
+| secondary, page | 2.84, 2.18, 2.19 | 4.28, 3.45, 3.48 | 2.88, 2.19, 2.19 | 4.32, 3.47, 3.47 |
+| primary, card | 1.63, 1.29, 1.32 | 4.73, 3.81, 3.81 | 2.00, 1.54, 1.54 | 4.62, 3.75, 3.75 |
+| secondary, card | 1.85, 1.48, 1.50 | 4.58, 3.72, 3.67 | 2.27, 1.78, 1.78 | 4.49, 3.62, 3.62 |
+| primary, Dialog | 2.59, 2.34, 2.36 (base 1.43, 1.58, 1.61) | 4.96, 3.95, 3.99 | 2.43, 2.24, 2.24 (base 1.28, 1.44, 1.44) | 4.88, 3.90, 3.90 |
+| secondary, Dialog | 2.77, 2.51, 2.51 (base 1.36, 1.51, 1.51) | 4.81, 3.93, 3.93 | 2.56, 2.32, 2.32 (base 1.21, 1.37, 1.37) | 4.79, 3.84, 3.84 |
+
+- These are the confirms the consumers draw: value.js's five `<Button tone="destructive">` at the default secondary (BrowsePane, PalettesPane twice, AdminFlaggedPanel, AdminNamesPanel), keyframes' MbabbMenu and fourier's ConfirmDialog at primary.
+- It is older than this lane, but 145 is where its item lands, and with half of (c) unread the row cannot close it.
+- Cure: either seat these words as 145 seats the quiet ones, or narrow 145 to the quiet and text arms and book the primary and secondary half as its own row with these reads in it. For the first, by my arithmetic over the grounds above (not a reading): in dark `--_button-tone-ink` (30 % toward the page's ink) reads 4.5 to 5.8 over every one of these plates; in light only the page's ink does (4.6 hovered on a light card, 5.8 at rest), while the 50 % ink reads 2.6 there. Then read them on a page, a card and the Dialog in both engines and both schemes.
+
+### Should fix
+
+**S1. 145's light line holds on a page or a card, not on the light glass Dialog.**
+
+- The CHANGELOG line, the commit message and the light arm's comment say a destructive quiet or text Button's words "read 5.1:1 and up at rest" in light, with no ground named. On the glass Dialog's light plate (141's, at level 0.5) they read under 4.5 (`dlg`):
+
+| On the light Dialog | Chromium, base / cure | WebKit, base / cure |
+|---|---|---|
+| quiet, off | 1.07, 1.09, 1.11 / 3.46, 4.31, 3.99 | 1.07, 1.08, 1.12 / 3.50, 4.40, 4.02 |
+| quiet, on | 1.07, 1.09, 1.11 / 3.99, 3.80, 3.54 | 1.07, 1.08, 1.12 / 4.02, 3.85, 3.57 |
+| text | 1.07, 1.07, 1.08 / 3.46, 3.46, 3.26 | 1.07, 1.07, 1.08 / 3.50, 3.50, 3.30 |
+
+- The cure lifts them from about 1.1, since 141 lightens the plate, but they stay under 4.5. Dark reads 5.06 and up on both trees, in both engines.
+- No consumer draws a destructive quiet or text Button in a Dialog today: value.js, keyframes and fourier put their destructive confirm in a Dialog at the secondary or primary emphasis, and fourier's destructive quiet Button sits on its gallery card.
+- Cure: name the ground in the line and the comment ("on a page or a card", as the line's second clause does), and book the Dialog's toned inks; or seat the destructive inks on the light glass Dialog as 141 seats the muted ink.
+- The same plate under a site's confirm (`dlg2`): the neutral text Cancel reads 8.07 at rest and 7.43 held in light on the cure (3.33 and 3.12 on the base), and 7.14 and 6.59 in dark, and the red confirm beside it is B2's. The notes to value.js, fourier and keyframes say their dialogs' words read 8:1; while B2 stands, each should say the red confirm reads under 3:1 in light.
+
+**S2. 144 under forced colours: a quiet toggle that is on paints as one that is off.**
+
+- The on fill is the tone at 0.12 alpha; forced colours paint it as Canvas at that alpha, over Canvas. In `fc` (Chromium) the on toggle computes `rgba(255, 255, 255, 0.12)` in light and `rgba(0, 0, 0, 0.12)` in dark, and its box's mean pixel is (231, 231, 232) beside the off Button's (230, 230, 230) in light, and (25, 28, 28) beside (30, 30, 30) in dark. The base draws no on fill, so it reads the same.
+- The CHANGELOG line says the fill is there "so a toggle that is on looks on". Under forced colours it does not.
+- Cure: a forced-colours arm for a quiet toggle that is on, for example a `SelectedItem` fill under `SelectedItemText`, or a `Highlight` edge, read in Chromium in both schemes. Or narrow the line and book it.
+
+**S3. SITES gives the touch-screen press to fourier and Home Assistant only.** A quiet Button held on a phone now steps its muted words to the full ink (3.53 to 9.41 held on a light card, `qc`). value.js has 26 quiet Buttons, keyframes 16 and atlas one (`CensusBrush.vue`), and their notes do not say so. One line each.
+
+### Notes
+
+- N1. LANDING says a neutral quiet toggle that is on "reads 7.43 and up on the cure under every fill, in both schemes", and ROOT says the same twice (round 4's B1 and rider 19). In dark it reads 6.24 held on the page and 6.52 on a card, 7.82 and 8.21 hovered (`seat-q-chromium.json`). 7.43 is light's floor.
+- N2. `button/styles.css`'s header says three hue seams belong to `[data-tone]`. The destructive tone now sets a fourth, `--_button-tone-ink`, which the quiet arms read. The header should name it.
+- N3. A quiet toggle that is on and carries `data-loading` draws neither the on fill nor the on ink, since both rules leave it out, so while it loads it reads as off. No consumer sets both today. Say so in 144's comment, or keep the fill.
+- N4. Not read by me: a coarse pointer in WebKit, WebKit under forced colours (it does not force the palette), the 28 rings frame by frame on this round's cure (round 4 changed no ring), and Home Assistant in its own build.
+
+### What held
+
+- The hashes, the two trees' identity, every stack in LANDING's table, and the landing order with the Chip flood and item 70, over `3198525fd`.
+- 145's engaged inks with motion on: each new step fades in both schemes, in Chromium over 18 to 22 frames (and in WebKit over 10 or 11). A destructive text Button reads 6.71 at rest and 6.20 held on a light page, 5.10 and 4.74 on a light card, and 5.07 to 5.68 in dark; WebKit reads within 0.06 of each.
+- The disabled toggle that is on keeps the fill under the disabled ink (9.36 to 12.80).
+- Semver: the cure declares four new custom properties, all private (`--_focus-ring-rest`, `--_button-host-press`, `--_button-tone-ink`, `--_value-mark-default`), and changes no export. 11.2.1, or 11.2.2, holds as a patch.
+- The records and my files pass the register lint, and the added `src` lines carry no ids.
+- Consumers: none sets `--button-ink`, `--button-quiet-ink` or `--_button-tone-ink`. fourier's tool rows set `--button-tone`, so a held row on a touch screen takes the tool's ink, as a hover does with a mouse. Home Assistant's sheets use quiet Buttons (its confirm's "Not now"), so its note's touch line holds; none of its Buttons is destructive.
+
+### Trees
+
+- I reused `trees/crit3` rather than make a tree. It gained branches `base4`, `cure4` and `whole4`, and six page builds: `w-dist-base4` and `w-dist-cure4` (the `c4` page), `w-dist-base4b` and `w-dist-cure4b` (with `dlg2` and `fc`), and `w-dist-base4c` and `w-dist-cure4c` (with `dps`). Its round 3 builds `w-dist-base` and `w-dist-cure` remain.
+- A build step's inline `rm -rf` was refused by the permission check at 07:41, so I built into new folder names. The only thing removed was the tree's 92 KB copy of the page source, `w-src`, which `build.sh` replaces on each build; no tree was deleted, and nothing of mine is logged in `DELETED.tsv`. `trees/crit3` (about 45 MB) can go whenever lane trees are cleared; `critic-r4/build.sh` rebuilds the pages from its branches.
+- `critic-r4/` keeps the mount, the probes, the scripts and the readings.

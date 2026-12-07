@@ -1,4 +1,4 @@
-From b652ab2f2d0c6857acdeefb57d375f03d0fa8f22 Mon Sep 17 00:00:00 2001
+From 9e6e10722f1f2f6b476ba0d66b2d054920c01332 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:07:39 -0500
 Subject: [PATCH 09/12] 147: under reduced motion a pressed Button's fill step
@@ -10,7 +10,7 @@ With no squish under reduced motion, a primary or secondary Button's press is it
  1 file changed, 28 insertions(+), 9 deletions(-)
 
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 7dc8ac3..508c17c 100644
+index a6cc2a4..60c2c19 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
 @@ -43,6 +43,9 @@
@@ -38,7 +38,7 @@ index 7dc8ac3..508c17c 100644
              --glass-veil-rung: calc(var(--glass-veil-rest) + var(--button-hover-veil));
          }
  
-@@ -367,21 +369,38 @@
+@@ -375,21 +377,38 @@
  
      /* Under reduced motion a press keeps the box's size (`useLiquidPress` writes no
         scale there), so the glass arms show it as a fill step past the hover, the way a
@@ -83,7 +83,7 @@ index 7dc8ac3..508c17c 100644
          .dark
              .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
                  :disabled,
-@@ -391,7 +410,7 @@
+@@ -399,7 +418,7 @@
              background-color: color-mix(
                  in oklab,
                  var(--glass-capsule-rest),

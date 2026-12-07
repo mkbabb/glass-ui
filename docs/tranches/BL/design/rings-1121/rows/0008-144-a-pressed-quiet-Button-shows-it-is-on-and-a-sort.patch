@@ -1,34 +1,42 @@
-From cf22e239a6cd020eae563810d5bf4d8251b0010d Mon Sep 17 00:00:00 2001
+From d31999e496a6548b9b7ea75097ae996a8e5bbfd8 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:06:07 -0500
 Subject: [PATCH 08/12] 144: a pressed quiet Button shows it is on, and a sort
  header answers a pointer
 
-A quiet Button painted nothing for aria-pressed, so a toggle that was on looked off. It now takes the persistent fill under its tone's ink, and a pointer and a press each add their step over it as they do over the clear fill: 0.12, 0.17 and 0.24 at rest, hovered and held, where off reads 0, 0.05 and 0.12. A DataTable's sort header had no hover; on a fine pointer it now takes the transient fill and the full ink, tweened.
+A quiet Button painted nothing for aria-pressed, so a toggle that was on looked off. It now takes the persistent fill under its tone's ink, and a pointer and a press each add their step over it as they do over the clear fill: 0.12, 0.17 and 0.24 at rest, hovered and held, where off reads 0, 0.05 and 0.12; a disabled toggle keeps the fill under the disabled ink. A DataTable's sort header had no hover; on a fine pointer it now takes the transient fill and the full ink, tweened.
 ---
- src/components/button/styles.css     | 39 ++++++++++++++++++++++++++++
- src/components/data-table/styles.css | 16 ++++++++++++
- 2 files changed, 55 insertions(+)
+ src/components/button/styles.css     | 47 ++++++++++++++++++++++++++++
+ src/components/data-table/styles.css | 16 ++++++++++
+ 2 files changed, 63 insertions(+)
 
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index b3048a8..7dc8ac3 100644
+index b3048a8..a6cc2a4 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -326,6 +326,45 @@
+@@ -326,6 +326,53 @@
          );
      }
  
 +    /* A quiet Button that toggles shows it is on: the persistent fill under the tone's
 +       ink, which a hover cannot mint. A pointer and a press still answer on it: each
 +       adds its own step over the on fill, as it does over the clear one (0.12, 0.17 and
-+       0.24 where off is 0, 0.05 and 0.12). */
++       0.24 where off is 0, 0.05 and 0.12). A disabled toggle keeps its fill under the
++       disabled ink. */
 +    .button[data-emphasis="quiet"][aria-pressed="true"]:not([data-loading]) {
-+        --button-ink: var(--button-tone);
 +        background: color-mix(
 +            in oklab,
 +            var(--button-tone) calc(var(--fill-selected) * 100%),
 +            transparent
 +        );
++    }
++
++    .button[data-emphasis="quiet"][aria-pressed="true"]:not(
++            :disabled,
++            [aria-disabled="true"],
++            [data-loading]
++        ) {
++        --button-ink: var(--button-tone);
 +    }
 +
 +    @media (hover: hover) {

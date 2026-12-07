@@ -1,53 +1,134 @@
 # The rings lane: root
 
-Build seat, round 3, 2026-12-07 from 05:40 EST (round 1 was 2026-12-06, round 2 from 02:41 on 2026-12-07). Model `claude-opus-5-5`. Nothing on any branch was changed, staged or committed. The rows, their stack and their witnesses are in `LANDING.md`, the notes to the sites in `SITES.md`, and the CHANGELOG lines in `CHANGELOG-11.2.1.md`. Both rounds' critiques are in `critique.md`.
+Build seat, round 4, 2026-12-07 from 06:47 EST (round 1 was 2026-12-06; rounds 2 and 3 ran from 02:41 and 05:40 on 2026-12-07). Model `claude-opus-5-5`. Nothing on any branch was changed, staged or committed. The rows, their stack and their witnesses are in `LANDING.md`, the notes to the sites in `SITES.md`, and the CHANGELOG lines in `CHANGELOG-11.2.1.md`. The critiques of rounds 1 to 3 are in `critique.md`.
 
-## The base moved again
+Round 4 is the orchestrator's addition past the brief's three rounds (06:47): cure round 3's blocking item B1 at its root, fix its should-fix items S1 and S2 and its notes N1 to N6, and name the landing order with the Chip flood lane.
 
-release/11.2.1 moved from `ac9de04cd` to `fb4c2e290` (05:02) by 22 commits: the dock lane's fixes, the capsule fission, a LabeledSwitch fix, the CHANGELOG lines for them, a boot-graph ceiling and a ratchet rebind. It is still not tagged or published. Round 3 builds on `fb4c2e290` without `docs/`.
+## The base
 
-Three of the cure's files moved under it: `dark-mode-toggle.css`, the dock's `styles/index.css` and `PagerDots.vue`. Rows 137, 138, 140, 139, 141, 142, 144 and 235 carry the same diff as in round 2 (`git range-diff`). Only 138's and 140's contexts moved, so 138 now applies on 137, not alone. Rows 143, 145, 147 and 236 changed for the critic's items below.
+Round 4 builds on release/11.2.1 at `fb4c2e290` (read at 06:48 and at 07:11), as round 3 did: `trees/base` branch `r3`, `3f4ec68`, which is `fb4c2e290` without `docs/`. Every reading this round was taken on that base.
+
+At 07:14:12 the branch moved to `3198525fd`: five commits taken by `git am`, the dock's capsule fixes (`GlassDock.vue`, `useDockClickIntegrity.ts`, `capsule.css`, two dock tests), their CHANGELOG lines and a ratchet rebind. It is not tagged or published. None of those seven files is in this cure, so no reading moves. `trees/base` branch `r4` (`fc5e338`) is `3198525fd` without `docs/`, a commit over `r3`, and every check in `tools/r4/applycheck.sh` gives the same result over it as over `3f4ec68` (`BASE=r4`, `readings/r4/applycheck-3198525fd.log`): each row's stack, the rows in order, `cure.patch`, and the three landing orders below.
+
+Two rows changed, 144 and 145; the other ten carry round 3's diffs (`git range-diff`: `=` for each). Against round 3's cure, round 4's differs in two files only: `button/styles.css` and the comment in `value-marks.css`.
 
 The rows go in:
 - **11.2.1**, if its landing takes them before it is published. They go before the version commit, and the ratchet is measured again after.
 - **11.2.2** otherwise, with the same patches, over 11.2.1 as published. No row touches `CHANGELOG.md`, `package.json` or `.bundle-ratchet`.
 
+**The landing order (N2).** The 11.2.1 landing's third part lands this lane with the slider's item 70 and the Chip flood. In order:
+1. this lane's `cure.patch` (or its twelve rows in order);
+2. the Chip flood's `cure.patch` (`820f8097…`, its round 2). It is cut over this lane's rows and needs 145 and 236 under it; it does not apply over the head alone, or before this cure. Its round 1 base cut and re-cut are withdrawn;
+3. the slider's item 70, `sci70-1121/cure.patch` (`6a3d937f…`), which applies over the two, or between them.
+
+`tools/r4/applycheck.sh` checks each step (`readings/r4/applycheck.log`; over `3198525fd`, `applycheck-3198525fd.log`).
+
 ## What remains on disk
 
-No new tree was made; both trees were reused again.
+No tree was made this round; both of this lane's trees were reused, and `trees/base` gained one branch.
 
-- `trees/base` (35 MB): its own git root.
-  - Branch `r3` at `3f4ec68` is release/11.2.1 at `fb4c2e290` without `docs/`; its tree equals `fb4c2e290`'s outside `docs/`. It is checked out.
+- `trees/base` (36 MB): its own git root.
+  - Branch `r3` at `3f4ec68` is release/11.2.1 at `fb4c2e290` without `docs/`, checked out.
+  - Branch `r4` at `fc5e338` is release/11.2.1 at `3198525fd` without `docs/`, made by `git commit-tree` from an archive of that commit (18 MB, deleted after, logged in `DELETED.tsv`); it is not checked out.
   - Branch `r2` (`e8514c2`) keeps round 2's base, and `master` (`41446c7`) keeps round 1's.
-- `trees/cure` (27 MB): its own git root, fetching from `trees/base`.
-  - Branch `r3` holds the twelve rows over `3f4ec68`, head `c2b1ac6`, and is checked out.
-  - Branch `r2` (`d3a8b2c`) keeps round 2's rows; `master` and `r1-final` keep round 1's.
-- In each tree, `w-src` (a copy of `tools/w`) and `w-dist` (the witness page built from that tree) are ignored by the tree's git. `node_modules` links the main checkout's.
+- `trees/cure` (28 MB): its own git root, fetching from `trees/base`.
+  - Branch `r4` holds the twelve rows over `3f4ec68`, head `457f874`, checked out.
+  - Branch `r3` (`c2b1ac6`) keeps round 3's rows, `r2` (`d3a8b2c`) round 2's, and `master` and `r1-final` round 1's.
+- In each tree, `w-src` (a copy of `tools/w`) and `w-dist` (the witness page built from that tree at 06:56) are ignored by the tree's git. `node_modules` links the main checkout's.
+- `trees/crit3` (37 MB) is round 3's critic's tree, left as that critic's record says.
 
-The permission check refuses `rm -rf` on lane trees, so both stay. Nothing was deleted, so this lane has written no line in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Either tree can go once the critic has read it; `tools/build.sh` rebuilds the pages from a tree.
+The permission check refuses `rm -rf` on lane trees, so the trees stay, and this lane has written no line in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Either of this lane's trees can go once round 4's critic has read it; `tools/build.sh` rebuilds the pages from a tree.
 
-`tools/r3/` holds round 3's scripts:
-- `probe.mjs`, with the cells `inks`, `tint`, `rows` and `ha`;
-- `summ.py`;
-- `reads.sh` and `wk.sh`;
-- `applycheck.sh` and `remsg.py`;
-- `solve.mts`, `glows.mts` and `dq.mts`, computed solves run in node.
+`tools/r4/` holds round 4's scripts:
+- `probe.mjs` (cells `q`, `qc` and `ha`) and `summ.py`;
+- `reads.sh`, `reads2.sh` and `reads3.sh`;
+- `stack.py` and `applycheck.sh`.
 
-Round 3's mounts are `tools/w/mounts/k3.vue` and `ha.vue`, and its readings are in `readings/r3/`. `chromium-zflood.json` there is the trial read that found the flood over the words; `chromium.json` is the final read. Rounds 1 and 2 keep theirs (`tools/`, `tools/r2/`, `readings/`, `readings/r2/`, `rows-r1/`, `cure-r1.patch`).
+Round 4's mount is `tools/w/mounts/r4.vue`, and its readings are in `readings/r4/`.
 
-## A run the guard refused
+**The run order.** At 06:57 `reads.sh` queued WebKit first. Another lane held the WebKit lock, so the run was stopped at 07:03 before it was admitted (`readings/r4/reads-first.log`), and Chromium ran first so that no two browser runs of this seat overlapped. `reads.sh` was stopped again after its Chromium step, and `reads2.sh` ran the ring cells in Chromium and then every WebKit read in one hold of the lock (07:10 to 07:21). `reads3.sh` then read Chromium's cells again with each frame's colour recorded (S2 below). No run was refused.
 
-At 06:04:50 the guard refused the rest of `tools/r3/reads.sh`: "disk low (free=39G (set below 40G; clears above 60G))". At 06:06 the disk had 50 GB free, still under the 60 GB the guard needs before it clears. This lane's trees hold 62 MB, so freeing them would not clear it. The runs were stopped there, not retried. They are:
+## Round 4: B1, a destructive quiet toggle that is on
 
-- Chromium: Home Assistant's cards under Reduce Motion with the paired gate (`chromium-reduced-pair.json`);
-- Chromium: round 2's ring cells on this base, with motion on, under Reduce Motion and under forced colours (`r2rings-chromium*.json`);
-- WebKit: the final ink and Home Assistant cells (`webkit-final.json`) and the rows and Home Assistant cells under Reduce Motion (`webkit-reduced.json`).
+**The cause.** 144 lays the tone's fill under a quiet toggle that is on: 0.12 of the tone at rest, 0.17 hovered and 0.24 held, over the 0, 0.05 and 0.12 a toggle that is off takes. 145 sized the destructive words for the bare ground and kept that one ink under every fill. Under a red fill a light ground darkens toward the red and a dark one lifts toward it, so the deeper the fill, the less the same ink reads:
+- in light, the 30 % ink read 4.35, 4.08 and 3.71 on a card while on (rest, hovered, held), and 4.31 held while off;
+- in dark, the tone has no ink of its own, so the full `--destructive` read 4.57, 4.20 and 3.68 on the page while on.
 
-What each gap leaves unread is in LANDING's "Not run". The WebKit ink cells were read at 05:58 on this base, before two of the last changes:
-- the destructive ink's step from 25 % to 30 %;
-- the bubble cells.
+**The cure: the words step toward the page's ink while the Button is engaged.**
+- This is the neutral tone's own grammar. Its quiet words rest in the muted ink and take the full ink while hovered, held or on. The destructive words now do the same: they rest where they were, and while hovered, held or on they take `--_button-tone-ink`, drawn further toward the page's ink.
+  - In light: rest at 30 % toward the page's ink (as in round 3), engaged at 50 %.
+  - In dark: rest at the full `--destructive` (as on the base), engaged at 30 %.
+- Each step is sized against the deepest ground the words sit on, the fill held while on.
+- The two engaged inks are each one `color-mix()` of `--destructive` and `--foreground`. They are not mixed from the resting ink, which would nest one `color-mix()` in another; the Button's own comment notes that Safari drops such a declaration.
+- `button/styles.css`:
+  - `.button[data-tone="destructive"]` declares the engaged ink for both schemes (30 %), with its reason;
+  - the light arm keeps the resting 30 % ink and sets the engaged ink to 50 %;
+  - the quiet hover arm and the on rule read `var(--_button-tone-ink, var(--button-tone))`, as in round 3.
+- **The press on a touch screen.** The quiet arm's `:active` rule set the fill but not the ink. On a coarse pointer no hover rule applies, so a held quiet Button kept its resting ink over the 0.12 fill. The `:active` rule now sets the engaged ink too.
+  - For the destructive tone this keeps the step in a held Button on a phone.
+  - For the neutral tone a held quiet Button's words go from the muted ink to the full ink, as under a mouse. Its muted words held on a coarse pointer read 3.53 on a light card and 4.35 on a dark page on the base; they read 9.41 and 8.96 now.
+- **A disabled toggle that is on (144).** The on rule's ink (0, 4, 0) outranked the disabled ink (0, 2, 0), so a disabled toggle that was on drew the live tone ink. The on rule now keeps its fill for a disabled toggle and sets the ink only for a live one, so the disabled words read as disabled over the on fill. This was round 1's rule, not one of the critic's items; it is the same ink rule, so it is cured here.
+- Why not one ink per scheme at every state, as the critic's computed cure reads: a single dark ink at 30 % would lighten every dark destructive text and quiet Button at rest, where the full `--destructive` reads 5.43 and up. The step keeps rest as it is and puts the deeper ink only where the fill needs it.
 
-Every other WebKit cell matches the cure as it stands.
+**Readings** (`readings/r4/chromium.json` and `webkit.json`, mount `r4.vue`, cell `q`; the lowest ratio of the words' ink over every ground pixel under them, base / cure; rest, hovered, held). The base has no on fill, so its toggle that is on reads as one that is off.
+
+Chromium:
+
+| Destructive quiet | Light, page | Light, card | Dark, page | Dark, card |
+|---|---|---|---|---|
+| off | 4.40 / 6.71, 4.06 / 8.20, 3.66 / 7.39 | 3.34 / 5.10, 3.12 / 6.29, 2.82 / 5.70 | 5.43 / 5.43, 5.10 / 6.68, 4.51 / 5.91 | 5.68 / 5.68, 5.34 / 7.00, 4.69 / 6.15 |
+| on | 4.40 / 7.34, 4.06 / 6.85, 3.66 / 6.16 | 3.34 / 5.75, 3.12 / 5.40, 2.82 / 4.90 | 5.43 / 5.99, 5.10 / 5.50, 4.51 / 4.83 | 5.68 / 6.23, 5.34 / 5.72, 4.69 / 5.01 |
+
+WebKit:
+
+| Destructive quiet | Light, page | Light, card | Dark, page | Dark, card |
+|---|---|---|---|---|
+| off | 4.40 / 6.71, 4.09 / 8.25, 3.65 / 7.37 | 3.36 / 5.12, 3.16 / 6.39, 2.81 / 5.67 | 5.43 / 5.43, 5.07 / 6.65, 4.57 / 5.99 | 5.70 / 5.70, 5.34 / 7.01, 4.77 / 6.25 |
+| on | 4.40 / 7.37, 4.09 / 6.87, 3.65 / 6.17 | 3.36 / 5.67, 3.16 / 5.38, 2.81 / 4.93 | 5.43 / 5.99, 5.07 / 5.48, 4.57 / 4.83 | 5.70 / 6.25, 5.34 / 5.75, 4.77 / 5.06 |
+
+- On a coarse pointer (Chromium's mobile emulation, cell `qc`) the destructive toggles read the same at rest and held as on a fine pointer. The base's held off toggle read the resting ink there.
+- The lowest figure on the cure is 4.83, a dark toggle held while on, on the page, in both engines. In light it is 4.90 (WebKit 4.93), held while on, on a card. At rest in light the lowest is 5.10 (WebKit 5.12), a toggle that is off on a card.
+- The neutral quiet toggle reads 7.43 and up on the cure under every fill. At rest its muted words read 4.87 on a light page and 4.49 on a light card on both trees (rider 19).
+- A disabled toggle that is on: the cure draws the disabled ink, 0.6 of the page's ink, over the on fill, 9.36 to 12.80 in both schemes in Chromium, 8.93 to 13.12 in WebKit. Before this round's change to 144 it drew the live tone ink.
+
+**What the comment and the CHANGELOG line now say.** The light arm's comment: 5.1:1 and up at rest, and 4.9:1 and up on a light card held while on. The engaged ink's comment: 4.8:1 and up on a dark page or card. The CHANGELOG line for 145: 5.1:1 and up at rest in light, and 4.8:1 and up over the fill under the words, on a page or a card, in both schemes; the touch-screen press is named. LANDING's "Not run" no longer lists the on words.
+
+## Round 4: the should-fix items
+
+**S1. The Home Assistant note said a lit capsule's lead glyphs don't change.** They do: the glyph strokes in `currentColor`, which it takes from the Chip, and 145 moves the muted ink off the recipe, so the lit Chip's own ink reaches it. Read again this round (`r4.vue`, cell `ha`, the glyph's ink against the brightest ground pixel under it, base → cure):
+
+| Lead glyph | Light | Dark |
+|---|---|---|
+| lit lamp | rgb(91 70 51) 8.87 → rgb(28 25 23) 17.49 | rgb(213 208 200) 4.73 → rgb(233 230 226) 5.84 |
+| lit fan, no tone | 8.58 → 16.92 | 5.04 → 6.22 |
+| lit bubble | 8.85 → 17.46 | 4.41 → 5.45 |
+| unlit | 5.60 → 6.44, the same ink | 9.83 → 9.83 |
+
+WebKit reads the same within 0.03. The note now names the step: near-black in light and the page's ink in dark, and an unlit glyph keeps its ink.
+
+**S2. The grow-light edge steps out of the capsule on its way out.**
+- `plants.css` draws a 2 px green outline at `-2px` while `data-edge` is set. On the cure the Chip rests with a clear `solid` outline at the ring's offset (2 px) and an `outline-color` leg in its list (236). When `data-edge` goes, the offset returns at once and the colour fades, so the first frame moves the edge to 2 px outside the capsule at full strength.
+- Chromium (`ha`, `h-plant`): out, 1 at `-2px`, then 1, 0.98, 0.91 … 0 at `2px` over 12 frames; in, from 0 at `-2px` up to 1 over 11 frames, where the edge belongs. WebKit: out, 1, 0.87, 0.48 … 0 at `2px` (dark 0.94, 0.63 …); in, 0.06 … 1 at `-2px`. The base cuts both ways.
+- The site's line, `outline-offset: -2px` on `.plant-room .tile:not(:focus-visible)`, was read on a second grow light (`h-plant-fix`): out, 1, 1, 0.92, 0.76 … 0, all at `-2px`; in, 0 to 1 at `-2px`. WebKit reads the same: out 1, 1, 0.97, 0.69 … 0, all at `-2px`. Near the end of one fade in each Chromium read, one frame read alpha 1: Chromium writes an alpha near 0 in exponent form (5.2e-7, `chromium-2.json`, which records each frame's colour), and the probe's pattern took it for 1. Nothing paints there, and the probe now takes that form.
+- The note gives the site that line, or a transition with no `outline-color` leg on the edge if it would rather keep the cut.
+
+## Round 4: the notes
+
+- **N1. 236's stack.** 236 applies on 137, 138, 140, 139, 142 and 144, and needs no other row: `tools/r4/stack.py` drops each earlier row in turn, from the last back, and keeps a drop when the rest still apply. Round 3 named 235 as well. The two share four files (`button/styles.css`, `segmented.css`, `Timeline.vue` and `a11y-overrides.css`) but no hunk, so 236 applies with 235 or without it. LANDING's table now gives each row's smallest stack: 145 on 144, 235 on 137, 138 and 139, and 236 as above.
+- **N2. The Chip flood's order.** Named under "The base" above and in LANDING.
+- **N3. 140's claim.** 140's CHANGELOG line now reads "Glass's focus rings", and names the three that keep their own ink: the `.input-pill` class's ring, still a 30 % shadow (rider 6); the music staff's window, in the staff's accent; and the Blob's painted ring (rider 7). 137's line no longer says "like every other ring".
+- **N4. The `:host` pair was read.** The round 3 critic read it in Chromium (`critic-r3/readings/seat-r3-chromium-reduced-pair.json`): under Reduce Motion with `:host` paired in the reduced gate, the lit and unlit tiles' rings fade in light and dark (8 mid frames each way), and the base cuts. This round read it in WebKit (`readings/r4/webkit-reduced-pair.json`): the cure's rings fade with 4 mid frames each way (17 ms frames), light and dark, and the base cuts to 0.48. The Home Assistant note now says the change was read.
+- **N5. `--_value-mark-default`.** Only the Slider sets it, so it stays private. `value-marks.css` documented it as a default "a composer may seat", which read as an invitation to sites. The comment now says the Slider seats it, that it is private to glass, and that a site sets `--value-mark-color`, which wins. No row adds a public name.
+- **N6. The correction to specular's record.** This lane writes only in its own folder, so it cannot put the correction in `design/specular/ROOT.md`. The text to append there, under that record's B2, is below ("Corrections to other records"), for whoever keeps that record.
+
+## Round 4: what the 11.2.1 landing asked of this lane
+
+The landing's second part (`driver/release/land-1121-2/LANDING.md`, "Not yet") asked for this lane's ring cells on the dock's toggle and the pager to be read again over its rows. Round 1's ring cell (`tools/probe.mjs`, cell `rings`: every focusable atom's ring, its lowest centreline sample over the page, a card, a tinted card and a glass sheet) was run on this base and this cure (`readings/r4/r1rings-*.json`, `tools/r2/ringsumm.py`):
+- DarkModeToggle, Chromium: 1.67-1.76 / 10.16-15.71 in light and 1.55-1.72 / 4.70-8.29 in dark.
+- The pager dot, Chromium: 2.25-2.81 / 5.22-11.11 in light and 3.07-4.08 / 5.48-8.85 in dark.
+- Every atom, these two included, reads as round 2 read it on round 2's base, to the hundredth (`readings/r2/r1cells-chromium-*.json`). The hue thumb and the Timeline mark are riders 3 and 4.
+
+- WebKit: every atom reads as round 2 read it, to the hundredth. DarkModeToggle reads 1.76-1.84 / 10.22-15.71 in light and 1.62-1.86 / 4.70-8.30 in dark; the pager dot 2.53-2.82 / 7.49-11.18 and 3.05-4.08 / 5.64-8.57.
 
 ## Round 3: how each blocking item was cured
 
@@ -109,9 +190,9 @@ Every other WebKit cell matches the cure as it stands.
   - Shift: the cure fades from 0 to 1 over about 11 frames in Chromium and 6 in WebKit, in the ring's ink, light and dark. The base cuts to 0.48 at once.
   - ArrowDown: the row that had focus stays at 0, and the next one fades in. Chromium under Reduce Motion reads the same.
 
-## The should-fix items and notes
+## Round 3: the should-fix items and notes
 
-- **S1, the destructive quiet Button under the pointer.**
+- **S1, the destructive quiet Button under the pointer.** (Round 4 replaces this cure; see B1 above.)
   - The light destructive tone now names its ink for the hover and the on state together: `--_button-tone-ink`, which replaces round 2's `--_button-on-ink`.
   - The quiet hover arm and the on rule read `var(--_button-tone-ink, var(--button-tone))`.
   - The ink is drawn 30 % toward the page's ink (25 % in round 2). Against the grounds Chromium painted, 25 % computes to 4.44 on a hovered card, 28 % to 4.63 and 30 % to 4.77 (`tools/r3/dq.mts`, `readings/r3/dq.log`). 30 % was taken for the margin over 4.5.
@@ -134,9 +215,9 @@ Every other WebKit cell matches the cure as it stands.
   - Neither site the critic named draws a selected card. value.js has no DataTable at `b447e4304`. atlas has one, in its source data browser (`SourceDataBrowser.vue`), with `responsive` off, so it draws rows, not cards (`e46ec71`).
   - atlas's note says so.
 - **N4 (round 2).** 147's comment says the switch: with no host fill, `--glass-capsule-fill` is unset and the mix is invalid. The fallback then paints the capsule's rest fill, so the veil's step shows.
-- **N1, N6 and N7 (round 2)** need nothing built. N1's reason holds: the base is release/11.2.1, now at `fb4c2e290`.
+- **N1, N6 and N7 (round 2)** need nothing built. N1's reason holds: the base is release/11.2.1, at `fb4c2e290` for the readings and at `3198525fd` since 07:14.
 
-## The audit's additions
+## The audit's additions (rounds 1 to 3)
 
 - **Row 210's forced-colours half:** met on the base. In `slidefc`, after a keyboard focus and two arrows, the Slider keeps its track's ring and the range keeps its thumb's, on both trees (round 2's reads).
 - **Specular round 4's N1:** 147 (correction routed below).
@@ -162,15 +243,13 @@ Every other WebKit cell matches the cure as it stands.
 - **The tab's forced-colours offset (235).** The ring steps one more width inside, under forced colours only.
 - **143's per-element tint is layered** inside `@layer components`, as the dark arm's per-element glass token is.
 - **The marks' figures are solid-pixel reads.**
-- **Rounds 1 and 2's cures for B1 to B5, S1 to S6 and N3 to N7** carry unchanged in 137, 138, 140, 139, 141, 142, 144 and 235. In 145, 147 and 236 they carry with this round's changes on top.
+- **Earlier rounds' cures** carry unchanged in 137, 138, 140, 139, 141, 142, 143, 147, 235 and 236. In 144 and 145 they carry with round 4's changes on top.
 
 ## Corrections to other records
 
-**Specular ROOT, the reduced-motion press (lines 108 and 109).** That record says a coarse-pointer press reads `rest + one step` "as on v11.1.1", and that a dark press lifts 11 % toward the foreground. This lane's reads confirm specular's N1:
-- in light a coarse press carried no hover step;
-- in both schemes the press stood only 1.6 to 2.4 past the hover.
+**Specular ROOT, the reduced-motion press (its lines 108 and 109; round 3's N6).** That record says a coarse-pointer press reads `rest + one step` "as on v11.1.1", and that a dark press lifts 11 % toward the foreground. This lane's reads confirm specular's round 4 N1, and row 147 replaces both arms. This lane writes only in its own folder, so the text below is for whoever keeps `design/specular/ROOT.md`, to append under its B2:
 
-Row 147 replaces both arms. The specular lane's record should carry this correction; this lane does not write there.
+> Correction, 2026-12-07 (the 11.2.1 rings lane, row 147). Under reduced motion a light press on a coarse pointer carried no hover step: it read 1.9 to 2.4 from rest in oklab ×100. In both schemes a press stood only 1.6 to 2.4 past the hover, too small a step to read when no squish rides with it. Row 147 replaces both arms: in light the press takes the hover's step and two rungs more of the veil, on a fine pointer and a coarse one alike; in dark it lifts 16 % toward the foreground, twice the hover's 8 %. Its readings, hover to press under reduced motion: secondary 2.15-2.40 → 3.58-4.41 in light and 1.96-1.98 → 5.32-5.48 in dark; from rest on a coarse pointer 1.89-2.43 → 10.08-12.83 in light and 7.37-7.74 → 10.89-11.06 in dark (`design/rings-1121/LANDING.md`, round 1's cells).
 
 ## Riders and owner questions
 
@@ -197,3 +276,4 @@ Row 147 replaces both arms. The specular lane's record should carry this correct
     - A site that adopts glass's sheet into shadow roots loses the reduced fades unless it pairs the gate with `:host`.
     - Glass could write `:host` into the gate itself. It matches nothing in a document, but the scheme-flip guard would not reach a shadow root.
     - The site note gives Home Assistant the one-selector change; which side owns it is a question.
+19. **The neutral quiet Button's muted words on a light card (owner).** At rest they read 4.87 on a light page and 4.49 on a light card, on both trees and in both engines (4.50 in WebKit): `--muted-foreground` on the resting glass card sits on the 4.5:1 line. Hover, press and the on state now draw the full ink (7.43 and up). The muted rung is a token every quiet arm reads; moving it is a look change across the library, so it is not built here.

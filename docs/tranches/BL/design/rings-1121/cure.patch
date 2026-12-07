@@ -1358,37 +1358,45 @@ index af07d1b..1d225cf 100644
 2.50.1 (Apple Git-155)
 
 
-From cf22e239a6cd020eae563810d5bf4d8251b0010d Mon Sep 17 00:00:00 2001
+From d31999e496a6548b9b7ea75097ae996a8e5bbfd8 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:06:07 -0500
 Subject: [PATCH 08/12] 144: a pressed quiet Button shows it is on, and a sort
  header answers a pointer
 
-A quiet Button painted nothing for aria-pressed, so a toggle that was on looked off. It now takes the persistent fill under its tone's ink, and a pointer and a press each add their step over it as they do over the clear fill: 0.12, 0.17 and 0.24 at rest, hovered and held, where off reads 0, 0.05 and 0.12. A DataTable's sort header had no hover; on a fine pointer it now takes the transient fill and the full ink, tweened.
+A quiet Button painted nothing for aria-pressed, so a toggle that was on looked off. It now takes the persistent fill under its tone's ink, and a pointer and a press each add their step over it as they do over the clear fill: 0.12, 0.17 and 0.24 at rest, hovered and held, where off reads 0, 0.05 and 0.12; a disabled toggle keeps the fill under the disabled ink. A DataTable's sort header had no hover; on a fine pointer it now takes the transient fill and the full ink, tweened.
 ---
- src/components/button/styles.css     | 39 ++++++++++++++++++++++++++++
- src/components/data-table/styles.css | 16 ++++++++++++
- 2 files changed, 55 insertions(+)
+ src/components/button/styles.css     | 47 ++++++++++++++++++++++++++++
+ src/components/data-table/styles.css | 16 ++++++++++
+ 2 files changed, 63 insertions(+)
 
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index b3048a8..7dc8ac3 100644
+index b3048a8..a6cc2a4 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -326,6 +326,45 @@
+@@ -326,6 +326,53 @@
          );
      }
  
 +    /* A quiet Button that toggles shows it is on: the persistent fill under the tone's
 +       ink, which a hover cannot mint. A pointer and a press still answer on it: each
 +       adds its own step over the on fill, as it does over the clear one (0.12, 0.17 and
-+       0.24 where off is 0, 0.05 and 0.12). */
++       0.24 where off is 0, 0.05 and 0.12). A disabled toggle keeps its fill under the
++       disabled ink. */
 +    .button[data-emphasis="quiet"][aria-pressed="true"]:not([data-loading]) {
-+        --button-ink: var(--button-tone);
 +        background: color-mix(
 +            in oklab,
 +            var(--button-tone) calc(var(--fill-selected) * 100%),
 +            transparent
 +        );
++    }
++
++    .button[data-emphasis="quiet"][aria-pressed="true"]:not(
++            :disabled,
++            [aria-disabled="true"],
++            [data-loading]
++        ) {
++        --button-ink: var(--button-tone);
 +    }
 +
 +    @media (hover: hover) {
@@ -1451,7 +1459,7 @@ index ea95732..2572215 100644
 2.50.1 (Apple Git-155)
 
 
-From b652ab2f2d0c6857acdeefb57d375f03d0fa8f22 Mon Sep 17 00:00:00 2001
+From 9e6e10722f1f2f6b476ba0d66b2d054920c01332 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:07:39 -0500
 Subject: [PATCH 09/12] 147: under reduced motion a pressed Button's fill step
@@ -1463,7 +1471,7 @@ With no squish under reduced motion, a primary or secondary Button's press is it
  1 file changed, 28 insertions(+), 9 deletions(-)
 
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 7dc8ac3..508c17c 100644
+index a6cc2a4..60c2c19 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
 @@ -43,6 +43,9 @@
@@ -1491,7 +1499,7 @@ index 7dc8ac3..508c17c 100644
              --glass-veil-rung: calc(var(--glass-veil-rest) + var(--button-hover-veil));
          }
  
-@@ -367,21 +369,38 @@
+@@ -375,21 +377,38 @@
  
      /* Under reduced motion a press keeps the box's size (`useLiquidPress` writes no
         scale there), so the glass arms show it as a fill step past the hover, the way a
@@ -1536,7 +1544,7 @@ index 7dc8ac3..508c17c 100644
          .dark
              .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
                  :disabled,
-@@ -391,7 +410,7 @@
+@@ -399,7 +418,7 @@
              background-color: color-mix(
                  in oklab,
                  var(--glass-capsule-rest),
@@ -1549,24 +1557,24 @@ index 7dc8ac3..508c17c 100644
 2.50.1 (Apple Git-155)
 
 
-From f37f0a24313257b34b1c84292dc17e6a73ebdbbb Mon Sep 17 00:00:00 2001
+From abdc98e7b5f9ad5264954b994f13ade6bd0fe6af Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:14:29 -0500
 Subject: [PATCH 10/12] 145: a Badge's md rung steps, and disabled, destructive
  and muted words read
 
-At a wide window --type-caption and --control-label compute within 0.2 px, so sm and md drew the same 59x24 box; md's block leg is 6 px, a 28 px box between sm's 24 and lg's 34. A disabled Button's ink at 0.5 read 2.6 to 3.1:1 in light; at 0.6 it reads 3.1 and up. The destructive tone's quiet and text words read 4.4:1 on a light page and 3.4:1 on a light card; in light the ink is drawn 30 % toward the page's ink and reads 4.7:1 and up, and a quiet destructive Button keeps that ink hovered and while on. A Slider's marks read 2.1:1 on the track in light and 2.7:1 in dark at 34 %; the Slider seats the full ink as the marks' default (13:1 and up in both), so a site's --value-mark-color still wins. LabeledField's description takes the strong muted rung in light, 6.1:1. A Chip's resting ink moves from a utility class into its own rule, which the utility outranked, so a selected Chip's words take its accent ink. The selected Chip's flood lies under the words: laid over them it washed a dark ink to 2.7 to 3.2:1 in light, and they read 5.3:1 and up now. In dark a selected Chip's words take the page's ink: a concrete tone's ink is solved against the light card and read 1.1:1 over the dark band.
+At a wide window --type-caption and --control-label compute within 0.2 px, so sm and md drew the same 59x24 box; md's block leg is 6 px, a 28 px box between sm's 24 and lg's 34. A disabled Button's ink at 0.5 read 2.6 to 3.1:1 in light; at 0.6 it reads 3.1 and up. The destructive tone's quiet and text words read 4.4:1 on a light page and 3.4:1 on a light card; in light the ink is drawn 30 % toward the page's ink and reads 5.1:1 and up at rest. A quiet Button's words step toward the page's ink while hovered, held or on, as the neutral tone's muted words step to the full ink, and a held one takes that ink on a coarse pointer too, which has no hover to give it. The destructive tone's step goes 50 % toward the page's ink in light and 30 % in dark: under the fill a toggle that is on lays down (0.24 of the tone while held) its words read 4.9:1 and up on a light card and 4.8:1 and up on a dark page, where the resting ink would read 3.7:1 in both schemes. A Slider's marks read 2.1:1 on the track in light and 2.7:1 in dark at 34 %; the Slider seats the full ink as the marks' default (13:1 and up in both), so a site's --value-mark-color still wins. LabeledField's description takes the strong muted rung in light, 6.1:1. A Chip's resting ink moves from a utility class into its own rule, which the utility outranked, so a selected Chip's words take its accent ink. The selected Chip's flood lies under the words: laid over them it washed a dark ink to 2.7 to 3.2:1 in light, and they read 5.3:1 and up now. In dark a selected Chip's words take the page's ink: a concrete tone's ink is solved against the light card and read 1.1:1 over the dark band.
 ---
- src/components/badge/index.ts                 | 10 +++++----
- src/components/button/styles.css              | 21 ++++++++++++++++---
+ src/components/badge/index.ts                 | 10 ++++---
+ src/components/button/styles.css              | 30 ++++++++++++++++---
  src/components/chip/chipVariants.ts           |  2 +-
- src/components/labeled-field/LabeledField.vue |  6 ++++++
- src/components/slider/styles.css              |  5 +++++
- src/styles/glass/glass-chip.css               | 16 ++++++++++++++
- src/styles/glass/value-marks.css              |  6 ++++--
+ src/components/labeled-field/LabeledField.vue |  6 ++++
+ src/components/slider/styles.css              |  5 ++++
+ src/styles/glass/glass-chip.css               | 16 ++++++++++
+ src/styles/glass/value-marks.css              |  6 ++--
  tests/components/badge.contract.test.ts       |  2 +-
- tests/components/button/Button.test.ts        | 11 ++++++----
- 9 files changed, 64 insertions(+), 15 deletions(-)
+ tests/components/button/Button.test.ts        | 11 ++++---
+ 9 files changed, 72 insertions(+), 16 deletions(-)
 
 diff --git a/src/components/badge/index.ts b/src/components/badge/index.ts
 index d73acdf..8ec8b5b 100644
@@ -1604,29 +1612,41 @@ index d73acdf..8ec8b5b 100644
  } as const;
  
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 508c17c..88a7629 100644
+index 60c2c19..4308aa6 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -220,6 +220,18 @@
+@@ -208,6 +208,12 @@
+         --button-tone: var(--destructive);
+         --button-accent: var(--destructive);
+         --button-quiet-ink: var(--destructive);
++        /* A quiet Button's words step toward the page's ink while it is hovered, held or
++           on, as the neutral tone's muted words step to the full ink. Under them the
++           tone's fill reaches 0.24 (held while on), which lifts a dark ground toward the
++           red; drawn 30% toward the page's ink, the words read 4.8:1 and up over it on a
++           dark page or card. */
++        --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
+         --button-edge: color-mix(
+             in oklab,
+             var(--destructive) calc(var(--ink-perimeter) * 100%),
+@@ -220,6 +226,17 @@
          );
      }
  
 +    /* In light the destructive tone's words are ink, not plate: `--destructive` at full
 +       chroma read 4.4:1 on a light page and 3.4:1 on a light card as the quiet and text
-+       arms' label. Drawn 30% toward the page's ink, it reads 4.7:1 and up, under the
-+       hover's fill on a light card included. */
++       arms' label. Drawn 30% toward the page's ink, they read 5.1:1 and up at rest. The
++       fill a hover, a press or the on state lays under them darkens the ground, so there
++       they step to 50%, which reads 4.9:1 and up on a light card held while on. */
 +    .button[data-tone="destructive"]:not(.dark *) {
 +        --button-quiet-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
 +        --button-accent: var(--button-quiet-ink);
-+        /* A quiet Button draws its tone's ink while hovered and while on (below); the
-+           destructive one keeps this darker ink, which reads over its tinted fill. */
-+        --_button-tone-ink: var(--button-quiet-ink);
++        --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 50%);
 +    }
 +
      /* ── The chromeless pair — a SUBTRACTION, so it lands after what it subtracts ──
         No material at all: the answer is fill and ink, and the fill rungs are the
         library's own two (`--fill-hover` transient, `--fill-selected` persistent — a
-@@ -295,7 +307,7 @@
+@@ -295,7 +312,7 @@
          }
  
          .button[data-emphasis="quiet"]:hover:not(:disabled, [aria-disabled="true"]) {
@@ -1635,16 +1655,28 @@ index 508c17c..88a7629 100644
              background: color-mix(
                  in oklab,
                  var(--button-tone) calc(var(--fill-hover) * 100%),
-@@ -333,7 +345,7 @@
-        adds its own step over the on fill, as it does over the clear one (0.12, 0.17 and
-        0.24 where off is 0, 0.05 and 0.12). */
-     .button[data-emphasis="quiet"][aria-pressed="true"]:not([data-loading]) {
--        --button-ink: var(--button-tone);
+@@ -311,8 +328,10 @@
+     /* The press answers on EVERY carrier, not only the glass ones: the glass arms take
+        the squish (and under reduced motion the fill step below), the quiet arm steps its
+        fill from the transient rung to the persistent one, the text arm gains the
+-       transient fill under its accent. One drive, three carriers. */
++       transient fill under its accent. One drive, three carriers. A held quiet Button's
++       words take the ink a hover gives them, which a touch has no hover to set. */
+     .button[data-emphasis="quiet"]:active:not(:disabled, [aria-disabled="true"]) {
 +        --button-ink: var(--_button-tone-ink, var(--button-tone));
          background: color-mix(
              in oklab,
              var(--button-tone) calc(var(--fill-selected) * 100%),
-@@ -459,7 +471,10 @@
+@@ -346,7 +365,7 @@
+             [aria-disabled="true"],
+             [data-loading]
+         ) {
+-        --button-ink: var(--button-tone);
++        --button-ink: var(--_button-tone-ink, var(--button-tone));
+     }
+ 
+     @media (hover: hover) {
+@@ -467,7 +486,10 @@
         component's guard covers every non-native host. */
      .button:disabled,
      .button[aria-disabled="true"] {
@@ -1741,7 +1773,7 @@ index b2f1694..93fdfd4 100644
          pointer-events: none;
          background: radial-gradient(
 diff --git a/src/styles/glass/value-marks.css b/src/styles/glass/value-marks.css
-index 86a7a9c..58b6c42 100644
+index 86a7a9c..2768cd4 100644
 --- a/src/styles/glass/value-marks.css
 +++ b/src/styles/glass/value-marks.css
 @@ -24,7 +24,9 @@
@@ -1749,9 +1781,9 @@ index 86a7a9c..58b6c42 100644
       · --value-mark-position — the fraction along the track (set per dot).
       · --value-mark-size     — the dot diameter (default 0.375rem).
 -     · --value-mark-color    — the dot fill (default foreground @ 34%).
-+     · --value-mark-color    — the dot fill (default foreground @ 34%; a composer may
-+                               seat its own default as `--_value-mark-default`, as the
-+                               Slider does, and this still wins over it).
++     · --value-mark-color    — the dot fill (default foreground @ 34%). The Slider
++                               seats its own default through `--_value-mark-default`,
++                               private to glass; a site sets this one, which wins.
       · --value-mark-inset    — the main-axis inset at both ends (default 0).
  
     @layer components, @import-ed in glass.css alongside the track-well +
@@ -1806,7 +1838,7 @@ index 2e2ca54..0528c4a 100644
 2.50.1 (Apple Git-155)
 
 
-From 8adf9aa358d038084c7173b344995e03624c0ab8 Mon Sep 17 00:00:00 2001
+From 1ee8f66522233d15d56eafde7585b57ac4587e7b Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:20:49 -0500
 Subject: [PATCH 11/12] 235: under forced colours a disabled Button reads
@@ -1821,10 +1853,10 @@ A Button disabled through aria-disabled (a link-shaped Button, for one) drew its
  4 files changed, 46 insertions(+)
 
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 88a7629..937acfb 100644
+index 4308aa6..740dbad 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -478,6 +478,16 @@
+@@ -493,6 +493,16 @@
          cursor: not-allowed;
      }
  
@@ -1914,7 +1946,7 @@ index 9dd0bca..b6e4e92 100644
 2.50.1 (Apple Git-155)
 
 
-From c2b1ac6989119bf7419b0863ff2c8f66013a0506 Mon Sep 17 00:00:00 2001
+From 457f874ec19ddb69c52f757077a6dde81777e4ad Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:30:29 -0500
 Subject: [PATCH 12/12] 236: every focus ring tweens its ink in and out
@@ -2056,7 +2088,7 @@ index baa0bbc..adaa3e6 100644
                  scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
          }
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 937acfb..95afb9f 100644
+index 740dbad..c1f2080 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
 @@ -105,6 +105,7 @@
