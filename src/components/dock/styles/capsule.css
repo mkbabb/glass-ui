@@ -188,6 +188,13 @@
         visibility: hidden;
     }
 
+    /* Folded and still, the root takes the plates' corner (morph.css draws a capsule-less
+       folded card or rounded dock as a circle), so the cast it draws is the plates' shape
+       and the first frame of a morph keeps it. */
+    .glass-dock[data-capsule].collapsed:not([data-morphing]):not(.vertical):not(.shape-pill) {
+        border-radius: var(--_dock-capsule-lead);
+    }
+
     /* ── THE CAST ────────────────────────────────────────────────────────────────
        One cast for the pair, on the root, as today. The root's two inset rims follow
        its box, which is the pair's, so open they would draw across the gap: the open
