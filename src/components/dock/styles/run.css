@@ -1046,48 +1046,72 @@
    corner — half the plate's cross extent on the stadium, the literal rung on the
    finite shapes — and `to` is two rungs down the 4·10·16·24·stadium series. Both endpoints arrive through
    `--dock-cap-rest`/`--dock-cap-cut`, so retargeting a shape is a token line and never
-   a keyframe edit. */
+   a keyframe edit. A capsule dock's plate (capsule.css) sets three private values: its
+   leading arm leaves from the dock's own corner (a card's grows with the morph), its
+   trailing end is the seam, so those radii take the seam's, and mid-morph every radius
+   on the morph axis is counter-scaled by the plate's own scale. On any other plate they
+   are the rest corner, 1 and 1. */
 @keyframes gl-dock-cap-inline-start {
     from {
-        border-start-start-radius: var(--dock-cap-rest);
-        border-end-start-radius: var(--dock-cap-rest);
+        border-start-start-radius: calc(
+                var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1)
+            )
+            var(--_dock-cap-lead, var(--dock-cap-rest));
+        border-end-start-radius: calc(
+                var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1)
+            )
+            var(--_dock-cap-lead, var(--dock-cap-rest));
     }
     to {
-        border-start-start-radius: var(--dock-cap-cut);
-        border-end-start-radius: var(--dock-cap-cut);
+        border-start-start-radius: calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1))
+            var(--dock-cap-cut);
+        border-end-start-radius: calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1))
+            var(--dock-cap-cut);
     }
 }
 
 @keyframes gl-dock-cap-inline-end {
     from {
-        border-start-end-radius: var(--dock-cap-rest);
-        border-end-end-radius: var(--dock-cap-rest);
+        border-start-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
+            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1));
+        border-end-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
+            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1));
     }
     to {
-        border-start-end-radius: var(--dock-cap-cut);
-        border-end-end-radius: var(--dock-cap-cut);
+        border-start-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
+            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1));
+        border-end-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
+            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1));
     }
 }
 
 @keyframes gl-dock-cap-block-start {
     from {
-        border-start-start-radius: var(--dock-cap-rest);
-        border-start-end-radius: var(--dock-cap-rest);
+        border-start-start-radius: var(--_dock-cap-lead, var(--dock-cap-rest))
+            calc(var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1));
+        border-start-end-radius: var(--_dock-cap-lead, var(--dock-cap-rest))
+            calc(var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1));
     }
     to {
-        border-start-start-radius: var(--dock-cap-cut);
-        border-start-end-radius: var(--dock-cap-cut);
+        border-start-start-radius: var(--dock-cap-cut)
+            calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1));
+        border-start-end-radius: var(--dock-cap-cut)
+            calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1));
     }
 }
 
 @keyframes gl-dock-cap-block-end {
     from {
-        border-end-start-radius: var(--dock-cap-rest);
-        border-end-end-radius: var(--dock-cap-rest);
+        border-end-start-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1))
+            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
+        border-end-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1))
+            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
     }
     to {
-        border-end-start-radius: var(--dock-cap-cut);
-        border-end-end-radius: var(--dock-cap-cut);
+        border-end-start-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1))
+            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
+        border-end-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1))
+            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
     }
 }
 

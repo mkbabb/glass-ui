@@ -252,21 +252,14 @@
         scale: 1 calc(var(--_dock-main-m, 1) / max(var(--dock-size-scale, 1), 0.06));
         transform-origin: center top;
     }
-    /* THE CUT CAP ON THE DOCK'S OWN PLATE. Its trailing arm is the seam: the same two
-       keyframe sets as run.css, with the leading arm leaving from the dock's own corner,
-       the trailing radii taken by the neck and every radius counter-scaled by m, so an
-       overflowing run's cut cap neither fights the neck nor steps at the settle. Only
-       the names change; the timeline, the ranges and the directions are run.css's, and
-       so is every condition that takes them off. */
-    @media (prefers-reduced-motion: no-preference) {
-        @supports (animation-timeline: --dock-run) {
-            .glass-dock[data-capsule]:not([data-run-fits], [data-run="plain"], .collapsed):not(.vertical) > .dock-plate {
-                animation-name: gl-dock-capsule-cap-inline-start, gl-dock-capsule-cap-inline-end;
-            }
-            .glass-dock[data-capsule]:not([data-run-fits], [data-run="plain"], .collapsed).vertical > .dock-plate {
-                animation-name: gl-dock-capsule-cap-block-start, gl-dock-capsule-cap-block-end;
-            }
-        }
+    /* THE CUT CAP ON THE DOCK'S OWN PLATE is run.css's, its leading arm leaving from the
+       dock's own corner, the seam on its trailing arm and m on the morph axis, so an
+       overflowing run's cut cap neither fights the neck nor steps at the settle. Set on
+       this plate alone, so a dock inside one keeps its rest corner and 1 for both. */
+    .glass-dock[data-capsule] > .dock-plate {
+        --_dock-cap-lead: var(--_dock-capsule-lead);
+        --_dock-cap-m: var(--_dock-capsule-m);
+        --_dock-cap-seam: var(--_dock-capsule-seam);
     }
 
     /* ── THE CAPSULE'S PLATE ─────────────────────────────────────────────────────
@@ -369,7 +362,7 @@
        bud and the opening gap short of it. The other three sides reach past the run, so
        nothing else is cut. Lifted with the root's clip while a pressed seat is kept
        alive. */
-    .glass-dock[data-capsule][data-morphing]:not(.vertical):not(:has(.is-press-keepalive))
+    .glass-dock[data-capsule][data-morphing]:not(:has(.is-press-keepalive))
         > .dock-controls
         > .dock-layers
         > .dock-run {
@@ -382,6 +375,11 @@
                     var(--dock-run-inset, 0px)
             )
         );
+    }
+    .glass-dock[data-capsule][data-morphing]:not(.vertical):not(:has(.is-press-keepalive))
+        > .dock-controls
+        > .dock-layers
+        > .dock-run {
         clip-path: inset(-100vmax var(--_dock-capsule-run-clip) -100vmax -100vmax);
     }
     .glass-dock[data-capsule][data-morphing]:not(.vertical):dir(rtl):not(:has(.is-press-keepalive))
@@ -394,87 +392,6 @@
         > .dock-controls
         > .dock-layers
         > .dock-run {
-        --_dock-capsule-run-clip: max(
-            0px,
-            calc(
-                var(--dock-capsule-clip, 0px) + var(--dock-capsule-reach, 0px) *
-                    (1 - var(--dock-size-scale, 1)) + var(--_dock-capsule-bud) +
-                    var(--_dock-capsule-gap) * var(--_dock-capsule-part) +
-                    var(--dock-run-inset, 0px)
-            )
-        );
         clip-path: inset(-100vmax -100vmax var(--_dock-capsule-run-clip) -100vmax);
-    }
-}
-
-/* The cut cap's keyframes for the dock's own plate beside a capsule (run.css has the
-   grammar): the leading arm from the dock's own corner, the trailing arm taken by the
-   neck, every radius counter-scaled by m on the morph axis. m and the neck are 1 at
-   rest, so a resting dock's cap is run.css's own on any shape but the card. */
-@keyframes gl-dock-capsule-cap-inline-start {
-    from {
-        border-start-start-radius: calc(var(--_dock-capsule-lead) / var(--_dock-capsule-m))
-            var(--_dock-capsule-lead);
-        border-end-start-radius: calc(var(--_dock-capsule-lead) / var(--_dock-capsule-m))
-            var(--_dock-capsule-lead);
-    }
-    to {
-        border-start-start-radius: calc(var(--dock-cap-cut) / var(--_dock-capsule-m))
-            var(--dock-cap-cut);
-        border-end-start-radius: calc(var(--dock-cap-cut) / var(--_dock-capsule-m))
-            var(--dock-cap-cut);
-    }
-}
-
-@keyframes gl-dock-capsule-cap-inline-end {
-    from {
-        border-start-end-radius: calc(
-                var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-m)
-            )
-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
-        border-end-end-radius: calc(
-                var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-m)
-            )
-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
-    }
-    to {
-        border-start-end-radius: calc(
-                var(--dock-cap-cut) * var(--_dock-capsule-seam) / var(--_dock-capsule-m)
-            )
-            calc(var(--dock-cap-cut) * var(--_dock-capsule-seam));
-        border-end-end-radius: calc(
-                var(--dock-cap-cut) * var(--_dock-capsule-seam) / var(--_dock-capsule-m)
-            )
-            calc(var(--dock-cap-cut) * var(--_dock-capsule-seam));
-    }
-}
-
-@keyframes gl-dock-capsule-cap-block-start {
-    from {
-        border-start-start-radius: var(--_dock-capsule-lead)
-            calc(var(--_dock-capsule-lead) / var(--_dock-capsule-m));
-        border-start-end-radius: var(--_dock-capsule-lead)
-            calc(var(--_dock-capsule-lead) / var(--_dock-capsule-m));
-    }
-    to {
-        border-start-start-radius: var(--dock-cap-cut)
-            calc(var(--dock-cap-cut) / var(--_dock-capsule-m));
-        border-start-end-radius: var(--dock-cap-cut)
-            calc(var(--dock-cap-cut) / var(--_dock-capsule-m));
-    }
-}
-
-@keyframes gl-dock-capsule-cap-block-end {
-    from {
-        border-end-start-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam))
-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-m));
-        border-end-end-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam))
-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-m));
-    }
-    to {
-        border-end-start-radius: calc(var(--dock-cap-cut) * var(--_dock-capsule-seam))
-            calc(var(--dock-cap-cut) * var(--_dock-capsule-seam) / var(--_dock-capsule-m));
-        border-end-end-radius: calc(var(--dock-cap-cut) * var(--_dock-capsule-seam))
-            calc(var(--dock-cap-cut) * var(--_dock-capsule-seam) / var(--_dock-capsule-m));
     }
 }
