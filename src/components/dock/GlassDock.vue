@@ -854,8 +854,10 @@ defineExpose({
             block is the root's, as the plate's is, and no region's opacity is above its
             lens. It carries the held register as the plate does: one hold, both bodies.
             The region is inert while the run is: folded, and from the first frame of a
-            fold. Its seats are of the face, as the run's are (`DockFace`), so what one
-            opened closes as the dock folds.
+            fold, except that a press the fold lands under keeps it live for that press's
+            click, as it keeps the run's pane (`useDockClickIntegrity`). Its seats are of
+            the face, as the run's are (`DockFace`), so what one opened closes as the dock
+            folds.
         -->
         <template v-else-if="$slots.capsule">
             <div
@@ -868,7 +870,7 @@ defineExpose({
             <div
                 ref="capsuleEl"
                 class="dock-persistent dock-capsule"
-                :inert="outerCurrentLayer !== 'full' || undefined"
+                :inert="(outerCurrentLayer !== 'full' && pressKeepaliveLayer !== 'capsule') || undefined"
                 @keydown="onFullKeydown"
             >
                 <DockFace><slot name="capsule" /></DockFace>

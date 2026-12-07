@@ -70,8 +70,9 @@ export interface DockClickIntegrity {
     onClickCapture: (event: MouseEvent) => void;
     /** Mark the collapsed→expanded flip so the settle window opens (call on expand). */
     markExpandFlip: () => void;
-    /** The outer pane retained for the witnessed press, or null. */
-    pressKeepaliveLayer: Readonly<Ref<"full" | null>>;
+    /** The region retained for the witnessed press (the run's pane or the capsule), or
+        null. */
+    pressKeepaliveLayer: Readonly<Ref<"full" | "capsule" | null>>;
 }
 
 export interface UseDockClickIntegrityOptions {
@@ -105,7 +106,7 @@ export function useDockClickIntegrity(
     // opens the window; a click after it (and after the morph settles) is genuine.
     let settleDeadline = 0;
     let settleTimer: ReturnType<typeof setTimeout> | null = null;
-    const pressKeepaliveLayer = ref<"full" | null>(null);
+    const pressKeepaliveLayer = ref<"full" | "capsule" | null>(null);
     // The pointer of the latest press while it is down. A fold then is a fold mid-press,
     // the one the keepalive is for. Once it lifts, the press's click may land on a layer
     // over the dock, or never come, so the root may not hear the press end.
@@ -165,17 +166,20 @@ export function useDockClickIntegrity(
         pressKeepaliveLayer.value = null;
     }
 
+    /* A fold that lands under a press keeps the pressed control live until its click:
+       the run's pane, which the fold swaps for the summary, and the capsule, which goes
+       inert as the dock folds. Every other control in that region goes inert. */
     function armPressKeepalive(target: EventTarget | null): void {
         const element = target instanceof Element ? target : null;
         const control = element?.closest<HTMLElement>(
             "button, a[href], input, select, textarea, [role='button'], [tabindex]",
         );
-        const pane = control?.closest<HTMLElement>(".dock-layer--full");
+        const pane = control?.closest<HTMLElement>(".dock-layer--full, .dock-capsule");
         if (!control || !pane || !rootEl.value?.contains(pane)) return;
 
         pressControl = control;
         control.setAttribute("data-dock-press-origin", "");
-        pressKeepaliveLayer.value = "full";
+        pressKeepaliveLayer.value = pane.classList.contains("dock-capsule") ? "capsule" : "full";
 
         for (let branch: HTMLElement = control; branch !== pane;) {
             const parent = branch.parentElement;
