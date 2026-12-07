@@ -200,3 +200,76 @@ describe("GlassDock click integrity — the re-aim arm", () => {
         wrapper.unmount();
     });
 });
+
+// The capsule is hidden while the dock is folded and comes in as the dock opens, so a press
+// begun on one of its seats as a hover opens the dock is the same race as a run seat's: the
+// pointer stood on the folded dock, and the seat came in under it.
+describe("GlassDock click integrity — a capsule seat pressed as the dock opens", () => {
+    let priorMotionTempo = "";
+
+    beforeEach(() => {
+        priorMotionTempo = document.documentElement.style.getPropertyValue("--motion-tempo");
+        document.documentElement.style.setProperty("--motion-tempo", "0.01");
+    });
+
+    afterEach(() => {
+        if (priorMotionTempo) {
+            document.documentElement.style.setProperty("--motion-tempo", priorMotionTempo);
+        } else {
+            document.documentElement.style.removeProperty("--motion-tempo");
+        }
+        document.body.innerHTML = "";
+    });
+
+    async function hoverOpenedMidMorph() {
+        const onRun = vi.fn();
+        const onCapsule = vi.fn();
+        const dockRef = { value: null as null | { expand: () => void } };
+        const Host = defineComponent({
+            setup() {
+                return () =>
+                    h(
+                        GlassDock,
+                        {
+                            collapse: "closed",
+                            ref: (r: unknown) => (dockRef.value = r as { expand: () => void }),
+                        },
+                        {
+                            default: () => [h("button", { "data-testid": "run", onClick: onRun }, "Run")],
+                            capsule: () => [
+                                h("button", { "data-testid": "capsule", onClick: onCapsule }, "Cap"),
+                            ],
+                            collapsed: () => h("span", "Face"),
+                        },
+                    );
+            },
+        });
+        const wrapper = mount(Host, { attachTo: document.body });
+        await new Promise((resolve) => setTimeout(resolve, 30));
+        const root = wrapper.get<HTMLElement>(".glass-dock").element;
+        await wrapper.get(".glass-dock").trigger("pointermove", { clientX: 40, clientY: 10 });
+        dockRef.value!.expand();
+        await wrapper.vm.$nextTick();
+        root.setAttribute("data-morphing", "");
+        return { wrapper, onRun, onCapsule };
+    }
+
+    it("defers the click of a capsule seat pressed where the pointer stood", async () => {
+        const { wrapper, onCapsule } = await hoverOpenedMidMorph();
+        const seat = wrapper.get<HTMLElement>("[data-testid='capsule']");
+        expect(seat.element.closest(".dock-capsule")).not.toBeNull();
+        await seat.trigger("pointerdown", { button: 0, clientX: 40, clientY: 10 });
+        await seat.trigger("click");
+        expect(onCapsule).not.toHaveBeenCalled();
+        wrapper.unmount();
+    });
+
+    it("defers a run seat's click under the same press", async () => {
+        const { wrapper, onRun } = await hoverOpenedMidMorph();
+        const seat = wrapper.get<HTMLElement>("[data-testid='run']");
+        await seat.trigger("pointerdown", { button: 0, clientX: 40, clientY: 10 });
+        await seat.trigger("click");
+        expect(onRun).not.toHaveBeenCalled();
+        wrapper.unmount();
+    });
+});

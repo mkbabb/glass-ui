@@ -308,9 +308,12 @@ export function useDockClickIntegrity(
         // their tap, not a race that preceded it. Pass it through.
         // THE PERSISTENT ARM: a press inside `.dock-persistent` has no layer swap to
         // defend against, so the mid-morph deferral does not apply to it; identity
-        // still must match.
+        // still must match. The capsule is not of it: folded it is hidden, and it comes
+        // in as the dock opens, as the run does, so a press begun mid-morph on one of
+        // its seats defers as a run seat's does.
         const inPersistent =
-            pressTarget instanceof Element && pressTarget.closest(".dock-persistent") !== null;
+            pressTarget instanceof Element &&
+            pressTarget.closest(".dock-persistent:not(.dock-capsule)") !== null;
         if ((!pressedDuringMorphSnapshot || inPersistent) && sameControlIdentity(event.target)) {
             pressTarget = null;
             return;
