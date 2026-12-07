@@ -142,9 +142,12 @@ the root's box is the pair's box, so you lay out one element. Under reduced moti
 body's glass fades out where it stood and in where it stands, held at full strength
 wherever the glass covers the same place before and after, its tint and a static dock's
 veil easing across, the pair's shadow fades from its old outline to its new one, and the
-capsule's seats fade in where they land and out where they stood. A pressed seat, a
-tooltip and a popover anchor survive the split. A capsule seat that has focus when the
-dock folds hands it to the folded face as the capsule merges.
+capsule's seats fade in where they land and out where they stood. The capsule's seats
+are of the dock's face, as the run's are: a popover, a menu or a tooltip a capsule seat
+opened closes as the dock folds, and focus on a capsule seat, or inside what it opened,
+moves to the folded face as the capsule merges. A browser popover (`popovertarget`) is
+not the dock's to close: hold the dock open while it is up (`keepOpen()` on its open,
+`release()` on its close), or hide it when the dock folds.
 
 - While the slot is authored the root carries `data-capsule`, so a host rule can tell a
   dock with a capsule from one without.

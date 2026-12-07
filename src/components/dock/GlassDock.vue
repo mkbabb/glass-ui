@@ -554,8 +554,9 @@ function onFullKeydown(event: KeyboardEvent): void {
    stays, and taking it would send its own focus return to a live trigger and re-expand
    the dock (critic-3 D-1). A persistent face has no summary to take focus: its first
    seat takes it, never the capsule's and never the inert copy a reduced-motion fade
-   holds beside it. Focus on a capsule seat is held the same way: the capsule goes inert
-   as the dock folds, so its focus moves to the folded face before it would drop. */
+   holds beside it. Focus on a capsule seat, or in what one opened, is held the same
+   way: the capsule is of the face and goes inert as the dock folds, so its focus moves
+   to the folded face before it would drop. */
 watch(visualExpanded, async (isExpanded, was) => {
     if (!was || isExpanded) return;
     const active = document.activeElement;
@@ -853,7 +854,8 @@ defineExpose({
             block is the root's, as the plate's is, and no region's opacity is above its
             lens. It carries the held register as the plate does: one hold, both bodies.
             The region is inert while the run is: folded, and from the first frame of a
-            fold.
+            fold. Its seats are of the face, as the run's are (`DockFace`), so what one
+            opened closes as the dock folds.
         -->
         <template v-else-if="$slots.capsule">
             <div
@@ -869,7 +871,7 @@ defineExpose({
                 :inert="outerCurrentLayer !== 'full' || undefined"
                 @keydown="onFullKeydown"
             >
-                <slot name="capsule" />
+                <DockFace><slot name="capsule" /></DockFace>
             </div>
             <div class="dock-plate dock-capsule-plate" aria-hidden="true" :data-held="graspHeld || undefined">
                 <template v-if="grasping">

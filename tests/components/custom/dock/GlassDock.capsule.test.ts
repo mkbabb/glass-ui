@@ -1,9 +1,12 @@
 import { mount, type VueWrapper } from "@vue/test-utils";
 import { afterEach, describe, expect, it } from "vitest";
-import { h, nextTick } from "vue";
+import { h, nextTick, ref } from "vue";
 
 import GlassDock from "@glass/components/dock/GlassDock.vue";
+import DockTrigger from "@glass/components/dock/DockTrigger.vue";
 import { HOVER_INTENT_MS } from "@glass/components/dock/constants";
+import { Popover, PopoverContent } from "@glass/components/popover";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@glass/components/tooltip";
 
 /**
  * The capsule slot: seats that stand in a plate of their own while the dock is open and
@@ -13,8 +16,10 @@ import { HOVER_INTENT_MS } from "@glass/components/dock/constants";
  * `data-capsule`, the region is a trailing region with a plate beside it, the pair is one
  * toolbar under the dock's name with one roving stop across the run's seats and the
  * capsule's, and a press on a capsule seat is a press inside the dock. Folded, the
- * capsule is inert and no part of the folded face, and focus on a capsule seat moves to
- * the folded face as the dock folds. The paint and the motion are the browser witness's.
+ * capsule is inert and no part of the folded face, its seats are of the dock's face, so
+ * what one opened closes as the dock folds, and focus on a capsule seat, or inside what
+ * it opened, moves to the folded face. The paint and the motion are the browser
+ * witness's.
  */
 
 const wrappers: VueWrapper[] = [];
@@ -283,5 +288,86 @@ describe("a press on the capsule is a press inside the dock", () => {
         root.dispatchEvent(new MouseEvent("mouseleave", { relatedTarget: document.body }));
         await nextTick();
         expect(root.classList.contains("expanded")).toBe(false);
+    });
+});
+
+describe("what a capsule seat opened closes as the dock folds", () => {
+    const settle = async () => {
+        for (let i = 0; i < 4; i++) await nextTick();
+    };
+    // Reka mounts portalled content a task after the open flips.
+    const settleOpen = async () => {
+        await settle();
+        await wait(30);
+    };
+
+    // A default Popover on a capsule seat (no `keepDockOpen`, no hold of the host's). The
+    // fold hides the seat and makes it inert, so the popover closes on the same edge as
+    // one a run seat opened, and focus inside it moves to the folded face.
+    it("a popover closes on collapse(), and focus inside it moves to the summary", async () => {
+        const open = ref(false);
+        const wrapper = mount(GlassDock, {
+            attachTo: document.body,
+            props: { backdropMode: "static", collapse: "open" },
+            slots: {
+                default: () => ["r0", "r1"].map(declared),
+                collapsed: () => h("span", "Now"),
+                capsule: () =>
+                    h(Popover, { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
+                        h(DockTrigger, { for: "popover", "aria-label": "Music" }, () => "M"),
+                        h(PopoverContent, { "aria-label": "Music" }, () =>
+                            h("button", { "data-witness": "in-pop" }, "Play"),
+                        ),
+                    ]),
+            },
+            global: { stubs: { teleport: false } },
+        });
+        wrappers.push(wrapper);
+        const root = wrapper.find(".glass-dock").element as HTMLElement;
+        await settle();
+        open.value = true;
+        await settleOpen();
+        const content = document.querySelector('[data-slot="popover-content"]');
+        expect(content).not.toBeNull();
+        expect(content!.hasAttribute("data-glass-dock-face")).toBe(true);
+        const inside = document.querySelector<HTMLElement>('[data-witness="in-pop"]')!;
+        inside.focus();
+        expect(document.activeElement).toBe(inside);
+
+        (wrapper.vm as unknown as { collapse: () => void }).collapse();
+        await settle();
+        expect(root.classList.contains("collapsed")).toBe(true);
+        expect(open.value).toBe(false);
+        expect(root.querySelector(".dock-capsule")!.hasAttribute("inert")).toBe(true);
+        expect(document.activeElement).toBe(root.querySelector(".dock-layer--summary"));
+    });
+
+    it("a tooltip on a capsule seat closes on collapse()", async () => {
+        const open = ref(false);
+        const wrapper = mount(TooltipProvider, {
+            attachTo: document.body,
+            props: { delayDuration: 0 },
+            slots: {
+                default: () =>
+                    h(GlassDock, { backdropMode: "static", collapse: "open" }, {
+                        default: () => ["r0", "r1"].map(declared),
+                        collapsed: () => h("span", "Now"),
+                        capsule: () =>
+                            h(Tooltip, { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
+                                h(TooltipTrigger, { asChild: true }, () => declared("c0")),
+                                h(TooltipContent, {}, () => "Theme"),
+                            ]),
+                    }),
+            },
+        });
+        wrappers.push(wrapper);
+        const dock = wrapper.findComponent(GlassDock);
+        await settle();
+        open.value = true;
+        await settle();
+        expect(open.value).toBe(true);
+        (dock.vm as unknown as { collapse: () => void }).collapse();
+        await settle();
+        expect(open.value).toBe(false);
     });
 });

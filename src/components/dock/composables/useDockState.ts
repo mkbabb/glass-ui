@@ -603,10 +603,10 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         for (const [type, listener] of pressListeners) {
             window.addEventListener(type, listener, true);
         }
-        // A capsule seat's press on an open dock is a press inside the dock that uses it,
-        // not a reader come for one seat: the pointer that leaves after it takes the
-        // linger, never the fold at once. Folded, it is a seat's press like any other.
-        seatAct = onSeat(e.target) && !(state.value !== "collapsed" && onCapsule(e.target));
+        // A capsule seat's press is a press inside the dock that uses it, not a reader
+        // come for one seat: the pointer that leaves after it takes the linger,
+        // never the fold at once. Folded, the capsule is inert and takes no press.
+        seatAct = onSeat(e.target) && !onCapsule(e.target);
         // A seat's press drops a running wait. No wait runs while the intent is armed,
         // so the arm stays: a move onto the face after it is a hover.
         if (seatAct && hoverIntentTimer) clearHoverIntent();
