@@ -215,3 +215,6 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - The close's round 2 build answered critic 1's C1 to C5.
   - The dock lane's round 2 critic held after fixes, and round 3's build finished.
   - The rings, API and T-17 lanes' round 1 critics found 5, 10 and 6 blocking items, for round 2's builds.
+- **21:30, the desk's seat hold:** the desk asked for 3 seats back after the owner reported problems with the invitation at 21:28 (the Details card's overlapping text, the song on his phone, the mobile cards' width). Until the desk reports 0 seats again:
+  - glass launches nothing new;
+  - the next three runs to finish are not replaced.
