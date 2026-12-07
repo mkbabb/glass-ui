@@ -293,11 +293,13 @@
         }
     }
 
-    /* A loading surface must still signal busy; opacity is the safe channel. */
+    /* A loading surface must still signal busy; opacity is the safe channel. The
+       breath is `!important` so the reduced-motion fallback, a later layer, does not
+       stop it. */
     @media (prefers-reduced-motion: reduce) {
         .music-staff[data-mode="loading"] .music-staff__line {
             animation: music-staff-breath 5.2s var(--ease-standard)
-                calc(260ms * var(--_music-staff-rule-index)) infinite alternate;
+                calc(260ms * var(--_music-staff-rule-index)) infinite alternate !important;
         }
 
         .music-staff__playhead { transition-duration: var(--duration-fast); }
