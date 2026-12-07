@@ -407,14 +407,21 @@
 
     /* THE SHEET FORM (U/B7 D-6): below 30rem the listbox rises from the foot of
        the viewport at full width. Only the top corners round; the bottom edge
-       meets the screen edge. */
+       meets the screen edge. A sheet that stands above its trigger (`data-seated`,
+       SelectContent.vue) is a card: all four corners, its bottom edge, and the width
+       of its reference, the screen less a 16 px gutter each side. */
     [data-slot="select-content"][data-form="sheet"] {
         inline-size: 100vw;
         max-inline-size: none;
+        transform-origin: bottom center;
+    }
+    [data-slot="select-content"][data-form="sheet"]:not([data-seated]) {
         border-end-start-radius: 0;
         border-end-end-radius: 0;
         border-block-end: 0;
-        transform-origin: bottom center;
+    }
+    [data-slot="select-content"][data-form="sheet"][data-seated] {
+        inline-size: var(--reka-popper-anchor-width);
     }
     [data-slot="select-viewport"] [role="option"] {
         border-radius: var(--overlay-option-radius);
