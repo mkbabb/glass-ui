@@ -182,6 +182,13 @@ function roundedPath(o: Rounded, box: DOMRect, k: number): string {
     );
 }
 
+/** The inset layers of a computed `box-shadow`, or `none`: the plate's own clip cuts any
+ *  other, so an inset one (a host's ring on `.dock-plate`) is all of it that paints. */
+function insetOf(shadow = ""): string {
+    const layers = shadow.split(/,(?![^(]*\))/).filter((layer) => /\binset\b/.test(layer));
+    return layers.length ? layers.map((layer) => layer.trim()).join(", ") : "none";
+}
+
 /** Clip the overlaps out of a copy placed at `box`, keeping its shadow round it. */
 function clipOut(el: HTMLElement, overlaps: Rounded[], box: DOMRect, k: number): void {
     const m = 400;
@@ -280,7 +287,7 @@ function bodyOf(el: HTMLElement): Body {
         corners: CORNERS.map((corner) => style.getPropertyValue(corner)),
         radius: style.borderRadius,
         look: Object.fromEntries(
-            ["background-color", "border-color", "backdrop-filter", "--dock-expand-t"].map(
+            ["background-color", "border-color", "backdrop-filter", "--dock-expand-t", "box-shadow"].map(
                 (property) => [property, style.getPropertyValue(property)] as const,
             ),
         ),
@@ -893,7 +900,7 @@ export function useDockExpandedSize(
             rounds: new Map(carried(root).map((el) => [el, getComputedStyle(el).borderRadius] as const)),
             shadow: style.boxShadow,
             plate: Object.fromEntries(
-                ["background-color", "border-color", "backdrop-filter", "--dock-expand-t"].map(
+                ["background-color", "border-color", "backdrop-filter", "--dock-expand-t", "box-shadow"].map(
                     (property) => [property, ink?.getPropertyValue(property) ?? ""] as const,
                 ),
             ),
@@ -1185,7 +1192,9 @@ export function useDockExpandedSize(
                 if (part === "cast") el.style.setProperty("border-color", "transparent");
                 el.style.setProperty("background", "transparent");
                 el.style.setProperty("backdrop-filter", "none");
-                el.style.setProperty("box-shadow", part === "cast" && look ? look.shadow : "none");
+                // An edge carries the plate's own inset shadow, so it cross-fades with the edge.
+                const own = part === "edge" ? insetOf(look ? look.plate["box-shadow"] : ink.boxShadow) : "none";
+                el.style.setProperty("box-shadow", part === "cast" && look ? look.shadow : own);
                 el.style.setProperty("--glass-grain-opacity", "0");
             }
             place(el, box);

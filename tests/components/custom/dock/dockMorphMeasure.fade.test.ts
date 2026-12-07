@@ -645,6 +645,21 @@ describe("the reduced-motion fade on a change back", () => {
         expect(filtersOf(hold?.getAnimations()[0])).toEqual(["opacity(1)", "opacity(0)"]);
     });
 
+    it("cross-fades a ring the plate's own style gives with its edges", () => {
+        const d = fold();
+        const live = d.root.querySelector<HTMLElement>(".dock-plate:not([data-copy])");
+        live?.style.setProperty("box-shadow", "rgba(0, 0, 0, 0.2) 0px 2px 8px 0px, rgb(200, 0, 0) 0px 0px 0px 3px inset");
+        frame();
+        d.change("folded");
+        const edges = [...d.root.querySelectorAll<HTMLElement>('[data-copy="edge"]')];
+        // Both edges, the one that leaves and the one that comes, carry the ring and only the
+        // ring: the plate's own clip cuts the outer layer, so no copy draws it.
+        expect(edges).toHaveLength(2);
+        for (const edge of edges) expect(edge.style.getPropertyValue("box-shadow")).toBe("rgb(200, 0, 0) 0px 0px 0px 3px inset");
+        expect(filtersOf(edges[0]?.getAnimations()[0])).toEqual(["opacity(1)", "opacity(0)"]);
+        expect(filtersOf(edges[1]?.getAnimations()[0])).toEqual(["opacity(0)", "opacity(1)"]);
+    });
+
     it("keeps the veil's tier each plate copy was cut at, and eases the overlap's", () => {
         const d = fold();
         frame();
