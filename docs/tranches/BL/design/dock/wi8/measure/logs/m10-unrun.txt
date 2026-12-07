@@ -1,0 +1,297 @@
+## src/components/dock/DockControl.vue: 2 never reached of 66 mapped (90 code; 2 on cover9's drive alone)
+- 143-144: 680f9b6e7 (v6.0.0) fix(components): preserve native control contracts across public surfaces
+      143: event.preventDefault();
+      144: event.stopImmediatePropagation();
+## src/components/dock/DockCrossfade.vue: 18 never reached of 170 mapped (182 code; 63 on cover9's drive alone)
+- 66-72: 353b1c355 (v5.0.0) BI B3 (BI.W-DOCK-CROSSFADE): <DockCrossfade :active> replaces useLayerTransition (
+      66: function unregister(id: string): void {
+      67: if (!registry.value.has(id)) return;
+      68: const next = new Map(registry.value);
+      69: next.delete(id);
+      70: registry.value = next;
+      71: measurePeak();
+      72: }
+- 159-161: 680f9b6e7 (v6.0.0) fix(components): preserve native control contracts across public surfaces
+      159: if (!reduced) return;
+      160: spring.dispose();
+      161: settleCrossfade?.();
+- 178: 353b1c355 (v5.0.0) BI B3 (BI.W-DOCK-CROSSFADE): <DockCrossfade :active> replaces useLayerTransition (
+      178: await nextTick();
+- 202-206: 353b1c355 (v5.0.0) BI B3 (BI.W-DOCK-CROSSFADE): <DockCrossfade :active> replaces useLayerTransition (; 490cc46e3 (v7.0.0) feat(BI): land the Glass 7 component, motion, material, and public-surface cut
+      202: leavingId.value = null;
+      203: clearT(next);
+      204: activeSlope = 1;
+      205: return;
+      206: }
+- 271-272: 680f9b6e7 (v6.0.0) fix(components): preserve native control contracts across public surfaces
+      271: spring.dispose();
+      272: settleCrossfade = null;
+## src/components/dock/DockLayer.vue: 11 never reached of 55 mapped (66 code; 11 on cover9's drive alone)
+- 45-55: 353b1c355 (v5.0.0) BI B3 (BI.W-DOCK-CROSSFADE): <DockCrossfade :active> replaces useLayerTransition (
+      45: (next, prev) => {
+      46: if (prev && prev[0] !== next[0]) ctx.unregister(prev[0]);
+      47: if (hostEl.value) {
+      48: ctx.register({
+      49: id: props.id,
+      50: label: props.label,
+      51: icon: props.icon,
+      52: el: hostEl.value,
+      53: });
+      54: }
+      55: },
+## src/components/dock/DockTrigger.vue: 5 never reached of 80 mapped (95 code; 5 on cover9's drive alone)
+- 59-62: 2b4efe77e (v10.1.2) fix(dock): a disabled DockTrigger is an aria-disabled seat that stays focusable, a
+      59: function blockDisabledActivation(event: MouseEvent): void {
+      60: event.preventDefault();
+      61: event.stopImmediatePropagation();
+      62: }
+- 73: 2b4efe77e (v10.1.2) fix(dock): a disabled DockTrigger is an aria-disabled seat that stays focusable, a
+      73: ? { "aria-disabled": "true", onClickCapture: blockDisabledActivation }
+## src/components/dock/GlassDock.vue: 6 never reached of 291 mapped (408 code; 6 on cover9's drive alone)
+- 117: e367b8002 (v5.0.0) BG WS3 (NF.3): BG.W-GLASS-SIGNAL-TRUTH — dead glass channels become writer-true or
+      117: ? bc()
+- 119: e367b8002 (v5.0.0) BG WS3 (NF.3): BG.W-GLASS-SIGNAL-TRUTH — dead glass channels become writer-true or
+      119: ? bc
+- 269-271: 870411576 (v10.1.5) fix(dock,slider): 10.1.5 critique 7 — a collapsed plate takes the cap off (M1), th
+      269: event.preventDefault();
+      270: onClickCollapsed();
+      271: await focusFirstSeat();
+- 437: 51a899320 (v6.0.0) fix(interaction): harden live public control state
+      437: @pointercancel.capture="onPointerCancelCapture"
+## src/components/dock/composables/useDockBody.ts: 8 never reached of 965 mapped (1045 code; 22 on cover9's drive alone)
+- 341: 48578394d (this branch) proto(W-I.8): a return to a face still on screen inverts the exchange where it is 
+      341: : f,
+- 353-355: 8dd82bc57 (this branch) proto(W-I.8): the prototype as the design run left it (prototype/prototype.patch, 
+      353: next.push({ el: f.el, from: op, role: f.role, placed: f.placed });
+      354: continue;
+      355: }
+- 357: 6a4f0b5de (this branch) proto(W-I.8): the face with no box, the run's offset as a quantity, the crossfade'
+      357: else clearFace(f);
+- 1203-1205: 8dd82bc57 (this branch) proto(W-I.8): the prototype as the design run left it (prototype/prototype.patch, 
+      1203: el?.style.removeProperty("margin-block-end");
+      1204: wroteMargin = false;
+      1205: }
+## src/components/dock/composables/useDockClickIntegrity.ts: 42 never reached of 151 mapped (162 code; 44 on cover9's drive alone)
+- 132: 870411576 (v10.1.5) fix(dock,slider): 10.1.5 critique 7 — a collapsed plate takes the cap off (M1), th
+      132: function reAimed(event: PointerEvent): boolean {
+- 135-138: 870411576 (v10.1.5) fix(dock,slider): 10.1.5 critique 7 — a collapsed plate takes the cap off (M1), th
+      135: if (!flipped) return false;
+      136: if (flipByPress || !flipAt) return true;
+      137: return Math.hypot(event.clientX - flipAt.x, event.clientY - flipAt.y) > REAIM_PX;
+      138: }
+- 146-147: afe622405 (v6.0.0) feat(components): preserve live interaction through constrained layouts
+      146: element.toggleAttribute("inert", wasInert);
+      147: }
+- 151-157: afe622405 (v6.0.0) feat(components): preserve live interaction through constrained layouts
+      151: function armPressKeepalive(target: EventTarget | null): void {
+      152: const element = target instanceof Element ? target : null;
+      153: const control = element?.closest<HTMLElement>(
+      154: "button, a[href], input, select, textarea, [role='button'], [tabindex]",
+      155: );
+      156: const pane = control?.closest<HTMLElement>(".dock-layer--full");
+      157: if (!control || !pane || !rootEl.value?.contains(pane)) return;
+- 159-161: afe622405 (v6.0.0) feat(components): preserve live interaction through constrained layouts
+      159: pressControl = control;
+      160: control.setAttribute("data-dock-press-origin", "");
+      161: pressKeepaliveLayer.value = "full";
+- 163-173: afe622405 (v6.0.0) feat(components): preserve live interaction through constrained layouts
+      163: for (let branch: HTMLElement = control; branch !== pane;) {
+      164: const parent = branch.parentElement;
+      165: if (!parent) break;
+      166: for (const sibling of parent.children) {
+      167: if (sibling === branch || !(sibling instanceof HTMLElement)) continue;
+      168: inertedBranches.push({ element: sibling, wasInert: sibling.inert });
+      169: sibling.inert = true;
+      170: }
+      171: branch = parent;
+      172: }
+      173: }
+- 177-179: 84def5f4c (v3.13.0) AZ R4+R5 CORRECTIVE COMPLETE — six lanes: R5-TAP (useDockClickIntegrity — identity
+      177: clearTimeout(settleTimer);
+      178: settleTimer = null;
+      179: }
+- 203: 84def5f4c (v3.13.0) AZ R4+R5 CORRECTIVE COMPLETE — six lanes: R5-TAP (useDockClickIntegrity — identity
+      203: : Date.now();
+- 237-241: 51a899320 (v6.0.0) fix(interaction): harden live public control state; afe622405 (v6.0.0) feat(components): preserve live interaction through constrained layouts
+      237: function onPointerCancelCapture(): void {
+      238: clearPressKeepalive();
+      239: pressTarget = null;
+      240: pressedDuringMorph = false;
+      241: }
+- 250: 84def5f4c (v3.13.0) AZ R4+R5 CORRECTIVE COMPLETE — six lanes: R5-TAP (useDockClickIntegrity — identity
+      250: const a = pressTarget instanceof Node ? pressTarget : null;
+- 256: 84def5f4c (v3.13.0) AZ R4+R5 CORRECTIVE COMPLETE — six lanes: R5-TAP (useDockClickIntegrity — identity
+      256: return a.contains(b) || b.contains(a);
+- 301-303: 84def5f4c (v3.13.0) AZ R4+R5 CORRECTIVE COMPLETE — six lanes: R5-TAP (useDockClickIntegrity — identity
+      301: event.stopPropagation();
+      302: event.preventDefault();
+      303: pressTarget = null;
+## src/components/dock/composables/useDockHold.ts: 10 never reached of 54 mapped (61 code; 10 on cover9's drive alone)
+- 154-163: bf594a5c4 (v3.8.0) feat(dock): AX.W03 keepDockOpen host-native hold — useDockHold on the resolved sli; 51a899320 (v6.0.0) fix(interaction): harden live public control state
+      154: if (host) {
+      155: host.removeEventListener("pointerdown", onPress);
+      156: host.removeEventListener("touchstart", onPress);
+      157: }
+      158: if (typeof window !== "undefined") {
+      159: window.removeEventListener("pointerup", onWindowRelease);
+      160: window.removeEventListener("pointercancel", onWindowRelease);
+      161: window.removeEventListener("blur", onWindowRelease);
+      162: }
+      163: release();
+## src/components/dock/composables/useDockRun.ts: 7 never reached of 304 mapped (317 code; 7 on cover9's drive alone)
+- 339: 3dc2dc2c5 (v10.1.2) fix(dock): a child that drops data-glass-dock-seat gets its authored tabindex back
+      339: const original = authored.get(child) ?? null;
+- 342: 3dc2dc2c5 (v10.1.2) fix(dock): a child that drops data-glass-dock-seat gets its authored tabindex back
+      342: else child.setAttribute("tabindex", original);
+- 375-377: a9ed47444 (this branch) proto(W-I.8): the roving keys reach a layer group: the active face's seats are a r
+      375: row.removeAttribute("role");
+      376: row.removeAttribute("aria-orientation");
+      377: }
+- 516: b86c1cfea (v11.0.0) fix(dock): vertical seats are hit-testable mid-morph; click-integrity defers only 
+      516: : run.scrollWidth - run.clientWidth;
+- 518: b86c1cfea (v11.0.0) fix(dock): vertical seats are hit-testable mid-morph; click-integrity defers only 
+      518: if ((delta > 0 && pos >= max - 0.5) || (delta < 0 && pos <= 0.5)) event.preventDefault();
+## src/components/dock/composables/useDockRunMark.ts: 2 never reached of 173 mapped (186 code; 2 on cover9's drive alone)
+- 135: 1263cd5cf (v11.1.0) feat(dock): content-sized collapsed face, gliding nav mark, border-edge progress r
+      135: ? (px(style.borderTopLeftRadius) / 100) * rect.width
+- 140: 02d13a4c7 (v11.1.0) fix(dock): the run's mark measures layout boxes against the run, so a zoom, a scal
+      140: ? run.clientWidth - (rect.left + rect.width) + right
+## src/components/dock/composables/useDockSpring.ts: 6 never reached of 48 mapped (64 code; 6 on cover9's drive alone)
+- 119: 4985a8647 (v5.0.0) BG F3 (4.1/BG.W-DOCK-ENGINE-UNIFY): the ONE useDockSpring factory + busy-signal si
+      119: function retarget(to: number): void {
+- 122-123: 4985a8647 (v5.0.0) BG F3 (4.1/BG.W-DOCK-ENGINE-UNIFY): the ONE useDockSpring factory + busy-signal si
+      122: if (isLive()) spring!.target = to;
+      123: }
+- 131-133: 4985a8647 (v5.0.0) BG F3 (4.1/BG.W-DOCK-ENGINE-UNIFY): the ONE useDockSpring factory + busy-signal si
+      131: get velocity(): number {
+      132: return isLive() ? spring!.velocity : 0;
+      133: },
+## src/components/dock/composables/useDockState.ts: 105 never reached of 542 mapped (573 code; 105 on cover9's drive alone)
+- 187-189: 5b72fd9b8 (v3.13.0) AZ Batch 1 LANDED — the S1 quartet, all live-verified: W-DOCK-RAIL (the hairline r
+      187: clearTimeout(hoverIntentTimer);
+      188: hoverIntentTimer = null;
+      189: }
+- 260-265: 72f2d5ec5 (v11.1.0) feat(dock): the dock rests as a capsule; persistent seats are the collapsed face a
+      260: function onLongPressMove(e: PointerEvent) {
+      261: if (!longPressOrigin) return;
+      262: const dx = e.clientX - longPressOrigin.x;
+      263: const dy = e.clientY - longPressOrigin.y;
+      264: if (Math.hypot(dx, dy) > DOCK_LONG_PRESS_SLOP_PX) cancelLongPress();
+      265: }
+- 275-277: 72f2d5ec5 (v11.1.0) feat(dock): the dock rests as a capsule; persistent seats are the collapsed face a
+      275: clearTimeout(swallowTimer);
+      276: swallowTimer = null;
+      277: }
+- 282-290: 72f2d5ec5 (v11.1.0) feat(dock): the dock rests as a capsule; persistent seats are the collapsed face a
+      282: function onLongPressRelease() {
+      283: swallowTimer ??= setTimeout(disarmSwallow, DOCK_LONG_PRESS_MS);
+      284: }
+      285: function swallowLongPressRelease(e: Event) {
+      286: if (!longPressFired) return;
+      287: e.preventDefault();
+      288: e.stopPropagation();
+      289: if (e.type === "click") disarmSwallow();
+      290: }
+- 292-303: 72f2d5ec5 (v11.1.0) feat(dock): the dock rests as a capsule; persistent seats are the collapsed face a
+      292: function fireLongPress() {
+      293: cancelLongPress();
+      294: if (isQuiet() || state.value !== "collapsed") return;
+      295: longPressFired = true;
+      296: window.addEventListener("click", swallowLongPressRelease, true);
+      297: window.addEventListener("contextmenu", swallowLongPressRelease, true);
+      298: window.addEventListener("pointerup", onLongPressRelease, true);
+      299: clearTimer();
+      300: clearHoverIntent();
+      301: state.value = "pinned";
+      302: syncDerived();
+      303: }
+- 330-332: d82b3f746 (this branch) dock(W-I.8): S6, the carrier's three cures (RU-101 as amended for C8-M2, RU-90, RU
+      330: foldOnPressEnd = false;
+      331: if (!pointerInside && state.value === "hover" && keepOpenCount.value === 0) collapse();
+      332: }
+- 334-337: fac66f12c (v10.1.3) fix(dock): a press holds the posture until it resolves, and a collapse holds its a
+      334: clearTimer();
+      335: state.value = "hover";
+      336: syncDerived();
+      337: }
+- 360-366: 72f2d5ec5 (v11.1.0) feat(dock): the dock rests as a capsule; persistent seats are the collapsed face a
+      360: (e) => {
+      361: if (longPressTimer) {
+      362: fireLongPress();
+      363: swallowLongPressRelease(e);
+      364: }
+      365: endPress();
+      366: },
+- 395-397: bc0d56612 (v10.1.3) fix(dock): a press ends at dragstart and contextmenu, and lapses at the next prima; fac66f12c (v10.1.3) fix(dock): a press holds the posture until it resolves, and a collapse holds its a
+      395: (e) => {
+      396: if (press === "tap" || (e as PointerEvent).isPrimary) dropPress();
+      397: },
+- 444-445: e8380d731 (v0.7.0) feat: glass-ui design system — components, composables, styles, presets
+      444: onStateChange(state.value, prevState);
+      445: }
+- 458-460: 4abf39ac4 (v0.7.0) fix(tranche-f/w6): close audit blockers and final proof gates
+      458: cancelAnimationFrame(installClickAwayFrame);
+      459: installClickAwayFrame = null;
+      460: }
+- 486-490: 8dd82bc57 (this branch) proto(W-I.8): the prototype as the design run left it (prototype/prototype.patch, 
+      486: function holdsOpen(): boolean {
+      487: if (keepOpenCount.value > 0) return true;
+      488: if (rootEl.value?.querySelector(":focus-visible")) return true;
+      489: return pressHolds();
+      490: }
+- 496-498: 8dd82bc57 (this branch) proto(W-I.8): the prototype as the design run left it (prototype/prototype.patch, 
+      496: collapseTimer = null;
+      497: if (state.value !== "hover") return;
+      498: if (holdsOpen()) {
+- 500-504: 8dd82bc57 (this branch) proto(W-I.8): the prototype as the design run left it (prototype/prototype.patch, ; e8380d731 (v0.7.0) feat: glass-ui design system — components, composables, styles, presets
+      500: if (pressHolds()) collapseTimer = setTimeout(lapse, 120);
+      501: return;
+      502: }
+      503: state.value = "collapsed";
+      504: syncDerived();
+- 542-552: e8380d731 (v0.7.0) feat: glass-ui design system — components, composables, styles, presets; 5b72fd9b8 (v3.13.0) AZ Batch 1 LANDED — the S1 quartet, all live-verified: W-DOCK-RAIL (the hairline r
+      542: function expand() {
+      543: if (getAlwaysExpanded()) {
+      544: state.value = "pinned";
+      545: syncDerived();
+      546: return;
+      547: }
+      548: clearTimer();
+      549: clearHoverIntent();
+      550: state.value = "hover";
+      551: syncDerived();
+      552: }
+- 575-581: f3f5d94c0 (this branch) proto(W-I.8): a pointer event is a move only when its coordinates change; an enter; 6b657870e (this branch) proto(W-I.8): the move test reads the page-wide last pointer position, and the rea
+      575: clearHoverIntent();
+      576: clearTimer();
+      577: pointerInside = true;
+      578: state.value = "hover";
+      579: syncDerived();
+      580: return;
+      581: }
+- 616-618: fac66f12c (v10.1.3) fix(dock): a press holds the posture until it resolves, and a collapse holds its a
+      616: expandOnPressEnd ??= "hover";
+      617: return;
+      618: }
+- 648: e8380d731 (v0.7.0) feat: glass-ui design system — components, composables, styles, presets
+      648: return;
+- 696-698: a88999b6b (v11.0.0) feat(dock): GlassDock expandOn, anchor and collapsedLabel for a per-figure dock (U
+      696: collapse();
+      697: return;
+      698: }
+- 719-720: e8380d731 (v0.7.0) feat: glass-ui design system — components, composables, styles, presets
+      719: state.value = "pinned";
+      720: syncDerived();
+- 763-764: 8dd82bc57 (this branch) proto(W-I.8): the prototype as the design run left it (prototype/prototype.patch, ; e8380d731 (v0.7.0) feat: glass-ui design system — components, composables, styles, presets
+      763: scheduleCollapse();
+      764: }
+- 824-828: e8380d731 (v0.7.0) feat: glass-ui design system — components, composables, styles, presets
+      824: clearTimer();
+      825: state.value = "pinned";
+      826: syncDerived();
+      827: return;
+      828: }
+- 837-839: e8380d731 (v0.7.0) feat: glass-ui design system — components, composables, styles, presets
+      837: state.value = "pinned";
+      838: syncDerived();
+      839: }
