@@ -89,7 +89,7 @@
     font-weight: var(--type-weight-display);
     /* Balance multi-line display headlines. Text-only (no box) so
        balance is safe; degrades to unbalanced wrapping with zero break. */
-    text-wrap: balance;
+    text-wrap-style: balance;
 }
 
 /* `.text-hero` — the poster-type hero register. Ceiling pegs to
@@ -123,7 +123,7 @@
     letter-spacing: var(--type-tracking-display);
     font-optical-sizing: auto;
     font-weight: var(--type-weight-display);
-    text-wrap: balance;
+    text-wrap-style: balance;
 }
 
 @utility text-display-mega {
@@ -133,7 +133,7 @@
     letter-spacing: var(--type-tracking-display);
     font-optical-sizing: auto;
     font-weight: var(--type-weight-display);
-    text-wrap: balance;
+    text-wrap-style: balance;
 }
 
 @utility text-display-5 {
@@ -143,7 +143,7 @@
     letter-spacing: var(--type-tracking-display);
     font-optical-sizing: auto;
     font-weight: var(--type-weight-display);
-    text-wrap: balance;
+    text-wrap-style: balance;
 }
 
 @utility text-display-4 {
@@ -153,7 +153,7 @@
     letter-spacing: var(--type-tracking-display);
     font-optical-sizing: auto;
     font-weight: var(--type-weight-display);
-    text-wrap: balance;
+    text-wrap-style: balance;
 }
 
 @utility text-display-3 {
@@ -163,7 +163,7 @@
     letter-spacing: var(--type-tracking-display);
     font-optical-sizing: auto;
     font-weight: var(--type-weight-display);
-    text-wrap: balance;
+    text-wrap-style: balance;
 }
 
 @utility text-display-2 {
@@ -173,7 +173,7 @@
     letter-spacing: var(--type-tracking-display);
     font-optical-sizing: auto;
     font-weight: var(--type-weight-display);
-    text-wrap: balance;
+    text-wrap-style: balance;
 }
 
 @utility text-display {
@@ -183,7 +183,7 @@
     letter-spacing: var(--type-tracking-display);
     font-optical-sizing: auto;
     font-weight: var(--type-weight-display);
-    text-wrap: balance;
+    text-wrap-style: balance;
 }
 
 /* ═══════════════════════════════════════════════
@@ -195,7 +195,7 @@
     line-height: var(--type-leading-heading);
     letter-spacing: var(--type-tracking-tight);
     font-weight: var(--type-weight-title);
-    text-wrap: balance;
+    text-wrap-style: balance;
 }
 
 @utility text-heading {
@@ -203,7 +203,7 @@
     font-size: var(--type-heading);
     line-height: var(--type-leading-heading);
     font-weight: var(--type-weight-heading);
-    text-wrap: balance;
+    text-wrap-style: balance;
 }
 
 @utility text-subheading {
@@ -211,7 +211,7 @@
     font-size: var(--type-subheading);
     line-height: var(--type-leading-body);
     font-weight: 600;
-    text-wrap: balance;
+    text-wrap-style: balance;
 }
 
 /* Canonical dock control label register — text labels INSIDE
@@ -249,7 +249,7 @@
     font-weight: 400;
     /* `pretty` fixes orphans/rivers in prose. Prose registers
        only (not every text class); degrades to default wrapping, zero break. */
-    text-wrap: pretty;
+    text-wrap-style: pretty;
 }
 
 @utility text-body {
@@ -257,7 +257,7 @@
     font-size: var(--type-body);
     line-height: var(--type-leading-body);
     font-weight: 400;
-    text-wrap: pretty;
+    text-wrap-style: pretty;
 }
 
 @utility text-small {
