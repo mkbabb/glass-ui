@@ -265,3 +265,7 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - It also settles N12 and the ratchet, then runs an integration critic.
   - The capsule fission, rings and dock lanes land on the branch when they close.
 - **Seats:** glass holds 2 (the capsule fission and the landing). The desk holds 4: the invitation run's 3 and a print kit's 1.
+- **00:06, Home Assistant's reply:**
+  - The house's round 16 release seat adopts 11.2.0. It deletes ownPress, makes the two tripwires plain tests, reruns codegen-scale, and adds min-block-size: 44px to .sheet-head. The tripwire and range-ring reads come back later.
+  - Its "Part D", the people capsule, waits for the same form as the invitation's, for any number of people.
+  - Ruled in `design/capsule-fission/ORCH-RULINGS.md`: the capsule holds any number of seats, witnessed with 1, 3 and 6, and "one to three" goes from the docs. The house's shell dock is read and written to. The lane lands on release/11.2.1.
