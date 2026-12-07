@@ -110,10 +110,6 @@ const hostAttrs = computed(() => ({
         !nativeButton.value && activationBlocked.value ? "true" : undefined,
 }));
 
-// The pressed element itself, so `useLiquidPress` derives its cap off the LIVE
-// `--motion-weight` at this host rather than off the static default. The half-wire —
-// an option the primitive documents and the one consumer never passed — is gone; a
-// silent static path is a fallback masking an unthreaded primitive.
 const hostEl = ref<HTMLElement | null>(null);
 function captureHost(value: Element | ComponentPublicInstance | null): void {
     hostEl.value = asElement(value as HTMLElement | ComponentPublicInstance | null);
@@ -121,10 +117,12 @@ function captureHost(value: Element | ComponentPublicInstance | null): void {
 
 const barShape = useBarShape(hostEl);
 
+// A press is a uniform shrink, the same on both axes, from the scale the Button is drawn at.
 const press = useLiquidPress({
     el: hostEl,
     disabled: () => activationBlocked.value,
     pressVar: "--glass-btn-press-t",
+    squish: false,
 });
 const hostStyle = computed<CSSProperties>(() => press.pressStyle.value);
 const hostClass = computed(() =>
@@ -185,6 +183,7 @@ function guardDisabledActivation(event: MouseEvent): void {
         data-control-target=""
         :data-loading="loading || undefined"
         :data-press-armed="press.armed ? '' : undefined"
+        :data-pressing="hostStyle.scale ? '' : undefined"
         :aria-busy="loading || undefined"
         v-bind="hostAttrs"
         :class="hostClass"

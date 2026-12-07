@@ -105,6 +105,14 @@
             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
     }
 
+    /* While script writes a press's `scale`, on every frame, the scale leg leaves the
+       list: with it the paint chased the spring and trailed the release. The press starts
+       from the scale the Button is drawn at, and the leg is back the frame script stops,
+       so a site's own `scale` eases in and out around a press. */
+    .button[data-pressing] {
+        transition-property: background-color, border-color, box-shadow, color, opacity;
+    }
+
     /* A glass Button is a positioned box, so a part placed absolutely inside it
        anchors to it and a `z-index` on it applies outside flex and grid. */
     .button.glass-capsule {

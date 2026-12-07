@@ -94,7 +94,9 @@ export interface UseLiquidPressOptions extends UseSpringPressOptions {
      * `maxStretch` (the no-element fallback — still correct at rest weight, the
      * universal coupling is just not weight-scaled for that surface). The press is
      * the GENTLE register — a button has no size span, so the weight-coupled cap is a
-     * lively settle, never a taffy-pull.
+     * lively settle, never a taffy-pull. A press that begins at rest also reads the
+     * scale the element is drawn at (a site's own `scale`, a hover's) and shrinks from
+     * it, rather than writing over it.
      */
     el?: Ref<HTMLElement | null>;
     /** Disable every activation path. A held press is released when this becomes true. */
@@ -173,6 +175,9 @@ export function useLiquidPress(
     // mode (`squish: false`) presses on a uniform shrink alone (the calmer register).
     // The pressed element's weight, read when a press begins (see `activate`).
     let pressWeight = MOTION_WEIGHT_REST;
+    // The scale the element is drawn at when a press begins at rest (see `el`).
+    let restX = 1;
+    let restY = 1;
     const squish: ReturnType<typeof useLiquidFlex> | null = squishOn
         ? useLiquidFlex({
               from: 0,
@@ -214,6 +219,15 @@ export function useLiquidPress(
             options.respectReducedMotion !== false &&
             typeof matchMedia === "function" &&
             matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const drawn = options.el?.value;
+        if (drawn && press.value.value <= engageThreshold) {
+            const [x = NaN, y = NaN] = getComputedStyle(drawn)
+                .getPropertyValue("scale")
+                .split(" ")
+                .map((v) => parseFloat(v));
+            restX = Number.isFinite(x) ? x : 1;
+            restY = Number.isFinite(y) ? y : restX;
+        }
         if (squishOn) {
             const el = options.el?.value;
             pressWeight = el ? motionWeightOf(el).weight : MOTION_WEIGHT_REST;
@@ -319,8 +333,8 @@ export function useLiquidPress(
         // 0.97 at full press) so the JS path AGREES with the CSS `.tap-squish` floor — the
         // JS is the ENHANCEMENT (the reciprocal deform), not a competing shrink.
         const shrink = 1 - t * shrinkDepth;
-        const scaleX = (shrink * stretch).toFixed(4);
-        const scaleY = (shrink / stretch).toFixed(4);
+        const scaleX = (restX * shrink * stretch).toFixed(4);
+        const scaleY = ((restY * shrink) / stretch).toFixed(4);
         const style: CSSProperties = {
             // The ONE press drive scalar the coupled brightness/specular leg reads. The
             // var NAME is consumer-chosen so a surface routes it onto its own gleam token.
