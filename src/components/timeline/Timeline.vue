@@ -370,17 +370,19 @@ defineExpose({ value });
             </li>
         </ul>
 
-        <div v-if="$slots.detail" class="tl__detail" :key="effective?.key ?? 'idle'">
-            <slot
-                name="detail"
-                :segment="effective"
-                :source="source"
-                :current="props.current ?? null"
-                :hovered="hovered"
-                :value="value"
-                :progress="valueText"
-            />
-        </div>
+        <Transition name="tl-detail" type="transition">
+            <div v-if="$slots.detail" :key="effective?.key ?? 'idle'" class="tl__detail">
+                <slot
+                    name="detail"
+                    :segment="effective"
+                    :source="source"
+                    :current="props.current ?? null"
+                    :hovered="hovered"
+                    :value="value"
+                    :progress="valueText"
+                />
+            </div>
+        </Transition>
     </div>
 </template>
 
@@ -699,6 +701,16 @@ defineExpose({ value });
         grid-column: 1;
         animation: tl-detail var(--spring-dock-duration) var(--spring-dock) both;
     }
+
+    /* The pane it replaces fades out under it, in the same cell. The fade is a filter, so
+       it starts from whatever the pane shows, its own arrival included. */
+    .tl__detail.tl-detail-leave-active {
+        transition: filter var(--duration-fast) var(--ease-standard);
+    }
+
+    .tl__detail.tl-detail-leave-to {
+        filter: opacity(0);
+    }
 }
 
 @keyframes tl-detail {
@@ -725,8 +737,15 @@ defineExpose({ value });
             animation: none;
         }
 
+        /* The pane arrives, and the one it replaces leaves, in place on 150 ms: the pane
+           swap's own reduced fade (transitions.css). */
         .tl__detail {
-            animation-duration: 0.01ms;
+            --tl-dir: 0;
+            animation-duration: 0.15s !important;
+        }
+
+        .tl__detail.tl-detail-leave-active {
+            transition-duration: 0.15s !important;
         }
 
         .tl__mark:hover .tl__disc {

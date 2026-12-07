@@ -73,13 +73,15 @@ const announcement = computed(() =>
 
         <!-- End of list. No longer a `v-else-if` off the loading row: that row is now
              wrapped in a <Transition> and an else-branch cannot chain across it. The
-             predicate carries the same condition it always did, spelled out. -->
-        <div
-            v-if="!isLoading && !hasMore"
-            class="py-4 text-center text-small text-muted-foreground"
-        >
-            <slot name="end" />
-        </div>
+             predicate carries the same condition it always did, spelled out. It fades in. -->
+        <Transition name="fade">
+            <div
+                v-if="!isLoading && !hasMore"
+                class="py-4 text-center text-small text-muted-foreground"
+            >
+                <slot name="end" />
+            </div>
+        </Transition>
 
         <!-- Polite announce of the loading→exhausted transitions (the sentinel is
              aria-hidden; the state flips were otherwise silent to AT). -->
