@@ -269,3 +269,6 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - The house's round 16 release seat adopts 11.2.0. It deletes ownPress, makes the two tripwires plain tests, reruns codegen-scale, and adds min-block-size: 44px to .sheet-head. The tripwire and range-ring reads come back later.
   - Its "Part D", the people capsule, waits for the same form as the invitation's, for any number of people.
   - Ruled in `design/capsule-fission/ORCH-RULINGS.md`: the capsule holds any number of seats, witnessed with 1, 3 and 6, and "one to three" goes from the docs. The house's shell dock is read and written to. The lane lands on release/11.2.1.
+- **01:44, the desk dropped to 3 seats.** Glass resumed the 11.2.1 dock lane from its run id; critic 3 reruns. It was chosen over rings because it is nearer its close.
+  - Glass holds 3: the capsule fission, the 11.2.1 landing and the dock lane.
+  - Still paused: rings, the tenth dock pass, the API lane and T-17. They resume as the desk drops to 2 and then 0.
