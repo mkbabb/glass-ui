@@ -83,12 +83,16 @@ provideDockCrossfadeContext({ register, unregister, activeId, leavingId, faces }
 //    registered host's `scrollHeight`/`scrollWidth` (the intrinsic content extent —
 //    robust for the inactive absolute-stretched panes a `getBoundingClientRect` would
 //    read circularly). Only WIDENS (never shrinks below the tallest face seen). ──
+/* W-I.8 R-5: inside a dock, the faces fade on the carrier's travel; the reserve goes, and
+   RU-128: the peak is neither measured nor observed there. */
+const dockBody = useOptionalDockBody();
 const peak = ref(0);
 const reserveProp = computed(() =>
     props.reserve === "inline" ? "min-inline-size" : "min-block-size",
 );
 
 function measurePeak(): void {
+    if (dockBody) return;
     let max = 0;
     for (const { el } of registry.value.values()) {
         const size = props.reserve === "inline" ? el.scrollWidth : el.scrollHeight;
@@ -98,7 +102,7 @@ function measurePeak(): void {
 }
 
 const reserveStyle = computed<Record<string, string> | undefined>(() =>
-    !dockBody && peak.value > 0
+    peak.value > 0
         ? {
               [reserveProp.value]: `${peak.value}px`,
               "--dock-crossfade-peak": `${peak.value}px`,
@@ -106,7 +110,7 @@ const reserveStyle = computed<Record<string, string> | undefined>(() =>
         : undefined,
 );
 
-useResizeObserver(rootEl, () => measurePeak());
+if (!dockBody) useResizeObserver(rootEl, () => measurePeak());
 
 // ── The interruptible crossfade spring. Composes the ONE `useDockSpring` factory (the
 //    band's sole `new SpringProgress` site — NO second engine, the dock-single-engine
@@ -135,8 +139,6 @@ function clamp01(v: number): number {
 }
 
 const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-/* W-I.8 R-5: inside a dock, the faces fade on the carrier's travel; the reserve goes. */
-const dockBody = useOptionalDockBody();
 if (dockBody) {
     watch(
         activeId,
