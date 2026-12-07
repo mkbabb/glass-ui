@@ -159,7 +159,9 @@
             var(--dock-density-comfortable-tab-padding-inline, 0.75rem) *
                 var(--dock-scale)
         );
-        --dock-tab-h: calc(38px * var(--dock-scale));
+        /* A tab seat takes the touch floor the controls take, so on a coarse pointer
+           it is 44px tall, not 38. */
+        --dock-tab-h: max(calc(38px * var(--dock-scale)), var(--dock-control-floor, 0px));
     }
 
     /* ── The `cockpit` geometry PRESET ─────────────────────
@@ -222,7 +224,7 @@
         --dock-tab-padding-inline: calc(
             var(--dock-density-compact-tab-padding-inline, 0.625rem) * var(--dock-scale)
         );
-        --dock-tab-h: calc(32px * var(--dock-scale));
+        --dock-tab-h: max(calc(32px * var(--dock-scale)), var(--dock-control-floor, 0px));
         /* The cockpit-tight label ratio — the label reads EVEN tighter relative to
            its control than the `:root` default (the A-9 close). The `dock-label`
            font-size is `calc(--dock-control-size * --dock-label-ratio)`; the cockpit
@@ -400,7 +402,11 @@
             );
             --dock-control-glyph-size: var(--dock-icon-glyph);
             --dock-collapsed-padding: calc(0.25rem * var(--dock-scale));
-            --dock-layer-tab-size: calc(1.75rem * var(--dock-scale));
+            /* The layer switcher's tabs take the touch floor too (28px before). */
+            --dock-layer-tab-size: max(
+                calc(1.75rem * var(--dock-scale)),
+                var(--dock-control-floor)
+            );
             --dock-collapsed-summary-min-size: calc(
                 var(--dock-layer-height, 2.5rem) * 0.85
             );

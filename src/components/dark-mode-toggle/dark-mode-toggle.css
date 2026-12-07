@@ -71,6 +71,21 @@
         );
     }
 
+    /* Outside a dock the dock size has no density cascade to floor it, so on a coarse
+       pointer it takes the dock's touch floor itself (40px before). */
+    @media (pointer: coarse) {
+        .dark-mode-toggle-button[data-size="dock"]:not(:where(.glass-dock *)) {
+            --dark-mode-toggle-size: max(var(--size-icon-btn), var(--dock-touch-target, 2.75rem));
+            --dark-mode-toggle-padding: calc(
+                (
+                        var(--dark-mode-toggle-size) -
+                            var(--dock-control-glyph-size, var(--dock-icon-glyph, 1.25rem))
+                    ) /
+                    2
+            );
+        }
+    }
+
     .toggle-sun,
     .toggle-circle {
         transform-origin: center;
