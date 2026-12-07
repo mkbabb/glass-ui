@@ -958,17 +958,11 @@ export function useDockExpandedSize(
         pair: Pair | null;
     } | null = null;
     let fading: { runs: Animation[]; adopt: () => void; follow: () => void; done: () => void } | null = null;
-    /** The root's own `box-shadow` (its style's, or "") while a fade holds the shadow off. */
-    let ownShadow: string | null = null;
-    const shadowBack = (root: HTMLElement) => {
-        // A shadow the page has written there since (its write drops the priority) is the page's.
-        if (ownShadow === null || root.style.getPropertyPriority("box-shadow") !== "important") return;
-        if (ownShadow) root.style.setProperty("box-shadow", ownShadow);
-        else root.style.removeProperty("box-shadow");
-    };
-    /** Each fade in where a region stands, with the filter its own style had before and the
-     *  one the fade wrote there. */
-    let regionFades: Array<[el: HTMLElement | SVGElement, fade: Animation, own: string, wrote: string]> = [];
+    /** Each fade in where a region stands, with the filter its own style had before, the
+     *  one the fade wrote there, and the priority its own had. */
+    let regionFades: Array<
+        [el: HTMLElement | SVGElement, fade: Animation, own: string, wrote: string, priority: string]
+    > = [];
     /** The region each region copy was made from, and each of glass's own animations the
      *  region has run since (a rim's glide): the time the copy holds one that was running
      *  at, `0` for one begun after the copy was made, `null` for one the copy holds still. */
@@ -1050,6 +1044,11 @@ export function useDockExpandedSize(
         ownFilters();
         for (const [el] of regionFades) void getComputedStyle(el).filter;
         for (const [, animation] of regionFades) animation.cancel();
+        // An `!important` the face's own filter had comes back once its fade has gone, as
+        // it would outrank the fade.
+        for (const [el, , own, , priority] of regionFades) {
+            if (priority && el.style.getPropertyValue("filter") === own) el.style.setProperty("filter", own, priority);
+        }
         regionFades = [];
         handed = [];
     }
@@ -1107,7 +1106,7 @@ export function useDockExpandedSize(
 
         // The posture's own shadow and ink, and the strength a host's rule gives the plate (a
         // veil that hides it), with a running fade's stand-down lifted for the read.
-        shadowBack(root);
+        root.removeAttribute("data-fading");
         plate.style.removeProperty("visibility");
         const capsulePlate = pair ? capsulePlateOf(root) : null;
         capsulePlate?.style.removeProperty("visibility");
@@ -1339,8 +1338,8 @@ export function useDockExpandedSize(
         if (!enter) return;
         plate.style.setProperty("visibility", "hidden");
         capsulePlate?.style.setProperty("visibility", "hidden");
-        ownShadow = root.style.getPropertyValue("box-shadow");
-        root.style.setProperty("box-shadow", "none", "important");
+        // The root's shadow stands down by a rule (layers.css), so its own style stays the page's.
+        root.setAttribute("data-fading", "");
         // THE PAIR'S CAST. Beside a capsule the root casts one shadow for both bodies, and it
         // takes its new box at once, so the cast cross-fades as the glass does: a copy that
         // draws the shadow alone fades out at the box the root had and one fades in at the box
@@ -1448,8 +1447,9 @@ export function useDockExpandedSize(
             if (left) drop(left);
             for (const el of facesOf(region)) {
                 const own = el.style.getPropertyValue("filter");
+                const priority = el.style.getPropertyPriority("filter");
                 const fade = fadeIn(el, kept);
-                regionFades.push([el, fade, own, el.style.getPropertyValue("filter")]);
+                regionFades.push([el, fade, own, el.style.getPropertyValue("filter"), priority]);
             }
         }
 
@@ -1499,8 +1499,7 @@ export function useDockExpandedSize(
                 letGo();
                 plate.style.removeProperty("visibility");
                 capsulePlate?.style.removeProperty("visibility");
-                shadowBack(root);
-                ownShadow = null;
+                root.removeAttribute("data-fading");
                 for (const pane of panes()) hold(pane, null, 1);
             },
         };

@@ -209,6 +209,13 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
   what its copy there showed, or from its start if it began since. The page's own are
   never paused, played, finished or set to a time; the region shows them where the
   page's clock has them, as its copy did. A write the page makes meanwhile is not copied.
+  While the fade runs the root carries `data-fading`, and its own shadow stands down by
+  a rule (the glass copies carry it), so the dock's `style` is never written: a
+  `box-shadow` you give it there is the dock's again when the fade ends, its
+  `!important` kept, as is a seat's own `filter` with its `!important`. A `box-shadow`
+  given there with `!important` outranks the rule, so it paints on the dock through the
+  fade, beside the copies'. One a stylesheet gives the dock stands down with its own and
+  rides the copies, `!important` or not, unless its cascade layer comes before glass's.
 - Interactive controls preserve a 44px coarse-pointer target floor and a complete
   focus-visible ring.
 

@@ -571,6 +571,51 @@ describe("the reduced-motion fade on a change back", () => {
         expect(d.root.style.getPropertyValue("box-shadow")).toBe("0 0 0 1px rgb(0, 0, 160)");
     });
 
+    it("never writes the dock root's own style: the shadow stands down by an attribute", () => {
+        const d = fold();
+        d.root.style.setProperty("box-shadow", "0 0 0 3px rgb(0, 160, 0)");
+        frame();
+        d.change("folded");
+        expect(d.root.hasAttribute("data-fading")).toBe(true);
+        expect(d.root.style.getPropertyValue("box-shadow")).toBe("0 0 0 3px rgb(0, 160, 0)");
+        let frameCount = 0;
+        while (copies(d.root) > 0 && frameCount < 60) {
+            expect(d.root.style.getPropertyPriority("box-shadow")).toBe("");
+            frame();
+            frameCount++;
+        }
+        frame();
+        expect(d.root.hasAttribute("data-fading")).toBe(false);
+    });
+
+    it("keeps the priority of a box-shadow the root's own style gives with !important", () => {
+        const d = fold();
+        d.root.style.setProperty("box-shadow", "0 0 0 3px rgb(0, 160, 0)", "important");
+        frame();
+        d.change("folded");
+        let frameCount = 0;
+        while (copies(d.root) > 0 && frameCount < 60) {
+            frame();
+            frameCount++;
+        }
+        frame();
+        expect(`${d.root.style.getPropertyValue("box-shadow")} ${d.root.style.getPropertyPriority("box-shadow")}`).toBe("0 0 0 3px rgb(0, 160, 0) important");
+    });
+
+    it("keeps the priority of a filter a seat's own style gives with !important", () => {
+        const d = fold();
+        d.icon.style.setProperty("filter", "brightness(0.9)", "important");
+        frame();
+        d.change("folded");
+        let frameCount = 0;
+        while (copies(d.root) > 0 && frameCount < 60) {
+            frame();
+            frameCount++;
+        }
+        frame();
+        expect(`${d.icon.style.getPropertyValue("filter")} ${d.icon.style.getPropertyPriority("filter")}`).toBe("brightness(0.9) important");
+    });
+
     it("keeps the overlap's look as its ease showed it when a change that is not a change back lets it go", () => {
         const d = fold();
         frame();

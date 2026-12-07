@@ -212,8 +212,9 @@ describe("the reduced-motion fade beside a capsule", () => {
         const [folded, open] = [d.shadowAt("folded"), d.shadowAt("open")];
         expect(folded).not.toBe(open);
         d.change("folded", "open");
-        expect(d.root.style.getPropertyValue("box-shadow")).toBe("none");
-        expect(d.root.style.getPropertyPriority("box-shadow")).toBe("important");
+        // The root's own shadow stands down by a rule while the fade runs; its style is not written.
+        expect(d.root.hasAttribute("data-fading")).toBe(true);
+        expect(d.root.style.getPropertyValue("box-shadow")).toBe("");
         const [out, into] = copiesOf(d.root, "cast");
         expect(copiesOf(d.root, "cast")).toHaveLength(2);
         expect(placed(out!)).toEqual(["200px", "100px"]);
@@ -230,6 +231,7 @@ describe("the reduced-motion fade beside a capsule", () => {
         expect(strength(into!)).toBeLessThan(1);
         for (let i = 0; i < 12; i++) frame();
         expect(d.root.querySelectorAll("[data-copy]")).toHaveLength(0);
+        expect(d.root.hasAttribute("data-fading")).toBe(false);
         expect(d.root.style.getPropertyValue("box-shadow")).toBe("");
     });
 
@@ -308,6 +310,6 @@ describe("the reduced-motion fade beside a capsule", () => {
         expect(copiesOf(d.root, "cast")).toHaveLength(0);
         const shadows = copiesOf(d.root, "glass").map((el) => el.style.boxShadow);
         expect(shadows.sort()).toEqual([folded, open].sort());
-        expect(d.root.style.getPropertyValue("box-shadow")).toBe("none");
+        expect(d.root.hasAttribute("data-fading")).toBe(true);
     });
 });
