@@ -144,10 +144,17 @@ const advancing = computed<boolean>(() => !travel.isSettled.value);
  * A span absorbs at most its OWN effective progress, so the paint never claims
  * more than the data does — the travel is smooth, the rest state is exact.
  */
+// Each span's progress when the front last rested on the value. Until it rests again a
+// span holds the larger of that and its new progress, so a falling progress drains with
+// the front rather than clamping in one frame.
+let rested: number[] = [];
 const fills = computed<number[]>(() => {
     let remaining = travel.value.value * ownedWidth.value;
+    const effs = list.value.map((seg) => fillFor(seg as TimelineSegment) ?? 0);
+    const resting = Math.abs(travel.value.value - value.value) < 1e-4;
+    if (resting) rested = effs;
     return spans.value.map((span, i) => {
-        const eff = fillFor(list.value[i] as TimelineSegment) ?? 0;
+        const eff = resting ? (effs[i] ?? 0) : Math.max(effs[i] ?? 0, rested[i] ?? 0);
         const own = span.width * eff;
         const taken = remaining <= 0 ? 0 : Math.min(remaining, own);
         remaining -= taken;
