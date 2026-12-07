@@ -179,7 +179,7 @@ describe("a press on a persistent seat is the seat's", () => {
         expect(root.classList.contains("expanded")).toBe(false);
     });
 
-    it("a press on the run keeps the patient dwell", async () => {
+    it("a press on the run keeps the linger", async () => {
         const { root } = mountDock({ persistent: () => h("button", { "data-seat": "theme" }) });
         root.dispatchEvent(new MouseEvent("mouseenter"));
         moveIn(root);
@@ -191,7 +191,7 @@ describe("a press on a persistent seat is the seat's", () => {
         run.click();
         await wait(10);
         root.dispatchEvent(new MouseEvent("mouseleave", { relatedTarget: document.body }));
-        await wait(1500);
+        await wait(200);
         await nextTick();
         expect(root.classList.contains("expanded")).toBe(true);
     });

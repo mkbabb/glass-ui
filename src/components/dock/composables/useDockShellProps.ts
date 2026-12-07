@@ -9,8 +9,8 @@
 // name. What each strike costs, and why:
 //   `overflow`   — the over-cap strategy is closed-form under the lattice (W3); the
 //                  `wrap` reflow register and its `.dock-overflow-wrap` recipe go.
-//   `collapseDelay` — one idle window for every dock (`DOCK_COLLAPSE_DELAY_MS`);
-//                  a per-dock delay is a knob no dock in this tree ever moved off the constant.
+//   `collapseDelay` — the dock's own wait (`dockLinger`, by dwell); a per-dock
+//                  delay is a knob no dock in this tree ever moved off the constant.
 //   `search`     — the `#search` slot IS the opt-in; a boolean gating a named slot is
 //                  a second switch for one fact. `useDockSearch` stays exported.
 //   `position`   — zero call sites; `.dock-inline`'s centring folds onto `.glass-dock`.
@@ -94,8 +94,9 @@ export interface DockProps {
     collapse?: DockCollapse;
     /**
      * What opens a collapsible dock.
-     *   `"hover"` (default) — a hover dwell or focus inside expands it, and it collapses
-     *                         after the idle window once the pointer leaves.
+     *   `"hover"` (default) — a hover dwell or focus inside expands it. Once the
+     *                         pointer and focus leave, it collapses after half the time
+     *                         they spent inside, at least 400 ms and at most 6 s.
      *   `"press"`           — only a press, or Enter/Space on the collapsed summary,
      *                         opens it, pinned. Hover and focus are inert; Escape, a
      *                         press outside, or focus leaving the dock and its portals

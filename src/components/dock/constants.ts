@@ -53,12 +53,22 @@ export const DOCK_LONG_PRESS_MS = 500;
 export const DOCK_LONG_PRESS_SLOP_PX = 10;
 
 /**
- * The one idle window before an unheld, unhovered dock auto-collapses: six seconds
- * after the pointer and focus leave it, or after mount for a dock mounted open. Long
- * enough that a reader who steps away to the page and comes back finds the dock still
- * open. `useDockState` is its one reader.
+ * The idle window: six seconds after mount for a dock mounted open, and after the last
+ * hold lets go for a dock that opens on a press or that no pointer or focus has reached
+ * since it opened. It is also the longest a dock lingers (`dockLinger`). `useDockState`
+ * is its one reader.
  */
 export const DOCK_COLLAPSE_DELAY_MS = 6000;
+
+/**
+ * How long an unheld dock that a hover or a focus opened waits before it folds, for a
+ * dwell of `dwellMs`, the time the pointer or focus spent inside it since it opened:
+ * half the dwell, at least 400 ms and at most `DOCK_COLLAPSE_DELAY_MS`. A sweep past
+ * folds soon after; a reader who worked in the dock finds it waiting.
+ */
+export function dockLinger(dwellMs: number): number {
+    return Math.min(DOCK_COLLAPSE_DELAY_MS, Math.max(400, dwellMs / 2));
+}
 
 /* Morph-settle window for the click-integrity guard
  * (`useDockClickIntegrity`). After the dock flips collapsed→expanded (a tap or a

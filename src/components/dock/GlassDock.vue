@@ -43,7 +43,7 @@ import { readReducedMotion } from "../../composables/motion/core/useReducedMotio
 import { useGlassBackdropLuminance } from "../../composables/glass/useGlassBackdropLuminance";
 import { HOVER_INTENT_MS, OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
 import { DockFace, provideDockContext } from "./composables/dockContext";
-import { useDockState } from "./composables/useDockState";
+import { handFocus, handingFocus, useDockState } from "./composables/useDockState";
 import { useDockMorphOrchestrator } from "./composables/useDockMorph";
 import { useDockExpandedSize } from "./composables/dockMorphMeasure";
 import { useDockShellProps, type DockProps } from "./composables/useDockShellProps";
@@ -491,12 +491,12 @@ async function onSummaryKeydown(event: KeyboardEvent) {
    Tab onto the summary expands the dock as focus anywhere in it does (`onFocusIn`,
    called here so the expand is queued before the hand-off's tick), and hands focus to the first seat before the summary goes inert, as
    Enter does. Two focuses are not the user's reach and do not expand: the collapse's
-   own hand-off (the watcher below puts focus here as the dock folds), and a pointer
-   press on the summary, whose click is the disclosure (`onClickCollapsed`). */
-let summaryFocusFromCollapse = false;
+   own hand-off (the watcher below puts focus here as the dock folds, through
+   `handFocus`), and a pointer press on the summary, whose click is the disclosure
+   (`onClickCollapsed`). */
 function onSummaryFocusIn(event: FocusEvent): void {
     const reach =
-        !summaryFocusFromCollapse &&
+        !handingFocus() &&
         summaryIsDisclosure() &&
         !!summaryEl.value?.matches(":focus-visible");
     event.stopPropagation();
@@ -517,16 +517,17 @@ function onSummaryFocusIn(event: FocusEvent): void {
 // The probe is narrowed on BOTH axes. By KIND: `OPEN_DISMISSABLE_LAYER_SELECTOR` reads
 // reka's `[data-dismissable-layer]` marker, not any `data-state="open"` — reka stamps
 // that on Accordion/Collapsible too, and an open accordion in the pane owns no Escape,
-// so it must not eat the collapse. By SCOPE: the matched layer must live INSIDE
-// `fullEl`. `closest()` walks the whole ancestor chain, so a dock hosted inside an open
-// Dialog would otherwise match the DIALOG and never Escape-collapse. The capsule's seats
-// take the same Escape, and a layer open inside the capsule owns its own.
+// so it must not eat the collapse. By SCOPE: the matched layer must live INSIDE the
+// region the key came through. `closest()` walks the whole ancestor chain, so a dock
+// hosted inside an open Dialog would otherwise match the DIALOG and never
+// Escape-collapse. The persistent seats and the capsule's take the same Escape, and a
+// layer open inside their region owns its own.
 function onFullKeydown(event: KeyboardEvent): void {
     if (event.key !== "Escape") return;
     const layer = (event.target as Element | null)?.closest?.(
         OPEN_DISMISSABLE_LAYER_SELECTOR,
     );
-    if (layer && (fullEl.value?.contains(layer) || capsuleEl.value?.contains(layer))) return;
+    if (layer && (event.currentTarget as Element).contains(layer)) return;
     collapse();
 }
 
@@ -560,9 +561,9 @@ watch(visualExpanded, async (isExpanded, was) => {
           )
         : summaryEl.value;
     if (!target || target.hasAttribute("inert")) return;
-    summaryFocusFromCollapse = true;
-    target.focus({ preventScroll: true });
-    summaryFocusFromCollapse = false;
+    // The dock's own move: the root's `focusin` does not open the dock on it, and it is
+    // not the keyboard's focus.
+    handFocus(target);
 });
 
 /* The CLICK-INTEGRITY guard. Scopes the collapsed-tap / hover-
@@ -713,7 +714,11 @@ defineExpose({
             No cartoon box-punch; the morph carries ONE
             deformation-free `--dock-size-scale` box morph on the `scale:` channel.
         -->
-        <div v-if="$slots.persistent" class="dock-persistent dock-persistent-start">
+        <div
+            v-if="$slots.persistent"
+            class="dock-persistent dock-persistent-start"
+            @keydown="onFullKeydown"
+        >
             <slot name="persistent" />
         </div>
 
@@ -826,6 +831,7 @@ defineExpose({
         <div
             v-if="$slots['persistent-end'] && !$slots.capsule"
             class="dock-persistent dock-persistent-end"
+            @keydown="onFullKeydown"
         >
             <slot name="persistent-end" />
         </div>
@@ -838,7 +844,11 @@ defineExpose({
             lens. It carries the held register as the plate does: one hold, both bodies.
         -->
         <template v-else-if="$slots.capsule">
-            <div v-if="$slots['persistent-end']" class="dock-persistent dock-persistent-end">
+            <div
+                v-if="$slots['persistent-end']"
+                class="dock-persistent dock-persistent-end"
+                @keydown="onFullKeydown"
+            >
                 <slot name="persistent-end" />
             </div>
             <div ref="capsuleEl" class="dock-persistent dock-capsule" @keydown="onFullKeydown">

@@ -214,7 +214,7 @@ describe("a press on the capsule is a press inside the dock", () => {
         expect(root.classList.contains("expanded")).toBe(false);
     });
 
-    it("open, the pointer that leaves after a capsule press takes the idle window, not the fold at once", async () => {
+    it("open, the pointer that leaves after a capsule press takes the linger, not the fold at once", async () => {
         const { root, seat } = mountDock({ collapse: "closed" }, { capsule, collapsed: () => h("span", "Now") });
         root.dispatchEvent(new MouseEvent("mouseenter"));
         moveIn(root);

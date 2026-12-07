@@ -60,9 +60,30 @@ that dock stays closed until the pointer moves. A pointer resting on the persist
 or the plate around them, leaves the dock folded, so the first click acts on the seat; a
 move from there onto the face starts the wait. A dock whose folded face is its persistent
 seats (an empty summary) opens on a hover anywhere on it.
-A collapsible dock folds after one idle window, `DOCK_COLLAPSE_DELAY_MS` (6000 ms),
-once the pointer and focus have left it. A dock mounted `"open"` arms that window at
-mount. The exposed `expand()`, `collapse()`, `keepOpen()` and `release()` drive the
+Once the pointer and focus have left a collapsible dock, it waits half the time they
+spent inside it since it opened, at least 400 ms and at most `DOCK_COLLAPSE_DELAY_MS`
+(6000 ms), then folds: a sweep past folds soon after, and a reader who worked in the
+dock finds it waiting. Coming back within the wait cancels it. A pointer resting on the
+dock holds it open, and so does keyboard focus in it or in a menu or popover of its own,
+which counts as time inside. Focus is the keyboard's only where the keyboard put it
+since the dock last folded: where Tab, an arrow, Home or End moved it, where another key
+moved it on from focus the keyboard already had, or in a field a key has typed into (a
+modifier alone or a shortcut is no key here). A key pressed over the focus a click left
+holds nothing. Neither does the focus a menu, select or popover that a click opened
+hands back to its control when a pick or Escape closes it, unless a key moved focus in
+it, or typed in a field of it, first, nor the focus the dock hands its summary or first
+persistent seat as it folds, nor the focus the window gives back after an app or tab
+switch. A pointer's press ends the keyboard's hold. An open menu, select or popover of
+its own keeps the dock open too, however the pointer reached it, but the pointer's time
+on it is not counted: once it closes with the pointer off the dock, the dock folds
+within one wait. An inline `Command` list in the dock is open for as long as it is
+mounted, so it keeps the dock open throughout. A hint holds nothing, neither one the
+pointer leaves across nor one that focus handed back to its control opened. A press
+outside folds the dock at once, and so does Escape on its seats, the persistent ones
+included. A dock mounted `"open"` that no pointer or focus has reached folds on the idle
+window: six seconds after mount, or a short grace and six seconds after the `release()`
+that lets its last hold go.
+The exposed `expand()`, `collapse()`, `keepOpen()` and `release()` drive the
 posture from outside.
 
 `expandOn="press"` opens only on a press or Enter/Space on the collapsed summary, pinned;
