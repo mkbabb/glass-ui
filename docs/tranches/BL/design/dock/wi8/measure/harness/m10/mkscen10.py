@@ -1,0 +1,23 @@
+# mkscen10.py: MEASURE-10 part H5 (RU-147, RU-149). Writes scenarios-m10/: the seat-set and words scenarios with each
+# seat's ink tracked (`glyph`: every glyph and word inside a seat, a Select trigger's bare value span included (H5,
+# 2026-12-07: SelectValue renders an unclassed span, so s6-words could not bite), the leaving face's included; `mark`: the run's mark,
+# the current seat's fill), and p10-curword-fine, a current seat whose word changes (w-curword), in p6-words-fine's form.
+import json, os, copy
+H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(H, "scenarios-m10"); os.makedirs(OUT, exist_ok=True)
+def ink(sc, tid):
+    sc = copy.deepcopy(sc)
+    sc["track"] += [
+        # a seat's words: `.dock-word`, and any leaf span (a DockTrigger's SelectValue renders a bare span, RU-149's word)
+        {"as": "glyph", "sel": f"[data-testid={tid}] [data-glass-dock-seat] svg, [data-testid={tid}] [data-glass-dock-seat] .dock-word, [data-testid={tid}] [data-glass-dock-seat] span:not(:has(*)), [data-testid={tid}] [data-dock-leaving] svg, [data-testid={tid}] [data-dock-leaving] .dock-word, [data-testid={tid}] [data-dock-leaving] span:not(:has(*))", "all": True, "chain": True, "stable": True, "colors": ["color"]},
+        {"as": "mark", "sel": f"[data-testid={tid}] .dock-run-mark", "chain": True, "colors": ["background-color"]},
+    ]
+    return sc
+for name, d, tid in [("p3-seatset-fine", "scenarios-m3", "w-seatset"), ("p3-seatset-coarse", "scenarios-m3", "w-seatset"), ("p3-seatset-rm", "scenarios-m3", "w-seatset"), ("p6-words-fine", "scenarios-m6", "w-words")]:
+    sc = ink(json.load(open(os.path.join(H, d, name + ".json"))), tid)
+    json.dump(sc, open(os.path.join(OUT, name + ".json"), "w"), indent=1)
+w = json.load(open(os.path.join(H, "scenarios-m6", "p6-words-fine.json")))
+s = json.dumps(w).replace("w-words-longer", "w-curword-longer").replace("w-words", "w-curword")
+c = ink(json.loads(s), "w-curword"); c["name"] = "p10-curword-fine"
+json.dump(c, open(os.path.join(OUT, "p10-curword-fine.json"), "w"), indent=1)
+print("wrote", sorted(os.listdir(OUT)))

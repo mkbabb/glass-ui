@@ -1,0 +1,40 @@
+== tip-g4-ghost [webkit] 2026-12-06 10:10:14 (load { 9.29 12.18 13.47 })
+plant up on 5594 (6 min)
+-- webkit 10:10:18 (load { 9.29 12.18 13.47 })
+[guarded] waiting for the 'webkit' lock
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":211,"firstChange":215,"lastChange":3095,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":149,"firstChange":65,"lastChange":2050,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-seatset-rm.wi8.webkit.1440-fine-light-rm.rows.json","strips":[],"frames":143,"firstChange":217,"lastChange":1946,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p6-words-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":129,"firstChange":362,"lastChange":1610,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p10-curword-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":128,"firstChange":362,"lastChange":1612,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 677 src files equal HEAD
+-- judge
+p10-curword-fine.wi8.chromium.1440-fine-light | ink overlap 20.92 RED (seat#1 mark over seat#2 glyph, row 51) [1548 glyph readings] | carriage held 116.00 RED (changed seat's fill (mark) row 43 (changed: seat#1)) over 2 windows
+p10-curword-fine.wi8.webkit.1440-fine-light | ink overlap 18.81 RED (seat#1 mark over seat#2 glyph, row 26) [768 glyph readings] | carriage held 116.00 RED (changed seat's fill (mark) row 22 (changed: seat#1)) over 2 windows
+p3-seatset-coarse.wi8.chromium.390-coarse-light | ink overlap 0.00 GREEN [1198 glyph readings] | carriage held 0.00 GREEN over 3 windows
+p3-seatset-coarse.wi8.webkit.390-coarse-light | ink overlap 0.00 GREEN [613 glyph readings] | carriage held 0.00 GREEN over 3 windows
+p3-seatset-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1538 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [775 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-rm.wi8.chromium.1440-fine-light-rm | ink overlap 12.00 RED (seat#3 glyph over seat#4 glyph, row 154) [1046 glyph readings]
+p3-seatset-rm.wi8.webkit.1440-fine-light-rm | ink overlap 12.00 RED (seat#3 glyph over seat#4 glyph, row 78) [537 glyph readings]
+p6-words-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [743 glyph readings] | carriage held 0.15 GREEN over 2 windows
+p6-words-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [379 glyph readings] | carriage held 0.10 GREEN over 2 windows
+p10-curword-fine | chromium | 1440-fine-light | curve 0 | held 116 | overlap 226.55 | whole {"row":257,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":348.3,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 116.00 px in the window's first row (seat#3 row 43); two seats overlap by 226.55 px (seat#1 over seat#3 row 75)
+p10-curword-fine | webkit | 1440-fine-light | curve 0 | held 116 | overlap 226.55 | whole {"row":127,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":348.3,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 116.00 px in the window's first row (seat#3 row 22); two seats overlap by 226.55 px (seat#1 over seat#3 row 38)
+p3-seatset-coarse | chromium | 390-coarse-light | curve 0 | held 0 | overlap 3.31 | ghost {"rows":9,"hidden":0} | join {"step":0.25,"cuts":0,"fades":"in 183ms out 83ms"} | whole {"row":292,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":224,"over":0,"room":374,"offset":0,"focused":false} | touch true | FAIL: two seats overlap by 3.31 px (seat#3 over seat#4 row 219)
+p3-seatset-coarse | webkit | 390-coarse-light | curve 0 | held 0 | overlap 2.98 | ghost {"rows":5,"hidden":0} | join {"step":0.26,"cuts":0,"fades":"in 181ms out 98ms"} | whole {"row":148,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":224,"over":0,"room":374,"offset":0,"focused":false} | touch true | FAIL: two seats overlap by 2.98 px (seat#3 over seat#4 row 110)
+p3-seatset-fine | chromium | 1440-fine-light | curve 0.01 | held 0 | overlap 2.46 | ghost {"rows":36,"hidden":0} | join {"step":0.25,"cuts":0,"fades":"in 175ms out 83ms"} | whole {"row":419,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":160,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 2.46 px (seat#3 over seat#4 row 239)
+p3-seatset-fine | webkit | 1440-fine-light | curve 0 | held 0 | overlap 2.52 | ghost {"rows":20,"hidden":0} | join {"step":0.25,"cuts":0,"fades":"in 184ms out 84ms"} | whole {"row":210,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":160,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 2.52 px (seat#3 over seat#4 row 120)
+p3-seatset-rm | chromium | 1440-fine-light-rm | curve 0 | held 0 | overlap 16 | ghost {"rows":44,"hidden":0} | join {"step":0.18,"cuts":0,"fades":"in 102ms out 100ms"} | whole {"row":280,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":160,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 16.00 px (seat#3 over seat#4 row 154)
+p3-seatset-rm | webkit | 1440-fine-light-rm | curve 0 | held 0 | overlap 16 | ghost {"rows":24,"hidden":0} | join {"step":0.18,"cuts":0,"fades":"in 100ms out 99ms"} | whole {"row":142,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":160,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 16.00 px (seat#3 over seat#4 row 78)
+p6-words-fine | chromium | 1440-fine-light | curve 0 | held 105.86 | whole {"row":252,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":407.8,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 105.86 px in the window's first row (seat#1 row 149)
+p6-words-fine | webkit | 1440-fine-light | curve 0 | held 105.9 | whole {"row":128,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":407.9,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 105.90 px in the window's first row (seat#1 row 75)
+-- the WebKit row clock (RU-150)
+p10-curword-fine.wi8.webkit.1440-fine-light.rows.json            webkit   rows  128  interval median 17 p90 19 max 19 ms  load 7.38,7.03  VOID (over 12 ms)
+p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json          webkit   rows  149  interval median 17 p90 19 max 23 ms  load 6.09,5.84  VOID (over 12 ms)
+p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  211  interval median 17 p90 18 max 21 ms  load 6.45,6.09  VOID (over 12 ms)
+p3-seatset-rm.wi8.webkit.1440-fine-light-rm.rows.json            webkit   rows  143  interval median 17 p90 18 max 22 ms  load 5.84,5.84  VOID (over 12 ms)
+p6-words-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  129  interval median 17 p90 19 max 20 ms  load 7.38,7.38  VOID (over 12 ms)
+clock10: 5 cells, 5 void
+== done 2026-12-06 10:11:12

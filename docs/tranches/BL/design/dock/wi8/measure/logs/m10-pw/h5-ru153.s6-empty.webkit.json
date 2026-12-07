@@ -1,0 +1,288 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "tests-visual/release-11-0-2.config.ts",
+      "release-11-0-2.spec.ts",
+      "-g",
+      "rail ·",
+      "--project=webkit",
+      "--workers=1",
+      "--retries=0",
+      "--reporter=list,json",
+      "--output=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-0-2.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-5.spec.ts",
+          "slider-forced-colors.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-touch",
+        "name": "webkit-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-0-2.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-5.spec.ts",
+          "slider-forced-colors.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-2311",
+        "name": "webkit-2311",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-0-2.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5199",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/",
+      "url": "http://127.0.0.1:5594",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-0-2.spec.ts",
+      "file": "release-11-0-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "rail · a start-anchored rail's close holds its top edge and crest, and ends on the disc",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "rail",
+                  "description": "{\"rest\":[20,20,96,446],\"frames\":[[1,20,20,68,68,28],[1,20,20,68,68,28],[1,20,20,68,68,28],[1,20,20,68,68,28],[1,20,20,68,68,29],[1,20,20,68,68,30],[1,20,20,68,68,30],[1,20,20,68,68,31],[1,20,20,68,68,31],[1,20,20,68,68,31],[1,20,20,68,68,31],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32]]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2742,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T15:06:37.809Z",
+                  "annotations": [
+                    {
+                      "type": "rail",
+                      "description": "{\"rest\":[20,20,96,446],\"frames\":[[1,20,20,68,68,28],[1,20,20,68,68,28],[1,20,20,68,68,28],[1,20,20,68,68,28],[1,20,20,68,68,29],[1,20,20,68,68,30],[1,20,20,68,68,30],[1,20,20,68,68,31],[1,20,20,68,68,31],[1,20,20,68,68,31],[1,20,20,68,68,31],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32]]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-64c667474ebfb1869311",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1140,
+          "column": 1
+        },
+        {
+          "title": "rail · a start-anchored rail's open holds the crest from its first frame, the foot inside the plate",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "rail",
+                  "description": "{\"disc\":[32,32],\"frames\":[[20,20,96,446,32,[-72,-88,72,88]],[20,20,96,446,32,[-72,-88,72,88]],[20,20,96,446,32,[-72,-86,72,88]],[20,20,96,446,32,[-65,-57,72,88]],[20,20,96,446,31,[-52,0,72,88]],[20,20,96,446,31,[-37,64,72,88]],[20,20,96,446,30,[-24,123,72,88]],[20,20,96,446,30,[-11,180,72,88]],[20,20,96,446,29,[0,228,72,88]],[20,20,96,446,29,[8,265,72,88]],[20,20,96,446,29,[15,296,72,88]],[20,20,96,446,28,[20,319,72,88]],[20,20,96,446,28,[24,336,72,88]],[20,20,96,446,28,[27,348,72,88]],[20,20,96,446,28,[29,357,72,88]],[20,20,96,446,28,[30,363,72,88]],[20,20,96,446,28,[31,367,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]]]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1628,
+                  "error": {
+                    "message": "Error: foot never left of the plate\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m18.5\u001b[39m\nReceived:    \u001b[31m-72\u001b[39m",
+                    "stack": "Error: foot never left of the plate\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m18.5\u001b[39m\nReceived:    \u001b[31m-72\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts:1186:63",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts",
+                      "column": 63,
+                      "line": 1186
+                    },
+                    "snippet": "  1184 |         expect(f.crest[1], \"crest never above the plate\").toBeGreaterThanOrEqual(f.root[1] - 1.5);\n  1185 |         if (f.foot) {\n> 1186 |             expect(f.foot[0], \"foot never left of the plate\").toBeGreaterThanOrEqual(f.root[0] - 1.5);\n       |                                                               ^\n  1187 |             expect(f.foot[1], \"foot never above the plate\").toBeGreaterThanOrEqual(f.root[1] - 1.5);\n  1188 |         }\n  1189 |     }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts",
+                        "column": 63,
+                        "line": 1186
+                      },
+                      "message": "Error: foot never left of the plate\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m18.5\u001b[39m\nReceived:    \u001b[31m-72\u001b[39m\n\n  1184 |         expect(f.crest[1], \"crest never above the plate\").toBeGreaterThanOrEqual(f.root[1] - 1.5);\n  1185 |         if (f.foot) {\n> 1186 |             expect(f.foot[0], \"foot never left of the plate\").toBeGreaterThanOrEqual(f.root[0] - 1.5);\n       |                                                               ^\n  1187 |             expect(f.foot[1], \"foot never above the plate\").toBeGreaterThanOrEqual(f.root[1] - 1.5);\n  1188 |         }\n  1189 |     }\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts:1186:63"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T15:06:40.692Z",
+                  "annotations": [
+                    {
+                      "type": "rail",
+                      "description": "{\"disc\":[32,32],\"frames\":[[20,20,96,446,32,[-72,-88,72,88]],[20,20,96,446,32,[-72,-88,72,88]],[20,20,96,446,32,[-72,-86,72,88]],[20,20,96,446,32,[-65,-57,72,88]],[20,20,96,446,31,[-52,0,72,88]],[20,20,96,446,31,[-37,64,72,88]],[20,20,96,446,30,[-24,123,72,88]],[20,20,96,446,30,[-11,180,72,88]],[20,20,96,446,29,[0,228,72,88]],[20,20,96,446,29,[8,265,72,88]],[20,20,96,446,29,[15,296,72,88]],[20,20,96,446,28,[20,319,72,88]],[20,20,96,446,28,[24,336,72,88]],[20,20,96,446,28,[27,348,72,88]],[20,20,96,446,28,[29,357,72,88]],[20,20,96,446,28,[30,363,72,88]],[20,20,96,446,28,[31,367,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,371,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]]]}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out/release-11-0-2-rail-·-a-st-96ce3-e-the-foot-inside-the-plate-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts",
+                    "column": 63,
+                    "line": 1186
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-65cf8fce8b12f9e5149f",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1169,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T15:06:37.548Z",
+    "duration": 4800.211,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

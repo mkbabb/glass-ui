@@ -1,0 +1,302 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "tests-visual/release-11-0-2.config.ts",
+      "release-11-0-2.spec.ts",
+      "-g",
+      "light scheme|rail ·",
+      "--project=webkit",
+      "--workers=1",
+      "--retries=0",
+      "--reporter=list,json",
+      "--output=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-0-2.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-5.spec.ts",
+          "slider-forced-colors.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-touch",
+        "name": "webkit-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-0-2.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-5.spec.ts",
+          "slider-forced-colors.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-2311",
+        "name": "webkit-2311",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-0-2.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5199",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/",
+      "url": "http://127.0.0.1:5594",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-0-2.spec.ts",
+      "file": "release-11-0-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "fill · the light scheme's seat fills are the dock's ink at the ruled steps",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "fill",
+                  "description": "{\"ink\":\"contrast-color(light-dark(hsl(30 85% 96%), hsl(26 22% 17%)))\",\"hover\":\"oklab(0 0 0 / 0.065)\",\"hoverRuled\":\"oklab(0 0 0 / 0.065)\",\"selectedTab\":\"oklab(0 0 0 / 0.1)\",\"currentRuled\":\"oklab(0 0 0 / 0.1)\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1996,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T15:06:19.280Z",
+                  "annotations": [
+                    {
+                      "type": "fill",
+                      "description": "{\"ink\":\"contrast-color(light-dark(hsl(30 85% 96%), hsl(26 22% 17%)))\",\"hover\":\"oklab(0 0 0 / 0.065)\",\"hoverRuled\":\"oklab(0 0 0 / 0.065)\",\"selectedTab\":\"oklab(0 0 0 / 0.1)\",\"currentRuled\":\"oklab(0 0 0 / 0.1)\"}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-111551afc8cea0ab0192",
+          "file": "release-11-0-2.spec.ts",
+          "line": 677,
+          "column": 1
+        },
+        {
+          "title": "rail · a start-anchored rail's close holds its top edge and crest, and ends on the disc",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "rail",
+                  "description": "{\"rest\":[20,20,96,446],\"frames\":[[1,20,20,68,68,28],[1,20,20,68,68,28],[1,20,20,68,68,28],[1,20,20,68,68,29],[1,20,20,68,68,29],[1,20,20,68,68,30],[1,20,20,68,68,30],[1,20,20,68,68,31],[1,20,20,68,68,31],[1,20,20,68,68,31],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32]]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2602,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T15:06:21.429Z",
+                  "annotations": [
+                    {
+                      "type": "rail",
+                      "description": "{\"rest\":[20,20,96,446],\"frames\":[[1,20,20,68,68,28],[1,20,20,68,68,28],[1,20,20,68,68,28],[1,20,20,68,68,29],[1,20,20,68,68,29],[1,20,20,68,68,30],[1,20,20,68,68,30],[1,20,20,68,68,31],[1,20,20,68,68,31],[1,20,20,68,68,31],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[1,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32],[0,20,20,68,68,32]]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-64c667474ebfb1869311",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1140,
+          "column": 1
+        },
+        {
+          "title": "rail · a start-anchored rail's open holds the crest from its first frame, the foot inside the plate",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "rail",
+                  "description": "{\"disc\":[32,32],\"frames\":[[20,20,96,446,32,[32,370,72,88]],[20,20,96,446,32,[32,370,72,88]],[20,20,96,446,32,[32,370,72,88]],[20,20,96,446,32,[32,370,72,88]],[20,20,96,446,31,[32,370,72,88]],[20,20,96,446,30,[32,370,72,88]],[20,20,96,446,30,[32,370,72,88]],[20,20,96,446,29,[32,370,72,88]],[20,20,96,446,29,[32,370,72,88]],[20,20,96,446,29,[32,370,72,88]],[20,20,96,446,29,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]]]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1621,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T15:06:24.036Z",
+                  "annotations": [
+                    {
+                      "type": "rail",
+                      "description": "{\"disc\":[32,32],\"frames\":[[20,20,96,446,32,[32,370,72,88]],[20,20,96,446,32,[32,370,72,88]],[20,20,96,446,32,[32,370,72,88]],[20,20,96,446,32,[32,370,72,88]],[20,20,96,446,31,[32,370,72,88]],[20,20,96,446,30,[32,370,72,88]],[20,20,96,446,30,[32,370,72,88]],[20,20,96,446,29,[32,370,72,88]],[20,20,96,446,29,[32,370,72,88]],[20,20,96,446,29,[32,370,72,88]],[20,20,96,446,29,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]],[20,20,96,446,28,[32,370,72,88]]]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-65cf8fce8b12f9e5149f",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1169,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T15:06:19.029Z",
+    "duration": 6655.621,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

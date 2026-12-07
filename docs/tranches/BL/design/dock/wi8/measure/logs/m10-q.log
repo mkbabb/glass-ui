@@ -94,3 +94,34 @@
 2026-12-06 09:53:13 pw10 h4-ru167-plant tip webkit start load { 10.75 10.21 9.97 }
 2026-12-06 09:54:09 pw10 h4-ru167-assert g14-lane chromium start load { 10.57 10.22 9.98 }
 2026-12-06 09:55:10 pw10 h4-ru151-plant tip chromium start load { 12.14 11.07 10.34 }
+2026-12-06 10:05:28 pw10 h5-ru153 tip chromium start load { 11.60 20.39 16.08 }
+2026-12-06 10:05:39 pw10 h5-ru153 s4-hover8 chromium start load { 10.27 19.82 15.92 }
+2026-12-06 10:05:46 pw10 h5-ru153 s6-empty chromium start load { 9.53 19.51 15.84 }
+2026-12-06 10:05:55 pw10 h5-ru153 tip webkit start load { 13.82 20.14 16.10 }
+2026-12-06 10:06:29 pw10 h5-ru153 s4-hover8 webkit start load { 10.49 18.65 15.73 }
+2026-12-06 10:06:36 pw10 h5-ru153 s6-empty webkit start load { 9.73 18.36 15.64 }
+2026-12-07 03:28:58 buildplant10 g3-return start load { 11.32 12.12 13.54 }
+2026-12-07 03:29:05 buildplant10 g3-return rc=0
+2026-12-07 03:30:47 buildplant10 g3-return2 start load { 7.43 10.70 12.83 }
+2026-12-07 03:30:53 buildplant10 g3-return2 rc=0
+2026-12-07 03:33:42 buildplant10 g3-return2 start load { 6.44 9.12 11.80 }
+2026-12-07 03:33:49 buildplant10 g3-return2 rc=0
+2026-12-07 03:35:39 h5-wk.list queued for the WebKit lock (load { 14.40 10.89 12.11 })
+2026-12-07 03:45:56 batch h5-wk.list up: 7 items in one WebKit lock, the display held awake (caffeinate pid 86849) (load 26.7)
+2026-12-07 03:45:56 run 1 [plant webkit, h5-wk.list] h5-tip-s6-words start load 26.69: env PLANT_ENGINES=webkit PLANT_CELLS="p6-words-fine p10-curword-fine" ./m10/plantrun10.sh tip-s6-words (load 26.7)
+2026-12-07 03:46:23 read rc=0 h5-tip-s6-words [h5-wk.list] (load 33.5)
+2026-12-07 03:46:23 run 1 [plant webkit, h5-wk.list] h5-s6-words start load 33.50: env PLANT_ENGINES=webkit PLANT_CELLS="p6-words-fine p10-curword-fine" ./m10/plantrun10.sh s6-words (load 33.5)
+2026-12-07 03:46:50 read rc=0 h5-s6-words [h5-wk.list] (load 35.4)
+2026-12-07 03:46:50 run 1 [plant webkit, h5-wk.list] h5-tip-s3-moresel start load 35.43: env PLANT_ENGINES=webkit ./m10/plantrun10.sh tip-s3-moresel (load 35.4)
+2026-12-07 03:47:13 read rc=0 h5-tip-s3-moresel [h5-wk.list] (load 34.2)
+2026-12-07 03:47:13 run 1 [plant webkit, h5-wk.list] h5-s3-moresel start load 34.22: env PLANT_ENGINES=webkit ./m10/plantrun10.sh s3-moresel (load 34.2)
+2026-12-07 03:47:50 read rc=0 h5-s3-moresel [h5-wk.list] (load 30.4)
+2026-12-07 03:47:50 run 1 [prev webkit, h5-wk.list] h5-r30b-tip start load 30.38: ./m10/r30b10.sh tip webkit 20 (load 30.4)
+2026-12-07 03:49:06 read rc=0 h5-r30b-tip [h5-wk.list] (load 26.5)
+2026-12-07 03:49:06 run 1 [pprev webkit, h5-wk.list] h5-r30b-g3-return2 start load 26.50: ./m10/r30b10.sh g3-return2 webkit 20 (load 26.5)
+2026-12-07 03:50:15 read rc=0 h5-r30b-g3-return2 [h5-wk.list] (load 22.8)
+2026-12-07 03:50:15 run 1 [prev webkit, h5-wk.list] h6-corner start load 22.82: ~/.claude/guard/guarded --timeout 15 -- ./m10/at10.sh h6-corner.webkit node m10/corner10.mjs 5591 5594 h6-tip --engine webkit (load 22.8)
+2026-12-07 03:50:42 read rc=0 h6-corner [h5-wk.list] (load 18.2)
+2026-12-07 03:50:42 batch h5-wk.list down: 7 of 7 read (load 18.2)
+2026-12-07 03:50:54 buildplant10 g3-hold start load { 16.70 22.12 18.43 }
+2026-12-07 03:51:02 buildplant10 g3-hold rc=0

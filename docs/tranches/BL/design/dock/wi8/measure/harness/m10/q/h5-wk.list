@@ -1,0 +1,9 @@
+# MEASURE-10 H5: the WebKit legs of the fifth item's plants, one lock (m10/wkbatch10.py). WebKit rows here come 17 ms
+# apart (H4: only the built-in display attached), so each cell is void by RU-150; read and printed, not counted.
+h5-tip-s6-words plant webkit 30 ../logs/m10-plant-tip-s6-words.webkit.txt env PLANT_ENGINES=webkit PLANT_CELLS="p6-words-fine p10-curword-fine" ./m10/plantrun10.sh tip-s6-words
+h5-s6-words plant webkit 30 ../logs/m10-plant-s6-words.webkit.txt env PLANT_ENGINES=webkit PLANT_CELLS="p6-words-fine p10-curword-fine" ./m10/plantrun10.sh s6-words
+h5-tip-s3-moresel plant webkit 20 ../logs/m10-plant-tip-s3-moresel.webkit.txt env PLANT_ENGINES=webkit ./m10/plantrun10.sh tip-s3-moresel
+h5-s3-moresel plant webkit 20 ../logs/m10-plant-s3-moresel.webkit.txt env PLANT_ENGINES=webkit ./m10/plantrun10.sh s3-moresel
+h5-r30b-tip prev webkit 30 ../rows/m10-r30b-tip/20/*.webkit.*.rows.json ./m10/r30b10.sh tip webkit 20
+h5-r30b-g3-return2 pprev webkit 30 ../rows/m10-r30b-g3-return2/20/*.webkit.*.rows.json ./m10/r30b10.sh g3-return2 webkit 20
+h6-corner prev webkit 15 ../logs/m10-corner-h6-tip.webkit.json ~/.claude/guard/guarded --timeout 15 -- ./m10/at10.sh h6-corner.webkit node m10/corner10.mjs 5591 5594 h6-tip --engine webkit

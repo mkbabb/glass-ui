@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# serve10.sh <kind> start|stop|status: MEASURE-10 part H's servers, each under `guarded --light --timeout 88` (a server is
+# serve10.sh <kind> start|stop|status|fresh: MEASURE-10 part H's servers, each under `guarded --light --timeout 88` (a server is
 # not a browser run), started detached with its pid in <tree>/.pids/<kind>. Kinds and ports:
 #   prev  5591  vite preview of .m10-tip/dist-m10 (the ninth tip `a5a4fe546`'s src, VITE_DOCK_HOLD=1, sourcemaps), the
 #               current build every cell reads
@@ -32,4 +32,10 @@ case "$A" in
     for _ in $(seq 1 10); do up || break; sleep 1; done
     up && echo "$K still up on $PORT" >&2 || echo "$K stopped";;
   status) up && echo "$K up on $PORT" || echo "$K down";;
+  fresh)
+    # up, and with at least 25 of the guard's 88 minutes left: a server older than 60 minutes is restarted before a run
+    # (the guard's cap killed the dev server mid-run at 10:02 on 2026-12-06)
+    age=999; [ -f "$P" ] && age=$(( ($(date +%s) - $(stat -f %m "$P")) / 60 ))
+    if up && [ "$age" -lt 60 ]; then echo "$K up on $PORT ($age min)"; exit 0; fi
+    up && "$0" "$K" stop; exec "$0" "$K" start;;
 esac

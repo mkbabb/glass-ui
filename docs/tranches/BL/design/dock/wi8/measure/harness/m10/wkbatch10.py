@@ -3,7 +3,7 @@
 # as m9m/wkbatch.py did, on the tenth's tree and ports. Each line of the batch file:
 #     <name> <server> <engine> <minutes> <done-glob> <command...>
 # server: prev (5591, dist-m10), plant (5594, the dev server), pprev (5592, dist-plant) or none; started with
-# m10/serve10.sh if down, and those this batch started are stopped at its end. Items run in order, one at a time; an item
+# m10/serve10.sh if down or restarted if older than 60 min (`fresh`), and those this batch started are stopped at its end. Items run in order, one at a time; an item
 # whose done-glob already reads is skipped.
 # - The display is held awake while the batch runs (RU-150): one `caffeinate -u -t 2` wakes it at the start, and
 #   `caffeinate -d -i -w <this pid>` holds it until the batch ends.
@@ -26,8 +26,10 @@ def log(s):
 def up(port): return subprocess.run(["curl", "-sf", "-o", "/dev/null", "-m", "5", f"http://127.0.0.1:{port}/"]).returncode == 0
 mine = []
 def ensure(kind):
-    if kind not in PORT or up(PORT[kind]): return True
-    r = subprocess.run([os.path.join(H, "m10", "serve10.sh"), kind, "start"], capture_output=True, text=True)
+    if kind not in PORT: return True
+    was = up(PORT[kind])
+    r = subprocess.run([os.path.join(H, "m10", "serve10.sh"), kind, "fresh"], capture_output=True, text=True)
+    if was: return up(PORT[kind])
     ok = up(PORT[kind]); log(f"server {kind} {'up' if ok else 'DID NOT START'} [{tag}] {r.stdout.strip()}")
     if ok: mine.append(kind)
     return ok

@@ -1,0 +1,27 @@
+== tip 10:07:03 load { 8.13 17.28 15.33 }
+      Tests  2 passed | 20 skipped (22)
+== g1-presshold 10:07:07 load { 8.12 17.12 15.28 }
+applied g1-presshold - G-1 (f) (RU-73): the press hold removed
+     × holds while the finger is down and folds one linger after the lift, past the tap's focus (the tap's FocusEvent on the seat) 15ms
+     × holds while the finger is down and folds one linger after the lift, past the tap's focus (no event) 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (the tap's FocusEvent on the seat)
+ FAIL  tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (no event)
+AssertionError: a held finger holds: expected 'collapsed' to be 'hover' // Object.is equality
+      Tests  2 failed | 20 skipped (22)
+reverted g1-presshold
+== g1-frompress 10:07:12 load { 8.59 17.07 15.28 }
+applied g1-frompress - G-1 (f) (RU-73): the linger timed from the touch press, not the lift
+     × holds while the finger is down and folds one linger after the lift, past the tap's focus (the tap's FocusEvent on the seat) 16ms
+     × holds while the finger is down and folds one linger after the lift, past the tap's focus (no event) 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (the tap's FocusEvent on the seat)
+ FAIL  tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (no event)
+AssertionError: not before one linger from the lift: expected 'collapsed' to be 'hover' // Object.is equality
+      Tests  2 failed | 20 skipped (22)
+reverted g1-frompress
+== g1-lift 10:07:16 load { 8.06 16.82 15.20 }
+applied g1-lift - G-1 (f): the linger scheduled in the touch pointerup, before the tap's focus
+      Tests  2 passed | 20 skipped (22)
+reverted g1-lift
+tree clean: 677 src files equal HEAD

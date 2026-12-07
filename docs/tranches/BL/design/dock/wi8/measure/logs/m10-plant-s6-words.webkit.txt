@@ -1,0 +1,24 @@
+== s6-words [webkit] 2026-12-07 03:46:23 (load { 33.50 22.33 16.61 })
+plant up on 5594 (18 min)
+OK   s6-words
+applied s6-words - RU-101 plant: the grown seat's width glide removed (no cut)
+-- webkit 03:46:27 (load { 33.94 22.60 16.74 })
+{"cell":"1440-fine-light","rows":"p6-words-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":129,"firstChange":435,"lastChange":1600,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p10-curword-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":133,"firstChange":386,"lastChange":1654,"screencast":null,"consoleErrors":0}
+webkit rc=0
+reverted s6-words
+tree clean: 677 src files equal HEAD
+-- judge
+p10-curword-fine.wi8.chromium.1440-fine-light | ink overlap 20.08 RED (seat#1 mark over seat#2 glyph, row 51) [1524 glyph readings] | carriage held 116.00 RED (changed seat's fill (mark) row 43 (changed: seat#1)) over 2 windows
+p10-curword-fine.wi8.webkit.1440-fine-light | ink overlap 20.64 RED (seat#1 mark over seat#2 glyph, row 28) [798 glyph readings] | carriage held 116.00 RED (changed seat's fill (mark) row 24 (changed: seat#1)) over 2 windows
+p6-words-fine.wi8.chromium.1440-fine-light | ink overlap 19.30 RED (seat#1 glyph over seat#2 glyph, row 51) [1416 glyph readings] | carriage held 0.15 GREEN over 2 windows
+p6-words-fine.wi8.webkit.1440-fine-light | ink overlap 17.05 RED (seat#1 glyph over seat#2 glyph, row 31) [774 glyph readings] | carriage held 0.10 GREEN over 2 windows
+p10-curword-fine | chromium | 1440-fine-light | curve 0 | held 116 | overlap 226.55 | whole {"row":253,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":348.3,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 116.00 px in the window's first row (seat#3 row 43); two seats overlap by 226.55 px (seat#1 over seat#3 row 45)
+p10-curword-fine | webkit | 1440-fine-light | curve 0 | held 116 | overlap 226.55 | whole {"row":132,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":348.3,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 116.00 px in the window's first row (seat#3 row 24); two seats overlap by 226.55 px (seat#1 over seat#3 row 27)
+p6-words-fine | chromium | 1440-fine-light | curve 0 | held 105.86 | overlap 98 | whole {"row":235,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":407.8,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 105.86 px in the window's first row (seat#1 row 139); two seats overlap by 98.00 px (seat#1 over seat#2 row 43)
+p6-words-fine | webkit | 1440-fine-light | curve 0 | held 105.91 | overlap 98 | whole {"row":128,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":407.9,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 105.91 px in the window's first row (seat#1 row 26); two seats overlap by 98.00 px (seat#1 over seat#2 row 26)
+-- the WebKit row clock (RU-150)
+p10-curword-fine.wi8.webkit.1440-fine-light.rows.json            webkit   rows  133  interval median 16 p90 18 max 24 ms  load 34.26,35.52  VOID (over 12 ms)
+p6-words-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  129  interval median 17 p90 18 max 29 ms  load 34.02,34.26  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-07 03:46:50

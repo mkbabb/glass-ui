@@ -1,0 +1,156 @@
+{
+ "name": "p3-seatset-coarse",
+ "url": "/?c=dock-wi8&cell=w-seatset",
+ "cells": [
+  {
+   "tag": "390-coarse-light",
+   "w": 390,
+   "h": 844,
+   "pointer": "coarse",
+   "scheme": "light"
+  }
+ ],
+ "ready": "[data-testid=w-seatset]",
+ "warmMs": 600,
+ "track": [
+  {
+   "as": "dock",
+   "sel": "[data-testid=w-seatset]",
+   "attrs": [
+    "class",
+    "data-morphing"
+   ],
+   "props": [
+    "--dock-expand-t",
+    "--dock-morph-t",
+    "--dock-curve-inset"
+   ],
+   "colors": [
+    "box-shadow"
+   ]
+  },
+  {
+   "as": "plate",
+   "sel": "[data-testid=w-seatset] .dock-plate",
+   "colors": [
+    "box-shadow",
+    "background-color"
+   ],
+   "styles": [
+    "clip-path"
+   ]
+  },
+  {
+   "as": "layers",
+   "sel": "[data-testid=w-seatset] .dock-layers",
+   "chain": true,
+   "styles": [
+    "clip-path"
+   ]
+  },
+  {
+   "as": "full",
+   "sel": "[data-testid=w-seatset] .dock-layer--full",
+   "chain": true,
+   "attrs": [
+    "data-compact"
+   ]
+  },
+  {
+   "as": "summary",
+   "sel": "[data-testid=w-seatset] .dock-layer--summary",
+   "chain": true
+  },
+  {
+   "as": "seat",
+   "sel": "[data-testid=w-seatset] .dock-layer--full > [data-glass-dock-seat], [data-testid=w-seatset] .dock-layers > [data-dock-leaving]",
+   "all": true,
+   "chain": true,
+   "styles": [
+    "translate"
+   ],
+   "stable": true
+  },
+  {
+   "as": "kid",
+   "sel": "[data-testid=w-seatset] .dock-layer--full > *:not([data-dock-leaving])",
+   "all": true,
+   "chain": true,
+   "stable": true
+  },
+  {
+   "as": "ghost",
+   "sel": "[data-testid=w-seatset] .dock-layers > [data-dock-leaving]",
+   "all": true,
+   "chain": true,
+   "stable": true
+  },
+  {
+   "as": "extra",
+   "sel": "[data-testid=w-seatset-extra]",
+   "chain": true
+  },
+  {
+   "as": "glyph",
+   "sel": "[data-testid=w-seatset] [data-glass-dock-seat] svg, [data-testid=w-seatset] [data-glass-dock-seat] .dock-word, [data-testid=w-seatset] [data-glass-dock-seat] span:not(:has(*)), [data-testid=w-seatset] [data-dock-leaving] svg, [data-testid=w-seatset] [data-dock-leaving] .dock-word, [data-testid=w-seatset] [data-dock-leaving] span:not(:has(*))",
+   "all": true,
+   "chain": true,
+   "stable": true,
+   "colors": [
+    "color"
+   ]
+  },
+  {
+   "as": "mark",
+   "sel": "[data-testid=w-seatset] .dock-run-mark",
+   "chain": true,
+   "colors": [
+    "background-color"
+   ]
+  }
+ ],
+ "cropAs": [
+  "dock",
+  "plate"
+ ],
+ "cropPad": 24,
+ "gapMs": 250,
+ "strips": [],
+ "steps": [
+  {
+   "do": "click",
+   "sel": "[data-testid=w-seatset] .dock-layer--summary"
+  },
+  {
+   "do": "settle",
+   "quietMs": 400,
+   "maxMs": 3000
+  },
+  {
+   "do": "mark",
+   "name": "add"
+  },
+  {
+   "do": "eval",
+   "js": "document.querySelector('[data-testid=w-seatset-add]').click()"
+  },
+  {
+   "do": "settle",
+   "quietMs": 400,
+   "maxMs": 3000
+  },
+  {
+   "do": "mark",
+   "name": "remove"
+  },
+  {
+   "do": "eval",
+   "js": "document.querySelector('[data-testid=w-seatset-add]').click()"
+  },
+  {
+   "do": "settle",
+   "quietMs": 400,
+   "maxMs": 3000
+  }
+ ]
+}

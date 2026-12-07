@@ -1,0 +1,28 @@
+== g4-ghost [chromium webkit] 2026-12-06 10:11:12 (load { 6.54 10.86 12.90 })
+plant up on 5594 (7 min)
+OK   g4-ghost
+applied g4-ghost - G-4 (RU-81): a removed seat keeps painting at its own opacity through its exit and is cut at the landing
+-- chromium 10:11:16 (load { 6.10 10.70 12.83 })
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":418,"firstChange":222,"lastChange":3071.3,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seatset-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":295,"firstChange":73.5,"lastChange":2040.9,"screencast":null,"consoleErrors":0}
+chromium rc=0
+-- webkit 10:11:29 (load { 5.25 10.28 12.64 })
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":202,"firstChange":231,"lastChange":2932,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":150,"firstChange":61,"lastChange":2078,"screencast":null,"consoleErrors":0}
+webkit rc=0
+reverted g4-ghost
+tree clean: 677 src files equal HEAD
+-- judge
+p3-seatset-coarse.wi8.chromium.390-coarse-light | ink overlap 13.60 RED (seat#3 glyph over seat#4 glyph, row 243) [1232 glyph readings] | carriage held 0.00 GREEN over 3 windows
+p3-seatset-coarse.wi8.webkit.390-coarse-light | ink overlap 13.60 RED (seat#3 glyph over seat#4 glyph, row 123) [629 glyph readings] | carriage held 0.00 GREEN over 3 windows
+p3-seatset-fine.wi8.chromium.1440-fine-light | ink overlap 15.48 RED (seat#5 glyph over seat#1 glyph, row 328) [1624 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-fine.wi8.webkit.1440-fine-light | ink overlap 14.98 RED (seat#5 glyph over seat#1 glyph, row 156) [771 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-coarse | chromium | 390-coarse-light | curve 0.02 | held 0 | overlap 18 | ghost {"rows":32,"hidden":0} | join {"step":1,"cuts":1,"fades":"in 184ms out 8ms"} | whole {"row":294,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":224,"over":0,"room":374,"offset":0,"focused":false} | touch true | FAIL: two seats overlap by 18.00 px (seat#3 over seat#4 row 243); joining seat steps 1.00 in 16.7 ms; joining seat cut in 1 rows; joining seat fade out 8ms (bound 75 ms)
+p3-seatset-coarse | webkit | 390-coarse-light | curve 0.02 | held 0 | overlap 18 | ghost {"rows":17,"hidden":0} | join {"step":1,"cuts":1,"fades":"in 189ms out 17ms"} | whole {"row":149,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":224,"over":0,"room":374,"offset":0,"focused":false} | touch true | FAIL: two seats overlap by 18.00 px (seat#3 over seat#4 row 123); joining seat steps 1.00 in 16.7 ms; joining seat cut in 1 rows; joining seat fade out 17ms (bound 75 ms)
+p3-seatset-fine | chromium | 1440-fine-light | curve 0.02 | held 0 | overlap 26.55 | ghost {"rows":128,"hidden":0} | join {"step":1,"cuts":1,"fades":"in 183ms out 8ms"} | whole {"row":417,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":160,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 26.55 px (seat#5 over seat#1 row 321); joining seat steps 1.00 in 16.7 ms; joining seat cut in 1 rows; joining seat fade out 8ms (bound 75 ms)
+p3-seatset-fine | webkit | 1440-fine-light | curve 0.02 | held 0 | overlap 26.77 | ghost {"rows":68,"hidden":0} | join {"step":0.22,"cuts":1,"fades":"in 183ms out 16ms"} | whole {"row":201,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":160,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 26.77 px (seat#5 over seat#1 row 152); joining seat cut in 1 rows; joining seat fade out 16ms (bound 75 ms)
+-- the WebKit row clock (RU-150)
+p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json          webkit   rows  150  interval median 17 p90 19 max 22 ms  load 5.63,5.5  VOID (over 12 ms)
+p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  202  interval median 17 p90 19 max 21 ms  load 5.25,5.63  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-06 10:11:44

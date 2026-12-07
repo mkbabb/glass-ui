@@ -21,6 +21,7 @@ trap revert EXIT INT TERM
 ld="$(sysctl -n vm.loadavg)"
 echo "== $LAB [$ST] $EN $CFG $PR ${SITES[*]} ${GREP:+-g \"$GREP\"} $(date '+%F %T') load $ld" > "$out.log"
 echo "$(date '+%F %T') pw10 $LAB $ST $EN start load $ld" >> "$L/m10-q.log"
+"$H/m10/serve10.sh" plant fresh >> "$out.log" 2>&1
 if [ "$ST" != tip ]; then python3 "$H/m10/plant10.py" "$T" "$ST" apply >> "$out.log" 2>&1 || { echo "apply failed" >> "$out.log"; exit 2; }; fi
 P=(); IFS=, read -ra PS <<< "$PR"; for p in "${PS[@]}"; do P+=("--project=$p"); done
 FL=(); [ "$EN" = webkit ] && FL=(--exclusive webkit)

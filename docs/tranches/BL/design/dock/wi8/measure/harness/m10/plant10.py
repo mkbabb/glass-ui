@@ -49,6 +49,51 @@ add("cand-ru128", "RU-128 candidate: inside a dock, DockCrossfade neither observ
      (X, "useResizeObserver(rootEl, () => measurePeak());", "if (!dockBody) useResizeObserver(rootEl, () => measurePeak());"),
      (X, "const dockBody = useOptionalDockBody();\nif (dockBody) {", "if (dockBody) {")])
 
+# H5 (RU-145): the plants of hard cells 3 and 6 (5's are s6-nogate and g4-scroll; 1's is a page plant, `&reserve=live`).
+# 3: 5afae24e9's anchored-edge hold, on this branch the carrier's: every region but the trailing one carried by the
+# root's anchored edge, and a region with no box riding the root's anchored point. Removed: each region rides its own
+# start edge, and an empty one the centre.
+add("hc3", "RU-145 hard cell 3 plant: the anchored-edge hold removed (the carrier's form of 5afae24e9's)",
+    [(B, "            if (key !== \"persistent-end\") {\n                if (anchorX) sx = anchorX;\n                if (anchorY) sy = anchorY;\n            }",
+         "            void anchorX;"),
+     (B, "                const ax = at(anchorX, edge.l, edge.r);\n                const ay = at(anchorY, edge.t, edge.b);",
+         "                const ax = at(0, edge.l, edge.r);\n                const ay = at(0, edge.t, edge.b);")])
+# 6: an overlay opened from a face closes on the edge that hides its trigger. Removed: the close on the collapse edge.
+add("hc6", "RU-145 hard cell 6 plant: the close on the hiding edge removed (participation.ts's collapse watch)",
+    [("src/components/_shared/overlay/participation.ts", "            if (was && !expanded) close();", "            void was, void expanded;")])
+# H5 (RU-176, RU-140): RU-140's cure read as a candidate (S3 builds it): the folded face's inline padding goes and the
+# face takes its floor on the block axis too. The tip carries S1's padding, so the tip is RU-140's plant state.
+add("cand-ru140", "RU-140 candidate: the folded face gets no inline padding; its floor on both axes",
+    [(D + "styles/morph.css", "        min-inline-size: var(--dock-layer-height, 2.5rem);\n        padding-inline: calc((var(--dock-layer-height, 2.5rem) - var(--dock-control-glyph-size)) / 2);",
+         "        min-inline-size: var(--dock-layer-height, 2.5rem);\n        min-block-size: var(--dock-layer-height, 2.5rem);\n        padding-inline: 0;")])
+
+# H5 (RU-182): g3-hold reads a posture reversal only (`reason === "posture"`); the return run's turn is the sync that
+# follows DockCrossfade's swap (`sync("exchange")`, DockCrossfade.vue:153). The plant of its form on the return
+# mid-exchange: when exchange() inverts a running exchange (R-3's return), the sync after it is read 85 ms late, so the
+# plate goes on along its old travel for 85 ms, then turns.
+add("g3-return", "RU-182 plant: the turn on a return mid-exchange read 85 ms late (g3-hold's form on the return path)",
+    [(B, "                u = 1 - u;\n                uv = -uv;\n                return;",
+         "                u = 1 - u;\n                uv = -uv;\n                (window as unknown as { __g3ret?: number }).__g3ret = 1;\n                return;"),
+     (B, "    function sync(reason: string): void {\n        const el = root();",
+         "    function sync(reason: string): void {\n        const g3r = window as unknown as { __g3ret?: number };\n        if (reason === \"exchange\" && g3r.__g3ret === 1) { g3r.__g3ret = 2; window.setTimeout(() => { g3r.__g3ret = 0; sync(\"exchange\"); }, 85); return; }\n        const el = root();")])
+# H5 (RU-178): the eighth tip's selector back in the more-contrast bracket (575084358's a11y-fallback.css:38-41): an
+# unlayered `:root .glass-dock` that beats the layered static arm, so a static dock under more contrast reads 0.3.
+add("s3-moresel", "RU-178 plant: the eighth tip's `:root .glass-dock` back in the more-contrast bracket",
+    [("src/styles/glass/a11y-fallback.css", "    :root {\n        --glass-level: 0.3;", "    :root,\n    :root .glass-dock {\n        --glass-level: 0.3;")])
+
+# H5 (RU-182), 2026-12-07: g3-return delays the sync after the swap, but the return's turn is exchange()'s own inversion
+# (`u = 1 - u`, R-3), which the frame loop carries at once, so r30m reads the turn on time under it (20 of 20 at 3 rows
+# against a bound of 4, Chromium). g3-return2 is g3-hold's form on that path: the inversion is read 85 ms late (the
+# plate goes on along its old travel), every sync in the window returns, then the exchange inverts and syncs.
+add("g3-return2", "RU-182 plant: a return mid-exchange inverted 85 ms late (g3-hold's form on exchange()'s R-3 inversion)",
+    [(B, "            faces.filter((f) => f.el.parentElement === group).length === 2\n        ) {\n            const f0 = clamp01(1 - u);",
+         "            faces.filter((f) => f.el.parentElement === group).length === 2\n        ) {\n            const g3 = window as unknown as { __g3ret?: number };\n            if (!g3.__g3ret) { g3.__g3ret = 1; if (leave && place) pendingLeaves.pop(); window.setTimeout(() => { g3.__g3ret = 2; exchange(leave, enter, region, place); g3.__g3ret = 0; sync(\"exchange\"); }, 85); return; }\n            const f0 = clamp01(1 - u);"),
+     (B, "    function sync(reason: string): void {\n        const el = root();",
+         "    function sync(reason: string): void {\n        if ((window as unknown as { __g3ret?: number }).__g3ret === 1) return;\n        const el = root();"),
+     # as g3-hold's second edit: in the window the plate's inset is written against the root's box as it now is
+     (B, "        plate.style.inset = `${P.t - layout.t}px ${layout.r - P.r}px ${layout.b - P.b}px ${P.l - layout.l}px`;",
+         "        const LB = (window as unknown as { __g3ret?: number }).__g3ret === 1 ? rectOf(el) : layout;\n        plate.style.inset = `${P.t - LB.t}px ${LB.r - P.r}px ${LB.b - P.b}px ${P.l - LB.l}px`;")])
+
 if __name__ == "__main__":
     tree, name, act = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "list")
     if act == "list" or name == "-":

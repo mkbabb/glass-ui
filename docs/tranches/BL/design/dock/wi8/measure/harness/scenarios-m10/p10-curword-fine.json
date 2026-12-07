@@ -1,0 +1,167 @@
+{
+ "name": "p10-curword-fine",
+ "url": "/?c=dock-wi8&cell=w-curword",
+ "cells": [
+  {
+   "tag": "1440-fine-light",
+   "w": 1440,
+   "h": 900,
+   "pointer": "fine",
+   "scheme": "light"
+  }
+ ],
+ "ready": "[data-testid=w-curword]",
+ "warmMs": 600,
+ "track": [
+  {
+   "as": "dock",
+   "sel": "[data-testid=w-curword]",
+   "attrs": [
+    "class",
+    "data-morphing"
+   ],
+   "props": [
+    "--dock-expand-t",
+    "--dock-morph-t"
+   ],
+   "colors": [
+    "box-shadow"
+   ]
+  },
+  {
+   "as": "plate",
+   "sel": "[data-testid=w-curword] .dock-plate",
+   "colors": [
+    "box-shadow",
+    "background-color"
+   ],
+   "styles": [
+    "clip-path"
+   ]
+  },
+  {
+   "as": "persistent",
+   "sel": "[data-testid=w-curword] > .dock-controls > .dock-persistent:not(.dock-persistent-end)",
+   "chain": true,
+   "styles": [
+    "clip-path"
+   ]
+  },
+  {
+   "as": "pend",
+   "sel": "[data-testid=w-curword] > .dock-controls > .dock-persistent-end",
+   "chain": true,
+   "styles": [
+    "clip-path"
+   ]
+  },
+  {
+   "as": "layers",
+   "sel": "[data-testid=w-curword] .dock-layers",
+   "chain": true,
+   "styles": [
+    "clip-path"
+   ]
+  },
+  {
+   "as": "full",
+   "sel": "[data-testid=w-curword] .dock-layer--full",
+   "chain": true
+  },
+  {
+   "as": "summary",
+   "sel": "[data-testid=w-curword] .dock-layer--summary",
+   "chain": true
+  },
+  {
+   "as": "seat",
+   "sel": "[data-testid=w-curword] .dock-layer--full > *:not([data-dock-leaving])",
+   "all": true,
+   "chain": true,
+   "styles": [
+    "translate"
+   ],
+   "stable": true
+  },
+  {
+   "as": "face",
+   "sel": "[data-testid=w-curword] .dock-face",
+   "all": true,
+   "chain": true,
+   "styles": [
+    "translate"
+   ]
+  },
+  {
+   "as": "kid",
+   "sel": "[data-testid=w-curword] .dock-layer--full > *:not([data-dock-leaving])",
+   "all": true,
+   "chain": true,
+   "stable": true
+  },
+  {
+   "as": "ghost",
+   "sel": "[data-testid=w-curword] .dock-layers > [data-dock-leaving]",
+   "all": true,
+   "chain": true,
+   "stable": true
+  },
+  {
+   "as": "glyph",
+   "sel": "[data-testid=w-curword] [data-glass-dock-seat] svg, [data-testid=w-curword] [data-glass-dock-seat] .dock-word, [data-testid=w-curword] [data-glass-dock-seat] span:not(:has(*)), [data-testid=w-curword] [data-dock-leaving] svg, [data-testid=w-curword] [data-dock-leaving] .dock-word, [data-testid=w-curword] [data-dock-leaving] span:not(:has(*))",
+   "all": true,
+   "chain": true,
+   "stable": true,
+   "colors": [
+    "color"
+   ]
+  },
+  {
+   "as": "mark",
+   "sel": "[data-testid=w-curword] .dock-run-mark",
+   "chain": true,
+   "colors": [
+    "background-color"
+   ]
+  }
+ ],
+ "cropAs": [
+  "dock",
+  "plate"
+ ],
+ "cropPad": 24,
+ "gapMs": 250,
+ "strips": [],
+ "steps": [
+  {
+   "do": "wait",
+   "ms": 300
+  },
+  {
+   "do": "mark",
+   "name": "add-longer"
+  },
+  {
+   "do": "click",
+   "sel": "[data-testid=w-curword-longer]"
+  },
+  {
+   "do": "settle",
+   "quietMs": 500,
+   "maxMs": 3000
+  },
+  {
+   "do": "mark",
+   "name": "add-shorter"
+  },
+  {
+   "do": "click",
+   "sel": "[data-testid=w-curword-longer]"
+  },
+  {
+   "do": "settle",
+   "quietMs": 500,
+   "maxMs": 3000
+  }
+ ]
+}
