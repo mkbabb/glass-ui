@@ -189,9 +189,12 @@
     }
 
     /* While a hover opens the dock and the pointer stays where it stood, the capsule takes
-       no press: its seats come in under a pointer aimed at the folded dock, so the press
-       lands on the dock (`data-press-race`, useDockClickIntegrity). */
-    .glass-dock[data-capsule][data-morphing][data-press-race] > .dock-controls > .dock-capsule {
+       no press: its seats come in under a pointer aimed at the folded dock, by the morph or
+       by the Reduce Motion fade, so the press lands on the dock (`data-press-race`,
+       useDockClickIntegrity). */
+    .glass-dock[data-capsule][data-press-race]:is([data-morphing], [data-fading])
+        > .dock-controls
+        > .dock-capsule {
         pointer-events: none;
     }
 

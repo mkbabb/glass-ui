@@ -368,3 +368,108 @@ describe("GlassDock click integrity — a capsule menu seat as a hover opens the
         wrapper.unmount();
     });
 });
+
+// Under Reduce Motion the dock lands open at once and the capsule's seats fade in where they
+// land (`data-fading`), with no morph: the capsule stays off the pointer for that fade too.
+// A finger never hovers, so a dock its long press pinned open is no hover's race: the
+// capsule stays live for the next tap, which is aimed. A dock with no capsule carries no
+// mark.
+describe("GlassDock click integrity — the capsule's race under a fade and a finger", () => {
+    afterEach(() => {
+        document.body.innerHTML = "";
+    });
+
+    function touch(el: Element, type: string, at = { x: 300, y: 10 }) {
+        const event = new Event(type, { bubbles: true, cancelable: true, composed: true });
+        Object.defineProperties(event, {
+            pointerType: { value: "touch" },
+            isPrimary: { value: true },
+            pointerId: { value: 7 },
+            clientX: { value: at.x },
+            clientY: { value: at.y },
+            button: { value: 0 },
+        });
+        el.dispatchEvent(event);
+    }
+
+    it("takes the capsule off the pointer through the Reduce Motion fade of a hover open", async () => {
+        const dockRef = { value: null as null | { expand: () => void } };
+        const Host = defineComponent({
+            setup: () => () =>
+                h(
+                    GlassDock,
+                    { collapse: "closed", ref: (r: unknown) => (dockRef.value = r as typeof dockRef.value) },
+                    {
+                        default: () => [h("button", "Run")],
+                        capsule: () => [h("button", { "data-testid": "cap" }, "Cap")],
+                        collapsed: () => h("span", "Face"),
+                    },
+                ),
+        });
+        const wrapper = mount(Host, { attachTo: document.body });
+        await new Promise((resolve) => setTimeout(resolve, 30));
+        const root = wrapper.get<HTMLElement>(".glass-dock").element;
+        await wrapper.get(".glass-dock").trigger("pointermove", { clientX: 40, clientY: 10 });
+        dockRef.value!.expand();
+        await wrapper.vm.$nextTick();
+        root.removeAttribute("data-morphing");
+        root.setAttribute("data-fading", "");
+        const capsule = wrapper.get("[data-testid='cap']").element.closest(".dock-capsule")!;
+        expect(capsule.matches(NO_POINTER)).toBe(true);
+        root.removeAttribute("data-fading");
+        expect(capsule.matches(NO_POINTER)).toBe(false);
+        wrapper.unmount();
+    });
+
+    it("leaves the capsule live in a dock a finger's long press opened", async () => {
+        const Host = defineComponent({
+            setup: () => () =>
+                h(
+                    GlassDock,
+                    { collapse: "closed" },
+                    {
+                        default: () => [h("button", "Run")],
+                        "persistent-end": () => h("button", { "data-testid": "gear" }, "G"),
+                        capsule: () => [h("button", { "data-testid": "cap" }, "Cap")],
+                    },
+                ),
+        });
+        const wrapper = mount(Host, { attachTo: document.body });
+        await new Promise((resolve) => setTimeout(resolve, 30));
+        const root = wrapper.get<HTMLElement>(".glass-dock").element;
+        const gear = wrapper.get("[data-testid='gear']").element;
+        touch(gear, "pointerdown");
+        await new Promise((resolve) => setTimeout(resolve, 520));
+        await wrapper.vm.$nextTick();
+        expect(root.classList.contains("expanded")).toBe(true);
+        touch(gear, "pointerup");
+        root.setAttribute("data-morphing", "");
+        const capsule = wrapper.get("[data-testid='cap']").element.closest(".dock-capsule")!;
+        expect(capsule.matches(NO_POINTER)).toBe(false);
+        wrapper.unmount();
+    });
+
+    it("writes the race mark only on a dock with a capsule", async () => {
+        const dockRef = { value: null as null | { expand: () => void } };
+        const Host = defineComponent({
+            setup: () => () =>
+                h(
+                    GlassDock,
+                    { collapse: "closed", ref: (r: unknown) => (dockRef.value = r as typeof dockRef.value) },
+                    {
+                        default: () => [h("button", "Run")],
+                        collapsed: () => h("span", "Face"),
+                    },
+                ),
+        });
+        const wrapper = mount(Host, { attachTo: document.body });
+        await new Promise((resolve) => setTimeout(resolve, 30));
+        const root = wrapper.get<HTMLElement>(".glass-dock").element;
+        await wrapper.get(".glass-dock").trigger("pointermove", { clientX: 40, clientY: 10 });
+        dockRef.value!.expand();
+        await wrapper.vm.$nextTick();
+        expect(root.classList.contains("expanded")).toBe(true);
+        expect(root.hasAttribute("data-press-race")).toBe(false);
+        wrapper.unmount();
+    });
+});
