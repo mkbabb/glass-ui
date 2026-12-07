@@ -18,8 +18,8 @@ has its own entry below:
   seconds, before it folds, and Escape folds it from its persistent controls too;
 - in a dock with `backdrop-mode="static"` the controls rest on the card, with no second
   veil, and nothing in it samples a backdrop;
-- every focus ring is an outline in `--focus-ring-color` at full strength, and it fades in
-  and out;
+- most focus rings are outlines in `--focus-ring-color` at full strength, and they fade
+  in and out;
 - one Escape closes only the `Select`, `Popover`, menu, `Command` list or `Tooltip` on
   top (a submenu closes with its menu), and marks the key for the page;
 - a tooltip stands above a popover, a Dialog and a toast (`--z-tooltip` is 170);
@@ -34,8 +34,9 @@ has its own entry below:
 - a `Button`'s press is one uniform shrink from the scale it is drawn at, and a loading
   `Button` opens and closes a slot for its mark;
 - a quiet `Button` with `aria-pressed="true"` shows a fill, a disabled `Switch`'s thumb
-  and face recede, `Badge`'s `md` size is 28 px tall, and a disabled `Button`'s words, a
-  destructive quiet or text `Button`'s words in light and a `Slider`'s marks are darker;
+  and face recede, `Badge`'s `md` size is 28 px tall, a disabled `Button`'s words and a
+  `Slider`'s marks are darker in light and lighter in dark, and a destructive quiet or
+  text `Button`'s words are darker in light;
 - in light a `Chip` rests on the quiet glass with no lift, and a selected `Chip` is lit
   evenly from end to end, less brightly in dark;
 - on a touch screen every `Slider` thumb is a 44 px target;
@@ -44,7 +45,7 @@ has its own entry below:
 - a plain view transition runs on `--vt-duration`;
 - under reduced motion a Dialog, a sheet, a tooltip, a popover and a menu fade over 150
   ms, and controls, a `Button`'s fill and words, a `Chip`'s selection, an Aurora, an
-  `ExpandableContainer`, a deck's turn and a dock's ring fade where they cut.
+  `ExpandableContainer`, a deck's turn and a ring on a dock's plate fade where they cut.
 
 ### Dock
 
@@ -262,13 +263,13 @@ has its own entry below:
 
 ### Focus rings
 
-- **A focus ring drawn as a faint shadow is an outline.** The rings that were drawn as a
-  faint shadow (the `Slider`'s track and hue thumb, `SortableList`'s handle, `Timeline`'s
-  marks, a selected `DataTable` card, a focused popover, the input bar and
+- **The focus rings drawn as a faint shadow are outlines.** The rings that were drawn as
+  a faint shadow (the `Slider`'s track and hue thumb, `SortableList`'s handle,
+  `Timeline`'s marks, a selected `DataTable` card, a focused popover, the input bar and
   `DarkModeToggle`) are outlines now, so they show under forced colours and read at full
   strength. A selected `DataTable` card is marked inside its edge, by its border in
-  `--focus-ring-color` and a band just inside it, so it still shows the keyboard ring when
-  focused. A shadow layer that sat beside the ring stays. `--focus-ring-shadow`,
+  `--focus-ring-color` and a band just inside it, so it still shows the keyboard ring
+  when focused. A shadow layer that sat beside the ring stays. `--focus-ring-shadow`,
   `--shadow-focus-ring` and `--dock-ring` are still defined for sites that read them.
 
 - **A `PagerDots` dot's focus ring is round,** where it drew a square around the dot, and
@@ -289,9 +290,9 @@ has its own entry below:
   pressed in the list brings the ring back. A Select opened from a dock trigger does the
   same.
 
-- **Every focus ring fades in and out,** where it appeared and vanished in one frame: most
-  over 100 ms, a `Switch`'s, `Checkbox`'s or `Radio`'s face over 120 or 200 ms, and a
-  field on its own spring. It still fades with reduced motion on, since a fade moves
+- **Glass's focus rings fade in and out,** where they appeared and vanished in one frame:
+  most over 100 ms, a `Switch`'s, `Checkbox`'s or `Radio`'s face over 120 or 200 ms, and
+  a field on its own spring. They still fade with reduced motion on, since a fade moves
   nothing. Under forced colours a ring appears at once, in the system colour. In a
   `Select` or menu opened with a pointer, the focused row rests with a clear ring, so the
   first key fades it in. The dock's ring and the Blob's ring are unchanged and still
@@ -522,16 +523,18 @@ a Switch's thumb as it slides and a text Button's hover underline. A later relea
 - **`Badge`'s default `md` size is 4 px taller (28 px),** so it no longer draws the same
   box as `sm` on a wide window.
 
-- **Disabled, destructive and muted words read.** A disabled `Button`'s words,
-  `LabeledField`'s description in light and a `Slider`'s marks are darker, each reaching
-  the contrast its kind needs. A destructive quiet or text Button's words in light are
-  drawn 30 % toward the page's ink, and read 5.1:1 and up at rest on a page or a card. A
-  quiet Button's words step toward the page's ink while it is hovered, held or on, as a
-  neutral one's muted words step to the full ink, and a touch screen's press now takes
-  that step too; a destructive one's words go to 50 % in light and 30 % in dark, so they
-  read 4.8:1 and up over the fill under them, on a page or a card, in both schemes. A
-  selected Chip's words lie above its glow, which washed them to about 3:1 in light; they
-  take the tone's ink in light and the page's ink in dark.
+- **Disabled, destructive and muted words read.** A disabled `Button`'s words take more
+  of the page's ink and a `Slider`'s marks take all of it, so both are darker in light
+  and lighter in dark, and `LabeledField`'s description is darker in light, each
+  reaching the contrast its kind needs. A site's `--value-mark-color` still sets the
+  marks. A destructive quiet or text Button's words in light are drawn 30 % toward the
+  page's ink, and read 5.1:1 and up at rest on a page or a card. A quiet Button's words
+  step toward the page's ink while it is hovered, held or on, as a neutral one's muted
+  words step to the full ink, and a touch screen's press now takes that step too; a
+  destructive one's words go to 50 % in light and 30 % in dark, so they read 4.8:1 and
+  up over the fill under them, on a page or a card, in both schemes. A selected Chip's
+  words lie above its glow, which washed them to about 3:1 in light; they take the
+  tone's ink in light and the page's ink in dark.
 
 - **`Input`'s `enterkeyhint` type holds under every Vue 3.5 release the peer range
   allows,** where before it failed the type check under Vue 3.5.24 and earlier.
