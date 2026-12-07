@@ -17,8 +17,11 @@ the landing's corrections put in:
 - The press between seats is narrowed: a press that can start a drag or a text selection
   keeps it, and a press in the capsule's padding still takes focus to the page.
 - A capsule seat pressed as the dock folds keeps its click while it stays under the pointer,
-  as in 11.2.0 (the landing's own fix), and a press that starts on a capsule seat while a
-  hover is still opening the dock is dropped, as a run seat's is. The letters say both.
+  as in 11.2.0 (the landing's own fix). While a hover is still opening the dock, a press where
+  the pointer rested reaches no capsule seat, so its click is dropped, as a run seat's is, and
+  a menu or select in the capsule stays shut; a press after the pointer moves lands. The
+  letters say both, and say it of the capsule only: a menu or select seat in the run still
+  opens on that press, as in 11.2.0, and goes to the tenth dock pass.
 - The corner line in the invitation's letter is narrowed to what the paint reads hold: it
   no longer says a rounded or card dock's corners don't jump for a frame. It says the
   capsule buds from the corner the folded dock shows, and that a small step at the corners
@@ -75,17 +78,18 @@ site that has them.
 
 ### The capsule
 
-If a dock puts seats in its `#capsule` slot, they are hidden while the dock is folded now.
-The folded dock keeps no room for them, and they're out of the Tab order and out of what a
-screen reader hears. When the dock opens, the capsule buds out of its trailing end into a
-pill of its own, and when it folds, the capsule runs back, merges in and hides. With Reduce
-Motion on, its seats fade in where they land and out where they stood. A glass popover, menu
-or tooltip opened from a capsule seat closes as the dock folds, and focus on a capsule seat
-moves to the folded face first. A capsule seat pressed as the dock folds still gets its
-click if the press lifts while the seat is under the pointer, as it does today. A press that
-starts on a capsule seat while a hover is still opening the dock does nothing, the same as on
-the dock's other seats, so nobody presses a seat they couldn't see yet. The capsule takes any
-number of seats. A dock with a capsule needs a folded face of its own, a `collapsed` face or a
+If a dock puts seats in its `#capsule` slot, they are hidden while the dock is folded now. The
+folded dock keeps no room for them, and they're out of the Tab order and out of what a screen
+reader hears. When the dock opens, the capsule buds out of its trailing end into a pill of its
+own, and when it folds, the capsule runs back, merges in and hides. With Reduce Motion on, its
+seats fade in where they land and out where they stood. A glass popover, menu or tooltip
+opened from a capsule seat closes as the dock folds, and focus on a capsule seat moves to the
+folded face first. A capsule seat pressed as the dock folds still gets its click if the press
+lifts while the seat is under the pointer, as it does today. While a hover is still opening
+the dock, a press where the mouse was resting reaches none of the capsule's seats, so nobody
+presses a seat they couldn't see yet, and a menu or select in the capsule doesn't open on it.
+Once the mouse moves, a press lands on the seat under it. The capsule takes any number of
+seats. A dock with a capsule needs a folded face of its own, a `collapsed` face or a
 persistent seat, since the capsule no longer counts as one. Only the invitation and Home
 Assistant use or plan a capsule, and their letters say more.
 
@@ -121,9 +125,10 @@ The fission you asked for is in 11.2.1. Here's how `#capsule` works now:
 - **A centred dock** stays centred through all of it. You don't need a reserve or a
   hold-still seat.
 - **A press on day and night or the song** that the dock folds under still gets its click
-  when it lifts before the seat moves away, as it does today. A press that starts on either
-  while a hover is still opening the dock does nothing, as on the card seats, so a quick
-  press at the folded dock's right end doesn't switch the theme or open the song.
+  when it lifts before the seat moves away, as it does today. While a hover is still opening
+  the dock, a press where the mouse was resting does nothing to either, as on the card seats,
+  so a quick press at the folded dock's right end doesn't switch the theme or open the song.
+  Once the mouse moves, a press lands where you aim it.
 
 Today refine's dock has all eight seats on one plate. Please move day and night and the song
 back into the capsule:
@@ -176,8 +181,8 @@ back into the capsule:
    glass's own popovers, menus and tooltips on a capsule seat close by themselves when the
    dock folds, so this is only for the browser's popover.
 7. Run `scripts/check-public.mjs`. I measured glass's own build: against 11.2.0, 11.2.1
-   adds about 1.1 KB gzipped to the dock's script and about 0.27 KB to its CSS. The capsule's
-   part of that is about 0.13 KB of script and 0.12 KB of CSS; the new wait and the Reduce
+   adds about 1.2 KB gzipped to the dock's script and about 0.3 KB to its CSS. The capsule's
+   part of that is about 0.2 KB of script and 0.15 KB of CSS; the new wait and the Reduce
    Motion fixes are about 0.7 KB of script, and the other dock fixes about 0.3 KB. Your cap
    is 209.9 KB, so please check where the all-JS figure lands after the bump, and whether
    your dock chunk moves by about that much; taking out the separator gives a little back.
@@ -240,9 +245,9 @@ on close, is in 11.2.1. It takes any number of seats. Here's what it does:
   including when your own `collapse()` folds it on a scroll or after the idle. Focus on a
   capsule seat, or inside what it opened, moves to the folded face first.
 - **A capsule seat that is mid-press** when your `collapse()` folds the dock still gets its
-  click if the press lifts before the seat moves from under it, as it does today. A press
-  that starts on a capsule seat while a hover is still opening the dock does nothing, as on
-  your page seats.
+  click if the press lifts before the seat moves from under it, as it does today. While a
+  hover is still opening the dock, a press where the mouse was resting reaches no capsule
+  seat, as on your page seats, and once the mouse moves a press lands where it's aimed.
 
 **Your People sheet needs one change once the faces move.** The sheet is your own, so glass
 doesn't close it on a fold, and it hands focus back to the face that opened it when it

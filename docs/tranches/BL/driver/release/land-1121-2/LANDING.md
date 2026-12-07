@@ -1,22 +1,26 @@
 # glass-ui 11.2.1: the landing, part two
 
-Build seat, `claude-opus-5-5`. Round 1 from 04:38 EST on 2026-12-07, round 2 from 06:42, by this
-Mac's clock. Round 2 cures the critic's two blocking items (`critique.md`, round 1), takes its
-should-fix items where a cure was in reach, and reads the head again.
+Build seat, `claude-opus-5-5`. Round 1 from 04:38 EST on 2026-12-07, round 2 from 06:42, round 3
+from 08:35, by this Mac's clock. Round 2 cured the critic's two blocking items of its round 1 and
+took its should-fix items where a cure was in reach. Round 3 cures the critic's round-2 blocking
+item (`critique.md`, round 2: a capsule seat that acts on the press itself, a menu or a select,
+still acted from the hidden capsule as a hover opened the dock), records its two should-fix items,
+and reads the head again.
 
 ## The branch
 
 - `release/11.2.1`, in the worktree `/Users/mkbabb/Programming/.glass-release-1121`, from the
   head the first landing left (`ac9de04cd`). Nothing on the branch was amended, moved or dropped.
-- 28 new commits on top: round 1's 22 (to `fb4c2e290`) and round 2's six. The head is
-  `c19ea82d7`. The worktree is clean (its ignored `dist/` and `dist-demo/` are the head's reads'
-  builds).
+- 31 new commits on top: round 1's 22 (to `fb4c2e290`), round 2's six (to `c19ea82d7`) and round
+  3's three. The head is `63f2dc716`. The worktree is clean (its ignored `dist/` and `dist-demo/`
+  are round 3's head reads' builds).
 - Nothing is pushed, tagged or published.
 
 How it was put together:
 - In the first landing's scratch tree, `../land-1121/trees/stack`: round 1 on branch `land2` from
   `4a9f4a5` (the scratch tree's commit for `ac9de04cd`), round 2 on branch `land2r2` from `land2`
-  (`ac39239`, `fb4c2e290`'s tree outside `docs/`).
+  (`ac39239`, `fb4c2e290`'s tree outside `docs/`), round 3 on branch `land2r3` from `land2r2`
+  (`b29c09c`, `c19ea82d7`'s tree outside `docs/`).
 - Round 1's capsule rows were cherry-picked from the capsule lane's branch `r2` (fetched as
   `cf/r2`) and the dock lane's from its branch `r4` (`dk/r4`), with three-way merges where the
   dock's rows meet the capsule's. Round 2's rows were made in the scratch tree. Messages are in
@@ -24,22 +28,25 @@ How it was put together:
   `~/.dev-logs/glass-1121/land2r2/msg/`). The author is Mike Babb on every commit.
 - Each series went to the release branch by `git format-patch --binary` and `git -C <worktree>
   am` (`~/.dev-logs/glass-1121/land2/patches-final/`, 22 patches;
-  `~/.dev-logs/glass-1121/land2r2/patches/`, six). The scratch head (`b29c09c`) and the release
-  head hold the same tree outside `docs/` (`af734d67`).
+  `~/.dev-logs/glass-1121/land2r2/patches/`, six; `~/.dev-logs/glass-1121/land2r3/patches/`,
+  three). The scratch head (`072e1c7`) and the release head hold the same `src`, `tests`, `demo`,
+  `package.json`, `CHANGELOG.md` and `.bundle-ratchet`.
 
 The order: the capsule first (its rows 01 to 06, then its press cure), then the dock lane's rows
 in their numbers' order (01 to 10, 12, 13; 11 was withdrawn by the lane), so the dock's rows 01
 and 12 are re-cut over the capsule, as its ruling has it. Then the CHANGELOG, the boot graph and
 the ratchet. Round 2's rows go on top: the two blocking cures, the press between seats read in
 every engine, the CHANGELOG, the ratchet, and a second CHANGELOG commit that drops a corner claim
-the base read did not hold (below).
+the base read did not hold (below). Round 3's three go on top of those: the press cure, the
+CHANGELOG line it changes, and the ratchet.
 
 ## The commits
 
-"Units" means the row's own unit cases, inside the full suite on the head (361 files, 3,153 passed
-and 5 expected fails of 3,158). The witnesses are below. Round 2 read every witness again on its
-head against round 1's (`r1`, `fb4c2e290`'s tree): every round-1 verdict below stands on the
-round-2 head unless the row says otherwise.
+"Units" means the row's own unit cases, inside the full suite on the head (361 files, 3,156 passed
+and 5 expected fails of 3,161). The witnesses are below. Round 2 read every witness again on its
+head against round 1's (`r1`, `fb4c2e290`'s tree): every round-1 verdict below stands on the round-2
+head unless the row says otherwise. Round 3 read again, on its head, every witness its row can reach
+(below); the others stand as round 2 read them.
 
 | # | commit | row | lane | witness | state |
 | --- | --- | --- | --- | --- | --- |
@@ -69,8 +76,119 @@ round-2 head unless the row says otherwise.
 | 24 | `811cee56e` fix(dock): a folded card or rounded capsule dock's cast takes its plates' corner | the critic's B2 (new) | landing | `restcorner`; the paint read | the folded root on its plates' 16 px in both engines, 1440 and 390, light and dark; the first frame steps less than round 1's in light (below) |
 | 25 | `799968bc8` fix(dock): a press between seats reads the text's selectability as it inherits | the critic's S2 (new) | landing | `GlassDock.press-focus.test.ts` (one case); `cedit4`, `drag4`, `capgap` | the case red before, green after; Firefox holds the press between seats on the head and let it through on round 1's; Chromium and WebKit unchanged |
 | 26 | `a74e1a7f6` docs(changelog): 11.2.1's capsule lines say what its press and its corners do | the CHANGELOG | landing | the register lint | clean |
-| 27 | `3198525fd` chore(build): bundle-ratchet rebind 3257679 -> 3257911 (...) | the ratchet | landing | `verify:package` | CLEAN, equal |
+| 27 | `3198525fd` chore(build): bundle-ratchet rebind 3257679 -> 3257911 (...) | the ratchet | landing | `verify:package` | superseded by row 31 |
 | 28 | `c19ea82d7` docs(changelog): 11.2.1's capsule corner line claims no step it cannot keep | the CHANGELOG | landing | the register lint; `consumer-prose.test.ts` | clean; 6 of 6 |
+| 29 | `8ae5c93d2` fix(dock): a press where a hover opened the dock reaches no capsule seat, so a capsule menu or select stays shut | the critic's round-2 B1 (new) | landing | `GlassDock.click-integrity.test.ts` (three cases, a `DockTrigger` capsule seat); `menupress`, `expandpress`, `pressprobe`, fission, `dblpress` | the cases red before, green after; no hidden capsule seat opens a menu, a list or a popover or takes a click on the head, and a press re-aimed onto a seat mid-morph lands, in both engines, six contexts each, light and dark, 1440 and 390, Reduce Motion included (below) |
+| 30 | `15bd0d836` docs(changelog): 11.2.1's capsule line says a press where a hover opened the dock reaches no capsule seat | the CHANGELOG | landing | the register lint; `consumer-prose.test.ts` | clean; passes in the head's suite |
+| 31 | `63f2dc716` chore(build): bundle-ratchet rebind 3257911 -> 3258155 (...) | the ratchet | landing | `verify:package` | CLEAN, the pack 3,258,155 B unpacked, equal to the ratchet, on the head (`63f2dc716`) |
+
+## Round 3: the critic's round-2 items
+
+### B1, a capsule seat that acts on the press: cured (row 29)
+
+- **Cause.** Row 23 put the capsule under the click guard, which holds only a click. glass's own
+  `DockTrigger for="dropdown"` opens its menu on `pointerdown` (`DropdownMenuTrigger
+  action="pointerdown"`), and `for="select"` sits on reka's `SelectTrigger`, which opens on a
+  mouse's `pointerdown`. So a quick press at a folded dock's trailing end, as a hover opened it,
+  still opened a hidden capsule seat's menu or list (the critic's `menupress`, round 2).
+- **Cure, at the root: the race's press reaches no capsule seat.** The guard
+  (`useDockClickIntegrity.ts`) marks the race on the root. At a flip a press did not cause, with
+  the pointer on the dock, it sets `data-press-race`; the pointer's first move more than
+  `REAIM_PX` (6 px) from where it stood at the flip lifts it, and so does a fold. capsule.css
+  takes the capsule off the pointer under the mark while the dock morphs:
+  `.glass-dock[data-capsule][data-morphing][data-press-race] > .dock-controls > .dock-capsule {
+  pointer-events: none }`. The press then hits the dock (its root or the capsule's plate), so
+  every listener of a press on the dock's background runs, the root's bubble-phase ones and the
+  document's included, and no capsule seat hears the `pointerdown`, the `mousedown`, the focus or
+  the click; the guard swallows that click as before. The mark is the race as the guard already
+  defines it (the re-aim arm), so a press after the pointer moves still lands on the seat under
+  it, and a dock a press opened (a press dock, a tap) is unchanged.
+- **Why not the critic's two sketches.** The CSS sketch keyed on `[data-morphing].expanded` alone
+  also takes every re-aimed press off the capsule until the spring settles. A hold of the race's
+  `pointerdown` at the root's capture phase (`stopPropagation`) would stop the root's
+  bubble-phase listeners and the document's (a reka layer's outside press) with it, and the
+  compatibility `mousedown`, which that hold does not stop, would still reach the hidden seat and
+  focus it. Neither was built here; this is read from the code.
+- **Units.** Three cases in `GlassDock.click-integrity.test.ts`, on a `DockTrigger for="dropdown"`
+  capsule seat: the capsule matches the stylesheet's no-pointer rule while the pointer stays where
+  a hover opened the dock, and not once the morph settles; a move of 3.6 px keeps the rule and a
+  move past 6 px lifts it; a dock a press opened, and a dock folding, leave the capsule live.
+  happy-dom computes no `pointer-events` from a stylesheet, so the cases read capsule.css's rule
+  and ask whether the capsule matches it. Without the cure the three fail (`b1-red.log`); with it
+  `click-integrity`, `press-keepalive`, `capsule` and `press-focus` pass, 43 of 43
+  (`b1-green.log`; `~/.dev-logs/glass-1121/land2r3/units/`).
+- **Browser** (`tools/r3/menupress.mjs`, the critic's probe on the critic's page over each tree,
+  `place=end`, a press 18 px inside the folded dock's trailing end, released at once;
+  `readings/r3/menu-*`). Cells: `sync` 0 and 40 ms after the root first carries `data-morphing`,
+  `arrive` 120 and 200 ms after the pointer arrives, and `reaim`, new: 110 ms after
+  `data-morphing` the pointer moves 20 px up, then onto `music` where it is drawn, and presses
+  there. `music` is a `DockTrigger` for a DropdownMenu (`dropdown`), for a Select (`select`), or a
+  PopoverTrigger, which opens on click (`popover`). `r2` is round 2's head, `head` this round's.
+
+Both engines (Chromium 149, WebKit 26.5), both trees, six contexts each: light and dark at 1440 and
+390 with full motion, and Reduce Motion at light 1440 and dark 390; 144 cells an engine (`python3
+tools/r3/menutable.py` over `menu-chromium.json`, and over `menu-webkit.json` with
+`menu-webkit-rest.json` and `menu-webkit-rest2.json`, which read the cells the stopped WebKit run
+left; below, "Browser witnesses on the head"). "Acted" is a menu or a list opened, a popover shown,
+or a click counted on the capsule seat.
+
+| engine | context | cells r2 / head | a hidden capsule seat acted, r2 | on head | re-aimed press lands, r2 / head |
+|---|---|---|---|---|---|
+| chromium | light-1440-full | 15 / 15 | dropdown sync 0; select sync 0 | none | dropdown, select, popover / dropdown, select, popover |
+| chromium | dark-1440-full | 15 / 15 | dropdown sync 0; select sync 0 | none | dropdown, select, popover / dropdown, select, popover |
+| chromium | light-390-full | 15 / 15 | dropdown sync 0; select sync 0; select sync 40; select arrive 120 | none | dropdown, select, popover / dropdown, select, popover |
+| chromium | dark-390-full | 15 / 15 | dropdown sync 0; select sync 0; select sync 40; select arrive 120 | none | dropdown, select, popover / dropdown, select, popover |
+| chromium | light-1440-reduce | 6 / 6 | none | none | - / - |
+| chromium | dark-390-reduce | 6 / 6 | none | none | - / - |
+| webkit | light-1440-full | 15 / 15 | dropdown sync 0; select sync 0 | none | dropdown, select, popover / dropdown, select, popover |
+| webkit | dark-1440-full | 15 / 15 | dropdown sync 0; select sync 0 | none | dropdown, select, popover / dropdown, select, popover |
+| webkit | light-390-full | 15 / 15 | dropdown sync 0; select sync 0; select sync 40 | none | dropdown, select, popover / dropdown, select, popover |
+| webkit | dark-390-full | 15 / 15 | dropdown sync 0; dropdown sync 40; select sync 0; select sync 40 | none | dropdown, select, popover / dropdown, select, popover |
+| webkit | light-1440-reduce | 6 / 6 | none | none | - / - |
+| webkit | dark-390-reduce | 6 / 6 | none | none | - / - |
+
+- Across both engines, 36 of `r2`'s race presses hit a capsule seat at opacity 0.10 or less (`music`
+  32, `theme` 4, the latter at 390 in WebKit); the menu and select seats opened in every full-motion
+  context, as the critic read. On the head every race press read the mark (`race true`) and hit the
+  dock or a run seat (`card2`, `card4`), and no capsule seat acted in any cell. The popover seat,
+  which opens on click, acted in no race cell on either tree (row 23's guard drops that click).
+- The re-aimed press landed on the seat under it on both trees in every full-motion context, with
+  the capsule at opacity 0.74 to 0.84 at the press and the mark lifted (`race false`).
+- The head sends to the dock only presses round 2 already lost: each race press that hit a capsule
+  seat on `r2` either opened a hidden seat or had its click held, and from `arrive` 200 the capsule
+  has left the pointer on both trees. Under Reduce Motion no press hits a capsule seat on either
+  tree.
+
+- **What stays, named and routed to the tenth dock pass** with these readings:
+  - A run seat that acts on the press still acts under the race's press, as in 11.2.0: the guard
+    holds only its click, and this cure takes the capsule alone off the pointer (a run seat comes in
+    visible, a capsule seat at nothing). In `expandpress`'s head cells (`readings/r3/expand-*`) the
+    press at 1440 from `sync` 40 on (WebKit dark from `sync` 80) lands on a run seat (`card4`),
+    whose click the guard holds; a menu trigger there would open on its `pointerdown`. value.js
+    (`DockViewSelect`, `MobileMenuDropdown`), keyframes (`ChromeDock`'s scene select and menus) and
+    fourier (`UserSlugBar`'s account menu) put a `DockTrigger` for a menu or a select in a dock; the
+    CHANGELOG and the letters claim the capsule only, and the run's half is the tenth pass's.
+  - On a press dock, a second press 30 ms after the press that opened it, at the same point, opens
+    the hidden capsule's menu (`readings/r3/dbl-*`, the critic's `dblpress` on the head): in
+    Chromium at 390 dark, as the critic read on round 2's head; in WebKit, read for the first
+    time, at 1440 light and 390 dark, and at 390 dark the popover seat's popover too. At +90 and
+    +160 ms nothing hidden acts in either engine. The re-aim arm passes every press after a flip
+    a press caused, by design, and row 29 leaves a press dock as it was.
+
+### S1 (round 2), the step at the leading end: routed
+
+The critic's reading (`critic/r2/paint-cs-chromium-1440.json`): with the root's corner
+counter-scaled by the box scale mid-morph, the leading 48 columns of the first frame and the last
+move the same pixels as on the head, so the step that remains at the leading end is not the root's
+corner. It goes to the tenth dock pass with the seam line where the capsule parts (the capsule
+lane's S5), with that reading, so the pass does not start from the corner. Nothing on the branch
+changes for it.
+
+### S2 (round 2), row 23's message
+
+Row 23's message says the press "is held until the dock settles"; the guard swallows that click
+and nothing replays it (the CHANGELOG's "dropped" is right). It is on the branch; the owner's to
+reword before the tag, with N1 and N2 below.
 
 ## Round 2: the critic's items
 
@@ -239,6 +357,12 @@ an outside press folding the dock, not the wait. The table below says so.
   resting-finger row (17) holds the wait under any held press, so only a host's `collapse()` can.
   On the branch; the owner's to reword before the tag.
 - N3. `ROOT.md` lists the trees this round made and removed.
+- N4 (round 3, the critic's S2). Row 23's message says the press "is held until the dock settles";
+  the click is dropped. On the branch; the owner's to reword before the tag, with N1 and N2.
+- N5 (round 3). Row 30's CHANGELOG line and the letters say a press "after the pointer moves"
+  reaches the seat under it. The move that lifts the mark is one of more than 6 px from where the
+  pointer stood at the flip; after a smaller one the press still goes to the dock until the morph
+  ends (the unit case's 3.6 px move). Left as written; the owner's to sharpen if wanted.
 
 ## The rulings, where each went
 
@@ -290,6 +414,8 @@ an outside press folding the dock, not the wait. The table below says so.
   without its CHANGELOG hunk. Row 7: new. Rows 8 and 18: re-cut. Row 11: narrowed.
 - Round 2: rows 23 to 25 (the critic's B1, B2 and S2), rows 26 and 28 (the CHANGELOG narrowed),
   row 27 (the ratchet).
+- Round 3: row 29 (the critic's round-2 B1), row 30 (the CHANGELOG's press sentence), row 31 (the
+  ratchet).
 
 ## The press a fold lands under
 
@@ -344,8 +470,15 @@ Round 1's read (`tools/recut/paint.mjs`, the capsule critic's round-1 `paint` re
   capsule seat while a hover is still opening the dock is dropped, as one on a run seat is."
 - Row 28: the corners entry ends "The capsule buds from the corner the folded dock shows. Its
   stylesheet is smaller too: its plate runs the dock's own cut-cap keyframes." (B2 above.)
-- The register lint is clean on the section and on every round-2 message. 11.2.0's section is
-  unchanged.
+- Row 30: the capsule headline's press sentences read "A capsule seat pressed as the dock folds
+  keeps its click while it stays under the pointer, as in 11.2.0. While a hover is still opening
+  the dock, a press where the pointer rested reaches no capsule seat: its click is dropped, as a
+  run seat's is, and a menu or select in the capsule stays shut. A press after the pointer moves
+  reaches the seat under it." It claims the capsule only: a run seat's click is dropped, and a
+  run seat's menu or select is not claimed (round 3's B1 above). The paragraph's last line is
+  rewrapped into it.
+- The register lint is clean on the section and on every round-2 and round-3 message. 11.2.0's
+  section is unchanged.
 
 ## The boot graph
 
@@ -356,6 +489,13 @@ Round 1's `c78261ae1` set the ceiling to 495 KiB (506,880 B) over a graph of 506
 script both shell docks mount at boot), under the ceiling by 226 B. `tests/gates/boot-graph.test.ts`
 passes on it, 14 of 14 (`~/.dev-logs/glass-1121/land2r2/measure/`). No rebind.
 
+Round 3, on a fresh `dist-demo` of its committed tree (`28bcc5f` in the scratch tree; the ratchet
+commit changes only `.bundle-ratchet`): 57 modulepreloads and one entry, 506,758 B. Row 29 adds
+104 B (the race mark in the guard, in the script both shell docks mount at boot), under the
+ceiling by 122 B. `tests/gates/boot-graph.test.ts` passes on it, 14 of 14
+(`~/.dev-logs/glass-1121/land2r3/measure/`). No rebind; the head's own demo build reads the same
+(below).
+
 ## The ratchet
 
 Row 27: `.bundle-ratchet` 3,257,679 → 3,257,911 (+232 B), `npm pack --dry-run` after the library
@@ -363,6 +503,12 @@ build of the committed tree (`~/.dev-logs/glass-1121/land2r2/measure/`): `capsul
 24's rule and its comment) and `dock.js` +101 (rows 23 and 25). `CHANGELOG.md` is not in the pack,
 so rows 26 and 28 move nothing. `verify:package`: CLEAN and equal at `3198525fd` and again at
 `c19ea82d7` (`head/verify-c19ea82d7.log`).
+
+Row 31: `.bundle-ratchet` 3,257,911 → 3,258,155 (+244 B), `npm pack --dry-run` after the library
+build of the committed tree (`28bcc5f`; `~/.dev-logs/glass-1121/land2r3/measure/`): `dock.js` +131
+(the race mark) and `capsule.css` +113 (the rule and its comment). Row 30 is `CHANGELOG.md` only.
+`verify:package` on the head: CLEAN, the pack 3,258,155 B unpacked, equal to the ratchet
+(`head/verify.log`).
 
 ## DOCK-BYTES
 
@@ -378,25 +524,31 @@ on the library build (`tools/bytes/gz.mjs`, gzip level 9):
 | with the capsule and its press cure | 96,786 / 28,308 | 65,054 / 14,362 |
 | round 1's head | 97,978 / 28,593 | 64,108 / 14,314 |
 | round 2's head | 98,079 / 28,618 | 64,239 / 14,329 |
+| round 3's head | 98,210 / 28,663 | 64,352 / 14,354 |
 
-Against 11.2.0, 11.2.1's dock script is 1,140 B gzipped larger and its CSS 274 B. The invitation's
-letter gives these figures (about 1.1 KB and 0.27 KB).
+Against 11.2.0, 11.2.1's dock script is 1,185 B gzipped larger and its CSS 299 B. The invitation's
+letter gives these figures (about 1.2 KB and 0.3 KB; the capsule's part about 0.2 KB of script and
+0.15 KB of CSS).
 
 ## The head's reads
 
-All under `~/.claude/guard/guarded`, on the release worktree at `3198525fd` (rows 26 and 28 change
-only `CHANGELOG.md`), in this order, each under this seat's lock; logs in
-`~/.dev-logs/glass-1121/land2r2/head/` (`tools/r2/heads.sh`):
-- `npm run build`: built.
+Round 3: all under `~/.claude/guard/guarded`, on the release worktree at the head, `63f2dc716`,
+in this order, each under this seat's lock; logs in `~/.dev-logs/glass-1121/land2r3/head/`
+(`tools/r3/heads.sh`):
+- `npm run build`: built (57 s).
 - `npm run typecheck` (source and tests), after the build: clean.
-- `npm run demo:dist:build`: built.
-- `vitest run --maxWorkers=2`: 361 files, 3,153 passed and 5 expected fails of 3,158, no failure
-  (round 1: 3,150 of 3,155; the three new cases are rows 23 and 25's).
-- `npm run test:browser`: 3 files, 42 of 42.
-- `npm run verify:package`: CLEAN; claims 197, roster 292 of 292; the pack equals the ratchet,
-  3,257,911.
-- At `c19ea82d7`: `tests/docs/consumer-prose.test.ts` (the test that reads `CHANGELOG.md`), 6 of 6;
-  `verify:package` CLEAN, the pack equal to the ratchet, 3,257,911 (07:51).
+- `npm run demo:dist:build`: built; its eager graph is 57 modulepreloads and one entry, 506,758 B,
+  as the committed-tree measure read (`eager.txt`).
+- `vitest run --maxWorkers=2`: 361 files, 3,156 passed and 5 expected fails of 3,161, no failure
+  (round 2: 3,153 of 3,158; the three new cases are row 29's). Every landed lane's unit witness
+  is in it; no failure for the base to share.
+- `npm run test:browser` (Playwright's Chromium): 3 files, 42 of 42 passed, in 45 s; it waited 17
+  minutes for the seat lock while the WebKit witnesses ran.
+- `npm run verify:package`: CLEAN, the pack 3,258,155 B unpacked, equal to the ratchet; 197
+  claims, 470 declarations, 154 CSS files, the roster 292 of 292.
+
+Round 2's reads were the same steps at `3198525fd`, every step rc 0 (3,153 of 3,158, 42 of 42,
+CLEAN at 3,257,911; `~/.dev-logs/glass-1121/land2r2/head/`).
 
 ## Browser witnesses on the head
 
@@ -406,9 +558,33 @@ context and browser closed in a `finally`; pages served through `page.route` on 
 server. The pages are the lanes' own, built over each tree's `src` in the scratch tree's `ref-*`
 exports (`tools/build-pages.sh`, `tools/dock/r1page.sh`, `tools/dock/c2page.sh`); the probes are
 the lanes' and the critic's, copied under `tools/` and `tools/r2/` with their page folder pointed
-at the exports. Trees: `head` is round 2's code head (`land2r2` at `cc628f9`, whose `src` and
-`demo` are the release head's), `r1` round 1's head (`land2`), `base` release/11.2.1 before this
-landing (`4a9f4a5`).
+at the exports. Trees in round 2: `head` is round 2's code head (`land2r2` at `cc628f9`, whose
+`src` and `demo` were round 2's release head's), `r1` round 1's head (`land2`), `base`
+release/11.2.1 before this landing (`4a9f4a5`). Trees in round 3 (`tools/r3/pages.sh`): `r2` is
+round 2's head (`land2r2` at `b29c09c`, `src` and `demo` as `cc628f9`), `head` this round's
+(`land2r3` at `072e1c7`, whose `src`, `demo`, `tests`, `package.json`, `CHANGELOG.md` and
+`.bundle-ratchet` are the release head's, `63f2dc716`); the page over each is the critic's
+round-2 page (`critic/r2/page`, the landing's capsule page with its `trig` switch), which with
+`trig` unset is the landing's own.
+
+Round 3's runs (`tools/r3/witness.sh`, `menu-rest.sh`; logs in `~/.dev-logs/glass-1121/land2r3/`,
+its `runs.txt` the timeline):
+- Chromium, step by step under the seat lock, 08:50:19 to 09:00:03, rc 0: `menupress` (r2 and
+  head), `expandpress`, `pressprobe`, the fission probe and `dblpress` (head; `pressprobe` and
+  the fission probe compared with round 2's head readings).
+- WebKit through `guarded --exclusive webkit`, queued at 08:50:10, the seat lock held at about
+  09:01; `menupress` from 09:02:17. At 09:05 a page load (light 390, head, the re-aimed press on the
+  popover seat) timed out, and the next cell's new context hung until the probe was stopped (TERM)
+  at 09:13. The step wrote its JSON on the stop: light and dark 1440 and light 390 whole but for
+  that one cell, dark 390 and both Reduce Motion contexts unread. The batch went on: `expandpress`
+  to 09:15:01, `pressprobe` to 09:16:57, the fission probe to 09:18:48 and `dblpress` to 09:19:16,
+  each rc 0 (the batch rc 0 at 09:19:21).
+- `menupress.mjs` then took a 60-second watchdog per cell (a wedged cell relaunches the browser and
+  reads as an error), and the cells left were read once, in their own WebKit run (`menu-rest.sh`):
+  queued at 09:14:28, admitted at 09:32:10 after other sessions' WebKit runs, done at 09:33:46, rc
+  0, every cell read (54 and 5, no error).
+- No run was refused. The head's `test:browser` waited 17 minutes for the seat lock behind the
+  WebKit batch ("The head's reads", above).
 
 Round 2's runs (`tools/r2/witness.sh`, `witness-b2.sh`, `paint-base.sh`; logs in
 `~/.dev-logs/glass-1121/land2r2/`, its `runs.txt` the timeline):
@@ -441,6 +617,19 @@ comes; the fold under a popover by `collapse()` is the units'. Round 2 read `r1`
 every column GREEN on both heads in Chromium (six contexts, the law within 0.02 px) and WebKit (four,
 0.19 px), the popover NOFOLD at 1440 on both (`readings/r2/fission-summary.tsv`).
 
+Round 3 read the head alone, against round 2's head readings. The fission probe: in Chromium every
+context's verdicts match round 2's head (six contexts, every column GREEN but the popover, NOFOLD at
+1440, the law within 0.02 px; `readings/r3/fission-summary-chromium.tsv`), and in WebKit too (four
+contexts, the law within 0.18 px; `fission-summary-webkit.tsv`). The fold-under-press cells
+(`tools/r2/pressprobe.mjs`): Chromium 33 of 33 the same as round 2's head; WebKit 31 of 33, the two
+that differ the `collapse()` +40 ms release on `theme` at centre (light 1440 lost on round 2, lands
+on round 3; dark 390 full the other way), the cells "The press a fold lands under" calls by the
+cell. Row 29 is not in play there: the probe mounts the dock open, so no hover flip marks the race,
+and a fold lifts the mark. `expandpress` on the head (`readings/r3/expand-*`): no capsule click in
+any cell, in both engines; the presses that hit `music` on round 2's head while it was hidden (its
+click held) now hit the dock; the Reduce Motion `sync` cells read as errors, as on round 2 (no morph
+comes for them to wait on).
+
 ### The dock (`tools/r2/dock-probe.mjs`, `tools/dock/reduce.mjs`, `tools/r2/r1probe.mjs`)
 
 Round 1's verdicts, at the lane's 1000 × 800, light and dark, `base` against `head`:
@@ -472,29 +661,48 @@ where the run sits at its start 0.99 px on round 2's head in Chromium, 0.71 on r
 1.24 in WebKit); every `paint:cap-*` cell 0 pixels over 16/255 (the folded cast's faint difference
 is under B2); Reduce Motion no step on either head, in both engines, light and dark.
 
-## Not yet: rings and the slider's item 70
+Round 3 did not read the dock's lists, corners, paint cells or round-1 cells again. Row 29 changes
+two things only: the capsule's `pointer-events` under `[data-morphing][data-press-race]`, a mark
+set at a hover flip and lifted by the pointer's move or a fold, and the mark's attribute on the
+root. Neither paints or moves anything, and the rule holds only while a dock a hover opened is
+morphing with the pointer where it stood; those probes paint, or press on a dock at rest. The
+witnesses above read every press it can reach, under Reduce Motion included (`menupress` and
+`expandpress`).
 
-Read again at 07:00 on 2026-12-07.
-- **The slider's item 70** (`../../design/sci70-1121/`). Its LANDING now ends with "The
-  orchestrator's ruling at the close (2026-12-07 05:59)", which routes its four rows to the 11.2.1
-  landing's third part, over `fb4c2e290` or later, with five fixes made as they land (S1 to S5 of
-  that ruling: R70-2's changelog line, Tooltip and HoverCard taking the Escape hook with the
-  critic's tooltip-over-Popover cell as witness, the Slider ring's line following rings, R70-2's
-  parsimony re-cut with its browser test read again in both engines, and the record). Those are
-  the third part's, so they are not landed here. Over the head this landing leaves (`c19ea82d7`):
-  its `cure.patch` (sha256 `6a3d937f86543e49…`, 16 files) applies cleanly and shares no file with
-  this landing's 28 rows. Its CHANGELOG lines join 11.2.1's section as it stands now; its ratchet
-  measures against 3,257,911 and its boot-graph figure against the 495 KiB ceiling and the 506,654
-  B graph.
-- **rings** (`../../design/rings-1121/`). Its LANDING (round 3, from 05:40, base `fb4c2e290`) has no
-  "orchestrator's ruling at the close", so it is not landed. Its `cure.patch` (sha256
-  `6ea3f53a41bca25c…`, 48 files) applies over `c19ea82d7` and shares no file with round 2's rows;
-  with round 1's it shares `dark-mode-toggle.css` (row 13 put the toggle at the 44px floor there),
-  `dock/styles/index.css` and `PagerDots.vue` (row 16). Its CHANGELOG lines join 11.2.1's section as
-  it stands now (its own note: the reduced-motion lead's "a Switch's thumb" can become "a Switch's
-  thumb as it slides"), its ratchet measures against 3,257,911, and its boot-graph figure against
-  the 495 KiB ceiling and the 506,654 B graph. Its readings are on `fb4c2e290`; round 2's rows touch
-  none of its cells' files.
+## Not yet: rings, the slider's item 70 and the Chip flood
+
+Read again at 09:21 on 2026-12-07, after the head's reads (`tools/r3/applycheck.sh`, which applies
+each lane's `cure.patch` to a throwaway index of the scratch tree at `072e1c7`, whose tree outside
+`docs/` is the head's but for `.bundle-ratchet`, which none of the three touches;
+`~/.dev-logs/glass-1121/land2r3/applycheck-0921.log`). None shares a file with round 3's rows
+(`useDockClickIntegrity.ts`, `capsule.css`, `GlassDock.click-integrity.test.ts`, `CHANGELOG.md`,
+`.bundle-ratchet`). Each one's CHANGELOG lines join 11.2.1's section as it stands now, its ratchet
+measures against 3,258,155, and its boot-graph figure against the 495 KiB ceiling (506,880 B) and
+the 506,758 B graph, 122 B under it.
+- **The slider's item 70** (`../../design/sci70-1121/`). Its LANDING ends with "The orchestrator's
+  ruling at the close (2026-12-07 05:59)", which routes its four rows to the 11.2.1 landing's
+  third part, over `fb4c2e290` or later, with five fixes made as they land (S1 to S5 of that
+  ruling: R70-2's changelog line, Tooltip and HoverCard taking the Escape hook with the critic's
+  tooltip-over-Popover cell as witness, the Slider ring's line following rings, R70-2's parsimony
+  re-cut with its browser test read again in both engines, and the record). Those are the third
+  part's, so they are not landed here. Its `cure.patch` (sha256 `6a3d937f86543e49…`, 16 files)
+  applies over the head alone, over rings', and over rings' and the Chip flood's.
+- **rings** (`../../design/rings-1121/`). Its LANDING is now round 5, "the last" (from 08:41; its
+  `cure.patch` sha256 `40c12c041b7bba99…`, twelve rows, 48 files, +849 −313, written at 08:56),
+  and has no "orchestrator's ruling at the close", so it is not landed. Its own landing order is
+  rings, then the Chip flood, then the slider's item 70, in the third part. Its `cure.patch`
+  applies over the head. With round 1's rows it shares `dark-mode-toggle.css` (row 13 put the
+  toggle at the 44px floor there), `dock/styles/index.css` and `PagerDots.vue` (row 16). It also
+  gives the select arm of `DockTrigger.vue` a `pointerdown` listener that records how its list was
+  opened; under row 29's mark the capsule takes no pointer, so the race's press reaches that
+  listener no more than the seat. Its own note stands: if it lands in 11.2.1, the reduced-motion
+  lead's "a Switch's thumb" can become "a Switch's thumb as it slides".
+- **The Chip flood** (`../../design/chip-flood-1121/`, Home Assistant's selected-Chip flood). Its
+  LANDING is round 3 ("Ready for review", edited up to 09:20), with no ruling at the close either.
+  Its `cure.patch` (sha256 `21f804dfdd7e4eeb…`, one row, 2 files) is cut over rings' rows and
+  needs rings' 145 and 236 under it: it does not apply over the head alone (`glass-chip.css`,
+  `a11y-overrides.css`), and it applies over rings' `cure.patch`. So it rebases over rings, in
+  the order rings' LANDING gives.
 
 ## Not run
 
@@ -502,10 +710,26 @@ Read again at 07:00 on 2026-12-07.
   touch laptop or Windows/Linux read was made (the dock lane's device items stay with the owner).
 - **The press a fold lands under, by touch.** The probes press with a mouse; a finger's press on a
   capsule seat as the dock folds, and one begun as the dock opens, are read by the unit cases only.
+  A tap opens a dock by press, so row 29's mark never comes up under one; that too is read from
+  the code and the unit case (a dock a press opened), not on a device.
+- **Row 29 by focus or by pen.** No probe opened the dock by keyboard focus with the mouse resting
+  on it, or pressed with a pen.
+- **Round 3, the dock's lists, corners, paint and round-1 cells.** Not read again (above): row 29
+  neither paints nor acts at rest.
 - **The wait folding under a held press.** On the heads the wait does not fold under a held mouse
   press within 9 s (row 17), so that half of the press read has no fold to read.
 - **Firefox** beyond row 25's three cells.
 - **The consumers.** No site was built against the head; the invitation's figures are to be read at
   send time, and the letters ask each site for its own reads.
-- **rings and the slider's item 70.** Not landed (above).
+- **rings, the slider's item 70 and the Chip flood.** Not landed (above, "Not yet").
 - **The dock lane's unbuilt items.** Inputs to the tenth dock pass, not built here.
+
+## The orchestrator's ruling at the close (2026-12-07 10:11)
+
+Part 2 closed after three rounds. Round 3 holds after fixes (`critique.md`, Round 3). Rows 29 and 30 hold with full motion where the record read them, and the held-at-edge cells the critic added show the hover race cured in both engines. The two blocking items are in row 29's race mark. The critic's patch cures both, and it was read in Chromium and Playwright WebKit, light and dark, at 1440 and 390, with and without Reduce Motion. The patch is `critic/r3/capsule-race-cure.patch` (sha256 `f85f2307129d…`), with two unit cases.
+- **B1 and B2 land first in part 3** (`driver/release/land-1121-3/`), as their own row on top of `63f2dc716`, from the critic's patch. B1: under Reduce Motion, the mark reads the fade (`:is([data-morphing], [data-fading])`). B2: a finger's long press raises no mark. The row's witnesses are the critic's hold and long-press cells and the two unit cases, read again on the head in both engines. Each must be red on `63f2dc716` and green with the row. The row moves the ratchet and the boot graph, and part 3 measures them again with its own rows.
+- **N1.** The mark is written only on a dock with a capsule, in the same row, if that is one condition on the write. Otherwise the record says why it stays.
+- **The CHANGELOG line** "its click is dropped, as a run seat's is" says what holds: the parity holds with full motion. The line narrows to that. It is a statement of fact, not a choice of look.
+- **S1.** The record's tables name the witness page's geometry: its `place=end` cells are centred. The held cells are added with the critic's readings.
+- **S2,** a touch laptop's tap during a morph that a resting mouse started, goes to the tenth dock pass. A rule keyed on the mark cannot reach it.
+- **Then** rings, the Chip flood and the item-70 fixes, in part 3's order.

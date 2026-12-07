@@ -1,0 +1,150 @@
+diff --git a/src/components/dock/composables/useDockClickIntegrity.ts b/src/components/dock/composables/useDockClickIntegrity.ts
+index 4a3279d..abe212f 100644
+--- a/src/components/dock/composables/useDockClickIntegrity.ts
++++ b/src/components/dock/composables/useDockClickIntegrity.ts
+@@ -125,8 +125,11 @@ export function useDockClickIntegrity(
+     let lastClickAt = -Infinity;
+     let flipByPress = false;
+     let flipped = false;
+-    // Whether the root carries the race mark (THE CAPSULE'S RACE, above).
++    // Whether the root carries the race mark (THE CAPSULE'S RACE, above), and whether the
++    // last pointer the root saw was a finger, which never hovers, so a flip under it (a long
++    // press) is no hover's race and its next tap is aimed.
+     let raced = false;
++    let pointerAtTouch = false;
+ 
+     function markRace(on: boolean): void {
+         raced = on;
+@@ -135,6 +138,7 @@ export function useDockClickIntegrity(
+ 
+     function onPointerMove(event: PointerEvent): void {
+         pointerAt = { x: event.clientX, y: event.clientY };
++        pointerAtTouch = event.pointerType === "touch";
+         if (raced && reAimed(event)) markRace(false);
+     }
+ 
+@@ -223,7 +227,7 @@ export function useDockClickIntegrity(
+         flipAt = pointerAt;
+         // The flip runs in the watcher flush after the click that caused it.
+         flipByPress = now() - lastClickAt < 100;
+-        markRace(!flipByPress && !!flipAt);
++        markRace(!flipByPress && !!flipAt && !pointerAtTouch);
+         settleDeadline = now() + MORPH_SETTLE_MS;
+         clearSettleTimer();
+         // A timer is NOT strictly needed for the decision (the click handler reads the
+@@ -260,6 +264,7 @@ export function useDockClickIntegrity(
+         pressTarget = event.target;
+         pressPointer = event.pointerId;
+         pointerAt = { x: event.clientX, y: event.clientY };
++        pointerAtTouch = event.pointerType === "touch";
+         // A press that BEGINS while the box is still morphing is a race by
+         // construction (the approach-hover already swapped the layer, but the layout
+         // is unstable — the control under the finger is mid-flight). Recorded so the
+diff --git a/src/components/dock/styles/capsule.css b/src/components/dock/styles/capsule.css
+index 5f7e4ce..8fe8e2e 100644
+--- a/src/components/dock/styles/capsule.css
++++ b/src/components/dock/styles/capsule.css
+@@ -189,9 +189,12 @@
+     }
+ 
+     /* While a hover opens the dock and the pointer stays where it stood, the capsule takes
+-       no press: its seats come in under a pointer aimed at the folded dock, so the press
+-       lands on the dock (`data-press-race`, useDockClickIntegrity). */
+-    .glass-dock[data-capsule][data-morphing][data-press-race] > .dock-controls > .dock-capsule {
++       no press: its seats come in under a pointer aimed at the folded dock, by the morph or
++       by the Reduce Motion fade, so the press lands on the dock (`data-press-race`,
++       useDockClickIntegrity). */
++    .glass-dock[data-capsule][data-press-race]:is([data-morphing], [data-fading])
++        > .dock-controls
++        > .dock-capsule {
+         pointer-events: none;
+     }
+ 
+diff --git a/tests/components/custom/dock/GlassDock.click-integrity.test.ts b/tests/components/custom/dock/GlassDock.click-integrity.test.ts
+index 7fafebc..06a9e1f 100644
+--- a/tests/components/custom/dock/GlassDock.click-integrity.test.ts
++++ b/tests/components/custom/dock/GlassDock.click-integrity.test.ts
+@@ -368,3 +368,83 @@ describe("GlassDock click integrity — a capsule menu seat as a hover opens the
+         wrapper.unmount();
+     });
+ });
++
++// Under Reduce Motion the dock lands open at once and the capsule's seats fade in where they
++// land (`data-fading`), with no morph: the capsule stays off the pointer for that fade too.
++// A finger never hovers, so a dock its long press pinned open is no hover's race: the
++// capsule stays live for the next tap, which is aimed.
++describe("GlassDock click integrity — the capsule's race under a fade and a finger", () => {
++    afterEach(() => {
++        document.body.innerHTML = "";
++    });
++
++    function touch(el: Element, type: string, at = { x: 300, y: 10 }) {
++        const event = new Event(type, { bubbles: true, cancelable: true, composed: true });
++        Object.defineProperties(event, {
++            pointerType: { value: "touch" },
++            isPrimary: { value: true },
++            pointerId: { value: 7 },
++            clientX: { value: at.x },
++            clientY: { value: at.y },
++            button: { value: 0 },
++        });
++        el.dispatchEvent(event);
++    }
++
++    it("takes the capsule off the pointer through the Reduce Motion fade of a hover open", async () => {
++        const dockRef = { value: null as null | { expand: () => void } };
++        const Host = defineComponent({
++            setup: () => () =>
++                h(
++                    GlassDock,
++                    { collapse: "closed", ref: (r: unknown) => (dockRef.value = r as typeof dockRef.value) },
++                    {
++                        default: () => [h("button", "Run")],
++                        capsule: () => [h("button", { "data-testid": "cap" }, "Cap")],
++                        collapsed: () => h("span", "Face"),
++                    },
++                ),
++        });
++        const wrapper = mount(Host, { attachTo: document.body });
++        await new Promise((resolve) => setTimeout(resolve, 30));
++        const root = wrapper.get<HTMLElement>(".glass-dock").element;
++        await wrapper.get(".glass-dock").trigger("pointermove", { clientX: 40, clientY: 10 });
++        dockRef.value!.expand();
++        await wrapper.vm.$nextTick();
++        root.removeAttribute("data-morphing");
++        root.setAttribute("data-fading", "");
++        const capsule = wrapper.get("[data-testid='cap']").element.closest(".dock-capsule")!;
++        expect(capsule.matches(NO_POINTER)).toBe(true);
++        root.removeAttribute("data-fading");
++        expect(capsule.matches(NO_POINTER)).toBe(false);
++        wrapper.unmount();
++    });
++
++    it("leaves the capsule live in a dock a finger's long press opened", async () => {
++        const Host = defineComponent({
++            setup: () => () =>
++                h(
++                    GlassDock,
++                    { collapse: "closed" },
++                    {
++                        default: () => [h("button", "Run")],
++                        "persistent-end": () => h("button", { "data-testid": "gear" }, "G"),
++                        capsule: () => [h("button", { "data-testid": "cap" }, "Cap")],
++                    },
++                ),
++        });
++        const wrapper = mount(Host, { attachTo: document.body });
++        await new Promise((resolve) => setTimeout(resolve, 30));
++        const root = wrapper.get<HTMLElement>(".glass-dock").element;
++        const gear = wrapper.get("[data-testid='gear']").element;
++        touch(gear, "pointerdown");
++        await new Promise((resolve) => setTimeout(resolve, 520));
++        await wrapper.vm.$nextTick();
++        expect(root.classList.contains("expanded")).toBe(true);
++        touch(gear, "pointerup");
++        root.setAttribute("data-morphing", "");
++        const capsule = wrapper.get("[data-testid='cap']").element.closest(".dock-capsule")!;
++        expect(capsule.matches(NO_POINTER)).toBe(false);
++        wrapper.unmount();
++    });
++});

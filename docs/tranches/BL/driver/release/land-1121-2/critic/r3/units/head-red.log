@@ -1,0 +1,53 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121-2/trees/critic3
+
+ ❯ tests/components/custom/dock/GlassDock.click-integrity.test.ts (15 tests | 2 failed) 1147ms
+     × takes the capsule off the pointer through the Reduce Motion fade of a hover open 41ms
+     × leaves the capsule live in a dock a finger's long press opened 558ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.click-integrity.test.ts > GlassDock click integrity — the capsule's race under a fade and a finger > takes the capsule off the pointer through the Reduce Motion fade of a hover open
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.click-integrity.test.ts:417:45
+    415|         root.setAttribute("data-fading", "");
+    416|         const capsule = wrapper.get("[data-testid='cap']").element.clo…
+    417|         expect(capsule.matches(NO_POINTER)).toBe(true);
+       |                                             ^
+    418|         root.removeAttribute("data-fading");
+    419|         expect(capsule.matches(NO_POINTER)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.click-integrity.test.ts > GlassDock click integrity — the capsule's race under a fade and a finger > leaves the capsule live in a dock a finger's long press opened
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.click-integrity.test.ts:447:45
+    445|         root.setAttribute("data-morphing", "");
+    446|         const capsule = wrapper.get("[data-testid='cap']").element.clo…
+    447|         expect(capsule.matches(NO_POINTER)).toBe(false);
+       |                                             ^
+    448|         wrapper.unmount();
+    449|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 passed (15)
+   Start at  09:50:04
+   Duration  2.15s (transform 432ms, setup 44ms, import 662ms, tests 1.15s, environment 163ms)
+
