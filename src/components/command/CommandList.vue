@@ -1,19 +1,24 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, useAttrs } from "vue";
 import { unrefElement } from "@vueuse/core";
-import { ComboboxContent as RekaComboboxContent, injectDialogRootContext } from "reka-ui";
+import {
+    ComboboxContent as RekaComboboxContent,
+    injectComboboxRootContext,
+    injectDialogRootContext,
+} from "reka-ui";
 import { cn } from "../_shared/class-names";
-import { useDockParticipation } from "../_shared/overlay";
+import { useDockParticipation, useLayerEscape } from "../_shared/overlay";
 import type { ComboboxListEmits } from "../_shared/selection";
 import type { CommandListProps } from "./types";
 
-/* ESCAPE IS REKA'S. This component used to hold a provide/inject channel back to
+/* ESCAPE IS THE LAYER'S. This component used to hold a provide/inject channel back to
  * CommandDialog whose only job was calling `dismiss()` on Escape — a second
  * dismissal path racing the dismissable layer reka already mounts, in a component
- * that is itself inside reka's Dialog. The layer wins arguments like this by
- * construction; the channel only decided which of the two got there first. It is
- * gone, with `dialogContext.ts`. `escapeKeyDown` is still emitted, so a consumer
- * that wants to intervene calls `preventDefault()` on the real event. */
+ * that is itself inside reka's Dialog. It is gone, with `dialogContext.ts`. The list
+ * takes its Escape before the page's listeners and closes through the combobox root,
+ * the channel reka's own dismissal uses, so a CommandDialog's host still closes the
+ * dialog (`_shared/overlay/escape.ts`). `escapeKeyDown` is still emitted first, so a
+ * consumer that wants to intervene calls `preventDefault()` on the real event. */
 defineOptions({ name: "CommandList", inheritAttrs: false });
 
 const props = withDefaults(defineProps<CommandListProps>(), { surface: "glass" });
@@ -40,6 +45,13 @@ const leaving = computed(() => (dialogRoot ? !dialogRoot.open.value : false));
    the list brings the checked row inside its padding at the nearest edge: no animation,
    no focus moved, and no scroll but its own. */
 const listRef = ref();
+const comboboxRoot = injectComboboxRootContext(null);
+const onEscapeKeyDown = useLayerEscape({
+    open: () => comboboxRoot?.open.value ?? false,
+    element: () => unrefElement(listRef),
+    emit: (event) => emit("escapeKeyDown", event),
+    close: () => comboboxRoot?.onOpenChange(false),
+});
 onMounted(() => {
     requestAnimationFrame(() => {
         const list = unrefElement(listRef);
@@ -77,7 +89,7 @@ function revealChecked(list: HTMLElement): void {
         :force-mount="leaving || undefined"
         :data-surface="props.surface"
         :class="cn('command__list fading-scroll fading-scroll--y', props.class)"
-        @escape-key-down="emit('escapeKeyDown', $event)"
+        @escape-key-down="onEscapeKeyDown"
         @pointer-down-outside="emit('pointerDownOutside', $event)"
         @focus-outside="emit('focusOutside', $event)"
         @interact-outside="emit('interactOutside', $event)"

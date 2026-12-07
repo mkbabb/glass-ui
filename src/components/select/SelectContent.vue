@@ -31,6 +31,7 @@ import {
     restingAnchor,
     useDockParticipation,
     useExitPress,
+    useLayerEscape,
     useLeaveFinished,
     useOverlayOutside,
 } from "../_shared/overlay";
@@ -212,6 +213,13 @@ const dock = useDockParticipation({
         if (selectRoot?.open.value) selectRoot.onOpenChange(false);
     },
 });
+// One Escape closes the list and nothing under it (`_shared/overlay/escape.ts`).
+const onEscapeKeyDown = useLayerEscape({
+    open: () => selectRoot?.open.value ?? false,
+    element: () => document.getElementById(selectRoot?.contentId ?? ""),
+    emit: (event) => emit("escapeKeyDown", event),
+    close: () => selectRoot?.onOpenChange(false),
+});
 </script>
 
 <template>
@@ -252,7 +260,7 @@ const dock = useDockParticipation({
                 )
             "
             @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
-            @escape-key-down="emit('escapeKeyDown', $event)"
+            @escape-key-down="onEscapeKeyDown"
             @pointer-down-outside="onPointerDownOutside"
             @keydown="openInput?.mark('keyboard')"
         >

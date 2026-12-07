@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, useAttrs, type HTMLAttributes } from "vue";
+import { computed, ref, useAttrs, type HTMLAttributes } from "vue";
+import { unrefElement } from "@vueuse/core";
 import {
     TooltipContent as RekaTooltipContent,
     TooltipPortal as RekaTooltipPortal,
@@ -8,6 +9,7 @@ import {
 import {
     overlayContentAttrs,
     useDockParticipation,
+    useLayerEscape,
     useLeaveFinished,
     type FloatingPlacementProps,
 } from "../_shared/overlay";
@@ -65,6 +67,16 @@ const leave = useLeaveFinished({
     emit: () => emit("leaveFinished"),
 });
 
+// One Escape closes the hint and nothing under it (`_shared/overlay/escape.ts`): a hint
+// over a Popover leaves the Popover and the page open.
+const contentRef = ref();
+const onEscapeKeyDown = useLayerEscape({
+    open: () => tooltipRoot.open.value,
+    element: () => unrefElement(contentRef),
+    emit: (event) => emit("escapeKeyDown", event),
+    close: () => tooltipRoot.onClose(),
+});
+
 /* The `z-tooltip` rung is the hint ROLE's, written by the ONE register with
    everything else the plate is. The retired
    `border text-popover-foreground rounded-tooltip overflow-hidden` utilities
@@ -96,7 +108,8 @@ const contentAttrs = computed(() =>
                 ...contentAttrs,
                 ...leave.attrs,
             }"
-            @escape-key-down="emit('escapeKeyDown', $event)"
+            ref="contentRef"
+            @escape-key-down="onEscapeKeyDown"
             @pointer-down-outside="emit('pointerDownOutside', $event)"
         >
             <slot />

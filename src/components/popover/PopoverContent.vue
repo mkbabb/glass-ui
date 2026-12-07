@@ -19,6 +19,7 @@ import {
     restingAnchor,
     useDockParticipation,
     useExitPress,
+    useLayerEscape,
     useLeaveFinished,
     useModalShortcutBarrier,
     useOverlayOutside,
@@ -287,6 +288,16 @@ const leaving = useLeavingPopper({
     trigger: () => (usesHoverRoot.value ? undefined : popoverRoot?.triggerElement.value),
     content: () => unrefElement(contentRef),
 });
+// One Escape closes the panel and nothing under it (`_shared/overlay/escape.ts`).
+const onEscapeKeyDown = useLayerEscape({
+    open: () =>
+        (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value) ??
+        false,
+    element: () => unrefElement(contentRef),
+    emit: (event) => emit("escapeKeyDown", event),
+    close: () =>
+        usesHoverRoot.value ? hoverRoot?.onDismiss() : popoverRoot?.onOpenChange(false),
+});
 </script>
 
 <template>
@@ -307,7 +318,7 @@ const leaving = useLeavingPopper({
                 ...leave.attrs,
                 inert: usesHoverRoot ? undefined : leaving.inert.value,
             }"
-            @escape-key-down="emit('escapeKeyDown', $event)"
+            @escape-key-down="onEscapeKeyDown"
             @pointer-down-outside="onPointerDownOutside"
             @focus-outside="emit('focusOutside', $event)"
             @interact-outside="
