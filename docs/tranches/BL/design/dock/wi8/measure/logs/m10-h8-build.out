@@ -1,0 +1,71 @@
+04:22:21 h8-cells
+[seat10] waited 19 s for the seat
+conc w-seat folded: start 0 end 0 (cross 0/0), r 28, plate 102x56, w-seat-home .. face, padding block 8px inline 8px -> pass
+conc w-seat open: start 4 end 4 (cross 0/0), r 28, plate 327x56, w-seat-home .. w-seat-settings, padding block 8px inline 12px -> FAIL
+conc w-vert folded: start 0 end 0 (cross 0/0), r 29, plate 64x58, face .. face, padding block 12px inline 12px -> pass
+conc w-vert open: start -4 end -4 (cross 0/0), r 32, plate 64x152, Home .. Library, padding block 8px inline 12px -> FAIL
+conc w-cockpit folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 4px inline 4px -> pass
+conc w-cockpit open: start 2 end 2 (cross 0/0), r 26, plate 160x52, Table .. Chart, padding block 4px inline 6px -> FAIL
+conc w-blockpad folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 6px inline 6px -> pass
+conc w-blockpad open: start 6 end 6 (cross 0/0), r 26, plate 160x52, Home .. Library, padding block 6px inline 12px -> FAIL
+conc w-ctl folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 4px inline 4px -> pass
+conc w-ctl open: start 0 end 0 (cross 0/0), r 26, plate 208x52, Table .. Panel, padding block 4px inline 4px -> pass
+conc demo-rail open: start -4 end -4 (cross 0/0), r 32, plate 64x653, Foundations .. Open the configurator, padding block 8px inline 12px -> FAIL
+glyph w-seat: 6 icon seats, seat 40 (--dock-control-size 40), glyph 36 against .9 of it, 36; worst Home 0 px -> pass
+glyph w-slides: 3 icon seats, seat 36 (--dock-control-size 36), glyph 36 against .9 of it, 32.4; worst Previous 3.6 px -> FAIL
+glyph w-vert: 3 icon seats, seat 40 (--dock-control-size 40), glyph 36 against .9 of it, 36; worst Home 0 px -> pass
+glyph w-cockpit: 3 icon seats, seat 44 (--dock-control-size 44), glyph 39.59 against .9 of it, 39.6; worst Table -0.01 px -> pass
+glyph w-ctl: 4 icon seats, seat 44 (--dock-control-size 44), glyph 22 against .5 of it, 22; worst Table 0 px -> pass
+o427 w-seat: largest width change 0.00 px (none) over 5 choices -> pass
+o427 w-trigr: largest width change 0.00 px (none) over 6 choices; marks past their seat 0 of 2 -> pass
+o427 w-ha: largest width change 2.75 px (w-ha-rooms after rooms) over 5 choices; marks past their seat 0 of 0 -> FAIL
+o427 w-ha&chev=ha: largest width change 30.75 px (w-ha-rooms after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+rail w-arail (hover: none true): rest open 68.0x272.0 | collapse() open 68.0x272.0 | expand() open 68.0x272.0 | 6.5 s later open 68.0x272.0; want open, folded, open, open -> FAIL
+xfout: rest host 205 px, reserve 187px (faces 42, 187); to long: host 205..205 over 109 frames, reserve 187px | to short: host 205..205 over 109 frames, reserve 187px; largest change 0.00 px -> pass
+ringd open: 108 frames with a current seat (Reader), shadows rgb(194, 65, 12) 0px 0px 0px 1.5px; the seat itself cut on 5; the ring cut on a whole seat on 7 (first t 1.1 by dock-layer, 1.5 px; worst 1.5 px) -> FAIL
+ringd current changes: 110 frames with a current seat (Search), shadows rgba(0, 0, 0, 0) 0px 0px 0px 0px / rgba(194, 65, 12, 0.004) 0px 0px 0px 0.00583902px / rgba(194, 65, 12, 0.016) 0px 0px 0px 0.0259795px / rgba(194, 65, 12, 0.043) 0px 0px 0px 0.0643875px / rgba(194, 65, 12, 0.075) 0px 0px 0px 0.114621px / rgba(194, 65, 12, 0.15) 0px 0px 0px 0.221791px / rgba(194, 65, 12, 0.235) 0px 0px 0px 0.354683px / rgba(194, 65, 12, 0.345) 0px 0px 0px 0.515926px / rgba(194, 65, 12, 0.46) 0px 0px 0px 0.686317px / rgba(194, 65, 12, 0.56) 0px 0px 0px 0.841111px / rgba(194, 65, 12, 0.647) 0px 0px 0px 0.968743px / rgba(194, 65, 12, 0.714) 0px 0px 0px 1.07051px / rgba(194, 65, 12, 0.776) 0px 0px 0px 1.16324px / rgba(194, 65, 12, 0.824) 0px 0px 0px 1.23527px / rgba(194, 65, 12, 0.863) 0px 0px 0px 1.29367px / rgba(194, 65, 12, 0.894) 0px 0px 0px 1.34165px / rgba(194, 65, 12, 0.918) 0px 0px 0px 1.37796px / rgba(194, 65, 12, 0.94) 0px 0px 0px 1.41333px / rgba(194, 65, 12, 0.96) 0px 0px 0px 1.43902px / rgba(194, 65, 12, 0.973) 0px 0px 0px 1.45932px / rgba(194, 65, 12, 0.98) 0px 0px 0px 1.47242px / rgba(194, 65, 12, 0.992) 0px 0px 0px 1.4868px / rgba(194, 65, 12, 0.996) 0px 0px 0px 1.4941px / rgba(194, 65, 12, 1) 0px 0px 0px 1.49861px / rgba(194, 65, 12, 1) 0px 0px 0px 1.49998px / rgb(194, 65, 12) 0px 0px 0px 1.5px; the seat itself cut on 0; the ring cut on a whole seat on 0 -> pass
+hc1 w-atlas-preset head row: open 144 frames, largest move 0 px | fold 145 frames, largest move 0 px -> pass; out-of-flow docks: cannot fail on this build
+04:24:01 h8-cells rc=0
+04:24:01 h8-cells-hc1live
+[seat10] waited 40 s for the seat
+hc1 w-atlas-preset head row (&reserve=live): open 143 frames, largest move 46 px (title at 406 ms) | fold 145 frames, largest move 0 px -> FAIL; out-of-flow docks: cannot fail on this build
+04:24:51 h8-cells-hc1live rc=0
+04:24:51 h8-cells-ringinset
+[seat10] waited 25 s for the seat
+ringd open: 108 frames with a current seat (Reader), shadows rgb(194, 65, 12) 0px 0px 0px 1.5px inset; the seat itself cut on 5; the ring cut on a whole seat on 0 -> pass
+ringd current changes: 109 frames with a current seat (Search), shadows rgba(0, 0, 0, 0) 0px 0px 0px 0px inset / rgba(194, 65, 12, 0.02) 0px 0px 0px 0.0268832px in / rgba(194, 65, 12, 0.043) 0px 0px 0px 0.0635681px i / rgba(194, 65, 12, 0.086) 0px 0px 0px 0.127824px in / rgba(194, 65, 12, 0.15) 0px 0px 0px 0.222633px ins / rgba(194, 65, 12, 0.235) 0px 0px 0px 0.354001px in / rgba(194, 65, 12, 0.333) 0px 0px 0px 0.502932px in / rgba(194, 65, 12, 0.46) 0px 0px 0px 0.687537px ins / rgba(194, 65, 12, 0.56) 0px 0px 0px 0.838759px ins / rgba(194, 65, 12, 0.64) 0px 0px 0px 0.958216px ins / rgba(194, 65, 12, 0.718) 0px 0px 0px 1.07473px ins / rgba(194, 65, 12, 0.773) 0px 0px 0px 1.16003px ins / rgba(194, 65, 12, 0.824) 0px 0px 0px 1.23497px ins / rgba(194, 65, 12, 0.863) 0px 0px 0px 1.29343px ins / rgba(194, 65, 12, 0.894) 0px 0px 0px 1.34146px ins / rgba(194, 65, 12, 0.92) 0px 0px 0px 1.38081px inse / rgba(194, 65, 12, 0.94) 0px 0px 0px 1.4132px inset / rgba(194, 65, 12, 0.96) 0px 0px 0px 1.43892px inse / rgba(194, 65, 12, 0.973) 0px 0px 0px 1.45946px ins / rgba(194, 65, 12, 0.984) 0px 0px 0px 1.47501px ins / rgba(194, 65, 12, 0.992) 0px 0px 0px 1.48642px ins / rgba(194, 65, 12, 0.996) 0px 0px 0px 1.49316px ins / rgba(194, 65, 12, 1) 0px 0px 0px 1.49869px inset / rgba(194, 65, 12, 1) 0px 0px 0px 1.5px inset / rgb(194, 65, 12) 0px 0px 0px 1.5px inset; the seat itself cut on 0; the ring cut on a whole seat on 0 -> pass
+04:25:25 h8-cells-ringinset rc=0
+04:25:25 h8-face
+[seat10] waited 16 s for the seat
+figure-tools 1440 [["Revenue tools","folded","glyph",40,40,36,36,[102,56],"listed: a persistent seat beside the face, a short bar by choice 37",null,7.67],["Headcount tools","folded","glyph",40,40,36,36,[102,56],"listed: a persistent seat beside the face, a short bar by choice 37",null,7.67],["Churn tools","folded","glyph",40,40,36,36,[102,56],"listed: a persistent seat beside the face, a short bar by choice 37",null,7.67]]
+pill 1440 [["Pill","folded","glyph",40,40,36,36,[56,56],"pass",null,12.75]]
+chrome 1440 [["App","folded","glyph",40,40,36,36,[56,56],"pass",null,12.75]]
+nav 1440 [["Site","open","empty",null,null,null,null,[490.44,56],null,null,null]]
+rail 1440 [["Sections","folded","empty",0,0,null,null,[68,179],null,null,null]]
+canvas-tools 1440 [["Canvas tools","folded","composed",43.3,40,null,null,[124.3,56],null,null,null]]
+transport 1440 [["Transport","folded","composed",100,40,null,null,[162,56],null,null,null]]
+pager 1440 [["Pages","open","empty",null,null,null,null,[272,56],null,null,null]]
+corner-controls 1440 [["Page controls","open","empty",null,null,null,null,[125.97,56],null,null,null]]
+action-row 1440 [["Stylesheet actions","open","empty",null,null,null,null,[256.05,56],null,null,null]]
+w-pill 1440 [["pill","folded","glyph",40,40,36,36,[56,56],"pass",null,12.02]]
+w-card 1440 [["card","folded","glyph",40,40,36,36,[56,56],"pass",null,12.02]]
+w-rounded 1440 [["rounded","folded","empty",40,40,null,null,[56,56],null,null,null]]
+w-vert 1440 [["vertical","folded","glyph",40,34,36,36,[64,58],"FAIL","FAIL: 64.0 by 58.0, RU-154 asks 56 by 56",12.02]]
+figure-tools 390 [["Revenue tools","folded","glyph",44,44,39.59,39.59,[110,60],"listed: a persistent seat beside the face, a short bar by choice 37",null,7.67],["Headcount tools","folded","glyph",44,44,39.59,39.59,[110,60],"listed: a persistent seat beside the face, a short bar by choice 37",null,7.65],["Churn tools","folded","glyph",44,44,39.59,39.59,[110,60],"listed: a persistent seat beside the face, a short bar by choice 37",null,7.65]]
+pill 390 [["Pill","folded","glyph",44,44,39.59,39.59,[60,60],"pass",null,12.73]]
+chrome 390 [["App","folded","glyph",44,44,39.59,39.59,[60,60],"pass",null,12.73]]
+nav 390 [["Site","open","empty",null,null,null,null,[243.97,60],null,null,null]]
+rail 390 [["Sections","open","empty",null,null,null,null,[68,445],null,null,null]]
+canvas-tools 390 [["Canvas tools","folded","composed",44,44,null,null,[129,60],null,null,null]]
+transport 390 [["Transport","folded","composed",92.38,44,null,null,[158.38,60],null,null,null]]
+pager 390 [["Pages","open","empty",null,null,null,null,[276,60],null,null,null]]
+corner-controls 390 [["Page controls","open","empty",null,null,null,null,[117.78,60],null,null,null]]
+action-row 390 [["Stylesheet actions","open","empty",null,null,null,null,[234.97,60],null,null,null]]
+w-pill 390 [["pill","folded","glyph",44,44,39.59,39.59,[60,60],"pass",null,12.03]]
+w-card 390 [["card","folded","glyph",44,44,39.59,39.59,[60,60],"pass",null,12.03]]
+w-rounded 390 [["rounded","open","empty",null,null,null,null,[172,60],null,null,null]]
+w-vert 390 [["vertical","folded","glyph",43.97,37.39,39.59,39.59,[67.97,61.39],"FAIL","FAIL: 68.0 by 61.4, RU-154 asks 56 by 56",12.02]]
+04:26:48 h8-face rc=0
+04:26:48 h8-adds
+[seat10] waited 599 s for the seat
+{"engine":"chromium","tag":"h8-tip","pass":true,"trig":{"1440 fine":{"trigger":[66.23,40],"seat":[40,40],"padInline":8,"tabPad":12,"pass":true,"padding":"printed, not judged (RU-154: RU-99 keeps 8): 8 against the tab's 12"},"390 coarse":{"trigger":[61.45,44],"seat":[44,44],"padInline":8,"tabPad":12,"pass":true,"padding":"printed, not judged (RU-154: RU-99 keeps 8): 8 against the tab's 12"}},"bad":[]}

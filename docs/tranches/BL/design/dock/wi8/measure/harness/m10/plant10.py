@@ -94,6 +94,11 @@ add("g3-return2", "RU-182 plant: a return mid-exchange inverted 85 ms late (g3-h
      (B, "        plate.style.inset = `${P.t - layout.t}px ${layout.r - P.r}px ${layout.b - P.b}px ${P.l - layout.l}px`;",
          "        const LB = (window as unknown as { __g3ret?: number }).__g3ret === 1 ? rectOf(el) : layout;\n        plate.style.inset = `${P.t - LB.t}px ${LB.r - P.r}px ${LB.b - P.b}px ${P.l - LB.l}px`;")])
 
+# H8 (RU-181): RU-128's guard applied outside a dock too: the peak is never measured, so the reserve is 0 and an outside
+# DockCrossfade's host takes each face's width.
+add("xf-outguard", "RU-181 plant: RU-128's guard applied outside a dock too (the reserve 0)",
+    [(X, "function measurePeak(): void {\n    let max = 0;", "function measurePeak(): void {\n    if (registry) return;\n    let max = 0;")])
+
 if __name__ == "__main__":
     tree, name, act = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "list")
     if act == "list" or name == "-":

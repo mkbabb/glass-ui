@@ -1,0 +1,13 @@
+== tip-s6-nogate [webkit] 2026-12-07 05:25:48 (load { 11.29 14.16 14.14 })
+plant up on 5594 (0 min)
+-- webkit 05:25:52 (load { 11.19 14.10 14.12 })
+{"cell":"1440-fine-light","rows":"p9-press-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":369,"firstChange":220,"lastChange":6100,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 677 src files equal HEAD
+-- judge
+pass p9-press-fine.wi8.chromium.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 545 to the lift; largest box change 0.01 px (seat#2 row 395 (press-library)); folded rows 0; per press read 0.01, search 0.01, library 0.01, marks 0.01, settings 0.01, home 0.00
+pass p9-press-fine.wi8.webkit.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 275 to the lift; largest box change 0.01 px (seat#4 row 299 (press-settings)); folded rows 0; per press read 0.01, search 0.01, library 0.01, marks 0.01, settings 0.01, home 0.00
+-- the WebKit row clock (RU-150)
+p9-press-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  369  interval median 17 p90 19 max 21 ms  load 11.19,10.63  VOID (over 12 ms)
+clock10: 1 cells, 1 void
+== done 2026-12-07 05:26:05

@@ -4,6 +4,9 @@
 # the current seat's fill), and p10-curword-fine, a current seat whose word changes (w-curword), in p6-words-fine's form.
 # H7: p10-edge-fine and p10-edge-390, p3-fold-wide-dark's steps on the demo's start-aligned dock (`/?c=dock`,
 # dock-h-closed), for WebKit's edge jump (RU-148) and hard cell 3 (RU-145).
+# H8: p10-kfedge-fine, w-kfedge (keyframes's transport in the edge recipe), Play tracked as `play`, open by hover and
+# fold by a press outside (RU-144: Play 0 px); p10-seatset184-fine and -coarse, w-seatset184's route dropping four seats
+# and back (RU-161, the largest named change).
 import json, os, copy
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(H, "scenarios-m10"); os.makedirs(OUT, exist_ok=True)
@@ -30,4 +33,27 @@ for name, cell in [("p10-edge-fine", {"tag": "1440-fine-light", "w": 1440, "h": 
     e["name"], e["url"], e["cells"] = name, "/?c=dock", [cell]
     e = {"about": ABOUT_EDGE, **e}
     json.dump(e, open(os.path.join(OUT, name + ".json"), "w"), indent=1)
+# H8: keyframes's transport in the edge recipe, Play tracked
+pf = json.load(open(os.path.join(H, "scenarios-m9", "p9-persist-fine.json")))
+k = json.loads(json.dumps(pf).replace("w-persist", "w-kfedge"))
+k["name"], k["url"] = "p10-kfedge-fine", "/?c=dock-wi8&cell=w-kfedge"
+k["track"].append({"as": "play", "sel": "[data-testid=w-kfedge-play]", "chain": True})
+json.dump(k, open(os.path.join(OUT, "p10-kfedge-fine.json"), "w"), indent=1)
+# H8: the seat-set glide widened to 184 px (w-seatset184: nine seats, the route drops four)
+ss = json.load(open(os.path.join(OUT, "p3-seatset-fine.json")))
+for name, src in [("p10-seatset184-fine", "p3-seatset-fine"), ("p10-seatset184-coarse", "p3-seatset-coarse")]:
+    b = json.load(open(os.path.join(OUT, src + ".json")))
+    t = json.loads(json.dumps(b).replace("w-seatset-route", "w-seatset184-route").replace("[data-testid=w-seatset]", "[data-testid=w-seatset184]").replace("w-seatset ", "w-seatset184 "))
+    t["name"], t["url"], t["ready"] = name, "/?c=dock-wi8&cell=w-seatset184", "[data-testid=w-seatset184]"
+    t["track"] = [x for x in t["track"] if x["as"] != "extra"]
+    st = [x for x in t["steps"] if not (x.get("do") == "eval" and "w-seatset-add" in x.get("js", ""))]
+    out, skip = [], False
+    for x in st:
+        if x.get("do") == "mark" and x.get("name") in ("add", "remove"): skip = True; continue
+        if x.get("do") == "mark": skip = False
+        if skip: continue
+        out.append(x)
+    out += [{"do": "mark", "name": "route-back"}, {"do": "eval", "js": "document.querySelector('[data-testid=w-seatset184-route]').click()"}, {"do": "settle", "quietMs": 400, "maxMs": 3000}]
+    t["steps"] = out
+    json.dump(t, open(os.path.join(OUT, name + ".json"), "w"), indent=1)
 print("wrote", sorted(os.listdir(OUT)))

@@ -1,0 +1,31 @@
+== tip-mark [chromium] 2026-12-07 04:22:17 (load { 10.39 10.12 11.24 })
+plant up on 5594 (54 min)
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is drawn while a seat is the run's destination, and only then 29ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > takes its first measure in the next frame, not in the mount task 6ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > leaves a destination inside its own scroller to paint itself 3ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is one plate on the run, under the seats, and the marked seat paints no plate of its own 0ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is no seat: not a roving stop, and the run stays a toolbar of its seats 7ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > mounts and marks without a ResizeObserver 5ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > re-measures when any seat resizes, not only the run and the destination 8ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > measures layout boxes, so a zoom or a transform above the run scales the plate once 6ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > glides on the dock spring preset, never a literal 0ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+unit rc=0
+-- chromium 04:22:26 (load { 10.51 10.15 11.23 })
+{"engine":"chromium","before":null,"firstPress":{"to":"w-std-library","markBefore":false,"after":[718.5,32],"seat":[714.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":108,"first":627.27,"last":718.5,"travel":91.23,"between":27,"largestStep":6.72,"stepShare":0.074,"onSeat":true,"glides":true},"secondPress":{"to":"w-std-marks","markBefore":true,"after":[766.5,32],"seat":[762.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":222,"first":718.5,"last":766.5,"travel":48,"between":52,"largestStep":3.47,"stepShare":0.072,"onSeat":true,"glides":true}}
+mark demo rail -> Substrates: travel 48 px over 41 frames, 10 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 11.5 px (24.0 %), leg 342 ms -> pass | hard cell 4: last step -0.016 against the median 0.016, 5 back step(s) (-0.047, -0.016, -0.047, -0.015, -0.016) -> FAIL
+file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m10/mark10.mjs:23
+    const pts = fr.filter((f) => f.c != null).map((f) => [f.t, f.c]);
+                   ^
+
+TypeError: Cannot read properties of undefined (reading 'filter')
+    at judge (file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m10/mark10.mjs:23:20)
+    at file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m10/mark10.mjs:65:27
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:472:9)
+
+Node.js v26.0.0
+chromium rc=1
+tree clean: 677 src files equal HEAD
+== done 2026-12-07 04:22:40

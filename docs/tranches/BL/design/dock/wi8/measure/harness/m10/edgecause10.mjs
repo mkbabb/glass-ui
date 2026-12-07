@@ -31,7 +31,7 @@ const init = `(() => {
   requestAnimationFrame(tick);
 })()`;
 const out = { engine, tag, port };
-const browser = await (engine === "webkit" ? pw.webkit : pw.chromium).launch({ headless: true });
+const browser = await pw[engine].launch({ headless: true, ...(engine === "webkit" ? { executablePath: `${process.env.HOME}/Library/Caches/ms-playwright/webkit-2287/pw_run.sh` } : {}) });
 try {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: "light" });
     try {

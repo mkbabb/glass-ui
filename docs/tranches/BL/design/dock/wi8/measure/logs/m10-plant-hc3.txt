@@ -1,0 +1,16 @@
+== hc3 [chromium] 2026-12-07 04:18:36 (load { 7.84 8.72 11.19 })
+plant up on 5594 (50 min)
+OK   hc3
+applied hc3 - RU-145 hard cell 3 plant: the anchored-edge hold removed (the carrier's form of 5afae24e9's)
+-- chromium 04:18:41 (load { 7.61 8.66 11.15 })
+{"cell":"1440-fine-light","rows":"p10-edge-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":218,"firstChange":246.8,"lastChange":1412.6,"screencast":null,"consoleErrors":0}
+{"cell":"390-fine-light","rows":"p10-edge-390.wi8.chromium.390-fine-light.rows.json","strips":[],"frames":220,"firstChange":247.2,"lastChange":1407.5,"screencast":null,"consoleErrors":0}
+chromium rc=0
+reverted hc3
+tree clean: 677 src files equal HEAD
+-- judge
+p10-edge-390 chromium 390-fine-light r29-r73: fixed edge first row 0 px, largest 87.61 px at r62 -> FAIL | r28 t240 root 206.0+56.0 plate 206.0+56.0 (rest) | r29 t246 root 118.5+231.0 plate 206.0+56.0 | r30 t256 root 118.5+231.0 plate 204.2+59.5 | r31 t264 root 118.5+231.0 plate 200.9+66.2 | r32 t271 root 118.5+231.0 plate 197.1+73.9
+p10-edge-390 chromium 390-fine-light r123-r167: fixed edge first row 0 px, largest 87.59 px at r156 -> FAIL | r122 t1023 root 118.5+231.0 plate 118.5+231.0 (rest) | r123 t1031 root 206.0+56.0 plate 118.5+231.0 | r124 t1039 root 206.0+56.0 plate 119.7+228.7 | r125 t1048 root 206.0+56.0 plate 122.8+222.3 | r126 t1056 root 206.0+56.0 plate 127.3+213.4
+p10-edge-fine chromium 1440-fine-light r29-r73: fixed edge first row 0 px, largest 87.59 px at r62 -> FAIL | r28 t237 root 218.0+56.0 plate 218.0+56.0 (rest) | r29 t246 root 130.5+231.0 plate 218.0+56.0 | r30 t254 root 130.5+231.0 plate 216.8+58.5 | r31 t262 root 130.5+231.0 plate 213.7+64.7 | r32 t270 root 130.5+231.0 plate 209.4+73.2
+p10-edge-fine chromium 1440-fine-light r124-r168: fixed edge first row 0 px, largest 87.6 px at r157 -> FAIL | r123 t1029 root 130.5+231.0 plate 130.5+231.0 (rest) | r124 t1037 root 218.0+56.0 plate 130.5+231.0 | r125 t1046 root 218.0+56.0 plate 131.7+228.7 | r126 t1054 root 218.0+56.0 plate 134.7+222.7 | r127 t1062 root 218.0+56.0 plate 139.4+213.2
+== done 2026-12-07 04:18:51

@@ -18,6 +18,11 @@
 #   w-slides     RU-133: slides's form (npig DeckView.vue:212): `--dock-control-size: 2.25rem` on the default row
 #   w-curword    RU-149: a current worded seat whose word changes (a button); the run mark is its fill
 #   w-seatset184 RU-161: w-seatset with a route that drops &drop= seats (default 4) and the separator
+#   w-ringd      RU-146 (H8): daraksha's own form (SiteDock.vue:244-258 @2ae018b): compact icon seats, the current one
+#                `:active`, the ring `0 0 0 1.5px` outside the seat (11.1.2's room, O-437), or with &inset=1 daraksha's
+#                shipped `inset 0 0 0 1.5px`; buttons choose a seat; a dock that folds
+#   &reserve=live on w-atlas-preset, H8 (RU-145, hard cell 1's plant): the head row's reservation taken from the dock's
+#                live box: every frame the title's inline-end margin is the plate's painted width plus 0.5rem
 import re, sys, os
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(H, "m9", "dock-wi8.vue")).read()
@@ -46,6 +51,19 @@ const xfoFaces = [
     { id: "short", words: ["Grid"] },
     { id: "long", words: ["Grid", "Palette", "Layers", "Export"] },
 ];
+const ringdCur = ref(1);
+const ringdSeats = [Home, BookOpen, Library, Search, Settings].map((icon, i) => ({ id: `d${i}`, label: ["Home", "Reader", "Library", "Search", "Settings"][i], icon }));
+if (q.get("reserve") === "live") {
+    onMounted(() => {
+        const tick = () => {
+            const t = document.querySelector<HTMLElement>("[data-testid=w-atlas-preset-title]");
+            const pl = document.querySelector("[data-testid=w-atlas-preset] > .dock-plate");
+            if (t && pl) t.style.setProperty("--wi8-live-reserve", `${pl.getBoundingClientRect().width + 8}px`);
+            requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    });
+}
 const dropN = Math.max(1, Number(q.get("drop") ?? 4));
 const seat184 = ref<"x" | "y">("x");
 const seats184All = [Home, Search, Library, Bookmark, Settings, Layers, Palette, Filter, Table2].map((icon, i) => ({ id: `s${i}`, label: `Seat ${i}`, icon }));
@@ -186,6 +204,19 @@ cells = r'''
                 </template>
             </GlassDock>
         </template>
+        <template v-if="cell === 'w-ringd'">
+            <div style="display: flex; gap: 6px">
+                <button v-for="(p, i) in ringdSeats" :key="p.id" type="button" :data-testid="`w-ringd-pick-${i}`" @click="ringdCur = i">{{ p.label }}</button>
+            </div>
+            <GlassDock data-testid="w-ringd" aria-label="site" collapse="closed" :class="q.get('inset') ? 'wi8-ringd-inset' : 'wi8-ringd'">
+                <div class="contents" role="group" aria-label="Pages">
+                    <DockControl v-for="(p, i) in ringdSeats" :key="p.id" compact :active="i === ringdCur" :aria-label="p.label" :data-testid="`w-ringd-${i}`" @click="ringdCur = i"><component :is="p.icon" /></DockControl>
+                </div>
+                <template #collapsed>
+                    <BookOpen aria-hidden="true" />
+                </template>
+            </GlassDock>
+        </template>
 '''
 tail = "    </div>\n</template>\n"
 assert src.count(tail) == 1
@@ -200,6 +231,8 @@ style = r'''/* MEASURE-10 part H cells */
 .wi8-st-bar { display: block; flex: 1; block-size: 4px; border-radius: 2px; background: color-mix(in oklab, currentColor 15%, transparent); }
 .wi8-st-bar b { display: block; inline-size: 40%; block-size: 100%; border-radius: 2px; background: currentColor; }
 .wi8-ring { --dock-active-shadow: 0 0 0 1.5px #c2410c; }
+.wi8-ringd { --dock-active-shadow: 0 0 0 1.5px #c2410c; }
+.wi8-ringd-inset { --dock-active-shadow: inset 0 0 0 1.5px #c2410c; }
 .wi8-xfout { display: inline-flex; padding: 8px; border-radius: 12px; border: 1px solid color-mix(in oklab, currentColor 20%, transparent); }
 .wi8-xfout-face { display: flex; gap: 8px; padding: 4px 8px; white-space: nowrap; }
 .wi8-xfout-word { font: 13px/1.4 system-ui, sans-serif; }
@@ -210,5 +243,8 @@ src = src.replace("</style>", style + "</style>", 1)
 for name in ("Compass", "ChevronDown", "Gauge", "Image", "PanelTop", "SkipBack", "Repeat", "Copy", "Play", "Sun", "BarChart3", "Table2", "Filter", "SlidersHorizontal"):
     assert re.search(r"\b" + name + r",", src), name
 out = os.path.join(H, "m10", "dock-wi8.vue")
+n_live = src.count(':style="q.get(\'reserve\') ? { marginInlineEnd: \'calc(1rem + 3.25rem - 24px + 0.5rem)\' } : undefined"')
+assert n_live == 1, n_live
+src = src.replace(':style="q.get(\'reserve\') ? { marginInlineEnd: \'calc(1rem + 3.25rem - 24px + 0.5rem)\' } : undefined"', ':style="q.get(\'reserve\') === \'live\' ? { marginInlineEnd: \'var(--wi8-live-reserve, 0px)\' } : q.get(\'reserve\') ? { marginInlineEnd: \'calc(1rem + 3.25rem - 24px + 0.5rem)\' } : undefined"', 1)
 open(out, "w").write(src)
 print("wrote", out, len(src.splitlines()), "lines")

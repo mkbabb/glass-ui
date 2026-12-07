@@ -233,6 +233,19 @@ const xfoFaces = [
     { id: "short", words: ["Grid"] },
     { id: "long", words: ["Grid", "Palette", "Layers", "Export"] },
 ];
+const ringdCur = ref(1);
+const ringdSeats = [Home, BookOpen, Library, Search, Settings].map((icon, i) => ({ id: `d${i}`, label: ["Home", "Reader", "Library", "Search", "Settings"][i], icon }));
+if (q.get("reserve") === "live") {
+    onMounted(() => {
+        const tick = () => {
+            const t = document.querySelector<HTMLElement>("[data-testid=w-atlas-preset-title]");
+            const pl = document.querySelector("[data-testid=w-atlas-preset] > .dock-plate");
+            if (t && pl) t.style.setProperty("--wi8-live-reserve", `${pl.getBoundingClientRect().width + 8}px`);
+            requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    });
+}
 const dropN = Math.max(1, Number(q.get("drop") ?? 4));
 const seat184 = ref<"x" | "y">("x");
 const seats184All = [Home, Search, Library, Bookmark, Settings, Layers, Palette, Filter, Table2].map((icon, i) => ({ id: `s${i}`, label: `Seat ${i}`, icon }));
@@ -1167,7 +1180,7 @@ const stageStyle = computed(() =>
         <template v-if="ControlsDock && cell === 'w-atlas-preset'">
             <article class="wi8-plate" data-testid="w-atlas-plate">
                 <header class="wi8-plate-header">
-                    <div class="wi8-plate-title" data-testid="w-atlas-preset-title" :style="q.get('reserve') ? { marginInlineEnd: 'calc(1rem + 3.25rem - 24px + 0.5rem)' } : undefined">{{ q.get('reserve') ? "Share of households with fixed broadband at 100/20 Mbps or faster, by county and year, 2019 to 2025" : "Wages by region, 2019 to 2025" }}</div>
+                    <div class="wi8-plate-title" data-testid="w-atlas-preset-title" :style="q.get('reserve') === 'live' ? { marginInlineEnd: 'var(--wi8-live-reserve, 0px)' } : q.get('reserve') ? { marginInlineEnd: 'calc(1rem + 3.25rem - 24px + 0.5rem)' } : undefined">{{ q.get('reserve') ? "Share of households with fixed broadband at 100/20 Mbps or faster, by county and year, 2019 to 2025" : "Wages by region, 2019 to 2025" }}</div>
                     <div class="wi8-plate-controls" data-figure-dock-seat data-tools-seat="end">
                         <div class="wi8-plate-view">
                             <div class="wi8-plate-key" data-testid="w-atlas-preset-legend">
@@ -1334,6 +1347,19 @@ const stageStyle = computed(() =>
                 </template>
             </GlassDock>
         </template>
+        <template v-if="cell === 'w-ringd'">
+            <div style="display: flex; gap: 6px">
+                <button v-for="(p, i) in ringdSeats" :key="p.id" type="button" :data-testid="`w-ringd-pick-${i}`" @click="ringdCur = i">{{ p.label }}</button>
+            </div>
+            <GlassDock data-testid="w-ringd" aria-label="site" collapse="closed" :class="q.get('inset') ? 'wi8-ringd-inset' : 'wi8-ringd'">
+                <div class="contents" role="group" aria-label="Pages">
+                    <DockControl v-for="(p, i) in ringdSeats" :key="p.id" compact :active="i === ringdCur" :aria-label="p.label" :data-testid="`w-ringd-${i}`" @click="ringdCur = i"><component :is="p.icon" /></DockControl>
+                </div>
+                <template #collapsed>
+                    <BookOpen aria-hidden="true" />
+                </template>
+            </GlassDock>
+        </template>
     </div>
 </template>
 
@@ -1419,6 +1445,8 @@ const stageStyle = computed(() =>
 .wi8-st-bar { display: block; flex: 1; block-size: 4px; border-radius: 2px; background: color-mix(in oklab, currentColor 15%, transparent); }
 .wi8-st-bar b { display: block; inline-size: 40%; block-size: 100%; border-radius: 2px; background: currentColor; }
 .wi8-ring { --dock-active-shadow: 0 0 0 1.5px #c2410c; }
+.wi8-ringd { --dock-active-shadow: 0 0 0 1.5px #c2410c; }
+.wi8-ringd-inset { --dock-active-shadow: inset 0 0 0 1.5px #c2410c; }
 .wi8-xfout { display: inline-flex; padding: 8px; border-radius: 12px; border: 1px solid color-mix(in oklab, currentColor 20%, transparent); }
 .wi8-xfout-face { display: flex; gap: 8px; padding: 4px 8px; white-space: nowrap; }
 .wi8-xfout-word { font: 13px/1.4 system-ui, sans-serif; }

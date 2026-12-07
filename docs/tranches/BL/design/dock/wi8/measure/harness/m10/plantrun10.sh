@@ -6,7 +6,9 @@
 # printed with the judges; a WebKit cell over 12 ms is void (RU-150), its reading printed, not counted. The cells and
 # judges the tenth's rulings change are in this file's tables (m10's judges where a ruling restates one). Everything
 # else as m9m/plantrunm.sh's header says. `tip-<plant>` reads <plant>'s cells, side cells and judges with nothing applied;
-# PLANT_CELLS overrides the probe cells. Below, the ninth's header:
+# PLANT_CELLS overrides the probe cells. H8 adds hc3 (edge10), hc6 (the overlay unit), cand-ru143 (law10's hard cell 4),
+# g4-scroll's reach in law 7's form (law10), mark10 beside mark8, and cells10's o427 and xfout for g4-openseat and
+# xf-outguard. Below, the ninth's header:
 set -u
 H="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; L="$H/../logs"; R="$H/../rows"; T=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip; G=~/.claude/guard/guarded
 W=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8
@@ -24,6 +26,7 @@ probe_cells() { case "$1" in
   g2-whole-never) echo "p3-fold-many-coarse p3-fold-many-c360";; g2-whole-length|g2-room) echo p5-many-lift-fine;; g4-openseat) echo p3-seat-fine;;
   g2-nocut) echo "p3-fold-outlet-fine p3-region-fine";; g2-facehalf) echo "p3-fold-pill-fine p3-fold-rim-coarse p3-fold-ctl-te-parent-coarse";;
   s6-words) echo p6-words-fine;; fill1) echo "p10-curword-fine p6-words-fine";; s6-nogate) echo p9-press-fine;;
+  hc3) echo "p10-edge-fine p10-edge-390";; cand-ru143) echo "p10-edge-fine p9-persist-fine";;
   *) echo "";; esac; }
 side_cmd() { local E="$2"; case "$1" in
   g1-linger) echo "node m9/h1.mjs 5594 m10-plant-g1-linger --engine $E --only k";;
@@ -52,17 +55,21 @@ side_cmd() { local E="$2"; case "$1" in
   dark|s3-nodark) echo "node s9/level9.mjs 5594 m10-plant-$1 --engine $E";;
   s3-moresel) echo "node m10/level10.mjs 5594 m10-plant-$1 --engine $E | node -e 'let s=\"\";process.stdin.on(\"data\",d=>s+=d).on(\"end\",()=>{const o=JSON.parse(s);for(const r of o.rows)console.log(r.id,\"want\",r.want,\"level\",r.level,r.ok?\"ok\":\"FAIL\");console.log(\"level10:\",JSON.stringify(o.summary))})'";;
   fold) echo "node s8/fold8b.mjs 5594 m10-fold --engine $E";;
-  mark) echo "node s8/mark8.mjs 5594 m10-mark --engine $E";;
+  mark) echo "node s8/mark8.mjs 5594 m10-mark --engine $E; node m10/mark10.mjs 5594 m10-plant-mark --engine $E";;
+  g4-openseat) echo "node m10/cells10.mjs 5594 m10-plant-g4-openseat --engine $E --only o427";;
+  xf-outguard) echo "node m10/cells10.mjs 5594 m10-plant-xf-outguard --engine $E --only xfout";;
   *) echo "";; esac; }
 unit_cmd() { case "$1" in
   g1-lift|g1-presshold|g1-frompress) echo "tests/components/custom/dock/GlassDock.posture.test.ts -t G-1";;
   mark) echo "tests/components/custom/dock/GlassDock.run-mark.test.ts";;
+  hc6) echo "tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts";;
   g14-rmclock) echo "tests/components/custom/dock/GlassDock.motion-parity.test.ts";;
   *) echo "";; esac; }
 judge() { local F; F=$(ls "$R/m10-plant-$P"/*.rows.json 2>/dev/null); [ -z "$F" ] && return; case "$K" in
   g2-clock|g3-hold|g10-rm|g2-laneinset|g2-nocut|g2-facehalf) for E in chromium webkit; do echo "-- judge8 $E"; node "$H/m8/judge8.mjs" $(ls "$R/m10-plant-$P"/*.$E.*.rows.json 2>/dev/null); done;;
   g2-step|g9-scope|g9-three) for E in chromium webkit; do echo "-- op9 $E"; node "$H/m9/op9.mjs" $(ls "$R/m10-plant-$P"/*.$E.*.rows.json 2>/dev/null); done;;
-  g4-snap2|g4-scroll) node "$H/m3/seat4.mjs" $F; node "$H/m6/read6.mjs" $F;;
+  g4-snap2) node "$H/m3/seat4.mjs" $F; node "$H/m6/read6.mjs" $F;;
+  g4-scroll) node "$H/m3/seat4.mjs" $F; node "$H/m6/read6.mjs" $F; node "$H/m10/law10.mjs" --q seat#0.x,seat#1.x,seat#2.x,seat#3.x,seat#4.x,seat#5.x,seat#6.x,seat#7.x $F;;
   g2-room) node "$H/m6/read6.mjs" $F; node "$H/m8/judge8.mjs" $F;;
   g4-ghost|s6-words|fill1) node "$H/m10/ink10.mjs" $F; node "$H/m6/read6.mjs" $F;;
   g6-flow) node "$H/m7/g6c.mjs" $F;;
@@ -70,6 +77,8 @@ judge() { local F; F=$(ls "$R/m10-plant-$P"/*.rows.json 2>/dev/null); [ -z "$F" 
   s6-nogate) node "$H/m9/g6d.mjs" $F;;
   g2-curve) node "$H/m6/read6.mjs" $F; node "$H/m9/corner9.mjs" $F;;
   g2-lane) node "$H/m10/lane10.mjs" $F;;
+  hc3) node "$H/m10/edge10.mjs" $F;;
+  cand-ru143) node "$H/m10/law10.mjs" --q plate.l,plate.r,persistent.x,pend.x $F;;
   *) node "$H/m6/read6.mjs" $F;;
   esac; }
 scen() { for d in scenarios-m10 scenarios-m9 scenarios-m6 scenarios-m5 scenarios-m3; do [ -f "$H/$d/$1.json" ] && { echo "$d/$1.json"; return; }; done; echo "MISSING-$1"; }

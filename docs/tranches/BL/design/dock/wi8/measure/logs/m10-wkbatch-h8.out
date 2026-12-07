@@ -1,0 +1,99 @@
+[guarded] waiting for the 'webkit' lock
+edgecause webkit: root place per change from the document's start:
+  t 155 ms  x 462.5  w 56  clientWidth 1440  fonts loading  resize callbacks 0
+  t 186 ms  x 477.77  w 56  clientWidth 1440  fonts loaded  resize callbacks 1
+  open's first frame: root x 477.77 w 231, plate x 462.5 w 56 (inset 0px 190.265625px 0px -15.265625px), plate left off the root's by -15.27 px
+conc w-seat folded: start 0 end 0 (cross 0/0), r 28, plate 102x56, w-seat-home .. face, padding block 8px inline 8px -> pass
+conc w-seat open: start 4 end 4 (cross 0/0), r 28, plate 327x56, w-seat-home .. w-seat-settings, padding block 8px inline 12px -> FAIL
+conc w-vert folded: start 0 end 0 (cross 0/0), r 29, plate 64x58, face .. face, padding block 12px inline 12px -> pass
+conc w-vert open: start -4 end -4 (cross 0/0), r 32, plate 64x152, Home .. Library, padding block 8px inline 12px -> FAIL
+conc w-cockpit folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 4px inline 4px -> pass
+conc w-cockpit open: start 2 end 2 (cross 0/0), r 26, plate 160x52, Table .. Chart, padding block 4px inline 6px -> FAIL
+conc w-blockpad folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 6px inline 6px -> pass
+conc w-blockpad open: start 6 end 6 (cross 0/0), r 26, plate 160x52, Home .. Library, padding block 6px inline 12px -> FAIL
+conc w-ctl folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 4px inline 4px -> pass
+conc w-ctl open: start 0 end 0 (cross 0/0), r 26, plate 208x52, Table .. Panel, padding block 4px inline 4px -> pass
+conc demo-rail open: start -4 end -4 (cross 0/0), r 32, plate 64x653, Foundations .. Open the configurator, padding block 8px inline 12px -> FAIL
+glyph w-seat: 6 icon seats, seat 40 (--dock-control-size 40), glyph 36 against .9 of it, 36; worst Home 0 px -> pass
+glyph w-slides: 3 icon seats, seat 36 (--dock-control-size 36), glyph 36 against .9 of it, 32.4; worst Previous 3.6 px -> FAIL
+glyph w-vert: 3 icon seats, seat 40 (--dock-control-size 40), glyph 36 against .9 of it, 36; worst Home 0 px -> pass
+glyph w-cockpit: 3 icon seats, seat 44 (--dock-control-size 44), glyph 39.59 against .9 of it, 39.6; worst Table -0.01 px -> pass
+glyph w-ctl: 4 icon seats, seat 44 (--dock-control-size 44), glyph 22 against .5 of it, 22; worst Table 0 px -> pass
+o427 w-seat: largest width change 0.00 px (none) over 5 choices -> pass
+o427 w-trigr: largest width change 0.00 px (none) over 6 choices; marks past their seat 0 of 2 -> pass
+o427 w-ha: largest width change 2.79 px (w-ha-rooms after rooms) over 5 choices; marks past their seat 0 of 0 -> FAIL
+o427 w-ha&chev=ha: largest width change 30.79 px (w-ha-rooms after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+rail w-arail (hover: none true): rest open 68.0x272.0 | collapse() open 68.0x272.0 | expand() open 68.0x272.0 | 6.5 s later open 68.0x272.0; want open, folded, open, open -> FAIL
+xfout: rest host 205 px, reserve 187px (faces 42, 187); to long: host 205..205 over 55 frames, reserve 187px | to short: host 205..205 over 55 frames, reserve 187px; largest change 0.00 px -> pass
+ringd open: 56 frames with a current seat (Reader), shadows rgb(194, 65, 12) 0px 0px 0px 1.5px; the seat itself cut on 4; the ring cut on a whole seat on 5 (first t 1 by dock-layer, 1.5 px; worst 1.5 px) -> FAIL
+ringd current changes: 55 frames with a current seat (Search), shadows rgba(194, 65, 12, 0) 0px 0px 0px 0.000079px / rgba(194, 65, 12, 0.02) 0px 0px 0px 0.027054px / rgba(194, 65, 12, 0.082) 0px 0px 0px 0.124565px / rgba(194, 65, 12, 0.235) 0px 0px 0px 0.354881px / rgba(194, 65, 12, 0.447) 0px 0px 0px 0.672703px / rgba(194, 65, 12, 0.643) 0px 0px 0px 0.964642px / rgba(194, 65, 12, 0.76) 0px 0px 0px 1.143962px / rgba(194, 65, 12, 0.863) 0px 0px 0px 1.295643px / rgba(194, 65, 12, 0.92) 0px 0px 0px 1.379735px / rgba(194, 65, 12, 0.96) 0px 0px 0px 1.439052px / rgba(194, 65, 12, 0.984) 0px 0px 0px 1.473949px / rgba(194, 65, 12, 0.996) 0px 0px 0px 1.494671px / rgb(194, 65, 12) 0px 0px 0px 1.5px; the seat itself cut on 0; the ring cut on a whole seat on 0 -> pass
+hc1 w-atlas-preset head row: open 74 frames, largest move 0 px | fold 74 frames, largest move 0 px -> pass; out-of-flow docks: cannot fail on this build
+hc1 w-atlas-preset head row (&reserve=live): open 73 frames, largest move 46 px (title at 425 ms) | fold 73 frames, largest move 0 px -> FAIL; out-of-flow docks: cannot fail on this build
+ringd open: 56 frames with a current seat (Reader), shadows rgb(194, 65, 12) 0px 0px 0px 1.5px inset; the seat itself cut on 4; the ring cut on a whole seat on 0 -> pass
+ringd current changes: 56 frames with a current seat (Reader, Search), shadows rgb(194, 65, 12) 0px 0px 0px 1.5px inset / rgba(0, 0, 0, 0) 0px 0px 0px 0px inset / rgba(194, 65, 12, 0.016) 0px 0px 0px 0.02369px ins / rgba(194, 65, 12, 0.082) 0px 0px 0px 0.124565px in / rgba(194, 65, 12, 0.247) 0px 0px 0px 0.373064px in / rgba(194, 65, 12, 0.447) 0px 0px 0px 0.672703px in / rgba(194, 65, 12, 0.643) 0px 0px 0px 0.964642px in / rgba(194, 65, 12, 0.79) 0px 0px 0px 1.181816px ins / rgba(194, 65, 12, 0.863) 0px 0px 0px 1.295643px in / rgba(194, 65, 12, 0.92) 0px 0px 0px 1.379735px ins / rgba(194, 65, 12, 0.96) 0px 0px 0px 1.439052px ins / rgba(194, 65, 12, 0.984) 0px 0px 0px 1.473949px in / rgba(194, 65, 12, 0.996) 0px 0px 0px 1.493958px in; the seat itself cut on 0; the ring cut on a whole seat on 0 -> pass
+figure-tools 1440 [["Revenue tools","folded","glyph",40,40,36,36,[102,56],"listed: a persistent seat beside the face, a short bar by choice 37",null,9.8],["Headcount tools","folded","glyph",40,40,36,36,[102,56],"listed: a persistent seat beside the face, a short bar by choice 37",null,9.8],["Churn tools","folded","glyph",40,40,36,36,[102,56],"listed: a persistent seat beside the face, a short bar by choice 37",null,9.8]]
+pill 1440 [["Pill","folded","glyph",40,40,36,36,[56,56],"pass",null,12.72]]
+chrome 1440 [["App","folded","glyph",40,40,36,36,[56,56],"pass",null,12.72]]
+nav 1440 [["Site","open","empty",null,null,null,null,[490.44,56],null,null,null]]
+rail 1440 [["Sections","folded","empty",0,0,null,null,[68,179],null,null,null]]
+canvas-tools 1440 [["Canvas tools","folded","composed",43.3,40,null,null,[124.3,56],null,null,null]]
+transport 1440 [["Transport","folded","composed",100,40,null,null,[162,56],null,null,null]]
+pager 1440 [["Pages","open","empty",null,null,null,null,[272,56],null,null,null]]
+corner-controls 1440 [["Page controls","open","empty",null,null,null,null,[125.97,56],null,null,null]]
+action-row 1440 [["Stylesheet actions","open","empty",null,null,null,null,[256.05,56],null,null,null]]
+w-pill 1440 [["pill","folded","glyph",40,40,36,36,[56,56],"pass",null,11.96]]
+w-card 1440 [["card","folded","glyph",40,40,36,36,[56,56],"pass",null,11.96]]
+w-rounded 1440 [["rounded","folded","empty",40,40,null,null,[56,56],null,null,null]]
+w-vert 1440 [["vertical","folded","glyph",40,34,36,36,[64,58],"FAIL","FAIL: 64.0 by 58.0, RU-154 asks 56 by 56",11.95]]
+figure-tools 390 [["Revenue tools","folded","glyph",44,44,39.59,39.59,[110,60],"listed: a persistent seat beside the face, a short bar by choice 37",null,9.79],["Headcount tools","folded","glyph",44,44,39.59,39.59,[110,60],"listed: a persistent seat beside the face, a short bar by choice 37",null,9.79],["Churn tools","folded","glyph",44,44,39.59,39.59,[110,60],"listed: a persistent seat beside the face, a short bar by choice 37",null,9.79]]
+pill 390 [["Pill","folded","glyph",44,44,39.59,39.59,[60,60],"pass",null,12.7]]
+chrome 390 [["App","folded","glyph",44,44,39.59,39.59,[60,60],"pass",null,12.7]]
+nav 390 [["Site","open","empty",null,null,null,null,[243.97,60],null,null,null]]
+rail 390 [["Sections","open","empty",null,null,null,null,[68,445],null,null,null]]
+canvas-tools 390 [["Canvas tools","folded","composed",44,44,null,null,[129,60],null,null,null]]
+transport 390 [["Transport","folded","composed",92.38,44,null,null,[158.38,60],null,null,null]]
+pager 390 [["Pages","open","empty",null,null,null,null,[276,60],null,null,null]]
+corner-controls 390 [["Page controls","open","empty",null,null,null,null,[117.78,60],null,null,null]]
+action-row 390 [["Stylesheet actions","open","empty",null,null,null,null,[234.97,60],null,null,null]]
+w-pill 390 [["pill","folded","glyph",44,44,39.59,39.59,[60,60],"pass",null,11.93]]
+w-card 390 [["card","folded","glyph",44,44,39.59,39.59,[60,60],"pass",null,11.93]]
+w-rounded 390 [["rounded","open","empty",null,null,null,null,[172,60],null,null,null]]
+w-vert 390 [["vertical","folded","glyph",43.97,37.39,39.59,39.59,[67.97,61.39],"FAIL","FAIL: 68.0 by 61.4, RU-154 asks 60 by 60",11.97]]
+{"engine":"webkit","tag":"h8-tip","pass":true,"trig":{"1440 fine":{"trigger":[66.25,40],"seat":[40,40],"padInline":8,"tabPad":12,"pass":true,"padding":"printed, not judged (RU-154: RU-99 keeps 8): 8 against the tab's 12"},"390 coarse":{"trigger":[61.45,44],"seat":[44,44],"padInline":8,"tabPad":12,"pass":true,"padding":"printed, not judged (RU-154: RU-99 keeps 8): 8 against the tab's 12"}},"bad":[]}
+mark demo rail -> Substrates: travel 48 px over 47 frames, 11 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 10.98 px (22.9 %), leg 219 ms -> pass | hard cell 4: last step -0.016 against the median 0.016, 8 back step(s) (-0.016, -0.016, -0.015, -0.031, -0.016, -0.016, -0.015, -0.016) -> FAIL
+mark demo rail -> Forms: travel 96 px over 51 frames, 13 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 25.78 px (26.9 %), leg 216 ms -> pass | hard cell 4: last step -0.016 against the median 0.016, 11 back step(s) (-0.015, -0.032, -0.046, -0.032, -0.047, -0.031, -0.015, -0.016, -0.016, -0.015, -0.016) -> FAIL
+mark w-std -> w-std-library: travel 91.23 px over 53 frames, 13 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 15.29 px (16.8 %), leg 197 ms -> pass | hard cell 4: last step -0.016 against the median 0.016, 11 back step(s) (-0.015, -0.032, -0.046, -0.032, -0.031, -0.047, -0.015, -0.016, -0.016, -0.015, -0.016) -> FAIL
+mark w-std -> w-std-marks: travel 48 px over 58 frames, 13 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 8.72 px (18.2 %), leg 217 ms -> pass | hard cell 4: last step -0.016 against the median 0.016, 8 back step(s) (-0.016, -0.016, -0.015, -0.016, -0.031, -0.016, -0.015, -0.016) -> FAIL
+rail light Regions oklab(0 0 0 / 0.1) 1.248
+rail dark Regions oklab(1 0 0 / 0.1) 1.301
+canvas-tools light Grid oklab(0 0 0 / 0.1) 1.248
+canvas-tools light Draw oklab(0 0 0 / 0.1) 1.248
+canvas-tools dark Grid oklab(1 0 0 / 0.1) 1.301
+canvas-tools dark Draw oklab(1 0 0 / 0.1) 1.301
+loose light Layers color(srgb 0.203993 0.148252 0.08296 / 0.18) 1.417
+loose light Grid rgba(0, 0, 0, 0) 1
+loose dark Layers oklab(0.926152 0.001586 0.006089 / 0.14) 1.362
+loose dark Grid rgba(0, 0, 0, 0) 1
+{"cell":"1440-fine-light","rows":"p9-persist-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":124,"firstChange":235,"lastChange":1630,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p9-persist-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":125,"firstChange":241,"lastChange":1647,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p10-kfedge-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":116,"firstChange":184,"lastChange":1519,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p10-kfedge-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":115,"firstChange":184,"lastChange":1477,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":212,"firstChange":214,"lastChange":3103,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":202,"firstChange":218,"lastChange":2934,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":152,"firstChange":67,"lastChange":2094,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":151,"firstChange":64,"lastChange":2070,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-seatset-rm.wi8.webkit.1440-fine-light-rm.rows.json","strips":[],"frames":143,"firstChange":224,"lastChange":1942,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-seatset-rm.wi8.webkit.1440-fine-light-rm.rows.json","strips":[],"frames":144,"firstChange":220,"lastChange":1962,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p10-seatset184-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":150,"firstChange":215,"lastChange":2077,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p10-seatset184-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":150,"firstChange":228,"lastChange":2080,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p10-seatset184-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":97,"firstChange":66,"lastChange":1184,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p10-seatset184-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":97,"firstChange":63,"lastChange":1177,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p9-press-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":368,"firstChange":222,"lastChange":6106,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p9-press-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":367,"firstChange":220,"lastChange":6100,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":229,"firstChange":64,"lastChange":3285,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":233,"firstChange":63,"lastChange":3356,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p10-edge-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":117,"firstChange":236,"lastChange":1527,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p10-edge-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":115,"firstChange":236,"lastChange":1485,"screencast":null,"consoleErrors":0}
+{"cell":"390-fine-light","rows":"p10-edge-390.wi8.webkit.390-fine-light.rows.json","strips":[],"frames":110,"firstChange":166,"lastChange":1411,"screencast":null,"consoleErrors":0}
+{"cell":"390-fine-light","rows":"p10-edge-390.wi8.webkit.390-fine-light.rows.json","strips":[],"frames":112,"firstChange":171,"lastChange":1436,"screencast":null,"consoleErrors":0}
+wkbatch rc=1

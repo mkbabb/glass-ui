@@ -1,0 +1,32 @@
+== hc6 [chromium] 2026-12-07 04:19:01 (load { 9.48 9.06 11.24 })
+plant up on 5594 (51 min)
+OK   hc6
+applied hc6 - RU-145 hard cell 6 plant: the close on the hiding edge removed (participation.ts's collapse watch)
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a dropdown opened from a seat closes on collapse() 37ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from a seat closes on collapse() 9ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > an expand opens nothing back, and an open overlay on an expanded dock stays open 10ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a select opened from a seat closes on collapse() 68ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a collapse with focus inside a seat's menu hands focus to the summary 62ms
+   → expected true to be false // Object.is equality
+ ✓ tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from #persistent stays open, and keeps focus, through a collapse 47ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a dropdown opened from a seat closes on collapse()
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from a seat closes on collapse()
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > an expand opens nothing back, and an open overlay on an expanded dock stays open
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a select opened from a seat closes on collapse()
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a collapse with focus inside a seat's menu hands focus to the summary
+AssertionError: expected true to be false // Object.is equality
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed (6)
+unit rc=0
+reverted hc6
+tree clean: 677 src files equal HEAD
+== done 2026-12-07 04:19:11

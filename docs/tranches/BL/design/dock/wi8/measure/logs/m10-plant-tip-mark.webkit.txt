@@ -1,0 +1,11 @@
+== tip-mark [webkit] 2026-12-07 05:28:50 (load { 13.63 12.85 13.53 })
+plant up on 5594 (3 min)
+-- webkit 05:28:54 (load { 12.86 12.70 13.47 })
+{"engine":"webkit","before":null,"firstPress":{"to":"w-std-library","markBefore":false,"after":[718.5,32],"seat":[714.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":53,"first":627.27,"last":718.5,"travel":91.23,"between":13,"largestStep":12.62,"stepShare":0.138,"onSeat":true,"glides":true},"secondPress":{"to":"w-std-marks","markBefore":true,"after":[766.5,32],"seat":[762.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":116,"first":718.5,"last":766.5,"travel":48,"between":26,"largestStep":6.68,"stepShare":0.139,"onSeat":true,"glides":true}}
+mark demo rail -> Substrates: travel 48 px over 50 frames, 12 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 13.19 px (27.5 %), leg 221 ms -> pass | hard cell 4: last step -0.016 against the median 0.016, 8 back step(s) (-0.016, -0.016, -0.031, -0.015, -0.016, -0.016, -0.015, -0.016) -> FAIL
+mark demo rail -> Forms: travel 96 px over 52 frames, 13 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 23.21 px (24.2 %), leg 216 ms -> pass | hard cell 4: last step -0.016 against the median 0.016, 11 back step(s) (-0.015, -0.032, -0.046, -0.032, -0.047, -0.015, -0.031, -0.016, -0.016, -0.015, -0.016) -> FAIL
+mark w-std -> w-std-library: travel 91.23 px over 53 frames, 13 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 13.07 px (14.3 %), leg 200 ms -> pass | hard cell 4: last step -0.016 against the median 0.016, 11 back step(s) (-0.015, -0.032, -0.046, -0.032, -0.047, -0.031, -0.015, -0.016, -0.016, -0.015, -0.016) -> FAIL
+mark w-std -> w-std-marks: travel 48 px over 58 frames, 13 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 7.11 px (14.8 %), leg 216 ms -> pass | hard cell 4: last step -0.016 against the median 0.016, 9 back step(s) (-0.016, -0.016, -0.015, -0.016, -0.015, -0.016, -0.016, -0.015, -0.016) -> FAIL
+webkit rc=0
+tree clean: 677 src files equal HEAD
+== done 2026-12-07 05:29:16

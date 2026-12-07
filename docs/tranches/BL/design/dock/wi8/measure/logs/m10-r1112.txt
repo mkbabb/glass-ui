@@ -1,0 +1,187 @@
+== release/11.1.2 at 7d760cd5441553f46b6e227be7e5dde9fc4edc2a, 2026-12-07 04:24:51 (load { 11.40 10.43 11.15 })
+ ✓ tests/components/custom/dock/GlassDock.persistent-hover.test.ts > a pointer resting on a folded dock's persistent end > leaves the dock folded past the wait, and the switch takes the first click 573ms
+ ✓ tests/components/custom/dock/GlassDock.collapse-closes-overlays.r1112.test.ts > GlassDock — the collapse closes what its seats opened > a dropdown opened from a seat closes on collapse() 47ms
+ ✓ tests/components/custom/dock/GlassDock.collapse-closes-overlays.r1112.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from a seat closes on collapse() 13ms
+ ✓ tests/components/custom/dock/GlassDock.collapse-closes-overlays.r1112.test.ts > GlassDock — the collapse closes what its seats opened > an expand opens nothing back, and an open overlay on an expanded dock stays open 19ms
+ ✓ tests/components/custom/dock/GlassDock.collapse-closes-overlays.r1112.test.ts > GlassDock — the collapse closes what its seats opened > a select opened from a seat closes on collapse() 68ms
+ ✓ tests/components/custom/dock/GlassDock.collapse-closes-overlays.r1112.test.ts > GlassDock — the collapse closes what its seats opened > a collapse with focus inside a seat's menu hands focus to the summary 57ms
+ ✓ tests/components/custom/dock/GlassDock.collapse-closes-overlays.r1112.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from #persistent stays open, and keeps focus, through a collapse 45ms
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.r1112.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from #collapsed closes on expand() 8ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.r1112.test.ts > GlassDock — the collapse closes what its seats opened > a tooltip closes on the edge that hides its trigger: #collapsed on expand(), a seat on collapse() 8ms
+   → expected true to be false // Object.is equality
+ ✓ tests/components/custom/dock/GlassDock.persistent-hover.test.ts > a pointer resting on a folded dock's persistent end > counts the plate around the end as the end: the rim above the switch, the pad 368ms
+ × tests/components/custom/dock/GlassDock.persistent-hover.test.ts > a hover elsewhere on the folded dock opens it > the folded face, after the wait 119ms
+   → expected false to be true // Object.is equality
+ × tests/components/custom/dock/GlassDock.persistent-hover.test.ts > a hover elsewhere on the folded dock opens it > the plate around the face, after the wait 125ms
+   → expected false to be true // Object.is equality
+ × tests/components/custom/dock/GlassDock.shadow-root-press.test.ts > GlassDock — a dock inside a shadow root > keeps its posture on a press on its own seat 106ms
+   → a seat press is inside the dock: expected false to be true // Object.is equality
+ ✓ tests/components/custom/dock/GlassDock.shadow-root-press.test.ts > GlassDock — a dock inside a shadow root > folds on a press outside it 87ms
+ × tests/components/custom/dock/GlassDock.persistent-hover.test.ts > the two crossings > on the end, then onto the face: it opens a wait after that move 301ms
+   → expected false to be true // Object.is equality
+ × tests/components/custom/dock/GlassDock.persistent-hover.test.ts > the two crossings > on the face, then onto the end inside the wait: it stays folded 380ms
+   → expected false to be true // Object.is equality
+ × tests/components/custom/dock/GlassDock.persistent-hover.test.ts > the two crossings > a press on the switch, then a move onto the face, opens it 248ms
+   → expected false to be true // Object.is equality
+ × tests/components/custom/dock/GlassDock.persistent-hover.test.ts > what stays as it was > a dock whose folded face is its persistent seats opens on a hover over them 126ms
+   → expected false to be true // Object.is equality
+ ✓ tests/components/custom/dock/GlassDock.persistent-hover.test.ts > what stays as it was > keyboard focus on a persistent seat opens the dock at once (Tab reaches all) 6ms
+ × tests/components/custom/dock/GlassDock.persistent-hover.test.ts > what stays as it was > a dock folded under the pointer is not reopened by its moves 124ms
+   → expected false to be true // Object.is equality
+ ✓ tests/components/custom/dock/GlassDock.persistent-hover.test.ts > what stays as it was > a leave inside the wait opens nothing 205ms
+ × tests/components/custom/dock/GlassDock.persistent-hover.test.ts > a vertical dock > reads the persistent end's part along its column 305ms
+   → expected false to be true // Object.is equality
+ FAIL  tests/components/custom/dock/useDockSpring.frame-cap.test.ts [ tests/components/custom/dock/useDockSpring.frame-cap.test.ts ]
+Error: Failed to resolve import "@glass/composables/motion/spring/exitClock" from "tests/components/custom/dock/useDockSpring.frame-cap.test.ts". Does the file exist?
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.r1112.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from #collapsed closes on expand()
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.r1112.test.ts > GlassDock — the collapse closes what its seats opened > a tooltip closes on the edge that hides its trigger: #collapsed on expand(), a seat on collapse()
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > a hover elsewhere on the folded dock opens it > the folded face, after the wait
+AssertionError: expected false to be true // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > a hover elsewhere on the folded dock opens it > the plate around the face, after the wait
+AssertionError: expected false to be true // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > the two crossings > on the end, then onto the face: it opens a wait after that move
+AssertionError: expected false to be true // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > the two crossings > on the face, then onto the end inside the wait: it stays folded
+AssertionError: expected false to be true // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > the two crossings > a press on the switch, then a move onto the face, opens it
+AssertionError: expected false to be true // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > what stays as it was > a dock whose folded face is its persistent seats opens on a hover over them
+AssertionError: expected false to be true // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > what stays as it was > a dock folded under the pointer is not reopened by its moves
+AssertionError: expected false to be true // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.persistent-hover.test.ts > a vertical dock > reads the persistent end's part along its column
+AssertionError: expected false to be true // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.shadow-root-press.test.ts > GlassDock — a dock inside a shadow root > keeps its posture on a press on its own seat
+AssertionError: a seat press is inside the dock: expected false to be true // Object.is equality
+ Test Files  4 failed (4)
+      Tests  11 failed | 11 passed (22)
+-- the tests both trees hold, in form (release/11.1.2 against the tenth's tree)
+tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts: 79 line(s) differ
+21,26d20
+<     Tooltip,
+<     TooltipContent,
+<     TooltipProvider,
+<     TooltipTrigger,
+< } from "@glass/components/tooltip";
+< import {
+220,292d213
+<     });
+< 
+<     // 11.1.2: `#collapsed` is the face the expand takes away, so what it opened
+<     // closes on the expand. RED on 11.1.1: nothing closed an overlay opened from the
+<     // collapsed face, and a tooltip passed no close at all, so keyframes' seal kept its
+<     // tooltip open through a hover open (Playwright WebKit).
+<     it("a popover opened from #collapsed closes on expand()", async () => {
+<         const dock = ref<InstanceType<typeof GlassDock> | null>(null);
+<         const popOpen = ref(false);
+<         const Host = defineComponent(() => () =>
+<             h(GlassDock, { ref: dock, collapse: "closed" }, {
+<                 default: () => [h(DockControl, { "aria-label": "Seat" }, () => "S")],
+<                 collapsed: () =>
+<                     h(
+<                         Popover,
+<                         { open: popOpen.value, "onUpdate:open": (v: boolean) => (popOpen.value = v) },
+<                         () => [
+<                             h(DockTrigger, { for: "popover", "aria-label": "Seal" }, () => "S"),
+<                             h(PopoverContent, { "aria-label": "Seal" }, () => "panel"),
+<                         ],
+<                     ),
+<             }),
+<         );
+<         mounted.push(mount(Host, { attachTo: document.body }));
+<         await settle();
+<         popOpen.value = true;
+<         await settle();
+<         expect(dock.value!.expanded).toBe(false);
+<         expect(popOpen.value).toBe(true);
+< 
+<         dock.value!.expand();
+<         await settle();
+tests-visual/release-11-0-2.spec.ts: 154 line(s) differ
+64a65,67
+> // W-I.8 RU-104: the coarse projects, Chromium's and WebKit 2287's (webkit-2287.config.ts).
+> const COARSE = new Set(["coarse-touch", "webkit-touch"]);
+> 
+159c162
+<         const touch = info.project.name === "coarse-touch";
+---
+>         const touch = COARSE.has(info.project.name);
+326c329
+<     if (info.project.name === "coarse-touch") await summary.tap();
+---
+>     if (COARSE.has(info.project.name)) await summary.tap();
+582c585
+<         const touch = info.project.name === "coarse-touch";
+---
+>         const touch = COARSE.has(info.project.name);
+632c635
+<         const touch = info.project.name === "coarse-touch";
+---
+>         const touch = COARSE.has(info.project.name);
+667,668c670,678
+< test("fill · the light scheme's seat fills are the plate rungs", async ({ page }, info) => {
+<     test.skip(info.project.name === "coarse-touch", "hover is a fine-pointer read");
+---
+> // W-I.8 RU-92 (RU-94): the guard that O-269's dark change left 11.0.2's light fills alone,
+> // restated to the ruled light fills. RU-56 and RU-68 made a seat's fills the dock's own ink:
+> // the hovered seat's computed fill is the dock's computed ink at the hover step, and the
+> // selected tab's at the current step, each mixed here from the literal ink (6.5 % and 10 % in
+> // light, S4's steps by RU-94 as folded). Any drift from the ruled steps fails it, the force it had.
+> const LIGHT_HOVER_STEP = 6.5;
+> const LIGHT_CURRENT_STEP = 10;
+> test("fill · the light scheme's seat fills are the dock's ink at the ruled steps", async ({ page }, info) => {
+>     test.skip(COARSE.has(info.project.name), "hover is a fine-pointer read");
+674,692c684,711
+<     await page.waitForTimeout(400);
+<     const r = await page.evaluate(() => {
+<         const dock = document.querySelector<HTMLElement>(".static-dock")!;
+<         const ref = (value: string) => {
+<             const span = document.createElement("span");
+<             span.style.background = value;
+tests-visual/release-10-1-3.spec.ts: 134 line(s) differ
+11,16d10
+< //
+< // From 11.1.4 a pointer resting on a folded dock's persistent seat leaves the dock folded,
+< // so the seat takes the first click where it stands. On 10.1.3 a rest on "Edit contour"
+< // opened this dock, and the cells that opened it that way now open it by a hover on the
+< // summary, each with its own assertions; the 11.1.4 cell after the O-110 cells reads the
+< // rest itself.
+18a13
+> import { installPaintReads } from "./dock-paint";
+19a15,20
+> // W-I.8 (RU-22 (a)): the dock paints on its plate; the root is its layout box, from the
+> // first row of a travel the new posture's. Every box read as "the dock" is the plate's, and
+> // a seat's visible box is cut by its lane's inset clip as well as by overflow.
+> test.beforeEach(({ page }) => installPaintReads(page));
+> const PLATE = ".glass-dock > .dock-plate";
+> 
+37d37
+< const SUMMARY = '[data-witness="summary"]';
+93a94
+>             const plate = dock.querySelector<HTMLElement>(":scope > .dock-plate")!;
+104c105
+<                     dock: box(dock),
+---
+>                     dock: box(plate),
+125d125
+< const mid = (b: Box) => ({ x: (b.left + b.right) / 2, y: (b.top + b.bottom) / 2 });
+165,168c165,166
+<             // the collapsed box, the anchored edge never moves, the seat never leaves the
+<             // point it rested at (a pointer there stays on it), and no frame widens the
+<             // document. The hover is on the summary: from 11.1.4 a rest on the seat
+<             // leaves the folded dock folded.
+---
+>             // the collapsed box, the anchored edge never moves, the pointer never leaves the
+>             // seat, and no frame widens the document.
+173c171
+<                 const rest = await rect(page, ".glass-dock");
+---
+>                 const rest = await rect(page, PLATE);
+177d174
+<                 const s = mid(await rect(page, SUMMARY));
+tree clean: 677 src files equal HEAD
+== done 2026-12-07 04:25:00
