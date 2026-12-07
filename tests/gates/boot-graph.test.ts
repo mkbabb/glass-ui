@@ -533,7 +533,7 @@ describe("gate:boot-graph — build arm", () => {
     // OPEN-P0: fail loud, never skip. A skipped measurement greens a regressed graph.
     const built = existsSync(indexHtml);
     const buildHint =
-        "dist-demo/index.html is absent — run `npm run demo:dist:build` (npm test runs it first)";
+        "dist-demo/index.html is absent — run `npm run demo:dist:build` first; `npm test` does not build it (CI builds it before the tests)";
 
     it("the built demo has a dist-demo to measure", () => {
         expect(built, buildHint).toBe(true);
