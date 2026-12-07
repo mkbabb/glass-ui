@@ -1,0 +1,23 @@
+04:41:48 start /Users/mkbabb/.claude/guard/guarded --timeout 30 -- node probe.mjs chromium readings/chromium.json 0 0
+base-light-r2 34
+base-light-crit2 12
+cure-light-r2 34
+cure-light-crit2 12
+base-dark-r2 34
+base-dark-crit2 12
+cure-dark-r2 34
+cure-dark-crit2 12
+wrote readings/chromium.json
+04:45:14 rc=0
+04:45:14 start /Users/mkbabb/.claude/guard/guarded --timeout 30 -- node probe.mjs chromium readings/chromium-reduced.json 1 0
+base-light-r2 34
+base-light-crit2 12
+cure-light-r2 34
+cure-light-crit2 12
+base-dark-r2 34
+base-dark-crit2 12
+cure-dark-r2 34
+cure-dark-crit2 12
+wrote readings/chromium-reduced.json
+04:48:40 rc=0
+04:48:40 start /Users/mkbabb/.claude/guard/guarded --timeout 30 -- node probe.mjs chromium readings/chromium-forced.json 0 1

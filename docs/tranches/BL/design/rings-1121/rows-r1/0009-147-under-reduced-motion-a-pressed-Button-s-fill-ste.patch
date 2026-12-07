@@ -1,0 +1,51 @@
+From 42641a6e2fbf1eb59a15d9ad91a89440d0d3695d Mon Sep 17 00:00:00 2001
+From: rings <rings@local>
+Date: Sun, 6 Dec 2026 08:07:39 -0500
+Subject: [PATCH 09/12] 147: under reduced motion a pressed Button's fill step
+ reads
+
+With no squish under reduced motion, a primary or secondary Button's press is its fill step, and that step read 1.6 to 2.4 in oklab (x100) past the hover in both schemes, and in light only as far from rest on a coarse pointer, which has no hover. In light the press now takes the hover's step and two veil rungs more on every pointer; in dark it lifts 16 % toward the foreground, twice the hover's 8 %. Past the hover it reads 3.0 to 5.9; from rest on a coarse pointer, 9.5 to 12.8.
+---
+ src/components/button/styles.css | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 78c00b6..028a492 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -283,18 +283,20 @@
+ 
+     /* Under reduced motion a press keeps the box's size (`useLiquidPress` writes no
+        scale there), so the glass arms show it as a fill step past the hover, the way a
+-       dock seat's press climbs past its hover. In light the plate takes one rung more of
+-       its veil ink than it shows hovered (no hover on a coarse pointer, so one rung over
+-       rest there). In dark it lifts further toward the foreground, by the 11% the seat's
+-       dark press uses (tokens/dark-arm.css); the dark arm comes after the dark hover arm,
+-       at the same weight, so it wins while both match. */
++       dock seat's press climbs past its hover. In light the plate takes the hover's step
++       and two rungs more of its veil ink, on a fine pointer and a coarse one alike: a
++       coarse pointer has no hover, and one rung over rest read 2 in oklab, under what an
++       eye takes for a press. In dark it lifts toward the foreground by 16%, twice the
++       hover's 8%; the dark arm comes after the dark hover arm, at the same weight, so it
++       wins while both match. */
+     @media (prefers-reduced-motion: reduce) {
+         .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
+                 :disabled,
+                 [aria-disabled="true"]
+             ) {
+             --glass-veil-rung: calc(
+-                var(--glass-veil-rest) + var(--button-hover-veil, 0) + var(--glass-veil-step)
++                var(--glass-veil-rest) + var(--glass-veil-resting) * 1.1 + 2 *
++                    var(--glass-veil-step)
+             );
+         }
+ 
+@@ -307,7 +309,7 @@
+             background-color: color-mix(
+                 in oklab,
+                 var(--glass-capsule-rest),
+-                var(--foreground) 11%
++                var(--foreground) 16%
+             );
+         }
+     }

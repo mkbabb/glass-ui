@@ -1,0 +1,1032 @@
+From c2b1ac6989119bf7419b0863ff2c8f66013a0506 Mon Sep 17 00:00:00 2001
+From: rings <rings@local>
+Date: Sun, 6 Dec 2026 08:30:29 -0500
+Subject: [PATCH 12/12] 236: every focus ring tweens its ink in and out
+
+Every rule that draws a keyboard ring rests it as a clear outline of its own width and place, and tweens its ink over --duration-instant on --ease-standard as focus comes and goes, where it cut in one frame. The resting style reads --_focus-ring-rest: solid, or none under forced colours, where the forced palette would paint the clear outline. The rings: .focus-ring and .interactive-item; the disclosure and menu triggers; the popover plate and a ring on any glass rung; the field; the Switch, Checkbox and Radio face; the Slider's track and thumbs; the sortable handle; a Timeline mark; SegmentedTabs; FadingScroll, whose four edge bands open with the ring; a selectable Card; the command field and palette; the Dialog's close; the input bar; DarkModeToggle; the enlarged view's trigger; DataTable rows, cards and sort headers; Constellation; the music staff's window. A control that writes its own transition list carries the outline-color leg: the Button and its press list, the Chip, .tap-squish, .control-surface, the glass rungs, the menu row, the disclosure group trigger, the tab and the transition-control utility. After a pointer opens a list, its row's ring rests clear rather than at none, which reset its colour to the words' ink, so the first key fades it in. Under reduced motion a ring's ink still fades, since it moves nothing: the reduced-motion layer gives each ring a colour leg, and each control's reduced list carries one. The dock's ring and the Blob's painted ring are left as they are.
+---
+ .../_shared/disclosure/disclosure.css         |  9 +-
+ src/components/_shared/field/control.css      | 14 +--
+ src/components/_shared/menu/menu.css          | 12 ++-
+ src/components/button/styles.css              |  3 +-
+ src/components/card/styles.css                |  5 ++
+ src/components/command/styles.css             | 21 +++--
+ .../constellation/Constellation.vue           |  7 ++
+ .../dark-mode-toggle/dark-mode-toggle.css     |  6 +-
+ src/components/data-table/styles.css          | 11 ++-
+ src/components/dialog/styles.css              |  4 +
+ .../expandable-container/styles.css           | 11 ++-
+ src/components/music-staff/styles.css         |  7 ++
+ src/components/slider/styles.css              | 20 ++++-
+ src/components/sortable-list/styles.css       |  4 +
+ src/components/tabs/styles/segmented.css      | 19 +++-
+ src/components/timeline/Timeline.vue          |  4 +
+ src/styles/glass/control-bit.css              | 17 ++--
+ src/styles/glass/control-surfaces.css         |  6 +-
+ src/styles/glass/glass-chip.css               |  3 +-
+ src/styles/glass/ladder.css                   | 18 ++--
+ src/styles/glass/overlay-plate.css            | 10 +++
+ src/styles/utilities/a11y-overrides.css       | 28 +++++-
+ src/styles/utilities/base-misc.css            | 87 +++++++++----------
+ src/styles/utilities/base.css                 | 40 ++++++++-
+ src/styles/utilities/btn.css                  |  4 +-
+ src/styles/utilities/components.css           |  6 +-
+ .../command/command-row-ring.test.ts          | 12 +--
+ tests/components/select/open-input.test.ts    |  8 +-
+ 28 files changed, 294 insertions(+), 102 deletions(-)
+
+diff --git a/src/components/_shared/disclosure/disclosure.css b/src/components/_shared/disclosure/disclosure.css
+index bae5740..ba7c62e 100644
+--- a/src/components/_shared/disclosure/disclosure.css
++++ b/src/components/_shared/disclosure/disclosure.css
+@@ -44,6 +44,12 @@
+     .disclosure-trigger {
+         border-radius: var(--radius-control);
+         touch-action: manipulation;
++        /* The ring at rest, clear, so focus tweens its ink (`.focus-ring`). */
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
++    }
++    :where(.disclosure-trigger) {
++        transition: outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+     /* The house keyboard ring, on `outline`. The 30% `--focus-ring-shadow`
+@@ -78,7 +84,8 @@
+         transition:
+             background-color var(--duration-control) var(--ease-standard),
+             color var(--duration-control) var(--ease-standard),
+-            box-shadow var(--duration-control) var(--ease-standard);
++            box-shadow var(--duration-control) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+     .disclosure-group-trigger:hover:not(:disabled, [data-disabled]) {
+diff --git a/src/components/_shared/field/control.css b/src/components/_shared/field/control.css
+index 7f6bb6c..638d9e0 100644
+--- a/src/components/_shared/field/control.css
++++ b/src/components/_shared/field/control.css
+@@ -127,13 +127,13 @@
+         font: inherit;
+         font-size: max(var(--type-small), var(--field-text-floor));
+ 
+-        /* The ring's RESTING colour, at ZERO alpha. `outline-color`'s initial
+-           value is `currentColor` — fully opaque `--foreground` — so without
+-           this the transition below ran the ring from opaque INK down to the
+-           0.48 rung: the ring flashed in at full mass and faded back (measured
+-           mid-flight at 0.571). Interpolation is premultiplied, so a zero-alpha
+-           start fades IN without passing through a colour. */
+-        outline-color: transparent;
++        /* The ring at rest (`.focus-ring`): clear, at its width and place, so it fades
++           in and out. `outline-color`'s initial value is `currentColor`, opaque ink, so
++           a ring with no resting colour flashed in at full mass and faded back.
++           Interpolation is premultiplied, so a zero-alpha start fades in without passing
++           through a colour. */
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
+ 
+         transition:
+             background-color var(--field-control-duration)
+diff --git a/src/components/_shared/menu/menu.css b/src/components/_shared/menu/menu.css
+index baa0bbc..adaa3e6 100644
+--- a/src/components/_shared/menu/menu.css
++++ b/src/components/_shared/menu/menu.css
+@@ -14,7 +14,8 @@
+             background-color var(--duration-control) var(--ease-standard),
+             color var(--duration-control) var(--ease-standard),
+             border-color var(--duration-control) var(--ease-standard),
+-            box-shadow var(--duration-control) var(--ease-standard);
++            box-shadow var(--duration-control) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
+         min-block-size: max(2rem, var(--touch-target, 2.75rem));
+         /* THE FULL LEG SET IS LOAD-BEARING, and this rule is where it is decided.
+            `transition` is a SHORTHAND: it RESETS the property list. This rule sits in
+@@ -38,6 +39,7 @@
+             color var(--engage-control-engage-release) var(--ease-standard),
+             border-color var(--engage-control-engage-release) var(--ease-standard),
+             box-shadow var(--engage-control-engage-release) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard),
+             translate var(--spring-dock-duration) var(--spring-dock),
+             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+         translate: 0 0;
+@@ -56,6 +58,7 @@
+             color var(--engage-control-engage-attack) var(--ease-standard),
+             border-color var(--engage-control-engage-attack) var(--ease-standard),
+             box-shadow var(--engage-control-engage-attack) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard),
+             translate var(--spring-dock-duration) var(--spring-dock),
+             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+     }
+@@ -71,9 +74,11 @@
+     /* ONE INDICATOR after a pointer open. The listbox focuses its checked row by
+        script, which the engines report as `:focus-visible`; a list opened by a pointer
+        is marked `data-open-input="pointer"` (select/openInput.ts), so the highlight
+-       fill alone marks the row until a key is pressed inside the list. */
++       fill alone marks the row until a key is pressed inside the list. The ring keeps
++       its clear resting outline rather than `none`, which would reset its colour to the
++       words' ink, so the first key fades the ring in from clear. */
+     [data-open-input="pointer"] .glass-menu-row:focus-visible {
+-        outline: none;
++        outline-color: transparent;
+     }
+ 
+     /* UNDER FORCED COLOURS the system paints every row's background, so the highlight's
+@@ -106,6 +111,7 @@
+                 color var(--engage-control-engage-attack) var(--ease-standard),
+                 border-color var(--engage-control-engage-attack) var(--ease-standard),
+                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
++                outline-color var(--duration-instant) var(--ease-standard),
+                 translate var(--spring-dock-duration) var(--spring-dock),
+                 scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+         }
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 937acfb..95afb9f 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -105,6 +105,7 @@
+             box-shadow var(--engage-control-engage-release) var(--ease-standard),
+             color var(--engage-control-engage-release) var(--ease-standard),
+             opacity var(--engage-control-engage-release) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard),
+             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+     }
+ 
+@@ -113,7 +114,7 @@
+        from the scale the Button is drawn at, and the leg is back the frame script stops,
+        so a site's own `scale` eases in and out around a press. */
+     .button[data-pressing] {
+-        transition-property: background-color, border-color, box-shadow, color, opacity;
++        transition-property: background-color, border-color, box-shadow, color, opacity, outline-color;
+     }
+ 
+     /* A glass Button is a positioned box, so a part placed absolutely inside it
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index cdd17a9..21870d6 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -116,6 +116,7 @@
+             --card-fill var(--engage-control-engage-release) var(--ease-standard),
+             box-shadow var(--engage-control-engage-release) var(--ease-standard),
+             border-color var(--engage-control-engage-release) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard),
+             /* the SPATIAL leg rides the press spring, never the light clock */
+             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+     }
+@@ -125,6 +126,10 @@
+        a ring that the thing it rings can delete is not a ring. The glow leg is
+        legal here because this rule owns the COMPLETE resting list (C-7) — it
+        appends to `--card-cast` instead of replacing it. */
++    .card[role="option"] {
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
++    }
+     .card[role="option"]:focus-visible {
+         outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+diff --git a/src/components/command/styles.css b/src/components/command/styles.css
+index 8eb80e3..0d0ee75 100644
+--- a/src/components/command/styles.css
++++ b/src/components/command/styles.css
+@@ -45,6 +45,9 @@
+         flex: none;
+         block-size: var(--control-h-md);
+         border-radius: var(--radius-pill);
++        /* The ring at rest (`.focus-ring`). Its tween rides the control surface's list. */
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
+     }
+ 
+     /* A field shows the Select trigger's ring (`.focus-ring`, utilities/base.css) on its own
+@@ -73,6 +76,18 @@
+         position: relative;
+     }
+ 
++    /* The palette's ring (below) rests clear on its own layer, so focus tweens its ink. */
++    .command__input-wrapper[data-register="palette"]::after {
++        content: "";
++        position: absolute;
++        inset: 4px;
++        border-radius: calc(var(--radius-card) - 4px);
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: calc(-1 * var(--focus-ring-width));
++        pointer-events: none;
++        transition: outline-color var(--duration-instant) var(--ease-standard);
++    }
++
+     /* THE PALETTE'S ROW DRAWS THE FIELD'S KEYBOARD RING. In the dialog the field is
+        borderless with no plate of its own and sets `outline: 0`; a ring on the field's own
+        box would run into the plate's clipped edge, blind to its corner. The row draws the
+@@ -83,13 +98,7 @@
+        perimeter and edge rungs it drew before read 2.5:1 in light; the token reads 8.5:1
+        in both schemes. A field draws its ring on its own edge (above). */
+     .command__input-wrapper[data-register="palette"]:has(.command__input:focus-visible)::after {
+-        content: "";
+-        position: absolute;
+-        inset: 4px;
+-        border-radius: calc(var(--radius-card) - 4px);
+         outline: var(--focus-ring-width) solid var(--focus-ring-color);
+-        outline-offset: calc(-1 * var(--focus-ring-width));
+-        pointer-events: none;
+     }
+ 
+     @media (forced-colors: active) {
+diff --git a/src/components/constellation/Constellation.vue b/src/components/constellation/Constellation.vue
+index f02ef42..80a5243 100644
+--- a/src/components/constellation/Constellation.vue
++++ b/src/components/constellation/Constellation.vue
+@@ -118,6 +118,13 @@ defineExpose(expose);
+         contain-intrinsic-size: auto none;
+     }
+ 
++    /* The ring rests clear at its place (`.focus-ring`), so focus tweens its ink. */
++    .constellation[role="button"] {
++        outline: 2px var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
++        transition: outline-color var(--duration-instant) var(--ease-standard);
++    }
++
+     .constellation[role="button"]:focus-visible {
+         outline: 2px solid var(--focus-ring-color);
+         outline-offset: 2px;
+diff --git a/src/components/dark-mode-toggle/dark-mode-toggle.css b/src/components/dark-mode-toggle/dark-mode-toggle.css
+index 4da725c..d6daef8 100644
+--- a/src/components/dark-mode-toggle/dark-mode-toggle.css
++++ b/src/components/dark-mode-toggle/dark-mode-toggle.css
+@@ -15,10 +15,14 @@
+         background: transparent;
+         opacity: 0.8;
+         cursor: pointer;
++        /* The ring at rest (`.focus-ring`). */
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
+         transition:
+             opacity var(--duration-fast) var(--ease-standard),
+             background-color var(--duration-fast) var(--ease-standard),
+-            box-shadow var(--duration-fast) var(--ease-standard);
++            box-shadow var(--duration-fast) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+     @media (hover: hover) {
+diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
+index 2572215..eab1e9e 100644
+--- a/src/components/data-table/styles.css
++++ b/src/components/data-table/styles.css
+@@ -288,7 +288,8 @@
+         cursor: pointer;
+         transition:
+             background-color var(--duration-fast) var(--ease-standard),
+-            color var(--duration-fast) var(--ease-standard);
++            color var(--duration-fast) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+     /* A pointer over a sort header lifts it as a row does: the transient fill and the
+@@ -313,6 +314,7 @@
+         margin-inline-start: 0.25rem;
+     }
+ 
++    .data-table .data-table-sort,
+     .data-table .data-table-sort:focus-visible {
+         outline-offset: calc(-1 * var(--focus-ring-width));
+     }
+@@ -330,7 +332,9 @@
+ 
+     .data-table-row-interactive {
+         cursor: pointer;
+-        transition: background-color var(--duration-fast) var(--ease-standard);
++        transition:
++            background-color var(--duration-fast) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+     /* A selectable card's mark tweens with its fill. The card's own list outranks the
+@@ -339,7 +343,8 @@
+         transition:
+             background-color var(--duration-fast) var(--ease-standard),
+             border-color var(--duration-fast) var(--ease-standard),
+-            box-shadow var(--duration-fast) var(--ease-standard);
++            box-shadow var(--duration-fast) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+     .data-table-row-interactive:hover,
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 84b6669..524b644 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -142,6 +142,10 @@
+         color: var(--foreground);
+         cursor: pointer;
+         isolation: isolate;
++        /* The ring at rest (`.focus-ring`). */
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
++        transition: outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+     :where([data-slot="dialog-close"])::before {
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index 468a94a..982ff61 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -138,7 +138,12 @@
+         color: var(--muted-foreground);
+         box-shadow: var(--shadow-sm);
+         backdrop-filter: var(--glass-blur-wash);
+-        transition: color var(--duration-fast) var(--ease-standard);
++        /* The ring at rest (`.focus-ring`). */
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
++        transition:
++            color var(--duration-fast) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+     .expandable-container [data-part="trigger"][data-position="left"] {
+@@ -172,7 +177,9 @@
+     @media (prefers-reduced-motion: reduce) {
+         /* The trigger's colour fades on the control clock (utilities/a11y-overrides.css). */
+         .expandable-container [data-part="trigger"] {
+-            --_transition-reduced: color var(--duration-control) var(--ease-standard);
++            --_transition-reduced:
++                color var(--duration-control) var(--ease-standard),
++                outline-color var(--duration-instant) var(--ease-standard);
+         }
+ 
+         /* The spatial leg drops; the arrival and the departure still read. A 0.12s
+diff --git a/src/components/music-staff/styles.css b/src/components/music-staff/styles.css
+index 6b98bfe..811a470 100644
+--- a/src/components/music-staff/styles.css
++++ b/src/components/music-staff/styles.css
+@@ -65,6 +65,13 @@
+         color: var(--_music-staff-ink);
+     }
+ 
++    /* The ring rests clear at its place (`.focus-ring`), so focus tweens its ink. */
++    .music-staff__window {
++        outline: 2px var(--_focus-ring-rest) transparent;
++        outline-offset: 3px;
++        transition: outline-color var(--duration-instant) var(--ease-standard);
++    }
++
+     .music-staff__window:focus-visible {
+         outline: 2px solid var(--_music-staff-accent);
+         outline-offset: 3px;
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index bc55fe6..e8aa737 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -201,7 +201,8 @@
+     background: var(--glass-slider-track-background, var(--muted-medium));
+     transition:
+         background var(--duration-fast) var(--ease-standard),
+-        border-color var(--duration-fast) var(--ease-standard);
++        border-color var(--duration-fast) var(--ease-standard),
++        outline-color var(--duration-instant) var(--ease-standard);
+ }
+ 
+ /* The fill COMPOSES `.glass-liquid-fill`; this bridges the slider's one consumer
+@@ -317,7 +318,8 @@
+     /* The ring a hover or a hold draws on the thumb tweens on the fast clock. */
+     transition:
+         transform var(--spring-press-duration) var(--spring-press),
+-        box-shadow var(--duration-fast) var(--ease-standard);
++        box-shadow var(--duration-fast) var(--ease-standard),
++        outline-color var(--duration-instant) var(--ease-standard);
+ }
+ 
+ /* THE THUMB IS PLACED FROM ONE RECTANGLE, the root's. reka places it at `p%` of the
+@@ -377,6 +379,15 @@
+    `:focus-within`: the latter matches pointer focus too, so grabbing the track with a
+    mouse painted the keyboard ring. No `:focus-within` fallback pairs with it — that
+    would paint back the very ring this predicate removes. */
++/* Each ring rests clear at its place (`.focus-ring`), so focus tweens its ink: the
++   track's, a range's ends' and the spectrum thumb's. */
++.glass-slider:not([data-variant="spectrum"]) .slider-track,
++.glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb,
++.glass-slider[data-variant="spectrum"] .slider-thumb {
++    outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++    outline-offset: 2px;
++}
++
+ .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track {
+     outline: var(--focus-ring-width) solid var(--focus-ring-color);
+     outline-offset: 2px;
+@@ -704,6 +715,11 @@
+     .glass-loupe-clone {
+         transition-duration: 0s;
+     }
++    /* A ring's ink still fades: it moves nothing. */
++    .slider-track,
++    .slider-thumb {
++        transition: outline-color var(--duration-instant) var(--ease-standard);
++    }
+     .glass-loupe-clone {
+         filter: none;
+     }
+diff --git a/src/components/sortable-list/styles.css b/src/components/sortable-list/styles.css
+index 2ccca2c..3f1af9c 100644
+--- a/src/components/sortable-list/styles.css
++++ b/src/components/sortable-list/styles.css
+@@ -182,8 +182,12 @@
+         block-size: calc(var(--sortable-grip-glyph) + var(--space-atom) * 2);
+         border-radius: var(--radius-pill);
+         color: oklch(from var(--foreground) l c h / var(--ink-perimeter));
++        /* The ring at rest (`.focus-ring`). */
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
+         transition:
+             color var(--spring-press-duration) var(--spring-press),
++            outline-color var(--duration-instant) var(--ease-standard),
+             scale var(--spring-press-duration) var(--spring-press);
+     }
+ 
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index b296319..da6e4d6 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -229,7 +229,9 @@
+     /* ── The tab buttons ── */
+     .segmented-tab {
+         /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+-        --_transition-reduced: color var(--duration-control) var(--ease-standard);
++        --_transition-reduced:
++            color var(--duration-control) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
+         position: relative;
+         /* One rung over the indicator (`z-index: 0`), inside the strip's own context. */
+         z-index: 1;
+@@ -266,7 +268,9 @@
+            the token that table certifies — and the 36:1 is honoured on the LIFT
+            channel, where the active label's step to full ink is the whole budget. */
+         color: color-mix(in oklab, var(--muted-foreground), var(--glass-capsule-warm) 12%);
+-        transition: color var(--duration-fast) var(--ease-standard);
++        transition:
++            color var(--duration-fast) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+     @media (min-width: 640px) {
+@@ -353,7 +357,9 @@
+            — a colour shift is a bezier ease, never a spring), matching the pill tab
+            buttons. The INDICATOR glide is the only channel on the calibrated spring
+            clock. */
+-        transition: color var(--duration-fast) ease;
++        transition:
++            color var(--duration-fast) ease,
++            outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+     .segmented-tabs--underline.segmented-tabs--vertical .segmented-tab {
+@@ -362,7 +368,11 @@
+ 
+     /* The house ring (utilities/base.css), drawn just inside the tab's own stadium: the
+        strip's trim is narrower than a ring drawn outside it, and an overflowing strip
+-       clips at its edge. */
++       clips at its edge. It rests clear at its place, so focus tweens its ink. */
++    .segmented-tab {
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: calc(-1 * var(--focus-ring-width));
++    }
+     .segmented-tab:focus-visible {
+         outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: calc(-1 * var(--focus-ring-width));
+@@ -380,6 +390,7 @@
+        the strip's padding box, where the strip clips it. The tab draws the ring inside
+        its own box, in its padding: the browser's ring reaches 2 px (Chromium) or 3 px
+        (WebKit) past the offset it is given, so 4 px in leaves it whole. */
++    .segmented-tabs--underline .segmented-tab,
+     .segmented-tabs--underline .segmented-tab:focus-visible {
+         outline-offset: -4px;
+     }
+diff --git a/src/components/timeline/Timeline.vue b/src/components/timeline/Timeline.vue
+index 4cc6d75..d21fed5 100644
+--- a/src/components/timeline/Timeline.vue
++++ b/src/components/timeline/Timeline.vue
+@@ -569,6 +569,10 @@ defineExpose({ value });
+         border-radius: var(--radius-pill);
+         background: none;
+         cursor: pointer;
++        /* The ring at rest (`.focus-ring`). */
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
++        transition: outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+     /* WCAG 2.5.5's 44px, where a finger is the pointer. One value read from one
+diff --git a/src/styles/glass/control-bit.css b/src/styles/glass/control-bit.css
+index 95d55f1..845b024 100644
+--- a/src/styles/glass/control-bit.css
++++ b/src/styles/glass/control-bit.css
+@@ -267,7 +267,8 @@
+         --_transition-reduced:
+             background-color var(--duration-control) var(--ease-standard),
+             border-color var(--duration-control) var(--ease-standard),
+-            outline-color var(--duration-control) var(--ease-standard);
++            outline-color var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard);
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+@@ -288,12 +289,17 @@
+            the resting material, which is exactly what `box-shadow` delivery did on
+            all three members. */
+         box-shadow: var(--glass-rim-top), var(--glass-rim-bottom);
++        /* The ring at rest (`.focus-ring`), on the face that carries it. */
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
+         /* Longhand legs on the FACE element. The host declares none, so no shorthand
+            anywhere in this lane can clobber `.tap-squish`'s scale leg. */
+         transition:
+             background-color var(--duration-fast) var(--ease-standard),
+             border-color var(--duration-fast) var(--ease-standard),
+-            outline-color var(--duration-fast) var(--ease-standard);
++            outline-color var(--duration-fast) var(--ease-standard),
++            /* the focus glow below comes and goes with the ring */
++            box-shadow var(--duration-fast) var(--ease-standard);
+     }
+ 
+     /* ENGAGEMENT (D8) — the lane shipped ZERO hover rules across all three members
+@@ -344,11 +350,12 @@
+        unreachable through its own typed surface: it keyed `[aria-invalid="true"]`
+        while exposing no `invalid` prop, so nothing in the library or the demo ever
+        set it. The ancestor arm serves RadioGroup's root `invalid` with zero
+-       threading through the item. Declared AFTER the focus rule so the destructive
+-       recolour reaches the outline at equal specificity. */
++       threading through the item. The ring rests clear on every face, so the arm
++       names the ring's colour on its face rather than the outline's: the focus rule
++       above draws the destructive ring, and nothing draws it at rest. */
+     :is(.control-bit[data-invalid], [data-invalid] .control-bit) .control-bit__face {
++        --focus-ring-color: var(--destructive);
+         border-color: var(--destructive);
+-        outline-color: var(--destructive);
+     }
+ 
+     /* THE MARK (D4) — always mounted, state-keyed. The defect it cures: both
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 9405282..db3ddfb 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -114,13 +114,15 @@
+             --control-surface-fill var(--duration-control) var(--ease-standard),
+             --control-surface-rim var(--duration-control) var(--ease-standard),
+             background-color var(--duration-control) var(--ease-standard),
+-            color var(--duration-control) var(--ease-standard);
++            color var(--duration-control) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
+         transition:
+             --control-surface-fill var(--engage-control-engage-release)
+                 var(--ease-standard),
+             --control-surface-rim var(--engage-control-engage-release) var(--ease-standard),
+             background-color var(--engage-control-engage-release) var(--ease-standard),
+-            color var(--engage-control-engage-release) var(--ease-standard);
++            color var(--engage-control-engage-release) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
+     }
+     /* A control surface that is on (a selected toggle item) draws its rim at 55% ink,
+        so the selection reads in dark as well as light. */
+diff --git a/src/styles/glass/glass-chip.css b/src/styles/glass/glass-chip.css
+index 93fdfd4..9f5810b 100644
+--- a/src/styles/glass/glass-chip.css
++++ b/src/styles/glass/glass-chip.css
+@@ -20,7 +20,8 @@
+         transition:
+             background-color var(--duration-fast) var(--ease-standard),
+             border-color var(--duration-fast) var(--ease-standard),
+-            color var(--duration-fast) var(--ease-standard);
++            color var(--duration-fast) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+     .dark .glass-chip {
+diff --git a/src/styles/glass/ladder.css b/src/styles/glass/ladder.css
+index 291781d..8266da2 100644
+--- a/src/styles/glass/ladder.css
++++ b/src/styles/glass/ladder.css
+@@ -56,7 +56,8 @@
+        element, reading the rung's tier token declared beside it. A rung's own rule
+        therefore carries exactly what is genuinely per-rung: its blur, its border ink,
+        its shadow stack. There is no second chromatic axis mixing the plate toward the
+-       same ink the veil already writes. */
++       same ink the veil already writes. Each rung's list carries the focus ring's ink
++       leg, so a ring drawn on a plate (`.focus-ring`) tweens in and out. */
+ 
+     .glass-wash {
+         position: relative;
+@@ -64,7 +65,8 @@
+         border-radius: var(--radius-ctx);
+         transition:
+             background-color var(--spring-press-duration) var(--spring-press),
+-            box-shadow var(--spring-press-duration) var(--spring-press);
++            box-shadow var(--spring-press-duration) var(--spring-press),
++            outline-color var(--duration-instant) var(--ease-standard);
+         backdrop-filter: var(--glass-blur-wash);
+         /* The rung border ink feeds the accent-composed
+            `--glass-border-accent` (rim group above); byte-identical at 0%. */
+@@ -90,7 +92,8 @@
+         border-radius: var(--radius-ctx);
+         transition:
+             background-color var(--spring-press-duration) var(--spring-press),
+-            box-shadow var(--spring-press-duration) var(--spring-press);
++            box-shadow var(--spring-press-duration) var(--spring-press),
++            outline-color var(--duration-instant) var(--ease-standard);
+         backdrop-filter: var(--glass-blur-quiet);
+         --glass-border-rung: var(--glass-border-quiet);
+         border: 1px solid var(--glass-border-accent);
+@@ -106,7 +109,8 @@
+         border-radius: var(--radius-ctx);
+         transition:
+             background-color var(--spring-press-duration) var(--spring-press),
+-            box-shadow var(--spring-press-duration) var(--spring-press);
++            box-shadow var(--spring-press-duration) var(--spring-press),
++            outline-color var(--duration-instant) var(--ease-standard);
+         backdrop-filter: var(--glass-blur-resting);
+         --glass-border-rung: var(--glass-border-resting);
+         border: 1px solid var(--glass-border-accent);
+@@ -134,7 +138,8 @@
+         border-radius: var(--radius-ctx);
+         transition:
+             background-color var(--spring-press-duration) var(--spring-press),
+-            box-shadow var(--spring-press-duration) var(--spring-press);
++            box-shadow var(--spring-press-duration) var(--spring-press),
++            outline-color var(--duration-instant) var(--ease-standard);
+         backdrop-filter: var(--glass-blur-floating);
+         --glass-border-rung: var(--glass-border-floating);
+         border: 1px solid var(--glass-border-accent);
+@@ -153,7 +158,8 @@
+         border-radius: var(--radius-ctx);
+         transition:
+             background-color var(--spring-press-duration) var(--spring-press),
+-            box-shadow var(--spring-press-duration) var(--spring-press);
++            box-shadow var(--spring-press-duration) var(--spring-press),
++            outline-color var(--duration-instant) var(--ease-standard);
+         backdrop-filter: var(--glass-blur-overlay);
+         --glass-border-rung: var(--glass-border-overlay);
+         border: 1px solid var(--glass-border-accent);
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index 24b62b2..a7af600 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -166,6 +166,16 @@
+        `./menu`, and the class spellings are `.menu__*`. The four consumer
+        MIGRATION tables fire at #76 (RT-89-F); glass-ui's own rows are
+        `MIGRATION.md` §8.0.0.] */
++    /* The ring at rest, clear, so focus tweens its ink (`.focus-ring`). The tween weighs
++       nothing, so a dock trigger's own transition list keeps the dock ring as it is. */
++    .menu__trigger {
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: var(--focus-ring-width);
++    }
++    :where(.menu__trigger) {
++        transition: outline-color var(--duration-instant) var(--ease-standard);
++    }
++
+     .menu__trigger:focus-visible {
+         /* The trigger's KEYBOARD FOCUS INDICATOR (A11Y · G-FOCUS-VISIBLE). The
+            only focus statement this family carried was a bare `outline: none` —
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index b6e4e92..843c391 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -28,8 +28,11 @@
+      and carries the variant keeps the fallback until the variant is the one running.
+    - A disclosure chevron (`DisclosureChevron`) holds still and cross-fades its two
+      faces on the control clock instead of turning.
++   - A focus ring's ink fades in and out on its own clock, as it does with motion on: a
++     colour fade moves nothing.
+    - A control (a control surface, a menu row, a dock control, a checkbox, radio or
+-     switch face and mark, a switch's thumb, a field, a tab, the enlarged view's trigger)
++     switch face and mark, a switch's thumb, a field, a tab, a scroller, the enlarged
++     view's trigger)
+      runs the list its own stylesheet states as `--_transition-reduced`: its fill, rim,
+      label and shadow on the control clock, and no press, lift or size. The list
+      replaces any other layered one, a utility's included, so nothing a utility moves
+@@ -93,6 +96,28 @@
+             opacity: 1;
+         }
+ 
++        /* A ring's ink fades as well: it moves nothing. A ring whose control states its
++           own reduced list (below, which comes later and wins) carries the leg there. */
++        :where(:root:not([data-glass-scheme-flip]))
++            :where(
++                .focus-ring,
++                .disclosure-trigger,
++                .menu__trigger,
++                .popover-content,
++                .input-bar,
++                .card[role="option"],
++                .command__input-wrapper,
++                [data-slot="dialog-close"],
++                .dark-mode-toggle-button,
++                .sortable-handle,
++                .tl__mark,
++                .constellation,
++                .music-staff__window
++            ),
++        :where(:root:not([data-glass-scheme-flip])) .command__input-wrapper::after {
++            transition: outline-color var(--duration-instant) var(--ease-standard);
++        }
++
+         :where(:root:not([data-glass-scheme-flip]))
+             :where(
+                 .control-surface,
+@@ -108,6 +133,7 @@
+                 .switch__thumb,
+                 .field-control,
+                 .segmented-tab,
++                .fading-scroll,
+                 .expandable-container [data-part="trigger"]
+             ) {
+             transition: var(--_transition-reduced);
+diff --git a/src/styles/utilities/base-misc.css b/src/styles/utilities/base-misc.css
+index a8632b6..5dad80a 100644
+--- a/src/styles/utilities/base-misc.css
++++ b/src/styles/utilities/base-misc.css
+@@ -52,52 +52,21 @@
+     .fading-scroll {
+         /* The base mask is axis-specialized by the modifier classes below. The
+            default-x case uses the inline ramp; the y case the block ramp. */
+-        mask-image: linear-gradient(
+-            to right,
+-            transparent 0,
+-            black var(--fade-start),
+-            black calc(100% - var(--fade-end)),
+-            transparent 100%
+-        );
++        mask-image:
++            linear-gradient(
++                to right,
++                transparent 0,
++                black var(--fade-start),
++                black calc(100% - var(--fade-end)),
++                transparent 100%
++            ),
++            linear-gradient(black, black),
++            linear-gradient(black, black),
++            linear-gradient(black, black),
++            linear-gradient(black, black);
+     }
+     .fading-scroll--x {
+         overflow-x: auto;
+-        mask-image: linear-gradient(
+-            to right,
+-            transparent 0,
+-            black var(--fade-start),
+-            black calc(100% - var(--fade-end)),
+-            transparent 100%
+-        );
+-    }
+-    .fading-scroll--y {
+-        overflow-y: auto;
+-        mask-image: linear-gradient(
+-            to bottom,
+-            transparent 0,
+-            black var(--fade-start),
+-            black calc(100% - var(--fade-end)),
+-            transparent 100%
+-        );
+-    }
+-
+-    /* The port is a Tab stop. Its ring is the house ring, drawn inside the port, since
+-       the mask clips whatever paints outside the port's box. While it is focused, four
+-       more mask layers hold the ring's band opaque along each edge, so the fade keeps
+-       its place and the ring shows whole. */
+-    .fading-scroll:focus-visible {
+-        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+-        outline-offset: calc(-1 * var(--focus-ring-width));
+-        mask-size:
+-            100% 100%,
+-            100% var(--focus-ring-width),
+-            100% var(--focus-ring-width),
+-            var(--focus-ring-width) 100%,
+-            var(--focus-ring-width) 100%;
+-        mask-position: 0 0, top, bottom, left, right;
+-        mask-repeat: no-repeat;
+-    }
+-    .fading-scroll--x:focus-visible {
+         mask-image:
+             linear-gradient(
+                 to right,
+@@ -111,7 +80,8 @@
+             linear-gradient(black, black),
+             linear-gradient(black, black);
+     }
+-    .fading-scroll--y:focus-visible {
++    .fading-scroll--y {
++        overflow-y: auto;
+         mask-image:
+             linear-gradient(
+                 to bottom,
+@@ -126,6 +96,35 @@
+             linear-gradient(black, black);
+     }
+ 
++    /* The port is a Tab stop. Its ring is the house ring, drawn inside the port, since
++       the mask clips whatever paints outside the port's box. Four more mask layers hold
++       the ring's band opaque along each edge, so the fade keeps its place and the ring
++       shows whole. At rest the ring is clear (`.focus-ring`) and the bands have no
++       size; focus opens the bands as it inks the ring, on the ring's clock. */
++    .fading-scroll {
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: calc(-1 * var(--focus-ring-width));
++        mask-size: 100% 100%, 100% 0, 100% 0, 0 100%, 0 100%;
++        mask-position: 0 0, top, bottom, left, right;
++        mask-repeat: no-repeat;
++        /* Its legs under reduced motion too (utilities/a11y-overrides.css). */
++        --_transition-reduced:
++            outline-color var(--duration-instant) var(--ease-standard),
++            mask-size var(--duration-instant) var(--ease-standard);
++        transition:
++            outline-color var(--duration-instant) var(--ease-standard),
++            mask-size var(--duration-instant) var(--ease-standard);
++    }
++    .fading-scroll:focus-visible {
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
++        mask-size:
++            100% 100%,
++            100% var(--focus-ring-width),
++            100% var(--focus-ring-width),
++            var(--focus-ring-width) 100%,
++            var(--focus-ring-width) 100%;
++    }
++
+     /* The NATIVE primary path: drive the per-edge customs off a `scroll(self)`
+        timeline — ZERO JS on a supporting engine (the `scroll-driven.css` /
+        Baseline-Newly-Available bar). UNLIKE `scroll-driven.css` this is NOT
+diff --git a/src/styles/utilities/base.css b/src/styles/utilities/base.css
+index e6a571e..b6ea1c9 100644
+--- a/src/styles/utilities/base.css
++++ b/src/styles/utilities/base.css
+@@ -79,7 +79,14 @@
+            keyboard user landed on an unmarked plate with nothing to show where
+            they were. The plate now takes the house focus ring, `:focus-visible`
+            only (a pointer-opened panel must not paint the keyboard ring), drawn as
+-           the same outline `.focus-ring` draws. */
++           the same outline `.focus-ring` draws, at rest clear. */
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
++    }
++    /* Its tween weighs nothing, so the rung it composes keeps its own list, which
++       carries the ring's leg (glass/ladder.css). */
++    :where(.popover-content) {
++        transition: outline-color var(--duration-instant) var(--ease-standard);
+     }
+     .popover-content:focus-visible {
+         outline: var(--focus-ring-width) solid var(--focus-ring-color);
+@@ -146,6 +153,28 @@
+         outline-offset: 2px;
+     }
+ 
++    /* THE RING AT REST. Every ring rests as a clear outline of its own width and place,
++       so focus tweens its ink in and out rather than cutting it, and no width or offset
++       moves. A rule that draws a ring reads its resting style from `--_focus-ring-rest`:
++       solid, or none under forced colours, where the clear ink would be painted in the
++       system's. The tween weighs nothing: a control that writes its own `transition`
++       lists `outline-color` in it, and this serves the rest. */
++    :root {
++        --_focus-ring-rest: solid;
++    }
++    @media (forced-colors: active) {
++        :root {
++            --_focus-ring-rest: none;
++        }
++    }
++    .focus-ring {
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
++    }
++    :where(.focus-ring) {
++        transition: outline-color var(--duration-instant) var(--ease-standard);
++    }
++
+     /* ── Hairline-accent — 0.5px catch-light + under-shadow pair ──
+        Composes the canonical `--border-hairline` token (tokens.css §
+        Glass-decorative). Adopt at any surface that wants the canonical
+@@ -202,12 +231,17 @@
+             background-color var(--duration-control) var(--ease-standard),
+             color var(--duration-control) var(--ease-standard),
+             border-color var(--duration-control) var(--ease-standard),
+-            box-shadow var(--duration-control) var(--ease-standard);
++            box-shadow var(--duration-control) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
++        /* The ring at rest (`.focus-ring`). */
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
+         transition:
+             background-color var(--engage-control-engage-release) var(--ease-standard),
+             color var(--engage-control-engage-release) var(--ease-standard),
+             border-color var(--engage-control-engage-release) var(--ease-standard),
+             box-shadow var(--engage-control-engage-release) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard),
+             /* The SPATIAL scale leg rides the
+                spring-derived `--transition-liquid-spatial` DEFAULT (the inversion:
+                weight is now the vocabulary, not a per-site --motion-weight opt-in;
+@@ -236,6 +270,7 @@
+                 color var(--engage-control-engage-attack) var(--ease-standard),
+                 border-color var(--engage-control-engage-attack) var(--ease-standard),
+                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
++                outline-color var(--duration-instant) var(--ease-standard),
+                 scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+         }
+     }
+@@ -317,6 +352,7 @@
+             box-shadow var(--engage-control-engage-release) var(--ease-standard),
+             color var(--engage-control-engage-release) var(--ease-standard),
+             opacity var(--engage-control-engage-release) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard),
+             /* The scale leg reads the shared
+                `--transition-liquid-spatial` vocabulary token (it resolves to
+                `--spring-press`) on that row's OWN clock — the clock fence: a spring
+diff --git a/src/styles/utilities/btn.css b/src/styles/utilities/btn.css
+index 758bc92..ce3f05f 100644
+--- a/src/styles/utilities/btn.css
++++ b/src/styles/utilities/btn.css
+@@ -68,10 +68,10 @@
+    is re-clocked onto the RELEASE channel: its hover is a colour on the page's thread,
+    which keeps five frames at 30 fps only at 167 ms or more (motion canon, P0a). */
+ @utility transition-control {
+-    transition-property: background-color, color, box-shadow, border-color, --control-surface-fill;
++    transition-property: background-color, color, box-shadow, border-color, --control-surface-fill, outline-color;
+     transition-duration:
+         var(--duration-control), var(--duration-control), var(--duration-control),
+-        var(--duration-control), var(--engage-control-engage-release);
++        var(--duration-control), var(--engage-control-engage-release), var(--duration-instant);
+     transition-timing-function: var(--ease-standard);
+ }
+ 
+diff --git a/src/styles/utilities/components.css b/src/styles/utilities/components.css
+index 7673169..2a1cdad 100644
+--- a/src/styles/utilities/components.css
++++ b/src/styles/utilities/components.css
+@@ -33,9 +33,13 @@
+         height: var(--control-pill-h, var(--control-h-sm));
+         max-width: var(--max-width-input);
+         width: 100%;
++        /* The ring at rest (`.focus-ring`). */
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++        outline-offset: 2px;
+         transition:
+             box-shadow var(--duration-fast) var(--ease-standard),
+-            border-color var(--duration-fast) var(--ease-standard);
++            border-color var(--duration-fast) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
+     }
+     .input-bar:focus-within {
+         outline: var(--focus-ring-width) solid var(--focus-ring-color);
+diff --git a/tests/components/command/command-row-ring.test.ts b/tests/components/command/command-row-ring.test.ts
+index ecb1103..60a0f90 100644
+--- a/tests/components/command/command-row-ring.test.ts
++++ b/tests/components/command/command-row-ring.test.ts
+@@ -18,13 +18,15 @@ const bodyOf = (src: string, sel: string) => {
+ 
+ describe("Command palette focus ring", () => {
+     it("draws the house ring inside the palette's row", () => {
+-        const body = bodyOf(css, RING);
+-        expect(body).toMatch(/inset:\s*4px/);
+-        expect(body).toMatch(/border-radius:\s*calc\(var\(--radius-card\) - 4px\)/);
++        // the layer keeps its place and a clear ring at rest; focus gives the ring its ink
++        const layer = bodyOf(css, `${ROW}::after {`);
++        expect(layer).toMatch(/inset:\s*4px/);
++        expect(layer).toMatch(/border-radius:\s*calc\(var\(--radius-card\) - 4px\)/);
++        expect(layer).toMatch(/outline-offset:\s*calc\(-1 \* var\(--focus-ring-width\)\)/);
++        expect(layer).toMatch(/transition:\s*outline-color/);
+         // inside the plate the ring sits on the plate's tint, where the ring's own token
+         // holds 3:1
+-        expect(body.replace(/\s+/g, " ")).toMatch(/outline: var\(--focus-ring-width\) solid var\(--focus-ring-color\);/);
+-        expect(body).toMatch(/outline-offset:\s*calc\(-1 \* var\(--focus-ring-width\)\)/);
++        expect(bodyOf(css, RING).replace(/\s+/g, " ")).toMatch(/outline: var\(--focus-ring-width\) solid var\(--focus-ring-color\);/);
+         expect(bodyOf(css, `${ROW} {`)).toMatch(/position:\s*relative/);
+     });
+ 
+diff --git a/tests/components/select/open-input.test.ts b/tests/components/select/open-input.test.ts
+index 213d5d1..dfcd0a8 100644
+--- a/tests/components/select/open-input.test.ts
++++ b/tests/components/select/open-input.test.ts
+@@ -4,7 +4,7 @@
+ // focus as `:focus-visible` after a pointer open (the trigger's own mouse focus was
+ // prevented), so the row drew the keyboard ring beside its highlight. The trigger now
+ // records the input that opened the list, the content stamps it, and the menu row drops
+-// its ring under `[data-open-input="pointer"]` until a key is pressed in the list. The
++// its ring's ink under `[data-open-input="pointer"]` until a key is pressed in the list. The
+ // paint witness is docs/release-11.1.0/fix-2/witness (both engines, 390 and 1440).
+ 
+ import { readFileSync } from "node:fs";
+@@ -42,10 +42,12 @@ describe("Select open input", () => {
+         expect(seen).toBeNull();
+     });
+ 
+-    it("drops the row ring only under a pointer open", () => {
++    it("clears the row ring only under a pointer open, so a key fades it in", () => {
+         const menu = readFileSync(join(process.cwd(), "src/components/_shared/menu/menu.css"), "utf8");
++        // The colour, not the style: `outline: none` reset the colour to the words' ink,
++        // so the first key cut the ring in at full strength.
+         expect(menu.replace(/\s+/g, " ")).toContain(
+-            '[data-open-input="pointer"] .glass-menu-row:focus-visible { outline: none; }',
++            '[data-open-input="pointer"] .glass-menu-row:focus-visible { outline-color: transparent; }',
+         );
+     });
+ });
+-- 
+2.50.1 (Apple Git-155)
+

@@ -1,0 +1,32 @@
+# each row alone
+0001-137-every-focus-ring-painted-through-focus-ring-shad.patch    base: applies | stack: applies
+0002-138-a-focus-ring-follows-its-control-s-round-shape.patch      base: FAIL at 0002-138-a-focus-ring-follows-its-control-s-round-shape.patch: error: patch failed: src/components/timeline/Timeline.vue:583 error: src/components/timeline/Timeline.vue: patch does not apply  | stack: FAIL at 0002-138-a-focus-ring-follows-its-control-s-round-shape.patch: error: patch failed: src/components/timeline/Timeline.vue:583 error: src/components/timeline/Timeline.vue: patch does not apply 
+0003-140-a-focus-ring-is-drawn-in-the-ring-s-colour-token.patch    base: FAIL at 0003-140-a-focus-ring-is-drawn-in-the-ring-s-colour-token.patch: error: patch failed: src/components/dark-mode-toggle/dark-mode-toggle.css:29 error: src/components/dark-mode-toggle/dark-mode-toggle.css: patch does not apply  | stack: FAIL at 0003-140-a-focus-ring-is-drawn-in-the-ring-s-colour-token.patch: error: patch failed: src/components/dark-mode-toggle/dark-mode-toggle.css:29 error: src/components/dark-mode-toggle/dark-mode-toggle.css: patch does not apply 
+0004-139-a-scroller-s-and-a-tab-s-ring-show-whole-and-a-p.patch    base: applies | stack: applies
+0005-141-the-light-glass-Dialog-s-words-read-4.5-1.patch           base: applies | stack: applies
+0006-142-a-disabled-Switch-s-thumb-and-face-recede.patch           base: applies | stack: applies
+0007-143-the-light-Chip-is-its-fill-and-rim-an-icon-Chip-.patch    base: applies | stack: applies
+0008-144-a-pressed-quiet-Button-shows-it-is-on-and-a-sort.patch    base: FAIL at 0008-144-a-pressed-quiet-Button-shows-it-is-on-and-a-sort.patch: error: patch failed: src/components/data-table/styles.css:286 error: src/components/data-table/styles.css: patch does not apply  | stack: applies
+0009-147-under-reduced-motion-a-pressed-Button-s-fill-ste.patch    base: applies | stack: applies
+0010-145-a-Badge-s-md-rung-steps-and-disabled-destructive.patch    base: applies | stack: applies
+0011-235-under-forced-colours-a-disabled-Button-reads-dis.patch    base: FAIL at 0011-235-under-forced-colours-a-disabled-Button-reads-dis.patch: error: patch failed: src/components/tabs/styles/segmented.css:366 error: src/components/tabs/styles/segmented.css: patch does not apply  | stack: FAIL at 0011-235-under-forced-colours-a-disabled-Button-reads-dis.patch: error: patch failed: src/components/tabs/styles/segmented.css:366 error: src/components/tabs/styles/segmented.css: patch does not apply 
+0012-236-the-house-ring-tweens-its-ink-in-and-out.patch            base: FAIL at 0012-236-the-house-ring-tweens-its-ink-in-and-out.patch: error: patch failed: src/components/data-table/styles.css:288 error: src/components/data-table/styles.css: patch does not apply  | stack: FAIL at 0012-236-the-house-ring-tweens-its-ink-in-and-out.patch: error: patch failed: src/components/data-table/styles.css:288 error: src/components/data-table/styles.css: patch does not apply 
+# 138 over 137: applies
+# 140 over 137 and 138: applies
+# 235 over 139: applies
+# 236 over 139, 144 and 235: applies
+# the rows in order over the stack: applies
+# cure.patch over the stack: applies
+# cure.patch over the base: FAIL at cure.patch: error: patch failed: src/components/data-table/styles.css:286 error: src/components/data-table/styles.css: patch does not apply 
+# controls-1121 (2bf37c692ab2) alone over the stack: applies
+#   controls-1121 then rings: applies
+#   rings then controls-1121: applies
+# surfaces-1121 (bb92ccefa510) alone over the stack: applies
+#   surfaces-1121 then rings: applies
+#   rings then surfaces-1121: applies
+# demo-site (16bac576534b) alone over the stack: applies
+#   demo-site then rings: applies
+#   rings then demo-site: applies
+# dock-1112 (10aa77566890) alone over the stack: applies
+#   dock-1112 then rings: applies
+#   rings then dock-1112: applies

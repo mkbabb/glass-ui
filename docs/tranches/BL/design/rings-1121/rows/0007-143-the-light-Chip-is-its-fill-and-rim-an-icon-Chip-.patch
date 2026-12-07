@@ -1,0 +1,180 @@
+From 720e89bd0f4a835997608615695818f8171acb2f Mon Sep 17 00:00:00 2001
+From: rings <rings@local>
+Date: Sun, 6 Dec 2026 07:59:09 -0500
+Subject: [PATCH 07/12] 143: the light Chip is its fill and rim, an icon Chip
+ keeps its glyph, and a static Chip takes its tone
+
+In light a Chip carried the floating rung's veil, the rim and the capsule's lift together, heavy beside the dark Chip; it now takes the quiet rung and no lift (tokens only), and its resting words read 4.6:1 on a card and 6.5:1 on the page. An icon Chip took SIZE's inline padding over the icon shape's p-0, so a 48 px Chip drew an 8 px glyph; it takes its box and type from ICON_SIZE alone and its glyph takes the glyph rung. --glass-fill-tinted was declared on :root only, so it resolved against the root's empty tint and no static Chip's tone reached its plate; it is declared on a static .glass-chip and on .glass-atom as well. A Chip a person can press shows its tone as its selected band and keeps no tint over it, as before.
+---
+ src/components/chip/accent-tone.css | 12 ++++-----
+ src/components/chip/chipVariants.ts | 13 ++++-----
+ src/styles/glass/glass-chip.css     | 21 +++++++++++++--
+ src/styles/tokens/glass.css         | 42 ++++++++++++++++++-----------
+ 4 files changed, 59 insertions(+), 29 deletions(-)
+
+diff --git a/src/components/chip/accent-tone.css b/src/components/chip/accent-tone.css
+index 825fcee..7654e92 100644
+--- a/src/components/chip/accent-tone.css
++++ b/src/components/chip/accent-tone.css
+@@ -6,7 +6,8 @@
+    contrast-SAFE three-channel tonal set:
+ 
+      --accent-band  active BAND — the bolder selected fill.
+-     --accent-edge  active EDGE — the active rim hairline.
++     --accent-edge  active EDGE — the selected border's colour. A Chip draws no
++                                 border, so it paints nothing there.
+      --accent-ink   label INK  — the contrast-SAFE label colour ON the band, written
+                                  by useAccentTone (the JS half) via value.js
+                                  safeAccentColor; the CSS fallback is the warm ink.
+@@ -15,12 +16,11 @@
+    NOT `in srgb` (the `--surface-tint-*` brand-overlay fence). This is the
+    CONTROL tonal-FILL register (the plate background + the contrast-safe ink), a
+    DISTINCT seam from the `--glass-accent` glass-RIM axis (decoration on a glass
+-   plate) — the two COMPOSE on a chip that is both a glass surface and a tonal
+-   control (the rim from `--glass-accent`, the fill from `--accent-tone`); they
+-   never fork, never write each other's channels.
++   plate). A Chip composes `.glass-capsule`, whose rim is the inset pair, and reads
++   no `--glass-accent`: that axis reaches the ladder plates' borders only.
+ 
+-   Consumers can retune active fill and rim strength through
+-   `--accent-band-strength` and `--accent-edge-strength`.
++   Consumers can retune the active fill's strength through `--accent-band-strength`.
++   `--accent-edge-strength` sets the edge's, which no Chip draws.
+ 
+    @import-ed by glass.css in cascade order IMMEDIATELY AFTER ladder.css (the same
+    @layer components; this is the SOLE writer of the `--accent-*` channels, read at
+diff --git a/src/components/chip/chipVariants.ts b/src/components/chip/chipVariants.ts
+index f7ed8b4..8b51ad5 100644
+--- a/src/components/chip/chipVariants.ts
++++ b/src/components/chip/chipVariants.ts
+@@ -15,11 +15,13 @@ const SHAPE = {
+     cell: "glass-chip--cell flex-col gap-1.5 px-2 py-2.5 text-micro",
+     icon: "glass-chip--icon aspect-square p-0",
+ } as const;
++/* An icon Chip takes its box and type from here, never SIZE's padding: joined, SIZE's
++ * inline padding outlasted the icon shape's `p-0` and squeezed the glyph. */
+ const ICON_SIZE = {
+-    xs: "size-6",
+-    sm: "size-8",
+-    md: "size-10",
+-    lg: "size-12",
++    xs: "size-6 text-micro",
++    sm: "size-8 text-caption",
++    md: "size-10 text-small",
++    lg: "size-12 text-base",
+ } as const;
+ 
+ export interface ChipVariants {
+@@ -36,9 +38,8 @@ export function chipVariants(options: ChipVariants = {}): string {
+     return joinClassValues(
+         BASE,
+         options.interactive && INTERACTIVE,
+-        SIZE[size],
++        shape === "icon" ? ICON_SIZE[size] : SIZE[size],
+         SHAPE[shape],
+-        shape === "icon" && ICON_SIZE[size],
+         options.class,
+         options.className,
+     );
+diff --git a/src/styles/glass/glass-chip.css b/src/styles/glass/glass-chip.css
+index fb3e6e4..b2f1694 100644
+--- a/src/styles/glass/glass-chip.css
++++ b/src/styles/glass/glass-chip.css
+@@ -24,8 +24,18 @@
+         --chip-tint-floor: 15%;
+     }
+ 
+-    /* A selected Chip keeps its size: the fill, the border and the flood below carry
+-       the selection, so a full-width Chip never runs wider than its box. */
++    /* In light a Chip at rest is its fill and its rim. The floating rung's veil, the rim
++       and the capsule's lift together read heavy beside the dark Chip, so the light Chip
++       takes the quiet rung and no lift. The lift is a clear shadow rather than `none`,
++       which would void the rim legs listed beside it. */
++    .glass-chip:not(.dark *) {
++        --glass-veil-tier: var(--glass-veil-quiet);
++        --glass-shadow-capsule: 0 0 0 0 oklch(0.9 0.05 75 / 0);
++    }
++
++    /* A selected Chip keeps its size: the fill, the ink and the flood below carry the
++       selection, so a full-width Chip never runs wider than its box. The capsule draws
++       no border, so the border colour here and in the contrast arm paints nothing. */
+     .glass-chip[data-mode="selectable"][data-state="on"] {
+         --chip-flood-t: 1;
+         background-color: var(--accent-band);
+@@ -59,6 +69,13 @@
+         border-radius: var(--radius-circle);
+     }
+ 
++    /* An icon Chip's glyph takes the glyph rung, as a Button's does. */
++    .glass-chip--icon > svg:not([class*="size-"]) {
++        flex: none;
++        inline-size: var(--ui-glyph);
++        block-size: var(--ui-glyph);
++    }
++
+     .glass-chip__content {
+         min-inline-size: 0;
+     }
+diff --git a/src/styles/tokens/glass.css b/src/styles/tokens/glass.css
+index af07d1b..1d225cf 100644
+--- a/src/styles/tokens/glass.css
++++ b/src/styles/tokens/glass.css
+@@ -191,21 +191,6 @@
+        additively — the plate still darkens-over-light for AA AND carries the data hue.
+        The registration is at the foot of this file. */
+ 
+-    /* `--glass-fill-tinted` is the ONE per-instance data-hue plate the fill-tint
+-       consumers (Badge-glass · Chip via `.glass-atom`/`.glass-chip`) READ instead of
+-       each re-spelling the mix. It reads the tint/strength axis DIRECTLY, so a
+-       consumer's `:tone`/`:section` hue reaches the plate. It is the LATER
+-       `background-image` layer over the `.glass-capsule` warm-transmissive body —
+-       painting OVER the translucent fill and UNDER content — so the capsule's warm floor
+-       carries the idle warmth and this layer is the data-hue event alone.
+-       THE TRAP: the 0-alpha stop is warm `oklch(… / 0)`, NEVER bare `transparent` (the
+-       WebKit black-premultiply hole). */
+-    --glass-fill-tinted: color-mix(
+-        in oklab,
+-        var(--glass-fill-tint, oklch(0.9 0.05 75 / 0)) var(--glass-fill-strength, 0%),
+-        oklch(0.9 0.05 75 / 0)
+-    );
+-
+     /* Composed borders. The perimeter hairline is NOT the silhouette device: a
+        full-perimeter warm-ink hairline at 11-22% α over a near-white cream plate reads
+        as a black bar — worst on the TOP edge, where the bright catch-light ring sits
+@@ -265,6 +250,33 @@
+     --control-surface-bg-hover:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / calc(0.65 * var(--glass-veil-quiet) + 0.35 * var(--glass-veil-resting))) calc(var(--glass-level) * 100%), var(--card));
+ }
+ 
++/* `--glass-fill-tinted` is the ONE per-instance data-hue plate the fill-tint
++   consumers (Badge-glass · Chip via `.glass-atom`/`.glass-chip`) READ instead of
++   each re-spelling the mix. It reads the tint/strength axis DIRECTLY, so a
++   consumer's `:tone`/`:section` hue reaches the plate. It is the LATER
++   `background-image` layer over the `.glass-capsule` warm-transmissive body —
++   painting OVER the translucent fill and UNDER content — so the capsule's warm floor
++   carries the idle warmth and this layer is the data-hue event alone.
++   THE TRAP: the 0-alpha stop is warm `oklch(… / 0)`, NEVER bare `transparent` (the
++   WebKit black-premultiply hole).
++   It is declared on each element that reads it as well as on `:root`: declared on
++   `:root` alone it resolved there, against the root's empty tint, and no static Chip's
++   own `--glass-fill-tint` reached its plate. A Chip a person can press is left out: its
++   tone shows as the selected band (chip/accent-tone.css), and a tint over the band
++   would lighten the ground under its words. In the components layer, as the dark
++   arm's per-element declaration is (tokens/dark-arm-glass.css). */
++@layer components {
++    :root,
++    .glass-chip:not(.glass-chip--interactive),
++    .glass-atom {
++        --glass-fill-tinted: color-mix(
++            in oklab,
++            var(--glass-fill-tint, oklch(0.9 0.05 75 / 0)) var(--glass-fill-strength, 0%),
++            oklch(0.9 0.05 75 / 0)
++        );
++    }
++}
++
+ /* The typed per-instance axes — @property no-op floors. Registered here beside the §8
+    ladder they compose (the canonical @property home is tokens/property-regs.css) so the
+    foundation is one self-contained partial. Each is a `<color>` HUE + a `<percentage>`
+-- 
+2.50.1 (Apple Git-155)
+

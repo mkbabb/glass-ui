@@ -1,0 +1,107 @@
+From ef3fd4156160d07b8473787a1d29d7d41906a5c9 Mon Sep 17 00:00:00 2001
+From: rings <rings@local>
+Date: Sun, 6 Dec 2026 07:52:51 -0500
+Subject: [PATCH 06/12] 142: a disabled Switch's thumb and face recede
+
+A disabled Switch differed from a live one only by a softer edge: its mark is its thumb, which painted the card colour with a lift and never read the mark ink, and the off fill did not change. On a disabled Switch the thumb's plate takes the disabled rung's 45 % and drops its lift, and an unchecked face's fill recedes to 45 %, as the checked fill already does; the same face rule covers an unchecked Checkbox. The thumb's list gains background-color and box-shadow legs on the face's clock (and a reduced-motion list with the two), so the change tweens both ways. The box and the seat stay.
+---
+ src/components/switch/styles.css        | 24 +++++++++++++++++-------
+ src/styles/glass/control-bit.css        |  9 +++++++++
+ src/styles/utilities/a11y-overrides.css | 14 ++++++++------
+ 3 files changed, 34 insertions(+), 13 deletions(-)
+
+diff --git a/src/components/switch/styles.css b/src/components/switch/styles.css
+index 0cc4406..ec9b4a7 100644
+--- a/src/components/switch/styles.css
++++ b/src/components/switch/styles.css
+@@ -45,8 +45,23 @@
+          * exemption. No manufactured stretch
+          * rides with it: `--lq-stretch-x` on a 20px thumb is 1.2px, and minting a 1.25
+          * to make it visible is a value invented against no law (R12, routed to
+-         * MOTION-CANON LAW-0c). Honest travel on a correct clock. */
+-        transition: translate var(--spring-dock-duration) var(--spring-dock);
++         * MOTION-CANON LAW-0c). Honest travel on a correct clock. The plate and its
++         * lift change with the disabled state, on the face's own clock. */
++        transition:
++            translate var(--spring-dock-duration) var(--spring-dock),
++            background-color var(--duration-fast) var(--ease-standard),
++            box-shadow var(--duration-fast) var(--ease-standard);
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        --_transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard);
++    }
++
++    /* A disabled Switch's mark is its thumb, so the thumb recedes with the ink: its plate
++       at the disabled rung's 45 % and no lift. The box and the seat stay. */
++    .switch:is(:disabled, [data-disabled]) .switch__thumb {
++        background-color: color-mix(in oklab, var(--card) 45%, transparent);
++        box-shadow: none;
+     }
+ 
+     /* travel = face inline − face block = 44 − 24 = 20 = the thumb. */
+@@ -58,9 +73,4 @@
+         translate: calc(var(--control-bit-face-block) - var(--control-bit-face-inline));
+     }
+ 
+-    @media (prefers-reduced-motion: reduce) {
+-        .switch__thumb {
+-            transition: none;
+-        }
+-    }
+ }
+diff --git a/src/styles/glass/control-bit.css b/src/styles/glass/control-bit.css
+index a197423..95d55f1 100644
+--- a/src/styles/glass/control-bit.css
++++ b/src/styles/glass/control-bit.css
+@@ -237,6 +237,15 @@
+         cursor: not-allowed;
+     }
+ 
++    /* An unchecked face's fill recedes with the ink, as the checked fill does below. */
++    .control-bit:is(:disabled, [data-disabled]):not(
++            [data-state="checked"],
++            [data-state="indeterminate"]
++        )
++        .control-bit__face {
++        background-color: color-mix(in oklab, var(--control-bit-fill) 45%, transparent);
++    }
++
+     .control-bit:is(:disabled, [data-disabled]):is(
+             [data-state="checked"],
+             [data-state="indeterminate"]
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 4fc4538..9dd0bca 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -29,12 +29,13 @@
+    - A disclosure chevron (`DisclosureChevron`) holds still and cross-fades its two
+      faces on the control clock instead of turning.
+    - A control (a control surface, a menu row, a dock control, a checkbox, radio or
+-     switch face and mark, a field, a tab, the enlarged view's trigger) runs the list its
+-     own stylesheet states as `--_transition-reduced`: its fill, rim, label and shadow on
+-     the control clock, and no press, lift or size. The list replaces any other layered
+-     one, a utility's included, so nothing a utility moves travels; a site's own rule
+-     outside any layer still wins. While the scheme flips its colours change with the
+-     page. The rule weighs nothing, so a dock run's own reduced fade (run.css) outranks it. */
++     switch face and mark, a switch's thumb, a field, a tab, the enlarged view's trigger)
++     runs the list its own stylesheet states as `--_transition-reduced`: its fill, rim,
++     label and shadow on the control clock, and no press, lift or size. The list
++     replaces any other layered one, a utility's included, so nothing a utility moves
++     travels; a site's own rule outside any layer still wins. While the scheme flips its
++     colours change with the page. The rule weighs nothing, so a dock run's own reduced
++     fade (run.css) outranks it. */
+ @layer reduced-motion {
+     @media (prefers-reduced-motion: reduce) {
+         *,
+@@ -104,6 +105,7 @@
+                 .dock-dropdown-trigger,
+                 .control-bit__face,
+                 .control-bit__mark,
++                .switch__thumb,
+                 .field-control,
+                 .segmented-tab,
+                 .expandable-container [data-part="trigger"]
+-- 
+2.50.1 (Apple Git-155)
+

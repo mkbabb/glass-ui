@@ -1,0 +1,51 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/rings-1121/trees/cure
+
+ ❯ tests/design/drive-tokens.test.ts (0 test)
+ ❯ tests/components/easing.contract.test.ts (34 tests | 1 failed) 250ms
+     × keeps the plot's role='img' — the selector value.js reads 5ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/design/drive-tokens.test.ts [ tests/design/drive-tokens.test.ts ]
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/rings-1121/trees/cure/docs/design/tunable-anim.md'
+ ❯ read tests/design/drive-tokens.test.ts:30:39
+     28| // ───────────────────────────────────────────────────────────────────…
+     29|
+     30| const read = (rel: string): string => readFileSync(join(process.cwd(),…
+       |                                       ^
+     31|
+     32| /** The `| drive | token | … |` rows between `## Kind 5` and the next …
+ ❯ tests/design/drive-tokens.test.ts:67:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/easing.contract.test.ts > G-E10 SEAM+NO-META — one published seam, and no tranche archaeology > keeps the plot's role='img' — the selector value.js reads
+AssertionError: the consumer addendum this assertion cites must exist: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/easing.contract.test.ts:809:11
+    807|             ),
+    808|             "the consumer addendum this assertion cites must exist",
+    809|         ).toBe(true);
+       |           ^
+    810|     });
+    811|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 25 passed | 1 skipped (28)
+      Tests  1 failed | 408 passed | 2 expected fail | 2 skipped (413)
+   Start at  08:30:03
+   Duration  5.71s (transform 961ms, setup 831ms, import 2.86s, tests 1.13s, environment 3.26s)
+

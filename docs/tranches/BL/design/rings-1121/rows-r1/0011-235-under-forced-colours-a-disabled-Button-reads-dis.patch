@@ -1,0 +1,81 @@
+From 399b91f8ab4906f216c99b1d0617d97b3c305920 Mon Sep 17 00:00:00 2001
+From: rings <rings@local>
+Date: Sun, 6 Dec 2026 08:20:49 -0500
+Subject: [PATCH 11/12] 235: under forced colours a disabled Button reads
+ disabled, and every ring takes the system ink
+
+A Button disabled through aria-disabled (a link-shaped Button, for one) drew its words and edge as a live link under forced colours; it now takes GrayText, as a native disabled button does. Ten rings that had no forced-colours arm (a selectable Card, the command field, the Dialog's close, a sortable handle, a tab, a Timeline mark, a scroller, a popover, the input bar and a selected DataTable card) take Highlight, each in its own place. Under forced colours a selected tab's indicator draws its edge where the tab's ring sits, so that ring steps one width further in and reads as a second line.
+---
+ src/components/button/styles.css         | 10 ++++++++++
+ src/components/tabs/styles/segmented.css |  8 ++++++++
+ src/styles/utilities/a11y-overrides.css  | 17 +++++++++++++++++
+ 3 files changed, 35 insertions(+)
+
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 3863634..e777d88 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -373,6 +373,16 @@
+         cursor: not-allowed;
+     }
+ 
++    /* Under forced colours a disabled Button's words and edge take the system's
++       disabled ink; without it the forced palette drew them as a live command's. */
++    @media (forced-colors: active) {
++        .button:disabled,
++        .button[aria-disabled="true"] {
++            --button-ink: GrayText;
++            border-color: GrayText;
++        }
++    }
++
+     /* Reachable at last: on HEAD this sat under `:disabled { pointer-events: none }`,
+        which no cursor can resolve through. */
+     .button[data-loading] {
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 2fe7603..9c4bda7 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -366,6 +366,14 @@
+         outline-offset: calc(-1 * var(--focus-ring-width));
+     }
+ 
++    /* Under forced colours the selected tab's indicator draws a Highlight edge where the
++       ring sits, so the ring steps one width further in and reads as a second line. */
++    @media (forced-colors: active) {
++        .segmented-tab:focus-visible {
++            outline-offset: calc(-2 * var(--focus-ring-width));
++        }
++    }
++
+     /* The underline strip has no trim, so a focus ring drawn outside the tab falls past
+        the strip's padding box, where the strip clips it. The tab draws the ring inside
+        its own box, in its padding: the browser's ring reaches 2 px (Chromium) or 3 px
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 4fc4538..6726c75 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -198,6 +198,23 @@
+             outline-offset: 2px;
+         }
+ 
++        /* Every other ring takes the same system ink and keeps its own place: several
++           are drawn inside their control, where a ring moved outside would be cut. The
++           Slider, the disclosure, the command palette and the switch family key theirs
++           beside their own forced arms. */
++        .card[role="option"]:focus-visible,
++        .command__input-wrapper[data-register="field"]:has(.command__input:focus-visible),
++        [data-slot="dialog-close"]:focus-visible,
++        .sortable-handle:focus-visible,
++        .segmented-tab:focus-visible,
++        .tl__mark:focus-visible,
++        .fading-scroll:focus-visible,
++        .popover-content:focus-visible,
++        .input-bar:focus-within,
++        .data-table-card.data-table-row-interactive[data-state="selected"] {
++            outline-color: Highlight;
++        }
++
+         /* Structural edges borne ONLY by box-shadow (the hairline catch-light + the
+            dock SHELL pill edge) also vanish — restore a real border so the silhouette
+            survives. CanvasText is the system text/border color. The `.glass-dock`

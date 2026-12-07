@@ -1,0 +1,43 @@
+04:50:50 start /Users/mkbabb/.claude/guard/guarded --timeout 30 -- node probe.mjs chromium readings/chromium-dark.json 0 0 dark
+base-dark-r2 34
+base-dark-crit2 12
+cure-dark-r2 34
+cure-dark-crit2 12
+wrote readings/chromium-dark.json
+04:52:36 rc=0
+04:52:36 start /Users/mkbabb/.claude/guard/guarded --timeout 30 -- node probe.mjs chromium readings/chromium-reduced-dark.json 1 0 dark
+base-dark-r2 34
+base-dark-crit2 12
+cure-dark-r2 34
+cure-dark-crit2 12
+wrote readings/chromium-reduced-dark.json
+04:54:21 rc=0
+04:54:21 start /Users/mkbabb/.claude/guard/guarded --timeout 30 -- node probe.mjs chromium readings/chromium-forced.json 0 1
+base-light-r2 34
+base-light-crit2 12
+cure-light-r2 34
+cure-light-crit2 12
+base-dark-r2 34
+base-dark-crit2 12
+cure-dark-r2 34
+cure-dark-crit2 12
+wrote readings/chromium-forced.json
+04:57:31 rc=0
+04:57:31 start /Users/mkbabb/.claude/guard/guarded --timeout 20 -- node rows.mjs chromium readings/rows-chromium.json
+cure-light {"tone":"light-dark(#1c1917,#e9e6e2)","color":"rgb(28, 25, 23)","bg":"oklab(0.216114 0.00343135 0.00508514 / 0.12)","fg":"light-dark(#1c1917,#e9e6e2)","body":"rgba(0, 0, 0, 0)","dark":false}
+cure-light selectKey interactive-item glass-menu-row relative -> interactive-item glass-menu-row relative 1/rgb(28, 25, 23) 0/rgba(0, 0, 0, 0) 0.02/rgba(28, 25, 23, 0.016 0.09/rgba(28, 25, 23, 0.086 0.24/rgba(28, 25, 23, 0.235 0.46/rgba(28, 25, 23, 0.455 0.65/rgba(28, 25, 23, 0.647 0.77/rgba(28, 25, 23, 0.765 0.86/rgba(28, 25, 23, 0.86) 0.92/rgba(28, 25, 23, 0.92) 0.96/rgba(28, 25, 23, 0.96) 0.98/rgba(28, 25, 23, 0.984 1/rgba(28, 25, 23, 0.996 1/rgb(28, 25, 23)
+cure-light shiftKey interactive-item glass-menu-row relative -> interactive-item glass-menu-row relative 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23)
+cure-light menuKey menu__item interactive-item glass-menu-r -> menu__item interactive-item glass-menu-r 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23) 1/rgb(28, 25, 23)
+base-dark {"tone":"#e9e6e2","color":"rgb(172, 160, 145)","bg":"rgba(0, 0, 0, 0)","fg":"#e9e6e2","body":"rgba(0, 0, 0, 0)","dark":true}
+base-dark selectKey interactive-item glass-menu-row relative -> interactive-item glass-menu-row relative 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162
+base-dark shiftKey interactive-item glass-menu-row relative -> interactive-item glass-menu-row relative 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162
+base-dark menuKey menu__item interactive-item glass-menu-r -> menu__item interactive-item glass-menu-r 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162 0.48/oklab(0.926146 0.00162
+cure-dark {"tone":"#e9e6e2","color":"rgb(233, 230, 226)","bg":"oklab(0.926146 0.00162765 0.00610709 / 0.12)","fg":"#e9e6e2","body":"rgba(0, 0, 0, 0)","dark":true}
+cure-dark selectKey interactive-item glass-menu-row relative -> interactive-item glass-menu-row relative 1/rgb(233, 230, 226) 0/rgba(0, 0, 0, 0) 0.02/rgba(186, 183, 171, 0. 0.08/rgba(186, 183, 171, 0. 0.24/rgba(186, 183, 171, 0. 0.46/rgba(186, 183, 171, 0. 0.64/rgba(186, 183, 171, 0. 0.78/rgba(186, 183, 171, 0. 0.86/rgba(186, 183, 171, 0. 0.92/rgba(186, 183, 171, 0. 0.96/rgba(186, 183, 171, 0. 0.98/rgba(186, 183, 171, 0. 1/rgba(186, 183, 171, 0. 1/rgb(186, 183, 171)
+cure-dark shiftKey interactive-item glass-menu-row relative -> interactive-item glass-menu-row relative 1/rgb(233, 230, 226) 1/rgb(232, 229, 225) 1/rgb(229, 226, 221) 1/rgb(222, 219, 213) 1/rgb(212, 209, 201) 1/rgb(203, 200, 191) 1/rgb(196, 193, 183) 1/rgb(193, 190, 179) 1/rgb(190, 187, 175) 1/rgb(188, 185, 173) 1/rgb(187, 184, 172) 1/rgb(186, 183, 171) 1/rgb(186, 183, 171) 1/rgb(186, 183, 171)
+cure-dark menuKey menu__item interactive-item glass-menu-r -> menu__item interactive-item glass-menu-r 1/rgb(186, 183, 171) 1/rgb(186, 183, 171) 1/rgb(186, 183, 171) 1/rgb(186, 183, 171) 1/rgb(186, 183, 171) 1/rgb(186, 183, 171) 1/rgb(186, 183, 171) 1/rgb(186, 183, 171) 1/rgb(186, 183, 171) 1/rgb(186, 183, 171) 1/rgb(186, 183, 171) 1/rgb(186, 183, 171) 1/rgb(186, 183, 171) 1/rgb(186, 183, 171)
+04:57:51 rc=0
+04:57:51 start /Users/mkbabb/.claude/guard/guarded --timeout 20 -- node inks.mjs chromium readings/inks-chromium.json
+{"engine":"chromium","cells":{"base":{"y-dq-page":{"rest":{"color":"rgb(219, 36, 36)","fg":[219,36,36],"bg":[252,241,230],"ratio":4.4},"hover":{"color":"rgb(219, 36, 36)","fg":[219,36,36],"bg":[252,241,230],"ratio":4.4}},"y-dq-card":{"rest":{"color":"rgb(219, 36, 36)","fg":[219,36,36],"bg":[226,211,195],"ratio":3.34},"hover":{"color":"rgb(219, 36, 36)","fg":[219,36,36],"bg":[226,211,195],"ratio":3.34}},"y-tone-page":{"rest":{"color":"rgb(91, 70, 51)","fg":[91,70,51],"bg":[222,203,179],"ratio":5.61}},"y-tone-card":{"rest":{"color":"rgb(91, 70, 51)","fg":[91,70,51],"bg":[186,165,141],"ratio":3.74}}},"cure":{"y-dq-page":{"rest":{"color":"oklab(0.484478 0.144347 0.0758359)","fg":[168,42,36],"bg":[252,241,230],"ratio":6.24},"hover":{"color":"oklab(0.484478 0.144347 0.0758359)","fg":[168,42,36],"bg":[252,241,230],"ratio":6.24}},"y-dq-card":{"rest":{"color":"oklab(0.484478 0.144347 0.0758359)","fg":[168,42,36],"bg":[226,211,195],"ratio":4.75},"hover":{"color":"oklab(0.484478 0.144347 0.0758359)","fg":[168,42,36],"bg":[226,211,195],"ratio":4.75}},"y-tone-page":{"rest":{"color":"rgb(91, 70, 51)","fg":[91,70,51],"bg":[209,210,178],"ratio":5.73}},"y-tone-card":{"rest":{"color":"rgb(91, 70, 51)","fg":[91,70,51],"bg":[173,174,142],"ratio":3.89}}}}}
+04:58:02 rc=0
+04:58:02 start /Users/mkbabb/.claude/guard/guarded --exclusive webkit --timeout 30 -- node probe.mjs webkit readings/webkit.json 0 0

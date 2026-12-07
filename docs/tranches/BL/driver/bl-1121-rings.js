@@ -1,6 +1,6 @@
 export const meta = {
   name: 'bl-1121-rings',
-  description: 'the 11.2.1 rings lane (B9): O-225\'s focus-ring readers, the 3:1 rings, the chip and badge steps, forced colours; build then adversarial critic, up to 3 rounds (Opus)',
+  description: 'the 11.2.1 rings lane (B9): O-225\'s focus-ring readers, the 3:1 rings, the chip and badge steps, forced colours; build then adversarial critic, up to 4 rounds (Opus; round 4 added 2026-12-07 06:47)',
   phases: [{ title: 'Build' }, { title: 'Critic' }],
 }
 const GU = '/Users/mkbabb/Programming/glass-ui'
@@ -15,7 +15,7 @@ const FIX_SCHEMA = { type: 'object', properties: { model_id: { type: 'string' },
 const CRIT_SCHEMA = { type: 'object', properties: { model_id: { type: 'string' }, verdict: { type: 'string', enum: ['clean', 'holds after fixes', 'does not hold'] }, blocking: { type: 'array', items: { type: 'string' } }, summary: { type: 'string' }, notes: { type: 'array', items: { type: 'string' } } }, required: ['model_id', 'verdict', 'blocking', 'summary'] }
 const rounds = []
 let feedback = null
-for (let r = 1; r <= 3; r++) {
+for (let r = 1; r <= 4; r++) {
   const bl = 'rings-build-' + r
   const fix = await agent(SID + '\n' + LAW + '\n\nYou are the BUILD seat (round ' + r + ') of glass-ui\'s 11.2.1 rings lane. Record folder: ' + DIR + '. If it holds partial work from an earlier attempt of this seat this round, read it first and continue it; keep what holds.\n' + BRIEF + (feedback ? '\n\nThe critic of the previous round found these blocking items; cure each at its root and record how:\n' + feedback : '') + RES(bl) + '\nReturn the schema.', { label: bl, phase: 'Build', model: 'opus', schema: FIX_SCHEMA })
   const cl = 'rings-critic-' + r

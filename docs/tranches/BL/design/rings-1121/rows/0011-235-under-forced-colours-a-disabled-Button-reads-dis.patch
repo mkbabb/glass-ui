@@ -1,0 +1,107 @@
+From 8adf9aa358d038084c7173b344995e03624c0ab8 Mon Sep 17 00:00:00 2001
+From: rings <rings@local>
+Date: Sun, 6 Dec 2026 08:20:49 -0500
+Subject: [PATCH 11/12] 235: under forced colours a disabled Button reads
+ disabled, and every ring takes the system ink
+
+A Button disabled through aria-disabled (a link-shaped Button, for one) drew its words and edge as a live link under forced colours; it now takes GrayText, as a native disabled button does. Ten rings that had no forced-colours arm (a selectable Card, the command field, the Dialog's close, a sortable handle, a tab, a Timeline mark, a scroller, a popover, the input bar and a selected DataTable card) take Highlight, each in its own place. Under forced colours a selected tab's indicator draws its edge where the tab's ring sits, so that ring steps one width further in and reads as a second line.
+---
+ src/components/button/styles.css         | 10 ++++++++++
+ src/components/tabs/styles/segmented.css |  8 ++++++++
+ src/components/timeline/Timeline.vue     |  8 ++++++++
+ src/styles/utilities/a11y-overrides.css  | 20 ++++++++++++++++++++
+ 4 files changed, 46 insertions(+)
+
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 88a7629..937acfb 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -478,6 +478,16 @@
+         cursor: not-allowed;
+     }
+ 
++    /* Under forced colours a disabled Button's words and edge take the system's
++       disabled ink; without it the forced palette drew them as a live command's. */
++    @media (forced-colors: active) {
++        .button:disabled,
++        .button[aria-disabled="true"] {
++            --button-ink: GrayText;
++            border-color: GrayText;
++        }
++    }
++
+     /* Reachable at last: on HEAD this sat under `:disabled { pointer-events: none }`,
+        which no cursor can resolve through. */
+     .button[data-loading] {
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index acbc16b..b296319 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -368,6 +368,14 @@
+         outline-offset: calc(-1 * var(--focus-ring-width));
+     }
+ 
++    /* Under forced colours the selected tab's indicator draws a Highlight edge where the
++       ring sits, so the ring steps one width further in and reads as a second line. */
++    @media (forced-colors: active) {
++        .segmented-tab:focus-visible {
++            outline-offset: calc(-2 * var(--focus-ring-width));
++        }
++    }
++
+     /* The underline strip has no trim, so a focus ring drawn outside the tab falls past
+        the strip's padding box, where the strip clips it. The tab draws the ring inside
+        its own box, in its padding: the browser's ring reaches 2 px (Chromium) or 3 px
+diff --git a/src/components/timeline/Timeline.vue b/src/components/timeline/Timeline.vue
+index b176489..4cc6d75 100644
+--- a/src/components/timeline/Timeline.vue
++++ b/src/components/timeline/Timeline.vue
+@@ -595,6 +595,14 @@ defineExpose({ value });
+         outline-offset: 2px;
+     }
+ 
++    /* Under forced colours the ring is the system's `Highlight`. It is keyed here, at the
++       scoped rule's own weight, which a shared arm would not outrank. */
++    @media (forced-colors: active) {
++        .tl__mark:focus-visible {
++            outline-color: Highlight;
++        }
++    }
++
+     .tl__disc {
+         display: grid;
+         place-items: center;
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 9dd0bca..b6e4e92 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -200,6 +200,26 @@
+             outline-offset: 2px;
+         }
+ 
++        /* Every other ring takes the same system ink and keeps its own place: several
++           are drawn inside their control, where a ring moved outside would be cut. The
++           Slider, the disclosure, the command palette, the switch family and the Timeline
++           key theirs beside their own forced arms. */
++        .card[role="option"]:focus-visible,
++        .command__input-wrapper[data-register="field"]:has(.command__input:focus-visible),
++        [data-slot="dialog-close"]:focus-visible,
++        .sortable-handle:focus-visible,
++        .segmented-tab:focus-visible,
++        .fading-scroll:focus-visible,
++        .popover-content:focus-visible,
++        .input-bar:focus-within {
++            outline-color: Highlight;
++        }
++
++        /* A selected card's mark is its border here, since its inner band is a shadow. */
++        .data-table-card.data-table-row-interactive[data-state="selected"] {
++            border-color: Highlight;
++        }
++
+         /* Structural edges borne ONLY by box-shadow (the hairline catch-light + the
+            dock SHELL pill edge) also vanish — restore a real border so the silhouette
+            survives. CanvasText is the system text/border color. The `.glass-dock`
+-- 
+2.50.1 (Apple Git-155)
+

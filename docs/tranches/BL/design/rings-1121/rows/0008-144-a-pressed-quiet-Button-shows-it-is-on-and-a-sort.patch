@@ -1,0 +1,92 @@
+From cf22e239a6cd020eae563810d5bf4d8251b0010d Mon Sep 17 00:00:00 2001
+From: rings <rings@local>
+Date: Sun, 6 Dec 2026 08:06:07 -0500
+Subject: [PATCH 08/12] 144: a pressed quiet Button shows it is on, and a sort
+ header answers a pointer
+
+A quiet Button painted nothing for aria-pressed, so a toggle that was on looked off. It now takes the persistent fill under its tone's ink, and a pointer and a press each add their step over it as they do over the clear fill: 0.12, 0.17 and 0.24 at rest, hovered and held, where off reads 0, 0.05 and 0.12. A DataTable's sort header had no hover; on a fine pointer it now takes the transient fill and the full ink, tweened.
+---
+ src/components/button/styles.css     | 39 ++++++++++++++++++++++++++++
+ src/components/data-table/styles.css | 16 ++++++++++++
+ 2 files changed, 55 insertions(+)
+
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index b3048a8..7dc8ac3 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -326,6 +326,45 @@
+         );
+     }
+ 
++    /* A quiet Button that toggles shows it is on: the persistent fill under the tone's
++       ink, which a hover cannot mint. A pointer and a press still answer on it: each
++       adds its own step over the on fill, as it does over the clear one (0.12, 0.17 and
++       0.24 where off is 0, 0.05 and 0.12). */
++    .button[data-emphasis="quiet"][aria-pressed="true"]:not([data-loading]) {
++        --button-ink: var(--button-tone);
++        background: color-mix(
++            in oklab,
++            var(--button-tone) calc(var(--fill-selected) * 100%),
++            transparent
++        );
++    }
++
++    @media (hover: hover) {
++        .button[data-emphasis="quiet"][aria-pressed="true"]:hover:not(
++                :disabled,
++                [aria-disabled="true"],
++                [data-loading]
++            ) {
++            background: color-mix(
++                in oklab,
++                var(--button-tone) calc((var(--fill-selected) + var(--fill-hover)) * 100%),
++                transparent
++            );
++        }
++    }
++
++    .button[data-emphasis="quiet"][aria-pressed="true"]:active:not(
++            :disabled,
++            [aria-disabled="true"],
++            [data-loading]
++        ) {
++        background: color-mix(
++            in oklab,
++            var(--button-tone) calc(2 * var(--fill-selected) * 100%),
++            transparent
++        );
++    }
++
+     /* Under reduced motion a press keeps the box's size (`useLiquidPress` writes no
+        scale there), so the glass arms show it as a fill step past the hover, the way a
+        dock seat's press climbs past its hover. In light the plate takes one rung more of
+diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
+index ea95732..2572215 100644
+--- a/src/components/data-table/styles.css
++++ b/src/components/data-table/styles.css
+@@ -286,6 +286,22 @@
+         font: inherit;
+         text-align: inherit;
+         cursor: pointer;
++        transition:
++            background-color var(--duration-fast) var(--ease-standard),
++            color var(--duration-fast) var(--ease-standard);
++    }
++
++    /* A pointer over a sort header lifts it as a row does: the transient fill and the
++       full ink. Fenced to a fine pointer, where a hover does not latch on a tap. */
++    @media (hover: hover) {
++        .data-table-sort:hover {
++            color: var(--foreground);
++            background-color: color-mix(
++                in oklab,
++                var(--foreground) calc(var(--fill-hover) * 100%),
++                transparent
++            );
++        }
+     }
+ 
+     .data-table-sort > span {
+-- 
+2.50.1 (Apple Git-155)
+

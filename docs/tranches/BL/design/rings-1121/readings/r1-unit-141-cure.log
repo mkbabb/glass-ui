@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/rings-1121/trees/cure
+
+ ❯ tests/components/dialog/dialog-room.test.ts (16 tests | 1 failed) 12ms
+     × separates hover from press, and paints a real focus outline 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/dialog-room.test.ts > G-DLG-ROOM · the ✕ is a real target with real states > separates hover from press, and paints a real focus outline
+AssertionError: expected 'var(--focus-ring-width) solid var(--f…' to match /^2px solid /
+
+- Expected:
+/^2px solid /
+
++ Received:
+"var(--focus-ring-width) solid var(--foreground)"
+
+ ❯ tests/components/dialog/dialog-room.test.ts:184:42
+    182|             /:where\(\[data-slot="dialog-close"\]\):focus-visible\s*\{…
+    183|         );
+    184|         expect(declOf(focus, "outline")).toMatch(/^2px solid /);
+       |                                          ^
+    185|         expect(declOf(focus, "outline")).not.toMatch(/\bnone\b/);
+    186|         expect(declOf(focus, "outline-offset")).toBe("2px");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  1 failed | 269 passed | 1 expected fail (271)
+   Start at  07:50:14
+   Duration  3.51s (transform 905ms, setup 411ms, import 2.13s, tests 1.21s, environment 1.63s)
+

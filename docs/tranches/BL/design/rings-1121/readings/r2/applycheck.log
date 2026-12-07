@@ -1,0 +1,28 @@
+# base e8514c2 (base: release/11.2.1 at ac9de04cd (a CHANGELOG line over 6ef)
+# each row alone over the base
+0001-137-every-focus-ring-painted-through-focus-ring-shad.pa   applies
+0002-138-a-focus-ring-follows-its-control-s-round-shape.patc   FAIL at 0002-138-a-focus-ring-follows-its-control-s-round-shape.patch: error: patch failed: src/components/timeline/Timeline.vue:592 error: src/components/timeline/Timeline.vue: patch does not apply 
+0003-140-a-focus-ring-is-drawn-in-the-ring-s-colour-token.pa   FAIL at 0003-140-a-focus-ring-is-drawn-in-the-ring-s-colour-token.patch: error: patch failed: src/components/dark-mode-toggle/dark-mode-toggle.css:29 error: src/components/dark-mode-toggle/dark-mode-toggle.css: patch does not apply 
+0004-139-a-scroller-s-and-a-tab-s-ring-show-whole-and-a-p.pa   applies
+0005-141-the-light-glass-Dialog-s-words-read-4.5-1.patch       applies
+0006-142-a-disabled-Switch-s-thumb-and-face-recede.patch       applies
+0007-143-the-light-Chip-is-its-fill-and-rim-an-icon-Chip-.pa   applies
+0008-144-a-pressed-quiet-Button-shows-it-is-on-and-a-sort.pa   applies
+0009-147-under-reduced-motion-a-pressed-Button-s-fill-ste.pa   applies
+0010-145-a-Badge-s-md-rung-steps-and-disabled-destructive.pa   FAIL at 0010-145-a-Badge-s-md-rung-steps-and-disabled-destructive.patch: error: patch failed: src/components/button/styles.css:333 error: src/components/button/styles.css: patch does not apply 
+0011-235-under-forced-colours-a-disabled-Button-reads-dis.pa   FAIL at 0011-235-under-forced-colours-a-disabled-Button-reads-dis.patch: error: patch failed: src/components/tabs/styles/segmented.css:368 error: src/components/tabs/styles/segmented.css: patch does not apply 
+0012-236-every-focus-ring-tweens-its-ink-in-and-out.patch      FAIL at 0012-236-every-focus-ring-tweens-its-ink-in-and-out.patch: error: patch failed: src/components/card/styles.css:125 error: src/components/card/styles.css: patch does not apply 
+# 138 over 137: applies
+# 140 over 137 and 138: applies
+# 145 over 144: applies
+# 235 over 137, 138 and 139: applies
+# 140 over 137 and 138, then 139 alone over the base and over them: applies
+# 236 over 137, 138, 140, 139, 142, 144 and 235: applies
+# the rows in order: applies
+# cure.patch: applies
+# dock-1112 (fa3e186831ba) alone: applies
+#   dock-1112 then rings: applies
+#   rings then dock-1112: applies
+# capsule-fission (388f38e08c9a) alone: applies
+#   capsule-fission then rings: applies
+#   rings then capsule-fission: applies

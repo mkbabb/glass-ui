@@ -1,0 +1,49 @@
+From ffac47a3165ac94cbac65c74324761fd9c7f20e0 Mon Sep 17 00:00:00 2001
+From: rings <rings@local>
+Date: Sun, 6 Dec 2026 07:52:51 -0500
+Subject: [PATCH 06/12] 142: a disabled Switch's thumb and face recede
+
+A disabled Switch differed from a live one only by a softer edge: its mark is its thumb, which painted the card colour with a lift and never read the mark ink, and the off fill did not change. On a disabled Switch the thumb's plate takes the disabled rung's 45 % and drops its lift, and an unchecked face's fill recedes to 45 %, as the checked fill already does; the same face rule covers an unchecked Checkbox. The box and the seat stay.
+---
+ src/components/switch/styles.css | 7 +++++++
+ src/styles/glass/control-bit.css | 9 +++++++++
+ 2 files changed, 16 insertions(+)
+
+diff --git a/src/components/switch/styles.css b/src/components/switch/styles.css
+index 0cc4406..dc33380 100644
+--- a/src/components/switch/styles.css
++++ b/src/components/switch/styles.css
+@@ -49,6 +49,13 @@
+         transition: translate var(--spring-dock-duration) var(--spring-dock);
+     }
+ 
++    /* A disabled Switch's mark is its thumb, so the thumb recedes with the ink: its plate
++       at the disabled rung's 45 % and no lift. The box and the seat stay. */
++    .switch:is(:disabled, [data-disabled]) .switch__thumb {
++        background-color: color-mix(in oklab, var(--card) 45%, transparent);
++        box-shadow: none;
++    }
++
+     /* travel = face inline − face block = 44 − 24 = 20 = the thumb. */
+     .switch[data-state="checked"] .switch__thumb {
+         translate: calc(var(--control-bit-face-inline) - var(--control-bit-face-block));
+diff --git a/src/styles/glass/control-bit.css b/src/styles/glass/control-bit.css
+index a197423..95d55f1 100644
+--- a/src/styles/glass/control-bit.css
++++ b/src/styles/glass/control-bit.css
+@@ -237,6 +237,15 @@
+         cursor: not-allowed;
+     }
+ 
++    /* An unchecked face's fill recedes with the ink, as the checked fill does below. */
++    .control-bit:is(:disabled, [data-disabled]):not(
++            [data-state="checked"],
++            [data-state="indeterminate"]
++        )
++        .control-bit__face {
++        background-color: color-mix(in oklab, var(--control-bit-fill) 45%, transparent);
++    }
++
+     .control-bit:is(:disabled, [data-disabled]):is(
+             [data-state="checked"],
+             [data-state="indeterminate"]

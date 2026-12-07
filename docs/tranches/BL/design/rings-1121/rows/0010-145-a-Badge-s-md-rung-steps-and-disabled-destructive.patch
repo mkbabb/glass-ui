@@ -1,0 +1,256 @@
+From f37f0a24313257b34b1c84292dc17e6a73ebdbbb Mon Sep 17 00:00:00 2001
+From: rings <rings@local>
+Date: Sun, 6 Dec 2026 08:14:29 -0500
+Subject: [PATCH 10/12] 145: a Badge's md rung steps, and disabled, destructive
+ and muted words read
+
+At a wide window --type-caption and --control-label compute within 0.2 px, so sm and md drew the same 59x24 box; md's block leg is 6 px, a 28 px box between sm's 24 and lg's 34. A disabled Button's ink at 0.5 read 2.6 to 3.1:1 in light; at 0.6 it reads 3.1 and up. The destructive tone's quiet and text words read 4.4:1 on a light page and 3.4:1 on a light card; in light the ink is drawn 30 % toward the page's ink and reads 4.7:1 and up, and a quiet destructive Button keeps that ink hovered and while on. A Slider's marks read 2.1:1 on the track in light and 2.7:1 in dark at 34 %; the Slider seats the full ink as the marks' default (13:1 and up in both), so a site's --value-mark-color still wins. LabeledField's description takes the strong muted rung in light, 6.1:1. A Chip's resting ink moves from a utility class into its own rule, which the utility outranked, so a selected Chip's words take its accent ink. The selected Chip's flood lies under the words: laid over them it washed a dark ink to 2.7 to 3.2:1 in light, and they read 5.3:1 and up now. In dark a selected Chip's words take the page's ink: a concrete tone's ink is solved against the light card and read 1.1:1 over the dark band.
+---
+ src/components/badge/index.ts                 | 10 +++++----
+ src/components/button/styles.css              | 21 ++++++++++++++++---
+ src/components/chip/chipVariants.ts           |  2 +-
+ src/components/labeled-field/LabeledField.vue |  6 ++++++
+ src/components/slider/styles.css              |  5 +++++
+ src/styles/glass/glass-chip.css               | 16 ++++++++++++++
+ src/styles/glass/value-marks.css              |  6 ++++--
+ tests/components/badge.contract.test.ts       |  2 +-
+ tests/components/button/Button.test.ts        | 11 ++++++----
+ 9 files changed, 64 insertions(+), 15 deletions(-)
+
+diff --git a/src/components/badge/index.ts b/src/components/badge/index.ts
+index d73acdf..8ec8b5b 100644
+--- a/src/components/badge/index.ts
++++ b/src/components/badge/index.ts
+@@ -10,8 +10,10 @@ export { default as Badge } from "./Badge.vue";
+ // The shipped ladder was 8/2 · 10/4 · 12/6 — three ratios, three off-series
+ // values, with the type riding `--ui-scale` against that same law.
+ //
+-// The pad series is 4/8 · 4/12 · 8/12 (Tailwind px-2/py-1 · px-3/py-1 · px-3/py-2
+-// at the 4px base). The type ratio between adjacent rungs is asserted as a RATIO
++// The pad series is 4/8 · 6/12 · 8/12 (Tailwind px-2/py-1 · px-3/py-1.5 · px-3/py-2
++// at the 4px base). md's 6px leg is the step: at a wide window `--type-caption` and
++// `--control-label` compute within 0.2px of each other, and with the same 4px leg sm
++// and md drew the same box. The type ratio between adjacent rungs is asserted as a RATIO
+ // (φ^(1/4) ≈ 1.128) rather than as pixels: the pixel values are the typography
+ // wave's — `--type-caption` computes 14.384 against a canonical 12.97, routed at
+ // §9, and this register must not fork a second answer while that is open.
+@@ -39,7 +41,7 @@ export { default as Badge } from "./Badge.vue";
+ // bindable — is `mark.css` law (6). Spelled here as bare `px-*`/`py-*` the floor
+ // was INERT at md, because a leg of 12px per side exceeds the whole slack the
+ // floor leaves over one character; the register hands back the leg the floor can
+-// afford. The request series is unchanged: 4/8 · 4/12 · 8/12 on the spacing
++// afford. The request series is 4/8 · 6/12 · 8/12 on the spacing
+ // series, off `--ui-scale`.
+ const BASE =
+     "badge-atom inline-flex items-center justify-center gap-1.5 rounded-badge font-semibold whitespace-nowrap [&_svg:not([class*=size-])]:size-[var(--mark-glyph)] [&_svg]:shrink-0 [&_svg]:pointer-events-none";
+@@ -67,7 +69,7 @@ const TONE = {
+ } as const;
+ const SIZE = {
+     sm: "text-[length:var(--type-caption)] leading-[1.1] [--mark-pad-block:--spacing(1)] [--mark-pad-inline:--spacing(2)]",
+-    md: "text-[length:var(--control-label)] leading-[1.1] [--mark-pad-block:--spacing(1)] [--mark-pad-inline:--spacing(3)]",
++    md: "text-[length:var(--control-label)] leading-[1.1] [--mark-pad-block:--spacing(1.5)] [--mark-pad-inline:--spacing(3)]",
+     lg: "text-[length:var(--control-text)] leading-[1.1] [--mark-pad-block:--spacing(2)] [--mark-pad-inline:--spacing(3)]",
+ } as const;
+ 
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 508c17c..88a7629 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -220,6 +220,18 @@
+         );
+     }
+ 
++    /* In light the destructive tone's words are ink, not plate: `--destructive` at full
++       chroma read 4.4:1 on a light page and 3.4:1 on a light card as the quiet and text
++       arms' label. Drawn 30% toward the page's ink, it reads 4.7:1 and up, under the
++       hover's fill on a light card included. */
++    .button[data-tone="destructive"]:not(.dark *) {
++        --button-quiet-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
++        --button-accent: var(--button-quiet-ink);
++        /* A quiet Button draws its tone's ink while hovered and while on (below); the
++           destructive one keeps this darker ink, which reads over its tinted fill. */
++        --_button-tone-ink: var(--button-quiet-ink);
++    }
++
+     /* ── The chromeless pair — a SUBTRACTION, so it lands after what it subtracts ──
+        No material at all: the answer is fill and ink, and the fill rungs are the
+        library's own two (`--fill-hover` transient, `--fill-selected` persistent — a
+@@ -295,7 +307,7 @@
+         }
+ 
+         .button[data-emphasis="quiet"]:hover:not(:disabled, [aria-disabled="true"]) {
+-            --button-ink: var(--button-tone);
++            --button-ink: var(--_button-tone-ink, var(--button-tone));
+             background: color-mix(
+                 in oklab,
+                 var(--button-tone) calc(var(--fill-hover) * 100%),
+@@ -333,7 +345,7 @@
+        adds its own step over the on fill, as it does over the clear one (0.12, 0.17 and
+        0.24 where off is 0, 0.05 and 0.12). */
+     .button[data-emphasis="quiet"][aria-pressed="true"]:not([data-loading]) {
+-        --button-ink: var(--button-tone);
++        --button-ink: var(--_button-tone-ink, var(--button-tone));
+         background: color-mix(
+             in oklab,
+             var(--button-tone) calc(var(--fill-selected) * 100%),
+@@ -459,7 +471,10 @@
+        component's guard covers every non-native host. */
+     .button:disabled,
+     .button[aria-disabled="true"] {
+-        --button-ink: oklch(from var(--foreground) l 0 h / var(--opacity-disabled));
++        /* 0.6 of the page's ink: at the shared 0.5 a disabled label read 2.6 to 3.1:1 on
++           a light card or page, under the 3:1 that keeps it visible; at 0.6 it reads 3.1
++           and up, still well under the 10:1 of a live one. */
++        --button-ink: oklch(from var(--foreground) l 0 h / 0.6);
+         cursor: not-allowed;
+     }
+ 
+diff --git a/src/components/chip/chipVariants.ts b/src/components/chip/chipVariants.ts
+index 8b51ad5..9b44933 100644
+--- a/src/components/chip/chipVariants.ts
++++ b/src/components/chip/chipVariants.ts
+@@ -1,7 +1,7 @@
+ import { joinClassValues, type ClassValue } from "../_shared/class-names";
+ 
+ const BASE =
+-    "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans text-muted-foreground select-none";
++    "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans select-none";
+ const INTERACTIVE =
+     "glass-chip--interactive glass-capsule-hover focus-ring cursor-pointer disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-disabled";
+ const SIZE = {
+diff --git a/src/components/labeled-field/LabeledField.vue b/src/components/labeled-field/LabeledField.vue
+index 128739e..fcc95e4 100644
+--- a/src/components/labeled-field/LabeledField.vue
++++ b/src/components/labeled-field/LabeledField.vue
+@@ -116,6 +116,12 @@ const required = computed(() => props.requirement === "required");
+         color: var(--muted-foreground);
+     }
+ 
++    /* In light the description sits at 4.5:1 on a glass card with the muted rung; the
++       strong muted rung holds it at 6:1. */
++    .labeled-field-description:not(.dark *) {
++        color: var(--muted-foreground-strong);
++    }
++
+     .labeled-field-error {
+         color: var(--destructive);
+     }
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 62ba5d6..bc55fe6 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -258,6 +258,11 @@
+        the fill's colour shows no line round a thumb of another colour. */
+     --slider-cap-reach: calc(var(--slider-lane-cut) - 0.25px);
+     --value-mark-inset: calc(var(--slider-lane-cut) / 2);
++    /* A mark is a graphic a hand aims at, so it owes 3:1 on the track: the shared 34 %
++       dot read 2.1:1 there in light and 2.7:1 in dark, and the full ink reads 13:1 and
++       up in both. It is the register's default here, so a site's `--value-mark-color`
++       still wins. */
++    --_value-mark-default: var(--foreground);
+ }
+ 
+ .glass-slider:not([data-variant="spectrum"]):not([data-orientation="vertical"]) {
+diff --git a/src/styles/glass/glass-chip.css b/src/styles/glass/glass-chip.css
+index b2f1694..93fdfd4 100644
+--- a/src/styles/glass/glass-chip.css
++++ b/src/styles/glass/glass-chip.css
+@@ -10,6 +10,9 @@
+         --accent-band-strength: max(18%, calc(var(--chip-tint-floor) + 10%));
+         position: relative;
+         isolation: isolate;
++        /* The resting ink lives here rather than in a utility class: a utility outranks
++           this layer, and it kept a selected Chip's label in the muted ink on its band. */
++        color: var(--muted-foreground);
+         background-image: linear-gradient(
+             var(--glass-fill-tinted),
+             var(--glass-fill-tinted)
+@@ -43,10 +46,23 @@
+         color: var(--accent-ink);
+     }
+ 
++    /* In dark a selected Chip's words take the page's ink. A concrete tone's ink is
++       solved against the light card (useAccentTone; the Chip passes no surface), and
++       over the dark band it all but vanished. Solved against the dark card it still
++       reads under the page's ink, since the flood lifts the band past the band the
++       solve works from. */
++    .dark .glass-chip[data-mode="selectable"][data-state="on"] {
++        color: var(--foreground);
++    }
++
++    /* The flood is light added over the band. It lies under the words, in the Chip's
++       own stacking context (`isolation: isolate` above): over them it washed a dark
++       ink to 2 to 3:1 in light. */
+     .glass-chip[data-mode="selectable"]::after {
+         content: "";
+         position: absolute;
+         inset: 0;
++        z-index: -1;
+         border-radius: inherit;
+         pointer-events: none;
+         background: radial-gradient(
+diff --git a/src/styles/glass/value-marks.css b/src/styles/glass/value-marks.css
+index 86a7a9c..58b6c42 100644
+--- a/src/styles/glass/value-marks.css
++++ b/src/styles/glass/value-marks.css
+@@ -24,7 +24,9 @@
+    Tokens (inline defaults, the shared value-marks vocabulary):
+      · --value-mark-position — the fraction along the track (set per dot).
+      · --value-mark-size     — the dot diameter (default 0.375rem).
+-     · --value-mark-color    — the dot fill (default foreground @ 34%).
++     · --value-mark-color    — the dot fill (default foreground @ 34%; a composer may
++                               seat its own default as `--_value-mark-default`, as the
++                               Slider does, and this still wins over it).
+      · --value-mark-inset    — the main-axis inset at both ends (default 0).
+ 
+    @layer components, @import-ed in glass.css alongside the track-well +
+@@ -109,7 +111,7 @@
+         border-radius: 50%;
+         background: var(
+             --value-mark-color,
+-            color-mix(in srgb, var(--foreground) 34%, transparent)
++            var(--_value-mark-default, color-mix(in srgb, var(--foreground) 34%, transparent))
+         );
+         transform: translate(-50%, -50%);
+     }
+diff --git a/tests/components/badge.contract.test.ts b/tests/components/badge.contract.test.ts
+index dde562c..9088add 100644
+--- a/tests/components/badge.contract.test.ts
++++ b/tests/components/badge.contract.test.ts
+@@ -129,7 +129,7 @@ describe("Badge static metadata contract", () => {
+         // own — a `px-*` on a rung would win the utilities layer and un-bind it.
+         for (const size of ["sm", "md", "lg"] as const) {
+             const rung = badgeVariants({ size });
+-            expect(rung).toMatch(/\[--mark-pad-block:--spacing\(\d\)\]/);
++            expect(rung).toMatch(/\[--mark-pad-block:--spacing\(\d(?:\.5)?\)\]/);
+             expect(rung).toMatch(/\[--mark-pad-inline:--spacing\(\d\)\]/);
+             expect(rung).not.toMatch(/(?:^|\s)(?:px-\d|py-\d|min-w-)/);
+         }
+diff --git a/tests/components/button/Button.test.ts b/tests/components/button/Button.test.ts
+index 2e2ca54..0528c4a 100644
+--- a/tests/components/button/Button.test.ts
++++ b/tests/components/button/Button.test.ts
+@@ -469,13 +469,16 @@ describe("Button §5 TONE — it tints, it never replaces", () => {
+             live(STYLES).match(
+                 /\.button\[data-tone="destructive"\][^{]*\{([\s\S]*?)\n    \}/g,
+             ) ?? [];
+-        expect(blocks.length).toBe(1);
++        // The tone's block, and its light arm for the words' ink.
++        expect(blocks.length).toBe(2);
+         // Not `background:` — the fill rides the capsule's own knob; not `box-shadow:`
+         // — the capsule's rim and lift ARE the elevation channel; not a fourth
+         // boundary ink — the edge is the perimeter rung at the tone's hue.
+-        expect(blocks[0]).not.toMatch(/\n\s*background:/);
+-        expect(blocks[0]).not.toMatch(/\n\s*box-shadow:/);
+-        expect(blocks[0]).not.toMatch(/--shadow-sm/);
++        for (const block of blocks) {
++            expect(block).not.toMatch(/\n\s*background:/);
++            expect(block).not.toMatch(/\n\s*box-shadow:/);
++            expect(block).not.toMatch(/--shadow-sm/);
++        }
+         expect(blocks[0]).toMatch(/var\(--feedback-tone-strength\)/);
+         expect(blocks[0]).toMatch(/var\(--ink-perimeter\)/);
+     });
+-- 
+2.50.1 (Apple Git-155)
+
