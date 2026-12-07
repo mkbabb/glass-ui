@@ -169,6 +169,9 @@
            authority per axis, so only the inline axis this component actually owns is
            stated. */
         overflow-x: hidden;
+        /* A scroll that reaches the list's end stops there: the page behind it, or the
+           Dialog's body around it, does not take the rest. */
+        overscroll-behavior: contain;
         scrollbar-gutter: stable;
         /* The plate pad — one axis, `--overlay-pad` 12, shared with the menu family.
            `--panel-padding`'s 6 was a fourth number off the space series. */
