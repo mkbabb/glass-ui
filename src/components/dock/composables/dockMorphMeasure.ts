@@ -587,12 +587,12 @@ export function useDockExpandedSize(
 
     /*
      * THE CAPSULE'S SIZE, `--dock-capsule-px`: the capsule region's border box on the morph
-     * axis, the same folded and open (its seats and pads do not change with the posture).
-     * The plates read it (capsule.css): the capsule's plate is that long, and the dock's
-     * own plate stops that far and the gap short of the root's trailing edge. It is read
-     * wherever an endpoint is, and the region is observed, so a seat that arrives moves
-     * it. Before it is written (a server-rendered dock before hydration) the dock paints
-     * one body.
+     * axis, the same folded and open (its seats and pads do not change with the posture,
+     * and folded it is out of flow, hidden, at the root's trailing edge). The plates read
+     * it (capsule.css): the capsule's plate is that long open, and the dock's own plate
+     * stops that far and the gap short of the root's trailing edge. It is read wherever an
+     * endpoint is, and the region is observed, so a seat that arrives moves it. Before it
+     * is written (a server-rendered dock before hydration) the dock paints one body.
      */
     function publishCapsule(root: HTMLElement, a: Axis): void {
         const region = capsuleOf(root);
@@ -1521,9 +1521,7 @@ export function useDockExpandedSize(
         if (!root) return;
         for (const el of [root, ...rigidRegions(root), contentEl.value]) el?.style.removeProperty(ORIGIN);
         for (const region of rigidRegions(root)) region.style.removeProperty(REGION_SHIFT);
-        const capsulePlate = capsulePlateOf(root);
-        if (capsulePlate) {
-            for (const property of [ORIGIN, REGION_SHIFT]) capsulePlate.style.removeProperty(property);
+        if (capsuleOf(root)) {
             root.style.removeProperty(CAPSULE_REACH);
             root.style.removeProperty(CAPSULE_CLIP);
             root.style.removeProperty(CAPSULE_CORNER);
@@ -1622,7 +1620,11 @@ export function useDockExpandedSize(
         const f = Math.min(1, Math.max(0, origin / local));
         const point = (b: Span) => toLocal(b.start + f * b.size);
 
+        // The capsule's region holds no origin of its own: it rides the root's trailing
+        // edge, as its plate does (capsule.css, THE BUD).
+        const capsule = capsuleOf(root);
         for (const region of rigid) {
+            if (region === capsule) continue;
             const to = target.get(region);
             const now = laid.get(region)!;
             const size = getSize(region, a);
@@ -1646,19 +1648,6 @@ export function useDockExpandedSize(
             const was = boxes.get(region);
             if (target === end && was && was.size > 0) {
                 region.style.setProperty(REGION_SHIFT, percent((was.start - now.start) / k, size));
-            }
-        }
-
-        // THE CAPSULE'S PLATE IS CARRIED AS ITS REGION IS. The two share one laid box in
-        // every layout a morph reads (the trailing `--dock-capsule-px` of the root, whose
-        // trailing pad is the region's own), so the region's origin and shift, each a
-        // percentage of that box, hold the plate to the region's painted box on every frame.
-        const capsule = capsuleOf(root);
-        const capsulePlate = capsulePlateOf(root);
-        if (capsule && capsulePlate) {
-            for (const property of [ORIGIN, REGION_SHIFT]) {
-                const value = capsule.style.getPropertyValue(property);
-                if (value) capsulePlate.style.setProperty(property, value);
             }
         }
 
@@ -1698,9 +1687,9 @@ export function useDockExpandedSize(
         // THE RUN'S CLIP AT THE DOCK'S OWN PLATE. The run paints one box through the
         // morph: an entering run its rest, a leaving one the box it painted. The plate's
         // trailing edge moves with the root's (`reach` x (1 - s) inside the laid one) less
-        // the capsule and the opening gap, so the run's clip is the run's trailing edge less
-        // that edge, both read here and the rest from the scalar (capsule.css). A run past
-        // the plate's edge would paint in the gap and on the capsule.
+        // the capsule's bud and the opening gap, so the run's clip is the run's trailing
+        // edge against the root's, read here, and the rest from the scalar (capsule.css).
+        // A run past the plate's edge would paint in the gap and on the capsule.
         const run = expandedEl.value;
         if (capsule && run) {
             const rtl = a === "horizontal" && getComputedStyle(root).direction === "rtl";
@@ -1708,7 +1697,7 @@ export function useDockExpandedSize(
             const runEnd = rtl ? runBox.start : runBox.start + runBox.size;
             const rootEnd = rtl ? box.start : box.start + box.size;
             const reach = rtl ? origin : local - origin;
-            const clip = (rtl ? rootEnd - runEnd : runEnd - rootEnd) / k + getSize(capsule, a);
+            const clip = (rtl ? rootEnd - runEnd : runEnd - rootEnd) / k;
             root.style.setProperty(CAPSULE_REACH, `${reach}px`);
             root.style.setProperty(CAPSULE_CLIP, `${clip}px`);
         }
