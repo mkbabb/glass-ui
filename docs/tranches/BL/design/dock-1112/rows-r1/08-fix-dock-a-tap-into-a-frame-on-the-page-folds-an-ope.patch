@@ -1,0 +1,182 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 07:10:00 -0500
+Subject: [PATCH 08/11] fix(dock): a tap into a frame on the page folds an open
+ dock
+
+---
+ .../dock/composables/useDockState.ts          | 28 ++++++
+ .../custom/dock/GlassDock.frame-tap.test.ts   | 98 +++++++++++++++++++
+ 2 files changed, 126 insertions(+)
+ create mode 100644 tests/components/custom/dock/GlassDock.frame-tap.test.ts
+
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 955f0ef..cf83236 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -320,6 +320,12 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+     let removeClickAway: (() => void) | null = null;
+     let installClickAwayFrame: number | null = null;
+     let isCollapsing = false;
++    /* Whether the last press the page saw was a finger's (FOLDS WHEN A TAP GOES INTO A
++       FRAME, below). Before any press, whether the page's main pointer is coarse: a
++       phone's first tap can be the one into a frame. */
++    let lastPressTouch =
++        typeof window !== "undefined" &&
++        window.matchMedia?.("(pointer: coarse)").matches === true;
+ 
+     /* THE DWELL. The time the pointer or focus has spent inside the dock since it last
+        opened, summed across re-entries; focus in a menu or popover of its own is
+@@ -619,6 +625,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+        is retargeted to its outermost host, which a dock mounted in that root does not
+        contain. */
+     function onAnyPressStart(e: PointerEvent) {
++        lastPressTouch = e.pointerType === "touch";
+         if (longPressFired) disarmSwallow();
+         if (!pressIsInside(e)) seatAct = false;
+     }
+@@ -1059,6 +1066,25 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         collapse();
+     }
+ 
++    /* FOLDS WHEN A TAP GOES INTO A FRAME. A press inside an iframe (a map, a video, an
++       embed) reaches the frame's own document and never this one, so the outside press
++       above never sees it. The window's blur does: focus moves into the frame, and the
++       frame's element is the page's active element once the blur has run. After a
++       finger's press that is a tap outside the dock, and the dock folds as it would for
++       one. A mouse dock folds on its leave, so the blur is read only after a touch (or,
++       before any press, on a coarse main pointer), and a blur that leaves focus where it
++       was (switching apps) folds nothing. */
++    function onWindowBlur() {
++        if (!lastPressTouch) return;
++        setTimeout(() => {
++            const at = document.activeElement;
++            if (!expanded.value || !at?.matches("iframe, object, embed")) return;
++            if (isQuiet() || keepOpenCount.value > 0 || isTransitioning?.value) return;
++            if (rootEl.value?.contains(at) || isTeleportedTarget(at, dockId)) return;
++            collapse();
++        }, 0);
++    }
++
+     watch(
+         expanded,
+         (isExpanded) => {
+@@ -1077,12 +1103,14 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+                         onPointerDownOutside,
+                         true,
+                     );
++                    window.addEventListener("blur", onWindowBlur);
+                     removeClickAway = () => {
+                         document.removeEventListener(
+                             "pointerdown",
+                             onPointerDownOutside,
+                             true,
+                         );
++                        window.removeEventListener("blur", onWindowBlur);
+                         removeClickAway = null;
+                     };
+                 });
+diff --git a/tests/components/custom/dock/GlassDock.frame-tap.test.ts b/tests/components/custom/dock/GlassDock.frame-tap.test.ts
+new file mode 100644
+index 0000000..0289357
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.frame-tap.test.ts
+@@ -0,0 +1,98 @@
++// An open dock folds when a tap goes into a frame on the page. The frame's document takes
++// the press, so this document never sees it; the window's blur does, with the frame as
++// the page's active element. After a mouse press, and on a blur that leaves focus where
++// it was, nothing folds.
++//
++// happy-dom moves no focus into a frame on a press, so each case focuses the frame's
++// element and sends the window's blur, as an engine does on the tap.
++
++import { afterEach, describe, expect, it } from "vitest";
++import { createApp, defineComponent, h, type App } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++
++const frame = () => new Promise((resolve) => setTimeout(resolve, 40));
++
++function press(target: EventTarget, pointerType: string): void {
++    target.dispatchEvent(
++        new PointerEvent("pointerdown", { bubbles: true, composed: true, button: 0, pointerType, isPrimary: true }),
++    );
++}
++
++let app: App | null = null;
++
++afterEach(() => {
++    app?.unmount();
++    app = null;
++    document.body.innerHTML = "";
++});
++
++function mount(inside = false) {
++    const container = document.createElement("div");
++    document.body.append(container);
++    const page = document.createElement("iframe");
++    page.setAttribute("title", "map");
++    document.body.append(page);
++    const Host = defineComponent(() => () =>
++        h(GlassDock, { collapse: "open" }, {
++            default: () => [
++                h("button", { "data-testid": "seat", type: "button" }, "Seat"),
++                inside ? h("iframe", { "data-testid": "own", title: "own" }) : null,
++            ],
++            collapsed: () => h("span", "D"),
++        }),
++    );
++    app = createApp(Host);
++    app.mount(container);
++    const dock = document.querySelector<HTMLElement>(".glass-dock")!;
++    const seat = document.querySelector<HTMLButtonElement>("[data-testid='seat']")!;
++    const own = document.querySelector<HTMLIFrameElement>("[data-testid='own']");
++    return { dock, seat, page, own };
++}
++
++/** What an engine does on a tap inside `el`: focus moves into it, the window blurs. */
++function tapInto(el: HTMLElement): void {
++    el.setAttribute("tabindex", "-1");
++    el.focus();
++    window.dispatchEvent(new FocusEvent("blur"));
++}
++
++describe("GlassDock — a tap that goes into a frame", () => {
++    it("folds an open dock after a finger's press", async () => {
++        const { dock, seat, page } = mount();
++        await frame();
++        expect(dock.classList.contains("expanded")).toBe(true);
++        press(seat, "touch");
++        tapInto(page);
++        await frame();
++        expect(dock.classList.contains("collapsed"), "the tap is outside the dock").toBe(true);
++    });
++
++    it("keeps it open after a mouse press", async () => {
++        const { dock, seat, page } = mount();
++        await frame();
++        press(seat, "mouse");
++        tapInto(page);
++        await frame();
++        expect(dock.classList.contains("expanded"), "a mouse dock folds on its leave").toBe(true);
++    });
++
++    it("keeps it open on a blur that leaves focus where it was", async () => {
++        const { dock, seat } = mount();
++        await frame();
++        press(seat, "touch");
++        seat.focus();
++        window.dispatchEvent(new FocusEvent("blur"));
++        await frame();
++        expect(dock.classList.contains("expanded"), "switching apps is not a tap").toBe(true);
++    });
++
++    it("keeps it open for a frame inside the dock", async () => {
++        const { dock, seat, own } = mount(true);
++        await frame();
++        press(seat, "touch");
++        tapInto(own!);
++        await frame();
++        expect(dock.classList.contains("expanded"), "the frame is the dock's own").toBe(true);
++    });
++});

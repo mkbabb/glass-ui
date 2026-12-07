@@ -1,0 +1,740 @@
+diff --git a/src/components/dark-mode-toggle/dark-mode-toggle.css b/src/components/dark-mode-toggle/dark-mode-toggle.css
+index b3dcff87883c36c971f2bd2eaa88a1fb8911ac42..4f733f2290d88525a733585772d486feb6c00a27 100644
+--- a/src/components/dark-mode-toggle/dark-mode-toggle.css
++++ b/src/components/dark-mode-toggle/dark-mode-toggle.css
+@@ -71,6 +71,21 @@
+         );
+     }
+ 
++    /* Outside a dock the dock size has no density cascade to floor it, so on a coarse
++       pointer it takes the dock's touch floor itself (40px before). */
++    @media (pointer: coarse) {
++        .dark-mode-toggle-button[data-size="dock"]:not(:where(.glass-dock *)) {
++            --dark-mode-toggle-size: max(var(--size-icon-btn), var(--dock-touch-target, 2.75rem));
++            --dark-mode-toggle-padding: calc(
++                (
++                        var(--dark-mode-toggle-size) -
++                            var(--dock-control-glyph-size, var(--dock-icon-glyph, 1.25rem))
++                    ) /
++                    2
++            );
++        }
++    }
++
+     .toggle-sun,
+     .toggle-circle {
+         transform-origin: center;
+diff --git a/src/components/dock/DockLayerGroup.vue b/src/components/dock/DockLayerGroup.vue
+index 80334f4a3a5d08888713b0c9ec316b8b6073544b..cfd9e95ee35ec0326321bd5ebb23587778f043bf 100644
+--- a/src/components/dock/DockLayerGroup.vue
++++ b/src/components/dock/DockLayerGroup.vue
+@@ -23,6 +23,7 @@ import {
+ // the `draggable` boolean dies onto the ONE `motion` axis.
+ import type { Motion } from "../_shared/axes";
+ import { useMotionAxis } from "../_shared/useMotionAxis";
++import { DOCK_LONG_PRESS_SLOP_PX } from "./constants";
+ 
+ /**
+  * <DockLayerGroup> — a stack of <DockLayer> faces with an optional Figma-style
+@@ -178,6 +179,30 @@ onMounted(() => {
+     if (motionAxis.armed.value) nextTick(() => switcherDrag.refresh());
+ });
+ 
++/* A PRESS ON A TAB, LET GO WHERE IT BEGAN, SELECTS THAT TAB. The drag's handle is the
++   whole switcher, and the drag holds the pointer from the press, so the engine sends the
++   release, and the click after it, to the switcher and never to the tab: a mouse click on
++   another tab selected nothing (a finger's tap still reached its tab). The click the
++   switcher gets for its own is read here: a press that travelled no further than a drag's
++   slop selects the tab it began on. A tab's own click (a tap, Enter, Space) selects it
++   there, and a drag lands where its spring snaps. */
++let tabPress: { idx: number; x: number; y: number } | null = null;
++
++function onSwitcherPointerDown(e: PointerEvent) {
++    const tab = (e.target as Element | null)?.closest?.(".dock-layer-tab") ?? null;
++    const idx = tab ? switcherButtonRefs.value.indexOf(tab as HTMLElement) : -1;
++    tabPress = idx >= 0 ? { idx, x: e.clientX, y: e.clientY } : null;
++}
++
++function onSwitcherClick(e: MouseEvent) {
++    const press = tabPress;
++    tabPress = null;
++    if (!press || e.target !== e.currentTarget) return;
++    if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > DOCK_LONG_PRESS_SLOP_PX) return;
++    const layer = layers.value[press.idx];
++    if (layer) selection.select(layer.id, press.idx);
++}
++
+ /*  B6 — a Vue component icon can be an OBJECT (SFC) OR a FUNCTION
+    (a `@lucide/vue` v1 functional render component); a non-empty string is the explicit
+    text-glyph case. Accept both component forms so lucide icons render (not the
+@@ -230,6 +255,8 @@ function onSwitcherFocusOut(e: FocusEvent) {
+                 motionAxis.armed.value && 'glass-drag-grabbable',
+             ]"
+             :aria-orientation="switcherOrientation"
++            @pointerdown.capture="onSwitcherPointerDown"
++            @click="onSwitcherClick"
+             @keydown="selection.onKeydown"
+             @focusin="onSwitcherFocusIn"
+             @focusout="onSwitcherFocusOut"
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index cd5be7f9a034e3b79e08e767508859be2da549b3..470148335c460a806b6df5d71cd58a229e5bf312 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -384,7 +384,8 @@ function constraintOf(root: HTMLElement, axis: Axis): string {
+  * (through a morph, a hit on the root, the layers or the panes alone is the morph's own
+  * frame and captures nothing), on a MutationObserver record in either pane, through a
+  * morph on a window resize that changes the window's length on the morph axis (in the
+- * resize step, before the frame's layout), and once fonts are ready.
++ * resize step, before the frame's layout), and, on a page with no ResizeObserver, once
++ * fonts are ready.
+  *
+  * A WINDOW RESIZE CAPTURES ONLY THROUGH A MORPH, AND ONLY ON THE MORPH AXIS. At rest the
+  * posture's endpoint is the root's own box, which is observed, as is the parent a host
+@@ -772,7 +773,14 @@ export function useDockExpandedSize(
+     };
+     if (typeof window !== "undefined") window.addEventListener("resize", onResize);
+ 
+-    const fonts = typeof document !== "undefined" ? document.fonts : undefined;
++    // A web font that lands resizes the seats, the panes and the root, which the
++    // observer sees. Only a page with no ResizeObserver waits on the fonts: in Chromium
++    // reading `document.fonts.ready` lays the page out, and on a page still mounting
++    // that layout was the dock's longest forced one.
++    const fonts =
++        typeof document !== "undefined" && typeof ResizeObserver === "undefined"
++            ? document.fonts
++            : undefined;
+     if (fonts) void fonts.ready.then(() => !disposed && capture());
+ 
+     onScopeDispose(() => {
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 955f0ef91bd4aa3dce9d820ee0ce2c28c980114f..f3554241c5b2f24062a306b139aee9dd0f49281f 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -320,6 +320,12 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+     let removeClickAway: (() => void) | null = null;
+     let installClickAwayFrame: number | null = null;
+     let isCollapsing = false;
++    /* Whether the last press the page saw was a finger's (FOLDS WHEN A TAP GOES INTO A
++       FRAME, below). Before any press, whether the page's main pointer is coarse: a
++       phone's first tap can be the one into a frame. */
++    let lastPressTouch =
++        typeof window !== "undefined" &&
++        window.matchMedia?.("(pointer: coarse)").matches === true;
+ 
+     /* THE DWELL. The time the pointer or focus has spent inside the dock since it last
+        opened, summed across re-entries; focus in a menu or popover of its own is
+@@ -619,6 +625,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+        is retargeted to its outermost host, which a dock mounted in that root does not
+        contain. */
+     function onAnyPressStart(e: PointerEvent) {
++        lastPressTouch = e.pointerType === "touch";
+         if (longPressFired) disarmSwallow();
+         if (!pressIsInside(e)) seatAct = false;
+     }
+@@ -740,7 +747,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         clearTimer();
+         collapseTimer = setTimeout(() => {
+             if (pointerRests()) return;
+-            if (focusRests() || portalOpen()) return scheduleCollapse();
++            // A finger or a button still down on the dock holds it as a resting pointer
++            // does: a touch never hovers, so the rest above never reads it.
++            if (press === "down" || focusRests() || portalOpen()) return scheduleCollapse();
+             state.value = "collapsed";
+             syncDerived();
+         }, ms);
+@@ -1059,6 +1068,25 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         collapse();
+     }
+ 
++    /* FOLDS WHEN A TAP GOES INTO A FRAME. A press inside an iframe (a map, a video, an
++       embed) reaches the frame's own document and never this one, so the outside press
++       above never sees it. The window's blur does: focus moves into the frame, and the
++       frame's element is the page's active element once the blur has run. After a
++       finger's press that is a tap outside the dock, and the dock folds as it would for
++       one. A mouse dock folds on its leave, so the blur is read only after a touch (or,
++       before any press, on a coarse main pointer), and a blur that leaves focus where it
++       was (switching apps) folds nothing. */
++    function onWindowBlur() {
++        if (!lastPressTouch) return;
++        setTimeout(() => {
++            const at = document.activeElement;
++            if (!expanded.value || !at?.matches("iframe, object, embed")) return;
++            if (isQuiet() || keepOpenCount.value > 0 || isTransitioning?.value) return;
++            if (rootEl.value?.contains(at) || isTeleportedTarget(at, dockId)) return;
++            collapse();
++        }, 0);
++    }
++
+     watch(
+         expanded,
+         (isExpanded) => {
+@@ -1077,12 +1105,14 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+                         onPointerDownOutside,
+                         true,
+                     );
++                    window.addEventListener("blur", onWindowBlur);
+                     removeClickAway = () => {
+                         document.removeEventListener(
+                             "pointerdown",
+                             onPointerDownOutside,
+                             true,
+                         );
++                        window.removeEventListener("blur", onWindowBlur);
+                         removeClickAway = null;
+                     };
+                 });
+diff --git a/src/components/dock/styles/capsule.css b/src/components/dock/styles/capsule.css
+index c79263b8567e8a6bed426586718e3780790677b0..6722b21d28cb2386632986986140a99ae0598612 100644
+--- a/src/components/dock/styles/capsule.css
++++ b/src/components/dock/styles/capsule.css
+@@ -181,6 +181,21 @@
+         border-block-end-color: var(--_dock-capsule-edge);
+     }
+ 
++    /* Open and still, its leading corners are the rest corner too, never the root's
++       corner inherited (dock.css). A host's `border-radius` on `.glass-dock` (999px for
++       a pill) is the root's to keep, but on a plate split from the capsule it sits beside
++       the seam's rest corner, the engine scales every corner of the plate down until
++       the two on each end fit its height, and the seam comes out square. Mid-morph the
++       pill's corners are written below; folded and still, the plate is the root's box. */
++    .glass-dock[data-capsule]:not(.vertical):is(.expanded, .always-expanded):not([data-morphing]) > .dock-plate {
++        border-start-start-radius: var(--dock-cap-rest);
++        border-end-start-radius: var(--dock-cap-rest);
++    }
++    .glass-dock[data-capsule].vertical:is(.expanded, .always-expanded):not([data-morphing]) > .dock-plate {
++        border-start-start-radius: var(--dock-cap-rest);
++        border-start-end-radius: var(--dock-cap-rest);
++    }
++
+     /* Mid-morph its own scale about its leading edge brings its painted size to m of
+        its open box. The root's stadium corner is counter-scaled by s (run.css); the
+        plate's leading corners are counter-scaled by m instead. */
+diff --git a/src/components/dock/styles/controls/tab-button.css b/src/components/dock/styles/controls/tab-button.css
+index b5f5f9a2bd522ea5ffccba332f4d773ccfe892ec..afe2334fabecef060d98625e0716f1481effb645 100644
+--- a/src/components/dock/styles/controls/tab-button.css
++++ b/src/components/dock/styles/controls/tab-button.css
+@@ -30,6 +30,9 @@
+         min-height: var(--dock-tab-h, var(--dock-tab-min-height, auto));
+         padding-inline: var(--dock-tab-padding-inline, 0.75rem);
+         padding-block: var(--dock-tab-padding-block, 0.375rem);
++        /* An icon beside a word stands off it by the house's icon-to-label gap, as
++           the dock's triggers do. */
++        gap: var(--icon-label-gap);
+         border: none;
+         background: transparent;
+         /* The control-plate clearance inset. The tab's
+diff --git a/src/components/dock/styles/controls/touch-floor.css b/src/components/dock/styles/controls/touch-floor.css
+index 615ad685d1db9adbd1e90f14faf9d52f645d4c64..30c152874dff25fb0b0575035e4c50545846a0d0 100644
+--- a/src/components/dock/styles/controls/touch-floor.css
++++ b/src/components/dock/styles/controls/touch-floor.css
+@@ -26,6 +26,11 @@
+             min-block-size: var(--dock-touch-target, 2.75rem);
+             min-inline-size: var(--dock-touch-target, 2.75rem);
+         }
++        /* A tab seat outside a dock has no density cascade either; it takes the floor's
++           height, and its words give it more than the floor's width. */
++        .dock-tab-button:not(:where(.glass-dock *)) {
++            min-block-size: var(--dock-touch-target, 2.75rem);
++        }
+ 
+         /* the compact/dense DOCK-TRIGGER 44px tap floor via a
+            HIT-SLOP, not a box grow. The select/dropdown triggers size off
+diff --git a/src/components/dock/styles/density.css b/src/components/dock/styles/density.css
+index e1e26fc7835b9361f375d7b616f6100e397d944d..61b3866a2e1b982fc1e7e3236fa4cac5da9225f1 100644
+--- a/src/components/dock/styles/density.css
++++ b/src/components/dock/styles/density.css
+@@ -159,7 +159,9 @@
+             var(--dock-density-comfortable-tab-padding-inline, 0.75rem) *
+                 var(--dock-scale)
+         );
+-        --dock-tab-h: calc(38px * var(--dock-scale));
++        /* A tab seat takes the touch floor the controls take, so on a coarse pointer
++           it is 44px tall, not 38. */
++        --dock-tab-h: max(calc(38px * var(--dock-scale)), var(--dock-control-floor, 0px));
+     }
+ 
+     /* ── The `cockpit` geometry PRESET ─────────────────────
+@@ -222,7 +224,7 @@
+         --dock-tab-padding-inline: calc(
+             var(--dock-density-compact-tab-padding-inline, 0.625rem) * var(--dock-scale)
+         );
+-        --dock-tab-h: calc(32px * var(--dock-scale));
++        --dock-tab-h: max(calc(32px * var(--dock-scale)), var(--dock-control-floor, 0px));
+         /* The cockpit-tight label ratio — the label reads EVEN tighter relative to
+            its control than the `:root` default (the A-9 close). The `dock-label`
+            font-size is `calc(--dock-control-size * --dock-label-ratio)`; the cockpit
+@@ -400,7 +402,11 @@
+             );
+             --dock-control-glyph-size: var(--dock-icon-glyph);
+             --dock-collapsed-padding: calc(0.25rem * var(--dock-scale));
+-            --dock-layer-tab-size: calc(1.75rem * var(--dock-scale));
++            /* The layer switcher's tabs take the touch floor too (28px before). */
++            --dock-layer-tab-size: max(
++                calc(1.75rem * var(--dock-scale)),
++                var(--dock-control-floor)
++            );
+             --dock-collapsed-summary-min-size: calc(
+                 var(--dock-layer-height, 2.5rem) * 0.85
+             );
+diff --git a/src/components/dock/styles/dock.css b/src/components/dock/styles/dock.css
+index bae486e2c04a1887ad27259a0a42ff75c1025584..098417188f79662c7db30632befbceab205a28d2 100644
+--- a/src/components/dock/styles/dock.css
++++ b/src/components/dock/styles/dock.css
+@@ -256,8 +256,10 @@
+        reserved-footprint host (SPRING-UNIFY / OVERFLOW) sets. Retired the
+        `.glass-dock-frame` `display:contents` frame-escape (the fan/menu/search surfaces are
+        TOP-LAYER popovers now — nothing to escape from), so the reserve is a
+-       plain `[data-reserve]` attribute, never the retired escape frame. */
+-    [data-reserve] {
++       plain `[data-reserve]` attribute, never the retired escape frame. Only a wrapper
++       that holds a dock passes presses through: the attribute's name is a plain word, and
++       a page's own `data-reserve` elsewhere keeps its presses. */
++    [data-reserve]:has(.glass-dock) {
+         pointer-events: none;
+     }
+ 
+diff --git a/src/components/dock/styles/layer-group.css b/src/components/dock/styles/layer-group.css
+index 752a4270d2e159e403b3f2fdcfd90d0f3145a2f0..50ee484c7ec3ab518a74da01654f13571fe5d443 100644
+--- a/src/components/dock/styles/layer-group.css
++++ b/src/components/dock/styles/layer-group.css
+@@ -41,6 +41,8 @@
+         width: 1px;
+         height: var(--dock-separator-height);
+         margin: 0 0.375rem;
++        /* Round caps on both ends, as every other corner in the dock is round. */
++        border-radius: var(--radius-stadium);
+         background: var(--dock-hairline);
+     }
+ 
+diff --git a/src/components/dock/styles/layers.css b/src/components/dock/styles/layers.css
+index 182f5f1edc6f696679e926f8d40ccbe07af87ce1..b0715a6779380ce3bff310566c0dcace91483324 100644
+--- a/src/components/dock/styles/layers.css
++++ b/src/components/dock/styles/layers.css
+@@ -241,6 +241,14 @@
+         translate: 0 var(--dock-pane-shift);
+     }
+ 
++    /* The run's pane takes focus only as a container: a press on the plate between its
++       seats, or the expand's fallback when no seat can take focus. It is no control, so
++       a key pressed after a press leaves no ring around the whole run; the seats keep
++       theirs. */
++    .glass-dock .dock-layer--full:focus-visible {
++        outline: none;
++    }
++
+     /* GU-4 — retain only the witnessed press control through a collapse-triggered
+        layer swap. The pane stays a non-target; the marked origin alone remains above
+        the entering summary until the root click/cancel capture clears the marker. */
+diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
+index 95b324779a9a5a4ae6b9e4700656d01259c35565..5ad651e54081ad5d144d98f3ea5200aade5ab385 100644
+--- a/src/components/pager-dots/PagerDots.vue
++++ b/src/components/pager-dots/PagerDots.vue
+@@ -611,14 +611,17 @@ const liveMessage = computed(() => {
+     }
+ 
+     /* THE WORM LAYER — the three masses and the ink, once. No filter, ever: the
+-       {circle, rect, circle} union at full girth IS a stadium. */
++       {circle, rect, circle} union at full girth IS a stadium. Layout containment
++       only: the worm seats on the bed's pip centres, and a bare rail (`ring=false`)
++       has no pad past its end pips, so paint containment cut the active pip at index
++       0 and N-1 to a half-moon at the rail's box. */
+     .pager-worm-layer {
+         position: absolute;
+         inset: 0;
+         pointer-events: none;
+         opacity: var(--pager-worm-layer-opacity, 1);
+         color: var(--pager-dot-active);
+-        contain: layout paint;
++        contain: layout;
+         isolation: isolate;
+     }
+ 
+diff --git a/tests/components/custom/dock/DockLayerGroup.tab-click.test.ts b/tests/components/custom/dock/DockLayerGroup.tab-click.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..7438c79e28f4759430a2a4b1f8b22cba7912573a
+--- /dev/null
++++ b/tests/components/custom/dock/DockLayerGroup.tab-click.test.ts
+@@ -0,0 +1,68 @@
++// A mouse click on a switcher tab selects it. The switcher's drag holds the pointer from
++// the press, so an engine sends the release and its click to the switcher, never to the
++// tab (Chromium and WebKit both). happy-dom does no capture, so each case sends the click
++// as the engine does: to the switcher.
++
++import { mount } from "@vue/test-utils";
++import { afterEach, expect, it } from "vitest";
++import { defineComponent, h, nextTick, ref } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++import DockControl from "@glass/components/dock/DockControl.vue";
++import DockLayer from "@glass/components/dock/DockLayer.vue";
++import DockLayerGroup from "@glass/components/dock/DockLayerGroup.vue";
++
++afterEach(() => {
++    document.body.innerHTML = "";
++});
++
++function mountGroup() {
++    const active = ref("a");
++    const Host = defineComponent(() => () =>
++        h(GlassDock, { collapse: false }, {
++            default: () =>
++                h(DockLayerGroup, { active: active.value, "onUpdate:active": (v: string) => (active.value = v) }, {
++                    default: () =>
++                        ["a", "b", "c"].map((id) =>
++                            h(DockLayer, { id, label: id.toUpperCase(), icon: id }, {
++                                default: () => h(DockControl, { "aria-label": `in ${id}` }, () => id),
++                            }),
++                        ),
++                }),
++        }),
++    );
++    const w = mount(Host, { attachTo: document.body });
++    return { w, active };
++}
++
++/** A press on `tab` at (x, y), and the click the engine sends to the switcher at (x2, y2). */
++function clickThroughSwitcher(tab: Element, x: number, y: number, x2 = x, y2 = y) {
++    const list = tab.closest(".dock-layer-switcher")!;
++    const at = { bubbles: true, composed: true, isPrimary: true, pointerType: "mouse", clientX: x, clientY: y };
++    tab.dispatchEvent(new PointerEvent("pointerdown", at));
++    list.dispatchEvent(new PointerEvent("pointerup", { ...at, clientX: x2, clientY: y2 }));
++    list.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: x2, clientY: y2 }));
++}
++
++it("selects the tab a click began and ended on", async () => {
++    const { w, active } = mountGroup();
++    await nextTick();
++    await nextTick();
++    const tabs = document.querySelectorAll(".dock-layer-tab");
++    expect(tabs.length).toBe(3);
++    clickThroughSwitcher(tabs[2]!, 10, 70);
++    await nextTick();
++    expect(active.value).toBe("c");
++    w.unmount();
++});
++
++it("leaves a press that travelled past the slop to the drag", async () => {
++    const { w, active } = mountGroup();
++    await nextTick();
++    await nextTick();
++    const tabs = document.querySelectorAll(".dock-layer-tab");
++    clickThroughSwitcher(tabs[2]!, 10, 70, 10, 20);
++    await nextTick();
++    expect(active.value).toBe("a");
++    w.unmount();
++});
+diff --git a/tests/components/custom/dock/GlassDock.finger-rest.test.ts b/tests/components/custom/dock/GlassDock.finger-rest.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..497ffc4f4d46fcb4c03138b2107e10200b2122ca
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.finger-rest.test.ts
+@@ -0,0 +1,51 @@
++// A finger resting on any of an open dock's controls holds the dock open, as a resting
++// mouse does. A touch never hovers, so the dock's rest, which reads a hovering pointer,
++// never saw it, and the dock folded under the finger when its wait ran out. Once the
++// finger lifts, the dock folds after its wait.
++
++import { mount } from "@vue/test-utils";
++import { afterEach, beforeEach, expect, it, vi } from "vitest";
++import { h, nextTick } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++import DockControl from "@glass/components/dock/DockControl.vue";
++import { DOCK_COLLAPSE_DELAY_MS } from "@glass/components/dock/constants";
++
++beforeEach(() => vi.useFakeTimers());
++afterEach(() => {
++    document.body.innerHTML = "";
++    vi.clearAllTimers();
++    vi.useRealTimers();
++});
++
++const touch = { bubbles: true, composed: true, isPrimary: true, pointerType: "touch" };
++
++it("holds an open dock under a resting finger, and folds after the lift", async () => {
++    const w = mount(GlassDock, {
++        props: { collapse: "open" },
++        slots: {
++            default: () => [
++                h(DockControl, { "aria-label": "Options" }, () => "o"),
++                h(DockControl, { "aria-label": "More" }, () => "m"),
++            ],
++            collapsed: () => h("span", "…"),
++        },
++        attachTo: document.body,
++    });
++    await nextTick();
++    const root = w.element as HTMLElement;
++    const seat = root.querySelector("[aria-label=More]")!;
++    expect(root.classList.contains("expanded")).toBe(true);
++
++    seat.dispatchEvent(new PointerEvent("pointerdown", touch));
++    vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS * 3);
++    await nextTick();
++    expect(root.classList.contains("expanded"), "the finger rests on a seat").toBe(true);
++
++    seat.dispatchEvent(new PointerEvent("pointerup", touch));
++    seat.dispatchEvent(new PointerEvent("pointercancel", touch));
++    vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS * 2 + 50);
++    await nextTick();
++    expect(root.classList.contains("collapsed"), "the finger has lifted").toBe(true);
++    w.unmount();
++});
+diff --git a/tests/components/custom/dock/GlassDock.fonts-wait.test.ts b/tests/components/custom/dock/GlassDock.fonts-wait.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..04837a973cece19695e19eadc89de0027fb204ce
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.fonts-wait.test.ts
+@@ -0,0 +1,65 @@
++// A dock on a page with a ResizeObserver never reads `document.fonts.ready`. In Chromium
++// that read lays the page out, and at mount it was the dock's longest forced layout. A
++// web font that lands resizes what the observer already watches. On a page with no
++// observer the dock still waits on the fonts and measures once they land.
++
++import { afterEach, describe, expect, it } from "vitest";
++import { createApp, defineComponent, h, type App } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++
++const frame = () => new Promise((resolve) => setTimeout(resolve, 40));
++
++let app: App | null = null;
++const realObserver = globalThis.ResizeObserver;
++
++afterEach(() => {
++    app?.unmount();
++    app = null;
++    document.body.innerHTML = "";
++    globalThis.ResizeObserver = realObserver;
++    delete (document as { fonts?: unknown }).fonts;
++});
++
++/** A `document.fonts` whose `ready` counts its reads. */
++function countFontReads(): { reads: number } {
++    const count = { reads: 0 };
++    const fonts = {
++        get ready() {
++            count.reads++;
++            return Promise.resolve(fonts);
++        },
++    };
++    Object.defineProperty(document, "fonts", { configurable: true, get: () => fonts });
++    return count;
++}
++
++function mount(): void {
++    const container = document.createElement("div");
++    document.body.append(container);
++    const Host = defineComponent(() => () =>
++        h(GlassDock, null, {
++            default: () => [h("button", { type: "button" }, "Seat")],
++            collapsed: () => h("span", "D"),
++        }),
++    );
++    app = createApp(Host);
++    app.mount(container);
++}
++
++describe("GlassDock — the wait on web fonts", () => {
++    it("reads no document.fonts.ready where a ResizeObserver runs", async () => {
++        const count = countFontReads();
++        mount();
++        await frame();
++        expect(count.reads).toBe(0);
++    });
++
++    it("still waits on the fonts on a page with no ResizeObserver", async () => {
++        const count = countFontReads();
++        globalThis.ResizeObserver = undefined as unknown as typeof ResizeObserver;
++        mount();
++        await frame();
++        expect(count.reads).toBeGreaterThan(0);
++    });
++});
+diff --git a/tests/components/custom/dock/GlassDock.frame-tap.test.ts b/tests/components/custom/dock/GlassDock.frame-tap.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..0289357f65952aadddf57ca6a13032376c9a20a6
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.frame-tap.test.ts
+@@ -0,0 +1,98 @@
++// An open dock folds when a tap goes into a frame on the page. The frame's document takes
++// the press, so this document never sees it; the window's blur does, with the frame as
++// the page's active element. After a mouse press, and on a blur that leaves focus where
++// it was, nothing folds.
++//
++// happy-dom moves no focus into a frame on a press, so each case focuses the frame's
++// element and sends the window's blur, as an engine does on the tap.
++
++import { afterEach, describe, expect, it } from "vitest";
++import { createApp, defineComponent, h, type App } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++
++const frame = () => new Promise((resolve) => setTimeout(resolve, 40));
++
++function press(target: EventTarget, pointerType: string): void {
++    target.dispatchEvent(
++        new PointerEvent("pointerdown", { bubbles: true, composed: true, button: 0, pointerType, isPrimary: true }),
++    );
++}
++
++let app: App | null = null;
++
++afterEach(() => {
++    app?.unmount();
++    app = null;
++    document.body.innerHTML = "";
++});
++
++function mount(inside = false) {
++    const container = document.createElement("div");
++    document.body.append(container);
++    const page = document.createElement("iframe");
++    page.setAttribute("title", "map");
++    document.body.append(page);
++    const Host = defineComponent(() => () =>
++        h(GlassDock, { collapse: "open" }, {
++            default: () => [
++                h("button", { "data-testid": "seat", type: "button" }, "Seat"),
++                inside ? h("iframe", { "data-testid": "own", title: "own" }) : null,
++            ],
++            collapsed: () => h("span", "D"),
++        }),
++    );
++    app = createApp(Host);
++    app.mount(container);
++    const dock = document.querySelector<HTMLElement>(".glass-dock")!;
++    const seat = document.querySelector<HTMLButtonElement>("[data-testid='seat']")!;
++    const own = document.querySelector<HTMLIFrameElement>("[data-testid='own']");
++    return { dock, seat, page, own };
++}
++
++/** What an engine does on a tap inside `el`: focus moves into it, the window blurs. */
++function tapInto(el: HTMLElement): void {
++    el.setAttribute("tabindex", "-1");
++    el.focus();
++    window.dispatchEvent(new FocusEvent("blur"));
++}
++
++describe("GlassDock — a tap that goes into a frame", () => {
++    it("folds an open dock after a finger's press", async () => {
++        const { dock, seat, page } = mount();
++        await frame();
++        expect(dock.classList.contains("expanded")).toBe(true);
++        press(seat, "touch");
++        tapInto(page);
++        await frame();
++        expect(dock.classList.contains("collapsed"), "the tap is outside the dock").toBe(true);
++    });
++
++    it("keeps it open after a mouse press", async () => {
++        const { dock, seat, page } = mount();
++        await frame();
++        press(seat, "mouse");
++        tapInto(page);
++        await frame();
++        expect(dock.classList.contains("expanded"), "a mouse dock folds on its leave").toBe(true);
++    });
++
++    it("keeps it open on a blur that leaves focus where it was", async () => {
++        const { dock, seat } = mount();
++        await frame();
++        press(seat, "touch");
++        seat.focus();
++        window.dispatchEvent(new FocusEvent("blur"));
++        await frame();
++        expect(dock.classList.contains("expanded"), "switching apps is not a tap").toBe(true);
++    });
++
++    it("keeps it open for a frame inside the dock", async () => {
++        const { dock, seat, own } = mount(true);
++        await frame();
++        press(seat, "touch");
++        tapInto(own!);
++        await frame();
++        expect(dock.classList.contains("expanded"), "the frame is the dock's own").toBe(true);
++    });
++});
+diff --git a/tests/components/custom/dock/GlassDock.linger.test.ts b/tests/components/custom/dock/GlassDock.linger.test.ts
+index e4e5e9ce3021261150209850adbb690b46ad08c7..1bd0c78139cd08236c33c9c98e20072bd6e18363 100644
+--- a/tests/components/custom/dock/GlassDock.linger.test.ts
++++ b/tests/components/custom/dock/GlassDock.linger.test.ts
+@@ -467,13 +467,12 @@ it("a press in the release's grace starts the idle window again, never an earlie
+     handle.keepOpen();
+     handle.release();
+     vi.advanceTimersByTime(300);
+-    root.querySelector("#in")!.dispatchEvent(
+-        new PointerEvent("pointerdown", {
+-            pointerType: "touch",
+-            bubbles: true,
+-            isPrimary: true,
+-        }),
+-    );
++    // A tap: down, up and its click. A finger still down holds the dock.
++    const tap = { pointerType: "touch", bubbles: true, isPrimary: true };
++    const inside = root.querySelector("#in")!;
++    inside.dispatchEvent(new PointerEvent("pointerdown", tap));
++    inside.dispatchEvent(new PointerEvent("pointerup", tap));
++    inside.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+     vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS - 50);
+     expect(handle.expanded.value, "open 5,950 ms after the press").toBe(true);
+     vi.advanceTimersByTime(100);
+diff --git a/tests/components/custom/dock/g-dock-lattice.test.ts b/tests/components/custom/dock/g-dock-lattice.test.ts
+index 50dd2dc7ada5077b57ca435aee36d94cc8941253..b25a7543423fde465c81258cf2060c3083bbc7c3 100644
+--- a/tests/components/custom/dock/g-dock-lattice.test.ts
++++ b/tests/components/custom/dock/g-dock-lattice.test.ts
+@@ -672,7 +672,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+         expect(bandCss().filter(({ file }) => file.includes("/controls/")).length).toBe(4);
+ 
+         // The whole band: an `outline: none` is the mutation that silently restores the
+-        // old collision by deleting the channel the ring now rides. SIX are licensed and
++        // old collision by deleting the channel the ring now rides. SEVEN are licensed and
+         // each is licensed for a STATED reason; anything else RED.
+         //
+         // TWO GROUNDS license a suppressor, and every entry below is tagged with the one
+@@ -699,6 +699,12 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+         //
+         // [YIELD] The one suppressor that suppresses the ring ON PURPOSE, for a control
+         //   hosting consumer indicator content; it names its own subject (arm below).
++        //
++        // [CONTAINER] The run's pane is no control. It carries `tabindex="-1"` so a press
++        //   on the plate between seats, or the expand's fallback when no seat can take
++        //   focus, lands somewhere inside the dock; a key pressed after that press made
++        //   the whole run `:focus-visible`, and the UA ring drew around it. The ring rule
++        //   names no pane, so nothing of the dock's own ring is lost; the seats keep theirs.
+         expect(outlineNoneSites()).toEqual([
+             /* SHADOWED */ `${STYLES}/controls/icon-button.css: .dock-icon-button`,
+             /* DISJOINT */ `${STYLES}/controls/icon-button.css: .dock-icon-button:focus:not(:focus-visible)`,
+@@ -706,6 +712,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+             /* SHADOWED */ `${STYLES}/controls/triggers.css: .dock-trigger, .dock-select-trigger, .dock-dropdown-trigger`,
+             /* DISJOINT */ `${STYLES}/controls/triggers.css: .dock-trigger:focus:not(:focus-visible), .dock-select-trigger:focus:not(:focus-visible), .dock-dropdown-trigger:focus:not(:focus-visible)`,
+             /* YIELD    */ `${STYLES}/index.css: .glass-dock [data-ring-yield]:focus-visible`,
++            /* CONTAINER */ `${STYLES}/layers.css: .glass-dock .dock-layer--full:focus-visible`,
+         ]);
+     });
+ 
+diff --git a/tests/components/pager-dots/worm-containment.test.ts b/tests/components/pager-dots/worm-containment.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..561d88350e8b90437e248108d13ef2162e9da5ea
+--- /dev/null
++++ b/tests/components/pager-dots/worm-containment.test.ts
+@@ -0,0 +1,19 @@
++// The worm layer contains layout, never paint.
++//
++// The worm seats on the bed's pip centres. A bare rail (`ring=false`) has no pad past
++// its end pips, so paint containment clipped the active pip at index 0 and N-1 to a
++// half-moon at the rail's box. happy-dom paints nothing, so this reads the shipped rule.
++import { readFileSync } from "node:fs";
++import { join } from "node:path";
++import { describe, expect, it } from "vitest";
++
++const sfc = readFileSync(join(process.cwd(), "src/components/pager-dots/PagerDots.vue"), "utf8")
++    .replace(/\/\*[\s\S]*?\*\//g, "");
++
++describe("PagerDots worm layer", () => {
++    it("contains layout only, so an end pip on a bare rail is whole", () => {
++        const body = sfc.match(/\n\s*\.pager-worm-layer\s*\{([^}]*)\}/)?.[1] ?? "";
++        expect(body).toMatch(/contain:\s*layout;/);
++        expect(body).not.toMatch(/contain:[^;]*paint/);
++    });
++});

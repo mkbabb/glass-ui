@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-1112/trees/d1
+
+ ❯ tests/components/custom/dock/GlassDock.frame-tap.test.ts (4 tests | 1 failed) 377ms
+     × folds an open dock after a finger's press 109ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.frame-tap.test.ts > GlassDock — a tap that goes into a frame > folds an open dock after a finger's press
+AssertionError: the tap is outside the dock: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.frame-tap.test.ts:68:85
+     66|         tapInto(page);
+     67|         await frame();
+     68|         expect(dock.classList.contains("collapsed"), "the tap is outsi…
+       |                                                                                     ^
+     69|     });
+     70|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  06:52:11
+   Duration  965ms (transform 254ms, setup 48ms, import 271ms, tests 377ms, environment 146ms)
+

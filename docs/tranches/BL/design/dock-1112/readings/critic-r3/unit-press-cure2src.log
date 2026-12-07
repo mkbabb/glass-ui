@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-1112/trees/c1
+
+ ❯ tests/components/custom/dock/GlassDock.press-focus.test.ts (4 tests | 1 failed) 52ms
+   × a press on editable text in the run focuses it, whatever its contenteditable value 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.press-focus.test.ts > a press on editable text in the run focuses it, whatever its contenteditable value
+AssertionError: pto: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.press-focus.test.ts:68:72
+     66|     const root = w.element as HTMLElement;
+     67|     for (const name of ["pto", "empty", "inner", "truthy", "upper", "f…
+     68|         expect(pressMovesFocus(root.querySelector(`.${name}`)!), name)…
+       |                                                                        ^
+     69|     }
+     70|     expect(pressMovesFocus(root.querySelector(".off")!), "contentedita…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  10:19:47
+   Duration  937ms (transform 435ms, setup 39ms, import 636ms, tests 52ms, environment 110ms)
+

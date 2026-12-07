@@ -1,0 +1,45 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-1112/trees/c1
+
+ ❯ tests/components/custom/dock/g-dock-lattice.test.ts (34 tests | 1 failed) 170ms
+     × the shell's corner is static and the cut cap is the band's only animated radius 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/g-dock-lattice.test.ts > G-DOCK-MATERIAL — the focus ring composes instead of competing > the shell's corner is static and the cut cap is the band's only animated radius
+AssertionError: expected [ 'gl-dock-cap-block-end', …(11) ] to deeply equal [ 'gl-dock-cap-block-end', …(7) ]
+
+- Expected
++ Received
+
+  [
+    "gl-dock-cap-block-end",
+    "gl-dock-cap-block-start",
+    "gl-dock-cap-inline-end",
+    "gl-dock-cap-inline-start",
++   "gl-dock-capsule-cap-block-end",
++   "gl-dock-capsule-cap-block-start",
++   "gl-dock-capsule-cap-inline-end",
++   "gl-dock-capsule-cap-inline-start",
+    "gl-dock-clip-block-end",
+    "gl-dock-clip-block-start",
+    "gl-dock-clip-inline-end",
+    "gl-dock-clip-inline-start",
+  ]
+
+ ❯ tests/components/custom/dock/g-dock-lattice.test.ts:861:58
+    859|             )
+    860|             .filter(({ body }) => /border-[\w-]*radius/.test(body));
+    861|         expect(keyframed.map(({ name }) => name).sort()).toEqual([
+       |                                                          ^
+    862|             "gl-dock-cap-block-end",
+    863|             "gl-dock-cap-block-start",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 32 passed | 1 expected fail (34)
+   Start at  03:22:49
+   Duration  1.01s (transform 387ms, setup 64ms, import 420ms, tests 170ms, environment 197ms)
+

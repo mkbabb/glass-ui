@@ -1,0 +1,31 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-1112/trees/c1
+
+ ❯ tests/components/custom/dock/DockLayerGroup.tab-click.test.ts (2 tests | 1 failed) 47ms
+   × leaves a press that travelled past the slop to the drag 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/DockLayerGroup.tab-click.test.ts > leaves a press that travelled past the slop to the drag
+AssertionError: expected 'c' to be 'a' // Object.is equality
+
+Expected: "a"
+Received: "c"
+
+ ❯ tests/components/custom/dock/DockLayerGroup.tab-click.test.ts:66:26
+     64|     clickThroughSwitcher(tabs[2]!, 10, 70, 10, 20);
+     65|     await nextTick();
+     66|     expect(active.value).toBe("a");
+       |                          ^
+     67|     w.unmount();
+     68| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 89 passed | 1 expected fail (91)
+   Start at  07:37:33
+   Duration  2.07s (transform 485ms, setup 211ms, import 1.23s, tests 876ms, environment 843ms)
+

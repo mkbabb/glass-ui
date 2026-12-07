@@ -1,0 +1,222 @@
+{
+  "engine": "chromium",
+  "version": "149.0.7827.55",
+  "scheme": "light",
+  "reduce": false,
+  "cells": {
+    "ring": {
+      "stack": {
+        "hit": "dock-layer dock-layer--full dock-run is-active",
+        "afterPress": "DIV.dock-layer dock-layer--full dock-run is-active",
+        "active": "DIV.dock-layer dock-layer--full dock-run is-active",
+        "focusVisible": true,
+        "outline": "auto 1px"
+      },
+      "cure": {
+        "hit": "dock-layer dock-layer--full dock-run is-active",
+        "afterPress": "BODY.",
+        "active": "BODY.",
+        "focusVisible": false,
+        "outline": "none 3px"
+      }
+    },
+    "facering": {
+      "stack": {
+        "hit": "dock-face-content",
+        "afterPress": "DIV.dock-face is-active",
+        "active": "DIV.dock-face is-active",
+        "focusVisible": true,
+        "outline": "auto 1px"
+      },
+      "cure": {
+        "hit": "dock-face-content",
+        "afterPress": "BODY.",
+        "active": "BODY.",
+        "focusVisible": false,
+        "outline": "none 3px"
+      }
+    },
+    "fallback": {
+      "stack": {
+        "dock": "glass-dock horizontal shape-pill expanded pinned",
+        "active": "dock-layer dock-layer--full dock-run is-active",
+        "focusVisible": true,
+        "outline": "auto 1px"
+      },
+      "cure": {
+        "dock": "glass-dock horizontal shape-pill expanded pinned",
+        "active": "dock-layer dock-layer--full dock-run is-active",
+        "focusVisible": true,
+        "outline": "auto 1px"
+      }
+    },
+    "frametap": {
+      "stack": {
+        "posture": "eeecccccccccccc",
+        "active": "IFRAME"
+      },
+      "cure": {
+        "posture": "ccccccccccccccc",
+        "active": "IFRAME"
+      }
+    },
+    "presstap": {
+      "stack": {
+        "posture": "eeeeeeeeeeeeeee",
+        "active": "IFRAME"
+      },
+      "cure": {
+        "posture": "ccccccccccccccc",
+        "active": "IFRAME"
+      }
+    },
+    "shadow": {
+      "stack": {
+        "posture": "eeecccccccccccc",
+        "active": "DIV>IFRAME"
+      },
+      "cure": {
+        "posture": "ccccccccccccccc",
+        "active": "DIV>IFRAME"
+      }
+    },
+    "fingerhold": {
+      "stack": {
+        "held": "eeeeeeeeeeecccc",
+        "lifted": "eeeeeeeeeeee",
+        "active": "Bold",
+        "elsewhere": "cccccc",
+        "ev": "pointerdown,pointerup,mouseover,mousedown,focusin,mouseup,click"
+      },
+      "cure": {
+        "held": "eeeeeeeeeeeeeee",
+        "lifted": "eeeeeeeeeeee",
+        "active": "Bold",
+        "elsewhere": "cccccc",
+        "ev": "pointerdown,pointerup,mouseover,mousedown,focusin,mouseup,click"
+      }
+    },
+    "phone": {
+      "stack": {
+        "360": {
+          "coarse": true,
+          "tabs": {
+            "w": 312,
+            "h": 60,
+            "heights": "38/44",
+            "runScroll": 109,
+            "clipped": [
+              "Search@269-313",
+              "Share@321-365"
+            ]
+          },
+          "layers": {
+            "w": 157,
+            "h": 108,
+            "heights": "28/44",
+            "runScroll": 0,
+            "clipped": []
+          }
+        },
+        "390": {
+          "coarse": true,
+          "tabs": {
+            "w": 342,
+            "h": 60,
+            "heights": "38/44",
+            "runScroll": 79,
+            "clipped": [
+              "Search@269-313"
+            ]
+          },
+          "layers": {
+            "w": 157,
+            "h": 108,
+            "heights": "28/44",
+            "runScroll": 0,
+            "clipped": []
+          }
+        },
+        "430": {
+          "coarse": true,
+          "tabs": {
+            "w": 382,
+            "h": 60,
+            "heights": "38/44",
+            "runScroll": 39,
+            "clipped": [
+              "Share@321-365"
+            ]
+          },
+          "layers": {
+            "w": 157,
+            "h": 108,
+            "heights": "28/44",
+            "runScroll": 0,
+            "clipped": []
+          }
+        }
+      },
+      "cure": {
+        "360": {
+          "coarse": true,
+          "tabs": {
+            "w": 312,
+            "h": 60,
+            "heights": "44",
+            "runScroll": 109,
+            "clipped": [
+              "Search@269-313",
+              "Share@321-365"
+            ]
+          },
+          "layers": {
+            "w": 173,
+            "h": 156,
+            "heights": "44",
+            "runScroll": 0,
+            "clipped": []
+          }
+        },
+        "390": {
+          "coarse": true,
+          "tabs": {
+            "w": 342,
+            "h": 60,
+            "heights": "44",
+            "runScroll": 79,
+            "clipped": [
+              "Search@269-313"
+            ]
+          },
+          "layers": {
+            "w": 173,
+            "h": 156,
+            "heights": "44",
+            "runScroll": 0,
+            "clipped": []
+          }
+        },
+        "430": {
+          "coarse": true,
+          "tabs": {
+            "w": 382,
+            "h": 60,
+            "heights": "44",
+            "runScroll": 39,
+            "clipped": [
+              "Share@321-365"
+            ]
+          },
+          "layers": {
+            "w": 173,
+            "h": 156,
+            "heights": "44",
+            "runScroll": 0,
+            "clipped": []
+          }
+        }
+      }
+    }
+  }
+}

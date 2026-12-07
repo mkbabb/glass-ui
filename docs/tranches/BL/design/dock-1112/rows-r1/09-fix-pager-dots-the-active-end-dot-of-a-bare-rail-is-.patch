@@ -1,0 +1,62 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 07:11:07 -0500
+Subject: [PATCH 09/11] fix(pager-dots): the active end dot of a bare rail is
+ whole
+
+As 3c24e5b4c on inbound/atlas-fixes-on-11.1.0, unchanged.
+---
+ src/components/pager-dots/PagerDots.vue       |  7 +++++--
+ .../pager-dots/worm-containment.test.ts       | 19 +++++++++++++++++++
+ 2 files changed, 24 insertions(+), 2 deletions(-)
+ create mode 100644 tests/components/pager-dots/worm-containment.test.ts
+
+diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
+index 95b3247..5ad651e 100644
+--- a/src/components/pager-dots/PagerDots.vue
++++ b/src/components/pager-dots/PagerDots.vue
+@@ -611,14 +611,17 @@ const liveMessage = computed(() => {
+     }
+ 
+     /* THE WORM LAYER — the three masses and the ink, once. No filter, ever: the
+-       {circle, rect, circle} union at full girth IS a stadium. */
++       {circle, rect, circle} union at full girth IS a stadium. Layout containment
++       only: the worm seats on the bed's pip centres, and a bare rail (`ring=false`)
++       has no pad past its end pips, so paint containment cut the active pip at index
++       0 and N-1 to a half-moon at the rail's box. */
+     .pager-worm-layer {
+         position: absolute;
+         inset: 0;
+         pointer-events: none;
+         opacity: var(--pager-worm-layer-opacity, 1);
+         color: var(--pager-dot-active);
+-        contain: layout paint;
++        contain: layout;
+         isolation: isolate;
+     }
+ 
+diff --git a/tests/components/pager-dots/worm-containment.test.ts b/tests/components/pager-dots/worm-containment.test.ts
+new file mode 100644
+index 0000000..561d883
+--- /dev/null
++++ b/tests/components/pager-dots/worm-containment.test.ts
+@@ -0,0 +1,19 @@
++// The worm layer contains layout, never paint.
++//
++// The worm seats on the bed's pip centres. A bare rail (`ring=false`) has no pad past
++// its end pips, so paint containment clipped the active pip at index 0 and N-1 to a
++// half-moon at the rail's box. happy-dom paints nothing, so this reads the shipped rule.
++import { readFileSync } from "node:fs";
++import { join } from "node:path";
++import { describe, expect, it } from "vitest";
++
++const sfc = readFileSync(join(process.cwd(), "src/components/pager-dots/PagerDots.vue"), "utf8")
++    .replace(/\/\*[\s\S]*?\*\//g, "");
++
++describe("PagerDots worm layer", () => {
++    it("contains layout only, so an end pip on a bare rail is whole", () => {
++        const body = sfc.match(/\n\s*\.pager-worm-layer\s*\{([^}]*)\}/)?.[1] ?? "";
++        expect(body).toMatch(/contain:\s*layout;/);
++        expect(body).not.toMatch(/contain:[^;]*paint/);
++    });
++});

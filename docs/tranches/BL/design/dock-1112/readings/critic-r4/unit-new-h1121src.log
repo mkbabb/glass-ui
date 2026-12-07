@@ -1,0 +1,261 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-1112/trees/c1
+
+ ❯ tests/components/custom/dock/GlassDock.frame-tap.test.ts (6 tests | 3 failed) 560ms
+     × folds an open dock after a finger's press 111ms
+     × folds an open dock when the frame sits inside a shadow root 91ms
+     × folds a press dock after a mouse press 90ms
+ ❯ tests/components/custom/dock/g-dock-lattice.test.ts (34 tests | 1 failed) 152ms
+     × the shell's corner is static and the cut cap is the band's only animated radius 10ms
+ ❯ tests/components/custom/dock/GlassDock.fonts-wait.test.ts (2 tests | 1 failed) 113ms
+     × reads no document.fonts.ready where a ResizeObserver runs 67ms
+ ❯ tests/components/custom/dock/GlassDock.finger-rest.test.ts (2 tests | 1 failed) 61ms
+   × holds an open dock under a resting finger 48ms
+ ❯ tests/components/custom/dock/GlassDock.press-focus.test.ts (4 tests | 3 failed) 82ms
+   × a press on the run's pane moves no focus; a press on a seat does 41ms
+   × a press on editable text in the run focuses it; one on text that is not editable does not 8ms
+   × a press on a layer's active face moves no focus; a press on its tab does 20ms
+ ❯ tests/components/pager-dots/worm-containment.test.ts (1 test | 1 failed) 6ms
+     × contains layout only, so an end pip on a bare rail is whole 5ms
+ ❯ tests/components/labeled-switch-mount-read.test.ts (1 test | 1 failed) 29ms
+   × mounts without looking up its label's text, and keeps its name 28ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/labeled-switch-mount-read.test.ts > mounts without looking up its label's text, and keeps its name
+AssertionError: no lookup of the label for its text: expected [ '[for="v-0-control"]' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "[for=\"v-0-control\"]",
++ ]
+
+ ❯ tests/components/labeled-switch-mount-read.test.ts:29:60
+     27|     await nextTick();
+     28|     const sw = w.element.querySelector("[role=switch]")!;
+     29|     expect(lookups, "no lookup of the label for its text").toEqual([]);
+       |                                                            ^
+     30|     expect(sw.getAttribute("aria-label")).toBe("Notifications");
+     31|     const by = sw.getAttribute("aria-labelledby");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/components/pager-dots/worm-containment.test.ts > PagerDots worm layer > contains layout only, so an end pip on a bare rail is whole
+AssertionError: expected '\n        position: absolute;\n      …' to match /contain:\s*layout;/
+
+- Expected:
+/contain:\s*layout;/
+
++ Received:
+"
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: var(--pager-worm-layer-opacity, 1);
+        color: var(--pager-dot-active);
+        contain: layout paint;
+        isolation: isolate;
+    "
+
+ ❯ tests/components/pager-dots/worm-containment.test.ts:16:22
+     14|     it("contains layout only, so an end pip on a bare rail is whole", …
+     15|         const body = sfc.match(/\n\s*\.pager-worm-layer\s*\{([^}]*)\}/…
+     16|         expect(body).toMatch(/contain:\s*layout;/);
+       |                      ^
+     17|         expect(body).not.toMatch(/contain:[^;]*paint/);
+     18|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.finger-rest.test.ts > holds an open dock under a resting finger
+AssertionError: the finger rests on a seat: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.finger-rest.test.ts:62:79
+     60|     vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS * 3);
+     61|     await nextTick();
+     62|     expect(root.classList.contains("expanded"), "the finger rests on a…
+       |                                                                               ^
+     63|     w.unmount();
+     64| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.fonts-wait.test.ts > GlassDock — the wait on web fonts > reads no document.fonts.ready where a ResizeObserver runs
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/components/custom/dock/GlassDock.fonts-wait.test.ts:55:29
+     53|         mount();
+     54|         await frame();
+     55|         expect(count.reads).toBe(0);
+       |                             ^
+     56|     });
+     57|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.frame-tap.test.ts > GlassDock — a tap that goes into a frame > folds an open dock after a finger's press
+AssertionError: the tap is outside the dock: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.frame-tap.test.ts:69:85
+     67|         tapInto(page);
+     68|         await frame();
+     69|         expect(dock.classList.contains("collapsed"), "the tap is outsi…
+       |                                                                                     ^
+     70|     });
+     71|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.frame-tap.test.ts > GlassDock — a tap that goes into a frame > folds an open dock when the frame sits inside a shadow root
+AssertionError: the frame is outside the dock: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.frame-tap.test.ts:112:87
+    110|         await frame();
+    111|         expect(document.activeElement, "the page sees the host").toBe(…
+    112|         expect(dock.classList.contains("collapsed"), "the frame is out…
+       |                                                                                       ^
+    113|     });
+    114|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.frame-tap.test.ts > GlassDock — a tap that goes into a frame > folds a press dock after a mouse press
+AssertionError: a press dock has no leave to fold on: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.frame-tap.test.ts:122:94
+    120|         tapInto(page);
+    121|         await frame();
+    122|         expect(dock.classList.contains("collapsed"), "a press dock has…
+       |                                                                                              ^
+    123|     });
+    124| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.press-focus.test.ts > a press on the run's pane moves no focus; a press on a seat does
+AssertionError: the pane: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.press-focus.test.ts:43:47
+     41|     const root = w.element as HTMLElement;
+     42|     const pane = root.querySelector(".dock-layer--full")!;
+     43|     expect(pressMovesFocus(pane), "the pane").toBe(false);
+       |                                               ^
+     44|     expect(pressMovesFocus(root.querySelector(".gap")!), "a span betwe…
+     45|     expect(pressMovesFocus(root.querySelector("[aria-label=Bold]")!), …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.press-focus.test.ts > a press on editable text in the run focuses it; one on text that is not editable does not
+AssertionError: off: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.press-focus.test.ts:80:72
+     78|     }
+     79|     for (const name of ["off", "inh", "nokey"]) {
+     80|         expect(pressMovesFocus(root.querySelector(`.${name}`)!), name)…
+       |                                                                        ^
+     81|     }
+     82|     w.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.press-focus.test.ts > a press on a layer's active face moves no focus; a press on its tab does
+AssertionError: the active face: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.press-focus.test.ts:106:54
+    104|     const face = root.querySelector(".dock-face.is-active")!;
+    105|     expect(face.getAttribute("tabindex")).toBe("-1");
+    106|     expect(pressMovesFocus(face), "the active face").toBe(false);
+       |                                                      ^
+    107|     expect(pressMovesFocus(root.querySelector("[aria-label=Pen]")!), "…
+    108|     const tab = root.querySelector("[role=tab]");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  tests/components/custom/dock/g-dock-lattice.test.ts > G-DOCK-MATERIAL — the focus ring composes instead of competing > the shell's corner is static and the cut cap is the band's only animated radius
+AssertionError: expected [ 'gl-dock-cap-block-end', …(11) ] to deeply equal [ 'gl-dock-cap-block-end', …(7) ]
+
+- Expected
++ Received
+
+  [
+    "gl-dock-cap-block-end",
+    "gl-dock-cap-block-start",
+    "gl-dock-cap-inline-end",
+    "gl-dock-cap-inline-start",
++   "gl-dock-capsule-cap-block-end",
++   "gl-dock-capsule-cap-block-start",
++   "gl-dock-capsule-cap-inline-end",
++   "gl-dock-capsule-cap-inline-start",
+    "gl-dock-clip-block-end",
+    "gl-dock-clip-block-start",
+    "gl-dock-clip-inline-end",
+    "gl-dock-clip-inline-start",
+  ]
+
+ ❯ tests/components/custom/dock/g-dock-lattice.test.ts:861:58
+    859|             )
+    860|             .filter(({ body }) => /border-[\w-]*radius/.test(body));
+    861|         expect(keyframed.map(({ name }) => name).sort()).toEqual([
+       |                                                          ^
+    862|             "gl-dock-cap-block-end",
+    863|             "gl-dock-cap-block-start",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  7 failed | 1 passed (8)
+      Tests  11 failed | 87 passed | 1 expected fail (99)
+   Start at  03:01:21
+   Duration  3.59s (transform 1.05s, setup 348ms, import 2.28s, tests 1.46s, environment 1.59s)
+

@@ -1,0 +1,1227 @@
+diff --git a/src/components/dark-mode-toggle/dark-mode-toggle.css b/src/components/dark-mode-toggle/dark-mode-toggle.css
+index b3dcff87883c36c971f2bd2eaa88a1fb8911ac42..4f733f2290d88525a733585772d486feb6c00a27 100644
+--- a/src/components/dark-mode-toggle/dark-mode-toggle.css
++++ b/src/components/dark-mode-toggle/dark-mode-toggle.css
+@@ -71,6 +71,21 @@
+         );
+     }
+ 
++    /* Outside a dock the dock size has no density cascade to floor it, so on a coarse
++       pointer it takes the dock's touch floor itself (40px before). */
++    @media (pointer: coarse) {
++        .dark-mode-toggle-button[data-size="dock"]:not(:where(.glass-dock *)) {
++            --dark-mode-toggle-size: max(var(--size-icon-btn), var(--dock-touch-target, 2.75rem));
++            --dark-mode-toggle-padding: calc(
++                (
++                        var(--dark-mode-toggle-size) -
++                            var(--dock-control-glyph-size, var(--dock-icon-glyph, 1.25rem))
++                    ) /
++                    2
++            );
++        }
++    }
++
+     .toggle-sun,
+     .toggle-circle {
+         transform-origin: center;
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index d4418b9ff0af1077f9503940acc51ebae16658e0..7fb4a2dfea7e128d8e1d207b750e493a441ecc1c 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -480,6 +480,28 @@ async function focusFirstSeat(): Promise<void> {
+     });
+ }
+ 
++/* A PRESS BETWEEN SEATS KEEPS FOCUS WHERE IT WAS. The run's pane and a layer's active
++   face carry `tabindex="-1"` so the dock can hand them focus (above, and a face swap),
++   and a press whose nearest focusable ancestor is one of them would focus it, so a key
++   pressed after drew a ring around the whole run or face. Neither is a control, so the
++   press moves no focus; a press on a control focuses it as before. Editable text counts
++   as a control (an element the engine edits, whatever its `contenteditable` value says),
++   so a press on it still puts the caret there. Only the main button's press is held: a
++   middle press keeps its default, which starts autoscroll on some systems. */
++const PRESS_FOCUS = `${FOCUSABLE_SELECTOR}, [tabindex], iframe, audio[controls], video[controls]`;
++function pressFocusTarget(hit: EventTarget | undefined): Element | null {
++    for (let el = hit instanceof Element ? hit : null; el; el = el.parentElement) {
++        if ((el instanceof HTMLElement && el.isContentEditable) || el.matches(PRESS_FOCUS)) return el;
++    }
++    return null;
++}
++function onRootMousedown(event: MouseEvent): void {
++    if (event.button !== 0) return;
++    if (pressFocusTarget(event.composedPath()[0])?.matches(".dock-layer--full, .dock-face")) {
++        event.preventDefault();
++    }
++}
++
+ async function onSummaryKeydown(event: KeyboardEvent) {
+     if (!summaryIsDisclosure() || !["Enter", " "].includes(event.key)) return;
+     event.preventDefault();
+@@ -646,6 +668,7 @@ defineExpose({
+         @mouseleave="onMouseLeave($event)"
+         @focusin="onFocusIn"
+         @focusout="onFocusOut"
++        @mousedown="onRootMousedown"
+         @pointerdown.capture="onPointerDownCapture"
+         @pointercancel.capture="onPointerCancelCapture"
+         @click.capture="onClickCapture"
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index cd5be7f9a034e3b79e08e767508859be2da549b3..470148335c460a806b6df5d71cd58a229e5bf312 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -384,7 +384,8 @@ function constraintOf(root: HTMLElement, axis: Axis): string {
+  * (through a morph, a hit on the root, the layers or the panes alone is the morph's own
+  * frame and captures nothing), on a MutationObserver record in either pane, through a
+  * morph on a window resize that changes the window's length on the morph axis (in the
+- * resize step, before the frame's layout), and once fonts are ready.
++ * resize step, before the frame's layout), and, on a page with no ResizeObserver, once
++ * fonts are ready.
+  *
+  * A WINDOW RESIZE CAPTURES ONLY THROUGH A MORPH, AND ONLY ON THE MORPH AXIS. At rest the
+  * posture's endpoint is the root's own box, which is observed, as is the parent a host
+@@ -772,7 +773,14 @@ export function useDockExpandedSize(
+     };
+     if (typeof window !== "undefined") window.addEventListener("resize", onResize);
+ 
+-    const fonts = typeof document !== "undefined" ? document.fonts : undefined;
++    // A web font that lands resizes the seats, the panes and the root, which the
++    // observer sees. Only a page with no ResizeObserver waits on the fonts: in Chromium
++    // reading `document.fonts.ready` lays the page out, and on a page still mounting
++    // that layout was the dock's longest forced one.
++    const fonts =
++        typeof document !== "undefined" && typeof ResizeObserver === "undefined"
++            ? document.fonts
++            : undefined;
+     if (fonts) void fonts.ready.then(() => !disposed && capture());
+ 
+     onScopeDispose(() => {
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 955f0ef91bd4aa3dce9d820ee0ce2c28c980114f..e56b2130f4df9d5d005f4ad3d530cc25ca456382 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -320,6 +320,12 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+     let removeClickAway: (() => void) | null = null;
+     let installClickAwayFrame: number | null = null;
+     let isCollapsing = false;
++    /* Whether the last press the page saw was a finger's (FOLDS WHEN A TAP GOES INTO A
++       FRAME, below). Before any press, whether the page's main pointer is coarse: a
++       phone's first tap can be the one into a frame. */
++    let lastPressTouch =
++        typeof window !== "undefined" &&
++        window.matchMedia?.("(pointer: coarse)").matches === true;
+ 
+     /* THE DWELL. The time the pointer or focus has spent inside the dock since it last
+        opened, summed across re-entries; focus in a menu or popover of its own is
+@@ -619,6 +625,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+        is retargeted to its outermost host, which a dock mounted in that root does not
+        contain. */
+     function onAnyPressStart(e: PointerEvent) {
++        lastPressTouch = e.pointerType === "touch";
+         if (longPressFired) disarmSwallow();
+         if (!pressIsInside(e)) seatAct = false;
+     }
+@@ -740,7 +747,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         clearTimer();
+         collapseTimer = setTimeout(() => {
+             if (pointerRests()) return;
+-            if (focusRests() || portalOpen()) return scheduleCollapse();
++            // A finger or a button still down on the dock holds it as a resting pointer
++            // does: a touch never hovers, so the rest above never reads it.
++            if (press === "down" || focusRests() || portalOpen()) return scheduleCollapse();
+             state.value = "collapsed";
+             syncDerived();
+         }, ms);
+@@ -1059,6 +1068,26 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         collapse();
+     }
+ 
++    /* FOLDS WHEN A TAP GOES INTO A FRAME. A press inside an iframe (a map, a video, an
++       embed) reaches the frame's own document and never this one, so the outside press
++       above never sees it. The window's blur does: focus moves into the frame, and the
++       frame's element is the page's active element once the blur has run. After a
++       finger's press that is a tap outside the dock, and the dock folds as it would for
++       one. A hover dock folds on the mouse's leave, so there the blur is read only after a
++       touch (or, before any press, on a coarse main pointer); a press dock has no leave
++       and reads it after a mouse press too. A frame inside a shadow root is read through
++       it. A blur that leaves focus where it was (switching apps) folds nothing. */
++    function onWindowBlur() {
++        if (!lastPressTouch && !pressOnly()) return;
++        setTimeout(() => {
++            const at = deepActive();
++            if (!expanded.value || !at?.matches("iframe, object, embed")) return;
++            if (isQuiet() || keepOpenCount.value > 0 || isTransitioning?.value) return;
++            if (rootEl.value?.contains(at) || isTeleportedTarget(at, dockId)) return;
++            collapse();
++        }, 0);
++    }
++
+     watch(
+         expanded,
+         (isExpanded) => {
+@@ -1077,12 +1106,14 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+                         onPointerDownOutside,
+                         true,
+                     );
++                    window.addEventListener("blur", onWindowBlur);
+                     removeClickAway = () => {
+                         document.removeEventListener(
+                             "pointerdown",
+                             onPointerDownOutside,
+                             true,
+                         );
++                        window.removeEventListener("blur", onWindowBlur);
+                         removeClickAway = null;
+                     };
+                 });
+diff --git a/src/components/dock/styles/capsule.css b/src/components/dock/styles/capsule.css
+index c79263b8567e8a6bed426586718e3780790677b0..83ea69a0f74fea54e725b55911982bfe93a4dd85 100644
+--- a/src/components/dock/styles/capsule.css
++++ b/src/components/dock/styles/capsule.css
+@@ -67,6 +67,24 @@
+         --_dock-capsule-corner: var(--dock-cap-rest);
+     }
+ 
++    /* The dock's own corner, which both plates take on their outer corners: the rest
++       corner (`--dock-cap-rest`, run.css), and on a card dock the corner that grows from
++       the folded pill's to the card's with the scalar, as the root's does (shell.css).
++       The dock's own plate's leading corners rest on it, and so does its cut cap's
++       leading arm, so an overflowing run's cut leaves from the corner the card shows on
++       each frame of the morph. The seams, the folded face and the run's clip keep the
++       rest corner. Each capsule dock declares its own, so a dock inside a card dock
++       keeps its own corner. */
++    .glass-dock[data-capsule] {
++        --_dock-capsule-lead: var(--dock-cap-rest);
++    }
++    .glass-dock[data-capsule].shape-card {
++        --_dock-capsule-lead: calc(
++            var(--radius-pill) + (var(--dock-card-radius) - var(--radius-pill)) *
++                var(--dock-expand-t, 1)
++        );
++    }
++
+     /* The seam's two edges: the plate's edge ink as dock.css composes it on the plate,
+        its alpha taken by the seam factor. Declared on each plate, where that ink is. */
+     .glass-dock[data-capsule] .dock-plate {
+@@ -156,6 +174,19 @@
+        Open or morphing, it stops K and G short of the root's trailing edge, and its
+        seam corners and seam edge take the neck. Folded and still, it is the root's box
+        and the capsule has no plate of its own, so no seam shows. */
++    /* Its outer corners are the dock's own corner in every posture, counter-scaled by m
++       mid-morph (m is 1 at rest), never the root's corner inherited (dock.css). A host's
++       `border-radius` on `.glass-dock` stays on the root: on a plate split from the
++       capsule it would sit beside the seam's corner, the engine would scale every corner
++       of the plate down until each end fits, and the seam would paint square. */
++    .glass-dock[data-capsule]:not(.vertical) > .dock-plate {
++        border-radius: calc(var(--_dock-capsule-lead) / var(--_dock-capsule-m)) /
++            var(--_dock-capsule-lead);
++    }
++    .glass-dock[data-capsule].vertical > .dock-plate {
++        border-radius: var(--_dock-capsule-lead) /
++            calc(var(--_dock-capsule-lead) / var(--_dock-capsule-m));
++    }
+     .glass-dock[data-capsule]:not(.vertical):is(.expanded, .always-expanded, [data-morphing]) > .dock-plate {
+         inset-inline-end: calc(
+             (var(--_dock-capsule-k) + var(--_dock-capsule-gap)) * var(--_dock-capsule-on)
+@@ -195,41 +226,23 @@
+         scale: 1 calc(var(--_dock-main-m, 1) / max(var(--dock-size-scale, 1), 0.06));
+         transform-origin: center top;
+     }
+-    .glass-dock[data-capsule].shape-pill[data-morphing]:not(.vertical) > .dock-plate {
+-        border-start-start-radius: calc(var(--dock-cap-rest) / var(--_dock-capsule-m))
+-            var(--dock-cap-rest);
+-        border-end-start-radius: calc(var(--dock-cap-rest) / var(--_dock-capsule-m))
+-            var(--dock-cap-rest);
+-    }
+-    .glass-dock[data-capsule].shape-pill[data-morphing].vertical > .dock-plate {
+-        border-start-start-radius: var(--dock-cap-rest)
+-            calc(var(--dock-cap-rest) / var(--_dock-capsule-m));
+-        border-start-end-radius: var(--dock-cap-rest)
+-            calc(var(--dock-cap-rest) / var(--_dock-capsule-m));
+-    }
+-
+-    /* THE CUT CAP ON THE DOCK'S OWN PLATE. Its trailing arm is the seam: the same two
+-       keyframe sets as run.css, with the trailing radii taken by the neck and every
+-       radius counter-scaled by m, so an overflowing run's cut cap neither fights the
+-       neck nor steps at the settle. Only the names change; the timeline, the ranges and
+-       the directions are run.css's, and so is every condition that takes them off. */
+-    @media (prefers-reduced-motion: no-preference) {
+-        @supports (animation-timeline: --dock-run) {
+-            .glass-dock[data-capsule]:not([data-run-fits], [data-run="plain"], .collapsed):not(.vertical) > .dock-plate {
+-                animation-name: gl-dock-capsule-cap-inline-start, gl-dock-capsule-cap-inline-end;
+-            }
+-            .glass-dock[data-capsule]:not([data-run-fits], [data-run="plain"], .collapsed).vertical > .dock-plate {
+-                animation-name: gl-dock-capsule-cap-block-start, gl-dock-capsule-cap-block-end;
+-            }
+-        }
++    /* THE CUT CAP ON THE DOCK'S OWN PLATE is run.css's, its leading arm leaving from the
++       dock's own corner, the seam on its trailing arm and m on the morph axis, so an
++       overflowing run's cut cap neither fights the neck nor steps at the settle. Set on
++       this plate alone, so a dock inside one keeps its rest corner and 1 for both. */
++    .glass-dock[data-capsule] > .dock-plate {
++        --_dock-cap-lead: var(--_dock-capsule-lead);
++        --_dock-cap-m: var(--_dock-capsule-m);
++        --_dock-cap-seam: var(--_dock-capsule-seam);
+     }
+ 
+     /* ── THE CAPSULE'S PLATE ─────────────────────────────────────────────────────
+        A second `.dock-plate`, so every material rule reaches it; this class carries its
+-       geometry only. It is the trailing K of the root, its trailing corners the rest
+-       corner and its seam corners and seam edge the neck's. It takes no cut cap: it holds
+-       no run. Folded and still it is not painted (its box kept); from the first frame of
+-       a morph it is. A copy the reduced-motion fade makes of it keeps the paint it shows. */
++       geometry only. It is the trailing K of the root, its trailing corners the dock's
++       own corner, its seam corners and seam edge the neck's. It takes no cut cap: it
++       holds no run. Folded and still it is not painted (its box kept); from the first
++       frame of a morph it is. A copy the reduced-motion fade makes of it keeps the paint
++       it shows. */
+     .glass-dock[data-capsule] > .dock-controls > .dock-capsule-plate {
+         animation: none;
+         opacity: var(--_dock-capsule-on);
+@@ -238,16 +251,16 @@
+         inset-inline-start: calc(100% - var(--_dock-capsule-k));
+         border-start-start-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+         border-end-start-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+-        border-start-end-radius: var(--dock-cap-rest);
+-        border-end-end-radius: var(--dock-cap-rest);
++        border-start-end-radius: var(--_dock-capsule-lead);
++        border-end-end-radius: var(--_dock-capsule-lead);
+         border-inline-start-color: var(--_dock-capsule-edge);
+     }
+     .glass-dock[data-capsule].vertical > .dock-controls > .dock-capsule-plate {
+         inset-block-start: calc(100% - var(--_dock-capsule-k));
+         border-start-start-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+         border-start-end-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+-        border-end-start-radius: var(--dock-cap-rest);
+-        border-end-end-radius: var(--dock-cap-rest);
++        border-end-start-radius: var(--_dock-capsule-lead);
++        border-end-end-radius: var(--_dock-capsule-lead);
+         border-block-start-color: var(--_dock-capsule-edge);
+     }
+ 
+@@ -291,7 +304,7 @@
+        the root's trailing edge (`--dock-capsule-clip`, `--dock-capsule-reach`), and the
+        rest is the scalar. The other three sides reach past the run, so nothing else is
+        cut. Lifted with the root's clip while a pressed seat is kept alive. */
+-    .glass-dock[data-capsule][data-morphing]:not(.vertical):not(:has(.is-press-keepalive))
++    .glass-dock[data-capsule][data-morphing]:not(:has(.is-press-keepalive))
+         > .dock-controls
+         > .dock-layers
+         > .dock-run {
+@@ -303,6 +316,11 @@
+                     var(--_dock-capsule-part) + var(--dock-run-inset, 0px)
+             )
+         );
++    }
++    .glass-dock[data-capsule][data-morphing]:not(.vertical):not(:has(.is-press-keepalive))
++        > .dock-controls
++        > .dock-layers
++        > .dock-run {
+         clip-path: inset(-100vmax var(--_dock-capsule-run-clip) -100vmax -100vmax);
+     }
+     .glass-dock[data-capsule][data-morphing]:not(.vertical):dir(rtl):not(:has(.is-press-keepalive))
+@@ -315,86 +333,6 @@
+         > .dock-controls
+         > .dock-layers
+         > .dock-run {
+-        --_dock-capsule-run-clip: max(
+-            0px,
+-            calc(
+-                var(--dock-capsule-clip, 0px) + var(--dock-capsule-reach, 0px) *
+-                    (1 - var(--dock-size-scale, 1)) + var(--_dock-capsule-gap) *
+-                    var(--_dock-capsule-part) + var(--dock-run-inset, 0px)
+-            )
+-        );
+         clip-path: inset(-100vmax -100vmax var(--_dock-capsule-run-clip) -100vmax);
+     }
+ }
+-
+-/* The cut cap's keyframes for the dock's own plate beside a capsule (run.css has the
+-   grammar): the leading arm as run.css's, the trailing arm taken by the neck, every
+-   radius counter-scaled by m on the morph axis. m and the neck are 1 at rest, so a
+-   resting dock's cap is run.css's own. */
+-@keyframes gl-dock-capsule-cap-inline-start {
+-    from {
+-        border-start-start-radius: calc(var(--dock-cap-rest) / var(--_dock-capsule-m))
+-            var(--dock-cap-rest);
+-        border-end-start-radius: calc(var(--dock-cap-rest) / var(--_dock-capsule-m))
+-            var(--dock-cap-rest);
+-    }
+-    to {
+-        border-start-start-radius: calc(var(--dock-cap-cut) / var(--_dock-capsule-m))
+-            var(--dock-cap-cut);
+-        border-end-start-radius: calc(var(--dock-cap-cut) / var(--_dock-capsule-m))
+-            var(--dock-cap-cut);
+-    }
+-}
+-
+-@keyframes gl-dock-capsule-cap-inline-end {
+-    from {
+-        border-start-end-radius: calc(
+-                var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-m)
+-            )
+-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+-        border-end-end-radius: calc(
+-                var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-m)
+-            )
+-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+-    }
+-    to {
+-        border-start-end-radius: calc(
+-                var(--dock-cap-cut) * var(--_dock-capsule-seam) / var(--_dock-capsule-m)
+-            )
+-            calc(var(--dock-cap-cut) * var(--_dock-capsule-seam));
+-        border-end-end-radius: calc(
+-                var(--dock-cap-cut) * var(--_dock-capsule-seam) / var(--_dock-capsule-m)
+-            )
+-            calc(var(--dock-cap-cut) * var(--_dock-capsule-seam));
+-    }
+-}
+-
+-@keyframes gl-dock-capsule-cap-block-start {
+-    from {
+-        border-start-start-radius: var(--dock-cap-rest)
+-            calc(var(--dock-cap-rest) / var(--_dock-capsule-m));
+-        border-start-end-radius: var(--dock-cap-rest)
+-            calc(var(--dock-cap-rest) / var(--_dock-capsule-m));
+-    }
+-    to {
+-        border-start-start-radius: var(--dock-cap-cut)
+-            calc(var(--dock-cap-cut) / var(--_dock-capsule-m));
+-        border-start-end-radius: var(--dock-cap-cut)
+-            calc(var(--dock-cap-cut) / var(--_dock-capsule-m));
+-    }
+-}
+-
+-@keyframes gl-dock-capsule-cap-block-end {
+-    from {
+-        border-end-start-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam))
+-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-m));
+-        border-end-end-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam))
+-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-m));
+-    }
+-    to {
+-        border-end-start-radius: calc(var(--dock-cap-cut) * var(--_dock-capsule-seam))
+-            calc(var(--dock-cap-cut) * var(--_dock-capsule-seam) / var(--_dock-capsule-m));
+-        border-end-end-radius: calc(var(--dock-cap-cut) * var(--_dock-capsule-seam))
+-            calc(var(--dock-cap-cut) * var(--_dock-capsule-seam) / var(--_dock-capsule-m));
+-    }
+-}
+diff --git a/src/components/dock/styles/controls/tab-button.css b/src/components/dock/styles/controls/tab-button.css
+index b5f5f9a2bd522ea5ffccba332f4d773ccfe892ec..afe2334fabecef060d98625e0716f1481effb645 100644
+--- a/src/components/dock/styles/controls/tab-button.css
++++ b/src/components/dock/styles/controls/tab-button.css
+@@ -30,6 +30,9 @@
+         min-height: var(--dock-tab-h, var(--dock-tab-min-height, auto));
+         padding-inline: var(--dock-tab-padding-inline, 0.75rem);
+         padding-block: var(--dock-tab-padding-block, 0.375rem);
++        /* An icon beside a word stands off it by the house's icon-to-label gap, as
++           the dock's triggers do. */
++        gap: var(--icon-label-gap);
+         border: none;
+         background: transparent;
+         /* The control-plate clearance inset. The tab's
+diff --git a/src/components/dock/styles/controls/touch-floor.css b/src/components/dock/styles/controls/touch-floor.css
+index 615ad685d1db9adbd1e90f14faf9d52f645d4c64..30c152874dff25fb0b0575035e4c50545846a0d0 100644
+--- a/src/components/dock/styles/controls/touch-floor.css
++++ b/src/components/dock/styles/controls/touch-floor.css
+@@ -26,6 +26,11 @@
+             min-block-size: var(--dock-touch-target, 2.75rem);
+             min-inline-size: var(--dock-touch-target, 2.75rem);
+         }
++        /* A tab seat outside a dock has no density cascade either; it takes the floor's
++           height, and its words give it more than the floor's width. */
++        .dock-tab-button:not(:where(.glass-dock *)) {
++            min-block-size: var(--dock-touch-target, 2.75rem);
++        }
+ 
+         /* the compact/dense DOCK-TRIGGER 44px tap floor via a
+            HIT-SLOP, not a box grow. The select/dropdown triggers size off
+diff --git a/src/components/dock/styles/density.css b/src/components/dock/styles/density.css
+index e1e26fc7835b9361f375d7b616f6100e397d944d..61b3866a2e1b982fc1e7e3236fa4cac5da9225f1 100644
+--- a/src/components/dock/styles/density.css
++++ b/src/components/dock/styles/density.css
+@@ -159,7 +159,9 @@
+             var(--dock-density-comfortable-tab-padding-inline, 0.75rem) *
+                 var(--dock-scale)
+         );
+-        --dock-tab-h: calc(38px * var(--dock-scale));
++        /* A tab seat takes the touch floor the controls take, so on a coarse pointer
++           it is 44px tall, not 38. */
++        --dock-tab-h: max(calc(38px * var(--dock-scale)), var(--dock-control-floor, 0px));
+     }
+ 
+     /* ── The `cockpit` geometry PRESET ─────────────────────
+@@ -222,7 +224,7 @@
+         --dock-tab-padding-inline: calc(
+             var(--dock-density-compact-tab-padding-inline, 0.625rem) * var(--dock-scale)
+         );
+-        --dock-tab-h: calc(32px * var(--dock-scale));
++        --dock-tab-h: max(calc(32px * var(--dock-scale)), var(--dock-control-floor, 0px));
+         /* The cockpit-tight label ratio — the label reads EVEN tighter relative to
+            its control than the `:root` default (the A-9 close). The `dock-label`
+            font-size is `calc(--dock-control-size * --dock-label-ratio)`; the cockpit
+@@ -400,7 +402,11 @@
+             );
+             --dock-control-glyph-size: var(--dock-icon-glyph);
+             --dock-collapsed-padding: calc(0.25rem * var(--dock-scale));
+-            --dock-layer-tab-size: calc(1.75rem * var(--dock-scale));
++            /* The layer switcher's tabs take the touch floor too (28px before). */
++            --dock-layer-tab-size: max(
++                calc(1.75rem * var(--dock-scale)),
++                var(--dock-control-floor)
++            );
+             --dock-collapsed-summary-min-size: calc(
+                 var(--dock-layer-height, 2.5rem) * 0.85
+             );
+diff --git a/src/components/dock/styles/dock.css b/src/components/dock/styles/dock.css
+index bae486e2c04a1887ad27259a0a42ff75c1025584..098417188f79662c7db30632befbceab205a28d2 100644
+--- a/src/components/dock/styles/dock.css
++++ b/src/components/dock/styles/dock.css
+@@ -256,8 +256,10 @@
+        reserved-footprint host (SPRING-UNIFY / OVERFLOW) sets. Retired the
+        `.glass-dock-frame` `display:contents` frame-escape (the fan/menu/search surfaces are
+        TOP-LAYER popovers now — nothing to escape from), so the reserve is a
+-       plain `[data-reserve]` attribute, never the retired escape frame. */
+-    [data-reserve] {
++       plain `[data-reserve]` attribute, never the retired escape frame. Only a wrapper
++       that holds a dock passes presses through: the attribute's name is a plain word, and
++       a page's own `data-reserve` elsewhere keeps its presses. */
++    [data-reserve]:has(.glass-dock) {
+         pointer-events: none;
+     }
+ 
+diff --git a/src/components/dock/styles/layer-group.css b/src/components/dock/styles/layer-group.css
+index 752a4270d2e159e403b3f2fdcfd90d0f3145a2f0..50ee484c7ec3ab518a74da01654f13571fe5d443 100644
+--- a/src/components/dock/styles/layer-group.css
++++ b/src/components/dock/styles/layer-group.css
+@@ -41,6 +41,8 @@
+         width: 1px;
+         height: var(--dock-separator-height);
+         margin: 0 0.375rem;
++        /* Round caps on both ends, as every other corner in the dock is round. */
++        border-radius: var(--radius-stadium);
+         background: var(--dock-hairline);
+     }
+ 
+diff --git a/src/components/dock/styles/run.css b/src/components/dock/styles/run.css
+index f90b3e458b38cfc02fed76ad1aa2bf89851cd6be..9083f6f6b6b7485d92546138f65294381fb7044c 100644
+--- a/src/components/dock/styles/run.css
++++ b/src/components/dock/styles/run.css
+@@ -1046,48 +1046,72 @@
+    corner — half the plate's cross extent on the stadium, the literal rung on the
+    finite shapes — and `to` is two rungs down the 4·10·16·24·stadium series. Both endpoints arrive through
+    `--dock-cap-rest`/`--dock-cap-cut`, so retargeting a shape is a token line and never
+-   a keyframe edit. */
++   a keyframe edit. A capsule dock's plate (capsule.css) sets three private values: its
++   leading arm leaves from the dock's own corner (a card's grows with the morph), its
++   trailing end is the seam, so those radii take the seam's, and mid-morph every radius
++   on the morph axis is counter-scaled by the plate's own scale. On any other plate they
++   are the rest corner, 1 and 1. */
+ @keyframes gl-dock-cap-inline-start {
+     from {
+-        border-start-start-radius: var(--dock-cap-rest);
+-        border-end-start-radius: var(--dock-cap-rest);
++        border-start-start-radius: calc(
++                var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1)
++            )
++            var(--_dock-cap-lead, var(--dock-cap-rest));
++        border-end-start-radius: calc(
++                var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1)
++            )
++            var(--_dock-cap-lead, var(--dock-cap-rest));
+     }
+     to {
+-        border-start-start-radius: var(--dock-cap-cut);
+-        border-end-start-radius: var(--dock-cap-cut);
++        border-start-start-radius: calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1))
++            var(--dock-cap-cut);
++        border-end-start-radius: calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1))
++            var(--dock-cap-cut);
+     }
+ }
+ 
+ @keyframes gl-dock-cap-inline-end {
+     from {
+-        border-start-end-radius: var(--dock-cap-rest);
+-        border-end-end-radius: var(--dock-cap-rest);
++        border-start-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
++            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1));
++        border-end-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
++            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1));
+     }
+     to {
+-        border-start-end-radius: var(--dock-cap-cut);
+-        border-end-end-radius: var(--dock-cap-cut);
++        border-start-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
++            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1));
++        border-end-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
++            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1));
+     }
+ }
+ 
+ @keyframes gl-dock-cap-block-start {
+     from {
+-        border-start-start-radius: var(--dock-cap-rest);
+-        border-start-end-radius: var(--dock-cap-rest);
++        border-start-start-radius: var(--_dock-cap-lead, var(--dock-cap-rest))
++            calc(var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1));
++        border-start-end-radius: var(--_dock-cap-lead, var(--dock-cap-rest))
++            calc(var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1));
+     }
+     to {
+-        border-start-start-radius: var(--dock-cap-cut);
+-        border-start-end-radius: var(--dock-cap-cut);
++        border-start-start-radius: var(--dock-cap-cut)
++            calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1));
++        border-start-end-radius: var(--dock-cap-cut)
++            calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1));
+     }
+ }
+ 
+ @keyframes gl-dock-cap-block-end {
+     from {
+-        border-end-start-radius: var(--dock-cap-rest);
+-        border-end-end-radius: var(--dock-cap-rest);
++        border-end-start-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1))
++            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
++        border-end-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1))
++            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
+     }
+     to {
+-        border-end-start-radius: var(--dock-cap-cut);
+-        border-end-end-radius: var(--dock-cap-cut);
++        border-end-start-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1))
++            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
++        border-end-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1))
++            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
+     }
+ }
+ 
+diff --git a/src/components/labeled-field/LabeledSwitch.vue b/src/components/labeled-field/LabeledSwitch.vue
+index add0235090139cd64daab885c3fe38d575f11979..fde2496c8849e5332fe26e03865a701a674c42f1 100644
+--- a/src/components/labeled-field/LabeledSwitch.vue
++++ b/src/components/labeled-field/LabeledSwitch.vue
+@@ -16,6 +16,9 @@ const props = withDefaults(defineProps<LabeledSwitchProps>(), {
+ });
+ const emit = defineEmits<{ "update:modelValue": [value: boolean] }>();
+ 
++/* The label is also the Switch's `aria-label`. Its name stays the one `aria-labelledby`
++ * gives it; without an `aria-label`, reka's Switch looks up its `<label for>` and reads
++ * its `innerText` while it mounts, which lays the page out in the mounting task. */
+ const controlProps = computed(() => {
+     const {
+         label: _label,
+@@ -46,6 +49,7 @@ const controlProps = computed(() => {
+                 v-bind="controlProps"
+                 :id="controlId"
+                 :model-value="modelValue"
++                :aria-label="label"
+                 :aria-labelledby="labelledBy"
+                 :aria-describedby="describedBy"
+                 :aria-errormessage="errorId"
+diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
+index 95b324779a9a5a4ae6b9e4700656d01259c35565..5ad651e54081ad5d144d98f3ea5200aade5ab385 100644
+--- a/src/components/pager-dots/PagerDots.vue
++++ b/src/components/pager-dots/PagerDots.vue
+@@ -611,14 +611,17 @@ const liveMessage = computed(() => {
+     }
+ 
+     /* THE WORM LAYER — the three masses and the ink, once. No filter, ever: the
+-       {circle, rect, circle} union at full girth IS a stadium. */
++       {circle, rect, circle} union at full girth IS a stadium. Layout containment
++       only: the worm seats on the bed's pip centres, and a bare rail (`ring=false`)
++       has no pad past its end pips, so paint containment cut the active pip at index
++       0 and N-1 to a half-moon at the rail's box. */
+     .pager-worm-layer {
+         position: absolute;
+         inset: 0;
+         pointer-events: none;
+         opacity: var(--pager-worm-layer-opacity, 1);
+         color: var(--pager-dot-active);
+-        contain: layout paint;
++        contain: layout;
+         isolation: isolate;
+     }
+ 
+diff --git a/tests/components/custom/dock/GlassDock.finger-rest.test.ts b/tests/components/custom/dock/GlassDock.finger-rest.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..f45266bd6f8954cc64704985c5919c325457ac19
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.finger-rest.test.ts
+@@ -0,0 +1,84 @@
++// A finger resting on any of an open dock's controls holds the dock open, as a resting
++// mouse does. A touch never hovers, so the dock's rest, which reads a hovering pointer,
++// never saw it, and the dock folded under the finger when its wait ran out.
++//
++// The lift is the engine's own sequence for a tap: the pointer's release, then the
++// compatibility mouse events (over, enter, move, down, the focus, up) and the click.
++// After it the dock is as after any tap on a phone: the tap's mouse rests on the seat,
++// so the dock stays open until a press elsewhere, which folds it.
++
++import { mount } from "@vue/test-utils";
++import { afterEach, beforeEach, expect, it, vi } from "vitest";
++import { h, nextTick } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++import DockControl from "@glass/components/dock/DockControl.vue";
++import { DOCK_COLLAPSE_DELAY_MS } from "@glass/components/dock/constants";
++
++beforeEach(() => vi.useFakeTimers());
++afterEach(() => {
++    document.body.innerHTML = "";
++    vi.clearAllTimers();
++    vi.useRealTimers();
++});
++
++const touch = { bubbles: true, composed: true, isPrimary: true, pointerType: "touch" };
++const compat = { bubbles: true, composed: true, cancelable: true, button: 0 };
++
++/** The events an engine sends when a finger lifts from a tap on `seat`. */
++function lift(root: HTMLElement, seat: HTMLElement) {
++    seat.dispatchEvent(new PointerEvent("pointerup", touch));
++    seat.dispatchEvent(new MouseEvent("mouseover", compat));
++    root.dispatchEvent(new MouseEvent("mouseenter", { ...compat, bubbles: false }));
++    seat.dispatchEvent(new MouseEvent("mousemove", compat));
++    if (seat.dispatchEvent(new MouseEvent("mousedown", compat))) seat.focus();
++    seat.dispatchEvent(new MouseEvent("mouseup", compat));
++    seat.dispatchEvent(new MouseEvent("click", compat));
++}
++
++function mountOpen() {
++    const w = mount(GlassDock, {
++        props: { collapse: "open" },
++        slots: {
++            default: () => [
++                h(DockControl, { "aria-label": "Options" }, () => "o"),
++                h(DockControl, { "aria-label": "More" }, () => "m"),
++            ],
++            collapsed: () => h("span", "…"),
++        },
++        attachTo: document.body,
++    });
++    const root = w.element as HTMLElement;
++    return { w, root, seat: root.querySelector<HTMLElement>("[aria-label=More]")! };
++}
++
++it("holds an open dock under a resting finger", async () => {
++    const { w, root, seat } = mountOpen();
++    await nextTick();
++    expect(root.classList.contains("expanded")).toBe(true);
++    seat.dispatchEvent(new PointerEvent("pointerdown", touch));
++    vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS * 3);
++    await nextTick();
++    expect(root.classList.contains("expanded"), "the finger rests on a seat").toBe(true);
++    w.unmount();
++});
++
++it("after the lift, the dock is as after a tap: open until a press elsewhere", async () => {
++    const { w, root, seat } = mountOpen();
++    await nextTick();
++    vi.advanceTimersByTime(20);
++    seat.dispatchEvent(new PointerEvent("pointerdown", touch));
++    vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS * 3);
++    lift(root, seat);
++    vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS * 3);
++    await nextTick();
++    expect(root.classList.contains("expanded"), "after the lift").toBe(true);
++    expect(document.activeElement, "the tapped seat keeps focus").toBe(seat);
++
++    // A press elsewhere on the page folds it, as after any tap.
++    document.body.dispatchEvent(new PointerEvent("pointerdown", touch));
++    vi.advanceTimersByTime(50);
++    await nextTick();
++    expect(root.classList.contains("collapsed"), "a press elsewhere").toBe(true);
++    w.unmount();
++});
+diff --git a/tests/components/custom/dock/GlassDock.fonts-wait.test.ts b/tests/components/custom/dock/GlassDock.fonts-wait.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..04837a973cece19695e19eadc89de0027fb204ce
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.fonts-wait.test.ts
+@@ -0,0 +1,65 @@
++// A dock on a page with a ResizeObserver never reads `document.fonts.ready`. In Chromium
++// that read lays the page out, and at mount it was the dock's longest forced layout. A
++// web font that lands resizes what the observer already watches. On a page with no
++// observer the dock still waits on the fonts and measures once they land.
++
++import { afterEach, describe, expect, it } from "vitest";
++import { createApp, defineComponent, h, type App } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++
++const frame = () => new Promise((resolve) => setTimeout(resolve, 40));
++
++let app: App | null = null;
++const realObserver = globalThis.ResizeObserver;
++
++afterEach(() => {
++    app?.unmount();
++    app = null;
++    document.body.innerHTML = "";
++    globalThis.ResizeObserver = realObserver;
++    delete (document as { fonts?: unknown }).fonts;
++});
++
++/** A `document.fonts` whose `ready` counts its reads. */
++function countFontReads(): { reads: number } {
++    const count = { reads: 0 };
++    const fonts = {
++        get ready() {
++            count.reads++;
++            return Promise.resolve(fonts);
++        },
++    };
++    Object.defineProperty(document, "fonts", { configurable: true, get: () => fonts });
++    return count;
++}
++
++function mount(): void {
++    const container = document.createElement("div");
++    document.body.append(container);
++    const Host = defineComponent(() => () =>
++        h(GlassDock, null, {
++            default: () => [h("button", { type: "button" }, "Seat")],
++            collapsed: () => h("span", "D"),
++        }),
++    );
++    app = createApp(Host);
++    app.mount(container);
++}
++
++describe("GlassDock — the wait on web fonts", () => {
++    it("reads no document.fonts.ready where a ResizeObserver runs", async () => {
++        const count = countFontReads();
++        mount();
++        await frame();
++        expect(count.reads).toBe(0);
++    });
++
++    it("still waits on the fonts on a page with no ResizeObserver", async () => {
++        const count = countFontReads();
++        globalThis.ResizeObserver = undefined as unknown as typeof ResizeObserver;
++        mount();
++        await frame();
++        expect(count.reads).toBeGreaterThan(0);
++    });
++});
+diff --git a/tests/components/custom/dock/GlassDock.frame-tap.test.ts b/tests/components/custom/dock/GlassDock.frame-tap.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..174dbc6425dfa9c5ada20a2f7b55a9ce531af1f1
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.frame-tap.test.ts
+@@ -0,0 +1,124 @@
++// An open dock folds when a tap goes into a frame on the page. The frame's document takes
++// the press, so this document never sees it; the window's blur does, with the frame as
++// the page's active element (through a shadow root, when the frame is in one). After a
++// mouse press on a hover dock, and on a blur that leaves focus where it was, nothing
++// folds; a press dock, which has no leave, folds after a mouse press too.
++//
++// happy-dom moves no focus into a frame on a press, so each case focuses the frame's
++// element and sends the window's blur, as an engine does on the tap.
++
++import { afterEach, describe, expect, it } from "vitest";
++import { createApp, defineComponent, h, type App } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++
++const frame = () => new Promise((resolve) => setTimeout(resolve, 40));
++
++function press(target: EventTarget, pointerType: string): void {
++    target.dispatchEvent(
++        new PointerEvent("pointerdown", { bubbles: true, composed: true, button: 0, pointerType, isPrimary: true }),
++    );
++}
++
++let app: App | null = null;
++
++afterEach(() => {
++    app?.unmount();
++    app = null;
++    document.body.innerHTML = "";
++});
++
++function mount(inside = false, props: Record<string, unknown> = { collapse: "open" }) {
++    const container = document.createElement("div");
++    document.body.append(container);
++    const page = document.createElement("iframe");
++    page.setAttribute("title", "map");
++    document.body.append(page);
++    const Host = defineComponent(() => () =>
++        h(GlassDock, props, {
++            default: () => [
++                h("button", { "data-testid": "seat", type: "button" }, "Seat"),
++                inside ? h("iframe", { "data-testid": "own", title: "own" }) : null,
++            ],
++            collapsed: () => h("span", "D"),
++        }),
++    );
++    app = createApp(Host);
++    app.mount(container);
++    const dock = document.querySelector<HTMLElement>(".glass-dock")!;
++    const seat = document.querySelector<HTMLButtonElement>("[data-testid='seat']")!;
++    const own = document.querySelector<HTMLIFrameElement>("[data-testid='own']");
++    return { dock, seat, page, own };
++}
++
++/** What an engine does on a tap inside `el`: focus moves into it, the window blurs. */
++function tapInto(el: HTMLElement): void {
++    el.setAttribute("tabindex", "-1");
++    el.focus();
++    window.dispatchEvent(new FocusEvent("blur"));
++}
++
++describe("GlassDock — a tap that goes into a frame", () => {
++    it("folds an open dock after a finger's press", async () => {
++        const { dock, seat, page } = mount();
++        await frame();
++        expect(dock.classList.contains("expanded")).toBe(true);
++        press(seat, "touch");
++        tapInto(page);
++        await frame();
++        expect(dock.classList.contains("collapsed"), "the tap is outside the dock").toBe(true);
++    });
++
++    it("keeps it open after a mouse press", async () => {
++        const { dock, seat, page } = mount();
++        await frame();
++        press(seat, "mouse");
++        tapInto(page);
++        await frame();
++        expect(dock.classList.contains("expanded"), "a mouse dock folds on its leave").toBe(true);
++    });
++
++    it("keeps it open on a blur that leaves focus where it was", async () => {
++        const { dock, seat } = mount();
++        await frame();
++        press(seat, "touch");
++        seat.focus();
++        window.dispatchEvent(new FocusEvent("blur"));
++        await frame();
++        expect(dock.classList.contains("expanded"), "switching apps is not a tap").toBe(true);
++    });
++
++    it("keeps it open for a frame inside the dock", async () => {
++        const { dock, seat, own } = mount(true);
++        await frame();
++        press(seat, "touch");
++        tapInto(own!);
++        await frame();
++        expect(dock.classList.contains("expanded"), "the frame is the dock's own").toBe(true);
++    });
++
++    it("folds an open dock when the frame sits inside a shadow root", async () => {
++        const { dock, seat } = mount();
++        const host = document.createElement("div");
++        document.body.append(host);
++        const inner = document.createElement("iframe");
++        inner.setAttribute("title", "inner");
++        host.attachShadow({ mode: "open" }).append(inner);
++        await frame();
++        press(seat, "touch");
++        tapInto(inner);
++        await frame();
++        expect(document.activeElement, "the page sees the host").toBe(host);
++        expect(dock.classList.contains("collapsed"), "the frame is outside the dock").toBe(true);
++    });
++
++    it("folds a press dock after a mouse press", async () => {
++        const { dock, seat, page } = mount(false, { collapse: "open", expandOn: "press" });
++        await frame();
++        expect(dock.classList.contains("expanded")).toBe(true);
++        press(seat, "mouse");
++        tapInto(page);
++        await frame();
++        expect(dock.classList.contains("collapsed"), "a press dock has no leave to fold on").toBe(true);
++    });
++});
+diff --git a/tests/components/custom/dock/GlassDock.linger.test.ts b/tests/components/custom/dock/GlassDock.linger.test.ts
+index b38e70d65519cf0a69a2860e50f2f22839607a2a..0d0bd9b7792099098898da001a61e18e51ebc5c5 100644
+--- a/tests/components/custom/dock/GlassDock.linger.test.ts
++++ b/tests/components/custom/dock/GlassDock.linger.test.ts
+@@ -467,13 +467,12 @@ it("a press in the release's grace starts the idle window again, never an earlie
+     handle.keepOpen();
+     handle.release();
+     vi.advanceTimersByTime(300);
+-    root.querySelector("#in")!.dispatchEvent(
+-        new PointerEvent("pointerdown", {
+-            pointerType: "touch",
+-            bubbles: true,
+-            isPrimary: true,
+-        }),
+-    );
++    // A tap: down, up and its click. A finger still down holds the dock.
++    const tap = { pointerType: "touch", bubbles: true, isPrimary: true };
++    const inside = root.querySelector("#in")!;
++    inside.dispatchEvent(new PointerEvent("pointerdown", tap));
++    inside.dispatchEvent(new PointerEvent("pointerup", tap));
++    inside.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+     vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS - 50);
+     expect(handle.expanded.value, "open 5,950 ms after the press").toBe(true);
+     vi.advanceTimersByTime(100);
+diff --git a/tests/components/custom/dock/GlassDock.press-focus.test.ts b/tests/components/custom/dock/GlassDock.press-focus.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..7ff2af97d7b0e12acdb95555e9e937834a3fecb2
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.press-focus.test.ts
+@@ -0,0 +1,132 @@
++// A press between a dock's seats keeps focus where it was. The run's pane and a layer's
++// active face carry tabindex="-1" so the dock can hand them focus; a press that landed on
++// either focused it, and a key pressed after ringed the whole run or face. A press on a
++// control or on editable text still focuses it, and the keyboard's fallback onto the pane
++// stands.
++
++import { mount } from "@vue/test-utils";
++import { afterEach, expect, it } from "vitest";
++import { h, nextTick } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++import DockControl from "@glass/components/dock/DockControl.vue";
++import DockLayer from "@glass/components/dock/DockLayer.vue";
++import DockLayerGroup from "@glass/components/dock/DockLayerGroup.vue";
++
++afterEach(() => {
++    document.body.innerHTML = "";
++});
++
++/** Whether a mouse press on the element keeps its default (moving focus, for the main
++ *  button). */
++function pressMovesFocus(el: Element, button = 0): boolean {
++    const e = new MouseEvent("mousedown", { bubbles: true, cancelable: true, composed: true, button });
++    el.dispatchEvent(e);
++    return !e.defaultPrevented;
++}
++
++it("a press on the run's pane moves no focus; a press on a seat does", async () => {
++    const w = mount(GlassDock, {
++        props: { collapse: "open" },
++        slots: {
++            default: () => [
++                h(DockControl, { "aria-label": "Bold" }, () => "b"),
++                h("span", { class: "gap" }, "·"),
++            ],
++            collapsed: () => h("span", "…"),
++        },
++        attachTo: document.body,
++    });
++    await nextTick();
++    const root = w.element as HTMLElement;
++    const pane = root.querySelector(".dock-layer--full")!;
++    expect(pressMovesFocus(pane), "the pane").toBe(false);
++    expect(pressMovesFocus(root.querySelector(".gap")!), "a span between seats").toBe(false);
++    expect(pressMovesFocus(root.querySelector("[aria-label=Bold]")!), "a seat").toBe(true);
++    expect(pressMovesFocus(pane, 1), "a middle press keeps its default").toBe(true);
++    w.unmount();
++});
++
++// happy-dom reads contenteditable="" as "inherit" (its getter), where the browser reads an
++// editing host, so that form is read in the browser cells only.
++it("a press on editable text in the run focuses it; one on text that is not editable does not", async () => {
++    const w = mount(GlassDock, {
++        props: { collapse: "open" },
++        slots: {
++            default: () => [
++                h(DockControl, { "aria-label": "Bold" }, () => "b"),
++                h("span", { contenteditable: "plaintext-only", class: "pto" }, "plain"),
++                h("span", { contenteditable: "true", class: "truthy" }, [
++                    h("b", { class: "inner" }, "bold"),
++                    h("span", { contenteditable: "false", class: "island" }, "island"),
++                    h("span", { contenteditable: "inherit", class: "within" }, "within"),
++                ]),
++                h("span", { contenteditable: "TRUE", class: "upper" }, "upper"),
++                h("span", { contenteditable: "false", class: "off" }, "off"),
++                h("span", { contenteditable: "inherit", class: "inh" }, "inherit"),
++                h("span", { contenteditable: "yes", class: "nokey" }, "no keyword"),
++                h("input", { type: "text", class: "field" }),
++            ],
++            collapsed: () => h("span", "…"),
++        },
++        attachTo: document.body,
++    });
++    await nextTick();
++    const root = w.element as HTMLElement;
++    for (const name of ["pto", "truthy", "inner", "island", "within", "upper", "field"]) {
++        expect(pressMovesFocus(root.querySelector(`.${name}`)!), name).toBe(true);
++    }
++    for (const name of ["off", "inh", "nokey"]) {
++        expect(pressMovesFocus(root.querySelector(`.${name}`)!), name).toBe(false);
++    }
++    w.unmount();
++});
++
++it("a press on a layer's active face moves no focus; a press on its tab does", async () => {
++    const w = mount(GlassDock, {
++        props: { collapse: "open" },
++        slots: {
++            default: () =>
++                h(DockLayerGroup, { active: "a" }, () => [
++                    h(DockLayer, { id: "a", label: "Draw" }, () => [
++                        h(DockControl, { "aria-label": "Pen" }, () => "p"),
++                    ]),
++                    h(DockLayer, { id: "b", label: "Shape" }, () => [
++                        h(DockControl, { "aria-label": "Box" }, () => "x"),
++                    ]),
++                ]),
++            collapsed: () => h("span", "…"),
++        },
++        attachTo: document.body,
++    });
++    await nextTick();
++    const root = w.element as HTMLElement;
++    const face = root.querySelector(".dock-face.is-active")!;
++    expect(face.getAttribute("tabindex")).toBe("-1");
++    expect(pressMovesFocus(face), "the active face").toBe(false);
++    expect(pressMovesFocus(root.querySelector("[aria-label=Pen]")!), "a seat").toBe(true);
++    const tab = root.querySelector("[role=tab]");
++    if (tab) expect(pressMovesFocus(tab), "a layer tab").toBe(true);
++    w.unmount();
++});
++
++it("the keyboard's fallback still puts focus on the pane when no seat can take it", async () => {
++    const w = mount(GlassDock, {
++        props: { expandOn: "press", collapsedLabel: "Status" },
++        slots: {
++            default: () => [h("span", "Saved"), h("span", "Three readers")],
++            collapsed: () => h("span", "Status"),
++        },
++        attachTo: document.body,
++    });
++    await nextTick();
++    const root = w.element as HTMLElement;
++    const summary = root.querySelector<HTMLElement>(".dock-layer--summary")!;
++    summary.focus();
++    summary.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
++    await nextTick();
++    await nextTick();
++    await new Promise((r) => setTimeout(r, 0));
++    expect(document.activeElement).toBe(root.querySelector(".dock-layer--full"));
++    w.unmount();
++});
+diff --git a/tests/components/custom/dock/g-dock-lattice.test.ts b/tests/components/custom/dock/g-dock-lattice.test.ts
+index 50dd2dc7ada5077b57ca435aee36d94cc8941253..70cfcc835a18a7ace82f897964886a005be85a1c 100644
+--- a/tests/components/custom/dock/g-dock-lattice.test.ts
++++ b/tests/components/custom/dock/g-dock-lattice.test.ts
+@@ -354,15 +354,22 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
+      * until t=0.9988 (measured: t=0.999 still reads 25.98px), appears nowhere.
+      * `--dock-cap-rest` is a LENGTH on the stadium, half the plate's measured cross
+      * extent (O-129 r1, O-123 OD-5): `50%` resolved per axis and painted an ellipse on
+-     * any plate wider than tall.
++     * any plate wider than tall. A capsule dock's plate runs the same keyframes: the
++     * leading arm may leave from the plate's own corner (`--_dock-cap-lead`), each arm
++     * may be divided by its morph-axis scale (`--_dock-cap-m`) and the trailing arm
++     * multiplied by its seam (`--_dock-cap-seam`); on any other plate they are the rest
++     * corner, 1 and 1.
+      */
+     it("the cap keyframes only through the rest/cut token pair", () => {
+         const run = read(`${STYLES}/run.css`);
+         const frames = [...run.matchAll(/@keyframes gl-dock-cap-[\w-]+ \{([\s\S]*?)\n\}/g)];
+         expect(frames).toHaveLength(4);
++        const corner = /(?:var\(--dock-cap-(?:rest|cut)\)|var\(--_dock-cap-lead, var\(--dock-cap-rest\)\))/
++            .source;
++        const arm = `(?:${corner}|calc\\( ?${corner}(?: \\* var\\(--_dock-cap-seam, 1\\))?(?: \\/ var\\(--_dock-cap-m, 1\\))? ?\\))`;
+         for (const [, body] of frames) {
+             for (const [, value] of body!.matchAll(/border-[\w-]+-radius:\s*([^;]+);/g)) {
+-                expect(value!.trim()).toMatch(/^var\(--dock-cap-(rest|cut)\)$/);
++                expect(value!.trim().replace(/\s+/g, " ")).toMatch(new RegExp(`^${arm}(?: ${arm})?$`));
+             }
+         }
+         const decls = declarations(`${STYLES}/run.css`);
+@@ -839,9 +846,9 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+             /\.glass-dock \{\s*border-radius:\s*var\(--radius-dock\);\s*\}/,
+         );
+ 
+-        // 3. The band's ONLY keyframed radii are the cut cap's: the plate's, the run's
+-        //    clip, which follows the plate's corner on the same timeline, and the dock's
+-        //    own plate beside a capsule, whose trailing arm is the seam (capsule.css).
++        // 3. The band's ONLY keyframed radii are the cut cap's: the plate's (a capsule
++        //    dock's plate included, through its two factors) and the run's clip, which
++        //    follows the plate's corner on the same timeline.
+         const keyframed = bandCss()
+             .flatMap(({ file, css }) =>
+                 [...css.matchAll(/@keyframes\s+([\w-]+)\s*\{[\s\S]*?\n\}/g)].map((m) => ({
+@@ -856,10 +863,6 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+             "gl-dock-cap-block-start",
+             "gl-dock-cap-inline-end",
+             "gl-dock-cap-inline-start",
+-            "gl-dock-capsule-cap-block-end",
+-            "gl-dock-capsule-cap-block-start",
+-            "gl-dock-capsule-cap-inline-end",
+-            "gl-dock-capsule-cap-inline-start",
+             "gl-dock-clip-block-end",
+             "gl-dock-clip-block-start",
+             "gl-dock-clip-inline-end",
+@@ -872,9 +875,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+         expect(run).toMatch(
+             /\.glass-dock :where\(\.dock-layers\) > \.dock-run\.is-active \{[^{}]*animation-timeline:\s*--dock-run, --dock-run;/,
+         );
+-        expect(new Set(keyframed.map(({ file }) => file))).toEqual(
+-            new Set([`${STYLES}/capsule.css`, `${STYLES}/run.css`]),
+-        );
++        expect(new Set(keyframed.map(({ file }) => file))).toEqual(new Set([`${STYLES}/run.css`]));
+     });
+ });
+ 
+diff --git a/tests/components/labeled-switch-mount-read.test.ts b/tests/components/labeled-switch-mount-read.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..b9e0345a3dcd96841e7402b0168b22fc9e258999
+--- /dev/null
++++ b/tests/components/labeled-switch-mount-read.test.ts
+@@ -0,0 +1,34 @@
++// A LabeledSwitch names its Switch by its label without a layout read at mount. reka's
++// Switch, given no aria-label, finds its <label for> and reads its innerText while it
++// renders (once its element ref is set, so on the render right after the mount), which
++// lays the page out there. The label is passed as the aria-label; aria-labelledby still
++// names the switch.
++
++import { mount } from "@vue/test-utils";
++import { afterEach, expect, it, vi } from "vitest";
++import { nextTick } from "vue";
++
++import LabeledSwitch from "@glass/components/labeled-field/LabeledSwitch.vue";
++
++afterEach(() => {
++    vi.restoreAllMocks();
++    document.body.innerHTML = "";
++});
++
++it("mounts without looking up its label's text, and keeps its name", async () => {
++    const lookups: string[] = [];
++    const original = document.querySelector.bind(document);
++    vi.spyOn(document, "querySelector").mockImplementation((sel: string) => {
++        if (sel.startsWith("[for=")) lookups.push(sel);
++        return original(sel);
++    });
++    const w = mount(LabeledSwitch, { props: { label: "Notifications" }, attachTo: document.body });
++    await nextTick();
++    await nextTick();
++    const sw = w.element.querySelector("[role=switch]")!;
++    expect(lookups, "no lookup of the label for its text").toEqual([]);
++    expect(sw.getAttribute("aria-label")).toBe("Notifications");
++    const by = sw.getAttribute("aria-labelledby");
++    expect(by && document.getElementById(by)?.textContent?.trim()).toBe("Notifications");
++    w.unmount();
++});
+diff --git a/tests/components/pager-dots/worm-containment.test.ts b/tests/components/pager-dots/worm-containment.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..561d88350e8b90437e248108d13ef2162e9da5ea
+--- /dev/null
++++ b/tests/components/pager-dots/worm-containment.test.ts
+@@ -0,0 +1,19 @@
++// The worm layer contains layout, never paint.
++//
++// The worm seats on the bed's pip centres. A bare rail (`ring=false`) has no pad past
++// its end pips, so paint containment clipped the active pip at index 0 and N-1 to a
++// half-moon at the rail's box. happy-dom paints nothing, so this reads the shipped rule.
++import { readFileSync } from "node:fs";
++import { join } from "node:path";
++import { describe, expect, it } from "vitest";
++
++const sfc = readFileSync(join(process.cwd(), "src/components/pager-dots/PagerDots.vue"), "utf8")
++    .replace(/\/\*[\s\S]*?\*\//g, "");
++
++describe("PagerDots worm layer", () => {
++    it("contains layout only, so an end pip on a bare rail is whole", () => {
++        const body = sfc.match(/\n\s*\.pager-worm-layer\s*\{([^}]*)\}/)?.[1] ?? "";
++        expect(body).toMatch(/contain:\s*layout;/);
++        expect(body).not.toMatch(/contain:[^;]*paint/);
++    });
++});

@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-1112/trees/d1
+
+ ❯ tests/components/custom/dock/GlassDock.fonts-wait.test.ts (2 tests | 1 failed) 111ms
+     × reads no document.fonts.ready where a ResizeObserver runs 67ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.fonts-wait.test.ts > GlassDock — the wait on web fonts > reads no document.fonts.ready where a ResizeObserver runs
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/components/custom/dock/GlassDock.fonts-wait.test.ts:55:29
+     53|         mount();
+     54|         await frame();
+     55|         expect(count.reads).toBe(0);
+       |                             ^
+     56|     });
+     57|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  06:52:58
+   Duration  847ms (transform 339ms, setup 52ms, import 367ms, tests 111ms, environment 164ms)
+

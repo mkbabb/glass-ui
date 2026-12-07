@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 07:10:00 -0500
+Subject: [PATCH 03/12] fix(dock): a tab seat's icon stands off its word
+
+---
+ src/components/dock/styles/controls/tab-button.css | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/src/components/dock/styles/controls/tab-button.css b/src/components/dock/styles/controls/tab-button.css
+index b5f5f9a..afe2334 100644
+--- a/src/components/dock/styles/controls/tab-button.css
++++ b/src/components/dock/styles/controls/tab-button.css
+@@ -30,6 +30,9 @@
+         min-height: var(--dock-tab-h, var(--dock-tab-min-height, auto));
+         padding-inline: var(--dock-tab-padding-inline, 0.75rem);
+         padding-block: var(--dock-tab-padding-block, 0.375rem);
++        /* An icon beside a word stands off it by the house's icon-to-label gap, as
++           the dock's triggers do. */
++        gap: var(--icon-label-gap);
+         border: none;
+         background: transparent;
+         /* The control-plate clearance inset. The tab's

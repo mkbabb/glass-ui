@@ -551,3 +551,23 @@ Measured on atlas `df36993` with 11.2.0-rc.3 planted (production Pages f13b7437,
 The invitation's capsule works on rc.5: an 8 px gap open and 0 folded, a press holds the dock, and Reduce Motion cross-fades.
 - **DOCK-BYTES:** rc.5 added 7.9 KB gzipped to the invitation's JS, all glass's. The dock chunk grew 5,938 B gzipped (dock.js 53.8 to 78.9 KB raw) and the popover's leaving-popper 1,750 B. Under the owner's parsimony law the dock gives back what it can. Booking: 11.2.1's dock lane (B5) measures what rc.5's dock rows added (GM-12's fade, the capsule slot, the touch press, the run mark) and slims each to its root, with npm pack and the chunk's gzip before and after.
 - **CAPSULE-RADIUS:** a site's `border-radius` on `.glass-dock` (the invitation's 999px) is inherited by the capsule's plate and scaled down by 56/1998 with it, so the open dock's seam end comes out square. The capsule notes now tell the invitation and the tracker to drop it. Booking: 11.2.1's dock lane, so the capsule's plate takes glass's own corner whatever the host sets on `.glass-dock`.
+
+## 2026-12-07 03:42: SCI-70, atlas's sci dashboards on the owner's item 70 (sci-report-fb, relayed by the desk)
+
+The owner, item 70, 2026-12-06: "The currently deployed SVF view is a mess. The shading is messed up on the docks, too, too dark." Production is Pages a95b1fda on glass 11.2.0-rc.3. sci-report sent six items. Replies go as a message to sci-report-fb; the atlas tree is read-only to glass.
+
+- **R70-1, the segmented tabs' text under 640 px.** `.segmented-tab` reads `--type-caption` (segmented.css:249), 12.18 px at 390 on rc.3. The asks: confirm the coarse floor stands in 11.2.0, rule on a fine pointer under 640 px, and add a pinning test at 390 for both pointers.
+  - **Read on v11.2.0:** both floors are in it. `--type-caption-floor: 0.875rem` sits in the `(pointer: coarse)` block (light-dark.css:36) and in `@media (width < 768px)` (light-dark.css:49-52), so a fine pointer under 768 px floors at 14 px too. sci's critical slice carries only the coarse block; the atlas letter asks it to carry the width block.
+  - **Routed:** the pinning test goes to the sci70 lane, 11.2.1.
+- **R70-2, nested surfaces in a static dock paint a second veil.** `--glass-plate-quiet`, `--control-surface-bg` and `--glass-defined-plate` are composed in tokens/glass.css's `:root` block, where `--glass-level` is 1, so the dock's `--glass-level: 0` never reaches them. In light, a track reads #cac3ba on a #e2ddd6 plate, 1.293:1. adaptive-legibility.css's comment says the opposite.
+  - **Read on v11.2.0:** confirmed (glass.css:166 and :262 inside `:root`; the comment is at adaptive-legibility.css:86-91).
+  - **Routed:** the fix goes to the sci70 lane, 11.2.1.
+- **R70-3, a named paper option for static docks** (a `--dock-static-ink` token or `backdrop-mode="paper"`). It adds a public name, so it goes to 11.3.0 and the dock redesign's tenth pass. Atlas's interim: `.glass-dock[data-backdrop-mode="static"] { --glass-veil-ink: var(--dock-paper); }`.
+- **R70-4, dock controls as stadiums by default,** and the segmented indicator's own edge on a paper plate. This changes a default, so it goes to 11.3.0 and the tenth pass.
+  - **Read on v11.2.0:** the dock trigger's `background-clip: content-box` (triggers.css:44) is still there, on purpose: it is the control-plate clearance inset. Its corner is half the dock's control cell, so the trigger itself is a stadium. A Select or SegmentedTabs set in a dock reads `--radius-pill` (1rem).
+- **R70-5, a token for the Slider's liquid fill** (`--glass-capsule-warm`, glass-fx.css:114). It adds a public name, so it goes to 11.3.0 and the API lane.
+- **R70-6, three items from /svf on rc.3:**
+  - The Slider thumb's focus is a 6 %-alpha shadow. The rings lane (11.2.1, row 137) builds the Slider's ring.
+  - The thumb is 20 px under a coarse pointer, where other dock controls get the 44 px floor. This goes to the sci70 lane, 11.2.1.
+  - One Escape closes a Select and the sheet under it. This goes to the sci70 lane, 11.2.1.
+- **For information, no change asked:** CHECK-TOOL-2's glass half is fixed in rc.3. rc.4 paints atlas's static plates as rc.3 does. `.glass-dock { margin: 0 auto }` (shell.css:112) centres docks in a wrapped row, and sci resets it. SelectTrigger's `w-full` takes a full line in a flex-wrap dock row, and sci sizes it.

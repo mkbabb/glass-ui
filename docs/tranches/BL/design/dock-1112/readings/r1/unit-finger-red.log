@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-1112/trees/d1
+
+ ❯ tests/components/custom/dock/GlassDock.finger-rest.test.ts (1 test | 1 failed) 25ms
+   × holds an open dock under a resting finger, and folds after the lift 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.finger-rest.test.ts > holds an open dock under a resting finger, and folds after the lift
+AssertionError: the finger rests on a seat: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.finger-rest.test.ts:43:79
+     41|     vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS * 3);
+     42|     await nextTick();
+     43|     expect(root.classList.contains("expanded"), "the finger rests on a…
+       |                                                                               ^
+     44|
+     45|     seat.dispatchEvent(new PointerEvent("pointerup", touch));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  07:16:43
+   Duration  699ms (transform 298ms, setup 40ms, import 438ms, tests 25ms, environment 102ms)
+

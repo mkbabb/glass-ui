@@ -1,0 +1,312 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 08:25:21 -0500
+Subject: [PATCH 11/12] perf(dock): a capsule dock's plate runs the dock's own
+ cut-cap keyframes
+
+---
+ src/components/dock/styles/capsule.css        | 110 +++---------------
+ src/components/dock/styles/run.css            |  58 ++++++---
+ .../custom/dock/g-dock-lattice.test.ts        |  25 ++--
+ 3 files changed, 68 insertions(+), 125 deletions(-)
+
+diff --git a/src/components/dock/styles/capsule.css b/src/components/dock/styles/capsule.css
+index d36e691..83ea69a 100644
+--- a/src/components/dock/styles/capsule.css
++++ b/src/components/dock/styles/capsule.css
+@@ -226,21 +226,14 @@
+         scale: 1 calc(var(--_dock-main-m, 1) / max(var(--dock-size-scale, 1), 0.06));
+         transform-origin: center top;
+     }
+-    /* THE CUT CAP ON THE DOCK'S OWN PLATE. Its trailing arm is the seam: the same two
+-       keyframe sets as run.css, with the leading arm leaving from the dock's own corner,
+-       the trailing radii taken by the neck and every radius counter-scaled by m, so an
+-       overflowing run's cut cap neither fights the neck nor steps at the settle. Only
+-       the names change; the timeline, the ranges and the directions are run.css's, and
+-       so is every condition that takes them off. */
+-    @media (prefers-reduced-motion: no-preference) {
+-        @supports (animation-timeline: --dock-run) {
+-            .glass-dock[data-capsule]:not([data-run-fits], [data-run="plain"], .collapsed):not(.vertical) > .dock-plate {
+-                animation-name: gl-dock-capsule-cap-inline-start, gl-dock-capsule-cap-inline-end;
+-            }
+-            .glass-dock[data-capsule]:not([data-run-fits], [data-run="plain"], .collapsed).vertical > .dock-plate {
+-                animation-name: gl-dock-capsule-cap-block-start, gl-dock-capsule-cap-block-end;
+-            }
+-        }
++    /* THE CUT CAP ON THE DOCK'S OWN PLATE is run.css's, its leading arm leaving from the
++       dock's own corner, the seam on its trailing arm and m on the morph axis, so an
++       overflowing run's cut cap neither fights the neck nor steps at the settle. Set on
++       this plate alone, so a dock inside one keeps its rest corner and 1 for both. */
++    .glass-dock[data-capsule] > .dock-plate {
++        --_dock-cap-lead: var(--_dock-capsule-lead);
++        --_dock-cap-m: var(--_dock-capsule-m);
++        --_dock-cap-seam: var(--_dock-capsule-seam);
+     }
+ 
+     /* ── THE CAPSULE'S PLATE ─────────────────────────────────────────────────────
+@@ -311,7 +304,7 @@
+        the root's trailing edge (`--dock-capsule-clip`, `--dock-capsule-reach`), and the
+        rest is the scalar. The other three sides reach past the run, so nothing else is
+        cut. Lifted with the root's clip while a pressed seat is kept alive. */
+-    .glass-dock[data-capsule][data-morphing]:not(.vertical):not(:has(.is-press-keepalive))
++    .glass-dock[data-capsule][data-morphing]:not(:has(.is-press-keepalive))
+         > .dock-controls
+         > .dock-layers
+         > .dock-run {
+@@ -323,6 +316,11 @@
+                     var(--_dock-capsule-part) + var(--dock-run-inset, 0px)
+             )
+         );
++    }
++    .glass-dock[data-capsule][data-morphing]:not(.vertical):not(:has(.is-press-keepalive))
++        > .dock-controls
++        > .dock-layers
++        > .dock-run {
+         clip-path: inset(-100vmax var(--_dock-capsule-run-clip) -100vmax -100vmax);
+     }
+     .glass-dock[data-capsule][data-morphing]:not(.vertical):dir(rtl):not(:has(.is-press-keepalive))
+@@ -335,86 +333,6 @@
+         > .dock-controls
+         > .dock-layers
+         > .dock-run {
+-        --_dock-capsule-run-clip: max(
+-            0px,
+-            calc(
+-                var(--dock-capsule-clip, 0px) + var(--dock-capsule-reach, 0px) *
+-                    (1 - var(--dock-size-scale, 1)) + var(--_dock-capsule-gap) *
+-                    var(--_dock-capsule-part) + var(--dock-run-inset, 0px)
+-            )
+-        );
+         clip-path: inset(-100vmax -100vmax var(--_dock-capsule-run-clip) -100vmax);
+     }
+ }
+-
+-/* The cut cap's keyframes for the dock's own plate beside a capsule (run.css has the
+-   grammar): the leading arm from the dock's own corner, the trailing arm taken by the
+-   neck, every radius counter-scaled by m on the morph axis. m and the neck are 1 at
+-   rest, so a resting dock's cap is run.css's own on any shape but the card. */
+-@keyframes gl-dock-capsule-cap-inline-start {
+-    from {
+-        border-start-start-radius: calc(var(--_dock-capsule-lead) / var(--_dock-capsule-m))
+-            var(--_dock-capsule-lead);
+-        border-end-start-radius: calc(var(--_dock-capsule-lead) / var(--_dock-capsule-m))
+-            var(--_dock-capsule-lead);
+-    }
+-    to {
+-        border-start-start-radius: calc(var(--dock-cap-cut) / var(--_dock-capsule-m))
+-            var(--dock-cap-cut);
+-        border-end-start-radius: calc(var(--dock-cap-cut) / var(--_dock-capsule-m))
+-            var(--dock-cap-cut);
+-    }
+-}
+-
+-@keyframes gl-dock-capsule-cap-inline-end {
+-    from {
+-        border-start-end-radius: calc(
+-                var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-m)
+-            )
+-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+-        border-end-end-radius: calc(
+-                var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-m)
+-            )
+-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+-    }
+-    to {
+-        border-start-end-radius: calc(
+-                var(--dock-cap-cut) * var(--_dock-capsule-seam) / var(--_dock-capsule-m)
+-            )
+-            calc(var(--dock-cap-cut) * var(--_dock-capsule-seam));
+-        border-end-end-radius: calc(
+-                var(--dock-cap-cut) * var(--_dock-capsule-seam) / var(--_dock-capsule-m)
+-            )
+-            calc(var(--dock-cap-cut) * var(--_dock-capsule-seam));
+-    }
+-}
+-
+-@keyframes gl-dock-capsule-cap-block-start {
+-    from {
+-        border-start-start-radius: var(--_dock-capsule-lead)
+-            calc(var(--_dock-capsule-lead) / var(--_dock-capsule-m));
+-        border-start-end-radius: var(--_dock-capsule-lead)
+-            calc(var(--_dock-capsule-lead) / var(--_dock-capsule-m));
+-    }
+-    to {
+-        border-start-start-radius: var(--dock-cap-cut)
+-            calc(var(--dock-cap-cut) / var(--_dock-capsule-m));
+-        border-start-end-radius: var(--dock-cap-cut)
+-            calc(var(--dock-cap-cut) / var(--_dock-capsule-m));
+-    }
+-}
+-
+-@keyframes gl-dock-capsule-cap-block-end {
+-    from {
+-        border-end-start-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam))
+-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-m));
+-        border-end-end-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam))
+-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-m));
+-    }
+-    to {
+-        border-end-start-radius: calc(var(--dock-cap-cut) * var(--_dock-capsule-seam))
+-            calc(var(--dock-cap-cut) * var(--_dock-capsule-seam) / var(--_dock-capsule-m));
+-        border-end-end-radius: calc(var(--dock-cap-cut) * var(--_dock-capsule-seam))
+-            calc(var(--dock-cap-cut) * var(--_dock-capsule-seam) / var(--_dock-capsule-m));
+-    }
+-}
+diff --git a/src/components/dock/styles/run.css b/src/components/dock/styles/run.css
+index f90b3e4..9083f6f 100644
+--- a/src/components/dock/styles/run.css
++++ b/src/components/dock/styles/run.css
+@@ -1046,48 +1046,72 @@
+    corner — half the plate's cross extent on the stadium, the literal rung on the
+    finite shapes — and `to` is two rungs down the 4·10·16·24·stadium series. Both endpoints arrive through
+    `--dock-cap-rest`/`--dock-cap-cut`, so retargeting a shape is a token line and never
+-   a keyframe edit. */
++   a keyframe edit. A capsule dock's plate (capsule.css) sets three private values: its
++   leading arm leaves from the dock's own corner (a card's grows with the morph), its
++   trailing end is the seam, so those radii take the seam's, and mid-morph every radius
++   on the morph axis is counter-scaled by the plate's own scale. On any other plate they
++   are the rest corner, 1 and 1. */
+ @keyframes gl-dock-cap-inline-start {
+     from {
+-        border-start-start-radius: var(--dock-cap-rest);
+-        border-end-start-radius: var(--dock-cap-rest);
++        border-start-start-radius: calc(
++                var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1)
++            )
++            var(--_dock-cap-lead, var(--dock-cap-rest));
++        border-end-start-radius: calc(
++                var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1)
++            )
++            var(--_dock-cap-lead, var(--dock-cap-rest));
+     }
+     to {
+-        border-start-start-radius: var(--dock-cap-cut);
+-        border-end-start-radius: var(--dock-cap-cut);
++        border-start-start-radius: calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1))
++            var(--dock-cap-cut);
++        border-end-start-radius: calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1))
++            var(--dock-cap-cut);
+     }
+ }
+ 
+ @keyframes gl-dock-cap-inline-end {
+     from {
+-        border-start-end-radius: var(--dock-cap-rest);
+-        border-end-end-radius: var(--dock-cap-rest);
++        border-start-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
++            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1));
++        border-end-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
++            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1));
+     }
+     to {
+-        border-start-end-radius: var(--dock-cap-cut);
+-        border-end-end-radius: var(--dock-cap-cut);
++        border-start-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
++            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1));
++        border-end-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
++            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1));
+     }
+ }
+ 
+ @keyframes gl-dock-cap-block-start {
+     from {
+-        border-start-start-radius: var(--dock-cap-rest);
+-        border-start-end-radius: var(--dock-cap-rest);
++        border-start-start-radius: var(--_dock-cap-lead, var(--dock-cap-rest))
++            calc(var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1));
++        border-start-end-radius: var(--_dock-cap-lead, var(--dock-cap-rest))
++            calc(var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1));
+     }
+     to {
+-        border-start-start-radius: var(--dock-cap-cut);
+-        border-start-end-radius: var(--dock-cap-cut);
++        border-start-start-radius: var(--dock-cap-cut)
++            calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1));
++        border-start-end-radius: var(--dock-cap-cut)
++            calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1));
+     }
+ }
+ 
+ @keyframes gl-dock-cap-block-end {
+     from {
+-        border-end-start-radius: var(--dock-cap-rest);
+-        border-end-end-radius: var(--dock-cap-rest);
++        border-end-start-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1))
++            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
++        border-end-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1))
++            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
+     }
+     to {
+-        border-end-start-radius: var(--dock-cap-cut);
+-        border-end-end-radius: var(--dock-cap-cut);
++        border-end-start-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1))
++            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
++        border-end-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1))
++            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
+     }
+ }
+ 
+diff --git a/tests/components/custom/dock/g-dock-lattice.test.ts b/tests/components/custom/dock/g-dock-lattice.test.ts
+index 50dd2dc..70cfcc8 100644
+--- a/tests/components/custom/dock/g-dock-lattice.test.ts
++++ b/tests/components/custom/dock/g-dock-lattice.test.ts
+@@ -354,15 +354,22 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
+      * until t=0.9988 (measured: t=0.999 still reads 25.98px), appears nowhere.
+      * `--dock-cap-rest` is a LENGTH on the stadium, half the plate's measured cross
+      * extent (O-129 r1, O-123 OD-5): `50%` resolved per axis and painted an ellipse on
+-     * any plate wider than tall.
++     * any plate wider than tall. A capsule dock's plate runs the same keyframes: the
++     * leading arm may leave from the plate's own corner (`--_dock-cap-lead`), each arm
++     * may be divided by its morph-axis scale (`--_dock-cap-m`) and the trailing arm
++     * multiplied by its seam (`--_dock-cap-seam`); on any other plate they are the rest
++     * corner, 1 and 1.
+      */
+     it("the cap keyframes only through the rest/cut token pair", () => {
+         const run = read(`${STYLES}/run.css`);
+         const frames = [...run.matchAll(/@keyframes gl-dock-cap-[\w-]+ \{([\s\S]*?)\n\}/g)];
+         expect(frames).toHaveLength(4);
++        const corner = /(?:var\(--dock-cap-(?:rest|cut)\)|var\(--_dock-cap-lead, var\(--dock-cap-rest\)\))/
++            .source;
++        const arm = `(?:${corner}|calc\\( ?${corner}(?: \\* var\\(--_dock-cap-seam, 1\\))?(?: \\/ var\\(--_dock-cap-m, 1\\))? ?\\))`;
+         for (const [, body] of frames) {
+             for (const [, value] of body!.matchAll(/border-[\w-]+-radius:\s*([^;]+);/g)) {
+-                expect(value!.trim()).toMatch(/^var\(--dock-cap-(rest|cut)\)$/);
++                expect(value!.trim().replace(/\s+/g, " ")).toMatch(new RegExp(`^${arm}(?: ${arm})?$`));
+             }
+         }
+         const decls = declarations(`${STYLES}/run.css`);
+@@ -839,9 +846,9 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+             /\.glass-dock \{\s*border-radius:\s*var\(--radius-dock\);\s*\}/,
+         );
+ 
+-        // 3. The band's ONLY keyframed radii are the cut cap's: the plate's, the run's
+-        //    clip, which follows the plate's corner on the same timeline, and the dock's
+-        //    own plate beside a capsule, whose trailing arm is the seam (capsule.css).
++        // 3. The band's ONLY keyframed radii are the cut cap's: the plate's (a capsule
++        //    dock's plate included, through its two factors) and the run's clip, which
++        //    follows the plate's corner on the same timeline.
+         const keyframed = bandCss()
+             .flatMap(({ file, css }) =>
+                 [...css.matchAll(/@keyframes\s+([\w-]+)\s*\{[\s\S]*?\n\}/g)].map((m) => ({
+@@ -856,10 +863,6 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+             "gl-dock-cap-block-start",
+             "gl-dock-cap-inline-end",
+             "gl-dock-cap-inline-start",
+-            "gl-dock-capsule-cap-block-end",
+-            "gl-dock-capsule-cap-block-start",
+-            "gl-dock-capsule-cap-inline-end",
+-            "gl-dock-capsule-cap-inline-start",
+             "gl-dock-clip-block-end",
+             "gl-dock-clip-block-start",
+             "gl-dock-clip-inline-end",
+@@ -872,9 +875,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+         expect(run).toMatch(
+             /\.glass-dock :where\(\.dock-layers\) > \.dock-run\.is-active \{[^{}]*animation-timeline:\s*--dock-run, --dock-run;/,
+         );
+-        expect(new Set(keyframed.map(({ file }) => file))).toEqual(
+-            new Set([`${STYLES}/capsule.css`, `${STYLES}/run.css`]),
+-        );
++        expect(new Set(keyframed.map(({ file }) => file))).toEqual(new Set([`${STYLES}/run.css`]));
+     });
+ });
+ 

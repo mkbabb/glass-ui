@@ -1,0 +1,74 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-1112/trees/d1
+
+ ❯ tests/components/custom/dock/GlassDock.frame-tap.test.ts (6 tests | 3 failed) 547ms
+     × folds an open dock after a finger's press 104ms
+     × folds an open dock when the frame sits inside a shadow root 90ms
+     × folds a press dock after a mouse press 86ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.frame-tap.test.ts > GlassDock — a tap that goes into a frame > folds an open dock after a finger's press
+AssertionError: the tap is outside the dock: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.frame-tap.test.ts:69:85
+     67|         tapInto(page);
+     68|         await frame();
+     69|         expect(dock.classList.contains("collapsed"), "the tap is outsi…
+       |                                                                                     ^
+     70|     });
+     71|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.frame-tap.test.ts > GlassDock — a tap that goes into a frame > folds an open dock when the frame sits inside a shadow root
+AssertionError: the frame is outside the dock: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.frame-tap.test.ts:112:87
+    110|         await frame();
+    111|         expect(document.activeElement, "the page sees the host").toBe(…
+    112|         expect(dock.classList.contains("collapsed"), "the frame is out…
+       |                                                                                       ^
+    113|     });
+    114|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.frame-tap.test.ts > GlassDock — a tap that goes into a frame > folds a press dock after a mouse press
+AssertionError: a press dock has no leave to fold on: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.frame-tap.test.ts:122:94
+    120|         tapInto(page);
+    121|         await frame();
+    122|         expect(dock.classList.contains("collapsed"), "a press dock has…
+       |                                                                                              ^
+    123|     });
+    124| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  08:11:04
+   Duration  989ms (transform 206ms, setup 35ms, import 219ms, tests 547ms, environment 96ms)
+

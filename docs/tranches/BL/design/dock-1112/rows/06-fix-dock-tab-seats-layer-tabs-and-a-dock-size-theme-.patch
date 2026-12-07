@@ -1,0 +1,91 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 07:10:00 -0500
+Subject: [PATCH 06/12] fix(dock): tab seats, layer tabs and a dock-size theme
+ toggle take the 44 px touch floor on a coarse pointer
+
+---
+ .../dark-mode-toggle/dark-mode-toggle.css         | 15 +++++++++++++++
+ .../dock/styles/controls/touch-floor.css          |  5 +++++
+ src/components/dock/styles/density.css            | 12 +++++++++---
+ 3 files changed, 29 insertions(+), 3 deletions(-)
+
+diff --git a/src/components/dark-mode-toggle/dark-mode-toggle.css b/src/components/dark-mode-toggle/dark-mode-toggle.css
+index b3dcff8..4f733f2 100644
+--- a/src/components/dark-mode-toggle/dark-mode-toggle.css
++++ b/src/components/dark-mode-toggle/dark-mode-toggle.css
+@@ -71,6 +71,21 @@
+         );
+     }
+ 
++    /* Outside a dock the dock size has no density cascade to floor it, so on a coarse
++       pointer it takes the dock's touch floor itself (40px before). */
++    @media (pointer: coarse) {
++        .dark-mode-toggle-button[data-size="dock"]:not(:where(.glass-dock *)) {
++            --dark-mode-toggle-size: max(var(--size-icon-btn), var(--dock-touch-target, 2.75rem));
++            --dark-mode-toggle-padding: calc(
++                (
++                        var(--dark-mode-toggle-size) -
++                            var(--dock-control-glyph-size, var(--dock-icon-glyph, 1.25rem))
++                    ) /
++                    2
++            );
++        }
++    }
++
+     .toggle-sun,
+     .toggle-circle {
+         transform-origin: center;
+diff --git a/src/components/dock/styles/controls/touch-floor.css b/src/components/dock/styles/controls/touch-floor.css
+index 615ad68..30c1528 100644
+--- a/src/components/dock/styles/controls/touch-floor.css
++++ b/src/components/dock/styles/controls/touch-floor.css
+@@ -26,6 +26,11 @@
+             min-block-size: var(--dock-touch-target, 2.75rem);
+             min-inline-size: var(--dock-touch-target, 2.75rem);
+         }
++        /* A tab seat outside a dock has no density cascade either; it takes the floor's
++           height, and its words give it more than the floor's width. */
++        .dock-tab-button:not(:where(.glass-dock *)) {
++            min-block-size: var(--dock-touch-target, 2.75rem);
++        }
+ 
+         /* the compact/dense DOCK-TRIGGER 44px tap floor via a
+            HIT-SLOP, not a box grow. The select/dropdown triggers size off
+diff --git a/src/components/dock/styles/density.css b/src/components/dock/styles/density.css
+index e1e26fc..61b3866 100644
+--- a/src/components/dock/styles/density.css
++++ b/src/components/dock/styles/density.css
+@@ -159,7 +159,9 @@
+             var(--dock-density-comfortable-tab-padding-inline, 0.75rem) *
+                 var(--dock-scale)
+         );
+-        --dock-tab-h: calc(38px * var(--dock-scale));
++        /* A tab seat takes the touch floor the controls take, so on a coarse pointer
++           it is 44px tall, not 38. */
++        --dock-tab-h: max(calc(38px * var(--dock-scale)), var(--dock-control-floor, 0px));
+     }
+ 
+     /* ── The `cockpit` geometry PRESET ─────────────────────
+@@ -222,7 +224,7 @@
+         --dock-tab-padding-inline: calc(
+             var(--dock-density-compact-tab-padding-inline, 0.625rem) * var(--dock-scale)
+         );
+-        --dock-tab-h: calc(32px * var(--dock-scale));
++        --dock-tab-h: max(calc(32px * var(--dock-scale)), var(--dock-control-floor, 0px));
+         /* The cockpit-tight label ratio — the label reads EVEN tighter relative to
+            its control than the `:root` default (the A-9 close). The `dock-label`
+            font-size is `calc(--dock-control-size * --dock-label-ratio)`; the cockpit
+@@ -400,7 +402,11 @@
+             );
+             --dock-control-glyph-size: var(--dock-icon-glyph);
+             --dock-collapsed-padding: calc(0.25rem * var(--dock-scale));
+-            --dock-layer-tab-size: calc(1.75rem * var(--dock-scale));
++            /* The layer switcher's tabs take the touch floor too (28px before). */
++            --dock-layer-tab-size: max(
++                calc(1.75rem * var(--dock-scale)),
++                var(--dock-control-floor)
++            );
+             --dock-collapsed-summary-min-size: calc(
+                 var(--dock-layer-height, 2.5rem) * 0.85
+             );

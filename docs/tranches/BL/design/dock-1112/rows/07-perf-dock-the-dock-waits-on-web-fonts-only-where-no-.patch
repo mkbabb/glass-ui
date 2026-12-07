@@ -1,0 +1,113 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 07:10:00 -0500
+Subject: [PATCH 07/12] perf(dock): the dock waits on web fonts only where no
+ ResizeObserver runs
+
+---
+ .../dock/composables/dockMorphMeasure.ts      | 12 +++-
+ .../custom/dock/GlassDock.fonts-wait.test.ts  | 65 +++++++++++++++++++
+ 2 files changed, 75 insertions(+), 2 deletions(-)
+ create mode 100644 tests/components/custom/dock/GlassDock.fonts-wait.test.ts
+
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index cd5be7f..4701483 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -384,7 +384,8 @@ function constraintOf(root: HTMLElement, axis: Axis): string {
+  * (through a morph, a hit on the root, the layers or the panes alone is the morph's own
+  * frame and captures nothing), on a MutationObserver record in either pane, through a
+  * morph on a window resize that changes the window's length on the morph axis (in the
+- * resize step, before the frame's layout), and once fonts are ready.
++ * resize step, before the frame's layout), and, on a page with no ResizeObserver, once
++ * fonts are ready.
+  *
+  * A WINDOW RESIZE CAPTURES ONLY THROUGH A MORPH, AND ONLY ON THE MORPH AXIS. At rest the
+  * posture's endpoint is the root's own box, which is observed, as is the parent a host
+@@ -772,7 +773,14 @@ export function useDockExpandedSize(
+     };
+     if (typeof window !== "undefined") window.addEventListener("resize", onResize);
+ 
+-    const fonts = typeof document !== "undefined" ? document.fonts : undefined;
++    // A web font that lands resizes the seats, the panes and the root, which the
++    // observer sees. Only a page with no ResizeObserver waits on the fonts: in Chromium
++    // reading `document.fonts.ready` lays the page out, and on a page still mounting
++    // that layout was the dock's longest forced one.
++    const fonts =
++        typeof document !== "undefined" && typeof ResizeObserver === "undefined"
++            ? document.fonts
++            : undefined;
+     if (fonts) void fonts.ready.then(() => !disposed && capture());
+ 
+     onScopeDispose(() => {
+diff --git a/tests/components/custom/dock/GlassDock.fonts-wait.test.ts b/tests/components/custom/dock/GlassDock.fonts-wait.test.ts
+new file mode 100644
+index 0000000..04837a9
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.fonts-wait.test.ts
+@@ -0,0 +1,65 @@
++// A dock on a page with a ResizeObserver never reads `document.fonts.ready`. In Chromium
++// that read lays the page out, and at mount it was the dock's longest forced layout. A
++// web font that lands resizes what the observer already watches. On a page with no
++// observer the dock still waits on the fonts and measures once they land.
++
++import { afterEach, describe, expect, it } from "vitest";
++import { createApp, defineComponent, h, type App } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++
++const frame = () => new Promise((resolve) => setTimeout(resolve, 40));
++
++let app: App | null = null;
++const realObserver = globalThis.ResizeObserver;
++
++afterEach(() => {
++    app?.unmount();
++    app = null;
++    document.body.innerHTML = "";
++    globalThis.ResizeObserver = realObserver;
++    delete (document as { fonts?: unknown }).fonts;
++});
++
++/** A `document.fonts` whose `ready` counts its reads. */
++function countFontReads(): { reads: number } {
++    const count = { reads: 0 };
++    const fonts = {
++        get ready() {
++            count.reads++;
++            return Promise.resolve(fonts);
++        },
++    };
++    Object.defineProperty(document, "fonts", { configurable: true, get: () => fonts });
++    return count;
++}
++
++function mount(): void {
++    const container = document.createElement("div");
++    document.body.append(container);
++    const Host = defineComponent(() => () =>
++        h(GlassDock, null, {
++            default: () => [h("button", { type: "button" }, "Seat")],
++            collapsed: () => h("span", "D"),
++        }),
++    );
++    app = createApp(Host);
++    app.mount(container);
++}
++
++describe("GlassDock — the wait on web fonts", () => {
++    it("reads no document.fonts.ready where a ResizeObserver runs", async () => {
++        const count = countFontReads();
++        mount();
++        await frame();
++        expect(count.reads).toBe(0);
++    });
++
++    it("still waits on the fonts on a page with no ResizeObserver", async () => {
++        const count = countFontReads();
++        globalThis.ResizeObserver = undefined as unknown as typeof ResizeObserver;
++        mount();
++        await frame();
++        expect(count.reads).toBeGreaterThan(0);
++    });
++});

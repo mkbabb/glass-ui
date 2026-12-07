@@ -1,0 +1,372 @@
+{
+ "engine": "chromium",
+ "cells": {
+  "cap/light": {
+   "cure": {
+    "classes": "glass-dock horizontal shape-pill expanded",
+    "capsule": true,
+    "rootRadius": "999px",
+    "capRest": "min(calc(infinity * 1px), calc(56px / 2))",
+    "plate": {
+     "ss": "28px",
+     "se": "28px",
+     "es": "28px",
+     "ee": "28px"
+    },
+    "w": 160,
+    "h": 56,
+    "factor": 1,
+    "seamUsed": 28,
+    "leadUsed": 28
+   },
+   "stack": {
+    "classes": "glass-dock horizontal shape-pill expanded",
+    "capsule": true,
+    "rootRadius": "999px",
+    "capRest": "min(calc(infinity * 1px), calc(56px / 2))",
+    "plate": {
+     "ss": "999px",
+     "se": "28px",
+     "es": "999px",
+     "ee": "28px"
+    },
+    "w": 160,
+    "h": 56,
+    "factor": 0.028,
+    "seamUsed": 0.78,
+    "leadUsed": 28
+   }
+  },
+  "cap/dark": {
+   "cure": {
+    "classes": "glass-dock horizontal shape-pill expanded",
+    "capsule": true,
+    "rootRadius": "999px",
+    "capRest": "min(calc(infinity * 1px), calc(56px / 2))",
+    "plate": {
+     "ss": "28px",
+     "se": "28px",
+     "es": "28px",
+     "ee": "28px"
+    },
+    "w": 160,
+    "h": 56,
+    "factor": 1,
+    "seamUsed": 28,
+    "leadUsed": 28
+   },
+   "stack": {
+    "classes": "glass-dock horizontal shape-pill expanded",
+    "capsule": true,
+    "rootRadius": "999px",
+    "capRest": "min(calc(infinity * 1px), calc(56px / 2))",
+    "plate": {
+     "ss": "999px",
+     "se": "28px",
+     "es": "999px",
+     "ee": "28px"
+    },
+    "w": 160,
+    "h": 56,
+    "factor": 0.028,
+    "seamUsed": 0.78,
+    "leadUsed": 28
+   }
+  },
+  "sep/light": {
+   "cure": {
+    "cls": "dock-separator",
+    "w": 1,
+    "h": 27.5,
+    "radius": "3.35544e+07px",
+    "bg": "color(srgb 0.109804 0.0980392 0.0901961 / 0.15)"
+   },
+   "stack": {
+    "cls": "dock-separator",
+    "w": 1,
+    "h": 27.5,
+    "radius": "0px",
+    "bg": "color(srgb 0.109804 0.0980392 0.0901961 / 0.15)"
+   }
+  },
+  "sep/dark": {
+   "cure": {
+    "cls": "dock-separator",
+    "w": 1,
+    "h": 27.5,
+    "radius": "3.35544e+07px",
+    "bg": "color(srgb 0.977466 0.965558 0.949672 / 0.15)"
+   },
+   "stack": {
+    "cls": "dock-separator",
+    "w": 1,
+    "h": 27.5,
+    "radius": "0px",
+    "bg": "color(srgb 0.977466 0.965558 0.949672 / 0.15)"
+   }
+  },
+  "tabgap": {
+   "cure": {
+    "cls": "dock-tab-button",
+    "gap": "4px",
+    "iconToWord": 4
+   },
+   "stack": {
+    "cls": "dock-tab-button",
+    "gap": "normal",
+    "iconToWord": 0
+   }
+  },
+  "ring": {
+   "cure": {
+    "afterPress": "dock-layer dock-layer--full dock-run is-active",
+    "active": "dock-layer dock-layer--full dock-run is-active",
+    "focusVisible": true,
+    "outline": "none 3px"
+   },
+   "stack": {
+    "afterPress": "dock-layer dock-layer--full dock-run is-active",
+    "active": "dock-layer dock-layer--full dock-run is-active",
+    "focusVisible": true,
+    "outline": "auto 1px"
+   }
+  },
+  "reserve": {
+   "cure": {
+    "presses": 1,
+    "stagePE": "auto"
+   },
+   "stack": {
+    "presses": 0,
+    "stagePE": "none"
+   }
+  },
+  "coarse": {
+   "cure": {
+    "coarse": true,
+    "tabSeat": 44,
+    "layerTabs": [
+     [
+      44,
+      44
+     ],
+     [
+      44,
+      44
+     ]
+    ],
+    "loneTab": [
+     65.08,
+     44,
+     "44px"
+    ],
+    "pen": 44,
+    "trigger": {
+     "paint": [
+      55.3,
+      34.13
+     ],
+     "hitBlock": 44,
+     "glyph": null
+    },
+    "toggle": {
+     "paint": [
+      44,
+      44
+     ],
+     "hitBlock": 44,
+     "glyph": 22
+    },
+    "lonetoggle": {
+     "paint": [
+      44,
+      44
+     ],
+     "hitBlock": 44,
+     "glyph": 30
+    }
+   },
+   "stack": {
+    "coarse": true,
+    "tabSeat": 38,
+    "layerTabs": [
+     [
+      28,
+      28
+     ],
+     [
+      28,
+      28
+     ]
+    ],
+    "loneTab": [
+     65.08,
+     27.3,
+     "0px"
+    ],
+    "pen": 44,
+    "trigger": {
+     "paint": [
+      55.3,
+      34.13
+     ],
+     "hitBlock": 44,
+     "glyph": null
+    },
+    "toggle": {
+     "paint": [
+      44,
+      44
+     ],
+     "hitBlock": 44,
+     "glyph": 22
+    },
+    "lonetoggle": {
+     "paint": [
+      40,
+      40
+     ],
+     "hitBlock": 40,
+     "glyph": 30
+    }
+   }
+  },
+  "frame": {
+   "cure": {
+    "before": "expanded",
+    "afterSeat": "expanded",
+    "trace": "ccccccccccccccc",
+    "active": "IFRAME"
+   },
+   "stack": {
+    "before": "expanded",
+    "afterSeat": "expanded",
+    "trace": "eeecccccccccccc",
+    "active": "IFRAME"
+   }
+  },
+  "framectrl": {
+   "cure": {
+    "before": "expanded",
+    "afterSeat": "expanded",
+    "trace": "eeeeeeeeeeeeeee",
+    "active": "BUTTON"
+   },
+   "stack": {
+    "before": "expanded",
+    "afterSeat": "expanded",
+    "trace": "eeeeeeeeeeeeeee",
+    "active": "BUTTON"
+   }
+  },
+  "framefirst": {
+   "cure": {
+    "before": "expanded",
+    "afterSeat": "expanded",
+    "trace": "ccccccccccccccc",
+    "active": "IFRAME"
+   },
+   "stack": {
+    "before": "expanded",
+    "afterSeat": "expanded",
+    "trace": "eeeeeeeeeeeeeee",
+    "active": "IFRAME"
+   }
+  },
+  "search": {
+   "cure": {
+    "before": "collapsed",
+    "named": 1,
+    "trace": "eeeeeeeeee",
+    "field": 1,
+    "errors": []
+   },
+   "stack": {
+    "before": "collapsed",
+    "named": 1,
+    "trace": "eeeeeeeeee",
+    "field": 1,
+    "errors": []
+   }
+  },
+  "dots": {
+   "cure": {
+    "first": {
+     "rail": [
+      136,
+      24
+     ],
+     "pastStartPx": 0,
+     "pastEndPx": 6,
+     "contain": "layout"
+    },
+    "last": {
+     "rail": [
+      136,
+      24
+     ],
+     "pastStartPx": 6,
+     "pastEndPx": 12,
+     "contain": "layout"
+    },
+    "nfirst": {
+     "rail": [
+      40,
+      24
+     ],
+     "pastStartPx": 9.5,
+     "pastEndPx": 12,
+     "contain": "layout"
+    },
+    "nlast": {
+     "rail": [
+      40,
+      24
+     ],
+     "pastStartPx": 12,
+     "pastEndPx": 7,
+     "contain": "layout"
+    }
+   },
+   "stack": {
+    "first": {
+     "rail": [
+      136,
+      24
+     ],
+     "pastStartPx": 0,
+     "pastEndPx": 6,
+     "contain": "layout paint"
+    },
+    "last": {
+     "rail": [
+      136,
+      24
+     ],
+     "pastStartPx": 6,
+     "pastEndPx": 12,
+     "contain": "layout paint"
+    },
+    "nfirst": {
+     "rail": [
+      40,
+      24
+     ],
+     "pastStartPx": 6,
+     "pastEndPx": 12,
+     "contain": "layout paint"
+    },
+    "nlast": {
+     "rail": [
+      40,
+      24
+     ],
+     "pastStartPx": 12,
+     "pastEndPx": 7,
+     "contain": "layout paint"
+    }
+   }
+  }
+ },
+ "version": "149.0.7827.55"
+}

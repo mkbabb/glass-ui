@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1796545822 slope=20.5/s inuse=15160 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-1112/trees/d1
+
+ ❯ tests/components/custom/dock/GlassDock.press-focus.test.ts (4 tests | 1 failed) 40ms
+   × a press on editable text in the run focuses it, whatever its contenteditable value 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.press-focus.test.ts > a press on editable text in the run focuses it, whatever its contenteditable value
+AssertionError: pto: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.press-focus.test.ts:68:72
+     66|     const root = w.element as HTMLElement;
+     67|     for (const name of ["pto", "empty", "inner", "truthy", "upper", "f…
+     68|         expect(pressMovesFocus(root.querySelector(`.${name}`)!), name)…
+       |                                                                        ^
+     69|     }
+     70|     expect(pressMovesFocus(root.querySelector(".off")!), "contentedita…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  09:22:25
+   Duration  760ms (transform 330ms, setup 36ms, import 488ms, tests 40ms, environment 103ms)
+

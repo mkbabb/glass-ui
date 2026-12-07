@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 07:10:00 -0500
+Subject: [PATCH 01/11] fix(dock): a capsule dock's own plate keeps the rest
+ corner on its leading end, whatever the host sets on .glass-dock
+
+---
+ src/components/dock/styles/capsule.css | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/src/components/dock/styles/capsule.css b/src/components/dock/styles/capsule.css
+index c79263b..6722b21 100644
+--- a/src/components/dock/styles/capsule.css
++++ b/src/components/dock/styles/capsule.css
+@@ -181,6 +181,21 @@
+         border-block-end-color: var(--_dock-capsule-edge);
+     }
+ 
++    /* Open and still, its leading corners are the rest corner too, never the root's
++       corner inherited (dock.css). A host's `border-radius` on `.glass-dock` (999px for
++       a pill) is the root's to keep, but on a plate split from the capsule it sits beside
++       the seam's rest corner, the engine scales every corner of the plate down until
++       the two on each end fit its height, and the seam comes out square. Mid-morph the
++       pill's corners are written below; folded and still, the plate is the root's box. */
++    .glass-dock[data-capsule]:not(.vertical):is(.expanded, .always-expanded):not([data-morphing]) > .dock-plate {
++        border-start-start-radius: var(--dock-cap-rest);
++        border-end-start-radius: var(--dock-cap-rest);
++    }
++    .glass-dock[data-capsule].vertical:is(.expanded, .always-expanded):not([data-morphing]) > .dock-plate {
++        border-start-start-radius: var(--dock-cap-rest);
++        border-start-end-radius: var(--dock-cap-rest);
++    }
++
+     /* Mid-morph its own scale about its leading edge brings its painted size to m of
+        its open box. The root's stadium corner is counter-scaled by s (run.css); the
+        plate's leading corners are counter-scaled by m instead. */

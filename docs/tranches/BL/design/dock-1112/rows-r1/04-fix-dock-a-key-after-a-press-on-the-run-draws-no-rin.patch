@@ -1,0 +1,64 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 07:10:00 -0500
+Subject: [PATCH 04/11] fix(dock): a key after a press on the run draws no ring
+ around the whole run
+
+---
+ src/components/dock/styles/layers.css               | 8 ++++++++
+ tests/components/custom/dock/g-dock-lattice.test.ts | 9 ++++++++-
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/src/components/dock/styles/layers.css b/src/components/dock/styles/layers.css
+index 182f5f1..b0715a6 100644
+--- a/src/components/dock/styles/layers.css
++++ b/src/components/dock/styles/layers.css
+@@ -241,6 +241,14 @@
+         translate: 0 var(--dock-pane-shift);
+     }
+ 
++    /* The run's pane takes focus only as a container: a press on the plate between its
++       seats, or the expand's fallback when no seat can take focus. It is no control, so
++       a key pressed after a press leaves no ring around the whole run; the seats keep
++       theirs. */
++    .glass-dock .dock-layer--full:focus-visible {
++        outline: none;
++    }
++
+     /* GU-4 — retain only the witnessed press control through a collapse-triggered
+        layer swap. The pane stays a non-target; the marked origin alone remains above
+        the entering summary until the root click/cancel capture clears the marker. */
+diff --git a/tests/components/custom/dock/g-dock-lattice.test.ts b/tests/components/custom/dock/g-dock-lattice.test.ts
+index 50dd2dc..b25a754 100644
+--- a/tests/components/custom/dock/g-dock-lattice.test.ts
++++ b/tests/components/custom/dock/g-dock-lattice.test.ts
+@@ -672,7 +672,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+         expect(bandCss().filter(({ file }) => file.includes("/controls/")).length).toBe(4);
+ 
+         // The whole band: an `outline: none` is the mutation that silently restores the
+-        // old collision by deleting the channel the ring now rides. SIX are licensed and
++        // old collision by deleting the channel the ring now rides. SEVEN are licensed and
+         // each is licensed for a STATED reason; anything else RED.
+         //
+         // TWO GROUNDS license a suppressor, and every entry below is tagged with the one
+@@ -699,6 +699,12 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+         //
+         // [YIELD] The one suppressor that suppresses the ring ON PURPOSE, for a control
+         //   hosting consumer indicator content; it names its own subject (arm below).
++        //
++        // [CONTAINER] The run's pane is no control. It carries `tabindex="-1"` so a press
++        //   on the plate between seats, or the expand's fallback when no seat can take
++        //   focus, lands somewhere inside the dock; a key pressed after that press made
++        //   the whole run `:focus-visible`, and the UA ring drew around it. The ring rule
++        //   names no pane, so nothing of the dock's own ring is lost; the seats keep theirs.
+         expect(outlineNoneSites()).toEqual([
+             /* SHADOWED */ `${STYLES}/controls/icon-button.css: .dock-icon-button`,
+             /* DISJOINT */ `${STYLES}/controls/icon-button.css: .dock-icon-button:focus:not(:focus-visible)`,
+@@ -706,6 +712,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+             /* SHADOWED */ `${STYLES}/controls/triggers.css: .dock-trigger, .dock-select-trigger, .dock-dropdown-trigger`,
+             /* DISJOINT */ `${STYLES}/controls/triggers.css: .dock-trigger:focus:not(:focus-visible), .dock-select-trigger:focus:not(:focus-visible), .dock-dropdown-trigger:focus:not(:focus-visible)`,
+             /* YIELD    */ `${STYLES}/index.css: .glass-dock [data-ring-yield]:focus-visible`,
++            /* CONTAINER */ `${STYLES}/layers.css: .glass-dock .dock-layer--full:focus-visible`,
+         ]);
+     });
+ 

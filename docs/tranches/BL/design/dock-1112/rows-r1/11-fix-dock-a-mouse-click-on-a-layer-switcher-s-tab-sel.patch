@@ -1,0 +1,138 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 07:23:35 -0500
+Subject: [PATCH 11/11] fix(dock): a mouse click on a layer switcher's tab
+ selects it
+
+---
+ src/components/dock/DockLayerGroup.vue        | 27 ++++++++
+ .../dock/DockLayerGroup.tab-click.test.ts     | 68 +++++++++++++++++++
+ 2 files changed, 95 insertions(+)
+ create mode 100644 tests/components/custom/dock/DockLayerGroup.tab-click.test.ts
+
+diff --git a/src/components/dock/DockLayerGroup.vue b/src/components/dock/DockLayerGroup.vue
+index 80334f4..cfd9e95 100644
+--- a/src/components/dock/DockLayerGroup.vue
++++ b/src/components/dock/DockLayerGroup.vue
+@@ -23,6 +23,7 @@ import {
+ // the `draggable` boolean dies onto the ONE `motion` axis.
+ import type { Motion } from "../_shared/axes";
+ import { useMotionAxis } from "../_shared/useMotionAxis";
++import { DOCK_LONG_PRESS_SLOP_PX } from "./constants";
+ 
+ /**
+  * <DockLayerGroup> — a stack of <DockLayer> faces with an optional Figma-style
+@@ -178,6 +179,30 @@ onMounted(() => {
+     if (motionAxis.armed.value) nextTick(() => switcherDrag.refresh());
+ });
+ 
++/* A PRESS ON A TAB, LET GO WHERE IT BEGAN, SELECTS THAT TAB. The drag's handle is the
++   whole switcher, and the drag holds the pointer from the press, so the engine sends the
++   release, and the click after it, to the switcher and never to the tab: a mouse click on
++   another tab selected nothing (a finger's tap still reached its tab). The click the
++   switcher gets for its own is read here: a press that travelled no further than a drag's
++   slop selects the tab it began on. A tab's own click (a tap, Enter, Space) selects it
++   there, and a drag lands where its spring snaps. */
++let tabPress: { idx: number; x: number; y: number } | null = null;
++
++function onSwitcherPointerDown(e: PointerEvent) {
++    const tab = (e.target as Element | null)?.closest?.(".dock-layer-tab") ?? null;
++    const idx = tab ? switcherButtonRefs.value.indexOf(tab as HTMLElement) : -1;
++    tabPress = idx >= 0 ? { idx, x: e.clientX, y: e.clientY } : null;
++}
++
++function onSwitcherClick(e: MouseEvent) {
++    const press = tabPress;
++    tabPress = null;
++    if (!press || e.target !== e.currentTarget) return;
++    if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > DOCK_LONG_PRESS_SLOP_PX) return;
++    const layer = layers.value[press.idx];
++    if (layer) selection.select(layer.id, press.idx);
++}
++
+ /*  B6 — a Vue component icon can be an OBJECT (SFC) OR a FUNCTION
+    (a `@lucide/vue` v1 functional render component); a non-empty string is the explicit
+    text-glyph case. Accept both component forms so lucide icons render (not the
+@@ -230,6 +255,8 @@ function onSwitcherFocusOut(e: FocusEvent) {
+                 motionAxis.armed.value && 'glass-drag-grabbable',
+             ]"
+             :aria-orientation="switcherOrientation"
++            @pointerdown.capture="onSwitcherPointerDown"
++            @click="onSwitcherClick"
+             @keydown="selection.onKeydown"
+             @focusin="onSwitcherFocusIn"
+             @focusout="onSwitcherFocusOut"
+diff --git a/tests/components/custom/dock/DockLayerGroup.tab-click.test.ts b/tests/components/custom/dock/DockLayerGroup.tab-click.test.ts
+new file mode 100644
+index 0000000..7438c79
+--- /dev/null
++++ b/tests/components/custom/dock/DockLayerGroup.tab-click.test.ts
+@@ -0,0 +1,68 @@
++// A mouse click on a switcher tab selects it. The switcher's drag holds the pointer from
++// the press, so an engine sends the release and its click to the switcher, never to the
++// tab (Chromium and WebKit both). happy-dom does no capture, so each case sends the click
++// as the engine does: to the switcher.
++
++import { mount } from "@vue/test-utils";
++import { afterEach, expect, it } from "vitest";
++import { defineComponent, h, nextTick, ref } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++import DockControl from "@glass/components/dock/DockControl.vue";
++import DockLayer from "@glass/components/dock/DockLayer.vue";
++import DockLayerGroup from "@glass/components/dock/DockLayerGroup.vue";
++
++afterEach(() => {
++    document.body.innerHTML = "";
++});
++
++function mountGroup() {
++    const active = ref("a");
++    const Host = defineComponent(() => () =>
++        h(GlassDock, { collapse: false }, {
++            default: () =>
++                h(DockLayerGroup, { active: active.value, "onUpdate:active": (v: string) => (active.value = v) }, {
++                    default: () =>
++                        ["a", "b", "c"].map((id) =>
++                            h(DockLayer, { id, label: id.toUpperCase(), icon: id }, {
++                                default: () => h(DockControl, { "aria-label": `in ${id}` }, () => id),
++                            }),
++                        ),
++                }),
++        }),
++    );
++    const w = mount(Host, { attachTo: document.body });
++    return { w, active };
++}
++
++/** A press on `tab` at (x, y), and the click the engine sends to the switcher at (x2, y2). */
++function clickThroughSwitcher(tab: Element, x: number, y: number, x2 = x, y2 = y) {
++    const list = tab.closest(".dock-layer-switcher")!;
++    const at = { bubbles: true, composed: true, isPrimary: true, pointerType: "mouse", clientX: x, clientY: y };
++    tab.dispatchEvent(new PointerEvent("pointerdown", at));
++    list.dispatchEvent(new PointerEvent("pointerup", { ...at, clientX: x2, clientY: y2 }));
++    list.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: x2, clientY: y2 }));
++}
++
++it("selects the tab a click began and ended on", async () => {
++    const { w, active } = mountGroup();
++    await nextTick();
++    await nextTick();
++    const tabs = document.querySelectorAll(".dock-layer-tab");
++    expect(tabs.length).toBe(3);
++    clickThroughSwitcher(tabs[2]!, 10, 70);
++    await nextTick();
++    expect(active.value).toBe("c");
++    w.unmount();
++});
++
++it("leaves a press that travelled past the slop to the drag", async () => {
++    const { w, active } = mountGroup();
++    await nextTick();
++    await nextTick();
++    const tabs = document.querySelectorAll(".dock-layer-tab");
++    clickThroughSwitcher(tabs[2]!, 10, 70, 10, 20);
++    await nextTick();
++    expect(active.value).toBe("a");
++    w.unmount();
++});

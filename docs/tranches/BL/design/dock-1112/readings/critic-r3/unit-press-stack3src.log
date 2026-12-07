@@ -1,0 +1,73 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock-1112/trees/c1
+
+ ❯ tests/components/custom/dock/GlassDock.press-focus.test.ts (4 tests | 3 failed) 46ms
+   × a press on the run's pane moves no focus; a press on a seat does 24ms
+   × a press on editable text in the run focuses it, whatever its contenteditable value 4ms
+   × a press on a layer's active face moves no focus; a press on its tab does 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.press-focus.test.ts > a press on the run's pane moves no focus; a press on a seat does
+AssertionError: the pane: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.press-focus.test.ts:42:47
+     40|     const root = w.element as HTMLElement;
+     41|     const pane = root.querySelector(".dock-layer--full")!;
+     42|     expect(pressMovesFocus(pane), "the pane").toBe(false);
+       |                                               ^
+     43|     expect(pressMovesFocus(root.querySelector(".gap")!), "a span betwe…
+     44|     expect(pressMovesFocus(root.querySelector("[aria-label=Bold]")!), …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.press-focus.test.ts > a press on editable text in the run focuses it, whatever its contenteditable value
+AssertionError: contenteditable=false: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.press-focus.test.ts:70:83
+     68|         expect(pressMovesFocus(root.querySelector(`.${name}`)!), name)…
+     69|     }
+     70|     expect(pressMovesFocus(root.querySelector(".off")!), "contentedita…
+       |                                                                                   ^
+     71|     w.unmount();
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.press-focus.test.ts > a press on a layer's active face moves no focus; a press on its tab does
+AssertionError: the active face: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.press-focus.test.ts:95:54
+     93|     const face = root.querySelector(".dock-face.is-active")!;
+     94|     expect(face.getAttribute("tabindex")).toBe("-1");
+     95|     expect(pressMovesFocus(face), "the active face").toBe(false);
+       |                                                      ^
+     96|     expect(pressMovesFocus(root.querySelector("[aria-label=Pen]")!), "…
+     97|     const tab = root.querySelector("[role=tab]");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  10:19:53
+   Duration  1.01s (transform 429ms, setup 43ms, import 618ms, tests 46ms, environment 158ms)
+

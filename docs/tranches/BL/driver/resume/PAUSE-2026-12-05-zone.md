@@ -281,3 +281,10 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - Nothing is pushed.
   - The capsule fission, the dock lane and rings land on the branch as they close. Then the release seat runs.
 - **03:10, the tenth dock pass resumed** from its run id in the landing's seat, at harness-10. Glass holds 4: the fission, the dock lane, rings and the tenth pass. The desk holds 2.
+- **The 11.2.1 dock lane** (`wf_e78621ec-328`, ended 03:41) closed after four rounds. Round 4 held after fixes, with one item: row 04 cancels a drag or a text selection that starts between seats.
+  - The ruling in its LANDING: row 04 lands narrowed, read on drag4. Otherwise it goes to 11.3.0.
+  - Rows 01 and 12 are re-cut over the capsule fission. One landing seat lands dock-1112, the fission and rings as each closes.
+- **03:42, SCI-70:** sci-report sent six glass items for the owner's item 70 ("the shading is messed up on the docks, too, too dark", production on rc.3). They are booked in audit/INBOUND.md and answered by message.
+  - R70-2 (a static dock's nested surfaces compose at :root and paint a second veil) and R70-6's thumb floor and one-Escape-per-layer go to a new 11.2.1 lane, `bl-1121-sci70.js` (`wf_9849efe0-b9d`). It took the dock lane's seat and also builds R70-1's pinning test.
+  - R70-3, R70-4 and R70-5 go to 11.3.0.
+  - Glass holds 4: the fission, rings, the tenth pass and sci70. The desk holds 2.

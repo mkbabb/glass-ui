@@ -1,0 +1,109 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 07:16:55 -0500
+Subject: [PATCH 10/11] fix(dock): a finger resting on an open dock's control
+ holds the dock open
+
+---
+ .../dock/composables/useDockState.ts          |  4 +-
+ .../custom/dock/GlassDock.finger-rest.test.ts | 51 +++++++++++++++++++
+ .../custom/dock/GlassDock.linger.test.ts      | 13 +++--
+ 3 files changed, 60 insertions(+), 8 deletions(-)
+ create mode 100644 tests/components/custom/dock/GlassDock.finger-rest.test.ts
+
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index cf83236..f355424 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -747,7 +747,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         clearTimer();
+         collapseTimer = setTimeout(() => {
+             if (pointerRests()) return;
+-            if (focusRests() || portalOpen()) return scheduleCollapse();
++            // A finger or a button still down on the dock holds it as a resting pointer
++            // does: a touch never hovers, so the rest above never reads it.
++            if (press === "down" || focusRests() || portalOpen()) return scheduleCollapse();
+             state.value = "collapsed";
+             syncDerived();
+         }, ms);
+diff --git a/tests/components/custom/dock/GlassDock.finger-rest.test.ts b/tests/components/custom/dock/GlassDock.finger-rest.test.ts
+new file mode 100644
+index 0000000..497ffc4
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.finger-rest.test.ts
+@@ -0,0 +1,51 @@
++// A finger resting on any of an open dock's controls holds the dock open, as a resting
++// mouse does. A touch never hovers, so the dock's rest, which reads a hovering pointer,
++// never saw it, and the dock folded under the finger when its wait ran out. Once the
++// finger lifts, the dock folds after its wait.
++
++import { mount } from "@vue/test-utils";
++import { afterEach, beforeEach, expect, it, vi } from "vitest";
++import { h, nextTick } from "vue";
++
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++import DockControl from "@glass/components/dock/DockControl.vue";
++import { DOCK_COLLAPSE_DELAY_MS } from "@glass/components/dock/constants";
++
++beforeEach(() => vi.useFakeTimers());
++afterEach(() => {
++    document.body.innerHTML = "";
++    vi.clearAllTimers();
++    vi.useRealTimers();
++});
++
++const touch = { bubbles: true, composed: true, isPrimary: true, pointerType: "touch" };
++
++it("holds an open dock under a resting finger, and folds after the lift", async () => {
++    const w = mount(GlassDock, {
++        props: { collapse: "open" },
++        slots: {
++            default: () => [
++                h(DockControl, { "aria-label": "Options" }, () => "o"),
++                h(DockControl, { "aria-label": "More" }, () => "m"),
++            ],
++            collapsed: () => h("span", "…"),
++        },
++        attachTo: document.body,
++    });
++    await nextTick();
++    const root = w.element as HTMLElement;
++    const seat = root.querySelector("[aria-label=More]")!;
++    expect(root.classList.contains("expanded")).toBe(true);
++
++    seat.dispatchEvent(new PointerEvent("pointerdown", touch));
++    vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS * 3);
++    await nextTick();
++    expect(root.classList.contains("expanded"), "the finger rests on a seat").toBe(true);
++
++    seat.dispatchEvent(new PointerEvent("pointerup", touch));
++    seat.dispatchEvent(new PointerEvent("pointercancel", touch));
++    vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS * 2 + 50);
++    await nextTick();
++    expect(root.classList.contains("collapsed"), "the finger has lifted").toBe(true);
++    w.unmount();
++});
+diff --git a/tests/components/custom/dock/GlassDock.linger.test.ts b/tests/components/custom/dock/GlassDock.linger.test.ts
+index e4e5e9c..1bd0c78 100644
+--- a/tests/components/custom/dock/GlassDock.linger.test.ts
++++ b/tests/components/custom/dock/GlassDock.linger.test.ts
+@@ -467,13 +467,12 @@ it("a press in the release's grace starts the idle window again, never an earlie
+     handle.keepOpen();
+     handle.release();
+     vi.advanceTimersByTime(300);
+-    root.querySelector("#in")!.dispatchEvent(
+-        new PointerEvent("pointerdown", {
+-            pointerType: "touch",
+-            bubbles: true,
+-            isPrimary: true,
+-        }),
+-    );
++    // A tap: down, up and its click. A finger still down holds the dock.
++    const tap = { pointerType: "touch", bubbles: true, isPrimary: true };
++    const inside = root.querySelector("#in")!;
++    inside.dispatchEvent(new PointerEvent("pointerdown", tap));
++    inside.dispatchEvent(new PointerEvent("pointerup", tap));
++    inside.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+     vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS - 50);
+     expect(handle.expanded.value, "open 5,950 ms after the press").toBe(true);
+     vi.advanceTimersByTime(100);
