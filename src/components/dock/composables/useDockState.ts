@@ -747,7 +747,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         clearTimer();
         collapseTimer = setTimeout(() => {
             if (pointerRests()) return;
-            if (focusRests() || portalOpen()) return scheduleCollapse();
+            // A finger or a button still down on the dock holds it as a resting pointer
+            // does: a touch never hovers, so the rest above never reads it.
+            if (press === "down" || focusRests() || portalOpen()) return scheduleCollapse();
             state.value = "collapsed";
             syncDerived();
         }, ms);

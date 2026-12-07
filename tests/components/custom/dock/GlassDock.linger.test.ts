@@ -467,13 +467,12 @@ it("a press in the release's grace starts the idle window again, never an earlie
     handle.keepOpen();
     handle.release();
     vi.advanceTimersByTime(300);
-    root.querySelector("#in")!.dispatchEvent(
-        new PointerEvent("pointerdown", {
-            pointerType: "touch",
-            bubbles: true,
-            isPrimary: true,
-        }),
-    );
+    // A tap: down, up and its click. A finger still down holds the dock.
+    const tap = { pointerType: "touch", bubbles: true, isPrimary: true };
+    const inside = root.querySelector("#in")!;
+    inside.dispatchEvent(new PointerEvent("pointerdown", tap));
+    inside.dispatchEvent(new PointerEvent("pointerup", tap));
+    inside.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS - 50);
     expect(handle.expanded.value, "open 5,950 ms after the press").toBe(true);
     vi.advanceTimersByTime(100);
