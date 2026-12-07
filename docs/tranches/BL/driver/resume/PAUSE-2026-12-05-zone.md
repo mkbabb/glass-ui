@@ -231,3 +231,8 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - **21:57, the desk's fourth seat:** the owner asked for a day schedule for the caterers and the other vendors. The desk took a fourth seat for about an hour.
   - The 11.2.1 dock lane is paused during its critic 3, which reruns on resume.
   - Glass runs 2 seats: the 11.2.0 close's critic 2 and the capsule fission's build 1.
+- **The 11.2.0 close** (`wf_347e62ee-78b`, ended 22:50) holds after one fix. Its one item: specs.patch renames a test helper that menus-1121's cure still calls. The note for that lane's re-cut is in its LANDING, and nothing changes in 11.2.0.
+- **22:52, the 11.2.0 final release run** (`glass-11.2.0-final.js`, `wf_7c492908-deb`):
+  - one release seat lands floor, version, specs, docs and ratchet, runs the precepts block, runs the battery as rc.5's seat did, then pushes, tags, publishes and merges into local master;
+  - an independent check of the publish follows.
+- **The capsule fission** now lands in the first 11.2.x after 11.2.0, by the ruling at its launch.

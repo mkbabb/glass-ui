@@ -78,3 +78,7 @@ The lane closed after three rounds. Round 3's critic held every ready row except
   - S1: row 106 holds the frame row 192 added, and does not shorten 11.2.0's first frame.
   - S2: the unseated sheet reaches 16 px from the top, not 32 px as before.
 - **A breach on record:** the round-3 build seat ran a git fetch in the release worktree at 05:18, against its read-only rule. It changed only remote-tracking refs, and the seat disclosed it.
+
+## The 11.2.0 close's note for the re-cut (2026-12-06 22:51)
+
+11.2.0 final's `specs.patch` replaces `settleOpen()` in `tests/components/select/sheet-plate.test.ts` with `settle()` and `openPlate(slot)`. This lane's `cure.patch` still applies over it with no conflict, but its new case calls `settleOpen()` (cure.patch:1393 and :1395), so vitest fails with "settleOpen is not defined" and vue-tsc reports TS2304. When the rows are re-cut onto v11.2.0, that case calls `settle()` and then `openPlate("select-content")`. Nothing changes in 11.2.0.
