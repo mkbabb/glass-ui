@@ -218,3 +218,9 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - **21:30, the desk's seat hold:** the desk asked for 3 seats back after the owner reported problems with the invitation at 21:28 (the Details card's overlapping text, the song on his phone, the mobile cards' width). Until the desk reports 0 seats again:
   - glass launches nothing new;
   - the next three runs to finish are not replaced.
+- **21:39, the desk asked for 5 seats for the next hour** (the owner is at the invitation with a list of faults). Four glass runs are paused with TaskStop: the tenth dock pass, the API lane, T-17 and the rings lane. Each resumes from its run id when the desk reports 0.
+  - Running: the 11.2.0 close's critic 2, the 11.2.1 dock lane's critic 3, and the new capsule fission lane.
+- **The capsule fission lane** (`bl-1206-capsule-fission.js`, `wf_bcb9cedc-c44`) took the rings lane's seat. The owner's request, relayed by the desk in his words: "the dock doesn't fission expand and collapse--the darkmode and music items should fission, but only on expand--on collapse they're hidden in the main dock!", and the dock centred on desktop.
+  - rc.5 has no hook for it: the capsule's seats are part of the folded face.
+  - The ruling: it becomes the capsule's one behaviour, with no prop. The capsule is in no stable release.
+  - It lands as 11.2.0-rc.6 if it holds before v11.2.0 tags, otherwise in the first 11.2.x after.
