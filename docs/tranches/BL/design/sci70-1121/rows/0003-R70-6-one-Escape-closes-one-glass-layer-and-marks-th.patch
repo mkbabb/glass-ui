@@ -1,0 +1,553 @@
+From 7b9016ed8169df1f17f21eaa8ff807746b10de82 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Mon, 7 Dec 2026 04:47:00 -0500
+Subject: [PATCH 3/4] R70-6: one Escape closes one glass layer and marks the
+ key
+
+reka closes its top layer from a window listener it adds as the layer opens and
+never marks the key, so a page's own window listener added earlier ran first,
+found the key unmarked and closed its panel too. A Select, Popover, menu,
+submenu or Command list now takes its Escape on document, after the elements on
+the key's way and before any window listener, asks its escapeKeyDown listeners,
+marks the key and closes through its root.
+---
+ src/components/_shared/overlay/escape.ts      |  75 +++++++
+ src/components/_shared/overlay/index.ts       |   1 +
+ src/components/command/CommandList.vue        |  28 ++-
+ src/components/menu/DropdownMenuContent.vue   |  10 +-
+ .../menu/DropdownMenuSubContent.vue           |  23 +-
+ src/components/popover/PopoverContent.vue     |  13 +-
+ src/components/select/SelectContent.vue       |  10 +-
+ tests/components/_shared/layer-escape.test.ts | 206 ++++++++++++++++++
+ 8 files changed, 352 insertions(+), 14 deletions(-)
+ create mode 100644 src/components/_shared/overlay/escape.ts
+ create mode 100644 tests/components/_shared/layer-escape.test.ts
+
+diff --git a/src/components/_shared/overlay/escape.ts b/src/components/_shared/overlay/escape.ts
+new file mode 100644
+index 0000000..70ed420
+--- /dev/null
++++ b/src/components/_shared/overlay/escape.ts
+@@ -0,0 +1,75 @@
++import { watch } from "vue";
++
++/* ONE ESCAPE CLOSES ONE LAYER.
++ *
++ * reka closes the top layer from a `keydown` listener on `window`, which the layer adds
++ * as it mounts, and it never marks the key it took. A page listener on `window` added
++ * before the layer opened (a sheet's, a selection's) runs first, finds the key unmarked
++ * and closes its own surface as well; one added later finds it unmarked too. So the
++ * layer on top takes its Escape on `document`, after every element on the key's way
++ * has had it and before any `window` listener: it asks its own `escapeKeyDown`
++ * listeners, and unless one keeps it open it marks the key handled (`preventDefault()`)
++ * and closes through its root's own channel. reka's listener then finds the key marked
++ * and does nothing more, as it does when a consumer keeps a layer open.
++ *
++ * An element that answers Escape itself (a field that clears first) still has the key
++ * first; if it marks it, the layer stays open. A layer stands under another while an
++ * open layer sits inside it or follows it in the document: a portal lands at the end of
++ * `body` as it opens. There it leaves the key to the layer above. */
++
++const LAYER = "[data-dismissable-layer]";
++const CLOSED = '[data-state="closed"]';
++const OPEN_LAYER = `${LAYER}:not(${CLOSED})`;
++
++function covered(layer: Element): boolean {
++    for (const other of document.querySelectorAll(OPEN_LAYER)) {
++        if (other === layer || other.contains(layer)) continue;
++        if (layer.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING) {
++            return true;
++        }
++    }
++    return false;
++}
++
++/**
++ * Takes Escape for an open layer, as above. Returns the handler for reka's own
++ * `escapeKeyDown`, which forwards every key but the one this layer already asked about.
++ */
++export function useLayerEscape(o: {
++    open: () => boolean;
++    /** The layer's content element; anything else while it is not rendered. */
++    element: () => unknown;
++    /** Asks the layer's `escapeKeyDown` listeners. */
++    emit: (event: KeyboardEvent) => void;
++    /** Closes the layer through its root, as reka's dismissal does. */
++    close: () => void;
++}): (event: KeyboardEvent) => void {
++    let asked: KeyboardEvent | null = null;
++    const onKeydown = (event: KeyboardEvent): void => {
++        if (event.key !== "Escape" || event.defaultPrevented || !o.open()) return;
++        const content = o.element();
++        if (!(content instanceof Element)) return;
++        // A popper's content element is its wrapper; the layer sits inside it.
++        const layer =
++            content.closest(LAYER) ?? content.querySelector(LAYER) ?? content;
++        // A layer on its way out leaves the key to what stays.
++        if (!layer.isConnected || layer.matches(CLOSED) || covered(layer)) return;
++        asked = event;
++        o.emit(event);
++        if (event.defaultPrevented) return;
++        event.preventDefault();
++        o.close();
++    };
++    watch(
++        o.open,
++        (open, _was, onCleanup) => {
++            if (!open || typeof document === "undefined") return;
++            document.addEventListener("keydown", onKeydown);
++            onCleanup(() => document.removeEventListener("keydown", onKeydown));
++        },
++        { immediate: true },
++    );
++    return (event) => {
++        if (event !== asked) o.emit(event);
++    };
++}
+diff --git a/src/components/_shared/overlay/index.ts b/src/components/_shared/overlay/index.ts
+index d925abd..65884da 100644
+--- a/src/components/_shared/overlay/index.ts
++++ b/src/components/_shared/overlay/index.ts
+@@ -8,6 +8,7 @@
+  */
+ export { restingAnchor, type RestingAnchor } from "./anchor";
+ export { overlayContentAttrs, type OverlayAttrs, type OverlayRole } from "./content";
++export { useLayerEscape } from "./escape";
+ export { useExitPress } from "./exit-press";
+ export {
+     useLeaveFinished,
+diff --git a/src/components/command/CommandList.vue b/src/components/command/CommandList.vue
+index 1ca7d1b..0a06d58 100644
+--- a/src/components/command/CommandList.vue
++++ b/src/components/command/CommandList.vue
+@@ -1,19 +1,24 @@
+ <script setup lang="ts">
+ import { computed, onMounted, ref, useAttrs } from "vue";
+ import { unrefElement } from "@vueuse/core";
+-import { ComboboxContent as RekaComboboxContent, injectDialogRootContext } from "reka-ui";
++import {
++    ComboboxContent as RekaComboboxContent,
++    injectComboboxRootContext,
++    injectDialogRootContext,
++} from "reka-ui";
+ import { cn } from "../_shared/class-names";
+-import { useDockParticipation } from "../_shared/overlay";
++import { useDockParticipation, useLayerEscape } from "../_shared/overlay";
+ import type { ComboboxListEmits } from "../_shared/selection";
+ import type { CommandListProps } from "./types";
+ 
+-/* ESCAPE IS REKA'S. This component used to hold a provide/inject channel back to
++/* ESCAPE IS THE LAYER'S. This component used to hold a provide/inject channel back to
+  * CommandDialog whose only job was calling `dismiss()` on Escape — a second
+  * dismissal path racing the dismissable layer reka already mounts, in a component
+- * that is itself inside reka's Dialog. The layer wins arguments like this by
+- * construction; the channel only decided which of the two got there first. It is
+- * gone, with `dialogContext.ts`. `escapeKeyDown` is still emitted, so a consumer
+- * that wants to intervene calls `preventDefault()` on the real event. */
++ * that is itself inside reka's Dialog. It is gone, with `dialogContext.ts`. The list
++ * takes its Escape before the page's listeners and closes through the combobox root,
++ * the channel reka's own dismissal uses, so a CommandDialog's host still closes the
++ * dialog (`_shared/overlay/escape.ts`). `escapeKeyDown` is still emitted first, so a
++ * consumer that wants to intervene calls `preventDefault()` on the real event. */
+ defineOptions({ name: "CommandList", inheritAttrs: false });
+ 
+ const props = withDefaults(defineProps<CommandListProps>(), { surface: "glass" });
+@@ -40,6 +45,13 @@ const leaving = computed(() => (dialogRoot ? !dialogRoot.open.value : false));
+    the list brings the checked row inside its padding at the nearest edge: no animation,
+    no focus moved, and no scroll but its own. */
+ const listRef = ref();
++const comboboxRoot = injectComboboxRootContext(null);
++const onEscapeKeyDown = useLayerEscape({
++    open: () => comboboxRoot?.open.value ?? false,
++    element: () => unrefElement(listRef),
++    emit: (event) => emit("escapeKeyDown", event),
++    close: () => comboboxRoot?.onOpenChange(false),
++});
+ onMounted(() => {
+     requestAnimationFrame(() => {
+         const list = unrefElement(listRef);
+@@ -77,7 +89,7 @@ function revealChecked(list: HTMLElement): void {
+         :force-mount="leaving || undefined"
+         :data-surface="props.surface"
+         :class="cn('command__list fading-scroll fading-scroll--y', props.class)"
+-        @escape-key-down="emit('escapeKeyDown', $event)"
++        @escape-key-down="onEscapeKeyDown"
+         @pointer-down-outside="emit('pointerDownOutside', $event)"
+         @focus-outside="emit('focusOutside', $event)"
+         @interact-outside="emit('interactOutside', $event)"
+diff --git a/src/components/menu/DropdownMenuContent.vue b/src/components/menu/DropdownMenuContent.vue
+index 978b4ea..52f3f81 100644
+--- a/src/components/menu/DropdownMenuContent.vue
++++ b/src/components/menu/DropdownMenuContent.vue
+@@ -12,6 +12,7 @@ import {
+     overlayContentAttrs,
+     restingAnchor,
+     useDockParticipation,
++    useLayerEscape,
+     useLeaveFinished,
+     useModalShortcutBarrier,
+     useOverlayOutside,
+@@ -119,6 +120,13 @@ const leaving = useLeavingPopper({
+     trigger: () => dropdownRoot?.triggerElement.value,
+     content: () => unrefElement(contentRef),
+ });
++// One Escape closes the menu and nothing under it (`_shared/overlay/escape.ts`).
++const onEscapeKeyDown = useLayerEscape({
++    open: () => menuRoot?.open.value ?? false,
++    element: () => unrefElement(contentRef),
++    emit: (event) => emit("escapeKeyDown", event),
++    close: () => menuRoot?.onOpenChange(false),
++});
+ const contentAttrs = computed(() =>
+     overlayContentAttrs({
+         role: "menu",
+@@ -144,7 +152,7 @@ const contentAttrs = computed(() =>
+             :data-plate="firm ? 'firm' : undefined"
+             :inert="leaving.inert.value"
+             ref="contentRef"
+-            @escape-key-down="emit('escapeKeyDown', $event)"
++            @escape-key-down="onEscapeKeyDown"
+             @pointer-down-outside="emit('pointerDownOutside', $event)"
+             @focus-outside="emit('focusOutside', $event)"
+             @interact-outside="
+diff --git a/src/components/menu/DropdownMenuSubContent.vue b/src/components/menu/DropdownMenuSubContent.vue
+index f81874e..0c3a401 100644
+--- a/src/components/menu/DropdownMenuSubContent.vue
++++ b/src/components/menu/DropdownMenuSubContent.vue
+@@ -1,7 +1,13 @@
+ <script setup lang="ts">
+-import { computed, useAttrs, type HTMLAttributes } from "vue";
++import { computed, ref, useAttrs, type HTMLAttributes } from "vue";
++import { unrefElement } from "@vueuse/core";
+ import type { DismissableContentEmits } from "../_shared/interaction";
+-import { overlayContentAttrs, useDockParticipation, useSheetWidth } from "../_shared/overlay";
++import {
++    overlayContentAttrs,
++    useDockParticipation,
++    useLayerEscape,
++    useSheetWidth,
++} from "../_shared/overlay";
+ import { useMenuFamily, useMenuPart } from "./context";
+ 
+ export interface DropdownMenuSubContentProps {
+@@ -45,6 +51,16 @@ const dock = useDockParticipation();
+ /* A dock menu's submenu at sheet width wears its menu's firm plate. */
+ const sheetWidth = useSheetWidth(() => menuRoot?.open.value ?? false);
+ const firm = computed(() => sheetWidth.value && "data-glass-dock-portal" in dock.portalAttrs.value);
++/* One Escape closes the menu, as reka's submenu does, and nothing under it
++   (`_shared/overlay/escape.ts`). The submenu's element exists only while it is
++   open, so it takes the key only then. */
++const contentRef = ref();
++const onEscapeKeyDown = useLayerEscape({
++    open: () => menuRoot?.open.value ?? false,
++    element: () => unrefElement(contentRef),
++    emit: (event) => emit("escapeKeyDown", event),
++    close: () => menuRoot?.onOpenChange(false),
++});
+ const contentAttrs = computed(() =>
+     overlayContentAttrs({
+         role: "menu",
+@@ -60,13 +76,14 @@ const contentAttrs = computed(() =>
+     <component :is="PortalComp">
+         <component
+             :is="SubContentComp"
++            ref="contentRef"
+             v-bind="{ ...forwardedAttrs, ...contentAttrs }"
+             :side-offset="sideOffset"
+             :align-offset="alignOffset"
+             :avoid-collisions="true"
+             :data-plate="firm ? 'firm' : undefined"
+             :inert="menuRoot?.open.value ? undefined : ''"
+-            @escape-key-down="emit('escapeKeyDown', $event)"
++            @escape-key-down="onEscapeKeyDown"
+             @pointer-down-outside="emit('pointerDownOutside', $event)"
+             @focus-outside="emit('focusOutside', $event)"
+             @interact-outside="emit('interactOutside', $event)"
+diff --git a/src/components/popover/PopoverContent.vue b/src/components/popover/PopoverContent.vue
+index dad565e..29d57a5 100644
+--- a/src/components/popover/PopoverContent.vue
++++ b/src/components/popover/PopoverContent.vue
+@@ -19,6 +19,7 @@ import {
+     restingAnchor,
+     useDockParticipation,
+     useExitPress,
++    useLayerEscape,
+     useLeaveFinished,
+     useModalShortcutBarrier,
+     useOverlayOutside,
+@@ -287,6 +288,16 @@ const leaving = useLeavingPopper({
+     trigger: () => (usesHoverRoot.value ? undefined : popoverRoot?.triggerElement.value),
+     content: () => unrefElement(contentRef),
+ });
++// One Escape closes the panel and nothing under it (`_shared/overlay/escape.ts`).
++const onEscapeKeyDown = useLayerEscape({
++    open: () =>
++        (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value) ??
++        false,
++    element: () => unrefElement(contentRef),
++    emit: (event) => emit("escapeKeyDown", event),
++    close: () =>
++        usesHoverRoot.value ? hoverRoot?.onDismiss() : popoverRoot?.onOpenChange(false),
++});
+ </script>
+ 
+ <template>
+@@ -307,7 +318,7 @@ const leaving = useLeavingPopper({
+                 ...leave.attrs,
+                 inert: usesHoverRoot ? undefined : leaving.inert.value,
+             }"
+-            @escape-key-down="emit('escapeKeyDown', $event)"
++            @escape-key-down="onEscapeKeyDown"
+             @pointer-down-outside="onPointerDownOutside"
+             @focus-outside="emit('focusOutside', $event)"
+             @interact-outside="
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index 7b08f99..dfe3faa 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -31,6 +31,7 @@ import {
+     restingAnchor,
+     useDockParticipation,
+     useExitPress,
++    useLayerEscape,
+     useLeaveFinished,
+     useOverlayOutside,
+ } from "../_shared/overlay";
+@@ -210,6 +211,13 @@ const dock = useDockParticipation({
+         if (selectRoot?.open.value) selectRoot.onOpenChange(false);
+     },
+ });
++// One Escape closes the list and nothing under it (`_shared/overlay/escape.ts`).
++const onEscapeKeyDown = useLayerEscape({
++    open: () => selectRoot?.open.value ?? false,
++    element: () => document.getElementById(selectRoot?.contentId ?? ""),
++    emit: (event) => emit("escapeKeyDown", event),
++    close: () => selectRoot?.onOpenChange(false),
++});
+ </script>
+ 
+ <template>
+@@ -250,7 +258,7 @@ const dock = useDockParticipation({
+                 )
+             "
+             @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
+-            @escape-key-down="emit('escapeKeyDown', $event)"
++            @escape-key-down="onEscapeKeyDown"
+             @pointer-down-outside="onPointerDownOutside"
+             @keydown="openInput?.mark('keyboard')"
+         >
+diff --git a/tests/components/_shared/layer-escape.test.ts b/tests/components/_shared/layer-escape.test.ts
+new file mode 100644
+index 0000000..c298a04
+--- /dev/null
++++ b/tests/components/_shared/layer-escape.test.ts
+@@ -0,0 +1,206 @@
++// One Escape closes one layer, and the page under it hears the key as handled.
++//
++// reka closes its top layer from a `window` listener it adds as the layer opens, and
++// never marks the key. A page's own `window` listener added earlier (a side panel that
++// Escape closes) ran first, found the key unmarked and closed too. Each glass layer now
++// takes its Escape on `document`, marks it and closes through its root. The page
++// listener here is added before anything opens, as a page's is.
++import { flushPromises, mount } from "@vue/test-utils";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, nextTick } from "vue";
++import { Popover, PopoverContent, PopoverTrigger } from "@glass/components/popover";
++import {
++    DropdownMenu,
++    DropdownMenuContent,
++    DropdownMenuItem,
++    DropdownMenuTrigger,
++} from "@glass/components/menu";
++import {
++    Select,
++    SelectContent,
++    SelectItem,
++    SelectTrigger,
++    SelectValue,
++} from "@glass/components/select";
++import {
++    CommandDialog,
++    CommandInput,
++    CommandItem,
++    CommandList,
++} from "@glass/components/command";
++
++let heard: boolean[] = [];
++const page = (event: KeyboardEvent) => {
++    if (event.key === "Escape") heard.push(event.defaultPrevented);
++};
++
++beforeEach(() => {
++    heard = [];
++    window.addEventListener("keydown", page);
++});
++afterEach(() => {
++    window.removeEventListener("keydown", page);
++    document.body.innerHTML = "";
++    vi.restoreAllMocks();
++});
++
++async function settle() {
++    for (let i = 0; i < 3; i++) {
++        await nextTick();
++        await flushPromises();
++    }
++}
++
++/** A real key: it bubbles and it can be marked. */
++async function escape(from: Element | null = document.activeElement) {
++    (from ?? document.body).dispatchEvent(
++        new KeyboardEvent("keydown", {
++            key: "Escape",
++            bubbles: true,
++            cancelable: true,
++        }),
++    );
++    await settle();
++}
++
++const state = (wrapper: { vm: unknown }) => wrapper.vm as Record<string, unknown>;
++
++describe("a glass layer's Escape", () => {
++    it("closes a Popover and marks the key for the page", async () => {
++        const onEscape = vi.fn();
++        const wrapper = mount(
++            defineComponent({
++                components: { Popover, PopoverContent, PopoverTrigger },
++                data: () => ({ open: true }),
++                setup: () => ({ onEscape }),
++                template: `
++                    <Popover v-model:open="open">
++                        <PopoverTrigger as-child><button>Find</button></PopoverTrigger>
++                        <PopoverContent @escape-key-down="onEscape">
++                            <button>Inside</button>
++                        </PopoverContent>
++                    </Popover>`,
++            }),
++            { attachTo: document.body, global: { stubs: { teleport: false } } },
++        );
++        await settle();
++        await escape();
++        expect(state(wrapper).open).toBe(false);
++        expect(heard).toEqual([true]);
++        expect(onEscape).toHaveBeenCalledOnce();
++        wrapper.unmount();
++    });
++
++    it("stays open when its listener keeps it, and the page hears that", async () => {
++        const wrapper = mount(
++            defineComponent({
++                components: { Popover, PopoverContent, PopoverTrigger },
++                data: () => ({ open: true }),
++                methods: { keep: (event: Event) => event.preventDefault() },
++                template: `
++                    <Popover v-model:open="open">
++                        <PopoverTrigger as-child><button>Find</button></PopoverTrigger>
++                        <PopoverContent @escape-key-down="keep">
++                            <button>Inside</button>
++                        </PopoverContent>
++                    </Popover>`,
++            }),
++            { attachTo: document.body, global: { stubs: { teleport: false } } },
++        );
++        await settle();
++        await escape();
++        expect(state(wrapper).open).toBe(true);
++        expect(heard).toEqual([true]);
++        wrapper.unmount();
++    });
++
++    it("closes a menu and marks the key for the page", async () => {
++        const wrapper = mount(
++            defineComponent({
++                components: {
++                    DropdownMenu,
++                    DropdownMenuContent,
++                    DropdownMenuItem,
++                    DropdownMenuTrigger,
++                },
++                data: () => ({ open: true }),
++                template: `
++                    <DropdownMenu v-model:open="open">
++                        <DropdownMenuTrigger as-child><button>Download</button></DropdownMenuTrigger>
++                        <DropdownMenuContent>
++                            <DropdownMenuItem>CSV</DropdownMenuItem>
++                        </DropdownMenuContent>
++                    </DropdownMenu>`,
++            }),
++            { attachTo: document.body, global: { stubs: { teleport: false } } },
++        );
++        await settle();
++        await escape(document.querySelector('[data-slot="menu-content"]'));
++        expect(state(wrapper).open).toBe(false);
++        expect(heard).toEqual([true]);
++        wrapper.unmount();
++    });
++
++    it("closes only a Select open over a Popover", async () => {
++        const wrapper = mount(
++            defineComponent({
++                components: {
++                    Popover,
++                    PopoverContent,
++                    PopoverTrigger,
++                    Select,
++                    SelectContent,
++                    SelectItem,
++                    SelectTrigger,
++                    SelectValue,
++                },
++                data: () => ({ open: true, list: false, value: "a" }),
++                template: `
++                    <Popover v-model:open="open">
++                        <PopoverTrigger as-child><button>Find</button></PopoverTrigger>
++                        <PopoverContent>
++                            <Select v-model="value" v-model:open="list">
++                                <SelectTrigger aria-label="Basis"><SelectValue /></SelectTrigger>
++                                <SelectContent>
++                                    <SelectItem value="a" text-value="Filed">Filed</SelectItem>
++                                    <SelectItem value="b" text-value="Now">Now</SelectItem>
++                                </SelectContent>
++                            </Select>
++                        </PopoverContent>
++                    </Popover>`,
++            }),
++            { attachTo: document.body, global: { stubs: { teleport: false } } },
++        );
++        await settle();
++        state(wrapper).list = true;
++        await settle();
++        expect(document.querySelectorAll("[data-dismissable-layer]")).toHaveLength(2);
++        await escape();
++        expect(state(wrapper).list).toBe(false);
++        expect(state(wrapper).open).toBe(true);
++        expect(heard).toEqual([true]);
++        wrapper.unmount();
++    });
++
++    it("closes a CommandDialog through its list and marks the key", async () => {
++        const wrapper = mount(
++            defineComponent({
++                components: { CommandDialog, CommandInput, CommandItem, CommandList },
++                data: () => ({ open: true }),
++                template: `
++                    <CommandDialog v-model:open="open">
++                        <CommandInput placeholder="Find a place" />
++                        <CommandList>
++                            <CommandItem value="wake">Wake County</CommandItem>
++                        </CommandList>
++                    </CommandDialog>`,
++            }),
++            { attachTo: document.body, global: { stubs: { teleport: false } } },
++        );
++        await settle();
++        await escape(document.querySelector('[role="dialog"] input'));
++        expect(state(wrapper).open).toBe(false);
++        expect(heard).toEqual([true]);
++        wrapper.unmount();
++    });
++});
+-- 
+2.50.1 (Apple Git-155)
+

@@ -1,0 +1,107 @@
+queued 05:49:06
+[guarded] waiting for the 'webkit' lock
+=== 05:51:33 webkit cure
+ ✓ tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the default ink > paints every nested rest fill as the card 27ms
+ ✓ tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the default ink > lets no nested surface sample a backdrop 18ms
+ ✓ tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the paper ink > paints every nested rest fill as the card 16ms
+ ✓ tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the paper ink > lets no nested surface sample a backdrop 10ms
+ ✓ tests/styles/dock-static-nested.browser.test.ts > a static dock, light > keeps a hover off the card, so it still reads 9ms
+ ✓ tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the default ink > paints every nested rest fill as the card 9ms
+ ✓ tests/components/segmented-tabs.caption-floor.browser.test.ts > a segmented tab at 390 px > reads at least 14 px under a mouse 493ms
+ ✓ tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the default ink > lets no nested surface sample a backdrop 12ms
+ ✓ tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the paper ink > paints every nested rest fill as the card 12ms
+ ✓ tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the paper ink > lets no nested surface sample a backdrop 13ms
+ ✓ tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > keeps a hover off the card, so it still reads 10ms
+ ✓ tests/components/segmented-tabs.caption-floor.browser.test.ts > a segmented tab at 390 px > reads at least 14 px under a finger 228ms
+ ✓ tests/components/segmented-tabs.caption-floor.browser.test.ts > a segmented tab at 390 px > reads at least 14 px under a finger, behind a coarse slice 239ms
+ ✓ tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > start: a 44 px target inside the box 7ms
+ ✓ tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > mid: a 44 px target inside the box 4ms
+ ✓ tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > end: a 44 px target inside the box 2ms
+ ✓ tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > range: a 44 px target inside the box 4ms
+ Test Files  3 passed (3)
+      Tests  17 passed (17)
+=== 05:51:37 webkit bite
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the default ink > paints every nested rest fill as the card 21ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the default ink > lets no nested surface sample a backdrop 15ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the paper ink > paints every nested rest fill as the card 10ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the paper ink > lets no nested surface sample a backdrop 9ms
+ ✓ tests/styles/dock-static-nested.browser.test.ts > a static dock, light > keeps a hover off the card, so it still reads 8ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the default ink > paints every nested rest fill as the card 12ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the default ink > lets no nested surface sample a backdrop 8ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the paper ink > paints every nested rest fill as the card 9ms
+ ✓ tests/components/segmented-tabs.caption-floor.browser.test.ts > a segmented tab at 390 px > reads at least 14 px under a mouse 516ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the paper ink > lets no nested surface sample a backdrop 9ms
+ ✓ tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > keeps a hover off the card, so it still reads 10ms
+ ✓ tests/components/segmented-tabs.caption-floor.browser.test.ts > a segmented tab at 390 px > reads at least 14 px under a finger 238ms
+ ✓ tests/components/segmented-tabs.caption-floor.browser.test.ts > a segmented tab at 390 px > reads at least 14 px under a finger, behind a coarse slice 226ms
+ × tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > start: a 44 px target inside the box 7ms
+ × tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > mid: a 44 px target inside the box 4ms
+ × tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > end: a 44 px target inside the box 3ms
+ × tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > range: a 44 px target inside the box 2ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > start: a 44 px target inside the box
+ FAIL  tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > mid: a 44 px target inside the box
+ FAIL  tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > end: a 44 px target inside the box
+AssertionError: expected NaN to be close to 44, received difference is NaN, but expected 0.05
+ FAIL  tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > range: a 44 px target inside the box
+AssertionError: expected 20 to be close to 44, received difference is 24, but expected 0.05
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the default ink > paints every nested rest fill as the card
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the paper ink > paints every nested rest fill as the card
+AssertionError: --glass-plate-wash 51,34,17,15, card 253,245,236,255: expected false to be true // Object.is equality
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the default ink > lets no nested surface sample a backdrop
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the paper ink > lets no nested surface sample a backdrop
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the default ink > lets no nested surface sample a backdrop
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the paper ink > lets no nested surface sample a backdrop
+AssertionError: --glass-blur-wash: blur(10px) saturate(1.5): expected [ 'none', '' ] to include 'blur(10px) saturate(1.5)'
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the default ink > paints every nested rest fill as the card
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the paper ink > paints every nested rest fill as the card
+AssertionError: --glass-plate-wash 20,10,0,25, card 53,42,34,255: expected false to be true // Object.is equality
+ Test Files  2 failed | 1 passed (3)
+      Tests  12 failed | 5 passed (17)
+=== 05:51:41 webkit bite1120
+ × tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > start: a 44 px target inside the box 17ms
+ × tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > mid: a 44 px target inside the box 7ms
+ × tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > end: a 44 px target inside the box 4ms
+ × tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > range: a 44 px target inside the box 3ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the default ink > paints every nested rest fill as the card 18ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the default ink > lets no nested surface sample a backdrop 12ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the paper ink > paints every nested rest fill as the card 9ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the paper ink > lets no nested surface sample a backdrop 8ms
+ ✓ tests/styles/dock-static-nested.browser.test.ts > a static dock, light > keeps a hover off the card, so it still reads 8ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the default ink > paints every nested rest fill as the card 10ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the default ink > lets no nested surface sample a backdrop 10ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the paper ink > paints every nested rest fill as the card 9ms
+ × tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the paper ink > lets no nested surface sample a backdrop 12ms
+ ✓ tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > keeps a hover off the card, so it still reads 9ms
+ ✓ tests/components/segmented-tabs.caption-floor.browser.test.ts > a segmented tab at 390 px > reads at least 14 px under a mouse 437ms
+ ✓ tests/components/segmented-tabs.caption-floor.browser.test.ts > a segmented tab at 390 px > reads at least 14 px under a finger 237ms
+ ✓ tests/components/segmented-tabs.caption-floor.browser.test.ts > a segmented tab at 390 px > reads at least 14 px under a finger, behind a coarse slice 231ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > start: a 44 px target inside the box
+ FAIL  tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > mid: a 44 px target inside the box
+ FAIL  tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > end: a 44 px target inside the box
+AssertionError: expected NaN to be close to 44, received difference is NaN, but expected 0.05
+ FAIL  tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > range: a 44 px target inside the box
+AssertionError: expected 20 to be close to 44, received difference is 24, but expected 0.05
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the default ink > paints every nested rest fill as the card
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the paper ink > paints every nested rest fill as the card
+AssertionError: --glass-plate-wash 51,34,17,15, card 253,245,236,255: expected false to be true // Object.is equality
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the default ink > lets no nested surface sample a backdrop
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the paper ink > lets no nested surface sample a backdrop
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the default ink > lets no nested surface sample a backdrop
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the paper ink > lets no nested surface sample a backdrop
+AssertionError: --glass-blur-wash: blur(10px) saturate(1.5): expected [ 'none', '' ] to include 'blur(10px) saturate(1.5)'
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the default ink > paints every nested rest fill as the card
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the paper ink > paints every nested rest fill as the card
+AssertionError: --glass-plate-wash 20,10,0,25, card 53,42,34,255: expected false to be true // Object.is equality
+ Test Files  2 failed | 1 passed (3)
+      Tests  12 failed | 5 passed (17)
+=== 05:51:46 done
+=== 05:51:46 look webkit
+cure elements with a backdrop-filter: 0 []
+light/default 6 changed
+light/paper 6 changed
+dark/default 6 changed
+dark/paper 6 changed
+=== 05:51:57 wk done
+exit 0 05:52:03

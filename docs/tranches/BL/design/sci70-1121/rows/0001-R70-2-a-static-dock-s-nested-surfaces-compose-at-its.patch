@@ -1,0 +1,294 @@
+From 3940dc7827cddb87e470b63e21f363613f8fc35d Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Mon, 7 Dec 2026 04:47:00 -0500
+Subject: [PATCH 1/4] R70-2: a static dock's nested surfaces compose at its
+ level
+
+tokens/glass.css composes the plate colours, the control rest fill and the five
+blurs at :root, where the level is 1, so a static dock's level 0 never reached
+them: a segmented track or a Select trigger painted its rung's ink over the
+plate, a second veil, and the trigger sampled a backdrop. The dock composes them
+again from the same recipes. The hover fill and the two rims stay at the root's
+level. The plate's comment is corrected.
+---
+ .../dock/styles/adaptive-legibility.css       |  42 ++++--
+ tests/styles/dock-static-edge.test.ts         |  48 ++++++-
+ .../styles/dock-static-nested.browser.test.ts | 135 ++++++++++++++++++
+ 3 files changed, 210 insertions(+), 15 deletions(-)
+ create mode 100644 tests/styles/dock-static-nested.browser.test.ts
+
+diff --git a/src/components/dock/styles/adaptive-legibility.css b/src/components/dock/styles/adaptive-legibility.css
+index 5aca646..800d755 100644
+--- a/src/components/dock/styles/adaptive-legibility.css
++++ b/src/components/dock/styles/adaptive-legibility.css
+@@ -76,19 +76,44 @@
+     /* The public frozen-backdrop arm. A static dock is the per-instance opaque
+        endpoint of the existing glass material: both flat layers read the same card
+        endpoint, no live luminance signal reaches the plate, and no backdrop-filter
+-       surface is allocated. */
++       surface is allocated.
++
++       EVERY SURFACE IN IT COMPOSES AT ITS LEVEL. tokens/glass.css composes the plate
++       colours, the control rest fill and the five blurs at `:root`, where the level is
++       1, and a `var()` inside a custom property resolves where the property is
++       declared. So the level set here never reached a surface that reads those tokens:
++       a segmented track or a Select trigger painted its rung's ink over the plate, a
++       second veil. They are composed again here from the same recipes, so they resolve
++       at this dock's level and ink: a nested rest fill is the card, and no nested
++       surface samples a backdrop. A hover, a press and a choice keep glass's ink, and a
++       rim its light, so each still reads on the plate: `--control-surface-bg-hover`,
++       the two rims and the dock's control fills stay as `:root` composed them. */
+     .glass-dock[data-backdrop-mode="static"] {
+         --glass-level: 0;
+         --glass-backdrop-luma: 0;
++        --glass-plate-wash:     color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-wash))     calc(var(--glass-level) * 100%), var(--card));
++        --glass-plate-quiet:    color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-quiet))    calc(var(--glass-level) * 100%), var(--card));
++        --glass-plate-resting:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-resting))  calc(var(--glass-level) * 100%), var(--card));
++        --glass-plate-floating: color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-floating)) calc(var(--glass-level) * 100%), var(--card));
++        --glass-plate-overlay:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-overlay))  calc(var(--glass-level) * 100%), var(--card));
++        --glass-plate-chassis:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-chassis))  calc(var(--glass-level) * 100%), var(--card));
++        --glass-plate-dialog:   color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-dialog))   calc(var(--glass-level) * 100%), var(--card));
++        --control-surface-bg:   var(--glass-plate-quiet);
++        --glass-blur-wash: none;
++        --glass-blur-quiet: none;
++        --glass-blur-resting: none;
++        --glass-blur-floating: none;
++        --glass-blur-overlay: none;
++        --control-surface-blur: var(--glass-blur-quiet);
+     }
+ 
+     /* THE STATIC PLATE IS THE LIVE PLATE'S VEIL OVER A CARD GROUND. The plate
+        composes the same veil as the live arm (glass/veil.css: the consumer's
+        `--glass-veil-ink` at the tier's rung), at the plate's full level, and lays it on
+        an opaque `--card` instead of a blurred backdrop: the ink reaches it, and nothing
+-       behind the dock shows through. `--glass-level: 0` on the root still holds every
+-       other glass surface in the dock at its solid endpoint; only the plate reads its
+-       veil. Only the border and the lens are otherwise per-instance. */
++       behind the dock shows through. Only the plate reads its veil; every other surface
++       in the dock is at the root's level (above). Only the border and the lens are
++       otherwise per-instance. */
+     .glass-dock[data-backdrop-mode="static"] .dock-plate {
+         --glass-level: 1;
+         background:
+@@ -103,13 +128,4 @@
+         backdrop-filter: none;
+         -webkit-backdrop-filter: none;
+     }
+-
+-    /* The static dock's controls sample no backdrop either. The capsule register (an
+-       active control's seat, a capsule track) carries its own `--glass-blur-*` lens,
+-       composed at `:root`, so the root's `--glass-level: 0` never reaches it; over an
+-       opaque plate that lens is a lit disc in dark. */
+-    .glass-dock[data-backdrop-mode="static"] :is(.glass-capsule, .glass-capsule-track) {
+-        backdrop-filter: none;
+-        -webkit-backdrop-filter: none;
+-    }
+ }
+diff --git a/tests/styles/dock-static-edge.test.ts b/tests/styles/dock-static-edge.test.ts
+index 1e95894..6c29dd7 100644
+--- a/tests/styles/dock-static-edge.test.ts
++++ b/tests/styles/dock-static-edge.test.ts
+@@ -4,9 +4,9 @@
+ // its edge is the only thing that does. It read `--glass-border-floating` (5% ink) at
+ // both ends, fainter than a live dock's `--glass-border-dock` (8%). happy-dom resolves
+ // no custom-property cascade, so this reads the shipped rule.
+-import { readFileSync } from "node:fs";
++import { readdirSync, readFileSync } from "node:fs";
+ import { join } from "node:path";
+-import postcss from "postcss";
++import postcss, { type Rule } from "postcss";
+ import { describe, expect, it } from "vitest";
+ 
+ const sheet = postcss.parse(
+@@ -35,3 +35,47 @@ describe("static dock edge", () => {
+         for (const value of plate.values()) expect(value).not.toContain("--glass-border-floating");
+     });
+ });
++
++// The dock composes again every token the token sheets compose from `--glass-level`, so
++// each resolves at the dock's level: a colour by the root's own recipe, a blur as none.
++// The hover fill and the two rims it leaves at the root's level, so a hover and an edge
++// still read. A token added to that set fails here until it is placed in one or the
++// other.
++describe("static dock nested surfaces", () => {
++    const KEPT = [
++        "--control-surface-bg-hover",
++        "--glass-rim-top",
++        "--glass-rim-bottom",
++    ];
++    const tokens = new Map<string, string>();
++    const dir = join(process.cwd(), "src/styles/tokens");
++    for (const file of readdirSync(dir).filter((f) => f.endsWith(".css"))) {
++        const css = postcss.parse(readFileSync(join(dir, file), "utf8"));
++        css.walkDecls(/^--/, (d) => {
++            if (!d.value.includes("--glass-level")) return;
++            const root =
++                d.parent?.type === "rule" && (d.parent as Rule).selector === ":root";
++            if (root || !tokens.has(d.prop)) tokens.set(d.prop, d.value);
++        });
++    }
++    const dock = declsOf('.glass-dock[data-backdrop-mode="static"]');
++    const flat = (v: string | undefined) => v?.replace(/\s+/g, " ").trim();
++
++    it("finds the level-composed tokens", () => {
++        expect(tokens.size).toBeGreaterThanOrEqual(15);
++    });
++
++    it("composes each again at the dock, but for the hover fill and the rims", () => {
++        for (const [prop, value] of tokens) {
++            if (KEPT.includes(prop)) expect(dock.has(prop), prop).toBe(false);
++            else if (prop.startsWith("--glass-blur-"))
++                expect(dock.get(prop), prop).toBe("none");
++            else expect(flat(dock.get(prop)), prop).toBe(flat(value));
++        }
++    });
++
++    it("points the control rest fill and blur at the dock's own", () => {
++        expect(dock.get("--control-surface-bg")).toBe("var(--glass-plate-quiet)");
++        expect(dock.get("--control-surface-blur")).toBe("var(--glass-blur-quiet)");
++    });
++});
+diff --git a/tests/styles/dock-static-nested.browser.test.ts b/tests/styles/dock-static-nested.browser.test.ts
+new file mode 100644
+index 0000000..38011b6
+--- /dev/null
++++ b/tests/styles/dock-static-nested.browser.test.ts
+@@ -0,0 +1,135 @@
++// A static dock's nested surfaces compose at the dock's level.
++//
++// tokens/glass.css composes the plate colours, the control rest fill and the blurs at
++// `:root`, where the level is 1. A static dock sets level 0, which reached none of
++// them, so a segmented track or a Select trigger in it painted its rung's ink over the
++// plate: a second veil. Here every one of them, read inside a static dock, is the card
++// in both schemes, with the default ink and with a page's own, and samples no backdrop;
++// a hover still reads. A REAL ENGINE, because happy-dom resolves no custom-property
++// cascade. The page is the source bytes of the token partials and the dock's rule.
++
++import { readFileSync } from "node:fs";
++import { chromium, webkit, type Browser, type Page } from "playwright";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++
++const engine = process.env.GLASS_BROWSER === "webkit" ? webkit : chromium;
++const ROOT = readFileSync("src/styles/tokens.css", "utf8");
++const TOKENS = [...ROOT.matchAll(/@import "\.\/(tokens\/[^"]+)";/g)]
++    .map((m) => readFileSync(`src/styles/${m[1]}`, "utf8"))
++    .join("\n");
++const DOCK = readFileSync("src/components/dock/styles/adaptive-legibility.css", "utf8");
++const PAPER =
++    `.paper .glass-dock[data-backdrop-mode="static"] ` +
++    `{ --glass-veil-ink: var(--card); }`;
++
++const FILLS = [
++    "--glass-plate-wash",
++    "--glass-plate-quiet",
++    "--glass-plate-resting",
++    "--glass-plate-floating",
++    "--glass-plate-overlay",
++    "--glass-plate-chassis",
++    "--glass-plate-dialog",
++    "--control-surface-bg",
++];
++const BLURS = [
++    "--glass-blur-wash",
++    "--glass-blur-quiet",
++    "--glass-blur-resting",
++    "--glass-blur-floating",
++    "--glass-blur-overlay",
++    "--control-surface-blur",
++];
++
++let browser: Browser;
++let page: Page;
++
++beforeAll(async () => {
++    browser = await engine.launch();
++    page = await browser.newPage();
++    await page.setContent(
++        `<style>${TOKENS}</style><style>${DOCK}</style><style>${PAPER}</style>` +
++            `<div id="ink">` +
++            `<div class="glass-dock" data-backdrop-mode="static"></div></div>` +
++            `<div id="card" style="background: var(--card)"></div>`,
++    );
++}, 60_000);
++
++afterAll(async () => {
++    await browser?.close();
++});
++
++/** Each token, read as a fill or a backdrop-filter inside the static dock. */
++async function read(scheme: "light" | "dark", ink: "default" | "paper") {
++    return page.evaluate(
++        ({ scheme, ink, fills, blurs }) => {
++            document.documentElement.classList.toggle("dark", scheme === "dark");
++            document.getElementById("ink")!.className = ink === "paper" ? "paper" : "";
++            const dock = document.querySelector(".glass-dock")!;
++            const probe = (style: string) => {
++                const el = document.createElement("div");
++                el.setAttribute("style", style);
++                dock.append(el);
++                const cs = getComputedStyle(el);
++                const out = { bg: cs.backgroundColor, bf: cs.backdropFilter ?? "" };
++                el.remove();
++                return out;
++            };
++            // a colour as sRGB bytes, through a canvas, so every notation compares
++            const ctx = document.createElement("canvas").getContext("2d")!;
++            const bytes = (c: string) => {
++                ctx.clearRect(0, 0, 1, 1);
++                ctx.fillStyle = "#000";
++                ctx.fillStyle = c;
++                ctx.fillRect(0, 0, 1, 1);
++                return [...ctx.getImageData(0, 0, 1, 1).data];
++            };
++            const card = bytes(
++                getComputedStyle(document.getElementById("card")!).backgroundColor,
++            );
++            return {
++                card,
++                fills: Object.fromEntries(
++                    fills.map((t) => [t, bytes(probe(`background: var(${t})`).bg)]),
++                ),
++                blurs: Object.fromEntries(
++                    blurs.map((t) => [
++                        t,
++                        probe(
++                            `backdrop-filter: var(${t}); ` +
++                                `-webkit-backdrop-filter: var(${t})`,
++                        ).bf,
++                    ]),
++                ),
++                hover: bytes(probe("background: var(--control-surface-bg-hover)").bg),
++            };
++        },
++        { scheme, ink, fills: FILLS, blurs: BLURS },
++    );
++}
++
++const near = (a: number[], b: number[]) =>
++    a.every((v, i) => Math.abs(v - (b[i] ?? 0)) <= 1);
++
++describe.each(["light", "dark"] as const)("a static dock, %s", (scheme) => {
++    describe.each(["default", "paper"] as const)("with the %s ink", (ink) => {
++        it("paints every nested rest fill as the card", async () => {
++            const r = await read(scheme, ink);
++            for (const [token, fill] of Object.entries(r.fills))
++                expect(near(fill, r.card), `${token} ${fill}, card ${r.card}`).toBe(
++                    true,
++                );
++        });
++
++        it("lets no nested surface sample a backdrop", async () => {
++            const r = await read(scheme, ink);
++            for (const [token, filter] of Object.entries(r.blurs))
++                expect(["none", ""], `${token}: ${filter}`).toContain(filter);
++        });
++    });
++
++    it("keeps a hover off the card, so it still reads", async () => {
++        const r = await read(scheme, "default");
++        expect(near(r.hover, r.card)).toBe(false);
++    });
++});
+-- 
+2.50.1 (Apple Git-155)
+
