@@ -360,9 +360,10 @@
    HOVER ONLY, where the pointer hovers. A mouse that holds the slider is over it, so its
    held fill keeps this strength. A touch has no approach, but a tap leaves the slider
    `:hover` until the next tap lands elsewhere, so on a screen that does not hover the
-   rule is off and the fill stays at the rest strength. */
+   rule is off and the fill stays at the rest strength; on one that does, a slider a finger
+   pressed last (`data-touch`) waits for a mouse or pen to move over it. */
 @media (hover: hover) {
-    .glass-slider:not([data-variant="spectrum"]):hover .slider-range {
+    .glass-slider:not([data-variant="spectrum"]):not([data-touch]):hover .slider-range {
         --liquid-fill-strength: 100%;
     }
 }
@@ -490,7 +491,7 @@
 
 /* Where the pointer hovers, as the fill's approach above: a tap would leave the ring. */
 @media (hover: hover) {
-    .glass-slider[data-variant="spectrum"]:hover .slider-thumb {
+    .glass-slider[data-variant="spectrum"]:not([data-touch]):hover .slider-thumb {
         box-shadow:
             0 0 0 4px var(--surface-tint-8),
             var(--shadow-sm);

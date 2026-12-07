@@ -229,6 +229,13 @@ let replaying = false;
 let pressHost: HTMLElement | null = null;
 const HELD_EVENTS = ["pointermove", "pointerup", "pointercancel", "lostpointercapture"] as const;
 
+/* A finger's tap leaves the slider `:hover` in a browser that hovers, so the hover paint
+   waits, keyed to the last pointer's type, until a mouse or pen moves over it again. */
+const touched = ref(false);
+function onMove(event: PointerEvent): void {
+    if (event.pointerType !== "touch") touched.value = false;
+}
+
 function onPress(event: PointerEvent): void {
     // Only the main button takes a value, as for the grab: reka slides on any button, and
     // after a right press in WebKit no release ever comes to end that slide. On a Mac a
@@ -237,6 +244,7 @@ function onPress(event: PointerEvent): void {
         event.stopPropagation();
         return;
     }
+    touched.value = event.pointerType === "touch";
     stopped.delete(event.pointerId);
     leftToPage = false;
     const finger = event.pointerType === "touch" || event.pointerType === "pen";
@@ -805,6 +813,7 @@ onMounted(() => {
         :data-inverted="props.inverted || undefined"
         :data-focus-veil="veiled || undefined"
         :data-motion="motionAxis.dataMotion.value"
+        :data-touch="touched || undefined"
         :style="hostStyle"
         v-bind="forwarded"
         :model-value="own"
@@ -814,6 +823,7 @@ onMounted(() => {
         @pointercancel="onLetGo"
         @lostpointercapture="onLetGo"
         @pointerdown="onPointerDown"
+        @pointermove="onMove"
         @focusin="onFocusIn"
         @keydown.capture="onKeyDownCapture"
     >
