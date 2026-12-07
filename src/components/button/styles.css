@@ -257,6 +257,21 @@
             --glass-veil-rung: calc(var(--glass-veil-rest) + var(--button-hover-veil));
         }
 
+        /* A host that gives the plate its own fill (`--glass-capsule-fill`, a solid
+           primary) hides the veil's step, so that fill steps 8% toward the foreground, as
+           the dark plate's does below. With no host fill the mix is invalid and the plate
+           keeps the veil's step; the destructive tone's fill holds the veil and steps with it. */
+        .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):not(
+                [data-tone="destructive"]
+            ):hover:not(:disabled, [aria-disabled="true"], [data-loading]) {
+            --_button-host-hover: color-mix(
+                in oklab,
+                var(--glass-capsule-fill),
+                var(--foreground) 8%
+            );
+            background-color: var(--_button-host-hover, var(--glass-capsule-rest));
+        }
+
         /* In dark a deeper veil reads as a hole, so the plate lifts toward the
            foreground instead, by the 8% the dock seat's dark hover uses
            (tokens/dark-arm.css). One mix on the capsule's rest fill
