@@ -40,6 +40,10 @@
     .card-scroll-host {
         contain: layout style paint;
         overflow-y: auto;
+        /* The header's condense changes its height, and the engine's scroll anchoring
+           answers by moving the scroll back across the threshold, which flips the
+           header again. The host keeps its scroll where the reader put it. */
+        overflow-anchor: none;
         mask-image: linear-gradient(
             to bottom,
             black calc(100% - var(--fade-end)),
