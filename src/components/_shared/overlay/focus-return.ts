@@ -5,11 +5,17 @@
  * figure plate, a section), and the bare focus scrolls the page to it on every close.
  * Glass owns the return instead: the same element, with `preventScroll`. A consumer
  * that cancels the event (its own `@close-auto-focus` runs first) keeps its say.
+ *
+ * The return is for focus the plate holds or has dropped: inside the plate, which fires
+ * the event before it leaves the page, or on `<body>`. Focus anywhere else was put there,
+ * by the person (a field beside a non-modal dialog) or by the close itself, and stays.
  */
 export function returnFocusQuietly(trigger: () => HTMLElement | null | undefined) {
     return (event: Event): void => {
         if (event.defaultPrevented) return;
         event.preventDefault();
+        const at = document.activeElement;
+        if (at && at !== document.body && !holdsFocus(event.target as Element)) return;
         trigger()?.focus({ preventScroll: true });
     };
 }
