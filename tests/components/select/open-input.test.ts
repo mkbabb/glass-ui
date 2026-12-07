@@ -1,4 +1,4 @@
-// O-214 — after a pointer open, the highlight alone marks the checked row.
+// After a pointer open, the highlight alone marks the checked row.
 //
 // reka focuses the checked row by script on every open, and the engines report that
 // focus as `:focus-visible` after a pointer open (the trigger's own mouse focus was

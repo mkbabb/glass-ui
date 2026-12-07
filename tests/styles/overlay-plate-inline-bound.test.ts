@@ -1,4 +1,4 @@
-// O-212 with O-213's overlay cap — ONE inline bound for the plate and the rows inside it.
+// One inline bound for the plate and the rows inside it.
 //
 // 11.0.0 capped the Select plate at `min(22rem, 100vw - 2rem)` while the viewport inside
 // was forced to the trigger's width, so a trigger wider than 22rem pushed every row past
