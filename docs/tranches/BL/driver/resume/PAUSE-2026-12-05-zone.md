@@ -254,3 +254,14 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - **Master:** release/11.2.0 is merged into local master at a3e3a91ea. Master is not pushed, and origin's master is still at 468f382cf.
 - **The publish check is clean.** The checker made a local tag by mistake while reading, and deleted it; nothing was pushed.
 - **next** still names 11.2.0-rc.5. LETTERS.md is ready to send.
+- **The 11.2.0 letters**, assembled in ~/.dev-logs/glass-1120/letters-1120/ from final-1120/LETTERS.md with their attached notes:
+  - Corrected at the send: Home Assistant's dock-press note said "rc.5 and 11.1.5 fix that", now "11.2.0 fixes that". gaggle's attachment was cut to its letter, since the record text above it held commit hashes and a local path.
+  - Sent: Home Assistant (hassio-config-53) and gaggle (gaggle-00).
+  - gaggle filed it. When it takes 11.2.0, it will set .r-pop's corner to 16 and drop the home-bar inset at popup.css:119. Its pin does not move this week.
+  - Waiting for their sessions: atlas, value.js (with color, keyframes, fourier and daraksha), slides and dns-analysis.
+  - The desk moves the invitation from rc.5 to 11.2.0 in its own run.
+- **00:05, the 11.2.1 landing** (`bl-1121-landing.js`, `wf_2ca1f578-23d`) took the release seat's place. It cuts release/11.2.1 from v11.2.0 in a new worktree, ~/Programming/.glass-release-1121.
+  - It lands the closed lanes' rows one commit each: the dwell fold, menus, sheets, reduced, surfaces, demo and controls, with the noted corrections.
+  - It also settles N12 and the ratchet, then runs an integration critic.
+  - The capsule fission, rings and dock lanes land on the branch when they close.
+- **Seats:** glass holds 2 (the capsule fission and the landing). The desk holds 4: the invitation run's 3 and a print kit's 1.
