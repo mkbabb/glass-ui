@@ -201,3 +201,17 @@ The census (`wf_5f86549b-74a`, one round) wrote `BM/build/census-12/CENSUS.md` a
 - **The 11.3.0 marks and depth lane** (T-17, `bl-1130-t17.js`) launched in the controls seat (09:09).
   - It builds TextMark, depth and parallax, the Card elevations, the sites' booked rows and Constellation's live props.
   - It writes DESIGN-ASKS.md for the three design-gated items (the Metric voice, LF-7's grasp blur, C-28's one-edge Input), for one Fable design seat.
+
+## The network outage (2026-12-06)
+
+The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Each of the six runs lost the seat it was running; every finished round is in its journal.
+- **Lost seats:**
+  - the 11.2.0 close's critic 2;
+  - the dock lane's critic 3;
+  - the tenth dock pass's harness seat;
+  - round 2's build and critic in the rings, API and T-17 lanes.
+- **At 21:30** the owner asked for every workflow again. All six resumed from their run ids. The build prompt tells a seat to continue partial work it finds in its folder, so no note was added.
+- **Round results read before the resume:**
+  - The close's round 2 build answered critic 1's C1 to C5.
+  - The dock lane's round 2 critic held after fixes, and round 3's build finished.
+  - The rings, API and T-17 lanes' round 1 critics found 5, 9+ and 6 blocking items, for round 2's builds.
