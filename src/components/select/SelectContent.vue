@@ -263,7 +263,11 @@ const dock = useDockParticipation({
             >
                 {{ sheetName }}
             </div>
-            <SelectScrollButton direction="up" />
+            <!-- The scroll buttons serve a mouse resting over the anchored list. The phone
+                 sheet scrolls by touch and wheel, and its fade edges show there is more, so it
+                 opens without them: on an overflowing sheet they were a mount in its first
+                 frame and a row of its room. -->
+            <SelectScrollButton v-if="!sheet" direction="up" />
             <!-- The viewport is the scroll port AND the fade port: one element, so the
                  edge feather reads the SAME scroll state reka scrolls. Its inset and
                  the option corner derived from it are precompiled together in
@@ -281,7 +285,7 @@ const dock = useDockParticipation({
             >
                 <slot />
             </RekaSelectViewport>
-            <SelectScrollButton direction="down" />
+            <SelectScrollButton v-if="!sheet" direction="down" />
         </RekaSelectContent>
     </RekaSelectPortal>
 </template>
