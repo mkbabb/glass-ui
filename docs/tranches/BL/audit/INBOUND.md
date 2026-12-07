@@ -592,3 +592,15 @@ The owner, 11:40, verbatim: "The dock is way too crowded and small, especially o
 - **Not in 11.2.x: the current page centred in the run.** Reach rests a seat at the run's start with a half-seat peek. **Routed:** 11.3.0, the dock redesign's tenth pass, beside its many-seats input (`dock/wi8/INPUT-many-seats-2026-11-15.md`, "one rule, not a per-site choice"). The asks are a centred current seat, and a phone's dock sized so it is not "too crowded and small".
 
 **About 11:45, the owner: "--wtf is this. Expedite this within glass-ui."** He was answering the desk's line that centring waited for 11.3.0. The routing above is withdrawn, and so is its claim. On 11.2.x the run does not bring the aria-current seat into view on open or when it moves. `syncRoving` moves only the tab stop, and reach fires only from a key move (`moveTo`) and a press or focus (`onActivate`). **Now building:** the run-centring lane (`driver/bl-1121-run-centre.js`, `design/run-centre-1121/`, launched 11:45) adds centring as the run's default, with no prop. It lands in 11.2.1, or in 11.2.2 at once if 11.2.1's release has started. A phone's seat size stays with the tenth pass, for 11.3.0.
+
+## 2026-12-07 17:42: Home Assistant adopts 11.2.1 (hassio-config-53)
+
+- The house adopts 11.2.1 in its round 17, before its own release. The 11.2.0 build already deploying stays as it is.
+- The faces and the gear move into `#capsule` by the letter's steps 1 to 7. The DockSeparator is dropped, and `collapsed` is kept.
+- For the People sheet the house takes the first way out: `dock_fold.ts` holds `collapse()` while the sheet is open.
+- It also takes the `:host` pairing rewrite in `core/sheet.ts` and `outline-offset: -2px` on the plant edge.
+- **Two of the Chip's owner questions will be read from the house's renders**, and it will send both:
+  - Is a dark lit pill lit enough beside an unlit one at 390? This is N2 in `design/chip-flood-1121/LANDING.md`.
+  - Should a light lit pill stay white inside its edge? This is rider 1.
+  These readings inform the owner's call; they don't make it.
+- The range-slider line in my covering note is withdrawn, as the house noted.
