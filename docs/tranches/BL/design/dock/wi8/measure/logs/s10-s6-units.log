@@ -1,0 +1,101 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s10-units
+
+ ❯ tests/styles/dock-name-canon.test.ts (5 tests | 1 failed) 133ms
+     × 2. the identifier detector reaches 0 across the whole dock band 8ms
+ ❯ tests/styles/token-graph.test.ts (2 tests | 1 failed) 10ms
+     × contains no custom-property alias cycle 6ms
+ ❯ tests/components/custom/dock/collapsed-face-content-sized.test.ts (2 tests | 1 failed) 6ms
+     × pads its glyph by the room its floor leaves it, so one glyph is square 3ms
+(node:11111) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/dock-name-canon.test.ts > G-ONE-NAME · rail arm — the rail-as-vertical-dock vocabulary is struck > 2. the identifier detector reaches 0 across the whole dock band
+AssertionError: expected [ 'src/components/dock/GlassDock.vue' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "src/components/dock/GlassDock.vue",
++ ]
+
+ ❯ tests/styles/dock-name-canon.test.ts:116:25
+    114|     it("2. the identifier detector reaches 0 across the whole dock ban…
+    115|         const c = census(DOCK_BAND, D2);
+    116|         expect(c.files).toEqual([]);
+       |                         ^
+    117|     });
+    118|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/styles/token-graph.test.ts > semantic token graph > contains no custom-property alias cycle
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "--dock-padding-block -> --dock-padding-inline -> --dock-padding-block -> --dock-padding-block",
++ ]
+
+ ❯ tests/styles/token-graph.test.ts:62:24
+     60|
+     61|         for (const token of declarations.keys()) visit(token, [token]);
+     62|         expect(cycles).toEqual([]);
+       |                        ^
+     63|     });
+     64| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/custom/dock/collapsed-face-content-sized.test.ts > the collapsed face > pads its glyph by the room its floor leaves it, so one glyph is square
+AssertionError: expected '\n        min-width: auto;\n        m…' to match /padding-inline:\s*calc\(\s*…/\s*2\s*\);
+
+- Expected:
+/padding-inline:\s*calc\(\s*\(\s*var\(--dock-layer-height,\s*2\.5rem\)\s*-\s*var\(--dock-control-glyph-size\)\s*\)\s*\/\s*2\s*\);/
+
++ Received:
+"
+        min-width: auto;
+        min-block-size: var(--dock-layer-height, 2.5rem);
+        block-size: var(
+            --dock-collapsed-summary-min-size,
+            var(--dock-layer-height, 2.5rem)
+        );
+        height: var(
+            --dock-collapsed-summary-min-size,
+            var(--dock-layer-height, 2.5rem)
+        );
+        
+        inline-size: max-content;
+        min-inline-size: var(--dock-layer-height, 2.5rem);
+        padding-inline: 0;
+        white-space: nowrap;
+        justify-content: center;
+        
+        border-radius: var(--dock-cap-rest);
+    "
+
+ ❯ tests/components/custom/dock/collapsed-face-content-sized.test.ts:31:22
+     29|     // never a fixed length (`0.5rem` made a 52 px face in a 40 px lay…
+     30|     it("pads its glyph by the room its floor leaves it, so one glyph i…
+     31|         expect(rule).toMatch(
+       |                      ^
+     32|             /padding-inline:\s*calc\(\s*\(\s*var\(--dock-layer-height,…
+     33|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 125 passed (128)
+      Tests  3 failed | 1263 passed | 3 expected fail (1269)
+   Start at  07:37:35
+   Duration  57.17s (transform 3.00s, setup 4.33s, import 19.95s, tests 55.55s, environment 19.01s)
+
+rc=1

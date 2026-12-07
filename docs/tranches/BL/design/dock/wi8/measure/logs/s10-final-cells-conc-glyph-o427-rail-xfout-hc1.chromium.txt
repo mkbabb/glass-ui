@@ -1,0 +1,23 @@
+conc w-seat folded: start 0 end 0 (cross 0/0), r 28, plate 102x56, w-seat-home .. face, padding block 8px inline 8px -> pass
+conc w-seat open: start 0 end 0 (cross 0/0), r 28, plate 319x56, w-seat-home .. w-seat-settings, padding block 8px inline 8px -> pass
+conc w-vert folded: start 0 end 0 (cross 0/0), r 32, plate 64x64, face .. face, padding block 12px inline 12px -> pass
+conc w-vert open: start 0 end 0 (cross 0/0), r 32, plate 64x160, Home .. Library, padding block 12px inline 12px -> pass
+conc w-cockpit folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 4px inline 4px -> pass
+conc w-cockpit open: start 0 end 0 (cross 0/0), r 26, plate 156x52, Table .. Chart, padding block 4px inline 4px -> pass
+conc w-blockpad folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 6px inline 6px -> pass
+conc w-blockpad open: start 0 end 0 (cross 0/0), r 26, plate 148x52, Home .. Library, padding block 6px inline 6px -> pass
+conc w-ctl folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 4px inline 4px -> pass
+conc w-ctl open: start 0 end 0 (cross 0/0), r 26, plate 208x52, Table .. Panel, padding block 4px inline 4px -> pass
+conc demo-rail open: start 0 end 0 (cross 0/0), r 32, plate 64x661, Foundations .. Open the configurator, padding block 12px inline 12px -> pass
+glyph w-seat: 6 icon seats, seat 40 (--dock-control-size 40), glyph 36 against .9 of it, 36; worst Home 0 px -> pass
+glyph w-slides: 3 icon seats, seat 36 (--dock-control-size 36), glyph 32.39 against .9 of it, 32.4; worst Previous -0.01 px -> pass
+glyph w-vert: 3 icon seats, seat 40 (--dock-control-size 40), glyph 36 against .9 of it, 36; worst Home 0 px -> pass
+glyph w-cockpit: 3 icon seats, seat 44 (--dock-control-size 44), glyph 39.59 against .9 of it, 39.6; worst Table -0.01 px -> pass
+glyph w-ctl: 4 icon seats, seat 44 (--dock-control-size 44), glyph 22 against .5 of it, 22; worst Table 0 px -> pass
+o427 w-seat: largest width change 0.00 px (none) over 5 choices -> pass
+o427 w-trigr: largest width change 0.00 px (none) over 6 choices; marks past their seat 0 of 3 -> pass
+o427 w-ha: largest width change 0.00 px (none) over 5 choices; marks past their seat 0 of 1 -> pass
+o427 w-ha&chev=ha: largest width change 24.60 px (w-ha-rooms after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+rail w-arail (hover: none true): rest open 68.0x280.0 | collapse() folded 68.0x118.0 | expand() open 68.0x280.0 | 6.5 s later open 68.0x280.0; want open, folded, open, open -> pass
+xfout: rest host 205 px, reserve 187px (faces 42, 187); to long: host 205..205 over 108 frames, reserve 187px | to short: host 205..205 over 109 frames, reserve 187px; largest change 0.00 px -> pass
+hc1 w-atlas-preset head row: open 144 frames, largest move 0 px | fold 145 frames, largest move 0 px -> pass; out-of-flow docks: cannot fail on this build

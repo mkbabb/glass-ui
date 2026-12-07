@@ -99,6 +99,12 @@ add("g3-return2", "RU-182 plant: a return mid-exchange inverted 85 ms late (g3-h
 add("xf-outguard", "RU-181 plant: RU-128's guard applied outside a dock too (the reserve 0)",
     [(X, "function measurePeak(): void {\n    let max = 0;", "function measurePeak(): void {\n    if (registry) return;\n    let max = 0;")])
 
+# The tenth pass's source seat, S4 (RU-130, RU-54): the fit memory removed whole, so every sync decides the fit afresh
+# (the key, its hit and its re-read of the room); read against the S4 build on G-11's frames and fit7's cells.
+add("fitmem-out", "RU-130 reading: RU-54's fit memory removed (fitKey, its hit, the room's re-read)",
+    [(B, "        const { ext, sibs } = roomOf(el);\n        if (fitKey && fitHeld && fitKey.run === run && fitKey.span === span && fitKey.n === n && fitKey.ext === ext && fitKey.sibs === sibs) {\n            return { run, fits: fitHeld.fits, whole: fitHeld.whole, room: fitHeld.room, span, n };\n        }\n", ""),
+     (B, "        fitKey = { run, span, n, ext, sibs };\n        fitHeld = { fits, whole, room };\n", "")])
+
 if __name__ == "__main__":
     tree, name, act = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "list")
     if act == "list" or name == "-":
