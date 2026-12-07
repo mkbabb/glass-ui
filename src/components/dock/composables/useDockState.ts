@@ -320,6 +320,12 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     let removeClickAway: (() => void) | null = null;
     let installClickAwayFrame: number | null = null;
     let isCollapsing = false;
+    /* Whether the last press the page saw was a finger's (FOLDS WHEN A TAP GOES INTO A
+       FRAME, below). Before any press, whether the page's main pointer is coarse: a
+       phone's first tap can be the one into a frame. */
+    let lastPressTouch =
+        typeof window !== "undefined" &&
+        window.matchMedia?.("(pointer: coarse)").matches === true;
 
     /* THE DWELL. The time the pointer or focus has spent inside the dock since it last
        opened, summed across re-entries; focus in a menu or popover of its own is
@@ -619,6 +625,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
        is retargeted to its outermost host, which a dock mounted in that root does not
        contain. */
     function onAnyPressStart(e: PointerEvent) {
+        lastPressTouch = e.pointerType === "touch";
         if (longPressFired) disarmSwallow();
         if (!pressIsInside(e)) seatAct = false;
     }
@@ -1061,6 +1068,26 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         collapse();
     }
 
+    /* FOLDS WHEN A TAP GOES INTO A FRAME. A press inside an iframe (a map, a video, an
+       embed) reaches the frame's own document and never this one, so the outside press
+       above never sees it. The window's blur does: focus moves into the frame, and the
+       frame's element is the page's active element once the blur has run. After a
+       finger's press that is a tap outside the dock, and the dock folds as it would for
+       one. A hover dock folds on the mouse's leave, so there the blur is read only after a
+       touch (or, before any press, on a coarse main pointer); a press dock has no leave
+       and reads it after a mouse press too. A frame inside a shadow root is read through
+       it. A blur that leaves focus where it was (switching apps) folds nothing. */
+    function onWindowBlur() {
+        if (!lastPressTouch && !pressOnly()) return;
+        setTimeout(() => {
+            const at = deepActive();
+            if (!expanded.value || !at?.matches("iframe, object, embed")) return;
+            if (isQuiet() || keepOpenCount.value > 0 || isTransitioning?.value) return;
+            if (rootEl.value?.contains(at) || isTeleportedTarget(at, dockId)) return;
+            collapse();
+        }, 0);
+    }
+
     watch(
         expanded,
         (isExpanded) => {
@@ -1079,12 +1106,14 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
                         onPointerDownOutside,
                         true,
                     );
+                    window.addEventListener("blur", onWindowBlur);
                     removeClickAway = () => {
                         document.removeEventListener(
                             "pointerdown",
                             onPointerDownOutside,
                             true,
                         );
+                        window.removeEventListener("blur", onWindowBlur);
                         removeClickAway = null;
                     };
                 });
