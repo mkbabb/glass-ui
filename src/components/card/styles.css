@@ -91,33 +91,6 @@
         box-shadow: var(--card-cast);
     }
 
-    /* ── DESCENDANT FOCUS — the group lifts ONE rung while the control inside it
-       is being operated by KEYBOARD (`:has(:focus-visible)`, never pointer).
-       This is the second half of `.glass-card`'s split (C-4): the material half
-       folds onto `.glass-resting` (#86), the focus-elevation half re-homes here,
-       keyed on `.card`, with no `:where(.glass-card, .card)` widening. `:has()`
-       is Baseline on the target set, so it is the sole mechanism — the legacy
-       `.is-focus-within` class fallback had no toggler on disk and does not
-       travel.
-
-       ONE LEG MOVES, not the list: `--card-cast-rung` is the ladder's own next
-       rung (resting → floating), substituted into the cast stated once above, so
-       the lift cannot fork the stack and the focus-ring composition still
-       appends to the same `--card-cast`.
-
-       THE EDGE lifts seam → edge, which is the elevated arm a flush card does
-       not otherwise wear; an already-elevated card is already there and this is
-       a no-op for it. It does NOT go on to `--ink-perimeter` (0.48): the
-       register reserves that rung for a CONTROL's own edge and the focus ring,
-       and a group that merely CONTAINS a focused control must not out-shout the
-       control's own ring. (`.glass-card`'s predecessor lifted 4% → 5%, a step
-       under the noise floor — it declared an intent it never painted.) The
-       declaration sits after `.card[data-shadow]`, whose specificity it ties. */
-    .card:has(:focus-visible) {
-        --card-cast-rung: var(--glass-shadow-floating);
-        --glass-border-rung: oklch(from var(--foreground) l c h / var(--ink-edge));
-    }
-
     /* ── ENGAGEMENT — the register the card advertised and never wore.
        `.glass-card` (glass/surfaces.css) owns a focus/hover composition under a
        comment asserting that `<Card>` "owns its own hover composition"; `<Card>`
