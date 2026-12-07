@@ -1,6 +1,6 @@
 # 11.2.1 letters, from the lanes' site notes
 
-For the orchestrator. These go once 11.2.1 is published on `latest`, and not before: each letter
+For the orchestrator. 11.2.1 is published on `latest` (2026-12-07), so these can go: each letter
 says it is out. Each site's session gets "To every site" first, then its own letter. Every letter
 is in Mike's voice, signed "Thanks, Mike", and carries no internal ids or record paths. Inside a
 letter, headings are `###` or bold run-ins, so a split at `## ` keeps each letter whole. Sessions

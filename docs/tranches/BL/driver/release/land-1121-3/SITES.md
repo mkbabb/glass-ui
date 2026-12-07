@@ -1,7 +1,7 @@
 # 11.2.1 letters, part three: focus rings, a selected Chip's light, a static dock's controls, the Slider's touch target and Escape
 
-For the orchestrator. These go once 11.2.1 is published on `latest`, with the first two parts'
-letters for the same sites (`../land-1121/SITES.md`, `../land-1121-2/SITES.md`), and not before.
+For the orchestrator. 11.2.1 is published on `latest` (2026-12-07), so these can go, with the first two parts'
+letters for the same sites (`../land-1121/SITES.md`, `../land-1121-2/SITES.md`).
 Where a site's earlier letter has not gone yet, send them together; each letter here also stands
 alone. Inside a letter, headings are `###` or bold run-ins, so a split at `## ` keeps each letter
 whole.

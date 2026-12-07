@@ -1,7 +1,7 @@
 # 11.2.1 letters, part two: the dock's capsule and the dock's fixes
 
-For the orchestrator. These go once 11.2.1 is published on `latest`, with the first landing's
-letters for the same sites (`../land-1121/SITES.md`), and not before. Where a site's first
+For the orchestrator. 11.2.1 is published on `latest` (2026-12-07), so these can go, with the first landing's
+letters for the same sites (`../land-1121/SITES.md`). Where a site's first
 letter has not gone yet, send the two together; each letter here also stands alone. Each
 site's session gets "To every site" first, then its own letter. Inside a letter, headings are
 `###` or bold run-ins, so a split at `## ` keeps each letter whole.

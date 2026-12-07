@@ -347,3 +347,14 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - **16:38, the cure:** one commit on release/11.2.1, `fd26daf23`, which changes only that spec. It reads each part's legs by property and lets the outline-color leg alone keep its clock. It passed in chromium-desktop and chromium-phone (`~/.dev-logs/glass-1121/rel-final/cure-slider-chromium.log`).
   - **16:39, the second attempt** resumed from the same run id (`wf_8772e377-651`, task `wgbm87hut`). It cites the first attempt's battery for every unchanged input, reruns part 4 in all four projects, and shows the narrowed read still catches a moving leg. Then it pushes, waits for CI, tags, publishes and merges.
 - **The centring lane's round 1 did not hold** (critic, 14:03). The centring itself reads within 0.5 px in both engines, but six items block: the cut caps at the ends, the phone's peek, a port that changes while open, a scrolling run with no current seat, a ResizeObserver error, and the invitation's note. Round 2 is building.
+- **glass-ui 11.2.1 is published** (the second attempt, `wf_8772e377-651`, from 16:38 to about 17:38).
+  - The release: tag v11.2.1 (tag object `483db65a9`, 17:20:23) on `fd26daf23`; ci.yml 47932400303 green; release.yml 47932987382, latest with provenance.
+  - The tarball: integrity `sha512-VzjC+E3d…gqEFw==`, shasum `4ca5870f`, 3,274,331 B unpacked. next and release-10 are unchanged.
+  - The battery: part 4 of the exits gate reran green in all four projects with 11.2.0's counts. The narrowed read still fails a moving leg (`leg-check.mjs`).
+  - deploy-demo 47933674558 deployed nothing on attempt 1, because npm wasn't yet showing latest within its polls. Attempt 2 deployed v11.2.1 to glass.babb.dev.
+  - Merged into local master at `d53270d89`. Master is not pushed and is 456 commits ahead of origin. The independent publish check is clean.
+- **The letters went at about 17:40** to the four live sites. Each got a file in `~/.dev-logs/glass-1121/letters-1121/`: the desk (`invitation.txt`, which also holds the tracker's letters), Home Assistant (`ha.txt`), gaggle (`gaggle.txt`) and sci-report-fb (`sci-report.txt`).
+  - Part three's three replacement sentences went into part two's text before sending.
+  - Two lines I wrote in the covering messages were wrong, and each got a correction. To gaggle I had said the views dock gains the capsule; it gains the dwell wait. To Home Assistant I had mentioned a range slider; the house has none.
+  - **Owed when their sessions appear:** atlas, value.js, keyframes, fourier, daraksha, scaena and color, each from the three SITES.md files.
+- **17:40, the API lane resumed** (`wf_c8ad8a56-df0`, at m1api-critic-2) in the release's seat. Glass holds 3: the tenth pass, the centring lane and the API lane. The desk holds 3. T-17 stays paused.

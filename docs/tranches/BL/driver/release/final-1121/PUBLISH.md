@@ -220,3 +220,185 @@ Result of step 3: **fail**, one regression (3d, 3e). The seat stops here.
   and the scripts.
 - No server, browser or script of this seat is running (checked at 16:32). Two `vite preview`
   servers on port 4180 belong to another session and were left. Nothing was pushed.
+
+## The second attempt
+
+The release seat, 2026-12-07, from 16:38:53 to 17:34 (EST, from `date`). Model: claude-opus-5-5,
+asserted at the start. The brief is the orchestrator's of 16:40: the cure is one commit on
+release/11.2.1, `fd26daf23` over `72e05af35`, which changes only
+`tests-visual/release-11-1-1-reduce.spec.ts` (each part's clock is read leg by leg, and the
+`outline-color` leg alone may keep a clock). The sections above are the first attempt's and stand
+as written. Logs and scripts: `~/.dev-logs/glass-1121/rel-final/` (`steps.log` from the line
+"second attempt"). Every browser run went through `~/.claude/guard/guarded` with an explicit
+`--timeout`; none was refused. The kernel zone read 502,808 raw elements at 16:38:52 and 516,464
+at 17:32:30.
+
+**11.2.1 is on npm as `latest`, with provenance, and the demo is deployed from CI.** release/11.2.1
+is merged into master; master is not pushed.
+
+### Step 1. Check (16:39:14 to 16:39:16)
+
+- `/Users/mkbabb/Programming/.glass-release-1121` on `release/11.2.1` at
+  `fd26daf23f01683234d53e43a9823f10fd285706`, one parent, `72e05af35`; `git diff --name-only
+  HEAD^ HEAD` is the reduce spec alone; `git status --porcelain` empty.
+- `git ls-remote origin`: no `refs/heads/release/11.2.1`, no `v11.2.1` (newest `v11.2.0`). No
+  local `v11.2.1`.
+- npm: `latest` 11.2.0, `next` 11.2.0-rc.5, `release-10` 10.1.6.
+- `package.json` 11.2.1, `.bundle-ratchet` 3274331; 128 commits over `v11.2.0`.
+
+Result: pass.
+
+### Step 2. Private paths and ids (16:39:31 to 16:40)
+
+`git log -p --binary v11.2.0..HEAD` (`step2b-show.txt`, 18,462 lines) and the 128 messages
+(`step2b-messages.txt`), all by Mike Babb. `fd26daf23` read whole: the spec, 18 lines in and 2 out,
+and a message with no hit.
+- `O41`, `O62`, `daraksha-*.png` over diffs and messages: no hit. `daraksha`, `/Users/`,
+  `.dev-logs`, `docs/tranches`: the one `.gitignore` context line already on v11.2.0, not added.
+- The register lint over the messages and CHANGELOG's 11.2.1 section (unchanged, byte for byte
+  the first attempt's `step2-changelog-1121.md`): no hit.
+- The id patterns (`id-codes.pattern`, `id-words.pattern`): the same one message as the first
+  attempt, recorded and not rewritten: `23b08e18f`, "As 3c24e5b4c on
+  inbound/atlas-fixes-on-11.1.0, unchanged." The other word hits are `sites` in prose.
+
+Result: pass, with the one message recorded.
+
+### Step 3. The battery on `fd26daf23`
+
+`fd26daf23` changes no file in `src/`, `demo/`, `tests/`, the package or the build, so the first
+attempt's reads on `72e05af35` stand for them and were not run again: demo:dist:build, typecheck,
+build, vitest (362 files, 3,168 passed, 5 expected fail), verify:package (CLEAN, ratchet
+3,274,331), test:browser (6 files, 59 passed), the three pixel floors, the demo probe and
+gate:exits parts 1 to 3 in all four projects (3a, 3b, 3c and 3f above).
+
+**Part 4, again** (`chain-b4.sh`, chain-b.sh's part-4 lines; `tests-visual/.rel-exits.config.ts`
+over `.rel-vite.config.ts` from `driver/private-vite-cache/`, cache `rel-final/vite-cache-final2`;
+`GLASS_UI_DEMO_OWN=1` on a free port; `--workers=1`; Chromium `guarded --timeout 60`, WebKit
+`guarded --exclusive webkit --timeout 60`; 16:41:32 to 17:16:32). The WebKit parts waited about 13
+and 18 minutes for the machine-wide WebKit lock, which other sessions' runs held.
+
+| project | 11.2.0's part 4 | this head | rc |
+| --- | --- | --- | --- |
+| chromium-phone | 17 passed, 1 skipped | 17, 1 (16:41:32 to 16:42:30) | 0 |
+| chromium-desktop | 18, 0 | 18, 0 (to 16:43:27) | 0 |
+| webkit-phone | 16, 2 | 16, 2 (to 16:57:11) | 0 |
+| webkit-desktop | 18, 0 | 18, 0 (to 17:16:32) | 0 |
+
+Each report (`x2-*-4.json`) equals 11.2.0's (`glass-1120/rel-final/x-*-4.json`) on expected and
+skipped, with 0 unexpected, 0 flaky and no retry. "still · a Slider holds still under reduced
+motion" passed in all four.
+
+**The cure still catches a moving leg** (`leg-check.mjs`, `guarded --timeout 10`, 16:41:08 to
+16:41:15, rc 0). Vite served the release worktree on the private cache (port 63894); one headless
+Chromium (the default shell) opened the reduce harness under Reduce Motion at 1440 by 900 and ran
+the cell's read and zero test (the spec's code at `fd26daf23`, types removed). Nothing in the repo
+changed; each case's style was injected into the page and removed after.
+
+| case | the part's legs | zero test |
+| --- | --- | --- |
+| as served | root `color 0s`, track `outline-color 0.1s`, fill three legs at `0s`, plate `background-color 0s`, thumb `outline-color 0.1s` | true on every part |
+| track | `outline-color 0.1s, background-color 0.1s` | false |
+| thumb | `outline-color 0.1s, transform 0.15s` | false |
+| track | `all 0.1s` | false |
+| root | `opacity 0.2s` | false |
+| plate | `background-color 0.1s` | false |
+| fill | `outline-color 0.1s` alone | true |
+
+A leg other than `outline-color` with a clock fails the cell; the ring's leg alone passes. The
+server stopped with the probe and the port was free after.
+
+Result of step 3: pass, with no regression.
+
+### Step 4. Publish
+
+- **The branch.** `ssh-add ~/.ssh/id_rsa`, then `git -C /Users/mkbabb/Programming/.glass-release-1121
+  push origin HEAD:release/11.2.1`, 17:16:59 to 17:17:05: `[new branch]` at `fd26daf23`.
+  **ci.yml run 47932400303** on `fd26daf23` (push), 22:17:12Z to 22:20:07Z: success (npm ci,
+  typecheck, demo:dist:build, build, test).
+- **The tag.** The two wrappers removed at 17:20:17 (`.rel-vite.config.ts`,
+  `tests-visual/.rel-exits.config.ts`); the tree clean; `package.json` 11.2.1;
+  `dist/index.d.ts` present; HEAD = origin's `release/11.2.1` = `fd26daf23`; no `v11.2.1` on
+  either side; no process of the tree running. At 17:20:23,
+  `git -C /Users/mkbabb/Programming/.glass-release-1121 tag -a v11.2.1 -m "glass-ui v11.2.1"`
+  (release.sh's message, its line 67): tag object `483db65a9f8c83d37c10af67f23d52cb46f25eac`,
+  commit `fd26daf23f01683234d53e43a9823f10fd285706`. `git push origin v11.2.1`, 17:20:23 to
+  17:20:25; `ls-remote` shows both.
+- **release.yml run 47932987382** on `v11.2.1`, 22:20:27Z to 22:24:12Z: success on every step
+  (tag matches version, typecheck, build, verify packed package, demo dist build, test, OIDC npm,
+  dist-tag, publish). The dist-tag step: "publishing 11.2.1 as latest (registry latest:
+  11.2.0)", as `node scripts/dist-tag.mjs 11.2.1 11.2.0` gives here. Publish: `npm publish
+  --ignore-scripts --access public --provenance --tag "latest"`; 929 files; "Signed provenance
+  statement with source and build information from GitHub Actions"; transparency log
+  https://search.sigstore.dev/?logIndex=4288967399; "+ @mkbabb/glass-ui@11.2.1" at 22:24:08Z.
+- **The registry** (`registry-wait.sh 11.2.1`, under `guarded --light`; the document's time for
+  11.2.1 is 2026-12-07T22:29:17.721Z):
+  - integrity `sha512-VzjC+E3d0akG3xbDXRE7CgrWqsU01MNMVUV3BqHccStPfIyKBahrd44YGzqoTvjKcfw5sL6Sgi2EDjfZ2gqEFw==`;
+  - shasum `4ca5870f4c436a6fd291697784f41656ff0b1906`;
+  - dist-tags: `latest` 11.2.1, `next` 11.2.0-rc.5, `release-10` 10.1.6 (none changed by hand);
+  - attestations: npm publish v0.1 and SLSA provenance v1 (`rel-final/attestations.json`).
+- **The tarball URL** `https://registry.npmjs.org/@mkbabb/glass-ui/-/glass-ui-11.2.1.tgz`
+  answered 200 at 17:29:29. Downloaded (`rel-final/registry-tgz/`): sha1 and sha512 equal the
+  document's shasum and integrity; 929 entries, 3,274,331 B unpacked (the ratchet's figure),
+  1,180,562 B tarball; its `package.json` reads 11.2.1.
+- **deploy-demo.yml run 47933674558** (workflow_run after the release).
+  - Attempt 1, 22:24:16Z to 22:29:35Z, concluded success and deployed nothing. Its release-line
+    step polled npm 20 times from 22:24:25Z to 22:29:16Z and read `latest` 11.2.0 each time,
+    then warned "npm never showed 11.2.1 as latest (latest: 11.2.0): nothing was deployed.
+    Re-run, or dispatch with this tag once the registry catches up." The registry document's
+    time for 11.2.1 is one second after the last poll.
+  - At 17:30:14, with npm `latest` reading 11.2.1, `gh run rerun 47933674558`. Attempt 2, to
+    22:32:09Z: success. "npm latest = 11.2.1: deploying v11.2.1"; it checked out and built
+    `fd26daf23` (`TAG: v11.2.1`), deployed to Cloudflare Pages
+    (https://a5ac043a.glass-8m7.pages.dev), and read back "lineage PASS: a Production
+    deployment references fd26daf." and "served-build PASS: https://glass.babb.dev/ serves the
+    built asset set" (the icons at their root names, a 404 no-store root miss).
+  - The run used the workflow file on origin's master (`468f382cf`), as a workflow_run run does,
+    so the build step's two new checks from 11.2.1 (`_redirects`, `icons/404.html`) did not run
+    as steps; the served-build read covers the icons and the root miss. They run from the next
+    deploy after master is pushed. Nothing was deployed from this Mac.
+
+Result: pass. 11.2.1 is on npm as `latest` with provenance.
+
+### Step 5. Merge (17:32:40 to 17:32:41)
+
+In the main checkout (`master` at `a0658f98a`, no operation in progress, nothing staged; its four
+modified record files and its 2,156 untracked files overlap none of the 197 paths release/11.2.1
+changes from the merge base `8c931641b`, and master changed none of those paths since):
+`git -C /Users/mkbabb/Programming/glass-ui merge --no-ff release/11.2.1 -m "Merge
+release/11.2.1 (v11.2.1) into master"`, rc 0, no conflict. Merge commit `d53270d89` (parents
+`a0658f98a` and `fd26daf23`); outside `docs/`, master now equals release/11.2.1; `docs/precepts`
+at `576ef9d`. The four modified record files stay modified. **master is not pushed**: 456 commits
+ahead of `origin/master`, held for the owner.
+
+Result: pass.
+
+### The letters (main checkout, not committed)
+
+In the three landing parts' `SITES.md`, the opening sentence said the letters go once 11.2.1 is
+published on `latest`, and not before. Each now says 11.2.1 is published on `latest`
+(2026-12-07), so they can go: `land-1121/SITES.md` line 3, `land-1121-2/SITES.md` lines 3 and 4,
+`land-1121-3/SITES.md` lines 3 and 4 (the "and not before" clause on line 4 goes with it).
+Nothing else in them changed; part three's line 213, a letter's "once 11.2.1 and the paper rule
+are in" about a site's own move, stays. No letter was sent. `register-lint.pattern` finds nothing
+in the three files or in this section.
+
+### Left and deleted
+
+- Deleted at 17:33:17, logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`:
+  `rel-final/vite-cache-final2` (11 MB, this attempt's private Vite cache).
+- Removed from the release worktree before the tag: the two untracked wrappers. The pixel-floor
+  wrapper was not made this time.
+- Left: the release worktree `/Users/mkbabb/Programming/.glass-release-1121`, on
+  `release/11.2.1` at `fd26daf23`, clean; its ignored `dist/` and `dist-demo/` (built at
+  `72e05af35` in the first attempt, same inputs), `tests-visual/.cache/` and
+  `tests-visual/test-results/` hold the seats' build and run outputs, and `node_modules` is the
+  link to the main checkout's. `.glass-release-1120` (`release/11.2.0` at `8c931641b`) and
+  `.glass-release-1112` (`release/11.1.2` at `7d760cd54`) are listed and left. No archive tree
+  was made.
+- Kept in `~/.dev-logs/glass-1121/rel-final/` (7.5 MB): both attempts' logs, reports and
+  scripts; this attempt's `chain-b4.sh`, `leg-check.mjs` and `leg-check.json`, the `x2-*-4.json`
+  reports, the step 2 dumps (`step2b-*`), the CI, release and deploy watch logs and run logs, the
+  registry document and tarball, and the attestations.
+- No server, browser or script of this seat is running (checked at 17:33:21; port 63894 free).
+  The node listeners on 4180, 4191, 4192, 5591 and 5592 belong to other sessions. The pushes were
+  the branch and the tag; master was not pushed.

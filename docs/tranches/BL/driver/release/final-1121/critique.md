@@ -108,3 +108,142 @@ cut under Reduce Motion.
 - The next attempt needs part 4 of the exits gate green in all four projects on the cured head,
   besides the full battery.
 - The release worktree, `.glass-release-1120` and `.glass-release-1112` are left, as recorded.
+
+## The second publish check
+
+An independent checker, claude-opus-5-5 (asserted at the start), 2026-12-07 from 17:34:46 to
+17:38 EST (times from `date`). It ran no build, test or browser. It read git and `git
+ls-remote`, `gh run view`, the public registry (the document, the attestations and the
+tarball, fetched into the session scratchpad), the seat's logs in
+`~/.dev-logs/glass-1121/rel-final/` and the second attempt's section of `PUBLISH.md`.
+
+**Verdict: the record holds.** 11.2.1 is on npm as `latest`, with provenance, built from the
+tag's commit. The demo is deployed from CI, master holds the merge and is not pushed, and the
+seat left nothing running.
+
+### The commit, the branch and the tag
+
+- The release worktree is on `release/11.2.1` at `fd26daf23f01683234d53e43a9823f10fd285706`.
+  Its one parent is `72e05af35`, and `git diff --name-only 72e05af35 fd26daf23` is
+  `tests-visual/release-11-1-1-reduce.spec.ts` alone (18 lines in, 2 out). `package.json` reads
+  11.2.1 and `.bundle-ratchet` reads 3274331 at the commit. 128 commits over `v11.2.0`, each by
+  Mike Babb as author and committer.
+- `git ls-remote origin`: `refs/heads/release/11.2.1` is `fd26daf23`. `refs/tags/v11.2.1` is
+  the tag object `483db65a9f8c83d37c10af67f23d52cb46f25eac`, which peels to `fd26daf23`. The
+  local tag is the same object, annotated, tagger time 17:20:23 EST, message "glass-ui v11.2.1",
+  the form `release.sh` line 67 writes and `v11.2.0` carries. `origin/master` is still
+  `468f382cf`. The push logs show one new branch and one new tag.
+
+### The runs
+
+- **ci.yml 47932400303** (push, `release/11.2.1`, `fd26daf23`), 22:17:12Z to 22:20:07Z:
+  success. Its steps are npm ci, typecheck, demo:dist:build, build and test.
+- **release.yml 47932987382** (push, `v11.2.1`, `fd26daf23`), 22:20:27Z to 22:24:12Z: success
+  on all 13 steps, the tag check, the packed-package check, OIDC, the dist-tag choice and the
+  publish among them. The log reads "publishing 11.2.1 as latest (registry latest: 11.2.0)",
+  `npm publish --ignore-scripts --access public --provenance --tag "latest"`, 929 files, shasum
+  `4ca5870f4c436a6fd291697784f41656ff0b1906`, "Signed provenance statement with source and build
+  information from GitHub Actions", sigstore logIndex 4288967399, and "+ @mkbabb/glass-ui@11.2.1"
+  at 22:24:08Z.
+- **deploy-demo.yml 47933674558** (workflow_run, origin's master workflow file at `468f382cf`).
+  Attempt 1 concluded success with every build and deploy step skipped. Its 20th poll at
+  22:29:16Z still read `latest` 11.2.0, and the run ended on the warning "npm never showed 11.2.1
+  as latest ... Re-run". Attempt 2 (22:30:20Z to 22:32:08Z) ran every step to success. It checked
+  out `fd26daf23` with `TAG: v11.2.1`, logged "npm latest = 11.2.1: deploying v11.2.1" and
+  deployed `https://a5ac043a.glass-8m7.pages.dev`. It also logged "lineage PASS: a Production
+  deployment references fd26daf." and "served-build PASS: https://glass.babb.dev/ serves the
+  built asset set". The served-build read passed on its second try: the first had 64 asset files
+  not yet served. `https://glass.babb.dev/` answered 200 at 17:37. The rerun is the one the
+  workflow's own warning asks for, and nothing was deployed from this Mac.
+
+### The registry and the tarball
+
+- dist-tags: `latest` 11.2.1, `next` 11.2.0-rc.5, `release-10` 10.1.6. The time for 11.2.1 is
+  2026-12-07T22:29:17.721Z.
+- The version 11.2.1 has `gitHead` `fd26daf23f01683234d53e43a9823f10fd285706`, integrity
+  `sha512-VzjC+E3d0akG3xbDXRE7CgrWqsU01MNMVUV3BqHccStPfIyKBahrd44YGzqoTvjKcfw5sL6Sgi2EDjfZ2gqEFw==`,
+  shasum `4ca5870f4c436a6fd291697784f41656ff0b1906`, fileCount 929, unpackedSize 3,274,331 and
+  two signatures.
+- Attestations: npm publish v0.1 and SLSA provenance v1. Both subjects carry the sha512
+  `5738c2f8...0a8417`, which is the integrity decoded. The provenance names workflow
+  `.github/workflows/release.yml` at `refs/tags/v11.2.1`, the resolved dependency
+  `git+https://github.com/mkbabb/glass-ui@refs/tags/v11.2.1` with `gitCommit`
+  `fd26daf23f01683234d53e43a9823f10fd285706`, and the invocation
+  `actions/runs/47932987382/attempts/1`. Its tlog entry is logIndex 4288967399. The document is
+  equal to the seat's `attestations.json`.
+- The tarball URL answered 200 with 1,180,562 B. Its sha1 and sha512 equal the shasum and
+  integrity. It holds 929 entries summing to 3,274,331 B, and its `package/package.json` reads
+  `@mkbabb/glass-ui` 11.2.1.
+- Against the battery's pack (`a-5-verify-package.log`, on `72e05af35`): the battery's
+  unpacked bytes are 3,274,331, the same. The published `dist/` is byte for byte the release
+  worktree's `dist/` (`diff -rq`, no difference). That `dist/` holds 925 files, and with
+  `LICENSE`, `package.json`, `MIGRATION.md` and `README.md` that makes 929. The compressed
+  tarball is 238 B larger than the battery's local pack (1,180,324 B). With the contents equal,
+  that is the gzip of a different npm.
+- CHANGELOG: the package ships none. `files` is `["dist", "MIGRATION.md"]`, and 11.2.0's
+  tarball (927 entries) has none either. So the 11.2.1 section was read at the tag's commit
+  instead. "## 11.2.1 — 2026-12-07" is on top at line 3. The section runs 580 lines to
+  "## 11.2.0", is equal to the seat's `step2-changelog-1121.md`, and `fd26daf23` leaves
+  `CHANGELOG.md` unchanged.
+
+### Step 3's part 4 and the leg check
+
+- `x2-*-4.json` all have `rootDir` `/Users/mkbabb/Programming/.glass-release-1121/tests-visual`
+  and the wrapper config. Their counts equal 11.2.0's `x-*-4.json`: chromium-phone 17 and 1
+  skipped, chromium-desktop 18, webkit-phone 16 and 2 skipped, webkit-desktop 18. Each has 0
+  unexpected and 0 flaky. "still · a Slider holds still under reduced motion" (line 482)
+  passed on its first try in each. `chain-b4.sh` uses 11.2.0's part-4 grep, `(site|fade|fold|mark|press|still) · `,
+  with `--workers=1`, WebKit under `guarded --exclusive webkit`. `b2-summary.txt` records the
+  head `fd26daf23` and rc 0 for all four runs.
+- `leg-check.mjs` carries the spec's read and zero test as at `fd26daf23`. `leg-check.json`
+  has seven cases, each `ok`. The served page passes. A second leg with a clock on the track
+  (`background-color`) or the thumb (`transform`), `all` on the track, `opacity` on the root and
+  `background-color` on the plate each fail the zero test. `outline-color` alone on the fill
+  passes. The spec's diff matches: the property and duration lists are paired as CSS repeats
+  them, and only `outline-color` is exempt.
+
+### Master
+
+`master` is at `d53270d89`, "Merge release/11.2.1 (v11.2.1) into master", with parents
+`a0658f98a` and `fd26daf23`. Its reflog entry is at 17:32:40. There is no `MERGE_HEAD`. `git
+diff release/11.2.1 master -- src package.json CHANGELOG.md tests tests-visual` is empty, and
+outside `docs/` the two are equal. `origin/master` and origin's `refs/heads/master` are both
+`468f382cf`, `d53270d89` is not on it, and master is 456 commits ahead, unpushed.
+
+### Private paths and ids
+
+I grepped `git log -p --binary v11.2.0..fd26daf23` (18,207 lines) for `O41`, `O62`, `daraksha`,
+`/Users/`, `.dev-logs`, `docs/tranches` and private addresses, on added lines and in messages.
+There was no hit. None of the 197 changed paths is under `docs/`. The one binary,
+`demo/public/icons/apple-touch-icon.png`, is the demo's 180 by 180 app icon. The one internal
+name in a message is the recorded one, `23b08e18f`'s "As 3c24e5b4c on
+inbound/atlas-fixes-on-11.1.0, unchanged."
+
+### What is left
+
+- The release worktree's `git status --porcelain --untracked-files=all` is empty. Neither
+  wrapper is there (`.rel-vite.config.ts`, `tests-visual/.rel-exits.config.ts`), nor the
+  first attempt's `.rel-pf.config.ts`. It has no upstream.
+  `.glass-release-1120` and `.glass-release-1112` are listed and left, as recorded.
+- `DELETED.tsv` has `vite-cache-final2` at 17:33:17, and the path is gone. `rel-final/` is
+  7.5 MB.
+- No process names the release worktree, `glass-1121`, the wrappers or the leg check, and ports
+  63894 and 63538 are free. There are five node listeners, none of them the seat's: the wedding
+  servers on 4180, 4191 and 4192 (started 17:01), and two in the wi8 worktree
+  (`.claude/worktrees/bl/dock/wi8/.m10-tip`), a preview on 5591 (16:31) and a dev server on 5594
+  (17:26). The record's 5592 is no longer listening.
+- The three landing parts' `SITES.md` differ from git only in their opening sentence, which now
+  says 11.2.1 is published on `latest` (2026-12-07). The other mentions of 11.2.1 in them say it
+  is out, or are about a site's own move (part three's line 213). The four record files that
+  were modified before the merge stay modified. `register-lint.pattern` finds nothing in the
+  second attempt's section of `PUBLISH.md` or in the lines added to the three files.
+
+### Notes, not blocking
+
+- The deploy ran origin master's `deploy-demo.yml`, so the two build checks 11.2.1 adds
+  (`_redirects`, `icons/404.html`) did not run as steps. The record says so, and the
+  served-build read covered the icons and the root miss.
+- The record cites the provenance's sigstore entry (4288967399). The publish attestation has its
+  own entry, 4288979044.
+- `PUBLISH.md` lists a listener on 5592 at 17:33. At 17:37 it was 5594, from the same wi8
+  worktree. Neither is the seat's.
