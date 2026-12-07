@@ -450,6 +450,13 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             row.removeAttribute("role");
             row.removeAttribute("aria-orientation");
         }
+        rove(seats);
+    }
+
+    /** One stop in a set: a seat that already holds focus keeps it (re-seating it to the
+     *  open seat mid-interaction would fight the user's own arrow keys), else the open
+     *  seat, else the first. */
+    function rove(seats: HTMLElement[]): void {
         if (seats.length === 0) return;
         const openIdx = openIndexOf(seats);
         const focusedIdx = seats.findIndex((seat) => seat.contains(document.activeElement));
@@ -470,16 +477,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         for (const child of region ? [...seatsOf(run), ...seatsOf(region)] : seatsOf(run)) {
             if (!isDeclaredSeat(child)) release(child);
         }
-        const seats = rovingSet(run);
-        if (seats.length === 0) return;
-        const openIdx = openIndexOf(seats);
-        // A seat that already holds focus keeps the stop — re-seating it to the open
-        // seat mid-interaction would fight the user's own arrow keys.
-        const focusedIdx = seats.findIndex((seat) => seat.contains(document.activeElement));
-        const stop = focusedIdx >= 0 ? focusedIdx : openIdx >= 0 ? openIdx : 0;
-        seats.forEach((seat, idx) => {
-            writeStop(seat, idx === stop ? 0 : -1);
-        });
+        rove(rovingSet(run));
     }
 
     function moveTo(seats: HTMLElement[], idx: number): void {

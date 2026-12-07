@@ -320,13 +320,7 @@
     }
     /* The corner. Inside a parent the inset is the inset; only a dock fixed to the
        window adds the safe area (C2-12), and it adds the side its corner is on in the
-       page's direction. */
-    .glass-dock[data-preset="controls"] {
-        --dock-safe-block-end: 0px;
-        --dock-safe-block-start: 0px;
-        --dock-safe-inline-end: 0px;
-        --dock-safe-inline-start: 0px;
-    }
+       page's direction. Elsewhere the safe area reads its 0px fallback. */
     .glass-dock[data-preset="controls"][data-within="viewport"] {
         --dock-safe-block-end: env(safe-area-inset-bottom, 0px);
         --dock-safe-block-start: env(safe-area-inset-top, 0px);
@@ -338,15 +332,15 @@
         --dock-safe-inline-start: env(safe-area-inset-right, 0px);
     }
     .glass-dock[data-preset="controls"][data-corner^="bottom"] {
-        inset-block-end: calc(var(--dock-corner-inset) + var(--dock-safe-block-end));
+        inset-block-end: calc(var(--dock-corner-inset) + var(--dock-safe-block-end, 0px));
     }
     .glass-dock[data-preset="controls"][data-corner^="top"] {
-        inset-block-start: calc(var(--dock-corner-inset) + var(--dock-safe-block-start));
+        inset-block-start: calc(var(--dock-corner-inset) + var(--dock-safe-block-start, 0px));
     }
     .glass-dock[data-preset="controls"][data-corner$="end"] {
-        inset-inline-end: calc(var(--dock-corner-inset) + var(--dock-safe-inline-end));
+        inset-inline-end: calc(var(--dock-corner-inset) + var(--dock-safe-inline-end, 0px));
     }
     .glass-dock[data-preset="controls"][data-corner$="start"] {
-        inset-inline-start: calc(var(--dock-corner-inset) + var(--dock-safe-inline-start));
+        inset-inline-start: calc(var(--dock-corner-inset) + var(--dock-safe-inline-start, 0px));
     }
 }

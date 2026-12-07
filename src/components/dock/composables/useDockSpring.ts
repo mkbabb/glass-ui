@@ -82,17 +82,8 @@ export interface DockSpring {
      * settle (after `onSettle`), so an at-rest dock parks ZERO springs.
      */
     playTo(from: number, to: number, options: DockSpringPlayOptions): void;
-    /**
-     * Re-target the LIVE spring to `to` from its CURRENT `(value, velocity)`
-     * without recreating the loop (a mid-flight toggle — the interruptible
-     * re-seat `SpringProgress.set target` performs continuously). A no-op when
-     * no spring is live; call `playTo` to (re)start a parked handle.
-     */
-    retarget(to: number): void;
     /** True while a spring is running and not yet settled. */
     readonly live: boolean;
-    /** The live analytic velocity (0 when no spring is live). */
-    readonly velocity: number;
     /** Tear down any running spring (idempotent). */
     dispose(): void;
 }
@@ -188,20 +179,10 @@ export function useDockSpring(config: DockSpringConfig): DockSpring {
         requestFrame();
     }
 
-    function retarget(to: number): void {
-        // `set target` re-seats the closed form from the current `(value,
-        // velocity)`, so the mid-flight retarget is continuous by construction.
-        if (isLive()) spring!.target = to;
-    }
-
     return {
         playTo,
-        retarget,
         get live(): boolean {
             return isLive();
-        },
-        get velocity(): number {
-            return isLive() ? spring!.velocity : 0;
         },
         dispose,
     };

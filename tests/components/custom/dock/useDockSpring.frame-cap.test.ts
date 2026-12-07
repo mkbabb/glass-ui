@@ -125,11 +125,11 @@ describe("useDockSpring — each frame advances by its interval, held to one 30 
     it("runs a second reversal before any frame from the last frame painted", () => {
         const spring = useDockSpring(DOCK_SPRING);
         const values: number[] = [];
-        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
+        let velocity = 0;
+        spring.playTo(0, 1, { onFrame: (value, v) => ((velocity = v), values.push(value)) });
         frameAt(1008);
         frameAt(1016);
         const at = values.at(-1)!;
-        const velocity = spring.velocity;
 
         // Reversed at 1020, and back again at 1022, before the reversed episode's frame.
         now(1020);
@@ -146,11 +146,11 @@ describe("useDockSpring — each frame advances by its interval, held to one 30 
     it("runs a reversal's clock from the last frame the live spring painted", () => {
         const spring = useDockSpring(DOCK_SPRING);
         const values: number[] = [];
-        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
+        let velocity = 0;
+        spring.playTo(0, 1, { onFrame: (value, v) => ((velocity = v), values.push(value)) });
         frameAt(1008);
         frameAt(1016);
         const at = values.at(-1)!;
-        const velocity = spring.velocity;
 
         // The reversal arms 6 ms after that frame; the next frame comes 8 ms after it.
         now(1022);
@@ -165,11 +165,11 @@ describe("useDockSpring — each frame advances by its interval, held to one 30 
     it("moves in the frame a reversal is asked for from inside a frame callback", () => {
         const spring = useDockSpring(DOCK_SPRING);
         const values: number[] = [];
-        spring.playTo(0, 1, { onFrame: (value) => values.push(value) });
+        let velocity = 0;
+        spring.playTo(0, 1, { onFrame: (value, v) => ((velocity = v), values.push(value)) });
         frameAt(1008);
         frameAt(1016);
         const at = values.at(-1)!;
-        const velocity = spring.velocity;
 
         // A page's own frame callback, queued before the spring's, reverses the dock.
         const reversed: number[] = [];

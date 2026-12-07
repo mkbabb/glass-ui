@@ -23,15 +23,13 @@ describe("the collapsed face", () => {
         expect(rule).not.toMatch(/aspect-ratio/);
     });
 
-    // W-I.8 RU-112: master's second case ("carries no padding or box model of its own", so the
-    // 1:1 square held) in the redesign's form. A one-glyph face at or under the icon share is its
-    // floor, and square: its inline padding is the room the floor leaves the glyph at the share,
-    // never a fixed length (`0.5rem` made a 52 px face in a 40 px layer).
-    it("pads its glyph by the room its floor leaves it, so one glyph is square", () => {
-        expect(rule).toMatch(
-            /padding-inline:\s*calc\(\s*\(\s*var\(--dock-layer-height,\s*2\.5rem\)\s*-\s*var\(--dock-control-glyph-size\)\s*\)\s*\/\s*2\s*\);/,
-        );
-        expect(rule).not.toMatch(/padding-inline:\s*[\d.]+(rem|px|em);/);
+    // W-I.8 RU-112, revised by RU-140: a folded face has no inline padding of its own; its floor
+    // centres its content on both axes, so a one-glyph face is square in either orientation
+    // (atlas's 44 px span folds to 52 by 52, where RU-112's glyph-share padding made it 74 by 52).
+    it("has no inline padding of its own, and its floor centres its content on both axes", () => {
+        expect(rule).toMatch(/padding-inline:\s*0;/);
+        expect(rule).toMatch(/min-block-size:\s*var\(--dock-layer-height/);
+        expect(rule).toMatch(/justify-content:\s*center;/);
         expect(rule).not.toMatch(/box-sizing/);
     });
 });

@@ -346,8 +346,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         window.addEventListener("pointerup", onLongPressRelease, true);
         clearTimer();
         clearHoverIntent();
-        state.value = "pinned";
-        syncDerived();
+        setState("pinned");
     }
 
     function armLongPress(e: PointerEvent) {
@@ -380,8 +379,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         }
         if (deferred && !isQuiet() && state.value === "collapsed") {
             clearTimer();
-            state.value = "hover";
-            syncDerived();
+            setState("hover");
         }
     }
 
@@ -485,9 +483,15 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         (root, _, onCleanup) => {
             if (!root) return;
             root.addEventListener("pointerdown", onPressStart, true);
+            root.addEventListener("pointerdown", onTouchLift, true);
+            root.addEventListener("pointerup", onTouchLift, true);
+            root.addEventListener("pointermove", onPointerMoveInside);
             window.addEventListener("pointerdown", onAnyPressStart, true);
             onCleanup(() => {
                 root.removeEventListener("pointerdown", onPressStart, true);
+                root.removeEventListener("pointerdown", onTouchLift, true);
+                root.removeEventListener("pointerup", onTouchLift, true);
+                root.removeEventListener("pointermove", onPointerMoveInside);
                 window.removeEventListener("pointerdown", onAnyPressStart, true);
             });
         },
@@ -496,6 +500,10 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     );
 
     let prevState: DockState = state.value;
+    function setState(next: DockState) {
+        state.value = next;
+        syncDerived();
+    }
     function syncDerived() {
         if (getAlwaysExpanded()) {
             state.value = "pinned";
@@ -579,8 +587,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
                 if (pressHolds()) collapseTimer = setTimeout(lapse, 120);
                 return;
             }
-            state.value = "collapsed";
-            syncDerived();
+            setState("collapsed");
         }, tokenMs("--dock-linger", collapseDelay));
     }
 
@@ -604,8 +611,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
 
     function collapse() {
         if (getAlwaysExpanded()) {
-            state.value = "pinned";
-            syncDerived();
+            setState("pinned");
             return;
         }
         if (isCollapsing) return;
@@ -613,21 +619,18 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         clearTimer();
         clearHoverIntent();
         dismissedUnderPointer = pointerInside && state.value !== "collapsed";
-        state.value = "collapsed";
-        syncDerived();
+        setState("collapsed");
         isCollapsing = false;
     }
 
     function expand() {
         if (getAlwaysExpanded()) {
-            state.value = "pinned";
-            syncDerived();
+            setState("pinned");
             return;
         }
         clearTimer();
         clearHoverIntent();
-        state.value = "hover";
-        syncDerived();
+        setState("hover");
     }
 
     /* A FOLDED DOCK'S PERSISTENT END IS NOT ITS FACE. The hover wait opens a folded
@@ -694,10 +697,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         // A return mid-fold reverses it at once, with no intent wait (R-2, RU-6).
         if (isTransitioning?.value) {
             clearHoverIntent();
-            clearTimer();
-            pointerInside = true;
-            state.value = "hover";
-            syncDerived();
+            onMouseEnter();
+            setState("hover");
             return;
         }
         // A folded dock's persistent end is not its face: the wait drops on a persistent
@@ -712,15 +713,6 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         // Intent counts from the first real move and is not restarted by later ones.
         if (!hoverIntentTimer) startIntent();
     }
-    watch(
-        rootEl,
-        (root, _, onCleanup) => {
-            if (!root) return;
-            root.addEventListener("pointermove", onPointerMoveInside);
-            onCleanup(() => root.removeEventListener("pointermove", onPointerMoveInside));
-        },
-        { immediate: true, flush: "sync" },
-    );
     function onMouseEnter() {
         if (isQuiet() || pressOnly()) return;
         // Any re-entry cancels a running linger, a scrolled one included. An enter alone
@@ -746,8 +738,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
                         expandOnPressEnd ??= "hover";
                         return;
                     }
-                    state.value = "hover";
-                    syncDerived();
+                    setState("hover");
                 }
             }, intentMs());
         }
@@ -805,8 +796,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
                 expandOnPressEnd = "focus";
                 return;
             }
-            state.value = "hover";
-            syncDerived();
+            setState("hover");
         }
     }
 
@@ -841,13 +831,11 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         clearHoverIntent();
         if (lastPointerType === "touch") {
             // A tap opens by the clock and lingers from the lift (R-2, touch).
-            state.value = "hover";
-            syncDerived();
+            setState("hover");
             scheduleCollapse();
             return;
         }
-        state.value = "pinned";
-        syncDerived();
+        setState("pinned");
     }
     function onTouchLift(e: PointerEvent) {
         lastPointerType = e.pointerType;
@@ -862,19 +850,6 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
             }, 0);
         }
     }
-    watch(
-        rootEl,
-        (root, _, onCleanup) => {
-            if (!root) return;
-            root.addEventListener("pointerdown", onTouchLift, true);
-            root.addEventListener("pointerup", onTouchLift, true);
-            onCleanup(() => {
-                root.removeEventListener("pointerdown", onTouchLift, true);
-                root.removeEventListener("pointerup", onTouchLift, true);
-            });
-        },
-        { immediate: true, flush: "sync" },
-    );
 
 
     // --- keepOpen / release (ref-counted child holds) ---
@@ -953,15 +928,13 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     watch(isQuiet, (forceOpen) => {
         if (forceOpen) {
             clearTimer();
-            state.value = "pinned";
-            syncDerived();
+            setState("pinned");
             return;
         }
         // W-I.8 R-12 (RU-18): a dock that stops being always open (a one-seat controls
         // dock given a second seat) does not fold in that frame: it lingers like any
         // open dock, and folds as its collapse says.
-        state.value = "hover";
-        syncDerived();
+        setState("hover");
         if (!pointerInside) scheduleCollapse();
     });
 

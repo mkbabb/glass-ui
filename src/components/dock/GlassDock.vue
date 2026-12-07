@@ -89,7 +89,7 @@ const { startCollapsed, shape, orientation, alwaysExpanded, fitContent } =
    WebKit a tap does not focus a button, so the dock would never open (keyframes's
    transport). It rests open there, with its own writers quiet; a host that wants it folded
    on a phone gives it a `#collapsed` face, and a host's `expand()` and `collapse()` still
-   drive it (RU-127: atlas's rail on a touch tablet). */
+   drive it (RU-127: atlas's vertical dock on a touch tablet). */
 const slots = useSlots();
 const noHover = useMediaQuery("(hover: none)");
 const restsOpen = computed(() => noHover.value && !slots.collapsed);
@@ -305,9 +305,7 @@ const backdrop = props.backdropMode !== "live" ? null : (() => {
 
 const isTransitioning = ref(false);
 // RU-103: the plate's ink is sampled where the dock lands, not at each frame of its travel.
-watch(isTransitioning, (moving) => {
-    if (!moving) backdrop?.landed();
-});
+watch(isTransitioning, (moving) => moving || backdrop?.landed());
 const dockId = `glass-dock-${useId()}`;
 
 const {

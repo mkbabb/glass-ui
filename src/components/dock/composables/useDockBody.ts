@@ -404,13 +404,9 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             const r = rectOf(el);
             let t = regions.get(key);
             if (!t || t.el !== el) {
-                t = { el, key, cx: 0, cy: 0, w: 0, h: 0, x: { d: 0, v: 0 }, y: { d: 0, v: 0 }, tx: 0, ty: 0, clipped: false, fresh: !!layout };
-                t.cx = (r.l + r.r) / 2;
-                t.cy = (r.t + r.b) / 2;
                 // The size too: the edge carry reads the old box's edges, so a region first
                 // read with no size was carried by its centre on its first change.
-                t.w = r.r - r.l;
-                t.h = r.b - r.t;
+                t = { el, key, cx: (r.l + r.r) / 2, cy: (r.t + r.b) / 2, w: r.r - r.l, h: r.b - r.t, x: { d: 0, v: 0 }, y: { d: 0, v: 0 }, tx: 0, ty: 0, clipped: false, fresh: !!layout };
                 regions.set(key, t);
             }
             // Layout = what the box would be without our translate.
@@ -481,10 +477,10 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             const lw = o.vertical() ? child.offsetHeight : child.offsetWidth;
             // The box without the translate the loop wrote, relative to the run.
             const cr = bcr(child);
-            const tr = seats.get(child);
+            const t = seats.get(child);
             const rel = {
-                rx: cr.left - (tr ? tr.x.d : 0) - rr.left,
-                ry: cr.top - (tr ? tr.y.d : 0) - rr.top,
+                rx: cr.left - (t ? t.x.d : 0) - rr.left,
+                ry: cr.top - (t ? t.y.d : 0) - rr.top,
                 sx: run.scrollLeft,
                 sy: run.scrollTop,
                 w: cr.width,
@@ -492,7 +488,6 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 ox,
                 oy,
             };
-            const t = tr;
             if (!t) {
                 seats.set(child, { lx, ly, x: { d: 0, v: 0 }, y: { d: 0, v: 0 }, ...rel, lw, cw: { d: 0, v: 0 } });
                 ro?.observe(child);
@@ -807,11 +802,8 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             const room = roomChange && !postureChanged && !pendingLeaves.length;
             const seated = ((resized || room) && raf === null && !travelling) || !shown;
             if (reduce || seated) {
-                if (seated) {
-                    eq.d = eq.v = 0;
-                    u = uv = 0;
-                }
                 eq.v = 0;
+                if (seated) eq.d = u = uv = 0;
                 for (const q of quantities()) q.d = q.v = 0;
             }
             if (postureChanged || changed) {
@@ -871,20 +863,9 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
 
     function placeLeaves(plans: LeavePlan[]): void {
         for (const { p, g, x, y, w, h } of plans) {
-            const el = p.el;
-            el.style.inset = "auto";
-            el.style.insetInlineStart = "auto";
-            el.style.left = `${x}px`;
-            el.style.top = `${y}px`;
-            el.style.width = `${w}px`;
-            el.style.height = `${h}px`;
-            const ft = faces.find((f) => f.el === el);
-            if (ft) {
-                ft.placed = true;
-                ft.region = p.region;
-                ft.d0x = g.x.d;
-                ft.d0y = g.y.d;
-            }
+            Object.assign(p.el.style, { inset: "auto", insetInlineStart: "auto", left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
+            const ft = faces.find((f) => f.el === p.el);
+            if (ft) Object.assign(ft, { placed: true, region: p.region, d0x: g.x.d, d0y: g.y.d });
         }
     }
 
