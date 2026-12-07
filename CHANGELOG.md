@@ -165,7 +165,9 @@ has its own entry below:
 
 ### Reduced motion
 
-Under reduced motion a change fades in place and never cuts.
+Under reduced motion most changes now fade in place, over 150 ms at most, and nothing travels,
+grows or blurs. A few still change in one frame: glass's view transitions, a CardHeader's title
+and a Switch's thumb. A later release fades them.
 
 - **A Dialog or a Sheet fades over 150 ms.** It faded over 200 ms. The detented sheet's
   fade in place is on the same clock.
