@@ -578,7 +578,7 @@ The owner, item 70, 2026-12-06: "The currently deployed SVF view is a mess. The 
   - **Read on v11.2.0:** confirmed in the source. `.glass-chip[data-mode="selectable"]::after` (glass-chip.css:36-50) paints a radial gradient at 50% 50%, 120% by 140% of the box, from the accent band at 60% to clear at 72%, with `mix-blend-mode: plus-lighter`. On a wide pill the ends get less of it than the middle. Over a light surface plus-lighter clips at white, so the light theme reads even. release/11.2.1 changes only the static Chip's role (`d56c18929`), not the flood.
   - **Routed:** 11.2.1. A small lane builds it when the rings lane's seat frees: the flood reads even from end to end in both themes, and keeps the selected lift and its delayed fade. It lands with the sci70 lane.
 
-## 2026-12-07 08:44: Home Assistant on 11.2.0, the tripwires and the range ring (hassio-config-53)
+## 2026-12-07 09:22: Home Assistant on 11.2.0, the tripwires and the range ring (hassio-config-53)
 
 - **The day_menu tripwires** in the shadow root now pass as plain tests. The house deleted its own press handler and its `onInteractOutside`, and both `test.fails` in `day_menu.component.ts` are plain tests. With sheet_head they pass 12/12 in Chromium and 42/42 in WebKit (fix pass 6, same source). The house's release, apx/ui-r16 at `dc150766c`, runs on 11.2.0 exactly, with integrity and gitHead equal to the lock. This closes the tripwire read owed since rc.5.
 - **The range ring:** the house mounts no two-handle range slider. The plants fold's two-mark schedule strip is a `role="img"` drawing. So the house has no reading of the ring's keyboard path, and that read stays with glass's own witnesses (the rings lane, row 137).
