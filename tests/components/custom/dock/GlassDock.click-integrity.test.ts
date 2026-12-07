@@ -4,11 +4,16 @@
 // never a crossfade pane, so a press there that lands its click on the same control
 // passes. A full-layer press mid-morph is still swallowed.
 
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { defineComponent, h } from "vue";
 
 import GlassDock from "@glass/components/dock/GlassDock.vue";
+import DockTrigger from "@glass/components/dock/DockTrigger.vue";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@glass/components/menu";
 
 function mountDock() {
     const onFull = vi.fn();
@@ -270,6 +275,96 @@ describe("GlassDock click integrity — a capsule seat pressed as the dock opens
         await seat.trigger("pointerdown", { button: 0, clientX: 40, clientY: 10 });
         await seat.trigger("click");
         expect(onRun).not.toHaveBeenCalled();
+        wrapper.unmount();
+    });
+});
+
+// A seat that acts on the press itself, as glass's own menu and select triggers do, acts
+// before any click the guard holds. So while a hover opens a capsule dock and the pointer
+// stays where it stood, the root carries the race mark, under which the capsule takes no
+// pointer (capsule.css) and the press lands on the dock. A move off that spot is a new aim.
+// happy-dom computes no `pointer-events` from a stylesheet, so the cases read the capsule's
+// rule that sets it to `none` and ask whether the capsule matches it.
+const NO_POINTER =
+    readFileSync(resolve(process.cwd(), "src/components/dock/styles/capsule.css"), "utf8")
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .match(/([^{}]+)\{\s*pointer-events:\s*none;\s*\}/)?.[1]
+        ?.trim() ?? "";
+
+describe("GlassDock click integrity — a capsule menu seat as a hover opens the dock", () => {
+    afterEach(() => {
+        document.body.innerHTML = "";
+    });
+
+    async function openedMidMorph(by: "hover" | "press") {
+        const dockRef = { value: null as null | { expand: () => void; collapse: () => void } };
+        const Host = defineComponent({
+            setup() {
+                return () =>
+                    h(
+                        GlassDock,
+                        {
+                            collapse: "closed",
+                            ref: (r: unknown) => (dockRef.value = r as typeof dockRef.value),
+                        },
+                        {
+                            default: () => [h("button", { "data-testid": "run" }, "Run")],
+                            capsule: () =>
+                                h(DropdownMenu, null, () => [
+                                    h(
+                                        DockTrigger,
+                                        { for: "dropdown", "data-testid": "menu-seat", "aria-label": "Music" },
+                                        () => "M",
+                                    ),
+                                    h(DropdownMenuContent, null, () =>
+                                        h(DropdownMenuItem, null, () => "Play"),
+                                    ),
+                                ]),
+                            collapsed: () => h("span", { "data-testid": "face" }, "Face"),
+                        },
+                    );
+            },
+        });
+        const wrapper = mount(Host, { attachTo: document.body });
+        await new Promise((resolve) => setTimeout(resolve, 30));
+        const root = wrapper.get<HTMLElement>(".glass-dock").element;
+        await wrapper.get(".glass-dock").trigger("pointermove", { clientX: 40, clientY: 10 });
+        if (by === "hover") dockRef.value!.expand();
+        else wrapper.get<HTMLElement>(".dock-layer--summary").element.click();
+        await wrapper.vm.$nextTick();
+        expect(root.classList.contains("expanded")).toBe(true);
+        root.setAttribute("data-morphing", "");
+        const seat = wrapper.get<HTMLElement>("[data-testid='menu-seat']").element;
+        const capsule = seat.closest(".dock-capsule")!;
+        return { wrapper, root, capsule, dockRef };
+    }
+
+    it("takes the capsule off the pointer while it stays where the hover opened the dock", async () => {
+        const { wrapper, root, capsule } = await openedMidMorph("hover");
+        expect(NO_POINTER).not.toBe("");
+        expect(capsule.matches(NO_POINTER)).toBe(true);
+        root.removeAttribute("data-morphing");
+        expect(capsule.matches(NO_POINTER)).toBe(false);
+        wrapper.unmount();
+    });
+
+    it("gives the capsule back once the pointer moves to aim", async () => {
+        const { wrapper, capsule } = await openedMidMorph("hover");
+        await wrapper.get(".glass-dock").trigger("pointermove", { clientX: 43, clientY: 12 });
+        expect(capsule.matches(NO_POINTER)).toBe(true);
+        await wrapper.get(".glass-dock").trigger("pointermove", { clientX: 48, clientY: 10 });
+        expect(capsule.matches(NO_POINTER)).toBe(false);
+        wrapper.unmount();
+    });
+
+    it("leaves the capsule live when a press opened the dock, and as the dock folds", async () => {
+        const pressed = await openedMidMorph("press");
+        expect(pressed.capsule.matches(NO_POINTER)).toBe(false);
+        pressed.wrapper.unmount();
+        const { wrapper, capsule, dockRef } = await openedMidMorph("hover");
+        dockRef.value!.collapse();
+        await wrapper.vm.$nextTick();
+        expect(capsule.matches(NO_POINTER)).toBe(false);
         wrapper.unmount();
     });
 });

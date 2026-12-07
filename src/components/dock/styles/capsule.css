@@ -188,6 +188,13 @@
         visibility: hidden;
     }
 
+    /* While a hover opens the dock and the pointer stays where it stood, the capsule takes
+       no press: its seats come in under a pointer aimed at the folded dock, so the press
+       lands on the dock (`data-press-race`, useDockClickIntegrity). */
+    .glass-dock[data-capsule][data-morphing][data-press-race] > .dock-controls > .dock-capsule {
+        pointer-events: none;
+    }
+
     /* Folded and still, the root takes the plates' corner (morph.css draws a capsule-less
        folded card or rounded dock as a circle), so the cast it draws is the plates' shape
        and the first frame of a morph keeps it. */

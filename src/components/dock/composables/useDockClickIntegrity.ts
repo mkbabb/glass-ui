@@ -48,6 +48,13 @@
 // caused races only a press at the pointer's flip position: one the pointer travelled
 // more than `REAIM_PX` from there to make was re-aimed.
 //
+// THE CAPSULE'S RACE. The guard holds only a click, and a seat that acts on the press
+// itself (a menu or a select trigger) acts on the `pointerdown`. The capsule is hidden
+// while folded and comes in under the pointer at nothing, so while a hover-opened dock
+// morphs and the pointer has not moved from its flip position, the root carries
+// `data-press-race` and the capsule takes no pointer (capsule.css): the press lands on
+// the dock. The pointer's first move past `REAIM_PX` lifts the mark, and so does a fold.
+//
 // This makes the consumer's interim arms (the `@touchend.prevent` +
 // 320ms capture-phase guard keyed off the exposed `expanded` ref) UNNECESSARY: the
 // guard lives inside GlassDock. The exposed `expanded` ref STAYS exposed (a
@@ -118,9 +125,17 @@ export function useDockClickIntegrity(
     let lastClickAt = -Infinity;
     let flipByPress = false;
     let flipped = false;
+    // Whether the root carries the race mark (THE CAPSULE'S RACE, above).
+    let raced = false;
+
+    function markRace(on: boolean): void {
+        raced = on;
+        rootEl.value?.toggleAttribute("data-press-race", on);
+    }
 
     function onPointerMove(event: PointerEvent): void {
         pointerAt = { x: event.clientX, y: event.clientY };
+        if (raced && reAimed(event)) markRace(false);
     }
 
     function onPointerUp(event: PointerEvent): void {
@@ -208,6 +223,7 @@ export function useDockClickIntegrity(
         flipAt = pointerAt;
         // The flip runs in the watcher flush after the click that caused it.
         flipByPress = now() - lastClickAt < 100;
+        markRace(!flipByPress && !!flipAt);
         settleDeadline = now() + MORPH_SETTLE_MS;
         clearSettleTimer();
         // A timer is NOT strictly needed for the decision (the click handler reads the
@@ -253,6 +269,7 @@ export function useDockClickIntegrity(
     }
 
     watch(visualExpanded, (expanded, wasExpanded) => {
+        if (!expanded) markRace(false);
         if (wasExpanded && !expanded && pressTarget && pressPointer !== null) {
             armPressKeepalive(pressTarget);
         }
