@@ -384,7 +384,8 @@ function constraintOf(root: HTMLElement, axis: Axis): string {
  * (through a morph, a hit on the root, the layers or the panes alone is the morph's own
  * frame and captures nothing), on a MutationObserver record in either pane, through a
  * morph on a window resize that changes the window's length on the morph axis (in the
- * resize step, before the frame's layout), and once fonts are ready.
+ * resize step, before the frame's layout), and, on a page with no ResizeObserver, once
+ * fonts are ready.
  *
  * A WINDOW RESIZE CAPTURES ONLY THROUGH A MORPH, AND ONLY ON THE MORPH AXIS. At rest the
  * posture's endpoint is the root's own box, which is observed, as is the parent a host
@@ -772,7 +773,14 @@ export function useDockExpandedSize(
     };
     if (typeof window !== "undefined") window.addEventListener("resize", onResize);
 
-    const fonts = typeof document !== "undefined" ? document.fonts : undefined;
+    // A web font that lands resizes the seats, the panes and the root, which the
+    // observer sees. Only a page with no ResizeObserver waits on the fonts: in Chromium
+    // reading `document.fonts.ready` lays the page out, and on a page still mounting
+    // that layout was the dock's longest forced one.
+    const fonts =
+        typeof document !== "undefined" && typeof ResizeObserver === "undefined"
+            ? document.fonts
+            : undefined;
     if (fonts) void fonts.ready.then(() => !disposed && capture());
 
     onScopeDispose(() => {
