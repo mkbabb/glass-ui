@@ -46,7 +46,9 @@ has its own entry below:
   (`popovertarget`) on a capsule seat is the page's to hold open or hide. Focus on a
   capsule seat, or inside what it opened, moves to the folded face, and Escape on a
   capsule seat folds the dock and moves focus there. A capsule seat pressed as the dock
-  folds keeps its click, as a run seat does. The capsule holds any number of seats; where
+  folds keeps its click while it stays under the pointer, as in 11.2.0, and a press that
+  starts on a capsule seat while a hover is still opening the dock is dropped, as one on a
+  run seat is. The capsule holds any number of seats; where
   the run and the capsule outgrow the open dock, the run gives way and scrolls. A dock
   with a capsule needs a folded face of its own: a `collapsed` face or a persistent seat.
   The capsule alone no longer puts `data-persistent` on the root.
@@ -54,11 +56,12 @@ has its own entry below:
 - **A capsule dock keeps its own corners under a site's corner.** A `border-radius` set
   on `.glass-dock` stays on the dock's root. The dock's own plate and the capsule's plate
   take the dock's corner at rest, folded and through the morph, for every shape, so the
-  seam end stays round where a 999px host corner made it square. A rounded or card
-  capsule dock no longer steps its corners in one frame as it folds and opens, while its
-  seats fit or its run sits at its start: on a card the capsule buds from the corner the
-  folded dock shows. Its stylesheet is smaller too: its plate runs the dock's own cut-cap
-  keyframes.
+  seam end stays round where a 999px host corner made it square. On a rounded or card
+  capsule dock whose seats fit or whose run sits at its start, the capsule buds from the
+  corner the folded dock shows, so the first frame of an open and the last of a fold step
+  less at the dock's trailing end; a smaller step at its leading corner, and a line where
+  the capsule parts, remain. Its stylesheet is smaller too: its plate runs the dock's own
+  cut-cap keyframes.
 
 - **A mouse press between the seats of a dock's run or a layer's face leaves focus where
   it was.** Before, it focused the run or the layer's face, and a key after it drew a
