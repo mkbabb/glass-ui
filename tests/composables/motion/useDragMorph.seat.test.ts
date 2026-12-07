@@ -99,4 +99,18 @@ describe("useDragMorph: the release seat", () => {
         expect(onSnap.mock.calls).toEqual([["b"]]);
         stop();
     });
+
+    it("lets an owner's choice made while the surface still travels win over the drag's", async () => {
+        const { el, base, onSnap, stop } = fixture(() => {});
+        el.dispatchEvent(event("pointerdown", CENTERS.a));
+        el.dispatchEvent(event("pointermove", CENTERS.a + 120));
+        el.dispatchEvent(event("pointerup", CENTERS.a + 120));
+        await wait(40);
+        // A click on the third option: the owner's model moves the base there.
+        base.by = CENTERS.c - CENTERS.a;
+        await wait(1500);
+        expect(onSnap).not.toHaveBeenCalled();
+        expect(el.style.transform).toBe("");
+        stop();
+    });
 });

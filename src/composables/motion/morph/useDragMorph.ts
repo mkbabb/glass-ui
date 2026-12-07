@@ -234,6 +234,22 @@ export function useDragMorph<V = string>(
         const base = axisOf() === "y" ? box.top + box.height / 2 : box.left + box.width / 2;
         if (Math.abs(base - dragOrigin.value) >= 0.5) {
             dragOrigin.value = base;
+            // A base that moves onto another target after the release and before the
+            // commit is the owner's newer choice (a click or a write while the fling
+            // flies): it wins, and the fling chooses nothing. A reflow moves the base and
+            // every target together, so the base still sits on the start's target: no
+            // choice.
+            if (
+                !committed &&
+                hasGestured &&
+                !dragging.value &&
+                spring &&
+                nearestValue(base) !== startValue
+            ) {
+                committed = true;
+                hasGestured = false;
+                spring.target = base;
+            }
             answered = committed;
             if (spring) place(spring.value);
         }
@@ -359,6 +375,7 @@ export function useDragMorph<V = string>(
     // commit `onSnap` spuriously (the mount is settled + not dragging).
     let committed = false;
     let hasGestured = false;
+    let startValue: V | null = null;
 
     // The kf Draggable — the pointer-capture follow + velocity-window + the C¹
     // fling + the NATIVE snap (kf 5.1.0 `DragOptions.snap`, see the header; no
@@ -470,6 +487,7 @@ export function useDragMorph<V = string>(
         const box = el.getBoundingClientRect();
         const center = vertical ? box.top + box.height / 2 : box.left + box.width / 2;
         dragOrigin.value = center - held;
+        startValue = nearestValue(dragOrigin.value);
         grabOffset = (vertical ? e.clientY : e.clientX) - center;
         armDraggable(handle);
         // While dragging, the squish is live; on settle the watcher releases it
