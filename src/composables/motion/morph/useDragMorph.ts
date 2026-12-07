@@ -380,6 +380,7 @@ export function useDragMorph<V = string>(
     // re-binds the correct pointer axis.
     function reattach(): void {
         handleEl?.removeEventListener("pointerdown", onPointerDownCapture, true);
+        handleEl?.removeEventListener("click", onClickCapture, true);
         handleEl = null;
         detachDrag?.();
         detachDrag = null;
@@ -388,6 +389,7 @@ export function useDragMorph<V = string>(
         if (!node) return;
         handleEl = node;
         node.addEventListener("pointerdown", onPointerDownCapture, true);
+        node.addEventListener("click", onClickCapture, true);
         armDraggable(node);
     }
 
@@ -405,9 +407,31 @@ export function useDragMorph<V = string>(
         detachDrag = draggable.attach(node);
     }
 
+    // A press on a control inside the handle (a tab of a switcher whose whole list is the
+    // handle) that travels less than TAP_PX by its release is a tap on that control.
+    // Pointer capture sends the click it ends in to the handle, so the click goes on to the
+    // control, and the spring chooses nothing. Each press forgets the last tap, so a tap
+    // whose click never came sends nothing on.
+    const TAP_PX = 8;
+    let pressed: Element | null = null;
+    let tapped: Element | null = null;
+    let pressX = 0;
+    let pressY = 0;
+    const travelled = (e: PointerEvent): boolean =>
+        Math.hypot(e.clientX - pressX, e.clientY - pressY) >= TAP_PX;
+
+    function onClickCapture(click: MouseEvent): void {
+        const control = tapped;
+        tapped = null;
+        if (!control || click.target !== click.currentTarget) return;
+        click.stopPropagation();
+        control.dispatchEvent(new MouseEvent("click", click));
+    }
+
     // In the capture phase, so it runs before the Draggable's own listener seats the
     // spring through `transform`.
     function onPointerDownCapture(e: PointerEvent): void {
+        tapped = null;
         // A second pointer does not re-seat a gesture in flight.
         if (dragging.value) return;
         const handle = e.currentTarget as HTMLElement;
@@ -420,6 +444,10 @@ export function useDragMorph<V = string>(
         committed = false;
         hasGestured = true;
         following = true;
+        const control = e.target instanceof Element ? e.target.closest("button, [role]") : null;
+        pressed = control !== handle && handle.contains(control) ? control : null;
+        pressX = e.clientX;
+        pressY = e.clientY;
         // Lock first, so a selection glide in flight resolves to the settled box. A surface
         // the last gesture still draws off its base is taken where it is drawn.
         const vertical = axisOf() === "y";
@@ -437,12 +465,19 @@ export function useDragMorph<V = string>(
     // While held the surface is under the pointer, frame for frame: the Draggable aims the
     // spring at each move, and the spring is seated there at once. The release alone hands
     // the spring a velocity, so nothing jumps when the hand lets go.
-    function onFollow(): void {
+    function onFollow(e: PointerEvent): void {
+        if (pressed && travelled(e)) pressed = null;
         if (dragging.value && draggable?.dragging) spring?.snap();
     }
 
-    function onPointerUpCapture(): void {
+    function onPointerUpCapture(event: PointerEvent): void {
         if (!dragging.value) return;
+        tapped = event.type === "pointerup" && !travelled(event) ? pressed : null;
+        pressed = null;
+        if (tapped) {
+            committed = true;
+            hasGestured = false;
+        }
         // The kf Draggable already re-seated the spring from `(value,
         // releaseVelocity)` AND snapped it toward the nearest declared target on its
         // own pointerup (the native `DragOptions.snap` fling). We only flip the flag
@@ -501,6 +536,7 @@ export function useDragMorph<V = string>(
         following = false;
         held = 0;
         handleEl?.removeEventListener("pointerdown", onPointerDownCapture, true);
+        handleEl?.removeEventListener("click", onClickCapture, true);
         handleEl = null;
         detachDrag?.();
         detachDrag = null;
