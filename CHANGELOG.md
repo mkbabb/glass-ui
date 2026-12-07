@@ -20,7 +20,8 @@ has its own entry below:
   veil, and nothing in it samples a backdrop;
 - every focus ring is an outline in `--focus-ring-color` at full strength, and it fades in
   and out;
-- one Escape closes only the top layer, and marks the key for the page;
+- one Escape closes only the `Select`, `Popover`, menu, `Command` list or `Tooltip` on
+  top (a submenu closes with its menu), and marks the key for the page;
 - a tooltip stands above a popover, a Dialog and a toast (`--z-tooltip` is 170);
 - a glass `Dialog` over a light page is frosted halfway toward the card;
 - below 30rem a `Select`'s sheet opens clear of its trigger, names the field it sets, and
@@ -204,10 +205,13 @@ has its own entry below:
 
 ### Dialog, sheets and overlays
 
-- **One Escape closes only the top layer.** A `Select`, a `Popover` (opened by a click or
-  a hover), a menu, a submenu, a `Command` list and a `Tooltip` now mark the key handled
-  before any `window` listener on the page hears it, so a page panel that closes on an
-  unhandled Escape stays open, and a tooltip over a popover closes alone.
+- **One Escape closes only the `Select`, `Popover`, menu, `Command` list or `Tooltip` on
+  top.** A `Select`, a `Popover` (opened by a click or a hover), a menu, a submenu, a
+  `Command` list and a `Tooltip` now mark the key handled before any `window` listener on
+  the page hears it, so a page panel that closes on an unhandled Escape stays open, and a
+  tooltip over a popover closes alone. An Escape in a submenu closes its menu with it. A
+  glass `Dialog` or `Sheet` does not mark its Escape yet, so a page listener under one
+  still hears it.
 
 - **A tooltip stands above a popover, a Dialog and a toast.** `--z-tooltip` moves to 170,
   and a site element set on `var(--z-tooltip)` moves with it.
@@ -272,7 +276,7 @@ has its own entry below:
 
 - **Glass's focus rings are drawn in `--focus-ring-color` at full strength.** Before, most
   mixed the page's ink at 48 % and read about 2.6:1 to 3:1; now they read 3:1 and up on
-  paper, cards, tinted cards and glass in both schemes, and 8.5:1 and up in light. A site
+  paper, cards, tinted cards and glass in both schemes, and 4.5:1 and up in light. A site
   that sets `--focus-ring-color` now colours them, the dock's included; in light the
   default is the same ink as before, and in dark it is the token's mid-tone. Three rings
   keep their own ink: the `.input-pill` class's, still a faint shadow; the music staff's
