@@ -32,7 +32,7 @@
      colour fade moves nothing.
    - A control (a control surface, a menu row, a dock control, a checkbox, radio or
      switch face and mark, a switch's thumb, a field, a tab, a scroller, the enlarged
-     view's trigger)
+     view's trigger, a Chip and a selectable Chip's flood)
      runs the list its own stylesheet states as `--_transition-reduced`: its fill, rim,
      label and shadow on the control clock, and no press, lift or size. The list
      replaces any other layered one, a utility's included, so nothing a utility moves
@@ -137,8 +137,11 @@
                 .field-control,
                 .segmented-tab,
                 .fading-scroll,
-                .expandable-container [data-part="trigger"]
-            ) {
+                .expandable-container [data-part="trigger"],
+                .glass-chip
+            ),
+        :where(:root:not([data-glass-scheme-flip]))
+            :where(.glass-chip[data-mode="selectable"])::after {
             transition: var(--_transition-reduced);
         }
     }

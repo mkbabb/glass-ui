@@ -22,6 +22,13 @@
             border-color var(--duration-fast) var(--ease-standard),
             color var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
+        /* Under reduced motion the fill, rim and ink fade on the control clock and the
+           ring on its own (utilities/a11y-overrides.css). */
+        --_transition-reduced:
+            background-color var(--duration-control) var(--ease-standard),
+            border-color var(--duration-control) var(--ease-standard),
+            color var(--duration-control) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     .dark .glass-chip {
@@ -56,24 +63,41 @@
         color: var(--foreground);
     }
 
-    /* The flood is light added over the band. It lies under the words, in the Chip's
-       own stacking context (`isolation: isolate` above): over them it washed a dark
-       ink to 2 to 3:1 in light. */
+    /* The flood is light added over the band, one even wash of it, so a selected Chip
+       reads the same from end to end at any length and shape: a wash centred on the
+       box lit a long Chip's middle above its ends. It is an image, so forced colours
+       drop it. In light it lies inside the capsule's 1px rim, which a wash over it
+       lifted to white; in dark it covers the rim, whose light edge stays a catch-light
+       above the fill. It lies under the words, in the Chip's own stacking context
+       (`isolation: isolate` above): over them it washed a dark ink to 2 to 3:1 in
+       light. In light the wash is the band at 60 %. In dark it is a quarter of the
+       band, so the page's ink reads 4.5:1 over the band of a light tone: at 60 % an
+       untoned Chip's words read 3.8:1 and a pale green one's 3.1:1. */
     .glass-chip[data-mode="selectable"]::after {
+        --_chip-flood: 60%;
         content: "";
         position: absolute;
-        inset: 0;
+        inset: 1px;
         z-index: -1;
         border-radius: inherit;
         pointer-events: none;
-        background: radial-gradient(
-            120% 140% at 50% 50%,
-            color-mix(in oklab, var(--accent-band) 60%, oklch(0.9 0.05 75 / 0)),
-            oklch(0.9 0.05 75 / 0) 72%
+        background: linear-gradient(
+            color-mix(
+                    in oklab,
+                    var(--accent-band) var(--_chip-flood),
+                    oklch(0.9 0.05 75 / 0)
+                )
+                0 0
         );
         mix-blend-mode: plus-lighter;
         opacity: var(--chip-flood-t);
         transition: opacity var(--duration-normal) var(--ease-out) 60ms;
+        --_transition-reduced: opacity var(--duration-control) var(--ease-standard);
+    }
+
+    .dark .glass-chip[data-mode="selectable"]::after {
+        --_chip-flood: 25%;
+        inset: 0;
     }
 
     .glass-chip--cell,
