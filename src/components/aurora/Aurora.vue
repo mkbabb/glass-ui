@@ -399,17 +399,16 @@ defineExpose({
         opacity: 1;
     }
 
+    /* Under reduced motion the entrance, the field's arrival and a ground change fade over
+       150 ms, as nothing here travels. The clocks are `!important`: the reduced-motion
+       layer (`utilities/a11y-overrides.css`) comes later and zeroes every normal one. */
     @media (prefers-reduced-motion: reduce) {
-        .aurora-root {
-            animation: none;
+        .aurora-root,
+        .aurora-placeholder[data-aurora-ground-fade] {
+            animation-duration: 150ms !important;
         }
         .aurora-canvas-layer {
-            transition-duration: 1ms;
-        }
-
-        /* A ground change is a cut. */
-        .aurora-placeholder[data-aurora-ground-fade] {
-            animation: none;
+            transition-duration: 150ms !important;
         }
     }
 
