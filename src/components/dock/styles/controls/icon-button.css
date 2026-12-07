@@ -23,6 +23,12 @@
     }
 
     .dock-icon-button {
+        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+        --_transition-reduced:
+            background-color var(--duration-control) var(--ease-standard),
+            color var(--duration-control) var(--ease-standard),
+            opacity var(--duration-control) var(--ease-standard),
+            box-shadow var(--duration-control) var(--ease-standard);
         display: inline-flex;
         align-items: center;
         justify-content: center;

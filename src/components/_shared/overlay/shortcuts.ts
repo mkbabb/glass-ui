@@ -33,7 +33,8 @@ export function useModalShortcutBarrier(active: () => boolean): void {
         active,
         (isActive) => {
             if (!isActive) release();
-            else resume ??= suspendShortcuts();
+            // No barrier where there is no keyboard: a server never releases one.
+            else if (typeof window !== "undefined") resume ??= suspendShortcuts();
         },
         { immediate: true },
     );

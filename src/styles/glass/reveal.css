@@ -384,7 +384,7 @@
  * their endpoints (scale → none, translate → none) and the blur-settle to none —
  * ZERO transform/blur frames. The OPACITY fade SURVIVES (opacity is not a vestibular
  * trigger; the surface fades, never flies, never disappears). The fade rides
- * `--exit-curve` over at most `--duration-fast` (200 ms) both ways: an exit whose
+ * `--exit-curve` over at most 150 ms both ways: an exit whose
  * register clock is shorter keeps it. The side slide does not travel either: a closing
  * surface keeps its place under the fade. The clocks are
  * `!important`: the reduced-motion fallback (utilities/a11y-overrides.css) is a later
@@ -400,7 +400,7 @@
                `glass-floating` backdrop-filter plate blur is UNTOUCHED. */
             filter: blur(0);
             transition-property: opacity, display, overlay;
-            transition-duration: var(--duration-fast) !important;
+            transition-duration: 150ms !important;
             transition-timing-function: var(--exit-curve) !important;
         }
         .glass-reveal[data-state="closed"] {
@@ -411,9 +411,9 @@
                opacity transition from where the surface stands, the hold keyframe keeping
                the node for reka until it lands. */
             transition-property: opacity, display, overlay;
-            transition-duration: min(var(--reveal-exit-clock), var(--duration-fast)) !important;
+            transition-duration: min(var(--reveal-exit-clock), 150ms) !important;
             transition-timing-function: var(--exit-curve) !important;
-            animation-duration: min(var(--reveal-exit-clock), var(--duration-fast)) !important;
+            animation-duration: min(var(--reveal-exit-clock), 150ms) !important;
         }
         .glass-reveal[data-state="closed"][data-side] {
             translate: none;
@@ -425,7 +425,7 @@
         }
         .glass-reveal.glass-reveal[data-reveal="menu"][data-state="open"] {
             transition-property: opacity, display, overlay;
-            transition-duration: var(--duration-fast) !important;
+            transition-duration: 150ms !important;
             transition-timing-function: var(--exit-curve) !important;
             @starting-style {
                 opacity: 0;

@@ -44,6 +44,12 @@
     .disclosure-trigger {
         border-radius: var(--radius-control);
         touch-action: manipulation;
+        /* The ring at rest, clear, so focus tweens its ink (`.focus-ring`). */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+    }
+    :where(.disclosure-trigger) {
+        transition: outline-color var(--duration-instant) var(--ease-standard);
     }
 
     /* The house keyboard ring, on `outline`. The 30% `--focus-ring-shadow`
@@ -52,12 +58,7 @@
        restates `.focus-ring:focus-visible` (`utilities/base.css`), as `.menu__trigger`
        does, so the trigger keeps one ring whatever it composes. */
     .disclosure-trigger:focus-visible {
-        outline: var(--focus-ring-width) solid
-            color-mix(
-                in oklab,
-                var(--foreground) calc(var(--ink-perimeter) * 100%),
-                transparent
-            );
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;
     }
 
@@ -83,7 +84,8 @@
         transition:
             background-color var(--duration-control) var(--ease-standard),
             color var(--duration-control) var(--ease-standard),
-            box-shadow var(--duration-control) var(--ease-standard);
+            box-shadow var(--duration-control) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     .disclosure-group-trigger:hover:not(:disabled, [data-disabled]) {
@@ -170,7 +172,7 @@
 @layer components {
     @media (prefers-reduced-motion: reduce) {
         .disclosure-content {
-            animation-duration: var(--duration-fast) !important;
+            animation-duration: 150ms !important;
             animation-timing-function: var(--exit-curve) !important;
         }
 

@@ -269,24 +269,52 @@
 
     /* The sort button is the header's target: the control height on a fine pointer and
        the touch floor on a coarse one (36 and 44 px), through `--control-floor`. Its
-       focus ring is drawn inside it, so a header that clips its cells cannot cut it. */
+       focus ring is drawn inside it, so a header that clips its cells cannot cut it.
+       It fills the cell, and its label and arrow are one line of text across it in the
+       cell's own alignment, so a column's `align` and a `headerClass` that aligns the
+       head both move the label over the column's values. */
     .data-table-sort {
-        display: inline-flex;
+        display: flex;
+        align-items: center;
         width: 100%;
         min-block-size: max(2.25rem, var(--control-floor));
-        align-items: center;
-        gap: 0.25rem;
-        justify-content: flex-start;
         border: 0;
         border-radius: var(--radius-sm);
         padding: 0;
         background: none;
         color: inherit;
         font: inherit;
-        text-align: left;
+        text-align: inherit;
         cursor: pointer;
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            color var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
+    /* A pointer over a sort header lifts it as a row does: the transient fill and the
+       full ink. Fenced to a fine pointer, where a hover does not latch on a tap. */
+    @media (hover: hover) {
+        .data-table-sort:hover {
+            color: var(--foreground);
+            background-color: color-mix(
+                in oklab,
+                var(--foreground) calc(var(--fill-hover) * 100%),
+                transparent
+            );
+        }
+    }
+
+    .data-table-sort > span {
+        flex: 1 1 auto;
+    }
+
+    /* The arrow keeps its 4 px from the label. */
+    .data-table-sort > span > span {
+        margin-inline-start: 0.25rem;
+    }
+
+    .data-table .data-table-sort,
     .data-table .data-table-sort:focus-visible {
         outline-offset: calc(-1 * var(--focus-ring-width));
     }
@@ -304,7 +332,19 @@
 
     .data-table-row-interactive {
         cursor: pointer;
-        transition: background-color var(--duration-fast) var(--ease-standard);
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
+    }
+
+    /* A selectable card's mark tweens with its fill. The card's own list outranks the
+       quiet plate's. */
+    .data-table-card.data-table-row-interactive {
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     .data-table-row-interactive:hover,
@@ -312,8 +352,13 @@
         background: var(--surface-tint-8);
     }
 
+    /* A selected card is marked inside its edge: the border in the ring's ink and a 2 px
+       band inside it at the perimeter rung. The band stands in for the quiet plate's
+       shadow, as the selection's shadow always did. The outline stays the keyboard
+       ring's (`.focus-ring`), so a selected card shows focus as any card does. */
     .data-table-card.data-table-row-interactive[data-state="selected"] {
         border-color: var(--focus-ring-color);
-        box-shadow: var(--focus-ring-shadow);
+        box-shadow: inset 0 0 0 2px
+            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
     }
 }

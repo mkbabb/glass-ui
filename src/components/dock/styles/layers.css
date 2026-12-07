@@ -170,6 +170,14 @@
         }
     }
 
+    /* While the reduced-motion fade runs, its copies carry the dock's shadow and the dock's
+       own stands down: by a rule, so a `box-shadow` in the dock's own style is never written
+       and wins again when the fade ends. One given there with `!important` outranks the
+       rule and paints through the fade. */
+    .glass-dock[data-fading] {
+        box-shadow: none !important;
+    }
+
     :where(.glass-dock, .dock-layer-group) .dock-layer:not(.is-active):not(.is-leaving) {
         opacity: 0;
         visibility: hidden;

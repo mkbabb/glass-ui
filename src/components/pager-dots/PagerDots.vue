@@ -174,8 +174,13 @@ function flipBed(delta: number): void {
         : second.offsetLeft - first.offsetLeft;
     const offset = delta * pitch;
     for (const el of bedDotEls.values()) {
+        // From where the pip is painted, so a hop while the last one still travels starts
+        // there; such a pip sets off at once, as a delay restarted under it held it still.
+        const [x = "0", y = "0"] = (getComputedStyle(el).translate || "0").split(" ");
+        const from = parseFloat(vertical.value ? y : x) || 0;
+        el.toggleAttribute("data-retarget", from !== 0);
         el.dataset.flip = "";
-        el.style.setProperty("--pip-flip", `${offset.toFixed(2)}px`);
+        el.style.setProperty("--pip-flip", `${(offset + from).toFixed(2)}px`);
     }
     requestAnimationFrame(() => {
         for (const el of bedDotEls.values()) {
@@ -190,7 +195,8 @@ watch(
     (next, prev) => {
         windowStart.value = next;
         nextPolicy.value = "recentre";
-        void nextTick(() => flipBed((prev ?? next) - next));
+        // A pip's new cell is `next − prev` cells back from where it was drawn.
+        void nextTick(() => flipBed(next - (prev ?? next)));
     },
 );
 
@@ -581,6 +587,9 @@ const liveMessage = computed(() => {
     .pager-dots[data-orientation="vertical"] .goo-dot {
         translate: 0 var(--pip-flip, 0px);
     }
+    .goo-dot[data-retarget] {
+        transition-delay: 0s;
+    }
     .goo-dot[data-flip] {
         transition: none;
     }
@@ -602,14 +611,17 @@ const liveMessage = computed(() => {
     }
 
     /* THE WORM LAYER — the three masses and the ink, once. No filter, ever: the
-       {circle, rect, circle} union at full girth IS a stadium. */
+       {circle, rect, circle} union at full girth IS a stadium. Layout containment
+       only: the worm seats on the bed's pip centres, and a bare rail (`ring=false`)
+       has no pad past its end pips, so paint containment cut the active pip at index
+       0 and N-1 to a half-moon at the rail's box. */
     .pager-worm-layer {
         position: absolute;
         inset: 0;
         pointer-events: none;
         opacity: var(--pager-worm-layer-opacity, 1);
         color: var(--pager-dot-active);
-        contain: layout paint;
+        contain: layout;
         isolation: isolate;
     }
 
@@ -665,6 +677,9 @@ const liveMessage = computed(() => {
         height: var(--pager-hit-cell);
         padding: 0;
         border: 0;
+        /* Round, so the keyboard ring is a circle round the dot's cell (24 px, 44 px on a
+           coarse pointer) where it was a square. */
+        border-radius: var(--radius-pill);
         cursor: pointer;
         background: transparent;
         -webkit-touch-callout: none;

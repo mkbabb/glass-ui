@@ -354,15 +354,22 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
      * until t=0.9988 (measured: t=0.999 still reads 25.98px), appears nowhere.
      * `--dock-cap-rest` is a LENGTH on the stadium, half the plate's measured cross
      * extent (O-129 r1, O-123 OD-5): `50%` resolved per axis and painted an ellipse on
-     * any plate wider than tall.
+     * any plate wider than tall. A capsule dock's plate runs the same keyframes: the
+     * leading arm may leave from the plate's own corner (`--_dock-cap-lead`), each arm
+     * may be divided by its morph-axis scale (`--_dock-cap-m`) and the trailing arm
+     * multiplied by its seam (`--_dock-cap-seam`); on any other plate they are the rest
+     * corner, 1 and 1.
      */
     it("the cap keyframes only through the rest/cut token pair", () => {
         const run = read(`${STYLES}/run.css`);
         const frames = [...run.matchAll(/@keyframes gl-dock-cap-[\w-]+ \{([\s\S]*?)\n\}/g)];
         expect(frames).toHaveLength(4);
+        const corner = /(?:var\(--dock-cap-(?:rest|cut)\)|var\(--_dock-cap-lead, var\(--dock-cap-rest\)\))/
+            .source;
+        const arm = `(?:${corner}|calc\\( ?${corner}(?: \\* var\\(--_dock-cap-seam, 1\\))?(?: \\/ var\\(--_dock-cap-m, 1\\))? ?\\))`;
         for (const [, body] of frames) {
             for (const [, value] of body!.matchAll(/border-[\w-]+-radius:\s*([^;]+);/g)) {
-                expect(value!.trim()).toMatch(/^var\(--dock-cap-(rest|cut)\)$/);
+                expect(value!.trim().replace(/\s+/g, " ")).toMatch(new RegExp(`^${arm}(?: ${arm})?$`));
             }
         }
         const decls = declarations(`${STYLES}/run.css`);
@@ -839,9 +846,9 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
             /\.glass-dock \{\s*border-radius:\s*var\(--radius-dock\);\s*\}/,
         );
 
-        // 3. The band's ONLY keyframed radii are the cut cap's: the plate's, the run's
-        //    clip, which follows the plate's corner on the same timeline, and the dock's
-        //    own plate beside a capsule, whose trailing arm is the seam (capsule.css).
+        // 3. The band's ONLY keyframed radii are the cut cap's: the plate's (a capsule
+        //    dock's plate included, through its two factors) and the run's clip, which
+        //    follows the plate's corner on the same timeline.
         const keyframed = bandCss()
             .flatMap(({ file, css }) =>
                 [...css.matchAll(/@keyframes\s+([\w-]+)\s*\{[\s\S]*?\n\}/g)].map((m) => ({
@@ -856,10 +863,6 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
             "gl-dock-cap-block-start",
             "gl-dock-cap-inline-end",
             "gl-dock-cap-inline-start",
-            "gl-dock-capsule-cap-block-end",
-            "gl-dock-capsule-cap-block-start",
-            "gl-dock-capsule-cap-inline-end",
-            "gl-dock-capsule-cap-inline-start",
             "gl-dock-clip-block-end",
             "gl-dock-clip-block-start",
             "gl-dock-clip-inline-end",
@@ -872,9 +875,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
         expect(run).toMatch(
             /\.glass-dock :where\(\.dock-layers\) > \.dock-run\.is-active \{[^{}]*animation-timeline:\s*--dock-run, --dock-run;/,
         );
-        expect(new Set(keyframed.map(({ file }) => file))).toEqual(
-            new Set([`${STYLES}/capsule.css`, `${STYLES}/run.css`]),
-        );
+        expect(new Set(keyframed.map(({ file }) => file))).toEqual(new Set([`${STYLES}/run.css`]));
     });
 });
 

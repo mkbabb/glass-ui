@@ -242,6 +242,15 @@ function measure(): void {
     if (rects.length === 0) return;
     const fs = parseFloat(getComputedStyle(el).fontSize) || 16;
     const origin = (frames.value[0] ?? el).getBoundingClientRect();
+    // Client rects carry every ancestor's scale, and the ink is drawn in the mark's own px.
+    // The scale on each axis is read off a 100px box laid in the mark: an inline box's
+    // `offsetWidth` is whole pixels (WebKit's encloses the box), too coarse to divide by.
+    const unit = el.appendChild(document.createElement("span"));
+    unit.style.cssText = "position: absolute; width: 100px; height: 100px; visibility: hidden";
+    const { width: kx100, height: ky100 } = unit.getBoundingClientRect();
+    unit.remove();
+    const kx = kx100 / 100 || 1;
+    const ky = ky100 / 100 || 1;
     const { index, line } = place(el, rects[0].y);
     const seed = props.seed ?? markSeed((el.textContent ?? "").trim(), index);
 
@@ -254,10 +263,10 @@ function measure(): void {
     const next: Mark[] = [];
     for (const r of rects) {
         const frame: Frame = {
-            x: r.x - origin.left,
-            y: r.y - origin.top,
-            width: r.width,
-            height: r.height,
+            x: (r.x - origin.left) / kx,
+            y: (r.y - origin.top) / ky,
+            width: r.width / kx,
+            height: r.height / ky,
         };
         const g = geometryFor(frame, fs, seed + next.length);
         next.push({ ...g, box: { width: up(frame.width), height: up(frame.height) } });
@@ -265,7 +274,7 @@ function measure(): void {
     marks.value = next;
     reserve.value =
         props.shape === "circle"
-            ? Math.max(0, ringReserve({ x: 0, y: 0, width: rects[0].width, height: rects[0].height }, fs))
+            ? Math.max(0, ringReserve({ x: 0, y: 0, width: rects[0].width / kx, height: rects[0].height / ky }, fs))
             : 0;
 }
 

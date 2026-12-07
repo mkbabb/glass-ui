@@ -119,14 +119,14 @@
    The floor sets the SHORT axis only, the block size of a horizontal slider and the
    inline size of a vertical one: the length is the site's, so a `min-w-*` it sets
    holds.
-   EACH END OF A RANGE IS A TARGET OF ITS OWN, as tall as the box: the thumb's own
-   `::after`, so a press on it is the thumb's and grabs that end. It reaches outward
-   only, the lower end's toward the start and the upper end's toward the end, so
-   neither covers the other's thumb: the run between the two thumbs stays the track's,
-   where a press takes the nearer end. The lower end reaches `p·(floor − H)` past its
-   thumb and the upper end `(1 − p)·(floor − H)`, so at the end of the travel the
-   target ends at the box's own end, and a slider adds no width to its page. It paints
-   nothing. */
+   EVERY THUMB IS A TARGET OF ITS OWN, the floor wide and as tall as the box, and it
+   paints nothing: the thumb's own `::after`, so a press on it is the thumb's and grabs
+   it where it is rather than moving it to the finger. It reaches `p·(floor − H)` before
+   the thumb and `(1 − p)·(floor − H)` after it, so it is centred on the thumb mid-travel
+   and, at either end of the travel, ends at the box's own end: a slider adds no width to
+   its page. The ends of a range reach toward each other the same way, so two ends set
+   close share some of their targets; there the press is the nearer end's (Slider.vue,
+   `nearestThumb`). */
 @media (pointer: coarse) {
     .glass-slider {
         --slider-target-floor: max(
@@ -146,44 +146,39 @@
         min-inline-size: var(--slider-target-floor);
     }
 
-    .glass-slider[data-range] .slider-thumb::after {
+    .glass-slider .slider-thumb::after {
         --slider-end-back: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop));
-        --slider-end-on: 0px;
+        --slider-end-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop));
         content: "";
         position: absolute;
     }
 
-    .glass-slider[data-range] .slider-thumb ~ .slider-thumb::after {
-        --slider-end-back: 0px;
-        --slider-end-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop));
-    }
-
-    .glass-slider[data-range]:not([data-orientation="vertical"]) .slider-thumb::after {
+    .glass-slider:not([data-orientation="vertical"]) .slider-thumb::after {
         inset-block: calc(-0.5 * var(--slider-end-slop));
     }
 
-    .glass-slider[data-range]:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb::after,
-    .glass-slider[data-range]:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb::after {
+    .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb::after,
+    .glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb::after {
         left: var(--slider-end-back);
         right: var(--slider-end-on);
     }
 
-    .glass-slider[data-range]:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb::after,
-    .glass-slider[data-range]:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb::after {
+    .glass-slider:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb::after,
+    .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb::after {
         right: var(--slider-end-back);
         left: var(--slider-end-on);
     }
 
-    .glass-slider[data-range][data-orientation="vertical"] .slider-thumb::after {
+    .glass-slider[data-orientation="vertical"] .slider-thumb::after {
         inset-inline: calc(-0.5 * var(--slider-end-slop));
     }
 
-    .glass-slider[data-range][data-orientation="vertical"]:not([data-inverted]) .slider-thumb::after {
+    .glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb::after {
         bottom: var(--slider-end-back);
         top: var(--slider-end-on);
     }
 
-    .glass-slider[data-range][data-orientation="vertical"][data-inverted] .slider-thumb::after {
+    .glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb::after {
         top: var(--slider-end-back);
         bottom: var(--slider-end-on);
     }
@@ -201,7 +196,8 @@
     background: var(--glass-slider-track-background, var(--muted-medium));
     transition:
         background var(--duration-fast) var(--ease-standard),
-        border-color var(--duration-fast) var(--ease-standard);
+        border-color var(--duration-fast) var(--ease-standard),
+        outline-color var(--duration-instant) var(--ease-standard);
 }
 
 /* The fill COMPOSES `.glass-liquid-fill`; this bridges the slider's one consumer
@@ -258,6 +254,11 @@
        the fill's colour shows no line round a thumb of another colour. */
     --slider-cap-reach: calc(var(--slider-lane-cut) - 0.25px);
     --value-mark-inset: calc(var(--slider-lane-cut) / 2);
+    /* A mark is a graphic a hand aims at, so it owes 3:1 on the track: the shared 34 %
+       dot read 2.1:1 there in light and 2.7:1 in dark, and the full ink reads 13:1 and
+       up in both. It is the register's default here, so a site's `--value-mark-color`
+       still wins. */
+    --_value-mark-default: var(--foreground);
 }
 
 .glass-slider:not([data-variant="spectrum"]):not([data-orientation="vertical"]) {
@@ -312,7 +313,8 @@
     /* The ring a hover or a hold draws on the thumb tweens on the fast clock. */
     transition:
         transform var(--spring-press-duration) var(--spring-press),
-        box-shadow var(--duration-fast) var(--ease-standard);
+        box-shadow var(--duration-fast) var(--ease-standard),
+        outline-color var(--duration-instant) var(--ease-standard);
 }
 
 /* THE THUMB IS PLACED FROM ONE RECTANGLE, the root's. reka places it at `p%` of the
@@ -360,9 +362,10 @@
    HOVER ONLY, where the pointer hovers. A mouse that holds the slider is over it, so its
    held fill keeps this strength. A touch has no approach, but a tap leaves the slider
    `:hover` until the next tap lands elsewhere, so on a screen that does not hover the
-   rule is off and the fill stays at the rest strength. */
+   rule is off and the fill stays at the rest strength; on one that does, a slider a finger
+   pressed last (`data-touch`) waits for a mouse or pen to move over it. */
 @media (hover: hover) {
-    .glass-slider:not([data-variant="spectrum"]):hover .slider-range {
+    .glass-slider:not([data-variant="spectrum"]):not([data-touch]):hover .slider-range {
         --liquid-fill-strength: 100%;
     }
 }
@@ -371,8 +374,18 @@
    `:focus-within`: the latter matches pointer focus too, so grabbing the track with a
    mouse painted the keyboard ring. No `:focus-within` fallback pairs with it — that
    would paint back the very ring this predicate removes. */
+/* Each ring rests clear at its place (`.focus-ring`), so focus tweens its ink: the
+   track's, a range's ends' and the spectrum thumb's. */
+.glass-slider:not([data-variant="spectrum"]) .slider-track,
+.glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb,
+.glass-slider[data-variant="spectrum"] .slider-thumb {
+    outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+    outline-offset: 2px;
+}
+
 .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track {
-    box-shadow: var(--focus-ring-shadow);
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: 2px;
 }
 
 /* A RANGE RINGS ITS FOCUSED END TOO. With two thumbs the track's ring cannot say which
@@ -380,8 +393,7 @@
    screen. The focused end takes the house ring (`.focus-ring`, utilities/base.css)
    beside the track's; a single thumb keeps the track's ring alone. */
 .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
-    outline: var(--focus-ring-width) solid
-        color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: 2px;
 }
 
@@ -451,14 +463,6 @@
     box-shadow: inset 0 0 0 1px var(--destructive);
 }
 
-/* The invalid arm rides the SAME focus predicate as the valid one — two registers of
-   one ring cannot disagree about when the ring is owed. */
-.glass-slider[data-invalid]:has(:focus-visible) .slider-track {
-    box-shadow:
-        var(--focus-ring-shadow),
-        inset 0 0 0 1px var(--destructive);
-}
-
 .glass-slider[data-variant="spectrum"][data-held] .slider-thumb {
     box-shadow:
         0 0 0 6px var(--surface-tint-15),
@@ -490,19 +494,18 @@
 
 /* Where the pointer hovers, as the fill's approach above: a tap would leave the ring. */
 @media (hover: hover) {
-    .glass-slider[data-variant="spectrum"]:hover .slider-thumb {
+    .glass-slider[data-variant="spectrum"]:not([data-touch]):hover .slider-thumb {
         box-shadow:
             0 0 0 4px var(--surface-tint-8),
             var(--shadow-sm);
     }
 }
 
-/* The house ring is the ONE focus mark, so the UA outline must be suppressed IN THE
-   SAME RULE — Chromium otherwise paints its accent over the accent-aware ring. Never a
-   bare `outline: none` without the ring beside it. */
+/* The house ring is the ONE focus mark: an outline beside the thumb's own shadow. */
 .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring-shadow), var(--shadow-sm);
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: 2px;
+    box-shadow: var(--shadow-sm);
 }
 
 .glass-slider[data-orientation="vertical"] {
@@ -542,11 +545,9 @@
         forced-color-adjust: none;
         background: Highlight;
     }
-    /* Forced colours drop every box-shadow, the focus ring with them, so the focused
-       track (the valid and invalid arms) and the focused spectrum thumb draw a
-       system-colour outline instead. A range's focused end keeps its outline in
-       `Highlight` too: the thumb opts out of forced colours, so its ink is not swapped
-       for a system colour on its own. */
+    /* Under forced colours each ring is the system's `Highlight`: the focused track,
+       the focused spectrum thumb and a range's focused end. The thumbs opt out of
+       forced colours, so their ink is not swapped for a system colour on its own. */
     .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track,
     .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible,
     .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
@@ -708,6 +709,11 @@
     .glass-loupe:not([data-engaged]),
     .glass-loupe-clone {
         transition-duration: 0s;
+    }
+    /* A ring's ink still fades: it moves nothing. */
+    .slider-track,
+    .slider-thumb {
+        transition: outline-color var(--duration-instant) var(--ease-standard);
     }
     .glass-loupe-clone {
         filter: none;

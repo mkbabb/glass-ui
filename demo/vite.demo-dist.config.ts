@@ -78,7 +78,8 @@ function pagesHeaders(): Plugin {
 // tree and serves the SPA index only when there is none, so `assets/404.html` turns
 // misses under /assets/ into 404s while every client route still gets the index. Pages
 // replaces the Cache-Control of every 404 with `no-store`, so the `immutable` rule
-// never reaches a miss. Record: docs/release-infra/asset-miss.md.
+// never reaches a miss. Record: docs/release-infra/asset-miss.md. A root path that names a
+// file takes the same walk from /icons/ (demo/public/_redirects).
 function pagesAssetMiss(): Plugin {
     return {
         name: "glass-ui:pages-asset-miss",
@@ -99,6 +100,8 @@ export default defineConfig({
     // (e.g. `/dock/overview`) must resolve its built `/assets/*.js` from the
     // server root, not relative to the route path.
     base: "/",
+    // The icon set, `_redirects` and `icons/404.html`, copied to dist-demo/ as they are.
+    publicDir: resolve(__dirname, "public"),
     resolve: {
         // The `@glass` source alias (`@glass/*` → `src/*`), mirrored
         // from the dev `vite.config.ts`. A stale alias = broken build (492 demo

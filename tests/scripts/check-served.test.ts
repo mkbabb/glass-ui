@@ -106,6 +106,26 @@ describe("headerProblems", () => {
         ]);
     });
 
+    it("passes a root path that names no file answered 404 no-store", () => {
+        const rootMiss = res(404, { "cache-control": "no-store", "content-type": "text/html" });
+        expect(headerProblems({ index, asset, miss, rootMiss }, CSP)).toEqual([]);
+    });
+
+    it("fails a root path that names no file answered by the SPA index", () => {
+        // every icon path on the 11.1.0 demo: /favicon.ico answered the page's HTML
+        const spa = res(200, { "cache-control": "no-transform", "content-type": "text/html; charset=utf-8" });
+        expect(headerProblems({ index, asset, miss, rootMiss: spa }, CSP)).toEqual([
+            "a root path that names no file answered 200, not 404",
+        ]);
+    });
+
+    it("fails a root miss that kept a cacheable Cache-Control", () => {
+        const kept = res(404, { "cache-control": "public, max-age=600" });
+        expect(headerProblems({ index, asset, miss, rootMiss: kept }, CSP)).toEqual([
+            "a root path that names no file is cacheable (public, max-age=600)",
+        ]);
+    });
+
     it("keeps the index checks", () => {
         const bare = res(200, { "content-security-policy": "default-src *" });
         expect(headerProblems({ index: bare, asset, miss }, CSP)).toEqual([

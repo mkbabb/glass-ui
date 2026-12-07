@@ -74,23 +74,14 @@ const VIEWPORT_PAD = "p-4";
 const VIEWPORT_WIDTH = "md:max-w-[420px]";
 
 // Per-position anchor: `[direction, edge]`. `direction` is the flex stack
-// order (placed BEFORE the padding); `edge` is the responsive anchor
-// (placed AFTER the padding). Bottom anchors stack newest-at-bottom via
-// the mobile-top reverse + the `sm:` bottom override; top anchors stack
-// newest-on-top with a plain `flex-col` and drop the reverse.
+// order (placed BEFORE the padding); `edge` is the anchor (placed AFTER the
+// padding). A position names its edge at every width: a bottom anchor sits on
+// the bottom edge on a phone too, stacked as it is above `sm`. A centred bottom
+// toast is the full width below `sm`, so only `sm` centres it.
 const VIEWPORT_ANCHOR: Record<ToasterPosition, readonly [string, string]> = {
-    "bottom-right": [
-        "flex-col-reverse",
-        "sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col",
-    ],
-    "bottom-left": [
-        "flex-col-reverse",
-        "sm:bottom-0 sm:left-0 sm:top-auto sm:flex-col",
-    ],
-    "bottom-center": [
-        "flex-col-reverse",
-        "sm:bottom-0 sm:left-1/2 sm:top-auto sm:-translate-x-1/2 sm:flex-col",
-    ],
+    "bottom-right": ["flex-col", "top-auto bottom-0 right-0"],
+    "bottom-left": ["flex-col", "top-auto bottom-0 left-0"],
+    "bottom-center": ["flex-col", "top-auto bottom-0 sm:left-1/2 sm:-translate-x-1/2"],
     "top-right": ["right-0 flex-col", ""],
     "top-left": ["left-0 flex-col", ""],
     "top-center": ["left-1/2 -translate-x-1/2 flex-col", ""],

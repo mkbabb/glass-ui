@@ -63,6 +63,8 @@
         grid-auto-columns: 1fr;
         padding: var(--bouncy-track-trim);
         border-radius: var(--bouncy-track-radius);
+        /* A drag that starts on the strip selects none of its labels. */
+        user-select: none;
         /* The warm-glass quiet surface + the rim + the iOS-27
            sunken recess now live in the SHARED `.glass-capsule-track` register (the SFC
            composes it onto the pill track). The track is a thin warm-glass quiet capsule
@@ -226,6 +228,10 @@
 
     /* ── The tab buttons ── */
     .segmented-tab {
+        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+        --_transition-reduced:
+            color var(--duration-control) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
         position: relative;
         /* One rung over the indicator (`z-index: 0`), inside the strip's own context. */
         z-index: 1;
@@ -262,7 +268,9 @@
            the token that table certifies — and the 36:1 is honoured on the LIFT
            channel, where the active label's step to full ink is the whole budget. */
         color: color-mix(in oklab, var(--muted-foreground), var(--glass-capsule-warm) 12%);
-        transition: color var(--duration-fast) var(--ease-standard);
+        transition:
+            color var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     @media (min-width: 640px) {
@@ -349,17 +357,40 @@
            — a colour shift is a bezier ease, never a spring), matching the pill tab
            buttons. The INDICATOR glide is the only channel on the calibrated spring
            clock. */
-        transition: color var(--duration-fast) ease;
+        transition:
+            color var(--duration-fast) ease,
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     .segmented-tabs--underline.segmented-tabs--vertical .segmented-tab {
         text-align: start;
     }
 
+    /* The house ring (utilities/base.css), drawn just inside the tab's own stadium: the
+       strip's trim is narrower than a ring drawn outside it, and an overflowing strip
+       clips at its edge. It rests clear at its place, so focus tweens its ink. */
+    .segmented-tab {
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: calc(-1 * var(--focus-ring-width));
+    }
+    .segmented-tab:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: calc(-1 * var(--focus-ring-width));
+    }
+
+    /* Under forced colours the selected tab's indicator draws a Highlight edge where the
+       ring sits, so the ring steps one width further in and reads as a second line. */
+    @media (forced-colors: active) {
+        .segmented-tab:focus-visible {
+            outline-offset: calc(-2 * var(--focus-ring-width));
+        }
+    }
+
     /* The underline strip has no trim, so a focus ring drawn outside the tab falls past
        the strip's padding box, where the strip clips it. The tab draws the ring inside
        its own box, in its padding: the browser's ring reaches 2 px (Chromium) or 3 px
        (WebKit) past the offset it is given, so 4 px in leaves it whole. */
+    .segmented-tabs--underline .segmented-tab,
     .segmented-tabs--underline .segmented-tab:focus-visible {
         outline-offset: -4px;
     }

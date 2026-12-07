@@ -571,6 +571,51 @@ describe("the reduced-motion fade on a change back", () => {
         expect(d.root.style.getPropertyValue("box-shadow")).toBe("0 0 0 1px rgb(0, 0, 160)");
     });
 
+    it("never writes the dock root's own style: the shadow stands down by an attribute", () => {
+        const d = fold();
+        d.root.style.setProperty("box-shadow", "0 0 0 3px rgb(0, 160, 0)");
+        frame();
+        d.change("folded");
+        expect(d.root.hasAttribute("data-fading")).toBe(true);
+        expect(d.root.style.getPropertyValue("box-shadow")).toBe("0 0 0 3px rgb(0, 160, 0)");
+        let frameCount = 0;
+        while (copies(d.root) > 0 && frameCount < 60) {
+            expect(d.root.style.getPropertyPriority("box-shadow")).toBe("");
+            frame();
+            frameCount++;
+        }
+        frame();
+        expect(d.root.hasAttribute("data-fading")).toBe(false);
+    });
+
+    it("keeps the priority of a box-shadow the root's own style gives with !important", () => {
+        const d = fold();
+        d.root.style.setProperty("box-shadow", "0 0 0 3px rgb(0, 160, 0)", "important");
+        frame();
+        d.change("folded");
+        let frameCount = 0;
+        while (copies(d.root) > 0 && frameCount < 60) {
+            frame();
+            frameCount++;
+        }
+        frame();
+        expect(`${d.root.style.getPropertyValue("box-shadow")} ${d.root.style.getPropertyPriority("box-shadow")}`).toBe("0 0 0 3px rgb(0, 160, 0) important");
+    });
+
+    it("keeps the priority of a filter a seat's own style gives with !important", () => {
+        const d = fold();
+        d.icon.style.setProperty("filter", "brightness(0.9)", "important");
+        frame();
+        d.change("folded");
+        let frameCount = 0;
+        while (copies(d.root) > 0 && frameCount < 60) {
+            frame();
+            frameCount++;
+        }
+        frame();
+        expect(`${d.icon.style.getPropertyValue("filter")} ${d.icon.style.getPropertyPriority("filter")}`).toBe("brightness(0.9) important");
+    });
+
     it("keeps the overlap's look as its ease showed it when a change that is not a change back lets it go", () => {
         const d = fold();
         frame();
@@ -598,6 +643,21 @@ describe("the reduced-motion fade on a change back", () => {
         expect(hold?.style.getPropertyValue("backdrop-filter")).toBe("blur(7px)");
         expect(hold?.style.getPropertyValue("--dock-t")).toBe("0.5");
         expect(filtersOf(hold?.getAnimations()[0])).toEqual(["opacity(1)", "opacity(0)"]);
+    });
+
+    it("cross-fades a ring the plate's own style gives with its edges", () => {
+        const d = fold();
+        const live = d.root.querySelector<HTMLElement>(".dock-plate:not([data-copy])");
+        live?.style.setProperty("box-shadow", "rgba(0, 0, 0, 0.2) 0px 2px 8px 0px, rgb(200, 0, 0) 0px 0px 0px 3px inset");
+        frame();
+        d.change("folded");
+        const edges = [...d.root.querySelectorAll<HTMLElement>('[data-copy="edge"]')];
+        // Both edges, the one that leaves and the one that comes, carry the ring and only the
+        // ring: the plate's own clip cuts the outer layer, so no copy draws it.
+        expect(edges).toHaveLength(2);
+        for (const edge of edges) expect(edge.style.getPropertyValue("box-shadow")).toBe("rgb(200, 0, 0) 0px 0px 0px 3px inset");
+        expect(filtersOf(edges[0]?.getAnimations()[0])).toEqual(["opacity(1)", "opacity(0)"]);
+        expect(filtersOf(edges[1]?.getAnimations()[0])).toEqual(["opacity(0)", "opacity(1)"]);
     });
 
     it("keeps the veil's tier each plate copy was cut at, and eases the overlap's", () => {

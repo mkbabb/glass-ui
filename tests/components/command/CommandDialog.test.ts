@@ -50,6 +50,55 @@ describe("CommandDialog", () => {
         wrapper.unmount();
     });
 
+    it("hands its attributes to the palette inside it", async () => {
+        const Host = defineComponent({
+            components: {
+                CommandDialog,
+                CommandInput,
+                CommandItem,
+                CommandList,
+                DialogDescription,
+                DialogTitle,
+            },
+            setup() {
+                return { open: ref(true), picked: ref<string[]>([]) };
+            },
+            template: `
+                <CommandDialog v-model="picked" v-model:open="open" ignore-filter multiple>
+                    <DialogTitle class="sr-only">Places</DialogTitle>
+                    <DialogDescription class="sr-only">Find a place.</DialogDescription>
+                    <CommandInput />
+                    <CommandList>
+                        <CommandItem value="wake">Wake County</CommandItem>
+                        <CommandItem value="durham">Durham County</CommandItem>
+                    </CommandList>
+                </CommandDialog>
+            `,
+        });
+        const wrapper = mount(Host, {
+            attachTo: document.body,
+            global: { stubs: { teleport: false } },
+        });
+        await nextTick();
+        expect(wrapper.findComponent({ name: "ComboboxRoot" }).props()).toMatchObject({
+            ignoreFilter: true,
+            multiple: true,
+        });
+
+        const input = document.querySelector<HTMLInputElement>('[data-slot="command-input"] input, input')!;
+        input.value = "wkae";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        await nextTick();
+        await nextTick();
+        // The host's own ranking decides; the palette filters nothing out.
+        expect(document.querySelectorAll('[role="option"]')).toHaveLength(2);
+
+        document.querySelector<HTMLElement>('[role="option"]')!.click();
+        await nextTick();
+        expect(wrapper.vm.picked).toEqual(["wake"]);
+        wrapper.unmount();
+    });
+
     /* THE UNCONTROLLED ARM — the one the component always claimed to have and the
      * one that could not open. `CommandDialogProps extends DialogProps`, so `open`
      * / `modal` / `unmountOnHide` are bare optional booleans: Vue casts each

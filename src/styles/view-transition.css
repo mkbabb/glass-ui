@@ -33,14 +33,21 @@
         }
     }
 
-    /* Shared group class — consumers add `view-transition-class: gl-list-item` on
-     * each tracked element plus a unique `view-transition-name` per element. */
-    ::view-transition-group(.gl-list-item) {
-        /* The root sets the pair (`--vt-duration`, `--vt-ease`: 0.3 s on
-           `--ease-apple`, scroll-tokens.css); a page that unsets both gets the
-           present spring on its own clock. */
+    /* ONE CLOCK for every view transition the route grammar does not type: the root's
+     * cross-fade and each named group (a `gl-list-item` row's included) ride the same
+     * pair, where the root took the engine's own 0.25 s beside the rows' 0.3 s. Each
+     * snapshot takes its group's clock. The root sets the pair (`--vt-duration`,
+     * `--vt-ease`: 0.3 s on `--ease-apple`, scroll-tokens.css); a page that unsets both
+     * gets the present spring on its own clock. Consumers add `view-transition-class:
+     * gl-list-item` on each tracked element plus a unique `view-transition-name`. */
+    ::view-transition-group(*) {
         animation-duration: var(--vt-duration, var(--spring-present-duration));
         animation-timing-function: var(--vt-ease, var(--spring-present));
+    }
+    /* A typed route's root group draws nothing (its two boxes are one), and its pair keeps
+       the route's own clocks, so it takes no clock and the route ends with its pair. */
+    html:active-view-transition-type(route, zoom, lateral, collapse)::view-transition-group(root) {
+        animation-duration: 0s;
     }
 
     /* ═══ THE TYPED ROUTE GRAMMAR ═══════════════════════════════════════════════════

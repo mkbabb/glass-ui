@@ -17,8 +17,9 @@
 // face, which is what actually fired it. This SFC composes the dual-layer grid, the
 // axis-aware expand/collapse transition, and the pointer/focus hold machinery.
 // The retired fission facility (its goo bridge and its `#split` slot) stays absent, with
-// no alias. The `#capsule` slot (THE CAPSULE, below) is no part of it: its seats are a
-// trailing persistent region whose plate parts from the dock's on the dock's own scalar.
+// no alias. The `#capsule` slot (THE CAPSULE, below) is no part of it: its seats part from
+// the dock's trailing end into a plate of their own on the dock's own scalar, and are
+// hidden in the dock while it is folded.
 import {
     computed,
     nextTick,
@@ -43,7 +44,7 @@ import { readReducedMotion } from "../../composables/motion/core/useReducedMotio
 import { useGlassBackdropLuminance } from "../../composables/glass/useGlassBackdropLuminance";
 import { HOVER_INTENT_MS, OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
 import { DockFace, provideDockContext } from "./composables/dockContext";
-import { useDockState } from "./composables/useDockState";
+import { handFocus, handingFocus, useDockState } from "./composables/useDockState";
 import { useDockMorphOrchestrator } from "./composables/useDockMorph";
 import { useDockExpandedSize } from "./composables/dockMorphMeasure";
 import { useDockShellProps, type DockProps } from "./composables/useDockShellProps";
@@ -122,8 +123,10 @@ const capsuleEl = useTemplateRef<HTMLElement>("capsuleEl");
 
 /* THE FOLDED FACE'S CONTENT IS THE DOCK'S TO STATE. The dock renders the summary, so it
    reads when the summary is empty and stamps it on its own root as `data-summary`
-   ("empty" or "filled"), with `data-persistent` beside it while a persistent region is
-   rendered (template). The folded posture's rules (morph.css) read those two attributes.
+   ("empty" or "filled"), with `data-persistent` beside it while a `#persistent` or
+   `#persistent-end` region is rendered (template). The capsule does not count: folded,
+   it is hidden and no part of the face. The folded posture's rules (morph.css) read
+   those two attributes.
    Emptiness is the `:empty` sense: no element child and no text with characters. It is
    read when the dock mounts, on every change to the summary's content, and when a morph
    arms, before it measures the new posture.
@@ -435,18 +438,22 @@ const {
    `#collapsed` that arrives later would sit in a summary with no role, tab stop or name. */
 const slots = useSlots();
 const persistentFace = (): boolean =>
-    !slots.collapsed && (!!slots.persistent || !!slots["persistent-end"] || !!slots.capsule);
+    !slots.collapsed && (!!slots.persistent || !!slots["persistent-end"]);
 
-/* THE CAPSULE. Seats written in `#capsule` sit inside the folded face, as a trailing
-   persistent region (`.dock-persistent.dock-capsule`) that keeps its own pad, and stand
-   in a plate of their own (`.dock-capsule-plate`) while the dock is open or morphing:
-   the dock's plate rounds at the seam on the first part of the dock spring's scalar and
-   the gap opens on the last part (capsule.css). The region is rendered once and never
-   moved in the tree, so a focused or pressed seat, a tooltip and a popover anchor all
-   survive the split and the merge. A press on a capsule seat is a press inside the dock
-   (`useDockState`), and the pair is one toolbar under the name the host gives the dock:
-   the root claims the role, with one roving stop across the run's seats and the
-   capsule's (`useDockRun`). Unauthored, the slot renders no element and stamps no
+/* THE CAPSULE. Seats written in `#capsule` stand in a plate of their own
+   (`.dock-capsule-plate`) while the dock is open: a trailing region
+   (`.dock-persistent.dock-capsule`) that keeps its own pad. Folded, they are no part of
+   the dock: the folded face is the dock's own, and the region is hidden and inert, so
+   its seats leave the tab order and the accessibility tree. On an expand the capsule
+   buds from the folded plate's trailing cap, the seam rounds on the first part of the
+   dock spring's scalar and the gap opens and the seats come in on the last part; a fold
+   runs the same frames back and merges it into the dock (capsule.css). The region is
+   rendered once and never moved in the tree, so a pressed seat, a tooltip and a popover
+   anchor survive the split, and a focused seat's focus moves to the folded face as it
+   merges (the collapse's hand-off, below). A press on a capsule seat is a press inside
+   the dock (`useDockState`), and the pair is one toolbar under the name the host gives
+   the dock: the root claims the role, with one roving stop across the run's seats and
+   the capsule's (`useDockRun`). Unauthored, the slot renders no element and stamps no
    attribute, and the root keeps the attributes it had. */
 function rootBindings(attrs: Record<string, unknown>): Record<string, unknown> {
     if (!slots.capsule) return attrs;
@@ -457,7 +464,8 @@ function rootBindings(attrs: Record<string, unknown>): Record<string, unknown> {
         "aria-orientation": toolbar.value ? orientation.value : attrs["aria-orientation"],
     };
 }
-/* Folded, the run is inert and its seats leave the roving set; open, they return. */
+/* Folded, the run and the capsule are inert and their seats leave the roving set; open,
+   they return. */
 watch(
     () => [outerCurrentLayer.value, !!slots.capsule],
     () => {
@@ -480,6 +488,47 @@ async function focusFirstSeat(): Promise<void> {
     });
 }
 
+/* A PRESS BETWEEN SEATS KEEPS FOCUS WHERE IT WAS. The run's pane and a layer's active
+   face carry `tabindex="-1"` so the dock can hand them focus (above, and a face swap),
+   and a press whose nearest focusable ancestor is one of them would focus it, so a key
+   pressed after drew a ring around the whole run or face. Neither is a control, so the
+   press moves no focus; a press on a control focuses it as before. Editable text counts
+   as a control (an element the engine edits, whatever its `contenteditable` value says),
+   so a press on it still puts the caret there. Only a press that can do nothing but move
+   focus is held, since holding a press cancels all it does: a middle press keeps its
+   default, which starts autoscroll on some systems, and so does a press that can start a
+   drag or a text selection, on or inside an element the engine drags (`draggable`, true
+   by default on images and links) or on text a site lets the reader select (a
+   `user-select` other than the dock's `none`). That property is not inherited: an
+   element's `auto` takes its parent's value, which Chromium and WebKit compute and
+   Firefox leaves as `auto`, so the read climbs to the first value that is not `auto`. */
+const PRESS_FOCUS = `${FOCUSABLE_SELECTOR}, [tabindex], iframe, audio[controls], video[controls]`;
+function pressFocusTarget(hit: EventTarget | undefined): Element | null {
+    for (let el = hit instanceof Element ? hit : null; el; el = el.parentElement) {
+        if ((el instanceof HTMLElement && el.isContentEditable) || el.matches(PRESS_FOCUS)) return el;
+    }
+    return null;
+}
+function pressStartsDragOrSelection(hit: Element, pane: Element): boolean {
+    for (let el: Element | null = hit; el && el !== pane; el = el.parentElement) {
+        if (el instanceof HTMLElement && el.draggable) return true;
+    }
+    for (let el: Element | null = hit; el; el = el.parentElement) {
+        const style = getComputedStyle(el);
+        const select = style.userSelect || style.webkitUserSelect;
+        if (select && select !== "auto") return select !== "none";
+    }
+    return false;
+}
+function onRootMousedown(event: MouseEvent): void {
+    if (event.button !== 0) return;
+    const hit = event.composedPath()[0];
+    const pane = pressFocusTarget(hit);
+    if (!(hit instanceof Element) || !pane?.matches(".dock-layer--full, .dock-face")) return;
+    if (pressStartsDragOrSelection(hit, pane)) return;
+    event.preventDefault();
+}
+
 async function onSummaryKeydown(event: KeyboardEvent) {
     if (!summaryIsDisclosure() || !["Enter", " "].includes(event.key)) return;
     event.preventDefault();
@@ -491,12 +540,12 @@ async function onSummaryKeydown(event: KeyboardEvent) {
    Tab onto the summary expands the dock as focus anywhere in it does (`onFocusIn`,
    called here so the expand is queued before the hand-off's tick), and hands focus to the first seat before the summary goes inert, as
    Enter does. Two focuses are not the user's reach and do not expand: the collapse's
-   own hand-off (the watcher below puts focus here as the dock folds), and a pointer
-   press on the summary, whose click is the disclosure (`onClickCollapsed`). */
-let summaryFocusFromCollapse = false;
+   own hand-off (the watcher below puts focus here as the dock folds, through
+   `handFocus`), and a pointer press on the summary, whose click is the disclosure
+   (`onClickCollapsed`). */
 function onSummaryFocusIn(event: FocusEvent): void {
     const reach =
-        !summaryFocusFromCollapse &&
+        !handingFocus() &&
         summaryIsDisclosure() &&
         !!summaryEl.value?.matches(":focus-visible");
     event.stopPropagation();
@@ -517,16 +566,17 @@ function onSummaryFocusIn(event: FocusEvent): void {
 // The probe is narrowed on BOTH axes. By KIND: `OPEN_DISMISSABLE_LAYER_SELECTOR` reads
 // reka's `[data-dismissable-layer]` marker, not any `data-state="open"` — reka stamps
 // that on Accordion/Collapsible too, and an open accordion in the pane owns no Escape,
-// so it must not eat the collapse. By SCOPE: the matched layer must live INSIDE
-// `fullEl`. `closest()` walks the whole ancestor chain, so a dock hosted inside an open
-// Dialog would otherwise match the DIALOG and never Escape-collapse. The capsule's seats
-// take the same Escape, and a layer open inside the capsule owns its own.
+// so it must not eat the collapse. By SCOPE: the matched layer must live INSIDE the
+// region the key came through. `closest()` walks the whole ancestor chain, so a dock
+// hosted inside an open Dialog would otherwise match the DIALOG and never
+// Escape-collapse. The persistent seats and the capsule's take the same Escape, and a
+// layer open inside their region owns its own.
 function onFullKeydown(event: KeyboardEvent): void {
     if (event.key !== "Escape") return;
     const layer = (event.target as Element | null)?.closest?.(
         OPEN_DISMISSABLE_LAYER_SELECTOR,
     );
-    if (layer && (fullEl.value?.contains(layer) || capsuleEl.value?.contains(layer))) return;
+    if (layer && (event.currentTarget as Element).contains(layer)) return;
     collapse();
 }
 
@@ -544,25 +594,28 @@ function onFullKeydown(event: KeyboardEvent): void {
    overlay a `#persistent` control opened is not the face's: it stays open, focus in it
    stays, and taking it would send its own focus return to a live trigger and re-expand
    the dock (critic-3 D-1). A persistent face has no summary to take focus: its first
-   seat takes it, never the inert copy a reduced-motion fade holds beside it. */
+   seat takes it, never the capsule's and never the inert copy a reduced-motion fade
+   holds beside it. Focus on a capsule seat, or in what one opened, is held the same
+   way: the capsule is of the face and goes inert as the dock folds, so its focus moves
+   to the folded face before it would drop. */
 watch(visualExpanded, async (isExpanded, was) => {
     if (!was || isExpanded) return;
     const active = document.activeElement;
     const held =
-        (!!active && !!fullEl.value?.contains(active)) ||
+        (!!active && (!!fullEl.value?.contains(active) || !!capsuleEl.value?.contains(active))) ||
         active?.closest("[data-glass-dock-face]")?.getAttribute("data-glass-dock-owner") ===
             dockId;
     if (!held) return;
     await nextTick();
     const target = persistentFace()
         ? dockEl.value?.querySelector<HTMLElement>(
-              `.dock-persistent:not([data-copy]) :is(${FOCUSABLE_SELECTOR})`,
+              `.dock-persistent:not([data-copy], .dock-capsule) :is(${FOCUSABLE_SELECTOR})`,
           )
         : summaryEl.value;
     if (!target || target.hasAttribute("inert")) return;
-    summaryFocusFromCollapse = true;
-    target.focus({ preventScroll: true });
-    summaryFocusFromCollapse = false;
+    // The dock's own move: the root's `focusin` does not open the dock on it, and it is
+    // not the keyboard's focus.
+    handFocus(target);
 });
 
 /* The CLICK-INTEGRITY guard. Scopes the collapsed-tap / hover-
@@ -640,11 +693,12 @@ defineExpose({
         :data-anchor="props.anchor === 'center' ? undefined : props.anchor"
         :data-run="props.run === 'plain' ? 'plain' : undefined"
         :data-held="graspHeld || undefined"
-        :data-persistent="$slots.persistent || $slots['persistent-end'] || $slots.capsule ? '' : undefined"
+        :data-persistent="$slots.persistent || $slots['persistent-end'] ? '' : undefined"
         @mouseenter="onMouseEnter"
         @mouseleave="onMouseLeave($event)"
         @focusin="onFocusIn"
         @focusout="onFocusOut"
+        @mousedown="onRootMousedown"
         @pointerdown.capture="onPointerDownCapture"
         @pointercancel.capture="onPointerCancelCapture"
         @click.capture="onClickCapture"
@@ -713,7 +767,11 @@ defineExpose({
             No cartoon box-punch; the morph carries ONE
             deformation-free `--dock-size-scale` box morph on the `scale:` channel.
         -->
-        <div v-if="$slots.persistent" class="dock-persistent dock-persistent-start">
+        <div
+            v-if="$slots.persistent"
+            class="dock-persistent dock-persistent-start"
+            @keydown="onFullKeydown"
+        >
             <slot name="persistent" />
         </div>
 
@@ -826,6 +884,7 @@ defineExpose({
         <div
             v-if="$slots['persistent-end'] && !$slots.capsule"
             class="dock-persistent dock-persistent-end"
+            @keydown="onFullKeydown"
         >
             <slot name="persistent-end" />
         </div>
@@ -836,13 +895,27 @@ defineExpose({
             reaches it; it sits in `.dock-controls` (no box of its own), so its containing
             block is the root's, as the plate's is, and no region's opacity is above its
             lens. It carries the held register as the plate does: one hold, both bodies.
+            The region is inert while the run is: folded, and from the first frame of a
+            fold, except that a press the fold lands under keeps it live for that press's
+            click, as it keeps the run's pane (`useDockClickIntegrity`). Its seats are of
+            the face, as the run's are (`DockFace`), so what one opened closes as the dock
+            folds.
         -->
         <template v-else-if="$slots.capsule">
-            <div v-if="$slots['persistent-end']" class="dock-persistent dock-persistent-end">
+            <div
+                v-if="$slots['persistent-end']"
+                class="dock-persistent dock-persistent-end"
+                @keydown="onFullKeydown"
+            >
                 <slot name="persistent-end" />
             </div>
-            <div ref="capsuleEl" class="dock-persistent dock-capsule" @keydown="onFullKeydown">
-                <slot name="capsule" />
+            <div
+                ref="capsuleEl"
+                class="dock-persistent dock-capsule"
+                :inert="(outerCurrentLayer !== 'full' && pressKeepaliveLayer !== 'capsule') || undefined"
+                @keydown="onFullKeydown"
+            >
+                <DockFace><slot name="capsule" /></DockFace>
             </div>
             <div class="dock-plate dock-capsule-plate" aria-hidden="true" :data-held="graspHeld || undefined">
                 <template v-if="grasping">

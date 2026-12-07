@@ -1,7 +1,13 @@
 <script setup lang="ts">
-import { computed, useAttrs, type HTMLAttributes } from "vue";
+import { computed, ref, useAttrs, type HTMLAttributes } from "vue";
+import { unrefElement } from "@vueuse/core";
 import type { DismissableContentEmits } from "../_shared/interaction";
-import { overlayContentAttrs, useDockParticipation } from "../_shared/overlay";
+import {
+    overlayContentAttrs,
+    useDockParticipation,
+    useLayerEscape,
+    useSheetWidth,
+} from "../_shared/overlay";
 import { useMenuFamily, useMenuPart } from "./context";
 
 export interface DropdownMenuSubContentProps {
@@ -42,6 +48,19 @@ const menuRoot = useMenuFamily().injectRoot();
    opening a submenu inside a dock-owned menu read as "the pointer left the
    dock". Same seam as its parent; the family cannot have two answers. */
 const dock = useDockParticipation();
+/* A dock menu's submenu at sheet width wears its menu's firm plate. */
+const sheetWidth = useSheetWidth(() => menuRoot?.open.value ?? false);
+const firm = computed(() => sheetWidth.value && "data-glass-dock-portal" in dock.portalAttrs.value);
+/* One Escape closes the menu, as reka's submenu does, and nothing under it
+   (`_shared/overlay/escape.ts`). The submenu's element exists only while it is
+   open, so it takes the key only then. */
+const contentRef = ref();
+const onEscapeKeyDown = useLayerEscape({
+    open: () => menuRoot?.open.value ?? false,
+    element: () => unrefElement(contentRef),
+    emit: (event) => emit("escapeKeyDown", event),
+    close: () => menuRoot?.onOpenChange(false),
+});
 const contentAttrs = computed(() =>
     overlayContentAttrs({
         role: "menu",
@@ -57,12 +76,14 @@ const contentAttrs = computed(() =>
     <component :is="PortalComp">
         <component
             :is="SubContentComp"
+            ref="contentRef"
             v-bind="{ ...forwardedAttrs, ...contentAttrs }"
             :side-offset="sideOffset"
             :align-offset="alignOffset"
             :avoid-collisions="true"
+            :data-plate="firm ? 'firm' : undefined"
             :inert="menuRoot?.open.value ? undefined : ''"
-            @escape-key-down="emit('escapeKeyDown', $event)"
+            @escape-key-down="onEscapeKeyDown"
             @pointer-down-outside="emit('pointerDownOutside', $event)"
             @focus-outside="emit('focusOutside', $event)"
             @interact-outside="emit('interactOutside', $event)"

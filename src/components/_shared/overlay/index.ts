@@ -8,6 +8,7 @@
  */
 export { restingAnchor, type RestingAnchor } from "./anchor";
 export { overlayContentAttrs, type OverlayAttrs, type OverlayRole } from "./content";
+export { useLayerEscape } from "./escape";
 export { useExitPress } from "./exit-press";
 export {
     useLeaveFinished,

@@ -125,3 +125,28 @@ describe("a dock menu at sheet width takes the firm plate", () => {
         expect(plate!.hasAttribute("data-plate")).toBe(false);
     });
 });
+
+describe("the Select sheet form opens without the hover scroll buttons", () => {
+    async function scrollButtons(phone: boolean) {
+        narrow(phone);
+        const open = ref(false);
+        const Host = defineComponent(() => () =>
+            h(Select, { modelValue: "a", open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
+                h(SelectTrigger, { "aria-label": "Pick" }, () => h(SelectValue)),
+                h(SelectContent, {}, () => [h(SelectItem, { value: "a" }, () => "A")]),
+            ]),
+        );
+        // A stub renders whether or not the list overflows, which jsdom cannot lay out.
+        mounted.push(mount(Host, { attachTo: document.body, global: { stubs: { teleport: false, SelectScrollButton: true } } }));
+        await settle();
+        open.value = true;
+        await openPlate("select-content");
+        return document.querySelectorAll("select-scroll-button-stub").length;
+    }
+
+    it("renders none in the sheet form and both in the anchored form", async () => {
+        expect(await scrollButtons(true)).toBe(0);
+        for (const w of mounted.splice(0)) w.unmount();
+        expect(await scrollButtons(false)).toBe(2);
+    });
+});

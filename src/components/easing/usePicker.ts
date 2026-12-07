@@ -142,6 +142,15 @@ export interface UseEasingPickerReturn {
 
 const PRESET_NAMES = Object.keys(bezierPresets);
 
+/** The catalogue curve whose four points are these, if one is. */
+function catalogueName(points: BezierPoints): string | undefined {
+    return PRESET_NAMES.find((name) =>
+        bezierPresets[name as keyof typeof bezierPresets].every(
+            (value, i) => Math.abs(value - points[i]!) < 1e-9,
+        ),
+    );
+}
+
 /** SVG-space leader anchors: handle 0 leaves the curve's start, handle 1 its end. */
 const LEADER_ANCHORS: readonly CurvePoint[] = [
     { x: 0, y: 1 },
@@ -263,8 +272,12 @@ export function useEasingPicker(
 
     // A seeded quad is authored input like any other: it goes through the SAME clamp
     // the pointer and the keyboard go through, so an out-of-band `initial` is
-    // normalized once at construction rather than rendered and corrected later.
-    if (seedPoints) {
+    // normalized once at construction rather than rendered and corrected later. A seed
+    // that is a catalogue curve is that curve, under its name.
+    const seedName = seedPoints && catalogueName(seedPoints);
+    if (seedName) {
+        selectPreset(seedName);
+    } else if (seedPoints) {
         setHandle(0, seedPoints[0], seedPoints[1]);
         setHandle(1, seedPoints[2], seedPoints[3]);
     }

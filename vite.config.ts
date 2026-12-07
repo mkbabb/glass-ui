@@ -29,6 +29,9 @@ export default defineConfig({
     // file in the tree (built demos and visual-test harnesses among them), and one that fails
     // stops the scan, so nothing is pre-bundled and the first visit reloads as deps are found.
     optimizeDeps: { entries: ["index.html"] },
+    // The demo's icon set, served at the dev server's root. The library build copies none
+    // of it (`copyPublicDir: false` below).
+    publicDir: "demo/public",
     plugins: [
         tailwindcss(),
         vue(),
@@ -60,6 +63,7 @@ export default defineConfig({
     css: { lightningcss: glassLightningcss },
     build: {
         cssTarget: glassCssTarget,
+        copyPublicDir: false,
         // U/B7b X3 — each chunk keeps its own SFC sheet, and `componentSheets`
         // makes the chunk import it, so `/styles` carries no component's scoped
         // rules (they were one 40 KB `glass-ui.css` folded into the entry).

@@ -204,7 +204,7 @@ describe("W-CONTROL-BIT — the binary triad", () => {
         const register = code(REGISTER);
 
         expect(register).toContain("var(--ink-perimeter)");
-        expect(register).toContain("outline: 2px solid var(--control-bit-ink)");
+        expect(register).toContain("outline: var(--focus-ring-width) solid var(--focus-ring-color)");
         expect(register).toContain("outline-offset: 2px");
 
         // the retired ink has no readers anywhere in the library

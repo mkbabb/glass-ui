@@ -51,6 +51,29 @@ function rowOrder(wrapper: ReturnType<typeof mountList>): string[] {
 }
 
 describe("SortableList transaction contract", () => {
+    it("shows a grip in a bare handle, and a slotted glyph in its place", () => {
+        const wrapper = mount(defineComponent({
+            components: { SortableHandle, SortableItem, SortableList },
+            setup: () => ({ items: initialItems() }),
+            template: `
+                <SortableList :items="items" :get-id="item => item.id" :get-label="item => item.label" label="Tasks">
+                    <SortableItem v-for="item in items" :key="item.id" :id="item.id">
+                        <SortableHandle v-if="item.id === 'a'" />
+                        <SortableHandle v-else><i class="own" /></SortableHandle>
+                    </SortableItem>
+                </SortableList>
+            `,
+        }));
+
+        const bare = wrapper.get('[data-sortable-id="a"] button');
+        expect(bare.find("svg").exists()).toBe(true);
+        expect(bare.get("svg").attributes("aria-hidden")).toBe("true");
+        const slotted = wrapper.get('[data-sortable-id="b"] button');
+        expect(slotted.find("svg").exists()).toBe(false);
+        expect(slotted.find(".own").exists()).toBe(true);
+        wrapper.unmount();
+    });
+
     it("renders native list, listitem, and named button semantics", () => {
         const wrapper = mountList("b");
 

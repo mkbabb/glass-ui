@@ -30,8 +30,8 @@
        so a second `box-shadow` here would be resolved by bundler source order and
        nothing else — the collision class #83 convicted at CURE-4.
 
-   3 · THE RING LIVES ON `outline`. Focus arrives as a real 2px outline at the
-       perimeter rung with a 2px offset, so it cannot be defeated by a
+   3 · THE RING LIVES ON `outline`. Focus arrives as a real 2px outline in the
+       ring's colour (`--focus-ring-color`) with a 2px offset, so it cannot be defeated by a
        `box-shadow: none` anywhere downstream, plus the house A1 halo in the ring
        slot. `outline: none` — which this file shipped, on the one element in a
        form a keyboard user must be able to find — is gone. */
@@ -127,13 +127,13 @@
         font: inherit;
         font-size: max(var(--type-small), var(--field-text-floor));
 
-        /* The ring's RESTING colour, at ZERO alpha. `outline-color`'s initial
-           value is `currentColor` — fully opaque `--foreground` — so without
-           this the transition below ran the ring from opaque INK down to the
-           0.48 rung: the ring flashed in at full mass and faded back (measured
-           mid-flight at 0.571). Interpolation is premultiplied, so a zero-alpha
-           start fades IN without passing through a colour. */
-        outline-color: transparent;
+        /* The ring at rest (`.focus-ring`): clear, at its width and place, so it fades
+           in and out. `outline-color`'s initial value is `currentColor`, opaque ink, so
+           a ring with no resting colour flashed in at full mass and faded back.
+           Interpolation is premultiplied, so a zero-alpha start fades in without passing
+           through a colour. */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
 
         transition:
             background-color var(--field-control-duration)
@@ -220,12 +220,12 @@
         }
     }
 
-    /* ── FOCUS — an outline, not a shadow swap. The ring is the perimeter rung at
-       full mass with a 2px offset (so it reads OUTSIDE the border rather than
+    /* ── FOCUS — an outline, not a shadow swap. The ring is the house ring, the page's
+       ink at full strength, with a 2px offset (so it reads OUTSIDE the border rather than
        recolouring it), the border keeps its resting ink, and the A1 halo lands in
        the ring slot. Nothing about the resting silhouette moves. */
     .field-control:focus-visible {
-        outline: var(--focus-ring-width) solid var(--field-control-ink);
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;
         --control-edge-ring: 0 0 8px
             color-mix(in srgb, var(--focus-ring-color) 15%, transparent);
@@ -320,12 +320,17 @@
     }
 
     /* PRM. The engagement rungs still ARRIVE — a focus ring that never paints is
-       an accessibility defect, not a courtesy — they just arrive at once. Paired
-       with the live arm above deliberately: a reduce arm that passes on a tree
-       with no transitions at all proves nothing. */
+       an accessibility defect, not a courtesy — and fade in on the control clock: the
+       list the reduced-motion layer runs (utilities/a11y-overrides.css). Paired with
+       the live arm above deliberately: a reduce arm that passes on a tree with no
+       transitions at all proves nothing. */
     @media (prefers-reduced-motion: reduce) {
         .field-control {
-            --field-control-duration: 0.01ms;
+            --_transition-reduced:
+                background-color var(--duration-control) var(--ease-standard),
+                border-color var(--duration-control) var(--ease-standard),
+                box-shadow var(--duration-control) var(--ease-standard),
+                outline-color var(--duration-control) var(--ease-standard);
         }
     }
 }

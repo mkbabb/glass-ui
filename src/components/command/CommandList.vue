@@ -1,18 +1,24 @@
 <script setup lang="ts">
-import { computed, useAttrs } from "vue";
-import { ComboboxContent as RekaComboboxContent, injectDialogRootContext } from "reka-ui";
+import { computed, onMounted, ref, useAttrs } from "vue";
+import { unrefElement } from "@vueuse/core";
+import {
+    ComboboxContent as RekaComboboxContent,
+    injectComboboxRootContext,
+    injectDialogRootContext,
+} from "reka-ui";
 import { cn } from "../_shared/class-names";
-import { useDockParticipation } from "../_shared/overlay";
+import { useDockParticipation, useLayerEscape } from "../_shared/overlay";
 import type { ComboboxListEmits } from "../_shared/selection";
 import type { CommandListProps } from "./types";
 
-/* ESCAPE IS REKA'S. This component used to hold a provide/inject channel back to
+/* ESCAPE IS THE LAYER'S. This component used to hold a provide/inject channel back to
  * CommandDialog whose only job was calling `dismiss()` on Escape — a second
  * dismissal path racing the dismissable layer reka already mounts, in a component
- * that is itself inside reka's Dialog. The layer wins arguments like this by
- * construction; the channel only decided which of the two got there first. It is
- * gone, with `dialogContext.ts`. `escapeKeyDown` is still emitted, so a consumer
- * that wants to intervene calls `preventDefault()` on the real event. */
+ * that is itself inside reka's Dialog. It is gone, with `dialogContext.ts`. The list
+ * takes its Escape before the page's listeners and closes through the combobox root,
+ * the channel reka's own dismissal uses, so a CommandDialog's host still closes the
+ * dialog (`_shared/overlay/escape.ts`). `escapeKeyDown` is still emitted first, so a
+ * consumer that wants to intervene calls `preventDefault()` on the real event. */
 defineOptions({ name: "CommandList", inheritAttrs: false });
 
 const props = withDefaults(defineProps<CommandListProps>(), { surface: "glass" });
@@ -31,6 +37,41 @@ const dock = useDockParticipation();
    dialog's own exit takes it away with the plate. */
 const dialogRoot = injectDialogRootContext(null);
 const leaving = computed(() => (dialogRoot ? !dialogRoot.open.value : false));
+
+/* A palette opens with its chosen row in view. reka scrolls to that row when the palette
+   itself opens, but a list that mounts already open (a CommandDialog's palette, an inline
+   one) first scrolls its FIRST row into view as its rows register, then highlights the
+   chosen row without a scroll. So in the frame it first paints, after reka's mount work,
+   the list brings the checked row inside its padding at the nearest edge: no animation,
+   no focus moved, and no scroll but its own. */
+const listRef = ref();
+const comboboxRoot = injectComboboxRootContext(null);
+const onEscapeKeyDown = useLayerEscape({
+    open: () => comboboxRoot?.open.value ?? false,
+    element: () => unrefElement(listRef),
+    emit: (event) => emit("escapeKeyDown", event),
+    close: () => comboboxRoot?.onOpenChange(false),
+});
+onMounted(() => {
+    requestAnimationFrame(() => {
+        const list = unrefElement(listRef);
+        if (list instanceof HTMLElement && list.isConnected) revealChecked(list);
+    });
+});
+
+function revealChecked(list: HTMLElement): void {
+    const row = list.querySelector<HTMLElement>('[role="option"][data-state="checked"]');
+    const box = list.getBoundingClientRect();
+    if (!row || !box.height || !list.offsetHeight) return;
+    // An entrance may scale the list while it mounts; its scroll is in its own pixels.
+    const scale = box.height / list.offsetHeight;
+    const style = getComputedStyle(list);
+    const rect = row.getBoundingClientRect();
+    const above = (rect.top - box.top) / scale - parseFloat(style.paddingTop);
+    const below = (rect.bottom - box.bottom) / scale + parseFloat(style.paddingBottom);
+    if (above < 0) list.scrollTop += above;
+    else if (below > 0) list.scrollTop += below;
+}
 </script>
 
 <template>
@@ -39,6 +80,7 @@ const leaving = computed(() => (dialogRoot ? !dialogRoot.open.value : false));
        wrapper div that used to sit inside is gone: it named nothing, and an extra
        node between a listbox and its options is a node the a11y tree has to walk. -->
     <RekaComboboxContent
+        ref="listRef"
         v-bind="{ ...forwardedAttrs, ...dock.portalAttrs.value }"
         data-slot="command-list"
         data-fade-start
@@ -47,7 +89,7 @@ const leaving = computed(() => (dialogRoot ? !dialogRoot.open.value : false));
         :force-mount="leaving || undefined"
         :data-surface="props.surface"
         :class="cn('command__list fading-scroll fading-scroll--y', props.class)"
-        @escape-key-down="emit('escapeKeyDown', $event)"
+        @escape-key-down="onEscapeKeyDown"
         @pointer-down-outside="emit('pointerDownOutside', $event)"
         @focus-outside="emit('focusOutside', $event)"
         @interact-outside="emit('interactOutside', $event)"

@@ -76,19 +76,45 @@
     /* The public frozen-backdrop arm. A static dock is the per-instance opaque
        endpoint of the existing glass material: both flat layers read the same card
        endpoint, no live luminance signal reaches the plate, and no backdrop-filter
-       surface is allocated. */
+       surface is allocated.
+
+       EVERY SURFACE IN IT IS AT LEVEL 0. tokens/glass.css composes the plate
+       colours, the control rest fill and the five blurs at `:root`, where the level is
+       1, and a `var()` inside a custom property resolves where the property is
+       declared, so the level set here never reached them: a segmented track or a
+       Select trigger painted its rung's ink over the plate, a second veil, and sampled
+       a backdrop. A static dock's level is 0 and is never set above it, so here each
+       plate colour and the rest fill are the card, as on an opaque surface, and no
+       surface in the dock samples a backdrop. A hover, a press and a choice keep
+       glass's ink, and a rim its light, so each still reads on the plate:
+       `--control-surface-bg-hover`, the two rims and the dock's control fills stay as
+       `:root` composed them. */
     .glass-dock[data-backdrop-mode="static"] {
         --glass-level: 0;
         --glass-backdrop-luma: 0;
+        --glass-plate-wash: var(--card);
+        --glass-plate-quiet: var(--card);
+        --glass-plate-resting: var(--card);
+        --glass-plate-floating: var(--card);
+        --glass-plate-overlay: var(--card);
+        --glass-plate-chassis: var(--card);
+        --glass-plate-dialog: var(--card);
+        --control-surface-bg: var(--card);
+        --glass-blur-wash: none;
+        --glass-blur-quiet: none;
+        --glass-blur-resting: none;
+        --glass-blur-floating: none;
+        --glass-blur-overlay: none;
+        --control-surface-blur: none;
     }
 
     /* THE STATIC PLATE IS THE LIVE PLATE'S VEIL OVER A CARD GROUND. The plate
        composes the same veil as the live arm (glass/veil.css: the consumer's
        `--glass-veil-ink` at the tier's rung), at the plate's full level, and lays it on
        an opaque `--card` instead of a blurred backdrop: the ink reaches it, and nothing
-       behind the dock shows through. `--glass-level: 0` on the root still holds every
-       other glass surface in the dock at its solid endpoint; only the plate reads its
-       veil. Only the border and the lens are otherwise per-instance. */
+       behind the dock shows through. Only the plate reads its veil; every other surface
+       in the dock is at the dock's level, 0 (above). Only the border and the lens are
+       otherwise per-instance. */
     .glass-dock[data-backdrop-mode="static"] .dock-plate {
         --glass-level: 1;
         background:
@@ -100,15 +126,6 @@
            page, so it never drops to the fainter floating ring. */
         --_dock-edge-expanded-ink: var(--glass-border-dock);
         --_dock-edge-lerp: var(--glass-border-dock);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-    }
-
-    /* The static dock's controls sample no backdrop either. The capsule register (an
-       active control's seat, a capsule track) carries its own `--glass-blur-*` lens,
-       composed at `:root`, so the root's `--glass-level: 0` never reaches it; over an
-       opaque plate that lens is a lit disc in dark. */
-    .glass-dock[data-backdrop-mode="static"] :is(.glass-capsule, .glass-capsule-track) {
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
     }

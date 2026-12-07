@@ -40,6 +40,8 @@ import { shallowRef, type ShallowRef } from "vue";
 type InputMode = "keyboard" | "pointer";
 
 const VACANCY_ATTR = "data-sortable-vacancy";
+/** On both lists for the two frames a drop lands in (`landStill`). */
+const LANDING_ATTR = "data-sortable-landing";
 const LIFTED_ATTR = "data-sortable-lifted";
 const ARMED_ATTR = "data-sortable-armed";
 /** The reversal clock: a cancel is not a proposal, so the vacancy closes on `press`. */
@@ -164,6 +166,21 @@ export function createDragController(deps: DragControllerDeps): DragController {
         for (const el of deps.elements.values()) {
             if (el instanceof HTMLElement) el.style.removeProperty("transform");
         }
+    }
+
+    /** A drop closes the gap in the frame the reorder lands: both lists hold their rows'
+     *  and their own spatial transitions until a frame has painted the new order, so no
+     *  row glides home from the slot it was parted to, a row past where it stays. */
+    function landStill(receiver: InstanceHandle | null): void {
+        const hosts = [container(), receiver?.getContainer() ?? null].filter(
+            (el): el is HTMLElement => el instanceof HTMLElement,
+        );
+        for (const host of hosts) host.setAttribute(LANDING_ATTR, "");
+        requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+                for (const host of hosts) host.removeAttribute(LANDING_ATTR);
+            }),
+        );
     }
 
     /**
@@ -438,6 +455,7 @@ export function createDragController(deps: DragControllerDeps): DragController {
         const target = nextProposal.target;
         const targetIndex = nextProposal.index;
         const targetSize = target ? target.getItems().length + 1 : list.length;
+        landStill(target);
         cleanup();
 
         if (target) {

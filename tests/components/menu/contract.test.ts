@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { defineComponent, nextTick, ref } from "vue";
+import { defineComponent, h, nextTick, ref } from "vue";
 import {
     ContextMenu,
     DropdownMenu,
@@ -125,6 +125,58 @@ describe("DropdownMenu contract", () => {
         ]);
         expect((wrapper.vm as unknown as { open: boolean }).open).toBe(false);
         await vi.waitFor(() => expect(document.activeElement).toBe(trigger.element));
+    });
+
+    it("closes on the current page's row and sends it no select", async () => {
+        const Host = defineComponent({
+            components: { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger },
+            setup() {
+                return { open: ref(false), executed: ref<string[]>([]) };
+            },
+            template: `
+                <DropdownMenu :open="open" @update:open="open = $event">
+                    <DropdownMenuTrigger as-child>
+                        <button type="button">Sections</button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                        <DropdownMenuItem aria-current="page" @select="executed.push('here')">Introduction</DropdownMenuItem>
+                        <DropdownMenuItem @select="executed.push('next')">Methods</DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            `,
+        });
+        const wrapper = mount(Host, {
+            attachTo: document.body,
+            global: { stubs: { teleport: false } },
+        });
+        mounted.push(wrapper);
+        await openClickMenu(wrapper);
+
+        const [current] = document.body.querySelectorAll<HTMLElement>('[role="menuitem"]');
+        expect(current!.getAttribute("aria-current")).toBe("page");
+        current!.click();
+        await nextTick();
+        const vm = wrapper.vm as unknown as { executed: string[]; open: boolean };
+        expect(vm.executed).toEqual([]);
+        expect(vm.open).toBe(false);
+    });
+
+    it("reads the current page's row from a render function's ariaCurrent too", async () => {
+        const executed: string[] = [];
+        const Host = defineComponent(() => () =>
+            h(DropdownMenu, {}, () => [
+                h(DropdownMenuTrigger, { asChild: true }, () => h("button", { type: "button" }, "Sections")),
+                h(DropdownMenuContent, {}, () => [
+                    h(DropdownMenuItem, { ariaCurrent: "page", onSelect: () => executed.push("here") }, () => "Introduction"),
+                ]),
+            ]),
+        );
+        const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
+        mounted.push(wrapper);
+        await openClickMenu(wrapper);
+        document.body.querySelector<HTMLElement>('[role="menuitem"]')!.click();
+        await nextTick();
+        expect(executed).toEqual([]);
     });
 
     it("keeps the context branch to one pointer-anchored portal", async () => {

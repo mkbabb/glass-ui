@@ -99,13 +99,16 @@ jobs:
             - if: steps.line.outputs.go == 'true'
               run: npm ci
             # assets/404.html makes a miss under /assets/ a 404 with no-store instead of the
-            # SPA index with `immutable` (docs/release-infra/asset-miss.md).
-            - name: Build the demo (dist-demo/, with _headers and assets/404.html)
+            # SPA index with `immutable` (docs/release-infra/asset-miss.md). _redirects sends a
+            # root path that names a file to icons/, where a miss meets icons/404.html.
+            - name: Build the demo (dist-demo/, with _headers, _redirects and the 404 pages)
               if: steps.line.outputs.go == 'true'
               run: |
                   npm run demo:dist:build
                   test -s dist-demo/_headers || { echo "::error title=headers::dist-demo/_headers was not written"; exit 1; }
                   test -s dist-demo/assets/404.html || { echo "::error title=asset-miss::dist-demo/assets/404.html was not written"; exit 1; }
+                  test -s dist-demo/_redirects || { echo "::error title=redirects::dist-demo/_redirects was not written"; exit 1; }
+                  test -s dist-demo/icons/404.html || { echo "::error title=icon-miss::dist-demo/icons/404.html was not written"; exit 1; }
             - name: Credentials present?
               id: creds
               if: steps.line.outputs.go == 'true'

@@ -129,7 +129,7 @@ describe("Badge static metadata contract", () => {
         // own — a `px-*` on a rung would win the utilities layer and un-bind it.
         for (const size of ["sm", "md", "lg"] as const) {
             const rung = badgeVariants({ size });
-            expect(rung).toMatch(/\[--mark-pad-block:--spacing\(\d\)\]/);
+            expect(rung).toMatch(/\[--mark-pad-block:--spacing\(\d(?:\.5)?\)\]/);
             expect(rung).toMatch(/\[--mark-pad-inline:--spacing\(\d\)\]/);
             expect(rung).not.toMatch(/(?:^|\s)(?:px-\d|py-\d|min-w-)/);
         }

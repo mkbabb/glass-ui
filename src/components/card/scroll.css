@@ -40,6 +40,10 @@
     .card-scroll-host {
         contain: layout style paint;
         overflow-y: auto;
+        /* The header's condense changes its height, and the engine's scroll anchoring
+           answers by moving the scroll back across the threshold, which flips the
+           header again. The host keeps its scroll where the reader put it. */
+        overflow-anchor: none;
         mask-image: linear-gradient(
             to bottom,
             black calc(100% - var(--fade-end)),
@@ -106,25 +110,30 @@
     }
 
     /* THE GLIDE. The box is already correct the instant the threshold is crossed;
-       the glyphs travel to it on the compositor from the size they just left —
-       √φ in, 1/√φ out, the same ratio the two rungs are apart. `data-shrink-glide`
-       is set on the FIRST crossing only, so a card that mounts already-condensed
-       does not play an entrance nobody asked for. */
+       the glyphs travel to it on the compositor from the size and the place they
+       just left — √φ in, 1/√φ out, the same ratio the two rungs are apart, from
+       the offset the header measured at the flip. `data-shrink-glide` is set on
+       the FIRST crossing only, so a card that mounts already-condensed does not
+       play an entrance nobody asked for. */
     @keyframes card-title-condense {
         from {
             scale: 1.272;
+            translate: 0 var(--_title-shift);
         }
         to {
             scale: 1;
+            translate: 0 0;
         }
     }
 
     @keyframes card-title-release {
         from {
             scale: 0.786151;
+            translate: 0 var(--_title-shift);
         }
         to {
             scale: 1;
+            translate: 0 0;
         }
     }
 
@@ -168,7 +177,9 @@
             transition: none;
         }
 
-        .card-header--shrink[data-shrink-glide] > [data-slot="card-title"] {
+        /* The glide rules' own weight, so this one wins over both. */
+        .card-header--shrink[data-shrink-glide][data-condensed]
+            > [data-slot="card-title"] {
             animation: none;
         }
     }

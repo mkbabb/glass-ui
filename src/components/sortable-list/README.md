@@ -22,7 +22,8 @@ identity, native button handles, focus retention, and polite transaction announc
 - **`SortableList`** — a native `ul` container that emits `reorder` only when a transaction commits.
 - **`SortableItem`** — a native `li` keyed by a stable `id`; `disabled` excludes it from reordering.
 - **`SortableHandle`** — a native `button` drag affordance: 32px on a fine pointer, 44px on a coarse
-  one (the `[data-control-target]` floor).
+  one (the `[data-control-target]` floor). A bare handle shows a vertical grip; a slotted glyph
+  takes its place.
 
 Space or Enter lifts and drops; Arrow keys, Home, and End propose a position; Escape cancels.
 Pointer and touch gestures use the same proposal/commit/cancel transaction.

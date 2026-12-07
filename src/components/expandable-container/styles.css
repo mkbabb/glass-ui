@@ -138,7 +138,12 @@
         color: var(--muted-foreground);
         box-shadow: var(--shadow-sm);
         backdrop-filter: var(--glass-blur-wash);
-        transition: color var(--duration-fast) var(--ease-standard);
+        /* The ring at rest (`.focus-ring`). */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+        transition:
+            color var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     .expandable-container [data-part="trigger"][data-position="left"] {
@@ -170,8 +175,11 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+        /* The trigger's colour fades on the control clock (utilities/a11y-overrides.css). */
         .expandable-container [data-part="trigger"] {
-            transition: none;
+            --_transition-reduced:
+                color var(--duration-control) var(--ease-standard),
+                outline-color var(--duration-instant) var(--ease-standard);
         }
 
         /* The spatial leg drops; the arrival and the departure still read. A 0.12s
@@ -187,6 +195,11 @@
         .expandable-container[data-state="expanded"],
         .expandable-container[data-state="expanded"][data-leaving] {
             transition: background-color 0.12s var(--exit-curve) !important;
+        }
+
+        /* Back in its place it fades in on the same clock, where it would appear whole. */
+        .expandable-container[data-returned]:not([data-state="expanded"]) {
+            animation: expandable-container-arrive 0.12s var(--exit-curve) !important;
         }
     }
 }

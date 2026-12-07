@@ -38,6 +38,40 @@ function mountPressCollapseDock() {
     return { wrapper, activate, dock };
 }
 
+/** A dock with a capsule whose `origin` seat folds the dock on its own press, as a host's
+ *  `collapse()` or the dock's wait folds it under a press on a capsule seat. */
+function mountCapsulePressCollapseDock() {
+    const activate = vi.fn();
+    const dock = ref<InstanceType<typeof GlassDock> | null>(null);
+    const Host = defineComponent({
+        setup() {
+            return () =>
+                h(
+                    GlassDock,
+                    { ref: dock, collapse: "open" },
+                    {
+                        default: () => [h("button", { "data-testid": "seat" }, "Seat")],
+                        capsule: () => [
+                            h("button", { "data-testid": "other" }, "Other"),
+                            h(
+                                "button",
+                                {
+                                    "data-testid": "origin",
+                                    onPointerdown: () => dock.value?.collapse(),
+                                    onClick: activate,
+                                },
+                                "Origin",
+                            ),
+                        ],
+                        collapsed: () => h("button", { "data-testid": "summary" }, "Summary"),
+                    },
+                );
+        },
+    });
+    const wrapper = mount(Host, { attachTo: document.body });
+    return { wrapper, activate, dock };
+}
+
 describe("GlassDock press-origin keepalive", () => {
     let priorMotionTempo = "";
 
@@ -102,6 +136,39 @@ describe("GlassDock press-origin keepalive", () => {
         expect(activate).toHaveBeenCalledOnce();
         expect(full.classes()).not.toContain("is-press-keepalive");
         expect(full.attributes("inert")).toBe("");
+        expect(origin.attributes("data-dock-press-origin")).toBeUndefined();
+        expect(other.attributes("inert")).toBeUndefined();
+
+        wrapper.unmount();
+    });
+
+    it("keeps a capsule seat a fold lands under live through its click, then the capsule goes inert", async () => {
+        const { wrapper, activate } = mountCapsulePressCollapseDock();
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        await wrapper.vm.$nextTick();
+
+        const origin = wrapper.get<HTMLElement>("[data-testid='origin']");
+        const other = wrapper.get<HTMLElement>("[data-testid='other']");
+        const capsule = wrapper.get<HTMLElement>(".dock-capsule");
+        const full = wrapper.get<HTMLElement>(".dock-layer--full");
+        expect(capsule.attributes("inert")).toBeUndefined();
+
+        await origin.trigger("pointerdown", { button: 0 });
+        await wrapper.vm.$nextTick();
+
+        expect(wrapper.get(".glass-dock").classes()).toContain("collapsed");
+        expect(capsule.attributes("inert")).toBeUndefined();
+        expect(origin.attributes("data-dock-press-origin")).toBe("");
+        expect(other.attributes("inert")).toBe("");
+        expect(full.classes()).not.toContain("is-press-keepalive");
+        expect(full.attributes("inert")).toBe("");
+
+        await origin.trigger("pointerup", { button: 0 });
+        await origin.trigger("click");
+        await wrapper.vm.$nextTick();
+
+        expect(activate).toHaveBeenCalledOnce();
+        expect(capsule.attributes("inert")).toBe("");
         expect(origin.attributes("data-dock-press-origin")).toBeUndefined();
         expect(other.attributes("inert")).toBeUndefined();
 

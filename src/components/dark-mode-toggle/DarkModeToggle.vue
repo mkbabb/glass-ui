@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useAttrs, watchEffect } from "vue";
+import { computed, mergeProps, ref, useAttrs, watchEffect } from "vue";
 import { useGlobalDark } from "../../composables/dark";
 import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
 import { cn } from "../_shared/class-names";
@@ -23,6 +23,8 @@ const button = ref<HTMLElement | null>(null);
 const press = useLiquidPress({ el: button, squish: false });
 const { isDark, toggleDark, setDisableTransitions } = useGlobalDark();
 
+/* A wrapper's own pointer, key and blur handlers run first, then the press's: the two
+   are chained, never one written over the other. */
 const forwardedAttrs = computed(() => {
     const { class: _class, type: _type, ...rest } = attrs;
     return {
@@ -45,7 +47,7 @@ watchEffect(() => setDisableTransitions(props.disableTransitions));
         :data-size="props.size"
         :data-press-armed="press.armed.value ? '' : undefined"
         :style="press.pressStyle.value"
-        v-bind="{ ...forwardedAttrs, ...press.handlers }"
+        v-bind="mergeProps(forwardedAttrs, press.handlers)"
         @click="toggleDark"
     >
         <svg viewBox="0 0 472.39 472.39" aria-hidden="true">

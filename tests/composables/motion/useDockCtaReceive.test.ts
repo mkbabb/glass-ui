@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 import { useDockCtaReceive } from "@glass/composables/motion/morph/useDockCtaReceive";
 import { springPreset } from "@glass/composables/motion/spring/springPresets";
+import { springSettleDurationSeconds } from "@glass/composables/motion/spring/springProjection";
 import { mountComposable } from "../../utils/mountComposable";
 
 function rect(x: number, y: number, width: number, height: number): DOMRect {
@@ -125,10 +126,11 @@ describe("useDockCtaReceive observables", () => {
         );
 
         // The clock is DERIVED from the register the receive rides — the runner's
-        // horizon is `response * 4`, and the default register is the coordinated-travel
-        // `dock` row. A frozen millisecond literal here would be a second authority on
-        // the spring table, wrong the moment the row is retuned (it was).
-        const horizonMs = springPreset("dock").response * 4 * 1000;
+        // horizon is the row's settle, the clock its `--spring-<row>-settle` token
+        // carries, and the default register is the coordinated-travel `dock` row. A
+        // frozen millisecond literal here would be a second authority on the spring
+        // table, wrong the moment the row is retuned (it was).
+        const horizonMs = springSettleDurationSeconds(springPreset("dock")) * 1000;
         result.receive();
         frames.shift()?.(100);
         clock = 1000 + horizonMs;

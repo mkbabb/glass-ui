@@ -182,6 +182,13 @@ function roundedPath(o: Rounded, box: DOMRect, k: number): string {
     );
 }
 
+/** The inset layers of a computed `box-shadow`, or `none`: the plate's own clip cuts any
+ *  other, so an inset one (a host's ring on `.dock-plate`) is all of it that paints. */
+function insetOf(shadow = ""): string {
+    const layers = shadow.split(/,(?![^(]*\))/).filter((layer) => /\binset\b/.test(layer));
+    return layers.length ? layers.map((layer) => layer.trim()).join(", ") : "none";
+}
+
 /** Clip the overlaps out of a copy placed at `box`, keeping its shadow round it. */
 function clipOut(el: HTMLElement, overlaps: Rounded[], box: DOMRect, k: number): void {
     const m = 400;
@@ -280,7 +287,7 @@ function bodyOf(el: HTMLElement): Body {
         corners: CORNERS.map((corner) => style.getPropertyValue(corner)),
         radius: style.borderRadius,
         look: Object.fromEntries(
-            ["background-color", "border-color", "backdrop-filter", "--dock-expand-t"].map(
+            ["background-color", "border-color", "backdrop-filter", "--dock-expand-t", "box-shadow"].map(
                 (property) => [property, style.getPropertyValue(property)] as const,
             ),
         ),
@@ -377,7 +384,8 @@ function constraintOf(root: HTMLElement, axis: Axis): string {
  * (through a morph, a hit on the root, the layers or the panes alone is the morph's own
  * frame and captures nothing), on a MutationObserver record in either pane, through a
  * morph on a window resize that changes the window's length on the morph axis (in the
- * resize step, before the frame's layout), and once fonts are ready.
+ * resize step, before the frame's layout), and, on a page with no ResizeObserver, once
+ * fonts are ready.
  *
  * A WINDOW RESIZE CAPTURES ONLY THROUGH A MORPH, AND ONLY ON THE MORPH AXIS. At rest the
  * posture's endpoint is the root's own box, which is observed, as is the parent a host
@@ -580,12 +588,12 @@ export function useDockExpandedSize(
 
     /*
      * THE CAPSULE'S SIZE, `--dock-capsule-px`: the capsule region's border box on the morph
-     * axis, the same folded and open (its seats and pads do not change with the posture).
-     * The plates read it (capsule.css): the capsule's plate is that long, and the dock's
-     * own plate stops that far and the gap short of the root's trailing edge. It is read
-     * wherever an endpoint is, and the region is observed, so a seat that arrives moves
-     * it. Before it is written (a server-rendered dock before hydration) the dock paints
-     * one body.
+     * axis, the same folded and open (its seats and pads do not change with the posture,
+     * and folded it is out of flow, hidden, at the root's trailing edge). The plates read
+     * it (capsule.css): the capsule's plate is that long open, and the dock's own plate
+     * stops that far and the gap short of the root's trailing edge. It is read wherever an
+     * endpoint is, and the region is observed, so a seat that arrives moves it. Before it
+     * is written (a server-rendered dock before hydration) the dock paints one body.
      */
     function publishCapsule(root: HTMLElement, a: Axis): void {
         const region = capsuleOf(root);
@@ -765,7 +773,14 @@ export function useDockExpandedSize(
     };
     if (typeof window !== "undefined") window.addEventListener("resize", onResize);
 
-    const fonts = typeof document !== "undefined" ? document.fonts : undefined;
+    // A web font that lands resizes the seats, the panes and the root, which the
+    // observer sees. Only a page with no ResizeObserver waits on the fonts: in Chromium
+    // reading `document.fonts.ready` lays the page out, and on a page still mounting
+    // that layout was the dock's longest forced one.
+    const fonts =
+        typeof document !== "undefined" && typeof ResizeObserver === "undefined"
+            ? document.fonts
+            : undefined;
     if (fonts) void fonts.ready.then(() => !disposed && capture());
 
     onScopeDispose(() => {
@@ -891,9 +906,10 @@ export function useDockExpandedSize(
             radius: style.borderRadius,
             corners: CORNERS.map((corner) => style.getPropertyValue(corner)),
             rounds: new Map(carried(root).map((el) => [el, getComputedStyle(el).borderRadius] as const)),
+            hidden: new Set(carried(root).filter((el) => getComputedStyle(el).visibility === "hidden")),
             shadow: style.boxShadow,
             plate: Object.fromEntries(
-                ["background-color", "border-color", "backdrop-filter", "--dock-expand-t"].map(
+                ["background-color", "border-color", "backdrop-filter", "--dock-expand-t", "box-shadow"].map(
                     (property) => [property, ink?.getPropertyValue(property) ?? ""] as const,
                 ),
             ),
@@ -952,23 +968,19 @@ export function useDockExpandedSize(
         radius: string;
         corners: string[];
         rounds: Map<HTMLElement, string>;
+        /** The carried regions not painted (a folded dock's capsule). */
+        hidden: Set<HTMLElement>;
         shadow: string;
         plate: Record<string, string>;
         /** Beside a capsule, the two bodies and the pair's cast (`pairOf`). */
         pair: Pair | null;
     } | null = null;
     let fading: { runs: Animation[]; adopt: () => void; follow: () => void; done: () => void } | null = null;
-    /** The root's own `box-shadow` (its style's, or "") while a fade holds the shadow off. */
-    let ownShadow: string | null = null;
-    const shadowBack = (root: HTMLElement) => {
-        // A shadow the page has written there since (its write drops the priority) is the page's.
-        if (ownShadow === null || root.style.getPropertyPriority("box-shadow") !== "important") return;
-        if (ownShadow) root.style.setProperty("box-shadow", ownShadow);
-        else root.style.removeProperty("box-shadow");
-    };
-    /** Each fade in where a region stands, with the filter its own style had before and the
-     *  one the fade wrote there. */
-    let regionFades: Array<[el: HTMLElement | SVGElement, fade: Animation, own: string, wrote: string]> = [];
+    /** Each fade in where a region stands, with the filter its own style had before, the
+     *  one the fade wrote there, and the priority its own had. */
+    let regionFades: Array<
+        [el: HTMLElement | SVGElement, fade: Animation, own: string, wrote: string, priority: string]
+    > = [];
     /** The region each region copy was made from, and each of glass's own animations the
      *  region has run since (a rim's glide): the time the copy holds one that was running
      *  at, `0` for one begun after the copy was made, `null` for one the copy holds still. */
@@ -1050,6 +1062,11 @@ export function useDockExpandedSize(
         ownFilters();
         for (const [el] of regionFades) void getComputedStyle(el).filter;
         for (const [, animation] of regionFades) animation.cancel();
+        // An `!important` the face's own filter had comes back once its fade has gone, as
+        // it would outrank the fade.
+        for (const [el, , own, , priority] of regionFades) {
+            if (priority && el.style.getPropertyValue("filter") === own) el.style.setProperty("filter", own, priority);
+        }
         regionFades = [];
         handed = [];
     }
@@ -1107,7 +1124,7 @@ export function useDockExpandedSize(
 
         // The posture's own shadow and ink, and the strength a host's rule gives the plate (a
         // veil that hides it), with a running fade's stand-down lifted for the read.
-        shadowBack(root);
+        root.removeAttribute("data-fading");
         plate.style.removeProperty("visibility");
         const capsulePlate = pair ? capsulePlateOf(root) : null;
         capsulePlate?.style.removeProperty("visibility");
@@ -1186,7 +1203,9 @@ export function useDockExpandedSize(
                 if (part === "cast") el.style.setProperty("border-color", "transparent");
                 el.style.setProperty("background", "transparent");
                 el.style.setProperty("backdrop-filter", "none");
-                el.style.setProperty("box-shadow", part === "cast" && look ? look.shadow : "none");
+                // An edge carries the plate's own inset shadow, so it cross-fades with the edge.
+                const own = part === "edge" ? insetOf(look ? look.plate["box-shadow"] : ink.boxShadow) : "none";
+                el.style.setProperty("box-shadow", part === "cast" && look ? look.shadow : own);
                 el.style.setProperty("--glass-grain-opacity", "0");
             }
             place(el, box);
@@ -1339,8 +1358,8 @@ export function useDockExpandedSize(
         if (!enter) return;
         plate.style.setProperty("visibility", "hidden");
         capsulePlate?.style.setProperty("visibility", "hidden");
-        ownShadow = root.style.getPropertyValue("box-shadow");
-        root.style.setProperty("box-shadow", "none", "important");
+        // The root's shadow stands down by a rule (layers.css), so its own style stays the page's.
+        root.setAttribute("data-fading", "");
         // THE PAIR'S CAST. Beside a capsule the root casts one shadow for both bodies, and it
         // takes its new box at once, so the cast cross-fades as the glass does: a copy that
         // draws the shadow alone fades out at the box the root had and one fades in at the box
@@ -1357,13 +1376,34 @@ export function useDockExpandedSize(
 
         // Each region the change moved fades out where it painted, as a copy, as it fades
         // in where it stands. A copy is inert, with no id or name, and keeps the radius it
-        // showed (a border rim takes the root's).
+        // showed (a border rim takes the root's). A region the change shows or hides (the
+        // capsule, which a folded dock hides) fades in where it stands or out where it
+        // painted, moved or not.
         const fadeNow = new Map(carried(root).map((region) => [region, fadeOf(facesOf(region)[0] ?? region)] as const));
         letGo();
         for (const region of carried(root)) {
             const from = paint.boxes.get(region);
             const at = region.getBoundingClientRect();
-            if (!from || from.width < 1 || from.height < 1 || near(at, from)) continue;
+            const shown = !paint.hidden.has(region);
+            const shows = getComputedStyle(region).visibility !== "hidden";
+            if (!shown && shows) {
+                // A copy of it still fading where it now stands (a change back) hands the
+                // region its strength.
+                const left = running.find(
+                    (el) => regionOf.get(el)?.[0] === region && near(el.getBoundingClientRect(), at),
+                );
+                const kept = left ? fadeOf(left) : 0;
+                if (left) drop(left);
+                for (const el of facesOf(region)) {
+                    const own = el.style.getPropertyValue("filter");
+                    const priority = el.style.getPropertyPriority("filter");
+                    const fade = fadeIn(el, kept);
+                    regionFades.push([el, fade, own, el.style.getPropertyValue("filter"), priority]);
+                }
+                continue;
+            }
+            if (!shown || !from || from.width < 1 || from.height < 1) continue;
+            if (shows && near(at, from)) continue;
             // A clone takes no animation: each one in the region (a rim's glide, a transition)
             // is set on the copy, so the copy paints what the region painted. Glass's own, and
             // any that is not running, are held where they stand, so nothing of glass's moves
@@ -1446,10 +1486,12 @@ export function useDockExpandedSize(
             }
             const kept = left ? fadeOf(left) : 0;
             if (left) drop(left);
+            if (!shows) continue;
             for (const el of facesOf(region)) {
                 const own = el.style.getPropertyValue("filter");
+                const priority = el.style.getPropertyPriority("filter");
                 const fade = fadeIn(el, kept);
-                regionFades.push([el, fade, own, el.style.getPropertyValue("filter")]);
+                regionFades.push([el, fade, own, el.style.getPropertyValue("filter"), priority]);
             }
         }
 
@@ -1499,8 +1541,7 @@ export function useDockExpandedSize(
                 letGo();
                 plate.style.removeProperty("visibility");
                 capsulePlate?.style.removeProperty("visibility");
-                shadowBack(root);
-                ownShadow = null;
+                root.removeAttribute("data-fading");
                 for (const pane of panes()) hold(pane, null, 1);
             },
         };
@@ -1513,9 +1554,7 @@ export function useDockExpandedSize(
         if (!root) return;
         for (const el of [root, ...rigidRegions(root), contentEl.value]) el?.style.removeProperty(ORIGIN);
         for (const region of rigidRegions(root)) region.style.removeProperty(REGION_SHIFT);
-        const capsulePlate = capsulePlateOf(root);
-        if (capsulePlate) {
-            for (const property of [ORIGIN, REGION_SHIFT]) capsulePlate.style.removeProperty(property);
+        if (capsuleOf(root)) {
             root.style.removeProperty(CAPSULE_REACH);
             root.style.removeProperty(CAPSULE_CLIP);
             root.style.removeProperty(CAPSULE_CORNER);
@@ -1614,7 +1653,11 @@ export function useDockExpandedSize(
         const f = Math.min(1, Math.max(0, origin / local));
         const point = (b: Span) => toLocal(b.start + f * b.size);
 
+        // The capsule's region holds no origin of its own: it rides the root's trailing
+        // edge, as its plate does (capsule.css, THE BUD).
+        const capsule = capsuleOf(root);
         for (const region of rigid) {
+            if (region === capsule) continue;
             const to = target.get(region);
             const now = laid.get(region)!;
             const size = getSize(region, a);
@@ -1638,19 +1681,6 @@ export function useDockExpandedSize(
             const was = boxes.get(region);
             if (target === end && was && was.size > 0) {
                 region.style.setProperty(REGION_SHIFT, percent((was.start - now.start) / k, size));
-            }
-        }
-
-        // THE CAPSULE'S PLATE IS CARRIED AS ITS REGION IS. The two share one laid box in
-        // every layout a morph reads (the trailing `--dock-capsule-px` of the root, whose
-        // trailing pad is the region's own), so the region's origin and shift, each a
-        // percentage of that box, hold the plate to the region's painted box on every frame.
-        const capsule = capsuleOf(root);
-        const capsulePlate = capsulePlateOf(root);
-        if (capsule && capsulePlate) {
-            for (const property of [ORIGIN, REGION_SHIFT]) {
-                const value = capsule.style.getPropertyValue(property);
-                if (value) capsulePlate.style.setProperty(property, value);
             }
         }
 
@@ -1690,9 +1720,9 @@ export function useDockExpandedSize(
         // THE RUN'S CLIP AT THE DOCK'S OWN PLATE. The run paints one box through the
         // morph: an entering run its rest, a leaving one the box it painted. The plate's
         // trailing edge moves with the root's (`reach` x (1 - s) inside the laid one) less
-        // the capsule and the opening gap, so the run's clip is the run's trailing edge less
-        // that edge, both read here and the rest from the scalar (capsule.css). A run past
-        // the plate's edge would paint in the gap and on the capsule.
+        // the capsule's bud and the opening gap, so the run's clip is the run's trailing
+        // edge against the root's, read here, and the rest from the scalar (capsule.css).
+        // A run past the plate's edge would paint in the gap and on the capsule.
         const run = expandedEl.value;
         if (capsule && run) {
             const rtl = a === "horizontal" && getComputedStyle(root).direction === "rtl";
@@ -1700,7 +1730,7 @@ export function useDockExpandedSize(
             const runEnd = rtl ? runBox.start : runBox.start + runBox.size;
             const rootEnd = rtl ? box.start : box.start + box.size;
             const reach = rtl ? origin : local - origin;
-            const clip = (rtl ? rootEnd - runEnd : runEnd - rootEnd) / k + getSize(capsule, a);
+            const clip = (rtl ? rootEnd - runEnd : runEnd - rootEnd) / k;
             root.style.setProperty(CAPSULE_REACH, `${reach}px`);
             root.style.setProperty(CAPSULE_CLIP, `${clip}px`);
         }

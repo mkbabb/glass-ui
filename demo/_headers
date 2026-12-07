@@ -6,8 +6,9 @@
 #
 # Every response but a 404 carries `no-transform`: the edge may not rewrite the HTML,
 # so no analytics beacon is injected. scripts/check-live.mjs proves it after each
-# deploy. Pages replaces a 404's Cache-Control with `no-store`, and the only 404 here
-# is a miss under /assets/, answered by assets/404.html (docs/release-infra/asset-miss.md).
+# deploy. Pages replaces a 404's Cache-Control with `no-store`. The 404s here are a miss
+# under /assets/, answered by assets/404.html (docs/release-infra/asset-miss.md), and a
+# root path that names a file not in /icons/, answered by icons/404.html (_redirects).
 # style-src allows inline styles: reka-ui's SelectViewport injects a <style> each
 # time a Select opens (the scrollbar-hiding rule for [data-reka-select-viewport]).
 # Pages merges every matching rule, so a hashed asset gets `immutable` and `no-transform`.

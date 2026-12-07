@@ -144,10 +144,17 @@ const advancing = computed<boolean>(() => !travel.isSettled.value);
  * A span absorbs at most its OWN effective progress, so the paint never claims
  * more than the data does — the travel is smooth, the rest state is exact.
  */
+// Each span's progress when the front last rested on the value. Until it rests again a
+// span holds the larger of that and its new progress, so a falling progress drains with
+// the front rather than clamping in one frame.
+let rested: number[] = [];
 const fills = computed<number[]>(() => {
     let remaining = travel.value.value * ownedWidth.value;
+    const effs = list.value.map((seg) => fillFor(seg as TimelineSegment) ?? 0);
+    const resting = Math.abs(travel.value.value - value.value) < 1e-4;
+    if (resting) rested = effs;
     return spans.value.map((span, i) => {
-        const eff = fillFor(list.value[i] as TimelineSegment) ?? 0;
+        const eff = resting ? (effs[i] ?? 0) : Math.max(effs[i] ?? 0, rested[i] ?? 0);
         const own = span.width * eff;
         const taken = remaining <= 0 ? 0 : Math.min(remaining, own);
         remaining -= taken;
@@ -370,17 +377,19 @@ defineExpose({ value });
             </li>
         </ul>
 
-        <div v-if="$slots.detail" class="tl__detail" :key="effective?.key ?? 'idle'">
-            <slot
-                name="detail"
-                :segment="effective"
-                :source="source"
-                :current="props.current ?? null"
-                :hovered="hovered"
-                :value="value"
-                :progress="valueText"
-            />
-        </div>
+        <Transition name="tl-detail" type="transition">
+            <div v-if="$slots.detail" :key="effective?.key ?? 'idle'" class="tl__detail">
+                <slot
+                    name="detail"
+                    :segment="effective"
+                    :source="source"
+                    :current="props.current ?? null"
+                    :hovered="hovered"
+                    :value="value"
+                    :progress="valueText"
+                />
+            </div>
+        </Transition>
     </div>
 </template>
 
@@ -556,8 +565,14 @@ defineExpose({ value });
         min-block-size: 1.5rem;
         padding: 0;
         border: 0;
+        /* Round at rest, so the focus ring follows the disc and focus changes no shape. */
+        border-radius: var(--radius-pill);
         background: none;
         cursor: pointer;
+        /* The ring at rest (`.focus-ring`). */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+        transition: outline-color var(--duration-instant) var(--ease-standard);
     }
 
     /* WCAG 2.5.5's 44px, where a finger is the pointer. One value read from one
@@ -580,9 +595,16 @@ defineExpose({ value });
     }
 
     .tl__mark:focus-visible {
-        outline: none;
-        box-shadow: var(--focus-ring-shadow);
-        border-radius: var(--radius-pill);
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: 2px;
+    }
+
+    /* Under forced colours the ring is the system's `Highlight`. It is keyed here, at the
+       scoped rule's own weight, which a shared arm would not outrank. */
+    @media (forced-colors: active) {
+        .tl__mark:focus-visible {
+            outline-color: Highlight;
+        }
     }
 
     .tl__disc {
@@ -601,6 +623,11 @@ defineExpose({ value });
         border: 1px solid
             color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), oklch(0 0 0 / 0));
         transform: scaleX(var(--stretch, 1)) scaleY(calc(1 / var(--stretch, 1)));
+        /* The hover's swell and fill ease on the control family's clock, which never
+           overshoots. */
+        transition:
+            scale var(--engage-control-engage-release) var(--ease-standard),
+            background-color var(--engage-control-engage-release) var(--ease-standard);
     }
 
     /* The crossing window is the disc's ONLY animated window: the swell rides the
@@ -694,6 +721,16 @@ defineExpose({ value });
         grid-column: 1;
         animation: tl-detail var(--spring-dock-duration) var(--spring-dock) both;
     }
+
+    /* The pane it replaces fades out under it, in the same cell. The fade is a filter, so
+       it starts from whatever the pane shows, its own arrival included. */
+    .tl__detail.tl-detail-leave-active {
+        transition: filter var(--duration-fast) var(--ease-standard);
+    }
+
+    .tl__detail.tl-detail-leave-to {
+        filter: opacity(0);
+    }
 }
 
 @keyframes tl-detail {
@@ -720,12 +757,24 @@ defineExpose({ value });
             animation: none;
         }
 
+        /* The pane arrives, and the one it replaces leaves, in place on 150 ms: the pane
+           swap's own reduced fade (transitions.css). */
         .tl__detail {
-            animation-duration: 0.01ms;
+            --tl-dir: 0;
+            animation-duration: 0.15s !important;
+        }
+
+        .tl__detail.tl-detail-leave-active {
+            transition-duration: 0.15s !important;
         }
 
         .tl__mark:hover .tl__disc {
             scale: 1;
+        }
+
+        /* The disc holds its size, and its fill still fades, on the control clock. */
+        .tl__disc {
+            transition: background-color var(--duration-control) var(--ease-standard) !important;
         }
     }
 }

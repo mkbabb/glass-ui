@@ -37,8 +37,8 @@ interface ModalOverlayProps {
     class?: HTMLAttributes["class"];
     /**
      * The scrim's live opacity, driven off the SAME scalar its surface reads so the two
-     * can never desync through an interrupt. When set, the scrim drops its
-     * `sheet-animate` fade keyframe and takes this value instead.
+     * can never desync through an interrupt. Null where the surface does not move (its
+     * motion off): the scrim stands and goes with it, with no fade of its own.
      *
      * The scrim holds NO law of its own: a slide-dismissed surface hands it
      * `scrimOpacity(position)` and a detented one hands it `scrimDetentOpacity(rung)`
@@ -95,7 +95,6 @@ const root = useDialogRoot();
             :class="
                 cn(
                     'fixed inset-0 z-overlay bg-overlay-scrim',
-                    props.opacity == null ? 'sheet-animate' : '',
                     props.class,
                 )
             "

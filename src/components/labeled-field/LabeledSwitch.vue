@@ -16,6 +16,9 @@ const props = withDefaults(defineProps<LabeledSwitchProps>(), {
 });
 const emit = defineEmits<{ "update:modelValue": [value: boolean] }>();
 
+/* The label is also the Switch's `aria-label`. Its name stays the one `aria-labelledby`
+ * gives it; without an `aria-label`, reka's Switch looks up its `<label for>` and reads
+ * its `innerText` while it mounts, which lays the page out in the mounting task. */
 const controlProps = computed(() => {
     const {
         label: _label,
@@ -46,6 +49,7 @@ const controlProps = computed(() => {
                 v-bind="controlProps"
                 :id="controlId"
                 :model-value="modelValue"
+                :aria-label="label"
                 :aria-labelledby="labelledBy"
                 :aria-describedby="describedBy"
                 :aria-errormessage="errorId"

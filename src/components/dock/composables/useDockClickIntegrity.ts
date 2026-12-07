@@ -48,6 +48,14 @@
 // caused races only a press at the pointer's flip position: one the pointer travelled
 // more than `REAIM_PX` from there to make was re-aimed.
 //
+// THE CAPSULE'S RACE. The guard holds only a click, and a seat that acts on the press
+// itself (a menu or a select trigger) acts on the `pointerdown`. The capsule is hidden
+// while folded and comes in under the pointer at nothing, so while a hover-opened dock
+// morphs and the pointer has not moved from its flip position, the root of a dock with a
+// capsule carries `data-press-race` and the capsule takes no pointer (capsule.css): the
+// press lands on the dock. The pointer's first move past `REAIM_PX` lifts the mark, and
+// so does a fold.
+//
 // This makes the consumer's interim arms (the `@touchend.prevent` +
 // 320ms capture-phase guard keyed off the exposed `expanded` ref) UNNECESSARY: the
 // guard lives inside GlassDock. The exposed `expanded` ref STAYS exposed (a
@@ -70,8 +78,9 @@ export interface DockClickIntegrity {
     onClickCapture: (event: MouseEvent) => void;
     /** Mark the collapsed→expanded flip so the settle window opens (call on expand). */
     markExpandFlip: () => void;
-    /** The outer pane retained for the witnessed press, or null. */
-    pressKeepaliveLayer: Readonly<Ref<"full" | null>>;
+    /** The region retained for the witnessed press (the run's pane or the capsule), or
+        null. */
+    pressKeepaliveLayer: Readonly<Ref<"full" | "capsule" | null>>;
 }
 
 export interface UseDockClickIntegrityOptions {
@@ -105,7 +114,7 @@ export function useDockClickIntegrity(
     // opens the window; a click after it (and after the morph settles) is genuine.
     let settleDeadline = 0;
     let settleTimer: ReturnType<typeof setTimeout> | null = null;
-    const pressKeepaliveLayer = ref<"full" | null>(null);
+    const pressKeepaliveLayer = ref<"full" | "capsule" | null>(null);
     // The pointer of the latest press while it is down. A fold then is a fold mid-press,
     // the one the keepalive is for. Once it lifts, the press's click may land on a layer
     // over the dock, or never come, so the root may not hear the press end.
@@ -117,9 +126,21 @@ export function useDockClickIntegrity(
     let lastClickAt = -Infinity;
     let flipByPress = false;
     let flipped = false;
+    // Whether the root carries the race mark (THE CAPSULE'S RACE, above), and whether the
+    // last pointer the root saw was a finger, which never hovers, so a flip under it (a long
+    // press) is no hover's race and its next tap is aimed.
+    let raced = false;
+    let pointerAtTouch = false;
+
+    function markRace(on: boolean): void {
+        raced = on;
+        rootEl.value?.toggleAttribute("data-press-race", on);
+    }
 
     function onPointerMove(event: PointerEvent): void {
         pointerAt = { x: event.clientX, y: event.clientY };
+        pointerAtTouch = event.pointerType === "touch";
+        if (raced && reAimed(event)) markRace(false);
     }
 
     function onPointerUp(event: PointerEvent): void {
@@ -165,17 +186,20 @@ export function useDockClickIntegrity(
         pressKeepaliveLayer.value = null;
     }
 
+    /* A fold that lands under a press keeps the pressed control live until its click:
+       the run's pane, which the fold swaps for the summary, and the capsule, which goes
+       inert as the dock folds. Every other control in that region goes inert. */
     function armPressKeepalive(target: EventTarget | null): void {
         const element = target instanceof Element ? target : null;
         const control = element?.closest<HTMLElement>(
             "button, a[href], input, select, textarea, [role='button'], [tabindex]",
         );
-        const pane = control?.closest<HTMLElement>(".dock-layer--full");
+        const pane = control?.closest<HTMLElement>(".dock-layer--full, .dock-capsule");
         if (!control || !pane || !rootEl.value?.contains(pane)) return;
 
         pressControl = control;
         control.setAttribute("data-dock-press-origin", "");
-        pressKeepaliveLayer.value = "full";
+        pressKeepaliveLayer.value = pane.classList.contains("dock-capsule") ? "capsule" : "full";
 
         for (let branch: HTMLElement = control; branch !== pane;) {
             const parent = branch.parentElement;
@@ -204,6 +228,12 @@ export function useDockClickIntegrity(
         flipAt = pointerAt;
         // The flip runs in the watcher flush after the click that caused it.
         flipByPress = now() - lastClickAt < 100;
+        markRace(
+            !flipByPress &&
+                !!flipAt &&
+                !pointerAtTouch &&
+                rootEl.value?.hasAttribute("data-capsule") === true,
+        );
         settleDeadline = now() + MORPH_SETTLE_MS;
         clearSettleTimer();
         // A timer is NOT strictly needed for the decision (the click handler reads the
@@ -240,6 +270,7 @@ export function useDockClickIntegrity(
         pressTarget = event.target;
         pressPointer = event.pointerId;
         pointerAt = { x: event.clientX, y: event.clientY };
+        pointerAtTouch = event.pointerType === "touch";
         // A press that BEGINS while the box is still morphing is a race by
         // construction (the approach-hover already swapped the layer, but the layout
         // is unstable — the control under the finger is mid-flight). Recorded so the
@@ -249,6 +280,7 @@ export function useDockClickIntegrity(
     }
 
     watch(visualExpanded, (expanded, wasExpanded) => {
+        if (!expanded) markRace(false);
         if (wasExpanded && !expanded && pressTarget && pressPointer !== null) {
             armPressKeepalive(pressTarget);
         }
@@ -304,9 +336,12 @@ export function useDockClickIntegrity(
         // their tap, not a race that preceded it. Pass it through.
         // THE PERSISTENT ARM: a press inside `.dock-persistent` has no layer swap to
         // defend against, so the mid-morph deferral does not apply to it; identity
-        // still must match.
+        // still must match. The capsule is not of it: folded it is hidden, and it comes
+        // in as the dock opens, as the run does, so a press begun mid-morph on one of
+        // its seats defers as a run seat's does.
         const inPersistent =
-            pressTarget instanceof Element && pressTarget.closest(".dock-persistent") !== null;
+            pressTarget instanceof Element &&
+            pressTarget.closest(".dock-persistent:not(.dock-capsule)") !== null;
         if ((!pressedDuringMorphSnapshot || inPersistent) && sameControlIdentity(event.target)) {
             pressTarget = null;
             return;

@@ -10,8 +10,10 @@ export { default as Badge } from "./Badge.vue";
 // The shipped ladder was 8/2 · 10/4 · 12/6 — three ratios, three off-series
 // values, with the type riding `--ui-scale` against that same law.
 //
-// The pad series is 4/8 · 4/12 · 8/12 (Tailwind px-2/py-1 · px-3/py-1 · px-3/py-2
-// at the 4px base). The type ratio between adjacent rungs is asserted as a RATIO
+// The pad series is 4/8 · 6/12 · 8/12 (Tailwind px-2/py-1 · px-3/py-1.5 · px-3/py-2
+// at the 4px base). md's 6px leg is the step: at a wide window `--type-caption` and
+// `--control-label` compute within 0.2px of each other, and with the same 4px leg sm
+// and md drew the same box. The type ratio between adjacent rungs is asserted as a RATIO
 // (φ^(1/4) ≈ 1.128) rather than as pixels: the pixel values are the typography
 // wave's — `--type-caption` computes 14.384 against a canonical 12.97, routed at
 // §9, and this register must not fork a second answer while that is open.
@@ -39,7 +41,7 @@ export { default as Badge } from "./Badge.vue";
 // bindable — is `mark.css` law (6). Spelled here as bare `px-*`/`py-*` the floor
 // was INERT at md, because a leg of 12px per side exceeds the whole slack the
 // floor leaves over one character; the register hands back the leg the floor can
-// afford. The request series is unchanged: 4/8 · 4/12 · 8/12 on the spacing
+// afford. The request series is 4/8 · 6/12 · 8/12 on the spacing
 // series, off `--ui-scale`.
 const BASE =
     "badge-atom inline-flex items-center justify-center gap-1.5 rounded-badge font-semibold whitespace-nowrap [&_svg:not([class*=size-])]:size-[var(--mark-glyph)] [&_svg]:shrink-0 [&_svg]:pointer-events-none";
@@ -67,7 +69,7 @@ const TONE = {
 } as const;
 const SIZE = {
     sm: "text-[length:var(--type-caption)] leading-[1.1] [--mark-pad-block:--spacing(1)] [--mark-pad-inline:--spacing(2)]",
-    md: "text-[length:var(--control-label)] leading-[1.1] [--mark-pad-block:--spacing(1)] [--mark-pad-inline:--spacing(3)]",
+    md: "text-[length:var(--control-label)] leading-[1.1] [--mark-pad-block:--spacing(1.5)] [--mark-pad-inline:--spacing(3)]",
     lg: "text-[length:var(--control-text)] leading-[1.1] [--mark-pad-block:--spacing(2)] [--mark-pad-inline:--spacing(3)]",
 } as const;
 

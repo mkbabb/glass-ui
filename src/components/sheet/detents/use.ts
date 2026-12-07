@@ -46,8 +46,8 @@
 // continuous across the register change, a slide's included.
 //
 // REDUCED MOTION: the box lands on its rung at once, and the sheet fades in and out
-// instead, over the travel row's exit clock held to at most `--duration-fast`,
-// on `--exit-curve`, as a sliding sheet does. The box holds where it stands while it
+// instead, over the travel row's exit clock held to at most 150 ms, on `--exit-curve`,
+// as a sliding sheet does. The box holds where it stands while it
 // fades out.
 //
 // THE FRAME CLOCK. What script moves on the page's frames (the spring's legs, the floor's
@@ -761,6 +761,22 @@ export function useSheetSlide(
         doc.addEventListener("pointermove", onPointermove, true);
         doc.addEventListener("pointerup", onPointerup, true);
         doc.addEventListener("pointercancel", onPointerup, true);
+        if (event.pointerType === "touch") return;
+        doc.addEventListener("contextmenu", onLost, true);
+        doc.addEventListener("dragstart", onLost, true);
+    }
+
+    /** A context menu or a native drag keeps a mouse's or a pen's release from the page, so
+     *  one the page leaves uncancelled ends the press as its release would, read once its
+     *  dispatch is over, as the hold reads it. A finger's press that a menu or a drag takes
+     *  ends on its `pointercancel`, and one a long press's menu leaves keeps its release. */
+    function onLost(event: Event) {
+        const id = pointerId;
+        setTimeout(() => {
+            if (event.defaultPrevented || id === null || pointerId !== id) return;
+            velocity = 0;
+            onPointerup({ pointerId: id } as PointerEvent);
+        }, 0);
     }
 
     /** The press has moved past the slop: from here it is the sheet's drag, measured from
@@ -836,6 +852,8 @@ export function useSheetSlide(
         doc.removeEventListener("pointermove", onPointermove, true);
         doc.removeEventListener("pointerup", onPointerup, true);
         doc.removeEventListener("pointercancel", onPointerup, true);
+        doc.removeEventListener("contextmenu", onLost, true);
+        doc.removeEventListener("dragstart", onLost, true);
         pointerId = null;
         dragging.value = false;
         root = null;

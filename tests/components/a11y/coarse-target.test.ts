@@ -1,9 +1,10 @@
 // BK row #31 (W-A11Y) — the A11Y family's `G-COARSE-TARGET` seat, W2-F's half.
 //
 // The Slider's coarse floor is the 44px touch target. On a coarse pointer its box is
-// that long on its short axis, and each end of a range takes a target of its own inside
-// the box: the thumb's own `::after`, so a press on it is that thumb's and reka grabs
-// that end. It reaches outward only, so neither end's target covers the other's thumb.
+// that long on its short axis, and every thumb takes a target of its own inside the
+// box, the floor wide: the thumb's own `::after`, so a press on it is that thumb's and
+// grabs it where it is. Where the two ends of a range sit close their targets share
+// some ground, and a press there is the nearer end's (Slider.vue).
 // The rungs it raises, derived here from the authored bytes: sm 12px, md 20px, lg 28px,
 // all under 44.
 //
@@ -130,11 +131,11 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         }
     });
 
-    it("each end of a range is the thumb's own target, and it paints nothing", () => {
+    it("every thumb is its own target, and it paints nothing", () => {
         // A pseudo on the ROOT would sit over the thumb reka captures on; the thumb's own
-        // `::after` is the thumb, so a press on it grabs that end. It rides inside the
-        // box, reaching p·(floor − H) back from the lower end and (1 − p)·(floor − H) on
-        // from the upper end, so no slider runs wider than its page.
+        // `::after` is the thumb, so a press on it grabs that thumb. It rides inside the
+        // box, reaching p·(floor − H) back and (1 − p)·(floor − H) on, so no slider runs
+        // wider than its page.
         const media = live.match(
             /@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/,
         )![1];
@@ -142,30 +143,23 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         expect(pseudos.length).toBeGreaterThan(0);
         for (const [, selector, body] of pseudos) {
             for (const part of selector.split(",")) {
-                expect(part.trim()).toMatch(
-                    /^\.glass-slider\[data-range\][^\s]*\s+(\.slider-thumb ~ )?\.slider-thumb::after$/,
-                );
+                expect(part.trim()).toMatch(/^\.glass-slider[^\s]*\s+\.slider-thumb::after$/);
             }
             expect(body).not.toMatch(/background|box-shadow|border|outline/);
         }
-        expect(media).toMatch(
-            /--slider-end-back:\s*calc\(-1 \* var\(--slider-p, 0\) \* var\(--slider-end-slop\)\)/,
-        );
     });
 
-    it("neither end's target covers the other's thumb: each reaches outward only", () => {
-        // The later thumb paints over the earlier one, so a target that reached back from
-        // the upper end took a press on the lower thumb where the two sit close.
+    it("each target is the floor wide and centred on its thumb, inside the box", () => {
+        // back + on = slop, so every target is H + slop = the floor wide; at p = 0 it
+        // starts at the box's start and at p = 1 it ends at the box's end.
         const media = live.match(
             /@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/,
         )![1];
-        const lower = media.match(/\.glass-slider\[data-range\] \.slider-thumb::after\s*\{([^}]*)\}/);
-        const upper = media.match(
-            /\.glass-slider\[data-range\] \.slider-thumb ~ \.slider-thumb::after\s*\{([^}]*)\}/,
+        const rule = media.match(/\.glass-slider \.slider-thumb::after\s*\{([^}]*)\}/);
+        expect(rule![1]).toMatch(
+            /--slider-end-back:\s*calc\(-1 \* var\(--slider-p, 0\) \* var\(--slider-end-slop\)\)/,
         );
-        expect(lower![1]).toMatch(/--slider-end-on:\s*0px;/);
-        expect(upper![1]).toMatch(/--slider-end-back:\s*0px;/);
-        expect(upper![1]).toMatch(
+        expect(rule![1]).toMatch(
             /--slider-end-on:\s*calc\(\(var\(--slider-p, 0\) - 1\) \* var\(--slider-end-slop\)\)/,
         );
         // Every placed side reads one of the two leads, so no target has a width of its own.

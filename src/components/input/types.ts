@@ -24,7 +24,9 @@ export interface InputNativeAttrs {
     // unions is what pushes `defineProps` past `tsc`'s complexity bound (TS2590,
     // reproduced at this seat), and it was never able to type the real grammar.
     autocomplete?: string;
-    enterkeyhint?: InputHTMLAttributes["enterkeyhint"];
+    // Vue declares `enterkeyhint` on its input attributes from 3.5.25 only, so an index
+    // into them fails the type check under an older 3.5 pin; the HTML enum is owned here.
+    enterkeyhint?: "enter" | "done" | "go" | "next" | "previous" | "search" | "send";
     form?: string;
     inputmode?: InputHTMLAttributes["inputmode"];
     list?: string;

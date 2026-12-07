@@ -50,4 +50,38 @@ describe("DarkModeToggle", () => {
         expect(dark.isDark.value).toBe(true);
         wrapper.unmount();
     });
+
+    it("runs a wrapper's own pointer, key and blur handlers beside the press", async () => {
+        const calls: string[] = [];
+        const names = [
+            "onPointerdown",
+            "onPointerup",
+            "onPointercancel",
+            "onPointerleave",
+            "onPointerenter",
+            "onKeydown",
+            "onKeyup",
+            "onBlur",
+        ] as const;
+        const attrs = Object.fromEntries(names.map((n) => [n, () => calls.push(n)]));
+        const wrapper = mount(DarkModeToggle, { attrs, attachTo: document.body });
+        const button = wrapper.get("button");
+        await nextTick();
+
+        await button.trigger("pointerenter", { buttons: 0 });
+        await button.trigger("pointerdown", { button: 0, pointerType: "mouse" });
+        // The press still answers: its drive climbs while the button is down.
+        await new Promise((r) => setTimeout(r, 80));
+        const drive = Number(/--press-t:\s*([\d.]+)/.exec(button.attributes("style") ?? "")?.[1]);
+        expect(drive).toBeGreaterThan(0);
+        await button.trigger("pointerup");
+        await button.trigger("pointercancel");
+        await button.trigger("pointerleave");
+        await button.trigger("keydown", { key: "Enter" });
+        await button.trigger("keyup", { key: "Enter" });
+        await button.trigger("blur");
+
+        expect(calls).toEqual([...names.slice(4, 5), ...names.slice(0, 4), ...names.slice(5)]);
+        wrapper.unmount();
+    });
 });

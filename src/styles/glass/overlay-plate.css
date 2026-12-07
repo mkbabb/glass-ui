@@ -166,6 +166,16 @@
        `./menu`, and the class spellings are `.menu__*`. The four consumer
        MIGRATION tables fire at #76 (RT-89-F); glass-ui's own rows are
        `MIGRATION.md` §8.0.0.] */
+    /* The ring at rest, clear, so focus tweens its ink (`.focus-ring`). The tween weighs
+       nothing, so a dock trigger's own transition list keeps the dock ring as it is. */
+    .menu__trigger {
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: var(--focus-ring-width);
+    }
+    :where(.menu__trigger) {
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+
     .menu__trigger:focus-visible {
         /* The trigger's KEYBOARD FOCUS INDICATOR (A11Y · G-FOCUS-VISIBLE). The
            only focus statement this family carried was a bare `outline: none` —
@@ -196,20 +206,14 @@
            ring vanishes entirely.
 
            The recipe RESTATES `.focus-ring:focus-visible` (`utilities/base.css:144`, the
-           source of record — the `--ink-perimeter` 0.48 rung BK #80 measured at 3.0:1
-           against the retired shadow's 1.91:1) rather than composing the class, and the
+           source of record) rather than composing the class, and the
            reason is the cascade, not preference: `.focus-ring` is authored LATER than
            `dock/styles/index.css` at equal specificity, so putting the utility on the
            trigger would take the outline channel away from the DOCK ring on every dock
            dropdown — trading three rings for one wrong one. `border-radius` STAYS: it is
            the trigger's own rung, not part of the indicator, and an outline traces the
            border box without restating its shape. */
-        outline: var(--focus-ring-width) solid
-            color-mix(
-                in oklab,
-                var(--foreground) calc(var(--ink-perimeter) * 100%),
-                transparent
-            );
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: var(--focus-ring-width);
         border-radius: var(--radius-control);
     }
@@ -261,6 +265,33 @@
     .menu__indicator > svg {
         width: 1rem;
         height: 1rem;
+    }
+
+    /* ONE ICON COLUMN. A checkable row (`data-indicator`) reserves a check column before
+       its content, which pushed its leading icon 24 px past the icons of the plain rows
+       beside it. Where its own row or any row of its group (a `group`, or the menu
+       itself for the rows set directly in it) leads with an icon, the check moves to the
+       trailing slot, before any shortcut, and the row starts where a plain row does. A
+       group with no icon keeps its check leading. */
+    :is(
+            .menu__item[data-indicator]:has(> svg),
+            :is([role="group"], [role="menu"]):has(
+                    > :is(.menu__item, .menu__sub-trigger) > svg:not(.menu__sub-chevron)
+                )
+                > .menu__item[data-indicator]
+        ) {
+        padding-inline-start: 0.5rem;
+
+        & > .menu__indicator {
+            position: static;
+            order: 1;
+            margin-inline-start: auto;
+        }
+
+        & > .menu__shortcut {
+            order: 2;
+            margin-inline-start: 0;
+        }
     }
 
     .menu__radio-dot {
@@ -380,14 +411,27 @@
 
     /* THE SHEET FORM (U/B7 D-6): below 30rem the listbox rises from the foot of
        the viewport at full width. Only the top corners round; the bottom edge
-       meets the screen edge. */
+       meets the screen edge. A sheet that stands above its trigger (`data-seated`,
+       SelectContent.vue) is a card: all four corners, its bottom edge, and the width
+       of its reference, the screen less a 16 px gutter each side. */
     [data-slot="select-content"][data-form="sheet"] {
         inline-size: 100vw;
         max-inline-size: none;
+        transform-origin: bottom center;
+    }
+    [data-slot="select-content"][data-form="sheet"]:not([data-seated]) {
         border-end-start-radius: 0;
         border-end-end-radius: 0;
         border-block-end: 0;
-        transform-origin: bottom center;
+    }
+    [data-slot="select-content"][data-form="sheet"][data-seated] {
+        inline-size: var(--reka-popper-anchor-width);
+    }
+    /* The sheet's line naming its field sits over the rows' text. */
+    [data-slot="select-name"] {
+        padding-block: 0.5rem 0.125rem;
+        padding-inline: calc(var(--overlay-viewport-inset) + 1.75rem)
+            calc(var(--overlay-viewport-inset) + 0.5rem);
     }
     [data-slot="select-viewport"] [role="option"] {
         border-radius: var(--overlay-option-radius);

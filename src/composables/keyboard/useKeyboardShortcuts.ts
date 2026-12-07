@@ -348,11 +348,12 @@ const useShortcutRegistry = createGlobalState(() => {
     const counter = { seq: 0 };
     const version = ref(0);
 
-    useEventListener(window, "keydown", (e: KeyboardEvent) => {
+    // The window by default, and nothing on a server, where an open Dialog still renders.
+    useEventListener("keydown", (e: KeyboardEvent) => {
         dispatchShortcut(shortcuts, barriers, "keydown", e);
     });
 
-    useEventListener(window, "keyup", (e: KeyboardEvent) => {
+    useEventListener("keyup", (e: KeyboardEvent) => {
         dispatchShortcut(shortcuts, barriers, "keyup", e);
     });
 

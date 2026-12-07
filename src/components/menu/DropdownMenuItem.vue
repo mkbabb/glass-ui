@@ -29,6 +29,14 @@ defineSlots<{ default?: () => unknown }>();
 const attrs = useAttrs();
 const forwardedAttrs = computed(() => fixedHostAttrs(attrs));
 const ItemComp = useMenuPart("Item");
+
+/* The row for the page the reader is on (`aria-current="page"`, or `ariaCurrent` from a
+   render function) takes no choice: the menu closes as on any pick and sends no `select`,
+   so a nav menu does not reload the page it is already on. */
+function onSelect(event: Event): void {
+    if ((attrs["aria-current"] ?? attrs.ariaCurrent) === "page") return;
+    emit("select", event);
+}
 </script>
 
 <template>
@@ -41,7 +49,7 @@ const ItemComp = useMenuPart("Item");
         data-slot="menu-item"
         :data-inset="inset ? '' : undefined"
         :class="cn('menu__item interactive-item glass-menu-row', props.class)"
-        @select="emit('select', $event)"
+        @select="onSelect"
     >
         <slot />
     </component>

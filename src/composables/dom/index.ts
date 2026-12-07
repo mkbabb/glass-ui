@@ -36,8 +36,8 @@
 export * from "./useResizeObserver";
 export * from "./useTouchGate";
 // useDragVelocity — drag-window-gated velocity bridge
-// (writes `--atom-drag-v`, no-idle-rAF teardown) the slider weight-train + any
-// pull-to-smear atom reads. The ONE honest bridge (not `usePointerVelocityField`,
+// (writes `--atom-drag-v` and `--flex-vel`, no-idle-rAF teardown) the slider's loupe
+// and any pull-to-smear atom read. The ONE honest bridge (not `usePointerVelocityField`,
 // the wrong push-API shape).
 export * from "./useDragVelocity";
 export * from "./useTokenColor";

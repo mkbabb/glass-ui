@@ -16,6 +16,9 @@ here is composed BY one.
 | `dot-ring.css` | register | `.glass-dot-ring` + `.glass-dot-ring-bead` — the library's ONE work-in-flight affordance |
 | `DotRing.vue` | element | the seven nodes `dot-ring.css` animates, and nothing else (no props: presence is the state machine) |
 
+A host may hide the ring under its `<Transition>` instead of removing it, as Button
+does. Showing it again is the fission.
+
 ## The three membership rules
 
 1. **A member is composed by at least two families, or it is not shared.** `feedback-tone`

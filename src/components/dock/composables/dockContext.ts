@@ -95,8 +95,10 @@ export const useOptionalDockContext = ctx.useOptional;
 
 /**
  * THE FACE. The seats the collapse takes away are the ones authored in the dock's
- * default slot: `<GlassDock>` renders that slot, and only that slot, inside
- * `<DockFace>`, which adds no DOM. `#persistent`, `#persistent-end`, `#collapsed` and
+ * default slot and in `#capsule`, which hides as the dock folds: `<GlassDock>` renders
+ * those two slots, and only those, inside `<DockFace>`, which adds no DOM. So what a
+ * capsule seat opened closes on the collapse, as what a run seat opened does.
+ * `#persistent`, `#persistent-end`, `#collapsed` and
  * `#search` stay painted and live in the collapsed posture, so an overlay opened
  * from them is not the collapse's to close (O-102 (3) names the expanded UI's
  * dropdowns). Where a control was authored is a fact of the component tree, so it is

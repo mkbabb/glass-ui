@@ -12,13 +12,14 @@
 
 /* ── Reduced-motion: pin the specular STATIC ───────────────────────────────
    The MANDATORY guard. Under `prefers-reduced-motion: reduce` the catch-light
-   paints static at rest position — no pointer-tracking, no transition. */
+   paints static at rest position, with no pointer-tracking; only its opacity fades
+   (glass/material.css). */
 @layer components {
     @media (prefers-reduced-motion: reduce) {
         .glass-specular-track::before {
             --specular-x: 50%;
             --specular-y: 50%;
-            transition: none;
+            transition-property: opacity;
         }
     }
 

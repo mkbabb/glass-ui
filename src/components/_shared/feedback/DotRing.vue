@@ -13,7 +13,8 @@
 // register gives the clock Vue measures — an unwrapped `v-if` removes the node on the
 // frame the work ends and the mass never draws home. An `active` prop would be a second
 // authority over the same fact, free to disagree with the `v-if` that put the element
-// on the page.
+// on the page. A host may hide the ring under its `<Transition>` instead of removing
+// it, as Button does. Showing it again is the fission.
 //
 // ALWAYS `aria-hidden`, AND THAT IS ALSO THE DESIGN. Every real host of a loading mark
 // already reports the state in text — InfiniteScroll owns a polite live region,

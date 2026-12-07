@@ -45,14 +45,16 @@
         flex: none;
         block-size: var(--control-h-md);
         border-radius: var(--radius-pill);
+        /* The ring at rest (`.focus-ring`). Its tween rides the control surface's list. */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
     }
 
     /* A field shows the Select trigger's ring (`.focus-ring`, utilities/base.css) on its own
        edge, round its stadium corner, while its input has focus. A text input matches
        `:focus-visible` on any focus, as a browser's own field shows it. */
     .command__input-wrapper[data-register="field"]:has(.command__input:focus-visible) {
-        outline: var(--focus-ring-width) solid
-            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;
     }
 
@@ -74,28 +76,29 @@
         position: relative;
     }
 
+    /* The palette's ring (below) rests clear on its own layer, so focus tweens its ink. */
+    .command__input-wrapper[data-register="palette"]::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border-radius: calc(var(--radius-card) - 4px);
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: calc(-1 * var(--focus-ring-width));
+        pointer-events: none;
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+
     /* THE PALETTE'S ROW DRAWS THE FIELD'S KEYBOARD RING. In the dialog the field is
        borderless with no plate of its own and sets `outline: 0`; a ring on the field's own
        box would run into the plate's clipped edge, blind to its corner. The row draws the
        house ring (`.focus-ring`, utilities/base.css) inside itself instead, inset 4px with
        radius r - 4, so it is concentric with the plate's `--radius-card` corner and the
-       plate never cuts it. Its ink is the perimeter rung plus the edge
-       rung: the perimeter alone holds 3:1 on the page, and inside the plate it sits on
-       the plate's own tint, where it read 2.8:1 in light. A field draws its ring on its
-       own edge (above). */
+       plate never cuts it. Its ink is the house ring's, `--focus-ring-color` at full
+       strength: inside the plate it sits on the plate's own tint over the scrim, where the
+       perimeter and edge rungs it drew before read 2.5:1 in light; the token reads 8.5:1
+       in both schemes. A field draws its ring on its own edge (above). */
     .command__input-wrapper[data-register="palette"]:has(.command__input:focus-visible)::after {
-        content: "";
-        position: absolute;
-        inset: 4px;
-        border-radius: calc(var(--radius-card) - 4px);
-        outline: var(--focus-ring-width) solid
-            color-mix(
-                in oklab,
-                var(--foreground) calc((var(--ink-perimeter) + var(--ink-edge)) * 100%),
-                transparent
-            );
-        outline-offset: calc(-1 * var(--focus-ring-width));
-        pointer-events: none;
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
     }
 
     @media (forced-colors: active) {
@@ -169,6 +172,9 @@
            authority per axis, so only the inline axis this component actually owns is
            stated. */
         overflow-x: hidden;
+        /* A scroll that reaches the list's end stops there: the page behind it, or the
+           Dialog's body around it, does not take the rest. */
+        overscroll-behavior: contain;
         scrollbar-gutter: stable;
         /* The plate pad — one axis, `--overlay-pad` 12, shared with the menu family.
            `--panel-padding`'s 6 was a fourth number off the space series. */

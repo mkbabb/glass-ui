@@ -111,8 +111,9 @@ export function useDockParticipation(o?: {
     kind?: DockHoldKind;
     /**
      * Close this overlay. Called on the posture edge that hides its trigger: the
-     * COLLAPSE for an overlay a seat of the FACE opened, the EXPAND for one opened
-     * from `#collapsed`. So an overlay never outlives the posture it was opened from.
+     * COLLAPSE for an overlay a seat of the FACE opened (the run's or the capsule's),
+     * the EXPAND for one opened from `#collapsed`. So an overlay never outlives the
+     * posture it was opened from.
      * The dock owns the close: the overlay states how it closes, the dock says when.
      * Outside both faces (a `#persistent` control, whose trigger stays painted and
      * live in both postures) and outside a dock it is never called.

@@ -182,11 +182,14 @@
        W-OVERLAY, D-16). The hover arm of the popover union has always painted
        `z-popover`, because a hover preview IS a popover here (one sealed
        component, two reka roots); a rung nobody stands on is not a rung. */
-    --z-tooltip: 120;
     --z-popover: 130;
     --z-modal: 140;
     --z-fullscreen: 150;
     --z-toast: 160;
+    /* A hint names its trigger, and its trigger can sit in any surface above: a popover,
+       a modal Dialog, a fullscreen layer or a toast. So it stands above all of them. At
+       120 a hint from a control inside a popover or a Dialog opened under the plate. */
+    --z-tooltip: 170;
     --z-toggle: 999;
     --z-max: 9999;
 }

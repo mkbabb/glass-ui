@@ -125,6 +125,22 @@ describe("EasingPicker product contract", () => {
         wrapper.unmount();
     });
 
+    it("names a seeded curve that is a catalogue curve, and calls any other seed custom", () => {
+        const named = mount(EasingPicker, {
+            attachTo: document.body,
+            props: { initial: { points: [...bezierPresets["ease-in-out"]] } },
+        });
+        expect(named.attributes("data-preset")).toBe("ease-in-out");
+        named.unmount();
+
+        const custom = mount(EasingPicker, {
+            attachTo: document.body,
+            props: { initial: { points: [0.3, 0.2, 0.4, 0.9] } },
+        });
+        expect(custom.attributes("data-preset")).toBe("custom");
+        custom.unmount();
+    });
+
     it("normalizes an out-of-band `initial` through the same clamp the pointer uses", () => {
         const wrapper = mount(EasingPicker, {
             attachTo: document.body,

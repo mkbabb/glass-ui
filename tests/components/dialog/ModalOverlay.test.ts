@@ -1,9 +1,10 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
-import { defineComponent, h, nextTick, type PropType } from "vue";
+import { defineComponent, h, nextTick, ref, type PropType } from "vue";
 import { DialogRoot } from "reka-ui";
 import ModalOverlay from "@glass/components/dialog/ModalOverlay.vue";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@glass/components/dialog";
+import { SheetContent } from "@glass/components/sheet";
 
 const DialogHost = defineComponent({
     props: { veil: { type: Boolean, default: false } },
@@ -97,15 +98,42 @@ describe("ModalOverlay", () => {
         wrapper.unmount();
     });
 
-    it("keeps the sheet-animate fade keyframe and no opacity override when the alpha is null", () => {
+    // Null comes only from a surface whose motion is off: its plate stands and goes at once,
+    // and a fade of the scrim's own would leave it dimming the page after the plate is gone.
+    it("takes no fade keyframe and no opacity override when the alpha is null", () => {
         const wrapper = mount(AlphaHost, {
             attachTo: document.body,
             props: { alpha: null },
         });
         const overlay = document.querySelector("[data-state]") as HTMLElement;
         expect(overlay).not.toBeNull();
-        expect(overlay.classList.contains("sheet-animate")).toBe(true);
+        expect(overlay.classList.contains("sheet-animate")).toBe(false);
         expect(overlay.style.opacity).toBe("");
+        wrapper.unmount();
+    });
+
+    it.each([
+        ["a Dialog", `<DialogContent motion="off"><DialogTitle>T</DialogTitle></DialogContent>`],
+        ["a side sheet", `<SheetContent side="right" motion="off"><DialogTitle>T</DialogTitle></SheetContent>`],
+        ["a detented sheet", `<SheetContent side="bottom" :detents="[0.5, 1]" motion="off"><DialogTitle>T</DialogTitle></SheetContent>`],
+    ])("under %s with motion off, stands whole and goes with the close", async (_name, inner) => {
+        const open = ref(false);
+        const Host = defineComponent({
+            components: { Dialog, DialogContent, DialogTitle, SheetContent },
+            setup: () => ({ open }),
+            template: `<Dialog :open="open">${inner}</Dialog>`,
+        });
+        const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
+        const scrim = () => document.querySelector<HTMLElement>('[data-slot="modal-scrim"]');
+        open.value = true;
+        await nextTick();
+        await nextTick();
+        expect(scrim()).not.toBeNull();
+        expect(scrim()!.classList.contains("sheet-animate")).toBe(false);
+        expect(scrim()!.style.opacity).toBe("");
+        open.value = false;
+        for (let tick = 0; tick < 3; tick += 1) await nextTick();
+        expect(scrim()).toBeNull();
         wrapper.unmount();
     });
 });

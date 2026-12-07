@@ -11,6 +11,8 @@ import {
     type Ref,
 } from "vue";
 import { motionTempo } from "../core/motionTempo";
+import { readExitClock, runExitClock, type ExitClock } from "../spring/exitClock";
+import { springSettleDurationSeconds } from "../spring/springProjection";
 import { springPreset, type SpringPresetName } from "../spring/springPresets";
 
 /** A measured endpoint, or the morphed surface's own settled box. */
@@ -106,6 +108,21 @@ const toRect = (rect: DOMRect): MorphRect => ({
 const centerX = (rect: MorphRect): number => rect.x + rect.width / 2;
 const centerY = (rect: MorphRect): number => rect.y + rect.height / 2;
 
+/** A reveal's plate at rest on its own box. */
+const REST: MorphFrame = { translateX: 0, translateY: 0, scaleX: 1, scaleY: 1, opacity: 1, blur: 0, clock: 1 };
+
+/** Each row's settle in seconds, the `--spring-<row>-settle` clock its token is generated
+ *  from: where the spring is within 0.1 % of its end. */
+const settles = new Map<ElementMorphPreset, number>();
+function settleOf(name: ElementMorphPreset): number {
+    let settle = settles.get(name);
+    if (settle === undefined) {
+        settle = springSettleDurationSeconds(springPreset(name));
+        settles.set(name, settle);
+    }
+    return settle;
+}
+
 /**
  * A single explicit-endpoint FLIP owner for reveal, bloom, receive and gesture
  * configurations. Replacements and resizes retarget from the last painted frame;
@@ -118,8 +135,40 @@ export function useElementMorph(
     const respectPRM = options.respectReducedMotion !== false;
     const opacityOn = options.channels?.opacity !== false;
     const blurPx = Math.max(0, options.channels?.blur ?? 0);
-    const { response, dampingFraction } = springPreset(options.preset ?? "dock");
-    const easing = springTimingFunction({ response, dampingFraction });
+    const presetName = options.preset ?? "dock";
+    const { response, dampingFraction } = springPreset(presetName);
+    /* AN EPISODE RUNS ON ITS ROW'S SETTLE, the clock its `--spring-<row>-settle` token
+       carries. It ran on four times the response (1.68 s for `bloom`, against its 0.58 s
+       settle), a tail of sub-pixel frames in which the plate looked at rest while the
+       episode still counted as playing, so a second reveal in that tail moved nothing. The
+       curve is the same spring, sampled up to that horizon. */
+    const settle = settleOf(presetName);
+    const easing = springTimingFunction({ response, dampingFraction, maxDuration: settle });
+    /* A REVEAL NEVER CUTS A PLATE THAT SHOWS. A reveal (a surface that fades in from a
+       trigger onto its own box) started while its plate is on screen, from a new trigger or
+       after the plate has come to rest, would seat the plate at the trigger at nothing in
+       one frame. The plate leaves first, from the frame on screen, on its row's exit clock,
+       and blooms from the trigger once it has gone. A reveal from the same trigger while the
+       plate is still arriving carries on from the frame on screen. The plate at rest counts
+       as on screen while it shows: a host that hides it without a conceal (`v-show`,
+       `display: none`) takes it off, and its next reveal blooms from the trigger at once. */
+    const reveals = opacityOn && options.source !== "self" && options.destination === "self";
+    let episodeSource: Element | null = null;
+    let shownEl: HTMLElement | null = null;
+    let shownObserver: ResizeObserver | null = null;
+    let stopLeave: (() => void) | null = null;
+
+    function keepShown(el: HTMLElement | null): void {
+        shownObserver?.disconnect();
+        shownObserver = null;
+        shownEl = el;
+        if (!el || typeof ResizeObserver !== "function") return;
+        shownObserver = new ResizeObserver(([entry]) => {
+            const box = entry?.contentRect;
+            if (box && box.width === 0 && box.height === 0) keepShown(null);
+        });
+        shownObserver.observe(el);
+    }
 
     const playing = ref(false);
     const progress = ref(0);
@@ -130,7 +179,7 @@ export function useElementMorph(
     let currentFrame: MorphFrame | null = null;
     let currentGeometry: Geometry | null = null;
     let currentSignature = "";
-    let durationMs = response * 4 * 1000;
+    let durationMs = settle * 1000;
     let releaseLock: (() => void) | null = null;
     let resizeObserver: ResizeObserver | null = null;
 
@@ -138,6 +187,8 @@ export function useElementMorph(
         const active = owner;
         owner = null;
         active?.stop();
+        stopLeave?.();
+        stopLeave = null;
     }
 
     function disconnectObserver(): void {
@@ -147,10 +198,11 @@ export function useElementMorph(
 
     function clear(elMaybe?: HTMLElement | null): void {
         const el = elMaybe ?? asElement(surface.value);
+        keepShown(null);
         if (el) {
             el.style.transform = "";
             el.style.transformOrigin = "";
-            el.style.opacity = "";
+            if (opacityOn) el.style.opacity = "";
             el.style.filter = "";
         }
         releaseLock?.();
@@ -169,6 +221,7 @@ export function useElementMorph(
         activeEl = null;
         currentFrame = null;
         currentGeometry = null;
+        keepShown(null);
         playing.value = false;
     }
 
@@ -264,6 +317,7 @@ export function useElementMorph(
         const terminal = currentGeometry ? frameAt(currentGeometry, 1) : null;
         clear(el);
         if (opacityOn && terminal) el.style.opacity = String(clamp01(terminal.opacity));
+        if (reveals && terminal && terminal.opacity > 0) keepShown(el);
         activeEl = null;
         currentFrame = null;
         progress.value = 1;
@@ -321,7 +375,7 @@ export function useElementMorph(
 
     function refresh(): void {
         const el = activeEl;
-        if (!el || !playing.value || !currentFrame) return;
+        if (!el || !playing.value || !currentFrame || stopLeave) return;
         const geometry = measure(el);
         if (!geometry) return; // keep the last valid destination if a foreign node leaves
         const nextSignature = signature(geometry);
@@ -341,10 +395,60 @@ export function useElementMorph(
         );
     }
 
+    /** The plate on screen leaves from `from` on the exit clock, then the reveal plays from
+     *  its trigger. The trigger is read when the leave ends, so a reveal from yet another
+     *  trigger during the leave blooms from that one. */
+    function leave(el: HTMLElement, from: MorphFrame, clock: ExitClock): void {
+        stopOwner();
+        disconnectObserver();
+        activeEl = el;
+        releaseLock ??= lockSpatialTransition(el);
+        playing.value = true;
+        stopLeave = runExitClock(
+            clock,
+            (k) => {
+                if (asElement(surface.value) !== el) {
+                    cancel();
+                    return;
+                }
+                paint(el, {
+                    ...from,
+                    opacity: from.opacity * (1 - k),
+                    blur: from.blur + (blurPx - from.blur) * k,
+                });
+            },
+            () => {
+                stopLeave = null;
+                currentFrame = null;
+                if (asElement(surface.value) === el) play();
+                else cancel();
+            },
+        );
+    }
+
     function play(): void {
         const el = asElement(surface.value);
         if (!el) return;
+        const source = options.source === "self" ? el : asElement(options.source.value);
+        const fromNewSource = source !== episodeSource;
+        episodeSource = source;
+        if (stopLeave && activeEl === el) return;
         const interrupted = owner !== null && activeEl === el && currentFrame !== null;
+        const reduced = respectPRM && prefersReducedMotion();
+        const shown =
+            interrupted && fromNewSource
+                ? currentFrame
+                : !interrupted && shownEl === el && el.checkVisibility?.({ opacityProperty: true }) !== false
+                  ? REST
+                  : null;
+        keepShown(null);
+        if (reveals && shown && !reduced && typeof requestAnimationFrame === "function") {
+            const clock = readExitClock(presetName, false);
+            if (clock) {
+                leave(el, shown, clock);
+                return;
+            }
+        }
         const liveFrame = interrupted ? currentFrame : null;
         stopOwner();
         if (!interrupted) {
@@ -352,7 +456,7 @@ export function useElementMorph(
             releaseLock = lockSpatialTransition(el);
         }
         activeEl = el;
-        durationMs = response * 4 * 1000 * motionTempo(el);
+        durationMs = settle * 1000 * motionTempo(el);
         const geometry = measure(el);
         if (!geometry) {
             playing.value = true;
@@ -368,10 +472,7 @@ export function useElementMorph(
         progress.value = 0;
         playing.value = true;
 
-        if (
-            (respectPRM && prefersReducedMotion()) ||
-            typeof requestAnimationFrame !== "function"
-        ) {
+        if (reduced || typeof requestAnimationFrame !== "function") {
             finish(el);
             return;
         }
@@ -382,6 +483,7 @@ export function useElementMorph(
     function seat(rawProgress: number): void {
         const el = asElement(surface.value);
         if (!el || playing.value) return;
+        keepShown(null);
         const geometry = measure(el);
         if (!geometry) {
             if (opacityOn) el.style.opacity = rawProgress < 1 ? "0" : "1";
@@ -396,6 +498,7 @@ export function useElementMorph(
         if (!el) return;
         stopOwner();
         disconnectObserver();
+        keepShown(null);
         activeEl = el;
         releaseLock ??= lockSpatialTransition(el);
         el.style.transform = `translate(${x}px, ${y}px)`;
