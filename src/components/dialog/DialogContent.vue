@@ -310,6 +310,24 @@ function refuse(event: Event) {
     event.preventDefault();
     rebuffCount.value += 1;
 }
+// A double click opens a confirm on its first press and lands its second on the scrim a few
+// ms later. WebKit has armed reka's outside press by then (Chromium has not), so the opening
+// gesture dismissed its own confirm. `deliberate` refuses an outside press for one
+// double-click window from the open, with no rebuff cue; Esc and every later press dismiss.
+const DOUBLE_CLICK_MS = 500;
+let openedAt = -Infinity;
+watch(
+    () => dialogRoot.open.value,
+    (open) => {
+        if (open) openedAt = performance.now();
+    },
+    { immediate: true, flush: "sync" },
+);
+function refuseOutside(event: Event) {
+    if (props.dismiss === "deliberate" && performance.now() - openedAt < DOUBLE_CLICK_MS)
+        event.preventDefault();
+    else refuse(event);
+}
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
@@ -405,7 +423,7 @@ const contentClass = computed(() =>
             :data-scroll="props.scroll ? '' : undefined"
             :data-motion="motionAxis.dataMotion.value"
             @escape-key-down="refuse"
-            @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event) || refuse($event)"
+            @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event) || refuseOutside($event)"
             @focus-outside="shadow.focusOutside"
             @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
         >
