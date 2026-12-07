@@ -260,3 +260,71 @@ One defect sits outside 11.2.0's own files. `specs.patch` removes a test helper 
   - The only commit on master outside release/11.2.0 that touches anything outside `docs/` is the merge 1483be54e, and its 11.1.1 side is inside release/11.2.0.
   - `git diff release/11.2.0...master -- . ':!docs'` is empty.
   - `.glass-release-1112` is on `release/11.1.2` at 7d760cd54 (= v11.1.4), left in place.
+
+## The publish check
+
+Checker: claude-opus-5-5, 2026-12-06 23:57 to 2026-12-07 00:02 EST (from `date`). I did not release 11.2.0. Read: `PUBLISH.md` whole, `RECORD.md` whole and rounds 1 and 2 above. Only reads: `git log`, `git show`, `git ls-remote`, `gh run view`, `npm view`, `curl` of the public registry, and the seat's logs in `~/.dev-logs/glass-1120/rel-final/`. No build, test or browser.
+
+One slip of mine: a `git fetch` of the tag wrote a local ref `v11.2.0-checkfetch` (at the same tag object, 560a98be1). I deleted it with `git tag -d` a minute later. Nothing was pushed, and the local tags read as before.
+
+### Verdict: clean
+
+Every claim in `PUBLISH.md` that I could read against GitHub, npm and this Mac holds. Nothing blocks.
+
+### Read against the world
+
+- **The tag and the branch** (`git ls-remote origin`):
+  - `refs/tags/v11.2.0` is tag object 560a98be18075a09b3d7b9cebe00486e25a3274c, peeling to 8c931641b0098ad654a4b094968f5968977a7ef9.
+  - The message is `glass-ui v11.2.0`, the form of `release.sh`'s `git tag -a "$VERSION" -m "glass-ui $VERSION"`.
+  - `refs/heads/release/11.2.0` is 8c931641b. `v11.2.0-rc.5` still peels to 24cb192d1.
+- **The history past rc.5.** `24cb192d1..8c931641b` holds six commits and no others: a61d52bcb, dc0ea61fe, a8fac8d6e, 12946ea5a, 336dc0630 and the gitlink 8c931641b.
+  - Each of the five has the stable patch-id of its patch (floor, version, specs, docs, ratchet, in that order).
+  - The six patches' sha256 prefixes match RECORD's table.
+  - 8c931641b changes `docs/precepts` alone, 2daa6ac to 576ef9d.
+- **Precepts.** origin's `main` is 576ef9d74f674f5018f4ca7b48607cc43fc97498, equal to the release head's gitlink and master's. Its one commit over 2daa6ac has `precepts-p5.patch`'s patch-id and touches `motion-canon.md` only.
+- **Private paths.** I grepped every pushed diff and message for `O41`, `O62`, `daraksha`, `/Users/`, `.dev-logs` and token shapes. That covers the six commits, precepts' commit and the tag object. No hit.
+- **ci.yml run 47751383471**: push on release/11.2.0 at 8c931641b, success, 04:44:31Z to 04:47:16Z.
+- **release.yml run 47751750698**: on `v11.2.0` at 8c931641b, success on every step, 04:47:46Z to 04:51:04Z.
+  - Its log reads "publishing 11.2.0 as latest (registry latest: 11.1.4)". That matches `dist-tag.mjs`'s rule: latest only when the version is above the registry's latest.
+  - The publish line is `npm publish --ignore-scripts --access public --provenance --tag "latest"`. The log shows shasum 515cbc77…, 927 files, the signed provenance statement and logIndex 4285610746, then "+ @mkbabb/glass-ui@11.2.0".
+- **The registry** (`npm view` and the registry document):
+  - `latest` 11.2.0, `next` 11.2.0-rc.5, `release-10` 10.1.6.
+  - 11.2.0's integrity is `sha512-WFzm4OXu…T21thJg==`, its shasum 515cbc77cf0e97e808d801096f202b65bebd2295, fileCount 927, unpackedSize 3233910 and gitHead 8c931641b. Its time is 2026-12-07T04:53:40.142Z.
+- **The attestations**, decoded:
+  - one npm publish v0.1 statement and one SLSA provenance v1 statement;
+  - both name `pkg:npm/%40mkbabb/glass-ui@11.2.0` with a sha512 that is the integrity's (585ce6e0…);
+  - the provenance names `release.yml` at `refs/tags/v11.2.0`, `gitCommit` 8c931641b0098ad654a4b094968f5968977a7ef9 and run 47751750698 attempt 1, with logIndex 4285610746.
+- **The tarball** (downloaded to my own folder):
+  - 200, 1,170,703 B; its sha1 and sha512 equal the shasum and integrity.
+  - 927 entries and 3,233,910 B unpacked, RECORD's pack. `package.json` reads 11.2.0, and `dist/index.d.ts` is there.
+  - Its contents equal the round-2 candidate pack (`final-1120/r2/cand2-pack/`) file for file.
+  - Against the published rc.5 tarball, only `package.json`'s version and `dist/styles/tokens/light-dark.css` differ. The touch floor is back in the `(pointer: coarse)` block, and the second block is `(width < 768px)` alone: floor.patch and nothing more.
+- **The CHANGELOG.** glass-ui packs `dist` and `MIGRATION.md` only (`files`). Neither 11.1.4's nor rc.5's tarball has a CHANGELOG, so the section is read in the tagged tree. At 8c931641b it has one `## 11.2.0 — 2026-12-06` section (lines 3 to 457), no `11.2.0-rc` string, and no line over 90 characters.
+- **deploy-demo.yml run 47752120254**, success, 04:51:07Z to 04:54:50Z.
+  - Its headSha reads origin's master (468f382cf), as a workflow_run does. Its log checks out `ref: 8c931641b…` with `TAG: v11.2.0`, and "HEAD is now at 8c93164".
+  - It waited ten tries for "npm latest = 11.2.0: deploying v11.2.0", then deployed.
+  - It read "lineage PASS: a Production deployment references 8c93164." and "served-build PASS: https://glass.babb.dev/ serves the built asset set".
+- **master.**
+  - The merge commit a3e3a91ea has parents f88eb16b4 and 8c931641b.
+  - `git diff release/11.2.0 master -- src package.json CHANGELOG.md tests` is empty, and so is the diff outside `docs/`.
+  - f88eb16b4 changes `docs/precepts` alone, and master's gitlink is 576ef9d. The merge base is 82d8691c8, with 345 paths on the release side, as recorded.
+  - origin's master is still 468f382cf (1 December), an ancestor of local master, 300 commits behind it. Neither a3e3a91ea nor f88eb16b4 is the tip of any remote head.
+  - The three modified SITES files stay modified and uncommitted.
+- **The release worktree.** It is on `release/11.2.0` at 8c931641b, level with origin. Nothing is untracked, and none of the three wrappers is on disk, ignored or not. Only `dist/`, `dist-demo/`, `node_modules`, `tests-visual/.cache/` and `tests-visual/test-results/` are ignored, as `PUBLISH.md` lists.
+- **Left running.** No process names `.glass-release-1120`, `rel-final` or `glass-1120`, and port 64565 is free. The node listeners on the Mac belong to sci-report's pages-serve, the wedding servers and an atlas vitest run, none the seat's.
+- **Deleted and left.**
+  - `rel-final/vite-cache-final` is gone, with its line in `DELETED.tsv` (23:56:10, 10948K).
+  - `.glass-release-1112` is on `release/11.1.2` at 7d760cd54, clean, left. `rel5/` is untouched.
+- **The battery**, read from the seat's logs, not rerun:
+  - chain-a: all six steps rc 0. Unit: 345 files, 3,010 passed and 5 expected fails. Browser: 3 files, 42 passed. `verify:package`'s JSON: `terminal` CLEAN, ratchet 3233910 `equal: true`, roster 292.
+  - The three pixel-floor verifiers read GREEN and twice "the floors bite". The renderer reads Chrome for Testing 149.0.7827.55 on ANGLE Metal.
+  - The 16 exits parts each rc 0, totalling 498 passed and 90 skipped. Every part's count equals rc.5's table (`rc5/RECORD.md` 3c), and `tests-visual/release-11-1-1*` has no change from rc.5 to v11.2.0.
+  - The demo probe: 11 routes, each 200 with no console error, page error or warning; 15 canvases, all drawing.
+- **The letters and the record.**
+  - The register lint finds nothing in `LETTERS.md`, `RECORD.md` or `PUBLISH.md`.
+  - The four round-2 notes are in place: the atlas letter's `build/critical-css.mjs` answer (lines 206 to 208); the colour letter's reduced-motion and settle-by-park sentences (416, 423); RECORD's "run as one command it also makes the tag" (380 to 383); the 2 of 10, 0 of 8, 0 of 6 totals (atlas letter 264 to 266, RECORD 393 to 397).
+  - The head says 11.2.0 is published, and each of the ten letters that names 11.2.0 opens "11.2.0 is out".
+
+### Note (not blocking)
+
+`PUBLISH.md`'s tarball line puts the gap between the published 1,170,703 B and the local pack's 1,171,039 B down to release.yml packing its own build. The contents are the same file for file, so the gap is in the compression alone. rc.5 shows the same gap: 1,171,040 B packed here, 1,170,705 B published.

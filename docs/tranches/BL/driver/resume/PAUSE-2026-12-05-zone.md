@@ -236,3 +236,21 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - one release seat lands floor, version, specs, docs and ratchet, runs the precepts block, runs the battery as rc.5's seat did, then pushes, tags, publishes and merges into local master;
   - an independent check of the publish follows.
 - **The capsule fission** now lands in the first 11.2.x after 11.2.0, by the ruling at its launch.
+
+## 11.2.0 published (2026-12-07)
+
+- **glass-ui 11.2.0 is \`latest\` on npm, with provenance.** The release seat ran from 22:52 to 23:57 on 2026-12-06, and the run ended at 00:02.
+  - Release run 47751750698; tag object 560a98be1 on commit 8c931641b.
+  - Integrity sha512-WFzm4OXu…T21thJg==, shasum 515cbc77.
+  - The release carries the floor, version, specs, docs and ratchet patches, and precepts 576ef9d.
+- **Every release check passed, with no failed cell:**
+  - vitest: 3,010 passed, with 5 expected fails;
+  - verify:package: clean at the ratchet of 3,233,910;
+  - test:browser: 42 of 42;
+  - the three pixel floors read as they should;
+  - gate:exits: 498 passed and 90 skipped, equal to rc.5 in every part;
+  - the demo probe: 11 routes clean.
+- **Deployed:** deploy-demo run 47752120254 passed its lineage and served-build checks on glass.babb.dev.
+- **Master:** release/11.2.0 is merged into local master at a3e3a91ea. Master is not pushed, and origin's master is still at 468f382cf.
+- **The publish check is clean.** The checker made a local tag by mistake while reading, and deleted it; nothing was pushed.
+- **next** still names 11.2.0-rc.5. LETTERS.md is ready to send.

@@ -1,0 +1,334 @@
+From c5652d4b1addc7593dfb8b9104c74b7d0626696e Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Sun, 6 Dec 2026 05:32:15 -0500
+Subject: [PATCH] test: wait on the event, not a clock; a frame sampler
+ survives a reload; the plate is read above the ground's noise
+
+The sheet plate waits for the open plate instead of 30 ms. The sheet's focus return waits for
+the hand-back and then for the focus scope's unmount to end, instead of 20 ms, so a focus
+handed back later in the same close is still checked. A frame sampler whose frames a reload
+took runs again once on the reloaded page, and a second reload fails the cell by name.
+plateOf reads the plate as the unbroken run of inked rows around the row with the most ink,
+so a band of WebKit's ground noise above or below the plate no longer stretches it.
+---
+ tests-visual/release-11-0-1-critic-1.spec.ts  |  28 ++--
+ tests-visual/release-11-0-2.spec.ts           | 131 ++++++++++++------
+ tests/components/select/sheet-plate.test.ts   |  23 +--
+ .../sheet/sheet-return-focus.test.ts          |  13 +-
+ 4 files changed, 137 insertions(+), 58 deletions(-)
+
+diff --git a/tests-visual/release-11-0-1-critic-1.spec.ts b/tests-visual/release-11-0-1-critic-1.spec.ts
+index de79f49..c2f6c1b 100644
+--- a/tests-visual/release-11-0-1-critic-1.spec.ts
++++ b/tests-visual/release-11-0-1-critic-1.spec.ts
+@@ -45,21 +45,31 @@ async function snap(page: Page, clip: { x: number; y: number; width: number; hei
+     return PNG.sync.read(buf);
+ }
+ 
+-/** The ink that differs between two captures: per row, the first and last differing column. */
+-function plateOf(a: PNG, b: PNG, threshold = 2) {
+-    const rows: Array<[number, number] | null> = [];
++/**
++ * The ink that differs between two captures: per row, the first and last differing column.
++ * A pixel differs when its three channels move by more than `threshold` in all. Between two
++ * captures of one page the ground itself can differ by up to 6 (WebKit, light: faint pixels
++ * across the whole capture in bands of rows, in some runs only), so the plate is read above
++ * that, and is the unbroken run of inked rows around the row with the most ink: a band of
++ * the ground's noise above or below it is not the plate.
++ */
++function plateOf(a: PNG, b: PNG, threshold = 8) {
++    const rows: Array<[number, number, number] | null> = [];
+     for (let y = 0; y < a.height; y++) {
+-        let lo = -1, hi = -1;
++        let lo = -1, hi = -1, n = 0;
+         for (let x = 0; x < a.width; x++) {
+             const i = (y * a.width + x) * 4;
+             const d = Math.abs(a.data[i] - b.data[i]) + Math.abs(a.data[i + 1] - b.data[i + 1]) + Math.abs(a.data[i + 2] - b.data[i + 2]);
+-            if (d > threshold) { if (lo < 0) lo = x; hi = x; }
++            if (d > threshold) { if (lo < 0) lo = x; hi = x; n++; }
+         }
+-        rows.push(lo < 0 ? null : [lo, hi]);
++        rows.push(lo < 0 ? null : [lo, hi, n]);
+     }
+-    const ys = rows.map((r, y) => (r ? y : -1)).filter((y) => y >= 0);
+-    if (!ys.length) return null;
+-    const top = ys[0], bottom = ys[ys.length - 1];
++    let densest = -1;
++    rows.forEach((r, y) => { if (r && (densest < 0 || r[2] > rows[densest]![2])) densest = y; });
++    if (densest < 0) return null;
++    let top = densest, bottom = densest;
++    while (rows[top - 1]) top--;
++    while (rows[bottom + 1]) bottom++;
+     const H = bottom - top + 1;
+     const mid = rows[Math.round((top + bottom) / 2)]!;
+     const W = mid[1] - mid[0] + 1;
+diff --git a/tests-visual/release-11-0-2.spec.ts b/tests-visual/release-11-0-2.spec.ts
+index c654890..dc2ef13 100644
+--- a/tests-visual/release-11-0-2.spec.ts
++++ b/tests-visual/release-11-0-2.spec.ts
+@@ -1155,15 +1155,55 @@ async function countRoLoops(page: Page): Promise<void> {
+ }
+ const roLoops = (page: Page) => page.evaluate(() => (window as unknown as { __roLoops: number }).__roLoops);
+ 
++/** Counts the page's loads, so a cell can tell a reload that came while it sampled. */
++function countLoads(page: Page): { loads: number } {
++    const seen = { loads: 0 };
++    page.on("load", () => seen.loads++);
++    return seen;
++}
++
++/**
++ * A frame sampler keeps its frames on `window`, so a reload under the cell (a dev server
++ * that finds a dependency mid-run reloads the page) takes them with it, and the cell read
++ * `undefined`. `sample` returns null when the frames are gone; a sample that lost them,
++ * or ran across a load, runs again once on the reloaded page after `ready`. A second
++ * reload fails the cell by name. `reloads` counts the samples that ran again.
++ */
++async function sampleAcrossReload<T>(
++    seen: { loads: number },
++    reloads: { count: number },
++    ready: () => Promise<void>,
++    sample: () => Promise<T | null | undefined>,
++): Promise<T> {
++    for (let attempt = 0; ; attempt++) {
++        const before = seen.loads;
++        let frames: T | null | undefined = null;
++        try {
++            frames = await sample();
++        } catch (e) {
++            if (!/context was destroyed|navigat/i.test(String(e))) throw e;
++        }
++        if (frames != null && seen.loads === before) return frames;
++        if (attempt > 0) throw new Error("the page reloaded under the frame sampler twice");
++        reloads.count++;
++        await ready();
++    }
++}
++
+ /** Hovers every visible seat in turn and samples each dock root's box every frame. */
+ async function hoverHolds(page: Page, info: { annotations: { type: string; description?: string }[] }, query: string): Promise<void> {
+     await page.setViewportSize({ width: 1440, height: 900 });
+     await countRoLoops(page);
++    const seen = countLoads(page);
++    const reloads = { count: 0 };
++    const ready = async () => {
++        await page.locator("body[data-ready='1'] [data-witness='dock'] .dock-plate").first().waitFor();
++        await page.evaluate(() => document.fonts.ready);
++        await page.mouse.move(8, 8);
++        await page.waitForTimeout(1200);
++    };
+     await page.goto(`/tests-visual/release-11-0-2/hover-harness.html?${query}`);
+-    await page.locator("body[data-ready='1'] [data-witness='dock'] .dock-plate").first().waitFor();
+-    await page.evaluate(() => document.fonts.ready);
+-    await page.mouse.move(8, 8);
+-    await page.waitForTimeout(1200);
++    await ready();
+     const kinds = await page.evaluate(() =>
+         [...document.querySelectorAll<HTMLElement>("[data-witness^='dock'] [data-seat]")]
+             .filter((e) => {
+@@ -1175,41 +1215,43 @@ async function hoverHolds(page: Page, info: { annotations: { type: string; descr
+     expect(kinds.length).toBeGreaterThan(0);
+     const shifts: { seat: string; frames: number; moved: string[] }[] = [];
+     for (const kind of kinds) {
+-        await page.evaluate(() => {
+-            const roots = [...document.querySelectorAll<HTMLElement>("[data-witness^='dock']")];
+-            const read = () =>
+-                roots
+-                    .map((root) => {
+-                        const r = root.getBoundingClientRect();
+-                        return [r.left, r.top, r.width, r.height].map((v) => Math.round(v * 1000) / 1000).join(",");
+-                    })
+-                    .join(" ");
+-            const w = window as unknown as { __frames: string[]; __stop: boolean; __gen: number };
+-            const gen = (w.__gen = (w.__gen ?? 0) + 1);
+-            const frames = (w.__frames = [read()]);
+-            w.__stop = false;
+-            const tick = () => {
+-                if (gen !== w.__gen) return;
+-                frames.push(read());
+-                if (!w.__stop) requestAnimationFrame(tick);
+-            };
+-            requestAnimationFrame(tick);
+-        });
+-        const box = (await page.locator(`[data-witness^='dock'] [data-seat='${kind}']`).first().boundingBox())!;
+-        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 6 });
+-        // Past the tooltip's 700 ms open delay, so an opening tooltip is sampled.
+-        await page.waitForTimeout(1000);
+-        await page.mouse.move(8, 8, { steps: 6 });
+-        await page.waitForTimeout(600);
+-        const frames = await page.evaluate(() => {
+-            const w = window as unknown as { __frames: string[]; __stop: boolean };
+-            w.__stop = true;
+-            return w.__frames;
++        const frames = await sampleAcrossReload(seen, reloads, ready, async () => {
++            await page.evaluate(() => {
++                const roots = [...document.querySelectorAll<HTMLElement>("[data-witness^='dock']")];
++                const read = () =>
++                    roots
++                        .map((root) => {
++                            const r = root.getBoundingClientRect();
++                            return [r.left, r.top, r.width, r.height].map((v) => Math.round(v * 1000) / 1000).join(",");
++                        })
++                        .join(" ");
++                const w = window as unknown as { __frames: string[]; __stop: boolean; __gen: number };
++                const gen = (w.__gen = (w.__gen ?? 0) + 1);
++                const frames = (w.__frames = [read()]);
++                w.__stop = false;
++                const tick = () => {
++                    if (gen !== w.__gen) return;
++                    frames.push(read());
++                    if (!w.__stop) requestAnimationFrame(tick);
++                };
++                requestAnimationFrame(tick);
++            });
++            const box = (await page.locator(`[data-witness^='dock'] [data-seat='${kind}']`).first().boundingBox())!;
++            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 6 });
++            // Past the tooltip's 700 ms open delay, so an opening tooltip is sampled.
++            await page.waitForTimeout(1000);
++            await page.mouse.move(8, 8, { steps: 6 });
++            await page.waitForTimeout(600);
++            return page.evaluate(() => {
++                const w = window as unknown as { __frames?: string[]; __stop: boolean };
++                w.__stop = true;
++                return w.__frames ?? null;
++            });
+         });
+         const moved = [...new Set(frames.filter((f) => f !== frames[0]))];
+         shifts.push({ seat: kind, frames: frames.length, moved: moved.length ? [frames[0]!, ...moved.slice(0, 4)] : [] });
+     }
+-    info.annotations.push({ type: "hover", description: JSON.stringify({ shifts, roLoops: await roLoops(page) }) });
++    info.annotations.push({ type: "hover", description: JSON.stringify({ shifts, roLoops: await roLoops(page), reloads: reloads.count }) });
+     expect(shifts.filter((s) => s.moved.length), "no seat's hover moves the dock's box").toEqual([]);
+     for (const s of shifts) expect(s.frames).toBeGreaterThan(20);
+ }
+@@ -1491,8 +1533,8 @@ async function foldFrames(page: Page, dir: "expand" | "collapse") {
+     await page.waitForTimeout(2400);
+     return page.evaluate(
+         () =>
+-            (window as unknown as { __frames: { morphing: boolean; t: number; window: number; items: { id: string; o: number; out: number }[] }[] })
+-                .__frames,
++            (window as unknown as { __frames?: { morphing: boolean; t: number; window: number; items: { id: string; o: number; out: number }[] }[] })
++                .__frames ?? null,
+     );
+ }
+ 
+@@ -1502,12 +1544,23 @@ for (const orientation of ["horizontal", "vertical"])
+             await page.setViewportSize({ width, height: 900 });
+             const fails: string[] = [];
+             const worst = { out: 0, step: -1 };
++            const seen = countLoads(page);
++            const reloads = { count: 0 };
+             for (const theme of ["light", "dark"]) {
+                 await page.goto(`/tests-visual/release-11-0-2/fold-content-harness.html?orientation=${orientation}&theme=${theme}`);
+                 await page.locator(".fc-dock .dock-plate").waitFor();
+                 await page.waitForTimeout(600);
+                 for (const dir of ["expand", "collapse"] as const) {
+-                    const frames = await foldFrames(page, dir);
++                    // A reload puts the dock back at its folded mount, so a fold's sample opens it first.
++                    const ready = async () => {
++                        await page.locator(".fc-dock .dock-plate").waitFor();
++                        await page.waitForTimeout(600);
++                        if (dir === "collapse") {
++                            await page.evaluate(() => (window as unknown as { __expand: () => void }).__expand());
++                            await page.waitForTimeout(2400);
++                        }
++                    };
++                    const frames = await sampleAcrossReload(seen, reloads, ready, () => foldFrames(page, dir));
+                     expect(frames.some((f) => f.morphing), `${theme} ${dir} morphs`).toBe(true);
+                     frames.forEach((f, i) =>
+                         f.items.forEach((it, k) => {
+@@ -1522,7 +1575,7 @@ for (const orientation of ["horizontal", "vertical"])
+                     );
+                 }
+             }
+-            info.annotations.push({ type: "fold", description: JSON.stringify({ worst, fails: fails.slice(0, 20) }) });
++            info.annotations.push({ type: "fold", description: JSON.stringify({ worst, fails: fails.slice(0, 20), reloads: reloads.count }) });
+             expect(fails).toEqual([]);
+         });
+     }
+diff --git a/tests/components/select/sheet-plate.test.ts b/tests/components/select/sheet-plate.test.ts
+index 9f665c2..8c83716 100644
+--- a/tests/components/select/sheet-plate.test.ts
++++ b/tests/components/select/sheet-plate.test.ts
+@@ -18,9 +18,18 @@ afterEach(() => {
+     vi.restoreAllMocks();
+ });
+ 
+-async function settleOpen() {
++async function settle() {
+     for (let i = 0; i < 4; i++) await nextTick();
+-    await new Promise((r) => setTimeout(r, 30));
++}
++
++// The sheet form is read as the overlay opens, before its content renders, so the plate
++// carries its form from its first frame: wait for the open plate, not a clock.
++async function openPlate(slot: string) {
++    await settle();
++    await vi.waitFor(() =>
++        expect(document.querySelector(`[data-slot='${slot}'][data-state='open']`)).not.toBeNull(),
++    );
++    return document.querySelector<HTMLElement>(`[data-slot='${slot}']`);
+ }
+ 
+ function narrow(matches: boolean) {
+@@ -51,10 +60,9 @@ async function openSelect() {
+         ]),
+     );
+     mounted.push(mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } }));
+-    await settleOpen();
++    await settle();
+     open.value = true;
+-    await settleOpen();
+-    return document.querySelector<HTMLElement>("[data-slot='select-content']");
++    return openPlate("select-content");
+ }
+ 
+ describe("Select sheet form takes the firm plate", () => {
+@@ -88,10 +96,9 @@ async function openMenu(inDock: boolean) {
+         h("div", null, [inDock ? h(GlassDock, null, { default: () => [menu()] }) : menu()]),
+     );
+     mounted.push(mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } }));
+-    await settleOpen();
++    await settle();
+     open.value = true;
+-    await settleOpen();
+-    return document.querySelector<HTMLElement>("[data-slot='menu-content']");
++    return openPlate("menu-content");
+ }
+ 
+ describe("a dock menu at sheet width takes the firm plate", () => {
+diff --git a/tests/components/sheet/sheet-return-focus.test.ts b/tests/components/sheet/sheet-return-focus.test.ts
+index 9450395..0880de5 100644
+--- a/tests/components/sheet/sheet-return-focus.test.ts
++++ b/tests/components/sheet/sheet-return-focus.test.ts
+@@ -33,6 +33,7 @@ describe("SheetContent returns focus without a scroll", () => {
+         await nextTick();
+         await nextTick();
+         const trigger = document.querySelector<HTMLElement>(".t-trigger")!;
++        const scope = document.querySelector<HTMLElement>(".t-sheet")!;
+         (document.querySelector(".t-inside") as HTMLElement | null)?.focus();
+         const calls: unknown[][] = [];
+         const orig = HTMLElement.prototype.focus;
+@@ -42,9 +43,17 @@ describe("SheetContent returns focus without a scroll", () => {
+         });
+         shown.value = false;
+         for (let i = 0; i < 4; i++) await nextTick();
+-        await new Promise((r) => setTimeout(r, 20));
++        // The content's unmount hands focus back: wait for the hand-back, not a clock. Then
++        // wait for reka's focus scope to finish its unmount, which clears this attribute in
++        // the same timeout as its own deferred focus, so a later focus in the close is
++        // still under the spy.
++        await vi.waitFor(() =>
++            expect(calls.length, "the close hands focus back to the trigger").toBeGreaterThan(0),
++        );
++        await vi.waitFor(() =>
++            expect(scope.hasAttribute("data-focus-scope-unmounting"), "the scope's unmount ends").toBe(false),
++        );
+         spy.mockRestore();
+-        expect(calls.length, "the close hands focus back to the trigger").toBeGreaterThan(0);
+         for (const args of calls) expect(args[0], "focus options").toMatchObject({ preventScroll: true });
+         try {
+             wrapper.unmount();
+-- 
+2.50.1 (Apple Git-155)
+

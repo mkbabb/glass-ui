@@ -1,0 +1,38 @@
+diff --git a/motion-canon.md b/motion-canon.md
+index d30d324..e449c11 100644
+--- a/motion-canon.md
++++ b/motion-canon.md
+@@ -224,8 +224,10 @@ Collapsible/Accordion `height`/`grid-template-rows` toggle) is a DIFFERENT primi
+ a continuous compositor-safe shrink: it is a one-shot bounded-CLS transition, named on the
+ gate's narrow audited allowlist with its rationale, never a silent escape.
+ 
+-Two orders the owner gave stand past this rule, each with its length. Each is known by the
+-selector its own part carries, so a check reads the part and not this paragraph.
++Three parts stand past this rule, each with its length: two orders the owner gave, and the
++table's fold, which ships in 11.2.0 as built because the owner did not rule otherwise by
++3 December (the release train's D7). Each is known by the selector its own part carries, so
++a check reads the part and not this paragraph.
+ 
+ - **The menu's grow** (`[data-reveal="menu"]`). O-171, 5 November: "every height and
+   width animated, no needless fade", for the menu plate that grows from its trigger. Its
+@@ -240,6 +242,20 @@ selector its own part carries, so a check reads the part and not this paragraph.
+   it are painted there too. Its licence is `restraint.md`'s Motion rule ("Overshoot and
+   goo belong to the spatial morphs he ruled"). The filter is on only from a close's first
+   frame through the folded rest, and its cost per frame is read before it ships.
++- **The table's fold** (`.data-table-viewport[data-folding]`). While a `fit` table folds a
++  column, brings one back, or eases a shown column to a re-declared width, each frame writes
++  the moving column's `inline-size`, `max-inline-size`, inline padding, inline border widths
++  and `opacity` onto that column's own cells, properties no descendant inherits, so a frame
++  restyles that column's cells only and the table lays out again. It runs only while a
++  column moves, for the `dock` spring's settle (a visible motion of about 0.3 s, then a
++  sub-pixel tail of about 0.3 s; longer where frames are slow), and under reduced motion on
++  a 120 ms clock. Its cost per frame while a width moves, read in WebKit 26.5: on glass's
++  120-row table 23 to 39 ms of main-thread time for the first frame, which renders the
++  moving column's content into its clip, then no frame for 36 to 47 ms, then 6 to 9 ms for
++  each frame after (a median of 7); on atlas's virtualized table 18 to 20 ms for the first,
++  no frame for 28 to 36 ms, then 3 to 12 ms (a median of 4); the frames after that gap
++  every 11 to 23 ms; against 1 ms at rest. In Chromium's software lane a median of 4 to 6 ms
++  on glass's table and 2 ms on atlas's, the frames every 8 ms.
+ 
+ The toast's vanish (`.glass-vaporize`) drives its blur from registered properties on the
+ overlay's exit clock (`dissolve.css:60-72`). It answers the owner's ask that the
