@@ -124,8 +124,25 @@ const EAGER_SHELL_MODULES = [
 //        (14 click + 14 context), and every menu SFC imports `useMenuPart` from it — so a
 //        consumer using only the click arm eagerly pays for the context arm too. That is
 //        a menu-lane cut with its own paint, not a ceiling's business.
+//
+// ── [2026-12-07 · 11.2.1] THE BYTE CEILING FOLLOWS THE 11.2.1 BUILD, AND WHY.
+//
+//    MEASURED on a fresh `dist-demo/`: 11.2.0 is 58 modulepreloads + 1 entry = 59 files /
+//    502,959 B; 11.2.1 is 57 + 1 = 58 files / 505,220 B, 1,412 B past 492 KiB. Built after
+//    each group of its fixes in turn, the 2,261 B come from: the dock's dwell fold +1,318
+//    (its keyboard-focus rule in `useDockState`, which both shell docks mount at boot, and
+//    which alone passes 492 KiB), the menu and Select fixes +846, the sheet fixes +286, the
+//    reduced-motion fades +120, the surface fixes -526 (one chunk fewer), the demo's own
+//    fixes +18 and the control fixes +199. Each is behaviour the eager docks, menus and
+//    Select carry, not a new eager module, so no cut at the cause takes them back out; the
+//    routed cuts above (the dock menu's async boundary, the menu parts table) are the way
+//    to take bytes out, and each owes its own paint.
+//
+//    SO: the byte ceiling is rebound to 494 KiB = 505,856 B, 636 B over the measured
+//    graph, so the next eager growth is read and reasoned in its turn; the count is
+//    unchanged.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 492 * 1024;
+const MAX_EAGER_JS_BYTES = 494 * 1024;
 
 export interface BootGraphViolation {
     file: string;
