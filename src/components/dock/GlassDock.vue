@@ -498,8 +498,10 @@ async function focusFirstSeat(): Promise<void> {
    focus is held, since holding a press cancels all it does: a middle press keeps its
    default, which starts autoscroll on some systems, and so does a press that can start a
    drag or a text selection, on or inside an element the engine drags (`draggable`, true
-   by default on images and links) or on text a site lets the reader select (a computed
-   `user-select` other than the dock's `none`). */
+   by default on images and links) or on text a site lets the reader select (a
+   `user-select` other than the dock's `none`). That property is not inherited: an
+   element's `auto` takes its parent's value, which Chromium and WebKit compute and
+   Firefox leaves as `auto`, so the read climbs to the first value that is not `auto`. */
 const PRESS_FOCUS = `${FOCUSABLE_SELECTOR}, [tabindex], iframe, audio[controls], video[controls]`;
 function pressFocusTarget(hit: EventTarget | undefined): Element | null {
     for (let el = hit instanceof Element ? hit : null; el; el = el.parentElement) {
@@ -511,9 +513,12 @@ function pressStartsDragOrSelection(hit: Element, pane: Element): boolean {
     for (let el: Element | null = hit; el && el !== pane; el = el.parentElement) {
         if (el instanceof HTMLElement && el.draggable) return true;
     }
-    const style = getComputedStyle(hit);
-    const select = style.userSelect || style.webkitUserSelect;
-    return !!select && select !== "none";
+    for (let el: Element | null = hit; el; el = el.parentElement) {
+        const style = getComputedStyle(el);
+        const select = style.userSelect || style.webkitUserSelect;
+        if (select && select !== "auto") return select !== "none";
+    }
+    return false;
 }
 function onRootMousedown(event: MouseEvent): void {
     if (event.button !== 0) return;

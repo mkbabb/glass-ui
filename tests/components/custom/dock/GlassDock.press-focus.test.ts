@@ -73,6 +73,31 @@ it("a press that can start a drag or a text selection between seats keeps its de
     w.unmount();
 });
 
+// `user-select` is not inherited: an element's `auto` takes its parent's value, which
+// Firefox leaves as `auto` in the computed style. The root's `none` stands for the shell's.
+it("a press on text whose user-select is auto takes the value it inherits", async () => {
+    const w = mount(GlassDock, {
+        props: { collapse: "open" },
+        slots: {
+            default: () => [
+                h(DockControl, { "aria-label": "Bold" }, () => "b"),
+                h("span", { class: "plain", style: "user-select: auto" }, "·"),
+                h("span", { style: "user-select: text" }, [
+                    h("i", { class: "in-text", style: "user-select: auto" }, "0.4271"),
+                ]),
+            ],
+            collapsed: () => h("span", "…"),
+        },
+        attachTo: document.body,
+    });
+    await nextTick();
+    const root = w.element as HTMLElement;
+    root.style.userSelect = "none";
+    expect(pressMovesFocus(root.querySelector(".plain")!), "auto under the dock's none").toBe(false);
+    expect(pressMovesFocus(root.querySelector(".in-text")!), "auto under selectable text").toBe(true);
+    w.unmount();
+});
+
 // happy-dom reads contenteditable="" as "inherit" (its getter), where the browser reads an
 // editing host, so that form is read in the browser cells only.
 it("a press on editable text in the run focuses it; one on text that is not editable does not", async () => {
