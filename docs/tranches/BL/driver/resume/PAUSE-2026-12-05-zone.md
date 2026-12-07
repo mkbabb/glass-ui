@@ -239,7 +239,7 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 
 ## 11.2.0 published (2026-12-07)
 
-- **glass-ui 11.2.0 is \`latest\` on npm, with provenance.** The release seat ran from 22:52 to 23:57 on 2026-12-06, and the run ended at 00:02.
+- **glass-ui 11.2.0 is `latest` on npm, with provenance.** The release seat ran from 22:52 to 23:57 on 2026-12-06, and the run ended at 00:02.
   - Release run 47751750698; tag object 560a98be1 on commit 8c931641b.
   - Integrity sha512-WFzm4OXu…T21thJg==, shasum 515cbc77.
   - The release carries the floor, version, specs, docs and ratchet patches, and precepts 576ef9d.
