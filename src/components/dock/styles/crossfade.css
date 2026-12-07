@@ -10,7 +10,7 @@
  * `--dock-t` is `@property`-registered `inherits: false` (dock.css, the plate scalar),
  * so writing it per-FACE is local to that face — each face reads its OWN `--dock-t` for
  * its opacity, and the plate's own `--dock-t` (the collapse clip) never collides. The
- * G12 content clip rides the SEPARATE inheriting `--dock-morph-t` collapse scalar.
+ * content clip rides the dock's directional `--dock-expand-t`.
  */
 @layer components {
     /* The crossfade slot: a relative grid whose cells (faces) stack at 1/1. The
@@ -115,18 +115,6 @@
         block-size: max-content;
     }
 
-    /* G12 — the content-wrapper clip. Lands on `.dock-face-content` ONLY (the
-       non-interactive content wrapper), NEVER on the `.dock-face` interactive run, and
-       ONLY while a SIMULTANEOUS plate collapse is in flight (`.glass-dock[data-morphing]`
-       ancestor). So a face's row that spills past the narrowing plate is clipped
-       mid-collapse WHILE hover plates overflow freely at rest (no `[data-morphing]` → no
-       clip). The clip rides the inheriting `--dock-morph-t` collapse scalar (DISTINCT
-       from the per-face `--dock-t` opacity scalar): at `--dock-morph-t: 1` (expanded)
-       `inset(0)` — no clip; toward `0` (collapsing) the trailing/​bottom remainder is
-       clipped away as the aperture narrows. Compositor-only (`clip-path`) — the
-       `proof:no-layout-animation` floor. PRM snaps the collapse, so the clip is a single
-       frame. This is the COMPOUND the synthetic prototypes never composed: a face-swap
-       crossfade coexisting with a collapse-morph clip on the same face. */
     /* W-I.8: the face's own posture clip is deleted; the region is clipped to the plate. */
 
     /* PRM — the opacity crossfade snaps (the spring's `respectReducedMotion` jumps

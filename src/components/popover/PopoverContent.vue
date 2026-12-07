@@ -1,19 +1,31 @@
 <script setup lang="ts">
-import { computed, useAttrs, type HTMLAttributes } from "vue";
+import { computed, onBeforeUnmount, ref, useAttrs, watch, type HTMLAttributes } from "vue";
+import { unrefElement } from "@vueuse/core";
 import {
     HoverCardContent as RekaHoverCardContent,
     HoverCardPortal as RekaHoverCardPortal,
     PopoverContent as RekaPopoverContent,
     PopoverPortal as RekaPopoverPortal,
+    injectHoverCardRootContext,
     injectPopoverRootContext,
 } from "reka-ui";
-import type { DismissableContentEmits } from "../_shared/interaction";
+import type {
+    DismissableContentEmits,
+    PointerDownOutsideEvent,
+} from "../_shared/interaction";
 import {
+    outsideAttrs,
     overlayContentAttrs,
+    restingAnchor,
     useDockParticipation,
+    useExitPress,
+    useLeaveFinished,
     useModalShortcutBarrier,
+    useOverlayOutside,
+    useRootScrollLock,
     type FloatingPlacementProps,
 } from "../_shared/overlay";
+import { useLeavingPopper } from "../_shared/overlay/leaving-popper";
 import { usePopoverUnion } from "./popoverContext";
 
 /**
@@ -59,7 +71,9 @@ export interface PopoverContentProps extends FloatingPlacementProps {
     ariaLabel?: string;
 }
 
-export interface PopoverContentEmits extends DismissableContentEmits {}
+export interface PopoverContentEmits extends DismissableContentEmits {
+    leaveFinished: [];
+}
 
 defineOptions({ name: "PopoverContent", inheritAttrs: false });
 
@@ -87,8 +101,7 @@ const placementProps = computed(() => ({
     sideOffset: props.sideOffset,
     align: props.align,
     alignOffset: props.alignOffset,
-    // reka's own door: PopperContent places against `reference ?? the trigger`.
-    reference: props.reference,
+    reference: props.reference ?? ownTrigger.value,
     avoidCollisions: true,
     collisionPadding: 16,
 }));
@@ -105,8 +118,10 @@ const placementProps = computed(() => ({
    Teleport gates its whole subtree on `useMounted()`, so a "disabled" portal
    still withholds the content until mount — a wrapper that is not a no-op is not
    an off switch. */
-const PassThrough = (_props: unknown, { slots }: { slots: Record<string, undefined | (() => unknown)> }) =>
-    slots.default?.();
+const PassThrough = (
+    _props: unknown,
+    { slots }: { slots: Record<string, undefined | (() => unknown)> },
+) => slots.default?.();
 
 const union = usePopoverUnion();
 const usesHoverRoot = computed(() => union?.usesHoverRoot.value ?? false);
@@ -143,12 +158,44 @@ const a11yAttrs = computed(() => ({
 }));
 
 /* The keyboard follows the SAME axis, and only it. A non-modal popover leaves the
-   page operable, so the page keeps its accelerators; a modal one has the page inert
+   page's keyboard live, so the page keeps its accelerators; a modal one has the page inert
    behind it and the accelerators go with it. The root context is injected with a
    `null` fallback because the hover arm is under a HoverCardRoot instead — and a
    hover preview is never modal, so the barrier is dead on that arm by construction. */
 const popoverRoot = injectPopoverRootContext(null);
 useModalShortcutBarrier(() => isModal.value && (popoverRoot?.open.value ?? false));
+/* On touch an open click popover takes the touch beside it and holds the page
+   (`useOverlayOutside`); a modal one holds it itself (below). The hover arm is
+   a hint a fine pointer opened: it holds nothing, and the root it reads is a hover
+   card's, never a popover's. */
+const { layer: outsideLayer } = useOverlayOutside(
+    () => !usesHoverRoot.value && (popoverRoot?.open.value ?? false),
+    () => isModal.value,
+);
+
+/* Once the exit has finished, the panel says so (`_shared/overlay/leave-finished.ts`);
+   on the hover arm it is a hover card. */
+const hoverRoot = injectHoverCardRootContext(null);
+const leave = useLeaveFinished({
+    kind: () => (usesHoverRoot.value ? "hover-card" : "popover"),
+    open: () =>
+        (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value) ??
+        false,
+    emit: () => emit("leaveFinished"),
+});
+
+/* THE CONTENT PLACES AGAINST ITS OWN TRIGGER. reka's trigger registers itself as the
+   anchor of the nearest popper root, and a trigger wrapped in a Tooltip (a dock seat with
+   a hint) finds the Tooltip's root first: the popover's own root then has no anchor and
+   its content never positioned. The popover's root knows its trigger, so the content
+   reads it from there, at rest (`restingAnchor`: a press does not move it), unless a
+   `PopoverAnchor` or a `reference` names another. */
+const ownTrigger = computed<Element | undefined>(() => {
+    if (props.reference) return undefined;
+    if (usesHoverRoot.value) return hoverRoot?.triggerElement?.value ?? undefined;
+    if (!popoverRoot || popoverRoot.hasCustomAnchor.value) return undefined;
+    return popoverRoot.triggerElement.value ?? undefined;
+});
 
 const dock = useDockParticipation();
 const contentAttrs = computed(() =>
@@ -159,24 +206,115 @@ const contentAttrs = computed(() =>
         class: props.class,
     }),
 );
+
+/* A MODAL POPOVER HOLDS THE PAGE WHILE IT IS OPEN, AND ONLY THEN (reka's modal arm held
+   it until the unmount). The root renders reka's non-modal arm (`Popover.vue`); here the
+   clear layer under the plate (`outsideAttrs`) takes a press beside it, with a mouse as on
+   touch, the root lock holds the scroll and the rest of the page is inert (below). The
+   hold lifts at the close through `useExitPress`, as the Select's, Sheet's and Dialog's
+   outside block does. */
+const exitPress = useExitPress(
+    () => !usesHoverRoot.value && (popoverRoot?.open.value ?? false),
+    () => isModal.value,
+);
+useRootScrollLock(() => exitPress.blockOutside.value);
+function onPointerDownOutside(event: PointerDownOutsideEvent): void {
+    if (!usesHoverRoot.value) exitPress.letThrough(event);
+    emit("pointerDownOutside", event);
+}
+/* Every node beside the plate's line to `body` goes inert, but a clear layer, a live
+   region and reka's focus guards. WebKit's Tab skips buttons, so a Tab in the plate that
+   reaches a guard goes back before reka sees a focus outside. */
+const LIVE =
+    '[data-slot="overlay-outside"], [aria-live], [role="status"], [role="alert"], ' +
+    '[role="log"], [data-reka-focus-guard]';
+function holdPage(plate: Element): () => void {
+    const skip = new Set([plate, ...document.querySelectorAll(LIVE)]);
+    const line = new Set<Element>();
+    for (const el of skip)
+        for (let node = el.parentElement; node && !line.has(node); node = node.parentElement)
+            line.add(node);
+    const held: Element[] = [];
+    const walk = (parent: Element): void => {
+        for (const child of parent.children) {
+            if (skip.has(child)) continue;
+            if (line.has(child)) walk(child);
+            else if (!child.hasAttribute("inert")) {
+                child.setAttribute("inert", "");
+                held.push(child);
+            }
+        }
+    };
+    walk(document.body);
+    const back = (event: FocusEvent): void => {
+        const from = event.relatedTarget;
+        const guard = (event.target as Element).closest("[data-reka-focus-guard]");
+        if (guard && from instanceof HTMLElement && plate.contains(from))
+            from.focus({ preventScroll: true });
+    };
+    document.addEventListener("focusin", back, true);
+    return () => {
+        held.forEach((node) => node.removeAttribute("inert"));
+        document.removeEventListener("focusin", back, true);
+    };
+}
+const contentRef = ref();
+let releasePage: (() => void) | undefined;
+const release = () => {
+    releasePage?.();
+    releasePage = undefined;
+};
+// The page goes live in the close itself, before the leaving popper hands focus back.
+watch(() => exitPress.blockOutside.value, (on) => on || release(), { flush: "sync" });
+watch(
+    () => exitPress.blockOutside.value && unrefElement(contentRef),
+    (plate) => {
+        release();
+        if (plate instanceof Element) releasePage = holdPage(plate);
+    },
+    { flush: "post" },
+);
+onBeforeUnmount(release);
+
+/* A leaving panel holds where it is and takes no press or key, and glass returns its
+   focus (`_shared/overlay/leaving-popper.ts`); one placed against a `PopoverAnchor`
+   follows it. A hover card keeps its pointer, to turn back. */
+const leaving = useLeavingPopper({
+    open: () =>
+        (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value) ??
+        false,
+    anchor: () => props.reference ?? restingAnchor(ownTrigger.value),
+    trigger: () => (usesHoverRoot.value ? undefined : popoverRoot?.triggerElement.value),
+    content: () => unrefElement(contentRef),
+});
 </script>
 
 <template>
     <component :is="PortalComp">
+        <div
+            v-if="outsideLayer || exitPress.blockOutside.value"
+            v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)"
+        />
         <component
             :is="ContentComp"
+            ref="contentRef"
             v-bind="{
                 ...placementProps,
+                reference: leaving.reference.value,
                 ...attrs,
                 ...a11yAttrs,
                 ...contentAttrs,
+                ...leave.attrs,
+                inert: usesHoverRoot ? undefined : leaving.inert.value,
             }"
             @escape-key-down="emit('escapeKeyDown', $event)"
-            @pointer-down-outside="emit('pointerDownOutside', $event)"
+            @pointer-down-outside="onPointerDownOutside"
             @focus-outside="emit('focusOutside', $event)"
-            @interact-outside="emit('interactOutside', $event)"
+            @interact-outside="
+                emit('interactOutside', $event), isModal || leaving.outside($event)
+            "
             @open-auto-focus="emit('openAutoFocus', $event)"
-            @close-auto-focus="emit('closeAutoFocus', $event)"
+            @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
         >
             <slot />
         </component>

@@ -24,15 +24,8 @@
         --chip-tint-floor: 15%;
     }
 
-    .glass-chip--interactive {
-        scale: calc(1 + 0.12 * var(--chip-flood-t) * var(--motion-weight, 0.618));
-        transition:
-            scale var(--duration-normal) var(--ease-cartoon-punch),
-            background-color var(--duration-fast) var(--ease-standard),
-            border-color var(--duration-fast) var(--ease-standard),
-            color var(--duration-fast) var(--ease-standard);
-    }
-
+    /* A selected Chip keeps its size: the fill, the border and the flood below carry
+       the selection, so a full-width Chip never runs wider than its box. */
     .glass-chip[data-mode="selectable"][data-state="on"] {
         --chip-flood-t: 1;
         background-color: var(--accent-band);
@@ -86,12 +79,6 @@
 
     .glass-chip[data-disabled] {
         opacity: var(--opacity-disabled);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .glass-chip--interactive {
-            --motion-weight: 0;
-        }
     }
 
     @media (pointer: coarse) {

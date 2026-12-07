@@ -17,6 +17,16 @@ export interface DataTableColumn<T = any> {
     class?: string;
     /** Additional CSS classes for the header cell */
     headerClass?: string;
+    /**
+     * The column's inline size, as any CSS length (`"16rem"`, `"max(9rem, 12ch)"`). Its
+     * header and body cells take it, and `fit` counts the column at it.
+     */
+    width?: string;
+    /**
+     * Its cells head their rows: `<th scope="row">` in the table, `role="rowheader"` in
+     * the card projection.
+     */
+    rowHeader?: boolean;
 }
 
 export interface DataTableSort {
@@ -38,6 +48,9 @@ export type DataTableRowRef<T> = (
     row: T,
     index: number,
 ) => void;
+
+/** Receives the table's viewport, the element that scrolls its rows, and `null` when it leaves. */
+export type DataTableViewportRef = (element: HTMLElement | null) => void;
 
 /** One-based absolute row index, including the header row at index 1. */
 export type DataTableRowIndex<T> = (row: T, mountedIndex: number) => number;
@@ -80,14 +93,33 @@ export interface DataTableProps<T = any> {
     selectable?: boolean;
     /** Stable identity of the selected row when selection is enabled. */
     selectedRowId?: PropertyKey | null;
+    /** Called with the viewport (the element that scrolls the rows) as each projection mounts it, and with `null` as the table unmounts. */
+    viewportRef?: DataTableViewportRef;
     /**
      * When true, the table collapses to a stacked card-per-row
      * projection once its container measures below `cardBreakpoint` —
      * the responsive story for a dense multi-column table at narrow
-     * widths. At/above the breakpoint the tabular layout renders.
+     * widths. At/above the breakpoint the tabular layout renders. The
+     * cards keep the table's role, rows and cells.
      */
     responsive?: boolean;
     /** Container-width (CSS px) below which `responsive` swaps to cards. Defaults to 640. */
     cardBreakpoint?: number;
+    /**
+     * The table shows the leading columns whose widths fit its viewport's inline size and
+     * folds the rest. `fold` reports the folded columns. The first column always shows.
+     * It counts each column at its `width` (a column with none at its header), so the
+     * table stays inside the viewport while every cell stays within its column's width.
+     * A column that folds closes and fades on a spring while the others take its width,
+     * one that returns opens the same way, and a shown column whose `width` changes eases
+     * to it; under reduced motion each eases briefly.
+     * While a column folds or returns, its cells' content sits in a clip, so a component
+     * in those cells mounts again as the motion starts and as a return ends: focus inside
+     * it falls to the page and its state is rebuilt. Keep stateful controls in columns
+     * that cannot fold (the first) or in the row actions.
+     * `fold` fires as the folded keys change, with the columns as they were then: a host
+     * that re-declares its columns under the same keys maps the keys to its current ones.
+     */
+    fit?: boolean;
     class?: HTMLAttributes["class"];
 }

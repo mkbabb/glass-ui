@@ -20,9 +20,14 @@ import { mount } from "@vue/test-utils";
 import { defineComponent, h, nextTick } from "vue";
 import { describe, expect, it, vi } from "vitest";
 
-import { sheetEntryShear, sheetSlideTransform, scrimOpacity } from "@glass/components/sheet/motion";
+import {
+    scrimDetentRamp,
+    sheetEntryShear,
+    sheetSlideTransform,
+    scrimOpacity,
+} from "@glass/components/sheet/motion";
 import * as springMountModule from "@glass/composables/motion/spring/useSpringMount";
-import { SheetContent } from "@glass/components/sheet";
+import { SheetContent, scrimDetentOpacity } from "@glass/components/sheet";
 import {
     Dialog,
     DialogDescription,
@@ -58,6 +63,14 @@ describe("sheetSlideTransform — a translate LONGHAND, never a transform fn", (
         // p can transiently go < 0 (entrance overshoot) — the helper must not clamp.
         expect(sheetSlideTransform("right", -0.015)).toBe("-1.5% 0");
     });
+
+    it("travels the box and its gap to the edge, so a sheet set in from it leaves wholly", () => {
+        expect(sheetSlideTransform("right", 1, 20)).toBe("calc(1 * (100% + 20px)) 0");
+        expect(sheetSlideTransform("left", 1, 20)).toBe("calc(-1 * (100% + 20px)) 0");
+        expect(sheetSlideTransform("bottom", 0.5, 12)).toBe("0 calc(0.5 * (100% + 12px))");
+        expect(sheetSlideTransform("top", 0.5, 12)).toBe("0 calc(-0.5 * (100% + 12px))");
+        expect(sheetSlideTransform("right", 1, 0)).toBe("100% 0");
+    });
 });
 
 describe("scrimOpacity (position → clamped opacity)", () => {
@@ -70,6 +83,30 @@ describe("scrimOpacity (position → clamped opacity)", () => {
     it("clamps the spring overshoot to [0,1]", () => {
         expect(scrimOpacity(-0.02)).toBe(1); // entrance overshoot (p<0)
         expect(scrimOpacity(1.02)).toBe(0); // dismiss overshoot (p>1)
+    });
+});
+
+describe("scrimDetentOpacity (rung scalar → opacity)", () => {
+    it("is the public law as it ships: one argument, 0.28 at 0", () => {
+        expect(scrimDetentOpacity(0)).toBe(0.28);
+        expect(scrimDetentOpacity(-0.02)).toBe(0.28);
+        expect(scrimDetentOpacity(0.5)).toBeCloseTo(0.28 + 0.44 * 0.5, 12);
+        expect(scrimDetentOpacity(1.03)).toBeCloseTo(0.72, 12);
+    });
+});
+
+describe("scrimDetentRamp (the law on the way in and out)", () => {
+    it("scales the law to 0 below its floor", () => {
+        expect(scrimDetentRamp(0, 0.4)).toBe(0);
+        expect(scrimDetentRamp(-0.02, 0.4)).toBe(0);
+        expect(scrimDetentRamp(0.2, 0.4)).toBeCloseTo((0.28 + 0.44 * 0.2) / 2, 12);
+        expect(scrimDetentRamp(0.01, 1)).toBeLessThan(0.01);
+    });
+
+    it("is the law at and above its floor, and wherever the floor is 0", () => {
+        for (const t of [0.4, 0.7, 1]) expect(scrimDetentRamp(t, 0.4)).toBeCloseTo(0.28 + 0.44 * t, 12);
+        expect(scrimDetentRamp(0, 0)).toBe(0.28);
+        expect(scrimDetentRamp(0.1, 0)).toBeCloseTo(0.28 + 0.44 * 0.1, 12);
     });
 });
 
@@ -127,14 +164,14 @@ describe("SheetContent arming (SHEET-INTERRUPTIBLE-MOTION)", () => {
         wrapper.unmount();
     });
 
-    it("rides ONE curve — the spring mount takes the panel row on every side", async () => {
+    it("rides ONE curve — the spring mount takes the travel row, which lands dead, on every side", async () => {
         const spy = vi.spyOn(springMountModule, "useSpringMount");
         try {
             for (const side of ["top", "right", "bottom", "left"] as const) {
                 spy.mockClear();
                 const wrapper = mountSheet({ side });
                 expect(spy).toHaveBeenCalledWith(
-                    expect.objectContaining({ preset: "panel" }),
+                    expect.objectContaining({ preset: "bloom" }),
                 );
                 await nextTick();
                 await nextTick();

@@ -423,8 +423,8 @@ const controlsScrolls = computed(() => props.scrollMode !== "never");
                                 // The warm-glass cel: `.glass-capsule` is the
                                 // shared warm-transmissive lozenge register (the
                                 // §3 field reads THROUGH, never a flat bg-card
-                                // scrim). `.glass-capsule-hover` is the shared
-                                // specular-lift + press-snap. `shadow-cartoon`
+                                // scrim). `.glass-capsule-hover` names a
+                                // hover-answering capsule. `shadow-cartoon`
                                 // adds the static technicolor cel cast (a direct
                                 // box-shadow utility — the cast is static on a
                                 // chip, not the moving inert-child caster).

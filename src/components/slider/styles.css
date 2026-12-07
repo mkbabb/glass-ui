@@ -1,7 +1,7 @@
 /* slider/styles.css — THE ONE SLIDER LANE.
  *
- * The scrubber's geometry, its affordance, the weight-train and the loupe. The SFC
- * ships no <style> block: one file authors every slider pixel.
+ * The scrubber's geometry, its affordance and the loupe. The SFC ships no <style>
+ * block: one file authors every slider pixel.
  *
  * UNLAYERED ON PURPOSE. `track-well.css` and `liquid-fill.css` are `@layer
  * components` registers this recipe composes; an unlayered rule outranks a layered
@@ -23,14 +23,20 @@
 }
 
 .glass-slider {
-    --slider-range-origin: left center;
     position: relative;
     display: flex;
     inline-size: 100%;
     align-items: center;
-    touch-action: none;
+    /* A scroll across the track is the page's: a touch or pen press waits to show its
+       axis before it takes a value (Slider.vue), and the browser pans the page meanwhile.
+       touch-action governs only touch and pen, so a mouse is unchanged. */
+    touch-action: pan-y;
     user-select: none;
     transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.glass-slider[data-orientation="vertical"] {
+    touch-action: pan-x;
 }
 
 /* THE DRAG AFFORDANCE. The scrubber is the library's most-consumed dragging surface and
@@ -52,15 +58,6 @@
 
 .glass-slider[data-disabled] {
     cursor: not-allowed;
-}
-
-.glass-slider[data-inverted],
-.glass-slider:dir(rtl) {
-    --slider-range-origin: right center;
-}
-
-.glass-slider:dir(rtl)[data-inverted] {
-    --slider-range-origin: left center;
 }
 
 /* The SIZE axis. ONE HEIGHT: `--slider-track-height` (H) is the height of the track, of
@@ -119,16 +116,76 @@
    the ROOT's own box: the root paints nothing and centres its children, the track keeps
    its authored 12/20/28px, and the acquired region is the element reka binds its
    pointer handler to. `max()` is self-limiting, so it can never shrink a target.
-   BOTH AXES, because the narrow one swaps with the orientation: a horizontal slider's
-   short axis is BLOCK, a vertical one's is INLINE. */
+   The floor sets the SHORT axis only, the block size of a horizontal slider and the
+   inline size of a vertical one: the length is the site's, so a `min-w-*` it sets
+   holds.
+   EACH END OF A RANGE IS A TARGET OF ITS OWN, as tall as the box: the thumb's own
+   `::after`, so a press on it is the thumb's and grabs that end. It reaches outward
+   only, the lower end's toward the start and the upper end's toward the end, so
+   neither covers the other's thumb: the run between the two thumbs stays the track's,
+   where a press takes the nearer end. The lower end reaches `p·(floor − H)` past its
+   thumb and the upper end `(1 − p)·(floor − H)`, so at the end of the travel the
+   target ends at the box's own end, and a slider adds no width to its page. It paints
+   nothing. */
 @media (pointer: coarse) {
     .glass-slider {
         --slider-target-floor: max(
             var(--slider-track-height, 0.375rem),
-            var(--slider-touch-target, 1.5rem)
+            var(--slider-touch-target, 2.75rem)
         );
+        --slider-end-slop: calc(
+            var(--slider-target-floor) - var(--slider-track-height, 0.375rem)
+        );
+    }
+
+    .glass-slider:not([data-orientation="vertical"]) {
         min-block-size: var(--slider-target-floor);
+    }
+
+    .glass-slider[data-orientation="vertical"] {
         min-inline-size: var(--slider-target-floor);
+    }
+
+    .glass-slider[data-range] .slider-thumb::after {
+        --slider-end-back: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop));
+        --slider-end-on: 0px;
+        content: "";
+        position: absolute;
+    }
+
+    .glass-slider[data-range] .slider-thumb ~ .slider-thumb::after {
+        --slider-end-back: 0px;
+        --slider-end-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop));
+    }
+
+    .glass-slider[data-range]:not([data-orientation="vertical"]) .slider-thumb::after {
+        inset-block: calc(-0.5 * var(--slider-end-slop));
+    }
+
+    .glass-slider[data-range]:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb::after,
+    .glass-slider[data-range]:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb::after {
+        left: var(--slider-end-back);
+        right: var(--slider-end-on);
+    }
+
+    .glass-slider[data-range]:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb::after,
+    .glass-slider[data-range]:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb::after {
+        right: var(--slider-end-back);
+        left: var(--slider-end-on);
+    }
+
+    .glass-slider[data-range][data-orientation="vertical"] .slider-thumb::after {
+        inset-inline: calc(-0.5 * var(--slider-end-slop));
+    }
+
+    .glass-slider[data-range][data-orientation="vertical"]:not([data-inverted]) .slider-thumb::after {
+        bottom: var(--slider-end-back);
+        top: var(--slider-end-on);
+    }
+
+    .glass-slider[data-range][data-orientation="vertical"][data-inverted] .slider-thumb::after {
+        top: var(--slider-end-back);
+        bottom: var(--slider-end-on);
     }
 }
 
@@ -252,7 +309,40 @@
     border: none;
     background: var(--slider-thumb-bg, var(--foreground));
     box-shadow: var(--shadow-sm);
-    transition: transform var(--spring-press-duration) var(--spring-press);
+    /* The ring a hover or a hold draws on the thumb tweens on the fast clock. */
+    transition:
+        transform var(--spring-press-duration) var(--spring-press),
+        box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+/* THE THUMB IS PLACED FROM ONE RECTANGLE, the root's. reka places it at `p%` of the
+   root plus an offset from the thumb's own measured size, and the size is read after the
+   first paint, so the thumb at either end moved on its second frame and the page logged
+   a layout shift. Its start edge is set here instead, `p·(W − H)` from the root's start
+   (`--slider-p` is the value's fraction, written per thumb; H is the thumb's own
+   diameter), which is the place reka settles on, from the first frame. reka writes one
+   edge, the start of the travel, so the same edge is the one set. */
+.glass-slider .slider-thumb {
+    --reka-slider-thumb-transform: none;
+    --slider-thumb-at: calc(var(--slider-p, 0) * (100% - var(--slider-track-height, 0.375rem)));
+}
+
+.glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb,
+.glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb {
+    left: var(--slider-thumb-at) !important;
+}
+
+.glass-slider:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb,
+.glass-slider:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb {
+    right: var(--slider-thumb-at) !important;
+}
+
+.glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb {
+    bottom: var(--slider-thumb-at) !important;
+}
+
+.glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb {
+    top: var(--slider-thumb-at) !important;
 }
 
 /* The track carries the keyboard ring (below), so the UA outline is suppressed in the
@@ -262,18 +352,19 @@
 }
 
 /* THE APPROACH AFFORDANCE. The warm glass DENSIFIES as the pointer nears it: the fill's
-   tint strength walks 88% → 100% on the material channel, which `liquid-fill.css`
-   already transitions. It declares no `box-shadow`, so the register's rim and
+   tint strength walks 88% → 100%, a registered percentage (`liquid-fill.css`) that the
+   fill's transition list below tweens. It declares no `box-shadow`, so the register's rim and
    under-shadow persist by construction rather than by remembering to re-inline a leg.
-   STATE LEGS ON `.slider-range` RIDE TINT, INSET SHADOW OR TRANSFORM — an outer shadow
-   here is a dead channel, clipped on three edges by the well's `overflow: hidden`.
-   HOVER ONLY, and that is a ruling: the HELD leg's density belongs to the grasp
-   register, which sheds the fill's ink to 0.6× while the hand is on it. Two density
-   authorities on one channel would multiply (100% × 0.6 = 60%) and the grab would
-   read LIGHTER than rest. Touch has no approach, and needs none — the grasp optic is
-   its answer. */
-.glass-slider:not([data-variant="spectrum"]):hover .slider-range {
-    --liquid-fill-strength: 100%;
+   STATE LEGS ON `.slider-range` RIDE TINT OR INSET SHADOW — an outer shadow here is a
+   dead channel, clipped on three edges by the well's `overflow: hidden`.
+   HOVER ONLY, where the pointer hovers. A mouse that holds the slider is over it, so its
+   held fill keeps this strength. A touch has no approach, but a tap leaves the slider
+   `:hover` until the next tap lands elsewhere, so on a screen that does not hover the
+   rule is off and the fill stays at the rest strength. */
+@media (hover: hover) {
+    .glass-slider:not([data-variant="spectrum"]):hover .slider-range {
+        --liquid-fill-strength: 100%;
+    }
 }
 
 /* Keyboard focus rings the TRACK, not the thumb. `:focus-visible` and not
@@ -284,47 +375,68 @@
     box-shadow: var(--focus-ring-shadow);
 }
 
-/* THE WEIGHT-TRAIN. The fill is a column of warm glass you PULL: it compresses Y and
-   widens X on the grab, smears toward the drag by the live `--atom-drag-v`, and
-   overshoots on release. The track never moves — only the fill deforms, on the
-   compositor. The smear SATURATES (`useDragVelocity` bounds the var at 0.7), so a
-   faster pull does not rubber-band. `--motion-weight` couples the amplitude; PRM
-   zeroes it to the plain squish floor. One `:active` rule, not two — an earlier pair
-   re-declared `transform`/`transform-origin` at equal specificity and only the
-   transition survived. */
+/* A RANGE RINGS ITS FOCUSED END TOO. With two thumbs the track's ring cannot say which
+   end the keys move, so focus passing from one end to the other changed nothing on
+   screen. The focused end takes the house ring (`.focus-ring`, utilities/base.css)
+   beside the track's; a single thumb keeps the track's ring alone. */
+.glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
+    outline: var(--focus-ring-width) solid
+        color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+    outline-offset: 2px;
+}
+
+/* THE FILL HOLDS ITS SHAPE UNDER THE HAND. Its end is the thumb's circle (the cap
+   above), so the fill is never scaled: a held fill that widened and squashed ran its
+   end past the thumb and off the finger. The tint rides along: a range that leaves its
+   bound under the hand changes ink. */
 .glass-slider[data-held] .slider-range,
 .glass-slider:active .slider-range {
-    --smear: calc(var(--atom-drag-v, 0) * var(--motion-weight, 0.618));
-    transform: scale(
-        calc(1.02 + 0.16 * var(--smear)),
-        calc(0.94 - 0.06 * var(--smear))
-    );
-    transform-origin: var(--slider-range-origin);
-    transition: transform var(--spring-press-duration) var(--spring-press);
+    transition: --liquid-fill-paint var(--duration-fast) var(--ease-standard);
 }
 
-/* FOLLOW-THROUGH. The punch curve carries the >1.0 overshoot-and-settle knot home; a
-   monotone settle would be a dead spring.
-   IT ALSO CARRIES THE GRASP REGISTER'S INK CHANNEL, and must. This rule governs the
-   release window on the element the register releases on, and an unlayered rule
-   outranks the register's own `transition: --glass-veil-rung`. A shorthand that
-   omitted the channel would strand the ink at 0.6 → 1 in one frame under a blur still
-   fading. The clock is READ from the register, never re-typed.
-   `background` is deliberately NOT in this list: the fill's background is a function
-   of that same rung, so transitioning both would chase one change down two clocks. */
+/* THE HAND SHOWS IN THE INK. While held, the fill and the thumb each take the press plate
+   of a Dialog's close button, the page's ink at `--fill-selected`, laid over their paint on
+   a `::before` and eased on the press clock both ways. The two plates move as one, so a
+   thumb a site paints in the fill's colour stays the fill's end on every frame, and the
+   thumb's own background is never touched. A thumb takes its plate where it paints its
+   colour (the mask): glass's own thumb names none and is the ink already, and a
+   translucent thumb takes a share, since the fill's plate shows through it. The fill's
+   plate is masked whole, so both plates blend by the same path to the last bit. The plates
+   follow `data-held`, which a mouse's main button sets at the press and a finger once its
+   slide starts, and which a disabled slider never takes. Under forced colours the system
+   colours stand, with no plate. */
+@media not (forced-colors: active) {
+    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        mask-image: linear-gradient(#000, #000);
+        transition: background-color var(--spring-press-duration) var(--spring-press);
+    }
+
+    .glass-slider:not([data-variant="spectrum"]) .slider-thumb::before {
+        mask-image: linear-gradient(
+            var(--slider-thumb-bg, transparent),
+            var(--slider-thumb-bg, transparent)
+        );
+    }
+
+    .glass-slider[data-held]:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before {
+        background-color: color-mix(
+            in oklab,
+            var(--foreground) calc(var(--fill-selected) * 100%),
+            transparent
+        );
+    }
+}
+
+/* THE RELEASE. The approach strength and the tint ease home on the fast clock. */
 .glass-slider:not(:active):not([data-held]) .slider-range {
     transition:
-        transform var(--duration-normal) var(--ease-cartoon-punch),
-        --glass-veil-rung var(--spring-dock-duration) var(--ease-standard),
+        --liquid-fill-strength var(--duration-fast) var(--ease-standard),
+        --liquid-fill-paint var(--duration-fast) var(--ease-standard),
         box-shadow var(--duration-fast) var(--ease-standard);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .glass-slider:active .slider-range,
-    .glass-slider[data-held] .slider-range {
-        --motion-weight: 0;
-        transform: scale(1, 0.97);
-    }
 }
 
 /* The disabled register dims the scrubber's whole value: the fill and the disc
@@ -376,10 +488,13 @@
     box-shadow: var(--shadow-sm);
 }
 
-.glass-slider[data-variant="spectrum"]:hover .slider-thumb {
-    box-shadow:
-        0 0 0 4px var(--surface-tint-8),
-        var(--shadow-sm);
+/* Where the pointer hovers, as the fill's approach above: a tap would leave the ring. */
+@media (hover: hover) {
+    .glass-slider[data-variant="spectrum"]:hover .slider-thumb {
+        box-shadow:
+            0 0 0 4px var(--surface-tint-8),
+            var(--shadow-sm);
+    }
 }
 
 /* The house ring is the ONE focus mark, so the UA outline must be suppressed IN THE
@@ -406,27 +521,6 @@
     height: auto;
 }
 
-.glass-slider[data-orientation="vertical"]:active .slider-range,
-.glass-slider[data-orientation="vertical"][data-held] .slider-range {
-    --smear: calc(var(--atom-drag-v, 0) * var(--motion-weight, 0.618));
-    transform: scale(
-        calc(0.94 - 0.06 * var(--smear)),
-        calc(1.02 + 0.16 * var(--smear))
-    );
-    transform-origin: center bottom;
-}
-
-.glass-slider[data-orientation="vertical"][data-inverted] .slider-range {
-    transform-origin: center top;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .glass-slider[data-orientation="vertical"]:active .slider-range,
-    .glass-slider[data-orientation="vertical"][data-held] .slider-range {
-        transform: scale(0.97, 1);
-    }
-}
-
 /* Forced colours: the material band flattens, so the value must survive in system ink
    alone. The track becomes the system field, the fill the system highlight, and the
    spectrum handle keeps a CanvasText edge — the binary-triad form. */
@@ -450,9 +544,12 @@
     }
     /* Forced colours drop every box-shadow, the focus ring with them, so the focused
        track (the valid and invalid arms) and the focused spectrum thumb draw a
-       system-colour outline instead. */
+       system-colour outline instead. A range's focused end keeps its outline in
+       `Highlight` too: the thumb opts out of forced colours, so its ink is not swapped
+       for a system colour on its own. */
     .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track,
-    .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible {
+    .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible,
+    .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
         outline: var(--focus-ring-width) solid Highlight;
         outline-offset: 2px;
     }
@@ -521,7 +618,7 @@
     transform-origin: 50% 100%;
     transition:
         scale var(--spring-present-duration) var(--spring-present),
-        opacity var(--spring-present-duration) var(--ease-standard);
+        opacity calc(var(--duration-fast) * var(--motion-tempo)) var(--ease-standard);
     opacity: 0;
     overflow: hidden;
     border-radius: var(--radius-pill);
@@ -570,15 +667,9 @@
     transition: filter var(--duration-normal) var(--ease-standard);
 }
 
-/* THE LOUPE IS SCRUBBER-ONLY, and the code says so in ONE place. It mounts off
-   `grasping`, which opens only for a graspable variant, so the spectrum can never
-   raise a lens. A spectrum arm here (`[data-variant="spectrum"] .glass-loupe-clone`,
-   a ramp background) was unreachable by construction, and unreachable paint that reads
-   like shipped paint is the thing that gets "fixed" later into a state leak: opening
-   `grasping` for the spectrum gives it no grasp carriers, and the carrier's
-   `transitionend` is what CLOSES `grasping` — a vertical spectrum, which the demo
-   ships, would then strand it open forever. If the spectrum is ever to earn a lens it
-   needs its own close path first, not a background rule. */
+/* THE LOUPE IS SCRUBBER-ONLY, and the code says so in ONE place: it mounts off
+   `veiled`, which opens only for the scrubber, so the spectrum never raises a lens and
+   this sheet carries no spectrum arm for it. */
 
 .glass-loupe-fill {
     position: absolute;
@@ -600,9 +691,23 @@
     opacity: 0.24;
 }
 
+/* Under reduced motion the slider is still: every part changes on a zero clock, so the
+   press, the release's follow-through and the loupe land at once. Glass's reduced-motion
+   fallback (`utilities/a11y-overrides.css`) is a layered rule, and this sheet is
+   unlayered, so it cannot reach the transitions above; each rule that sets one is named
+   again here, after it and at its own specificity. */
 @media (prefers-reduced-motion: reduce) {
-    .glass-loupe {
-        transition-duration: 0.01ms;
+    .glass-slider,
+    .slider-track,
+    .slider-thumb,
+    .glass-slider[data-held] .slider-range,
+    .glass-slider:active .slider-range,
+    .glass-slider:not(:active):not([data-held]) .slider-range,
+    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before,
+    .glass-loupe,
+    .glass-loupe:not([data-engaged]),
+    .glass-loupe-clone {
+        transition-duration: 0s;
     }
     .glass-loupe-clone {
         filter: none;

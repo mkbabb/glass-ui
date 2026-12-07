@@ -272,6 +272,7 @@ const rootRuntimeExports = [
     "useOptionalConfiguratorSize",
     "usePointerVelocityField",
     "useResizeObserver",
+    "useRootScrollLock",
     "useRoutePointer",
     "useSpecularTracking",
     "useToast",

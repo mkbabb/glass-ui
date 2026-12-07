@@ -42,4 +42,19 @@ describe("springProjection", () => {
             expect(projection.peak).toBeGreaterThanOrEqual(1);
         }
     });
+
+    it("ends every shipped curve with no step larger than 0.1 %", () => {
+        // A curve sampled over its row's band ended up to 2.7 % short of 1 (dock 0.97317
+        // at 97.959 %) and stepped there: 4 to 5 px on a 157 px glide. Each curve runs
+        // until its spring is within 0.1 %, so its last step into 1 is no larger.
+        for (const row of SPRING_PRESETS) {
+            const stop = new RegExp(`--spring-${row.name}: linear\\(([^)]+)\\);`).exec(tokens);
+            expect(stop, row.name).not.toBeNull();
+            const values = stop![1]!.split(",").map((s) => Number.parseFloat(s.trim()));
+            const last = values[values.length - 1]!;
+            const penultimate = values[values.length - 2]!;
+            expect(last).toBe(1);
+            expect(Math.abs(last - penultimate), row.name).toBeLessThanOrEqual(0.001 + 1e-9);
+        }
+    });
 });

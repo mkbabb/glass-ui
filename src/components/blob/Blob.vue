@@ -83,14 +83,17 @@ if (!cfg) {
     );
 }
 
-// `cfg` is the mount-time snapshot the
-// renderer + satellite system close over (their atoms are static for the lifetime). But
-// the `config` PROP is reactive (a consumer that drives a seed/harmony UI feeds a fresh
-// config object — the demo's `heroConfig` computed re-emits `color.paletteStops` from
-// the seed), and the palette must reach the LIVE hero. `liveConfig()` re-reads the
-// reactive prop (falling back to the injected config) so the paletteStops watcher below
-// always resolves the CURRENT stops, not the stale snapshot.
+// The `config` PROP is reactive: a consumer that drives a seed or harmony UI feeds a
+// fresh config object (the demo's `heroConfig` computed re-emits `color.paletteStops`
+// from the seed). `liveConfig()` re-reads the prop, falling back to the injected config,
+// and `live` is a view of it: the renderer and the satellite system read their atoms
+// through it on every frame, so a new config object reaches them with no remount, and a
+// geometry change is followed by the satellites' own count and radius sync.
 const liveConfig = (): BlobConfig => config ?? injectedConfig ?? cfg!;
+const live = new Proxy({} as BlobConfig, {
+    get: (_target, key) => Reflect.get(liveConfig(), key),
+    has: (_target, key) => Reflect.has(liveConfig(), key),
+});
 
 const canvasRef = useTemplateRef<HTMLCanvasElement>("canvasRef");
 const wrapperRef = useTemplateRef<HTMLElement>("wrapperRef");
@@ -106,20 +109,19 @@ const pointerHost = computed(() =>
 // [-1, 1]; the canvas is 1/POS_SCALE (≈1.6×) the listener box, so the body disc maps to
 // `bodyRadius, POS_SCALE` here. A small pad gives a forgiving hover ring; everything
 // beyond it — the empty box margin, the corners — falls through to a sibling card (the
-// `.goo-blob-hit` clip-path is the compositor-level twin of the JS gate). The geometry
-// atoms are a mount snapshot the renderer closes over, so this is a constant.
+// `.goo-blob-hit` clip-path is the compositor-level twin of the JS gate). It follows
+// the live body radius.
 const HIT_PAD = 1.3;
-const hitRadius = Math.min(
-    1,
-    Math.max(0.25, (cfg!.geometry.bodyRadius / POS_SCALE) * HIT_PAD),
+const hitRadius = computed(() =>
+    Math.min(1, Math.max(0.25, (liveConfig().geometry.bodyRadius / POS_SCALE) * HIT_PAD)),
 );
 // The CSS clip-path circle radius: `circle(R%)` has normalized radius R/50, so the JS
 // `hitRadius` maps to `hitRadius * 50%` — the two share ONE radius source (DRY).
-const hitClip = `${(hitRadius * 50).toFixed(2)}%`;
+const hitClip = computed(() => `${(hitRadius.value * 50).toFixed(2)}%`);
 
 const mood = useBlobMood();
-const pointer = useBlobPointer(pointerHost, { hitRadius: () => hitRadius });
-const satelliteSystem = useBlobSatellites(cfg, color + seed);
+const pointer = useBlobPointer(pointerHost, { hitRadius: () => hitRadius.value });
+const satelliteSystem = useBlobSatellites(live, color + seed);
 
 // Resolve base, rim, palette, and satellite colors to concrete browser values in
 // the SFC before they reach the DOM-free renderer. `parseCssColor` accepts concrete
@@ -158,7 +160,7 @@ const renderer = useMetaballRenderer({
     mood,
     pointer,
     satellites: satelliteSystem,
-    config: cfg,
+    config: live,
 });
 if (renderer.rendererStatus) {
     watch(renderer.rendererStatus, (status) => emit("rendererStatus", status), {
@@ -262,7 +264,7 @@ function setMood(m: BlobMood) {
 // the `click` event. The impulse rides the renderer's single rAF (no parallel
 // loop); under PRM the substrate freezes the rAF so the bounce is a no-op.
 function pulse() {
-    pointer.click(cfg!.interaction.clickImpulse);
+    pointer.click(liveConfig().interaction.clickImpulse);
 }
 function activateBlob() {
     pulse();

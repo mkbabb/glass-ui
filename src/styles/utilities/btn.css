@@ -21,8 +21,12 @@
     scale: 1;
     transition: scale var(--spring-press-duration) var(--spring-press);
 
-    &:hover {
-        scale: var(--scale-hover);
+    /* Only a pointer that hovers lifts it: on touch a tap leaves `:hover` set, and
+       the lift would stay after the finger is gone. */
+    @media (hover: hover) {
+        &:hover {
+            scale: var(--scale-hover);
+        }
     }
 }
 
@@ -58,10 +62,16 @@
        defect the envelope table exists to forbid.
    So: a control's surface may be re-clocked toward EITHER channel, never across
    them. Both figures live in their own registers — the beat in scheme-motion.css,
-   the envelope pair in engageEnvelopes.ts — and neither is restated here. */
+   the envelope pair in engageEnvelopes.ts — and neither is restated here.
+
+   The control surface's fill (`--control-surface-fill`, glass/control-surfaces.css)
+   is re-clocked onto the RELEASE channel: its hover is a colour on the page's thread,
+   which keeps five frames at 30 fps only at 167 ms or more (motion canon, P0a). */
 @utility transition-control {
-    transition-property: background-color, color, box-shadow, border-color;
-    transition-duration: var(--duration-control);
+    transition-property: background-color, color, box-shadow, border-color, --control-surface-fill;
+    transition-duration:
+        var(--duration-control), var(--duration-control), var(--duration-control),
+        var(--duration-control), var(--engage-control-engage-release);
     transition-timing-function: var(--ease-standard);
 }
 
@@ -71,16 +81,14 @@
    by substitution, never a per-caret re-declaration. Three constraints hold it:
    the animated property MUST be the `rotate` LONGHAND (Tailwind v4's `rotate-*`
    writes `rotate`, which a `transition: transform` never covers — a caret timed on
-   `transform` flips with zero frames); the clock MUST be the arrival row's OWN
-   settle clock `--spring-present-duration` (the per-spring-duration doctrine, not a
-   generic `--duration-*`); and the arrival is the weighty `--ease-cartoon-punch`
-   (the liquid-weight "morph more on move" register — a small quick control that
-   still carries inertia). PRM:
-   `--ease-cartoon-punch` self-re-aliases to the no-overshoot `--ease-standard`
-   under `prefers-reduced-motion: reduce` (scheme-motion.css), so the caret still
-   flips its state with zero overshoot frames — the vestibular floor. */
+   `transform` flips with zero frames); the curve is the present spring on its OWN
+   settle clock `--spring-present-duration` (a transition pairs `--spring-<name>`
+   with `--spring-<name>-duration`, and this is the arrival row's clock the caret
+   always had); and that spring lands with no dip and no overshoot, so a caret turns
+   with weight and stops at its rest. Under reduced motion the caret does not turn at
+   all: its two faces cross-fade (utilities/a11y-overrides.css). */
 @utility transition-disclosure {
-    transition: rotate var(--spring-present-duration) var(--ease-cartoon-punch);
+    transition: rotate var(--spring-present-duration) var(--spring-present);
 }
 
 /* ── The sheet slide-out animation grammar ──

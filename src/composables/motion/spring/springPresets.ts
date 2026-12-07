@@ -10,18 +10,21 @@
 // imports it through the `/motion` barrel. Value.js-free + keyframes-free (pure
 // data) — it adds no peer edge wherever it is reached.
 //
-// LAW 0 — a row's first peak `M = exp(-ζπ/√(1-ζ²))` appears in the shipped curve
-// iff `M > settleBand`, because the emitted `linear()` is normalized over that
-// band's settle horizon. There is no tiny-rebound region: a row bounces visibly
-// or lands dead, and a peak that arrives in the last fifth of the clock is a late
-// tick — the worst read of the three. A row whose text promises a rebound its own
-// band cannot ship is a text to delete, never a damping to lower.
+// LAW 0 — a row's first peak `M = exp(-ζπ/√(1-ζ²))` is VISIBLE iff `M > settleBand`:
+// a peak inside the row's band is below what the row's amplitude shows (LAW 0b). A
+// row bounces visibly or lands dead, and a visible peak that arrives in the last fifth
+// of the clock is a late tick — the worst read of the three. A row whose text promises
+// a rebound its own band cannot show is a text to delete, never a damping to lower.
+// [2026-11-28 · 11.1.2] ~~"appears in the shipped curve iff `M > settleBand`, because
+// the emitted `linear()` is normalized over that band's settle horizon"~~ — a curve cut
+// at the band hid the peak by stepping to 1 from up to 2.7 % short. Every curve now
+// runs until the spring is within 0.1 %, so it carries its physical peak (press +1.5 %,
+// dock +0.3 %, bloom +0.2 %, each inside its band) and ends with no step.
 //
 // LAW 0b — the band is a property of the job's AMPLITUDE, not a constant. Two
 // percent of a press's scale delta is invisible; two percent of a long stroke is
-// plainly visible. Small-amplitude rows generate over `0.02`, room-sized ones over
-// `0.005`, and `settleBand` carries that per row into both the curve horizon and
-// the clock, so curve/clock parity survives the split.
+// plainly visible. Small-amplitude rows settle over `0.02`, room-sized ones over
+// `0.005`. The band settle is when the job is seen to end; an exit clock is its ratio.
 
 /** A glass-ui named-spring preset name. */
 export type SpringPresetName =
@@ -40,7 +43,7 @@ export interface SpringPresetRow {
     readonly response: number;
     /** Damping fraction ζ (1 = critical; <1 overshoots). */
     readonly dampingFraction: number;
-    /** LAW 0b — the settle band the emitted `linear()` and `-settle` clock normalize over. */
+    /** LAW 0b — the band the job is seen to settle within; the exit clock is a ratio of it. */
     readonly settleBand: 0.02 | 0.005;
     /** The register this curve serves (the doc-table derives from this one string). */
     readonly comment: string;
@@ -90,8 +93,8 @@ export const SPRING_PRESETS: readonly SpringPresetRow[] = [
     },
     {
         // The ONE row whose overshoot is intrinsic rather than velocity-bought. The
-        // pair reproduces the measured anisotropic stroke; the band is what places
-        // the peak mid-clock instead of hiding it past the horizon (LAW 0b).
+        // pair reproduces the measured anisotropic stroke, and its peak is the one
+        // outside its band (LAW 0b).
         name: "panel",
         response: 0.4,
         dampingFraction: 0.71,

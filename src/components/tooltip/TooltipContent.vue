@@ -3,10 +3,12 @@ import { computed, useAttrs, type HTMLAttributes } from "vue";
 import {
     TooltipContent as RekaTooltipContent,
     TooltipPortal as RekaTooltipPortal,
+    injectTooltipRootContext,
 } from "reka-ui";
 import {
     overlayContentAttrs,
     useDockParticipation,
+    useLeaveFinished,
     type FloatingPlacementProps,
 } from "../_shared/overlay";
 
@@ -17,6 +19,7 @@ export interface TooltipContentProps extends FloatingPlacementProps {
 export interface TooltipContentEmits {
     escapeKeyDown: [event: KeyboardEvent];
     pointerDownOutside: [event: Event];
+    leaveFinished: [];
 }
 
 defineOptions({ name: "TooltipContent", inheritAttrs: false });
@@ -38,14 +41,29 @@ const placementProps = computed(() => ({
     align: props.align,
     alignOffset: props.alignOffset,
     avoidCollisions: true,
+    // The family's edge: a hint ends 16px short of the screen, as a menu, a select and a
+    // popover do, so a name over an end dot stays whole.
+    collisionPadding: 16,
 }));
 
 /* THE HINT PARTICIPATES IN THE DOCK. It emitted no portal stamp at all, so a
    dock-anchored icon's own tooltip read as "the pointer left the dock" and
    collapsed the thing the pointer was still pointing at. The hint takes no HOLD
    — a hint is not a hand and must not pin the dock open — only the stamp, so
-   click-away and pointer-out can tell a dock's own overlay from the page. */
-const dock = useDockParticipation();
+   click-away and pointer-out can tell a dock's own overlay from the page, and the
+   close: the posture edge that hides its trigger closes it through reka's root.
+   [2026-11-23 · 11.1.2] A hint passed no close, so one opened from the
+   collapsed seal stayed open through a hover open and followed the hidden seal along
+   the open dock (Playwright WebKit). */
+const tooltipRoot = injectTooltipRootContext();
+const dock = useDockParticipation({ close: () => tooltipRoot.onClose() });
+
+/* Once the exit has finished, the hint says so (`_shared/overlay/leave-finished.ts`). */
+const leave = useLeaveFinished({
+    kind: "tooltip",
+    open: () => tooltipRoot.open.value,
+    emit: () => emit("leaveFinished"),
+});
 
 /* The `z-tooltip` rung is the hint ROLE's, written by the ONE register with
    everything else the plate is. The retired
@@ -72,7 +90,12 @@ const contentAttrs = computed(() =>
            trigger (WCAG 1.4.13): the rendered text is the announcement, and an
            icon-only trigger labels ITSELF. -->
         <RekaTooltipContent
-            v-bind="{ ...placementProps, ...forwardedAttrs, ...contentAttrs }"
+            v-bind="{
+                ...placementProps,
+                ...forwardedAttrs,
+                ...contentAttrs,
+                ...leave.attrs,
+            }"
             @escape-key-down="emit('escapeKeyDown', $event)"
             @pointer-down-outside="emit('pointerDownOutside', $event)"
         >

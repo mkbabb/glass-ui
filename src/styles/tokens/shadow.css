@@ -98,9 +98,13 @@
        substrates speak — NOT the hard `5px 5px` near-black offset-stamp the
        cartoon family carries (that stamp stays the identity of
        <Card surface="cartoon">; it is removed ONLY from the gel bead, a different
-       lighting language). The shadow color is ambient: the bead's own
-       `--blob-color` mixed toward `--shadow-color` at a LOW strength, so the dome
-       casts a faint tinted contact shade. Adaptive-by-construction: `--shadow-color`
+       lighting language). The shadow color is ambient: `--shadow-color` itself, so
+       the dome casts a faint contact shade in the house shadow ink. It is not mixed
+       with the bead's `--blob-color`: this token resolves on `:root`, where
+       `--blob-color` is never set (the wrapper sets it), so that mix was
+       `--shadow-color` mixed with itself, and with a consumer's `--shadow-color`
+       that is a `color-mix()` it became a mix of two mixes, which aborts the page in
+       WebKit. Adaptive-by-construction: `--shadow-color`
        is `var(--foreground)`, which flips light→dark, so the contact shadow
        re-resolves under `.dark` with NO hardcoded `.dark` re-declaration (the house
        cartoon-shadow contract's pattern, applied to the ambient shadow). A consumer
@@ -108,8 +112,7 @@
        `--blob-shadow-*` sub-axes) on the cascade. */
     --blob-shadow-offset: 0 4px;
     --blob-shadow-blur:   14px;
-    --blob-shadow-color:  color-mix(in srgb,
-        var(--blob-color, var(--shadow-color)) 22%, var(--shadow-color));
+    --blob-shadow-color:  var(--shadow-color);
     --blob-shadow-strength: 20%;
     /* The AMBIENT cast (the soft diffuse drop) — the dome floats a little above its
        surface. This is the first drop-shadow rung. */

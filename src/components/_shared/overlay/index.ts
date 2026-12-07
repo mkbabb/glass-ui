@@ -6,9 +6,22 @@
  * denylist module. Nothing here is new machinery; it is the same three
  * contracts, stated once, beside each other, with their readers.
  */
+export { restingAnchor, type RestingAnchor } from "./anchor";
 export { overlayContentAttrs, type OverlayAttrs, type OverlayRole } from "./content";
-export { returnFocusQuietly } from "./focus-return";
+export { useExitPress } from "./exit-press";
+export {
+    useLeaveFinished,
+    type LeaveFinishedDetail,
+    type LeaveKind,
+} from "./leave-finished";
+export { holdsFocus, returnFocusQuietly } from "./focus-return";
 export { isTeleportedTarget } from "./isTeleportedTarget";
+export {
+    answerTap,
+    keepTriggerPress,
+    outsideAttrs,
+    useOverlayOutside,
+} from "./outside";
 export {
     useDockParticipation,
     useHoldToken,

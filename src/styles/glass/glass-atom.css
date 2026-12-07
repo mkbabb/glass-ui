@@ -46,9 +46,10 @@
         translate: calc(-1 * var(--cast-travel) + var(--cartoon-cast-dx))
             calc(var(--cast-travel) + var(--cartoon-cast-dy));
         scale: var(--cast-spread);
+        /* The loud register on the panel spring's own clock. */
         transition:
-            translate calc(var(--duration-normal) * 1.15) var(--ease-cartoon-punch),
-            scale calc(var(--duration-normal) * 1.15) var(--ease-cartoon-punch);
+            translate var(--spring-panel-duration) var(--ease-cartoon-punch),
+            scale var(--spring-panel-duration) var(--ease-cartoon-punch);
     }
 
     /* Material changes cross-fade without creating a hover or press affordance. */

@@ -2,7 +2,7 @@
 import { computed, useAttrs, type HTMLAttributes } from "vue";
 import type { DismissableContentEmits } from "../_shared/interaction";
 import { overlayContentAttrs, useDockParticipation } from "../_shared/overlay";
-import { useMenuPart } from "./context";
+import { useMenuFamily, useMenuPart } from "./context";
 
 export interface DropdownMenuSubContentProps {
     sideOffset?: number;
@@ -35,6 +35,8 @@ const forwardedAttrs = computed(() => {
 });
 const SubContentComp = useMenuPart("SubContent");
 const PortalComp = useMenuPart("Portal");
+// It leaves with its menu and takes nothing then (`_shared/overlay/leaving-popper.ts`).
+const menuRoot = useMenuFamily().injectRoot();
 
 /* A SUBMENU IS A PORTALLED ROOT TOO, and it emitted no dock stamp at all — so
    opening a submenu inside a dock-owned menu read as "the pointer left the
@@ -59,6 +61,7 @@ const contentAttrs = computed(() =>
             :side-offset="sideOffset"
             :align-offset="alignOffset"
             :avoid-collisions="true"
+            :inert="menuRoot?.open.value ? undefined : ''"
             @escape-key-down="emit('escapeKeyDown', $event)"
             @pointer-down-outside="emit('pointerDownOutside', $event)"
             @focus-outside="emit('focusOutside', $event)"

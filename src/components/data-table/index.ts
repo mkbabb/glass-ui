@@ -7,4 +7,5 @@ export type {
     DataTableRowIndex,
     DataTableRowRef,
     DataTableStatus,
+    DataTableViewportRef,
 } from "./types";

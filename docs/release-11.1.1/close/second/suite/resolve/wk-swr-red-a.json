@@ -1,0 +1,533 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/webkit-2287.config.ts",
+      "--project=webkit",
+      "--workers=1",
+      "tests-visual/aurora-swraster.spec.ts",
+      "-g",
+      "fallback ground matches the composite reference within the certify band",
+      "--repeat-each=3"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/webkit-2287.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/test-results",
+        "repeatEach": 3,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/resolve/wk-swr-red-a.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5354",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/",
+      "url": "http://localhost:5354",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "aurora-swraster.spec.ts",
+      "file": "aurora-swraster.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "BB.W-AURORA-SWRASTER — headless luminance-faithful fallback",
+          "file": "aurora-swraster.spec.ts",
+          "line": 89,
+          "column": 6,
+          "specs": [
+            {
+              "title": "fallback ground matches the composite reference within the certify band (light)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 15976,
+                      "error": {
+                        "message": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)",
+                        "stack": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)\n    at assertServedDemoAurora (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts:39:15)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/aurora-swraster.spec.ts:97:13",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                          "column": 15,
+                          "line": 39
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mserved-app-sentinel.ts:39\n\n  37 |     } catch {\n  38 |         const title = await page.title().catch(() => \"<unreadable>\");\n> 39 |         throw new Error(\n     |               ^\n  40 |             `served-app sentinel FAILED (fail-closed, NOT a device skip): the page at ${page.url()} ` +\n  41 |                 `is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] ` +\n  42 |                 `marker is absent (served title: \"${title}\", expected \"${DEMO_TITLE}\"). A FOREIGN app ` +"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                            "column": 15,
+                            "line": 39
+                          },
+                          "message": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)\n\n   at served-app-sentinel.ts:39\n\n  37 |     } catch {\n  38 |         const title = await page.title().catch(() => \"<unreadable>\");\n> 39 |         throw new Error(\n     |               ^\n  40 |             `served-app sentinel FAILED (fail-closed, NOT a device skip): the page at ${page.url()} ` +\n  41 |                 `is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] ` +\n  42 |                 `marker is absent (served title: \"${title}\", expected \"${DEMO_TITLE}\"). A FOREIGN app ` +\n    at assertServedDemoAurora (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts:39:15)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/aurora-swraster.spec.ts:97:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:04:56.919Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/test-results/aurora-swraster-BB-W-AUROR-aaa49-hin-the-certify-band-light--webkit/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                        "column": 15,
+                        "line": 39
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "04948b8c155915ba40c8-4a1badc53af61807f4ed",
+              "file": "aurora-swraster.spec.ts",
+              "line": 91,
+              "column": 9
+            },
+            {
+              "title": "fallback ground matches the composite reference within the certify band (dark)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 15805,
+                      "error": {
+                        "message": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)",
+                        "stack": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)\n    at assertServedDemoAurora (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts:39:15)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/aurora-swraster.spec.ts:97:13",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                          "column": 15,
+                          "line": 39
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mserved-app-sentinel.ts:39\n\n  37 |     } catch {\n  38 |         const title = await page.title().catch(() => \"<unreadable>\");\n> 39 |         throw new Error(\n     |               ^\n  40 |             `served-app sentinel FAILED (fail-closed, NOT a device skip): the page at ${page.url()} ` +\n  41 |                 `is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] ` +\n  42 |                 `marker is absent (served title: \"${title}\", expected \"${DEMO_TITLE}\"). A FOREIGN app ` +"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                            "column": 15,
+                            "line": 39
+                          },
+                          "message": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)\n\n   at served-app-sentinel.ts:39\n\n  37 |     } catch {\n  38 |         const title = await page.title().catch(() => \"<unreadable>\");\n> 39 |         throw new Error(\n     |               ^\n  40 |             `served-app sentinel FAILED (fail-closed, NOT a device skip): the page at ${page.url()} ` +\n  41 |                 `is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] ` +\n  42 |                 `marker is absent (served title: \"${title}\", expected \"${DEMO_TITLE}\"). A FOREIGN app ` +\n    at assertServedDemoAurora (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts:39:15)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/aurora-swraster.spec.ts:97:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:05:13.676Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/test-results/aurora-swraster-BB-W-AUROR-6b1f0-thin-the-certify-band-dark--webkit/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                        "column": 15,
+                        "line": 39
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "04948b8c155915ba40c8-054e599764f6f8ada4e0",
+              "file": "aurora-swraster.spec.ts",
+              "line": 91,
+              "column": 9
+            },
+            {
+              "title": "fallback ground matches the composite reference within the certify band (light)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 15850,
+                      "error": {
+                        "message": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)",
+                        "stack": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)\n    at assertServedDemoAurora (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts:39:15)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/aurora-swraster.spec.ts:97:13",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                          "column": 15,
+                          "line": 39
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mserved-app-sentinel.ts:39\n\n  37 |     } catch {\n  38 |         const title = await page.title().catch(() => \"<unreadable>\");\n> 39 |         throw new Error(\n     |               ^\n  40 |             `served-app sentinel FAILED (fail-closed, NOT a device skip): the page at ${page.url()} ` +\n  41 |                 `is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] ` +\n  42 |                 `marker is absent (served title: \"${title}\", expected \"${DEMO_TITLE}\"). A FOREIGN app ` +"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                            "column": 15,
+                            "line": 39
+                          },
+                          "message": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)\n\n   at served-app-sentinel.ts:39\n\n  37 |     } catch {\n  38 |         const title = await page.title().catch(() => \"<unreadable>\");\n> 39 |         throw new Error(\n     |               ^\n  40 |             `served-app sentinel FAILED (fail-closed, NOT a device skip): the page at ${page.url()} ` +\n  41 |                 `is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] ` +\n  42 |                 `marker is absent (served title: \"${title}\", expected \"${DEMO_TITLE}\"). A FOREIGN app ` +\n    at assertServedDemoAurora (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts:39:15)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/aurora-swraster.spec.ts:97:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:05:30.062Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/test-results/aurora-swraster-BB-W-AUROR-aaa49-hin-the-certify-band-light--webkit-repeat1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                        "column": 15,
+                        "line": 39
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "04948b8c155915ba40c8-d0fc079914f6ec56ffd6",
+              "file": "aurora-swraster.spec.ts",
+              "line": 91,
+              "column": 9
+            },
+            {
+              "title": "fallback ground matches the composite reference within the certify band (dark)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16394,
+                      "error": {
+                        "message": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)",
+                        "stack": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)\n    at assertServedDemoAurora (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts:39:15)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/aurora-swraster.spec.ts:97:13",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                          "column": 15,
+                          "line": 39
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mserved-app-sentinel.ts:39\n\n  37 |     } catch {\n  38 |         const title = await page.title().catch(() => \"<unreadable>\");\n> 39 |         throw new Error(\n     |               ^\n  40 |             `served-app sentinel FAILED (fail-closed, NOT a device skip): the page at ${page.url()} ` +\n  41 |                 `is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] ` +\n  42 |                 `marker is absent (served title: \"${title}\", expected \"${DEMO_TITLE}\"). A FOREIGN app ` +"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                            "column": 15,
+                            "line": 39
+                          },
+                          "message": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)\n\n   at served-app-sentinel.ts:39\n\n  37 |     } catch {\n  38 |         const title = await page.title().catch(() => \"<unreadable>\");\n> 39 |         throw new Error(\n     |               ^\n  40 |             `served-app sentinel FAILED (fail-closed, NOT a device skip): the page at ${page.url()} ` +\n  41 |                 `is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] ` +\n  42 |                 `marker is absent (served title: \"${title}\", expected \"${DEMO_TITLE}\"). A FOREIGN app ` +\n    at assertServedDemoAurora (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts:39:15)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/aurora-swraster.spec.ts:97:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:05:46.650Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/test-results/aurora-swraster-BB-W-AUROR-6b1f0-thin-the-certify-band-dark--webkit-repeat1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                        "column": 15,
+                        "line": 39
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "04948b8c155915ba40c8-5dc344d8f314231b0a4c",
+              "file": "aurora-swraster.spec.ts",
+              "line": 91,
+              "column": 9
+            },
+            {
+              "title": "fallback ground matches the composite reference within the certify band (light)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 15782,
+                      "error": {
+                        "message": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)",
+                        "stack": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)\n    at assertServedDemoAurora (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts:39:15)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/aurora-swraster.spec.ts:97:13",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                          "column": 15,
+                          "line": 39
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mserved-app-sentinel.ts:39\n\n  37 |     } catch {\n  38 |         const title = await page.title().catch(() => \"<unreadable>\");\n> 39 |         throw new Error(\n     |               ^\n  40 |             `served-app sentinel FAILED (fail-closed, NOT a device skip): the page at ${page.url()} ` +\n  41 |                 `is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] ` +\n  42 |                 `marker is absent (served title: \"${title}\", expected \"${DEMO_TITLE}\"). A FOREIGN app ` +"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                            "column": 15,
+                            "line": 39
+                          },
+                          "message": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)\n\n   at served-app-sentinel.ts:39\n\n  37 |     } catch {\n  38 |         const title = await page.title().catch(() => \"<unreadable>\");\n> 39 |         throw new Error(\n     |               ^\n  40 |             `served-app sentinel FAILED (fail-closed, NOT a device skip): the page at ${page.url()} ` +\n  41 |                 `is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] ` +\n  42 |                 `marker is absent (served title: \"${title}\", expected \"${DEMO_TITLE}\"). A FOREIGN app ` +\n    at assertServedDemoAurora (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts:39:15)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/aurora-swraster.spec.ts:97:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:06:03.754Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/test-results/aurora-swraster-BB-W-AUROR-aaa49-hin-the-certify-band-light--webkit-repeat2/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                        "column": 15,
+                        "line": 39
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "04948b8c155915ba40c8-52f48794c09196f7ba27",
+              "file": "aurora-swraster.spec.ts",
+              "line": 91,
+              "column": 9
+            },
+            {
+              "title": "fallback ground matches the composite reference within the certify band (dark)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 15766,
+                      "error": {
+                        "message": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)",
+                        "stack": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)\n    at assertServedDemoAurora (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts:39:15)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/aurora-swraster.spec.ts:97:13",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                          "column": 15,
+                          "line": 39
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mserved-app-sentinel.ts:39\n\n  37 |     } catch {\n  38 |         const title = await page.title().catch(() => \"<unreadable>\");\n> 39 |         throw new Error(\n     |               ^\n  40 |             `served-app sentinel FAILED (fail-closed, NOT a device skip): the page at ${page.url()} ` +\n  41 |                 `is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] ` +\n  42 |                 `marker is absent (served title: \"${title}\", expected \"${DEMO_TITLE}\"). A FOREIGN app ` +"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                            "column": 15,
+                            "line": 39
+                          },
+                          "message": "Error: served-app sentinel FAILED (fail-closed, NOT a device skip): the page at http://localhost:5354/substrates/aurora is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] marker is absent (served title: \"glass-ui Feature Demo\", expected \"glass-ui Feature Demo\"). A FOREIGN app is holding the demo port. Point GLASS_UI_DEMO_URL/PORT at the real glass-ui demo server before re-running. (The device-absence SKIP is reserved for the demo BEING served but the canvas not painting on a GPU-less runner — this is a different failure.)\n\n   at served-app-sentinel.ts:39\n\n  37 |     } catch {\n  38 |         const title = await page.title().catch(() => \"<unreadable>\");\n> 39 |         throw new Error(\n     |               ^\n  40 |             `served-app sentinel FAILED (fail-closed, NOT a device skip): the page at ${page.url()} ` +\n  41 |                 `is NOT the glass-ui demo aurora surface — the unique [data-aurora-atoms-surface] ` +\n  42 |                 `marker is absent (served title: \"${title}\", expected \"${DEMO_TITLE}\"). A FOREIGN app ` +\n    at assertServedDemoAurora (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts:39:15)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/aurora-swraster.spec.ts:97:13"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-28T18:06:20.110Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/test-results/aurora-swraster-BB-W-AUROR-6b1f0-thin-the-certify-band-dark--webkit-repeat2/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/red/tree/tests-visual/served-app-sentinel.ts",
+                        "column": 15,
+                        "line": 39
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "04948b8c155915ba40c8-d989c8fab9b02a8f4c21",
+              "file": "aurora-swraster.spec.ts",
+              "line": 91,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-28T18:04:55.216Z",
+    "duration": 100943.93,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 6,
+    "flaky": 0
+  }
+}

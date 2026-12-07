@@ -73,7 +73,7 @@ afterEach(() => {
 });
 
 describe("useDockState — the auto FSM floor", () => {
-    it("hover-expand fires after the intent dwell", () => {
+    it("hover-expand fires after the intent dwell, counted from the first move", () => {
         const { handle } = mountState();
         handle.onMouseEnter();
         // W-I.8 R-2 (RU-3), restated: the dwell counts from the first real move.

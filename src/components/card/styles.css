@@ -144,7 +144,7 @@
             box-shadow var(--engage-control-engage-release) var(--ease-standard),
             border-color var(--engage-control-engage-release) var(--ease-standard),
             /* the SPATIAL leg rides the press spring, never the light clock */
-            scale var(--spring-press-duration) var(--transition-liquid-spatial);
+            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
     }
 
     /* The ring is an `outline`: a `box-shadow` ring loses to
@@ -179,7 +179,7 @@
                 --card-fill var(--engage-control-engage-attack) var(--ease-standard),
                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
                 border-color var(--engage-control-engage-attack) var(--ease-standard),
-                scale var(--spring-press-duration) var(--transition-liquid-spatial);
+                scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
         }
 
         /* Both at once is the register's own DERIVATION (§1.3: hover + selected =
@@ -196,6 +196,22 @@
        literal, no composable, no per-atom press token. */
     .card[role="option"]:active {
         scale: var(--scale-press-sm);
+    }
+
+    /* Under reduced motion a press keeps the card's size, where the scale would land at
+       once, and shows as a fill step: the card takes one hover rung past its hovered
+       fill, selected or not. */
+    @media (prefers-reduced-motion: reduce) {
+        .card[role="option"]:active {
+            scale: 1;
+            --card-fill: oklch(from var(--foreground) l c h / calc(var(--fill-hover) * 2));
+        }
+
+        .card[role="option"][data-selected="true"]:active {
+            --card-fill: oklch(
+                from var(--foreground) l c h / calc(var(--fill-hover) * 2 + var(--fill-selected))
+            );
+        }
     }
 
     /* ── ANATOMY ─────────────────────────────────────────────────────────────── */

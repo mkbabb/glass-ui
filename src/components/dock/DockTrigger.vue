@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, h, type FunctionalComponent, type HTMLAttributes } from "vue";
 import {
+    injectSelectRootContext,
     SelectTrigger,
     SelectIcon,
     PopoverTrigger,
-    injectSelectRootContext,
 } from "reka-ui";
-import { ChevronDown } from "@lucide/vue";
 import { cn } from "../_shared/class-names";
+import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
 import DropdownMenuTrigger from "../menu/DropdownMenuTrigger.vue";
 import { DOCK_SEAT_ATTR } from "./constants";
 
@@ -81,7 +81,8 @@ SeatHost.inheritAttrs = false;
 /* RU-72: a touch press on an open Select's trigger closes it. reka's trigger cancels a touch
    pointerdown, and its outside dismissal waits for the click the press ends in, which WebKit
    does not send after the cancelled press (MEASURE-8 H2), so a second tap left the list open
-   there. The close runs after reka's own pointerup, which asks to open. */
+   there. The close runs after reka's own pointerup, which asks to open. The select arm's
+   chevron reads the same root for the list's state. */
 const select = props.for === "select" ? injectSelectRootContext(null) : null;
 let closeOnUp = false;
 function onSelectPointerdown(event: PointerEvent): void {
@@ -115,7 +116,10 @@ const triggerClass = computed(() =>
             <slot />
             <SelectIcon as-child>
                 <slot name="icon">
-                    <ChevronDown class="dock-select-trigger__chevron" aria-hidden="true" />
+                    <DisclosureChevron
+                        class="dock-select-trigger__chevron"
+                        :open="select?.open.value ?? false"
+                    />
                 </slot>
             </SelectIcon>
         </SeatHost>

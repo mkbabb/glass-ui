@@ -178,6 +178,8 @@ describe("G-DOCK-BUDGET — the run is the sole flexible member, and the surface
         expect([...props].sort(), `DockProps: ${props.join(", ")}`).toEqual(
             [
                 "fitContent",
+                // A figure dock whose run never scrolls.
+                "run",
                 "backdropMode",
                 "shape",
                 "orientation",
@@ -186,6 +188,8 @@ describe("G-DOCK-BUDGET — the run is the sole flexible member, and the surface
                 "expandOn",
                 "anchor",
                 "collapsedLabel",
+                // How long a pointer stays before the hover opens the dock.
+                "hoverIntent",
             ].sort(),
         );
     });
@@ -820,8 +824,8 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
             /\.glass-dock \{\s*border-radius:\s*var\(--dock-cap-rest\);\s*\}/,
         );
 
-        // 3. The band's ONLY keyframed radii are the cut cap's: the plate's, and the
-        //    run's clip, which follows the plate's corner on the same timeline.
+        // 3. The band's ONLY keyframed radii are the run's clip, which follows the plate's
+        //    corner on the cut cap's timeline.
         const keyframed = bandCss()
             .flatMap(({ file, css }) =>
                 [...css.matchAll(/@keyframes\s+([\w-]+)\s*\{[\s\S]*?\n\}/g)].map((m) => ({
@@ -845,9 +849,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
         expect(run).toMatch(
             /\.glass-dock :where\(\.dock-layers\) > \.dock-run\.is-active \{[^{}]*animation-timeline:\s*--dock-run, --dock-run;/,
         );
-        expect(new Set(keyframed.map(({ file }) => file))).toEqual(
-            new Set([`${STYLES}/run.css`]),
-        );
+        expect(new Set(keyframed.map(({ file }) => file))).toEqual(new Set([`${STYLES}/run.css`]));
     });
 });
 
@@ -937,11 +939,13 @@ describe("G-DOCK-STATE — one selected seat, carried on at least two channels",
      */
     it("selection is aria-current, negated the same way in CSS and JS", () => {
         // W-I.8 RU-28: no rule widens the open seat. RU-66 (C7-1) carries 11.1.0's run mark,
-        // whose marked seat paints no fill of its own: that rule is run.css's one reader of
-        // the predicate, negated as JS negates it.
+        // whose marked seat paints no fill of its own; restated at M0, 11.1.2 keys the marked
+        // run on `data-marked` with three seat forms, and 11.2.0 paints the marked seat itself
+        // under reduced motion. Those two rules are run.css's only readers of the predicate,
+        // negated as JS negates it.
         const run = declarations(`${STYLES}/run.css`);
-        expect(run.split('[aria-current]:not([aria-current="false"])').length - 1).toBe(1);
-        expect(run).toMatch(/\.dock-run:has\(> \.dock-run-mark\) \[aria-current\]:not\(\[aria-current="false"\]\)/);
+        expect(run.split('[aria-current]:not([aria-current="false"])').length - 1).toBe(6);
+        expect(run).toMatch(/\.dock-run\[data-marked\] > \[aria-current\]:not\(\[aria-current="false"\]\)/);
         expect(read(`${DOCK}/composables/useDockRun.ts`)).toMatch(
             /current != null && current !== "false"/,
         );

@@ -2,13 +2,18 @@ import { onBeforeUnmount, shallowRef, watch, type ShallowRef } from "vue";
 
 /**
  * THE SHEET WIDTH (U/B7 D-6). Below 30rem an overlay has no width to sit beside
- * what the reader was choosing for, so it covers the page as a sheet. A sheet hides
- * the page, so it wears the surface axis's opaque rung (the solid `--card` plate, no
- * backdrop). The width is a fact of the viewport, read here once for every overlay
- * that has a sheet form; no content component carries a material prop for it.
+ * what the reader was choosing for, so it covers the page as a sheet. A sheet covers
+ * more of the page than an anchored popup, so it wears the firm plate (`data-plate=
+ * "firm"`, glass/surface-axis.css): the overlay rung's glass, firmed toward the card so
+ * its rows read over any ground. The width is a fact of the viewport, read here once for
+ * every overlay that has a sheet form; no content component carries a material prop
+ * for it.
  *
  * The query is held only while the overlay is open, so a closed overlay keeps no
- * listener; it is read synchronously on open, before the content renders.
+ * listener; it is read synchronously on open, before the content renders. On close the
+ * listener goes and the form stays: a surface leaves in the form it opened in, so its
+ * exit plays on the same box, side and material it entered on. The next open reads the
+ * query again.
  */
 const SHEET_QUERY = "(width < 30rem)";
 
@@ -26,7 +31,8 @@ export function useSheetWidth(open: () => boolean): Readonly<ShallowRef<boolean>
         open,
         (isOpen) => {
             release();
-            if (isOpen && typeof window !== "undefined" && typeof window.matchMedia === "function") {
+            if (!isOpen) return;
+            if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
                 query = window.matchMedia(SHEET_QUERY);
                 query.addEventListener("change", sync);
             }

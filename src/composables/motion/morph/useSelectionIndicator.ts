@@ -27,8 +27,9 @@ import type { SelectionValue } from "../../../components/_shared/selection";
  * It owns the JS-measured single-select slider style (the slider geometry, the
  * offset measure, the model/options re-measure watchers, the RO lifecycle). The
  * indicator glides by CSS on the inline `translate`/`width`/`height` this writes, at
- * its own size: nothing here deforms it. The velocity `--stretch` law it once wrote
- * (the `plate` and `mark` deforms, the `--tab-indicator-max-stretch` cap) is gone
+ * its own size: nothing here deforms it. The first placement, and any placement
+ * while the strip is out of view, lands without a glide. The velocity `--stretch` law
+ * it once wrote (the `plate` and `mark` deforms, the `--tab-indicator-max-stretch` cap) is gone
  * with its last consumer.
  *
  * The writer emits the selected item's full physical border box from the
@@ -150,22 +151,76 @@ export function useSelectionIndicator<O extends SelectionOption>(
         const btn = buttonRefs.value[idx];
         const containerRect = container.getBoundingClientRect();
         const btnRect = btn.getBoundingClientRect();
+        // An unlaid-out strip (a closed drawer, `display: none`, a tab not yet in the
+        // tree) measures a zero box. Painting it would hand the next real measure a
+        // zero endpoint to glide from, so the indicator stays hidden and UNPLACED.
+        if (btnRect.width === 0 || btnRect.height === 0) {
+            placed = false;
+            singleSliderStyle.value = { ...singleSliderStyle.value, opacity: "0" };
+            return;
+        }
+        // LAYOUT PIXELS, NOT PAINTED ONES. The inline `width` and `translate` this
+        // writes are layout lengths, but a client rect is the box AFTER every ancestor
+        // transform. A strip measured while a reveal's
+        // entrance scale or a sheet's slide was still running wrote a pill that many
+        // percent too small, and nothing re-measured once the transform settled, since
+        // a transform is not a resize. Dividing by the container's own painted/layout
+        // ratio returns layout pixels and keeps the fractional precision the rects
+        // carry. `offsetWidth` rounds, so a difference under 1px is rounding, not a
+        // transform.
+        const kx = paintedScale(containerRect.width, container.offsetWidth);
+        const ky = paintedScale(containerRect.height, container.offsetHeight);
         const x =
-            btnRect.left -
-            containerRect.left -
+            (btnRect.left - containerRect.left) / kx -
             container.clientLeft +
             container.scrollLeft;
         const y =
-            btnRect.top - containerRect.top - container.clientTop + container.scrollTop;
-        singleSliderStyle.value = {
+            (btnRect.top - containerRect.top) / ky -
+            container.clientTop +
+            container.scrollTop;
+        const w = btnRect.width / kx;
+        const h = btnRect.height / ky;
+        const next: Record<string, string> = {
             left: "0px",
             top: "0px",
-            width: `${btnRect.width}px`,
-            height: `${btnRect.height}px`,
+            width: `${w}px`,
+            height: `${h}px`,
             translate: `${x}px ${y}px`,
             opacity: "1",
         };
+        if (!placed || !inView || landing) {
+            // THE FIRST PLACEMENT LANDS. It used to glide from the `0px` seed, so every
+            // strip in a drawer grew its pill as the drawer opened. One frame of
+            // `transition: none`, then the consumer's own glide returns for every later
+            // selection.
+            // AN OFF-SCREEN STRIP LANDS TOO: a group the reader cannot see re-measures
+            // as the page lays out around it, and a glide there meant a reader could
+            // scroll onto a pill mid-flight. It stays unplaced while out of view, so its
+            // arrival measure lands as well.
+            // A second measure before the landing reaches the page (the observer and
+            // the mount's measure share a tick) lands with it: without `landing` it
+            // wrote the glide back before the un-transitioned frame was ever committed.
+            placed = inView;
+            landing = true;
+            singleSliderStyle.value = { ...next, transition: "none" };
+            nextTick(() => {
+                if (!landing) return;
+                landing = false;
+                void indicatorRef.value?.offsetWidth; // commit the un-transitioned frame
+                const { transition: _landed, ...rest } = singleSliderStyle.value;
+                singleSliderStyle.value = rest;
+            });
+        } else {
+            singleSliderStyle.value = next;
+        }
     }
+
+    let placed = false;
+    // A landing written and not yet committed to the page.
+    let landing = false;
+    // Whether the strip intersects the viewport; `true` until an observer says
+    // otherwise, so an engine without IntersectionObserver keeps the plain glide.
+    let inView = true;
 
     function updateSliders() {
         updateSingleSlider();
@@ -193,14 +248,28 @@ export function useSelectionIndicator<O extends SelectionOption>(
     // no anchor gate — the Safari-identical guarantee).
 
     let resizeObserver: ResizeObserver | null = null;
+    let intersectionObserver: IntersectionObserver | null = null;
+
+    function onIntersect(entries: IntersectionObserverEntry[]): void {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        inView = entry.isIntersecting;
+        if (!inView) placed = false;
+        else updateSliders();
+    }
 
     watch(
         containerRef,
         (container) => {
             resizeObserver?.disconnect();
+            intersectionObserver?.disconnect();
             if (container) {
                 resizeObserver = new ResizeObserver(updateSliders);
                 resizeObserver.observe(container);
+                if (typeof IntersectionObserver === "function") {
+                    intersectionObserver = new IntersectionObserver(onIntersect);
+                    intersectionObserver.observe(container);
+                }
                 nextTick(updateSliders);
             } else updateSliders();
         },
@@ -213,7 +282,13 @@ export function useSelectionIndicator<O extends SelectionOption>(
 
     onUnmounted(() => {
         resizeObserver?.disconnect();
+        intersectionObserver?.disconnect();
     });
 
     return { singleSliderStyle };
+}
+
+/** The painted/layout ratio on one axis; 1 unless an ancestor transform scales it. */
+function paintedScale(painted: number, layout: number): number {
+    return layout > 0 && Math.abs(painted - layout) >= 1 ? painted / layout : 1;
 }

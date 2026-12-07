@@ -1,30 +1,14 @@
 // BK row #31 (W-A11Y) — the A11Y family's `G-COARSE-TARGET` seat, W2-F's half.
 //
-// WHAT THE ROW IS ACTUALLY OWED, because the citation it arrived with was wrong.
-// RU-33 booked the Slider as a WCAG 2.5.5 regression: a 44px `touch-hit-area` halo
-// "lost" from the thumb. TR ⊕⁷ (o19 A-7/A-11) overruled it on the sibling
-// counter-measurement — value.js measured the operable target at **339.4 × 24** CSS
-// px, i.e. the TRACK, not the 12×24 spectrum thumb glyph — and ordered the exoneration
-// recorded and "the restore sized honestly". So:
-//   · 2.5.5's 44px is OVERRULED and no 44px halo is restored;
-//   · the slider is EXONERATED on the rung that was measured;
-//   · what remains is the floor SIZED TO THE MEASUREMENT (24), on the rungs the
-//     measurement did not cover.
-//
-// The rungs, derived here from the authored bytes rather than assumed: the standard
-// recipe's root height is its track height — sm 0.75rem = 12px, md 1.25rem = 20px,
-// lg 1.75rem = 28px — so two of three sit under 24, while the measured rung (spectrum
-// md, thumb 1rem × 1.5 = 24px) is exactly the one that already cleared.
-//
-// This file also holds the reason the mechanism is a root `min-block-size` and not the
-// dock family's `::after` hit-slop: the slider root contains a thumb that must keep
-// its own pointer capture for the drag, and a pseudo painted after its siblings would
-// sit over it.
+// The Slider's coarse floor is the 44px touch target. On a coarse pointer its box is
+// that long on its short axis, and each end of a range takes a target of its own inside
+// the box: the thumb's own `::after`, so a press on it is that thumb's and reka grabs
+// that end. It reaches outward only, so neither end's target covers the other's thumb.
+// The rungs it raises, derived here from the authored bytes: sm 12px, md 20px, lg 28px,
+// all under 44.
 //
 // The floor's own token is DECLARED with the other target floors in
-// `src/styles/tokens/sizing.css` — 1.5rem, a distinct rung from the 44px
-// `--touch-target`, because 2.5.5 is overruled here and 2.5.8's 24px is what the
-// counter-measurement cleared. Held below against the `var()` fallback that reads it.
+// `src/styles/tokens/sizing.css`, held below against the `var()` fallback that reads it.
 
 // [2026-08-05 · BK #41 W-SORTABLE] THE A6 ARM, seats +0. CWT-2 §5's fold ruling gives
 // this seat sortable's G-6 ("every handle ≥32×32 fine, ≥44×44 coarse") along with the
@@ -61,9 +45,10 @@ function rungHeights(): Record<string, number> {
     return out;
 }
 
-// WCAG 2.5.8 Target Size (Minimum), AA — the floor the counter-measurement cleared,
-// and therefore the only floor this row is entitled to size a restore to.
-const TARGET_FLOOR_PX = 24;
+// WCAG 2.5.5 Target Size, the library's coarse floor (`--touch-target`).
+const TARGET_FLOOR_PX = 44;
+// WCAG 2.5.8 Target Size (Minimum), the sortable grip's fine floor.
+const FINE_FLOOR_PX = 24;
 
 describe("G-COARSE-TARGET — the Slider's operable target clears the measured floor", () => {
     it("the three authored rungs are the ones the finding is sized against", () => {
@@ -90,31 +75,31 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         expect(declaration).toMatch(/--slider-target-floor:\s*max\(/);
         // one arm is the rung's own height, the other the floor token
         expect(declaration).toMatch(/var\(--slider-track-height/);
-        expect(declaration).toMatch(/var\(--slider-touch-target,\s*1\.5rem\)/);
+        expect(declaration).toMatch(/var\(--slider-touch-target,\s*2\.75rem\)/);
     });
 
-    it("BOTH axes are floored — the narrow one swaps with the orientation", () => {
+    it("the SHORT axis is floored, and only it — the narrow one swaps with the orientation", () => {
         // `[data-orientation="vertical"]` puts the 12/20/28px rung on the INLINE
-        // axis (`width: var(--slider-track-height)`) and 12rem on the block axis, so
-        // a block-only floor would leave the vertical slider exactly as thin as the
-        // finding forbids. Asserted against the vertical rule that creates the swap,
-        // so this reds if that geometry ever changes underneath the floor.
+        // axis (`width: var(--slider-track-height)`), so the floor follows it there. The
+        // length is the site's: a floor on it replaced a site's `min-w-*` and ran a
+        // Filters body wider than the phone.
         expect(live).toMatch(
             /\.glass-slider\[data-orientation="vertical"\]\s*\{[^}]*width:\s*var\(--slider-track-height/,
         );
-        const rule = live.match(
-            /@media \(pointer: coarse\)[\s\S]*?\.glass-slider\s*\{([\s\S]*?)\}/,
-        )![1];
-        expect(rule).toMatch(/min-block-size:\s*var\(--slider-target-floor\)/);
-        expect(rule).toMatch(/min-inline-size:\s*var\(--slider-target-floor\)/);
+        const media = live.match(/@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/)![1];
+        expect(media).toMatch(
+            /\.glass-slider:not\(\[data-orientation="vertical"\]\)\s*\{\s*min-block-size:\s*var\(--slider-target-floor\);\s*\}/,
+        );
+        expect(media).toMatch(
+            /\.glass-slider\[data-orientation="vertical"\]\s*\{\s*min-inline-size:\s*var\(--slider-target-floor\);\s*\}/,
+        );
+        expect(media.match(/min-(block|inline)-size/g)).toHaveLength(2);
     });
 
-    it("the floor token defaults to the measured 24px, not to the overruled 44px", () => {
+    it("the floor token defaults to the 44px target", () => {
         const fallback = live.match(/var\(--slider-touch-target,\s*([\d.]+)rem\)/);
         expect(fallback).not.toBeNull();
         expect(Number(fallback![1]) * 16).toBe(TARGET_FLOOR_PX);
-        // The overruled citation must not creep back as a literal.
-        expect(live).not.toMatch(/2\.75rem/);
     });
 
     it("the floor token is DECLARED, and the fallback literal says the same thing", () => {
@@ -145,16 +130,46 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         }
     });
 
-    it("no hit-slop pseudo is introduced over the thumb (the mechanism ruling)", () => {
-        // The dock's `::after` slop is right for a <button> with nothing inside that
-        // owns events; here it would paint over the thumb reka needs to capture. The
-        // root paints nothing, so growing it moves no pixel — which is the whole
-        // reason this mechanism is allowed to be the simple one.
+    it("each end of a range is the thumb's own target, and it paints nothing", () => {
+        // A pseudo on the ROOT would sit over the thumb reka captures on; the thumb's own
+        // `::after` is the thumb, so a press on it grabs that end. It rides inside the
+        // box, reaching p·(floor − H) back from the lower end and (1 − p)·(floor − H) on
+        // from the upper end, so no slider runs wider than its page.
         const media = live.match(
             /@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/,
+        )![1];
+        const pseudos = [...media.matchAll(/([^{}]*::after)\s*\{([^}]*)\}/g)];
+        expect(pseudos.length).toBeGreaterThan(0);
+        for (const [, selector, body] of pseudos) {
+            for (const part of selector.split(",")) {
+                expect(part.trim()).toMatch(
+                    /^\.glass-slider\[data-range\][^\s]*\s+(\.slider-thumb ~ )?\.slider-thumb::after$/,
+                );
+            }
+            expect(body).not.toMatch(/background|box-shadow|border|outline/);
+        }
+        expect(media).toMatch(
+            /--slider-end-back:\s*calc\(-1 \* var\(--slider-p, 0\) \* var\(--slider-end-slop\)\)/,
         );
-        expect(media![1]).not.toMatch(/::after/);
-        expect(media![1]).not.toMatch(/position:\s*absolute/);
+    });
+
+    it("neither end's target covers the other's thumb: each reaches outward only", () => {
+        // The later thumb paints over the earlier one, so a target that reached back from
+        // the upper end took a press on the lower thumb where the two sit close.
+        const media = live.match(
+            /@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/,
+        )![1];
+        const lower = media.match(/\.glass-slider\[data-range\] \.slider-thumb::after\s*\{([^}]*)\}/);
+        const upper = media.match(
+            /\.glass-slider\[data-range\] \.slider-thumb ~ \.slider-thumb::after\s*\{([^}]*)\}/,
+        );
+        expect(lower![1]).toMatch(/--slider-end-on:\s*0px;/);
+        expect(upper![1]).toMatch(/--slider-end-back:\s*0px;/);
+        expect(upper![1]).toMatch(
+            /--slider-end-on:\s*calc\(\(var\(--slider-p, 0\) - 1\) \* var\(--slider-end-slop\)\)/,
+        );
+        // Every placed side reads one of the two leads, so no target has a width of its own.
+        expect(media).not.toMatch(/(?<![-\w])(inline|block)-size:\s*var\(--slider-target-floor\)/);
     });
 
     it("the standard thumb is the track's own height — the target is still the TRACK", () => {
@@ -207,7 +222,7 @@ describe("G-COARSE-TARGET · sortable arm — the grip clears both pointers", ()
         const glyph =
             Number(sizing.match(/--icon-md:\s*([\d.]+)rem/)![1]) * 16;
         const atom = Number(sizing.match(/--space-atom:\s*([\d.]+)rem/)![1]) * 16;
-        expect(glyph + atom * 2).toBeGreaterThanOrEqual(TARGET_FLOOR_PX);
+        expect(glyph + atom * 2).toBeGreaterThanOrEqual(FINE_FLOOR_PX);
     });
 
     it("the coarse floor is the SHARED one — composed, never forked", () => {

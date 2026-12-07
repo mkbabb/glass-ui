@@ -141,6 +141,7 @@ for (const target of [
 HTMLElement.prototype.scrollIntoView = vi.fn();
 HTMLElement.prototype.animate = vi.fn(() => ({
     cancel: vi.fn(),
+    pause: vi.fn(),
     play: vi.fn(),
     finished: Promise.resolve(),
 })) as unknown as typeof HTMLElement.prototype.animate;

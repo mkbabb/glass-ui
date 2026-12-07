@@ -308,7 +308,9 @@ export function auroraFallbackGround(
         const [r, g, b] = s.color;
         const center = `rgba(${c(r)}, ${c(g)}, ${c(b)}, 0.7)`;
         const edge = `rgba(${c(r)}, ${c(g)}, ${c(b)}, 0)`;
-        return `radial-gradient(circle ${radiusPct.toFixed(2)}% at ${cx}% ${cy}%, ${center} 0%, ${edge} 100%)`;
+        // A circle's radius is a length only; a percentage radius takes the ellipse form.
+        const radius = `${radiusPct.toFixed(2)}%`;
+        return `radial-gradient(ellipse ${radius} ${radius} at ${cx}% ${cy}%, ${center} 0%, ${edge} 100%)`;
     });
 
     return {

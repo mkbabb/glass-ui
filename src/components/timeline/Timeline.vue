@@ -402,6 +402,12 @@ defineExpose({ value });
         grid-template-columns: 100%;
         row-gap: var(--space-body);
         position: relative;
+        /* The end marks sit centred on the track's ends, so half a mark's target lies
+           past each end. The plate reserves it on the inline axis as the marks row
+           reserves it on the block axis below: a target never overhangs the plate.
+           Half the fine target (`.tl__mark`, 1.5rem); the coarse arm below takes half
+           of `--touch-target`. */
+        padding-inline: 0.75rem;
     }
 
     .tl__track,
@@ -559,6 +565,10 @@ defineExpose({ value });
        row reserves the inflated box too, or a 44px mark overhangs a 24px list by
        10px on both edges. */
     @media (pointer: coarse) {
+        .tl {
+            padding-inline: calc(var(--touch-target) / 2);
+        }
+
         .tl__marks {
             min-block-size: var(--touch-target);
         }

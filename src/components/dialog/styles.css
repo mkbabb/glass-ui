@@ -21,14 +21,27 @@
     :where([data-slot="dialog-content"]) {
         border-radius: var(--radius-3xl);
         display: grid;
+        /* One column the plate's width: an implicit `auto` column takes the widest
+           child's min-content (a long file name in a description) and runs past the
+           plate. With a `0` floor the line law breaks the word inside the plate. */
+        grid-template-columns: minmax(0, 1fr);
         gap: var(--space-body);
         inline-size: min(100% - 2 * var(--space-section), 32rem);
         padding-inline: var(--space-family);
         padding-block: var(--space-family);
+        /* A scrolling body keeps its scroll: a wheel or a swipe that reaches its end does
+           not move the page behind it. Under a modal dialog the root lock holds the page
+           as well; a `modal={false}` dialog can leave the page live, and then this is the
+           only hold. */
+        overscroll-behavior: contain;
         /* The centring is a `translate` LONGHAND on its own channel, authored here rather
            than as a utility, so it holds at `motion="off"` when no spring style is written
            at all — and so the entrance's `scale:` can never compose one matrix with it and
-           drift the plate off centre mid-bloom. */
+           drift the plate off centre mid-bloom. The point it centres on is authored beside
+           it, not as a utility, so a plate that composes the dialog (the command palette's
+           fixed top) can seat it from this layer. Both are physical, as the translate is. */
+        left: 50%;
+        top: 50%;
         translate: -50% -50%;
     }
 
@@ -249,7 +262,14 @@
         :where([data-slot="dialog-content"][data-rebuff]) {
             outline: 2px solid transparent;
             outline-offset: 0;
-            animation: glass-dialog-rebuff-flash var(--spring-press-duration) linear;
+            animation: glass-dialog-rebuff-flash calc(var(--duration-control) * var(--motion-tempo)) linear;
+        }
+
+        /* The close button's plate keeps its size, where a scale would land at once, so its
+           hover and its press show by the fill alone; a press from a hovered plate would
+           otherwise shrink it from its hover scale. */
+        :where([data-slot="dialog-close"]):is(:hover, :active)::before {
+            scale: 1;
         }
     }
 }

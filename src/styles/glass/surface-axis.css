@@ -88,6 +88,48 @@
         backdrop-filter: none;
     }
 
+    /* ── firm — the glass of a popup at sheet width ─────────────────────────────
+       Below 30rem a Select's sheet and a dock's menu cover much of the page, so they
+       wear the overlay rung's ink and blur on a plate firmed toward the card: still
+       glass, tinted by what is behind it, with every line on it at 4.5:1 over a busy
+       ground in both schemes, the muted ones included. Its level is 0.25 of glass's,
+       and the a11y brackets firm it the way they firm every plate: more contrast to
+       0.1, and reduced transparency or forced colours to the solid card with no
+       backdrop. The plate's children carry no backdrop of their own.
+
+       The muted ink is seated here. At 0.35 a dark page darkened the ground in light
+       and a light page lifted it in dark, so far that a muted ink clearing 4.5:1 had
+       to come close to the row's own ink. At 0.25 the page moves the ground about 30 %
+       less. In dark the strong on-glass rung then holds 4.5:1 as it stands, over a
+       white page. In light the plate seats that rung darkened from 28 % to 22 %
+       lightness, which holds over a black page on the highlighted row, the darkest
+       ground the plate takes. `:where()` keeps the seat at zero specificity, so the
+       bright-backdrop lift and the contrast-color() flip in ladder.css still win
+       where they engage. */
+    [data-plate="firm"] {
+        --glass-veil-tier: var(--glass-veil-overlay);
+        --glass-level: 0.25;
+        backdrop-filter: var(--glass-blur-overlay);
+    }
+    :where([data-plate="firm"]) {
+        --muted-foreground: hsl(28 25% 22%);
+        --muted-foreground-strong: var(--muted-foreground);
+    }
+    :where(.dark [data-plate="firm"]) {
+        --muted-foreground: var(--on-glass-muted-strong);
+    }
+    @media (prefers-contrast: more) {
+        [data-plate="firm"] {
+            --glass-level: 0.1;
+        }
+    }
+    @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+        [data-plate="firm"] {
+            --glass-level: 0;
+            backdrop-filter: none;
+        }
+    }
+
     /* ── static — the plate that samples no backdrop (the `backdropMode` axis) ──
        A plate in the page flow over a still field: nothing passes behind it but the
        field, so a live lens re-filters the whole plate on every scroll frame and

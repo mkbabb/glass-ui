@@ -1,4 +1,8 @@
-@layer theme, base, components, utilities;
+@layer theme, base, components, utilities, reduced-motion, print;
+
+/* `reduced-motion` comes last: it holds only the reduced-motion fallback
+   (utilities/a11y-overrides.css), which beats every layered rule and loses to a
+   site's unlayered or `!important` one. */
 
 /*
  * @mkbabb/glass-ui — Unified design system styles
@@ -273,6 +277,9 @@
    import owns reduced transparency/contrast/motion, forced colors, and coarse
    target adaptation after every material and component recipe. */
 @import "./accessibility.css";
+
+/* Print is the other terminal mode: paper takes none of glass's material. */
+@import "./print.css";
 
 /* Ensure Tailwind scans glass-ui's compiled component templates for the utility
    classes they emit (CVA variant classes like text-destructive-foreground,

@@ -139,6 +139,10 @@
         padding: var(--overlay-pad-hint);
         font-size: var(--tooltip-text);
         line-height: var(--type-leading-caption);
+        /* THE INLINE CEILING is the menu arm's too. Without it a hint was as wide as
+           its text on one line, so a long one ran off the screen; at the cap its
+           lines wrap and the line law breaks a word longer than the cap. */
+        max-inline-size: var(--overlay-inline-cap);
         max-block-size: min(
             var(--overlay-max-block),
             var(--reka-popper-available-height, var(--overlay-max-block))
@@ -278,11 +282,14 @@
         padding-inline-start: 2rem;
     }
 
+    /* The shortcut is a muted line, so it takes the plate's muted ink at full opacity,
+       as the label does. An alpha over the row's ink falls below 4.5:1 wherever the
+       plate's ground moves toward the ink, and no plate can seat a muted ink for it. */
     .menu__shortcut {
         margin-inline-start: auto;
+        color: var(--muted-foreground);
         font-size: var(--dropdown-text-secondary);
         letter-spacing: var(--type-tracking-caps);
-        opacity: 0.6;
     }
 
     .menu__sub-chevron {

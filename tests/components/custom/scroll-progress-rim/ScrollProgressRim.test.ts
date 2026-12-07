@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { ScrollProgressRim } from "@glass/components/scroll-progress-rim";
 
@@ -151,13 +151,164 @@ describe("ScrollProgressRim edge=\"border\"", () => {
         expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(true);
     });
 
-    it("is a border-width stroke at the host radius, clipped along the axis, cut by reduced motion", () => {
+    it("is a border-width stroke at the host radius, clipped along the axis, with no transition", () => {
         const stroke = STYLES.match(/\.scroll-progress-rim__stroke\s*\{([^}]*)\}/)?.[1] ?? "";
         expect(stroke).toMatch(/border:\s*var\(--scroll-progress-rim-stroke, 1px\) solid\s+var\(--scroll-progress-rim-ink, var\(--rainbow-violet\)\)/);
         expect(stroke).toMatch(/border-radius:\s*inherit/);
-        expect(stroke).toMatch(/clip-path:\s*inset\(0 calc\(100% - var\(--scroll-progress-rim-fill, 0%\)\) 0 0\)/);
-        expect(stroke).toMatch(/transition:\s*clip-path var\(--spring-dock-duration\) var\(--spring-dock\)/);
-        expect(STYLES).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*\.scroll-progress-rim__fill,\s*\.scroll-progress-rim__stroke\s*\{\s*transition: none;/);
+        expect(stroke).toMatch(/clip-path:\s*inset\(0 var\(--_scroll-progress-rim-cut\) 0 0\)/);
+        // The cut is the part past the value, less the lag a running glide draws behind it.
+        expect(STYLES).toMatch(/--_scroll-progress-rim-cut:\s*calc\(\s*100% - var\(--scroll-progress-rim-fill, 0%\) - var\(--_scroll-progress-rim-lag\) \* 1%\s*\)/);
+        expect(STYLES).toMatch(/@property --_scroll-progress-rim-lag \{\s*syntax: "<number>";\s*inherits: true;\s*initial-value: 0;/);
+        expect(STYLES).toMatch(/@property --_scroll-progress-rim-glide \{\s*syntax: "<time>";\s*inherits: false;\s*initial-value: 0s;/);
+        // Nothing in the stylesheet transitions the clip or the lag: each value is drawn in its
+        // frame, and a jump's glide is the script's Web Animation, which no host rule reaches.
+        expect(STYLES).not.toMatch(/^\s*transition:/m);
+        // The glide's clock: the dock spring, and under reduced motion the control clock.
+        expect(STYLES).toMatch(/\.scroll-progress-rim \{\s*--_scroll-progress-rim-glide: var\(--spring-dock-duration\);\s*--_scroll-progress-rim-ease: var\(--spring-dock\);/);
+        expect(STYLES).toMatch(/@layer reduced-motion \{\s*@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.scroll-progress-rim \{\s*--_scroll-progress-rim-glide: var\(--duration-control\);\s*--_scroll-progress-rim-ease: var\(--exit-curve\);/);
+    });
+
+    it("draws a stream in its frame whatever its step, glides a jump, and adds a change to a running glide", async () => {
+        // Let any frame count an earlier test started run out first.
+        await new Promise((done) => setTimeout(done, 150));
+        let now = 1000;
+        const clock = vi.spyOn(performance, "now").mockImplementation(() => now);
+        // Frames by hand: each `frame()` runs the callbacks queued since the last.
+        let queued: FrameRequestCallback[] = [];
+        vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => queued.push(callback));
+        const frame = () => {
+            const run = queued;
+            queued = [];
+            for (const callback of run) callback(now);
+        };
+        const style = vi.spyOn(window, "getComputedStyle").mockImplementation(
+            () =>
+                ({
+                    getPropertyValue: (name: string) =>
+                        ({ "--_scroll-progress-rim-glide": "0.43s", "--_scroll-progress-rim-ease": "linear(0, 1)" })[name] ?? "",
+                }) as CSSStyleDeclaration,
+        );
+        // Each glide the rim starts: where it starts the ring behind its value, and whether it
+        // was dropped.
+        const glides: { by: number; cancelled: boolean; timing: KeyframeAnimationOptions }[] = [];
+        const animate = vi.fn(function (keyframes: PropertyIndexedKeyframes, timing: KeyframeAnimationOptions) {
+            const glide = { by: Number((keyframes["--_scroll-progress-rim-lag"] as string[])[0]), cancelled: false, timing };
+            glides.push(glide);
+            return { cancel: () => (glide.cancelled = true) } as unknown as Animation;
+        });
+        const had = HTMLElement.prototype.animate;
+        HTMLElement.prototype.animate = animate as unknown as typeof HTMLElement.prototype.animate;
+        try {
+            const wrapper = mount(ScrollProgressRim, { props: { value: 0, edge: "border" }, attachTo: document.body });
+            let value = 0;
+            const wheel = () => window.dispatchEvent(new WheelEvent("wheel", { deltaY: 100 }));
+            // A change `frames` frames after the last, the reader's wheel turning or not.
+            const at = async (frames: number, next: number, reader = false) => {
+                for (let i = 0; i < frames; i++) {
+                    now += 16.7;
+                    frame();
+                }
+                if (reader) wheel();
+                value = next;
+                await wrapper.setProps({ value });
+            };
+            // Twelve wheel notches 50 ms apart on a page whose notch is 4.8 % of the sweep:
+            // the reader's own scroll, each drawn in its frame, the first after a pause too.
+            for (let notch = 1; notch <= 12; notch++) await at(notch === 1 ? 30 : 3, notch * 0.048, true);
+            expect(glides).toHaveLength(0);
+            // A stream the page writes itself, with no wheel or touch, 3 % a frame. Its first
+            // step is not known from a jump and glides; the next frame's step names it a stream,
+            // so that glide is dropped and every step is drawn in its frame.
+            for (let step = 1; step <= 10; step++) await at(step === 1 ? 30 : 1, value + 0.03);
+            expect(glides).toHaveLength(1);
+            expect(glides[0].by).toBeCloseTo(-3);
+            expect(glides[0].cancelled).toBe(true);
+            expect(glides[0].timing).toMatchObject({ easing: "linear(0, 1)", composite: "add", fill: "backwards" });
+            expect(glides[0].timing.duration).toBeCloseTo(430);
+            // An ease-out the page writes back up, from 80 % to 10 %, its first step the
+            // largest: the same.
+            await at(30, 0.8, true);
+            for (const [i, step] of [7.7, 6.3, 5.1, 4, 3.2, 2.4, 1.8, 1.3, 0.9, 0.6, 0.4, 0.2].entries()) {
+                await at(i === 0 ? 30 : 1, value - step / 100);
+            }
+            expect(glides).toHaveLength(2);
+            expect(glides[1].by).toBeCloseTo(7.7);
+            expect(glides[1].cancelled).toBe(true);
+            // The browser's own End, smooth, after a pause: a first step within 2 %, then steps
+            // nine times as large. A stream, whatever its steps' growth: every step is drawn.
+            await at(30, 0.1, true);
+            for (const [i, step] of [1.5, 13.9, 12, 9, 6, 3, 1].entries()) await at(i === 0 ? 30 : 1, value + step / 100);
+            expect(glides).toHaveLength(2);
+            // A jump after a pause glides from where the ring stood.
+            const from = value;
+            await at(30, 0.9);
+            const jump = glides.at(-1)!;
+            expect(jump.by).toBeCloseTo((from - 0.9) * 100);
+            // A write the frame after it, the same way but a small share of it, is drawn in its
+            // frame, and the jump's glide runs on.
+            await at(1, 0.93);
+            expect(jump.cancelled).toBe(false);
+            expect(glides.at(-1)).toBe(jump);
+            // A jump back 50 ms later adds its own glide, from where the first stands: both run.
+            await at(3, 0.2);
+            expect(glides.at(-1)!.by).toBeCloseTo(73);
+            expect(jump.cancelled).toBe(false);
+            // Two writes in one task, each a third of the sweep the same way, are one jump in
+            // one frame, not a stream: both glide, and neither is dropped.
+            await at(30, 0.4);
+            await at(0, 0.73);
+            expect(glides.slice(-2).map((g) => [Math.round(g.by), g.cancelled])).toEqual([[-20, false], [-33, false]]);
+            // The reader's wheel inside those glides is drawn in its frame, step by step.
+            const count = glides.length;
+            for (let notch = 1; notch <= 6; notch++) await at(3, 0.73 + notch * 0.04, true);
+            expect(glides).toHaveLength(count);
+            // The value lands in the render that carries the change, on the stroke.
+            expect(fillVar(wrapper.find(".scroll-progress-rim__stroke").attributes("style") ?? "")).toBe("97.000%");
+            wrapper.unmount();
+        } finally {
+            HTMLElement.prototype.animate = had;
+            vi.unstubAllGlobals();
+            style.mockRestore();
+            clock.mockRestore();
+        }
+    });
+
+    it("glides a jump on ease-out where the engine cannot read the curve, and never throws", async () => {
+        await new Promise((done) => setTimeout(done, 150));
+        // Far from any wheel an earlier test turned, so each change below is a jump.
+        const clock = vi.spyOn(performance, "now").mockImplementation(() => 1e9);
+        const style = vi.spyOn(window, "getComputedStyle").mockImplementation(
+            () =>
+                ({
+                    getPropertyValue: (name: string) =>
+                        ({ "--_scroll-progress-rim-glide": "0.43s", "--_scroll-progress-rim-ease": "linear(0, 0.6 30%, 1)" })[name] ?? "",
+                }) as CSSStyleDeclaration,
+        );
+        // Safari 16.4 to 17.1 throw a TypeError on a `linear()` easing; `refuse` throws on any.
+        let refuse = false;
+        const easings: string[] = [];
+        const animate = vi.fn(function (_keyframes: PropertyIndexedKeyframes, timing: KeyframeAnimationOptions) {
+            const easing = String(timing.easing);
+            if (refuse || easing.startsWith("linear(")) throw new TypeError(`easing: ${easing}`);
+            easings.push(easing);
+            return { cancel: () => undefined } as unknown as Animation;
+        });
+        const had = HTMLElement.prototype.animate;
+        HTMLElement.prototype.animate = animate as unknown as typeof HTMLElement.prototype.animate;
+        try {
+            const wrapper = mount(ScrollProgressRim, { props: { value: 0.2, edge: "border" }, attachTo: document.body });
+            await wrapper.setProps({ value: 0.8 });
+            expect(easings).toEqual(["ease-out"]);
+            refuse = true;
+            await expect(wrapper.setProps({ value: 0.1 })).resolves.toBeUndefined();
+            expect(easings).toEqual(["ease-out"]);
+            expect(fillVar(wrapper.find(".scroll-progress-rim__stroke").attributes("style") ?? "")).toBe("10.000%");
+            wrapper.unmount();
+        } finally {
+            HTMLElement.prototype.animate = had;
+            style.mockRestore();
+            clock.mockRestore();
+        }
     });
 
     it("strokes at the dock plate's own border width inside a GlassDock", () => {

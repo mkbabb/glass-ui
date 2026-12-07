@@ -10,11 +10,12 @@ export interface SelectTriggerProps {
 <script setup lang="ts">
 import { computed, useAttrs } from "vue";
 import {
+    injectSelectRootContext,
     SelectIcon as RekaSelectIcon,
     SelectTrigger as RekaSelectTrigger,
 } from "reka-ui";
-import { ChevronDown } from "@lucide/vue";
 import { cn } from "../_shared/class-names";
+import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
 import { fixedHostAttrs } from "../_shared/primitive";
 import { injectSelectOpenInput } from "./openInput";
 
@@ -29,6 +30,7 @@ const props = defineProps<SelectTriggerProps>();
 
 const attrs = useAttrs();
 const openInput = injectSelectOpenInput();
+const selectRoot = injectSelectRootContext(null);
 const forwardedAttrs = computed(() => {
     const { reference: _reference, ...forwarded } = fixedHostAttrs(attrs);
     return forwarded;
@@ -41,12 +43,18 @@ const forwardedAttrs = computed(() => {
        `.glass-control-edge` (the keyed two-stop warm rim,
        glass/control-edge.css — it fixes the `box-shadow: none` cream-on-cream melt, so
        the trigger reads as a lifted glass plate with a defined warm edge over the
-       field) + `.glass-capsule-hover` (the shipped specular-lift hover/press step,
-       glass-capsule.css — the "ready to open" lift a flat cream pill lacks).
+       field) + `.glass-capsule-hover` (names a hover-answering capsule; the hover is
+       the control surface's fill step, control-surfaces.css, the "ready to open" lift
+       a flat cream pill lacks).
        `cursor-pointer` because this is a `role="combobox"` BUTTON: the rows inside
        are `cursor-default`, the thing you click to open them is not. -->
+    <!-- `data-control-target` is the shared coarse-pointer 44px floor
+       (utilities/responsive.css) that Button, SegmentedTabs and Slider already ride:
+       without it a trigger a host sets lower (a compact `h-8`) painted under the touch
+       target on a phone. -->
     <RekaSelectTrigger
         data-slot="select-trigger"
+        data-control-target
         v-bind="forwardedAttrs"
         :disabled="props.disabled"
         @pointerdown="openInput?.mark('pointer')"
@@ -68,12 +76,17 @@ const forwardedAttrs = computed(() => {
         <slot />
         <RekaSelectIcon as-child>
             <!-- The chevron rides the ONE `transition-disclosure` register (btn.css):
-               the `rotate` longhand on the spring's own settle clock
-               `--spring-present-duration` + the weighty `--ease-cartoon-punch`
-               arrival, PRM re-aliased to non-overshoot. One register, so the
-               Accordion and Configurator carets settle on the SAME clock and curve. -->
-            <ChevronDown
-                class="transition-disclosure in-data-[state=open]:rotate-180 h-4 w-4 shrink-0 opacity-(--select-chevron-opacity)"
+               the `rotate` longhand on the present spring's own settle clock, so it
+               never swings past its rest. One register, so the
+               Accordion and Configurator carets settle on the SAME clock and curve.
+               Under reduced motion it turns no more: its two faces cross-fade.
+               The turn keys on the chevron's own `data-turned`, which this trigger's
+               own Select root sets, never on an ancestor: an `in-data` variant also
+               matched an open Sheet or Popover around a closed Select and turned its
+               chevron up. -->
+            <DisclosureChevron
+                :open="selectRoot?.open.value ?? false"
+                class="transition-disclosure data-[turned]:rotate-180 h-4 w-4 shrink-0 opacity-(--select-chevron-opacity)"
             />
         </RekaSelectIcon>
     </RekaSelectTrigger>

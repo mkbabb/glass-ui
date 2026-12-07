@@ -185,6 +185,8 @@
     }
 
     .glass-dock.vertical:not(.collapsed) > .dock-controls > .dock-layers {
+        /* A vertical dock's end pad is its side pad (morph.css, THE ENDS MATCH THE
+           SIDES). */
         margin-block: max(
             0px,
             var(--dock-run-reserve-block) - var(--dock-padding-block, 0.375rem)
@@ -356,16 +358,19 @@
         display: none;
     }
 
-    /* THE TRAILING RESERVE IS A BOX, not padding, on a horizontal run. WebKit counts a
-       flex row scroller's END padding as scrollable overflow only once the seats pass
-       the padding box, so a run whose seats overrun its content box by less than the
-       reserve would read `scrollWidth = clientWidth`, never scroll, and clip its
-       focused, hovered end seat's ink. A spacer box is overflow in every engine, and a
-       whole-pixel reserve past it holds the end seat's ink at the end WebKit's
-       whole-pixel scroll offset reaches. The spacer is the reserve long, and its
-       leading margin takes back the run gap the flex layout puts before it, so its end
-       lies the reserve past the last seat: the padding's own place, with the run's
-       outer box and every seat unchanged. A run with no seat keeps its padding. The
+    /* THE TRAILING RESERVE IS A BOX as well as padding, on a horizontal run. WebKit
+       counts a flex row scroller's END padding as scrollable overflow only once the
+       seats pass the padding box, so a run whose seats overrun its content box by less
+       than the reserve would read `scrollWidth = clientWidth`, never scroll, and clip
+       its focused, hovered end seat's ink. A spacer box is overflow in every engine, and
+       a whole-pixel reserve past it holds the end seat's ink at the end WebKit's
+       whole-pixel scroll offset reaches. The spacer is the reserve long; its leading
+       margin takes back the run gap the flex layout puts before it, and its trailing
+       margin takes back its own length, so it lies in the end padding: the padding's
+       twin, as `::before` is the leading padding's. The padding stays, so the run's
+       outer box is its slot and its clip reaches the reserve past the slot at both
+       ends: a run whose seats fill the slot has no scroll range, and an end seat's ring
+       shows at rest. A run with no seat keeps its padding. The
        vertical run keeps its block-end padding: the same spacer, rotated, follows the
        port a morph moves, so a host that resizes a vertical dock mid-expand steps its
        seats at the settle, and a bottom-anchored dock's leaving summary misses its rest
@@ -397,6 +402,19 @@
         --dock-run-yield: 1;
     }
 
+    /* A RUN WHOSE SEATS ALL SHOW IS NOT A SCROLL PORT, on a horizontal dock. Its yielded
+       reserve boxes stop at the ring's reach, so a run that fits can still overflow its
+       port by up to twice that reach (fourier at 1440: 696 px of content in a 692 px
+       port), and a reach to its end seat scrolled the whole row 4 px, on a press and on
+       a key's focus alike. Here the run neither clips nor scrolls: every seat
+       stands where it rests, and the end seat's ring paints into the dock's own padding.
+       A vertical run keeps its port: its reserve yields as padding, so a run whose seats
+       fit has nothing to scroll, and `pan-y` on a non-scroller would hand a swipe on the
+       column to the page (THE VERTICAL DOCK, below). */
+    .glass-dock[data-run-fits]:not(.vertical) :where(.dock-layers) > .dock-run {
+        overflow: visible;
+    }
+
     /* THE VERTICAL RESERVE YIELDS AS PADDING (above: a rotated spacer box follows the
        port a morph moves). The run's border box is fixed by its margins, not its
        padding, so shrinking the padding leaves the port where it is. Under
@@ -408,10 +426,6 @@
        scroll port (RU-52). */
     .glass-dock.vertical[data-run-fits] :where(.dock-layers) > .dock-run {
         padding-block: min(var(--dock-run-reserve-block), var(--dock-run-room-block, 0px));
-    }
-
-    .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark)) {
-        padding-inline-end: 0;
     }
 
     .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark))::before,
@@ -427,7 +441,7 @@
     }
 
     .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark))::after {
-        margin-inline-start: calc(-1 * var(--dock-run-gap));
+        margin-inline: calc(-1 * var(--dock-run-gap)) calc(-1 * var(--dock-run-reserve-inline));
     }
 
     /* W-I.8 RU-27: when the seats do not fit, the run's window is a whole number of seats,
@@ -529,6 +543,17 @@
         overflow: visible;
     }
 
+    /* A RUN WHOSE SEATS ALL SHOW PASSES THE OTHER AXIS ON. `pan-<axis>` gives the run's
+       own axis to the scroller and refuses the other, which holds a long run to its
+       axis. On a run whose seats all show (`data-run-fits`), or a plain run, the refusal
+       only kept a vertical swipe begun on an in-flow dock from scrolling the page. There
+       both pans pass: a sideways swipe still pans what range the run has, and a vertical
+       one goes to whatever holds the dock. A long run keeps its one axis. The rule follows
+       the vertical run's, which it overrides on a vertical run whose seats fit. */
+    .glass-dock:is([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run {
+        touch-action: pan-x pan-y;
+    }
+
     /* W-I.8 RU-28: every seat of a run is one seat wide, the current one included, at
        every width. The rules that widened the current seat to `--dock-open-seat` (and its
        vertical pair) and the compact form that undid them are deleted: a named open seat
@@ -540,9 +565,10 @@
 
     /* ══ THE ACTIVE MARK — one selected plate per navigation run ════════════════
        A run whose destination carries `aria-current` paints ONE selected plate, on the
-       run itself, and `useDockRunMark` moves it between seats on the dock spring
-       (reduced motion cuts it in one frame). The plate is one inert element the run
-       renders while it is marked, `.dock-run-mark` (GlassDock.vue): absolute, so its
+       run itself, and `useDockRunMark` moves it between seats on the dock spring (under
+       reduced motion it is not drawn, and the two seats' own plates cross-fade, below).
+       The plate is one inert element the run renders while it is marked,
+       `.dock-run-mark` (GlassDock.vue): absolute, so its
        containing block is the run's scrolled padding box and it scrolls with the seats
        natively, and out of flow, so the horizontal run's `::before` and `::after` stay
        its reserve boxes. It is no seat (`:not(.dock-run-mark)` on the seat rules,
@@ -554,7 +580,12 @@
        z-index −1 seats it in the dock's stacking context after the glass plate (which
        comes first in the tree) and under every seat's content. The seat it marks paints
        no selected plate of its own (no fill, no rim or lift, no backdrop), so the run
-       shows one shape however the seat became current, `active` included. */
+       shows one shape however the seat became current, `active` included. The run
+       carries `data-marked` while it renders the mark (GlassDock.vue), and the rules
+       below read that, on the seats the mark can reach (`DESTINATION`, useDockRunMark.ts):
+       a composite left undeclared in the run keeps its own marker.
+       [2026-11-28 · 11.1.2] ~~`.dock-run:has(> .dock-run-mark) > *`~~: the mark's
+       arrival or departure restyled every seat and everything inside them. */
     .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark {
         position: absolute;
         inset-block-start: var(--dock-run-mark-y);
@@ -567,10 +598,27 @@
         pointer-events: none;
     }
 
-    .glass-dock :where(.dock-layers) > .dock-run:has(> .dock-run-mark) [aria-current]:not([aria-current="false"]) {
+    .glass-dock :where(.dock-layers) > .dock-run[data-marked] > [aria-current]:not([aria-current="false"]),
+    .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat][aria-current]:not([aria-current="false"]),
+    .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] [aria-current]:not([aria-current="false"]) {
         background-color: transparent;
         box-shadow: none;
         backdrop-filter: none;
+    }
+
+    /* Under reduced motion the mark does not travel: it is not drawn, and the selected
+       seat paints the same plate itself. A change of destination cross-fades the two
+       seats' plates in place (the reduced-motion layer, at the end of this file). */
+    @media (prefers-reduced-motion: reduce) {
+        .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark {
+            display: none;
+        }
+
+        .glass-dock :where(.dock-layers) > .dock-run[data-marked] > [aria-current]:not([aria-current="false"]),
+        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat][aria-current]:not([aria-current="false"]),
+        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] [aria-current]:not([aria-current="false"]) {
+            background-color: var(--dock-control-active-bg);
+        }
     }
 
     /* ══ W5 · THE CUT CAP ════════════════════════════════════════════════════════
@@ -734,19 +782,33 @@
         scroll-timeline: --dock-run inline;
         --dock-run-corner-rest: max(0px, var(--dock-cap-rest) - var(--dock-run-inset));
         --dock-run-corner-cut: max(0px, var(--dock-cap-cut) - var(--dock-run-inset));
-        animation:
-            gl-dock-clip-inline-start linear both,
-            gl-dock-clip-inline-end linear both;
-        animation-timeline: --dock-run, --dock-run;
-        animation-range:
-            0 var(--dock-pitch),
-            calc(100% - var(--dock-pitch)) 100%;
-        animation-direction: normal, reverse;
     }
 
     .glass-dock.vertical :where(.dock-layers) > .dock-run.is-active {
         scroll-timeline: --dock-run block;
-        animation-name: gl-dock-clip-block-start, gl-dock-clip-block-end;
+    }
+
+    /* ONLY WHERE A SCROLL TIMELINE EXISTS. An engine without `animation-timeline`
+       (Firefox today) drops that declaration and runs the two arms on the document
+       clock at zero duration, filled both ways: the leading arm holds its CUT and the
+       trailing one its rest, whatever the scroll position. Gated on the very
+       declaration the arms make, the clip (and the plate's cap, below) is absent there,
+       and the run takes the still rest corner the reduced-motion arm gives it. */
+    @supports (animation-timeline: --dock-run) {
+        .glass-dock :where(.dock-layers) > .dock-run.is-active {
+            animation:
+                gl-dock-clip-inline-start linear both,
+                gl-dock-clip-inline-end linear both;
+            animation-timeline: --dock-run, --dock-run;
+            animation-range:
+                0 var(--dock-pitch),
+                calc(100% - var(--dock-pitch)) 100%;
+            animation-direction: normal, reverse;
+        }
+
+        .glass-dock.vertical :where(.dock-layers) > .dock-run.is-active {
+            animation-name: gl-dock-clip-block-start, gl-dock-clip-block-end;
+        }
     }
 
     /* Each edge's whole transition is confined to ONE PITCH of travel via
@@ -771,8 +833,26 @@
        scroll-driven animation (0bd7ed13d): the library's scroll-driven register is
        motion, and the run's peek of its next seat still reports the overflow. */
     @media (prefers-reduced-motion: reduce) {
-        .glass-dock:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active {
+        .glass-dock:not([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run.is-active {
             animation: none;
+            border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+        }
+
+        .glass-dock.vertical:not([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run.is-active {
+            border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+            border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+            border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+            border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+        }
+    }
+
+    /* The same still corner where there is no scroll timeline to drive the clip (the
+       gate above): the run's clip follows the plate, which rests there too. */
+    @supports not (animation-timeline: --dock-run) {
+        .glass-dock:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active {
             border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
             border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
             border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
@@ -911,5 +991,33 @@
     to {
         border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut));
         border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut));
+    }
+}
+
+/* A RUN UNDER REDUCED MOTION, in the reduced-motion layer: normal declarations more
+   specific than its zero clock, so a site's own transition on a seat, in its own
+   stylesheet, still wins, as the layer promises (utilities/a11y-overrides.css).
+   - The seats' plates cross-fade over `--dock-fade-reduced` on `--exit-curve`: the seat
+     the destination leaves and the one it reaches, wherever each sits in the run, and
+     what a seat holds. What it holds takes the fade at the weight of one attribute, so a
+     component's own rule in this layer keeps its fade there (the disclosure chevron's
+     cross-fade, utilities/a11y-overrides.css).
+   - Every child of the run takes the plates' fade, since which seat is current next is
+     not known before it is. A seat's size does not change with the destination (W-I.8
+     RU-28), so no extent eases here.
+   [2026-12-03 · 11.2.0] ~~`background-color` over `--duration-fast`, `!important`, on
+   every child of a marked run~~: it took a site's own transition off the seat, and the
+   exchange landed in one frame. ~~What a seat holds at the weight of three classes~~: it
+   took the chevron's cross-fade off every dock Select. */
+@layer reduced-motion {
+    @media (prefers-reduced-motion: reduce) {
+        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat],
+        :where(.glass-dock .dock-layers > .dock-run) [data-glass-dock-seat] * {
+            transition: background-color var(--dock-fade-reduced) var(--exit-curve);
+        }
+
+        .glass-dock :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
+            transition: background-color var(--dock-fade-reduced) var(--exit-curve);
+        }
     }
 }

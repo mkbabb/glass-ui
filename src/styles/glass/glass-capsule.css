@@ -18,14 +18,14 @@
    THREE states:
      · REST  = .glass-capsule           — the warm-glass lifted plate.
      · TRACK = .glass-capsule-track     — the recessed warm channel.
-     · HOVER = .glass-capsule-hover     — the specular catch-light, no spatial leg.
+     · HOVER = .glass-capsule-hover     — names a hover-answering capsule.
 
    Every channel is compositor-only + Safari-native by construction (the §7 floor):
    no `backdrop-filter: url()`, no SVG goo, no WebGL. The recess is a STATIC inset
    shadow built off a PLAIN per-mode token pair (NEVER a `light-dark()` fragment —
    an inset-shadow leg inside light-dark() computes the WHOLE box-shadow to `none`,
-   the binding MEMORY lesson). The hover is a `--glass-specular` step only, factored
-   once on `.glass-capsule-hover` below.
+   the binding MEMORY lesson). No light follows the pointer: each composer answers
+   hover with its own fill.
    ════════════════════════════════════════════════════════════════════════ */
 
 @layer components {
@@ -45,8 +45,10 @@
 
            The fill is INDIRECTED through `--glass-capsule-fill` so a consumer can
            re-point the rung (quiet/loud/selected — the buttons' triplet, the dock
-           selected pill) WITHOUT forking the register. */
-        background: var(
+           selected pill) WITHOUT forking the register. The resolved fill is named once,
+           `--glass-capsule-rest`, so a rule that derives from it (the glass Button's
+           dark hover) reads it instead of spelling it again inside a `color-mix()`. */
+        --glass-capsule-rest: var(
             --glass-capsule-fill,
             color-mix(
                 in oklab,
@@ -54,6 +56,7 @@
                 var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
             )
         );
+        background: var(--glass-capsule-rest);
         backdrop-filter: var(--glass-blur-floating);
         /* The lifted-plate composite: the directional rim (bright top catch-light +
            warm bottom under-shadow — the iOS-27 top-light/bottom-shadow thickness)
@@ -85,37 +88,6 @@
             inset 0 1px 2px var(--tab-track-recess-ink);
     }
 
-    /* ── .glass-capsule-hover — the SHARED specular hover ──
-       One channel: the specular catch-light brightens on hover, on the fast bezier
-       clock (an effects cross-fade, not spatial motion). Nothing scales on hover or
-       press (U/B7, the owner's order of 2026-10-19: "less flashy"); the press is
-       acknowledged by the control's own state change. */
-    .glass-capsule-hover {
-        transition: --specular-intensity var(--duration-fast) var(--ease-standard);
-    }
-    /* THE CAPSULE'S HOVER GLEAM RUNG, and the one seat from which it can be reached.
-       `--specular-intensity` is registered `inherits: false` (`tokens/property-regs.css`
-       — the registration's own comment says why: "a hovered parent must not push its
-       specular onto a child"), and `material.css` declares that property ON the
-       `::before` in every state rule it owns. A host-level `--specular-intensity: 0.14`
-       here therefore reached nothing, a priori, under a comment asserting it drove "the
-       REAL gleam-opacity channel" — it is struck, both arms, rather than left as a
-       literal that reads live and paints nothing.
-
-       What replaces it reaches by the only path there is: `--glass-specular-intensity-
-       hover` is UNREGISTERED, so it inherits into the pseudo, and material.css's hover
-       rule reads it. The rung is the capsule's own — a lit warm-glass lozenge reads a
-       notch brighter at the grazing edge than the global whisper — so it is declared
-       once here, for every capsule composer, rather than re-declared by each of them.
-       The dark arm rides softer; both live at `tokens/property-regs-specular.css`. */
-    /* Hover paint needs a pointer that hovers: on touch, `:hover` sticks to the last
-       tapped element, so an ungated gleam would stay lit after the tap. */
-    @media (hover: hover) {
-        .glass-capsule-hover:hover {
-            --glass-specular-intensity-hover: var(--glass-specular-capsule-hover);
-        }
-    }
-
     /* ── The folded dock-control safe-inset (the face token) ──
        The `--dock-control-safe-inset` 10% band-aid the user rejected FOLDS into the
        FACE: the painted plate insets (`background-clip: content-box` over the inset
@@ -132,9 +104,12 @@
        home of the safe-inset routing (the standalone `padding`/`background-clip`
        sites in the dock-control recipe files collapsed onto it — proof:dock-controls
        C3). Two legs, ONE token home:
-       • the SHARED fill-inset — the painted plate clips to the content box so the
-         fill insets within the control's own padding / the safe-inset. Applies to
-         the whole dock capsule family (icon active plate + hover register).
+       • the fill-inset — the painted plate clips to the content box so the fill
+         insets within the safe-inset. It is the dock's OWN icon control's leg only,
+         keyed on its seat attribute (W-I.8 S4: the control composes no capsule class). Read off the capsule
+         classes, it reached every capsule a consumer set in a dock — a ToggleGroupItem
+         (`glass-capsule-hover`) or a glass Button — and their selected fill shrank to a
+         rectangle the width of the label inside the pill.
        • the ICON-SHAPE safe-inset padding — the ONE `--dock-control-safe-inset`
          read. A fixed-square icon control needs `padding` to define a content box
          SMALLER than the cell (the plate insets within the square); a text control
@@ -145,7 +120,6 @@
        face with the `background` shorthand (`active`, the `--dock-active-*` cohort in
        controls/icon-button.css), which would reset the clip to `border-box`: an icon
        control's plate is one inset box at rest, hovered, pressed and selected. */
-    .glass-dock :is(.glass-capsule, .glass-capsule-hover),
     .glass-dock .dock-icon-button[data-glass-dock-seat] {
         background-clip: content-box;
     }

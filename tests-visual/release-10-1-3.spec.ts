@@ -8,6 +8,12 @@
 // project, and the `webkit` project on Playwright WebKit 2287 (`webkit-2287.config.ts`,
 // under `guarded --exclusive webkit`). RED on a 10.1.2 tree carrying this spec and
 // harness, GREEN on 10.1.3; the click cell is RED in Chromium only (see it).
+//
+// From 11.1.4 a pointer resting on a folded dock's persistent seat leaves the dock folded,
+// so the seat takes the first click where it stands. On 10.1.3 a rest on "Edit contour"
+// opened this dock, and the cells that opened it that way now open it by a hover on the
+// summary, each with its own assertions; the 11.1.4 cell after the O-110 cells reads the
+// rest itself.
 import { expect, test, type Page } from "@playwright/test";
 import { PNG } from "pngjs";
 import { installPaintReads } from "./dock-paint";
@@ -35,6 +41,7 @@ type Frame = {
 };
 
 const EDIT = '[data-witness="Edit contour"]';
+const SUMMARY = '[data-witness="summary"]';
 
 type Anchor = "right" | "left" | "bottom" | "top";
 
@@ -123,6 +130,7 @@ const rect = async (page: Page, sel: string): Promise<Box> => {
     const b = (await page.locator(sel).boundingBox())!;
     return { left: b.x, right: b.x + b.width, top: b.y, bottom: b.y + b.height };
 };
+const mid = (b: Box) => ({ x: (b.left + b.right) / 2, y: (b.top + b.bottom) / 2 });
 
 for (const [width, cell] of [
     [360, "fourier f-w14v-au2 L2-15"],
@@ -162,8 +170,10 @@ for (const [width, cell] of [
             });
 
             // The hover that expands the dock, read per frame: the first morph frame paints
-            // the collapsed box, the anchored edge never moves, the pointer never leaves the
-            // seat, and no frame widens the document.
+            // the collapsed box, the anchored edge never moves, the seat never leaves the
+            // point it rested at (a pointer there stays on it), and no frame widens the
+            // document. The hover is on the summary: from 11.1.4 a rest on the seat
+            // leaves the folded dock folded.
             test("O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer", async ({
                 page,
             }) => {
@@ -172,8 +182,9 @@ for (const [width, cell] of [
                 const seat = await rect(page, EDIT);
                 const x = (seat.left + seat.right) / 2;
                 const y = (seat.top + seat.bottom) / 2;
+                const s = mid(await rect(page, SUMMARY));
                 await record(page, 1100);
-                await page.mouse.move(x, y);
+                await page.mouse.move(s.x, s.y);
                 await page.waitForTimeout(1200);
                 const all = await frames(page);
                 const morph = all.filter((f) => f.morphing);
@@ -222,21 +233,24 @@ for (const [width, cell] of [
 
             // fourier's probe (frames.mjs): hover, and press once the morph is in flight. The
             // seat only moved (if at all) by the dock's own morph, so the guard keeps the
-            // click (ask 2).
+            // click (ask 2). The hover is on the summary (from 11.1.4 a rest on the seat
+            // opens nothing), and the pointer reaches the seat once the morph is in flight.
             test("O-110 · a press on the anchored persistent seat mid-expand is kept", async ({
                 page,
             }) => {
                 await open(page, anchor);
                 await listen(page);
                 const seat = await rect(page, EDIT);
-                await page.mouse.move(
-                    (seat.left + seat.right) / 2,
-                    (seat.top + seat.bottom) / 2,
-                );
+                const s = mid(await rect(page, SUMMARY));
+                await page.mouse.move(s.x, s.y);
                 await page.waitForFunction(() =>
                     document
                         .querySelector(".glass-dock")!
                         .hasAttribute("data-morphing"),
+                );
+                await page.mouse.move(
+                    (seat.left + seat.right) / 2,
+                    (seat.top + seat.bottom) / 2,
                 );
                 await page.mouse.down();
                 await page.mouse.up();
@@ -252,9 +266,56 @@ for (const [width, cell] of [
     }
 }
 
+// 11.1.4 (the owner, 2026-12-02): a folded dock stays folded while the pointer rests on
+// its persistent end, and the seat there acts on the first click; a hover on the folded
+// face opens it after the wait. This reverses 10.1.3 on purpose: there a rest on the
+// anchored seat opened the dock and held the seat under the pointer (the O-110 cells
+// above opened it that way), and on a dock whose open carries the persistent end away,
+// the open moved the seat from under the pointer before the click. RED on 11.1.3 (the
+// rest opens the dock), GREEN from 11.1.4.
+for (const [anchor, width] of [
+    ["right", 390],
+    ["right", 1440],
+    ["left", 390],
+    ["bottom", 390],
+] as const) {
+    test.describe(`11.1.4 · ${width} · ${anchor}-anchored, a rest on the persistent seat`, () => {
+        test.use({ viewport: { width, height: width > 1000 ? 900 : 844 } });
+        test("11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first click acts; the summary opens it", async ({
+            page,
+        }) => {
+            await open(page, anchor);
+            await listen(page);
+            const dock = page.locator(".glass-dock");
+            const seat = mid(await rect(page, EDIT));
+            await record(page, 1000);
+            await page.mouse.move(seat.x, seat.y);
+            await page.waitForTimeout(1100);
+            expect(
+                (await frames(page)).filter((f) => f.morphing).length,
+                "frames of a morph under the pointer resting on the seat",
+            ).toBe(0);
+            await expect(dock, "folded under the resting pointer").toHaveClass(/collapsed/);
+            await page.mouse.down();
+            await page.mouse.up();
+            await page.waitForTimeout(400);
+            expect(await events(page), "pointerdown, pointerup and click all on the seat").toEqual([
+                ["pointerdown", "edit"],
+                ["pointerup", "edit"],
+                ["click", "edit"],
+            ]);
+            expect(await edits(page), "the seat's own click handler ran once").toBe(1);
+            await expect(dock, "the click leaves the dock folded").toHaveClass(/collapsed/);
+            const s = mid(await rect(page, SUMMARY));
+            await page.mouse.move(s.x, s.y);
+            await page.waitForTimeout(1300);
+            await expect(dock, "a hover on the summary opens it").toHaveClass(/expanded/);
+        });
+    });
+}
+
 // ── critique-1 (round 1) ─────────────────────────────────────────────────────────────
 
-const mid = (b: Box) => ({ x: (b.left + b.right) / 2, y: (b.top + b.bottom) / 2 });
 const anchoredEdge = (anchor: Anchor) => (b: Box) =>
     anchor === "right" ? b.right : anchor === "left" ? b.left : anchor === "top" ? b.top : b.bottom;
 const sides = ["left", "right", "top", "bottom"] as const;
@@ -332,7 +393,7 @@ for (const anchor of ["right", "left", "bottom", "top"] as const) {
             page,
         }) => {
             await open(page, anchor);
-            const { x, y } = mid(await rect(page, EDIT));
+            const { x, y } = mid(await rect(page, SUMMARY));
             await page.mouse.move(x, y);
             await page.waitForTimeout(1300);
             await expect(page.locator(".glass-dock")).toHaveClass(/expanded/);
@@ -455,7 +516,7 @@ test.describe("10.1.3 · 390 · reduced motion", () => {
             "the page reads reduce",
         ).toBe(true);
         const rest = await rect(page, PLATE);
-        const { x, y } = mid(await rect(page, EDIT));
+        const { x, y } = mid(await rect(page, SUMMARY));
         await record(page, 900);
         await page.mouse.move(x, y);
         await page.waitForTimeout(1000);
@@ -613,7 +674,7 @@ for (const [anchor, width] of [
             page,
         }) => {
             await open(page, anchor);
-            const { x, y } = mid(await rect(page, EDIT));
+            const { x, y } = mid(await rect(page, SUMMARY));
             await recordSpill(page, 1300);
             await page.mouse.move(x, y);
             await page.waitForTimeout(1400);
@@ -740,7 +801,7 @@ for (const [leg, travel] of [
             page,
         }) => {
             await open(page, "right");
-            const { x, y } = mid(await rect(page, EDIT));
+            const { x, y } = mid(await rect(page, SUMMARY));
             const stage = await rect(page, '[data-witness="stage"]');
             const rest = await rect(page, ".dock-plate");
             // The stage left of the collapsed plate, over the dock's row, read at rest.
@@ -875,7 +936,9 @@ test.describe("10.1.3 · 390 · right-anchored · right-click a collapsed seat, 
 // press ends at `contextmenu`. While the press stayed held, the expand waited on it
 // forever. O-194 (the owner, 2026-11-09): a press on a persistent seat, a right-click
 // included, is the seat's own act and never expands the dock, so from 11.1.0 the dwell
-// it lands in expands nothing and the dock reads collapsed.
+// it lands in expands nothing and the dock reads collapsed. From 11.1.4 a pointer
+// resting on the persistent seat starts no dwell (the 11.1.4 cell above), so the
+// right-click lands with none running, and the dock reads collapsed as before.
 test.describe("10.1.3 · 390 · right-anchored · hover-intent dwell across a right-click", () => {
     test.use({ viewport: { width: 390, height: 844 } });
     test("D-1 (critique-6) · a hover dwell across a right-click on the persistent seat leaves the dock collapsed", async ({
@@ -896,7 +959,7 @@ test.describe("10.1.3 · 390 · right-anchored · hover-intent dwell across a ri
         await page.mouse.up({ button: "right" });
         expect(
             await page.evaluate(() => (window as unknown as { __atMenu?: string }).__atMenu),
-            "the press began inside the dwell: the dock was collapsed at the contextmenu",
+            "the dock was collapsed at the contextmenu",
         ).toMatch(/collapsed/);
         await page.waitForTimeout(900);
         await expect(
@@ -987,9 +1050,9 @@ for (const anchor of ["right", "left", "bottom"] as const) {
             const rest = await rect(page, '[data-witness="summary"]');
             const restAt = anchor === "bottom" ? rest.top : rest.left;
 
-            // The expand: hover the anchored seat.
+            // The expand: hover the summary.
             await glyph();
-            const { x, y } = mid(await rect(page, EDIT));
+            const { x, y } = mid(await rect(page, SUMMARY));
             await page.mouse.move(x, y);
             await page.waitForTimeout(1700);
             await expect(page.locator(".glass-dock")).toHaveClass(/expanded/);

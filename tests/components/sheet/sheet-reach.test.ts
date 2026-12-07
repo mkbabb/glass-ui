@@ -55,7 +55,10 @@ describe("gate:G-SHEET-REACH — a detent is a size, so the actions stay on the 
             "\n",
         );
         expect(block, "top/bottom detent arm must size its block axis").toMatch(
-            /block-size:\s*calc\([^;]*--detent-t/,
+            /block-size:\s*var\(--_sheet-size\)/,
+        );
+        expect(block, "the block axis is the published size, else the scalar").toMatch(
+            /--_sheet-size:\s*calc\([^;]*var\(--_detent-size, var\(--detent-t\)\)/,
         );
         const inline = rules(css, /\[data-detents\]\[data-side="(left|right)"\]/).join(
             "\n",
@@ -65,22 +68,33 @@ describe("gate:G-SHEET-REACH — a detent is a size, so the actions stay on the 
         );
     });
 
-    it("never translates a detented sheet — the box the frost samples is stationary", () => {
+    it("translates a detented sheet only by what is not up — at every resting rung the box is stationary", () => {
         const sfc = read("src/components/sheet/SheetContent.vue");
         // The detented branch of the spring style publishes the scalar and returns.
-        const branch = /if\s*\(detented\.value\)\s*return\s*\{([^}]*)\}/.exec(sfc);
+        const branch = /if\s*\(detented\.value\)\s*\{[^{}]*return\s*\{([^}]*)\}/.exec(sfc);
         expect(
             branch,
             "the detented arm must have its own style branch",
         ).not.toBeNull();
         expect(branch![1]).toContain("--detent-t");
+        expect(branch![1]).toContain("--_detent-size");
         expect(branch![1]).not.toContain("translate");
         expect(branch![1]).not.toContain("transform");
 
+        // The stylesheet slides the plate by the part of its box that is not up: the share
+        // of the rung its floor will not shrink to, the rung's box less the scalar while it
+        // rises into place, and nothing at a resting rung at or above the floor. As the
+        // scalar runs to 0 on a close the plate leaves past the edge instead of unmounting
+        // half painted.
         const css = read("src/components/sheet/styles.css");
         const detentRules = rules(css, /\[data-detents\]/).join("\n");
-        expect(detentRules).not.toMatch(/\btranslate\s*:/);
         expect(detentRules).not.toMatch(/\btransform\s*:/);
+        const translates = detentRules.match(/\btranslate\s*:[^;]*;/g) ?? [];
+        expect(translates.length).toBe(2);
+        for (const t of translates) expect(t).toContain("var(--_sheet-below-floor)");
+        expect(detentRules).toMatch(
+            /--_sheet-below-floor:\s*max\(\s*0px,\s*max\(var\(--_sheet-floor\), var\(--_sheet-size\)\)\s*-\s*clamp\(0, var\(--detent-t\), 1\) \* 100dvh\s*\)/,
+        );
     });
 
     it("restores neither `height: 100%` nor `mt-auto` on the detented block axis", () => {
@@ -253,7 +267,8 @@ describe("gate:G-SHEET-REACH — a detent is a size, so the actions stay on the 
         const block = rules(css, /\[data-detents\]\[data-side="(bottom|top)"\]/).join(
             "\n",
         );
-        const floor = /min-block-size:\s*calc\(([\s\S]*?)\);/.exec(block)?.[1];
+        expect(block).toMatch(/min-block-size:\s*var\(--_sheet-floor\)/);
+        const floor = /--_sheet-floor:\s*calc\(([\s\S]*?)\);/.exec(block)?.[1];
         expect(
             floor,
             "the detented block arm must floor at its own chrome",

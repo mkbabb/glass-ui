@@ -28,11 +28,14 @@ export interface PopoverProps {
      * THE A11Y AXIS — one fact, and the consequences that actually derive from
      * it.
      *
-     * `false` (default): non-modal. Focus is never trapped and the page behind
-     * stays operable. `true`: reka's modal discipline — focus trapped, outside
-     * pointers disabled, the page behind inert — and the content stamps
-     * `aria-modal` exactly then, because that is the one attribute this axis can
-     * enforce.
+     * `false` (default): non-modal. Focus is never trapped and, with a mouse, the
+     * page behind stays operable. On touch an open click popover holds the page still
+     * (`useOverlayOutside`). `true`: modal while open — focus held in the plate, outside
+     * pointers taken, the page behind inert — and the content stamps `aria-modal`
+     * exactly then, because that is the one attribute this axis can enforce. The hold
+     * lifts at the close, so the page is live while it leaves. Either way, on touch a
+     * tap beside the popover closes it without pressing the page, as beside an iPhone's
+     * popover.
      *
      * THE ROLE IS NOT ON THIS AXIS. The click arm keeps reka's `role="dialog"`
      * whether or not it is modal (`PopoverContent` writes it in its own
@@ -118,15 +121,14 @@ useDockParticipation({
         <slot />
     </RekaHoverCardRoot>
 
-    <!-- `modal` REACHES reka now. It is what engages the focus trap, the
-       outside-pointer discipline and the background `aria-hidden` — the three
-       behaviours the content's `role="dialog"` + `aria-modal` claim. Announcing
+    <!-- reka's root is non-modal for both: its modal arm holds the page until the
+       content unmounts, its leave included. The content holds it while a modal
+       popover is open and lets go at the close (`PopoverContent.vue`). Announcing
        a modal the layer does not enforce is worse than not offering one. -->
     <RekaPopoverRoot
         v-else
         data-slot="popover"
         :open="resolvedOpen"
-        :modal="modal"
         @update:open="updateOpen"
     >
         <slot />

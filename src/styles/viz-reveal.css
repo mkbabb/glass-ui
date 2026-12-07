@@ -57,6 +57,11 @@
 
 @layer components {
     @media (prefers-reduced-motion: no-preference) {
+        /* Until the canvas is first visible it waits at the entrance's own start, so the
+           frames drawn before the reveal fires never show at full strength first. */
+        canvas[data-substrate-reveal-held] {
+            opacity: 0;
+        }
         canvas[data-substrate-reveal] {
             animation: substrate-reveal-bloom var(--substrate-reveal-duration)
                 var(--ease-out);

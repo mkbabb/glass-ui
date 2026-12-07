@@ -22,6 +22,7 @@ import {
     type WebGPUCanvasFrame,
     type WebGPUCanvasHandle,
     type WebGPUCanvasOptions,
+    type WebGPUSuspendReason,
 } from "./useWebGPUCanvas";
 import { WebGPUInitError } from "./webgpuDevice";
 import {
@@ -75,8 +76,8 @@ export interface GpuSubstrateOptions {
     /**
      * fire the one-shot cold-first-VISIBLE entrance bloom (a
      * one-shot `data-substrate-reveal` attr on the canvas the CSS `@keyframes
-     * substrate-reveal-bloom` reads to ramp `filter: brightness()` from a dim floor,
-     * overshoot past 1.0 on `--ease-cartoon-punch`, then settle). Fires at first-visible,
+     * substrate-reveal-bloom` reads to lift `filter: brightness()` to the keyframe's
+     * lit peak on a monotone `--ease-out`, then settle). Fires at first-visible,
      * one-shot (zero second bloom), PRM-instant. Default `false` (opt-in per viz).
      */
     revealBloom?: boolean;
@@ -198,6 +199,9 @@ export function createGpuSubstrate(
     let webgl2: ReturnType<typeof createWebGLCanvas> | null = null;
     let backend: GpuBackend = attemptWebGPU ? "webgpu" : "webgl2";
     let disposed = false;
+    // The reasons the owner has suspended this handle for and not yet lifted. The leaf
+    // holds them only while it lives, so the net built on a fall takes them too.
+    const held = new Set<WebGPUSuspendReason>();
     const emitStatus = (status: RendererStatus): void => options.onStatus?.(status);
     const emitRendererContextState = (
         state: "lost" | "restored",
@@ -267,6 +271,7 @@ export function createGpuSubstrate(
             await options.prepare?.("webgl2");
             if (disposed) return;
             webgl2 = buildWebGL2(canvas, options);
+            for (const reason of held) webgl2.suspend(reason);
             webgl2.arm();
             emitStatus({
                 phase: "ready",
@@ -368,11 +373,13 @@ export function createGpuSubstrate(
         armAsync,
         arm,
         presize,
-        suspend: (reason) => {
+        suspend: (reason = "manual") => {
+            held.add(reason);
             webgpu?.suspend(reason);
             webgl2?.suspend(reason);
         },
-        resume: (reason) => {
+        resume: (reason = "manual") => {
+            held.delete(reason);
             webgpu?.resume(reason);
             webgl2?.resume(reason);
         },

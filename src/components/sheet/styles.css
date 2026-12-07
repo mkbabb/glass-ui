@@ -48,7 +48,7 @@
  *
  * `--detent-t` is the fraction of the anchored axis the sheet occupies, and the sheet
  * takes its BLOCK-SIZE (or inline-size, on a side edge) from it while staying pinned to
- * its edge. Nothing translates.
+ * its edge. Above the floor (below) nothing translates.
  *
  * The alternative — the shipped one — gave the sheet `height: 100%` and translated it by
  * `(1 − t)·100%`. Every consequence of that followed from one fact: the box was always
@@ -59,10 +59,12 @@
  * rung by construction, makes `0` a legal rung (so a dismiss has somewhere to land), and
  * leaves the frost sampling a stationary box.
  *
- * The honest cost is that `block-size` animates on layout rather than on the compositor.
- * It is paid for with `contain: layout paint` on an out-of-flow element — the containment
- * that keeps the work inside the sheet's own subtree — and the fps budget is the
- * falsifier, not a fallback: there is no second geometry waiting behind this one.
+ * The size changes on layout, not on the compositor, and it changes only where the box
+ * must take a new size: under a finger and on a rung change. That work is kept inside the
+ * sheet's own subtree by `contain: layout paint` on an out-of-flow element. The open and
+ * the close do not resize: the box takes the size it rests at and slides whole past its
+ * edge by a transform the compositor runs (`detents/travel.ts`), so a long frame on the
+ * page's thread neither stops it nor lands it as one jump.
  *
  * NO MASKING FALLBACK: the registered initial is `0`, the DISMISSED state. An unwritten
  * scalar collapses the sheet to nothing and the dead writer is visible in one glance; a
@@ -73,6 +75,14 @@
     initial-value: 0;
 }
 
+/* THE SITE'S FADE OF THE SHEET, set on its root (`[data-slot="sheet"]`); the plate and its
+ * frost sampler both paint at it (below). Registered, so an animation interpolates it. */
+@property --sheet-fade {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+}
+
 /* THE DETENTED ROOT IS TWO ROWS, and it has to be: the grip's 44px target, then whatever
  * the rung leaves. A region given `block-size: 100%` resolves that percentage against the
  * WHOLE content box while sitting BELOW the handle, so the flow ran exactly one handle
@@ -81,9 +91,15 @@
  * remainder, which is what the region always meant — and the `0` is deliberate: an
  * intrinsic minimum here would make the region's own natural height a hard floor on the
  * track, and the rung would overflow the sheet it is supposed to fit inside. What keeps
- * the chrome whole is the sheet's own floor (below), not this track. */
+ * the chrome whole is the sheet's own floor (below), not this track. A bottom sheet that
+ * leads with a header is one row: its grip takes the plate's top padding (THE SHARED ROW,
+ * below). */
 @layer components {
     :where([data-slot="sheet-content"][data-detents]) {
+        /* How far a focus ring reaches past its control: its width and the recipe's 2px
+           offset (`.focus-ring`). The region and its body clip their inline overflow, so
+           each stands this far out and pads itself by as much (below). */
+        --_sheet-ring-reach: calc(var(--focus-ring-width) + 2px);
         /* The hairline the plate's inner edge and the region's two seams all draw. Named once
            because the FLOOR below has to count it, and a floor with a bare `2px` in it is a
            magic number that stops being true the moment the seam moves. */
@@ -91,6 +107,9 @@
         contain: layout paint;
         display: grid;
         grid-template-rows: auto minmax(0, 1fr);
+        /* The grip and the region take the rung's width, never their own min-content,
+           so a row that can shrink lays out at the rung's width instead of past it. */
+        grid-template-columns: minmax(0, 1fr);
     }
 
     /* THE LIVE-BEHIND LAYER CONTRACT. `<Dialog :modal="false">` is reka's own non-modal arm
@@ -98,7 +117,9 @@
      * and the one thing the library owes it is a band: a sheet sharing the page's
      * interactive layer must never cover persistent dock chrome. There is no second mode
      * enum for this, and the previous family's `mode="live-behind"` (which bundled
-     * `modal:false` with a stage and a ladder default) is not replaced by another name. */
+     * `modal:false` with a stage and a ladder default) is not replaced by another name.
+     * On touch the page's scroll holds still while such a sheet is open, and its pointer
+     * events stay the page's (`useOverlayOutside`). */
     :where([data-slot="sheet-content"][data-modal="false"]) {
         z-index: calc(var(--z-dock) - 1);
     }
@@ -112,6 +133,20 @@
         touch-action: none;
     }
 
+    /* A scroller inside the header ends the header's `none` (Pointer Events read
+       `touch-action` only up to the nearest scroll container), so a gesture begun on
+       it, a tab strip whose tabs run past it, went to the browser: it cancelled a top
+       or bottom sheet's drag, and a vertical swipe scrolled the page behind a side
+       sheet. Every box in the header pans sideways only. A box that does not scroll
+       still reads the header's `none`; a strip that scrolls keeps its sideways pan and
+       passes no vertical swipe on. In a top or bottom sheet the vertical drag stays
+       the sheet's; in a side sheet the strip's pan takes the drag's axis, and the
+       sheet drags from the grip or from the header beside the strip. A box in the
+       header that scrolls vertically (a list, a textarea) does not scroll by touch. */
+    :where([data-slot="sheet-content"][data-detents] [data-slot="dialog-header"] *) {
+        touch-action: pan-x;
+    }
+
     :where([data-slot="sheet-content"][data-dragging]) {
         cursor: grabbing;
         user-select: none;
@@ -122,14 +157,25 @@
      * graded sampler with the scrollport. */
     :where([data-slot="sheet-content"] > [data-slot="sheet-content-region"]) {
         display: grid;
+        /* THE REGION IS THE SHEET'S WIDTH. An implicit `auto` column takes the widest
+           child's min-content, so a narrow sheet (a side rung, a phone) grew a region
+           wider than itself and cut the overhang at its paint containment. A `0` floor
+           lets every row reflow to the sheet instead. */
+        grid-template-columns: minmax(0, 1fr);
         align-content: start;
         gap: var(--space-body);
     }
 
     :where([data-slot="sheet-content"][data-scroll] > [data-slot="sheet-content-region"]) {
         min-block-size: 0;
-        max-block-size: calc(100dvh - 2 * var(--space-family));
+        max-block-size: calc(
+            100dvh - var(--space-family) - var(--_sheet-pad-end)
+        );
         overflow-y: auto;
+        /* A wheel or a swipe that reaches the end of the scrolled region stops there and
+           leaves the page, which no lock holds under a `modal={false}` sheet a mouse
+           opened. */
+        overscroll-behavior: contain;
     }
 
     :where(
@@ -186,16 +232,39 @@
         align-content: end;
         min-block-size: 0;
         gap: var(--space-body);
+        /* The region stands the ring's reach into the plate's padding and pads itself by
+           as much: every row keeps its place, and the body's own reach (below) stays inside
+           the region's padding box, so nothing overflows the region. */
+        padding-inline: var(--_sheet-ring-reach);
+        margin-inline: calc(-1 * var(--_sheet-ring-reach));
     }
 
+    /* With `scroll` the region is a scroller too, and the same block-axis law holds for it. */
+    :where(
+        [data-slot="sheet-content"][data-detents][data-scroll] > [data-slot="sheet-content-region"]
+    ) {
+        overflow-x: hidden;
+    }
+
+    /* The body scrolls on the block axis only. Beside `overflow-y: auto` an unset
+     * `overflow-x` computes to `auto`, so a body a few pixels wider than the region
+     * scrolled sideways; `hidden` clips it and gives the reader nothing to scroll. The
+     * clip would cut a focus ring at the body's inline edge, so the body stands the ring's
+     * reach into the region's padding and pads itself by as much: the content keeps its
+     * place and the ring stays inside the clip. A body that sets its own inline padding
+     * keeps this margin, so it sets `margin-inline` beside it to keep its content where
+     * its padding puts it. */
     :where(
         [data-slot="sheet-content"][data-detents]
             > [data-slot="sheet-content-region"]
             > :not([data-slot="dialog-header"]):not([data-slot="dialog-footer"])
     ) {
         min-block-size: 0;
+        overflow-x: hidden;
         overflow-y: auto;
         overscroll-behavior: contain;
+        padding-inline: var(--_sheet-ring-reach);
+        margin-inline: calc(-1 * var(--_sheet-ring-reach));
     }
 
     /* THE SEAM. A pinned row over a scrolling one needs its bound drawn, or the content
@@ -247,7 +316,8 @@
      * SCOPED OFF THE DETENTED ARM, by the plate's own law that a gutter reserved against a
      * button that is not there is dead inline space. On a detented sheet the ✕ shares its
      * row with the 44px grip handle above the region, so it never reaches the header at all;
-     * reserving 52px there would be dead space on every rung. */
+     * reserving 52px there would be dead space on every rung. A bottom sheet's leading header
+     * shares the ✕'s row, and reserves the same gutter there (THE SHARED ROW, below). */
     :where([data-slot="sheet-content"]:not([data-detents]):has([data-slot="dialog-close"]))
         :where([data-slot="dialog-header"]) {
         /* Touch-target-derived, series-EXEMPT (sizing.css §1.1's stated exception) — the
@@ -255,6 +325,15 @@
          * below 44 at mobile. The plate names the identical geometry for the identical
          * reason. */
         padding-inline-end: calc(var(--touch-target) + var(--space-atom));
+    }
+
+    /* THE ✕ ON ITS OWN RUNG. Where the ✕ shares the header's row (a sheet with no grip, a
+     * bottom sheet's shared row), a positioned child of the region (a `position: relative`
+     * header, a sticky title) paints over it later in tree order, so part of its face did
+     * not take the press. One rung above the region: the whole 44px face is the button's.
+     * Where the grip has a row of its own the rung changes nothing. */
+    :where([data-slot="sheet-content"]) > :where([data-slot="dialog-close"]) {
+        z-index: 2;
     }
 
     /* ── THE GRIP ──────────────────────────────────────────────────────────────────────
@@ -325,6 +404,96 @@
         }
     }
 
+    /* ── THE SHARED ROW ────────────────────────────────────────────────────────────────
+     *
+     * A bottom sheet's header shares the ✕'s row: the title at the start, the ✕ at the end,
+     * the grip over the middle. The grip's own 44px row above the region put the title
+     * 64px down the sheet (56 on a phone) before a line of it showed. Here the handle
+     * leaves the grid for the plate's top padding, the region starts at the content's top
+     * where the ✕ does, and the header reserves the ✕'s gutter as a sheet with no grip
+     * does. A title that leads the header sits centred on the ✕'s 44px row. The header
+     * drags as the grip does, so the two are one drag surface from the edge down.
+     *
+     * Only for the header the region pins, its first child, only while it shows, and only
+     * while the region does not scroll. A header inside a block of the site's own scrolls
+     * with that block, and a header in a region that scrolls (`scroll`) scrolls with the
+     * region; either way the rows would pass under the ✕, so that sheet keeps the grip's
+     * row, as a sheet with no header does. A selector cannot see whether a box renders, so
+     * "shows" is read from the markup: not the class `sr-only` or `hidden` (Tailwind's), not
+     * the `hidden` attribute, and not an inline `display: none` (`v-show`). A header a site
+     * hides with a class of its own still takes the row.
+     *
+     * The four rules key on the one `:has()` below, so an engine without `:has()` drops all
+     * four and the sheet keeps the grip's row whole. The floor (below) still counts the 44px
+     * row, which is the ✕'s row here. */
+    :where(
+        [data-slot="sheet-content"][data-detents][data-side="bottom"]:not([data-scroll]):has(
+            > [data-slot="sheet-content-region"]
+                > [data-slot="dialog-header"]:first-child:not(
+                        .sr-only,
+                        .hidden,
+                        [hidden],
+                        [style*="display: none"]
+                    )
+        )
+    ) {
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    :where(
+        [data-slot="sheet-content"][data-detents][data-side="bottom"]:not([data-scroll]):has(
+            > [data-slot="sheet-content-region"]
+                > [data-slot="dialog-header"]:first-child:not(
+                        .sr-only,
+                        .hidden,
+                        [hidden],
+                        [style*="display: none"]
+                    )
+        )
+            > [data-slot="sheet-detent-handle"]
+    ) {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline: 0;
+        min-block-size: 0;
+        block-size: var(--space-family);
+    }
+
+    /* The ✕'s gutter, as above: touch-target-derived and series-exempt. */
+    :where(
+        [data-slot="sheet-content"][data-detents][data-side="bottom"]:not([data-scroll]):has(
+            > [data-slot="sheet-content-region"]
+                > [data-slot="dialog-header"]:first-child:not(
+                        .sr-only,
+                        .hidden,
+                        [hidden],
+                        [style*="display: none"]
+                    )
+        )
+            > [data-slot="sheet-content-region"]
+            > [data-slot="dialog-header"]:first-child
+    ) {
+        padding-inline-end: calc(var(--touch-target) + var(--space-atom));
+    }
+
+    /* `1lh` is the title's own line, so its middle meets the ✕'s at any type size. */
+    :where(
+        [data-slot="sheet-content"][data-detents][data-side="bottom"]:not([data-scroll]):has(
+            > [data-slot="sheet-content-region"]
+                > [data-slot="dialog-header"]:first-child:not(
+                        .sr-only,
+                        .hidden,
+                        [hidden],
+                        [style*="display: none"]
+                    )
+        )
+            > [data-slot="sheet-content-region"]
+            > [data-slot="dialog-header"]:first-child
+            > [data-slot="dialog-title"]:first-child
+    ) {
+        margin-block-start: max(0px, (var(--touch-target) - 1lh) / 2);
+    }
+
     /* ── THE GRADED EDGE — BESIDE THE SURFACE, NEVER INSIDE IT ─────────────────────────
      *
      * One fixed 34px backdrop sample is mask-graded from 13/40 opacity at the viewport-facing
@@ -356,6 +525,11 @@
      * geometry read in JS. The surface stays a non-sampler, as its own comment always claimed. */
     :where([data-slot="sheet-content"]) {
         anchor-name: --glass-sheet-edge;
+    }
+
+    /* One opacity for the plate and its sampler: the site's fade, times glass's inline. */
+    :where([data-slot="sheet-content"], [data-slot="glass-graded-halo"]) {
+        opacity: var(--sheet-fade);
     }
 
     :where([data-slot="sheet-content"][data-surface="glass"]) {
@@ -477,6 +651,41 @@
         bottom: 0;
     }
 
+    /* A top or bottom sheet with no rungs is as tall as its content and never taller than
+       the screen: past that its region scrolls inside it, and the sheet's edge, its ✕ and
+       its first row stay on the screen. A bottom sheet stops under the top safe-area inset,
+       as its full rung does. */
+    :where(
+        [data-slot="sheet-content"][data-side="top"]:not([data-detents]),
+        [data-slot="sheet-content"][data-side="bottom"]:not([data-detents])
+    ) {
+        display: flex;
+        flex-direction: column;
+        max-block-size: 100dvh;
+    }
+    :where([data-slot="sheet-content"][data-side="bottom"]:not([data-detents])) {
+        max-block-size: calc(100dvh - env(safe-area-inset-top, 0px));
+    }
+    /* The region is the scroller, and it scrolls across the plate's whole padding box: it
+       stands out by the plate's padding and pads itself by as much, so every row keeps its
+       place, and what reaches into that padding (a control's focus ring, a row that bleeds
+       to the plate's edge) stays inside the scroller, as the detented arm's region stands
+       the ring's reach. A sheet whose content fits paints as before. `scroll` keeps its own
+       bound. */
+    :where(
+        [data-slot="sheet-content"][data-side="top"]:not([data-detents]):not([data-scroll])
+            > [data-slot="sheet-content-region"],
+        [data-slot="sheet-content"][data-side="bottom"]:not([data-detents]):not([data-scroll])
+            > [data-slot="sheet-content-region"]
+    ) {
+        min-block-size: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        margin: calc(-1 * var(--space-family));
+        padding: var(--space-family);
+    }
+
     /* Left/right sheets span the full height, 3/4 width, capped at the sm bound. */
     :where([data-slot="sheet-content"][data-side="left"]) {
         top: 0;
@@ -531,33 +740,65 @@
      * absent from this sum by intent), the body still keeps one line, and the rungs above the
      * chrome are untouched.
      *
-     * `0` remains legal as the DISMISSAL endpoint: the rung scalar still resolves onto it, the
-     * engine still requests the close, and the exit is the unmount — never a shrinking clipped
-     * box. The INLINE axis takes no floor this round; a narrow side rung clips along a
-     * different axis and rides the sheet family's next π. */
+     * `0` remains legal as the DISMISSAL endpoint: the rung scalar still resolves onto it and
+     * the engine still requests the close. Below the floor the box stops shrinking, so the
+     * plate slides by the difference instead: what shows of it is always the rung's share of
+     * the viewport, and at 0 it is wholly past the edge when it unmounts, on every route
+     * that closes it. The INLINE axis takes no floor: a narrow side rung lays its rows out
+     * at the rung's width (the region's `minmax(0, 1fr)` column), and a row with a fixed
+     * minimum wider than the rung is still cut at the plate's paint containment.
+     *
+     * On the way in the box takes the rung it opens to on its first frame
+     * (`--_detent-size`, written beside the scalar) and the same slide carries it in from
+     * past the edge, and on the way out back past it at the size it stands at: a transform
+     * the compositor runs (`detents/travel.ts`), with the scalar held at that size, so the
+     * head and the actions travel with the plate and the box never shrinks as it leaves.
+     * Unwritten, the size is the scalar. */
     :where(
         [data-slot="sheet-content"][data-detents][data-side="bottom"],
         [data-slot="sheet-content"][data-detents][data-side="top"]
     ) {
-        block-size: calc(clamp(0, var(--detent-t), 1) * 100dvh);
-        min-block-size: calc(
-            /* the plate: its own padding, and the one inner edge it draws */ 2 *
-                var(--space-family) + var(--sheet-seam-width) +
-                /* the grip's operable row */ var(--touch-target) +
+        --_sheet-size: calc(
+            clamp(0, var(--_detent-size, var(--detent-t)), 1) * 100dvh
+        );
+        block-size: var(--_sheet-size);
+        --_sheet-floor: calc(
+            /* the plate: its own padding (a flush bottom plate's foot holds the home
+               bar's too), and the one inner edge it draws */
+                var(--space-family) + var(--_sheet-pad-end) +
+                var(--sheet-seam-width) +
+                /* the grip's operable row, or the ✕'s row a header shares */
+                var(--touch-target) +
                 /* the region's two gutters */ 2 * var(--space-body) +
                 /* the crown's seam — its content yields, its rule does not */
                 var(--space-body) + var(--sheet-seam-width) + /* the body's last line */
                 1lh + /* the footer's seam, and an action at least operable */
                 var(--space-body) + var(--sheet-seam-width) + var(--touch-target)
         );
+        min-block-size: var(--_sheet-floor);
         max-block-size: 100dvh;
+        --_sheet-below-floor: max(
+            0px,
+            max(var(--_sheet-floor), var(--_sheet-size)) -
+                clamp(0, var(--detent-t), 1) * 100dvh
+        );
+    }
+    /* A bottom sheet at its full rung stops under the top safe-area inset (a phone's status
+       bar or notch, on a page with `viewport-fit=cover`), so its grip and head stay clear
+       of it. Elsewhere the inset is 0 and the full rung is the viewport's height. */
+    :where([data-slot="sheet-content"][data-detents][data-side="bottom"]) {
+        translate: 0 var(--_sheet-below-floor);
+        max-block-size: calc(100dvh - env(safe-area-inset-top, 0px));
+    }
+    :where([data-slot="sheet-content"][data-detents][data-side="top"]) {
+        translate: 0 calc(-1 * var(--_sheet-below-floor));
     }
 
     :where(
         [data-slot="sheet-content"][data-detents][data-side="left"],
         [data-slot="sheet-content"][data-detents][data-side="right"]
     ) {
-        width: calc(clamp(0, var(--detent-t), 1) * 100dvw);
+        width: calc(clamp(0, var(--_detent-size, var(--detent-t)), 1) * 100dvw);
         max-width: 100dvw;
         height: 100%;
     }
@@ -567,8 +808,9 @@
      * on the two INNER edges only (PROPORTION:233 binds room to "dialog, sheet, drawer" by
      * name; the anchored edges are flush with the viewport and take no corner). */
     :where([data-slot="sheet-content"]) {
+        --_sheet-pad-end: var(--space-family);
         padding-inline: var(--space-family);
-        padding-block: var(--space-family);
+        padding-block: var(--space-family) var(--_sheet-pad-end);
     }
 
     :where([data-slot="sheet-content"][data-side="top"]) {
@@ -586,5 +828,30 @@
     :where([data-slot="sheet-content"][data-side="right"]) {
         border-start-start-radius: var(--radius-3xl);
         border-end-start-radius: var(--radius-3xl);
+    }
+
+    /* A plate flush with the viewport's edge (`data-flush`, read by the sheet as it opens
+     * and as the viewport moves it) squares the two corners on that edge. A plate set in
+     * from its edge keeps all four. A plate rung rounds every corner with a class, so these
+     * rules carry the attributes' weight rather than `:where()`'s. */
+    [data-slot="sheet-content"][data-flush][data-side="top"] {
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+    }
+    [data-slot="sheet-content"][data-flush][data-side="bottom"] {
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+        /* The home bar: the last row clears the bottom safe-area inset (0 where there is
+           none). A sheet set in above the edge already clears it. The detented floor and
+           the scrolled region's bound read the same foot, so a low rung keeps its head. */
+        --_sheet-pad-end: calc(var(--space-family) + env(safe-area-inset-bottom, 0px));
+    }
+    [data-slot="sheet-content"][data-flush][data-side="left"] {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+    }
+    [data-slot="sheet-content"][data-flush][data-side="right"] {
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
     }
 }

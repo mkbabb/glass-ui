@@ -25,7 +25,8 @@ export interface CanvasVisibilityDeps {
     canvas: HTMLCanvasElement;
     suspend: (reason: CanvasSuspendReason) => void;
     resume: (reason: CanvasSuspendReason) => void;
-    resize: () => void;
+    /** Size the backing; `observed` is a ResizeObserver's layout box, read with no layout. */
+    resize: (observed?: { w: number; h: number }) => void;
     wake: () => void;
     isArmed: () => boolean;
     hasHooks: () => boolean;
@@ -157,6 +158,7 @@ export function createCanvasVisibility(
     // via the ONE sizer. Built in `presize()` BEFORE the async device acquire so the
     // backing is sharp from frame 0 even while no GPU device exists yet.
     let ro: ResizeObserver | null = null;
+    let roDelivered = false;
     let presized = false;
     let settleRaf = 0;
     function presize(): void {
@@ -171,20 +173,28 @@ export function createCanvasVisibility(
         // a same-box reveal fires no RO tick — the double-rAF re-measures after layout.
         // This is the cure for the live intermittent arm-time stuck-300×150 race (the
         // DELTA-ASSAY §1 concentric+blob defect) that today only aurora survives.
+        // Once the observer has delivered a box it is the authority: a settle measure
+        // after it would read the transformed rect and undo it.
         if (typeof requestAnimationFrame !== "undefined") {
             settleRaf = requestAnimationFrame(() => {
                 settleRaf = 0;
-                if (deps.isDisposed()) return;
+                if (deps.isDisposed() || roDelivered) return;
                 deps.resize();
                 settleRaf = requestAnimationFrame(() => {
                     settleRaf = 0;
-                    if (!deps.isDisposed()) deps.resize();
+                    if (!deps.isDisposed() && !roDelivered) deps.resize();
                 });
             });
         }
+        // The observer sizes from the layout box it delivers, which it reads before any
+        // transform and without a layout read of its own, so a canvas inside a scaled
+        // ancestor (an entrance pose) is sized for its laid-out box.
         if (typeof ResizeObserver !== "undefined" && !ro) {
-            ro = new ResizeObserver(() => {
-                if (!deps.isDisposed()) deps.resize();
+            ro = new ResizeObserver((entries) => {
+                if (deps.isDisposed()) return;
+                const box = entries?.[entries.length - 1]?.contentRect;
+                roDelivered = true;
+                deps.resize(box ? { w: box.width, h: box.height } : undefined);
             });
             ro.observe(canvas);
         }
@@ -241,9 +251,9 @@ export function createCanvasVisibility(
     // ── One-shot cold-first-visible entrance bloom ────────────────────
     // A ONE-SHOT `data-substrate-reveal` ATTRIBUTE the CANVAS-targeted CSS
     // `@keyframes substrate-reveal-bloom` (viz-reveal.css) reads to ramp
-    // `filter: brightness()/saturate()` from a dim floor, OVERSHOOT past 1.0 on the
-    // `--ease-cartoon-punch` linear() curve (opacity clamps at 1.0 — only filter:
-    // brightness CAN overshoot), then settle to the canvas's own no-resting-filter
+    // `filter: brightness()/saturate()` up to the keyframe's lit peak (its 55% stop,
+    // on a monotone `--ease-out`; opacity clamps at 1.0 — only filter: brightness CAN
+    // rise past 1), then settle to the canvas's own no-resting-filter
     // rest (FIELD bloom, the canvas rect stays scale(1) — no box-zoom gutter).
     // Compositor-only (EFFECTS-channel,  P1). Fires at FIRST-VISIBLE (a
     // dedicated one-shot IntersectionObserver), NEVER at arm() — a viz arming while
@@ -256,6 +266,20 @@ export function createCanvasVisibility(
     let revealFired = false;
     let revealIo: IntersectionObserver | null = null;
     let revealRaf = 0;
+    // The canvas waits at opacity 0 for its entrance (`data-substrate-reveal-held`,
+    // viz-reveal.css), set here before any frame is drawn, so the frames painted before
+    // the first-visible callback never show at full strength ahead of the fade.
+    let holdsReveal =
+        deps.revealBloom &&
+        !deps.isReducedMotion() &&
+        typeof canvas.setAttribute === "function" &&
+        typeof canvas.removeAttribute === "function";
+    if (holdsReveal) canvas.setAttribute("data-substrate-reveal-held", "");
+    function releaseReveal(): void {
+        if (!holdsReveal) return;
+        holdsReveal = false;
+        canvas.removeAttribute("data-substrate-reveal-held");
+    }
     function fireRevealBloom(): void {
         if (revealFired) return;
         revealFired = true;
@@ -264,10 +288,16 @@ export function createCanvasVisibility(
         if (deps.isDisposed() || typeof canvas.setAttribute !== "function")
             return;
         canvas.setAttribute("data-substrate-reveal", "");
+        releaseReveal();
     }
     function armRevealBloom(): void {
-        if (!deps.revealBloom || revealFired || deps.isReducedMotion()) return;
+        if (!deps.revealBloom || revealFired) return;
         if (typeof canvas.setAttribute !== "function") return;
+        if (deps.isReducedMotion()) {
+            // No entrance runs under reduced motion: the canvas shows from its first frame.
+            releaseReveal();
+            return;
+        }
         // Gate the bloom on the FIRST-VISIBLE transition. A dedicated one-shot IO at the
         // real viewport edge (threshold 0, no pre-warm margin), distinct from the
         // park IO (which pre-warms at 256px). On the first intersection it fires + self-
@@ -309,6 +339,7 @@ export function createCanvasVisibility(
         unbindIntersectionPark();
         revealIo?.disconnect();
         revealIo = null;
+        releaseReveal();
         ro?.disconnect();
         ro = null;
     }

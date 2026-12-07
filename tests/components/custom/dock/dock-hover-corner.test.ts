@@ -64,8 +64,8 @@ describe("U/B8r I-3: the two-cell collapsed dock is not drawn as a circle", () =
     it("a finite-shape collapsed dock with a persistent control beside a summary keeps the bar corner", () => {
         expect(morph).toMatch(
             // W-I.8 R-1 (RU-9), restated: keyed on the posture class alone; the 16 px bar
-            // corner is 6dc977fe2's (`--radius-pill`).
-            /\.glass-dock\.collapsed:not\(\.vertical\):not\(\.shape-pill\):has\(\.dock-persistent\):has\(\s*\.dock-layer--summary:not\(:empty\)\s*\)\s*\{\s*border-radius:\s*var\(--radius-pill\);/,
+            // corner is 6dc977fe2's (`--radius-pill`), on 11.1.2's root attributes.
+            /\.glass-dock\.collapsed:not\(\.vertical\):not\(\.shape-pill\)\[data-persistent\]\[data-summary\]\[data-summary="filled"\]\s*\{\s*border-radius:\s*var\(--radius-pill\);/,
         );
     });
 

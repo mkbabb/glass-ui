@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "vue";
 import type { PointerDownOutsideEvent } from "../_shared/interaction";
 import type { FloatingPlacementProps } from "../_shared/overlay";
+import { useLeavingPopper } from "../_shared/overlay/leaving-popper";
 
 export interface SelectContentProps extends FloatingPlacementProps {
     class?: HTMLAttributes["class"];
@@ -11,6 +12,7 @@ export interface SelectContentEmits {
     closeAutoFocus: [event: Event];
     escapeKeyDown: [event: KeyboardEvent];
     pointerDownOutside: [event: PointerDownOutsideEvent];
+    leaveFinished: [];
 }
 </script>
 
@@ -24,7 +26,14 @@ import {
 } from "reka-ui";
 import SelectScrollButton from "./SelectScrollButton.vue";
 import { cn } from "../_shared/class-names";
-import { useDockParticipation, useSheetWidth } from "../_shared/overlay";
+import {
+    outsideAttrs,
+    restingAnchor,
+    useDockParticipation,
+    useExitPress,
+    useLeaveFinished,
+    useOverlayOutside,
+} from "../_shared/overlay";
 import { injectSelectOpenInput } from "./openInput";
 
 defineOptions({
@@ -55,20 +64,24 @@ const selectRoot = injectSelectRootContext(null);
 /* THE SHEET FORM (U/B7 D-6). Below 30rem (`useSheetWidth`) a listbox anchored to a
  * trigger has no width to grow into and covers what the reader was choosing for, so
  * it opens as a bottom sheet: anchored to a virtual edge at the foot of the viewport,
- * opening upward, at full width, on the opaque rung; the anchored form keeps glass.
+ * opening upward, at full width, on the firm plate; the anchored form keeps the
+ * floating plate. On touch, at any width, its outside takes the touch and the page
+ * behind it holds still (`useOverlayOutside`).
  * The reference reads the viewport on every call, so a resize or a URL-bar retraction
  * re-anchors it through floating-ui's own update. */
-const sheet = useSheetWidth(() => selectRoot?.open.value ?? false);
+const { sheet, layer: outsideLayer } = useOverlayOutside(
+    () => selectRoot?.open.value ?? false,
+);
 const viewportFoot = {
     getBoundingClientRect: () =>
         new DOMRect(0, window.innerHeight, document.documentElement.clientWidth, 0),
 };
 
-/* Body scroll stays free (U/B7 D-2). reka's lock writes `overflow: hidden` onto
- * `body`; under a root whose overflow is not `visible` that turns `body` into the
- * scroll container and drops every sticky ancestor, and the listbox with it, to
- * its in-flow position. The viewport inside the plate holds its own scroll and
- * contains overscroll, so the page behind it does not move. */
+/* reka's body lock stays off. It writes `overflow: hidden` onto `body`; under a root
+ * whose overflow is not `visible` that turns `body` into the scroll container and drops
+ * every sticky ancestor, and the listbox with it, to its in-flow position. On touch the
+ * root lock holds the page instead (`useOverlayOutside`); a list a mouse opened leaves
+ * the page free. */
 const rootAttrs = computed(() => ({
     ...attrs,
     position: "popper" as const,
@@ -76,7 +89,6 @@ const rootAttrs = computed(() => ({
     collisionPadding: 16,
     ...(sheet.value
         ? {
-              reference: viewportFoot,
               side: "top" as const,
               sideOffset: 0,
               align: "start" as const,
@@ -90,6 +102,8 @@ const rootAttrs = computed(() => ({
               alignOffset: props.alignOffset,
               avoidCollisions: true,
           }),
+    reference: leaving.reference.value,
+    inert: leaving.inert.value,
 }));
 /* The stamp comes from the ONE module now, not from a hand-copied attribute
    pair. The listbox PLATE stays #81's (`[data-slot="select-content"]`,
@@ -103,6 +117,36 @@ const rootAttrs = computed(() => ({
    ring back (`openInput.ts`). */
 const openInput = injectSelectOpenInput();
 
+/* The exit takes no press: once closed, the listbox stops blocking the page and a press
+   that began after the close dismisses nothing, so its trigger reopens it mid-exit
+   (`_shared/overlay/exit-press.ts`). */
+const exitPress = useExitPress(
+    () => selectRoot?.open.value ?? false,
+    () => true,
+);
+/* Once the exit has finished, the listbox says so (`_shared/overlay/leave-finished.ts`). */
+const leave = useLeaveFinished({
+    kind: "select",
+    open: () => selectRoot?.open.value ?? false,
+    emit: () => emit("leaveFinished"),
+});
+function onPointerDownOutside(event: PointerDownOutsideEvent): void {
+    exitPress.letThrough(event);
+    emit("pointerDownOutside", event);
+}
+// A leaving list holds where it is and takes nothing (`_shared/overlay/leaving-popper.ts`).
+const leaving = useLeavingPopper({
+    open: () => selectRoot?.open.value ?? false,
+    anchor: () =>
+        sheet.value
+            ? viewportFoot
+            : ((attrs.reference as Element | undefined) ??
+              // Against the trigger at rest, so a press does not move the list.
+              restingAnchor(selectRoot?.triggerElement.value)),
+    trigger: () => selectRoot?.triggerElement.value,
+    content: () => document.getElementById(selectRoot?.contentId ?? ""),
+});
+
 const dock = useDockParticipation({
     // W-I.8 R-2 (C2-10): an open listbox holds the dock it was opened from.
     hold: () => selectRoot?.open.value ?? false,
@@ -114,6 +158,7 @@ const dock = useDockParticipation({
 
 <template>
     <RekaSelectPortal>
+        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
         <!--
       THE PLATE IS PRECOMPILED, and it has to be. Every rule that decides how this
       listbox looks and how tall it may grow — the collision bound, the overlay
@@ -127,11 +172,16 @@ const dock = useDockParticipation({
       correct (one scroll port, never nested).
     -->
         <RekaSelectContent
-            v-bind="{ ...rootAttrs, ...dock.portalAttrs.value }"
+            v-bind="{
+                ...rootAttrs,
+                ...dock.portalAttrs.value,
+                disableOutsidePointerEvents: exitPress.blockOutside.value,
+                ...leave.attrs,
+            }"
             data-reveal="menu"
             data-slot="select-content"
             :data-form="sheet ? 'sheet' : undefined"
-            :data-surface="sheet ? 'opaque' : undefined"
+            :data-plate="sheet ? 'firm' : undefined"
             :data-open-input="openInput?.input.value"
             :class="
                 cn(
@@ -141,9 +191,9 @@ const dock = useDockParticipation({
                     props.class,
                 )
             "
-            @close-auto-focus="emit('closeAutoFocus', $event)"
+            @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
             @escape-key-down="emit('escapeKeyDown', $event)"
-            @pointer-down-outside="emit('pointerDownOutside', $event)"
+            @pointer-down-outside="onPointerDownOutside"
             @keydown="openInput?.mark('keyboard')"
         >
             <SelectScrollButton direction="up" />

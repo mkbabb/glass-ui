@@ -1,5 +1,6 @@
 import { effectScope, nextTick, ref } from "vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { SpringProgress } from "@mkbabb/keyframes.js";
 import { useSpring } from "@glass/composables/motion";
 
 describe("useSpring", () => {
@@ -190,6 +191,67 @@ describe("useSpring", () => {
         expect(spring.isSettled.value).toBe(true);
 
         spring.dispose();
+    });
+
+    describe("the frame clock", () => {
+        // A frame clock the test runs by hand: each `frame(at)` fires the callbacks queued
+        // since the last one at that timestamp, and the spring sets out at 1000 ms.
+        let queue: FrameRequestCallback[] = [];
+        const frame = (at: number) => {
+            const run = queue;
+            queue = [];
+            for (const cb of run) cb(at);
+        };
+        beforeEach(() => {
+            queue = [];
+            const request = (cb: FrameRequestCallback): number => queue.push(cb);
+            vi.stubGlobal("requestAnimationFrame", request);
+            Object.defineProperty(window, "requestAnimationFrame", {
+                configurable: true,
+                writable: true,
+                value: request,
+            });
+            vi.spyOn(performance, "now").mockReturnValue(1000);
+        });
+        const options = { response: 0.4, dampingFraction: 0.8, respectReducedMotion: false };
+        /** The spring's value after frames `gaps` apart, the first at the set-out. */
+        const after = async (gaps: number[]) => {
+            const target = ref(0);
+            const spring = useSpring(target, options);
+            target.value = 100;
+            await nextTick();
+            let at = 1000;
+            frame(at);
+            for (const gap of gaps) frame((at += gap));
+            const value = spring.value.value;
+            spring.dispose();
+            queue = [];
+            return value;
+        };
+        /** The spring's own value `ms` after it set out. */
+        const analytic = (ms: number) => {
+            const s = new SpringProgress({ ...options, initial: 0, initialVelocity: 0 });
+            s.target = 100;
+            const value = s.tickDt(ms);
+            s.dispose();
+            return value;
+        };
+        const hz30 = 1000 / 30;
+
+        it("keeps the wall clock on a page painting at 30 or 45 Hz", async () => {
+            expect(await after(Array(9).fill(hz30))).toBeCloseTo(analytic(300), 9);
+            expect(await after(Array(9).fill(1000 / 45))).toBeCloseTo(analytic(200), 9);
+        });
+
+        it("covers at most one 30 Hz frame across a long frame", async () => {
+            // A 200 ms frame (a body that mounts, a table that renders) moves the spring as far
+            // as one 30 Hz frame does, and the rest of the motion follows it.
+            const steady = await after([hz30, hz30]);
+            const long = await after([hz30, 200]);
+            expect(steady).toBeGreaterThan(0);
+            expect(long).toBeCloseTo(steady, 9);
+            expect(long).toBeLessThan(analytic(233));
+        });
     });
 
     it("ignores null/undefined targets", async () => {

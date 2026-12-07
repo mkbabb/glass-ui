@@ -10,7 +10,9 @@
 // second velocity engine.
 //
 // THE NO-IDLE-COST CONTRACT (A10, challenge #2 R1). The rAF is DRAG-WINDOW-GATED:
-// `pointerdown` opens it, `pointerup`/`pointercancel` tears it DOWN. An idle atom
+// `pointerdown` opens it, `pointerup`/`pointercancel` tears it DOWN: the release of
+// the pointer that opened it, so another finger's lift does not end the drag's
+// smear. A press or a release with no pointer id ends as before. An idle atom
 // runs ZERO rAF. A unit fails if any rAF survives the release. This is the KISS
 // proof — liquid weight is an event-scoped compositor read, not a steady-state loop.
 //
@@ -177,8 +179,12 @@ export function useDragVelocity(
         lastPos = pos;
     }
 
+    // The pointer whose press opened the window.
+    let owner: number | null = null;
+
     function onPointerDown(e: PointerEvent): void {
         pointerActive = true;
+        owner = typeof e.pointerId === "number" ? e.pointerId : null;
         dragging.value = true;
         lastPos = axisOf() === "y" ? e.clientY : e.clientX;
         lastT = 0;
@@ -199,6 +205,7 @@ export function useDragVelocity(
 
     function teardown(): void {
         pointerActive = false;
+        owner = null;
         dragging.value = false;
         if (rafId) {
             cancelAnimationFrame(rafId);
@@ -215,8 +222,10 @@ export function useDragVelocity(
         setVar(0);
     }
 
-    function onPointerUp(): void {
+    function onPointerUp(e: Event): void {
         if (!pointerActive) return;
+        const id = (e as Partial<PointerEvent>).pointerId;
+        if (owner !== null && typeof id === "number" && id !== owner) return;
         teardown();
     }
 

@@ -60,9 +60,16 @@
            scroll inside; no edge fades on either axis. The truncation cue is the plate's
            terminal cut cap (run.css). */
         --dock-separator-height: calc(var(--dock-h, var(--size-icon-btn)) * 0.5);
-        /* The stagger knobs have no reader since the per-child stagger was deleted (R-3). */
-        --dock-stagger-window-size: 0.4;
-        --dock-stagger-step: 0.08;
+        /* The two faces' fade window: on a posture change the leaving face is gone by
+           this fraction of the travel and the entering face starts at one minus it
+           (capsule.css reads it; the carrier writes the faces' opacity, W-I.8 R-3).
+           [2026-11-23 · 11.1.2] ~~`--dock-stagger-window-size` and
+           `--dock-stagger-step`, the per-child onset knobs~~ deleted with the stagger. */
+        --dock-fade-window: 0.55;
+        /* The faces' cross-fade under reduced motion (layers.css): in place, nothing
+           travels, on a clock of 150 ms or less. The folded face's content fade takes it
+           too (GlassDock.vue). */
+        --dock-fade-reduced: 0.14s;
         /* The big-dock card-shell radius (default --radius-dock-card = --radius-3xl). */
         --dock-card-radius: var(--radius-dock-card);
         position: relative;

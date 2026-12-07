@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue";
-import { computed, nextTick, ref, watch } from "vue";
+import type { FunctionalComponent, HTMLAttributes } from "vue";
+import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { TooltipProvider as RekaTooltipProvider } from "reka-ui";
 import { cn } from "../_shared/class-names";
+import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip";
 import { sequenceWindow, type SequenceWindowPolicy } from "../deck";
 import { usePagerWorm } from "./worm";
 
@@ -60,8 +62,10 @@ export interface PagerDotsProps {
      */
     panelIds?: string[];
     /**
-     * Resolve a member's accessible name for the step announcement. With it the
-     * rail announces "Slide 3 of 8: Materials"; without it, "Slide 3 of 8".
+     * Name each member by what its dot opens. With it each dot is called
+     * "Materials, 3 of 8" and shows that name in a glass tooltip on hover, on keyboard
+     * focus and on a long press, and the rail announces "Slide 3 of 8: Materials";
+     * without it a dot is "Go to slide 3" and the rail announces "Slide 3 of 8".
      */
     slideLabel?: (index: number) => string;
     /** Announce the step in an owned polite region. Default true. */
@@ -222,9 +226,77 @@ function select(i: number, policy: SequenceWindowPolicy = "recentre"): void {
 }
 
 /** A pointer activation. The touched dot must not move under the pointer. */
-function press(i: number): void {
+function press(i: number, event: MouseEvent): void {
+    // A long press showed the dot's name; the click its lift sends goes nowhere. Only a
+    // click a pointer made (`detail` above 0) is that lift: a key's click (`detail` 0)
+    // always selects. The mark goes with every click, since a lift may send none.
+    const lift = pressNamed && event.detail > 0;
+    pressNamed = false;
+    if (lift) return;
     select(i, "nudge");
 }
+
+// A NAMED DOT SAYS WHERE IT GOES. With `slideLabel` each dot sits in a glass Tooltip and
+// carries its member's name; without it the rail renders what it always did, with no
+// tooltip nodes, and `Bare` stands in for the three wrappers. The name opens on a mouse
+// hover and on keyboard focus; the focus a tap leaves opens nothing
+// (`ignore-non-keyboard-focus`), and a touch or a pen opens no hover. On a touch screen a
+// long press shows the name while the finger stays down. The name sits off the rail's
+// line, above a row and to the left of a column (the other side when that one has no
+// room), so it never covers the next dot or takes its press. The plate keeps a 16 px
+// gutter from the screen's edge and wraps at the tooltip's inline cap.
+const Bare: FunctionalComponent = (_props, { slots }) => slots.default?.();
+Bare.inheritAttrs = false;
+const named = computed(() => typeof props.slideLabel === "function");
+function dotLabel(i: number): string {
+    return named.value
+        ? `${props.slideLabel!(i)}, ${i + 1} of ${count.value}`
+        : `Go to slide ${i + 1}`;
+}
+
+const NAME_PRESS_MS = 500;
+const NAME_PRESS_SLOP_PX = 10;
+const nameIndex = ref<number | null>(null);
+let namePressTimer: ReturnType<typeof setTimeout> | null = null;
+let namePressFrom: { x: number; y: number } | null = null;
+let pressNamed = false;
+
+function setNameOpen(i: number, open: boolean): void {
+    if (open) nameIndex.value = i;
+    else if (nameIndex.value === i) nameIndex.value = null;
+}
+function cancelNamePress(): void {
+    if (namePressTimer) clearTimeout(namePressTimer);
+    namePressTimer = null;
+    namePressFrom = null;
+}
+function onDotDown(i: number, event: PointerEvent): void {
+    pressIndex.value = i;
+    pressNamed = false;
+    cancelNamePress();
+    if (!named.value || event.pointerType === "mouse") return;
+    namePressFrom = { x: event.clientX, y: event.clientY };
+    namePressTimer = setTimeout(() => {
+        namePressTimer = null;
+        pressNamed = true;
+        nameIndex.value = i;
+    }, NAME_PRESS_MS);
+}
+function onDotMove(event: PointerEvent): void {
+    if (!namePressFrom) return;
+    const moved = Math.hypot(event.clientX - namePressFrom.x, event.clientY - namePressFrom.y);
+    if (moved > NAME_PRESS_SLOP_PX) cancelNamePress();
+}
+function onDotEnd(event: PointerEvent): void {
+    releasePress();
+    cancelNamePress();
+    if (pressNamed) nameIndex.value = null;
+    if (event.type === "pointercancel") pressNamed = false;
+}
+function onDotContextMenu(event: Event): void {
+    if (pressNamed) event.preventDefault();
+}
+onBeforeUnmount(cancelNamePress);
 
 // The hand's state, held where the paint is. The pips live in the bed layer and
 // the pointer is over a button in a different layer, so no CSS selector relates
@@ -376,37 +448,55 @@ const liveMessage = computed(() => {
         </div>
 
         <!-- THE INTERACTION LAYER — the transparent hit-targets. -->
-        <button
-            v-for="(i, k) in shown"
-            :key="i"
-            :ref="(el) => setDot(i, el as Element | null)"
-            type="button"
-            :role="pattern === 'group' ? undefined : 'tab'"
-            :aria-selected="pattern === 'group' ? undefined : i === activeIndex"
-            :aria-controls="
-                pattern === 'group' ? undefined : panelIds?.[i] || undefined
-            "
-            :aria-current="
-                pattern === 'group' && i === activeIndex ? 'true' : undefined
-            "
-            :aria-label="`Go to slide ${i + 1}`"
-            :tabindex="rovingTabindex(i)"
-            :data-active="i === activeIndex ? '' : undefined"
-            :data-edge="
-                (k === 0 && win.clippedStart) ||
-                (k === shown.length - 1 && win.clippedEnd)
-                    ? ''
-                    : undefined
-            "
-            data-slot="pager-dot"
-            class="pager-dot focus-ring"
-            @click="press(i)"
-            @pointerenter="hoverIndex = i"
-            @pointerleave="hoverIndex === i && (hoverIndex = null)"
-            @pointerdown="pressIndex = i"
-            @pointerup="releasePress"
-            @pointercancel="releasePress"
-        />
+        <!-- With `slideLabel` each dot names its slide in a Tooltip: on hover, on a focus the
+             keyboard gave it, and on a touch or pen press held half a second. Without it the
+             wrappers render nothing of their own. -->
+        <component :is="named ? RekaTooltipProvider : Bare" ignore-non-keyboard-focus>
+            <component
+                :is="named ? Tooltip : Bare"
+                v-for="(i, k) in shown"
+                :key="i"
+                :open="nameIndex === i"
+                @update:open="setNameOpen(i, $event)"
+            >
+                <component :is="named ? TooltipTrigger : Bare" as-child>
+                    <button
+                        :ref="(el) => setDot(i, el as Element | null)"
+                        type="button"
+                        :role="pattern === 'group' ? undefined : 'tab'"
+                        :aria-selected="pattern === 'group' ? undefined : i === activeIndex"
+                        :aria-controls="
+                            pattern === 'group' ? undefined : panelIds?.[i] || undefined
+                        "
+                        :aria-current="
+                            pattern === 'group' && i === activeIndex ? 'true' : undefined
+                        "
+                        :aria-label="dotLabel(i)"
+                        :tabindex="rovingTabindex(i)"
+                        :data-active="i === activeIndex ? '' : undefined"
+                        :data-edge="
+                            (k === 0 && win.clippedStart) ||
+                            (k === shown.length - 1 && win.clippedEnd)
+                                ? ''
+                                : undefined
+                        "
+                        data-slot="pager-dot"
+                        class="pager-dot focus-ring"
+                        @click="press(i, $event)"
+                        @pointerenter="hoverIndex = i"
+                        @pointerleave="hoverIndex === i && (hoverIndex = null)"
+                        @pointerdown="onDotDown(i, $event)"
+                        @pointermove="onDotMove"
+                        @pointerup="onDotEnd"
+                        @pointercancel="onDotEnd"
+                        @contextmenu="onDotContextMenu"
+                    />
+                </component>
+                <TooltipContent v-if="named" :side="vertical ? 'left' : 'top'">{{
+                    slideLabel!(i)
+                }}</TooltipContent>
+            </component>
+        </component>
 
         <!-- The step announcement's owned region. -->
         <span
@@ -468,8 +558,16 @@ const liveMessage = computed(() => {
         flex-direction: column;
     }
 
+    /* THE BED AND THE TARGETS SIZE BY ONE RULE. Both rows are the rail's flex rows on
+       the one gap, each cell `--pager-hit-cell` at rest and shrinking alike when the
+       rail's parent gives it less room than its cells, so a pip's centre stays its
+       target's centre and the rail stays inside the box it is given. A bed that kept
+       its cells while the targets shrank set the taps off their pips and ran the end
+       pips past the rail. */
     .goo-dot {
-        flex: 0 0 var(--pager-hit-cell);
+        flex: 0 1 var(--pager-hit-cell);
+        min-inline-size: 0;
+        min-block-size: 0;
         width: var(--pager-hit-cell);
         height: var(--pager-hit-cell);
         display: grid;
@@ -559,6 +657,9 @@ const liveMessage = computed(() => {
     .pager-dot {
         position: relative;
         z-index: 1;
+        flex: 0 1 var(--pager-hit-cell);
+        min-inline-size: 0;
+        min-block-size: 0;
         /* target ≡ cell, so the inset is identically zero and does not exist */
         width: var(--pager-hit-cell);
         height: var(--pager-hit-cell);
@@ -566,6 +667,7 @@ const liveMessage = computed(() => {
         border: 0;
         cursor: pointer;
         background: transparent;
+        -webkit-touch-callout: none;
     }
 
     /* THE RAIL IS ALIVE IN THE HAND. Rest, hover and press computed byte-identical

@@ -43,8 +43,14 @@ export type DprPolicy = number | ((box: { w: number; h: number }) => number);
 export function sizeBacking(
     canvas: HTMLCanvasElement,
     dprPolicy: DprPolicy,
+    observed?: { w: number; h: number },
 ): BackingSize {
-    const rect = canvas.getBoundingClientRect();
+    // A ResizeObserver's box is taken as delivered: no layout read, and the box before
+    // any transform.
+    const rect =
+        observed && observed.w > 0 && observed.h > 0
+            ? { width: observed.w, height: observed.h }
+            : canvas.getBoundingClientRect();
     let cw = rect.width;
     let ch = rect.height;
     let el = canvas.parentElement;

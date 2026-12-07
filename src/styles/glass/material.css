@@ -15,19 +15,14 @@
          (c) the pointer interaction-light hooks (the `--specular-*`
              `@property` channel mapped from the consumer's --mouse-x/--mouse-y
              write).
-       The five ladder rungs + `.glass-card` compose the material selector group, so
-       a Switch thumb, a glass Button, a Dialog,
-       and a Sheet all read as the SAME material without per-component wiring.
-
-       The `.glass-dock` SHELL is OUT of this group BY DESIGN — it hand-rolls a
-       parallel surface (its own `--glass-*-dock` family + a local rim) the dock arm
-       owns. The COHESION CONSEQUENCE is DELIBERATE: the dock shell carries NO shared
-       edge-gleam / moving-specular `::before` (retired the
-       `instrument-strip` engraved-bezel `::before` — the dock shell now has none).
-       Its controls carry none either (W-I.8 RU-94 as amended for R8-9: a dock
-       control's hover is one fill); they keep only `position: relative` above. So
-       the shell-without-gleam is a NAMED EXEMPTION, gated as `dock-shell-exempt` in
-       proof:glass-cohesion (the only exemption beside the legibility allowlist).
+       The five ladder rungs + `.glass-card` + the dock controls compose the
+       `position` group below. No light follows the pointer on any of them: a surface
+       is lit by its rim. The rungs and the glass Button keep a still, centred
+       `::before` that lights only while they hold a state (the state light, below).
+       The dock's controls carry none: they keep only `position: relative`, and a dock
+       control's hover and current are fills (W-I.8 RU-94 as amended for R8-9). The moving light is the opt-in `.glass-specular-track`'s alone,
+       which a site arms by name with `v-specular` on a large surface that is not a
+       control.
 
        The selector GROUP is the single source. Adding a surface to the band
        material is one comma-entry here, not a new opt-in class string. */
@@ -123,24 +118,87 @@
        dark, where the rim is the silhouette device. To compose the rim's COLOR (an
        accent tint), re-point the leg's own ink; do not rebuild the layer here. */
 
-    /* (a)+(c) The moving-specular `::before` catch-light — the iOS-26
-       illuminate-from-within behaviour. A masked radial-gradient glow rides the
-       surface at the pointer position (--mouse-x/--mouse-y → the typed
-       --specular-* channel). Folded VERBATIM from glass-specular-track.css so
-       there is exactly ONE specular source. */
-    .glass-wash::before,
-    .glass-quiet::before,
-    .glass-resting::before,
-    .glass-floating::before,
-    .glass-overlay::before,
-    .glass-card::before,
-    .glass-specular-track::before {
+    /* (a)+(c) The `::before` catch-light. Two hosts carry it. The opt-in
+       `.glass-specular-track`: a masked radial-gradient glow rides the surface at
+       the pointer position (--mouse-x/--mouse-y → the typed --specular-* channel).
+       And every rung and glass Button: the same disc, still and centred, the state
+       light (below). No rung, card or control carries the moving
+       light. The box, the ink and the blend are shared here.
+
+       The box is on each of them at all times, at opacity 0 with no state. A state
+       then fades the light in and its loss fades it out, on the transition below: a
+       `::before` made only while a state holds would be created and destroyed with the
+       state, and a box that has just been created has no opacity to tween from.
+
+       The glass Button joins as `.button.glass-capsule`, not as `.glass-capsule`,
+       which a chip and the segmented tabs' indicator carry too. It sits inside
+       `:where()` so it weighs one class like every other member here, and the armed
+       class's rules below still win on an armed surface. */
+    .glass-specular-track::before,
+    :is(
+            .glass-wash,
+            .glass-quiet,
+            .glass-resting,
+            .glass-floating,
+            .glass-overlay,
+            :where(.button.glass-capsule)
+        )::before {
         content: "";
         position: absolute;
         inset: 0;
         border-radius: inherit;
         pointer-events: none;
         z-index: 1;
+        /* The core is WARM-CREAM (L < 100% so the warm hue survives; an
+           `hsl(40 30% 100%)` would blow out to white), as a SINGLE-LEVEL oklab mix
+           toward the consumer data hue, because a color-mix endpoint that is itself a
+           color-mix drops the whole declaration in Safari.
+
+           LAYER ALPHA IS ACCENT-INVARIANT. The mix core is OPAQUE; the disc's 0.50 stop
+           alpha is re-authored onto it in a FLAT sibling token by relative colour
+           syntax (`oklch(from …)` — the house idiom, tokens/dark-arm.css), which
+           touches alpha only and never nests a color-mix inside a color-mix. Riding
+           the alpha on the cream ENDPOINT instead couples it to the accent: under
+           premultiplied interpolation the layer alpha becomes `0.5(1 − P) + P`, so any
+           data-hue surface would paint a heavier gleam. At the resting
+           `--glass-accent-strength: 0%` the core is `hsl(40 35% 92%)` and the stop
+           resolves exactly `/0.50`. */
+        --glass-specular-core: color-mix(
+            in oklab,
+            hsl(40 35% 92%),
+            var(--glass-accent) var(--glass-accent-strength)
+        );
+        --glass-specular-disc: oklch(from var(--glass-specular-core) l c h / 0.5);
+        /* `plus-lighter` (additive but HDR-clamped, Safari 16.4+), NOT
+           `screen` (a non-linear lightener that lifts the whole tile
+           toward white — the muddy-card defect). A non-supporting engine degrades to
+           a plain low-alpha warm overlay (the gleam composes normally — no blend, no
+           blowout), the no-workaround floor; NOT a `screen` fallback. */
+        mix-blend-mode: plus-lighter;
+        /* The state light's paint: the disc centred and still, dark until a state
+           lights it. The armed class re-points all four below. */
+        background: radial-gradient(
+            ellipse var(--glass-specular-size, 36%) var(--glass-specular-size, 36%) at
+                50% 50%,
+            var(--glass-specular-disc) 0%,
+            transparent 70%,
+            transparent 100%
+        );
+        mask-image: radial-gradient(
+            ellipse var(--glass-specular-size, 36%) var(--glass-specular-size, 36%) at
+                50% 50%,
+            black 0%,
+            black 60%,
+            transparent 100%
+        );
+        /* The light rides the registered intensity (initial 0), so a box made on a
+           live host starts from 0 in WebKit, not from opacity 1. */
+        --specular-intensity: 0;
+        opacity: var(--specular-intensity);
+        transition: --specular-intensity var(--duration-fast, 0.2s) var(--ease-standard, ease-out);
+    }
+
+    .glass-specular-track::before {
         /* Map the consumer's pointer write onto the typed properties, ON THE
            PSEUDO. The `--mouse-x/--mouse-y` write lands on the HOST (inline
            style) as UNREGISTERED props that inherit down to this `::before`;
@@ -155,18 +213,14 @@
            longer defeated by a floor. Hover/active lift it through the same
            cohort (the interaction-light state machine below).
 
-           The press-COUPLED magnitude (absorbs 13.5, soft-
-           gated by F5.1). The specular reads the ONE `--glass-btn-press-t` spring
-           drive (Button.vue / a dock control writes it off `useLiquidPress`), so on
-           RELEASE — after the binary CSS `:active` lets go — the gleam SETTLES with
-           the spring's alive overshoot (the press-swell returns) instead of snapping
-           to rest. Soft-gated: `--glass-btn-press-t` defaults 0 (property-regs.css),
-           so an unwired surface reads `max(rest, 0.16*0) = rest` byte-identical — no
-           hard F5.1 dependency. The `<number> * <number>` calc is engine-safe (NOT a
-           registered var nested in an hsl() alpha — the Chromium-computes-to-0 class
-           the `opacity` path deliberately avoids). The button's OWN active LERP
-           (the Button-owned active rule) still wins while pressed; this
-           carries the general release-settle beneath it. */
+           The press-COUPLED magnitude. The specular reads the ONE
+           `--glass-btn-press-t` spring drive, which an armed surface's own press
+           spring may write (`useLiquidPress`), so on RELEASE — after the binary CSS
+           `:active` lets go — the gleam SETTLES with the spring instead of snapping to
+           rest. `--glass-btn-press-t` defaults 0 (property-regs.css), so an unwritten
+           surface reads `max(rest, 0.16*0) = rest`. The `<number> * <number>` calc is
+           engine-safe (NOT a registered var nested in an hsl() alpha — the
+           Chromium-computes-to-0 class the `opacity` path deliberately avoids). */
         --specular-intensity: max(
             var(--glass-specular-intensity-rest, 0),
             calc(
@@ -180,35 +234,9 @@
            each gradient-box axis, an `ellipse` because `circle <percentage>` is invalid
            and dropped the whole layer) whose falloff reaches `/0` well INSIDE the plate
            (70%) — a tracked catch-light reading the surface near the lit edge, NEVER a
-           whole-surface wash. The core is genuinely WARM-CREAM (L < 100% so the warm hue
-           survives; an `hsl(40 30% 100%)` would blow out to white). The
-           `--specular-intensity` multiplier drives the layer `opacity`, NOT a per-stop
-           alpha (a registered-`@property` var() nested in an hsl() alpha computes to 0 in
-           Chromium — the cross-engine-safe path).
-
-           TWO layers, ONE ink: the static top-seated rim glint (conic, masked to the rim
-           band below) + the live pointer-position disc (`--specular-x/y`, radial). The
-           ink is a SINGLE-LEVEL oklab mix — warm cream toward the consumer data hue —
-           because a color-mix endpoint that is itself a color-mix drops the whole
-           declaration in Safari.
-
-           LAYER ALPHA IS ACCENT-INVARIANT. The mix core is OPAQUE; the two stop alphas
-           (0.55 rim glint / 0.50 pointer disc) are re-authored onto it in two FLAT
-           sibling tokens by relative colour syntax (`oklch(from …)` — the house idiom,
-           tokens/dark-arm.css), which touches alpha only and never nests a color-mix
-           inside a color-mix. Riding the alpha on the cream ENDPOINT instead couples it
-           to the accent: under premultiplied interpolation the layer alpha becomes
-           `0.55(1 − P) + P` — 0.7525 at metal.css's shipped 45%, 0.676 at the card's
-           28% — so any data-hue surface would silently paint a heavier, lifted gleam,
-           and the disc's rest alpha would drift 0.50 → 0.55. At the resting
-           `--glass-accent-strength: 0%` the core is `hsl(40 35% 92%)` and the two stops
-           resolve exactly `/0.55` and `/0.50` — the shipped warm-cream floor. */
-        --glass-specular-core: color-mix(
-            in oklab,
-            hsl(40 35% 92%),
-            var(--glass-accent) var(--glass-accent-strength)
-        );
-        --glass-specular-disc: oklch(from var(--glass-specular-core) l c h / 0.5);
+           whole-surface wash. The `--specular-intensity` multiplier drives the layer
+           `opacity`, NOT a per-stop alpha (a registered-`@property` var() nested in an
+           hsl() alpha computes to 0 in Chromium — the cross-engine-safe path). */
         /* ONE layer: the pointer-tracked disc. The static conic rim glint, the cream
            hairline box-shadow and the 0.07 rest floor are STRUCK — three white legs on
            a pseudo whose whole job is the moving catch-light, and the plate already
@@ -223,7 +251,7 @@
             transparent 70%,
             transparent 100%
         );
-        /* Rest intensity is 0: an unwired plate paints NOTHING here. */
+        /* Rest intensity is 0: an armed surface paints nothing here until hovered. */
         opacity: var(--specular-intensity, 0);
         /* The disc's own-radius clip — the sole mask now the conic band is gone. */
         mask-image: radial-gradient(
@@ -233,41 +261,13 @@
             black 60%,
             transparent 100%
         );
-        /* `plus-lighter` (additive but HDR-clamped, Safari 16.4+), NOT
-           `screen` (a non-linear lightener that lifts the whole tile
-           toward white — the muddy-card defect). A non-supporting engine degrades to
-           a plain low-alpha warm overlay (the gleam composes normally — no blend, no
-           blowout), the no-workaround floor; NOT a `screen` fallback. */
-        mix-blend-mode: plus-lighter;
-        /* The moving-specular TRANSITION is NOT declared here. An idle/unwired
-           `::before` is STATIC (no interpolation track), so a bare glass rung / an
-           un-armed Card / a glass Button at rest attaches ZERO animation tracks (the
-           keyframes.js runtime counts 0 idle tracks, not 19). The transition rides
-           ONLY the WIRED + interactive surfaces — the opt-in scoped block below. */
+        /* The position legs of the transition ride the armed class alone (the block
+           below); a host that only carries the state light tweens its opacity and
+           nothing else. */
     }
 
-    /* The moving-specular transition is OPT-IN (the Card wire-or-omit
-       pattern, generalized). It attaches ONLY to a WIRED surface
-       (`.glass-specular-track` — Card emits it conditionally, the Slider thumb
-       composes it) OR to any glass surface under `:hover`/`:active` (the
-       pointer is present, so the interpolation is legitimately live). An idle/unwired
-       `.glass-floating` / `.glass-wash` / bare-rung `::before` carries NO transition
-       and thus NO keyframes.js track. The §6 register is PRESERVED (still
-       `--ease-standard` on the position-tracked + surface-opacity legs — H-motion §6
-       "position-tracked → --ease-standard"; only the SELECTOR scope changes). */
-    .glass-specular-track::before,
-    .glass-wash:hover::before,
-    .glass-wash:active::before,
-    .glass-quiet:hover::before,
-    .glass-quiet:active::before,
-    .glass-resting:hover::before,
-    .glass-resting:active::before,
-    .glass-floating:hover::before,
-    .glass-floating:active::before,
-    .glass-overlay:hover::before,
-    .glass-overlay:active::before,
-    .glass-card:hover::before,
-    .glass-card:active::before {
+    /* The moving-specular transition rides the armed surface only. */
+    .glass-specular-track::before {
         /* Smooth the position + intensity between pointer samples (the typed
            @property regs make the percentage stops interpolable). */
         transition:
@@ -275,12 +275,6 @@
             --specular-y var(--duration-fast, 150ms) var(--ease-standard, ease-out),
             opacity var(--duration-normal, 240ms) var(--ease-standard, ease-out);
     }
-    .dark .glass-wash::before,
-    .dark .glass-quiet::before,
-    .dark .glass-resting::before,
-    .dark .glass-floating::before,
-    .dark .glass-overlay::before,
-    .dark .glass-card::before,
     .dark .glass-specular-track::before {
         /* Softer over the deep canvas — `plus-lighter` still lifts on dark, so the
            `.dark` cohort runs a lower hover/active rung (tokens.css §specular-
@@ -299,39 +293,17 @@
         );
     }
 
-    /* (c) Interaction-light lockstep — hover/active lift the intensity in the
-       SAME rungs the scale-press squish keys off, so material-light fires in
-       lockstep with the press across every glass surface. Settles back on leave
+    /* (c) Hover/active lift the armed surface's intensity. Settles back on leave
        via the opacity transition above. */
-    .glass-wash:hover::before,
-    .glass-quiet:hover::before,
-    .glass-resting:hover::before,
-    .glass-floating:hover::before,
-    .glass-overlay:hover::before,
-    .glass-card:hover::before,
     .glass-specular-track:hover::before {
         --specular-intensity: var(--glass-specular-intensity-hover, 0.1);
     }
-    .glass-wash:active::before,
-    .glass-quiet:active::before,
-    .glass-resting:active::before,
-    .glass-floating:active::before,
-    .glass-overlay:active::before,
-    .glass-card:active::before,
     .glass-specular-track:active::before {
         --specular-intensity: var(--glass-specular-intensity-active, 0.16);
     }
 
-    /* Selected and dragged controls hold the same interaction lens used during
-       press. Semantics choose the state attribute; the material owns its paint. */
-    :is(
-            .glass-wash,
-            .glass-quiet,
-            .glass-resting,
-            .glass-floating,
-            .glass-overlay,
-            .glass-specular-track
-        ):is(
+    /* A selected or dragged armed surface holds the press intensity. */
+    .glass-specular-track:is(
             .is-active,
             .active,
             [data-active],
@@ -346,21 +318,72 @@
         --specular-intensity: var(--glass-specular-intensity-active, 0.16);
     }
 
-    /* Disabled glass keeps its neutral separating hairline but cannot wake the
-       interaction lens through hover, press, or retained state. Content ink is
-       untouched; each control continues to own its disabled legibility. */
+    /* A disabled armed surface cannot wake the light. */
+    .glass-specular-track:is(:disabled, [data-disabled], [aria-disabled="true"])::before {
+        --specular-intensity: var(--glass-specular-intensity-rest, 0);
+        transition: none;
+    }
+
+    /* The state light. A selected, checked, on, pressed, expanded or current rung
+       or glass Button lights the shared disc above, centred and still, at
+       `--glass-specular-intensity-active`. It reads no pointer position. Under hover
+       and press it fades to nothing on the same clock, so the pointer never brightens
+       a surface, and it returns on leave. It stays until selection is shown by fill
+       steps alone. */
     :is(
             .glass-wash,
             .glass-quiet,
             .glass-resting,
             .glass-floating,
             .glass-overlay,
-            .glass-specular-track
-        ):is(:disabled, [data-disabled], [aria-disabled="true"])::before {
-        --specular-intensity: var(--glass-specular-intensity-rest, 0);
+            :where(.button.glass-capsule)
+        ):not(.glass-specular-track):is(
+            .is-active,
+            .active,
+            [data-active],
+            [data-state="checked"],
+            [data-state="on"],
+            [aria-pressed="true"],
+            [aria-selected="true"],
+            [aria-expanded="true"],
+            [aria-current="page"]
+        )::before {
+        --specular-intensity: var(--glass-specular-intensity-active, 0.16);
+    }
+    /* Hover needs a pointer that hovers: on touch, `:hover` sticks to the last tapped
+       element, so an unfenced arm would hold the seat just tapped dark. The press
+       arm is outside the fence, as the Button's is. */
+    @media (hover: hover) {
+        :is(
+                .glass-wash,
+                .glass-quiet,
+                .glass-resting,
+                .glass-floating,
+                .glass-overlay,
+                :where(.button.glass-capsule)
+            ):not(.glass-specular-track):hover::before {
+            --specular-intensity: 0;
+        }
+    }
+    :is(
+            .glass-wash,
+            .glass-quiet,
+            .glass-resting,
+            .glass-floating,
+            .glass-overlay,
+            :where(.button.glass-capsule)
+        ):not(.glass-specular-track):active::before {
+        --specular-intensity: 0;
+    }
+    :is(
+            .glass-wash,
+            .glass-quiet,
+            .glass-resting,
+            .glass-floating,
+            .glass-overlay,
+            :where(.button.glass-capsule)
+        ):not(.glass-specular-track):is(:disabled, [data-disabled], [aria-disabled="true"])::before {
+        --specular-intensity: 0;
         transition: none;
     }
-
-    /* The press read is carried by the press squish + gleam lift on the ONE
-       `--glass-btn-press-t` drive (material gleam, above). */
 }

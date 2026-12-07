@@ -237,7 +237,7 @@ describe("W-CONTROL-BIT — the binary triad", () => {
         expect(register).toContain("var(--fill-selected)");
         // the spring vocabulary, not a bezier — liquid weight on the entrance
         expect(register).toContain(
-            "scale var(--spring-press-duration) var(--transition-liquid-spatial)",
+            "scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
         );
 
         for (const path of SHELL_SFCS) expect(markup(path)).not.toContain("v-if=\"state\"");

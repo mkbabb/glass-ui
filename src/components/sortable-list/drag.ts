@@ -365,11 +365,18 @@ export function createDragController(deps: DragControllerDeps): DragController {
             (t) => plate.follow(from.x + dx * t, from.y + dy * t),
             () => {
                 plate.plate.dataset.done = "";
-                // Removal is the dissolve clock's END, never a synchronous destroy. The
-                // timeout is a LEAK FENCE, not a fallback path: both routes run the same
-                // `retire`, and the class that needs it is an element detached before
-                // its transition can fire.
-                plate.plate.addEventListener("transitionend", retire, { once: true });
+                // Removal is the dissolve clock's END, never a synchronous destroy: the
+                // plate's own opacity, since the lift's legs that `land()` started end on
+                // the same press clock and can end while the fade still runs. The timeout
+                // is a LEAK FENCE, not a fallback path: both routes run the same `retire`,
+                // and the class that needs it is an element detached before its
+                // transition can fire.
+                const faded = (event: TransitionEvent): void => {
+                    if (event.target !== plate.plate || event.propertyName !== "opacity") return;
+                    plate.plate.removeEventListener("transitionend", faded);
+                    retire();
+                };
+                plate.plate.addEventListener("transitionend", faded);
                 setTimeout(retire, 400);
             },
         );

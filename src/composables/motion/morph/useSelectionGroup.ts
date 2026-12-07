@@ -11,6 +11,7 @@ import type { SelectionValue } from "../../../components/_shared/selection";
 // `useTabRovingFocus` imports `vue` only (engine-FREE + vueuse-FREE), so pulling it
 // into the `/motion-core`-eligible engine keeps the keyframes/vueuse fence.
 import {
+    revealInScroller,
     useTabRovingFocus,
     type TabActivation,
 } from "../../../components/tabs/composables/useTabRovingFocus";
@@ -38,8 +39,10 @@ import {
  *   • the ONE TRAVELING-INDICATOR WRITER — `useSelectionIndicator` (the
  *     center-anchored ResizeObserver measure), so the
  *     dock and tabs indicator is Safari-identical by construction;
- *   • the RECENTER CALL — `el.scrollIntoView({inline:'nearest', block:'nearest'})`
- *     on every select, so a selection past the fold pulls itself into view.
+ *   • the RECENTER CALL — on every select, and on every focus move of the roving
+ *     machine, the item's nearest scroll container scrolls it into view
+ *     (`revealInScroller`): the strip's own run when it has one, or else the pane or
+ *     the page it sits in. No scroller past that container moves.
  *
  * ROLE-PER-MODE rides the engine (the WAI-ARIA contract):
  *   • `radiogroup` — a single-select CHOOSER: `role="radio"` + `aria-checked`;
@@ -103,7 +106,7 @@ export interface UseSelectionGroupReturn<V extends SelectionValue = string> {
     isSelected: (value: V) => boolean;
     /**
      * Commit a selection at `idx` — writes the model (toggle in `multiple`),
-     * and recenters the item via `scrollIntoView`.
+     * and recenters the item in its nearest scroll container.
      */
     select: (value: V, idx: number) => void;
     /** The roving tabindex for option `idx` (`0` for the tabstop, `-1` else). */
@@ -195,12 +198,10 @@ export function useSelectionGroup<O extends SelectionOption>(
             model.value = value;
         }
 
-        // 's recenter FACILITY, fired here in the engine: a select
-        // past the fold pulls itself into view (native scroll, no measure loop).
-        buttonRefs.value[idx]?.scrollIntoView({
-            inline: "nearest",
-            block: "nearest",
-        });
+        // The recenter: a select past the fold pulls itself into view in its nearest
+        // scroll container.
+        const item = buttonRefs.value[idx];
+        if (item) revealInScroller(item);
     }
 
     // ── The roving machine (composed VERBATIM) ──

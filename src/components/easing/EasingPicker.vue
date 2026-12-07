@@ -550,6 +550,9 @@ onUnmounted(() => {
                 </Select>
             </div>
 
+            <!-- Once the Slider is at its floor, the term Select shrinks from its 9rem and
+                 its value ends in the trigger's ellipsis, so the row fits its 10rem floor
+                 on one line and the picker keeps one height in both modes. -->
             <div v-else class="flex min-w-40 flex-1 items-center gap-2">
                 <Slider
                     v-model="stepsModel"
@@ -563,7 +566,7 @@ onUnmounted(() => {
                     :model-value="term"
                     @update:model-value="(v) => (term = String(v) as JumpTerm)"
                 >
-                    <SelectTrigger aria-label="Jump term" class="w-36 shrink-0">
+                    <SelectTrigger aria-label="Jump term" class="w-36 min-w-0">
                         <SelectValue placeholder="Jump term" />
                     </SelectTrigger>
                     <SelectContent>

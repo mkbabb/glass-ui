@@ -8,7 +8,7 @@ import StoryCode from "../../chassis/code/StoryCode.vue";
 import SkeletonStage from "./skeleton.stage.vue";
 
 const snippet = `<script setup lang="ts">
-import { Skeleton } from "@mkbabb/glass-ui/skeleton";
+import { Skeleton } from "@mkbabb/glass-ui";
 <\/script>
 
 <template>

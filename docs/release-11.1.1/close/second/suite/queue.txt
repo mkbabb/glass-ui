@@ -1,0 +1,72 @@
+2026-11-24 02:36:11 ch-rel queued (disk 117G, inuse=11116603, load  39.22 53.42 62.54 )
+2026-11-24 03:25:28 ch-rel guard-rc=0 
+2026-11-24 03:25:29 ch-part-aa+ch-part-ab+ch-part-ac queued (disk 116G, inuse=11495643, load  107.30 79.42 84.34 )
+2026-11-24 04:10:03 ch-part-aa+ch-part-ab+ch-part-ac guard-rc=0 
+2026-11-24 04:10:03 ch-part-ad+ch-part-ae+ch-part-af queued (disk 112G, inuse=11945400, load  11.57 20.50 31.71 )
+2026-11-24 04:43:34 ch-part-ad+ch-part-ae+ch-part-af guard-rc=0 
+2026-11-24 04:43:34 ch-part-ag+ch-part-ah+ch-part-ai queued (disk 103G, inuse=12321268, load  15.75 26.53 29.09 )
+2026-11-24 05:19:05 ch-part-ag+ch-part-ah+ch-part-ai guard-rc=0 
+2026-11-24 05:19:05 ch-part-aj+ch-part-ak+ch-part-al queued (disk 100G, inuse=12761819, load  30.54 21.28 18.16 )
+2026-11-24 05:19:12 the first queue (PID 55532) and its guarded call for ch-part-aj..al (PID 56698) stopped by PID, to run WebKit next: the kernel zone grows about 650k an hour and reaches the guard's 13M refusal within about an hour
+2026-11-24 05:19:12 wk-proj+wk-rel queued (disk 100G, inuse=12761819, load  29.13 21.14 18.13 )
+2026-11-24 05:39:13 wk-proj+wk-rel guard-rc=143 
+2026-11-24 05:39:13 res-ch-n1+ch-part-aj+ch-part-ak+ch-part-al queued (disk 96G, inuse=, load  29.98 27.59 22.70 )
+2026-11-24 05:39:41 wk-proj+wk-rel ended rc=143: the orphan reaper's burst brake stopped it at 05:39:06 (zone +167,844 in 69 s to 13.24M, past the reaper's 13M brake; the guard admits to 16M since today), with 263 of wk-proj's tests read in its log and no report written; wk-rel never ran. Both run again after the queue.
+2026-11-24 10:28:32 wk-proj+wk-rel queued (disk 106G, inuse=14088733, load  16.81 16.50 10.26 )
+2026-11-24 10:49:33 wk-proj+wk-rel guard-rc=0 
+2026-11-24 10:49:33 res-aj+ch-part-ak+ch-part-al queued (disk 95G, inuse=14321093, load  9.61 10.59 11.97 )
+2026-11-24 10:49:37 queue4 (PID 15244), queue2 (PID 19625) and its guarded call for res-aj+ch-part-ak+ch-part-al (PID 80779) stopped by PID as res-aj+ch-part-ak+ch-part-al was queued; coarse-touch next
+2026-11-24 10:49:37 co-rel queued (disk 95G, inuse=14321093, load  9.16 10.48 11.92 )
+2026-11-24 13:30:10 res-aj+ch-part-ak+ch-part-al queued (disk 113G, inuse=1712, load  9.87 9.14 6.50 )
+2026-11-24 13:47:10 res-aj+ch-part-ak+ch-part-al guard-rc=0 
+2026-11-24 13:47:10 co-rel queued (disk 112G, inuse=1861, load  6.50 7.91 7.51 )
+2026-11-24 15:23:55 co-rel queued (disk 112G, inuse=1872, load  5.48 4.77 4.17 )
+2026-11-24 16:54:23 co-rel guard-rc=124 
+2026-11-24 16:54:23 co-part-aa+co-part-ab+co-part-ac queued (disk 112G, inuse=2001, load  30.16 18.61 11.01 )
+2026-11-24 19:13:38 co-rel: the lid reads closed; waiting
+2026-11-24 20:41:33 co-rel: the lid reads closed; waiting
+2026-11-24 22:08:15 co-rel: the lid reads open
+2026-11-24 22:08:15 co-rel starts (sleeptime 1795575589; load 34.87 32.38 31.74, zone inuse=31931, disk 123G)
+2026-11-24 22:25:16 co-rel rc=0 1021s, no sleep; load 27.63 22.16 22.36, zone inuse=135962, disk 102G; /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-rel.log: 17 skipped /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-rel.log: 162 passed (15.9m) 
+2026-11-24 22:25:16 co-part-aa starts (sleeptime 1795575589; load 27.63 22.16 22.36, zone inuse=135962, disk 102G)
+2026-11-25 02:15:16 co-part-aa rc=0 595s, no sleep (noted by the seventh seat: pmset shows the Mac awake 22:08:15 to 22:40:36); 18 failed 35 passed (9.9m)
+2026-11-25 02:15:22 co-part-ab: the lid reads closed; waiting
+2026-11-27 18:11:44 co-part-ab starts (sleeptime 1795820227; load 19.03 9.34 5.56, zone inuse=349073, disk 118G)
+2026-11-27 18:27:45 co-part-ab rc=0 961s, no sleep; load 28.77 25.60 20.81, zone inuse=498455, disk 85G; /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ab.log: 72 failed /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ab.log: 11 skipped /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ab.log: 50 passed (15.4m) 
+2026-11-27 18:27:45 co-part-ac starts (sleeptime 1795820227; load 28.77 25.60 20.81, zone inuse=498455, disk 85G)
+2026-11-27 18:38:15 co-part-ac rc=0 630s, no sleep; load 29.80 25.38 22.88, zone inuse=584289, disk 87G; /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ac.log: 22 failed /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ac.log: 6 passed (7.5m) 
+2026-11-27 18:38:16 co-part-ad starts (sleeptime 1795820227; load 29.80 25.38 22.88, zone inuse=584289, disk 87G)
+2026-11-27 18:48:46 co-part-ad rc=0 631s, no sleep; load 12.99 22.66 24.14, zone inuse=812714, disk 83G; /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ad.log: 36 failed /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ad.log: 54 passed (7.4m) 
+2026-11-27 18:48:46 co-part-ae starts (sleeptime 1795820227; load 12.99 22.66 24.14, zone inuse=812714, disk 83G)
+2026-11-27 19:00:46 co-part-ae rc=0 720s, no sleep; load 36.65 38.09 33.08, zone inuse=1026674, disk 77G; /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ae.log: 36 failed /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ae.log: 28 passed (8.0m) 
+2026-11-27 19:00:46 co-part-af starts (sleeptime 1795820227; load 36.65 38.09 33.08, zone inuse=1026674, disk 77G)
+2026-11-27 19:25:17 co-part-af rc=0 1471s, no sleep; load 33.29 29.15 29.78, zone inuse=2092774, disk 73G; /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-af.log: 39 failed /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-af.log: 1 skipped /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-af.log: 12 passed (15.8m) 
+2026-11-27 19:25:17 co-part-ag starts (sleeptime 1795820227; load 33.29 29.15 29.78, zone inuse=2092774, disk 73G)
+2026-11-27 19:29:47 co-part-ag rc=0 270s, no sleep; load 31.95 32.44 31.28, zone inuse=2167420, disk 65G; /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ag.log: 52 failed /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ag.log: 21 passed (3.7m) 
+2026-11-27 19:29:47 co-part-ah starts (sleeptime 1795820227; load 31.95 32.44 31.28, zone inuse=2167420, disk 65G)
+2026-11-27 19:48:48 co-part-ah rc=0 1141s, no sleep; load 39.12 37.14 34.27, zone inuse=2593391, disk 61G; /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ah.log: 42 failed /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ah.log: 5 skipped /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ah.log: 51 passed (18.4m) 
+2026-11-27 19:48:48 co-part-ai starts (sleeptime 1795820227; load 39.12 37.14 34.27, zone inuse=2593391, disk 61G)
+2026-11-27 20:03:18 co-part-ai rc=0 870s, no sleep; load 82.19 65.65 48.21, zone inuse=2834945, disk 63G; /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ai.log: 26 failed /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ai.log: 8 skipped /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ai.log: 64 passed (12.6m) 
+2026-11-27 20:03:18 co-part-aj starts (sleeptime 1795820227; load 82.19 65.65 48.21, zone inuse=2834945, disk 63G)
+2026-11-27 20:38:49 co-part-aj rc=0 2131s, no sleep; load 27.74 36.82 38.96, zone inuse=3451300, disk 59G; /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-aj.log: 32 failed /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-aj.log: 7 skipped /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-aj.log: 177 passed (20.8m) 
+2026-11-27 20:38:49 co-part-ak starts (sleeptime 1795820227; load 27.74 36.82 38.96, zone inuse=3451300, disk 59G)
+2026-11-27 21:19:20 co-part-ak rc=0 2431s, no sleep; load 16.49 18.20 21.89, zone inuse=4238199, disk 53G; /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ak.log: 36 failed /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ak.log: 9 skipped /Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/suite/co-part-ak.log: 36 passed (9.5m) 
+2026-11-27 21:19:20 co-part-al starts (sleeptime 1795820227; load 16.49 18.20 21.89, zone inuse=4238199, disk 53G)
+2026-11-27 21:19:47 queue9 (PID 73615) and its guarded call for co-part-al (PID 35173) stopped by PID while that call waited eighth in the guard's machine-wide queue (nothing started; its guard log kept as suite/co-part-al-unstarted.guard.log): co-part-ak had waited 30 minutes for a heavy slot held by other sessions, so the rest runs grouped (scripts/queue11.sh, scripts/group.sh), one guarded call per group, each step voided and rerun if it spans a sleep
+2026-11-27 21:19:57 group co-part-al+mkres+res-co-head-a+res-co-red-a+res-co-head-b queued (load 14.79 17.58 21.50, zone inuse=4261790, disk 53G)
+2026-11-28 11:11:06 group res-co-red-a+res-co-head-b queued (load 32.35 27.65 16.34, zone inuse=5513217, disk 40G)
+2026-11-28 11:52:07 group res-co-red-a+res-co-head-b guard-rc=0 2461s; load 13.85 19.48 22.27, zone inuse=6183503, disk 68G; resolve/co-red-a rc=1 load=47.69 33.74 25.83  24 failed ;res-co-red-a rc=1 1176s, no sleep;resolve/co-head-b rc=1 load=13.89 20.15 22.61  24 failed ;res-co-head-b rc=1 1166s, no sleep;
+2026-11-28 11:52:08 group ex-chromium-phone-0+ex-chromium-phone-1+ex-chromium-phone-2+ex-chromium-phone-3+ex-chromium-desktop-0+ex-chromium-desktop-1+ex-chromium-desktop-2+ex-chromium-desktop-3 queued (load 13.85 19.48 22.27, zone inuse=6183503, disk 68G)
+2026-11-28 12:22:38 group ex-chromium-phone-0+ex-chromium-phone-1+ex-chromium-phone-2+ex-chromium-phone-3+ex-chromium-desktop-0+ex-chromium-desktop-1+ex-chromium-desktop-2+ex-chromium-desktop-3 guard-rc=0 1831s; load 16.94 23.08 27.64, zone inuse=6695395, disk 66G; ex-chromium-phone-0 rc=1 222s, no sleep;ex-chromium-phone-1 rc=0 118s, no sleep;ex-chromium-phone-2 rc=0 135s, no sleep;ex-chromium-phone-3 rc=0 54s, no sleep;ex-chromium-desktop-0 rc=0 80s, no sleep;ex-chromium-desktop-1 rc=0 129s, no sleep;ex-chromium-desktop-2 rc=0 137s, no sleep;ex-chromium-desktop-3 rc=0 53s, no sleep;
+2026-11-28 12:22:38 group res-wk-swr+ex-webkit-phone-0+ex-webkit-phone-1+ex-webkit-phone-2+ex-webkit-phone-3+ex-webkit-desktop-0+ex-webkit-desktop-1+ex-webkit-desktop-2+ex-webkit-desktop-3 queued (load 16.94 23.08 27.64, zone inuse=6695395, disk 66G)
+2026-11-28 12:23:37 queue11 (PID 85706) and its guarded call for res-wk-swr+ex-webkit-* (PID 51867) stopped by PID while that call waited for the WebKit lock behind five other sessions' WebKit runs (nothing started; guard log kept as suite/g-res-wk-swr_ex-webkit-unstarted.guard.log), so the Chromium tap cell that failed in chromium-phone part 0 is read again first; queue11 again: res-ex-rowa-cp-a, then the WebKit group
+2026-11-28 12:23:42 group res-ex-rowa-cp-a queued (load 26.11 24.91 28.01, zone inuse=6715390, disk 66G)
+2026-11-28 12:31:43 group res-ex-rowa-cp-a guard-rc=0 481s; load 25.26 23.59 25.74, zone inuse=6859167, disk 66G; res-ex-rowa-cp-a rc=0 366s, no sleep;
+2026-11-28 12:31:43 group res-wk-swr+ex-webkit-phone-0+ex-webkit-phone-1+ex-webkit-phone-2+ex-webkit-phone-3+ex-webkit-desktop-0+ex-webkit-desktop-1+ex-webkit-desktop-2+ex-webkit-desktop-3 queued (load 25.26 23.59 25.74, zone inuse=6859167, disk 66G)
+2026-11-28 13:23:45 group res-wk-swr+ex-webkit-phone-0+ex-webkit-phone-1+ex-webkit-phone-2+ex-webkit-phone-3+ex-webkit-desktop-0+ex-webkit-desktop-1+ex-webkit-desktop-2+ex-webkit-desktop-3 guard-rc=0 3122s; load 13.11 18.52 25.67, zone inuse=7702649, disk 64G; resolve/wk-swr-red-a rc=1 load=40.28 38.18 35.49  6 failed ;resolve/wk-swr-head-a rc=1 load=43.41 39.97 36.48  6 failed ;res-wk-swr rc=1 203s, no sleep;ex-webkit-phone-0 rc=0 184s, no sleep;ex-webkit-phone-1 rc=0 117s, no sleep;ex-webkit-phone-2 rc=0 99s, no sleep;ex-webkit-phone-3 rc=0 48s, no sleep;ex-webkit-desktop-0 rc=0 93s, no sleep;ex-webkit-desktop-1 rc=0 144s, no sleep;ex-webkit-desktop-2 rc=0 151s, no sleep;ex-webkit-desktop-3 rc=0 60s, no sleep;
+2026-11-28 13:23:45 group res-ex-rowa-cp-b queued (load 13.11 18.52 25.67, zone inuse=7702649, disk 64G)
+2026-11-28 13:33:45 group res-ex-rowa-cp-b guard-rc=0 600s; load 22.27 21.95 24.33, zone inuse=7871274, disk 61G; res-ex-rowa-cp-b rc=1 377s, no sleep;
+2026-11-28 13:33:45 queue11 done: res-ex-rowa-cp-a res-wk-swr+ex-webkit-phone-0+ex-webkit-phone-1+ex-webkit-phone-2+ex-webkit-phone-3+ex-webkit-desktop-0+ex-webkit-desktop-1+ex-webkit-desktop-2+ex-webkit-desktop-3 res-ex-rowa-cp-b
+2026-11-28 13:43:15 group res-ex-rowa-cp-c queued (load 26.40 22.85 23.56, zone inuse=8006681, disk 65G)
+2026-11-28 13:56:15 group res-ex-rowa-cp-c guard-rc=0 780s; load 16.42 19.26 21.50, zone inuse=8198813, disk 58G; res-ex-rowa-cp-c rc=0 366s, no sleep;
+2026-11-28 13:56:15 queue11 done: res-ex-rowa-cp-c

@@ -36,6 +36,11 @@ export interface UseDockRunOptions {
     statusEl: Ref<HTMLElement | null>;
     /** Resolved layout axis; selects the scroll axis and the arrow-key pair. */
     orientation: ComputedRef<"horizontal" | "vertical">;
+    /**
+     * The dock's capsule region, when `#capsule` is authored. Its declared seats follow
+     * the run's in one roving set, and the toolbar claim reads both containers.
+     */
+    capsuleEl?: Ref<HTMLElement | null>;
 }
 
 export interface UseDockRunReturn {
@@ -50,6 +55,8 @@ export interface UseDockRunReturn {
     /**
      * True while the run has a declared seat and every child is one, glass's
      * `<DockSeparator>` and reka's form `<select>` aside: the run's `role="toolbar"`.
+     * With a capsule, the capsule's children must hold to the same rule, and the claim is
+     * the dock root's.
      */
     toolbar: Readonly<Ref<boolean>>;
     /**
@@ -164,7 +171,25 @@ function isToolbar(run: HTMLElement): boolean {
 }
 
 export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
-    const { runEl, statusEl, orientation } = options;
+    const { runEl, statusEl, orientation, capsuleEl } = options;
+
+    /*
+     * THE CAPSULE'S SEATS JOIN THE RUN'S. With `#capsule` authored, the roving set is the
+     * run's declared seats, then the capsule's, in document order: one Tab stop for the
+     * pair, and the arrows cross the gap between them. A folded dock's run is inert, so
+     * its seats leave the set and the stop stands among the capsule's. A capsule seat is
+     * in no scroll port, so nothing reaches for it.
+     */
+    function capsule(): HTMLElement | null {
+        return capsuleEl?.value ?? null;
+    }
+
+    function rovingSet(run: HTMLElement): HTMLElement[] {
+        const region = capsule();
+        if (!region) return declaredSeatsOf(run);
+        const live = run.hasAttribute("inert") ? [] : declaredSeatsOf(run);
+        return [...live, ...declaredSeatsOf(region)];
+    }
 
     // ONE spring for every glide. A second reach that arrives mid-glide RE-TARGETS this
     // spring from its live (value, velocity) rather than racing a second episode — the
@@ -215,6 +240,12 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return [start, start + (vertical() ? seat.offsetHeight : seat.offsetWidth)];
     }
 
+    /** Whether the run clips and scrolls on its scroll axis (run.css). */
+    function isPort(run: HTMLElement): boolean {
+        const style = getComputedStyle(run);
+        return (vertical() ? style.overflowY : style.overflowX) !== "visible";
+    }
+
     /** The run's reserve: its leading padding on the scroll axis (run.css `--dock-run-reserve-*`). */
     function reserveOf(run: HTMLElement): number {
         const style = getComputedStyle(run);
@@ -239,11 +270,21 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      * RESERVE on the scroll axis: the reserve is room for a seat's ink (its ring), never
      * room for the seat. The layout box, never the transformed rect: a seat's own press
      * scale is not reach.
+     *
+     * THE RESERVE COUNTS ONLY WHERE A RING PAINTS (`ring`). A seat pressed by pointer or
+     * touch draws no ring, so it is occluded only when its own box is cut. A press on
+     * fourier's theme seat, whole in the port but with its ring's room cut by the run's
+     * end, reached for the ring and moved every seat in the dock.
+     *
+     * `pos` is the scroll offset to read the seat against: now, or where a running
+     * glide lands.
      */
-    function occluded(run: HTMLElement, seat: HTMLElement): boolean {
-        const pos = scrollPos(run);
+    function occluded(run: HTMLElement, seat: HTMLElement, ring = true, pos = scrollPos(run)): boolean {
+        // A run that is no scroll port cuts no seat: a horizontal run whose seats all
+        // show (run.css, A RUN WHOSE SEATS ALL SHOW IS NOT A SCROLL PORT).
+        if (!isPort(run)) return false;
         const port = vertical() ? run.clientHeight : run.clientWidth;
-        const reserve = reserveOf(run);
+        const reserve = ring ? reserveOf(run) : 0;
         const [start, end] = extentOf(run, seat);
         // Sub-pixel tolerance: the scroll offset can be fractional while `offset*` rounds
         // to whole pixels, and reaching for a seat that is flush within that would glide
@@ -287,29 +328,59 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         if (name) status.textContent = name;
     }
 
-    function reach(seat: HTMLElement): void {
+    /**
+     * The glide owns the scroll offset while it runs. The run is a `mandatory` snap
+     * container, and the engine snaps every scroll offset written into one, so a glide
+     * written frame by frame landed as one jump to the next snap position, the frame it
+     * passed the midpoint (fourier's theme seat: 4 px at 1440, 12 to 14 px at 390, in one
+     * frame, both engines). Snapping is lifted for the glide and handed back where
+     * it ends, on the snap position `anchorFor` read, so the hand-back moves nothing.
+     */
+    function holdSnap(run: HTMLElement | null, on: boolean): void {
+        if (!run) return;
+        if (on) run.style.setProperty("scroll-snap-type", "none");
+        else run.style.removeProperty("scroll-snap-type");
+    }
+
+    /** Where the running glide lands, or null when none runs. */
+    let glideTo: number | null = null;
+
+    function stopGlide(): void {
+        glide.dispose();
+        glideTo = null;
+        holdSnap(runEl.value, false);
+    }
+
+    function reach(seat: HTMLElement, ring = true): void {
         const run = runEl.value;
         if (!run) return;
         announce(seat);
         // W-I.8 RU-52: a run whose seats all show is not a scroll port (run.css), so it has
         // nothing to reach. Only the announcement above is reach's on a fitting run.
         if (run.closest(".glass-dock")?.hasAttribute("data-run-fits")) {
-            glide.dispose();
+            stopGlide();
             return;
         }
-        // The latest reach owns the travel. A seat already in view (the engine's own
-        // focus scroll can bring it there before `focusin`) stops a glide still running
-        // toward an earlier seat, which would otherwise carry this one back out of view.
-        if (!occluded(run, seat)) {
-            glide.dispose();
+        // The latest reach owns the travel, and a reach that needs none leaves it alone. A
+        // glide still running keeps its course when it lands with this seat in view, so it
+        // ends on the snap position it set out for and hands the snap back there; with no
+        // glide, a seat in view needs no travel. A glide that would leave this seat out of
+        // view (the engine's own focus scroll can bring it into view before `focusin`) is
+        // taken over by this reach.
+        // [2026-11-23 · 11.1.2] ~~A seat in view stops a running glide~~: with the
+        // snap held for the glide, a glide stopped mid-way handed the snap back off a snap
+        // position, and the engine re-snapped in one frame.
+        if (glideTo !== null ? !occluded(run, seat, ring, glideTo) : !occluded(run, seat, ring)) {
             return;
         }
         const from = scrollPos(run);
         const to = anchorFor(run, seat);
         if (Math.abs(to - from) < 1) {
-            glide.dispose();
+            stopGlide();
             return;
         }
+        glideTo = to;
+        holdSnap(run, true);
         // The spring writes a 0→1 progress; the position is the lerp. `useDockSpring` is
         // armed `respectReducedMotion: true`, so under `reduce` this JUMPS in one frame
         // — the destination is identical, only the travel is removed.
@@ -317,6 +388,10 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             onFrame: (t) => {
                 const el = runEl.value;
                 if (el) writeScroll(el, from + (to - from) * t);
+            },
+            onSettle: () => {
+                glideTo = null;
+                holdSnap(runEl.value, false);
             },
         });
     }
@@ -386,15 +461,16 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const run = runEl.value;
         if (!run) return;
         for (const row of faceRows(run)) syncRow(row);
-        toolbar.value = isToolbar(run);
+        const region = capsule();
+        toolbar.value = isToolbar(run) && (!region || isToolbar(region));
         controls.value = controlsOf(run);
         // A child the run wrote into and that has since dropped its declaration gets
         // its authored `tabindex` back: the run writes nothing into an undeclared child,
         // and that includes not leaving its own past write behind.
-        for (const child of seatsOf(run)) {
+        for (const child of region ? [...seatsOf(run), ...seatsOf(region)] : seatsOf(run)) {
             if (!isDeclaredSeat(child)) release(child);
         }
-        const seats = declaredSeatsOf(run);
+        const seats = rovingSet(run);
         if (seats.length === 0) return;
         const openIdx = openIndexOf(seats);
         // A seat that already holds focus keeps the stop — re-seating it to the open
@@ -413,7 +489,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         // engine's own scroll-into-view, which lands at the engine's anchor rather than
         // the lattice's and then fights the spring for the same scroll offset.
         // `preventScroll` refuses that, and reach owns the travel.
-        reach(seat);
+        if (!capsule()?.contains(seat)) reach(seat);
         writeStop(seat, 0);
         seat.focus({ preventScroll: true });
         syncRoving();
@@ -424,9 +500,10 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         if (!run) return;
         // A key pressed inside an undeclared child belongs to that child: `from` stays
         // −1 for it and the handler returns before claiming the key.
-        // R-13: a key inside a layer group's active face roves that face's row.
-        const row = faceRows(run).find((r) => r.contains(event.target as Node)) ?? run;
-        const seats = declaredSeatsOf(row);
+        // R-13: a key inside a layer group's active face roves that face's row; any other
+        // key roves the run's seats, with the capsule's after them.
+        const row = faceRows(run).find((r) => r.contains(event.target as Node));
+        const seats = row ? declaredSeatsOf(row) : rovingSet(run);
         if (seats.length === 0) return;
         const from = seats.findIndex((seat) => seat.contains(event.target as Node));
         if (from < 0) return;
@@ -458,7 +535,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         // is being taught by the cap.
         if (to < 0 || to >= seats.length) return;
         event.preventDefault();
-        if (row === run) moveTo(seats, to);
+        if (!row) moveTo(seats, to);
         else {
             writeStop(seats[to]!, 0);
             seats[to]!.focus({ preventScroll: true });
@@ -490,7 +567,10 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const run = runEl.value;
         if (!run) return;
         const seat = seatHolding(run, event.target as Node);
-        if (seat) reach(seat);
+        // A ring paints only for a focus the engine marks visible (a key's); a click,
+        // a tap and a pointer's focus draw none.
+        const ring = event.type === "focusin" && (event.target as Element).matches?.(":focus-visible") === true;
+        if (seat) reach(seat, ring);
     }
 
     /**
@@ -530,6 +610,29 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return target.parentElement === run && !isDeclaredSeat(target);
     }
 
+    let capsuleMo: MutationObserver | null = null;
+
+    /** The capsule region's keys and seat set: bound while it is rendered. */
+    function watchCapsule(region: HTMLElement | null, was: HTMLElement | null): void {
+        was?.removeEventListener("keydown", onKeydown);
+        capsuleMo?.disconnect();
+        capsuleMo = null;
+        if (!region) return;
+        region.addEventListener("keydown", onKeydown);
+        capsuleMo = new MutationObserver((records) => {
+            if (records.some((record) => feedsRun(region, record))) syncRoving();
+        });
+        capsuleMo.observe(region, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["aria-current", DOCK_SEAT_ATTR, "aria-hidden", "tabindex"],
+        });
+        syncRoving();
+    }
+
+    if (capsuleEl) watch(capsuleEl, watchCapsule, { flush: "post" });
+
     onMounted(() => {
         const run = runEl.value;
         if (!run) return;
@@ -565,7 +668,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         run?.removeEventListener("click", onActivate, { capture: true });
         run?.removeEventListener("focusin", onActivate, { capture: true });
         mo?.disconnect();
-        glide.dispose();
+        if (capsuleEl) watchCapsule(null, capsule());
+        stopGlide();
     });
 
     // A vertical dock and a horizontal one take different arrow pairs and different
@@ -573,5 +677,5 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     // a tab order that now reads across the wrong axis.
     watch(orientation, () => syncRoving());
 
-    return { reach, syncRoving, toolbar, controls, restingScroll, halt: () => glide.dispose() };
+    return { reach, syncRoving, toolbar, controls, restingScroll, halt: stopGlide };
 }

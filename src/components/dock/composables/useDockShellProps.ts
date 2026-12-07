@@ -34,6 +34,9 @@ export type DockCollapse = false | "closed" | "open";
 /** What opens a collapsible dock: a hover dwell (default) or a press. */
 export type DockExpandOn = "hover" | "press";
 
+/** How the expanded run lays its seats out: a snap scroller (default) or a plain row. */
+export type DockRun = "scroll" | "plain";
+
 /** The edge the size morph grows from, on the dock's own axis (logical, RTL-aware). */
 export type DockAnchor = "center" | "start" | "end";
 
@@ -93,12 +96,26 @@ export interface DockProps {
      *   `"hover"` (default) — a hover dwell or focus inside expands it, and it collapses
      *                         after the idle window once the pointer leaves.
      *   `"press"`           — only a press, or Enter/Space on the collapsed summary,
-     *                         opens it, pinned. Hover, focus and the idle timer are
-     *                         inert; Escape, a press outside, or focus leaving the dock
-     *                         and its portals collapses it. For many docks on one page
-     *                         (one per figure), where a pointer sweep must open none.
+     *                         opens it, pinned. Hover and focus are inert; Escape, a
+     *                         press outside, or focus leaving the dock and its portals
+     *                         collapses it. A dock open without a press folds on the
+     *                         idle window only once its mount (`collapse: "open"`) or
+     *                         a `release()` arms it; `expand()` arms nothing. For many
+     *                         docks on one page (one per figure), where a pointer
+     *                         sweep must open none.
      */
     expandOn?: DockExpandOn;
+    /**
+     * How the expanded run lays its seats out.
+     *   `"scroll"` (default) — the snap scroller: the run scrolls on its axis, and a seat
+     *                          past the size cap is reached by scrolling.
+     *   `"plain"`            — a plain row: the run clips on both axes and scrolls nothing,
+     *                          so no layer of the dock is a scroll container in any
+     *                          posture, and a swipe that starts on it moves the page. For
+     *                          a dock that changes form instead of scrolling. Seats wider
+     *                          than the dock are cut at its edge.
+     */
+    run?: DockRun;
     /**
      * A `data-anchor` hook for your own CSS: `"start"`, `"end"`, or `"center"`
      * (default). A value other than `"center"` is written to the root as
@@ -116,6 +133,13 @@ export interface DockProps {
      * dock, e.g. `"Tools for Fund balance by year"`.
      */
     collapsedLabel?: string;
+    /**
+     * The hover intent: how long, in ms, a pointer stays on a collapsed dock's face before
+     * the hover opens it, counted from the first real move on the face, a move off the
+     * persistent seats included. Unset, the dock reads its `--dock-intent` token (60 ms). A pointer that leaves sooner opens nothing. Focus and a press
+     * open the dock at once, whatever this says.
+     */
+    hoverIntent?: number;
     /**
      * The KNOWN background-layer canvas the dock floats over (an aurora/blob
      * `<canvas>`) — an element, a getter, or a CSS selector. When present, the

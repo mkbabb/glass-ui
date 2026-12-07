@@ -92,12 +92,23 @@
         }
     }
 
-    /* The iOS press darken-plus-shrink (see the icon-button; inside a dock, dock.css's). */
+    /* The iOS press darken-plus-shrink (see the icon-button; inside a dock, dock.css's). The
+       list, menu or popover that opens on the press is placed against the trigger at rest, not
+       the shrunken box (`restingAnchor`, _shared/overlay/anchor.ts), so it holds still through
+       the press. */
     .dock-trigger:active:not([aria-disabled="true"]) {
         scale: var(--scale-press-dock);
     }
     .dock-trigger:active:not([aria-disabled="true"]):where(:not(.glass-dock *)) {
         background: var(--dock-control-press-bg);
+    }
+
+    /* Under reduced motion a press darkens the trigger and does not shrink it, as
+       `.tap-squish` does: there the scale would land at once. */
+    @media (prefers-reduced-motion: reduce) {
+        .dock-trigger:active:not([aria-disabled="true"]) {
+            scale: 1;
+        }
     }
 
     /* `outline: none` suppresses the UA ring on mouse focus; the ring is `:focus-visible`'s. */

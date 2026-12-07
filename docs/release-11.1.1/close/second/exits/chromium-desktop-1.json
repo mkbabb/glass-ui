@@ -1,0 +1,1887 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "release-11-1-1.config.ts",
+      "--project=chromium-desktop",
+      "--workers=1",
+      "-g",
+      "(reverse|tooltip|expand|leave) · "
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/docs/release-11.1.1/close/second/exits/chromium-desktop-1.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5352",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/",
+      "url": "http://localhost:5352",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-1-1.spec.ts",
+      "file": "release-11-1-1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "reverse · a Select closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2265,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:16:56.322Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuMjUzLCJ0dXJuZWRBdCI6MC4yNTMsInNoYXJlIjowLjAyNCwiZW5kIjowLCJob2xlIjoyOSwiZnJhbWVzIjpbWzAsMC4yNTNdLFs5LDAuMjUzXSxbMTYsMC4yNTNdLFsyNCwwLjI0NF0sWzM1LDAuMjNdLFs0NCwwLjIxOF0sWzUxLDAuMjA4XSxbNjIsMC4xOTNdLFs3MCwwLjE4MV0sWzc2LDAuMTczXSxbODUsMC4xNl0sWzkyLDAuMTVdLFsxMDIsMC4xMzVdLFsxMTEsMC4xMjRdLFsxMjAsMC4xMV0sWzEyOSwwLjFdLFsxNDAsMC4wODVdLFsxNDgsMC4wNzVdLFsxNTgsMC4wNjRdLFsxNjQsMC4wNThdLFsxNzMsMC4wNDhdLFsxNzksMC4wNDJdLFsxODksMC4wMzNdLFsxOTUsMC4wMjhdLFsyMDEsMC4wMjNdLFsyMTEsMC4wMTZdLFsyMTcsMC4wMTFdLFsyMjYsMC4wMDZdLFsyMzYsMC4wMDFdLFsyNDUsMF0sWzI1MywwXSxbMjYzLDBdLFsyNjgsMF0sWzI3NiwwXSxbMjg0LDBdLFsyOTIsMF0sWzMwMywwXSxbMzEyLDBdLFszMTksMF0sWzMzMCwwXSxbMzM1LDBdLFszNDQsMF0sWzM1MCwwXSxbMzYyLDBdLFszNzAsMF0sWzM3NywwXSxbMzg2LDBdLFszOTQsMF0sWzQwNCwwXSxbNDA2LDBdLFs0MTUsMF0sWzQyMywwXSxbNDMwLDBdLFs0NDgsMF0sWzQ1NSwwXSxbNDY0LDBdLFs0NzQsMF0sWzQ4MywwXSxbNDkyLDBdLFs0OTgsMF0sWzUwNiwwXSxbNTE0LDBdLFs1MjAsMF0sWzUyOSwwXSxbNTQwLDBdLFs1NDgsMF0sWzU1NywwXSxbNTY0LDBdLFs1NzQsMF0sWzU4MCwwXSxbNTg4LDBdLFs1OTUsMF0sWzYwMywwXSxbNjEzLDBdLFs2MjAsMF0sWzYyOCwwXSxbNjM0LDBdLFs2NDMsMF0sWzY1MCwwXSxbNjU3LDBdLFs2NjgsMF0sWzY3OCwwXSxbNjg3LDBdLFs2OTQsMF0sWzcwMSwwXSxbNzA5LDBdLFs3MTYsMF0sWzcyNCwwXSxbNzM0LDBdLFs3NDMsMF0sWzc1MiwwXSxbNzYxLDBdLFs3NjgsMF0sWzc3NSwwXSxbNzgzLDBdLFs3OTEsMF0sWzgwMSwwXSxbODEwLDBdLFs4MTksMF0sWzgyOSwwXSxbODM5LDBdLFs4NDcsMF0sWzg1NiwwXSxbODY2LDBdLFs4NzIsMF0sWzg3OSwwXSxbODg4LDBdLFs4OTYsMF0sWzkwMSwwXSxbOTA5LDBdLFs5MTYsMF0sWzkyNCwwXSxbOTMyLDBdLFs5NDAsMF0sWzk0OCwwXSxbOTU2LDBdLFs5NjYsMF0sWzk3NiwwXSxbOTg1LDBdLFs5OTQsMF0sWzEwMDQsMF0sWzEwMDksMF0sWzEwMTgsMF0sWzEwMjUsMF0sWzEwMzIsMF0sWzEwNDAsMF0sWzEwNTAsMF0sWzEwNTYsMF0sWzEwNjYsMF0sWzEwNzIsMF0sWzEwODAsMF0sWzEwODgsMF0sWzEwOTUsMF0sWzExMDQsMF0sWzExMTQsMF0sWzExMjIsMF0sWzExMzMsMF0sWzExMzgsMF0sWzExNDgsMF0sWzExNTMsMF0sWzExNjIsMF0sWzExNjgsMF0sWzExNzcsMF0sWzExODIsMF0sWzExOTIsMF0sWzExOTcsMF0sWzEyMDYsMF0sWzEyMTMsMF0sWzEyMjAsMF0sWzEyMjgsMF0sWzEyMzgsMF0sWzEyNDksMF0sWzEyNTYsMF0sWzEyNjUsMF0sWzEyNzEsMF0sWzEyODEsMF0sWzEyODYsMF0sWzEyOTQsMF0sWzEzMDQsMF0sWzEzMTQsMF0sWzEzMjQsMF0sWzEzMzEsMF0sWzEzNDAsMF0sWzEzNTEsMF0sWzEzNTksMF0sWzEzNjksMF0sWzEzNzUsMF0sWzEzODQsMF0sWzEzOTAsMF0sWzE0MDEsMF0sWzE0MDksMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-39b1f0cb722c56875ddc",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1202,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Select reopened while it closes turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3089,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:16:58.720Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNjI2LCJ0dXJuZWRBdCI6MC42MjYsInNoYXJlIjowLjE1OSwiZW5kIjoxLCJob2xlIjoxMywiZnJhbWVzIjpbWzAsMC42MjZdLFs4LDAuNjUyXSxbOSwwLjY1NV0sWzE5LDAuNzJdLFsyOCwwLjgwM10sWzM3LDAuODkzXSxbNDYsMC45MzddLFs1MSwwLjk2Ml0sWzU4LDAuOTg4XSxbNjcsMV0sWzc1LDFdLFs4MCwxXSxbODgsMV0sWzk1LDFdLFsxMDQsMV0sWzExNywxXSxbMTI2LDFdLFsxMzUsMV0sWzE0OSwxXSxbMTU3LDFdLFsxNjUsMV0sWzE3MywxXSxbMTgxLDFdLFsxODksMV0sWzE5NywxXSxbMjA1LDFdLFsyMTEsMV0sWzIxOSwxXSxbMjI3LDFdLFsyMzQsMV0sWzI0NiwxXSxbMjU0LDFdLFsyNjIsMV0sWzI3MywxXSxbMjgxLDFdLFsyODYsMV0sWzI5NSwxXSxbMzAyLDFdLFszMTMsMV0sWzMyMiwxXSxbMzMwLDFdLFszMzksMV0sWzM0NSwxXSxbMzU0LDFdLFszNjEsMV0sWzM2OCwxXSxbMzc3LDFdLFszODksMV0sWzM5NywxXSxbNDA2LDFdLFs0MTAsMV0sWzQyMSwxXSxbNDI4LDFdLFs0MzYsMV0sWzQ0NiwxXSxbNDU1LDFdLFs0NjQsMV0sWzQ3MywxXSxbNDc4LDFdLFs0ODgsMV0sWzQ5NCwxXSxbNTAyLDFdLFs1MTMsMV0sWzUyMiwxXSxbNTMwLDFdLFs1MzgsMV0sWzU0OSwxXSxbNTYwLDFdLFs1NjgsMV0sWzU3NCwxXSxbNTgyLDFdLFs1OTAsMV0sWzU5NywxXSxbNjA2LDFdLFs2MTcsMV0sWzYyNSwxXSxbNjM1LDFdLFs2NDEsMV0sWzY1MCwxXSxbNjU3LDFdLFs2NjUsMV0sWzY3MywxXSxbNjgxLDFdLFs2ODksMV0sWzY5OCwxXSxbNzA2LDFdLFs3MTYsMV0sWzcyNiwxXSxbNzM1LDFdLFs3NDYsMV0sWzc1NSwxXSxbNzYzLDFdLFs3NzMsMV0sWzc3OCwxXSxbNzg4LDFdLFs3OTQsMV0sWzgwMiwxXSxbODEzLDFdLFs4MjIsMV0sWzgzMSwxXSxbODM5LDFdLFs4NDUsMV0sWzg1NCwxXSxbODYxLDFdLFs4NzIsMV0sWzg4MCwxXSxbODg5LDFdLFs4OTcsMV0sWzkwNSwxXSxbOTIwLDFdLFs5MjksMV0sWzkzNiwxXSxbOTQ5LDFdLFs5NTksMV0sWzk2NywxXSxbOTc0LDFdLFs5NzksMV0sWzk4NiwxXSxbOTk0LDFdLFsxMDAxLDFdLFsxMDA3LDFdLFsxMDE3LDFdLFsxMDIzLDFdLFsxMDMxLDFdLFsxMDM5LDFdLFsxMDUwLDFdLFsxMDU5LDFdLFsxMDY3LDFdLFsxMDc3LDFdLFsxMDgyLDFdLFsxMDkxLDFdLFsxMDk5LDFdLFsxMTA2LDFdLFsxMTE0LDFdLFsxMTIzLDFdLFsxMTMxLDFdLFsxMTM5LDFdLFsxMTQ1LDFdLFsxMTU0LDFdLFsxMTYwLDFdLFsxMTY4LDFdLFsxMTc5LDFdLFsxMTg3LDFdLFsxMTk1LDFdLFsxMjA1LDFdLFsxMjEzLDFdLFsxMjIyLDFdLFsxMjMzLDFdLFsxMjQyLDFdLFsxMjQ4LDFdLFsxMjU2LDFdLFsxMjY0LDFdLFsxMjcyLDFdLFsxMjc4LDFdLFsxMjg3LDFdLFsxMjkzLDFdLFsxMzAyLDFdLFsxMzEyLDFdLFsxMzIwLDFdLFsxMzMwLDFdLFsxMzM5LDFdLFsxMzQ4LDFdLFsxMzU5LDFdLFsxMzY4LDFdLFsxMzc0LDFdLFsxMzgzLDFdLFsxMzg5LDFdLFsxMzk4LDFdLFsxNDA2LDFdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-54caf364a32156cf5e1a",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1214,
+          "column": 9
+        },
+        {
+          "title": "reverse · a DropdownMenu closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4010,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:01.817Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "unread",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuMjIxLCJ0dXJuZWRBdCI6MC4yMjEsInNoYXJlIjowLjAxOSwiZW5kIjowLCJob2xlIjozNSwiZnJhbWVzIjpbWzAsMC4yMjFdLFsxMCwwLjIyMV0sWzE4LDAuMjIxXSxbMzAsMC4yMjFdLFszOSwwLjIxNF0sWzQ3LDAuMjA5XSxbNTYsMC4yMDFdLFs2NywwLjE5MV0sWzc3LDAuMTgxXSxbODYsMC4xNzJdLFs5MSwwLjE2N10sWzEwMCwwLjE1OF0sWzEwOCwwLjE0OF0sWzExNSwwLjE0MV0sWzEyMywwLjEzMl0sWzEyOCwwLjEyNl0sWzEzNiwwLjExOF0sWzE0NCwwLjEwOV0sWzE1MiwwLjA5OV0sWzE2MywwLjA4N10sWzE3MSwwLjA3OF0sWzE3OSwwLjA2OV0sWzE4OSwwLjA1OF0sWzIwMCwwLjA0Nl0sWzIwOSwwLjAzOF0sWzIxOCwwLjAyOF0sWzIyNCwwLjAyM10sWzIzNCwwLjAxNF0sWzIzOSwwLjAxXSxbMjUwLDAuMDAxXSxbMjU2LDBdLFsyNjcsMF0sWzI3NiwwXSxbMjg1LDBdLFsyOTUsMF0sWzMwNCwwXSxbMzE0LDBdLFszMjEsMF0sWzMyNywwXSxbMzM4LDBdLFszNDQsMF0sWzM1MiwwXSxbMzU3LDBdLFszNjcsMF0sWzM3NCwwXSxbMzgzLDBdLFszOTAsMF0sWzM5NSwwXSxbNDAzLDBdLFs0MTAsMF0sWzQxOSwwXSxbNDI4LDBdLFs0MzcsMF0sWzQ0OCwwXSxbNDU2LDBdLFs0NjEsMF0sWzQ3MSwwXSxbNDc3LDBdLFs0ODgsMF0sWzQ5NCwwXSxbNTA1LDBdLFs1MTIsMF0sWzUyMCwwXSxbNTI5LDBdLFs1NDYsMF0sWzU1MywwXSxbNTU3LDBdLFs1NjYsMF0sWzU3MiwwXSxbNTgwLDBdLFs1ODgsMF0sWzU5OSwwXSxbNjA4LDBdLFs2MTcsMF0sWzYyOCwwXSxbNjM4LDBdLFs2NDgsMF0sWzY1NiwwXSxbNjYxLDBdLFs2NjksMF0sWzY3OCwwXSxbNjg0LDBdLFs2OTUsMF0sWzcwNSwwXSxbNzE0LDBdLFs3MjIsMF0sWzcyOCwwXSxbNzM2LDBdLFs3NDQsMF0sWzc1MSwwXSxbNzYyLDBdLFs3NzEsMF0sWzc4MCwwXSxbNzg5LDBdLFs3OTQsMF0sWzgwNCwwXSxbODExLDBdLFs4MTgsMF0sWzgyNCwwXSxbODMzLDBdLFs4MzksMF0sWzg0OSwwXSxbODU2LDBdLFs4NjUsMF0sWzg3MywwXSxbODc5LDBdLFs4ODksMF0sWzg5OSwwXSxbOTA5LDBdLFs5MTgsMF0sWzkyMywwXSxbOTMzLDBdLFs5MzksMF0sWzk0OSwwXSxbOTU1LDBdLFs5NjYsMF0sWzk3NiwwXSxbOTg0LDBdLFs5OTUsMF0sWzEwMDQsMF0sWzEwMTIsMF0sWzEwMjIsMF0sWzEwMjgsMF0sWzEwMzcsMF0sWzEwNDQsMF0sWzEwNTIsMF0sWzEwNTcsMF0sWzEwNjcsMF0sWzEwNzMsMF0sWzEwODIsMF0sWzEwODksMF0sWzEwOTgsMF0sWzExMDksMF0sWzExMTcsMF0sWzExMjgsMF0sWzExMzgsMF0sWzExNDcsMF0sWzExNTQsMF0sWzExNjEsMF0sWzExNzAsMF0sWzExNzcsMF0sWzExODUsMF0sWzExOTYsMF0sWzEyMDQsMF0sWzEyMTQsMF0sWzEyMjIsMF0sWzEyMjgsMF0sWzEyMzYsMF0sWzEyNDQsMF0sWzEyNTIsMF0sWzEyNTcsMF0sWzEyNjYsMF0sWzEyNzMsMF0sWzEyODIsMF0sWzEyODksMF0sWzEyOTQsMF0sWzEzMDMsMF0sWzEzMTEsMF0sWzEzMTksMF0sWzEzMjcsMF0sWzEzMzYsMF0sWzEzNDcsMF0sWzEzNTUsMF0sWzEzNjYsMF0sWzEzNzYsMF0sWzEzODMsMF0sWzEzOTAsMF0sWzEzOTksMF1dfQ=="
+                    },
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuMzksInR1cm5lZEF0IjowLjM5LCJzaGFyZSI6MC4wMzgsImVuZCI6MCwiaG9sZSI6MTUsImZyYW1lcyI6W1swLDAuMzldLFs4LDAuMzldLFsxMywwLjM5XSxbMjIsMC4zNzRdLFszMCwwLjM1OV0sWzM3LDAuMzQ0XSxbNDcsMC4zMjNdLFs1NywwLjMwMV0sWzY2LDAuMjgyXSxbNzQsMC4yNjJdLFs4MCwwLjI1XSxbODksMC4yMjhdLFs5NiwwLjIxNF0sWzEwNywwLjE5XSxbMTE0LDAuMTc0XSxbMTIzLDAuMTU2XSxbMTMxLDAuMTQxXSxbMTQwLDAuMTI0XSxbMTQ0LDAuMTE3XSxbMTUyLDAuMTAxXSxbMTU5LDAuMDg5XSxbMTY4LDAuMDc1XSxbMTgzLDAuMDUzXSxbMTkyLDAuMDQyXSxbMjAwLDAuMDMyXSxbMjA5LDAuMDIzXSxbMjIwLDAuMDEyXSxbMjI5LDAuMDA0XSxbMjM3LDBdLFsyNDMsMF0sWzI1MCwwXSxbMjYwLDBdLFsyNjcsMF0sWzI3NCwwXSxbMjc5LDBdLFsyODksMF0sWzI5NSwwXSxbMzAzLDBdLFszMDgsMF0sWzMxNywwXSxbMzIzLDBdLFszMzAsMF0sWzMzOSwwXSxbMzQ4LDBdLFszNTgsMF0sWzM2OCwwXSxbMzc3LDBdLFszODMsMF0sWzM5MSwwXSxbMzk5LDBdLFs0MDYsMF0sWzQxNiwwXSxbNDI2LDBdLFs0MzUsMF0sWzQ0NiwwXSxbNDU1LDBdLFs0NjQsMF0sWzQ3MywwXSxbNDc4LDBdLFs0ODgsMF0sWzQ5NCwwXSxbNTAyLDBdLFs1MTMsMF0sWzUyMiwwXSxbNTI5LDBdLFs1MzgsMF0sWzU0OCwwXSxbNTUzLDBdLFs1NjIsMF0sWzU2OCwwXSxbNTc1LDBdLFs1ODQsMF0sWzU5MCwwXSxbNTk3LDBdLFs2MDUsMF0sWzYxMywwXSxbNjI0LDBdLFs2MzUsMF0sWzY0MywwXSxbNjUyLDBdLFs2NjIsMF0sWzY3MiwwXSxbNjc5LDBdLFs2ODgsMF0sWzY5NCwwXSxbNzAzLDBdLFs3MTMsMF0sWzcyMiwwXSxbNzMxLDBdLFs3MzgsMF0sWzc0OCwwXSxbNzU5LDBdLFs3NjgsMF0sWzc3NiwwXSxbNzg4LDBdLFs3OTcsMF0sWzgwNiwwXSxbODEyLDBdLFs4MjAsMF0sWzgyOCwwXSxbODM2LDBdLFs4NDYsMF0sWzg1NSwwXSxbODY0LDBdLFs4NzMsMF0sWzg3OSwwXSxbODg4LDBdLFs4OTQsMF0sWzkwMSwwXSxbOTEzLDBdLFs5MjIsMF0sWzkzMSwwXSxbOTM5LDBdLFs5NDYsMF0sWzk1MywwXSxbOTYyLDBdLFs5NjksMF0sWzk4MCwwXSxbOTg5LDBdLFs5OTgsMF0sWzEwMDYsMF0sWzEwMTIsMF0sWzEwMjEsMF0sWzEwMjgsMF0sWzEwMzYsMF0sWzEwNDUsMF0sWzEwNTYsMF0sWzEwNjQsMF0sWzEwNzMsMF0sWzEwNzksMF0sWzEwODgsMF0sWzEwOTUsMF0sWzExMDMsMF0sWzExMTMsMF0sWzExMjEsMF0sWzExMzEsMF0sWzExMzksMF0sWzExNDYsMF0sWzExNTMsMF0sWzExNjIsMF0sWzExNjksMF0sWzExODAsMF0sWzExODgsMF0sWzExOTgsMF0sWzEyMDYsMF0sWzEyMTUsMF0sWzEyMjMsMF0sWzEyMzIsMF0sWzEyNDAsMF0sWzEyNDYsMF0sWzEyNTUsMF0sWzEyNjIsMF0sWzEyNjksMF0sWzEyODAsMF0sWzEyODksMF0sWzEyOTgsMF0sWzEzMDYsMF0sWzEzMTcsMF0sWzEzMjcsMF0sWzEzMzQsMF0sWzEzNDQsMF0sWzEzNTUsMF0sWzEzNjQsMF0sWzEzNzIsMF0sWzEzODAsMF0sWzEzODgsMF0sWzEzOTUsMF0sWzE0MDMsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-b33df702ba55d60e21cc",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1202,
+          "column": 9
+        },
+        {
+          "title": "reverse · a DropdownMenu reopened while it closes turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2986,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:05.835Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNzMzLCJ0dXJuZWRBdCI6MC43MzMsInNoYXJlIjowLjA5OSwiZW5kIjoxLCJob2xlIjoxNSwiZnJhbWVzIjpbWzAsMC43MzNdLFs5LDAuNzY0XSxbMTUsMC44MDddLFsyNCwwLjg2NF0sWzM1LDAuOTIxXSxbNDUsMC45NjddLFs1NCwxXSxbNjEsMV0sWzY4LDFdLFs3NiwxXSxbODQsMV0sWzkyLDFdLFsxMDMsMV0sWzExMiwxXSxbMTIwLDFdLFsxMjksMV0sWzEzNSwxXSxbMTQ0LDFdLFsxNTEsMV0sWzE1OSwxXSxbMTY0LDFdLFsxNzMsMV0sWzE4MCwxXSxbMTg3LDFdLFsxOTYsMV0sWzIwMSwxXSxbMjEwLDFdLFsyMTYsMV0sWzIyNCwxXSxbMjM1LDFdLFsyNDQsMV0sWzI1MiwxXSxbMjYwLDFdLFsyNzAsMV0sWzI3NSwxXSxbMjg0LDFdLFsyOTAsMV0sWzMwMiwxXSxbMzEwLDFdLFszMjAsMV0sWzMyOCwxXSxbMzM5LDFdLFszNDgsMV0sWzM1NiwxXSxbMzY0LDFdLFszNzIsMV0sWzM3OSwxXSxbMzg3LDFdLFszOTUsMV0sWzQwNiwxXSxbNDE0LDFdLFs0MjMsMV0sWzQzMSwxXSxbNDM4LDFdLFs0NDYsMV0sWzQ1NCwxXSxbNDYwLDFdLFs0NzAsMV0sWzQ4MSwxXSxbNDkwLDFdLFs0OTksMV0sWzUwNSwxXSxbNTEzLDFdLFs1MTksMV0sWzUyOSwxXSxbNTM5LDFdLFs1NDgsMV0sWzU1NywxXSxbNTY1LDFdLFs1NzQsMV0sWzU4NSwxXSxbNTkzLDFdLFs2MDIsMV0sWzYwOSwxXSxbNjE3LDFdLFs2MjQsMV0sWzYzNSwxXSxbNjQzLDFdLFs2NTMsMV0sWzY2MiwxXSxbNjcyLDFdLFs2ODIsMV0sWzY4OSwxXSxbNjk5LDFdLFs3MDQsMV0sWzcxMywxXSxbNzE5LDFdLFs3MjksMV0sWzczOCwxXSxbNzQ5LDFdLFs3NTcsMV0sWzc2OCwxXSxbNzc4LDFdLFs3ODYsMV0sWzc5NSwxXSxbODAyLDFdLFs4MTIsMV0sWzgyMCwxXSxbODI4LDFdLFs4MzcsMV0sWzg0NCwxXSxbODUzLDFdLFs4NjIsMV0sWzg3MiwxXSxbODgyLDFdLFs4OTEsMV0sWzg5NywxXSxbOTA1LDFdLFs5MTIsMV0sWzkyMSwxXSxbOTI5LDFdLFs5MzcsMV0sWzk0NSwxXSxbOTU0LDFdLFs5NjIsMV0sWzk3MywxXSxbOTgyLDFdLFs5OTEsMV0sWzk5NywxXSxbMTAwNiwxXSxbMTAxMywxXSxbMTAyMSwxXSxbMTAyOSwxXSxbMTAzMywxXSxbMTA0NCwxXSxbMTA1MCwxXSxbMTA1OCwxXSxbMTA2NiwxXSxbMTA3NywxXSxbMTA4NiwxXSxbMTA5NSwxXSxbMTEwNiwxXSxbMTExNSwxXSxbMTEyNCwxXSxbMTEzMiwxXSxbMTEzOCwxXSxbMTE0OCwxXSxbMTE1MywxXSxbMTE2MywxXSxbMTE3MywxXSxbMTE4MSwxXSxbMTE5MSwxXSxbMTE5OSwxXSxbMTIwNCwxXSxbMTIxNCwxXSxbMTIyMSwxXSxbMTIyOSwxXSxbMTI0MCwxXSxbMTI0NywxXSxbMTI1OCwxXSxbMTI2NiwxXSxbMTI3MSwxXSxbMTI4MSwxXSxbMTI4OCwxXSxbMTI5NiwxXSxbMTMwNiwxXSxbMTMxNiwxXSxbMTMyNCwxXSxbMTMzMSwxXSxbMTM0MiwxXSxbMTM1MCwxXSxbMTM1OCwxXSxbMTM2NiwxXSxbMTM3MiwxXSxbMTM4MSwxXSxbMTM4OCwxXSxbMTM5NiwxXSxbMTQwNCwxXSxbMTQxMiwxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-6f516e71fbf84cbe2fe0",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1214,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Popover closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2086,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:08.826Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNDkyLCJ0dXJuZWRBdCI6MC40OTIsInNoYXJlIjowLjA3NiwiZW5kIjowLCJob2xlIjoxNiwiZnJhbWVzIjpbWzAsMC40OTJdLFsxMSwwLjQ1OV0sWzIwLDAuNDI3XSxbMzAsMC4zODhdLFszNSwwLjM2NV0sWzQ0LDAuMzI1XSxbNTEsMC4yOTVdLFs1OSwwLjI1OF0sWzY3LDAuMjIyXSxbNzMsMC4xOTZdLFs4MSwwLjE1Nl0sWzg4LDAuMTI3XSxbOTYsMC4wOTVdLFsxMDcsMC4wNTJdLFsxMTYsMC4wMl0sWzEyNSwwXSxbMTM0LDBdLFsxMzksMF0sWzE0NywwXSxbMTU2LDBdLFsxNjMsMF0sWzE3NCwwXSxbMTgzLDBdLFsxOTIsMF0sWzIwMCwwXSxbMjA5LDBdLFsyMTcsMF0sWzIyNSwwXSxbMjM0LDBdLFsyNDMsMF0sWzI1NCwwXSxbMjYzLDBdLFsyNzQsMF0sWzI4MywwXSxbMjkxLDBdLFszMDEsMF0sWzMwOSwwXSxbMzE3LDBdLFszMjYsMF0sWzMzMywwXSxbMzQzLDBdLFszNTMsMF0sWzM2MywwXSxbMzY5LDBdLFszNzcsMF0sWzM4NSwwXSxbMzkxLDBdLFs0MDAsMF0sWzQwOCwwXSxbNDE2LDBdLFs0MjYsMF0sWzQzNCwwXSxbNDQwLDBdLFs0NDksMF0sWzQ1NiwwXSxbNDY0LDBdLFs0NzQsMF0sWzQ4MiwwXSxbNDkwLDBdLFs1MDEsMF0sWzUwNywwXSxbNTE1LDBdLFs1MjIsMF0sWzUzMSwwXSxbNTQwLDBdLFs1NDksMF0sWzU1OSwwXSxbNTY3LDBdLFs1NzMsMF0sWzU4MSwwXSxbNTg5LDBdLFs1OTcsMF0sWzYwNSwwXSxbNjEzLDBdLFs2MjEsMF0sWzYzMCwwXSxbNjQxLDBdLFs2NTAsMF0sWzY1OCwwXSxbNjY3LDBdLFs2NzMsMF0sWzY4MiwwXSxbNjg5LDBdLFs2OTYsMF0sWzcwNywwXSxbNzE2LDBdLFs3MjUsMF0sWzczNCwwXSxbNzM5LDBdLFs3NDksMF0sWzc1NiwwXSxbNzYzLDBdLFs3NzIsMF0sWzc4MywwXSxbNzkyLDBdLFs4MDAsMF0sWzgxMSwwXSxbODE5LDBdLFs4MjgsMF0sWzgzNiwwXSxbODQ0LDBdLFs4NTEsMF0sWzg1OSwwXSxbODY2LDBdLFs4NzMsMF0sWzg4MiwwXSxbODg5LDBdLFs4OTYsMF0sWzkwNywwXSxbOTE3LDBdLFs5MjQsMF0sWzkzMywwXSxbOTQwLDBdLFs5NDcsMF0sWzk1NSwwXSxbOTY0LDBdLFs5NzIsMF0sWzk3OCwwXSxbOTg3LDBdLFs5OTcsMF0sWzEwMDIsMF0sWzEwMTEsMF0sWzEwMTgsMF0sWzEwMjUsMF0sWzEwMzQsMF0sWzEwNDUsMF0sWzEwNTMsMF0sWzEwNjMsMF0sWzEwNzQsMF0sWzEwODIsMF0sWzEwOTIsMF0sWzExMDAsMF0sWzExMTEsMF0sWzExMjEsMF0sWzExMjgsMF0sWzExMzcsMF0sWzExNDQsMF0sWzExNTEsMF0sWzExNjAsMF0sWzExNjgsMF0sWzExNzUsMF0sWzExODQsMF0sWzExOTIsMF0sWzExOTksMF0sWzEyMDgsMF0sWzEyMTYsMF0sWzEyMjYsMF0sWzEyMzQsMF0sWzEyNDAsMF0sWzEyNDcsMF0sWzEyNTQsMF0sWzEyNjQsMF0sWzEyNzQsMF0sWzEyODMsMF0sWzEyOTIsMF0sWzEzMDEsMF0sWzEzMTAsMF0sWzEzMjEsMF0sWzEzMjksMF0sWzEzMzgsMF0sWzEzNTAsMF0sWzEzNTksMF0sWzEzNjcsMF0sWzEzNzMsMF0sWzEzODIsMF0sWzEzODksMF0sWzEzOTcsMF0sWzE0MDYsMF0sWzE0MTYsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-52eb0096f2ea41afd357",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1202,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Popover reopened while it closes turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2936,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:10.918Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuODQ1LCJ0dXJuZWRBdCI6MC44NDUsInNoYXJlIjowLjA3NiwiZW5kIjoxLCJob2xlIjoxNywiZnJhbWVzIjpbWzAsMC44NDVdLFs4LDAuODk4XSxbMTUsMC45MjVdLFsyNCwwLjk1Ml0sWzMzLDAuOTcyXSxbNDEsMC45ODNdLFs1MCwwLjk5M10sWzU4LDAuOTk3XSxbNjYsMV0sWzc2LDFdLFs4NywxXSxbOTUsMV0sWzEwNywxXSxbMTE3LDFdLFsxMjYsMV0sWzEzMywxXSxbMTQwLDFdLFsxNDcsMV0sWzE1NywxXSxbMTY0LDFdLFsxNzIsMV0sWzE3NywxXSxbMTg3LDFdLFsxOTMsMV0sWzIwMCwxXSxbMjA2LDFdLFsyMTUsMV0sWzIyMiwxXSxbMjI5LDFdLFsyMzcsMV0sWzI0MywxXSxbMjUxLDFdLFsyNTksMV0sWzI2NiwxXSxbMjcyLDFdLFsyODEsMV0sWzI4OCwxXSxbMjk0LDFdLFszMDQsMV0sWzMxNSwxXSxbMzI0LDFdLFszMzMsMV0sWzM0MywxXSxbMzUzLDFdLFszNjIsMV0sWzM3MCwxXSxbMzc2LDFdLFszODUsMV0sWzM5MiwxXSxbNDAwLDFdLFs0MTEsMV0sWzQyMCwxXSxbNDI4LDFdLFs0MzcsMV0sWzQ0MywxXSxbNDUyLDFdLFs0NTksMV0sWzQ2NywxXSxbNDcyLDFdLFs0ODEsMV0sWzQ4OCwxXSxbNDk0LDFdLFs1MDQsMV0sWzUxNCwxXSxbNTI0LDFdLFs1MzIsMV0sWzUzOSwxXSxbNTQ3LDFdLFs1NTUsMV0sWzU2MywxXSxbNTcxLDFdLFs1ODEsMV0sWzU5MSwxXSxbNTk5LDFdLFs2MDUsMV0sWzYxMywxXSxbNjIxLDFdLFs2MjksMV0sWzYzNywxXSxbNjQ4LDFdLFs2NTcsMV0sWzY2NiwxXSxbNjcyLDFdLFs2ODEsMV0sWzY4OCwxXSxbNjk2LDFdLFs3MDQsMV0sWzcxNSwxXSxbNzI0LDFdLFs3MzMsMV0sWzc0MywxXSxbNzUyLDFdLFs3NjIsMV0sWzc3MCwxXSxbNzc2LDFdLFs3ODUsMV0sWzc5MiwxXSxbODAwLDFdLFs4MDYsMV0sWzgxNSwxXSxbODIxLDFdLFs4MjksMV0sWzgzNywxXSxbODQzLDFdLFs4NTIsMV0sWzg1OSwxXSxbODY3LDFdLFs4NzIsMV0sWzg4MSwxXSxbODg4LDFdLFs4OTYsMV0sWzkwNCwxXSxbOTEwLDFdLFs5MTksMV0sWzkyNSwxXSxbOTMzLDFdLFs5NDMsMV0sWzk1MiwxXSxbOTYyLDFdLFs5NjksMV0sWzk3OSwxXSxbOTg0LDFdLFs5OTIsMV0sWzEwMDEsMV0sWzEwMDksMV0sWzEwMjAsMV0sWzEwMjgsMV0sWzEwMzcsMV0sWzEwNDIsMV0sWzEwNTIsMV0sWzEwNTksMV0sWzEwNjcsMV0sWzEwNzcsMV0sWzEwODYsMV0sWzEwOTUsMV0sWzExMDQsMV0sWzExMDksMV0sWzExMTgsMV0sWzExMjUsMV0sWzExMzMsMV0sWzExNDIsMV0sWzExNTMsMV0sWzExNjIsMV0sWzExNzAsMV0sWzExNzYsMV0sWzExODUsMV0sWzExOTIsMV0sWzEyMDAsMV0sWzEyMDYsMV0sWzEyMTUsMV0sWzEyMjEsMV0sWzEyMjksMV0sWzEyMzcsMV0sWzEyNDgsMV0sWzEyNTcsMV0sWzEyNjYsMV0sWzEyNzIsMV0sWzEyODEsMV0sWzEyODgsMV0sWzEyOTYsMV0sWzEzMDIsMV0sWzEzMTEsMV0sWzEzMTgsMV0sWzEzMjYsMV0sWzEzMzMsMV0sWzEzNDEsMV0sWzEzNDksMV0sWzEzNTgsMV0sWzEzNjYsMV0sWzEzNzcsMV0sWzEzODUsMV0sWzEzOTUsMV0sWzE0MDQsMV1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-97cadeb67762d7b2a3c1",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1214,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Toast closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2018,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:13.860Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuMjA3LCJ0dXJuZWRBdCI6MC4zMjYsInNoYXJlIjowLjA3LCJlbmQiOjAsImhvbGUiOjE1LCJmcmFtZXMiOltbMCwwLjIwN10sWzgsMC4yNTVdLFsxNiwwLjI4M10sWzIzLDAuMzA1XSxbMjksMC4zMTZdLFszNywwLjMyNV0sWzQ0LDAuMzI2XSxbNTMsMC4zMjJdLFs2MSwwLjMxMV0sWzY5LDAuMjk3XSxbODAsMC4yNjldLFs5MCwwLjI0Ml0sWzk4LDAuMjE5XSxbMTA4LDAuMTk2XSxbMTE2LDAuMTg5XSxbMTI0LDAuMTc5XSxbMTM0LDAuMTYzXSxbMTQ1LDAuMTQyXSxbMTU0LDAuMTIzXSxbMTYyLDAuMTAyXSxbMTY4LDAuMDg4XSxbMTc3LDAuMDY1XSxbMTg0LDAuMDQ4XSxbMTkyLDAuMDI5XSxbMjAyLDAuMDA3XSxbMjEyLDBdLFsyMjAsMF0sWzIyOSwwXSxbMjQwLDBdLFsyNDksMF0sWzI1OCwwXSxbMjY0LDBdLFsyNzMsMF0sWzI4MCwwXSxbMjg5LDBdLFsyOTYsMF0sWzMwMSwwXSxbMzEyLDBdLFszMTgsMF0sWzMyNSwwXSxbMzMxLDBdLFszMzksMF0sWzM0NywwXSxbMzU1LDBdLFszNjIsMF0sWzM2OCwwXSxbMzc4LDBdLFszODQsMF0sWzM5MiwwXSxbMzk3LDBdLFs0MDYsMF0sWzQxMywwXSxbNDIxLDBdLFs0MjgsMF0sWzQzOCwwXSxbNDQ5LDBdLFs0NTgsMF0sWzQ2NCwwXSxbNDczLDBdLFs0ODAsMF0sWzQ4OCwwXSxbNDk2LDBdLFs1MDEsMF0sWzUxMSwwXSxbNTE4LDBdLFs1MjUsMF0sWzUzMSwwXSxbNTM5LDBdLFs1NDcsMF0sWzU1NCwwXSxbNTYzLDBdLFs1NjgsMF0sWzU3NiwwXSxbNTg0LDBdLFs1OTEsMF0sWzYwMywwXSxbNjEwLDBdLFs2MjAsMF0sWzYyOSwwXSxbNjM5LDBdLFs2NDksMF0sWzY1OCwwXSxbNjYzLDBdLFs2NzMsMF0sWzY4MCwwXSxbNjg4LDBdLFs2OTYsMF0sWzcwNiwwXSxbNzE1LDBdLFs3MjUsMF0sWzczMCwwXSxbNzQwLDBdLFs3NDYsMF0sWzc1NCwwXSxbNzYzLDBdLFs3NjgsMF0sWzc3NiwwXSxbNzg0LDBdLFs3OTIsMF0sWzgwMywwXSxbODEyLDBdLFs4MjAsMF0sWzgyOSwwXSxbODQwLDBdLFs4NDgsMF0sWzg1OCwwXSxbODY2LDBdLFs4NzIsMF0sWzg4MSwwXSxbODg4LDBdLFs4OTYsMF0sWzkwMiwwXSxbOTEwLDBdLFs5MTgsMF0sWzkyNSwwXSxbOTM2LDBdLFs5NDUsMF0sWzk1NCwwXSxbOTYyLDBdLFs5NjgsMF0sWzk3NywwXSxbOTg0LDBdLFs5OTEsMF0sWzEwMDMsMF0sWzEwMTIsMF0sWzEwMjAsMF0sWzEwMjksMF0sWzEwMzUsMF0sWzEwNDIsMF0sWzEwNTEsMF0sWzEwNTgsMF0sWzEwNjksMF0sWzEwNzgsMF0sWzEwODcsMF0sWzEwOTYsMF0sWzExMDEsMF0sWzExMTAsMF0sWzExMTcsMF0sWzExMjUsMF0sWzExMzUsMF0sWzExNDUsMF0sWzExNTQsMF0sWzExNjIsMF0sWzExNjcsMF0sWzExNzcsMF0sWzExODQsMF0sWzExOTIsMF0sWzExOTcsMF0sWzEyMDcsMF0sWzEyMTMsMF0sWzEyMjIsMF0sWzEyMzAsMF0sWzEyMzUsMF0sWzEyNDQsMF0sWzEyNTEsMF0sWzEyNTgsMF0sWzEyNjksMF0sWzEyNzgsMF0sWzEyODcsMF0sWzEyOTYsMF0sWzEzMDEsMF0sWzEzMTAsMF0sWzEzMTcsMF0sWzEzMjUsMF0sWzEzMzMsMF0sWzEzNDIsMF0sWzEzNDksMF0sWzEzNTcsMF0sWzEzNjMsMF0sWzEzNzMsMF0sWzEzODAsMF0sWzEzODgsMF0sWzEzOTYsMF0sWzE0MDYsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-27a5d203a8fba7967971",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1202,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Tooltip closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2035,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:15.887Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuMTk2LCJ0dXJuZWRBdCI6MC4xOTYsInNoYXJlIjowLjE0NCwiZW5kIjowLCJob2xlIjoxNywiZnJhbWVzIjpbWzAsMC4xOTZdLFsxMSwwLjEwNl0sWzE3LDAuMDUyXSxbMjQsMF0sWzI5LDBdLFszOSwwXSxbNDQsMF0sWzUyLDBdLFs2MSwwXSxbNjYsMF0sWzc0LDBdLFs4MCwwXSxbODksMF0sWzk0LDBdLFsxMDMsMF0sWzExMCwwXSxbMTE4LDBdLFsxMjUsMF0sWzEzNCwwXSxbMTQ1LDBdLFsxNTQsMF0sWzE2MywwXSxbMTY5LDBdLFsxNzgsMF0sWzE4NSwwXSxbMTkzLDBdLFsxOTksMF0sWzIwNywwXSxbMjE0LDBdLFsyMjIsMF0sWzIzMCwwXSxbMjQxLDBdLFsyNTAsMF0sWzI1NywwXSxbMjY4LDBdLFsyNzMsMF0sWzI4MiwwXSxbMjg5LDBdLFsyOTcsMF0sWzMwNSwwXSxbMzEzLDBdLFszMjIsMF0sWzMzMCwwXSxbMzM4LDBdLFszNDgsMF0sWzM1OCwwXSxbMzY3LDBdLFszNzMsMF0sWzM3OSwwXSxbMzg5LDBdLFszOTYsMF0sWzQwNCwwXSxbNDE2LDBdLFs0MjQsMF0sWzQzMiwwXSxbNDQwLDBdLFs0NDcsMF0sWzQ1NiwwXSxbNDYzLDBdLFs0NzIsMF0sWzQ3NywwXSxbNDg2LDBdLFs0OTMsMF0sWzUwMiwwXSxbNTEzLDBdLFs1MjAsMF0sWzUzMCwwXSxbNTM4LDBdLFs1NDcsMF0sWzU1NywwXSxbNTY2LDBdLFs1NzMsMF0sWzU4MSwwXSxbNTg5LDBdLFs1OTcsMF0sWzYwNiwwXSxbNjE3LDBdLFs2MjYsMF0sWzYzNCwwXSxbNjQ0LDBdLFs2NTQsMF0sWzY2MywwXSxbNjcyLDBdLFs2NzgsMF0sWzY4NiwwXSxbNjkzLDBdLFs2OTksMF0sWzcwOCwwXSxbNzE0LDBdLFs3MjIsMF0sWzczMSwwXSxbNzQxLDBdLFs3NTAsMF0sWzc1OSwwXSxbNzY2LDBdLFs3NzYsMF0sWzc4MiwwXSxbNzkwLDBdLFs3OTgsMF0sWzgwMywwXSxbODEyLDBdLFs4MTksMF0sWzgyNywwXSxbODM3LDBdLFs4NDYsMF0sWzg1NCwwXSxbODY0LDBdLFs4NzEsMF0sWzg3OSwwXSxbODg2LDBdLFs4OTQsMF0sWzkwNCwwXSxbOTEyLDBdLFs5MjIsMF0sWzkzMCwwXSxbOTM2LDBdLFs5NDQsMF0sWzk1MiwwXSxbOTU5LDBdLFs5NjksMF0sWzk3OSwwXSxbOTg4LDBdLFs5OTcsMF0sWzEwMDMsMF0sWzEwMTEsMF0sWzEwMTgsMF0sWzEwMjcsMF0sWzEwMzcsMF0sWzEwNDYsMF0sWzEwNTUsMF0sWzEwNjMsMF0sWzEwNzEsMF0sWzEwODMsMF0sWzEwOTIsMF0sWzExMDAsMF0sWzExMDcsMF0sWzExMTUsMF0sWzExMjMsMF0sWzExMzEsMF0sWzExMzYsMF0sWzExNDUsMF0sWzExNTIsMF0sWzExNjAsMF0sWzExNzEsMF0sWzExODAsMF0sWzExODksMF0sWzExOTcsMF0sWzEyMDMsMF0sWzEyMTIsMF0sWzEyMTgsMF0sWzEyMjYsMF0sWzEyMzIsMF0sWzEyNDEsMF0sWzEyNDgsMF0sWzEyNTYsMF0sWzEyNjQsMF0sWzEyNzUsMF0sWzEyODMsMF0sWzEyOTEsMF0sWzEzMDEsMF0sWzEzMDcsMF0sWzEzMTUsMF0sWzEzMjMsMF0sWzEzMzAsMF0sWzEzNDAsMF0sWzEzNTAsMF0sWzEzNTksMF0sWzEzNjcsMF0sWzEzNzQsMF0sWzEzODEsMF0sWzEzODksMF0sWzEzOTcsMF0sWzE0MDMsMF0sWzE0MTIsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-b1b8a215a2752f137fdc",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1202,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Tooltip reopened while it closes turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2963,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:17.927Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNTI5LCJ0dXJuZWRBdCI6MC41MjksInNoYXJlIjowLjA5NSwiZW5kIjoxLCJob2xlIjoxNSwiZnJhbWVzIjpbWzAsMC41MjldLFs5LDAuNTY1XSxbMTgsMC42MDNdLFsyMSwwLjYyXSxbMzAsMC42NjldLFszNiwwLjY5OF0sWzQzLDAuNzQzXSxbNTEsMC43ODhdLFs1NiwwLjgxM10sWzY0LDAuODYxXSxbNzIsMC45MDJdLFs4MSwwLjk0NF0sWzg5LDAuOTc5XSxbOTQsMV0sWzEwMiwxXSxbMTEwLDFdLFsxMjYsMV0sWzEzMywxXSxbMTQzLDFdLFsxNTEsMV0sWzE1NSwxXSxbMTYzLDFdLFsxNzEsMV0sWzE4MCwxXSxbMTg4LDFdLFsxOTcsMV0sWzIwNSwxXSxbMjE0LDFdLFsyMTksMV0sWzIyOCwxXSxbMjM1LDFdLFsyNDMsMV0sWzI1MSwxXSxbMjU5LDFdLFsyNjcsMV0sWzI3NiwxXSxbMjg0LDFdLFsyOTAsMV0sWzI5OCwxXSxbMzA1LDFdLFszMTMsMV0sWzMyNCwxXSxbMzMyLDFdLFszNDIsMV0sWzM1MSwxXSxbMzU3LDFdLFszNjUsMV0sWzM3MiwxXSxbMzgwLDFdLFszODUsMV0sWzM5NSwxXSxbNDAxLDFdLFs0MDgsMV0sWzQxNywxXSxbNDIzLDFdLFs0MzIsMV0sWzQzOCwxXSxbNDQ3LDFdLFs0NTcsMV0sWzQ2NiwxXSxbNDc1LDFdLFs0ODQsMV0sWzQ5MiwxXSxbNDk4LDFdLFs1MDUsMV0sWzUxNCwxXSxbNTI0LDFdLFs1MzMsMV0sWzU0MiwxXSxbNTUwLDFdLFs1NjEsMV0sWzU3MCwxXSxbNTc5LDFdLFs1ODgsMV0sWzU5NCwxXSxbNjAzLDFdLFs2MTAsMV0sWzYxOCwxXSxbNjI2LDFdLFs2MzQsMV0sWzY0MiwxXSxbNjUxLDFdLFs2NTYsMV0sWzY2NSwxXSxbNjcyLDFdLFs2ODAsMV0sWzY5MSwxXSxbNzAwLDFdLFs3MDksMV0sWzcxNywxXSxbNzI4LDFdLFs3MzcsMV0sWzc0NiwxXSxbNzU1LDFdLFs3NjEsMV0sWzc2OSwxXSxbNzc2LDFdLFs3ODQsMV0sWzc5MSwxXSxbODAxLDFdLFs4MDksMV0sWzgxNywxXSxbODIzLDFdLFs4MzIsMV0sWzgzOSwxXSxbODQ1LDFdLFs4NTYsMV0sWzg2NiwxXSxbODc1LDFdLFs4ODQsMV0sWzg4OSwxXSxbODk4LDFdLFs5MDYsMV0sWzkxNCwxXSxbOTI0LDFdLFs5MzMsMV0sWzk0MiwxXSxbOTUwLDFdLFs5NTksMV0sWzk2NSwxXSxbOTczLDFdLFs5ODEsMV0sWzk5MSwxXSxbMTAwMCwxXSxbMTAwOSwxXSxbMTAxNywxXSxbMTAyMywxXSxbMTAzMiwxXSxbMTAzOSwxXSxbMTA0NywxXSxbMTA1OCwxXSxbMTA2NywxXSxbMTA3NSwxXSxbMTA4NCwxXSxbMTA5NSwxXSxbMTEwNCwxXSxbMTExMiwxXSxbMTEyMSwxXSxbMTEyNiwxXSxbMTEzNSwxXSxbMTE0MywxXSxbMTE1MSwxXSxbMTE1NywxXSxbMTE2NiwxXSxbMTE3MywxXSxbMTE4MSwxXSxbMTE5MSwxXSxbMTIwMCwxXSxbMTIwOSwxXSxbMTIxNywxXSxbMTIyMywxXSxbMTIzMSwxXSxbMTIzOSwxXSxbMTI0NywxXSxbMTI1NSwxXSxbMTI2MywxXSxbMTI3MiwxXSxbMTI4MCwxXSxbMTI4NiwxXSxbMTI5NSwxXSxbMTMwMiwxXSxbMTMxMCwxXSxbMTMxNiwxXSxbMTMyNiwxXSxbMTMzNCwxXSxbMTM0MywxXSxbMTM1MSwxXSxbMTM2MiwxXSxbMTM3MCwxXSxbMTM3OSwxXSxbMTM4OCwxXSxbMTM5NCwxXSxbMTQwMywxXSxbMTQxMCwxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-29ffa41a317157274f75",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1214,
+          "column": 9
+        },
+        {
+          "title": "reverse · a disclosure reopened while it closes finishes its reopen",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4835,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:20.896Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "reopen",
+                      "contentType": "application/json",
+                      "body": "eyJob2xlIjoxOCwiZW5kIjoxLCJzdGF0ZSI6Im9wZW4iLCJmcmFtZXMiOltbMCwxXSxbMTgsMV0sWzI2LDFdLFszMywxXSxbMzksMC45ODhdLFs0NywwLjk0Ml0sWzU0LDAuODhdLFs2MiwwLjgwNF0sWzcxLDAuNzA5XSxbODcsMC41NDhdLFs5NiwwLjQ2N10sWzEwMywwLjQwOV0sWzEwNiwwLjM4M10sWzExNCwwXSxbMTIwLDAuMDE1XSxbMTI3LDAuMDU2XSxbMTM0LDAuMTA5XSxbMTQwLDAuMTczXSxbMTQ2LDAuMjMzXSxbMTU2LDAuMzM0XSxbMTYyLDAuNDAyXSxbMTczLDAuNDk4XSxbMTc3LDAuNTM4XSxbMTg2LDAuNjA1XSxbMTkzLDAuNjZdLFsyMDIsMC43MTJdLFsyMDcsMC43NDNdLFsyMTMsMC43NzVdLFsyMjMsMC44MTZdLFsyMzEsMC44NDVdLFsyMzksMC44NzFdLFsyNDQsMC44ODVdLFsyNTIsMC45MDNdLFsyNjAsMC45MjFdLFsyNzYsMC45NDVdLFsyODQsMC45NTVdLFsyOTIsMC45NjJdLFszMDEsMC45N10sWzMxNCwwLjk5OV0sWzMyNSwxXSxbMzMyLDFdLFszMzUsMV0sWzM0NSwxXSxbMzUxLDFdLFszNTksMV0sWzM2OCwxXSxbMzczLDFdLFszODIsMV0sWzM4OSwxXSxbMzk2LDFdLFs0MDgsMV0sWzQxNywxXSxbNDI1LDFdLFs0MzUsMV0sWzQ0MywxXSxbNDQ5LDFdLFs0NTgsMV0sWzQ2NCwxXSxbNDY5LDFdLFs0NzksMV0sWzQ4NSwxXSxbNDkzLDFdLFs1MDEsMV0sWzUwNiwxXSxbNTE0LDFdLFs1MjIsMV0sWzUyOCwxXSxbNTM5LDFdLFs1NDksMV0sWzU1NywxXSxbNTY3LDFdLFs1NzQsMV0sWzU4NCwxXSxbNTg5LDFdLFs1OTgsMV0sWzYwMywxXSxbNjEyLDFdLFs2MTksMV0sWzYyNywxXSxbNjM0LDFdLFs2NDUsMV0sWzY1NCwxXSxbNjYzLDFdLFs2NzEsMV0sWzY4MCwxXSxbNjg2LDFdLFs2OTUsMV0sWzcwMiwxXSxbNzA2LDFdLFs3MTYsMV0sWzcyMywxXSxbNzMxLDFdLFs3NDAsMV0sWzc1MCwxXSxbNzU5LDFdLFs3NjcsMV0sWzc3NSwxXSxbNzg1LDFdLFs3OTMsMV0sWzgwMCwxXSxbODA3LDFdLFs4MTUsMV0sWzgyMiwxXSxbODMxLDFdLFs4MzcsMV0sWzg0NywxXSxbODUyLDFdLFs4NjEsMV0sWzg2OCwxXSxbODc5LDFdLFs4ODYsMV0sWzg5NSwxXSxbOTA0LDFdLFs5MTMsMV0sWzkyMSwxXSxbOTMwLDFdLFs5MzgsMV0sWzk0NywxXSxbOTU4LDFdLFs5NjcsMV0sWzk3NSwxXSxbOTgyLDFdLFs5OTAsMV0sWzk5OCwxXSxbMTAwNCwxXSxbMTAxNCwxXSxbMTAxOSwxXSxbMTAyNywxXSxbMTAzNSwxXSxbMTA0NCwxXSxbMTA1NSwxXSxbMTA2MywxXSxbMTA3MiwxXSxbMTA3NiwxXSxbMTA4NywxXSxbMTA5MywxXSxbMTEwMiwxXSxbMTEwNywxXSxbMTExNCwxXSxbMTEyMywxXSxbMTEzMSwxXSxbMTEzOSwxXSxbMTE0NCwxXSxbMTE1MiwxXSxbMTE2MCwxXSxbMTE2OCwxXSxbMTE3NCwxXSxbMTE4MiwxXSxbMTE4OSwxXSxbMTE5NywxXSxbMTIwNSwxXSxbMTIxMSwxXSxbMTIyMCwxXSxbMTIyNywxXSxbMTIzNSwxXSxbMTI0NSwxXSxbMTI1NCwxXSxbMTI2MiwxXSxbMTI3MiwxXSxbMTI4MCwxXSxbMTI4NiwxXSxbMTI5MywxXSxbMTMwMCwxXSxbMTMxMiwxXSxbMTMyMSwxXSxbMTMyOCwxXSxbMTMzOSwxXSxbMTM0NiwxXSxbMTM1MywxXSxbMTM2MSwxXSxbMTM2OSwxXSxbMTM3NywxXSxbMTM4OCwxXSxbMTM5NiwxXSxbMTQwNSwxXSxbMTQxMCwxXSxbMTQyMCwxXSxbMTQyNSwxXSxbMTQzNSwxXSxbMTQ0NSwxXSxbMTQ1NCwxXSxbMTQ2MywxXSxbMTQ3MiwxXSxbMTQ3NywxXSxbMTQ4NSwxXSxbMTQ5MywxXSxbMTUwMSwxXSxbMTUxMiwxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-6a1d5559d53b090039e7",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1234,
+          "column": 1
+        },
+        {
+          "title": "reverse · a press on a leaving Dialog's trigger reopens it from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3032,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:25.738Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuODcyLCJ0dXJuZWRBdCI6MC43ODgsInNoYXJlIjowLjA4NCwiZW5kIjoxLCJob2xlIjoxNywiZnJhbWVzIjpbWzAsMC44NzJdLFs5LDAuNzg4XSxbMTcsMC44MDVdLFsyMywwLjgyXSxbMzksMC44MzRdLFs0NywwLjg2OV0sWzU1LDAuODg3XSxbNjAsMC45MDFdLFs2OCwwLjkwOV0sWzc1LDAuOTIzXSxbODUsMC45MzNdLFs5MCwwLjk0NV0sWzk3LDAuOTUxXSxbMTA1LDAuOTU3XSxbMTEyLDAuOTY0XSxbMTE4LDAuOTY5XSxbMTMwLDAuOTczXSxbMTQwLDAuOTc5XSxbMTQ4LDAuOTg0XSxbMTU3LDAuOTg2XSxbMTYyLDAuOTg5XSxbMTcwLDAuOTldLFsxNzgsMC45OTJdLFsxODYsMC45OTNdLFsxOTIsMC45OTVdLFsyMDAsMC45OTVdLFsyMDcsMC45OTZdLFsyMTUsMC45OTddLFsyMjMsMC45OTddLFsyMjksMC45OThdLFsyMzcsMC45OThdLFsyNDUsMC45OThdLFsyNTIsMC45OTldLFsyNjMsMC45OTldLFsyNzIsMC45OTldLFsyODEsMC45OTldLFsyOTAsMC45OTldLFsyOTUsMV0sWzMwNCwxXSxbMzExLDFdLFszMTksMV0sWzMzMCwxXSxbMzM5LDFdLFszNDcsMV0sWzM1NSwxXSxbMzY1LDFdLFszNzAsMV0sWzM3OSwxXSxbMzg2LDFdLFszOTIsMV0sWzQwMSwxXSxbNDA3LDFdLFs0MTUsMV0sWzQyMywxXSxbNDM0LDFdLFs0NDIsMV0sWzQ1MSwxXSxbNDYwLDFdLFs0NjYsMV0sWzQ3NCwxXSxbNDgyLDFdLFs0OTAsMV0sWzQ5NiwxXSxbNTA1LDFdLFs1MTEsMV0sWzUxOCwxXSxbNTI0LDFdLFs1MzQsMV0sWzU0MSwxXSxbNTQ5LDFdLFs1NTcsMV0sWzU2MiwxXSxbNTcxLDFdLFs1NzgsMV0sWzU4NSwxXSxbNTk1LDFdLFs2MDUsMV0sWzYxNSwxXSxbNjIzLDFdLFs2MjksMV0sWzYzNywxXSxbNjQ1LDFdLFs2NTMsMV0sWzY2MywxXSxbNjcyLDFdLFs2ODEsMV0sWzY5MCwxXSxbNjk1LDFdLFs3MDQsMV0sWzcxMiwxXSxbNzE5LDFdLFs3MjUsMV0sWzczNCwxXSxbNzQwLDFdLFs3NDksMV0sWzc1NywxXSxbNzY2LDFdLFs3NzcsMV0sWzc4NSwxXSxbNzkxLDFdLFs4MDAsMV0sWzgwNywxXSxbODE1LDFdLFs4MjMsMV0sWzgzMiwxXSxbODQwLDFdLFs4NDgsMV0sWzg1NiwxXSxbODYyLDFdLFs4NzEsMV0sWzg3OCwxXSxbODg1LDFdLFs4OTQsMV0sWzkwMiwxXSxbOTEwLDFdLFs5MTksMV0sWzkyNSwxXSxbOTM0LDFdLFs5NDEsMV0sWzk0OSwxXSxbOTU2LDFdLFs5NjUsMV0sWzk3MywxXSxbOTgxLDFdLFs5ODgsMV0sWzk5NywxXSxbMTAwOSwxXSxbMTAxOCwxXSxbMTAyNywxXSxbMTAzMywxXSxbMTA0MiwxXSxbMTA0OCwxXSxbMTA1NiwxXSxbMTA2MywxXSxbMTA3MSwxXSxbMTA3OCwxXSxbMTA4NSwxXSxbMTA5NCwxXSxbMTEwNCwxXSxbMTExNCwxXSxbMTEyMiwxXSxbMTEyOSwxXSxbMTEzNywxXSxbMTE0NSwxXSxbMTE1MywxXSxbMTE1OCwxXSxbMTE2NywxXSxbMTE3MywxXSxbMTE4MiwxXSxbMTE5MCwxXSxbMTIwMSwxXSxbMTIwOSwxXSxbMTIxOSwxXSxbMTIyNiwxXSxbMTIzNCwxXSxbMTI0MSwxXSxbMTI0OSwxXSxbMTI1NiwxXSxbMTI2MywxXSxbMTI3MSwxXSxbMTI3OCwxXSxbMTI4NSwxXSxbMTI5MiwxXSxbMTMwMCwxXSxbMTMwNywxXSxbMTMxNSwxXSxbMTMyMywxXSxbMTMyOSwxXSxbMTMzNiwxXSxbMTM0NSwxXSxbMTM1MSwxXSxbMTM2MCwxXSxbMTM2OSwxXSxbMTM3NywxXSxbMTM4NCwxXSxbMTM5MiwxXSxbMTM5OSwxXSxbMTQwNywxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-44094203d22323863c92",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1270,
+          "column": 5
+        },
+        {
+          "title": "reverse · a press on a leaving Sheet's trigger reopens it from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3066,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:28.778Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuODg5LCJ0dXJuZWRBdCI6MC44NTksInNoYXJlIjowLjAyNywiZW5kIjoxLCJob2xlIjoxOCwiZnJhbWVzIjpbWzAsMC44ODldLFsxOCwwLjg1OV0sWzI3LDAuODYzXSxbMzksMC44NjhdLFs0NywwLjg3N10sWzU1LDAuODg0XSxbNjIsMC44OTFdLFs2OCwwLjg5OV0sWzc3LDAuOTA0XSxbODMsMC45MTNdLFs5MSwwLjkyXSxbOTYsMC45MjddLFsxMDUsMC45MzJdLFsxMTEsMC45NDFdLFsxMTgsMC45NDZdLFsxMjcsMC45NTJdLFsxMzYsMC45NTldLFsxNDEsMC45NjZdLFsxNDksMC45NjldLFsxNTYsMC45NzRdLFsxNjcsMC45NzhdLFsxNzUsMC45ODRdLFsxODUsMC45ODhdLFsxOTQsMC45OTFdLFsyMDEsMC45OTRdLFsyMDcsMC45OTddLFsyMTQsMC45OThdLFsyMjMsMV0sWzIzNCwxXSxbMjQzLDFdLFsyNTIsMV0sWzI2MCwxXSxbMjY5LDFdLFsyNzUsMV0sWzI4NCwxXSxbMjkxLDFdLFszMDEsMV0sWzMxMCwxXSxbMzE5LDFdLFszMjcsMV0sWzMzNiwxXSxbMzQyLDFdLFszNTAsMV0sWzM1NywxXSxbMzY2LDFdLFszNzQsMV0sWzM4MiwxXSxbMzg5LDFdLFszOTcsMV0sWzQwNiwxXSxbNDE0LDFdLFs0MjIsMV0sWzQzMSwxXSxbNDM4LDFdLFs0NDQsMV0sWzQ1MiwxXSxbNDYwLDFdLFs0NjgsMV0sWzQ3NSwxXSxbNDgyLDFdLFs0ODksMV0sWzQ5OSwxXSxbNTA2LDFdLFs1MTUsMV0sWzUyMywxXSxbNTI4LDFdLFs1MzYsMV0sWzU0NSwxXSxbNTUzLDFdLFs1NjEsMV0sWzU3MCwxXSxbNTgxLDFdLFs1ODksMV0sWzU5OCwxXSxbNjAzLDFdLFs2MTIsMV0sWzYxOSwxXSxbNjI4LDFdLFs2MzMsMV0sWzY0MiwxXSxbNjQ4LDFdLFs2NTYsMV0sWzY2NiwxXSxbNjc2LDFdLFs2ODMsMV0sWzY5MiwxXSxbNzAxLDFdLFs3MDgsMV0sWzcxNCwxXSxbNzIzLDFdLFs3MzEsMV0sWzczOCwxXSxbNzQ1LDFdLFs3NTEsMV0sWzc2MCwxXSxbNzY5LDFdLFs3NzUsMV0sWzc4NCwxXSxbNzkxLDFdLFs3OTksMV0sWzgxMCwxXSxbODE4LDFdLFs4MjgsMV0sWzgzNSwxXSxbODQ0LDFdLFs4NTAsMV0sWzg1OCwxXSxbODY2LDFdLFs4NzQsMV0sWzg4MiwxXSxbODg5LDFdLFs4OTgsMV0sWzkwMywxXSxbOTEyLDFdLFs5MTksMV0sWzkyNywxXSxbOTM0LDFdLFs5NDEsMV0sWzk0OSwxXSxbOTU2LDFdLFs5NjUsMV0sWzk3MywxXSxbOTgxLDFdLFs5ODksMV0sWzk5OCwxXSxbMTAwNCwxXSxbMTAxMSwxXSxbMTAxOSwxXSxbMTAyNywxXSxbMTAzOCwxXSxbMTA0NywxXSxbMTA1NiwxXSxbMTA2NSwxXSxbMTA3MywxXSxbMTA3OCwxXSxbMTA4OCwxXSxbMTA5NCwxXSxbMTEwNCwxXSxbMTExNCwxXSxbMTEyMywxXSxbMTEzMSwxXSxbMTEzOCwxXSxbMTE1MSwxXSxbMTE2MCwxXSxbMTE2OCwxXSxbMTE3NSwxXSxbMTE4MywxXSxbMTE5MCwxXSxbMTE5NiwxXSxbMTIwNSwxXSxbMTIxMiwxXSxbMTIyMCwxXSxbMTIyNywxXSxbMTIzNiwxXSxbMTI0MiwxXSxbMTI1MCwxXSxbMTI1NywxXSxbMTI2NCwxXSxbMTI3NCwxXSxbMTI4MiwxXSxbMTI5MCwxXSxbMTI5NSwxXSxbMTMwNCwxXSxbMTMxMSwxXSxbMTMyMCwxXSxbMTMyNywxXSxbMTMzNiwxXSxbMTM0MSwxXSxbMTM1MSwxXSxbMTM1NywxXSxbMTM2MiwxXSxbMTM3MSwxXSxbMTM3OCwxXSxbMTM4NiwxXSxbMTM5NCwxXSxbMTQwMCwxXSxbMTQwNywxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-fbd69545b93b5e7f19e8",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1270,
+          "column": 5
+        },
+        {
+          "title": "reverse · a press on a leaving Select's trigger reopens it from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3078,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:31.849Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuODA1LCJ0dXJuZWRBdCI6MC44MDUsInNoYXJlIjowLjEwOCwiZW5kIjoxLCJob2xlIjoxNywiZnJhbWVzIjpbWzAsMC44MDVdLFs4LDAuODM2XSxbMTcsMC45MDRdLFsyNiwwLjk0OF0sWzI4LDAuOTU4XSxbMzYsMC45OTJdLFs0NSwxXSxbNjEsMV0sWzY5LDFdLFs3NiwxXSxbODUsMV0sWzkwLDFdLFs5NywxXSxbMTA1LDFdLFsxMTQsMV0sWzEyMywxXSxbMTM4LDFdLFsxNDYsMV0sWzE1NSwxXSxbMTYwLDFdLFsxNjcsMV0sWzE3NiwxXSxbMTgyLDFdLFsxOTQsMV0sWzIwMywxXSxbMjExLDFdLFsyMjAsMV0sWzIyNiwxXSxbMjM1LDFdLFsyNDIsMV0sWzI0OSwxXSxbMjU0LDFdLFsyNjQsMV0sWzI2OSwxXSxbMjc5LDFdLFsyODYsMV0sWzI5MiwxXSxbMzAxLDFdLFszMDcsMV0sWzMxNSwxXSxbMzIwLDFdLFszMjksMV0sWzMzNiwxXSxbMzQ0LDFdLFszNTIsMV0sWzM2MiwxXSxbMzcxLDFdLFszNzksMV0sWzM4OSwxXSxbMzk1LDFdLFs0MDMsMV0sWzQxMSwxXSxbNDE5LDFdLFs0MjQsMV0sWzQzMywxXSxbNDQwLDFdLFs0NDgsMV0sWzQ1NCwxXSxbNDYyLDFdLFs0NjksMV0sWzQ3NywxXSxbNDg1LDFdLFs0OTYsMV0sWzUwNSwxXSxbNTE0LDFdLFs1MjIsMV0sWzUyOCwxXSxbNTM3LDFdLFs1NDMsMV0sWzU1MSwxXSxbNTU5LDFdLFs1NjcsMV0sWzU3NiwxXSxbNTg1LDFdLFs1OTEsMV0sWzU5OCwxXSxbNjA3LDFdLFs2MTQsMV0sWzYyMywxXSxbNjMzLDFdLFs2NDIsMV0sWzY1MCwxXSxbNjYwLDFdLFs2NjUsMV0sWzY3NSwxXSxbNjgxLDFdLFs2OTEsMV0sWzcwMSwxXSxbNzEwLDFdLFs3MTgsMV0sWzcyNCwxXSxbNzMzLDFdLFs3NDAsMV0sWzc0OCwxXSxbNzUzLDFdLFs3NjIsMV0sWzc2OSwxXSxbNzc3LDFdLFs3ODUsMV0sWzc5MywxXSxbODAyLDFdLFs4MTAsMV0sWzgxNywxXSxbODI3LDFdLFs4MzIsMV0sWzg0MCwxXSxbODQ4LDFdLFs4NTQsMV0sWzg2MiwxXSxbODY5LDFdLFs4NzcsMV0sWzg4NSwxXSxbODkwLDFdLFs5MDAsMV0sWzkwNiwxXSxbOTE1LDFdLFs5MjUsMV0sWzkzNCwxXSxbOTQyLDFdLFs5NTIsMV0sWzk2MCwxXSxbOTY1LDFdLFs5NzUsMV0sWzk4MSwxXSxbOTkyLDFdLFsxMDAxLDFdLFsxMDEwLDFdLFsxMDE4LDFdLFsxMDI0LDFdLFsxMDMzLDFdLFsxMDM5LDFdLFsxMDQ4LDFdLFsxMDU3LDFdLFsxMDY2LDFdLFsxMDc3LDFdLFsxMDg1LDFdLFsxMDkxLDFdLFsxMTAwLDFdLFsxMTA3LDFdLFsxMTE1LDFdLFsxMTI1LDFdLFsxMTM0LDFdLFsxMTQzLDFdLFsxMTUwLDFdLFsxMTYwLDFdLFsxMTY2LDFdLFsxMTc0LDFdLFsxMTgyLDFdLFsxMTkxLDFdLFsxMjAwLDFdLFsxMjA4LDFdLFsxMjE3LDFdLFsxMjI2LDFdLFsxMjMyLDFdLFsxMjQwLDFdLFsxMjQ4LDFdLFsxMjUzLDFdLFsxMjYyLDFdLFsxMjY4LDFdLFsxMjc3LDFdLFsxMjg1LDFdLFsxMjk0LDFdLFsxMzAyLDFdLFsxMzEwLDFdLFsxMzE4LDFdLFsxMzI5LDFdLFsxMzM4LDFdLFsxMzQ2LDFdLFsxMzU2LDFdLFsxMzYxLDFdLFsxMzcwLDFdLFsxMzc4LDFdLFsxMzg1LDFdLFsxMzkxLDFdLFsxMzk5LDFdLFsxNDA3LDFdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-fc096061da09ef3baa16",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1270,
+          "column": 5
+        },
+        {
+          "title": "reverse · a press on the page while a sheet leaves reaches the page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2256,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:34.932Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-3aa2cd9e90ec98d24fd8",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1294,
+          "column": 1
+        },
+        {
+          "title": "tooltip · a hint keeps its size as it comes and goes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2209,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:37.193Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "size",
+                      "contentType": "application/json",
+                      "body": "eyJlbnRlciI6eyJmcmFtZXMiOjExMCwic2NhbGUiOjAsImJveCI6MCwiZmlsdGVycyI6W10sImZpcnN0IjpbWzM1LDAsIjEiLCJub25lIiw1NS44LDM2LjddLFs1MSwwLCIxIiwibm9uZSIsNTUuOCwzNi43XSxbNjAsMC4wMzMsIjEiLCJub25lIiw1NS44LDM2LjddLFs2MiwwLjA0LCIxIiwibm9uZSIsNTUuOCwzNi43XSxbNzEsMC4wNzcsIjEiLCJub25lIiw1NS44LDM2LjddLFs3OCwwLjEwOSwiMSIsIm5vbmUiLDU1LjgsMzYuN11dfSwiZXhpdCI6eyJmcmFtZXMiOjE0LCJzY2FsZSI6MCwiYm94IjowLCJmaWx0ZXJzIjpbXSwiZmlyc3QiOltbMiwxLCIxIiwibm9uZSIsNTUuOCwzNi43XSxbMTIsMC45MzgsIjEiLCJub25lIiw1NS44LDM2LjddLFsxNywwLjg5OCwiMSIsIm5vbmUiLDU1LjgsMzYuN10sWzI3LDAuODIzLCIxIiwibm9uZSIsNTUuOCwzNi43XSxbMzcsMC43MywiMSIsIm5vbmUiLDU1LjgsMzYuN10sWzQ2LDAuNjQ4LCIxIiwibm9uZSIsNTUuOCwzNi43XV19LCJmaXJzdE9wIjowLCJiZXR3ZWVuIjoyNCwiZ29uZSI6dHJ1ZX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-e7a5598c497d9d90ccca",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1382,
+          "column": 1
+        },
+        {
+          "title": "tooltip · a Tooltip enters on a tween",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1471,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:39.408Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "enter",
+                      "contentType": "application/json",
+                      "body": "eyJiZXR3ZWVuIjoyNSwic2hhcmUiOjAuMDk1LCJlbmQiOjEsImZyYW1lcyI6W1s1LDBdLFsxMywwXSxbMjMsMF0sWzI2LDBdLFs1MSwwXSxbNjYsMC4wNTddLFs3NiwwLjA5N10sWzgyLDAuMTI1XSxbODcsMC4xNTFdLFs5NSwwLjE5Ml0sWzk5LDAuMjEyXSxbMTA3LDAuMjU0XSxbMTE1LDAuMjk4XSxbMTIzLDAuMzM4XSxbMTI5LDAuMzczXSxbMTM2LDAuNDE1XSxbMTQ0LDAuNDYxXSxbMTUzLDAuNTA5XSxbMTU4LDAuNTM4XSxbMTY2LDAuNTgzXSxbMTczLDAuNjI1XSxbMTgxLDAuNjY2XSxbMTg5LDAuNzEyXSxbMTk2LDAuNzVdLFsyMDIsMC43ODFdLFsyMTEsMC44MjddLFsyMjAsMC44N10sWzIyNCwwLjg5XSxbMjMyLDAuOTI3XSxbMjM5LDAuOTU2XSxbMjQ4LDAuOTg5XSxbMjY1LDFdLFsyNzMsMV0sWzI4MSwxXSxbMjk2LDFdLFszMDUsMV0sWzMxMiwxXSxbMzIwLDFdLFszMjMsMV0sWzMzMiwxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-89cc16caeab738e3d2b4",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1415,
+          "column": 1
+        },
+        {
+          "title": "tooltip · a hint handed to its neighbour fades, incoming",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2096,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:40.883Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "handover",
+                      "contentType": "application/json",
+                      "body": "eyJiZXR3ZWVuIjoyNCwic2hhcmUiOjAuMDk1LCJlbmQiOjEsImZyYW1lcyI6W1s2LDBdLFsxNSwwXSxbMjMsMF0sWzMyLDBdLFs0MCwwXSxbNDksMC4wM10sWzU3LDAuMDY0XSxbNjEsMC4wODFdLFs3MCwwLjExOV0sWzc3LDAuMTU0XSxbODYsMC4xOThdLFs5MSwwLjIyN10sWzk5LDAuMjY5XSxbMTA2LDAuMzA3XSxbMTE1LDAuMzU0XSxbMTIzLDAuNDAyXSxbMTMwLDAuNDQyXSxbMTQwLDAuNDk4XSxbMTQ4LDAuNTQ1XSxbMTU2LDAuNTg5XSxbMTY1LDAuNjM5XSxbMTc2LDAuN10sWzE4NiwwLjc1NV0sWzE5NSwwLjgwMV0sWzIwMCwwLjgyNV0sWzIwOCwwLjg2OF0sWzIxNywwLjkwOF0sWzIyNSwwLjk0MV0sWzIzMCwwLjk2Ml0sWzIzOSwwLjk5Nl0sWzI0NSwxXSxbMjUzLDFdLFsyNjQsMV0sWzI3MywxXSxbMjgyLDFdLFsyOTEsMV0sWzMwMiwxXSxbMzExLDFdLFszMTksMV0sWzMyNiwxXV0sInN0YXRlcyI6WyJ4LXRvb2x0aXAyLWNvbnRlbnQ6aW5zdGFudC1vcGVuIl19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-e8dd1eecb4dea66579b1",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1431,
+          "column": 5
+        },
+        {
+          "title": "tooltip · a hint handed to its neighbour fades, outgoing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2106,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:42.984Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "handover",
+                      "contentType": "application/json",
+                      "body": "eyJiZXR3ZWVuIjoxNCwic2hhcmUiOjAuMTU4LCJlbmQiOjAsImZyYW1lcyI6W1s1LDFdLFsxNSwxXSxbMjMsMV0sWzMxLDFdLFszNiwwLjk3Ml0sWzQzLDAuOTIzXSxbNTEsMC44NjJdLFs2MCwwLjc4N10sWzY3LDAuNzIxXSxbNzcsMC42MzZdLFs5MywwLjQ4Ml0sWzEwMSwwLjQwMV0sWzEwOSwwLjMzMV0sWzExOSwwLjI0NF0sWzEyNiwwLjE4Ml0sWzEzMiwwLjEzMV0sWzEzOSwwLjA3OV0sWzE0NSwwLjAzM10sWzE1MywwXSxbMTYwLDBdLFsxNzAsMF0sWzE3NSwwXSxbMTg0LDBdLFsxOTAsMF0sWzE5OCwwXSxbMjA0LDBdLFsyMTIsMF0sWzIxOSwwXSxbMjI3LDBdLFsyMzQsMF0sWzI0MiwwXSxbMjU0LDBdLFsyNjQsMF0sWzI3MywwXSxbMjc4LDBdLFsyODcsMF0sWzI5MywwXSxbMzAyLDBdLFszMDgsMF0sWzMxNywwXV0sInN0YXRlcyI6WyJ4LXRvb2x0aXAtY29udGVudDppbnN0YW50LW9wZW4iXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-db893afc6d39cac6f9a5",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1431,
+          "column": 5
+        },
+        {
+          "title": "expand · an ExpandableContainer enters on a tween",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3634,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:45.094Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "enter",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MCwiYmV0d2VlbiI6MjQsInNoYXJlIjowLjE1NSwiZW5kIjoxLCJmcmFtZXMiOltbLTYsMF0sWzksMF0sWzE2LDBdLFszMSwwXSxbNDAsMC4wOTJdLFs0OCwwLjE1NV0sWzUxLDAuMTgyXSxbNTksMC4yNDJdLFs2NywwLjI5N10sWzc1LDAuMzU0XSxbNzksMC4zODJdLFs4NywwLjQzOF0sWzk0LDAuNDg3XSxbMTAyLDAuNTM0XSxbMTExLDAuNTkyXSxbMTI0LDAuNjY0XSxbMTM0LDAuNzE2XSxbMTQxLDAuNzUyXSxbMTU1LDAuODE0XSxbMTY1LDAuODUyXSxbMTczLDAuODc3XSxbMTgwLDAuODk5XSxbMTg0LDAuOTA5XSxbMTkzLDAuOTNdLFsxOTksMC45NDRdLFsyMDgsMC45NTldLFsyMTMsMC45NjZdLFsyMjIsMC45NzddLFsyMjksMC45ODNdLFsyMzYsMC45ODddLFsyNDUsMV0sWzI1MywxXSxbMjY1LDFdLFsyNzQsMV0sWzI4MywxXSxbMjk1LDFdLFszMDQsMV0sWzMxNCwxXSxbMzE5LDFdLFszMjgsMV1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-fff1a17ac81c99ffdf0a",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1525,
+          "column": 1
+        },
+        {
+          "title": "expand · an ExpandableContainer leaves on a tween by exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4563,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:48.734Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MSwiYmV0d2VlbiI6MTMsInNoYXJlIjowLjE2OCwiZW5kIjowLCJmcmFtZXMiOltbLTcsMV0sWzYsMV0sWzE0LDFdLFsyMiwxXSxbMzEsMC45M10sWzM5LDAuODUyXSxbNTIsMC43MjJdLFs2MywwLjYxMV0sWzcwLDAuNTQxXSxbODUsMC40MDRdLFs5MywwLjMzM10sWzEwMCwwLjI3Ml0sWzEwNywwLjIxOF0sWzExMywwLjE3N10sWzExOSwwLjEzOF0sWzEyOSwwLjA4MV0sWzEzNiwwLjA0OF0sWzE0NiwwLjAxXSxbMTU2LDBdLFsxNjQsMF0sWzE3NCwwXSxbMTg1LDBdLFsxOTMsMF0sWzIwMywwXSxbMjA5LDBdLFsyMTcsMF0sWzIyNSwwXSxbMjMyLDBdLFsyNDEsMF0sWzI0NiwwXSxbMjU0LDBdLFsyNjIsMF0sWzI3MCwwXSxbMjgxLDBdLFsyOTAsMF0sWzI5OSwwXSxbMzA3LDBdLFszMTMsMF0sWzMyMiwwXSxbMzI4LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-565b73d3153e925473fe",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1540,
+          "column": 5
+        },
+        {
+          "title": "expand · an ExpandableContainer leaves on a tween by escape",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4535,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:53.301Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MSwiYmV0d2VlbiI6MTUsInNoYXJlIjowLjE2OSwiZW5kIjowLCJmcmFtZXMiOltbLTExLDFdLFszLDFdLFsxMSwwLjkzNl0sWzE5LDAuODU0XSxbMjQsMC44MTFdLFszMywwLjcyMl0sWzQwLDAuNjQ5XSxbNDgsMC41NjVdLFs1NiwwLjQ4N10sWzcxLDAuMzQ4XSxbODIsMC4yNl0sWzg5LDAuMjExXSxbOTIsMC4xODZdLFsxMDAsMC4xNF0sWzEwNiwwLjEwMV0sWzExMywwLjA2Nl0sWzEyMSwwLjAzMV0sWzEyNiwwLjAxMV0sWzEzMiwwXSxbMTQwLDBdLFsxNDgsMF0sWzE1NywwXSxbMTY3LDBdLFsxNzcsMF0sWzE4NiwwXSxbMTk1LDBdLFsyMDEsMF0sWzIwOSwwXSxbMjE4LDBdLFsyMjcsMF0sWzIzMiwwXSxbMjQwLDBdLFsyNDgsMF0sWzI1NiwwXSxbMjY1LDBdLFsyNzYsMF0sWzI4MywwXSxbMjkzLDBdLFszMDAsMF0sWzMwNiwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-5579c29abd6e371bf08d",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1540,
+          "column": 5
+        },
+        {
+          "title": "expand · an ExpandableContainer leaves on a tween by open",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4550,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:17:57.840Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MSwiYmV0d2VlbiI6MTYsInNoYXJlIjowLjE2OSwiZW5kIjowLCJmcmFtZXMiOltbLTExLDFdLFs4LDFdLFsxNiwwLjkzMV0sWzIwLDAuODk5XSxbMjgsMC44MjRdLFszNiwwLjczN10sWzQxLDAuNjkyXSxbNDcsMC42MjVdLFs1NywwLjUzXSxbNjUsMC40NV0sWzczLDAuMzgzXSxbODMsMC4yOTldLFs4NiwwLjI3NF0sWzk0LDAuMjExXSxbMTAyLDAuMTU0XSxbMTExLDAuMTA0XSxbMTE2LDAuMDc4XSxbMTI0LDAuMDM5XSxbMTMyLDAuMDA5XSxbMTQwLDBdLFsxNDgsMF0sWzE1MywwXSxbMTYxLDBdLFsxNjksMF0sWzE3NywwXSxbMTgyLDBdLFsxOTAsMF0sWzE5OCwwXSxbMjA2LDBdLFsyMTMsMF0sWzIyMCwwXSxbMjI3LDBdLFsyMzUsMF0sWzI1MCwwXSxbMjU3LDBdLFsyNjYsMF0sWzI3NSwwXSxbMjc5LDBdLFsyODcsMF0sWzI5NSwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-47be150c8bd23711a580",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1540,
+          "column": 5
+        },
+        {
+          "title": "expand · an ExpandableContainer closed while it enters turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3775,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:02.394Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MC40OTksImJldHdlZW4iOjExLCJzaGFyZSI6MC4xMjMsImVuZCI6MCwiZnJhbWVzIjpbWy00LDAuNDk5XSxbNSwwLjQ0NF0sWzksMC40MV0sWzE3LDAuMzUxXSxbMjQsMC4yOThdLFszMywwLjIzNF0sWzQxLDAuMTc5XSxbNDYsMC4xNDhdLFs1NCwwLjEwNV0sWzYxLDAuMDddLFs3MCwwLjAzMl0sWzgxLDBdLFs5MCwwXSxbOTgsMF0sWzEwNywwXSxbMTE0LDBdLFsxMjEsMF0sWzEyOSwwXSxbMTM3LDBdLFsxNDMsMF0sWzE1MCwwXSxbMTU4LDBdLFsxNjYsMF0sWzE3NCwwXSxbMTgwLDBdLFsxODgsMF0sWzE5NiwwXSxbMjAzLDBdLFsyMDksMF0sWzIxNywwXSxbMjI1LDBdLFsyMzEsMF0sWzI0MCwwXSxbMjQ3LDBdLFsyNTMsMF0sWzI2MiwwXSxbMjc3LDBdLFsyODQsMF0sWzI5MywwXSxbMzAxLDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-4cd9366833080455d906",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1563,
+          "column": 1
+        },
+        {
+          "title": "expand · an ExpandableContainer reopened while it leaves turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4668,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:06.174Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MC41OTMsImJldHdlZW4iOjE3LCJzaGFyZSI6MC4xNzUsImVuZCI6MSwiZnJhbWVzIjpbWy0xMiwwLjU5M10sWzIsMC40NTRdLFsxMCwwLjM4XSxbMTgsMC4zMV0sWzMzLDAuNDg1XSxbNDMsMC41NzVdLFs1MywwLjY1N10sWzYxLDAuNzE1XSxbNjYsMC43NTFdLFs3MywwLjc5Nl0sWzgwLDAuODM3XSxbODgsMC44NzRdLFs5MywwLjg5NV0sWzk5LDAuOTE5XSxbMTEwLDAuOTVdLFsxMTYsMC45NjRdLFsxMjQsMC45NzhdLFsxMjgsMC45ODRdLFsxMzksMC45OTNdLFsxNDQsMV0sWzE1MiwxXSxbMTU3LDFdLFsxNjcsMV0sWzE3MywxXSxbMTgxLDFdLFsxODksMV0sWzE5NCwxXSxbMjAzLDFdLFsyMTAsMV0sWzIxNywxXSxbMjI4LDFdLFsyMzYsMV0sWzI0NSwxXSxbMjUzLDFdLFsyNjMsMV0sWzI2OCwxXSxbMjc3LDFdLFsyODQsMV0sWzI5MCwxXSxbMjk4LDFdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-ab81a0a8b23ca16ba818",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1580,
+          "column": 1
+        },
+        {
+          "title": "expand · Escape is live from the entrance's first frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1409,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:10.846Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-8ba146530773c8f1baf9",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1596,
+          "column": 1
+        },
+        {
+          "title": "leave · a Dialog says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2725,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:12.260Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoxOTAsImtpbmQiOiJkaWFsb2ciLCJidWJibGVzIjp0cnVlLCJjb21wb3NlZCI6dHJ1ZX1dLCJsYXN0U2VlbiI6MTg4LCJlbWl0dGVkIjoxfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-db50140a568c48eb6fd8",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1655,
+          "column": 5
+        },
+        {
+          "title": "leave · a Dialog closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2440,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:14.990Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-cc9b33fb6141a19ec438",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1684,
+          "column": 5
+        },
+        {
+          "title": "leave · a Sheet says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2721,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:17.435Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyNTYsImtpbmQiOiJzaGVldCIsImJ1YmJsZXMiOnRydWUsImNvbXBvc2VkIjp0cnVlfV0sImxhc3RTZWVuIjoyNTMsImVtaXR0ZWQiOjF9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-9b4b9c1a95549be35ce8",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1655,
+          "column": 5
+        },
+        {
+          "title": "leave · a Sheet closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2452,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:20.161Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-9d7ea9e886a87e18e93a",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1684,
+          "column": 5
+        },
+        {
+          "title": "leave · a Popover says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2685,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:22.618Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyNjgsImtpbmQiOiJwb3BvdmVyIiwiYnViYmxlcyI6dHJ1ZSwiY29tcG9zZWQiOnRydWV9XSwibGFzdFNlZW4iOjI1OCwiZW1pdHRlZCI6MX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-fab3455c476b4a4bf13e",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1655,
+          "column": 5
+        },
+        {
+          "title": "leave · a Popover closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2429,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:25.308Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-dc338033b1c3e9c07bb7",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1684,
+          "column": 5
+        },
+        {
+          "title": "leave · a DropdownMenu says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2697,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:27.742Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyNDIsImtpbmQiOiJtZW51IiwiYnViYmxlcyI6dHJ1ZSwiY29tcG9zZWQiOnRydWV9XSwibGFzdFNlZW4iOjIyNCwiZW1pdHRlZCI6MX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-da71eea4df74fab44543",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1655,
+          "column": 5
+        },
+        {
+          "title": "leave · a DropdownMenu closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2462,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:30.444Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-129d2c82dc9b3d37b954",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1684,
+          "column": 5
+        },
+        {
+          "title": "leave · a Select says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2701,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:32.911Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyMzMsImtpbmQiOiJzZWxlY3QiLCJidWJibGVzIjp0cnVlLCJjb21wb3NlZCI6dHJ1ZX1dLCJsYXN0U2VlbiI6MjIyLCJlbWl0dGVkIjoxfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-3c05ce012f91bd7d12db",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1655,
+          "column": 5
+        },
+        {
+          "title": "leave · a Select closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2472,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:35.617Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-aa586c80f18d1661732b",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1684,
+          "column": 5
+        },
+        {
+          "title": "leave · a Tooltip says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2679,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:38.094Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoxMzcsImtpbmQiOiJ0b29sdGlwIiwiYnViYmxlcyI6dHJ1ZSwiY29tcG9zZWQiOnRydWV9XSwibGFzdFNlZW4iOjEyNSwiZW1pdHRlZCI6MX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-af178979b1e03dd8319e",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1655,
+          "column": 5
+        },
+        {
+          "title": "leave · a Tooltip closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2430,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:40.778Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-e13ed8ac5277034b40ba",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1684,
+          "column": 5
+        },
+        {
+          "title": "leave · a Toast says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2714,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:43.213Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyODAsImtpbmQiOiJ0b2FzdCIsImJ1YmJsZXMiOnRydWUsImNvbXBvc2VkIjp0cnVlfV0sImxhc3RTZWVuIjoyNzAsImVtaXR0ZWQiOm51bGx9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-7ecb93e728f9a84dee93",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1655,
+          "column": 5
+        },
+        {
+          "title": "leave · a Toast closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a dismissed toast is not reopened",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1687,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 43,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:45.931Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a dismissed toast is not reopened",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/release-11.1.1/.cache/close-full/head/tree/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1687,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-fdd934e24b1c3fb073f2",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1684,
+          "column": 5
+        },
+        {
+          "title": "leave · a Popover inside a shadow root says so to its host",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3386,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:45.978Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ3aW5kb3ciOlt7ImF0IjoyMzk4LjYwMDAwMDAwODk0MDcsImtpbmQiOiJwb3BvdmVyIiwiYnViYmxlcyI6dHJ1ZSwiY29tcG9zZWQiOnRydWV9XSwiaG9zdCI6W3siYXQiOjIzOTguNSwia2luZCI6InBvcG92ZXIiLCJidWJibGVzIjp0cnVlLCJjb21wb3NlZCI6dHJ1ZX1dLCJlbWl0cyI6eyJsLXNoYWRvdyI6MX0sInNlZW5BdCI6MjM5MS4zLCJtb3VudGVkIjpmYWxzZX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-18db6c0dfcc6304700aa",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1759,
+          "column": 1
+        },
+        {
+          "title": "leave · a ContextMenu says once that its leave has finished, by escape",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3093,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:49.369Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ3aW5kb3ciOlt7ImF0IjoyMjY2LjkwMDAwMDAwNTk2MDUsImtpbmQiOiJtZW51IiwiYnViYmxlcyI6dHJ1ZSwiY29tcG9zZWQiOnRydWV9XSwiaG9zdCI6W10sImVtaXRzIjp7ImN0eCI6MX0sInNlZW5BdCI6MjI1OC4yfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-70ccb8b301ece6f991ec",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1783,
+          "column": 5
+        },
+        {
+          "title": "leave · a ContextMenu says once that its leave has finished, by pick",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3120,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:52.466Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ3aW5kb3ciOlt7ImF0IjoyMjk2LjcwMDAwMDAwMjk4MDIsImtpbmQiOiJtZW51IiwiYnViYmxlcyI6dHJ1ZSwiY29tcG9zZWQiOnRydWV9XSwiaG9zdCI6W10sImVtaXRzIjp7ImN0eCI6MX0sInNlZW5BdCI6MjI4OC44fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-d25a7f6a4dad4f79eb94",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1783,
+          "column": 5
+        },
+        {
+          "title": "leave · a hover card says once that its leave has finished",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3336,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:55.591Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ3aW5kb3ciOlt7ImF0IjoyMzE3LjcwMDAwMDAwMjk4MDIsImtpbmQiOiJob3Zlci1jYXJkIiwiYnViYmxlcyI6dHJ1ZSwiY29tcG9zZWQiOnRydWV9XSwiaG9zdCI6W10sImVtaXRzIjp7ImhvdmVyIjoxfSwic2VlbkF0IjoyMzA5LjN9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-f43857f840a34303cddd",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1801,
+          "column": 1
+        },
+        {
+          "title": "leave · a Dialog unmounted mid-exit says so once, at the unmount",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3034,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T17:18:58.931Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ3aW5kb3ciOlt7ImF0IjoyMTg0LjcwMDAwMDAwMjk4MDIsImtpbmQiOiJkaWFsb2ciLCJidWJibGVzIjp0cnVlLCJjb21wb3NlZCI6dHJ1ZX1dLCJob3N0IjpbXSwiZW1pdHMiOnsiZGlhbG9nIjoxfSwiY3V0IjoyMTg0fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-c430c0cd7caf8d012257",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1819,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-28T17:16:54.599Z",
+    "duration": 127432.23700000001,
+    "expected": 43,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -13,19 +13,95 @@
         color: var(--popover-foreground);
     }
 
+    /* THE PALETTE HANGS FROM A FIXED TOP. Centred on its own height, the field moved as
+       the results shrank under the reader's typing; seated at 18dvh it stays put and the
+       list grows and shrinks below it. The translate keeps the dialog's inline centring
+       and its rebuff channel.
+       The plate is held to the room below its seat, less the 1rem a scrolling dialog
+       keeps from the screen's edge. The list is a scroll container, so in the plate's
+       column it gives up whatever height the plate cannot hold, under glass's bound or a
+       consumer's own: on a phone held sideways the plate's foot stays on the screen. */
     .command-dialog__content {
         overflow: hidden;
         padding: 0;
+        top: 18dvh;
+        translate: calc(-50% + var(--rebuff-x, 0px)) 0;
+        display: flex;
+        flex-direction: column;
+        max-block-size: calc(100dvh - 18dvh - 1rem);
     }
 
     .command__input-wrapper {
         display: flex;
         align-items: center;
-        /* The seam under the search field is the SAME in-content ink as the divider
-           between groups (`--ink-seam` 0.08) — it is the same kind of line. */
+        padding-inline: 0.75rem;
+    }
+
+    /* THE TWO ROWS (register.ts). A field takes the Select trigger's height and stadium
+       corner beside the paper and rim it composes (CommandInput.vue), so a finder and a
+       select in one drawer are one field style, flush with the column. It does not shrink:
+       a height-bounded command column took the row below `--control-h-md`. */
+    .command__input-wrapper[data-register="field"] {
+        flex: none;
+        block-size: var(--control-h-md);
+        border-radius: var(--radius-pill);
+    }
+
+    /* A field shows the Select trigger's ring (`.focus-ring`, utilities/base.css) on its own
+       edge, round its stadium corner, while its input has focus. A text input matches
+       `:focus-visible` on any focus, as a browser's own field shows it. */
+    .command__input-wrapper[data-register="field"]:has(.command__input:focus-visible) {
+        outline: var(--focus-ring-width) solid
+            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+        outline-offset: 2px;
+    }
+
+    /* A palette that composes a rung (`<Command class="glass-floating">`, the documented
+       way to plate one) holds its field off the plate's edge by the plate's pad, as the
+       dialog does. Bare inline, the field is flush with its column. */
+    .command:where(.glass-floating, .glass-overlay) > .command__input-wrapper[data-register="field"] {
+        margin: var(--overlay-pad) var(--overlay-pad) 0;
+    }
+
+    /* In the dialog the row is the plate's header, inset by the plate's pad. The seam
+       under it is the same in-content ink as the divider between groups (`--ink-seam`
+       0.08): it is the same kind of line. */
+    .command__input-wrapper[data-register="palette"] {
+        padding-block: var(--overlay-pad) calc(var(--overlay-pad) - 4px);
+        padding-inline: calc(var(--overlay-pad) + 0.75rem);
         border-block-end: 1px solid
             color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
-        padding-inline: 0.75rem;
+        position: relative;
+    }
+
+    /* THE PALETTE'S ROW DRAWS THE FIELD'S KEYBOARD RING. In the dialog the field is
+       borderless with no plate of its own and sets `outline: 0`; a ring on the field's own
+       box would run into the plate's clipped edge, blind to its corner. The row draws the
+       house ring (`.focus-ring`, utilities/base.css) inside itself instead, inset 4px with
+       radius r - 4, so it is concentric with the plate's `--radius-card` corner and the
+       plate never cuts it. Its ink is the perimeter rung plus the edge
+       rung: the perimeter alone holds 3:1 on the page, and inside the plate it sits on
+       the plate's own tint, where it read 2.8:1 in light. A field draws its ring on its
+       own edge (above). */
+    .command__input-wrapper[data-register="palette"]:has(.command__input:focus-visible)::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border-radius: calc(var(--radius-card) - 4px);
+        outline: var(--focus-ring-width) solid
+            color-mix(
+                in oklab,
+                var(--foreground) calc((var(--ink-perimeter) + var(--ink-edge)) * 100%),
+                transparent
+            );
+        outline-offset: calc(-1 * var(--focus-ring-width));
+        pointer-events: none;
+    }
+
+    @media (forced-colors: active) {
+        .command__input-wrapper[data-register="palette"]:has(.command__input:focus-visible)::after {
+            outline-color: Highlight;
+        }
     }
 
     .command__input-icon {
@@ -61,7 +137,15 @@
     }
 
     .command-dialog__content .command__input {
-        height: 3rem;
+        height: var(--control-h-lg);
+    }
+
+    /* The field's input fills the field: the field carries the height and its coarse
+       floor (`--control-h-md`), so the input states no second height inside the rim. */
+    .command__input-wrapper[data-register="field"] .command__input {
+        height: auto;
+        align-self: stretch;
+        padding-block: 0;
     }
 
     .command__input::placeholder {
@@ -120,11 +204,22 @@
         pointer-events: none;
     }
 
+    /* Inline, the empty row is a quiet caption at the field's text inset (the field's
+       pad, the icon and its gap, less the list's own pad), so one mistyped letter does not
+       push a drawer down and back. The dialog keeps the centred, roomier row. */
     .command__empty {
-        /* 20, on the space series. The former 24 was the one number in this file that
-           belonged to no rung. */
+        padding-block: 0.5rem;
+        padding-inline-start: calc(0.75rem + 1rem + 0.5rem - var(--overlay-pad));
+        color: var(--muted-foreground);
+        font-size: var(--type-caption);
+    }
+
+    .command-dialog__content .command__empty {
+        /* 20, on the space series. */
         padding-block: 1.25rem;
+        padding-inline-start: 0;
         text-align: center;
+        color: inherit;
         font-size: var(--dropdown-text);
     }
 

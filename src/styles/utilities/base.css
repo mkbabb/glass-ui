@@ -211,7 +211,7 @@
                spring-derived `--transition-liquid-spatial` DEFAULT (the inversion:
                weight is now the vocabulary, not a per-site --motion-weight opt-in;
                was the bare `--ease-standard` bezier). `.motion-calm` opts back out. */
-            scale var(--spring-press-duration) var(--transition-liquid-spatial);
+            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
     }
     /* G7 HOVER GUARD — "hover does not exist on a coarse pointer, or it is a bug on
        mobile, which is first-class". On touch `:hover` latches on tap and STAYS
@@ -235,7 +235,7 @@
                 color var(--engage-control-engage-attack) var(--ease-standard),
                 border-color var(--engage-control-engage-attack) var(--ease-standard),
                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
-                scale var(--spring-press-duration) var(--transition-liquid-spatial);
+                scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
         }
     }
     /* The same inversion, for the same reason: `.interactive-item` declares its own
@@ -326,16 +326,18 @@
                `--spring-press`) on that row's OWN clock — the clock fence: a spring
                replayed over a foreign span is the curve compressed. `.motion-calm`
                opts the press out of overshoot in lockstep with the atoms above. */
-            scale var(--spring-press-duration) var(--transition-liquid-spatial);
+            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
         transform-origin: center center;
     }
     .tap-squish:not([data-press-armed]):active {
         scale: var(--scale-press);
     }
     @media (prefers-reduced-motion: reduce) {
-        .tap-squish:not([data-press-armed]):active {
+        .tap-squish:not([data-press-armed]):active,
+        .interactive-item:active {
             /* Reset to the longhand identity (not `transform: none`) so the
-               press scale is neutralized under PRM. */
+               press scale is neutralized under PRM. A menu row shows its press by
+               its fill there (components/_shared/menu/menu.css). */
             scale: 1;
         }
     }

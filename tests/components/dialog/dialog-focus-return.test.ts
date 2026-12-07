@@ -6,9 +6,10 @@
 // to the trigger. The anchor's presence is load-bearing: without it the watch cannot
 // resolve the live content root to test containment.
 //
-// We assert the watch INVOKES the trigger's focus at logical close (a `{flush:"sync"}`
-// same-tick call). happy-dom's `inert` does not stop reka's FocusScope from re-capturing
-// focus into the still-mounted content, so the FINAL activeElement is unreliable here —
+// We assert the watch INVOKES the trigger's focus at logical close (a `{flush:"post"}`
+// call, after the render that lifts reka's focus trap). happy-dom's `inert` does not
+// stop reka's FocusScope from re-capturing focus into the still-mounted content, so the
+// FINAL activeElement is unreliable here —
 // the real inert-bounce→settle choreography is browser-captured (the band's π
 // LIVE-DEFER). The invoke IS the load-bearing contract.
 
@@ -80,7 +81,7 @@ describe("DialogContent — focus-return (W1-C)", () => {
         inside!.focus();
         const focusSpy = vi.spyOn(trigger!, "focus");
 
-        // Logical close — the sync focus-handoff watch fires same-tick.
+        // Logical close — the focus-handoff watch fires after the closing render.
         open.value = false;
         await nextTick();
 

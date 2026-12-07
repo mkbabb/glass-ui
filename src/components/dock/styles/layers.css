@@ -40,9 +40,11 @@
         transition: visibility 0s linear var(--duration-normal);
     }
 
-    /* Under reduced motion a posture or face change snaps: the leaving pane is already
-       at opacity 0 (the spring lands in one frame), so it hides at once instead of
-       holding a delayed visibility flip. */
+    /* Under reduced motion the carrier lands the box in one frame and fades the faces
+       over its own short clock (W-I.8 R-11), so no CSS transition runs on a face: a
+       transition would run a second fade over the carrier's writes.
+       [11.2.0's `--dock-fade-reduced` transition here, with the plate's cross-fade in
+       dockMorphMeasure.ts, is replaced by R-11's fade.] */
     @media (prefers-reduced-motion: reduce) {
         :where(.glass-dock, .dock-layer-group) .dock-layer {
             transition: none;
@@ -59,23 +61,17 @@
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-        /* The active pane is STATICALLY opacity:1, REVEALED by the clip
-           aperture (the box is the reveal mechanism), never faded. There is ZERO
-           opacity authority on the active pane — the aperture uncovers a layout
-           that is laid out ONCE at natural size behind it. Only `visibility 0s`
-           survives (the active layer must paint at once, no fade-in delay — the
-           governing rule). The leaving pane fades on the scalar below. */
+        /* At rest the active pane is opaque. While the dock travels it is the entering
+           face, the one box every entering seat is in, and the carrier writes its
+           opacity (W-I.8 R-3). Only `visibility 0s` survives here: the active layer
+           paints at once, and its opacity is never a transition's. */
         transition: visibility 0s;
     }
 
-    /* The leaving pane fades on the ONE `--dock-morph-t` scalar (the
-       single clock the box rides), gated on `[data-morphing]`. At rest (no morph)
-       the leaving class is already gone, so the scalar-fade is only authored DURING
-       the morph. `opacity: calc(1 - var(--dock-morph-t))` runs 1→0 as the box
-       morphs, in perfect lockstep — no ghost, no flash, no second timer. The pane
-       stays painted (visibility:visible) + untouchable (pointer-events:none) through
-       the fade; the base-rule `visibility 0s linear var(--duration-normal)` hold
-       flips it hidden once the morph state clears on spring-settle. */
+    /* The leaving pane is painted and untouchable through the morph
+       (visibility:visible, pointer-events:none); the base-rule `visibility 0s linear
+       var(--duration-normal)` hold flips it hidden once the morph state clears at the
+       settle. At rest the leaving class is already gone. */
     :where(.glass-dock, .dock-layer-group) .dock-layer.is-leaving {
         opacity: 0;
         visibility: visible;
@@ -105,9 +101,8 @@
         pointer-events: auto;
     }
 
-    /* Opacity now has ONE owner: the `--dock-morph-t` scalar (the leaving
-       pane via `calc(1 - t)`, the entering pane revealed by the clip aperture +
-       child stagger off the SAME scalar). Visibility keeps ONE owner: the delayed
+    /* Opacity now has ONE owner: the `--dock-morph-t` scalar, read by the two
+       panes through one window (THE TWO FACES, above). Visibility keeps ONE owner: the delayed
        `visibility 0s linear var(--duration-normal)` hold of the 3-state fork above
        (the a11y-006 hit-test anchor, LOAD-BEARING) released on spring-settle. ONE
        clock, every axis — the single-scalar thesis FINISHED for opacity. */
@@ -153,25 +148,17 @@
         display: none;
     }
 
-    /* The spring-keyed child stagger, now off the SINGLE morph scalar.
-       The driver writes `--dock-morph-t` to the `.glass-dock` root and arms
-       `[data-morphing]` while the spring runs; `--dock-expand-t` (the inheriting
-       directional expanded-ness derived above — 0 collapsed, 1 expanded) cascades
-       to the active pane's children. Each direct child reveals when `--dock-expand-t`
-       crosses its per-child onset, so the controls cascade IN ON the physical morph
-       — symmetric in both directions (expand fades them in outer→in, collapse fades
-       them back out) and an interrupted morph carries the cascade with it (no
-       orphaned timers). The active PANE stays statically opacity:1 (revealed by the
-       clip aperture); only its CHILDREN ride this per-child onset (the
-       clip-reveal contract is NOT regressed).
-
-       The reveal is a pure `calc` ramp: `opacity = clamp(0, (expand-t − onset) /
-       window, 1)`. Gated on the root `[data-morphing]` so at REST the children
-       carry no opacity authority (default cascade → 1). Under PRM the spring's
-       `respectReducedMotion` jumps `--dock-morph-t` 0→1 in one frame → `--dock-expand-t`
-       lands at the endpoint → the cascade collapses to 0 stagger frames; the
-       global PRM gate strips `translate` so the rise snaps too. */
     /* W-I.8 R-3: the per-control stagger and its 0.82 pop are deleted. */
+
+    /* The folded face out of flow sits where it sat in flow, centred on the cross axis.
+       Its block size is fixed, so with `inset: 0` alone it took the block start of its
+       containing block: the layers while a morph scales them, which is its own row, but
+       the root at rest, whose padding box is taller. Under reduced motion nothing morphs,
+       and the face an open leaves was drawn at the top of the root for the length of its
+       fade, half the difference above its rest (8 px on a 60 px dock). */
+    .glass-dock:not(.vertical) > .dock-controls > .dock-layers > .dock-layer--summary:not(.is-active) {
+        margin-block: auto;
+    }
 
     /* The at-rest clip-lift moved to `.expanded:not([data-morphing])` /
        `.always-expanded:not([data-morphing])` (the clip-shell block at the top).

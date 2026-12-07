@@ -2,6 +2,7 @@ import {
     computed,
     onBeforeUnmount,
     onMounted,
+    onUnmounted,
     readonly,
     ref,
     shallowRef,
@@ -391,15 +392,36 @@ export function useAurora(
         );
     });
 
+    /* THE FIELD OUTLIVES ITS UNMOUNT UNTIL THE CANVAS HAS LEFT THE PAGE. A leave
+       transition keeps the canvas painted after the component unmounts, so the context
+       is released only once the canvas is out of the document: at once when nothing
+       holds it, at the end of the leave when a transition does. Until then the field
+       keeps drawing under the fade.
+       [2026-11-28 · 11.1.2] ~~`inst?.dispose()` here~~: the context was lost as the leave
+       began, and a fading Aurora faded a blank canvas. */
+    let canvasAtUnmount: HTMLCanvasElement | null = null;
+    function releaseWhenGone(runtime: AuroraRuntime, canvas: HTMLCanvasElement | null): void {
+        if (canvas?.isConnected && typeof requestAnimationFrame === "function") {
+            requestAnimationFrame(() => releaseWhenGone(runtime, canvas));
+            return;
+        }
+        runtime.dispose();
+    }
+
     onBeforeUnmount(() => {
+        canvasAtUnmount = canvasRef.value;
         cancelSettle();
         cancelSchedule?.();
         stopArmWatch?.();
         stopWatch?.();
         stopScrollWatch?.();
         intersection?.dispose();
-        inst?.dispose();
+    });
+
+    onUnmounted(() => {
+        const runtime = inst;
         inst = null;
+        if (runtime) releaseWhenGone(runtime, canvasAtUnmount);
     });
 
     return {

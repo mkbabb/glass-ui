@@ -37,11 +37,18 @@
            idiom — `--dock-control-floor`/`--dock-touch-target` names survive per Q4). The
            slop is a transparent child of the button, so a tap anywhere within it fires the
            button; `max(100%, …)` is SELF-LIMITING — a trigger already ≥ floor gets a slop
-           exactly its own size (no-op), so the rule never shrinks nor over-grows a target. */
-        :is(.dock-trigger, .dock-select-trigger, .dock-dropdown-trigger) {
+           exactly its own size (no-op), so the rule never shrinks nor over-grows a target.
+           The COMPACT icon button takes the same slop: it opts out of the box floor above
+           to keep its compact paint, which left a dock's compact doors at 29 to 34px. */
+        :is(.dock-trigger, .dock-select-trigger, .dock-dropdown-trigger, .dock-icon-button--compact) {
             position: relative;
         }
-        :is(.dock-trigger, .dock-select-trigger, .dock-dropdown-trigger)::after {
+        :is(
+                .dock-trigger,
+                .dock-select-trigger,
+                .dock-dropdown-trigger,
+                .dock-icon-button--compact
+            )::after {
             content: "";
             position: absolute;
             inset-block-start: 50%;
@@ -50,6 +57,17 @@
             block-size: max(100%, var(--dock-touch-target, 2.75rem));
             transform: translate(-50%, -50%);
             /* transparent — the slop extends the tap area, never the paint. */
+        }
+        /* A compact door sits on the run, a scroll port that reserves only the ring's
+           reach past its end seats (`--dock-run-reserve-inline`, run.css). Past that
+           reserve a slop is scrollable overflow, so the door's slop takes the floor on
+           the block axis and only the ring's reach on the inline axis: the run gains no
+           scroll width and its first door's slop is not cut at the run's start. */
+        .dock-icon-button--compact::after {
+            inline-size: max(
+                100%,
+                min(var(--dock-touch-target, 2.75rem), 100% + 2 * var(--dock-ring-reserve, 4px))
+            );
         }
     }
 

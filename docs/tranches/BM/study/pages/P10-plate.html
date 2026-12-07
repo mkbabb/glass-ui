@@ -1,0 +1,171 @@
+<title>The Hover Plate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* BM pass 10 (choice 5 under O-426: "the study's final pass recommends one"; DESIGN §6.2). The hover plate three ways,
+   each a model drawn by this page alone, on a run of five seats with Home current. Every letter is W-B.17's plate: one
+   flat fill on the seat's own ::before at the "on" strength, with opacity carrying the hover, so no colour ever
+   transitions (R-1). The glyph stays still on hover in every letter.
+   A · as first built: the ink, hover 5 %, on 12 % (opacity 5/12 over the 12 % fill).
+   B · full strength: the seat's own colour, hover 12 %, on 12 % (opacity 1 over the 12 % fill); a tinted seat's icon
+       wears its colour.
+   C · recommended (BL wi8 MEASURE-9, S4's step): the seat's own colour on the plate, hover 6.5 % in light and 5 % in
+       dark, on 10 % (opacity 0.65, or 0.5 in dark, over the 10 % fill); the icon keeps the text's colour.
+   On is the current seat and a pressed one, so a press on a seat already on changes nothing here. A plate fades over
+   120 ms on the standard curve and grows from 0.8 over 200 ms on the out curve, both ways (W-B.17); under Reduce
+   Motion it only fades. No letter draws a shape of its own: the plate is the seat's own capsule (choice 5's c, a drawn
+   shape per destination, is refused as ornament). Each card also shows a still of Pin hovered beside Home, for a phone.
+   Repaired after the final fold (pass-10/fold.md, "The pages"; A10-4, B10-13, B10-17): strengths by opacity over one
+   fill with no colour leg, the glyph still, each letter's own values, and the stills. */
+:root {
+  --bg: hsl(40 30% 98%);
+  --fg: hsl(24 10% 10%);
+  --muted: hsl(30 26% 35%);
+  --line: hsl(30 14% 84%);
+  --ask-bg: hsl(36 88% 90%);
+  --focus: hsl(24 70% 42%);
+  --card: hsl(30 85% 96%);
+  --peach: oklch(0.62 0.13 45);
+  --sea: oklch(0.52 0.09 208);
+  --plum: oklch(0.53 0.17 318);
+  --c-hover: 0.65;
+  --font: -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: hsl(24 9% 4%); --fg: hsl(30 14% 90%); --muted: hsl(34 16% 72%); --line: hsl(26 12% 22%);
+    --ask-bg: hsl(30 40% 15%); --focus: hsl(30 80% 66%); --card: hsl(26 22% 17%);
+    --peach: oklch(0.78 0.10 50); --sea: oklch(0.80 0.09 207); --plum: oklch(0.74 0.13 318); --c-hover: 0.5;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: hsl(24 9% 4%); --fg: hsl(30 14% 90%); --muted: hsl(34 16% 72%); --line: hsl(26 12% 22%);
+  --ask-bg: hsl(30 40% 15%); --focus: hsl(30 80% 66%); --card: hsl(26 22% 17%);
+  --peach: oklch(0.78 0.10 50); --sea: oklch(0.80 0.09 207); --plum: oklch(0.74 0.13 318); --c-hover: 0.5;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg); font: 16px/1.45 var(--font);
+  padding-block: 16px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 1040px; margin-inline: auto; display: grid; gap: 14px; }
+.ask { background: var(--ask-bg); border-radius: 14px; padding: 14px 16px; font-size: 17px; margin: 0; }
+.env { font: 14px/1.4 var(--mono); color: var(--muted); margin: 0; }
+section { display: grid; gap: 10px; padding-block: 6px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+section > :not(.letter) { grid-column: 1 / -1; }
+h2 { font: 600 17px/1.3 var(--font); margin: 10px 0 0; }
+.how { margin: 0; font-size: 16px; color: var(--muted); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+button.toggle {
+  font: 400 16px var(--font); min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 22px; border: 0; cursor: pointer;
+  background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--line);
+  transition: background-color 160ms ease-out, color 160ms ease-out, box-shadow 160ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) { button.toggle:hover { box-shadow: inset 0 0 0 1.5px var(--focus); } }
+button.toggle[aria-pressed="true"] { background: var(--focus); color: var(--bg); box-shadow: none; }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.letter { background: var(--card); border-radius: 18px; padding: 12px 14px 16px; display: grid; gap: 12px; min-width: 0; }
+.letter p { margin: 0; font-size: 16px; color: var(--muted); }
+.letter p b { color: var(--fg); font-weight: 600; }
+.cap { font: 14px/1.3 var(--font); color: var(--muted); }
+
+.run { display: flex; gap: 2px; padding: 4px; border-radius: 26px; background: color-mix(in oklab, var(--fg) 4%, var(--card)); inline-size: max-content; max-inline-size: 100%; }
+/* --fill is the one fill's strength (the "on" rung); --hover-o the hover's share of it. */
+.seat {
+  --tone: var(--fg); --fill: 12%; --hover-o: calc(5 / 12);
+  position: relative; isolation: isolate; display: grid; place-items: center; inline-size: 44px; block-size: 44px;
+  border: 0; border-radius: 22px; background: transparent; color: var(--fg); cursor: pointer;
+}
+.seat svg { inline-size: 22px; block-size: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.seat::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: color-mix(in oklab, var(--tone) var(--fill), transparent); opacity: 0; scale: 0.8;
+  transition: opacity 120ms cubic-bezier(0.4, 0, 0.2, 1), scale 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+@media (hover: hover) { button.seat:hover::before { opacity: var(--hover-o); scale: 1; } }
+.seat:focus-visible::before, .seat[data-hover]::before { opacity: var(--hover-o); scale: 1; }
+.seat[aria-current="page"]::before, .seat[data-press]::before { opacity: 1; scale: 1; }
+.still .seat { cursor: default; }
+.still .seat::before { transition: none; }
+
+[data-v="b"] .seat { --hover-o: 1; }
+[data-v="c"] .seat { --fill: 10%; --hover-o: var(--c-hover); }
+/* A's plate is the ink in every run; B and C take the seat's colour. B's tinted icons wear it at rest too. */
+:is([data-v="b"], [data-v="c"]) .tinted .seat:nth-child(2) { --tone: var(--peach); }
+:is([data-v="b"], [data-v="c"]) .tinted .seat:nth-child(3) { --tone: var(--sea); }
+:is([data-v="b"], [data-v="c"]) .tinted .seat:nth-child(4) { --tone: var(--plum); }
+[data-v="b"] .tinted .seat { color: var(--tone); }
+.vals { font: 14px/1.4 var(--mono); color: var(--muted); margin: 0; }
+@media (prefers-reduced-motion: reduce) { .seat::before { scale: 1; } }
+</style>
+
+<main>
+  <p class="ask"><strong>On a Mac, rest the mouse on each seat beside Home, the current one, in light and then dark. On your iPhone, which has no hover, read the still at the top of each card, in light and then dark. Send A, B or C: the plate you want on every control.</strong> C ships in 11.2.0 unless you send another letter.</p>
+  <p class="env" id="env">Reading your browser…</p>
+  <div class="bar"><button id="dark" class="toggle" type="button" aria-pressed="false">Dark</button></div>
+
+  <section>
+    <h2>A hovered seat beside the current one</h2>
+    <p class="how">Each card starts with a still: Pin hovered beside Home, in the text’s colour and then with three seats in colours of their own, as a site may tint them. Below it the same two runs answer a mouse, and a press shows the on plate.</p>
+    <div class="letter" data-v="a"><p><b>A</b> · As first built: the text’s colour, hover a little under half of on.</p><p class="vals">hover 5&nbsp;% · on 12&nbsp;% · the text’s colour in both runs</p></div>
+    <div class="letter" data-v="b"><p><b>B</b> · Full strength: a hovered seat matches the current one, and a tinted seat’s icon wears its colour.</p><p class="vals">hover 12&nbsp;% · on 12&nbsp;% · the seat’s colour</p></div>
+    <div class="letter" data-v="c"><p><b>C</b> · Recommended: the seat’s colour on the plate only, one step under the current page.</p><p class="vals">hover 6.5&nbsp;% (5&nbsp;% in dark) · on 10&nbsp;% · the seat’s colour</p></div>
+  </section>
+
+  <section>
+    <h2>The strengths</h2>
+    <p class="how">Each letter is one fill at its on strength, with the hover drawn as a share of it by opacity, so no colour changes while a plate comes and goes. A: hover 5 %, on 12 %. B: hover 12 %, on 12 %. C: hover 6.5 % in light and 5 % in dark, on 10 %. On covers the current seat, an open one and a pressed one. C is the dock’s ladder as measured and built for 11.2.0, carried to every control.</p>
+  </section>
+  <p class="cap">Everything here is a model drawn by this page alone, not glass-ui itself.</p>
+</main>
+
+<script>
+(() => {
+  const ua = navigator.userAgent, safari = (ua.match(/Version\/([\d.]+)/) || [])[1];
+  document.getElementById("env").textContent = safari ? "Safari " + safari : "Browser: " + ((ua.match(/(Chrome|Firefox)\/[\d.]+/) || ["unknown"])[0]);
+  const root = document.documentElement, darkBtn = document.getElementById("dark");
+  darkBtn.setAttribute("aria-pressed", String(matchMedia("(prefers-color-scheme: dark)").matches));
+  darkBtn.addEventListener("click", () => { const on = darkBtn.getAttribute("aria-pressed") !== "true"; darkBtn.setAttribute("aria-pressed", String(on)); root.dataset.theme = on ? "dark" : "light"; });
+  const icons = {
+    Home: '<path d="M4 11 12 4l8 7v8h-5v-5H9v5H4z"/>',
+    Pin: '<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+    Chat: '<path d="M5 5h14v10H9l-4 4z"/>',
+    Star: '<path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>',
+    Search: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/>',
+  };
+  // A still is a picture of the run with Pin hovered beside Home: spans, not buttons, hidden from assistive tech.
+  const still = (tinted) => {
+    const r = document.createElement("div"); r.className = "run still" + (tinted ? " tinted" : ""); r.setAttribute("aria-hidden", "true");
+    for (const [name, d] of Object.entries(icons)) {
+      const b = document.createElement("span"); b.className = "seat";
+      if (name === "Home") b.setAttribute("aria-current", "page");
+      if (name === "Pin") b.setAttribute("data-hover", "");
+      b.innerHTML = `<svg viewBox="0 0 24 24">${d}</svg>`; r.appendChild(b);
+    }
+    return r;
+  };
+  const run = (tinted) => {
+    const r = document.createElement("nav"); r.className = "run" + (tinted ? " tinted" : ""); r.setAttribute("aria-label", tinted ? "Seats with colours" : "Seats");
+    for (const [name, d] of Object.entries(icons)) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "seat"; b.setAttribute("aria-label", name);
+      if (name === "Home") b.setAttribute("aria-current", "page");
+      b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+      b.addEventListener("pointerdown", () => b.setAttribute("data-press", ""));
+      const lift = () => b.removeAttribute("data-press");
+      b.addEventListener("pointerup", lift); b.addEventListener("pointercancel", lift); b.addEventListener("pointerleave", lift);
+      b.addEventListener("click", () => { r.querySelectorAll("[aria-current]").forEach((x) => x.removeAttribute("aria-current")); b.setAttribute("aria-current", "page"); });
+      r.appendChild(b);
+    }
+    return r;
+  };
+  const cap = (t) => { const c = document.createElement("span"); c.className = "cap"; c.textContent = t; return c; };
+  for (const card of document.querySelectorAll(".letter")) {
+    card.append(cap("Still: Pin hovered beside Home"), still(false), still(true));
+    card.append(cap("In the text’s colour"), run(false), cap("Three seats with colours of their own"), run(true));
+  }
+})();
+</script>

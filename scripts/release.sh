@@ -31,6 +31,9 @@ fi
 #   GOO-SPLIT-PERF, and VIZ-PARITY-METAL device rows;
 # - confirm the built ./fonts/* and ./styles/fonts export targets resolve.
 
+# `npm test`'s boot-graph gate measures a freshly built dist-demo/, so the demo is built
+# before it, as release.yml builds it before its test step.
+npm run demo:dist:build
 npm run prepublishOnly
 npm run verify:package
 
@@ -49,6 +52,12 @@ npm -w tests-visual run gate:pixel-floor:planted
 # non-flood ceil needs its own plant (an opaque canvas — no transparent margin) and its
 # own invocation, the two blob plants being mutually exclusive mutations of one canvas.
 npm -w tests-visual run gate:pixel-floor:planted:flood
+
+# How every surface leaves: each surface by each route, its reversals, and its
+# leave-finished event, in Chromium and WebKit at 390 with touch and at 1440. The
+# standing cells hold every exit to more than two frames and no frame over a fifth.
+echo "== exits =="
+npm -w tests-visual run gate:exits
 
 if [[ ! -f dist/index.d.ts ]]; then
     echo "ERROR: build did not leave dist/index.d.ts" >&2

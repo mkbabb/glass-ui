@@ -85,6 +85,14 @@
             background: var(--dock-control-press-bg);
         }
 
+        /* Under reduced motion a press darkens the tab and does not shrink it, where
+           the scale would land at once. */
+        @media (prefers-reduced-motion: reduce) {
+            &:active:not(:disabled):not([aria-disabled="true"]) {
+                scale: 1;
+            }
+        }
+
         /* focus-visible ring + disabled paint hoisted to the shared `:where()`
            group in dock.css. */
 

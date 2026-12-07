@@ -6,6 +6,7 @@ import {
     onMounted,
     ref,
     useAttrs,
+    useId,
     useTemplateRef,
     watch,
 } from "vue";
@@ -18,8 +19,11 @@ import {
 } from "reka-ui";
 import { useDragVelocity } from "../../composables/dom/useDragVelocity";
 import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
+import { frameStep } from "../../composables/motion/spring/exitClock";
+import { useOptionalDockContext } from "../dock/composables/dockContext";
 import { useDockHold } from "../dock/composables/useDockHold";
 import { resolveValueMarks } from "../_shared/field/valueDomain";
+import { useHoldToken } from "../_shared/overlay";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import type { SliderProps, SliderSize, SliderVariant } from "./types";
 
@@ -120,14 +124,28 @@ function onRekaCommit(value: number[]): void {
     emits("valueCommit", value);
 }
 
+/** The pointer that took the grab. The grab ends at that pointer's release: another
+ *  finger's, which the slider lets on to the page, is not its end. A grab or a release
+ *  with no pointer id ends as before. */
+let grabbedBy: number | null = null;
+
 function onGrab(event: PointerEvent): void {
     if (props.disabled || event.button !== 0 || grabbed.value) return;
     grabbed.value = true;
+    grabbedBy = typeof event.pointerId === "number" ? event.pointerId : null;
     emits("grab");
 }
 
-function onLetGo(): void {
+function onLetGo(event: PointerEvent): void {
     if (!grabbed.value) return;
+    if (
+        grabbedBy !== null &&
+        typeof event.pointerId === "number" &&
+        event.pointerId !== grabbedBy
+    ) {
+        return;
+    }
+    grabbedBy = null;
     stream.flush();
     grabbed.value = false;
     emits("release", [...own.value]);
@@ -156,7 +174,381 @@ function getRootEl(): HTMLElement | null {
     return (ref.$el as HTMLElement | undefined) ?? null;
 }
 
-const { isHeld } = useDockHold(getRootEl);
+/* A FINGER SHOWS ITS AXIS BEFORE IT TAKES A VALUE. On a touch screen a press that lands
+   on a slider is as often the start of a page scroll as a change of value. The root lets
+   a scroll across the track through (`touch-action: pan-y` on a horizontal slider,
+   `pan-x` on a vertical one, styles.css), and a touch or pen press is held here, before
+   reka and the hold see it, until it shows its axis:
+   - 10 px more along the track than across it starts the slide. The track is handed the
+     press where the finger is, so the value there is set under it. A thumb is handed it
+     where it landed, so it keeps its grab, and then glides to the finger (below);
+   - 10 px across it first is the page's: the browser's pan cancels the pointer, and the
+     slider takes nothing;
+   - a release before either is a tap: reka is handed the press at the release point,
+     which sets the value once, and the release then ends the slide and commits it.
+   A second finger makes the touch the page's (a pinch, a two-finger scroll), not a
+   choice of value. It is left to the page, and so is a press still held when it lands,
+   so neither finger sets a value. A slide already under way keeps its own finger.
+   A touch's target holds its pointer from the press on, so reka would slide on the
+   moves of a press it never saw. The moves of a held press, and of every press left
+   to the page, stop at the root, and so does the loss of its capture. The release or
+   cancel that ends a press left to the page goes on to the page, which may be waiting
+   for it, once the target has let the pointer go: reka ends a slide on a release only
+   where its target holds the pointer, and the grab and the hand's hold each end only
+   at their own pointer's release.
+   While a press is held its finger is on the slider's dock, so the dock stays open
+   (below, `pressHold`), and two resting fingers keep it open until the last lifts.
+   A mouse press starts the slide at once, and so does a press made by script: a page's
+   own touch lock holds the browser's press and hands on one of its own once it has read
+   the touch (a tap's from inside its release), so that press is read already, and one
+   handed on from here would be the lock's to hold again.
+   The root's listeners are native, as the hold's are: Vue stamps an event at the first
+   of its own listeners that sees it and skips any later one attached no earlier than
+   that stamp, so a Vue capture listener here made the root's own release listeners miss
+   a release that came in the millisecond the slider mounted. */
+const INTENT_PX = 10;
+let intent: { press: PointerEvent; target: Element; across: boolean; moved: boolean } | null =
+    null;
+/** The pointers left to the page. Each leaves the set when it loses its capture, after
+ *  its release (at the release, if it holds none), or when it presses again. */
+const stopped = new Set<number>();
+/** Whether the latest press went to the page. The hold waits on it: a second finger's
+ *  `touchstart` reaches the hold, which would show the hand for a page gesture. */
+let leftToPage = false;
+/** A finger on the slider is on its dock. While a press is held, the slider keeps its
+ *  dock open with a posture hold, which does not show the hand: `data-held`, the veil
+ *  and the lens wait for the slide, so a swipe opens nothing. The posture hold is
+ *  given back when the press moves across or wanders, ends as a tap, or hands over
+ *  to the hand's hold as the slide starts. A second finger leaves both fingers to
+ *  the page, and the dock stays open under them until the last of them lifts. */
+const dock = useOptionalDockContext();
+const pressHold = useHoldToken(() => dock);
+/** The two fingers of a press a second finger left to the page, until each lifts. */
+const resting = new Set<number>();
+let replaying = false;
+let pressHost: HTMLElement | null = null;
+const HELD_EVENTS = ["pointermove", "pointerup", "pointercancel", "lostpointercapture"] as const;
+
+function onPress(event: PointerEvent): void {
+    stopped.delete(event.pointerId);
+    leftToPage = false;
+    const finger = event.pointerType === "touch" || event.pointerType === "pen";
+    if (replaying || !finger || props.disabled || !event.isTrusted) {
+        onGrab(event);
+        return;
+    }
+    // Nothing else below the root sees the press while it is held, the root's own
+    // listeners included. reka prevents the default of each press it takes, but it takes
+    // a copy of this one, so the browser's press is prevented here: its default is the
+    // mouse events a touch sends after it, and the hover they leave on the slider.
+    event.stopImmediatePropagation();
+    event.preventDefault();
+    if (!(event.target instanceof Element)) return;
+    if (intent || grabbed.value) {
+        leaveToPage(event.pointerId);
+        return;
+    }
+    // A finger beside two resting ones is read on its own, and the dock's hold is its.
+    resting.clear();
+    intent = { press: event, target: event.target, across: false, moved: false };
+    listenForIntent(true);
+    pressHold.acquire();
+}
+
+/** A second finger: it goes to the page, with the press it found still held. The two
+ *  rest on the dock, and the window hears each one's end (`onIntentEnd`). */
+function leaveToPage(pointerId: number): void {
+    stopped.add(pointerId);
+    leftToPage = true;
+    if (!intent) return;
+    stopped.add(intent.press.pointerId);
+    resting.add(intent.press.pointerId).add(pointerId);
+    intent = null;
+}
+
+function onHeldPointer(event: PointerEvent): void {
+    if (replaying) return;
+    const id = event.pointerId;
+    const g = glide;
+    if (g && id === g.pointerId) {
+        if (event.type !== "pointermove") {
+            stopGlide();
+            return;
+        }
+        g.x = event.clientX;
+        g.y = event.clientY;
+        event.stopImmediatePropagation();
+        return;
+    }
+    if (id !== intent?.press.pointerId && !stopped.has(id)) return;
+    if (event.type === "pointerup" || event.type === "pointercancel") {
+        // The page hears the end. With the capture let go, reka ends no slide on it;
+        // with no capture to lose, the pointer leaves the set here.
+        const target = event.target;
+        if (target instanceof Element && target.hasPointerCapture(id)) {
+            target.releasePointerCapture(id);
+        } else {
+            stopped.delete(id);
+        }
+        return;
+    }
+    event.stopImmediatePropagation();
+    if (event.type === "lostpointercapture") stopped.delete(id);
+}
+
+/* THE THUMB GLIDES TO THE FINGER. When a thumb's slide starts, the finger is 10 px or
+   more past the point it took the thumb at. The thumb closes that gap on the fast clock
+   (`--duration-fast`), an even share each frame, rather than all of it in one: an even
+   share is the least the thumb need move past the finger in any frame. Until the gap is
+   closed the root stops the finger's own moves and hands reka one each frame, at the
+   finger's point less the part of the gap still open. The finger's travel closes it as
+   well, by the time the finger has gone three gaps on, so a quick slide does not leave
+   the thumb behind. A release meanwhile ends the slide where the thumb is and commits
+   the value it shows. The clock steps by `frameStep`, as glass's other clocks do. */
+interface Glide {
+    target: Element;
+    pointerId: number;
+    pointerType: string;
+    isPrimary: boolean;
+    /** The finger's latest point. */
+    x: number;
+    y: number;
+    /** The gap at the slide's start: the finger's point less the press point. */
+    gapX: number;
+    gapY: number;
+    /** The finger's place along the track at the start, and the travel that closes the gap. */
+    from: number;
+    reach: number;
+    ms: number;
+    elapsed: number;
+    last: number;
+    /** How much of the gap is closed, from 0 to 1. */
+    k: number;
+    frame: number;
+}
+let glide: Glide | null = null;
+
+const msOf = (duration: string): number =>
+    duration.trim().endsWith("ms") ? parseFloat(duration) : parseFloat(duration) * 1000;
+
+function startGlide(target: Element, press: PointerEvent, at: PointerEvent): void {
+    const vertical = props.orientation === "vertical";
+    const gapX = at.clientX - press.clientX;
+    const gapY = at.clientY - press.clientY;
+    stopGlide();
+    glide = {
+        target,
+        pointerId: press.pointerId,
+        pointerType: press.pointerType,
+        isPrimary: press.isPrimary,
+        x: at.clientX,
+        y: at.clientY,
+        gapX,
+        gapY,
+        from: vertical ? at.clientY : at.clientX,
+        reach: 3 * Math.abs(vertical ? gapY : gapX),
+        ms: pressHost ? msOf(getComputedStyle(pressHost).getPropertyValue("--duration-fast")) : 0,
+        elapsed: 0,
+        last: performance.now(),
+        k: 0,
+        frame: requestAnimationFrame(glideFrame),
+    };
+}
+
+function glideFrame(now: number): void {
+    const g = glide;
+    if (!g) return;
+    g.elapsed += frameStep(now, g.last);
+    g.last = Math.max(now, g.last);
+    const travel = Math.abs((props.orientation === "vertical" ? g.y : g.x) - g.from);
+    const byClock = g.ms > 0 ? g.elapsed / g.ms : 1;
+    const byTravel = g.reach > 0 ? travel / g.reach : 1;
+    g.k = Math.min(1, Math.max(g.k, byClock, byTravel));
+    const open = 1 - g.k;
+    replaying = true;
+    try {
+        g.target.dispatchEvent(
+            new PointerEvent("pointermove", {
+                bubbles: true,
+                cancelable: true,
+                composed: true,
+                pointerId: g.pointerId,
+                pointerType: g.pointerType,
+                isPrimary: g.isPrimary,
+                clientX: g.x - g.gapX * open,
+                clientY: g.y - g.gapY * open,
+                buttons: 1,
+            }),
+        );
+    } finally {
+        replaying = false;
+    }
+    if (g.k < 1) g.frame = requestAnimationFrame(glideFrame);
+    else glide = null;
+}
+
+function stopGlide(): void {
+    if (glide) cancelAnimationFrame(glide.frame);
+    glide = null;
+}
+
+function listenForIntent(on: boolean): void {
+    if (typeof window === "undefined") return;
+    window.removeEventListener("pointermove", onIntentMove, true);
+    window.removeEventListener("pointerup", onIntentEnd, true);
+    window.removeEventListener("pointercancel", onIntentEnd, true);
+    if (!on) return;
+    window.addEventListener("pointermove", onIntentMove, true);
+    window.addEventListener("pointerup", onIntentEnd, true);
+    window.addEventListener("pointercancel", onIntentEnd, true);
+}
+
+/** Hands reka, the hold and the grab the held press, at `at`'s point. */
+function takeHeldPress(at: PointerEvent): Element | null {
+    const held = intent;
+    intent = null;
+    listenForIntent(false);
+    if (!held) return null;
+    const { press } = held;
+    replaying = true;
+    try {
+        held.target.dispatchEvent(
+            new PointerEvent("pointerdown", {
+                bubbles: true,
+                cancelable: true,
+                composed: true,
+                pointerId: press.pointerId,
+                pointerType: press.pointerType,
+                isPrimary: press.isPrimary,
+                clientX: at.clientX,
+                clientY: at.clientY,
+                screenX: at.screenX,
+                screenY: at.screenY,
+                width: press.width,
+                height: press.height,
+                pressure: press.pressure,
+                button: 0,
+                buttons: 1,
+            }),
+        );
+    } finally {
+        replaying = false;
+    }
+    // After the hand's hold has taken the dock, so the dock is never left unheld.
+    pressHold.release();
+    return held.target;
+}
+
+function onIntentMove(event: PointerEvent): void {
+    const held = intent;
+    if (!held || event.pointerId !== held.press.pointerId || held.across) return;
+    const dx = Math.abs(event.clientX - held.press.clientX);
+    const dy = Math.abs(event.clientY - held.press.clientY);
+    const [along, across] = props.orientation === "vertical" ? [dy, dx] : [dx, dy];
+    if (along - across >= INTENT_PX) {
+        const onThumb = held.target.closest(".slider-thumb") !== null;
+        takeHeldPress(onThumb ? held.press : event);
+        // Once reka has the press the thumb holds the pointer, and glides to the finger.
+        if (onThumb && held.target.hasPointerCapture(event.pointerId)) {
+            startGlide(held.target, held.press, event);
+        }
+        return;
+    }
+    if (across >= INTENT_PX) held.across = true;
+    if (Math.max(dx, dy) >= INTENT_PX) held.moved = true;
+}
+
+function onIntentEnd(event: PointerEvent): void {
+    if (resting.delete(event.pointerId)) {
+        if (resting.size > 0) return;
+        listenForIntent(false);
+        pressHold.release();
+        return;
+    }
+    const held = intent;
+    if (!held || event.pointerId !== held.press.pointerId) return;
+    if (event.type === "pointerup" && !held.moved) {
+        const before = own.value.join();
+        const target = takeHeldPress(event);
+        // Where no target holds the pointer at the release, reka ends no slide, and the
+        // release may never pass the root: an element above the slider that took the
+        // pointer at the press is its target. So the tap commits and lets go here.
+        if (target && !target.hasPointerCapture(event.pointerId)) {
+            if (own.value.join() !== before) onRekaCommit([...own.value]);
+            onLetGo(event);
+        }
+        return;
+    }
+    stopped.add(held.press.pointerId);
+    intent = null;
+    listenForIntent(false);
+    pressHold.release();
+}
+
+onMounted(() => {
+    pressHost = getRootEl();
+    pressHost?.addEventListener("pointerdown", onPress, true);
+    for (const type of HELD_EVENTS) pressHost?.addEventListener(type, onHeldPointer, true);
+});
+
+onBeforeUnmount(() => {
+    pressHost?.removeEventListener("pointerdown", onPress, true);
+    for (const type of HELD_EVENTS) pressHost?.removeEventListener(type, onHeldPointer, true);
+    pressHost = null;
+    intent = null;
+    listenForIntent(false);
+    stopGlide();
+    resting.clear();
+    stopped.clear();
+});
+
+// A disabled slider takes no hold: a press on it changes nothing it shows or reports.
+const { isHeld } = useDockHold(getRootEl, {
+    enabled: () => !props.disabled && intent === null && !leftToPage,
+});
+
+/* A PRESS LEAVES NO RING. reka focuses a thumb from script on a press, and both engines
+   match a script focus as `:focus-visible` unless a mouse focused something just before
+   it, so a released mouse, pen or touch press left the keyboard ring on the track, and on
+   each end of a range. A thumb a press focused is focused again with `focusVisible:
+   false`: once reka's own `pointerdown` has run (`onPointerDown`, below), and whenever
+   focus moves while the hand holds the slider, as when a range's two ends cross. The
+   first key on that thumb asks for the ring again, since Chromium keeps a focus taken
+   with `focusVisible: false` unringed through later keys. */
+const KEYS_WITHOUT_RING = new Set(["Shift", "Control", "Alt", "Meta", "Tab"]);
+let pressFocused: HTMLElement | null = null;
+let refocusing = false;
+
+function refocus(thumb: HTMLElement, focusVisible: boolean): void {
+    refocusing = true;
+    try {
+        thumb.blur();
+        thumb.focus({ preventScroll: true, focusVisible });
+    } finally {
+        refocusing = false;
+    }
+}
+
+function quietPressFocus(target: EventTarget | null): void {
+    if (refocusing || !(target instanceof HTMLElement)) return;
+    if (!target.matches(".slider-thumb") || !getRootEl()?.contains(target)) return;
+    if (!target.matches(":focus-visible")) return;
+    pressFocused = target;
+    refocus(target, false);
+}
+
+function onFocusIn(event: FocusEvent): void {
+    if (grabbed.value) quietPressFocus(event.target);
+}
+
+function onKeyDownCapture(event: KeyboardEvent): void {
+    const thumb = pressFocused;
+    if (!thumb || KEYS_WITHOUT_RING.has(event.key)) return;
+    pressFocused = null;
+    if (document.activeElement === thumb && !thumb.matches(":focus-visible")) {
+        refocus(thumb, true);
+    }
+}
 
 /* THE GRAB IS TAKEN AT THE PRESS. With `contain` alignment reka 2.10 records
    the thumb's grab offset, `clientX − thumb.left`, on the FIRST `pointermove` of a
@@ -167,6 +559,7 @@ const { isHeld } = useDockHold(getRootEl);
    `pointermove` at the press point: the offset is then the true grab, the value does
    not move, and every later move tracks the pointer 1:1 on the same frame. */
 function onPointerDown(event: PointerEvent): void {
+    quietPressFocus(document.activeElement);
     const thumb = (event.target as Element | null)?.closest?.<HTMLElement>(".slider-thumb");
     if (!thumb || !thumb.hasPointerCapture(event.pointerId)) return;
     thumb.dispatchEvent(
@@ -183,34 +576,16 @@ function onPointerDown(event: PointerEvent): void {
 
 const loupeRef = useTemplateRef<HTMLElement>("loupeRef");
 
-/* The weight-train velocity bridge. Writes the bounded `--atom-drag-v` and the ONE
-   registered velocity term `--flex-vel` on the resolved host during the drag window
-   only; the rAF tears down on release. The loupe is mirrored because it is teleported
-   out of the host's inheritance. */
+/* The velocity bridge. The loupe reads its registered velocity term `--flex-vel` to
+   back off during a fast throw. It writes on the resolved host during the drag window
+   only, and its rAF tears down on release. The loupe is mirrored because it is
+   teleported out of the host's inheritance. */
 const motionAxis = useMotionAxis(() => props.motion);
 useDragVelocity({
     host: () => (motionAxis.armed.value ? getRootEl() : null),
     mirror: () => loupeRef.value,
     axis: () => (props.orientation === "vertical" ? "y" : "x"),
 });
-
-// ── The GRASP mount (glass/grasp.css) ────────────────────────────────────────────
-// The carriers exist exactly as long as the gesture's optic does: mounted the frame
-// the hold begins, unmounted on the release fade's OWN `transitionend` — never a
-// timer, which drifts against the paint. The register reads their presence, so
-// "releasing" needs no flag.
-//
-// NOT ON THE SPECTRUM VARIANT. That recipe de-glasses its range on purpose, so
-// mounting the carriers there would frost a surface deliberately made not-glass. The
-// spectrum's held read is its thumb halo, which it already carries.
-const graspable = computed(() => v.value !== "spectrum");
-const grasping = ref(false);
-watch(isHeld, (held) => {
-    if (held && graspable.value) grasping.value = true;
-});
-function onGraspReleaseEnd(event: TransitionEvent): void {
-    if (event.propertyName === "opacity" && !isHeld.value) grasping.value = false;
-}
 
 // ── The FOCUS VEIL mount (glass/focus-veil.css) ──────────────────────────────────
 // With `loupe` set, while this slider is held the world behind it frosts and the
@@ -222,8 +597,26 @@ function onGraspReleaseEnd(event: TransitionEvent): void {
 // is. The re-take rides a capture-phase `scroll` listener on `window` — `scroll` does
 // not bubble from a scroller, capture still reaches it, so one listener covers every
 // scroller.
+//
+// The veil and the lens open with the hold and stay through their own release fades,
+// closing when those end (at once where motion is reduced and no fade runs). NOT ON
+// THE SPECTRUM VARIANT: that recipe de-glasses its range on purpose, and its held read
+// is its thumb halo.
 const focusVeilRef = useTemplateRef<HTMLElement>("focusVeilRef");
-const veiled = computed(() => grasping.value && graspable.value && props.loupe);
+const veiled = ref(false);
+watch(isHeld, async (held) => {
+    if (held) {
+        if (props.loupe && v.value !== "spectrum") veiled.value = true;
+        return;
+    }
+    if (!veiled.value) return;
+    await nextTick();
+    const fades = [focusVeilRef.value, loupeRef.value].flatMap(
+        (el) => el?.getAnimations?.() ?? [],
+    );
+    await Promise.allSettled(fades.map((fade) => fade.finished));
+    if (!isHeld.value) veiled.value = false;
+});
 
 function writeVeilCentre(): void {
     const host = getRootEl();
@@ -253,22 +646,26 @@ function writeVeilCentre(): void {
 // `LENS/2 − k·x` puts that point dead centre at every k (the two scales cancel).
 // Horizontal only: a vertical scrubber's finger does not occlude its own value point.
 // THE ONE PREDICATE. It opens only when the host sets `loupe`. Scrubber-only comes
-// free, because `veiled` reads `grasping`, which opens only for a graspable variant, so
-// the spectrum is excluded here and nowhere else; horizontal-only is the stated
-// occlusion rule. Nothing downstream re-tests either.
+// free, because `veiled` opens only for the scrubber, so the spectrum is excluded there
+// and nowhere else; horizontal-only is the stated occlusion rule. Nothing downstream
+// re-tests either.
 const loupeTrackW = ref(0);
 let loupeThumbD = 0;
 const loupeShown = computed(
     () => veiled.value && props.orientation !== "vertical",
 );
 
-function valueFraction(): number {
+/** A value's place between min and max, from 0 to 1. */
+function fractionOf(value: number): number {
     const min = props.min ?? 0;
     const max = props.max ?? 100;
-    const values = own.value;
-    const head = values[values.length - 1] ?? min;
     if (max === min) return 0;
-    return Math.min(1, Math.max(0, (head - min) / (max - min)));
+    return Math.min(1, Math.max(0, (value - min) / (max - min)));
+}
+
+function valueFraction(): number {
+    const values = own.value;
+    return fractionOf(values[values.length - 1] ?? props.min ?? 0);
 }
 
 function writeLoupeGeometry(): void {
@@ -311,7 +708,7 @@ function onViewportMove(): void {
     writeLoupeGeometry();
 }
 
-watch(grasping, async (open) => {
+watch(veiled, async (open) => {
     if (!open) {
         trackViewport(false);
         return;
@@ -325,7 +722,7 @@ watch(grasping, async (open) => {
 watch(
     own,
     () => {
-        if (grasping.value) writeLoupeValue();
+        if (veiled.value) writeLoupeValue();
     },
     { deep: true },
 );
@@ -342,6 +739,27 @@ const hostStyle = computed<Record<string, string> | undefined>(() => {
     if (!veiled.value) return motionAxis.hostStyle.value;
     return { ...(motionAxis.hostStyle.value ?? {}), zIndex: "var(--z-overlay)" };
 });
+
+/* EACH END OF A RANGE IS NAMED. reka names an unlabelled range's thumbs "Minimum" and
+   "Maximum", and a labelled one's both after the group, so a drawer with two range
+   sliders read "Minimum" twice and a screen reader could not say which control, or
+   which end, it was on. A range's thumbs take the group's own name plus the end:
+   "Funding years, from" and "Funding years, to". A group named by `aria-labelledby` is
+   composed by reference, so the visible label stays the one source; one named by
+   `aria-label` is composed as a string. A single thumb takes the group's name as given. */
+const isRange = computed(() => own.value.length > 1);
+const endId = useId();
+function thumbLabel(index: number): string | undefined {
+    const label = attrs["aria-label"] as string | undefined;
+    if (label == null) return undefined;
+    if (!isRange.value) return label;
+    return `${label}, ${index === 0 ? "from" : "to"}`;
+}
+function thumbLabelledBy(index: number): string | undefined {
+    const by = attrs["aria-labelledby"] as string | undefined;
+    if (by == null) return undefined;
+    return isRange.value ? `${by} ${endId}-${index}` : by;
+}
 
 /* The never-nameless floor's DX signal. reka's SliderThumbImpl names the thumb
    `$attrs['aria-label'] || getLabel(index, count)`, and getLabel returns UNDEFINED for
@@ -371,9 +789,9 @@ onMounted(() => {
         data-slot="slider"
         ref="sliderRootRef"
         class="glass-slider"
-        data-control-target
         :class="props.class"
         :data-variant="v"
+        :data-range="isRange || undefined"
         :data-size="s"
         :data-invalid="props.invalid || undefined"
         :data-held="isHeld || undefined"
@@ -385,11 +803,12 @@ onMounted(() => {
         :model-value="own"
         @update:model-value="onRekaUpdate"
         @value-commit="onRekaCommit"
-        @pointerdown.capture="onGrab"
         @pointerup="onLetGo"
         @pointercancel="onLetGo"
         @lostpointercapture="onLetGo"
         @pointerdown="onPointerDown"
+        @focusin="onFocusIn"
+        @keydown.capture="onKeyDownCapture"
     >
         <!--
             The focus veil — the world's half of the grasp, TELEPORTED to `<body>`.
@@ -413,9 +832,8 @@ onMounted(() => {
             the lens sits outside every glass stack. The clone is a SECOND RENDER of the
             track at `--s: 3`, laid out once; only its transform moves per value.
             Mounted only with `loupe` set, and SCRUBBER-ONLY: `loupeShown` reads `veiled`,
-            which opens only for a graspable variant, so neither a variant hook nor a
-            `graspable` guard on the fill can discriminate anything here — both would be
-            branches that never take. The one place that decides is `loupeShown`.
+            which opens only for the scrubber, so a variant hook here would be a branch
+            that never takes. The one place that decides is `loupeShown`.
         -->
         <Teleport to="body">
             <span
@@ -431,6 +849,13 @@ onMounted(() => {
                 <span class="glass-loupe-mark"></span>
             </span>
         </Teleport>
+        <!-- The two ends' names, referenced by each thumb's `aria-labelledby` after the
+             group's own label (hidden nodes still name: accname computes from the text of
+             a referenced node whether or not it renders). -->
+        <template v-if="isRange && $attrs['aria-labelledby']">
+            <span :id="`${endId}-0`" hidden>from</span>
+            <span :id="`${endId}-1`" hidden>to</span>
+        </template>
         <SliderTrack class="slider-track track-well">
             <span
                 v-if="marks.length"
@@ -447,9 +872,6 @@ onMounted(() => {
                 />
             </span>
             <!--
-                The range is the GRASP register's host (glass/grasp.css): `data-held`
-                and the two filter-only carriers ride the FILL — the surface that
-                actually carries the glass — not the root.
                 THE FILL CLASS IS CONDITIONAL. The spectrum range carries no glass at
                 all rather than carrying it and cancelling it: the cancel was a
                 `backdrop-filter: none` pair whose unprefixed half the build dropped,
@@ -470,23 +892,10 @@ onMounted(() => {
                 <SliderRange
                     class="slider-range"
                     :class="v !== 'spectrum' && 'glass-liquid-fill'"
-                    :data-held="isHeld || undefined"
-                >
-                    <template v-if="grasping && graspable">
-                        <span class="glass-grasp-carrier" data-grasp="rest"></span>
-                        <span
-                            class="glass-grasp-carrier"
-                            data-grasp="grasp"
-                            @transitionend="onGraspReleaseEnd"
-                        ></span>
-                    </template>
-                </SliderRange>
+                />
             </span>
         </SliderTrack>
         <!--
-            The thumb's specular anchor is FROZEN at 50%/50% and that is correct, not a
-            bug: the house has one light source, and pointer-tracking a 12px box is
-            noise. Do not add `v-specular` here.
             `aria-valuetext` is the ONE humane readout — reka mints none, so a screen
             reader otherwise hears the raw number for a slider whose scale is a curve, a
             colour, or a duration. It is authored per thumb because each thumb carries
@@ -495,13 +904,14 @@ onMounted(() => {
         <SliderThumb
             v-for="(value, key) in values"
             :key="key"
-            :aria-label="($attrs['aria-label'] as string) ?? undefined"
-            :aria-labelledby="($attrs['aria-labelledby'] as string) ?? undefined"
+            :aria-label="thumbLabel(key)"
+            :aria-labelledby="thumbLabelledBy(key)"
             :aria-describedby="($attrs['aria-describedby'] as string) ?? undefined"
             :aria-errormessage="($attrs['aria-errormessage'] as string) ?? undefined"
             :aria-invalid="props.invalid || undefined"
             :aria-valuetext="props.valueText?.(value as number, key) ?? undefined"
-            class="slider-thumb glass-specular-track"
+            :style="{ '--slider-p': fractionOf(value as number) }"
+            class="slider-thumb"
         />
     </SliderRoot>
 </template>

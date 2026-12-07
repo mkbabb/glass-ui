@@ -18,6 +18,11 @@ import { DOCK_LONG_PRESS_MS, HOVER_INTENT_MS } from "@glass/components/dock/cons
 
 const wrappers: VueWrapper[] = [];
 
+/** A pointer move inside the dock: the hover intent counts from it, not from the enter
+ *  (W-I.8 R-2, RU-3: a move is one whose client coordinates differ from the last seen). */
+const moveIn = (el: Element) =>
+    el.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, clientX: 1 + Math.random() * 999, clientY: 10 }));
+
 function pointer(type: string, init: { pointerType?: string; x?: number; y?: number } = {}): Event {
     const event = new Event(type, { bubbles: true, cancelable: true, composed: true });
     Object.defineProperties(event, {
@@ -130,6 +135,7 @@ describe("a press on a persistent seat is the seat's", () => {
             const seat = root.querySelector<HTMLElement>('[data-seat="theme"]')!;
             await pastMount();
             root.dispatchEvent(new MouseEvent("mouseenter"));
+            moveIn(root);
             seat.dispatchEvent(pointer("pointerdown"));
             seat.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
             seat.dispatchEvent(pointer("pointerup"));
@@ -147,6 +153,7 @@ describe("a press on a persistent seat is the seat's", () => {
         seat.dispatchEvent(pointer("pointerdown", { pointerType: "touch" }));
         seat.dispatchEvent(pointer("pointerup", { pointerType: "touch" }));
         root.dispatchEvent(new MouseEvent("mouseenter"));
+        moveIn(root);
         seat.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
         seat.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
         seat.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));

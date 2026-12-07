@@ -5,7 +5,22 @@
 // size the dock has, and `isTransitioning` is its travel. This SFC composes the regions,
 // the run and the pointer/focus hold machinery; a tap on the folded face expands it
 // through `@click="onClickCollapsed"` on the summary.
-import { computed, nextTick, onBeforeUnmount, ref, useAttrs, useId, useSlots, useTemplateRef, watch, watchEffect } from "vue";
+// The retired fission facility (its goo bridge and its `#split` slot) stays absent, with
+// no alias. The `#capsule` slot (THE CAPSULE, below) is no part of it: its seats are a
+// trailing persistent region the carrier carries as it carries the others.
+import {
+    computed,
+    nextTick,
+    onBeforeUnmount,
+    onMounted,
+    ref,
+    useAttrs,
+    useId,
+    useSlots,
+    useTemplateRef,
+    watch,
+    watchEffect,
+} from "vue";
 import { useMediaQuery } from "@vueuse/core";
 // The sampled-luminance observer is wired ON for every
 // `backdropMode: "live"` dock (the surface the user reported unreadable over light, and the
@@ -16,6 +31,7 @@ import { useMediaQuery } from "@vueuse/core";
 // dock is the binary consumer #1, the public barrel seat awaits a 2nd binary consumer
 // (docs/consumer-evidence/use-glass-backdrop-luminance.md names the booked trigger).
 import { FOCUSABLE_SELECTOR } from "../_shared/focus";
+import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import { useGlassBackdropLuminance } from "../../composables/glass/useGlassBackdropLuminance";
 import { OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
 import { DockFace, provideDockContext } from "./composables/dockContext";
@@ -51,13 +67,13 @@ defineOptions({ inheritAttrs: false });
    stayed green) but NEVER the rendered component. Declaring the default here is what
    defeats the cast: `hasDefault` short-circuits the absent-branch, and `"closed"` is
    neither `""` nor `"collapse"`, so the cast-true branch cannot fire either. */
-const props = withDefaults(defineProps<DockProps & { run?: "scroll" | "plain" }>(), {
+const props = withDefaults(defineProps<DockProps>(), {
     backdropMode: "live",
     collapse: "closed",
     expandOn: "hover",
+    run: "scroll",
     anchor: "center",
     collapsedLabel: "Expand dock",
-    run: "scroll",
 });
 const attrs = useAttrs();
 const siteId = computed(() => (typeof attrs.id === "string" ? attrs.id : undefined));
@@ -85,12 +101,176 @@ const statusEl = useTemplateRef<HTMLElement>("statusEl");
 const plateEl = useTemplateRef<HTMLElement>("plateEl");
 const persistentEl = useTemplateRef<HTMLElement>("persistentEl");
 const persistentEndEl = useTemplateRef<HTMLElement>("persistentEndEl");
+const capsuleEl = useTemplateRef<HTMLElement>("capsuleEl");
+
+/* THE FOLDED FACE'S CONTENT IS THE DOCK'S TO STATE. The dock renders the summary, so it
+   reads when the summary is empty and stamps it on its own root as `data-summary`
+   ("empty" or "filled"), with `data-persistent` beside it while a persistent region is
+   rendered (template). The folded posture's rules (morph.css) read those two attributes.
+   Emptiness is the `:empty` sense: no element child and no text with characters. It is
+   read when the dock mounts, on every change to the summary's content, and when a morph
+   arms, before it measures the new posture.
+   [2026-11-28 · 11.1.2] ~~`.glass-dock.collapsed:has(.dock-layer--summary:empty) …`~~:
+   an `:empty` inside `:has()` gives the engine no feature to narrow its invalidation by,
+   so a node inserted or removed anywhere scheduled that rule's invalidation, and its
+   `.dock-persistent > *` part restyled the dock's whole subtree each time.
+
+   WHAT ARRIVES ON THE FOLDED FACE FADES IN. While the summary is the face on show, at
+   rest or entering, an element that arrives in it fades in from clear over the folded
+   face's clock, and what stayed is left as it was. An element arrives when it is added
+   where nothing left (a dot beside a glyph), or when it held nothing and is filled (an
+   empty seat). What takes the place of what left changes in place, as it did before:
+   a text rewritten, a text that replaces the one an element showed, and an element
+   swapped for another (a keyed value, an icon whose glyph changed) show at once at full
+   strength, and a node moved within the face is not new. So a live value (a count, a
+   timer), written as a text or as an element, never fades. Each fade runs on the
+   arriving element alone, from 0 to the opacity it has without the fade (a glyph that
+   rests at 0.8 fades to 0.8), so it multiplies into the pane's own opacity and a morph
+   that starts during it fades over it. An element whose own entrance is under way is
+   left to it: an animation of its own (a host's enter, or this fade from an earlier
+   change), or an opacity transition of its own from clear (a `<Transition>`'s
+   enter-from). The changes the posture's own patch makes are the entering face's, read
+   at the arm with the summary's emptiness. */
+function summaryIsEmpty(el: HTMLElement): boolean {
+    return ![...el.childNodes].some(holdsContent);
+}
+let summaryObserver: MutationObserver | null = null;
+function stampSummary(): void {
+    const root = dockEl.value;
+    const summary = summaryEl.value;
+    if (root && summary) root.setAttribute("data-summary", summaryIsEmpty(summary) ? "empty" : "filled");
+}
+function cssSeconds(value: string, fallback: number): number {
+    const n = Number.parseFloat(value);
+    if (!Number.isFinite(n)) return fallback;
+    return value.trim().endsWith("ms") ? n / 1000 : n;
+}
+/** An element, or a text with characters: what `:empty` counts (a comment is not). */
+function holdsContent(node: Node): boolean {
+    return node.nodeType === Node.ELEMENT_NODE || (node.nodeType === Node.TEXT_NODE && (node as Text).data.length > 0);
+}
+/** The elements to fade for one batch of changes in the summary: of the elements that
+ *  arrived whole, the outermost. */
+function arrivals(records: MutationRecord[], pane: HTMLElement): Element[] {
+    const added = new Set<Node>();
+    const removed = new Set<Node>();
+    // Elements that lost content in the batch: they held something before it.
+    const held = new Set<Node>();
+    for (const record of records) {
+        if (record.type !== "childList") continue;
+        for (const node of record.addedNodes) if (holdsContent(node)) added.add(node);
+        for (const node of record.removedNodes) {
+            if (!holdsContent(node)) continue;
+            removed.add(node);
+            held.add(record.target);
+        }
+    }
+    // New in the batch: added, and not a node that was there and moved.
+    const isNew = (node: Node): boolean => added.has(node) && !removed.has(node);
+    // Held nothing before the batch, and holds only what the batch brought.
+    const filled = (el: Element): boolean => {
+        if (held.has(el)) return false;
+        const content = [...el.childNodes].filter(holdsContent);
+        return content.length > 0 && content.every(isNew);
+    };
+    const found = new Set<Element>();
+    for (const node of added) {
+        const parent = node.parentElement;
+        if (!isNew(node) || !parent || !node.isConnected || !pane.contains(node)) {
+            continue;
+        }
+        // An element arrives only where its parent lost nothing (else it took the place
+        // of what left), a text only with the element it fills.
+        let el: Element;
+        if (node instanceof Element) {
+            if (held.has(parent)) continue;
+            el = node;
+        } else {
+            if (!filled(parent)) continue;
+            el = parent;
+        }
+        while (el !== pane && el.parentElement && filled(el.parentElement)) el = el.parentElement;
+        found.add(el);
+    }
+    return [...found].filter((el) => {
+        for (let up = el.parentElement; up && pane.contains(up); up = up.parentElement) {
+            if (found.has(up)) return false;
+        }
+        return true;
+    });
+}
+/** An opacity transition of the element's own, from clear: an entrance about to run,
+ *  as a `<Transition>`'s enter-from is. An element that rests below full strength and
+ *  keeps a transition for its hover is not clear, and it fades in. */
+function entersByTransition(style: CSSStyleDeclaration): boolean {
+    if (Number.parseFloat(style.opacity) > 0) return false;
+    const properties = style.transitionProperty.split(",").map((name) => name.trim());
+    const durations = style.transitionDuration.split(",").map((value) => cssSeconds(value, 0));
+    return properties.some(
+        (name, i) => (name === "opacity" || name === "all") && durations[i % durations.length] > 0,
+    );
+}
+/** An animation of the element's own that will end: its entrance, left to run. An endless
+ *  one (a status dot's pulse) is no entrance, so the element still fades in. */
+function entersByAnimation(run: Animation): boolean {
+    const end = run.effect?.getComputedTiming().endTime;
+    return run.playState !== "finished" && typeof end === "number" && Number.isFinite(end);
+}
+function fadeIn(els: Element[]): void {
+    const summary = summaryEl.value;
+    if (!summary || els.length === 0) return;
+    const reduced = readReducedMotion();
+    const seconds = cssSeconds(
+        getComputedStyle(summary).getPropertyValue(reduced ? "--dock-fade-reduced" : "--duration-fast"),
+        reduced ? 0.14 : 0.2,
+    );
+    const fade = (el: Element): void => {
+        if (typeof el.animate !== "function") return;
+        const style = getComputedStyle(el);
+        // A box-less wrapper paints nothing of its own: its children carry the fade.
+        if (style.display === "contents") {
+            for (const child of el.children) fade(child);
+            return;
+        }
+        if (el.getAnimations?.().some(entersByAnimation)) return;
+        // The pane's opacity is the morph's while one runs, so only its animations count.
+        if (el !== summary && entersByTransition(style)) return;
+        // One keyframe at 0: the end is the element's own opacity, read live.
+        el.animate([{ opacity: 0, offset: 0 }], { duration: seconds * 1000, easing: "ease-out" });
+    };
+    for (const el of els) fade(el);
+}
+/** Read the summary at the arm, before `measure`: the posture's own patch may have
+ *  changed what it holds, and its changes are the entering face's, not arrivals. */
+function readSummaryAtArm(): void {
+    summaryObserver?.takeRecords();
+    stampSummary();
+}
+onMounted(() => {
+    const summary = summaryEl.value;
+    if (!summary) return;
+    stampSummary();
+    summaryObserver = new MutationObserver((records) => {
+        stampSummary();
+        if (outerCurrentLayer.value === "summary") fadeIn(arrivals(records, summary));
+    });
+    summaryObserver.observe(summary, { childList: true, characterData: true, subtree: true });
+});
+onBeforeUnmount(() => {
+    summaryObserver?.disconnect();
+});
 
 /* THE RUN. The full face IS the run — the box whose children are the seats, the box
    the port scrolls, and the common ancestor the cut-cap timeline scopes to. Reach,
    roving tabindex and the announcement all read the SAME seat list, so they live in
    one composable rather than three that must agree. */
-const { toolbar, controls: controlCount, restingScroll, halt: haltReach } = useDockRun({ runEl: fullEl, statusEl, orientation });
+const {
+    toolbar,
+    controls: controlCount,
+    restingScroll,
+    halt: haltReach,
+    syncRoving,
+} = useDockRun({ runEl: fullEl, statusEl, orientation, capsuleEl });
 /* One selected plate for a navigation run, gliding between `aria-current` seats: the
    run renders its inert `.dock-run-mark` while `marked` (run.css, THE ACTIVE MARK). */
 const { marked: runMarked } = useDockRunMark({ runEl: fullEl });
@@ -147,6 +327,7 @@ const {
     rootEl: dockEl,
     alwaysExpanded,
     expandOn: computed(() => props.expandOn),
+    hoverIntent: computed(() => props.hoverIntent),
     initialExpanded: !startCollapsed.value,
     isTransitioning,
     dockId,
@@ -204,6 +385,7 @@ const body = useDockBody({
         { key: "persistent", el: persistentEl.value },
         { key: "layers", el: layersEl.value },
         { key: "persistent-end", el: persistentEndEl.value },
+        { key: "capsule", el: capsuleEl.value },
     ],
     run: fullEl,
     expanded: () => visualExpanded.value,
@@ -223,6 +405,7 @@ const outerLeavingLayer = ref<string | null>(null);
 watch(
     visualExpanded,
     (open) => {
+        readSummaryAtArm();
         const leave = open ? summaryEl.value : fullEl.value;
         const enter = open ? fullEl.value : summaryEl.value;
         body.postureFaces(fullEl.value, summaryEl.value);
@@ -248,7 +431,36 @@ watch(visualExpanded, () => body.sync("posture"), { flush: "post" });
    reactive, so a computed over it would keep the slots as they were at mount, and a
    `#collapsed` that arrives later would sit in a summary with no role, tab stop or name. */
 const persistentFace = (): boolean =>
-    !slots.collapsed && (!!slots.persistent || !!slots["persistent-end"]);
+    !slots.collapsed && (!!slots.persistent || !!slots["persistent-end"] || !!slots.capsule);
+
+/* THE CAPSULE. Seats written in `#capsule` sit inside the folded face, as a trailing
+   persistent region (`.dock-persistent.dock-capsule`) that keeps its own pad, and stand
+   in a plate of their own (`.dock-capsule-plate`) while the dock is open or morphing:
+   the dock's plate rounds at the seam on the first part of the dock spring's scalar and
+   the gap opens on the last part (capsule.css). The region is rendered once and never
+   moved in the tree, so a focused or pressed seat, a tooltip and a popover anchor all
+   survive the split and the merge. A press on a capsule seat is a press inside the dock
+   (`useDockState`), and the pair is one toolbar under the name the host gives the dock:
+   the root claims the role, with one roving stop across the run's seats and the
+   capsule's (`useDockRun`). Unauthored, the slot renders no element and stamps no
+   attribute, and the root keeps the attributes it had. */
+function rootBindings(attrs: Record<string, unknown>): Record<string, unknown> {
+    if (!slots.capsule) return attrs;
+    return {
+        ...attrs,
+        "data-capsule": "",
+        role: toolbar.value ? "toolbar" : attrs.role,
+        "aria-orientation": toolbar.value ? orientation.value : attrs["aria-orientation"],
+    };
+}
+/* Folded, the run is inert and its seats leave the roving set; open, they return. */
+watch(
+    () => [outerCurrentLayer.value, !!slots.capsule],
+    () => {
+        if (slots.capsule) syncRoving();
+    },
+    { flush: "post" },
+);
 const summaryIsDisclosure = (): boolean =>
     outerCurrentLayer.value === "summary" && !persistentFace();
 /** Once the expand has patched the full face live, focus its first seat. The full face
@@ -303,13 +515,14 @@ function onSummaryFocusIn(event: FocusEvent): void {
 // that on Accordion/Collapsible too, and an open accordion in the pane owns no Escape,
 // so it must not eat the collapse. By SCOPE: the matched layer must live INSIDE
 // `fullEl`. `closest()` walks the whole ancestor chain, so a dock hosted inside an open
-// Dialog would otherwise match the DIALOG and never Escape-collapse.
+// Dialog would otherwise match the DIALOG and never Escape-collapse. The capsule's seats
+// take the same Escape, and a layer open inside the capsule owns its own.
 function onFullKeydown(event: KeyboardEvent): void {
     if (event.key !== "Escape") return;
     const layer = (event.target as Element | null)?.closest?.(
         OPEN_DISMISSABLE_LAYER_SELECTOR,
     );
-    if (layer && fullEl.value?.contains(layer)) return;
+    if (layer && (fullEl.value?.contains(layer) || capsuleEl.value?.contains(layer))) return;
     // W-I.8 R-2 (RU-7): an overlay opened from the dock holds it, and while one is open
     // Escape is that overlay's (it closes and focus returns to its trigger). Only with
     // nothing open does Escape fold the dock.
@@ -331,7 +544,7 @@ function onFullKeydown(event: KeyboardEvent): void {
    overlay a `#persistent` control opened is not the face's: it stays open, focus in it
    stays, and taking it would send its own focus return to a live trigger and re-expand
    the dock (critic-3 D-1). A persistent face has no summary to take focus: its first
-   seat takes it. */
+   seat takes it, never the inert copy a reduced-motion fade holds beside it. */
 watch(visualExpanded, async (isExpanded, was) => {
     if (!was || isExpanded) return;
     const active = document.activeElement;
@@ -343,7 +556,7 @@ watch(visualExpanded, async (isExpanded, was) => {
     await nextTick();
     const target = persistentFace()
         ? dockEl.value?.querySelector<HTMLElement>(
-              `.dock-persistent :is(${FOCUSABLE_SELECTOR})`,
+              `.dock-persistent:not([data-copy]) :is(${FOCUSABLE_SELECTOR})`,
           )
         : summaryEl.value;
     if (!target || target.hasAttribute("inert")) return;
@@ -418,7 +631,7 @@ defineExpose({
 <template>
     <div
         ref="dockEl"
-        v-bind="$attrs"
+        v-bind="rootBindings($attrs)"
         class="glass-dock"
         :class="[
             orientation,
@@ -429,6 +642,7 @@ defineExpose({
         :data-run="props.run === 'plain' ? 'plain' : undefined"
         :data-anchor="props.anchor === 'center' ? undefined : props.anchor"
         :data-held="graspHeld || undefined"
+        :data-persistent="$slots.persistent || $slots['persistent-end'] || $slots.capsule ? '' : undefined"
         @mouseenter="onMouseEnter"
         @mouseleave="onMouseLeave($event)"
         @focusin="onFocusIn"
@@ -542,15 +756,16 @@ defineExpose({
             <div
                 ref="fullEl"
                 :id="`${dockId}-full`"
-                :role="toolbar ? 'toolbar' : undefined"
-                :aria-orientation="toolbar ? orientation : undefined"
-                :aria-label="toolbar && typeof attrs['aria-label'] === 'string' ? attrs['aria-label'] : undefined"
+                :role="toolbar && !$slots.capsule ? 'toolbar' : undefined"
+                :aria-orientation="toolbar && !$slots.capsule ? orientation : undefined"
+                :aria-label="toolbar && !$slots.capsule && typeof attrs['aria-label'] === 'string' ? attrs['aria-label'] : undefined"
                 :class="['dock-layer dock-layer--full dock-run', {
                     'is-active': outerCurrentLayer === 'full',
                     'is-leaving': outerLeavingLayer === 'full' || (pressKeepaliveLayer === 'full' && outerCurrentLayer !== 'full'),
                     'is-press-keepalive': pressKeepaliveLayer === 'full',
                 }]"
                 :inert="(outerCurrentLayer !== 'full' && pressKeepaliveLayer !== 'full') || undefined"
+                :data-marked="runMarked || undefined"
                 tabindex="-1"
                 @keydown="onFullKeydown"
             >
@@ -574,7 +789,7 @@ defineExpose({
                 @keydown="onSummaryKeydown"
                 @click="onClickCollapsed"
             >
-                <slot name="collapsed" />
+                <DockFace collapsed><slot name="collapsed" /></DockFace>
             </div>
 
         </div>
@@ -590,12 +805,38 @@ defineExpose({
             to before. The greenfield dock ships BOTH persistent slots natively.
         -->
         <div
-            v-if="$slots['persistent-end'] || regionWanted(siteId, 'persistent-end')"
+            v-if="($slots['persistent-end'] || regionWanted(siteId, 'persistent-end')) && !$slots.capsule"
             ref="persistentEndEl"
             class="dock-persistent dock-persistent-end"
         >
             <slot name="persistent-end" />
         </div>
+        <!--
+            THE CAPSULE (script, THE CAPSULE). One branch of the trailing region's own
+            condition, so a dock without `#capsule` keeps the one anchor it had. The
+            capsule's plate is a second `.dock-plate`, so every material rule of the plate
+            reaches it; it sits in `.dock-controls` (no box of its own), so its containing
+            block is the root's, as the plate's is, and no region's opacity is above its
+            lens. It carries the held register as the plate does: one hold, both bodies.
+        -->
+        <template v-else-if="$slots.capsule">
+            <div v-if="$slots['persistent-end']" ref="persistentEndEl" class="dock-persistent dock-persistent-end">
+                <slot name="persistent-end" />
+            </div>
+            <div ref="capsuleEl" class="dock-persistent dock-capsule" @keydown="onFullKeydown">
+                <slot name="capsule" />
+            </div>
+            <div class="dock-plate dock-capsule-plate" aria-hidden="true" :data-held="graspHeld || undefined">
+                <template v-if="grasping">
+                    <span class="glass-grasp-carrier" data-grasp="rest"></span>
+                    <span
+                        class="glass-grasp-carrier"
+                        data-grasp="grasp"
+                        @transitionend="onGraspReleaseEnd"
+                    ></span>
+                </template>
+            </div>
+        </template>
         </div>
         <!-- /L1 .dock-controls -->
         <!--
@@ -608,5 +849,7 @@ defineExpose({
             the accessibility tree and silence the announcement it exists to carry.
         -->
         <div ref="statusEl" class="dock-run-status" role="status" aria-live="polite"></div>
+        <!-- The retired fission facility's bridge and `#split` slot stay absent, with no
+             alias; `#capsule` (above) is the trailing region of the dock's own. -->
     </div>
 </template>

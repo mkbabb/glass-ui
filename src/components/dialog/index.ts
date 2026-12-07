@@ -1,4 +1,5 @@
 export { default as Dialog, type DialogProps } from "./Dialog.vue";
+export type { DialogOrigin } from "./origin";
 export {
     default as DialogContent,
     type DialogContentProps,
