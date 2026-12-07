@@ -220,7 +220,10 @@ export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMark
         spring.playTo(0, 1, {
             inheritVelocityScale: 0,
             onFrame: (p) => {
-                if (seat && from) paint(run, mix(from, plate(run, seat), p));
+                if (seat && from) paint(run, mix(from, plate(run, seat), Math.min(p, 1)));
+                // RU-188: the mark ends the first frame it reaches its seat, as the 11.1.2 morph
+                // does, and never passes it to come back.
+                if (p >= 1 && spring.live) spring.dispose();
             },
             onSettle: () => {
                 if (seat) paint(run, plate(run, seat));

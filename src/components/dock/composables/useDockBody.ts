@@ -80,6 +80,7 @@ interface RegionTrack {
     tx: number;
     ty: number;
     clipped: boolean;
+    fresh: boolean;
 }
 interface FaceTrack {
     el: HTMLElement;
@@ -403,7 +404,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             const r = rectOf(el);
             let t = regions.get(key);
             if (!t || t.el !== el) {
-                t = { el, key, cx: 0, cy: 0, w: 0, h: 0, x: { d: 0, v: 0 }, y: { d: 0, v: 0 }, tx: 0, ty: 0, clipped: false };
+                t = { el, key, cx: 0, cy: 0, w: 0, h: 0, x: { d: 0, v: 0 }, y: { d: 0, v: 0 }, tx: 0, ty: 0, clipped: false, fresh: !!layout };
                 t.cx = (r.l + r.r) / 2;
                 t.cy = (r.t + r.b) / 2;
                 // The size too: the edge carry reads the old box's edges, so a region first
@@ -1082,11 +1083,14 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         // it: the trailing region's start edge, else the leading region's end edge.
         // a paints before b on the axis. The run yields to its neighbour on either side, so
         // the boundary is the neighbour's facing edge: b's near edge when a is the run,
-        // a's far edge otherwise.
+        // a's far edge otherwise. RU-148: a region mounted in this travel has painted nothing
+        // to keep, so it yields where it overlaps the run's painted box: laid out at its new
+        // place while the run is carried from its old one, it cut the run's last seat
+        // (p3-region-fine, 15 px). It shows as the run moves off it.
+        const lo = (t: RegionTrack) => (vert ? t.cy - t.h / 2 + t.ty : t.cx - t.w / 2 + t.tx);
+        const hi = (t: RegionTrack) => (vert ? t.cy + t.h / 2 + t.ty : t.cx + t.w / 2 + t.tx);
         const boundary = (a: RegionTrack, b: RegionTrack): number =>
-            a.key === "layers"
-                ? vert ? b.cy - b.h / 2 + b.ty : b.cx - b.w / 2 + b.tx
-                : vert ? a.cy + a.h / 2 + a.ty : a.cx + a.w / 2 + a.tx;
+            a.key === "layers" ? (b.fresh ? Math.max(lo(b), hi(a)) : lo(b)) : a.fresh ? Math.min(hi(a), lo(b)) : hi(a);
         order.forEach((t, i) => {
             const lane = { ...P };
             const prev = order[i - 1];
@@ -1172,7 +1176,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             t.el.style.removeProperty("translate");
             t.el.style.removeProperty("clip-path");
             t.tx = t.ty = 0;
-            t.clipped = false;
+            t.clipped = t.fresh = false;
         }
         for (const face of faces) clearFace(face);
         faces = [];
@@ -1233,6 +1237,9 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     }
     onMounted(() => {
         window.addEventListener("resize", onWindowResize);
+        // RU-148 (hard cell 3): a font that loads after the mount moves the root without
+        // resizing it (WebKit, 15.27 px), so the box is read again then, as a resize is.
+        document.fonts?.addEventListener("loadingdone", onWindowResize);
         // ORCH line 5 (RU-103): the mount's read is the first frame's, ahead of the `shown` frame.
         requestAnimationFrame(() => sync("mount"));
         requestAnimationFrame(() => {
@@ -1258,6 +1265,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     });
     onBeforeUnmount(() => {
         window.removeEventListener("resize", onWindowResize);
+        document.fonts?.removeEventListener("loadingdone", onWindowResize);
         if (resizeFrame !== null) cancelAnimationFrame(resizeFrame);
         ro?.disconnect();
         mo?.disconnect();

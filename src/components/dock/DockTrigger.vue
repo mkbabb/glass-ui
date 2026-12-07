@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, h, type FunctionalComponent, type HTMLAttributes } from "vue";
 import {
+    injectDropdownMenuRootContext,
     injectSelectRootContext,
     SelectTrigger,
     SelectIcon,
@@ -84,6 +85,8 @@ SeatHost.inheritAttrs = false;
    there. The close runs after reka's own pointerup, which asks to open. The select arm's
    chevron reads the same root for the list's state. */
 const select = props.for === "select" ? injectSelectRootContext(null) : null;
+/* RU-165: a dropdown seat in a run draws its chevron in its end padding (triggers.css). */
+const menu = props.for === "dropdown" ? injectDropdownMenuRootContext(null) : null;
 let closeOnUp = false;
 function onSelectPointerdown(event: PointerEvent): void {
     closeOnUp = event.pointerType === "touch" && !!select?.open.value;
@@ -132,7 +135,10 @@ const triggerClass = computed(() =>
         action="pointerdown"
         :class="triggerClass"
     >
-        <SeatHost><slot /></SeatHost>
+        <SeatHost>
+            <slot />
+            <DisclosureChevron class="dock-select-trigger__chevron" :open="menu?.open.value ?? false" />
+        </SeatHost>
     </DropdownMenuTrigger>
 
     <PopoverTrigger

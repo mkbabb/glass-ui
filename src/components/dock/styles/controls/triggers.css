@@ -75,6 +75,30 @@
     }
     /* trigger seat end */
 
+    /* RU-165 (O-427 (2)): a trigger seat in a run is the tab it stands for (Home Assistant's
+       current tab with floors), so choosing it changes no seat's width: the tab's padding, word
+       and glyph, no gap, and its chevron drawn in its own end padding, taking no width. A
+       dropdown draws one there; outside a run it draws none, as before. */
+    .glass-dock .dock-run .dock-trigger {
+        position: relative;
+        gap: 0;
+        padding: var(--dock-tab-padding-block, 0.375rem) var(--dock-tab-padding-inline, 0.75rem);
+        font-size: var(--type-small);
+        line-height: 1;
+        & > :is(svg, img, picture):not(.dock-select-trigger__chevron) {
+            width: 1.5em;
+            height: 1.5em;
+        }
+        & > .dock-select-trigger__chevron {
+            position: absolute;
+            inset-inline-end: 0;
+            width: var(--dock-tab-padding-inline, 0.75rem);
+        }
+    }
+    .dock-dropdown-trigger:not(.dock-run *) > .dock-select-trigger__chevron {
+        display: none;
+    }
+
     /* The pickers move OFF the opaque `--muted` flat plate onto the
        glass-translucent FAMILY hover token (the dock substrate shows through, not a
        solid cream rectangle over the glass — the loudest "not right" tell). hover ≠
@@ -170,7 +194,7 @@
         transition: rotate var(--dock-press-spring);
     }
 
-    .dock-select-trigger[data-state="open"] .dock-select-trigger__chevron {
+    .dock-trigger[data-state="open"] .dock-select-trigger__chevron {
         rotate: 180deg;
     }
 }

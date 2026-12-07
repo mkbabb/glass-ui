@@ -271,14 +271,17 @@
 
     /* R7-6, RU-92: inside a dock a press is the seat's press scale and 2 % of the ink over its own
        fill, and a seat that is not current is pressed over the hover step at every pointer, so a
-       press under a finger looks like one under a mouse. */
-    .glass-dock :is(.dock-icon-button, .dock-tab-button, .dock-trigger):active:not(:disabled):not([aria-disabled="true"]) {
+       press under a finger looks like one under a mouse. RU-179: a segment is a seat too. Its
+       selected one takes no pointer while the indicator can be dragged (tabs/drag.css), so the
+       press lands on the indicator, its fill, and the layer goes there. */
+    .glass-dock :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tab):active:not(:disabled):not([aria-disabled="true"]),
+    .glass-dock .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator:active {
         background-image: linear-gradient(
             color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) 2%, transparent),
             color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) 2%, transparent)
         );
     }
-    .glass-dock :is(.dock-icon-button, .dock-tab-button, .dock-trigger):active:not(:disabled):not([aria-disabled="true"]):not(.is-active, .active, [aria-current="page"], [aria-pressed="true"], [aria-expanded="true"], [data-active]) {
+    .glass-dock :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tab):active:not(:disabled):not([aria-disabled="true"]):not(.is-active, .active, [aria-current="page"], [aria-pressed="true"], [aria-expanded="true"], [data-active]) {
         background-color: var(--dock-control-hover-bg);
     }
 
