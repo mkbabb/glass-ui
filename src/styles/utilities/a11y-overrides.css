@@ -58,6 +58,19 @@
             --tw-exit-scale: 1;
             --tw-exit-rotate: 0;
         }
+        /* One that names no fade fades all the same, so it never lands in one frame. */
+        :is(.animate-in, [data-state$="open"][class*="open]:animate-in"]):not(
+                [class*="fade-in"],
+                [class*="enter-opacity"]
+            ) {
+            --tw-enter-opacity: 0;
+        }
+        :is(.animate-out, [data-state="closed"][class*="closed]:animate-out"]):not(
+                [class*="fade-out"],
+                [class*="exit-opacity"]
+            ) {
+            --tw-exit-opacity: 0;
+        }
 
         [data-slot="disclosure-chevron"] {
             rotate: none;
