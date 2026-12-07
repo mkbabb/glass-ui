@@ -189,6 +189,11 @@
         .expandable-container[data-state="expanded"][data-leaving] {
             transition: background-color 0.12s var(--exit-curve) !important;
         }
+
+        /* Back in its place it fades in on the same clock, where it would appear whole. */
+        .expandable-container[data-returned]:not([data-state="expanded"]) {
+            animation: expandable-container-arrive 0.12s var(--exit-curve) !important;
+        }
     }
 }
 

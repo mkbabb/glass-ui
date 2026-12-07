@@ -14,6 +14,7 @@
                 :data-leaving="placed && !open ? '' : undefined"
                 :data-origin="grown ? '' : undefined"
                 :data-hold="holding ? '' : undefined"
+                :data-returned="returned ? '' : undefined"
                 :data-surface="open ? surface : undefined"
                 :role="open ? 'dialog' : undefined"
                 :aria-label="open ? expandLabel : undefined"
@@ -230,6 +231,8 @@ const phase = ref<"collapsed" | "opening" | "open" | "closing">(open.value ? "op
    Without an origin the panel comes in place as before. */
 const grown = ref(false);
 const holding = ref(false);
+/* Back home under reduced motion, where it would appear whole, it fades in (`styles.css`). */
+const returned = ref(false);
 const from = shallowRef<OriginBox | null>(null);
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
@@ -308,6 +311,7 @@ function settle(run: number) {
     if (run !== leave || open.value) return;
     placed.value = false;
     phase.value = "collapsed";
+    returned.value = readReducedMotion();
     grown.value = false;
     from.value = null;
     clearFrame(panelEl.value);
@@ -358,6 +362,7 @@ watch(
         }
         if (isOpen) {
             leave++;
+            returned.value = false;
             placed.value = true;
             syncRootOverflowLock(true);
         }
