@@ -141,8 +141,22 @@ const EAGER_SHELL_MODULES = [
 //    SO: the byte ceiling is rebound to 494 KiB = 505,856 B, 636 B over the measured
 //    graph, so the next eager growth is read and reasoned in its turn; the count is
 //    unchanged.
+//
+// ── [2026-12-07 · 11.2.1, the dock's capsule and fixes] 494 -> 495 KiB.
+//
+//    MEASURED on a fresh `dist-demo/` of the committed tree: 57 + 1 = 58 files / 506,580 B,
+//    724 B past 494 KiB. Built after each group in turn, the 1,360 B come from: the
+//    capsule hidden while the dock is folded and budding out as it opens +281, its press
+//    a fold lands under +81, and the dock's own fixes +998 (the press between seats, the
+//    tap into a frame, the resting finger and the font wait, in the script both shell
+//    docks mount at boot). Each is behaviour the eager docks carry, not a new eager
+//    module, so no cut at the cause takes it out without undoing a fix; the routed cuts
+//    above stay the way to take bytes out.
+//
+//    SO: the byte ceiling is rebound to 495 KiB = 506,880 B, 300 B over the measured
+//    graph; the count is unchanged.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 494 * 1024;
+const MAX_EAGER_JS_BYTES = 495 * 1024;
 
 export interface BootGraphViolation {
     file: string;
