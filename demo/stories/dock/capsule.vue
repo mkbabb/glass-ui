@@ -1,13 +1,8 @@
 <script setup lang="ts">
-import { ref } from "vue";
 import StoryPage from "../../chassis/page/StoryPage.vue";
 import StoryStage from "../../chassis/stage/StoryStage.vue";
-import StoryVariants from "../../chassis/variants/StoryVariants.vue";
-import StoryVariantRow from "../../chassis/variants/StoryVariantRow.vue";
 import StoryCode from "../../chassis/code/StoryCode.vue";
 import CapsuleStage from "./capsule.stage.vue";
-
-const placement = ref<"centred" | "end">("centred");
 
 const snippet = `<GlassDock collapse="open" fit-content aria-label="Cards, day and night, and the music">
     <DockControl
@@ -28,34 +23,15 @@ const snippet = `<GlassDock collapse="open" fit-content aria-label="Cards, day a
             <Music />
         </DockControl>
     </template>
-</GlassDock>
-
-<!-- Held at the end: the capsule stays put through a fold. -->
-<style>
-.dock-row { display: flex; }
-.dock-row .glass-dock { margin-inline: auto 0; }
-</style>`;
+</GlassDock>`;
 </script>
 
 <template>
     <StoryPage>
         <template #stage>
             <StoryStage size="tall" field>
-                <CapsuleStage :placement="placement" />
+                <CapsuleStage />
             </StoryStage>
-        </template>
-
-        <template #variants>
-            <StoryVariants>
-                <StoryVariantRow
-                    v-model="placement"
-                    label="Placement"
-                    :options="[
-                        { value: 'centred', label: 'Centred' },
-                        { value: 'end', label: 'Held at the end' },
-                    ]"
-                />
-            </StoryVariants>
         </template>
 
         <template #code>

@@ -121,20 +121,30 @@ backdrop by default).
   no summary disclosure beside them.
 - `persistent`: leading controls present in collapsed and expanded states.
 - `persistent-end`: trailing controls present in both states.
-- `capsule`: trailing seats that sit inside the folded face and stand in a capsule of
-  their own, `--dock-capsule-gap` (0.5rem) off the dock's end, while the dock is open. A
-  press on them is a press inside the dock.
+- `capsule`: trailing seats that stand in a capsule of their own, `--dock-capsule-gap`
+  (0.5rem) off the dock's end, while the dock is open, and are hidden in the dock while it
+  is folded. A press on them is a press inside the dock.
 - `search`: a search field inside the dock's morph; authoring the slot enables it.
 
 ### The capsule
 
-The root's box is the pair's box, folded and open, so you lay out one element. On an
-expand the corners at the seam round over the first part of the dock spring and the gap
-opens over its last part; a fold runs the same frames backwards. Under reduced motion
-each body's glass fades out where it stood and in where it stands, held at full strength
+Folded, the capsule is no part of the dock. The folded dock shows its own face (the
+`collapsed` slot, or the persistent seats) with no room kept for the capsule, and the
+capsule's seats are hidden and inert, out of the tab order and the accessibility tree. So
+a dock with a capsule needs a folded face of its own: a `collapsed` face or a persistent
+seat.
+
+On an expand the capsule buds out of the folded dock's trailing end: the folded plate's
+end cap becomes the capsule's plate, the corners at the seam round over the first part of
+the dock spring, and the gap opens and the capsule's seats come in over its last part. A
+fold runs the same frames backwards, and the capsule merges into the dock and hides. Open,
+the root's box is the pair's box, so you lay out one element. Under reduced motion each
+body's glass fades out where it stood and in where it stands, held at full strength
 wherever the glass covers the same place before and after, its tint and a static dock's
-veil easing across, and the pair's shadow fades from its old outline to its new one. The capsule's seats stay live through both, so a
-focused or pressed seat, a tooltip and a popover anchor survive the split and the merge.
+veil easing across, the pair's shadow fades from its old outline to its new one, and the
+capsule's seats fade in where they land and out where they stood. A pressed seat, a
+tooltip and a popover anchor survive the split. A capsule seat that has focus when the
+dock folds hands it to the folded face as the capsule merges.
 
 - While the slot is authored the root carries `data-capsule`, so a host rule can tell a
   dock with a capsule from one without.
@@ -150,15 +160,13 @@ focused or pressed seat, a tooltip and a popover anchor survive the split and th
   expand to the last frame of a fold.
 - The root casts one shadow for the pair, so a host's `box-shadow` goes on
   `.glass-dock`.
-- Where the pair sits is your CSS. Centred (the default), the folded dock and the open
-  pair are both centred, and the capsule's seats travel with the dock's trailing edge.
-  To hold the capsule still, put the dock at the end of a wrapper as wide as the open
-  pair (`display: flex` on the wrapper, `margin-inline: auto 0` on `.glass-dock`): the
-  folded dock rests at the trailing end of the open footprint, where the capsule stands.
+- Where the pair sits is your CSS. Centred, the folded dock and the open pair share one
+  centre and the capsule rides the pair's trailing edge out, with no width reserved for
+  the open pair.
 - The pair is one toolbar: the root takes `role="toolbar"` and the `aria-label` you write
   on `GlassDock`, while every child of the run and of the capsule is a declared seat
   (`data-glass-dock-seat`). One Tab stop serves both, the arrows cross the gap, and
-  Escape on a capsule seat folds the dock with focus kept on the seat.
+  Escape on a capsule seat folds the dock and moves focus to the folded face.
 - A `ScrollProgressRim edge="border"` traces the root's box, which is the pair's.
 
 The dock rests as a capsule: its corner is half its cross extent in every posture, open,
