@@ -2,7 +2,8 @@
 // cancelled, so it never scrolls the page behind a sheet that holds no lock (a
 // `modal={false}` sheet a mouse opened). A box in the sheet that can take the wheel
 // scrolls, to its end, inside a component's open shadow root too; a pinch is the
-// browser's; the page's own wheel is its own.
+// browser's; the page's own wheel is its own. A modal sheet, which the root lock holds,
+// binds no wheel listener at all.
 
 import { mount } from "@vue/test-utils";
 import { defineComponent, nextTick } from "vue";
@@ -10,13 +11,13 @@ import { describe, expect, it } from "vitest";
 import { Dialog, DialogFooter, DialogHeader, DialogTitle } from "@glass/components/dialog";
 import { SheetContent } from "@glass/components/sheet";
 
-async function mountSheet(props: string) {
+async function mountSheet(props: string, modal = false) {
     const Harness = defineComponent({
         components: { Dialog, SheetContent, DialogHeader, DialogTitle, DialogFooter },
         template: `
             <div>
                 <p data-test-page>Page</p>
-                <Dialog :open="true" :modal="false">
+                <Dialog :open="true" :modal="${modal}">
                     <SheetContent ${props} data-sheet-test>
                         <DialogHeader data-test-head>
                             <DialogTitle>Filters</DialogTitle>
@@ -113,6 +114,23 @@ describe.each([
         try {
             expect(wheel(q("[data-test-head]"), 120, true)).toBe(false);
             expect(wheel(q("[data-test-page]"), 120)).toBe(false);
+        } finally {
+            wrapper.unmount();
+        }
+    });
+});
+
+describe.each([
+    ["a sliding side sheet", 'side="right"'],
+    ["a detented bottom sheet", 'side="bottom" :detents="[0.5, 1]"'],
+])("SheetContent wheel, modal — %s", (_name, props) => {
+    it("binds no wheel listener: its root lock holds the page", async () => {
+        const wrapper = await mountSheet(props, true);
+        try {
+            size(q("[data-test-list]"), 200, 200, 0);
+            expect(wheel(q("[data-test-head]"), 120)).toBe(false);
+            expect(wheel(q("[data-test-foot]"), -120)).toBe(false);
+            expect(wheel(q("[data-test-row]"), 120)).toBe(false);
         } finally {
             wrapper.unmount();
         }
