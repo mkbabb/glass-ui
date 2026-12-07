@@ -79,7 +79,13 @@ export function installMeasure(lines: Line[]): void {
     patch(Range.prototype, "getClientRects", function (this: Range) {
         return engineRects(this, rects);
     });
-    patch(Element.prototype, "getBoundingClientRect", () => domRect(0, 0, 900, 400));
+    // The frame is unscaled: a box that sets its own px size measures that size, and every
+    // other element measures the 900 × 400 frame.
+    patch(Element.prototype, "getBoundingClientRect", function (this: HTMLElement) {
+        const w = parseFloat(this.style?.width ?? "");
+        const h = parseFloat(this.style?.height ?? "");
+        return w > 0 && h > 0 ? domRect(0, 0, w, h) : domRect(0, 0, 900, 400);
+    });
     patch(Element.prototype, "getClientRects", () => list(rects));
 }
 
