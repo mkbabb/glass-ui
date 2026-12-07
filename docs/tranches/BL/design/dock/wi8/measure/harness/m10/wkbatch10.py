@@ -15,7 +15,8 @@
 #   with the item. An item that starts over 36 is run and recorded, does not count, and is taken once more.
 # An item not read after its second run is left unread and counted. Every run and read goes to logs/m10-q.log with its
 # start load. Inner refusal (rc 75): the batch stops with 75. When every item reads, <batch-file>.done is written.
-import glob, json, os, re, signal, subprocess, sys, time
+# H7: each item runs holding m10/q/.seat.lock (m10/seat10.py), so no Chromium run of the seat overlaps it.
+import fcntl, glob, json, os, re, signal, subprocess, sys, time
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(H, "..", "logs", "m10-q.log")
 PORT = {"prev": 5591, "plant": 5594, "pprev": 5592}
@@ -53,6 +54,7 @@ try:
         if read(done): log(f"skip (read) {name} [{tag}]"); continue
         for attempt in (1, 2):
             if not ensure(srv): time.sleep(30); continue
+            seat = open(os.path.join(H, "m10", "q", ".seat.lock"), "a"); fcntl.flock(seat, fcntl.LOCK_EX)
             waited = 0
             while load() > 36 and waited < 1800:
                 if waited == 0: log(f"waiting for the load to reach 36 [{tag}] {name}")
@@ -66,6 +68,7 @@ try:
                 try: os.killpg(p.pid, signal.SIGTERM); time.sleep(5); os.killpg(p.pid, signal.SIGKILL)
                 except ProcessLookupError: pass
                 p.wait(); rc = "timeout"
+            seat.close()
             ck = clock(cmd, t0) if eng == "webkit" else ""
             for c in ck.splitlines(): log(f"  clock {name}: {c}")
             if rc == 75:

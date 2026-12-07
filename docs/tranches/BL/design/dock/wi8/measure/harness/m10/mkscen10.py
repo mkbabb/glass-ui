@@ -2,6 +2,8 @@
 # seat's ink tracked (`glyph`: every glyph and word inside a seat, a Select trigger's bare value span included (H5,
 # 2026-12-07: SelectValue renders an unclassed span, so s6-words could not bite), the leaving face's included; `mark`: the run's mark,
 # the current seat's fill), and p10-curword-fine, a current seat whose word changes (w-curword), in p6-words-fine's form.
+# H7: p10-edge-fine and p10-edge-390, p3-fold-wide-dark's steps on the demo's start-aligned dock (`/?c=dock`,
+# dock-h-closed), for WebKit's edge jump (RU-148) and hard cell 3 (RU-145).
 import json, os, copy
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(H, "scenarios-m10"); os.makedirs(OUT, exist_ok=True)
@@ -20,4 +22,12 @@ w = json.load(open(os.path.join(H, "scenarios-m6", "p6-words-fine.json")))
 s = json.dumps(w).replace("w-words-longer", "w-curword-longer").replace("w-words", "w-curword")
 c = ink(json.loads(s), "w-curword"); c["name"] = "p10-curword-fine"
 json.dump(c, open(os.path.join(OUT, "p10-curword-fine.json"), "w"), indent=1)
+# H7: the demo's start-aligned dock in p3-fold-wide-dark's steps
+ABOUT_EDGE = "MEASURE-10 H7/H8 (RU-145 hard cell 3, RU-148): dock-frames' harness dock (?c=dock, dock-h-closed: a start-aligned pill, folded, a persistent Home seat), hover-opened and folded by a press outside; its fixed (left) edge read per row"
+fw = json.load(open(os.path.join(H, "scenarios-m3", "p3-fold-wide-dark.json")))
+for name, cell in [("p10-edge-fine", {"tag": "1440-fine-light", "w": 1440, "h": 900, "pointer": "fine", "scheme": "light"}), ("p10-edge-390", {"tag": "390-fine-light", "w": 390, "h": 844, "pointer": "fine", "scheme": "light"})]:
+    e = json.loads(json.dumps(fw).replace("w-wide", "dock-h-closed"))
+    e["name"], e["url"], e["cells"] = name, "/?c=dock", [cell]
+    e = {"about": ABOUT_EDGE, **e}
+    json.dump(e, open(os.path.join(OUT, name + ".json"), "w"), indent=1)
 print("wrote", sorted(os.listdir(OUT)))
