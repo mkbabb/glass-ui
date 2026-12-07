@@ -214,4 +214,4 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - **Round results read before the resume:**
   - The close's round 2 build answered critic 1's C1 to C5.
   - The dock lane's round 2 critic held after fixes, and round 3's build finished.
-  - The rings, API and T-17 lanes' round 1 critics found 5, 9+ and 6 blocking items, for round 2's builds.
+  - The rings, API and T-17 lanes' round 1 critics found 5, 10 and 6 blocking items, for round 2's builds.
