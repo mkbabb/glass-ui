@@ -54,6 +54,14 @@
             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
     }
 
+    /* THE CURRENT PAGE'S ROW (`aria-current="page"`) rests on the highlight's fill at half
+       its strength: no weight, no caps and no second glyph. The highlight and the hover
+       outrank it, so the row the keyboard or the pointer is on still reads as the one
+       full fill in the list. */
+    .glass-menu-row[aria-current="page"] {
+        background: color-mix(in oklab, var(--menu-row-bg) 50%, transparent);
+    }
+
     /* ONE INDICATOR after a pointer open. The listbox focuses its checked row by
        script, which the engines report as `:focus-visible`; a list opened by a pointer
        is marked `data-open-input="pointer"` (select/openInput.ts), so the highlight
