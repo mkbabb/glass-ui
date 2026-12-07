@@ -33,6 +33,73 @@ describe("useLiquidPress", () => {
         mounted.unmount();
     });
 
+    function leave(target: Element, at: { x: number; y: number }, buttons: number): PointerEvent {
+        const event = new MouseEvent("pointerleave", { clientX: at.x, clientY: at.y, buttons }) as PointerEvent;
+        Object.defineProperty(event, "currentTarget", { value: target });
+        return event;
+    }
+
+    it("holds a press through a pointerleave that keeps the pointer on the control", async () => {
+        const host = document.createElement("button");
+        document.body.append(host);
+        host.getBoundingClientRect = () => ({ left: 0, top: 0, right: 40, bottom: 40, x: 0, y: 0, width: 40, height: 40, toJSON: () => ({}) }) as DOMRect;
+        const mounted = mountComposable(() => useLiquidPress({ response: 0.2, dampingFraction: 1, squish: false }));
+
+        mounted.result.handlers.onPointerdown();
+        // An opening overlay takes the page's pointer: the pointer is still on the control.
+        // (WebKit's leave reads no button down.)
+        mounted.result.handlers.onPointerleave(leave(host, { x: 20, y: 20 }, 0));
+        await settle();
+        expect(mounted.result.value.value).toBeGreaterThan(0.95);
+
+        // The button comes up elsewhere: the press lets go.
+        window.dispatchEvent(new Event("pointerup"));
+        await settle();
+        expect(mounted.result.value.value).toBeLessThan(0.05);
+        mounted.unmount();
+        host.remove();
+    });
+
+    it("lets a held press go on its own pointer's release, not another's", async () => {
+        const host = document.createElement("button");
+        document.body.append(host);
+        host.getBoundingClientRect = () => ({ left: 0, top: 0, right: 40, bottom: 40, x: 0, y: 0, width: 40, height: 40, toJSON: () => ({}) }) as DOMRect;
+        const mounted = mountComposable(() => useLiquidPress({ response: 0.2, dampingFraction: 1, squish: false }));
+        const pointer = (type: string, pointerId: number): PointerEvent => {
+            const event = new MouseEvent(type, { button: 0 }) as PointerEvent;
+            Object.defineProperty(event, "pointerId", { value: pointerId });
+            return event;
+        };
+
+        mounted.result.handlers.onPointerdown(pointer("pointerdown", 1));
+        mounted.result.handlers.onPointerleave(leave(host, { x: 20, y: 20 }, 0));
+        // A second finger lifts: the first finger's press stays down.
+        window.dispatchEvent(pointer("pointerup", 2));
+        await settle();
+        expect(mounted.result.value.value).toBeGreaterThan(0.95);
+
+        window.dispatchEvent(pointer("pointerup", 1));
+        await settle();
+        expect(mounted.result.value.value).toBeLessThan(0.05);
+        mounted.unmount();
+        host.remove();
+    });
+
+    it("lets a press go when its pointer slides off the control", async () => {
+        const host = document.createElement("button");
+        document.body.append(host);
+        host.getBoundingClientRect = () => ({ left: 0, top: 0, right: 40, bottom: 40, x: 0, y: 0, width: 40, height: 40, toJSON: () => ({}) }) as DOMRect;
+        const mounted = mountComposable(() => useLiquidPress({ response: 0.2, dampingFraction: 1, squish: false }));
+
+        mounted.result.handlers.onPointerdown();
+        await settle(4);
+        mounted.result.handlers.onPointerleave(leave(host, { x: 60, y: 20 }, 1));
+        await settle();
+        expect(mounted.result.value.value).toBeLessThan(0.05);
+        mounted.unmount();
+        host.remove();
+    });
+
     it("handles keyboard activation and releases on blur", async () => {
         const mounted = mountComposable(() =>
             useLiquidPress({ response: 0.2, dampingFraction: 1 }),

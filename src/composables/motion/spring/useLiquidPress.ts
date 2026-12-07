@@ -27,6 +27,7 @@
 import {
     computed,
     onMounted,
+    onScopeDispose,
     readonly,
     ref,
     toValue,
@@ -114,7 +115,7 @@ export interface UseLiquidPressReturn {
         onPointerdown: (event?: PointerEvent) => void;
         onPointerup: () => void;
         onPointercancel: () => void;
-        onPointerleave: () => void;
+        onPointerleave: (event?: PointerEvent) => void;
         onPointerenter: (event: PointerEvent) => void;
         onKeydown: (event: KeyboardEvent) => void;
         onKeyup: (event: KeyboardEvent) => void;
@@ -205,6 +206,8 @@ export function useLiquidPress(
     });
 
     const isDisabled = (): boolean => Boolean(toValue(options.disabled));
+    // Whether a press is down, from its activation to its release.
+    let pressed = false;
     const activate = (): void => {
         if (isDisabled()) return;
         reduced.value =
@@ -215,9 +218,50 @@ export function useLiquidPress(
             const el = options.el?.value;
             pressWeight = el ? motionWeightOf(el).weight : MOTION_WEIGHT_REST;
         }
+        pressed = true;
         press.press();
     };
-    const release = (): void => press.release();
+    /* A PRESS HOLDS WHILE ITS POINTER STAYS ON IT. A control nested in a trigger that opens a
+       list or a menu on the press (a Select, a modal menu) loses the pointer to the page:
+       the opening overlay sets `pointer-events: none` above it, and the browser sends a
+       pointerleave with the pointer still on the control (Chromium 35 ms into the press,
+       before it has drawn a frame; WebKit later, with `buttons` reading 0), and the
+       pointerup goes to the page. So a pointer press ends when its button comes up
+       anywhere, and a pointerleave whose point is still inside the control's box keeps it.
+       A pointer that slides off the control lets it go at once. Only the pressing pointer's
+       own release counts: a second finger lifting leaves the first finger's press down. */
+    let stopUp: (() => void) | null = null;
+    const release = (): void => {
+        pressed = false;
+        stopUp?.();
+        press.release();
+    };
+    const releaseOnUp = (event?: PointerEvent): void => {
+        if (!pressed || stopUp) return;
+        const id = event?.pointerId;
+        const end = (up: PointerEvent): void => {
+            if (id === undefined || up.pointerId === id) release();
+        };
+        window.addEventListener("pointerup", end, true);
+        window.addEventListener("pointercancel", end, true);
+        stopUp = () => {
+            window.removeEventListener("pointerup", end, true);
+            window.removeEventListener("pointercancel", end, true);
+            stopUp = null;
+        };
+    };
+    const stillOn = (event: PointerEvent): boolean => {
+        const el = event.currentTarget;
+        if (!(el instanceof Element)) return false;
+        const box = el.getBoundingClientRect();
+        return (
+            event.clientX >= box.left &&
+            event.clientX <= box.right &&
+            event.clientY >= box.top &&
+            event.clientY <= box.bottom
+        );
+    };
+    onScopeDispose(() => stopUp?.());
 
     if (options.disabled !== undefined) {
         watch(isDisabled, (disabled) => {
@@ -230,13 +274,20 @@ export function useLiquidPress(
 
     const handlers = {
         onPointerdown: (event?: PointerEvent): void => {
-            if (!event || event.button === 0) activate();
+            if (event && event.button !== 0) return;
+            activate();
+            releaseOnUp(event);
         },
         onPointerup: release,
         onPointercancel: release,
-        onPointerleave: release,
+        onPointerleave: (event?: PointerEvent): void => {
+            if (event && pressed && stillOn(event)) return;
+            release();
+        },
         onPointerenter: (event: PointerEvent): void => {
-            if ((event.buttons & 1) !== 0) activate();
+            if ((event.buttons & 1) === 0) return;
+            activate();
+            releaseOnUp(event);
         },
         onKeydown: (event: KeyboardEvent): void => {
             if (isActivationKey(event) && !event.repeat) activate();
