@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch, type HTMLAttributes } from "vue";
-import { useScrollTrigger } from "../../composables/motion/scroll/useScrollTrigger";
+import { createScrollReader } from "../../composables/motion/scroll/scrollReader";
 import { cn } from "../_shared/class-names";
 
 const props = defineProps<{
@@ -52,26 +52,30 @@ function syncInitialState(): void {
         !!host && host.scrollTop >= CONDENSE_PX && hasRoomToCondense(host);
 }
 
-useScrollTrigger(scrollRoot, {
-    trackProgress: false,
-    triggers: [
-        { at: CONDENSE_PX, direction: "down", id: "condense" },
-        { at: RELEASE_PX, direction: "up", id: "expand" },
-    ],
-    onCross(id) {
-        const host = scrollRoot.value;
-        /* Compute the NEXT state first. The glide is armed by an actual FLIP,
-           never by a crossing: a condense crossing on a header with no room to
-           condense changes nothing, and a glide that answers no change is an
-           animation on a state that never moved. */
-        const next = id === "condense" ? !!host && hasRoomToCondense(host) : false;
-        if (next === condensed.value) return;
-        glide.value = true;
-        condensed.value = next;
+/* The header reads its host's scroll, and only while it shrinks: the reader starts when
+   `shrink` finds a host and stops when it loses one. A header without `shrink` has no host,
+   and the shared reader would take no host as the window. */
+watch(
+    scrollRoot,
+    (host, _, onCleanup) => {
+        syncInitialState();
+        if (!host) return;
+        const reader = createScrollReader(host, () => {
+            /* Compute the NEXT state first. The glide is armed by an actual FLIP,
+               never by a crossing: a condense crossing on a header with no room to
+               condense changes nothing, and a glide that answers no change is an
+               animation on a state that never moved. */
+            const next = condensed.value
+                ? host.scrollTop >= RELEASE_PX
+                : host.scrollTop >= CONDENSE_PX && hasRoomToCondense(host);
+            if (next === condensed.value) return;
+            glide.value = true;
+            condensed.value = next;
+        });
+        onCleanup(reader.stop);
     },
-});
-
-watch(scrollRoot, syncInitialState, { immediate: true, flush: "post" });
+    { immediate: true, flush: "post" },
+);
 </script>
 
 <template>
