@@ -134,7 +134,9 @@
         .pane-swap-leave-active,
         .metric-swap-enter-active,
         .metric-swap-leave-active {
-            /* Fades are safe — keep them but shorten */
+            /* Fades are safe — keep them but shorten. The list is stated too, so a
+               control's reduced list (utilities/a11y-overrides.css) never drops the fade. */
+            transition-property: opacity !important;
             transition-duration: 0.1s !important;
         }
 
@@ -143,7 +145,6 @@
         .metric-swap-enter-active,
         .metric-swap-leave-active {
             /* Keep opacity transition, eliminate transform motion */
-            transition-property: opacity !important;
             transition-duration: 0.15s !important;
             animation-duration: 0.01ms !important;
         }

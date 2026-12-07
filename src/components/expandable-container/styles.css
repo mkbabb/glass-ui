@@ -170,8 +170,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+        /* The trigger's colour fades on the control clock (utilities/a11y-overrides.css). */
         .expandable-container [data-part="trigger"] {
-            transition: none;
+            --_transition-reduced: color var(--duration-control) var(--ease-standard);
         }
 
         /* The spatial leg drops; the arrival and the departure still read. A 0.12s

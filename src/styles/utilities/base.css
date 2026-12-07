@@ -202,6 +202,12 @@
         scale: 1;
         border-radius: var(--radius-lg);
         user-select: none;
+        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+        --_transition-reduced:
+            background-color var(--duration-control) var(--ease-standard),
+            color var(--duration-control) var(--ease-standard),
+            border-color var(--duration-control) var(--ease-standard),
+            box-shadow var(--duration-control) var(--ease-standard);
         transition:
             background-color var(--engage-control-engage-release) var(--ease-standard),
             color var(--engage-control-engage-release) var(--ease-standard),

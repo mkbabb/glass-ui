@@ -109,6 +109,12 @@
         background-color: var(--control-surface-fill);
         border: 1px solid var(--control-surface-border);
         backdrop-filter: var(--control-surface-blur);
+        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+        --_transition-reduced:
+            --control-surface-fill var(--duration-control) var(--ease-standard),
+            --control-surface-rim var(--duration-control) var(--ease-standard),
+            background-color var(--duration-control) var(--ease-standard),
+            color var(--duration-control) var(--ease-standard);
         transition:
             --control-surface-fill var(--engage-control-engage-release)
                 var(--ease-standard),

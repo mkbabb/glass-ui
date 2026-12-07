@@ -226,6 +226,8 @@
 
     /* ── The tab buttons ── */
     .segmented-tab {
+        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+        --_transition-reduced: color var(--duration-control) var(--ease-standard);
         position: relative;
         /* One rung over the indicator (`z-index: 0`), inside the strip's own context. */
         z-index: 1;

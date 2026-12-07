@@ -1159,9 +1159,10 @@
 /* A RUN UNDER REDUCED MOTION, in the reduced-motion layer: normal declarations more
    specific than its zero clock, so a site's own transition on a seat, in its own
    stylesheet, still wins, as the layer promises (utilities/a11y-overrides.css).
-   - The seats' plates cross-fade over `--dock-fade-reduced` on `--exit-curve`: the seat
-     the destination leaves and the one it reaches, wherever each sits in the run, and
-     what a seat holds. What it holds takes the fade at the weight of one attribute, so a
+   - The seats' plates cross-fade over `--dock-fade-reduced` on `--exit-curve`, a seat's
+     ink with its plate: the seat the destination leaves and the one it reaches, wherever
+     each sits in the run, and what a seat holds (its plate only, so an icon that takes
+     its ink from the seat follows it and never chases it). What it holds takes the fade at the weight of one attribute, so a
      component's own rule in this layer keeps its fade there (the disclosure chevron's
      cross-fade, utilities/a11y-overrides.css).
    - The open seat's exchange eases on the same clock, as a table column's width does
@@ -1176,7 +1177,11 @@
    took the chevron's cross-fade off every dock Select. */
 @layer reduced-motion {
     @media (prefers-reduced-motion: reduce) {
-        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat],
+        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat] {
+            transition:
+                background-color var(--dock-fade-reduced) var(--exit-curve),
+                color var(--dock-fade-reduced) var(--exit-curve);
+        }
         :where(.glass-dock .dock-layers > .dock-run) [data-glass-dock-seat] * {
             transition: background-color var(--dock-fade-reduced) var(--exit-curve);
         }
@@ -1184,13 +1189,15 @@
         .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
             transition:
                 inline-size var(--dock-fade-reduced) var(--exit-curve),
-                background-color var(--dock-fade-reduced) var(--exit-curve);
+                background-color var(--dock-fade-reduced) var(--exit-curve),
+                color var(--dock-fade-reduced) var(--exit-curve);
         }
 
         .glass-dock.vertical :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
             transition:
                 block-size var(--dock-fade-reduced) var(--exit-curve),
-                background-color var(--dock-fade-reduced) var(--exit-curve);
+                background-color var(--dock-fade-reduced) var(--exit-curve),
+                color var(--dock-fade-reduced) var(--exit-curve);
         }
     }
 }

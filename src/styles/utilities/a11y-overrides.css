@@ -18,7 +18,7 @@
    glass/dissolve.css; the Vue fade classes, transitions.css). `[data-allow-motion]` is
    not carved: a user who asks for reduced motion outranks a per-element allowance.
 
-   Two kinds of motion become fades in this layer itself, by rules more specific than
+   Three kinds of motion become fades in this layer itself, by rules that follow
    the fallback, so a still glyph or a utility class never cuts where a fade can stand:
    - tw-animate's `animate-in` and `animate-out` (and `sheet-animate`, glass's pair of
      them) keep their animation on its own clock, no longer than 150 ms. Their slide,
@@ -27,7 +27,14 @@
      is matched only while its state holds, so an element that runs another animation
      and carries the variant keeps the fallback until the variant is the one running.
    - A disclosure chevron (`DisclosureChevron`) holds still and cross-fades its two
-     faces on the control clock instead of turning. */
+     faces on the control clock instead of turning.
+   - A control (a control surface, a menu row, a dock control, a checkbox, radio or
+     switch face and mark, a field, a tab, the enlarged view's trigger) runs the list its
+     own stylesheet states as `--_transition-reduced`: its fill, rim, label and shadow on
+     the control clock, and no press, lift or size. The list replaces any other layered
+     one, a utility's included, so nothing a utility moves travels; a site's own rule
+     outside any layer still wins. While the scheme flips its colours change with the
+     page. The rule weighs nothing, so a dock run's own reduced fade (run.css) outranks it. */
 @layer reduced-motion {
     @media (prefers-reduced-motion: reduce) {
         *,
@@ -83,6 +90,25 @@
         }
         [data-slot="disclosure-chevron"][data-turned] > [data-face="turned"] {
             opacity: 1;
+        }
+
+        :where(:root:not([data-glass-scheme-flip]))
+            :where(
+                .control-surface,
+                .interactive-item,
+                .glass-menu-row,
+                .dock-icon-button,
+                .dock-tab-button,
+                .dock-trigger,
+                .dock-select-trigger,
+                .dock-dropdown-trigger,
+                .control-bit__face,
+                .control-bit__mark,
+                .field-control,
+                .segmented-tab,
+                .expandable-container [data-part="trigger"]
+            ) {
+            transition: var(--_transition-reduced);
         }
     }
 }

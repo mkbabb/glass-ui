@@ -320,12 +320,17 @@
     }
 
     /* PRM. The engagement rungs still ARRIVE — a focus ring that never paints is
-       an accessibility defect, not a courtesy — they just arrive at once. Paired
-       with the live arm above deliberately: a reduce arm that passes on a tree
-       with no transitions at all proves nothing. */
+       an accessibility defect, not a courtesy — and fade in on the control clock: the
+       list the reduced-motion layer runs (utilities/a11y-overrides.css). Paired with
+       the live arm above deliberately: a reduce arm that passes on a tree with no
+       transitions at all proves nothing. */
     @media (prefers-reduced-motion: reduce) {
         .field-control {
-            --field-control-duration: 0.01ms;
+            --_transition-reduced:
+                background-color var(--duration-control) var(--ease-standard),
+                border-color var(--duration-control) var(--ease-standard),
+                box-shadow var(--duration-control) var(--ease-standard),
+                outline-color var(--duration-control) var(--ease-standard);
         }
     }
 }
