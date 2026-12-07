@@ -601,6 +601,11 @@ defineExpose({ value });
         border: 1px solid
             color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), oklch(0 0 0 / 0));
         transform: scaleX(var(--stretch, 1)) scaleY(calc(1 / var(--stretch, 1)));
+        /* The hover's swell and fill ease on the control family's clock, which never
+           overshoots. */
+        transition:
+            scale var(--engage-control-engage-release) var(--ease-standard),
+            background-color var(--engage-control-engage-release) var(--ease-standard);
     }
 
     /* The crossing window is the disc's ONLY animated window: the swell rides the
@@ -726,6 +731,11 @@ defineExpose({ value });
 
         .tl__mark:hover .tl__disc {
             scale: 1;
+        }
+
+        /* The disc holds its size, and its fill still fades, on the control clock. */
+        .tl__disc {
+            transition: background-color var(--duration-control) var(--ease-standard) !important;
         }
     }
 }
