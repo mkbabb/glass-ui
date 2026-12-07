@@ -81,17 +81,18 @@ const siteId = computed(() => (typeof attrs.id === "string" ? attrs.id : undefin
 /* The resolved shell-prop computeds — shape/orientation, the collapse surface
    (`alwaysExpanded`/`startCollapsed`, both derived from the one `collapse` member),
    and `fitContent`. */
-const { startCollapsed, shape, orientation, alwaysExpanded: declaredOpen, fitContent } =
+const { startCollapsed, shape, orientation, alwaysExpanded, fitContent } =
     useDockShellProps(props);
 
 /* W-I.8 R-2: a dock with no folded face does not fold for a pointer that cannot hover.
    Nothing could open it by touch: a tap on its persistent seat fires that seat, and in
    WebKit a tap does not focus a button, so the dock would never open (keyframes's
-   transport). It rests open there; a host that wants it folded on a phone gives it a
-   `#collapsed` face. */
+   transport). It rests open there, with its own writers quiet; a host that wants it folded
+   on a phone gives it a `#collapsed` face, and a host's `expand()` and `collapse()` still
+   drive it (RU-127: atlas's rail on a touch tablet). */
 const slots = useSlots();
 const noHover = useMediaQuery("(hover: none)");
-const alwaysExpanded = computed(() => declaredOpen.value || (noHover.value && !slots.collapsed));
+const restsOpen = computed(() => noHover.value && !slots.collapsed);
 
 const dockEl = useTemplateRef<HTMLElement>("dockEl");
 const layersEl = useTemplateRef<HTMLElement>("layersEl");
@@ -326,6 +327,7 @@ const {
 } = useDockState({
     rootEl: dockEl,
     alwaysExpanded,
+    restsOpen,
     expandOn: computed(() => props.expandOn),
     hoverIntent: computed(() => props.hoverIntent),
     initialExpanded: !startCollapsed.value,

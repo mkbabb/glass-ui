@@ -18,6 +18,9 @@ export interface UseDockStateOptions {
     rootEl: Ref<HTMLElement | null>;
     /** Disable collapse behavior and keep the dock expanded. */
     alwaysExpanded?: Ref<boolean> | boolean;
+    /** W-I.8 R-2 (RU-127): the dock rests open and its own writers stay quiet, while a
+     *  host's `expand()` and `collapse()` still drive it. */
+    restsOpen?: Ref<boolean>;
     /** What opens the dock: a hover dwell (default) or a press. Under `"press"` the
      *  hover and focus-in writers are inert, and focus leaving the dock and its portals
      *  collapses it; a dock open without a press folds on the idle window only once the
@@ -84,9 +87,9 @@ export interface UseDockStateReturn {
     keepOpen: (kind?: DockHoldKind) => void;
     /** Decrement hold ref-count; allows timer-based collapse when count reaches 0. */
     release: (kind?: DockHoldKind) => void;
-    /** Imperative open — forces `state = "hover"` (no-op when `alwaysExpanded`). */
+    /** Imperative open — forces `state = "hover"` (no-op when `alwaysExpanded`; crosses `restsOpen`). */
     expand: () => void;
-    /** Imperative close — forces `state = "collapsed"` (no-op when `alwaysExpanded`). */
+    /** Imperative close — forces `state = "collapsed"` (no-op when `alwaysExpanded`; crosses `restsOpen`). */
     collapse: () => void;
 }
 
@@ -167,6 +170,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         collapseDelay = DOCK_COLLAPSE_DELAY_MS,
         rootEl,
         alwaysExpanded = false,
+        restsOpen,
         expandOn = "hover",
         hoverIntent,
         initialExpanded = false,
@@ -179,14 +183,14 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         typeof alwaysExpanded === "boolean" ? alwaysExpanded : alwaysExpanded.value;
     /* The ONE predicate every environmental posture writer early-returns under: the
        force-pinned pole. The imperative `expand()`/`collapse()` pair crosses it. */
-    const isQuiet = () => getAlwaysExpanded();
+    const isQuiet = () => getAlwaysExpanded() || !!restsOpen?.value;
     /* Under `expandOn: "press"` only a press (or Enter/Space on the summary) opens the
        dock; the hover and focus-in writers never run. */
     const pressOnly = () =>
         (typeof expandOn === "string" ? expandOn : expandOn.value) === "press";
 
     const state = ref<DockState>(
-        getAlwaysExpanded() ? "pinned" : initialExpanded ? "hover" : "collapsed",
+        isQuiet() ? "pinned" : initialExpanded ? "hover" : "collapsed",
     );
     const expanded = computed(() => state.value !== "collapsed");
     const isPinned = computed(() => state.value === "pinned");
@@ -946,25 +950,20 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         { immediate: true },
     );
 
-    if (typeof alwaysExpanded !== "boolean") {
-        watch(alwaysExpanded, (forceOpen) => {
-            if (forceOpen) {
-                clearTimer();
-                state.value = "pinned";
-                syncDerived();
-                return;
-            }
-            // W-I.8 R-12 (RU-18): a dock that stops being always open (a one-seat controls
-            // dock given a second seat) does not fold in that frame: it lingers like any
-            // open dock, and folds as its collapse says.
-            state.value = "hover";
+    watch(isQuiet, (forceOpen) => {
+        if (forceOpen) {
+            clearTimer();
+            state.value = "pinned";
             syncDerived();
-            if (!pointerInside) scheduleCollapse();
-        });
-    } else if (alwaysExpanded) {
-        state.value = "pinned";
+            return;
+        }
+        // W-I.8 R-12 (RU-18): a dock that stops being always open (a one-seat controls
+        // dock given a second seat) does not fold in that frame: it lingers like any
+        // open dock, and folds as its collapse says.
+        state.value = "hover";
         syncDerived();
-    }
+        if (!pointerInside) scheduleCollapse();
+    });
 
     /* A dock that mounts open (`collapse="open"`) arms the one idle window at mount, as
        any open dock arms it when the pointer or focus leaves: "both collapse after the
