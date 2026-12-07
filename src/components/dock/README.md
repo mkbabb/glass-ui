@@ -121,9 +121,9 @@ backdrop by default).
   no summary disclosure beside them.
 - `persistent`: leading controls present in collapsed and expanded states.
 - `persistent-end`: trailing controls present in both states.
-- `capsule`: trailing seats that stand in a capsule of their own, `--dock-capsule-gap`
-  (0.5rem) off the dock's end, while the dock is open, and are hidden in the dock while it
-  is folded. A press on them is a press inside the dock.
+- `capsule`: trailing seats, any number of them, that stand in a capsule of their own,
+  `--dock-capsule-gap` (0.5rem) off the dock's end, while the dock is open, and are hidden
+  in the dock while it is folded. A press on them is a press inside the dock.
 - `search`: a search field inside the dock's morph; authoring the slot enables it.
 
 ### The capsule
@@ -133,6 +133,11 @@ Folded, the capsule is no part of the dock. The folded dock shows its own face (
 capsule's seats are hidden and inert, out of the tab order and the accessibility tree. So
 a dock with a capsule needs a folded face of its own: a `collapsed` face or a persistent
 seat.
+
+The capsule keeps its seats whole. Where the run and the capsule outgrow the room the open
+dock has, the run gives way and scrolls in what is left, as it does beside any other
+trailing region. At a phone's width six seats leave the run less than one seat, so keep a
+narrow dock's capsule to a few seats, or hold many people in one seat (a stack of faces).
 
 On an expand the capsule buds out of the folded dock's trailing end: the folded plate's
 end cap becomes the capsule's plate, the corners at the seam round over the first part of
