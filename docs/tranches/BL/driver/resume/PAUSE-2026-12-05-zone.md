@@ -320,3 +320,8 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - The rulings: B1 is cured with `.button`'s own reduced list. B2: 145 narrows to its quiet and text arms, and the primary and secondary words are booked for the owner, because seating them in light changes their look. S1 is seated or narrowed. S2 gets a forced-colours mark for an on toggle. S3, N2 and N3 go into the record.
   - The round-5 critic blocks only on faults the lane adds or on false claims; a fault that reads the same on the base is booked. Rounds 1 to 4 are cached.
 - Glass holds 4: the landing, rings round 5, Chip round 3 and the tenth pass. The desk holds 2.
+- **The rings lane closed** (`wf_f3fee5bf-779`, ended at about 10:00) after five rounds. Round 5 held after fixes. B1 is cured: a Button's colours fade under Reduce Motion in both engines. B2 is narrowed and booked as ruled. The one blocking item is a false sentence in its LANDING about the WebKit ring read; the critic's own read shows the fade.
+  - The ruling at the end of its LANDING (10:01): the twelve rows land first in the landing's third part, with the record fixes. The text Button's underline cut, which reads the same on the base, goes to the next reduced-motion round.
+  - Four owner questions are left: rider 20 (the destructive primary and secondary words), rider 21 (the light Dialog), the selected tab pill, and a toned Chip's words.
+- **The landing's second part** is at its round-3 critic; release/11.2.1 is at `63f2dc716`. **The Chip** is at its round-3 critic. **The tenth pass** reached measure-10.
+- Glass holds 3: the landing, the Chip and the tenth pass. The desk holds 2. The landing's third part waits on the Chip and on part 2's close.

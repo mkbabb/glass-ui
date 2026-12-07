@@ -1,4 +1,4 @@
-From 457f874ec19ddb69c52f757077a6dde81777e4ad Mon Sep 17 00:00:00 2001
+From 5ad053aba0f72a69af1c4a78fda7c7c6a365fa3f Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:30:29 -0500
 Subject: [PATCH 12/12] 236: every focus ring tweens its ink in and out
@@ -140,10 +140,10 @@ index baa0bbc..adaa3e6 100644
                  scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
          }
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 740dbad..c1f2080 100644
+index b6866d7..cc62f56 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -105,6 +105,7 @@
+@@ -115,6 +115,7 @@
              box-shadow var(--engage-control-engage-release) var(--ease-standard),
              color var(--engage-control-engage-release) var(--ease-standard),
              opacity var(--engage-control-engage-release) var(--ease-standard),
@@ -151,7 +151,7 @@ index 740dbad..c1f2080 100644
              scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
      }
  
-@@ -113,7 +114,7 @@
+@@ -123,7 +124,7 @@
         from the scale the Button is drawn at, and the leg is back the frame script stops,
         so a site's own `scale` eases in and out around a press. */
      .button[data-pressing] {
@@ -686,7 +686,7 @@ index 24b62b2..a7af600 100644
          /* The trigger's KEYBOARD FOCUS INDICATOR (A11Y · G-FOCUS-VISIBLE). The
             only focus statement this family carried was a bare `outline: none` —
 diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
-index b6e4e92..843c391 100644
+index 079d841..8760947 100644
 --- a/src/styles/utilities/a11y-overrides.css
 +++ b/src/styles/utilities/a11y-overrides.css
 @@ -28,8 +28,11 @@
@@ -702,7 +702,7 @@ index b6e4e92..843c391 100644
       runs the list its own stylesheet states as `--_transition-reduced`: its fill, rim,
       label and shadow on the control clock, and no press, lift or size. The list
       replaces any other layered one, a utility's included, so nothing a utility moves
-@@ -93,6 +96,28 @@
+@@ -95,6 +98,28 @@
              opacity: 1;
          }
  
@@ -731,7 +731,7 @@ index b6e4e92..843c391 100644
          :where(:root:not([data-glass-scheme-flip]))
              :where(
                  .control-surface,
-@@ -108,6 +133,7 @@
+@@ -111,6 +136,7 @@
                  .switch__thumb,
                  .field-control,
                  .segmented-tab,

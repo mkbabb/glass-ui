@@ -1,4 +1,4 @@
-From 1ee8f66522233d15d56eafde7585b57ac4587e7b Mon Sep 17 00:00:00 2001
+From 16ffdf71f5f43b904f27faa165e9fb213729078a Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:20:49 -0500
 Subject: [PATCH 11/12] 235: under forced colours a disabled Button reads
@@ -13,10 +13,10 @@ A Button disabled through aria-disabled (a link-shaped Button, for one) drew its
  4 files changed, 46 insertions(+)
 
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 4308aa6..740dbad 100644
+index 05ecd37..b6866d7 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -493,6 +493,16 @@
+@@ -506,6 +506,16 @@
          cursor: not-allowed;
      }
  
@@ -72,10 +72,10 @@ index b176489..4cc6d75 100644
          display: grid;
          place-items: center;
 diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
-index 9dd0bca..b6e4e92 100644
+index 6011505..079d841 100644
 --- a/src/styles/utilities/a11y-overrides.css
 +++ b/src/styles/utilities/a11y-overrides.css
-@@ -200,6 +200,26 @@
+@@ -203,6 +203,26 @@
              outline-offset: 2px;
          }
  

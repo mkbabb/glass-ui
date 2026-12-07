@@ -1,0 +1,32 @@
+arith.py: the round 4 critic's destructive-word readings (critic-r4/readings: dps and dlg2 in
+chromium-3.json and webkit-2.json, dlg in chromium.json and webkit.json), with candidate inks computed,
+not read: each ink is a color-mix in oklab of --destructive toward the page's ink, and its ratio is taken
+against the ground pixel the critic's read found lowest for the drawn ink (the darkest ground pixel in
+light and the brightest in dark, which stays the lowest for any ink further from the ground). The two
+endpoints come from the critic's computed inks: in light --destructive rgb(219 36 36) and the 30 % and
+50 % mixes; in dark oklch(0.702 0.184 27.5) and the 30 % mix.
+
+## destructive primary and secondary: page, card and the glass Dialog (rest, hovered, held)
+light: drawn ink 1.29-2.88 over 36 reads
+    0% toward the page's ink, rgb(219, 36, 36): 1.29-2.88
+   30% toward the page's ink, rgb(158, 42, 36): 1.97-4.39
+   50% toward the page's ink, rgb(119, 41, 34): 2.60-5.81
+   70% toward the page's ink, rgb(81, 36, 30): 3.41-7.62
+  100% toward the page's ink, rgb(28, 25, 23): 4.60-10.28
+  the least mix that reads 4.5 over every read: 97%
+dark: drawn ink 3.45-4.96 over 36 reads
+    0% toward the page's ink, rgb(253, 104, 92): 3.45-4.96
+   30% toward the page's ink, rgb(252, 146, 133): 4.52-6.50
+   50% toward the page's ink, rgb(249, 171, 159): 5.35-7.70
+   70% toward the page's ink, rgb(245, 195, 186): 6.31-9.09
+  100% toward the page's ink, rgb(233, 230, 226): 7.96-11.45
+  the least mix that reads 4.5 over every read: 30%
+
+## destructive quiet (off and on) and text on the glass Dialog (rest, hovered, held)
+light: drawn ink 3.26-4.4 over 18 reads
+   30% toward the page's ink, rgb(158, 42, 36): 2.68-3.50
+   50% toward the page's ink, rgb(119, 41, 34): 3.54-4.63
+   60% toward the page's ink, rgb(100, 39, 32): 4.06-5.31
+   70% toward the page's ink, rgb(81, 36, 30): 4.64-6.06
+  100% toward the page's ink, rgb(28, 25, 23): 6.27-8.19
+  the least mix that reads 4.5 over every read: 68%

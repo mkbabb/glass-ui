@@ -1,29 +1,41 @@
-From 9e6e10722f1f2f6b476ba0d66b2d054920c01332 Mon Sep 17 00:00:00 2001
+From 3ed4542d2d0f20c48dbe26b7eca0b0ca9dc28e08 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:07:39 -0500
-Subject: [PATCH 09/12] 147: under reduced motion a pressed Button's fill step
- reads
+Subject: [PATCH 09/12] 147: under reduced motion a Button's colours fade and
+ its press step reads
 
-With no squish under reduced motion, a primary or secondary Button's press is its fill step, and that step read 1.6 to 2.4 in oklab (x100) past the hover in both schemes, and in light only as far from rest on a coarse pointer, which has no hover. In light the press now takes the hover's step and two veil rungs more on every pointer; the hover's step is declared once on .button and read by both. A host fill hides the veil, so in light a host-filled primary's press steps that fill 16 % toward the foreground, twice its hover's 8 %. In dark the press lifts 16 % toward the foreground, twice the hover's 8 %.
+A Button was on neither of the reduced-motion layer's lists, so under reduced motion its fill and words changed in one frame: its hover, its press, a quiet toggle's on fill and the quiet words' step toward the page's ink. It now states its own list, as the other controls do: the fill, the words, the edge and the shadow on the control clock and the ring on the ring's, with no scale, and the layer runs it.
+
+With no squish under reduced motion, a primary or secondary Button's press is its fill step, and that step read 1.6 to 2.4 in oklab (x100) past the hover in both schemes, and in light only as far from rest on a coarse pointer, which has no hover. In light the press now takes the hover's step and two veil rungs more on every pointer; the hover's step is declared once on .button and read by both. A host fill hides the veil, so in light a host-filled primary's press steps that fill 16 % toward the foreground, twice its hover's 8 %. In dark the press lifts 16 % toward the foreground, twice the hover's 8 %. The step fades on the control clock.
 ---
- src/components/button/styles.css | 37 ++++++++++++++++++++++++--------
- 1 file changed, 28 insertions(+), 9 deletions(-)
+ src/components/button/styles.css        | 46 ++++++++++++++++++++-----
+ src/styles/utilities/a11y-overrides.css |  5 ++-
+ 2 files changed, 41 insertions(+), 10 deletions(-)
 
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index a6cc2a4..60c2c19 100644
+index 650c3cd..c052097 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -43,6 +43,9 @@
+@@ -43,6 +43,18 @@
          --button-quiet-ink: var(--muted-foreground);
          --button-ink: var(--button-tone);
          --button-edge: transparent;
 +        /* The glass plate's hover step, read by the hover and by the reduced-motion
 +           press below, which steps on from it. */
 +        --button-hover-veil: calc(var(--glass-veil-resting) * 1.1);
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css): the fill,
++           the words, the edge and the lift on the control clock and the ring on its own,
++           so a hover, a press and a toggle fade there. No scale. */
++        --_transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            color var(--duration-control) var(--ease-standard),
++            border-color var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
          display: inline-flex;
          min-inline-size: 0;
          max-inline-size: 100%;
-@@ -247,13 +250,12 @@
+@@ -247,13 +259,12 @@
             of the seat's, so the rung steps a tenth over it; the full share would
             overshoot the seat over a bright page. It tweens on the button's
             `background-color` leg; nothing follows the pointer. The step is named,
@@ -38,7 +50,7 @@ index a6cc2a4..60c2c19 100644
              --glass-veil-rung: calc(var(--glass-veil-rest) + var(--button-hover-veil));
          }
  
-@@ -375,21 +377,38 @@
+@@ -377,21 +388,38 @@
  
      /* Under reduced motion a press keeps the box's size (`useLiquidPress` writes no
         scale there), so the glass arms show it as a fill step past the hover, the way a
@@ -83,7 +95,7 @@ index a6cc2a4..60c2c19 100644
          .dark
              .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
                  :disabled,
-@@ -399,7 +418,7 @@
+@@ -401,7 +429,7 @@
              background-color: color-mix(
                  in oklab,
                  var(--glass-capsule-rest),
@@ -92,6 +104,29 @@ index a6cc2a4..60c2c19 100644
              );
          }
      }
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 9dd0bca..6011505 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -35,7 +35,9 @@
+      replaces any other layered one, a utility's included, so nothing a utility moves
+      travels; a site's own rule outside any layer still wins. While the scheme flips its
+      colours change with the page. The rule weighs nothing, so a dock run's own reduced
+-     fade (run.css) outranks it. */
++     fade (run.css) outranks it.
++   - A Button runs its own list the same way, so its hover, its press and a toggle's on
++     fill fade and its press keeps its size. */
+ @layer reduced-motion {
+     @media (prefers-reduced-motion: reduce) {
+         *,
+@@ -96,6 +98,7 @@
+         :where(:root:not([data-glass-scheme-flip]))
+             :where(
+                 .control-surface,
++                .button,
+                 .interactive-item,
+                 .glass-menu-row,
+                 .dock-icon-button,
 -- 
 2.50.1 (Apple Git-155)
 

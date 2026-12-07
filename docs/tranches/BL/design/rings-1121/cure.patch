@@ -1,4 +1,4 @@
-From d3eadc1cdf97ce11df1faa59418ca24704cb7cb5 Mon Sep 17 00:00:00 2001
+From cf264c4d0c2195a1e243afd095f308e2943a0719 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 07:30:15 -0500
 Subject: [PATCH 01/12] 137: every focus ring painted through
@@ -304,7 +304,7 @@ index 5813169..fea46e8 100644
 2.50.1 (Apple Git-155)
 
 
-From 7d2f315e5f2ed1c5e84390c4e8e461643ba530ee Mon Sep 17 00:00:00 2001
+From 2a769093bd82f8a8cdb939235df525434d798330 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 07:30:33 -0500
 Subject: [PATCH 02/12] 138: a focus ring follows its control's round shape
@@ -354,7 +354,7 @@ index d4d2452..c55e972 100644
 2.50.1 (Apple Git-155)
 
 
-From cf90da5e9130d797ab1654c710f8de70b180010b Mon Sep 17 00:00:00 2001
+From 04817f05dba8d8add94057135066e38470fab607 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 07:31:49 -0500
 Subject: [PATCH 03/12] 140: a focus ring is drawn in the ring's colour token
@@ -816,7 +816,7 @@ index 0802205..34d6457 100644
 2.50.1 (Apple Git-155)
 
 
-From 47fa61e0df2e4f507b5252d52adac7d1e7cf3581 Mon Sep 17 00:00:00 2001
+From bc7bf8f2487c12b194c2460e31282427b59b1689 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 07:46:03 -0500
 Subject: [PATCH 04/12] 139: a scroller's and a tab's ring show whole, and a
@@ -996,7 +996,7 @@ index 0705a93..a8632b6 100644
 2.50.1 (Apple Git-155)
 
 
-From 3796a40490c8076b63b0f7e2f08ab1846dfb679f Mon Sep 17 00:00:00 2001
+From 09141477cba631ace95896c598fd966d4ba220b8 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 07:50:39 -0500
 Subject: [PATCH 05/12] 141: the light glass Dialog's words read 4.5:1
@@ -1069,7 +1069,7 @@ index 3b4e8d2..e44004f 100644
 2.50.1 (Apple Git-155)
 
 
-From ef3fd4156160d07b8473787a1d29d7d41906a5c9 Mon Sep 17 00:00:00 2001
+From 2b71df0aa687c3e7e1be285f5f6a03ed157e0d7e Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 07:52:51 -0500
 Subject: [PATCH 06/12] 142: a disabled Switch's thumb and face recede
@@ -1177,7 +1177,7 @@ index 4fc4538..9dd0bca 100644
 2.50.1 (Apple Git-155)
 
 
-From 720e89bd0f4a835997608615695818f8171acb2f Mon Sep 17 00:00:00 2001
+From 1775c58fd792f407df71d389c3275ae6de20ed00 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 07:59:09 -0500
 Subject: [PATCH 07/12] 143: the light Chip is its fill and rim, an icon Chip
@@ -1358,23 +1358,23 @@ index af07d1b..1d225cf 100644
 2.50.1 (Apple Git-155)
 
 
-From d31999e496a6548b9b7ea75097ae996a8e5bbfd8 Mon Sep 17 00:00:00 2001
+From 33953ea84291ecc4fd5b14fc2067eaea43bcf809 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:06:07 -0500
 Subject: [PATCH 08/12] 144: a pressed quiet Button shows it is on, and a sort
  header answers a pointer
 
-A quiet Button painted nothing for aria-pressed, so a toggle that was on looked off. It now takes the persistent fill under its tone's ink, and a pointer and a press each add their step over it as they do over the clear fill: 0.12, 0.17 and 0.24 at rest, hovered and held, where off reads 0, 0.05 and 0.12; a disabled toggle keeps the fill under the disabled ink. A DataTable's sort header had no hover; on a fine pointer it now takes the transient fill and the full ink, tweened.
+A quiet Button painted nothing for aria-pressed, so a toggle that was on looked off. It now takes the persistent fill under its tone's ink, and a pointer and a press each add their step over it as they do over the clear fill: 0.12, 0.17 and 0.24 at rest, hovered and held, where off reads 0, 0.05 and 0.12; a disabled toggle keeps the fill under the disabled ink, and a toggle that is loading draws neither, so it reads as off. Under forced colours the fill paints as the page; a toggle that is on keeps the 2px Highlight edge every pressed control takes there. A DataTable's sort header had no hover; on a fine pointer it now takes the transient fill and the full ink, tweened.
 ---
- src/components/button/styles.css     | 47 ++++++++++++++++++++++++++++
- src/components/data-table/styles.css | 16 ++++++++++
- 2 files changed, 63 insertions(+)
+ src/components/button/styles.css     | 49 ++++++++++++++++++++++++++++
+ src/components/data-table/styles.css | 16 +++++++++
+ 2 files changed, 65 insertions(+)
 
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index b3048a8..a6cc2a4 100644
+index b3048a8..650c3cd 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -326,6 +326,53 @@
+@@ -326,6 +326,55 @@
          );
      }
  
@@ -1382,7 +1382,9 @@ index b3048a8..a6cc2a4 100644
 +       ink, which a hover cannot mint. A pointer and a press still answer on it: each
 +       adds its own step over the on fill, as it does over the clear one (0.12, 0.17 and
 +       0.24 where off is 0, 0.05 and 0.12). A disabled toggle keeps its fill under the
-+       disabled ink. */
++       disabled ink. A toggle that is loading draws neither, so it reads as off. Under
++       forced colours the fill paints as the page, and the on mark is the 2px Highlight
++       edge every pressed control takes (styles/accessibility.css). */
 +    .button[data-emphasis="quiet"][aria-pressed="true"]:not([data-loading]) {
 +        background: color-mix(
 +            in oklab,
@@ -1459,32 +1461,44 @@ index ea95732..2572215 100644
 2.50.1 (Apple Git-155)
 
 
-From 9e6e10722f1f2f6b476ba0d66b2d054920c01332 Mon Sep 17 00:00:00 2001
+From 3ed4542d2d0f20c48dbe26b7eca0b0ca9dc28e08 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:07:39 -0500
-Subject: [PATCH 09/12] 147: under reduced motion a pressed Button's fill step
- reads
+Subject: [PATCH 09/12] 147: under reduced motion a Button's colours fade and
+ its press step reads
 
-With no squish under reduced motion, a primary or secondary Button's press is its fill step, and that step read 1.6 to 2.4 in oklab (x100) past the hover in both schemes, and in light only as far from rest on a coarse pointer, which has no hover. In light the press now takes the hover's step and two veil rungs more on every pointer; the hover's step is declared once on .button and read by both. A host fill hides the veil, so in light a host-filled primary's press steps that fill 16 % toward the foreground, twice its hover's 8 %. In dark the press lifts 16 % toward the foreground, twice the hover's 8 %.
+A Button was on neither of the reduced-motion layer's lists, so under reduced motion its fill and words changed in one frame: its hover, its press, a quiet toggle's on fill and the quiet words' step toward the page's ink. It now states its own list, as the other controls do: the fill, the words, the edge and the shadow on the control clock and the ring on the ring's, with no scale, and the layer runs it.
+
+With no squish under reduced motion, a primary or secondary Button's press is its fill step, and that step read 1.6 to 2.4 in oklab (x100) past the hover in both schemes, and in light only as far from rest on a coarse pointer, which has no hover. In light the press now takes the hover's step and two veil rungs more on every pointer; the hover's step is declared once on .button and read by both. A host fill hides the veil, so in light a host-filled primary's press steps that fill 16 % toward the foreground, twice its hover's 8 %. In dark the press lifts 16 % toward the foreground, twice the hover's 8 %. The step fades on the control clock.
 ---
- src/components/button/styles.css | 37 ++++++++++++++++++++++++--------
- 1 file changed, 28 insertions(+), 9 deletions(-)
+ src/components/button/styles.css        | 46 ++++++++++++++++++++-----
+ src/styles/utilities/a11y-overrides.css |  5 ++-
+ 2 files changed, 41 insertions(+), 10 deletions(-)
 
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index a6cc2a4..60c2c19 100644
+index 650c3cd..c052097 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -43,6 +43,9 @@
+@@ -43,6 +43,18 @@
          --button-quiet-ink: var(--muted-foreground);
          --button-ink: var(--button-tone);
          --button-edge: transparent;
 +        /* The glass plate's hover step, read by the hover and by the reduced-motion
 +           press below, which steps on from it. */
 +        --button-hover-veil: calc(var(--glass-veil-resting) * 1.1);
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css): the fill,
++           the words, the edge and the lift on the control clock and the ring on its own,
++           so a hover, a press and a toggle fade there. No scale. */
++        --_transition-reduced:
++            background-color var(--duration-control) var(--ease-standard),
++            color var(--duration-control) var(--ease-standard),
++            border-color var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard),
++            outline-color var(--duration-instant) var(--ease-standard);
          display: inline-flex;
          min-inline-size: 0;
          max-inline-size: 100%;
-@@ -247,13 +250,12 @@
+@@ -247,13 +259,12 @@
             of the seat's, so the rung steps a tenth over it; the full share would
             overshoot the seat over a bright page. It tweens on the button's
             `background-color` leg; nothing follows the pointer. The step is named,
@@ -1499,7 +1513,7 @@ index a6cc2a4..60c2c19 100644
              --glass-veil-rung: calc(var(--glass-veil-rest) + var(--button-hover-veil));
          }
  
-@@ -375,21 +377,38 @@
+@@ -377,21 +388,38 @@
  
      /* Under reduced motion a press keeps the box's size (`useLiquidPress` writes no
         scale there), so the glass arms show it as a fill step past the hover, the way a
@@ -1544,7 +1558,7 @@ index a6cc2a4..60c2c19 100644
          .dark
              .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
                  :disabled,
-@@ -399,7 +418,7 @@
+@@ -401,7 +429,7 @@
              background-color: color-mix(
                  in oklab,
                  var(--glass-capsule-rest),
@@ -1553,28 +1567,51 @@ index a6cc2a4..60c2c19 100644
              );
          }
      }
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 9dd0bca..6011505 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -35,7 +35,9 @@
+      replaces any other layered one, a utility's included, so nothing a utility moves
+      travels; a site's own rule outside any layer still wins. While the scheme flips its
+      colours change with the page. The rule weighs nothing, so a dock run's own reduced
+-     fade (run.css) outranks it. */
++     fade (run.css) outranks it.
++   - A Button runs its own list the same way, so its hover, its press and a toggle's on
++     fill fade and its press keeps its size. */
+ @layer reduced-motion {
+     @media (prefers-reduced-motion: reduce) {
+         *,
+@@ -96,6 +98,7 @@
+         :where(:root:not([data-glass-scheme-flip]))
+             :where(
+                 .control-surface,
++                .button,
+                 .interactive-item,
+                 .glass-menu-row,
+                 .dock-icon-button,
 -- 
 2.50.1 (Apple Git-155)
 
 
-From abdc98e7b5f9ad5264954b994f13ade6bd0fe6af Mon Sep 17 00:00:00 2001
+From 36c92e15ba4cc6836450e5436cfe87eb32494167 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:14:29 -0500
 Subject: [PATCH 10/12] 145: a Badge's md rung steps, and disabled, destructive
- and muted words read
+ quiet and text, and muted words read
 
-At a wide window --type-caption and --control-label compute within 0.2 px, so sm and md drew the same 59x24 box; md's block leg is 6 px, a 28 px box between sm's 24 and lg's 34. A disabled Button's ink at 0.5 read 2.6 to 3.1:1 in light; at 0.6 it reads 3.1 and up. The destructive tone's quiet and text words read 4.4:1 on a light page and 3.4:1 on a light card; in light the ink is drawn 30 % toward the page's ink and reads 5.1:1 and up at rest. A quiet Button's words step toward the page's ink while hovered, held or on, as the neutral tone's muted words step to the full ink, and a held one takes that ink on a coarse pointer too, which has no hover to give it. The destructive tone's step goes 50 % toward the page's ink in light and 30 % in dark: under the fill a toggle that is on lays down (0.24 of the tone while held) its words read 4.9:1 and up on a light card and 4.8:1 and up on a dark page, where the resting ink would read 3.7:1 in both schemes. A Slider's marks read 2.1:1 on the track in light and 2.7:1 in dark at 34 %; the Slider seats the full ink as the marks' default (13:1 and up in both), so a site's --value-mark-color still wins. LabeledField's description takes the strong muted rung in light, 6.1:1. A Chip's resting ink moves from a utility class into its own rule, which the utility outranked, so a selected Chip's words take its accent ink. The selected Chip's flood lies under the words: laid over them it washed a dark ink to 2.7 to 3.2:1 in light, and they read 5.3:1 and up now. In dark a selected Chip's words take the page's ink: a concrete tone's ink is solved against the light card and read 1.1:1 over the dark band.
+At a wide window --type-caption and --control-label compute within 0.2 px, so sm and md drew the same 59x24 box; md's block leg is 6 px, a 28 px box between sm's 24 and lg's 34. A disabled Button's ink at 0.5 read 2.6 to 3.1:1 in light; at 0.6 it reads 3.1 and up. The destructive tone's quiet and text words read 4.4:1 on a light page and 3.4:1 on a light card; in light the ink is drawn 30 % toward the page's ink and reads 5.1:1 and up at rest on a page or a card. A destructive primary or secondary Button's words are not changed here. A quiet Button's words step toward the page's ink while hovered, held or on, as the neutral tone's muted words step to the full ink, and a held one takes that ink on a coarse pointer too, which has no hover to give it. The destructive tone's step goes 50 % toward the page's ink in light and 30 % in dark: under the fill a toggle that is on lays down (0.24 of the tone while held) its words read 4.9:1 and up on a light card and 4.8:1 and up on a dark page, where the resting ink would read 3.7:1 in both schemes. A Slider's marks read 2.1:1 on the track in light and 2.7:1 in dark at 34 %; the Slider seats the full ink as the marks' default (13:1 and up in both), so a site's --value-mark-color still wins. LabeledField's description takes the strong muted rung in light, 6.1:1. A Chip's resting ink moves from a utility class into its own rule, which the utility outranked, so a selected Chip's words take its accent ink. The selected Chip's flood lies under the words: laid over them it washed a dark ink to 2.7 to 3.2:1 in light, and they read 5.3:1 and up now. In dark a selected Chip's words take the page's ink: a concrete tone's ink is solved against the light card and read 1.1:1 over the dark band.
 ---
- src/components/badge/index.ts                 | 10 ++++---
- src/components/button/styles.css              | 30 ++++++++++++++++---
+ src/components/badge/index.ts                 | 10 +++--
+ src/components/button/styles.css              | 42 +++++++++++++++----
  src/components/chip/chipVariants.ts           |  2 +-
- src/components/labeled-field/LabeledField.vue |  6 ++++
- src/components/slider/styles.css              |  5 ++++
- src/styles/glass/glass-chip.css               | 16 ++++++++++
- src/styles/glass/value-marks.css              |  6 ++--
+ src/components/labeled-field/LabeledField.vue |  6 +++
+ src/components/slider/styles.css              |  5 +++
+ src/styles/glass/glass-chip.css               | 16 +++++++
+ src/styles/glass/value-marks.css              |  6 ++-
  tests/components/badge.contract.test.ts       |  2 +-
- tests/components/button/Button.test.ts        | 11 ++++---
- 9 files changed, 72 insertions(+), 16 deletions(-)
+ tests/components/button/Button.test.ts        | 11 +++--
+ 9 files changed, 79 insertions(+), 21 deletions(-)
 
 diff --git a/src/components/badge/index.ts b/src/components/badge/index.ts
 index d73acdf..8ec8b5b 100644
@@ -1612,10 +1649,30 @@ index d73acdf..8ec8b5b 100644
  } as const;
  
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 60c2c19..4308aa6 100644
+index c052097..05ecd37 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -208,6 +208,12 @@
+@@ -11,13 +11,14 @@
+    secondary-destructive that were pixel-identical modulo one font-weight.
+ 
+    THE CHANNEL SEAMS, so the product above resolves without a matrix of compound
+-   selectors. Three carry a HUE and belong to `[data-tone]`: `--button-tone` (the
++   selectors. Four carry a HUE and belong to `[data-tone]`: `--button-tone` (the
+    command's hue at full strength, which the fills and the engaged ink read),
+    `--button-accent` (the link-shaped hue the text arm rests on), `--button-quiet-ink`
+-   (the receded hue the chromeless arms rest on). Two carry a ROLE and belong to
+-   `[data-emphasis]`: `--button-ink` (the label) and `--button-edge` (the perimeter).
+-   Tone re-points the three hues in ONE rule; emphasis picks which hue each role
+-   reads; the cascade does the product, and no selector names two axes.
++   (the receded hue the chromeless arms rest on) and the private `--_button-tone-ink`
++   (the quiet arm's words while hovered, held or on; unset, they take `--button-tone`).
++   Two carry a ROLE and belong to `[data-emphasis]`: `--button-ink` (the label) and
++   `--button-edge` (the perimeter). Tone re-points the hues; emphasis picks which hue
++   each role reads; the cascade does the product, and no selector names two axes.
+ 
+    NOTHING IS MINTED. Gaps read the §1.1 rank series (`--space-atom` 8 /
+    `--space-residue` 4), so the mobile transposition — 8→4, 4→4 — arrives from the ONE
+@@ -217,6 +218,12 @@
          --button-tone: var(--destructive);
          --button-accent: var(--destructive);
          --button-quiet-ink: var(--destructive);
@@ -1628,15 +1685,16 @@ index 60c2c19..4308aa6 100644
          --button-edge: color-mix(
              in oklab,
              var(--destructive) calc(var(--ink-perimeter) * 100%),
-@@ -220,6 +226,17 @@
+@@ -229,6 +236,18 @@
          );
      }
  
 +    /* In light the destructive tone's words are ink, not plate: `--destructive` at full
 +       chroma read 4.4:1 on a light page and 3.4:1 on a light card as the quiet and text
-+       arms' label. Drawn 30% toward the page's ink, they read 5.1:1 and up at rest. The
-+       fill a hover, a press or the on state lays under them darkens the ground, so there
-+       they step to 50%, which reads 4.9:1 and up on a light card held while on. */
++       arms' label. Drawn 30% toward the page's ink, they read 5.1:1 and up at rest on a
++       page or a card. The fill a hover, a press or the on state lays under them darkens
++       the ground, so there they step to 50%, which reads 4.9:1 and up on a light card
++       held while on. */
 +    .button[data-tone="destructive"]:not(.dark *) {
 +        --button-quiet-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
 +        --button-accent: var(--button-quiet-ink);
@@ -1646,7 +1704,7 @@ index 60c2c19..4308aa6 100644
      /* ── The chromeless pair — a SUBTRACTION, so it lands after what it subtracts ──
         No material at all: the answer is fill and ink, and the fill rungs are the
         library's own two (`--fill-hover` transient, `--fill-selected` persistent — a
-@@ -295,7 +312,7 @@
+@@ -304,7 +323,7 @@
          }
  
          .button[data-emphasis="quiet"]:hover:not(:disabled, [aria-disabled="true"]) {
@@ -1655,7 +1713,7 @@ index 60c2c19..4308aa6 100644
              background: color-mix(
                  in oklab,
                  var(--button-tone) calc(var(--fill-hover) * 100%),
-@@ -311,8 +328,10 @@
+@@ -320,8 +339,10 @@
      /* The press answers on EVERY carrier, not only the glass ones: the glass arms take
         the squish (and under reduced motion the fill step below), the quiet arm steps its
         fill from the transient rung to the persistent one, the text arm gains the
@@ -1667,7 +1725,7 @@ index 60c2c19..4308aa6 100644
          background: color-mix(
              in oklab,
              var(--button-tone) calc(var(--fill-selected) * 100%),
-@@ -346,7 +365,7 @@
+@@ -357,7 +378,7 @@
              [aria-disabled="true"],
              [data-loading]
          ) {
@@ -1676,7 +1734,7 @@ index 60c2c19..4308aa6 100644
      }
  
      @media (hover: hover) {
-@@ -467,7 +486,10 @@
+@@ -478,7 +499,10 @@
         component's guard covers every non-native host. */
      .button:disabled,
      .button[aria-disabled="true"] {
@@ -1838,7 +1896,7 @@ index 2e2ca54..0528c4a 100644
 2.50.1 (Apple Git-155)
 
 
-From 1ee8f66522233d15d56eafde7585b57ac4587e7b Mon Sep 17 00:00:00 2001
+From 16ffdf71f5f43b904f27faa165e9fb213729078a Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:20:49 -0500
 Subject: [PATCH 11/12] 235: under forced colours a disabled Button reads
@@ -1853,10 +1911,10 @@ A Button disabled through aria-disabled (a link-shaped Button, for one) drew its
  4 files changed, 46 insertions(+)
 
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 4308aa6..740dbad 100644
+index 05ecd37..b6866d7 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -493,6 +493,16 @@
+@@ -506,6 +506,16 @@
          cursor: not-allowed;
      }
  
@@ -1912,10 +1970,10 @@ index b176489..4cc6d75 100644
          display: grid;
          place-items: center;
 diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
-index 9dd0bca..b6e4e92 100644
+index 6011505..079d841 100644
 --- a/src/styles/utilities/a11y-overrides.css
 +++ b/src/styles/utilities/a11y-overrides.css
-@@ -200,6 +200,26 @@
+@@ -203,6 +203,26 @@
              outline-offset: 2px;
          }
  
@@ -1946,7 +2004,7 @@ index 9dd0bca..b6e4e92 100644
 2.50.1 (Apple Git-155)
 
 
-From 457f874ec19ddb69c52f757077a6dde81777e4ad Mon Sep 17 00:00:00 2001
+From 5ad053aba0f72a69af1c4a78fda7c7c6a365fa3f Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:30:29 -0500
 Subject: [PATCH 12/12] 236: every focus ring tweens its ink in and out
@@ -2088,10 +2146,10 @@ index baa0bbc..adaa3e6 100644
                  scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
          }
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 740dbad..c1f2080 100644
+index b6866d7..cc62f56 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -105,6 +105,7 @@
+@@ -115,6 +115,7 @@
              box-shadow var(--engage-control-engage-release) var(--ease-standard),
              color var(--engage-control-engage-release) var(--ease-standard),
              opacity var(--engage-control-engage-release) var(--ease-standard),
@@ -2099,7 +2157,7 @@ index 740dbad..c1f2080 100644
              scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
      }
  
-@@ -113,7 +114,7 @@
+@@ -123,7 +124,7 @@
         from the scale the Button is drawn at, and the leg is back the frame script stops,
         so a site's own `scale` eases in and out around a press. */
      .button[data-pressing] {
@@ -2634,7 +2692,7 @@ index 24b62b2..a7af600 100644
          /* The trigger's KEYBOARD FOCUS INDICATOR (A11Y · G-FOCUS-VISIBLE). The
             only focus statement this family carried was a bare `outline: none` —
 diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
-index b6e4e92..843c391 100644
+index 079d841..8760947 100644
 --- a/src/styles/utilities/a11y-overrides.css
 +++ b/src/styles/utilities/a11y-overrides.css
 @@ -28,8 +28,11 @@
@@ -2650,7 +2708,7 @@ index b6e4e92..843c391 100644
       runs the list its own stylesheet states as `--_transition-reduced`: its fill, rim,
       label and shadow on the control clock, and no press, lift or size. The list
       replaces any other layered one, a utility's included, so nothing a utility moves
-@@ -93,6 +96,28 @@
+@@ -95,6 +98,28 @@
              opacity: 1;
          }
  
@@ -2679,7 +2737,7 @@ index b6e4e92..843c391 100644
          :where(:root:not([data-glass-scheme-flip]))
              :where(
                  .control-surface,
-@@ -108,6 +133,7 @@
+@@ -111,6 +136,7 @@
                  .switch__thumb,
                  .field-control,
                  .segmented-tab,

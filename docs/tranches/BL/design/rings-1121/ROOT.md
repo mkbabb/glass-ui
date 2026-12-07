@@ -1,52 +1,88 @@
 # The rings lane: root
 
-Build seat, round 4, 2026-12-07 from 06:47 EST (round 1 was 2026-12-06; rounds 2 and 3 ran from 02:41 and 05:40 on 2026-12-07). Model `claude-opus-5-5`. Nothing on any branch was changed, staged or committed. The rows, their stack and their witnesses are in `LANDING.md`, the notes to the sites in `SITES.md`, and the CHANGELOG lines in `CHANGELOG-11.2.1.md`. The critiques of rounds 1 to 3 are in `critique.md`.
+Build seat, round 5, 2026-12-07 from 08:41 EST (round 1 was 2026-12-06; rounds 2, 3 and 4 ran from 02:41, 05:40 and 06:47 on 2026-12-07). Model `claude-opus-5-5`. Nothing on any branch was changed, staged or committed. The rows, their stack and their witnesses are in `LANDING.md`, the notes to the sites in `SITES.md`, and the CHANGELOG lines in `CHANGELOG-11.2.1.md`. The critiques of rounds 1 to 4 are in `critique.md`.
 
-Round 4 is the orchestrator's addition past the brief's three rounds (06:47): cure round 3's blocking item B1 at its root, fix its should-fix items S1 and S2 and its notes N1 to N6, and name the landing order with the Chip flood lane.
+Round 5 is the last. The orchestrator ruled on round 4's critique at 08:41: cure B1 at its root, narrow 145 and book its primary and secondary half for the owner (B2), seat or narrow the light Dialog's line (S1), give a quiet toggle that is on a forced-colours mark (S2), add the touch-press note for three sites (S3), name `--_button-tone-ink` in the Button's header (N2) and record that a loading toggle reads as off (N3). How each was carried out is under "Round 5" below and in LANDING.
 
 ## The base
 
-Round 4 builds on release/11.2.1 at `fb4c2e290` (read at 06:48 and at 07:11), as round 3 did: `trees/base` branch `r3`, `3f4ec68`, which is `fb4c2e290` without `docs/`. Every reading this round was taken on that base.
+Round 5 builds on release/11.2.1 at `c19ea82d7` (read at 08:41), its head: one CHANGELOG commit over round 4's `3198525fd`. `trees/base` branch `r5` (`0895908`) is `c19ea82d7` without `docs/`, a commit over `r4` that applies the one file it changes outside `docs/`; its tree equals `git ls-tree c19ea82d7` less `docs` (`af734d67`). The cure, `trees/cure` branch `r5` (head `5ad053a`), replays round 4's twelve rows over it, with 144, 147 and 145 changed as below. Every reading this round was taken on these two trees.
 
-At 07:14:12 the branch moved to `3198525fd`: five commits taken by `git am`, the dock's capsule fixes (`GlassDock.vue`, `useDockClickIntegrity.ts`, `capsule.css`, two dock tests), their CHANGELOG lines and a ratchet rebind. It is not tagged or published. None of those seven files is in this cure, so no reading moves. `trees/base` branch `r4` (`fc5e338`) is `3198525fd` without `docs/`, a commit over `r3`, and every check in `tools/r4/applycheck.sh` gives the same result over it as over `3f4ec68` (`BASE=r4`, `readings/r4/applycheck-3198525fd.log`): each row's stack, the rows in order, `cure.patch`, and the three landing orders below.
-
-Two rows changed, 144 and 145; the other ten carry round 3's diffs (`git range-diff`: `=` for each). Against round 3's cure, round 4's differs in two files only: `button/styles.css` and the comment in `value-marks.css`.
+Three rows changed: 144, 147 and 145. The other nine carry round 4's diffs (`git range-diff`: `=` for each). Against round 4's cure, round 5's differs in `button/styles.css` and `a11y-overrides.css` only.
 
 The rows go in:
 - **11.2.1**, if its landing takes them before it is published. They go before the version commit, and the ratchet is measured again after.
 - **11.2.2** otherwise, with the same patches, over 11.2.1 as published. No row touches `CHANGELOG.md`, `package.json` or `.bundle-ratchet`.
 
-**The landing order (N2).** The 11.2.1 landing's third part lands this lane with the slider's item 70 and the Chip flood. In order:
+**The landing order**, kept from round 4. The 11.2.1 landing's third part lands this lane with the slider's item 70 and the Chip flood. In order:
 1. this lane's `cure.patch` (or its twelve rows in order);
-2. the Chip flood's `cure.patch` (`820f8097…`, its round 2). It is cut over this lane's rows and needs 145 and 236 under it; it does not apply over the head alone, or before this cure. Its round 1 base cut and re-cut are withdrawn;
+2. the Chip flood's `cure.patch`, cut over this lane's rows; it needs 145 and 236 under it, and does not apply over the head alone, or before this cure. Its lane rewrote it at 08:56 (`77d876e8…`, round 4 read `820f8097…`), and the check read the new one;
 3. the slider's item 70, `sci70-1121/cure.patch` (`6a3d937f…`), which applies over the two, or between them.
 
-`tools/r4/applycheck.sh` checks each step (`readings/r4/applycheck.log`; over `3198525fd`, `applycheck-3198525fd.log`).
+`tools/r5/applycheck.sh` checks each step over `0895908` (`readings/r5/applycheck.log`), and every step gives what round 4's gave.
 
 ## What remains on disk
 
-No tree was made this round; both of this lane's trees were reused, and `trees/base` gained one branch.
+No tree was made this round; both of this lane's trees were reused.
 
-- `trees/base` (36 MB): its own git root.
-  - Branch `r3` at `3f4ec68` is release/11.2.1 at `fb4c2e290` without `docs/`, checked out.
-  - Branch `r4` at `fc5e338` is release/11.2.1 at `3198525fd` without `docs/`, made by `git commit-tree` from an archive of that commit (18 MB, deleted after, logged in `DELETED.tsv`); it is not checked out.
-  - Branch `r2` (`e8514c2`) keeps round 2's base, and `master` (`41446c7`) keeps round 1's.
-- `trees/cure` (28 MB): its own git root, fetching from `trees/base`.
-  - Branch `r4` holds the twelve rows over `3f4ec68`, head `457f874`, checked out.
-  - Branch `r3` (`c2b1ac6`) keeps round 3's rows, `r2` (`d3a8b2c`) round 2's, and `master` and `r1-final` round 1's.
-- In each tree, `w-src` (a copy of `tools/w`) and `w-dist` (the witness page built from that tree at 06:56) are ignored by the tree's git. `node_modules` links the main checkout's.
-- `trees/crit3` (37 MB) is round 3's critic's tree, left as that critic's record says.
+- `trees/base` (37 MB): its own git root.
+  - Branch `r5` at `0895908` is release/11.2.1 at `c19ea82d7` without `docs/`, checked out.
+  - Branches `r4` (`fc5e338`, `3198525fd`), `r3` (`3f4ec68`, `fb4c2e290`) and `r2` (`e8514c2`) keep the earlier rounds' bases, and `master` (`41446c7`) round 1's.
+- `trees/cure` (29 MB): its own git root, fetching from `trees/base`.
+  - Branch `r5` holds the twelve rows over `0895908`, head `5ad053a`, checked out.
+  - Branches `r4` (`457f874`), `r3` (`c2b1ac6`), `r2` (`d3a8b2c`), `master` and `r1-final` keep the earlier rounds' rows. A trial branch made this round (`r5-try1`, 144 with a forced-colours rule taken out again, S2 below) was deleted.
+- In each tree, `w-src` (a copy of `tools/w`) and `w-dist` (the witness page, built from that tree at 08:49 for the base and 08:56 for the cure) are ignored by the tree's git. `node_modules` links the main checkout's.
+- `trees/crit3` (45 MB) is the round 3 and round 4 critics' tree, left as their records say.
 
-The permission check refuses `rm -rf` on lane trees, so the trees stay, and this lane has written no line in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Either of this lane's trees can go once round 4's critic has read it; `tools/build.sh` rebuilds the pages from a tree.
+The permission check refuses `rm -rf` on lane trees, so the trees stay. This round removed no tree and wrote no line in `~/.dev-logs/disk-reclaim/DELETED.tsv`. The build script copies the page over `w-src` and lets vite empty `w-dist`, so nothing is removed by hand. All three trees can go when the lane closes; `tools/r5/build.sh` rebuilds the pages from a tree.
 
-`tools/r4/` holds round 4's scripts:
-- `probe.mjs` (cells `q`, `qc` and `ha`) and `summ.py`;
-- `reads.sh`, `reads2.sh` and `reads3.sh`;
-- `stack.py` and `applycheck.sh`.
+`tools/r5/` holds round 5's scripts:
+- `probe.mjs` (cells `tw`, `twc`, `ring` and `fc`; the frame reads are the round 4 critic's, widened), `summ.py` and `spans.py`;
+- `build.sh`, `reads.sh`, `reads-c.sh` and `reads-wk.sh`;
+- `applycheck.sh`;
+- `arith.py`, the candidate inks over the round 4 critic's grounds.
 
-Round 4's mount is `tools/w/mounts/r4.vue`, and its readings are in `readings/r4/`.
+Round 5's mount is `tools/w/mounts/r5.vue`, and its readings are in `readings/r5/`.
 
-**The run order.** At 06:57 `reads.sh` queued WebKit first. Another lane held the WebKit lock, so the run was stopped at 07:03 before it was admitted (`readings/r4/reads-first.log`), and Chromium ran first so that no two browser runs of this seat overlapped. `reads.sh` was stopped again after its Chromium step, and `reads2.sh` ran the ring cells in Chromium and then every WebKit read in one hold of the lock (07:10 to 07:21). `reads3.sh` then read Chromium's cells again with each frame's colour recorded (S2 below). No run was refused.
+**The run order.** The first Chromium read (08:51 to 08:55) ran on a cure page that still held the forced-colours rule S2 took out; it is kept as `*-first.json`. WebKit was queued at 08:55 and stopped at 08:56 while it waited for the lock, before it was admitted (`reads-wk-first.log`), so that Chromium could read the final pages first with nothing of this seat's overlapping. `reads.sh` then ran Chromium (08:56 to 09:00) and queued WebKit at 09:00:36 (`reads.log`). WebKit waited for the lock from 09:00:36, behind other sessions' runs, was admitted at about 09:28 and ended at 09:32:10. No run was refused.
+
+## Round 5: B1, a Button's colours under Reduce Motion
+
+**The cause.** The reduced-motion layer (`a11y-overrides.css`) zeroes every clock and gives a colour fade back only to the members of its two lists: the rings (236) and the controls, each control through the list its own stylesheet states as `--_transition-reduced` (the reduced lane's row 06). `.button` was on neither. Its own `transition` loses to the layer, and the ring rule matches it through `.focus-ring` and sets `outline-color` alone. So under Reduce Motion a Button's fill and words changed in one frame. On the base that already cut its hover and press fills, and this lane added four more such steps: 145's engaged ink (a pointer entering, pressing or leaving, a toggle turning on), 144's on fill, 145's touch-press ink and 147's press step.
+
+**The cure** (row 147, the reduced-motion row):
+- `.button` states its own list, as `.glass-menu-row` and `.interactive-item` do: `background-color`, `color`, `border-color` and `box-shadow` on `--duration-control` (120 ms), `outline-color` on `--duration-instant`, the ring's own clock, and no `scale`, so the press keeps its size.
+- `a11y-overrides.css` adds `.button` to the controls' list, after `.control-surface`. The controls' rule comes after the ring rule at the same weight, so it replaces the ring rule's `outline-color`-only list on a Button and carries the ring's leg itself, on the same clock.
+- The layer's header comment gains a line for the Button. It sits after the lines the Chip flood's hunk reads, so the Chip flood still applies after this cure. It sits inside the comment 142 re-wraps, so 147 now applies on 142 (it was alone).
+- 147's subject and CHANGELOG line say the colours fade and the press keeps its size.
+
+**Readings** (`readings/r5/chromium-reduced.json`, `webkit-reduced.json`; `tools/r5/probe.mjs` cells `tw`, `twc` and `ring`; each animation frame's computed ink, fill or ring colour for 700 ms; the figure is the number of frames strictly between the first value and the last, base / cure):
+- **Chromium, Reduce Motion** (frames 8 ms apart), light and dark alike. On the cure every step fades:
+  - the ink over 12 to 15 frames (98 to 126 ms);
+  - the fill over 14 or 15 frames (115 to 126 ms);
+  - a quiet Button's keyboard ring over 11 or 12 frames, in and out.
+  - On the base every fill step lands in one frame (13 steps per scheme), the ink does not step, and the ring cuts.
+  - The steps read: 145's engaged ink as a pointer enters and leaves; 144's on fill and 145's on ink as a destructive and a neutral toggle turn on and off, on the page and on a card; 145's touch-press ink, neutral and destructive, held and released on a coarse pointer; 147's press and release on a secondary and a primary Button; the older fills (a destructive quiet Button hovered, pressed and released, a text Button pressed).
+- **Chromium, motion on** (`chromium.json`): as round 4, the fill over 21 or 22 frames and the ink over 17 to 22, on both trees where they step.
+- **WebKit, Reduce Motion** (frames 16 or 17 ms apart), light and dark alike. On the cure every step fades: the ink over 6 to 8 frames (98 to 133 ms) and the fill over 7 or 8 (115 to 136 ms). On the base every fill step lands in one frame. The coarse cells ran with `isMobile` and `hasTouch`, and the page matched `(hover: none)` and `(pointer: coarse)`, so the touch press was read in WebKit too. The ring cell read nothing there: Tab in WebKit does not focus a button (the page kept focus on its body), so the Button's ring under Reduce Motion was read in Chromium only.
+- **WebKit, motion on** (`webkit.json`): the fill over 10 or 11 frames on both trees where it steps, and the cure's ink over 9 to 11.
+
+## Round 5: B2 and S1, booked for the owner
+
+- **B2.** The destructive primary and secondary Buttons' words read 1.29 to 2.88 in light and 3.45 to 4.96 in dark, the same on the base as on the cure but for the light Dialog, whose plate 141 lightens (the round 4 critic's reads). 145 is narrowed to the quiet and text arms: its subject, its message and its CHANGELOG line. The primary and secondary half is rider 20 below, with the readings and the two options the arithmetic gives.
+- **S1.** The light glass Dialog's destructive quiet and text words read 3.26 to 4.40 on the cure. Seating them takes 68 % toward the page's ink by arithmetic, a darker red than on a page or a card, keyed on the plate. The CHANGELOG line, 145's message and the light arm's comment now name the grounds that hold, "on a page or a card", and the Dialog is rider 21.
+
+## Round 5: S2, S3, N2 and N3
+
+- **S2. The forced-colours mark is on the base.** Under forced colours `styles/accessibility.css` (`@layer components`) gives every `[aria-pressed="true"]` a 2px Highlight edge, `!important`. Read in Chromium with forced colours on (`readings/r5/chromium-forced.json`, cell `fc`):
+  - on both trees a quiet toggle that is on draws that edge, computed `rgba(5, 0, 73, 0.8)` in light and painting (55, 51, 109) along its top, and `rgba(26, 235, 255, 0.8)` in dark, painting (21, 188, 204);
+  - one that is off draws a 1px edge in the button text colour, (0, 0, 0) in light and (255, 255, 255) in dark;
+  - disabled, on keeps the Highlight edge and off draws GrayText, (96, 0, 0) and (63, 242, 63).
+  - The round 4 critic's crop was inset 4px, so it read the inside of the box, which forced colours paint as Canvas on both (the fill's alpha kept, 0.12). A first try this round added `border-color: Highlight` to 144. The `!important` edge outranked it and the pixels were the same with it and without it (`chromium-forced-first.json`), so it was taken out. 144's comment now says the on mark there is that edge.
+- **S3.** SITES gives value.js, keyframes and atlas the touch-press line. value.js has 26 quiet Buttons, keyframes 16 and atlas one, the census brush (the round 4 critic's count).
+- **N2.** The Button's header names four hue seams; the fourth is the private `--_button-tone-ink`, the quiet arm's words while hovered, held or on, unset outside the destructive tone.
+- **N3.** A quiet toggle that is loading draws neither the on fill nor the on ink, since both rules leave out `[data-loading]`, so while it loads it reads as off. 144's comment and commit message say so; no site sets both today.
+- Round 4's N1: the neutral quiet toggle's figure is corrected in LANDING and below (6.24 and up in dark, 7.43 and up in light).
 
 ## Round 4: B1, a destructive quiet toggle that is on
 
@@ -88,7 +124,7 @@ WebKit:
 
 - On a coarse pointer (Chromium's mobile emulation, cell `qc`) the destructive toggles read the same at rest and held as on a fine pointer. The base's held off toggle read the resting ink there.
 - The lowest figure on the cure is 4.83, a dark toggle held while on, on the page, in both engines. In light it is 4.90 (WebKit 4.93), held while on, on a card. At rest in light the lowest is 5.10 (WebKit 5.12), a toggle that is off on a card.
-- The neutral quiet toggle reads 7.43 and up on the cure under every fill. At rest its muted words read 4.87 on a light page and 4.49 on a light card on both trees (rider 19).
+- The neutral quiet toggle reads 7.43 and up on the cure under every fill in light, and 6.24 and up in dark (6.24 held on the page; the round 4 critic's N1). At rest its muted words read 4.87 on a light page and 4.49 on a light card on both trees (rider 19).
 - A disabled toggle that is on: the cure draws the disabled ink, 0.6 of the page's ink, over the on fill, 9.36 to 12.80 in both schemes in Chromium, 8.93 to 13.12 in WebKit. Before this round's change to 144 it drew the live tone ink.
 
 **What the comment and the CHANGELOG line now say.** The light arm's comment: 5.1:1 and up at rest, and 4.9:1 and up on a light card held while on. The engaged ink's comment: 4.8:1 and up on a dark page or card. The CHANGELOG line for 145: 5.1:1 and up at rest in light, and 4.8:1 and up over the fill under the words, on a page or a card, in both schemes; the touch-screen press is named. LANDING's "Not run" no longer lists the on words.
@@ -276,4 +312,11 @@ The landing's second part (`driver/release/land-1121-2/LANDING.md`, "Not yet") a
     - A site that adopts glass's sheet into shadow roots loses the reduced fades unless it pairs the gate with `:host`.
     - Glass could write `:host` into the gate itself. It matches nothing in a document, but the scheme-flip guard would not reach a shadow root.
     - The site note gives Home Assistant the one-selector change; which side owns it is a question.
-19. **The neutral quiet Button's muted words on a light card (owner).** At rest they read 4.87 on a light page and 4.49 on a light card, on both trees and in both engines (4.50 in WebKit): `--muted-foreground` on the resting glass card sits on the 4.5:1 line. Hover, press and the on state now draw the full ink (7.43 and up). The muted rung is a token every quiet arm reads; moving it is a look change across the library, so it is not built here.
+19. **The neutral quiet Button's muted words on a light card (owner).** At rest they read 4.87 on a light page and 4.49 on a light card, on both trees and in both engines (4.50 in WebKit): `--muted-foreground` on the resting glass card sits on the 4.5:1 line. Hover, press and the on state now draw the full ink (7.43 and up in light, 6.24 and up in dark). The muted rung is a token every quiet arm reads; moving it is a look change across the library, so it is not built here.
+20. **A destructive primary or secondary Button's words (owner; booked from 145, round 5's B2).** O-379 (c) asked for them to be measured again off the rim. They are `--destructive` at full chroma over the capsule mixed toward the tone. The round 4 critic's reads (`critic-r4/readings/chromium-3.json`, `webkit-2.json`), rest, hovered and held, on the cure:
+    - light: primary 2.49, 1.88, 1.88 on a page, 1.63, 1.29, 1.32 on a card and 2.59, 2.34, 2.36 in the Dialog; secondary 2.84, 2.18, 2.19, then 1.85, 1.48, 1.50, then 2.77, 2.51, 2.51 (Chromium; WebKit 1.54 to 2.88);
+    - dark: primary 4.43, 3.57, 3.57, then 4.73, 3.81, 3.81, then 4.96, 3.95, 3.99; secondary 4.28, 3.45, 3.48, then 4.58, 3.72, 3.67, then 4.81, 3.93, 3.93 (WebKit 3.47 to 4.88);
+    - the base reads the same but in the light Dialog (1.21 to 1.61), whose plate 141 lightens.
+    - By arithmetic over those grounds (`tools/r5/arith.py`), one `color-mix()` toward the page's ink reads 4.5 on every plate at 30 % in dark (4.52 to 6.50) and only at 97 % in light, the page's ink itself (4.60 to 10.28); 50 % reads 2.60 in light.
+    - Two options. (1) Dark: the words take `--_button-tone-ink`, a lighter red, as a dark quiet Button's do while engaged; one rule. (2) Light: the words take the page's ink, near-black on the red glass with the plate and edge carrying the red, or they stay red under 3:1. The sites that draw these: value.js's six confirms (secondary), keyframes' menu confirm, fourier's ConfirmDialog and its user list's batch delete (primary).
+21. **A destructive quiet or text Button's words on the light glass Dialog (owner; booked from 145, round 5's S1).** On the cure they read 3.46, 4.31, 3.99 (quiet, off), 3.99, 3.80, 3.54 (on) and 3.46, 3.46, 3.26 (text), rest, hovered and held, in Chromium; WebKit within 0.1 (the round 4 critic's `dlg`). On a page or a card they read 4.74 and up (a text Button held on a light card, the round 4 critic's `txt`). By arithmetic, 68 % toward the page's ink reads 4.5 on every Dialog read (70 % reads 4.64 to 6.06). Seating them would key a deeper ink on the plate. No site draws one in a Dialog today. It is the same choice as rider 20: how dark a red word may get in light.

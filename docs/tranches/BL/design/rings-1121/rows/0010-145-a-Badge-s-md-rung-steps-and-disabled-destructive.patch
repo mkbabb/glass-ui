@@ -1,21 +1,21 @@
-From abdc98e7b5f9ad5264954b994f13ade6bd0fe6af Mon Sep 17 00:00:00 2001
+From 36c92e15ba4cc6836450e5436cfe87eb32494167 Mon Sep 17 00:00:00 2001
 From: rings <rings@local>
 Date: Sun, 6 Dec 2026 08:14:29 -0500
 Subject: [PATCH 10/12] 145: a Badge's md rung steps, and disabled, destructive
- and muted words read
+ quiet and text, and muted words read
 
-At a wide window --type-caption and --control-label compute within 0.2 px, so sm and md drew the same 59x24 box; md's block leg is 6 px, a 28 px box between sm's 24 and lg's 34. A disabled Button's ink at 0.5 read 2.6 to 3.1:1 in light; at 0.6 it reads 3.1 and up. The destructive tone's quiet and text words read 4.4:1 on a light page and 3.4:1 on a light card; in light the ink is drawn 30 % toward the page's ink and reads 5.1:1 and up at rest. A quiet Button's words step toward the page's ink while hovered, held or on, as the neutral tone's muted words step to the full ink, and a held one takes that ink on a coarse pointer too, which has no hover to give it. The destructive tone's step goes 50 % toward the page's ink in light and 30 % in dark: under the fill a toggle that is on lays down (0.24 of the tone while held) its words read 4.9:1 and up on a light card and 4.8:1 and up on a dark page, where the resting ink would read 3.7:1 in both schemes. A Slider's marks read 2.1:1 on the track in light and 2.7:1 in dark at 34 %; the Slider seats the full ink as the marks' default (13:1 and up in both), so a site's --value-mark-color still wins. LabeledField's description takes the strong muted rung in light, 6.1:1. A Chip's resting ink moves from a utility class into its own rule, which the utility outranked, so a selected Chip's words take its accent ink. The selected Chip's flood lies under the words: laid over them it washed a dark ink to 2.7 to 3.2:1 in light, and they read 5.3:1 and up now. In dark a selected Chip's words take the page's ink: a concrete tone's ink is solved against the light card and read 1.1:1 over the dark band.
+At a wide window --type-caption and --control-label compute within 0.2 px, so sm and md drew the same 59x24 box; md's block leg is 6 px, a 28 px box between sm's 24 and lg's 34. A disabled Button's ink at 0.5 read 2.6 to 3.1:1 in light; at 0.6 it reads 3.1 and up. The destructive tone's quiet and text words read 4.4:1 on a light page and 3.4:1 on a light card; in light the ink is drawn 30 % toward the page's ink and reads 5.1:1 and up at rest on a page or a card. A destructive primary or secondary Button's words are not changed here. A quiet Button's words step toward the page's ink while hovered, held or on, as the neutral tone's muted words step to the full ink, and a held one takes that ink on a coarse pointer too, which has no hover to give it. The destructive tone's step goes 50 % toward the page's ink in light and 30 % in dark: under the fill a toggle that is on lays down (0.24 of the tone while held) its words read 4.9:1 and up on a light card and 4.8:1 and up on a dark page, where the resting ink would read 3.7:1 in both schemes. A Slider's marks read 2.1:1 on the track in light and 2.7:1 in dark at 34 %; the Slider seats the full ink as the marks' default (13:1 and up in both), so a site's --value-mark-color still wins. LabeledField's description takes the strong muted rung in light, 6.1:1. A Chip's resting ink moves from a utility class into its own rule, which the utility outranked, so a selected Chip's words take its accent ink. The selected Chip's flood lies under the words: laid over them it washed a dark ink to 2.7 to 3.2:1 in light, and they read 5.3:1 and up now. In dark a selected Chip's words take the page's ink: a concrete tone's ink is solved against the light card and read 1.1:1 over the dark band.
 ---
- src/components/badge/index.ts                 | 10 ++++---
- src/components/button/styles.css              | 30 ++++++++++++++++---
+ src/components/badge/index.ts                 | 10 +++--
+ src/components/button/styles.css              | 42 +++++++++++++++----
  src/components/chip/chipVariants.ts           |  2 +-
- src/components/labeled-field/LabeledField.vue |  6 ++++
- src/components/slider/styles.css              |  5 ++++
- src/styles/glass/glass-chip.css               | 16 ++++++++++
- src/styles/glass/value-marks.css              |  6 ++--
+ src/components/labeled-field/LabeledField.vue |  6 +++
+ src/components/slider/styles.css              |  5 +++
+ src/styles/glass/glass-chip.css               | 16 +++++++
+ src/styles/glass/value-marks.css              |  6 ++-
  tests/components/badge.contract.test.ts       |  2 +-
- tests/components/button/Button.test.ts        | 11 ++++---
- 9 files changed, 72 insertions(+), 16 deletions(-)
+ tests/components/button/Button.test.ts        | 11 +++--
+ 9 files changed, 79 insertions(+), 21 deletions(-)
 
 diff --git a/src/components/badge/index.ts b/src/components/badge/index.ts
 index d73acdf..8ec8b5b 100644
@@ -53,10 +53,30 @@ index d73acdf..8ec8b5b 100644
  } as const;
  
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 60c2c19..4308aa6 100644
+index c052097..05ecd37 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -208,6 +208,12 @@
+@@ -11,13 +11,14 @@
+    secondary-destructive that were pixel-identical modulo one font-weight.
+ 
+    THE CHANNEL SEAMS, so the product above resolves without a matrix of compound
+-   selectors. Three carry a HUE and belong to `[data-tone]`: `--button-tone` (the
++   selectors. Four carry a HUE and belong to `[data-tone]`: `--button-tone` (the
+    command's hue at full strength, which the fills and the engaged ink read),
+    `--button-accent` (the link-shaped hue the text arm rests on), `--button-quiet-ink`
+-   (the receded hue the chromeless arms rest on). Two carry a ROLE and belong to
+-   `[data-emphasis]`: `--button-ink` (the label) and `--button-edge` (the perimeter).
+-   Tone re-points the three hues in ONE rule; emphasis picks which hue each role
+-   reads; the cascade does the product, and no selector names two axes.
++   (the receded hue the chromeless arms rest on) and the private `--_button-tone-ink`
++   (the quiet arm's words while hovered, held or on; unset, they take `--button-tone`).
++   Two carry a ROLE and belong to `[data-emphasis]`: `--button-ink` (the label) and
++   `--button-edge` (the perimeter). Tone re-points the hues; emphasis picks which hue
++   each role reads; the cascade does the product, and no selector names two axes.
+ 
+    NOTHING IS MINTED. Gaps read the §1.1 rank series (`--space-atom` 8 /
+    `--space-residue` 4), so the mobile transposition — 8→4, 4→4 — arrives from the ONE
+@@ -217,6 +218,12 @@
          --button-tone: var(--destructive);
          --button-accent: var(--destructive);
          --button-quiet-ink: var(--destructive);
@@ -69,15 +89,16 @@ index 60c2c19..4308aa6 100644
          --button-edge: color-mix(
              in oklab,
              var(--destructive) calc(var(--ink-perimeter) * 100%),
-@@ -220,6 +226,17 @@
+@@ -229,6 +236,18 @@
          );
      }
  
 +    /* In light the destructive tone's words are ink, not plate: `--destructive` at full
 +       chroma read 4.4:1 on a light page and 3.4:1 on a light card as the quiet and text
-+       arms' label. Drawn 30% toward the page's ink, they read 5.1:1 and up at rest. The
-+       fill a hover, a press or the on state lays under them darkens the ground, so there
-+       they step to 50%, which reads 4.9:1 and up on a light card held while on. */
++       arms' label. Drawn 30% toward the page's ink, they read 5.1:1 and up at rest on a
++       page or a card. The fill a hover, a press or the on state lays under them darkens
++       the ground, so there they step to 50%, which reads 4.9:1 and up on a light card
++       held while on. */
 +    .button[data-tone="destructive"]:not(.dark *) {
 +        --button-quiet-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
 +        --button-accent: var(--button-quiet-ink);
@@ -87,7 +108,7 @@ index 60c2c19..4308aa6 100644
      /* ── The chromeless pair — a SUBTRACTION, so it lands after what it subtracts ──
         No material at all: the answer is fill and ink, and the fill rungs are the
         library's own two (`--fill-hover` transient, `--fill-selected` persistent — a
-@@ -295,7 +312,7 @@
+@@ -304,7 +323,7 @@
          }
  
          .button[data-emphasis="quiet"]:hover:not(:disabled, [aria-disabled="true"]) {
@@ -96,7 +117,7 @@ index 60c2c19..4308aa6 100644
              background: color-mix(
                  in oklab,
                  var(--button-tone) calc(var(--fill-hover) * 100%),
-@@ -311,8 +328,10 @@
+@@ -320,8 +339,10 @@
      /* The press answers on EVERY carrier, not only the glass ones: the glass arms take
         the squish (and under reduced motion the fill step below), the quiet arm steps its
         fill from the transient rung to the persistent one, the text arm gains the
@@ -108,7 +129,7 @@ index 60c2c19..4308aa6 100644
          background: color-mix(
              in oklab,
              var(--button-tone) calc(var(--fill-selected) * 100%),
-@@ -346,7 +365,7 @@
+@@ -357,7 +378,7 @@
              [aria-disabled="true"],
              [data-loading]
          ) {
@@ -117,7 +138,7 @@ index 60c2c19..4308aa6 100644
      }
  
      @media (hover: hover) {
-@@ -467,7 +486,10 @@
+@@ -478,7 +499,10 @@
         component's guard covers every non-native host. */
      .button:disabled,
      .button[aria-disabled="true"] {
