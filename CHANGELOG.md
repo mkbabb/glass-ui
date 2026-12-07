@@ -46,12 +46,13 @@ has its own entry below:
   (`popovertarget`) on a capsule seat is the page's to hold open or hide. Focus on a
   capsule seat, or inside what it opened, moves to the folded face, and Escape on a
   capsule seat folds the dock and moves focus there. A capsule seat pressed as the dock
-  folds keeps its click while it stays under the pointer, as in 11.2.0, and a press that
-  starts on a capsule seat while a hover is still opening the dock is dropped, as one on a
-  run seat is. The capsule holds any number of seats; where
-  the run and the capsule outgrow the open dock, the run gives way and scrolls. A dock
-  with a capsule needs a folded face of its own: a `collapsed` face or a persistent seat.
-  The capsule alone no longer puts `data-persistent` on the root.
+  folds keeps its click while it stays under the pointer, as in 11.2.0. While a hover is
+  still opening the dock, a press where the pointer rested reaches no capsule seat: its
+  click is dropped, as a run seat's is, and a menu or select in the capsule stays shut. A
+  press after the pointer moves reaches the seat under it. The capsule holds any number of
+  seats; where the run and the capsule outgrow the open dock, the run gives way and
+  scrolls. A dock with a capsule needs a folded face of its own: a `collapsed` face or a
+  persistent seat. The capsule alone no longer puts `data-persistent` on the root.
 
 - **A capsule dock keeps its own corners under a site's corner.** A `border-radius` set
   on `.glass-dock` stays on the dock's root. The dock's own plate and the capsule's plate
