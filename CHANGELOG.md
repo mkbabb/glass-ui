@@ -17,7 +17,7 @@ has its own entry below:
 - a dock that a hover or focus opened waits half the time it was used, from 0.4 to six
   seconds, before it folds, and Escape folds it from its persistent controls too;
 - in a dock with `backdrop-mode="static"` the controls rest on the card, with no second
-  veil, and nothing in it samples a backdrop;
+  veil, and at rest nothing in it samples a backdrop;
 - most focus rings are outlines in `--focus-ring-color` at full strength, and they fade
   in and out;
 - one Escape closes only the `Select`, `Popover`, menu, `Command` list or `Tooltip` on
@@ -497,10 +497,10 @@ a Switch's thumb as it slides and a text Button's hover underline. A later relea
   and the like) is still dropped.
 
 - **In light a `Chip` rests on the quiet glass with no lift,** closer to the dark Chip,
-  and its words read 4.6:1 on a card. An icon Chip's glyph fills its box at every size,
-  where at the larger sizes it was squeezed to a sliver. A static Chip with a `tone`
-  paints its tone; a Chip a person can press still shows its tone only as its selected
-  band.
+  and an untoned Chip's words read 4.6:1 on a card. An icon Chip's glyph fills its box
+  at every size, where at the larger sizes it was squeezed to a sliver. A static Chip
+  with a `tone` paints its tone; a Chip a person can press still shows its tone only as
+  its selected band.
 
 - **A selected `Chip` is lit evenly from end to end.** The light over a selected Chip was
   brightest at its centre, so in dark a long Chip read brighter in its middle than at its
