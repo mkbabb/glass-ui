@@ -24,6 +24,16 @@ describe("Chip semantic modes", () => {
         expect(click).not.toHaveBeenCalled();
     });
 
+    it("carries a role that claims no control, as a status chip's", () => {
+        const wrapper = mount(Chip, {
+            attrs: { role: "status", "aria-live": "polite" },
+            slots: { default: "Synced" },
+        });
+        expect(wrapper.element.tagName).toBe("SPAN");
+        expect(wrapper.attributes("role")).toBe("status");
+        expect(wrapper.attributes("aria-live")).toBe("polite");
+    });
+
     it("uses Toggle semantics only for selectable mode", async () => {
         const wrapper = mount(Chip, {
             props: { mode: "selectable", modelValue: false },
