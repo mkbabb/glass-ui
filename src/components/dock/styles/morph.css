@@ -184,6 +184,13 @@
            (`--dock-cap-rest`, run.css), so its keyboard ring follows the pill. */
         border-radius: var(--dock-cap-rest);
     }
+    /* RU-140, read on S3's build: a vertical dock's layers take no inline floor and stretch
+       (shell-regions.css), which left its one-glyph face 36 by 40 (w-vert folded 60 by 64). Its
+       folded face keeps the floor on both axes and centres its glyph, so it is square there too. */
+    .glass-dock.vertical .dock-layer--summary {
+        min-inline-size: var(--dock-layer-height, 2.5rem);
+        align-items: center;
+    }
 
     /* The folded face's keyboard ring is the dock seats' ring (index.css), on the
        pill's corner, never the UA's square one. */
