@@ -824,8 +824,8 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
             /\.glass-dock \{\s*border-radius:\s*var\(--dock-cap-rest\);\s*\}/,
         );
 
-        // 3. The band's ONLY keyframed radii are the run's clip, which follows the plate's
-        //    corner on the cut cap's timeline.
+        // 3. The band's ONLY keyframed radii are the run's clip, square at a flush end and
+        //    the plate's rest corner elsewhere.
         const keyframed = bandCss()
             .flatMap(({ file, css }) =>
                 [...css.matchAll(/@keyframes\s+([\w-]+)\s*\{[\s\S]*?\n\}/g)].map((m) => ({
@@ -845,7 +845,9 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
         // The run's clip reads the cap's own endpoints and the cap's own timeline.
         const run = declarations(`${STYLES}/run.css`);
         expect(run).toMatch(/--dock-run-corner-rest:\s*max\(0px, var\(--dock-cap-rest\) - var\(--dock-run-inset\)\)/);
-        expect(run).toMatch(/--dock-run-corner-cut:\s*max\(0px, var\(--dock-cap-cut\) - var\(--dock-run-inset\)\)/);
+        // W-I.8 RU-126 (`:849`, MEASURE-10 H2's cause): the clip holds the rest corner mid-run;
+        // no keyframe reads a cut corner.
+        expect(run).not.toMatch(/--dock-run-corner-cut|--dock-cap-cut/);
         expect(run).toMatch(
             /\.glass-dock :where\(\.dock-layers\) > \.dock-run\.is-active \{[^{}]*animation-timeline:\s*--dock-run, --dock-run;/,
         );
