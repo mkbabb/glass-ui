@@ -62,11 +62,13 @@ const announcement = computed(() =>
              THIS row, which is why the register carries a root-level leave arm: Vue
              measures the leave clock on the transitioned element itself, so the row
              holds the fade and the descendant arm draws the ring's mass home inside
-             it. -->
+             it. A slotted loading block (a site's skeleton rows) takes the row's
+             width and place, where the page it stands for lands; only the default
+             ring is centred and spaced. -->
         <Transition name="glass-dot-ring">
-            <div v-if="isLoading" class="flex justify-center py-4">
+            <div v-if="isLoading">
                 <slot name="loading">
-                    <DotRing class="text-muted-foreground" />
+                    <DotRing class="mx-auto my-4 block text-muted-foreground" />
                 </slot>
             </div>
         </Transition>
