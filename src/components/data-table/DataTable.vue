@@ -524,11 +524,12 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                                     v-if="col.sortable"
                                     type="button"
                                     class="data-table-sort focus-ring"
-                                    :data-align="col.align ?? 'left'"
                                     @click="toggleSort(col)"
                                 >
-                                    <span>{{ col.label }}</span>
-                                    <span aria-hidden="true">{{ sortIndicator(col) }}</span>
+                                    <span
+                                        >{{ col.label
+                                        }}<span aria-hidden="true">{{ sortIndicator(col) }}</span></span
+                                    >
                                 </button>
                                 <template v-else>{{ col.label }}</template>
                             </FoldClip>

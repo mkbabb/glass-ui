@@ -269,22 +269,32 @@
 
     /* The sort button is the header's target: the control height on a fine pointer and
        the touch floor on a coarse one (36 and 44 px), through `--control-floor`. Its
-       focus ring is drawn inside it, so a header that clips its cells cannot cut it. */
+       focus ring is drawn inside it, so a header that clips its cells cannot cut it.
+       It fills the cell, and its label and arrow are one line of text across it in the
+       cell's own alignment, so a column's `align` and a `headerClass` that aligns the
+       head both move the label over the column's values. */
     .data-table-sort {
-        display: inline-flex;
+        display: flex;
+        align-items: center;
         width: 100%;
         min-block-size: max(2.25rem, var(--control-floor));
-        align-items: center;
-        gap: 0.25rem;
-        justify-content: flex-start;
         border: 0;
         border-radius: var(--radius-sm);
         padding: 0;
         background: none;
         color: inherit;
         font: inherit;
-        text-align: left;
+        text-align: inherit;
         cursor: pointer;
+    }
+
+    .data-table-sort > span {
+        flex: 1 1 auto;
+    }
+
+    /* The arrow keeps its 4 px from the label. */
+    .data-table-sort > span > span {
+        margin-inline-start: 0.25rem;
     }
 
     .data-table .data-table-sort:focus-visible {
