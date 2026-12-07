@@ -488,6 +488,42 @@ async function focusFirstSeat(): Promise<void> {
     });
 }
 
+/* A PRESS BETWEEN SEATS KEEPS FOCUS WHERE IT WAS. The run's pane and a layer's active
+   face carry `tabindex="-1"` so the dock can hand them focus (above, and a face swap),
+   and a press whose nearest focusable ancestor is one of them would focus it, so a key
+   pressed after drew a ring around the whole run or face. Neither is a control, so the
+   press moves no focus; a press on a control focuses it as before. Editable text counts
+   as a control (an element the engine edits, whatever its `contenteditable` value says),
+   so a press on it still puts the caret there. Only a press that can do nothing but move
+   focus is held, since holding a press cancels all it does: a middle press keeps its
+   default, which starts autoscroll on some systems, and so does a press that can start a
+   drag or a text selection, on or inside an element the engine drags (`draggable`, true
+   by default on images and links) or on text a site lets the reader select (a computed
+   `user-select` other than the dock's `none`). */
+const PRESS_FOCUS = `${FOCUSABLE_SELECTOR}, [tabindex], iframe, audio[controls], video[controls]`;
+function pressFocusTarget(hit: EventTarget | undefined): Element | null {
+    for (let el = hit instanceof Element ? hit : null; el; el = el.parentElement) {
+        if ((el instanceof HTMLElement && el.isContentEditable) || el.matches(PRESS_FOCUS)) return el;
+    }
+    return null;
+}
+function pressStartsDragOrSelection(hit: Element, pane: Element): boolean {
+    for (let el: Element | null = hit; el && el !== pane; el = el.parentElement) {
+        if (el instanceof HTMLElement && el.draggable) return true;
+    }
+    const style = getComputedStyle(hit);
+    const select = style.userSelect || style.webkitUserSelect;
+    return !!select && select !== "none";
+}
+function onRootMousedown(event: MouseEvent): void {
+    if (event.button !== 0) return;
+    const hit = event.composedPath()[0];
+    const pane = pressFocusTarget(hit);
+    if (!(hit instanceof Element) || !pane?.matches(".dock-layer--full, .dock-face")) return;
+    if (pressStartsDragOrSelection(hit, pane)) return;
+    event.preventDefault();
+}
+
 async function onSummaryKeydown(event: KeyboardEvent) {
     if (!summaryIsDisclosure() || !["Enter", " "].includes(event.key)) return;
     event.preventDefault();
@@ -657,6 +693,7 @@ defineExpose({
         @mouseleave="onMouseLeave($event)"
         @focusin="onFocusIn"
         @focusout="onFocusOut"
+        @mousedown="onRootMousedown"
         @pointerdown.capture="onPointerDownCapture"
         @pointercancel.capture="onPointerCancelCapture"
         @click.capture="onClickCapture"
