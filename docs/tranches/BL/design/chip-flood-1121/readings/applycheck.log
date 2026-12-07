@@ -1,0 +1,18 @@
+2026-12-07 06:25:53
+base: 0e7e12e release/11.2.1 at fb4c2e290, without docs/
+sha256 a0be17f933746e3dec49e4985ab092c0c0411bee008fbcf8eb1a2aa72378f310  chip-flood-1121/cure.patch
+sha256 9a96052662c1f1e3a6dc1fa2f42b270c1409109eee6f574e403bac0f0cbb497a  chip-flood-1121/rows-over-rings/0001-fix-chip-a-selected-Chip-s-flood-is-even-from-end-to.patch
+sha256 6ea3f53a41bca25c74b8dea5912beb066ad2fdeb8b2d24e58ce4752922ff9564  rings-1121/cure.patch
+sha256 6a3d937f86543e49f75010354b218a440efd80e0529808d30405d3808c63ecbc  sci70-1121/cure.patch
+sha256 fd6e66632ceefdbc27883e4c0618933f59bdecb8cc1981d14b727f5353f05c97  t17-1130/cure.patch
+row over the base: applies
+rings over the base: applies
+row, then rings: FAILS at rings-1121/cure.patch: error: patch failed: src/styles/glass/glass-chip.css:43
+rings, then row: FAILS at chip-flood-1121/cure.patch: error: patch failed: src/styles/glass/glass-chip.css:33
+rings, then the re-cut row: applies
+sci70-1121 over the base: applies
+row, then sci70-1121: applies
+sci70-1121, then row: applies
+t17-1130 over the base: FAILS at t17-1130/cure.patch: error: patch failed: CHANGELOG.md:1
+row, then t17-1130: FAILS at t17-1130/cure.patch: error: patch failed: CHANGELOG.md:1
+t17-1130, then row: FAILS at t17-1130/cure.patch: error: patch failed: CHANGELOG.md:1

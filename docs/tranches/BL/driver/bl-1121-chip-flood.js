@@ -1,6 +1,6 @@
 export const meta = {
   name: 'bl-1121-chip-flood',
-  description: 'the Chip flood row for 11.2.1: a selected Chip\'s flood reads even from end to end in dark as in light (Home Assistant, the owner\'s plant lights); build then adversarial critic, up to 2 rounds (Opus)',
+  description: 'the Chip flood row for 11.2.1: a selected Chip\'s flood reads even from end to end in dark as in light (Home Assistant, the owner\'s plant lights); build then adversarial critic, up to 3 rounds (Opus; round 3 added 2026-12-07 08:31)',
   phases: [{ title: 'Build' }, { title: 'Critic' }],
 }
 const GU = '/Users/mkbabb/Programming/glass-ui'
@@ -15,13 +15,14 @@ const FIX_SCHEMA = { type: 'object', properties: { model_id: { type: 'string' },
 const CRIT_SCHEMA = { type: 'object', properties: { model_id: { type: 'string' }, verdict: { type: 'string', enum: ['clean', 'holds after fixes', 'does not hold'] }, blocking: { type: 'array', items: { type: 'string' } }, summary: { type: 'string' }, notes: { type: 'array', items: { type: 'string' } } }, required: ['model_id', 'verdict', 'blocking', 'summary'] }
 const rounds = []
 let feedback = null
-for (let r = 1; r <= 2; r++) {
+for (let r = 1; r <= 3; r++) {
   const bl = 'chip-flood-build-' + r
   const fix = await agent(SID + '\n' + LAW + '\n\nYou are the BUILD seat (round ' + r + ') of glass-ui\'s Chip flood row for 11.2.1. Record folder: ' + DIR + '. If it holds partial work from an earlier attempt of this seat this round, read it first and continue it; keep what holds.\n' + BRIEF + (feedback ? '\n\nThe critic of the previous round found these blocking items; cure each at its root and record how:\n' + feedback : '') + RES(bl) + '\nReturn the schema.', { label: bl, phase: 'Build', model: 'opus', schema: FIX_SCHEMA })
   const cl = 'chip-flood-critic-' + r
   const crit = await agent(SID + '\n' + LAW + '\n\nYou are an independent ADVERSARIAL CRITIC of glass-ui\'s Chip flood row for 11.2.1. You did not write it. Record folder: ' + DIR + '. The brief the build seat worked to:\n' + BRIEF + '\n\nRead the record, LANDING.md and every patch in full. Apply the patches to your own git archive of the base and try to break them: each claim, each witness (does it bite on the base and hold on the cure, in Chromium and Playwright WebKit, light and dark, and under Reduce Motion where a motion is involved), each row\'s own edges, the patches it must stack with, semver (a new public name only where the brief allows one), regressions in consumers (each read-only from its origin/master), and the owner\'s laws (nothing changes instantly; no masking fallback; cure at the root; parsimony). Default to blocking when a claim is unread. Append your critique to ' + DIR + '/critique.md under a heading for round ' + r + ' and return the schema.' + RES(cl), { label: cl, phase: 'Critic', model: 'opus', schema: CRIT_SCHEMA })
   rounds.push({ build: fix && fix.summary, critic: crit })
-  if (!crit || crit.verdict === 'clean' || !(crit.blocking || []).length) break
-  feedback = (crit.blocking || []).join('\n')
+  const more = (args && args.more && args.more[r]) || ''
+  if (!crit || ((crit.verdict === 'clean' || !(crit.blocking || []).length) && !more)) break
+  feedback = [(crit.blocking || []).join('\n'), more].filter(Boolean).join('\n')
 }
 return { item: 'bl-1121-chip-flood', rounds }

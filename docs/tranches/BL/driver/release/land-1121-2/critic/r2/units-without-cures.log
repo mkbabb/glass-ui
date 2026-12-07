@@ -1,0 +1,9 @@
+     × defers the click of a capsule seat pressed where the pointer stood 40ms
+   × a press on text whose user-select is auto takes the value it inherits 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/custom/dock/GlassDock.click-integrity.test.ts > GlassDock click integrity — a capsule seat pressed as the dock opens > defers the click of a capsule seat pressed where the pointer stood
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+ FAIL  tests/components/custom/dock/GlassDock.press-focus.test.ts > a press on text whose user-select is auto takes the value it inherits
+AssertionError: auto under the dock's none: expected true to be false // Object.is equality
+ Test Files  2 failed (2)
+      Tests  2 failed | 14 passed (16)
