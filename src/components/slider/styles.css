@@ -119,14 +119,14 @@
    The floor sets the SHORT axis only, the block size of a horizontal slider and the
    inline size of a vertical one: the length is the site's, so a `min-w-*` it sets
    holds.
-   EACH END OF A RANGE IS A TARGET OF ITS OWN, as tall as the box: the thumb's own
-   `::after`, so a press on it is the thumb's and grabs that end. It reaches outward
-   only, the lower end's toward the start and the upper end's toward the end, so
-   neither covers the other's thumb: the run between the two thumbs stays the track's,
-   where a press takes the nearer end. The lower end reaches `p·(floor − H)` past its
-   thumb and the upper end `(1 − p)·(floor − H)`, so at the end of the travel the
-   target ends at the box's own end, and a slider adds no width to its page. It paints
-   nothing. */
+   EVERY THUMB IS A TARGET OF ITS OWN, the floor wide and as tall as the box, and it
+   paints nothing: the thumb's own `::after`, so a press on it is the thumb's and grabs
+   it where it is rather than moving it to the finger. It reaches `p·(floor − H)` before
+   the thumb and `(1 − p)·(floor − H)` after it, so it is centred on the thumb mid-travel
+   and, at either end of the travel, ends at the box's own end: a slider adds no width to
+   its page. The ends of a range reach toward each other the same way, so two ends set
+   close share some of their targets; there the press is the nearer end's (Slider.vue,
+   `nearestThumb`). */
 @media (pointer: coarse) {
     .glass-slider {
         --slider-target-floor: max(
@@ -146,44 +146,39 @@
         min-inline-size: var(--slider-target-floor);
     }
 
-    .glass-slider[data-range] .slider-thumb::after {
+    .glass-slider .slider-thumb::after {
         --slider-end-back: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop));
-        --slider-end-on: 0px;
+        --slider-end-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop));
         content: "";
         position: absolute;
     }
 
-    .glass-slider[data-range] .slider-thumb ~ .slider-thumb::after {
-        --slider-end-back: 0px;
-        --slider-end-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop));
-    }
-
-    .glass-slider[data-range]:not([data-orientation="vertical"]) .slider-thumb::after {
+    .glass-slider:not([data-orientation="vertical"]) .slider-thumb::after {
         inset-block: calc(-0.5 * var(--slider-end-slop));
     }
 
-    .glass-slider[data-range]:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb::after,
-    .glass-slider[data-range]:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb::after {
+    .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb::after,
+    .glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb::after {
         left: var(--slider-end-back);
         right: var(--slider-end-on);
     }
 
-    .glass-slider[data-range]:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb::after,
-    .glass-slider[data-range]:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb::after {
+    .glass-slider:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb::after,
+    .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb::after {
         right: var(--slider-end-back);
         left: var(--slider-end-on);
     }
 
-    .glass-slider[data-range][data-orientation="vertical"] .slider-thumb::after {
+    .glass-slider[data-orientation="vertical"] .slider-thumb::after {
         inset-inline: calc(-0.5 * var(--slider-end-slop));
     }
 
-    .glass-slider[data-range][data-orientation="vertical"]:not([data-inverted]) .slider-thumb::after {
+    .glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb::after {
         bottom: var(--slider-end-back);
         top: var(--slider-end-on);
     }
 
-    .glass-slider[data-range][data-orientation="vertical"][data-inverted] .slider-thumb::after {
+    .glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb::after {
         top: var(--slider-end-back);
         bottom: var(--slider-end-on);
     }
