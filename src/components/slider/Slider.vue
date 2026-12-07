@@ -230,6 +230,13 @@ let pressHost: HTMLElement | null = null;
 const HELD_EVENTS = ["pointermove", "pointerup", "pointercancel", "lostpointercapture"] as const;
 
 function onPress(event: PointerEvent): void {
+    // Only the main button takes a value, as for the grab: reka slides on any button, and
+    // after a right press in WebKit no release ever comes to end that slide. On a Mac a
+    // Control-click is the secondary click, and its context menu takes the release too.
+    if (event.button > 0 || (event.ctrlKey && /Mac|iPhone|iPad|iPod/.test(navigator.platform))) {
+        event.stopPropagation();
+        return;
+    }
     stopped.delete(event.pointerId);
     leftToPage = false;
     const finger = event.pointerType === "touch" || event.pointerType === "pen";
