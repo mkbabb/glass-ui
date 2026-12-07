@@ -63,6 +63,8 @@
         grid-auto-columns: 1fr;
         padding: var(--bouncy-track-trim);
         border-radius: var(--bouncy-track-radius);
+        /* A drag that starts on the strip selects none of its labels. */
+        user-select: none;
         /* The warm-glass quiet surface + the rim + the iOS-27
            sunken recess now live in the SHARED `.glass-capsule-track` register (the SFC
            composes it onto the pill track). The track is a thin warm-glass quiet capsule
