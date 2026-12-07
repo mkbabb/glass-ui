@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import "./styles.css";
 import { computed, useAttrs, type ButtonHTMLAttributes } from "vue";
+import { GripVertical } from "@lucide/vue";
 
 import { useSortableItemContext } from "./context";
 
@@ -30,6 +31,7 @@ const accessibleLabel = computed(
         :disabled="item.binding.disabled.value"
         :aria-label="accessibleLabel"
     >
-        <slot />
+        <!-- A bare handle shows the grip; a slotted glyph takes its place. -->
+        <slot><GripVertical class="sortable-handle__grip" aria-hidden="true" /></slot>
     </button>
 </template>

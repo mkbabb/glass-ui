@@ -187,6 +187,12 @@
             scale var(--spring-press-duration) var(--spring-press);
     }
 
+    /* The grip a bare handle shows. */
+    .sortable-handle__grip {
+        inline-size: var(--sortable-grip-glyph);
+        block-size: var(--sortable-grip-glyph);
+    }
+
     @media (hover: hover) {
         .sortable-handle:hover {
             color: var(--foreground);
