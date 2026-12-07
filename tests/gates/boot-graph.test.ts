@@ -155,8 +155,25 @@ const EAGER_SHELL_MODULES = [
 //
 //    SO: the byte ceiling is rebound to 495 KiB = 506,880 B, 300 B over the measured
 //    graph; the count is unchanged.
+//
+// ── [2026-12-07 · 11.2.1, focus rings, the Chip, a static dock, the Slider and Escape]
+//    495 -> 496 KiB.
+//
+//    MEASURED on a fresh `dist-demo/` of the committed tree: 57 + 1 = 58 files / 507,706 B,
+//    826 B past 495 KiB. Built after each group in turn, the 948 B come from: a press where
+//    a hover opened the dock under Reduce Motion and a finger's long press +105 (the race
+//    mark in the click guard both shell docks mount at boot), the focus rings and inks -8,
+//    the Chip, the static dock and the Slider's touch target 0 (stylesheets, or a Slider no
+//    shell part mounts), and one Escape per layer +851 (the hook every Select, Popover,
+//    menu, Command list and Tooltip takes, in the overlay chunk the shell's dock menus and
+//    tooltips load at boot). Each is behaviour the eager overlays and docks carry, not a
+//    new eager module, so no cut at the cause takes it out without undoing a fix; the
+//    routed cuts above stay the way to take bytes out.
+//
+//    SO: the byte ceiling is rebound to 496 KiB = 507,904 B, 198 B over the measured
+//    graph; the count is unchanged.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 495 * 1024;
+const MAX_EAGER_JS_BYTES = 496 * 1024;
 
 export interface BootGraphViolation {
     file: string;
