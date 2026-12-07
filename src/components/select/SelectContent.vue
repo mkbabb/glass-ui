@@ -17,7 +17,7 @@ export interface SelectContentEmits {
 </script>
 
 <script setup lang="ts">
-import { computed, shallowRef, useAttrs, watch } from "vue";
+import { computed, shallowRef, useAttrs, useId, watch } from "vue";
 import {
     injectSelectRootContext,
     SelectContent as RekaSelectContent,
@@ -85,7 +85,9 @@ const { sheet, layer: outsideLayer } = useOverlayOutside(
  * trigger, never the sheet. */
 const SHEET_GAP = 8;
 const EDGE = 16;
-const seat = shallowRef<{ seated: boolean; padTop: number; foot: number } | null>(null);
+const seat = shallowRef<{ seated: boolean; padTop: number; foot: number; name: string } | null>(
+    null,
+);
 const restingTrigger = () => restingAnchor(selectRoot?.triggerElement.value);
 watch(
     () => sheet.value && (selectRoot?.open.value ?? false),
@@ -99,10 +101,30 @@ watch(
             seated,
             padTop: shown && !seated ? Math.max(EDGE, trigger.bottom + SHEET_GAP) : EDGE,
             foot: seated ? Math.max(EDGE, trigger.top - SHEET_GAP) : height,
+            name: fieldName(selectRoot?.triggerElement.value),
         };
     },
     { flush: "sync", immediate: true },
 );
+
+/* A sheet covers the page the field sits in, its label often with it, so it says which
+ * field it sets: the trigger's own name, from `aria-label`, `aria-labelledby` or a
+ * `<label>` for it, set over the list and naming the listbox. A trigger with no name
+ * gets no line. */
+const nameId = useId();
+function fieldName(trigger: HTMLElement | null | undefined): string {
+    if (!trigger) return "";
+    const own = trigger.getAttribute("aria-label")?.trim();
+    if (own) return own;
+    const named = (trigger.getAttribute("aria-labelledby") ?? "")
+        .split(/\s+/)
+        .map((id) => (id ? trigger.ownerDocument.getElementById(id)?.textContent?.trim() : ""))
+        .filter(Boolean)
+        .join(" ");
+    if (named) return named;
+    return (trigger as HTMLButtonElement).labels?.[0]?.textContent?.trim() ?? "";
+}
+const sheetName = computed(() => (sheet.value ? (seat.value?.name ?? "") : ""));
 const viewportFoot = {
     getBoundingClientRect: () => {
         const width = document.documentElement.clientWidth;
@@ -218,6 +240,7 @@ const dock = useDockParticipation({
             :data-seated="sheet && seat?.seated ? '' : undefined"
             :data-plate="sheet ? 'firm' : undefined"
             :data-open-input="openInput?.input.value"
+            :aria-labelledby="sheetName ? nameId : undefined"
             :class="
                 cn(
                     'relative z-popover overflow-hidden text-popover-foreground glass-reveal',
@@ -231,6 +254,15 @@ const dock = useDockParticipation({
             @pointer-down-outside="onPointerDownOutside"
             @keydown="openInput?.mark('keyboard')"
         >
+            <div
+                v-if="sheetName"
+                :id="nameId"
+                aria-hidden="true"
+                data-slot="select-name"
+                class="menu__label"
+            >
+                {{ sheetName }}
+            </div>
             <SelectScrollButton direction="up" />
             <!-- The viewport is the scroll port AND the fade port: one element, so the
                  edge feather reads the SAME scroll state reka scrolls. Its inset and

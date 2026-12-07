@@ -423,6 +423,12 @@
     [data-slot="select-content"][data-form="sheet"][data-seated] {
         inline-size: var(--reka-popper-anchor-width);
     }
+    /* The sheet's line naming its field sits over the rows' text. */
+    [data-slot="select-name"] {
+        padding-block: 0.5rem 0.125rem;
+        padding-inline: calc(var(--overlay-viewport-inset) + 1.75rem)
+            calc(var(--overlay-viewport-inset) + 0.5rem);
+    }
     [data-slot="select-viewport"] [role="option"] {
         border-radius: var(--overlay-option-radius);
     }
