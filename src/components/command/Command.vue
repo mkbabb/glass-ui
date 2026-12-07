@@ -49,6 +49,14 @@ const attrs = useAttrs();
  * reach reka as "nobody is controlling this", which is the condition its own
  * passive `useVModel` checks. */
 const rootProps = computed(() => ({
+    /* The search term belongs to whoever types it. Reka writes the chosen value's
+     * text back into the input on two paths, both on by default: on select, and on
+     * the close a pick causes a millisecond later. Either one wrote over a host that
+     * had just cleared its own `v-model`, so an inline finder printed the choice
+     * twice. A palette filters and does not display its value, so both default off
+     * here; a host that wants the write-back passes either one, and `attrs` follows. */
+    resetSearchTermOnSelect: false,
+    resetSearchTermOnBlur: false,
     ...attrs,
     modelValue: props.modelValue,
     ...(props.open === undefined ? {} : { open: props.open }),

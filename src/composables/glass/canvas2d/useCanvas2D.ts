@@ -177,6 +177,8 @@ export function useCanvas2D(options: Canvas2DOptions): Canvas2DHandle {
                 if (ctx && hooks) hooks.render(ctx, now);
             },
             time: () => (hasWindow ? performance.now() : 0),
+            // `render` draws at the wall clock, so a pause parks the loop at once.
+            wallClock: true,
             // A Canvas2D field is perpetual motion — the consumer's own pointer/
             // ripple state lives in its closure, the substrate does not demand-gate
             // it. So the loop runs until something suspends it (the core's reduced-

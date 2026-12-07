@@ -8,16 +8,16 @@
    The `useDragMorph` consumer adds this class to the morph element while
    `dragging` is true (the SegmentedTabs indicator or DockLayerGroup travelling
    indicator). It is the visual "this is grabbable + grabbed"
-   affordance — the GRAB cursor + a sub-perceptual `--glass-specular` catch-light
-   lift + the `will-change: transform` compositor hint that promotes the lozenge
-   to its own layer for the 1:1 follow. It carries NO transform itself (the
+   affordance — the GRAB cursor + the `will-change: transform` compositor hint
+   that promotes the lozenge to its own layer for the 1:1 follow. No light rides
+   it (the block below). It carries NO transform itself (the
    offset + squish are the primitive's own `transform`/`--stretch` writes, the
    §6 compositor channels); this class only paints the affordance + the hint.
 
    The grab cursor sits on the morph element AT REST too (a draggable indicator
    reads grabbable before the grab), so `.glass-drag-grabbable` marks the rest
    affordance and `.glass-drag-lift` adds the grabbing state. PRM does not gate
-   the cursor/hint (they are not motion); the lift is a static specular nudge. */
+   the cursor/hint (they are not motion). */
 @layer components {
     .glass-drag-grabbable {
         cursor: grab;
@@ -29,23 +29,12 @@
         /* Promote to its own compositor layer for the 1:1 follow (the translate write
            is compositor-only; the hint keeps the plate off the main-thread paint). */
         will-change: transform;
-        /* NO catch-light rides this class, and the citation that said one did is gone with
-           the group it cited. BK #80 DELETED `glass/glass-capsule.css`'s
-           `.glass-capsule-hover:hover, .glass-drag-lift { --glass-specular }` step: the
-           host-level `--specular-intensity` write was doubly dead (registered
-           `inherits: false` at tokens/property-regs.css, AND glass/material.css declares
-           that property ON the `::before`), and its live replacement
-           `--glass-specular-intensity-hover` is declared on `.glass-capsule-hover:hover`
-           alone. `.glass-drag-lift` sits in no specular group now.
-           Nor does the state cohort rescue it. material.css's active rung keys on the
-           ATTRIBUTE `[data-dragging]` — which this class never sets (the library's sole
-           `data-dragging` writer is `sheet/SheetContent.vue`) — AND on a host class from
-           its `::before` list; the SegmentedTabs indicator carries `.glass-capsule`, which
-           is not in that list, so the host has no `::before` to light at all. A grabbed
-           lozenge therefore reads by cursor + geometry, deliberately. Giving it a gleam
-           means putting `.glass-capsule` into material.css's cohorts, which is the glass
-           register wave's row, not this file's. This block carries only the
-           grabbing-distinct bits (the grab cursor + the `will-change` hint). */
+        /* NO catch-light rides this class. No light follows the pointer on any glass
+           surface (glass/material.css), and the still state light there lights a rung,
+           a dock control or a glass Button that holds a state; the SegmentedTabs
+           indicator carries `.glass-capsule` alone, which is none of these, so a grabbed
+           lozenge reads by cursor and geometry, deliberately. This block carries only
+           the grabbing-distinct bits (the grab cursor + the `will-change` hint). */
     }
 
     /* ════════════════════════════════════════════════════════════════════════

@@ -38,14 +38,19 @@
        timeline, the spring-clocked coupled build). The rise lifts the bare
        --scroll-reveal-rise 6px to a perceptible SOTA build; the range-end is the
        reveal window (a touch tighter than the bare reveal so each section lands
-       crisply rather than dragging a long fade tail). The column-stagger delay is
-       the opt-in.scroll-cascade--columns grid-variant knob (
-       D14 — a range PERCENTAGE, NOT a time: it is ADDED to the `%` range-end and
+       crisply rather than dragging a long fade tail). The build rides the world
+       curve over that range, and the curve runs to its spring's 0.1 % horizon, so the
+       range is the curve's whole length: the build is seen to land at 45 % of the
+       entry, as before, and its last half percent runs on to 57 %. The
+       column-stagger delay is the opt-in .scroll-cascade--columns grid-variant
+       knob, a range PERCENTAGE, NOT a time: it is ADDED to the `%` range-end and
        scaled by the per-child `--col` index, so a `60ms` time would make the calc
-       invalid `% + ms`). */
+       invalid `% + ms`. It grows by the range's own factor, from 6 % to 7.6 %, so
+       column N plays its curve as it did and is seen to land where it did, at
+       45 % plus 6 % a column. */
     --scroll-cascade-rise: 1.25rem;
-    --scroll-cascade-range-end: 45%;
-    --scroll-cascade-column-stagger: 6%;
+    --scroll-cascade-range-end: 57%;
+    --scroll-cascade-column-stagger: 7.6%;
     /* TOP-LAYER (animations.css §TOP-LAYER). The `@starting-style` entry/exit
        grammar for native `<dialog>` / `[popover]` glass surfaces. The backdrop dim
        uses the house alpha-derivative `color-mix(in srgb, var(--background) Npct,
@@ -70,15 +75,15 @@
        + the `--vt-*` axes the `useViewTransition` substrate consumers (dock layer
        swap, a list verdict re-rank) tune their swap against. */
     --vt-duration: var(--duration-normal);
-    /* ONE iOS-spring vocabulary: every spring-flavored transition reads
-       a governed `--spring-*` register. The legacy apple-spring cubic-bezier
-       (+27.5% overshoot) was a SECOND authority beside the regen `--spring-*`
-       cohort; it is EXCISED. The default view transition is an ARRIVAL, so it maps
-       to `--spring-present` — the anchored materialization — and the VT
-       default + the cards/top-layer transitions share one spring primitive
-       (CPU + GPU sample the same curve). No cubic-bezier fallback seed survives —
-       the `linear()` spring degrades to `ease` where `linear()` is unsupported. */
-    --vt-ease: var(--spring-present);
+    /* The default view transition keeps its 0.3 s, now on the platform
+       bezier `--ease-apple`, which moves within a few hundredths of the present
+       spring as it played over those 0.3 s. The present curve runs to its spring's
+       0.1 % horizon, so over 0.3 s it would play that spring 1.65 times as fast; a
+       page that wants the spring sets the pair on its own clock,
+       `--vt-duration: var(--spring-present-duration)` and
+       `--vt-ease: var(--spring-present)`. The legacy apple-spring bezier
+       (+27.5% overshoot) stays excised: this one has none. */
+    --vt-ease: var(--ease-apple);
     --vt-rise: 8px;
 
     /* The dock layer-swap morph timing, minted ONCE so

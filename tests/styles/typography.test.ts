@@ -128,3 +128,22 @@ describe("italic is notation — the caption is upright, the math keeps its slan
             expect(utilityBody(utilities, name), name).toMatch(/font-style:\s*italic/);
     });
 });
+
+/* The caption step's 14px floor has two arms in tokens/light-dark.css. The touch arm sits in
+   the coarse block with every other touch token, so a page that inlines that block ahead of
+   the sheet (a critical-CSS slice that matches `@media (pointer: coarse)` exactly) still
+   floors a phone's captions; a combined `(pointer: coarse), (width < 768px)` query left such a
+   page at 12px. The width block adds the narrow mouse window. */
+describe("the caption floor's two arms", () => {
+    const tokens = readFileSync("src/styles/tokens/light-dark.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const rootIn = (prelude: string): string =>
+        tokens.match(new RegExp(`@media ${prelude}\\s*\\{\\s*:root\\s*\\{([^}]*)\\}`))?.[1] ?? "";
+
+    it("the coarse block carries the touch floor", () => {
+        expect(rootIn("\\(pointer: coarse\\)")).toMatch(/--type-caption-floor:\s*0\.875rem/);
+    });
+
+    it("the width block carries the narrow window's floor", () => {
+        expect(rootIn("\\(width < 768px\\)")).toMatch(/--type-caption-floor:\s*0\.875rem/);
+    });
+});

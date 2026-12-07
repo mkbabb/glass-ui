@@ -36,9 +36,9 @@
     /* Shared group class — consumers add `view-transition-class: gl-list-item` on
      * each tracked element plus a unique `view-transition-name` per element. */
     ::view-transition-group(.gl-list-item) {
-        /* The duration fallback rides the arrival row's OWN settle clock
-           (`--spring-present-duration`) so the default view transition plays at its
-           physical settle; a consumer still overrides via `--vt-duration`. */
+        /* The root sets the pair (`--vt-duration`, `--vt-ease`: 0.3 s on
+           `--ease-apple`, scroll-tokens.css); a page that unsets both gets the
+           present spring on its own clock. */
         animation-duration: var(--vt-duration, var(--spring-present-duration));
         animation-timing-function: var(--vt-ease, var(--spring-present));
     }
@@ -95,14 +95,16 @@
        no window in front of it for a world to sit behind. */
     html:active-view-transition-type(route)::view-transition-old(root),
     html:active-view-transition-type(route)::view-transition-new(root) {
-        animation-duration: var(--route-route-clock);
+        animation-duration: var(--route-route-fade-clock);
     }
 
-    /* ── The world, wherever a window travels. Its alpha rides the world clock in every
-       class that has one, which is what puts the world's finish after the foreground's. */
+    /* ── The world, wherever a window travels. Its alpha keeps the world row's length (the
+       fade clock, `motion-registers.css`), which the foreground's settle comes inside; its
+       recede rides the world clock itself, so the world's motion finishes after the
+       foreground's. */
     html:active-view-transition-type(zoom)::view-transition-old(root),
     html:active-view-transition-type(zoom)::view-transition-new(root) {
-        animation-duration: var(--route-world-clock);
+        animation-duration: var(--route-world-fade-clock);
     }
     html:active-view-transition-type(collapse)::view-transition-old(root),
     html:active-view-transition-type(collapse)::view-transition-new(root) {
@@ -116,7 +118,7 @@
        the alpha channel stays free for the conserved fade. */
     html:active-view-transition-type(zoom)::view-transition-old(root) {
         animation-name: gl-vt-route-out, gl-route-recede;
-        animation-duration: var(--route-world-clock), var(--route-world-clock);
+        animation-duration: var(--route-world-fade-clock), var(--route-world-clock);
         animation-timing-function: linear, var(--route-world-spring);
         animation-fill-mode: both, both;
     }
@@ -267,13 +269,13 @@
        the same selector the `.gl-list-item` group uses two rules below. */
     html:active-view-transition-type(zoom)::view-transition-old(gl-route-window):only-child {
         animation-name: gl-vt-route-out;
-        animation-duration: var(--route-world-clock);
+        animation-duration: var(--route-world-fade-clock);
         animation-timing-function: linear;
         animation-fill-mode: both;
     }
     html:active-view-transition-type(zoom)::view-transition-new(gl-route-window):only-child {
         animation-name: gl-vt-route-in;
-        animation-duration: var(--route-world-clock);
+        animation-duration: var(--route-world-fade-clock);
         animation-timing-function: linear;
         animation-fill-mode: both;
     }

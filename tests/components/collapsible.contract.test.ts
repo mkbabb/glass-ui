@@ -165,3 +165,48 @@ describe("Collapsible product contract", () => {
         expect(trigger.attributes("aria-controls")).toBe(content.attributes("id"));
     });
 });
+
+// A region mounted in either state does not animate; only a state change after mount
+// arms the keyframes. reka suppresses the mount animation of a region mounted open, but
+// not of a force-mounted closed one, which played its close on page load.
+describe("Collapsible — animates only on a change after mount", () => {
+    it("mounts closed and open un-armed, and arms on the first toggle", async () => {
+        for (const open of [false, true]) {
+            const wrapper = mountCollapsible(open);
+            await nextTick();
+            const content = () =>
+                document.querySelector<HTMLElement>('[data-slot="collapsible-content"]')!;
+            expect(content().hasAttribute("data-armed")).toBe(false);
+            await wrapper.get("button").trigger("click");
+            await nextTick();
+            expect(content().hasAttribute("data-armed")).toBe(true);
+            wrapper.unmount();
+            document.body.innerHTML = "";
+        }
+    });
+
+    it("runs no disclosure keyframe on a region that is not armed, in either motion setting", async () => {
+        const { readFileSync } = await import("node:fs");
+        const postcss = (await import("postcss")).default;
+        const root = postcss.parse(
+            readFileSync("src/components/_shared/disclosure/disclosure.css", "utf8"),
+        );
+        const gates: string[] = [];
+        const keyed: { selector: string; specificity: number }[] = [];
+        // Specificity in class/attribute/pseudo-class units; the sheet uses no ids.
+        const weight = (sel: string) => (sel.match(/\.[\w-]+|\[[^\]]+\]|:(?!not\()[\w-]+/g) ?? []).length;
+        root.walkRules((rule) => {
+            rule.walkDecls("animation-name", (d) => {
+                if (d.value === "none" && rule.selector.includes(":not([data-armed])"))
+                    gates.push(rule.selector);
+                else if (d.value.startsWith("disclosure"))
+                    keyed.push({ selector: rule.selector, specificity: weight(rule.selector) });
+            });
+        });
+        expect(gates).toHaveLength(1);
+        expect(keyed.length).toBeGreaterThan(0);
+        // The gate outranks every keyed rule, so source order and the media block
+        // cannot let a keyframe through.
+        for (const k of keyed) expect(weight(gates[0]!)).toBeGreaterThan(k.specificity);
+    });
+});

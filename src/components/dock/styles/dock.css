@@ -133,10 +133,10 @@
            `--glass-border-floating`, by t (`--_dock-edge-lerp`). The library writes
            both tokens as relative colours of `--foreground` (tokens/glass.css), since
            a mix whose two arms are both translucent mixes kills the page in
-           Playwright WebKit. A held or static dock paints both ends in
-           `--glass-border-floating` (morph.css, adaptive-legibility.css) and sets the
-           lerp to that token alone, so a host's translucent mix there is never mixed
-           with itself.
+           Playwright WebKit. A held dock paints both ends in `--glass-border-floating`
+           (morph.css) and a static one in `--glass-border-dock`
+           (adaptive-legibility.css), each setting the lerp to that token alone, so a
+           host's translucent mix there is never mixed with itself.
 
            A host colours either end with `--dock-plate-expanded-border` or
            `--dock-plate-collapsed-border`. The library declares neither, so with

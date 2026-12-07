@@ -131,6 +131,14 @@ export const TRANSITION_MS: Record<BlobMood, number> = {
 /** Idle timeout (ms of no pointer) after which the blob drifts to `sleepy`. */
 export const IDLE_SLEEP_MS = 6000;
 
+/**
+ * The palette's ease, in ms: each frame closes 1 - exp(-dt / PALETTE_EASE_MS) of the gap
+ * between the colour it paints and the colour it was given, so a new colour settles in
+ * about three of these. A frame's dt is held to one 30 Hz frame, so no frame moves it
+ * more than a fifth of the way.
+ */
+export const PALETTE_EASE_MS = 160;
+
 // ── pointer click-impulse spring (consumed by composables/useBlobPointer.ts) ──
 // The one-shot UNDERDAMPED harmonic oscillator a click kicks: omega sets the ring
 // frequency, zeta < 1 the bounce. Integrated semi-implicit (symplectic) Euler.

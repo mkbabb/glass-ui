@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const css = readFileSync(resolve(process.cwd(), "src/components/dock/styles/morph.css"), "utf8");
-const PERSISTENT = ".glass-dock.collapsed:has(.dock-layer--summary:empty) .dock-persistent";
+const PERSISTENT = ".glass-dock.collapsed[data-summary=\"empty\"] .dock-persistent";
 
 describe("the collapsed dock's progress rim", () => {
     it("is not centred with the pill's glyph", () => {

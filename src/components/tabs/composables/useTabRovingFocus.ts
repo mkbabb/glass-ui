@@ -2,6 +2,86 @@ import { computed, ref, watch } from "vue";
 import type { ComputedRef, Ref } from "vue";
 import type { SelectionValue } from "../../_shared/selection";
 
+const SCROLLS = new Set(["auto", "scroll", "overlay"]);
+
+/**
+ * Scroll `item` into view in its nearest scroll container, and nothing past it. That is
+ * the nearest ancestor that scrolls on either axis (its overflow there is `auto`,
+ * `scroll` or `overlay`, and its content is larger than its box), or the page's scroller
+ * when none does. A strip with a run of its own scrolls that run; a strip that wraps, or
+ * runs on in a pane or the page, scrolls the pane or the page. The walk crosses shadow
+ * roots, and it ends at a fixed surface, since no scroller past one moves it. Each axis
+ * the container scrolls on moves by the least distance that shows the whole item inside
+ * the container's `scroll-padding`, and only if part of the item is hidden, so an item
+ * already in view moves nothing. `scrollIntoView` would scroll every scroller around the
+ * item, the page included.
+ */
+export function revealInScroller(item: HTMLElement): void {
+    const doc = item.ownerDocument;
+    const page = doc.scrollingElement ?? doc.documentElement;
+    // The body's overflow passes to the page when the root's is visible on both axes, so
+    // the body is then the page and the walk ends there. Otherwise the body keeps its own
+    // overflow and is tested as any element: a page may scroll on the body.
+    const root = getComputedStyle(doc.documentElement);
+    const bodyIsPage = root.overflowX === "visible" && root.overflowY === "visible";
+    let box: Element = page;
+    for (
+        let el = layoutParent(item);
+        el && el !== page && !(el === doc.body && bodyIsPage);
+        el = layoutParent(el)
+    ) {
+        const { overflowX, overflowY, position } = getComputedStyle(el);
+        if (
+            (SCROLLS.has(overflowX) && el.scrollWidth > el.clientWidth) ||
+            (SCROLLS.has(overflowY) && el.scrollHeight > el.clientHeight)
+        ) {
+            box = el;
+            break;
+        }
+        if (position === "fixed") return;
+    }
+    const style = getComputedStyle(box);
+    // The page takes its overflow from the root, or from the body when the root's is
+    // visible; a held axis (glass's scroll lock, a site's `overflow-x: hidden`) stays.
+    const view = box !== page ? style : bodyIsPage ? getComputedStyle(doc.body) : root;
+    const moves = (overflow: string) =>
+        box === page ? overflow !== "hidden" && overflow !== "clip" : SCROLLS.has(overflow);
+    const frame = box === page ? null : box.getBoundingClientRect();
+    const x0 = frame ? frame.left + box.clientLeft : 0;
+    const y0 = frame ? frame.top + box.clientTop : 0;
+    const w = box.clientWidth;
+    const h = box.clientHeight;
+    const pad = (value: string, size: number) =>
+        value.endsWith("%") ? (parseFloat(value) / 100) * size : parseFloat(value) || 0;
+    const rect = item.getBoundingClientRect();
+    const left = moves(view.overflowX)
+        ? nearest(
+              rect.left - x0 - pad(style.scrollPaddingLeft, w),
+              rect.right - x0 - w + pad(style.scrollPaddingRight, w),
+          )
+        : 0;
+    const top = moves(view.overflowY)
+        ? nearest(
+              rect.top - y0 - pad(style.scrollPaddingTop, h),
+              rect.bottom - y0 - h + pad(style.scrollPaddingBottom, h),
+          )
+        : 0;
+    if (left !== 0 || top !== 0) box.scrollBy({ left, top });
+}
+
+/** The box an element is laid out in: its slot, its parent, or its shadow root's host. */
+function layoutParent(el: Element): Element | null {
+    return el.assignedSlot ?? el.parentElement ?? (el.getRootNode() as ShadowRoot).host ?? null;
+}
+
+/** The least move along one axis that shows a box standing `start` past the port's
+ *  start edge (below 0 when hidden there) and `end` past its end edge (above 0 when
+ *  hidden there): none when the box is in view, or when it covers the whole port. */
+function nearest(start: number, end: number): number {
+    if (start < 0 === end > 0) return 0;
+    return start < 0 ? Math.max(start, end) : Math.min(start, end);
+}
+
 /**
  * The minimal roving option shape reads only `value` + `disabled`, decoupling it
  * from `SegmentedTabOption` so the shared
@@ -118,11 +198,19 @@ export function useTabRovingFocus<V extends SelectionValue = string>(
         return idx === tabstopIndex.value ? 0 : -1;
     }
 
+    // The browser's own reveal of a focused element scrolls every scroller around it,
+    // the page included, so the focus move scrolls nothing and the item is revealed in
+    // its nearest scroll container. Manual activation moves focus without a select, so
+    // the reveal belongs here as well as to the select.
     function focusOption(idx: number) {
         const option = stripOptions.value[idx];
         if (!option || option.disabled) return;
         focusedIndex.value = idx;
-        buttonRefs.value[idx]?.focus();
+        const button = buttonRefs.value[idx];
+        if (button) {
+            button.focus({ preventScroll: true });
+            revealInScroller(button);
+        }
         if (activation.value === "automatic") select(option.value, idx);
     }
 

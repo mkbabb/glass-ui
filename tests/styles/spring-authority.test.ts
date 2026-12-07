@@ -251,7 +251,7 @@ describe("G-SPRING-ONE-JOB · the clock-fence arm — a spring owns its own cloc
         const map = new Map<string, SpringPresetName>();
         for (const { text } of sources) {
             for (const m of text.matchAll(
-                /(--[a-z0-9-]+):\s*var\(--spring-([a-z]+)-(?:exit-)?duration\)\s*;/g,
+                /(--[a-z0-9-]+):\s*var\(--spring-([a-z]+)-duration\)\s*;/g,
             )) {
                 map.set(m[1], m[2] as SpringPresetName);
             }
@@ -274,7 +274,9 @@ describe("G-SPRING-ONE-JOB · the clock-fence arm — a spring owns its own cloc
                     if (!TIMEISH.test(leg)) continue;
                     // The indirection resolves to the interactive-spatial default row.
                     const row = direct ? direct[1] : "press";
-                    const own = new RegExp(`var\\(--spring-${row}-(?:exit-)?duration\\)`);
+                    // An exit clock is not the curve's own: the curve runs to its spring's
+                    // horizon, so over the shorter exit clock it plays the spring faster.
+                    const own = new RegExp(`var\\(--spring-${row}-duration\\)`);
                     const viaAlias = [...leg.matchAll(/var\((--[a-z0-9-]+)\)/g)].some(
                         (m) => alias.get(m[1]) === row,
                     );
@@ -297,6 +299,16 @@ describe("G-SPRING-ONE-JOB · the clock-fence arm — a spring owns its own cloc
             {
                 path: "planted.css",
                 text: ".x { transition: width var(--duration-fast) var(--spring-dock); }",
+            },
+        ];
+        expect(fenceViolations(planted)).toHaveLength(1);
+    });
+
+    it("bite: a row's exit clock beside its own curve is caught", () => {
+        const planted = [
+            {
+                path: "planted.css",
+                text: ".x { transition: opacity var(--spring-press-exit-duration) var(--spring-press); }",
             },
         ];
         expect(fenceViolations(planted)).toHaveLength(1);

@@ -45,6 +45,7 @@ describe("GlassDock expandOn", () => {
         const w = mountDock();
         expect(isExpanded(w)).toBe(false);
         await w.trigger("mouseenter");
+        await w.trigger("pointermove", { screenX: 5, screenY: 5 });
         vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
         await nextTick();
         expect(isExpanded(w)).toBe(true);
@@ -53,6 +54,7 @@ describe("GlassDock expandOn", () => {
     it("press: a hover dwell and focus inside do not open it", async () => {
         const w = mountDock({ expandOn: "press" });
         await w.trigger("mouseenter");
+        await w.trigger("pointermove", { screenX: 5, screenY: 5 });
         vi.advanceTimersByTime(HOVER_INTENT_MS + 500);
         await nextTick();
         expect(isExpanded(w)).toBe(false);

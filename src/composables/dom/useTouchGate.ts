@@ -25,7 +25,9 @@ function onGlobalTouchStartShared(event: TouchEvent): void {
     for (const proxy of gateRegistry) {
         if (!proxy.isActive()) continue;
         const el = proxy.controlEl();
-        if (el && !el.contains(event.target as Node)) {
+        // The composed path: a touch inside a shadow root reaches `document` retargeted
+        // to its outermost host, which the control does not contain.
+        if (el && !event.composedPath().includes(el)) {
             proxy.deactivate();
         }
     }

@@ -44,9 +44,10 @@ import { useOptionalDockContext } from "./dockContext";
  *
  * The release window is window-scoped `pointerup`/`pointercancel`: reka
  * `setPointerCapture`-retargets the move/up to the captured element, which
- * bubbles to `window`, so a release anywhere ends the hold. The touch parity
- * folds onto the SAME single acquire — one owner, one acquire path (no second
- * hold path, no parallel `touchGate` watch).
+ * bubbles to `window`, so a release anywhere ends the hold. It is the release of
+ * the pointer that took the hold: another finger's lift is not this press's end.
+ * The touch parity folds onto the SAME single acquire — one owner, one acquire
+ * path (no second hold path, no parallel `touchGate` watch).
  *
  * DI: consumes the EXISTING typed `DockContext` via `useOptionalDockContext()`
  * through the `keepOpen` and `release` pair. A control rendered OUTSIDE a
@@ -111,29 +112,58 @@ export function useDockHold(
 
     const release = token.release;
 
+    // The pointer whose press took the hold. A hold taken from a `touchstart` (no
+    // pointer id), and a release with no id, end as before: at any release.
+    let owner: number | null = null;
+    const pointerOf = (event: Event): number | null => {
+        const id = (event as Partial<PointerEvent>).pointerId;
+        return typeof id === "number" ? id : null;
+    };
+
     // Window-scoped release: reka retargets the captured pointer's up/cancel to
     // the captured element, which bubbles to `window` — so a release wherever the
     // gesture ends still fires. Installed once on the first press, removed on the
     // matching release (kept off `window` at rest).
-    function onWindowRelease(): void {
+    function onWindowRelease(event: Event): void {
+        const id = pointerOf(event);
+        if (owner !== null && id !== null && id !== owner) return;
+        owner = null;
         release();
         if (typeof window === "undefined") return;
         window.removeEventListener("pointerup", onWindowRelease);
         window.removeEventListener("pointercancel", onWindowRelease);
         window.removeEventListener("blur", onWindowRelease);
+        window.removeEventListener("contextmenu", onWindowMenu, true);
     }
 
-    function onPress(): void {
+    // A context menu takes the press's release (WebKit sends none after it, for a
+    // Control-click as for a right press), so its opening ends the hold. A page that
+    // cancels it opens no menu and the release still comes, so the event is read once its
+    // dispatch is over, after the page's own handlers.
+    function onWindowMenu(event: Event): void {
+        setTimeout(() => {
+            if (!event.defaultPrevented) onWindowRelease(event);
+        }, 0);
+    }
+
+    function onPress(event: Event): void {
+        // Only a primary press is the hand, as for the slider's own grab. A `touchstart`
+        // has no button.
+        if (((event as Partial<PointerEvent>).button ?? 0) !== 0) return;
+        const free = !held.value;
         acquire();
+        if (free && held.value) owner = pointerOf(event);
         if (typeof window === "undefined") return;
         // Idempotent re-add: removing first avoids a duplicate listener if a press
         // re-fires before a release (e.g. a touch then a synthesized pointer).
         window.removeEventListener("pointerup", onWindowRelease);
         window.removeEventListener("pointercancel", onWindowRelease);
         window.removeEventListener("blur", onWindowRelease);
+        window.removeEventListener("contextmenu", onWindowMenu, true);
         window.addEventListener("pointerup", onWindowRelease);
         window.addEventListener("pointercancel", onWindowRelease);
         window.addEventListener("blur", onWindowRelease);
+        window.addEventListener("contextmenu", onWindowMenu, true);
     }
 
     let host: HTMLElement | null = null;
@@ -159,6 +189,7 @@ export function useDockHold(
             window.removeEventListener("pointerup", onWindowRelease);
             window.removeEventListener("pointercancel", onWindowRelease);
             window.removeEventListener("blur", onWindowRelease);
+            window.removeEventListener("contextmenu", onWindowMenu, true);
         }
         release();
     });

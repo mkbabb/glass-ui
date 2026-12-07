@@ -367,6 +367,28 @@ describe("createWebGPUCanvas — the async device-acquisition prelude", () => {
         handle.dispose();
     });
 
+    it("keeps a pause made before the device resolves across the pipeline probe", async () => {
+        const canvas = makeCanvas(() => null);
+        stubWebGPU(canvas);
+        let frames = 0;
+        const handle = createWebGPUCanvas(canvas, {
+            dprPolicy: 1,
+            setup: () => ({
+                frame: () => void (frames += 1),
+                shouldContinue: () => true,
+                resize: vi.fn(),
+            }),
+        });
+        handle.suspend("manual");
+        await handle.armAsync();
+        // Paused: one held frame at most, then nothing, however many frames pass.
+        expect(pumpFrames(() => frames, 20)).toBeLessThanOrEqual(1);
+        expect(pumpFrames(() => frames, 20)).toBe(0);
+        handle.resume("manual");
+        expect(pumpFrames(() => frames, 20)).toBeGreaterThan(10);
+        handle.dispose();
+    });
+
     it("a no-adapter init failure REJECTS with the typed WebGPUInitError + does NOT fire onInitError", async () => {
         // The D8' close: a no-adapter host is a RECOGNIZED substrate decision the picker
         // handles — NOT a contract violation. The leaf rejects with the typed signal
@@ -507,6 +529,69 @@ describe("createGpuSubstrate — the try-WebGPU-then-rebuild-WebGL2 picker", () 
             error: "shader setup failed",
         });
         expect(gpuContext.unconfigure).toHaveBeenCalledOnce();
+    });
+
+    // A pause its owner makes before arm reaches only the WebGPU leaf, which the fall
+    // disposes; the net built on the fall holds it too.
+    async function fallen(
+        shouldContinue: () => boolean,
+        reasons: Array<"manual" | "off-screen-io">,
+    ) {
+        vi.stubGlobal("navigator", {
+            gpu: {
+                requestAdapter: vi.fn(async () => null),
+                getPreferredCanvasFormat: vi.fn(() => "bgra8unorm"),
+            },
+        });
+        const glStub = { getExtension: () => null } as unknown as WebGL2RenderingContext;
+        const canvas = makeCanvas((id) => (id === "webgl2" ? glStub : null));
+        const drawn = { frames: 0 };
+        const hooks = () => ({
+            frame: () => void (drawn.frames += 1),
+            shouldContinue,
+            resize: vi.fn(),
+        });
+        const substrate = createGpuSubstrate(canvas, {
+            dprPolicy: 1,
+            setupWGPU: hooks,
+            setupGL: hooks,
+        });
+        for (const reason of reasons) substrate.suspend(reason);
+        await substrate.armAsync();
+        expect(substrate.backend).toBe("webgl2");
+        return { substrate, drawn };
+    }
+
+    it("plays a surface mounted paused on the WebGL2 net it fell to", async () => {
+        // As the Blob drives it: its own pause gates its frames, and the substrate is
+        // suspended before armAsync.
+        let paused = true;
+        const { substrate, drawn } = await fallen(() => !paused, ["manual"]);
+        expect(pumpFrames(() => drawn.frames, 30)).toBeLessThanOrEqual(1);
+        paused = false;
+        substrate.resume("manual");
+        expect(pumpFrames(() => drawn.frames, 30)).toBeGreaterThan(10);
+        substrate.dispose();
+    });
+
+    it("holds a pause made before arm on the WebGL2 net it fell to", async () => {
+        // A surface with no pause of its own, as the Aurora is.
+        const { substrate, drawn } = await fallen(() => true, ["manual"]);
+        expect(pumpFrames(() => drawn.frames, 30)).toBeLessThanOrEqual(1);
+        substrate.resume("manual");
+        expect(pumpFrames(() => drawn.frames, 30)).toBeGreaterThan(10);
+        substrate.dispose();
+    });
+
+    it("holds every reason its owner set before arm on the WebGL2 net it fell to", async () => {
+        // Paused, and parked off screen by its own observer (the Aurora's off-screen-io).
+        const { substrate, drawn } = await fallen(() => true, ["manual", "off-screen-io"]);
+        expect(pumpFrames(() => drawn.frames, 30)).toBe(0);
+        substrate.resume("manual");
+        expect(pumpFrames(() => drawn.frames, 30)).toBe(0);
+        substrate.resume("off-screen-io");
+        expect(pumpFrames(() => drawn.frames, 30)).toBeGreaterThan(10);
+        substrate.dispose();
     });
 });
 

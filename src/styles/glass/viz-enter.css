@@ -30,7 +30,7 @@
     .viz-mark,
     .viz-bar,
     .viz-ripple {
-        --viz-stagger: min(var(--motion-stagger-default), var(--spring-panel-duration) / var(--viz-n, 1));
+        --viz-stagger: min(var(--motion-stagger-default), var(--duration-slow) * var(--motion-tempo) / var(--viz-n, 1));
     }
 
     @media (prefers-reduced-motion: no-preference) {

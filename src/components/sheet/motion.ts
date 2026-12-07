@@ -9,22 +9,49 @@ export type SidePlacement = Exclude<Placement, "center">;
 
 /**
  * The side sheet's slide as a CSS `translate` LONGHAND value ("<lp> <lp>").
- * `p`: 0 = mounted at rest, 1 = one own-dimension offscreen along the anchored
- * axis. This is a `translate` longhand, NOT a `transform` function —
- * `translateX()`/`translateY()` are invalid as a `translate` value and paint
+ * `p`: 0 = mounted at rest, 1 = wholly past the anchored edge: one own-dimension and
+ * `gap`, the px between the box at rest and that edge (`sheetEdgeGap`), so a sheet set
+ * in from its edge leaves wholly. This is a `translate` longhand, NOT a `transform`
+ * function — `translateX()`/`translateY()` are invalid as a `translate` value and paint
  * nothing (R1). `p` is left unclamped so the spring's overshoot IS the settle.
  */
-export function sheetSlideTransform(placement: SidePlacement, p: number): string {
+export function sheetSlideTransform(placement: SidePlacement, p: number, gap = 0): string {
+    const off = gap > 0 ? `calc(${p} * (100% + ${gap}px))` : `${p * 100}%`;
+    const back = gap > 0 ? `calc(${-p} * (100% + ${gap}px))` : `${-p * 100}%`;
     switch (placement) {
         case "right":
-            return `${p * 100}% 0`; // p=1 → "100% 0"   off the right edge
+            return `${off} 0`; // p=1 → "100% 0"   off the right edge
         case "left":
-            return `${-p * 100}% 0`; // p=1 → "-100% 0"  off the left edge
+            return `${back} 0`; // p=1 → "-100% 0"  off the left edge
         case "bottom":
-            return `0 ${p * 100}%`; // p=1 → "0 100%"   off the bottom edge
+            return `0 ${off}`; // p=1 → "0 100%"   off the bottom edge
         case "top":
-            return `0 ${-p * 100}%`; // p=1 → "0 -100%"  off the top edge
+            return `0 ${back}`; // p=1 → "0 -100%"  off the top edge
     }
+}
+
+/**
+ * The px between a sheet's box at rest and the viewport edge it leaves by: 0 for a sheet
+ * flush with its edge, a site's inset for one set in from it. Read off the laid-out box
+ * with its slide and shear lifted for the read. The right edge is the page's, inside a
+ * scrollbar that takes room, as a fixed box's `right: 0` is.
+ */
+export function sheetEdgeGap(el: HTMLElement, placement: SidePlacement): number {
+    const { translate, transform } = el.style;
+    el.style.translate = "none";
+    el.style.transform = "none";
+    const r = el.getBoundingClientRect();
+    el.style.translate = translate;
+    el.style.transform = transform;
+    const px =
+        placement === "right"
+            ? document.documentElement.clientWidth - r.right
+            : placement === "left"
+              ? r.left
+              : placement === "bottom"
+                ? window.innerHeight - r.bottom
+                : r.top;
+    return Math.max(0, Math.round(px * 100) / 100);
 }
 
 /**
@@ -67,4 +94,16 @@ const SCRIM_DETENT_SPAN = 0.44;
  */
 export function scrimDetentOpacity(t: number): number {
     return SCRIM_DETENT_FLOOR + SCRIM_DETENT_SPAN * Math.min(1, Math.max(0, t));
+}
+
+/**
+ * The detent law on the way in and the way out: below `floor` the scrim scales with `t`
+ * down to 0, so it fades in as the sheet rises from its edge and out as it leaves, and
+ * is never mounted or unmounted at the law's floor. At and above `floor`, and wherever
+ * `floor` is 0, it is the law.
+ */
+export function scrimDetentRamp(t: number, floor: number): number {
+    const law = scrimDetentOpacity(t);
+    if (floor <= 0) return law;
+    return law * Math.min(1, Math.max(0, t) / floor);
 }

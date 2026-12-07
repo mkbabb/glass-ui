@@ -51,10 +51,12 @@
            1 1. A consumer driving useLiquidFlex writes --lq-stretch-x/-y live. */
         --lq-stretch-x: 1.06;
         --lq-stretch-y: 0.945;
-        /* The register's OWN clock — the 1/φ overlap stagger keys off THIS so the
-           "launch beat N+1 as beat N hits 62%" holds on the CEL register's clock too
-           rather than being hardcoded to any one duration token. */
-        --lq-enter-duration: var(--spring-present-duration);
+        /* The register's beat: the `present` spring's seen settle, scaled by
+           `--motion-tempo`. The 1/φ overlap stagger keys off THIS, and so do the beziers
+           that ride it (the display arm, the CEL register), so "launch beat N+1 as beat
+           N hits 62%" holds on each of them. The base spring reads its own clock (below),
+           which is the curve's horizon and runs until the spring is within 0.1 %. */
+        --lq-enter-duration: calc(var(--duration-fast) * var(--motion-tempo));
     }
 
     /* ── Base register (the graceful floor, on the anchored-entrance spring) ──
@@ -63,11 +65,11 @@
        longhand (the rise) — NO `transform:` shorthand. */
     @media (prefers-reduced-motion: no-preference) {
         .liquid-enter {
-            animation: gl-liquid-enter var(--lq-enter-duration) var(--spring-present)
+            animation: gl-liquid-enter var(--spring-present-duration) var(--spring-present)
                 both;
-            /* The 1/φ overlap — the per-beat delay is the spring settle × 1/φ ≈ 0.618,
-               so beat N+1 launches as beat N reaches ~62% (Disney follow-through /
-               overlap; the golden proportion). Keyed off THIS register's own clock. */
+            /* The 1/φ overlap — the per-beat delay is the beat × 1/φ ≈ 0.618, so beat
+               N+1 launches as beat N reaches ~62% (Disney follow-through / overlap; the
+               golden proportion). Keyed off THIS register's beat. */
             animation-delay: calc(
                 var(
                     --lq-enter-step,
@@ -80,6 +82,7 @@
         /* Display type arrives with gravity and no bounce because a heading must not
            overshoot. The fade and decongest channels still ride the recipe. */
         .liquid-enter.is-display {
+            animation-duration: var(--lq-enter-duration);
             animation-timing-function: var(--ease-out);
         }
 
@@ -106,10 +109,10 @@
 
     /* ── CEL register (`.is-cel`, the audacious cartoon-technicolor upgrade) ──
        The cel-slam punch cannot come from
-       ease-overshoot across the narrow `scale: 0.94→1` span (a 0.06 span × a 1.22
-       ease-peak yields only ~1.3% absolute punch). The punch MUST live in EXPLICIT
-       keyframe STOPS (a 3-stop arc); `--ease-cartoon-punch` (the shipped loud
-       `linear()`) adds the anticipation dip + extra overshoot ON TOP. Same
+       ease-overshoot across the narrow `scale: 0.94→1` span. The punch MUST live in
+       EXPLICIT keyframe STOPS (a 3-stop arc), and `--ease-out` times each leg between
+       them on the entrance's own short clock. A spring curve would play once per leg,
+       far faster than its spring. Same
        `scale:`/`translate:` LONGHAND discipline — NO `transform:` shorthand.
 
        The arc: ANTICIPATION (sink + squish DOWN) → PUNCH (lift + stretch UP) →
@@ -117,8 +120,7 @@
        (weight 0) flattens the whole arc to the fade in ONE assignment. */
     @media (prefers-reduced-motion: no-preference) {
         .liquid-enter.is-cel {
-            animation: gl-cel-slam var(--lq-enter-duration)
-                var(--ease-cartoon-punch, var(--spring-present)) both;
+            animation: gl-cel-slam var(--lq-enter-duration) var(--ease-out) both;
         }
 
         @keyframes gl-cel-slam {
@@ -172,8 +174,7 @@
     }
     @media (prefers-reduced-motion: no-preference) {
         .liquid-enter.is-cel > .cartoon-cast {
-            animation: gl-cast-lag var(--lq-enter-duration)
-                var(--ease-cartoon-punch, var(--spring-present)) both;
+            animation: gl-cast-lag var(--lq-enter-duration) var(--ease-out) both;
             /* the LATE arrival — the shadow trails the cel a beat behind */
             animation-delay: calc(0.006s + 0.06s * var(--motion-weight, 0.618));
         }
@@ -207,10 +208,9 @@
    Under `prefers-reduced-motion: reduce` the entrance keeps the FADE and drops the
    transform + squish + bounce + blur + stagger + cast in ONE arm (opacity is not a
    vestibular trigger). One calm paint on the short clock, delay → 0. This mirrors the
-   `.glass-reveal` PRM precedent. The shipped `--ease-cartoon-punch`
-   already re-aliases to `--ease-standard` under reduce (scheme-motion.css) and
-   `--motion-weight → 0` zeroes the arc — this carve is the belt-and-suspenders floor
-   that also drops the keyframe channels outright. */
+   `.glass-reveal` PRM precedent. `--motion-weight → 0` already zeroes the arc; this
+   carve is the belt-and-suspenders floor that also drops the keyframe channels
+   outright. */
 @layer components {
     @media (prefers-reduced-motion: reduce) {
         .liquid-enter,

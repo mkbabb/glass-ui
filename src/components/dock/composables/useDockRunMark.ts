@@ -1,7 +1,7 @@
 // The run's ACTIVE MARK — one selected plate per navigation run, gliding between seats.
 //
 // A run used as navigation marks its destination with `aria-current` (RouterLink sets it
-// natively; `useDockRun.openIndexOf` and run.css's open seat read the same predicate).
+// natively) on one of its seats (`DESTINATION`, below).
 // Each seat used to paint its own selected plate, so a change of destination cut: one
 // plate vanished and another appeared. This composable paints ONE plate for the run (the
 // inert `.dock-run-mark` element the run renders while `marked`, run.css) and moves it
@@ -42,7 +42,7 @@
 
 import { onMounted, onUnmounted, readonly, ref, type Ref } from "vue";
 
-import { DOCK_SPRING } from "../constants";
+import { DOCK_SEAT_ATTR, DOCK_SPRING } from "../constants";
 import { useDockSpring } from "./useDockSpring";
 
 export interface UseDockRunMarkOptions {
@@ -59,6 +59,13 @@ export function isRunSeat(el: Element): boolean {
 }
 
 const CURRENT = '[aria-current]:not([aria-current="false"])';
+
+/** Where the run's destination stands: a current child of the run, or a declared seat
+ * anywhere in the run (a `DockControl` in a site's group or a layer) that is current or holds
+ * the current element. A composite the seat rule leaves undeclared (a pager, a step list) is
+ * no seat and keeps its own marker; one a site declares is a seat like any other. */
+const SEAT = `[${DOCK_SEAT_ATTR}]`;
+const DESTINATION = `:scope > ${CURRENT}, ${SEAT}${CURRENT}, :scope ${SEAT} ${CURRENT}`;
 
 interface Box {
     x: number;
@@ -77,9 +84,9 @@ function insideOwnScroller(el: HTMLElement, run: HTMLElement): boolean {
     return false;
 }
 
-/** The run's destination: the first rendered `aria-current` element on its coordinates. */
+/** The run's destination: the first rendered `DESTINATION` on its coordinates. */
 function destinationOf(run: HTMLElement): HTMLElement | null {
-    for (const el of run.querySelectorAll<HTMLElement>(CURRENT)) {
+    for (const el of run.querySelectorAll<HTMLElement>(DESTINATION)) {
         if (el.getClientRects().length === 0) continue;
         return insideOwnScroller(el, run) ? null : el;
     }

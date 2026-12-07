@@ -92,6 +92,26 @@ let seededInitialValue: GlobalColorSchema | undefined;
 let seededStorageKey: string | undefined;
 
 /** Single shared dark mode instance — avoids multiple useDark() watchers racing on classList. */
+/* THE SCHEME FLIP IS MARKED for the frame it paints in: `data-glass-scheme-flip` on
+   `<html>`, set with the class change and removed two frames later. One frame would not
+   do: the class changes in Vue's post flush, and the next frame's animation callbacks
+   run before that frame's style, so a single frame removed the mark before the flip was
+   styled. The dock reads the mark so a seat's ink changes on the plate's clock
+   (dock/styles/index.css). Every apply is marked, the system scheme following `auto`
+   included. */
+let schemeFlipFrame = 0;
+function markSchemeFlip(): void {
+    if (typeof document === "undefined" || typeof requestAnimationFrame !== "function") return;
+    const root = document.documentElement;
+    root.setAttribute("data-glass-scheme-flip", "");
+    cancelAnimationFrame(schemeFlipFrame);
+    schemeFlipFrame = requestAnimationFrame(() => {
+        schemeFlipFrame = requestAnimationFrame(() => {
+            root.removeAttribute("data-glass-scheme-flip");
+        });
+    });
+}
+
 const createGlobalDark = createGlobalState(() => {
     // The color mode `useDark` builds on, with `useDark`'s own modes: `.dark` on
     // `<html>` for dark, no class for light.
@@ -100,6 +120,10 @@ const createGlobalDark = createGlobalState(() => {
         storageKey: seededStorageKey,
         disableTransition: false,
         modes: { dark: "dark", light: "" },
+        onChanged: (next, apply) => {
+            markSchemeFlip();
+            apply(next);
+        },
     });
     // Reads the resolved scheme (a stored `"auto"` follows the system). A write
     // stores the concrete mode when the consumer seeded an `initialValue`; without

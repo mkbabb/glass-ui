@@ -42,18 +42,21 @@ export function easeOut(t: number): number {
 //   recoil       [0.55, 1.0]: a damped settle from the overshoot back to the apex hold.
 // Outside [0,1] it clamps. The merge-IN (the return half) reuses easeOut (slow), so the
 // pinch is asymmetric: a SLOW gather, a FAST snap — the mercury read, never a metronome.
+/** The end of the fission beat's anticipation (its gather), as a fraction of the beat. */
+export const FISSION_GATHER_END = 0.3;
+
 export function fissionSnap(t: number): number {
     const x = t < 0 ? 0 : t > 1 ? 1 : t;
-    if (x < 0.3) {
+    if (x < FISSION_GATHER_END) {
         // Anticipation: a shallow inward squash (dips ~6% below the merged floor) on a
         // smooth ease so the bud point gathers before it lets go.
-        const a = x / 0.3; // 0..1 across the anticipation window
+        const a = x / FISSION_GATHER_END; // 0..1 across the anticipation window
         return -0.06 * Math.sin(a * Math.PI); // 0 → -0.06 → 0
     }
     if (x < 0.55) {
         // SNAP: a fast cubic ease-out rise from 0 to an overshoot apex (1.12) across a
         // SHORT 0.25-wide window — the steep derivative G2 witnesses.
-        const s = (x - 0.3) / 0.25; // 0..1 across the snap window
+        const s = (x - FISSION_GATHER_END) / 0.25; // 0..1 across the snap window
         const eased = 1 - (1 - s) * (1 - s) * (1 - s); // cubic ease-out
         return eased * 1.12;
     }

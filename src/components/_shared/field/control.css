@@ -84,12 +84,15 @@
 
         /* ── THE CLOCK ──
            Liquid weight on every channel the field can change. `--spring-press`
-           is the house press curve (a `linear()` spring, not a bezier), settling
-           in `--duration-control` (0.12s). The invalid rung re-points BOTH below.
+           is the house press curve (a `linear()` spring, not a bezier), on its own
+           clock `--spring-press-duration`. The invalid rung re-points BOTH below.
+           [2026-11-28 · 11.1.2] ~~"settling in `--duration-control` (0.12s)"~~ — a
+           curve replayed on another clock is a different curve; the press curve's
+           clock is the time its spring takes to come within 0.1 % (0.28s).
            This register had NO transition, NO `:hover` and NO media query at all:
            the values were dropped when the pill register was re-homed and the
            de-animation shipped as a refactor. */
-        --field-control-duration: var(--duration-control);
+        --field-control-duration: var(--spring-press-duration);
         --field-control-ease: var(--spring-press);
 
         display: block;

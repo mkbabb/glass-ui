@@ -167,9 +167,15 @@ describe.skipIf(!existsSync(COMPONENTS))("emitted component utilities", () => {
         // The house clock may be tempo-scaled: `sheet-animate` (U/B7b X3, now emitted)
         // reads `calc(var(--duration-panel) * var(--motion-tempo))`. That is the clock
         // family, not a literal.
+        // A list gives each property its own clock; the control surface's fill takes the
+        // engage envelope's release (`--engage-*`), which is a house clock too.
         const houseClock =
-            /^(?:var\(--duration-[a-z-]+\)|calc\(var\(--duration-[a-z-]+\) \* var\(--motion-tempo\)\))$/;
-        const offenders = others.filter((value) => value !== "0s" && !houseClock.test(value));
+            /^(?:var\(--(?:duration|engage)-[a-z-]+\)|calc\(var\(--duration-[a-z-]+\) \* var\(--motion-tempo\)\))$/;
+        const offenders = others.filter(
+            (value) =>
+                value !== "0s" &&
+                !value.split(/,(?![^(]*\))/).every((part) => houseClock.test(part.trim())),
+        );
         expect(offenders).toEqual([]);
     });
 

@@ -11,6 +11,9 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { mount as vueMount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useSpringMount, type SpringMountRef } from "@glass/composables/motion";
+import * as useSpringModule from "@glass/composables/motion/spring/useSpring";
+import * as exitClockModule from "@glass/composables/motion/spring/exitClock";
+import { springPreset } from "@glass/composables/motion/spring/springPresets";
 
 function mountHost(opts: {
     initialOpen?: boolean;
@@ -376,6 +379,315 @@ describe("useSpringMount — present mount-hold (SHEET-INTERRUPTIBLE-MOTION)", (
         await nextTick();
         expect(sm.position.value).toBe(1);
         expect(sm.present.value).toBe(false);
+        wrapper.unmount();
+    });
+});
+
+describe("useSpringMount — the row is read at each open", () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    it("rides the row its preset getter names at the open, from where the surface stands", async () => {
+        const spy = vi.spyOn(useSpringModule, "useSpring");
+        const row = ref<"present" | "panel">("present");
+        const open = ref(false);
+        const Host = defineComponent({
+            setup() {
+                useSpringMount({ open, preset: () => row.value });
+                return () => h("div");
+            },
+        });
+        const wrapper = vueMount(Host, { attachTo: document.body });
+        const present = springPreset("present");
+        expect(spy).toHaveBeenCalledTimes(1);
+        expect(spy.mock.calls[0][1]).toMatchObject({
+            response: present.response,
+            dampingFraction: present.dampingFraction,
+            initial: 1,
+        });
+
+        row.value = "panel";
+        open.value = true;
+        await nextTick();
+        const panel = springPreset("panel");
+        expect(spy).toHaveBeenCalledTimes(2);
+        expect(spy.mock.calls[1][1]).toMatchObject({
+            response: panel.response,
+            dampingFraction: panel.dampingFraction,
+            initial: 1,
+        });
+
+        // The same row at the next open builds nothing.
+        open.value = false;
+        await nextTick();
+        open.value = true;
+        await nextTick();
+        expect(spy).toHaveBeenCalledTimes(2);
+        wrapper.unmount();
+    });
+});
+
+describe("useSpringMount — a held open", () => {
+    beforeEach(() => {
+        vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.restoreAllMocks();
+    });
+
+    it("waits at the dismissed end while held, and enters from there once the hold lets go", async () => {
+        const open = ref(false);
+        const hold = ref(true);
+        const captured: { value: SpringMountRef | null } = { value: null };
+        const Host = defineComponent({
+            setup() {
+                captured.value = useSpringMount({ open, preset: "panel", hold: () => hold.value });
+                return () => h("div");
+            },
+        });
+        const wrapper = vueMount(Host, { attachTo: document.body });
+        const sm = captured.value!;
+        open.value = true;
+        await nextTick();
+        expect(sm.present.value).toBe(true);
+        for (let i = 0; i < 30; i++) await vi.advanceTimersByTimeAsync(16);
+        expect(sm.position.value).toBe(1);
+
+        hold.value = false;
+        await nextTick();
+        await vi.advanceTimersByTimeAsync(16);
+        const first = sm.position.value;
+        expect(first).toBeLessThan(1);
+        expect(first).toBeGreaterThan(0.8);
+        for (let i = 0; i < 90; i++) await vi.advanceTimersByTimeAsync(16);
+        expect(sm.position.value).toBeLessThan(0.01);
+        wrapper.unmount();
+    });
+
+    it("lets a held open go when it closes before the hold does, never leaving the dismissed end", async () => {
+        const open = ref(false);
+        const hold = ref(true);
+        const captured: { value: SpringMountRef | null } = { value: null };
+        const Host = defineComponent({
+            setup() {
+                captured.value = useSpringMount({ open, preset: "panel", hold: () => hold.value });
+                return () => h("div");
+            },
+        });
+        const wrapper = vueMount(Host, { attachTo: document.body });
+        const sm = captured.value!;
+        open.value = true;
+        await nextTick();
+        for (let i = 0; i < 10; i++) await vi.advanceTimersByTimeAsync(16);
+        open.value = false;
+        await nextTick();
+        const seen: number[] = [];
+        for (let i = 0; i < 60; i++) {
+            await vi.advanceTimersByTimeAsync(16);
+            seen.push(sm.position.value);
+        }
+        expect(Math.min(...seen)).toBe(1);
+        expect(sm.present.value).toBe(false);
+        // The hold letting go after the close starts nothing.
+        hold.value = false;
+        await nextTick();
+        await vi.advanceTimersByTimeAsync(16);
+        expect(sm.position.value).toBe(1);
+        expect(sm.present.value).toBe(false);
+        wrapper.unmount();
+    });
+});
+
+describe("useSpringMount — a held open's lead", () => {
+    // Frames run by hand at 30 Hz on a clock that advances, and the row's exit clock is 250 ms
+    // on a linear curve, so each frame moves a clock by 2/15.
+    let now = 1000;
+    let queue = new Map<number, FrameRequestCallback>();
+    let id = 0;
+    const frame = async () => {
+        now += 1000 / 30;
+        const run = [...queue.values()];
+        queue = new Map();
+        for (const cb of run) cb(now);
+        await nextTick();
+    };
+    beforeEach(() => {
+        now = 1000;
+        queue = new Map();
+        vi.spyOn(performance, "now").mockImplementation(() => now);
+        vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
+            queue.set(++id, cb);
+            return id;
+        });
+        vi.stubGlobal("cancelAnimationFrame", (n: number) => queue.delete(n));
+        vi.spyOn(exitClockModule, "readExitClock").mockReturnValue({ ms: 250, ease: (k) => k });
+    });
+    afterEach(() => {
+        vi.restoreAllMocks();
+        vi.unstubAllGlobals();
+    });
+
+    function held() {
+        const open = ref(false);
+        const hold = ref(true);
+        const captured: { value: SpringMountRef | null } = { value: null };
+        const Host = defineComponent({
+            setup() {
+                captured.value = useSpringMount({ open, preset: "panel", hold: () => hold.value });
+                return () => h("div");
+            },
+        });
+        const wrapper = vueMount(Host, { attachTo: document.body });
+        return { wrapper, open, hold, sm: captured.value! };
+    }
+
+    it("comes in while the open is held, keeps coming in on its own clock when the hold lets go, and goes to the surface once the surface passes it", async () => {
+        const { wrapper, open, hold, sm } = held();
+        open.value = true;
+        await nextTick();
+        const waiting: number[] = [];
+        for (let i = 0; i < 3; i++) {
+            await frame();
+            waiting.push(sm.lead.value);
+            expect(sm.position.value).toBe(1);
+        }
+        expect(waiting[0]).toBeCloseTo(13 / 15, 6);
+        expect(waiting[2]).toBeCloseTo(0.6, 6);
+
+        hold.value = false;
+        await nextTick();
+        let handed = false;
+        let last = sm.lead.value;
+        for (let n = 4; n < 64; n++) {
+            await frame();
+            const p = sm.position.value;
+            // The lead's own clock runs on through the release: it is n frames in.
+            const own = Math.max(0, 1 - (2 * n) / 15);
+            handed ||= p <= own;
+            // Never behind the surface, and never ahead of its own clock: no frame cuts.
+            expect(sm.lead.value).toBeCloseTo(handed ? p : Math.min(own, p), 9);
+            // Until the surface takes it back it moves on every frame it has room to: it
+            // never stops in mid-fade.
+            if (!handed && own > 0) expect(sm.lead.value).toBeLessThan(last);
+            last = sm.lead.value;
+        }
+        expect(handed).toBe(true);
+        expect(sm.lead.value).toBe(sm.position.value);
+        expect(sm.lead.value).toBeLessThan(0.01);
+        wrapper.unmount();
+    });
+
+    it("leaves with the surface on one exit clock when the open closes while held", async () => {
+        const { wrapper, open, sm } = held();
+        open.value = true;
+        await nextTick();
+        for (let i = 0; i < 6; i++) await frame();
+        expect(sm.lead.value).toBeCloseTo(0.2, 6);
+
+        open.value = false;
+        await nextTick();
+        const seen: number[] = [sm.lead.value];
+        let landed = -1;
+        for (let i = 0; i < 20 && landed < 0; i++) {
+            await frame();
+            seen.push(sm.lead.value);
+            expect(sm.position.value).toBe(1);
+            if (!sm.present.value) landed = i;
+        }
+        for (let i = 1; i < seen.length; i++) expect(seen[i]).toBeGreaterThanOrEqual(seen[i - 1]);
+        // 250 ms at 30 Hz is eight frames: the lead reaches the dismissed end on the eighth,
+        // and the surface lets go when the exit clock ends, with the lead there.
+        expect(seen.indexOf(1)).toBe(8);
+        expect(landed).toBeGreaterThanOrEqual(7);
+        expect(seen.at(-1)).toBe(1);
+        wrapper.unmount();
+    });
+
+    it.each([
+        ["", false],
+        [" under reduced motion", true],
+    ])(
+        "comes in again on its own clock from where it stands when the open comes back before a close that carried it ends%s",
+        async (_, reduced) => {
+            if (reduced) {
+                const mql: MediaQueryList = {
+                    matches: true,
+                    media: "(prefers-reduced-motion: reduce)",
+                    onchange: null,
+                    addEventListener: vi.fn(),
+                    removeEventListener: vi.fn(),
+                    addListener: vi.fn(),
+                    removeListener: vi.fn(),
+                    dispatchEvent: vi.fn(() => true),
+                };
+                vi.stubGlobal("matchMedia", vi.fn(() => mql));
+            }
+            const { wrapper, open, hold, sm } = held();
+            open.value = true;
+            await nextTick();
+            for (let i = 0; i < 3; i++) await frame();
+            hold.value = false;
+            await nextTick();
+            await frame();
+            // The lead is still ahead of the surface, so the close carries the two on the exit's
+            // clock; the open comes back two frames into it.
+            expect(sm.lead.value).toBeLessThan(sm.position.value - 0.2);
+            open.value = false;
+            await nextTick();
+            for (let i = 0; i < 2; i++) await frame();
+            const from = sm.lead.value;
+            expect(from).toBeGreaterThan(0.5);
+            expect(from).toBeLessThan(sm.position.value - 0.2);
+
+            open.value = true;
+            await nextTick();
+            let handed = false;
+            let last = from;
+            for (let n = 1; n < 64; n++) {
+                await frame();
+                const p = sm.position.value;
+                // The lead's own clock again, from where it stood: n frames in.
+                const own = Math.max(0, from * (1 - (2 * n) / 15));
+                handed ||= p <= own;
+                expect(sm.lead.value).toBeCloseTo(handed ? p : Math.min(own, p), 9);
+                // It never stops in mid-fade until the surface takes it back.
+                if (!handed && own > 0) expect(sm.lead.value).toBeLessThan(last);
+                last = sm.lead.value;
+            }
+            expect(handed).toBe(true);
+            expect(sm.lead.value).toBe(sm.position.value);
+            expect(sm.lead.value).toBeLessThan(0.01);
+            wrapper.unmount();
+        },
+    );
+
+    it("waits again when the hold comes back while open, with the lead where it stands", async () => {
+        const { wrapper, open, hold, sm } = held();
+        hold.value = false;
+        open.value = true;
+        await nextTick();
+        for (let i = 0; i < 90; i++) await frame();
+        expect(sm.position.value).toBeLessThan(0.01);
+
+        hold.value = true;
+        await nextTick();
+        expect(sm.position.value).toBe(1);
+        for (let i = 0; i < 5; i++) {
+            await frame();
+            expect(sm.position.value).toBe(1);
+            expect(sm.lead.value).toBeLessThan(0.01);
+        }
+
+        hold.value = false;
+        await nextTick();
+        await frame();
+        const first = sm.position.value;
+        expect(first).toBeLessThan(1);
+        expect(first).toBeGreaterThan(0.8);
+        expect(sm.lead.value).toBeLessThan(0.01);
         wrapper.unmount();
     });
 });

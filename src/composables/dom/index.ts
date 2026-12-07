@@ -47,3 +47,7 @@ export * from "./useUserInvalidAria";
 export * from "./useBreakpoint";
 export * from "./useIdleReady";
 export * from "./useViewportReady";
+// useRootScrollLock — the page's one counted hold on the root, the lock glass's modal
+// scrim, ExpandableContainer and touch-opened surfaces take, so a site's hold is one more
+// count of it. Its source stays beside the overlays that take it.
+export { useRootScrollLock } from "../../components/_shared/overlay/root-scroll-lock";

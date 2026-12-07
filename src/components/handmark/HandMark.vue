@@ -7,12 +7,14 @@
   preserveAspectRatio, so a nib is the same nib at every host width. A phrase marks
   once; a wrap yields one mark per line rect and never bridges. Pre-measure renders no
   SVG at all: a mark that cannot be measured is absent, never a placeholder.
+
+  Once drawn, the mark holds still with its word: a scroll carries it with the text, and
+  a hover, press or focus leaves it as it is. Only the draw moves it. With no `color`, the
+  ink is a host's `--hm-ink`, else the page's `--primary`.
 -->
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { FRAME_MS } from "../../composables/motion/core/constants";
-import { motionTempo } from "../../composables/motion/core/motionTempo";
-import { useIntersectionPause } from "../../composables/motion/core/useIntersectionPause";
 import {
     BAND_HEIGHT,
     type Frame,
@@ -82,9 +84,6 @@ const root = ref<HTMLElement | null>(null);
 const frames = ref<SVGSVGElement[]>([]);
 const marks = ref<Mark[]>([]);
 const reserve = ref(0);
-const swell = ref(1);
-const lag = ref(0);
-const settling = ref(false);
 /** The line rank's lead, in ms: see THE FRAME-RANK LAW in `measure()`. */
 const lead = ref(0);
 
@@ -99,14 +98,17 @@ const ink = ref<"wait" | "draw" | "rest">(
 
 /**
  * The highlight takes a HUE; every other gesture takes a colour. With no `color`, both
- * take the page's focal ink, `--primary`: the stroke paints it, and the band takes its hue.
+ * take the focal ink: a host's `--hm-ink`, else the page's `--primary`. The stroke paints
+ * it, and the band takes its hue.
  */
 const bandHue = computed(() => {
     const n = Number(props.color);
     return props.color !== undefined && Number.isFinite(n) ? n : null;
 });
 const inkFill = computed(() =>
-    props.shape === "highlight" ? "var(--hm-band)" : (props.color ?? "var(--primary)"),
+    props.shape === "highlight"
+        ? "var(--hm-band)"
+        : (props.color ?? "var(--hm-ink, var(--primary))"),
 );
 const hostStyle = computed(() => ({
     ...(bandHue.value === null ? {} : { "--hm-h": `${bandHue.value}` }),
@@ -220,7 +222,7 @@ function geometryFor(rect: Frame, fs: number, seed: number): Omit<Mark, "box"> {
             window: maskWindow(band.concat(guide), stroke),
         };
     }
-    const w = nib(props.weight * swell.value, fs);
+    const w = nib(props.weight, fs);
     const line =
         props.shape === "circle"
             ? handRing(rect, { fs, seed })
@@ -247,7 +249,7 @@ function measure(): void {
     // display's own beat, not a minted millisecond. `FRAME_MS` is the shared token and
     // 4 is this family's rank — the same grammar the timeline reads, so the library
     // owns one lead/lag idea rather than two coincidentally-similar numbers. Within the
-    // mark, line `i` waits `i` draws of the `present` clock (the style block).
+    // mark, line `i` waits `i` times the `present` spring's seen settle (the style block).
     lead.value = Math.round(line * 4 * FRAME_MS * 100) / 100;
     const next: Mark[] = [];
     for (const r of rects) {
@@ -303,10 +305,6 @@ function still(): boolean {
     return !(window.matchMedia?.(MOTION)?.matches ?? true);
 }
 
-function reduced(): boolean {
-    return window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
-}
-
 /** The lines whose draw has ended in this cycle, and whether `drawn` has fired for it. */
 const ended = new Set<number>();
 let done = false;
@@ -352,98 +350,6 @@ function play(): void {
         a.play();
     }
 }
-
-/** The share of the stroke that re-ink pulls shut again. */
-const REINK = 0.35;
-
-/**
- * Re-ink: one replay, every modality. The nib swells 4% and the last third of the stroke
- * pulls shut again on the `press` spring, on the same channel the draw rides; the
- * centreline never moves.
- */
-function reink(): void {
-    if (swell.value !== 1 || ink.value === "wait" || !root.value || reduced()) return;
-    const style = getComputedStyle(root.value);
-    const settle = parseFloat(style.getPropertyValue("--spring-press-settle"));
-    const duration = (Number.isFinite(settle) ? settle * 1000 : 0) * motionTempo(root.value);
-    const easing = style.getPropertyValue("--spring-press").trim() || "linear";
-    swell.value = 1.04;
-    measure();
-    const timing = { duration, easing };
-    const at = (sel: string) => Array.from(root.value?.querySelectorAll<Element>(sel) ?? []);
-    const runs = composited.value
-        ? at(".hm-reveal").flatMap((win, i) => {
-              const back = REINK * (marks.value[i]?.window.width ?? 0);
-              const frame = win.querySelector(".hm-mark");
-              return [
-                  win.animate([{ transform: `translateX(${-back}px)` }, { transform: "none" }], timing),
-                  ...(frame
-                      ? [frame.animate([{ transform: `translateX(${back}px)` }, { transform: "none" }], timing)]
-                      : []),
-              ];
-          })
-        : at(".hm-guide").map((el) =>
-              el.animate([{ strokeDashoffset: REINK }, { strokeDashoffset: 0 }], timing),
-          );
-    void Promise.all(runs.map((a) => a.finished)).finally(() => {
-        swell.value = 1;
-        measure();
-    });
-}
-
-let quiet: number | null = null;
-let lastY = 0;
-
-/**
- * Ink-lag: the mark trails its word by a fraction of a nib, then dries into place.
- *
- * The signal is the WORD'S OWN viewport motion, not any one scroller's offset. A mark
- * lives wherever it is put — the document, an app shell's pane, a dialog, a nested
- * pane inside that — and only its own rect knows which of those moved. Reading
- * `window.scrollY` answers for the document alone, so anywhere else the mark trails by
- * a measured, meaningless zero.
- */
-function onScroll(): void {
-    const el = root.value;
-    if (!el) return;
-    const y = el.getBoundingClientRect().top;
-    const delta = y - lastY;
-    lastY = y;
-    settling.value = false;
-    lag.value = Math.sign(delta) * Math.min(1.5, Math.abs(0.06 * delta));
-    if (quiet !== null) window.clearTimeout(quiet);
-    quiet = window.setTimeout(() => {
-        settling.value = true;
-        lag.value = 0;
-    }, 90);
-}
-
-const SCROLL_LISTEN = { capture: true, passive: true } as const;
-
-/**
- * The ink-lag listens only while the mark is in the viewport (U/B7d M1). Every mark read
- * its own rect on every scroll event, so a page of marks laid itself out once per mark
- * per event, and a write between two listeners made each read a forced layout. A mark off
- * screen has no lag to show. Coming back into view, it takes its position afresh, so the
- * first event measures the scroll since it entered, not since it left.
- */
-useIntersectionPause(root, {
-    resume: () => {
-        if (root.value) lastY = root.value.getBoundingClientRect().top;
-        // A scroll event DOES NOT BUBBLE — it is dispatched at the scroller and stops
-        // there — but every scroller in the document lies on the capture path from the
-        // document down. One capture listener therefore hears every pane on the page,
-        // including the document's own, with no ancestor to guess at.
-        document.addEventListener("scroll", onScroll, SCROLL_LISTEN);
-    },
-    pause: () => {
-        document.removeEventListener("scroll", onScroll, { capture: true });
-        if (quiet !== null) window.clearTimeout(quiet);
-        quiet = null;
-        settling.value = true;
-        lag.value = 0;
-    },
-});
 
 /**
  * `trigger="in-view"`: the mark waits undrawn until half of it is in the viewport, then
@@ -500,15 +406,12 @@ onMounted(() => {
         ro = new ResizeObserver(() => measure());
         ro.observe(root.value);
     }
-    lastY = root.value?.getBoundingClientRect().top ?? 0;
 });
 
 onBeforeUnmount(() => {
     ro?.disconnect();
     motionQuery?.removeEventListener?.("change", onMotion);
     seen?.disconnect();
-    if (quiet !== null) window.clearTimeout(quiet);
-    document.removeEventListener("scroll", onScroll, { capture: true });
 });
 
 watch(() => [props.shape, props.weight, props.seed], () => measure());
@@ -523,9 +426,6 @@ defineExpose({ play });
         :data-shape="shape"
         :data-ink="ink"
         :style="hostStyle"
-        @pointerenter="reink"
-        @pointerdown="reink"
-        @focusin="reink"
         @animationend="onDrawEnd"
     >
         <del v-if="shape === 'strike'"><slot /></del>
@@ -549,13 +449,11 @@ defineExpose({ play });
             <svg
                 ref="frames"
                 class="hm-mark"
-                :class="{ 'hm-mark--settling': settling }"
                 :width="m.box.width"
                 :height="m.box.height"
                 :style="{
                     left: `${-m.window.x}px`,
                     top: `${-m.window.y}px`,
-                    translate: `0 ${-lag}px`,
                 }"
                 aria-hidden="true"
                 focusable="false"
@@ -601,10 +499,10 @@ defineExpose({ play });
         isolation: isolate;
         padding-inline: var(--hm-reserve, 0px);
         /* The band takes the `color` hue when one is given (`--hm-h`), else the hue of
-           the page's focal ink. */
+           the focal ink: a host's `--hm-ink`, else the page's `--primary`. */
         --hm-band: light-dark(
-            oklch(from var(--primary) 0.86 0.16 var(--hm-h, h)),
-            oklch(from var(--primary) 0.44 0.16 var(--hm-h, h))
+            oklch(from var(--hm-ink, var(--primary)) 0.86 0.16 var(--hm-h, h)),
+            oklch(from var(--hm-ink, var(--primary)) 0.44 0.16 var(--hm-h, h))
         );
     }
     .hm del {
@@ -649,9 +547,6 @@ defineExpose({ play });
     .hm[data-shape="highlight"] .hm-reveal {
         z-index: -1;
     }
-    .hm-mark--settling {
-        transition: translate var(--spring-world-duration) var(--spring-world);
-    }
     .hm-ink {
         /* A spring owns its own clock — the settle rides `--spring-present` and the
            duration that curve was solved for, never a literal that drifts away from it
@@ -669,13 +564,14 @@ defineExpose({ play });
        reduced motion and in print, every mark stands at its final state from frame 0,
        with nothing to undo. */
     @media screen and (prefers-reduced-motion: no-preference) {
-        /* Each line opens on the same `present` clock, line `i` after the `i` before it,
-           the whole mark after its line rank's lead. The window and the frame share the
+        /* Each line opens on the same `present` spring, line `i` `--duration-fast` (the
+           spring's seen settle, scaled by `--motion-tempo`) after the `i` before it, the
+           whole mark after its line rank's lead. The window and the frame share the
            clock, so their two transforms cancel at every frame. */
         .hm[data-ink="draw"] :is(.hm-reveal, .hm-mark, .hm-guide) {
             animation-duration: var(--spring-present-duration);
             animation-timing-function: var(--spring-present);
-            animation-delay: calc(var(--hm-lead, 0ms) + var(--hm-i, 0) * var(--spring-present-duration));
+            animation-delay: calc(var(--hm-lead, 0ms) + var(--hm-i, 0) * var(--duration-fast) * var(--motion-tempo));
             animation-fill-mode: both;
         }
         .hm[data-ink="draw"]:not([data-shape="circle"]) .hm-reveal {
@@ -732,20 +628,11 @@ defineExpose({ play });
 }
 @layer components {
     @media (prefers-reduced-motion: reduce) {
-        .hm-mark {
-            translate: none !important;
-        }
-        .hm-mark--settling {
-            transition: none;
-        }
         .hm-ink {
             animation: none;
         }
     }
     @media print {
-        .hm-mark {
-            translate: none;
-        }
         .hm-ink {
             animation: none;
         }

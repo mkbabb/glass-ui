@@ -17,6 +17,52 @@
         font-size: var(--type-body);
         line-height: var(--type-leading-body);
     }
+
+    /* THE LINE LAW: a word longer than its line (a file name, a URL, an id) breaks
+       where the line ends instead of pushing the part past its container, where a
+       scroller above it then pans sideways or a plate's `overflow: hidden` cuts it off.
+
+       The surfaces that hold prose, and the Label, break such a word only where it
+       would overflow: `break-word` leaves every intrinsic size alone, so a short word
+       in a narrow cell never splits.
+
+       The rows a plate gives its width to (menu and Command rows, the Accordion
+       trigger, the Select trigger) also give the word up in their min-content
+       (`anywhere`): the label is a flex item, and a flex item cannot shrink below a
+       word that will not break. Their width comes from outside, so the label gives up
+       only a word wider than the whole row, and the Select trigger's one-line value
+       (`line-clamp-1`) ends in its ellipsis. The rest of the row would inherit
+       `anywhere` too, so the parts set in a row that are not its label opt out below,
+       and a Badge keeps its one line (`nowrap`).
+
+       Buttons, Chips, toggle items and badges keep every word whole. They size to
+       their own label, and with `anywhere` a table column or a squeezed row could
+       narrow them to a letter a line. */
+    :where(
+        .glass-overlay-plate,
+        [data-slot="select-content"],
+        [data-slot="command"],
+        [data-slot="dialog-content"],
+        [data-slot="sheet-content"],
+        [data-slot="toast"],
+        .disclosure-content,
+        .label
+    ) {
+        overflow-wrap: break-word;
+    }
+
+    :where(.glass-menu-row, .disclosure-group-trigger, [data-slot="select-trigger"]) {
+        overflow-wrap: anywhere;
+    }
+
+    /* A row's shortcut, and a Button or a Chip set in a row, are not its label. Under
+       `anywhere` their min-content is one glyph, so a long label shrank them a letter
+       or two a line ("⌘" over "⇧E"; a Chip on three lines and a Button on four in a
+       260 px menu). They keep their words whole. */
+    :where(.glass-menu-row, .disclosure-group-trigger, [data-slot="select-trigger"])
+        :where(.menu__shortcut, .command__shortcut, .button, .glass-chip) {
+        overflow-wrap: normal;
+    }
 }
 
 /* A family-neutral headline/kicker pair. Consumers choose the font family,

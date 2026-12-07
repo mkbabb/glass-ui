@@ -2,10 +2,11 @@
  *
  * A linear stadium track sits inset along the host's block-end (horizontal) or
  * inline-end (vertical) edge; a spectrum fill-pill grows from the leading edge to
- * the progress fraction, its VISIBLE WIDTH sprung by --spring-dock (the
- * coordinated-travel row every indicator rides). Discrete progress renders its remaining positions
- * as dots that crossfade out as the pill swallows them — never an angular sweep,
- * so it reads true on any host silhouette (the conic-on-a-rectangle break retires).
+ * the progress fraction, its VISIBLE WIDTH drawn in the frame the value arrives and a
+ * jump glided on --spring-dock (the coordinated-travel row every indicator rides).
+ * Discrete progress renders its remaining positions as dots that crossfade out as
+ * the pill swallows them — never an angular sweep, so it reads true on any host
+ * silhouette (the conic-on-a-rectangle break retires).
  *
  * WHY THE TRACK DOES NOT COMPOSE `.track-well`, in one falsifiable line: the
  * dots are children of `__track`, and 6px dots centred on a 3px band overflow
@@ -21,6 +22,21 @@
  * page's — and the `.glass-value-marks` register: dot geometry, the
  * `--value-mark-*` vocabulary and the family's one `[data-consumed]` swallow
  * law, none of it re-forked here. */
+/* How far the ring is drawn behind its value, in % of the sweep, while a jump glides
+   (ScrollProgressRim.vue). Registered so the glides running at once add up. */
+@property --_scroll-progress-rim-lag {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+}
+
+/* The glide's clock, registered so the script reads it as one time. */
+@property --_scroll-progress-rim-glide {
+    syntax: "<time>";
+    inherits: false;
+    initial-value: 0s;
+}
+
 @layer components {
     .scroll-progress-rim {
         /* 3px, not 4 (#74 J-9). At 4px the band read as a second chrome edge around
@@ -58,37 +74,37 @@
         inline-size: var(--scroll-progress-rim-width);
     }
 
+    /* What the clip cuts off along the axis: the part past the value, less the lag a
+       running glide draws behind it (below). */
+    .scroll-progress-rim__stroke,
+    .scroll-progress-rim__fill {
+        --_scroll-progress-rim-cut: calc(
+            100% - var(--scroll-progress-rim-fill, 0%) - var(--_scroll-progress-rim-lag) * 1%
+        );
+    }
+
     .scroll-progress-rim__fill {
         position: absolute;
         inset: 0;
         border-radius: inherit;
         background: var(--scroll-progress-rim-spectrum, var(--rainbow-violet));
-        /* spring the width: the clip reveal is the pill's visible length, animated on
-         * --spring-dock; a growing reveal, never a translated fixed-width thumb */
+        /* the clip reveal is the pill's visible length: a growing reveal, never a
+         * translated fixed-width thumb. It has no transition: each value is drawn in its
+         * frame, and a jump glides through the lag (below). */
         clip-path: inset(0 100% 0 0 round var(--radius-pill));
-        transition: clip-path var(--spring-dock-duration) var(--spring-dock);
     }
 
     .scroll-progress-rim[data-orientation="horizontal"] .scroll-progress-rim__fill {
-        clip-path: inset(
-            0 calc(100% - var(--scroll-progress-rim-fill, 0%)) 0 0 round
-                var(--radius-pill)
-        );
+        clip-path: inset(0 var(--_scroll-progress-rim-cut) 0 0 round var(--radius-pill));
     }
 
     .scroll-progress-rim[data-orientation="horizontal"]:dir(rtl)
         .scroll-progress-rim__fill {
-        clip-path: inset(
-            0 0 0 calc(100% - var(--scroll-progress-rim-fill, 0%)) round
-                var(--radius-pill)
-        );
+        clip-path: inset(0 0 0 var(--_scroll-progress-rim-cut) round var(--radius-pill));
     }
 
     .scroll-progress-rim[data-orientation="vertical"] .scroll-progress-rim__fill {
-        clip-path: inset(
-            calc(100% - var(--scroll-progress-rim-fill, 0%)) 0 0 0 round
-                var(--radius-pill)
-        );
+        clip-path: inset(var(--_scroll-progress-rim-cut) 0 0 0 round var(--radius-pill));
     }
 
     /* ── THE BORDER EDGE — the progress is the host's own border ─────────────────
@@ -102,7 +118,8 @@
 
        The fill is a clip along the axis, so at 0.5 half of the traced outline is drawn.
        A tick moves one custom property on the stroke: a clip change, no layout and no
-       restyle outside it. The clip glides on the dock spring, and reduced motion cuts it.
+       restyle outside it. Each value is drawn in its own frame; a jump glides on the
+       dock spring (below).
 
        Where the stroke sits: on the host's padding edge, which on a GlassDock is the
        plate's border edge (the plate fills the dock box and the box draws no border).
@@ -122,16 +139,15 @@
         border: var(--scroll-progress-rim-stroke, 1px) solid
             var(--scroll-progress-rim-ink, var(--rainbow-violet));
         border-radius: inherit;
-        clip-path: inset(0 calc(100% - var(--scroll-progress-rim-fill, 0%)) 0 0);
-        transition: clip-path var(--spring-dock-duration) var(--spring-dock);
+        clip-path: inset(0 var(--_scroll-progress-rim-cut) 0 0);
     }
 
     .scroll-progress-rim[data-orientation="horizontal"]:dir(rtl) .scroll-progress-rim__stroke {
-        clip-path: inset(0 0 0 calc(100% - var(--scroll-progress-rim-fill, 0%)));
+        clip-path: inset(0 0 0 var(--_scroll-progress-rim-cut));
     }
 
     .scroll-progress-rim[data-orientation="vertical"] .scroll-progress-rim__stroke {
-        clip-path: inset(calc(100% - var(--scroll-progress-rim-fill, 0%)) 0 0 0);
+        clip-path: inset(var(--_scroll-progress-rim-cut) 0 0 0);
     }
 
     /* The dot recipe is the value-marks register's — the third copy of it in this
@@ -140,10 +156,26 @@
        measures the vertical axis from the block-end, which is the axis this rim
        already grows along. */
 
+    /* THE GLIDE'S CLOCK. A jump glides, and a scroll does not: the script runs the lag
+       from where the ring stood to 0 on this clock and curve, as a Web Animation on the
+       rim, so a host's own `transition` on the rim does not reach it (ScrollProgressRim.vue).
+       [2026-12-02 · 11.2.0] ~~`transition: clip-path` on the fill and the stroke~~: each
+       frame of a scroll restarted the glide from where the ring stood, so the ring
+       trailed the page and kept moving after it stopped. */
+    .scroll-progress-rim {
+        --_scroll-progress-rim-glide: var(--spring-dock-duration);
+        --_scroll-progress-rim-ease: var(--spring-dock);
+    }
+}
+
+/* Under reduced motion a jump eases on the short control clock and the even curve glass's
+   reduced fades take, so the ring never cuts and no frame carries much of it.
+   [2026-12-02 · 11.2.0] ~~`transition: none`~~: a jump cut in one frame. */
+@layer reduced-motion {
     @media (prefers-reduced-motion: reduce) {
-        .scroll-progress-rim__fill,
-        .scroll-progress-rim__stroke {
-            transition: none;
+        .scroll-progress-rim {
+            --_scroll-progress-rim-glide: var(--duration-control);
+            --_scroll-progress-rim-ease: var(--exit-curve);
         }
     }
 }

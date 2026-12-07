@@ -27,9 +27,9 @@ const frame: BlobFrameState = {
     rgb: [0.2, 0.3, 0.4],
     simTimeMs: 1250,
     timeSec: 2.5,
-    resolveColor: () => [0.5, 0.6, 0.7],
-    rimColor: "#fff",
-    paletteStops: [],
+    rim: [0.5, 0.6, 0.7],
+    stops: [],
+    satColors: [],
 };
 const pointer = {
     pointer: ref({ x: 0, y: 0 }),

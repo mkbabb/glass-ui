@@ -132,6 +132,9 @@ export function useMetaballRenderer(
     } = options;
 
     let canvasHandle: ReturnType<typeof createGpuSubstrate> | null = null;
+    // A pause set before the canvas exists (a Blob mounted `paused`) is applied to the
+    // canvas when it is made, so it paints its first frame and holds.
+    let paused = false;
     const rendererStatus = shallowRef<RendererStatus>(pendingRenderer("webgpu"));
     const simulation = createBlobSimulation({
         color,
@@ -232,6 +235,7 @@ export function useMetaballRenderer(
             },
             onStatus: (status) => (rendererStatus.value = status),
         });
+        if (paused) canvasHandle.suspend("manual");
 
         // The WebGPU path needs the async device-acquire (`armAsync`); the WebGL2
         // fallback's `armAsync` resolves immediately off the synchronous `arm()`, so this
@@ -249,7 +253,7 @@ export function useMetaballRenderer(
     );
 
     // Repaint on a color change while parked (reduced-motion, paused) so the new
-    // color lands without a perpetual loop. Palette stops
+    // color lands without a perpetual loop: a paused canvas paints one held frame. Palette stops
     // wake the loop too, so a seed/harmony-driven `paletteStops` change repaints the
     // hero body even when the demand loop has parked at rest.
     watch(color, () => canvasHandle?.wake());
@@ -267,10 +271,12 @@ export function useMetaballRenderer(
 
     return {
         pause: () => {
+            paused = true;
             simulation.pause();
             canvasHandle?.suspend("manual");
         },
         resume: () => {
+            paused = false;
             simulation.resume();
             canvasHandle?.resume("manual");
         },

@@ -5,14 +5,18 @@
 // overshoot, `useSpring` integrates a second-order damped harmonic
 // oscillator — overshoot, oscillation, parametric `(response, ζ)`.
 //
-// The engine owns the rAF loop (`SpringProgress.play(onFrame)`); this
-// composable wires Vue reactivity, target-source tracking, the
+// The engine solves the spring analytically; this composable steps it once per
+// animation frame, and wires Vue reactivity, target-source tracking, the
 // prefers-reduced-motion fast-path, and lifecycle cleanup on scope dispose.
 //
-// Lands of the AL SLIM plan. Consumes (SpringProgress publisher
-// in `@mkbabb/keyframes.js`).
+// THE FRAME CLOCK. Each frame advances the spring by the time since the last one, held to
+// one 30 Hz frame (`frameStep`, the step the exit clock and the dock's springs take), and
+// the first frame by the time since the spring set out. A page painting at 30 Hz or faster
+// runs the spring on the wall clock; a long frame (a body that mounts, a table that
+// renders) covers at most 33 ms of it and delays the rest by what it overran, rather than
+// covering that stretch in one step.
 
-import { SpringProgress } from "@mkbabb/keyframes.js";
+import { RAFPlayback, SpringProgress } from "@mkbabb/keyframes.js";
 import {
     getCurrentScope,
     onScopeDispose,
@@ -25,6 +29,7 @@ import {
     type Ref,
 } from "vue";
 import { motionTempo } from "../core/motionTempo";
+import { frameStep } from "./exitClock";
 
 export interface UseSpringOptions {
     /**
@@ -80,9 +85,10 @@ export interface SpringRef {
 /**
  * Track a live numeric target with iOS-style spring physics.
  *
- * Wraps `SpringProgress.play(onFrame)` from `@mkbabb/keyframes.js`. The
- * engine owns rAF + analytic ODE integration; this composable wires the
- * reactive surface, target-source tracking, and PRM fast-path.
+ * Steps a `SpringProgress` from `@mkbabb/keyframes.js` once per animation
+ * frame, by at most one 30 Hz frame. The engine owns the analytic ODE
+ * solution; this composable owns the frame clock and wires the reactive
+ * surface, target-source tracking, and PRM fast-path.
  *
  * @example
  * ```ts
@@ -127,10 +133,10 @@ export function useSpring(
     );
 
     // `subscribe` is the unified mirror — fires on every state change
-    // including the rAF tick (via `play`), the prefers-reduced-motion
-    // fast-path snap inside `target` setter, and `snap`/`reset`. Using it
-    // as the single sync point means the Vue refs stay accurate across
-    // all engine paths, not just the rAF loop.
+    // including the frame tick, the prefers-reduced-motion fast-path snap
+    // inside `target` setter, and `snap`/`reset`. Using it as the single sync
+    // point means the Vue refs stay accurate across all engine paths, not
+    // just the frame loop.
     const unsubscribe = spring.value.subscribe((v, vel) => {
         value.value = v;
         velocity.value = vel;
@@ -138,20 +144,26 @@ export function useSpring(
         options.onValue?.(v, vel);
     });
 
-    // `play(noopCallback)` arms the engine's rAF lifecycle (auto-start on
-    // target re-seat, auto-stop on settle). The callback itself is a no-op
-    // — we read state through `subscribe` above so the Vue refs stay in
-    // sync across every engine path (rAF tick, PRM snap, target re-seat,
-    // snap/reset). The `_onFrame` slot is non-undefined which is the
-    // engine's auto-resume gate (see SpringProgress.reseatTarget).
-    const noop = (): void => {};
-    spring.value.play(noop);
+    // The frame loop: it starts when a target re-seat leaves the spring moving and stops
+    // when it settles. The engine's own `play` loop is never armed, so this is the one
+    // clock the spring advances on.
+    const frames = new RAFPlayback();
+    let last = 0;
+    function drive(): void {
+        if (frames.running || spring.value.settled) return;
+        last = performance.now();
+        frames.loop((now) => {
+            spring.value.tickDt(frameStep(now, last));
+            last = Math.max(now, last);
+            return !spring.value.settled;
+        });
+    }
 
     const stopTargetWatch = watch(
         () => toValue(target),
         (nextTarget) => {
-            if (nextTarget == null) return;
-            spring.value.target = nextTarget;
+            if (nextTarget != null) spring.value.target = nextTarget;
+            drive();
         },
         { immediate: true },
     );
@@ -165,6 +177,7 @@ export function useSpring(
     function dispose(): void {
         stopTargetWatch();
         unsubscribe();
+        frames.stop();
         spring.value.dispose();
     }
 
@@ -177,10 +190,12 @@ export function useSpring(
         velocity: readonly(velocity),
         isSettled: readonly(isSettled),
         snap: () => {
+            frames.stop();
             spring.value.snap();
             syncRefs();
         },
         reset: (resetValue, resetVelocity) => {
+            frames.stop();
             spring.value.reset(resetValue ?? 0, resetVelocity ?? 0);
             syncRefs();
         },

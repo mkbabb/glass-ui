@@ -22,14 +22,14 @@ describe("DarkModeToggle", () => {
         const button = wrapper.get("button");
 
         expect(button.attributes("type")).toBe("button");
-        expect(button.attributes("aria-label")).toBe("Switch to dark mode");
+        expect(button.attributes("aria-label")).toBe("Dark mode");
         expect(button.attributes("aria-pressed")).toBe("false");
 
         button.element.focus();
         expect(document.activeElement).toBe(button.element);
 
         await button.trigger("click");
-        expect(button.attributes("aria-label")).toBe("Switch to light mode");
+        expect(button.attributes("aria-label")).toBe("Dark mode");
         expect(button.attributes("aria-pressed")).toBe("true");
 
         await button.trigger("click");

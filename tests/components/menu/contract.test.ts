@@ -90,7 +90,11 @@ async function openClickMenu(wrapper: ReturnType<typeof mount>) {
     await trigger.trigger("click");
     await nextTick();
     await nextTick();
-    await new Promise((resolve) => setTimeout(resolve, 30));
+    await vi.waitFor(() =>
+        expect(
+            document.body.querySelector('[role="menu"][data-state="open"]'),
+        ).not.toBeNull(),
+    );
     return trigger;
 }
 
@@ -120,8 +124,7 @@ describe("DropdownMenu contract", () => {
             "first",
         ]);
         expect((wrapper.vm as unknown as { open: boolean }).open).toBe(false);
-        await new Promise((resolve) => setTimeout(resolve, 30));
-        expect(document.activeElement).toBe(trigger.element);
+        await vi.waitFor(() => expect(document.activeElement).toBe(trigger.element));
     });
 
     it("keeps the context branch to one pointer-anchored portal", async () => {
@@ -135,7 +138,11 @@ describe("DropdownMenu contract", () => {
         });
         await nextTick();
         await nextTick();
-        await new Promise((resolve) => setTimeout(resolve, 30));
+        await vi.waitFor(() =>
+            expect(
+                document.body.querySelector('[role="menu"][data-state="open"]'),
+            ).not.toBeNull(),
+        );
 
         expect(
             document.body.querySelectorAll('[role="menu"][data-state="open"]'),
@@ -151,8 +158,7 @@ describe("DropdownMenu contract", () => {
             );
         await nextTick();
         expect((wrapper.vm as unknown as { open: boolean }).open).toBe(false);
-        await new Promise((resolve) => setTimeout(resolve, 30));
-        expect(document.activeElement).toBe(trigger.element);
+        await vi.waitFor(() => expect(document.activeElement).toBe(trigger.element));
     });
 
     it("honors default and controlled open state in the click branch", async () => {
@@ -245,7 +251,9 @@ describe("DropdownMenu contract", () => {
         (trigger) => {
             const Host = defineComponent({
                 components: { ContextMenu, DropdownMenu, DropdownMenuTrigger },
-                setup: () => ({ root: trigger === "click" ? "DropdownMenu" : "ContextMenu" }),
+                setup: () => ({
+                    root: trigger === "click" ? "DropdownMenu" : "ContextMenu",
+                }),
                 template: `
                     <form>
                         <component :is="root">
@@ -287,7 +295,11 @@ describe("DropdownMenu contract", () => {
         await trigger.trigger("keydown", { key: "ArrowDown" });
         await nextTick();
         await nextTick();
-        await new Promise((resolve) => setTimeout(resolve, 30));
+        await vi.waitFor(() =>
+            expect(
+                document.body.querySelector('[role="menu"][data-state="open"]'),
+            ).not.toBeNull(),
+        );
 
         const menu = document.body.querySelector<HTMLElement>(
             '[role="menu"][data-state="open"]',
@@ -382,8 +394,7 @@ describe("DropdownMenu contract", () => {
         );
         await nextTick();
         expect((wrapper.vm as unknown as { open: boolean }).open).toBe(false);
-        await new Promise((resolve) => setTimeout(resolve, 30));
-        expect(document.activeElement).toBe(trigger.element);
+        await vi.waitFor(() => expect(document.activeElement).toBe(trigger.element));
     });
 
     it("does not publish a consumer-wrappable portal", async () => {

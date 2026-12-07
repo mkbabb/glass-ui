@@ -443,11 +443,10 @@ export function createWebGPUCanvas(
                     // Hold the loop parked across the (async) validation pop so the rAF
                     // never submits an as-yet-unverified pipeline (no flood window). The
                     // resume restores the live loop only when the pipeline is clean.
-                    // Capture mode already holds the `"manual"` suspension by construction
-                    // (renderAt-only), so it must NOT be resumed here — only the LIVE loop
-                    // is parked-then-resumed across the probe.
-                    const parkAcrossProbe = options.mode !== "capture";
-                    if (parkAcrossProbe) lifecycle.suspend("manual");
+                    // The park has its own reason, so it neither lifts an owner's pause
+                    // (a surface mounted paused, or paused during the probe) nor the
+                    // pause capture mode holds by construction.
+                    lifecycle.suspend("validating");
                     const validationError = await validationProbe;
                     if (disposed) return;
                     if (validationError) {
@@ -456,7 +455,7 @@ export function createWebGPUCanvas(
                             `[useWebGPUCanvas] pipeline failed validation (${validationError.message})`,
                         );
                     }
-                    if (parkAcrossProbe) lifecycle.resume("manual");
+                    lifecycle.resume("validating");
                 }
             } catch (err) {
                 fatalError = err;

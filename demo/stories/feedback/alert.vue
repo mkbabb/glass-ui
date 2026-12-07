@@ -19,7 +19,7 @@ const TONES: { value: AlertTone; label: string }[] = [
 
 const snippet = `<script setup lang="ts">
 import { TriangleAlert } from "@lucide/vue";
-import { Alert, AlertDescription, AlertTitle } from "@mkbabb/glass-ui/alert";
+import { Alert, AlertDescription, AlertTitle } from "@mkbabb/glass-ui";
 <\/script>
 
 <template>

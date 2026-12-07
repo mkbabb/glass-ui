@@ -4,8 +4,10 @@ import type { Direction } from "../_shared/primitive";
 export interface ContextMenuProps {
     /** Logical reading direction for roving focus and submenu keys. */
     dir?: Direction;
-    /** Whether opening the menu makes outside content inert (and locks page scroll).
-     *  Default `false`. */
+    /** Whether opening the menu makes outside content inert (and locks page scroll
+     *  through reka's lock). Default `false`: with a mouse the page stays operable and
+     *  scrolls; on touch the open menu holds the page still. Either way, on touch a tap
+     *  beside the menu closes it without pressing the page. */
     modal?: boolean;
 }
 

@@ -25,9 +25,10 @@
 //            keep scale 1 and their width on every frame of the hold, and the held
 //            control's fill differs from its fill at rest, a quarter of its crop or more
 //            changing colour
-//   still    a Slider holds still: its root, track, fill and thumb change on a zero
-//            clock, and with the mouse its fill holds three runs of one value through a
-//            held press and its release, rest, pressed, rest, with no value between
+//   still    a Slider holds still: its root, track, fill, the fill's press plate and
+//            thumb change on a zero clock, and with the mouse its fill takes no
+//            transform through a held press and its release, and its press plate holds
+//            three runs of one value, rest, pressed, rest, with no value between
 import { expect, test, type CDPSession, type Page } from "@playwright/test";
 import { PNG } from "pngjs";
 import { firstFrame, gotoReady, isPhone, lastBefore, markFilm, press, pressOn, startFilm, stopFilm, type Film, type Frame } from "./release-11-1-1/film";
@@ -483,26 +484,31 @@ test("still · a Slider holds still under reduced motion", async ({ page }, info
     await open(page, REDUCE);
     const root = '[data-testid="r-slider"] .glass-slider';
     const clocks = await page.locator(root).evaluate((el) => {
-        const read = (part: Element | null) => (part ? getComputedStyle(part).transitionDuration : "absent");
-        return { root: read(el), track: read(el.querySelector(".slider-track")), fill: read(el.querySelector(".slider-range")), thumb: read(el.querySelector(".slider-thumb")) };
+        const read = (part: Element | null, pseudo?: string) => (part ? getComputedStyle(part, pseudo).transitionDuration : "absent");
+        const fill = el.querySelector(".slider-range");
+        return { root: read(el), track: read(el.querySelector(".slider-track")), fill: read(fill), plate: read(fill, "::before"), thumb: read(el.querySelector(".slider-thumb")) };
     });
     const zero = (d: string) => d.split(",").every((v) => parseFloat(v) === 0);
-    // A held press and its release, filmed on the fill from rest to rest. The film is
-    // judged by the order of the values it holds, with no mark on the input: the frames
-    // fall into runs of one value each, and a still press is three runs, rest, pressed,
-    // rest. A held press needs a mouse; at the phone form the clocks are the read.
+    // A held press and its release, filmed on the fill from rest to rest. The fill keeps
+    // its shape, so its transform is none on every frame, and the press shows in its ink:
+    // the plate laid over it, its `::before`'s background colour. The ink is judged by the
+    // order of the values it holds, with no mark on the input: the frames fall into runs
+    // of one value each, and a still press is three runs, rest, pressed, rest. A held
+    // press needs a mouse; at the phone form the clocks are the read.
     let runs: { value: string; frames: number }[] | null = null;
+    let transforms: string[] | null = null;
     if (!isPhone(project)) {
         const box = (await page.locator(root).boundingBox())!;
         await page.mouse.move(box.x + box.width * 0.4, box.y + box.height / 2);
         await page.waitForTimeout(80);
         await page.evaluate(() => {
-            const w = window as unknown as { __fill: { t0: number; frames: { t: number; value: string }[]; stop: boolean } };
+            const w = window as unknown as { __fill: { t0: number; frames: { t: number; value: string; transform: string }[]; stop: boolean } };
             const fill = document.querySelector('[data-testid="r-slider"] .slider-range')!;
-            const film = { t0: performance.now(), frames: [] as { t: number; value: string }[], stop: false };
+            const film = { t0: performance.now(), frames: [] as { t: number; value: string; transform: string }[], stop: false };
             w.__fill = film;
             const tick = (now: number) => {
-                film.frames.push({ t: now - film.t0, value: getComputedStyle(fill).transform });
+                const plate = getComputedStyle(fill, "::before").backgroundColor;
+                film.frames.push({ t: now - film.t0, value: plate, transform: getComputedStyle(fill).transform });
                 if (!film.stop) requestAnimationFrame(tick);
             };
             requestAnimationFrame(tick);
@@ -512,24 +518,26 @@ test("still · a Slider holds still under reduced motion", async ({ page }, info
         await page.waitForTimeout(500);
         await page.mouse.up();
         await page.waitForTimeout(600);
-        const frames = await page.evaluate(() => {
-            const f = (window as unknown as { __fill: { frames: { value: string }[]; stop: boolean } }).__fill;
+        const film = await page.evaluate(() => {
+            const f = (window as unknown as { __fill: { frames: { value: string; transform: string }[]; stop: boolean } }).__fill;
             f.stop = true;
-            return f.frames.map((x) => x.value);
+            return f.frames;
         });
+        transforms = [...new Set(film.map((x) => x.transform))];
         runs = [];
-        for (const value of frames) {
+        for (const { value } of film) {
             const last = runs[runs.length - 1];
             if (last && last.value === value) last.frames++;
             else runs.push({ value, frames: 1 });
         }
     }
-    const at = JSON.stringify({ clocks, runs });
+    const at = JSON.stringify({ clocks, transforms, runs });
     await info.attach("still", { body: at, contentType: "application/json" });
     for (const [part, d] of Object.entries(clocks)) expect(zero(d), `the ${part} changes on a zero clock ${at}`).toBe(true);
     if (runs) {
-        expect(runs.length, `the fill holds rest, then the press, then rest, and no value between ${at}`).toBe(3);
-        expect(runs[1].value, `the press reached the fill ${at}`).not.toBe(runs[0].value);
-        expect(runs[2].value, `the release returned the fill to rest ${at}`).toBe(runs[0].value);
+        expect(transforms, `the fill takes no transform on any frame ${at}`).toEqual(["none"]);
+        expect(runs.length, `the fill's ink holds rest, then the press, then rest, and no value between ${at}`).toBe(3);
+        expect(runs[1].value, `the press reached the fill's ink ${at}`).not.toBe(runs[0].value);
+        expect(runs[2].value, `the release returned the fill's ink to rest ${at}`).toBe(runs[0].value);
     }
 });

@@ -5,9 +5,9 @@
 // the substrate + the picker (`useGpuSubstrate`) re-import these unchanged.
 import type { BackingSize, DprPolicy } from "../webgl/createCanvasLifecycle";
 
-// Lockstep with createCanvasLifecycle's CanvasSuspendReason. `off-screen-io` is
-// the IntersectionObserver fallback's own reason, distinct from
-// the content-visibility path's "off-screen").
+// Lockstep with createCanvasLifecycle's CanvasSuspendReason, less the WebGPU probe's own
+// "validating". `off-screen-io` is the IntersectionObserver fallback's own reason,
+// distinct from the content-visibility path's "off-screen".
 export type WebGPUSuspendReason =
     | "tab-hidden"
     | "off-screen"

@@ -28,6 +28,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as SheetSurface from "@glass/components/sheet";
+import { springBandSettleSeconds } from "@glass/composables/motion/spring/springProjection";
 import { springPreset } from "@glass/composables/motion/spring/springPresets";
 
 type ProjectionRow = {
@@ -122,18 +123,15 @@ describe("gate:G-SHEET-GESTURE — the release integrates the energy it was give
         const { settleHorizon, throwDistance, springOmega } = projection();
         expect(springOmega(0.5)).toBeCloseTo((2 * Math.PI) / 0.5, 12);
 
-        // The analytic ENVELOPE horizon against the EMITTED token — the generator's own
-        // numeric solve of the same row, reached by a different route. They are checked
-        // for AGREEMENT, not asserted identical: the emitted solve also requires the
-        // velocity inside the band, so the two separate where a row is critically damped.
-        // The engine rides `dock` and `bloom`, and it is those two that must agree.
-        const css = source("src/styles/tokens/scheme-spring.css");
+        // The analytic ENVELOPE horizon against the generator's own numeric solve of the
+        // same row over its band (the settle the token header mirrors), reached by a
+        // different route. They are checked for AGREEMENT, not asserted identical: the
+        // numeric solve also requires the velocity inside the band, so the two separate
+        // where a row is critically damped. The engine rides `dock` and `bloom`, and it
+        // is those two that must agree. (The `-settle` token is the curve's 0.1 %
+        // horizon, not the band.)
         for (const name of ["dock", "bloom"] as const) {
-            const emitted = new RegExp(`--spring-${name}-settle:\\s*([\\d.]+)s`).exec(
-                css,
-            );
-            expect(emitted, `--spring-${name}-settle must be emitted`).not.toBeNull();
-            const published = Number.parseFloat(emitted![1]!);
+            const published = springBandSettleSeconds(springPreset(name));
             const analytic = settleHorizon(springPreset(name));
             expect(Math.abs(analytic - published) / published).toBeLessThan(0.1);
         }

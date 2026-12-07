@@ -324,6 +324,16 @@ defineExpose({
         contain: content;
         content-visibility: auto;
         contain-intrinsic-size: auto 600px;
+        /* THE AURORA FADES IN ON ITS FIRST FRAME. The ground paints in the first frame
+           the surface is drawn, and it arrives from clear over the canvas's own clock
+           rather than appearing whole; the live field then cross-fades over it as
+           before. */
+        animation: aurora-root-in var(--duration-slow) var(--ease-standard);
+    }
+    @keyframes aurora-root-in {
+        from {
+            opacity: 0;
+        }
     }
 
     /* Both layers share the single grid cell so they stack — no positioning. */
@@ -390,6 +400,9 @@ defineExpose({
     }
 
     @media (prefers-reduced-motion: reduce) {
+        .aurora-root {
+            animation: none;
+        }
         .aurora-canvas-layer {
             transition-duration: 1ms;
         }

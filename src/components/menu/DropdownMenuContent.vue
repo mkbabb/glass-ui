@@ -1,15 +1,20 @@
 <script setup lang="ts">
-import { computed, useAttrs, type HTMLAttributes } from "vue";
+import { computed, ref, useAttrs, type HTMLAttributes } from "vue";
+import { unrefElement } from "@vueuse/core";
+import { injectDropdownMenuRootContext } from "reka-ui";
+import { useLeavingPopper } from "../_shared/overlay/leaving-popper";
 import type {
     FocusOutsideEvent,
     PointerDownOutsideEvent,
 } from "../_shared/interaction";
 import {
+    outsideAttrs,
     overlayContentAttrs,
+    restingAnchor,
     useDockParticipation,
     useLeaveFinished,
     useModalShortcutBarrier,
-    useSheetWidth,
+    useOverlayOutside,
     type FloatingPlacementProps,
 } from "../_shared/overlay";
 import { useMenuFamily } from "./context";
@@ -65,7 +70,7 @@ const placementProps = computed(() =>
 );
 /* The root overhead publishes `open` and `modal`; the family reads its own reka root
    context. `modal` is the measurement, as everywhere else: a `modal={false}` menu
-   leaves the page operable and keeps its accelerators. */
+   leaves the page's keyboard live and keeps its accelerators. */
 const menuRoot = family.injectRoot();
 useModalShortcutBarrier(
     () => (menuRoot?.open.value ?? false) && (menuRoot?.modal.value ?? false),
@@ -82,8 +87,13 @@ const dock = useDockParticipation({
    page it sits over, as the Select's sheet form does, so it wears the firm plate. The
    register decides from two facts it already holds (the dock stamp and the viewport);
    the content carries no material prop (BK #66). An anchored menu outside a dock, or
-   any menu above 30rem, keeps the floating plate. */
-const sheetWidth = useSheetWidth(() => menuRoot?.open.value ?? false);
+   any menu above 30rem, keeps the floating plate. On touch, at any width, every open
+   menu, a context menu included, takes the touch beside it and holds the page
+   (`useOverlayOutside`); a modal menu holds it through reka's own lock. */
+const { sheet: sheetWidth, layer: outsideLayer } = useOverlayOutside(
+    () => menuRoot?.open.value ?? false,
+    () => menuRoot?.modal.value ?? false,
+);
 const firm = computed(
     () => sheetWidth.value && "data-glass-dock-portal" in dock.portalAttrs.value,
 );
@@ -97,6 +107,18 @@ const leave = useLeaveFinished({
     open: () => menuRoot?.open.value ?? false,
     emit: () => emit("leaveFinished"),
 });
+/* A leaving menu holds where it is, takes nothing and returns focus itself
+   (`_shared/overlay/leaving-popper.ts`); a context menu stands at a point already. */
+const dropdownRoot = family.trigger === "context" ? null : injectDropdownMenuRootContext(null);
+const contentRef = ref();
+const leaving = useLeavingPopper({
+    open: () => menuRoot?.open.value ?? false,
+    // Against the trigger at rest, so a press does not move the menu.
+    anchor: () =>
+        (attrs.reference as Element | undefined) ?? restingAnchor(dropdownRoot?.triggerElement.value),
+    trigger: () => dropdownRoot?.triggerElement.value,
+    content: () => unrefElement(contentRef),
+});
 const contentAttrs = computed(() =>
     overlayContentAttrs({
         role: "menu",
@@ -109,20 +131,26 @@ const contentAttrs = computed(() =>
 
 <template>
     <component :is="PortalComp">
+        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
         <component
             :is="ContentComp"
             v-bind="{
                 ...placementProps,
                 ...forwardedAttrs,
+                reference: leaving.reference.value,
                 ...contentAttrs,
                 ...leave.attrs,
             }"
             :data-plate="firm ? 'firm' : undefined"
+            :inert="leaving.inert.value"
+            ref="contentRef"
             @escape-key-down="emit('escapeKeyDown', $event)"
             @pointer-down-outside="emit('pointerDownOutside', $event)"
             @focus-outside="emit('focusOutside', $event)"
-            @interact-outside="emit('interactOutside', $event)"
-            @close-auto-focus="emit('closeAutoFocus', $event)"
+            @interact-outside="
+                emit('interactOutside', $event), menuRoot?.modal.value || leaving.outside($event)
+            "
+            @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
         >
             <slot />
         </component>

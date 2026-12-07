@@ -7,7 +7,7 @@ import {
     STAGGER_DEFAULT_MS,
     VIZ_ENTRANCE,
 } from "@glass/composables/motion/reveal/entranceRegister";
-import { springSettleDurationSeconds } from "@glass/composables/motion/spring/springProjection";
+import { springBandSettleSeconds } from "@glass/composables/motion/spring/springProjection";
 import { springPreset } from "@glass/composables/motion/spring/springPresets";
 
 const css = readFileSync(
@@ -32,20 +32,20 @@ describe("the data-viz entrance register", () => {
         }
     });
 
-    it("spaces a cascade at the canonical stagger, capped inside one panel duration", () => {
-        const panelMs = springSettleDurationSeconds(springPreset("panel")) * 1000;
+    it("spaces a cascade at the canonical stagger, capped inside the panel row's seen settle", () => {
+        const panelMs = springBandSettleSeconds(springPreset("panel")) * 1000;
         expect(cascadeStaggerMs(1)).toBe(STAGGER_DEFAULT_MS);
         expect(cascadeStaggerMs(3)).toBe(STAGGER_DEFAULT_MS);
         for (const n of [6, 12, 40]) {
             expect(cascadeStaggerMs(n) * n).toBeLessThanOrEqual(panelMs + 1e-9);
         }
-        // The engine-free solve agrees with the engine's settle for the panel row.
+        // The engine-free solve agrees with the engine's band settle for the panel row.
         expect(cascadeStaggerMs(1000) * 1000).toBeCloseTo(panelMs, 6);
     });
 
     it("keeps the CSS stagger on the same cap", () => {
         expect(css).toMatch(
-            /--viz-stagger:\s*min\(\s*var\(--motion-stagger-default\),\s*var\(--spring-panel-duration\)\s*\/\s*var\(--viz-n, 1\)\s*\)/,
+            /--viz-stagger:\s*min\(\s*var\(--motion-stagger-default\),\s*var\(--duration-slow\)\s*\*\s*var\(--motion-tempo\)\s*\/\s*var\(--viz-n, 1\)\s*\)/,
         );
     });
 });

@@ -181,6 +181,28 @@ the root barrel; `useClipboard` returns `{ status, copy, invalidate }`, where `s
 `ComputedRef<ClipboardStatus>` — the `copied` boolean was removed at 7.0.0, and the
 equivalent is `status.value === "success"`.
 
+`useRootScrollLock(active)` also ships on `/dom` and on the root barrel. It holds the page
+still while `active()` is true, through the one counted lock glass's own holders take: the
+modal scrim, `ExpandableContainer`, and, opened by touch, a menu, a select, a popover or a
+non-modal Sheet or Dialog. So a site's hold and glass's never undo each other: the page moves
+again once the last hold lets go. If a finger is on the screen then, the page waits for it to
+lift, so a press that closes a view mid-swipe does not scroll the page under it. Inside a
+component the hold also ends when the component unmounts.
+
+Two presses do not wait, and the page lets go under the finger as it did before:
+- a press the lock hears too late. A site's own `pointerdown` listener on `window`, in the
+  capture phase and put on before the page's hold began, runs before the lock's, so a view
+  it closes lets go before the lock knows of the finger;
+- a press inside a closed shadow root whose pressed element leaves the page on the press.
+  The lock cannot follow an element inside a closed root. If that element leaves once the
+  touch has begun, the page stays held after the lift until the next touch begins.
+
+```ts
+import { useRootScrollLock } from "@mkbabb/glass-ui/dom";
+
+useRootScrollLock(() => filtersOpen.value);
+```
+
 The v0.9.x nested subpaths `@mkbabb/glass-ui/composables/dark` and
 `.../composables/keyboard` were flattened to `/dark` and `/keyboard` at v1.0.
 The demo-only `/pagination` and `/virtual` subpaths are retired. The 5.0.0 export
@@ -203,7 +225,7 @@ Convenience classes bundle a tier with a shape: `.glass-card` (resting + `--radi
 
 ## Design Tokens
 
-`src/styles/tokens/` defines the shared `:root` properties consumed by all style modules and components — duration, easing (`--spring-{smooth,snappy,bouncy,gentle}` + `--spring-<name>-duration` clocks), z-index, radius (primitive + semantic), shadows (composed via `color-mix(in srgb, var(--shadow-color) N%, transparent)`), the 5-tier glass ladder, paper/grain textures, the `--surface-tint-*` family, and the warm-chroma color palette. These are declared in a plain unlayered `:root`, which beats every layered consumer `:root`: re-declare one in an unlayered `:root` of your own, or on an element below `:root` in any layer, and every reader downstream follows; a `:root` inside `@theme` or any `@layer` loses to the package root. Font registers are the one exception and live in the theme layer — re-declare `--font-serif-math` in your own `@theme`, and rebrand `--font-text` / `--font-display` there or through `--font-stack-text` / `--font-stack-display` on an unlayered `:root` (`MIGRATION.md`, _The token-root contract_ under 10.0.0).
+`src/styles/tokens/` defines the shared `:root` properties consumed by all style modules and components — duration, easing (`--spring-{smooth,snappy,bouncy,gentle}` + `--spring-<name>-duration` clocks, and `--spring-<name>-arrival-duration`, the time to within 1 % of the end, for work that waits on a motion to land), z-index, radius (primitive + semantic), shadows (composed via `color-mix(in srgb, var(--shadow-color) N%, transparent)`), the 5-tier glass ladder, paper/grain textures, the `--surface-tint-*` family, and the warm-chroma color palette. These are declared in a plain unlayered `:root`, which beats every layered consumer `:root`: re-declare one in an unlayered `:root` of your own, or on an element below `:root` in any layer, and every reader downstream follows; a `:root` inside `@theme` or any `@layer` loses to the package root. Font registers are the one exception and live in the theme layer — re-declare `--font-serif-math` in your own `@theme`, and rebrand `--font-text` / `--font-display` there or through `--font-stack-text` / `--font-stack-display` on an unlayered `:root` (`MIGRATION.md`, _The token-root contract_ under 10.0.0).
 
 **Every other rule the package ships sits in `@layer components`**, and `./styles.css` opens with `@layer theme, base, components, utilities;` (the same order `./styles` declares), so a rule of yours — unlayered, or in `@layer utilities` — beats a library rule at any specificity. What stays outside the layer: the token roots above, the `@utility` / `@theme` / `@property` / `@font-face` / `@keyframes` at-rules, and one named exception, the slider's stylesheet. `!important` runs the other way across layers: a library `!important` beats yours unless yours sits in a layer ordered before `components`.
 

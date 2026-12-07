@@ -5,9 +5,9 @@
    to retune it had to find both. `--carousel-gutter` is the axis's one value, and
    `gap` is the mechanism, so the two halves cannot disagree.
 
-   THE OPACITY CHANNEL LIVES HERE, and that is the LAW 1 split made structural:
-   the scale is written per scroll frame by the strip (the inertial travel clock)
-   and the fade is this transition on `[data-state]` (a fired clock, the `dock`
+   BOTH PROJECTION CHANNELS LIVE HERE, and that is the LAW 1 split made structural:
+   the scale is drawn by the platform from the scroll position (the inertial travel
+   clock) and the fade is a transition on `[data-state]` (a fired clock, the `dock`
    preset). A later edit cannot accidentally collapse them onto one `t`. */
 
 @layer components {
@@ -39,9 +39,6 @@
         scroll-snap-align: start;
         /* a fast flick advances ONE member; the platform enforces it */
         scroll-snap-stop: always;
-        /* the travel clock's channel — written per scroll frame by the strip */
-        scale: var(--member-scale, 1);
-        transform-origin: center;
         /* the FIRED clock's channel — a different property, a different language */
         opacity: 1;
         transition: opacity var(--spring-dock-duration) var(--spring-dock);
@@ -50,23 +47,61 @@
     .carousel-strip[data-projection="travel"] .carousel-item[data-state="next"] {
         opacity: 0.7;
     }
-
-    /* LAW 3 — the interior lag is the CONTENT's, never the housing's. */
-    .carousel-item-content {
-        translate: calc(var(--member-lag, 0) * 100%) 0;
+    /* The active member rests just under 1: WebKit snaps a strip that is between snap
+       points when a member's opacity crosses 1. The resting member then pays what the
+       dimmed neighbours pay: a stacking context, a backdrop root in Chromium, and one
+       compositing group around any child on its own layer (a video, a canvas). */
+    .carousel-strip[data-projection="travel"] .carousel-item[data-state="active"] {
+        opacity: 0.999;
     }
-    .carousel-strip[data-orientation="vertical"] .carousel-item-content {
-        translate: 0 calc(var(--member-lag, 0) * 100%);
+
+    /* The travel clock's channel. The scale is a function of the scroll position, so
+       the platform draws it from the member's view timeline and nothing writes it per
+       frame: 1 where the member rests on its snap point, 0.965 (1 - MEMBER_SCALE_DROP)
+       one member either side. The range peaks where the member's start edge meets the
+       strip's start edge, inset by the strip's `scroll-padding`. So a strip that
+       offsets its members from its start (a padding, a centred snap) must state that
+       offset as its `scroll-padding` too, or the member at rest stays below 1. The
+       timeline is named on the member, so it reads the strip even when the member
+       clips with `overflow: hidden` and so becomes a scroll container itself. The
+       scale rides the CONTENT, never the member: the member is the snap area, and the
+       platform measures a snap area on its transformed box. */
+    @keyframes carousel-member-travel {
+        0%,
+        100% {
+            scale: 0.965;
+        }
+        50% {
+            scale: 1;
+        }
+    }
+    @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+            .carousel-item {
+                view-timeline: --carousel-member inline;
+            }
+            .carousel-strip[data-orientation="vertical"] > .carousel-item {
+                view-timeline-axis: block;
+            }
+            .carousel-strip[data-projection="travel"] .carousel-item-content,
+            .carousel-strip[data-projection="window"] .carousel-item[data-state="active"] .carousel-item-content {
+                animation: carousel-member-travel linear both;
+                animation-timeline: --carousel-member;
+                animation-range: exit -100% exit 100%;
+            }
+            /* In a window expansion the neighbours do not move. */
+            .carousel-strip[data-projection="window"] .carousel-item:not([data-state="active"]) .carousel-item-content {
+                scale: 0.965;
+            }
+        }
     }
 
+    /* Under reduced motion nothing travels or scales: a press seats the strip at once.
+       The neighbours still dim, on a short fade carved past the universal reduced-motion
+       layer, as glass's other kept fades are: reduced motion keeps a fade. */
     @media (prefers-reduced-motion: reduce) {
         .carousel-item {
-            scale: 1;
-            opacity: 1;
-            transition: none;
-        }
-        .carousel-item-content {
-            translate: none;
+            transition: opacity 0.15s var(--ease-out) !important;
         }
         .carousel-strip {
             scroll-behavior: auto;

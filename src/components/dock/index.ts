@@ -6,6 +6,7 @@ export type {
     DockAnchor,
     DockCollapse,
     DockExpandOn,
+    DockRun,
     DockProps,
 } from "./composables/useDockShellProps";
 export { default as DockLayerGroup } from "./DockLayerGroup.vue";

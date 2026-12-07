@@ -35,7 +35,7 @@ function mountPressCollapseDock() {
         },
     });
     const wrapper = mount(Host, { attachTo: document.body });
-    return { wrapper, activate };
+    return { wrapper, activate, dock };
 }
 
 describe("GlassDock press-origin keepalive", () => {
@@ -94,6 +94,8 @@ describe("GlassDock press-origin keepalive", () => {
         expect(origin.attributes("data-dock-press-origin")).toBe("");
         expect(other.attributes("inert")).toBe("");
 
+        await origin.trigger("pointerup", { button: 0 });
+        expect(full.classes()).toContain("is-press-keepalive");
         await origin.trigger("click");
         await wrapper.vm.$nextTick();
 
@@ -124,6 +126,62 @@ describe("GlassDock press-origin keepalive", () => {
         expect(full.attributes("inert")).toBe("");
         expect(origin.attributes("data-dock-press-origin")).toBeUndefined();
 
+        wrapper.unmount();
+    });
+
+    it("retires the origin without activation when its press lifts off the dock", async () => {
+        const { wrapper, activate } = mountPressCollapseDock();
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        await wrapper.vm.$nextTick();
+
+        const origin = wrapper.get<HTMLElement>("[data-testid='origin']");
+        const other = wrapper.get<HTMLElement>("[data-testid='other']");
+        const full = wrapper.get<HTMLElement>(".dock-layer--full");
+        const page = document.body.appendChild(document.createElement("div"));
+
+        await origin.trigger("pointerdown", { button: 0 });
+        await wrapper.vm.$nextTick();
+        expect(full.classes()).toContain("is-press-keepalive");
+        page.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, composed: true, button: 0 }));
+        page.click();
+        await wrapper.vm.$nextTick();
+
+        expect(activate).not.toHaveBeenCalled();
+        expect(full.classes()).not.toContain("is-press-keepalive");
+        expect(full.attributes("inert")).toBe("");
+        expect(origin.attributes("data-dock-press-origin")).toBeUndefined();
+        expect(other.attributes("inert")).toBeUndefined();
+
+        page.remove();
+        wrapper.unmount();
+    });
+
+    // A touch that opens a menu on its press sends its click to the layer the menu lays
+    // over the page (Chromium) or sends none (Playwright's WebKit); a mouse released past
+    // the dock clicks the page. A fold after that press has lifted is not a fold mid-press.
+    it.each([
+        ["its click lands outside the dock", true],
+        ["no click follows", false],
+    ])("keeps nothing live through a fold after the press has lifted and %s", async (_, clicked) => {
+        const { wrapper, dock } = mountPressCollapseDock();
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        await wrapper.vm.$nextTick();
+
+        const other = wrapper.get<HTMLElement>("[data-testid='other']");
+        const full = wrapper.get<HTMLElement>(".dock-layer--full");
+        const layer = document.body.appendChild(document.createElement("div"));
+
+        await other.trigger("pointerdown", { button: 0 });
+        await other.trigger("pointerup", { button: 0 });
+        if (clicked) layer.click();
+        dock.value?.collapse();
+        await wrapper.vm.$nextTick();
+
+        expect(full.classes()).not.toContain("is-press-keepalive");
+        expect(full.attributes("inert")).toBe("");
+        expect(other.attributes("data-dock-press-origin")).toBeUndefined();
+
+        layer.remove();
         wrapper.unmount();
     });
 });

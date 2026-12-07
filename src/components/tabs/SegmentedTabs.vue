@@ -29,6 +29,7 @@ import {
 import { useSelectionGroup } from "../../composables/motion/morph/useSelectionGroup";
 import { useTabDragMorph } from "./composables/useTabDragMorph";
 import { useTabResponsive } from "./composables/useTabResponsive";
+import { useStripOverflow } from "./composables/useStripOverflow";
 import type { SegmentedTabOption, SegmentedTabsProps } from "./types";
 // Motion weight is the sole drag-enrichment axis.
 import { useMotionAxis } from "../_shared/useMotionAxis";
@@ -117,6 +118,12 @@ const { select, rovingTabindex, singleSliderStyle } = selection;
 const onStripKeydown = selection.onKeydown;
 const isActive = (value: T) => selection.isSelected(value);
 
+/* The strip scrolls only while its tabs run past it (segmented.css), and keeps the
+ * selected tab in view while it does. */
+const overflow = useStripOverflow(containerRef, buttonRefs, () =>
+    stripOptions.value.findIndex((option) => option.value === stripModel.value),
+);
+
 // Function refs are index-aligned to the rendered options. Clear stale entries
 // before a responsive subset or option list changes shape.
 onBeforeUpdate(() => {
@@ -195,6 +202,7 @@ function onMobileUpdate(value: unknown) {
         "
         :data-motion="motionAxis.dataMotion.value"
         :data-shape="barShape"
+        :data-overflow="overflow"
         :style="motionAxis.hostStyle.value"
         :class="
             cn(

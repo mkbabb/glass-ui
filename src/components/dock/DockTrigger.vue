@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, h, type FunctionalComponent, type HTMLAttributes } from "vue";
 import {
+    injectSelectRootContext,
     SelectTrigger,
     SelectIcon,
     PopoverTrigger,
 } from "reka-ui";
-import { ChevronDown } from "@lucide/vue";
 import { cn } from "../_shared/class-names";
-import { vSpecular } from "../../composables/glass";
+import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
 import DropdownMenuTrigger from "../menu/DropdownMenuTrigger.vue";
 import { DOCK_SEAT_ATTR } from "./constants";
 
@@ -51,6 +51,9 @@ const props = withDefaults(
 
 const seat = { [DOCK_SEAT_ATTR]: "" };
 
+/* The select arm's chevron shows the face of the list's state. */
+const selectRoot = injectSelectRootContext(null);
+
 /**
  * The trigger's `<button>`, under each reka trigger's `as-child`. reka's own guards keep
  * a disabled select and menu shut (they read the state, not the attribute); the click
@@ -91,7 +94,6 @@ const triggerClass = computed(() =>
 <template>
     <SelectTrigger
         v-if="props.for === 'select'"
-        v-specular
         v-bind="{ ...$attrs, ...seat }"
         as-child
         :class="triggerClass"
@@ -100,7 +102,10 @@ const triggerClass = computed(() =>
             <slot />
             <SelectIcon as-child>
                 <slot name="icon">
-                    <ChevronDown class="dock-select-trigger__chevron" aria-hidden="true" />
+                    <DisclosureChevron
+                        class="dock-select-trigger__chevron"
+                        :open="selectRoot?.open.value ?? false"
+                    />
                 </slot>
             </SelectIcon>
         </SeatHost>
@@ -108,7 +113,6 @@ const triggerClass = computed(() =>
 
     <DropdownMenuTrigger
         v-else-if="props.for === 'dropdown'"
-        v-specular
         v-bind="{ ...$attrs, ...seat }"
         as-child
         action="pointerdown"
@@ -119,7 +123,6 @@ const triggerClass = computed(() =>
 
     <PopoverTrigger
         v-else
-        v-specular
         v-bind="{ ...$attrs, ...seat }"
         as-child
         :class="triggerClass"

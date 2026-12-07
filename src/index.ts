@@ -448,6 +448,7 @@ export {
     useDragVelocity,
     useIdleReady,
     useResizeObserver,
+    useRootScrollLock,
     useTokenColor,
     useTouchGate,
     useUserInvalidAria,

@@ -1,5 +1,7 @@
 // The Constellation package barrel.
 export { default as Constellation } from "./Constellation.vue";
+export { default as StillConstellation } from "./StillConstellation.vue";
+export type { StillPoint } from "./stillField";
 export {
     seedField,
     stepField,

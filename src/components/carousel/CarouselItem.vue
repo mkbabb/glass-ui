@@ -16,8 +16,8 @@ import type { WithClassAsProps } from "./types";
 
    So: off-snap members are `inert` AND `aria-hidden`; a member linked to a panel
    declares `role="tabpanel"` with the id the rail's dot points at; and each member
-   carries its own name. The content node exists to carry the interior lag (LAW 3),
-   and it is one div. */
+   carries its own name. The content node carries the travel scale off the snap
+   area, and it is one div. */
 
 const props = defineProps<
     {
@@ -57,7 +57,7 @@ provideSlideContext({
         :tabindex="panel && active ? 0 : undefined"
         :class="cn('carousel-item', props.class)"
     >
-        <!-- The content node — the interior lag lives HERE, never on the housing. -->
+        <!-- The content node — the travel scale lives HERE, never on the snap area. -->
         <div class="carousel-item-content">
             <slot :index="index" :active="active" />
         </div>

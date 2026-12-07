@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useAttrs, type HTMLAttributes } from "vue";
+import { computed, ref, useAttrs, watch, type HTMLAttributes } from "vue";
 import {
     CollapsibleContent as RekaCollapsibleContent,
     injectCollapsibleRootContext,
@@ -24,6 +24,13 @@ const ids = useDisclosureIds();
 const rootContext = injectCollapsibleRootContext();
 rootContext.contentId = ids.content;
 
+// The disclosure animates only on a state change after mount (disclosure.css
+// `[data-armed]`): a region mounted in either state is already where it belongs.
+const armed = ref(false);
+watch(rootContext.open, () => {
+    armed.value = true;
+});
+
 const attrs = useAttrs();
 const forwardedAttrs = computed(() => {
     const {
@@ -46,6 +53,7 @@ const forwardedAttrs = computed(() => {
         :id="ids.content"
         role="region"
         :aria-labelledby="ids.trigger"
+        :data-armed="armed || undefined"
         :class="cn('disclosure-content', props.class)"
     >
         <slot />

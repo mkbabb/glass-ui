@@ -75,10 +75,16 @@ const required = computed(() => props.requirement === "required");
 
 <style scoped>
 @layer components {
+    /* One column the field's width. An implicit `auto` column takes its widest child's
+       min-content, so a Select trigger or a long label word held the column, and the
+       field, wider than the room the field was given. With a `0` floor the control
+       takes the field's width, a trigger's value ends in its ellipsis, and the label
+       breaks a word longer than its line. */
     .labeled-field,
     .labeled-field-copy,
     .labeled-field-control {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         min-inline-size: 0;
     }
 

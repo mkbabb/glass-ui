@@ -40,8 +40,9 @@ export const DOCK_CONTEXT_LABEL = "glass-ui:dock-context";
 /** `Symbol()` label for the `DockCrossfadeContext` injection key (`dockCrossfadeContext.ts`). */
 export const DOCK_LAYER_GROUP_LABEL = "glass-ui:dock-layer-group";
 
-/** Intent dwell before a collapsed→hover expand commits. A chasing leave inside
- * this window cancels the expansion. */
+/** Intent dwell before a collapsed→hover expand commits, counted from the pointer's move
+ * into the dock, or from its first move inside when the dock came under a still pointer.
+ * A chasing leave inside this window cancels the expansion. */
 export const HOVER_INTENT_MS = 60;
 
 /** A touch or pen press held this long on a collapsed dock's persistent seat expands

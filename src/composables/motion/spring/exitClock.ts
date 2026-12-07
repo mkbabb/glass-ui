@@ -6,6 +6,18 @@
 
 import type { SpringPresetName } from "./springPresets";
 
+/** The most one frame advances a clock glass ticks itself: one 30 Hz frame, in ms. */
+const FRAME_CAP_MS = 1000 / 30;
+
+/** How far the frame at `now` advances a clock whose last time is `last`: the time between
+ *  them, held to one 30 Hz frame. It keeps nothing from frame to frame. A page painting at
+ *  30 Hz or faster runs a motion on the wall clock, a lone long frame covers at most 33 ms
+ *  of it and delays the rest by what it overran, and a page painting slower stretches the
+ *  motion by its frame over 33 ms. The dock's springs and the exit clock step by it. */
+export function frameStep(now: number, last: number): number {
+    return Math.min(Math.max(0, now - last), FRAME_CAP_MS);
+}
+
 export interface ExitClock {
     /** The run's length in ms. */
     ms: number;
@@ -35,6 +47,26 @@ function bezierOf(timing: string): ((k: number) => number) | null {
 const msOf = (duration: string): number =>
     duration.endsWith("ms") ? parseFloat(duration) : parseFloat(duration) * 1000;
 
+/** The clock a change of size rides under reduced motion: `--duration-control` on
+ *  `--ease-standard`, as `host` resolves them. A box that grows or shrinks then eases there
+ *  instead of cutting, while its fade keeps a short clock. The probe is read inside `host`,
+ *  so only `host`'s own subtree takes its style; a probe in the page's body can restyle the
+ *  whole page. Null where no stylesheet resolves them. */
+export function readReducedClock(host?: Element | null): ExitClock | null {
+    if (typeof document === "undefined") return null;
+    const parent = host ?? document.body;
+    if (!parent) return null;
+    const probe = document.createElement("div");
+    probe.style.cssText =
+        "position:absolute;visibility:hidden;transition-duration:var(--duration-control);transition-timing-function:var(--ease-standard)";
+    parent.appendChild(probe);
+    const cs = getComputedStyle(probe);
+    const ms = msOf(cs.transitionDuration.trim());
+    const ease = bezierOf(cs.transitionTimingFunction);
+    probe.remove();
+    return ms > 0 && ease ? { ms, ease } : null;
+}
+
 /** The row's exit clock, `stretch` times its duration, and the exit curve, read from the
  *  stylesheet. Under reduced motion the clock is held to at most `--duration-fast`. Null
  *  where no stylesheet resolves them. */
@@ -58,26 +90,36 @@ export function readExitClock(
 /** Runs the clock, calling `frame` with its eased progress on every animation frame and
  *  `done` after the last. It advances by at most one 60 Hz frame per frame, so a long
  *  frame (a pick that navigates, a list that re-renders) slows the run rather than
- *  skipping a stretch of it; on steady frames it keeps the clock. Returns its stop. */
+ *  skipping a stretch of it; on steady frames it keeps the clock. `done` runs on the
+ *  frame after the last, once the last is painted: a surface that leaves shows its end,
+ *  wholly off the screen or wholly faded, before it is removed. Returns its stop. */
 export function runExitClock(
     clock: ExitClock,
     frame: (eased: number) => void,
     done: () => void,
 ): () => void {
     let id = 0;
-    let last: number | null = null;
+    // Each frame advances the run by its interval and the first by the time since the call,
+    // each held to one 30 Hz frame (`frameStep`), so at 30 Hz or faster a run ends within
+    // its length and one frame of the call.
+    // [2026-11-28 · 11.1.2] ~~`Math.min(now - last, 1000 / 60)`, from a first frame of 0~~:
+    // on a page painting every 80 ms a Dialog's 0.18 s exit left the page about 870 ms
+    // after its close.
+    let last = performance.now();
     let elapsed = 0;
     const step = (now: number) => {
-        if (last !== null) elapsed += Math.min(now - last, 1000 / 60);
-        last = now;
+        elapsed += frameStep(now, last);
+        last = Math.max(now, last);
         const k = Math.min(1, elapsed / clock.ms);
         frame(clock.ease(k));
         if (k < 1) {
             id = requestAnimationFrame(step);
             return;
         }
-        id = 0;
-        done();
+        id = requestAnimationFrame(() => {
+            id = 0;
+            done();
+        });
     };
     id = requestAnimationFrame(step);
     return () => {

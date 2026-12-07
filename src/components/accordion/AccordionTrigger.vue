@@ -5,8 +5,8 @@ import {
     AccordionTrigger as RekaAccordionTrigger,
     injectAccordionItemContext,
 } from "reka-ui";
-import { ChevronDown } from "@lucide/vue";
 import { cn } from "../_shared/class-names";
+import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
 import { useDisclosureIds } from "../_shared/disclosure/disclosure-context";
 
 export interface AccordionTriggerProps {
@@ -49,8 +49,8 @@ const forwardedAttrs = computed(() => {
         >
             <slot />
             <slot name="icon">
-                <ChevronDown
-                    aria-hidden="true"
+                <DisclosureChevron
+                    :open="itemContext.open.value"
                     class="disclosure-icon transition-disclosure"
                 />
             </slot>

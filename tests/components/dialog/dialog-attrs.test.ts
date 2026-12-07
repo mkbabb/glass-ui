@@ -44,15 +44,17 @@ describe("DialogContent attributes", () => {
     });
 });
 
-// THE ORIGIN-RECT SEAM. The root accepts the rect the expandable-container fold will
-// grow the plate from, so that fold wires an entrance rather than re-cutting this
-// signature. Nothing reads it yet and the spec says so ("one prop-shaped hole, no
-// machinery") — what is gated is the hole's SHAPE, which stays true after the fold
-// lands: the root declares it, and it never reaches the DOM as a stringified rect.
-describe("Dialog root — the origin-rect seam", () => {
-    it("declares the rect on the ROOT, typed", () => {
+// THE ORIGIN. The root takes the element (or rect) the plate grows from and hands it to
+// the content through an injection; it never reaches the DOM as an attribute.
+describe("Dialog root — the origin", () => {
+    it("declares an element or a rect on the ROOT, typed", () => {
         const source = readFileSync("src/components/dialog/Dialog.vue", "utf8");
-        expect(source).toMatch(/origin\?:\s*DOMRectReadOnly\s*\|\s*null/);
+        expect(source).toMatch(/origin\?:\s*DialogOrigin/);
+        // The type is the shared origin rule's, the one the ExpandableContainer reads too.
+        const types = readFileSync("src/components/dialog/origin.ts", "utf8");
+        expect(types).toMatch(/DialogOrigin\s*=\s*OriginSource/);
+        const shared = readFileSync("src/components/_shared/overlay/origin.ts", "utf8");
+        expect(shared).toMatch(/OriginSource\s*=\s*Element\s*\|\s*DOMRectReadOnly\s*\|\s*null/);
     });
 
     it("never forwards it into the DOM", async () => {

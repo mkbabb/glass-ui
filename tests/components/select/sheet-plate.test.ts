@@ -18,9 +18,18 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-async function settleOpen() {
+async function settle() {
     for (let i = 0; i < 4; i++) await nextTick();
-    await new Promise((r) => setTimeout(r, 30));
+}
+
+// The sheet form is read as the overlay opens, before its content renders, so the plate
+// carries its form from its first frame: wait for the open plate, not a clock.
+async function openPlate(slot: string) {
+    await settle();
+    await vi.waitFor(() =>
+        expect(document.querySelector(`[data-slot='${slot}'][data-state='open']`)).not.toBeNull(),
+    );
+    return document.querySelector<HTMLElement>(`[data-slot='${slot}']`);
 }
 
 function narrow(matches: boolean) {
@@ -51,10 +60,9 @@ async function openSelect() {
         ]),
     );
     mounted.push(mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } }));
-    await settleOpen();
+    await settle();
     open.value = true;
-    await settleOpen();
-    return document.querySelector<HTMLElement>("[data-slot='select-content']");
+    return openPlate("select-content");
 }
 
 describe("Select sheet form takes the firm plate", () => {
@@ -88,10 +96,9 @@ async function openMenu(inDock: boolean) {
         h("div", null, [inDock ? h(GlassDock, null, { default: () => [menu()] }) : menu()]),
     );
     mounted.push(mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } }));
-    await settleOpen();
+    await settle();
     open.value = true;
-    await settleOpen();
-    return document.querySelector<HTMLElement>("[data-slot='menu-content']");
+    return openPlate("menu-content");
 }
 
 describe("a dock menu at sheet width takes the firm plate", () => {

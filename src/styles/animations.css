@@ -308,9 +308,11 @@
                (scroll-tokens.css). There is no independent celebration clock:
                the native dialog/popover enter matches the reka Dialog enter. The blur
                decongest keeps the no-overshoot `--ease-out` (EFFECTS), while scale uses the
-               register spring (SPATIAL). Hover-triggered Popover inherits the folded recipe. */
+               register spring (SPATIAL); being a bezier, it runs 0.45 s (the `panel` row's seen
+               settle, scaled by `--motion-tempo`), not the spring curve's horizon.
+               Hover-triggered Popover inherits the folded recipe. */
             transition-duration: var(--enter-overlay-clock),
-                var(--enter-overlay-clock), var(--enter-overlay-clock),
+                var(--enter-overlay-clock), calc(var(--duration-slow) * var(--motion-tempo)),
                 var(--enter-overlay-clock), var(--enter-overlay-clock);
             transition-timing-function: var(--enter-overlay-spring), var(--enter-overlay-spring),
                 var(--ease-out), linear, linear;

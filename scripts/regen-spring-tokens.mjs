@@ -22,6 +22,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 // remain direct keyframes.js imports. Node imports the pure `.ts` data directly.
 import { SPRING_PRESETS } from "../src/composables/motion/spring/springPresets.ts";
 import {
+    springArrivalSeconds,
+    springBandSettleSeconds,
     springProjection,
     springSettleDurationSeconds,
 } from "../src/composables/motion/spring/springProjection.ts";
@@ -45,8 +47,12 @@ export const PRESETS = SPRING_PRESETS;
 export function generateBlock() {
     const lines = PRESETS.map((preset) => {
         // BI.W-SPRING-PARITY (FAM-18/M1) — the linear() sample horizon MUST equal
-        // the paired `--spring-<name>-duration` clock (the SAME 2%-settle seconds),
+        // the paired `--spring-<name>-duration` clock (the SAME settle seconds),
         // or the CSS `transition` replays a curve normalized over the wrong span.
+        // [2026-11-28 · 11.1.2] ~~"the SAME 2%-settle seconds"~~ — a horizon at the
+        // row's band left the last stop up to 2.7 % short of 1 (dock 0.97317 at
+        // 97.959 %) and the curve stepped there; the horizon now runs until the
+        // spring is within `EASING_SETTLE_BAND` (0.1 %).
         // Default `maxDuration` is `4 × response` while the duration token is the
         // row's own settle — a several-fold mismatch that front-loads
         // the whole trajectory into the first ~10–16% of the clock (the measured
@@ -61,9 +67,11 @@ export function generateBlock() {
 // IOS27-MICRO W-1 — the header MIRROR block (SPEC-SPINE-CONDUCTOR §9 row 2).
 //
 // Every figure is DERIVED: `response`/`dampingFraction` read from the row, `settle`
-// from the same numeric 2%-band solver the `-settle` clocks use, and `overshoot` from
-// the projection PEAK — the maximum the emitted `linear()` curve actually reaches, so
-// the documented overshoot is the shipped overshoot rather than a recollection of it.
+// from the numeric solver over the row's own band (the time the job is seen to take,
+// which the exit clock is a ratio of), `clock` from the curve's horizon (the `-settle`
+// token), and `overshoot` from the
+// projection PEAK — the maximum the emitted `linear()` curve actually reaches, so the
+// documented overshoot is the shipped overshoot rather than a recollection of it.
 // The register text is the row's own `comment` (the ONE string the doc-table derives
 // from). The [0%,10%] fence stated in the header is checked against these same peaks by
 // the mirror gate, not by reading the prose.
@@ -74,6 +82,8 @@ export function mirrorRow(preset) {
         name: preset.name,
         response: preset.response,
         dampingFraction: preset.dampingFraction,
+        bandSettleSeconds: springBandSettleSeconds(preset),
+        arrivalSeconds: springArrivalSeconds(preset),
         settleSeconds,
         overshootPercent,
     };
@@ -87,7 +97,7 @@ export function generateMirrorBlock() {
     return rows
         .map((row, index) => {
             const label = `${row.name}:`.padEnd(width + 1);
-            const pair = `(${row.response.toFixed(2)}s, ζ=${row.dampingFraction.toFixed(2)}, settle ${row.settleSeconds.toFixed(2)}s, overshoot +${row.overshootPercent.toFixed(1)}%)`;
+            const pair = `(${row.response.toFixed(2)}s, ζ=${row.dampingFraction.toFixed(2)}, settle ${row.bandSettleSeconds.toFixed(2)}s, arrival ${row.arrivalSeconds.toFixed(2)}s, clock ${row.settleSeconds.toFixed(2)}s, overshoot +${row.overshootPercent.toFixed(1)}%)`;
             return `         ${label} ${pair} — ${PRESETS[index].comment}`;
         })
         .join("\n");
@@ -127,11 +137,16 @@ export function generateMirrorBlock() {
 // NOT a clean-break rename; the public name stays the reader, `-settle` is internal).
 // At the `--motion-tempo: 1` identity default the reader resolves `settle * 1`,
 // byte-identical to the prior flat `-duration` value (the no-op-at-rest floor).
+// [2026-11-28 · 11.1.2] ~~"The metric is the 2%-band SETTLING TIME"~~ — `-settle` is
+// the curve's horizon: the time the spring takes to come within `EASING_SETTLE_BAND`
+// (0.1 %), stretched so the curve's last sample lands inside it
+// (`springSettleDurationSeconds`). Over the band settle the curve ended up to 2.7 %
+// short of 1 and stepped there. The row's band settle still names when the job is seen
+// to end; the exit clock below is its ratio.
 export function generateDurationBlock() {
-    const settleLines = PRESETS.map((preset) => {
-        const sec = springSettleDurationSeconds(preset);
-        return `    --spring-${preset.name}-settle: ${sec}s;`;
-    });
+    const settleLines = PRESETS.map(
+        (preset) => `    --spring-${preset.name}-settle: ${springSettleDurationSeconds(preset)}s;`,
+    );
     const readerLines = PRESETS.map(
         (preset) =>
             `    --spring-${preset.name}-duration: calc(var(--spring-${preset.name}-settle) * var(--motion-tempo));`,
@@ -149,10 +164,37 @@ export function generateDurationBlock() {
 // scales the whole clock OUTSIDE the clamp, exactly as the `-duration` reader does,
 // so the 0.6 entry:exit ratio survives every tempo. The exit CURVE is never a spring
 // (an exit must not overshoot past gone) — that stays the bezier its register names.
+// The ratio is of the row's band settle, the time the job is seen to take; the bezier
+// exit has no spring tail to wait for. It is written over `-settle` (the curve's 0.1 %
+// horizon), with the factor 0.6 × band ÷ horizon, so a page that re-declares a row's
+// `-settle` (a reduced-motion arm that sets it to 0s) still shortens that row's exit.
+// [2026-11-28 · 11.1.2] ~~`var(--spring-<name>-settle) * 0.6`~~ — `-settle` became the
+// curve's 0.1 % horizon, which would have lengthened every exit by up to twice.
+export function exitFactor(preset) {
+    const factor = (0.6 * springBandSettleSeconds(preset)) / springSettleDurationSeconds(preset);
+    return Number(factor.toFixed(4));
+}
 export function generateExitDurationBlock() {
     return PRESETS.map(
         (preset) =>
-            `    --spring-${preset.name}-exit-duration: calc(clamp(0.12s, var(--spring-${preset.name}-settle) * 0.6, 0.25s) * var(--motion-tempo));`,
+            `    --spring-${preset.name}-exit-duration: calc(clamp(0.12s, var(--spring-${preset.name}-settle) * ${exitFactor(preset)}, 0.25s) * var(--motion-tempo));`,
+    ).join("\n");
+}
+
+// The per-spring ARRIVAL clock, generated beside the exit one. A page that gates work on
+// a motion's end (a route that mounts its content once its arrival has played) waits for
+// the time the spring comes within 1 % of its end, not for the curve's 0.1 % horizon,
+// whose last 1 % of the travel takes up to 44 % of the clock (the dock row). Like the
+// exit clock it is written over `-settle` with its ratio (arrival ÷ horizon), so a page
+// that re-declares a row's `-settle` moves it too, and `--motion-tempo` scales it.
+export function arrivalFactor(preset) {
+    const factor = springArrivalSeconds(preset) / springSettleDurationSeconds(preset);
+    return Number(factor.toFixed(4));
+}
+export function generateArrivalDurationBlock() {
+    return PRESETS.map(
+        (preset) =>
+            `    --spring-${preset.name}-arrival-duration: calc(var(--spring-${preset.name}-settle) * ${arrivalFactor(preset)} * var(--motion-tempo));`,
     ).join("\n");
 }
 
@@ -170,8 +212,14 @@ export function generateExitDurationBlock() {
 // no-overshoot bezier; the EFFECTS legs keep their own `--ease-standard` (P1 split).
 export const INTERACTIVE_SPATIAL_SPRING = "press";
 
+// Its clock goes with it: `.motion-calm` and the PRM carve swap the curve for a bezier, and
+// swap the clock for the press row's length before its curve ran to its 0.1 % horizon, so
+// the bezier is not stretched over the spring's tail.
 export function generateInteractiveSpatialBlock() {
-    return `    --transition-liquid-spatial: var(--spring-${INTERACTIVE_SPATIAL_SPRING});`;
+    return (
+        `    --transition-liquid-spatial: var(--spring-${INTERACTIVE_SPATIAL_SPRING});\n` +
+        `    --transition-liquid-spatial-duration: var(--spring-${INTERACTIVE_SPATIAL_SPRING}-duration);`
+    );
 }
 
 // The §-number was dropped from the CSS header when scheme-motion.css's easing block
@@ -213,6 +261,11 @@ export const SPRING_EXIT_DURATION_LINES_RE = new RegExp(
     `(    --spring-(?:${NAME_ALTERNATION})-exit-duration: [^;\\n]+;\\n?)+`,
     "m",
 );
+// The ARRIVAL clock block, a contiguous group after the exit block, anchored the same way.
+export const SPRING_ARRIVAL_DURATION_LINES_RE = new RegExp(
+    `(    --spring-(?:${NAME_ALTERNATION})-arrival-duration: [^;\\n]+;\\n?)+`,
+    "m",
+);
 // IOS27-MICRO W-1 (SPEC-SPINE-CONDUCTOR §9 row 2, CHARTER R-4) — the header MIRROR
 // block. The prose table inside the EASING header restated each (response, ζ) pair
 // by HAND, so it was a second authority: it carried a refuted `dock: (0.68s, ζ=0.64)`
@@ -229,7 +282,8 @@ export const MIRROR_LINES_RE = /^( {9}[a-z][a-z-]*: +\([^)\n]*\)[^\n]*\n)+/m;
 // register (the interactive-spatial default is a spring alias — the gate asserts it is
 // never a bare `--ease-*` bezier).
 export const INTERACTIVE_SPATIAL_LINE_RE = new RegExp(
-    `    --transition-liquid-spatial: var\\(--spring-(?:${NAME_ALTERNATION})\\);\\n?`,
+    `    --transition-liquid-spatial: var\\(--spring-(?:${NAME_ALTERNATION})\\);\\n?` +
+        `(?:    --transition-liquid-spatial-duration: var\\(--spring-(?:${NAME_ALTERNATION})-duration\\);\\n?)?`,
     "m",
 );
 
@@ -264,6 +318,12 @@ export function regenerate(source) {
                 `--spring-*-exit-duration lines may have moved or are missing from the EASING block.`,
         );
     }
+    if (!SPRING_ARRIVAL_DURATION_LINES_RE.test(source)) {
+        throw new Error(
+            `Spring ARRIVAL-duration block matched nothing — the existing ` +
+                `--spring-*-arrival-duration lines may have moved or are missing from the EASING block.`,
+        );
+    }
     if (!MIRROR_LINES_RE.test(source)) {
         throw new Error(
             `Header MIRROR block matched nothing — the generated (response, ζ) ` +
@@ -280,6 +340,7 @@ export function regenerate(source) {
     const block = generateBlock() + "\n";
     const durationBlock = generateDurationBlock() + "\n";
     const exitDurationBlock = generateExitDurationBlock() + "\n";
+    const arrivalDurationBlock = generateArrivalDurationBlock() + "\n";
     const mirrorBlock = generateMirrorBlock() + "\n";
     const interactiveSpatialBlock = generateInteractiveSpatialBlock() + "\n";
     // The replacements are idempotent when the PRESETS table is unchanged — a
@@ -289,6 +350,7 @@ export function regenerate(source) {
         .replace(MIRROR_LINES_RE, mirrorBlock)
         .replace(SPRING_LINES_RE, block)
         .replace(SPRING_EXIT_DURATION_LINES_RE, exitDurationBlock)
+        .replace(SPRING_ARRIVAL_DURATION_LINES_RE, arrivalDurationBlock)
         .replace(SPRING_DURATION_LINES_RE, durationBlock)
         .replace(INTERACTIVE_SPATIAL_LINE_RE, interactiveSpatialBlock);
 }
@@ -297,12 +359,12 @@ export function main() {
     writeFileSync(tokensPath, regenerate(readFileSync(tokensPath, "utf8")));
 
     console.log(
-        `regen-spring-tokens: rewrote ${PRESETS.length} --spring-* curves + ${PRESETS.length} --spring-*-settle clocks + ${PRESETS.length} tempo-scaled --spring-*-duration readers + ${PRESETS.length} --spring-*-exit-duration readers + the --transition-liquid-spatial default in`,
+        `regen-spring-tokens: rewrote ${PRESETS.length} --spring-* curves + ${PRESETS.length} --spring-*-settle clocks + ${PRESETS.length} tempo-scaled --spring-*-duration readers + ${PRESETS.length} --spring-*-exit-duration readers + ${PRESETS.length} --spring-*-arrival-duration readers + the --transition-liquid-spatial default in`,
         tokensPath,
     );
     for (const preset of PRESETS) {
         console.log(
-            `  --spring-${preset.name}: response=${preset.response}s, ζ=${preset.dampingFraction}, settle=${springSettleDurationSeconds(preset)}s (${preset.comment})`,
+            `  --spring-${preset.name}: response=${preset.response}s, ζ=${preset.dampingFraction}, settle=${springBandSettleSeconds(preset)}s, arrival=${springArrivalSeconds(preset)}s, clock=${springSettleDurationSeconds(preset)}s (${preset.comment})`,
         );
     }
 }

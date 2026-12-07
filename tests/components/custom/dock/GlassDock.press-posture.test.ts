@@ -101,12 +101,14 @@ describe("GlassDock — a press holds the posture until it resolves", () => {
         await seat.trigger("pointerdown", { button: 0, pointerType: "touch" });
         await seat.trigger("pointerup", { button: 0, pointerType: "touch" });
         await root.trigger("mouseenter");
+        await root.trigger("pointermove", { screenX: 5, screenY: 5 });
         await new Promise((resolve) => setTimeout(resolve, HOVER_INTENT_MS + 20));
         await wrapper.vm.$nextTick();
         expect(root.classes()).toContain("collapsed");
         // Once the pointer has left, a fresh hover is the dock's again.
         await root.trigger("mouseleave");
         await root.trigger("mouseenter");
+        await root.trigger("pointermove", { screenX: 5, screenY: 5 });
         await new Promise((resolve) => setTimeout(resolve, HOVER_INTENT_MS + 20));
         await wrapper.vm.$nextTick();
         expect(root.classes()).toContain("expanded");
@@ -121,6 +123,7 @@ describe("GlassDock — a press holds the posture until it resolves", () => {
         // The press defers a hover while the finger is down; no tap follows.
         await seat.trigger("pointerdown", { button: 0, pointerType: "touch" });
         await root.trigger("mouseenter");
+        await root.trigger("pointermove", { screenX: 5, screenY: 5 });
         await new Promise((resolve) => setTimeout(resolve, HOVER_INTENT_MS + 20));
         await seat.trigger("pointerup", { button: 0, pointerType: "touch" });
         expect(root.classes()).toContain("collapsed");

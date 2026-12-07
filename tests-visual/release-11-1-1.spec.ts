@@ -1870,6 +1870,11 @@ type StandingCase = {
 };
 
 const outsidePress = (page: Page, project: string) => press(page, project, 4, 4);
+/** A press beside a top or left Sheet: the plate stands flush at (4, 4), so the far corner. */
+const farPress = (page: Page, project: string) => {
+    const vw = page.viewportSize()!;
+    return press(page, project, vw.width - 4, vw.height - 4);
+};
 const standing: StandingCase[] = [
     {
         name: "Select",
@@ -1916,7 +1921,7 @@ const standing: StandingCase[] = [
         open: tap(`[data-testid="x-${id}"]`),
         routes: {
             close: tap(`[data-testid="x-${id}-content"] [data-slot="dialog-close"], [data-testid="x-${id}-content"] button[aria-label="Close"]`),
-            outside: outsidePress,
+            outside: id === "sheet-top" || id === "sheet-left" ? farPress : outsidePress,
             escape,
         },
     })),

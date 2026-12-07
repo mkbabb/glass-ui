@@ -1,6 +1,146 @@
 @layer components {
+    /* THE VIEWPORT. The root fills its host's block size (at most, so a short table stays
+       short) and hands it to one viewport, the element that scrolls the rows: the table
+       container in the table, the card list in the cards. A host that gives no block
+       size gets a table as tall as its rows, as before. Its least inline size is 0, so a
+       grid or flex track never widens to the table: the viewport scrolls it instead, and
+       the root's width at mount is its host's, which picks the projection. */
+    .data-table {
+        display: flex;
+        flex-direction: column;
+        max-block-size: 100%;
+        min-block-size: 0;
+        min-inline-size: 0;
+    }
+
+    .data-table-viewport {
+        flex: 1 1 auto;
+        min-block-size: 0;
+    }
+
+    /* A folding table keeps its gutter, so a scrollbar that comes and goes never changes
+       the width the fold measured. */
+    .data-table[data-fit] .data-table-viewport {
+        scrollbar-gutter: stable;
+    }
+
+    /* THE STICKY HEADER AND FIRST COLUMN. Both hold against the viewport, which scrolls
+       both axes. They take the opaque ground of the plate (`--card`, its opaque escape)
+       only while rows pass beneath them, so a table at rest paints as it always has. */
+    .data-table-viewport > table > thead th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+    }
+
+    .data-table-viewport > table > :is(thead, tbody) > tr > :first-child {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+    }
+
+    .data-table-viewport > table > thead > tr > th:first-child {
+        z-index: 3;
+    }
+
+    .data-table-viewport > table > thead th,
+    .data-table-viewport > table > tbody > tr > :first-child {
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard);
+    }
+
+    /* The rules draw as inset shadows: a collapsed border stays with the row it belongs
+       to, not with the cell that sticks. Each stuck cell keeps one list of layers in every
+       state, transparent at rest, and only their colours change, so every rule, ground and
+       tint eases on the cell's own transition, on the clock of the row's tint beside it: a
+       header cell carries its foot rule; a body row's first cell its side rule and a fill
+       as large as the cell for the row's tint over its ground; the corner both rules. The
+       side rule sits on the edge the rows pass. A hover or a selection reaches the cell
+       that sticks as it reaches the rest of the row, and a ground that comes or goes
+       carries the tint with it. */
+    .data-table-viewport > table > thead th {
+        --data-table-head-rule: transparent;
+        box-shadow: inset 0 -1px var(--data-table-head-rule);
+    }
+
+    .data-table-viewport > table > :is(thead, tbody) > tr > :first-child {
+        --data-table-stuck-rule: transparent;
+        --data-table-stuck-tint: transparent;
+    }
+
+    .data-table-viewport > table > thead > tr > th:first-child {
+        box-shadow:
+            inset 0 -1px var(--data-table-head-rule),
+            inset -1px 0 var(--data-table-stuck-rule);
+    }
+
+    .data-table-viewport:dir(rtl) > table > thead > tr > th:first-child {
+        box-shadow:
+            inset 0 -1px var(--data-table-head-rule),
+            inset 1px 0 var(--data-table-stuck-rule);
+    }
+
+    .data-table-viewport > table > tbody > tr > :first-child {
+        box-shadow:
+            inset -1px 0 var(--data-table-stuck-rule),
+            inset 0 0 0 100vmax var(--data-table-stuck-tint);
+    }
+
+    .data-table-viewport:dir(rtl) > table > tbody > tr > :first-child {
+        box-shadow:
+            inset 1px 0 var(--data-table-stuck-rule),
+            inset 0 0 0 100vmax var(--data-table-stuck-tint);
+    }
+
+    .data-table-viewport[data-scrolled-block] > table > thead th {
+        --data-table-head-rule: var(--border);
+        background-color: var(--card);
+    }
+
+    .data-table-viewport[data-scrolled-inline] > table > :is(thead, tbody) > tr > :first-child {
+        --data-table-stuck-rule: var(--border);
+        background-color: var(--card);
+    }
+
+    .data-table-viewport[data-scrolled-inline]
+        > table
+        > tbody
+        > .data-table-row-interactive:is(:hover, [data-state="selected"])
+        > :first-child {
+        --data-table-stuck-tint: var(--surface-tint-8);
+    }
+
+    /* A row header reads as the cell it is; only its semantics change. */
+    .data-table-row-header {
+        font-weight: inherit;
+        text-align: start;
+    }
+
+    /* The caption names the table above its header, and scrolls with it. */
+    .data-table-caption {
+        padding: 0.75rem var(--table-head-px, 1rem) 0.25rem;
+        text-align: start;
+    }
+
     .data-table-cards {
         display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    /* The card list scrolls inside the root as the table does. Its inset keeps a selected
+       card's ring inside the scroller's clip. */
+    .data-table-cards.data-table-viewport {
+        overflow-y: auto;
+        padding: 0.25rem;
+    }
+
+    /* The list is the viewport's content, so it never shrinks to the viewport: a host that
+       virtualizes the cards sizes it to every row's total, and that is the scroll range. */
+    .data-table-card-list {
+        display: flex;
+        flex: none;
         flex-direction: column;
         gap: 0.5rem;
     }
@@ -34,11 +174,21 @@
         height: 1rem;
     }
 
-    .data-table-card-header {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 0.5rem;
+    /* A card is one row: its title and its actions share the first line, and its fields
+       follow. The cells sit in column order in the document, so the grid places them. */
+    .data-table-card[role="row"] {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 0.5rem;
+        align-items: start;
+    }
+
+    .data-table-card > .data-table-card-title {
+        grid-area: 1 / 1;
+    }
+
+    .data-table-card > .data-table-actions {
+        grid-area: 1 / 2;
     }
 
     .data-table-card-title,
@@ -52,10 +202,19 @@
     }
 
     .data-table-card-fields {
+        grid-column: 1 / -1;
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
         gap: 0.25rem 0.75rem;
         margin-block-start: 0.5rem;
+    }
+
+    /* Each field is one cell spanning the two tracks, so its label and value still align
+       with every other field's. */
+    .data-table-card-field {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
     }
 
     .data-table-card-label,
@@ -69,9 +228,52 @@
         flex: none;
     }
 
+    /* The ruler `fit` reads: out of flow, unpainted, as wide as the viewport. */
+    .data-table-ruler {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline: 0;
+        display: flex;
+        block-size: 0;
+        overflow: hidden;
+        visibility: hidden;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+
+    .data-table-ruler > * {
+        flex: none;
+    }
+
+    /* A column folding or returning: its cells' content keeps its own width and is clipped
+       at the cell's edge, held to the side it aligns to. The clip adds nothing to the
+       column's least width, so the column can close to nothing. */
+    .data-table-fold {
+        display: flex;
+        inline-size: 0;
+        min-inline-size: 100%;
+        overflow: hidden;
+    }
+
+    [data-align="right"] > .data-table-fold {
+        justify-content: flex-end;
+    }
+
+    [data-align="center"] > .data-table-fold {
+        justify-content: center;
+    }
+
+    .data-table-fold-content {
+        flex: none;
+    }
+
+    /* The sort button is the header's target: the control height on a fine pointer and
+       the touch floor on a coarse one (36 and 44 px), through `--control-floor`. Its
+       focus ring is drawn inside it, so a header that clips its cells cannot cut it. */
     .data-table-sort {
         display: inline-flex;
         width: 100%;
+        min-block-size: max(2.25rem, var(--control-floor));
         align-items: center;
         gap: 0.25rem;
         justify-content: flex-start;
@@ -83,6 +285,10 @@
         font: inherit;
         text-align: left;
         cursor: pointer;
+    }
+
+    .data-table .data-table-sort:focus-visible {
+        outline-offset: calc(-1 * var(--focus-ring-width));
     }
 
     /* `text-align` here serves the td/dd/button family; a `th.table-head` reads the same `data-align` off its own class list. */

@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 // EASING header. (The header carries no `§2` ordinal — borrowing one from the file
 // this partial was carved out of is the drift the marker guard exists to catch.)
 // (IOS27-MICRO W-1 · SPEC-SPINE-CONDUCTOR §9 row 2 · CHARTER R-4.)
+import { SpringProgress } from "@mkbabb/keyframes.js";
 import {
     BLOCK_START_MARKER,
     MIRROR_LINES_RE,
@@ -57,6 +58,11 @@ describe("spring token regen", () => {
                 tokens.replace(/    --spring-[a-z-]+-exit-duration: /g, "    --x: "),
             ),
         ).toThrow(/EXIT-duration/);
+        expect(() =>
+            regenerate(
+                tokens.replace(/    --spring-[a-z-]+-arrival-duration: /g, "    --x: "),
+            ),
+        ).toThrow(/ARRIVAL-duration/);
         expect(() =>
             regenerate(tokens.replace(MIRROR_LINES_RE, "         (moved)\n")),
         ).toThrow(/mirror rows/);
@@ -115,5 +121,50 @@ describe("spring token header mirror", () => {
         const world = PRESETS.find((preset) => preset.name === "world");
         expect(world?.dampingFraction).toBe(1);
         expect(mirrorRow(world).overshootPercent).toBeLessThan(0.05);
+    });
+});
+
+describe("spring arrival clock", () => {
+    /** The spring's position at `t` seconds, sampled as the token generator samples it. */
+    function sampler(preset: (typeof PRESETS)[number]) {
+        const spring = new SpringProgress({
+            response: preset.response,
+            dampingFraction: preset.dampingFraction,
+        });
+        spring.target = 1;
+        return spring;
+    }
+
+    /** A token's seconds as the stylesheet resolves it at the identity tempo. */
+    function tokenSeconds(name: string): number {
+        const settle = new RegExp(`--spring-${name}-settle: ([\\d.]+)s;`).exec(tokens);
+        const arrival = new RegExp(
+            `--spring-${name}-arrival-duration: calc\\(var\\(--spring-${name}-settle\\) \\* ([\\d.]+) \\* var\\(--motion-tempo\\)\\);`,
+        ).exec(tokens);
+        if (!settle || !arrival) throw new Error(`no arrival clock for ${name}`);
+        return Number(settle[1]) * Number(arrival[1]);
+    }
+
+    it("is each row's time to within 1 % of its end, and no later than 10 ms past it", () => {
+        for (const preset of PRESETS) {
+            const seconds = tokenSeconds(preset.name);
+            const spring = sampler(preset);
+            let lastOut = 0;
+            for (let t = 0.0005; t < 3; t += 0.0005) {
+                if (Math.abs(1 - spring.tickToTime(t)) >= 0.01) lastOut = t;
+            }
+            spring.dispose();
+            // Within the band from the token's moment on, and the token no more than one
+            // 10 ms rounding step past the last moment outside it.
+            expect(lastOut, preset.name).toBeLessThanOrEqual(seconds + 1e-6);
+            expect(seconds - lastOut, preset.name).toBeLessThan(0.0105);
+            expect(mirrorRow(preset).arrivalSeconds, preset.name).toBeCloseTo(seconds, 3);
+        }
+    });
+
+    it("is shorter than the curve's own clock on every row", () => {
+        for (const preset of PRESETS) {
+            expect(tokenSeconds(preset.name)).toBeLessThan(mirrorRow(preset).settleSeconds);
+        }
     });
 });

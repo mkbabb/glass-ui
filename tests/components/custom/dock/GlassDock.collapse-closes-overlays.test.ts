@@ -18,6 +18,12 @@ import {
 } from "@glass/components/menu";
 import { Popover, PopoverContent } from "@glass/components/popover";
 import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+} from "@glass/components/tooltip";
+import {
     Select,
     SelectContent,
     SelectItem,
@@ -211,5 +217,78 @@ describe("GlassDock — the collapse closes what its seats opened", () => {
         expect(dock.value!.expanded).toBe(false);
         expect(popOpen.value).toBe(true);
         expect(document.activeElement).toBe(input);
+    });
+
+    // 11.1.2: `#collapsed` is the face the expand takes away, so what it opened
+    // closes on the expand. RED on 11.1.1: nothing closed an overlay opened from the
+    // collapsed face, and a tooltip passed no close at all, so keyframes' seal kept its
+    // tooltip open through a hover open (Playwright WebKit).
+    it("a popover opened from #collapsed closes on expand()", async () => {
+        const dock = ref<InstanceType<typeof GlassDock> | null>(null);
+        const popOpen = ref(false);
+        const Host = defineComponent(() => () =>
+            h(GlassDock, { ref: dock, collapse: "closed" }, {
+                default: () => [h(DockControl, { "aria-label": "Seat" }, () => "S")],
+                collapsed: () =>
+                    h(
+                        Popover,
+                        { open: popOpen.value, "onUpdate:open": (v: boolean) => (popOpen.value = v) },
+                        () => [
+                            h(DockTrigger, { for: "popover", "aria-label": "Seal" }, () => "S"),
+                            h(PopoverContent, { "aria-label": "Seal" }, () => "panel"),
+                        ],
+                    ),
+            }),
+        );
+        mounted.push(mount(Host, { attachTo: document.body }));
+        await settle();
+        popOpen.value = true;
+        await settle();
+        expect(dock.value!.expanded).toBe(false);
+        expect(popOpen.value).toBe(true);
+
+        dock.value!.expand();
+        await settle();
+        expect(dock.value!.expanded).toBe(true);
+        expect(popOpen.value).toBe(false);
+    });
+
+    it("a tooltip closes on the edge that hides its trigger: #collapsed on expand(), a seat on collapse()", async () => {
+        const dock = ref<InstanceType<typeof GlassDock> | null>(null);
+        const sealTip = ref(false);
+        const seatTip = ref(false);
+        const tip = (open: typeof sealTip, label: string) =>
+            h(
+                Tooltip,
+                { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) },
+                () => [
+                    h(TooltipTrigger, { asChild: true }, () => h(DockControl, { "aria-label": label }, () => label)),
+                    h(TooltipContent, {}, () => label),
+                ],
+            );
+        const Host = defineComponent(() => () =>
+            h(TooltipProvider, { delayDuration: 0 }, () =>
+                h(GlassDock, { ref: dock, collapse: "closed" }, {
+                    default: () => [tip(seatTip, "Seat")],
+                    collapsed: () => tip(sealTip, "Seal"),
+                }),
+            ),
+        );
+        mounted.push(mount(Host, { attachTo: document.body }));
+        await settle();
+        sealTip.value = true;
+        await settle();
+        expect(sealTip.value).toBe(true);
+
+        dock.value!.expand();
+        await settle();
+        expect(sealTip.value).toBe(false);
+
+        seatTip.value = true;
+        await settle();
+        expect(seatTip.value).toBe(true);
+        dock.value!.collapse();
+        await settle();
+        expect(seatTip.value).toBe(false);
     });
 });

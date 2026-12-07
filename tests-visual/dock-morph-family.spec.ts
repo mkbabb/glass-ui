@@ -93,6 +93,8 @@ test("(c) — under PRM the dock seats synchronously (every control inside the b
         if (!dock) return { found: false } as const;
         // Hover to expand (the dock's expand-on-hover), wait for the synchronous seat.
         dock.dispatchEvent(new MouseEvent("mouseenter", { bubbles: true }));
+        // The intent counts from the first pointer move inside, not from the enter.
+        dock.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, screenX: 1, screenY: 1, pointerType: "mouse" }));
         await sleep(400);
         const box = dock.getBoundingClientRect();
         // Every interactive control must seat INSIDE the dock rect (no control outside,

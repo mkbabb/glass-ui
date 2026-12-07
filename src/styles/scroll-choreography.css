@@ -112,7 +112,7 @@
                    Safari-degrade-to-cel-slam arm lives in the entrance-reveal scope. */
                 animation: gl-cascade-build auto var(--ease-scroll-spring, linear) both;
                 animation-timeline: view(block);
-                animation-range: entry 0% entry var(--scroll-cascade-range-end, 45%);
+                animation-range: entry 0% entry var(--scroll-cascade-range-end, 57%);
             }
 
             /* The horizontal-scroller variant — a `view(inline)` axis. */
@@ -140,18 +140,20 @@
         /* The per-column stagger. The stagger is a
            range PERCENTAGE (view()-timeline units), NOT a time: a `ms` value like
            `60ms` for `--scroll-cascade-column-stagger` makes
-           `calc(45% + 60ms * 0)` mix `%` with `ms` (an INVALID calc — the whole
+           `calc(57% + 60ms * 0)` mix `%` with `ms` (an INVALID calc — the whole
            animation-range drops) AND multiply by a literal `0` (every column
            reads the SAME range end, zero stagger). The offset is a `%` scaled by the
            consumer-set `--col` index, so column N ends its build `N × stagger` later —
-           the even/odd column cascade the Codrops nuance intends. */
+           the even/odd column cascade the Codrops nuance intends. The stagger grows
+           with the range end, by the same factor, so each column is seen to land
+           where it did (scroll-tokens.css). */
         @layer components {
             .scroll-cascade.scroll-cascade--columns > * {
                 animation-range: entry 0%
                     entry
                     calc(
-                        var(--scroll-cascade-range-end, 45%) +
-                            var(--scroll-cascade-column-stagger, 6%) * var(--col, 0)
+                        var(--scroll-cascade-range-end, 57%) +
+                            var(--scroll-cascade-column-stagger, 7.6%) * var(--col, 0)
                     );
             }
             .scroll-cascade.scroll-cascade--columns > *:nth-child(even) {

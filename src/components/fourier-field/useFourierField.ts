@@ -130,7 +130,13 @@ export function useFourierField(
         pointer.onPointerMove(e as PointerEvent);
         if (isInteractive()) handle?.wake();
     };
-    const onEnter = (): void => {
+    // An entering pointer seats the field where it came in. Left at its last rest, the
+    // field's smoothed position would travel to the entry point over the next frames, and
+    // the clock would read that travel as a scrub: a stop of up to a quarter second when
+    // the pointer enters behind it, a lurch ahead when it enters in front.
+    const onEnter = (e: Event): void => {
+        pointer.onPointerMove(e as PointerEvent);
+        pointer.reset();
         pointer.onPointerEnter();
         if (isInteractive()) handle?.wake();
     };
