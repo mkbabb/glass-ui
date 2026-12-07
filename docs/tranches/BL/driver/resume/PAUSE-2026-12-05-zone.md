@@ -325,3 +325,4 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - Four owner questions are left: rider 20 (the destructive primary and secondary words), rider 21 (the light Dialog), the selected tab pill, and a toned Chip's words.
 - **The landing's second part** is at its round-3 critic; release/11.2.1 is at `63f2dc716`. **The Chip** is at its round-3 critic. **The tenth pass** reached measure-10.
 - Glass holds 3: the landing, the Chip and the tenth pass. The desk holds 2. The landing's third part waits on the Chip and on part 2's close.
+- **10:03, the API lane resumed** (`wf_c8ad8a56-df0`, at m1api-build-2) in the seat rings freed, inside glass's 4 (the desk holds 2, so the six-seat ceiling holds). Glass holds 4: the landing's second part, the Chip, the tenth pass and the API lane. T-17 stays paused. Its turn comes when the landing's second part and the Chip close, after the third part takes one of their two seats.
