@@ -32,11 +32,6 @@ const MARKS = import.meta.env.VITE_DOCK_HOLD === "1";
  *  named (`fold-2.md`, the crop). 0.55 stands. */
 const W_END = 0.55;
 const w = (x: number) => (x <= 0 ? 1 : x >= W_END ? 0 : 1 - x / W_END);
-/** A quantity lands when it is this close and this slow (px, px/s). 0.25 px is the floor
- *  RU-19 already uses for what an eye resolves in a moving edge; at 0.04 px the window
- *  stayed open about 200 ms after the plate was within half a pixel of its rest (C2-18). */
-const SNAP_PX = 0.25;
-const SNAP_V = 8;
 /** R-5 (RU-11): the entering face's travel along the dock's axis. */
 const ENTER_PX = 8;
 
@@ -816,11 +811,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                     u = uv = 0;
                 }
                 eq.v = 0;
-                for (const q of Object.values(edge)) (q.d = 0), (q.v = 0);
-                for (const t of regions.values()) (t.x.d = t.y.d = t.x.v = t.y.v = 0);
-                for (const t of seats.values()) (t.x.d = t.y.d = t.x.v = t.y.v = 0);
-                for (const f of faces) if (f.q) f.q.x.d = f.q.y.d = f.q.x.v = f.q.y.v = 0;
-                scrollQ.d = scrollQ.v = 0;
+                for (const q of quantities()) q.d = q.v = 0;
             }
             if (postureChanged || changed) {
                 if (!travelling) {
@@ -932,12 +923,19 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         write();
     }
 
+    /** Every carried quantity, in px: the plate's edges, the run's offset, each region's and
+     *  seat's translate, each seat's cut and each face's travel. */
+    function* quantities(): Generator<Q> {
+        yield* Object.values(edge);
+        yield scrollQ;
+        for (const t of regions.values()) yield* [t.x, t.y];
+        for (const t of seats.values()) yield* [t.x, t.y, t.cw];
+        for (const f of faces) if (f.q) yield* [f.q.x, f.q.y];
+    }
+
     function isLive(): boolean {
-        for (const q of Object.values(edge)) if (q.d !== 0) return true;
-        for (const t of regions.values()) if (t.x.d !== 0 || t.y.d !== 0) return true;
-        for (const t of seats.values()) if (t.x.d !== 0 || t.y.d !== 0 || t.cw.d !== 0) return true;
-        if (scrollQ.d !== 0 || eq.d !== 0) return true;
-        for (const f of faces) if (f.q && (f.q.x.d !== 0 || f.q.y.d !== 0)) return true;
+        for (const q of quantities()) if (q.d !== 0) return true;
+        if (eq.d !== 0) return true;
         // The exchange coordinate moves only a face that is not a posture face in a
         // posture travel (those read e).
         if (u !== 0 && faces.some((f) => !(postureTravel && (f.el === openFace || f.el === closedFace)))) return true;
@@ -951,36 +949,15 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const reduce = o.reducedMotion();
         let live = false;
         if (dt > 0) {
-            for (const q of Object.values(edge)) {
+            for (const q of quantities()) {
+                const d0 = q.d;
                 [q.d, q.v] = step(q.d, q.v, dt);
-                if (Math.abs(q.d) < SNAP_PX && Math.abs(q.v) < SNAP_V) (q.d = 0), (q.v = 0);
-            }
-            [scrollQ.d, scrollQ.v] = step(scrollQ.d, scrollQ.v, dt);
-            if (Math.abs(scrollQ.d) < SNAP_PX && Math.abs(scrollQ.v) < SNAP_V) (scrollQ.d = 0), (scrollQ.v = 0);
-            for (const t of [...regions.values(), ...seats.values()]) {
-                [t.x.d, t.x.v] = step(t.x.d, t.x.v, dt);
-                [t.y.d, t.y.v] = step(t.y.d, t.y.v, dt);
-                if (Math.abs(t.x.d) < SNAP_PX && Math.abs(t.x.v) < SNAP_V) (t.x.d = 0), (t.x.v = 0);
-                if (Math.abs(t.y.d) < SNAP_PX && Math.abs(t.y.v) < SNAP_V) (t.y.d = 0), (t.y.v = 0);
-            }
-            for (const t of seats.values()) {
-                [t.cw.d, t.cw.v] = step(t.cw.d, t.cw.v, dt);
-                if (t.cw.d >= 0 || (Math.abs(t.cw.d) < SNAP_PX && Math.abs(t.cw.v) < SNAP_V)) (t.cw.d = 0), (t.cw.v = 0);
-            }
-            for (const f of faces) {
-                if (!f.q) continue;
-                [f.q.x.d, f.q.x.v] = step(f.q.x.d, f.q.x.v, dt);
-                [f.q.y.d, f.q.y.v] = step(f.q.y.d, f.q.y.v, dt);
-                if (reduce || (Math.abs(f.q.x.d) < SNAP_PX && Math.abs(f.q.x.v) < SNAP_V)) (f.q.x.d = 0), (f.q.x.v = 0);
-                if (reduce || (Math.abs(f.q.y.d) < SNAP_PX && Math.abs(f.q.y.v) < SNAP_V)) (f.q.y.d = 0), (f.q.y.v = 0);
+                // RU-143: a quantity lands on the first frame its displacement reaches or crosses
+                // zero, so it never passes its rest and steps back. R-11: under reduced motion, the
+                // preference set mid-travel included, every quantity is at its rest in this frame.
+                if (reduce || q.d * d0 <= 0) q.d = q.v = 0;
             }
             if (reduce) {
-                // R-11: under reduced motion, the preference set mid-travel included, every
-                // geometric quantity is at its rest in this frame.
-                for (const q of Object.values(edge)) (q.d = 0), (q.v = 0);
-                for (const t of [...regions.values(), ...seats.values()]) (t.x.d = t.y.d = t.x.v = t.y.v = 0);
-                for (const t of seats.values()) t.cw.d = t.cw.v = 0;
-                scrollQ.d = scrollQ.v = 0;
                 // R-11: the coordinate runs as a linear clock, whole at 100 ms.
                 eq.d = Math.sign(eq.d) * Math.max(0, Math.abs(eq.d) - dt / 0.1);
                 u = Math.max(0, u - dt / 0.1);
