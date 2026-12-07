@@ -309,8 +309,14 @@
     .glass-dock[data-preset="controls"][data-within="viewport"] {
         position: fixed;
     }
+    /* W-I.8 RU-141: in a parent narrower than its seats, an absolute box shrinks to fit
+       its containing block over a run whose minimum is 0 (atlas's 44 px PlateDock seat held
+       the open dock at 28 px). It takes its content's width, up to the window less its
+       two insets. `min-inline-size` cannot carry the cap, since a minimum beats a maximum. */
     .glass-dock[data-preset="controls"][data-within="parent"] {
         position: absolute;
+        inline-size: max-content;
+        max-inline-size: calc(100vw - 2 * var(--dock-corner-inset));
     }
     /* The corner. Inside a parent the inset is the inset; only a dock fixed to the
        window adds the safe area (C2-12), and it adds the side its corner is on in the

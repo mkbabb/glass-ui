@@ -22,7 +22,8 @@ state machine, and one motion spine. Import the family from `@mkbabb/glass-ui/do
 - `DockTrigger` (from `@mkbabb/glass-ui/dock-trigger`) applies the same face to select, dropdown, or popover triggers.
 - `DockSeparator` follows the dock's orientation and layout.
 - `DockLayerGroup` and `DockLayer` compose consumer-owned selectable panes.
-- `DockCrossfade` is the thin controlled face-swap primitive.
+- `DockCrossfade` is the thin controlled face-swap primitive. Its `reserve` holds the
+  widest face's size only outside a dock; inside one the plate glides to each face.
 - An animated background's pause control is any button wired to its `pause()` and
   `resume()`: in a dock, a `DockControl` with `aria-pressed` (the old
   `DockBackgroundToggle` is deleted; no app used it).
@@ -60,7 +61,10 @@ that must never fold stays a `GlassDock` with `:collapse="false"`. Its `corner` 
 corner it sits in, and `within` what that corner belongs to: `"viewport"` (the default)
 is fixed to the window and never moves with a scroll, which is what a page's top-right
 bar takes; `"parent"` sits in the corner of its containing block and moves with it, for a
-figure's or a pane's own controls.
+figure's or a pane's own controls. Open, it is as wide as its seats, up to the window's
+width less its two corner insets, however narrow that block is. Folded, the preset is a
+52 px square (one 2.75rem seat and a 0.25rem edge each side) 16 px in from its corner, so
+a title beside it reserves 68 px from that edge, less the row's own padding on that side.
 
 A pointer opens a collapsed dock once it has moved into or inside it and stayed on the
 folded face, or the plate around the face, for `hoverIntent` (unset, the root's
@@ -74,7 +78,10 @@ folded face is its persistent seats (an empty summary) opens on a hover anywhere
 A collapsible dock folds after one idle window, `DOCK_COLLAPSE_DELAY_MS` (6000 ms),
 once the pointer and focus have left it. A dock mounted `"open"` arms that window at
 mount. The exposed `expand()`, `collapse()`, `keepOpen()` and `release()` drive the
-posture from outside.
+posture from outside. Give every dock that folds a `collapsed` face: on a pointer that
+cannot hover, a dock without one rests open and does not fold on its own (no hover,
+focus, idle window or press outside folds it), and `expand()` and `collapse()` still
+drive it.
 
 `expandOn="press"` opens only on a press or Enter/Space on the collapsed summary, pinned;
 hover and focus are inert, and Escape, a press outside or focus leaving the dock closes
@@ -113,6 +120,11 @@ or a bare plate, applies the `glass-plate` utility with
 The dock's level is 1 in light and 0.7 in dark, and it falls to 0 under reduced
 transparency and 0.3 under more contrast, so the plate follows the dock in each.
 
+A selected seat's highlight is the faintest that still reads as selected, so on a warm
+dark page a selected name can read under 4.5:1. Read in Chromium on the demo's warm dark
+ground: the navigation dock's Reports at 4.24:1 resting and 4.25:1 open, and the dials
+dock's 5Y at 4.48:1 resting, and Lin at 4.37:1 resting and 4.42:1 open.
+
 ## Slots
 
 - `default`: the expanded controls (the run).
@@ -125,7 +137,6 @@ transparency and 0.3 under more contrast, so the plate follows the dock in each.
 - `capsule`: trailing seats that sit inside the folded face and stand in a capsule of
   their own, `--dock-capsule-gap` (0.5rem) off the dock's end, while the dock is open. A
   press on them is a press inside the dock.
-- `search`: a search field inside the dock's morph; authoring the slot enables it.
 
 ### The capsule
 
