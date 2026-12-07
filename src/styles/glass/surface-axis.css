@@ -86,6 +86,14 @@
            the token ladder already speaks. */
         background: color-mix(in srgb, var(--card), transparent 0%);
         backdrop-filter: none;
+        /* A piece inside whose blur is composed from these five tokens alone (a rung,
+           the search bar, the capsule track) samples nothing either, as inside
+           `.glass-opaque`. */
+        --glass-blur-wash: none;
+        --glass-blur-quiet: none;
+        --glass-blur-resting: none;
+        --glass-blur-floating: none;
+        --glass-blur-overlay: none;
     }
 
     /* ── firm — the glass of a popup at sheet width ─────────────────────────────
