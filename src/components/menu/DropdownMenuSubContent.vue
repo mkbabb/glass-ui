@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, useAttrs, type HTMLAttributes } from "vue";
 import type { DismissableContentEmits } from "../_shared/interaction";
-import { overlayContentAttrs, useDockParticipation } from "../_shared/overlay";
+import { overlayContentAttrs, useDockParticipation, useSheetWidth } from "../_shared/overlay";
 import { useMenuFamily, useMenuPart } from "./context";
 
 export interface DropdownMenuSubContentProps {
@@ -42,6 +42,9 @@ const menuRoot = useMenuFamily().injectRoot();
    opening a submenu inside a dock-owned menu read as "the pointer left the
    dock". Same seam as its parent; the family cannot have two answers. */
 const dock = useDockParticipation();
+/* A dock menu's submenu at sheet width wears its menu's firm plate. */
+const sheetWidth = useSheetWidth(() => menuRoot?.open.value ?? false);
+const firm = computed(() => sheetWidth.value && "data-glass-dock-portal" in dock.portalAttrs.value);
 const contentAttrs = computed(() =>
     overlayContentAttrs({
         role: "menu",
@@ -61,6 +64,7 @@ const contentAttrs = computed(() =>
             :side-offset="sideOffset"
             :align-offset="alignOffset"
             :avoid-collisions="true"
+            :data-plate="firm ? 'firm' : undefined"
             :inert="menuRoot?.open.value ? undefined : ''"
             @escape-key-down="emit('escapeKeyDown', $event)"
             @pointer-down-outside="emit('pointerDownOutside', $event)"
