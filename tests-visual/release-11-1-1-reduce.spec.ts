@@ -483,12 +483,28 @@ test("still · a Slider holds still under reduced motion", async ({ page }, info
     const project = info.project.name;
     await open(page, REDUCE);
     const root = '[data-testid="r-slider"] .glass-slider';
+    // Each part's clock as its legs, property and duration. A focus ring's ink fades under
+    // reduced motion as well, since a colour fade moves nothing, so the outline-color leg is
+    // the one leg allowed a clock; every other leg changes on a zero clock.
     const clocks = await page.locator(root).evaluate((el) => {
-        const read = (part: Element | null, pseudo?: string) => (part ? getComputedStyle(part, pseudo).transitionDuration : "absent");
+        const read = (part: Element | null, pseudo?: string) => {
+            if (!part) return "absent";
+            const style = getComputedStyle(part, pseudo);
+            const durations = style.transitionDuration.split(",").map((v) => v.trim());
+            return style.transitionProperty
+                .split(",")
+                .map((property, i) => `${property.trim()} ${durations[i % durations.length]}`)
+                .join(", ");
+        };
         const fill = el.querySelector(".slider-range");
         return { root: read(el), track: read(el.querySelector(".slider-track")), fill: read(fill), plate: read(fill, "::before"), thumb: read(el.querySelector(".slider-thumb")) };
     });
-    const zero = (d: string) => d.split(",").every((v) => parseFloat(v) === 0);
+    const zero = (d: string) =>
+        d !== "absent" &&
+        d.split(",").every((leg) => {
+            const [property, duration] = leg.trim().split(" ");
+            return property === "outline-color" || parseFloat(duration) === 0;
+        });
     // A held press and its release, filmed on the fill from rest to rest. The fill keeps
     // its shape, so its transform is none on every frame, and the press shows in its ink:
     // the plate laid over it, its `::before`'s background colour. The ink is judged by the
