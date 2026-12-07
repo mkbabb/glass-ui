@@ -224,3 +224,7 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - rc.5 has no hook for it: the capsule's seats are part of the folded face.
   - The ruling: it becomes the capsule's one behaviour, with no prop. The capsule is in no stable release.
   - It lands as 11.2.0-rc.6 if it holds before v11.2.0 tags, otherwise in the first 11.2.x after.
+- **21:48, the desk's terms:**
+  - The desk's run (`wf_dc244248-ab5`) holds at most 3 seats, so glass stays at 3 until the desk reports 0. Its last stages, the ship and the live check, take one seat each, likely after midnight.
+  - Tonight the invitation ships rc.5's fallback: day and night and the song in the default run after a DockSeparator, and the dock centred with no reserve.
+  - **Owed when the capsule fission publishes:** send the desk the version and one line on how to use it. The desk files it in the wedding repo at `design/owner-2026-12-06-2128/GLASS-RC6.md`.
