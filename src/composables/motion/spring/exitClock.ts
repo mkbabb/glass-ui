@@ -1,13 +1,17 @@
 // The clock a mounted surface leaves on, read from the stylesheet at the close: its row's
 // exit duration (`--spring-<row>-exit-duration`, 0.6 × its entrance) on `--exit-curve`.
-// Under reduced motion it is held to at most `--duration-fast` (200 ms), and it carries
-// the entrance's fade as well as the exit. The spring mount kernel and the sheet's detent
+// Under reduced motion it is held to at most 150 ms, and it carries the entrance's fade as
+// well as the exit. The spring mount kernel and the sheet's detent
 // engine both run on it.
 
 import type { SpringPresetName } from "./springPresets";
 
 /** The most one frame advances a clock glass ticks itself: one 30 Hz frame, in ms. */
 const FRAME_CAP_MS = 1000 / 30;
+
+/** The longest a fade runs under reduced motion, in ms: the bound the reduced-motion layer
+ *  holds tw-animate's fades to (`utilities/a11y-overrides.css`). */
+const REDUCED_FADE_MS = 150;
 
 /** How far the frame at `now` advances a clock whose last time is `last`: the time between
  *  them, held to one 30 Hz frame. It keeps nothing from frame to frame. A page painting at
@@ -68,7 +72,7 @@ export function readReducedClock(host?: Element | null): ExitClock | null {
 }
 
 /** The row's exit clock, `stretch` times its duration, and the exit curve, read from the
- *  stylesheet. Under reduced motion the clock is held to at most `--duration-fast`. Null
+ *  stylesheet. Under reduced motion the clock is held to at most 150 ms. Null
  *  where no stylesheet resolves them. */
 export function readExitClock(
     row: SpringPresetName,
@@ -77,11 +81,11 @@ export function readExitClock(
 ): ExitClock | null {
     if (typeof document === "undefined" || !document.body) return null;
     const probe = document.createElement("div");
-    probe.style.cssText = `position:absolute;visibility:hidden;transition-duration:var(--spring-${row}-exit-duration);transition-timing-function:var(--exit-curve);animation-duration:var(--duration-fast)`;
+    probe.style.cssText = `position:absolute;visibility:hidden;transition-duration:var(--spring-${row}-exit-duration);transition-timing-function:var(--exit-curve)`;
     document.body.appendChild(probe);
     const cs = getComputedStyle(probe);
     const exitMs = msOf(cs.transitionDuration.trim()) * stretch;
-    const ms = reduced ? Math.min(exitMs, msOf(cs.animationDuration.trim())) : exitMs;
+    const ms = reduced ? Math.min(exitMs, REDUCED_FADE_MS) : exitMs;
     const ease = bezierOf(cs.transitionTimingFunction);
     probe.remove();
     return ms > 0 && ease ? { ms, ease } : null;

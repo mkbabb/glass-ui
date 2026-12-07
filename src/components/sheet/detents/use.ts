@@ -46,8 +46,8 @@
 // continuous across the register change, a slide's included.
 //
 // REDUCED MOTION: the box lands on its rung at once, and the sheet fades in and out
-// instead, over the travel row's exit clock held to at most `--duration-fast`,
-// on `--exit-curve`, as a sliding sheet does. The box holds where it stands while it
+// instead, over the travel row's exit clock held to at most 150 ms, on `--exit-curve`,
+// as a sliding sheet does. The box holds where it stands while it
 // fades out.
 //
 // THE FRAME CLOCK. What script moves on the page's frames (the spring's legs, the floor's
