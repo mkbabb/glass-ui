@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // The site serves THIS build: the hashed asset set the live index.html references
 // equals the built dist-demo/index.html's, every hashed file in dist-demo/assets is
-// served as itself (right size, not the HTML fallback with a 200), and a deep link
-// answers the built index.
+// served as itself (right size, not the HTML fallback with a 200), as is every file of
+// the icon set in dist-demo/icons, and a deep link answers the built index.
 //
 //   node scripts/check-served.mjs <origin> [--tries N] [--headers]
 //
@@ -10,7 +10,9 @@
 // has no nearest-404.html walk): the index carries dist-demo/_headers' CSP and
 // `no-transform`, a hashed asset carries `immutable`, a path under /assets/ that
 // matches no file answers 404 with `no-store`, and asking for it again is not a
-// cf-cache-status HIT (docs/release-infra/asset-miss.md).
+// cf-cache-status HIT (docs/release-infra/asset-miss.md). Through _redirects, each icon
+// is served at its root name too, and a root path that names no file answers 404 with
+// `no-store`.
 //
 // Each asset that is not served as built is named by its mode. `html-for-js` is a
 // script answered 200 text/html: the SPA index, served by an edge that did not have
@@ -49,9 +51,10 @@ export function summarize(unserved) {
 /**
  * The Pages-only contract: the index's headers, a hit's `immutable`, a miss's 404 +
  * `no-store`, and the same miss asked again not answered from the edge's cache (a zone
- * Cache Rule can override origin Cache-Control; only a second request shows it).
+ * Cache Rule can override origin Cache-Control; only a second request shows it). A root
+ * path that names no file answers 404 + `no-store` (_redirects and icons/404.html).
  */
-export function headerProblems({ index, asset, miss, missAgain }, csp) {
+export function headerProblems({ index, asset, miss, missAgain, rootMiss }, csp) {
     const out = [];
     if (!cacheControl(index).includes("no-transform")) out.push("no `no-transform` on the index");
     if (index.headers.get("content-security-policy") !== csp) out.push("the index's CSP is not dist-demo/_headers'");
@@ -64,6 +67,9 @@ export function headerProblems({ index, asset, miss, missAgain }, csp) {
     // first answer it means the zone caches what the origin forbids.
     else if (missAgain?.headers.get("cf-cache-status") === "HIT")
         out.push("the edge cached a `no-store` miss under /assets/ (cf-cache-status HIT on the second request): a zone Cache Rule overrides the origin");
+    if (rootMiss && rootMiss.status !== 404) out.push(`a root path that names no file answered ${rootMiss.status}, not 404`);
+    else if (rootMiss && !/\bno-store\b/.test(cacheControl(rootMiss)))
+        out.push(`a root path that names no file is cacheable (${cacheControl(rootMiss) || "no Cache-Control"})`);
     return out;
 }
 
@@ -84,19 +90,26 @@ async function main(args) {
     const built = assetsIn(readFileSync(`${DIST}/index.html`, "utf8"));
     if (built.size === 0) throw new Error(`${DIST}/index.html references no hashed assets`);
     const csp = readFileSync(`${DIST}/_headers`, "utf8").match(/Content-Security-Policy: (.+)/)?.[1].trim();
-    // assets/404.html is the miss page, not a hashed asset: Pages answers it at /assets/404.
+    // assets/404.html and icons/404.html are miss pages, not files of the build: Pages
+    // answers each at its path without `.html`.
     const files = readdirSync(`${DIST}/assets`).filter((f) => f !== "404.html");
+    const icons = readdirSync(`${DIST}/icons`).filter((f) => f !== "404.html");
+    const census = [
+        ...files.map((f) => ({ file: `assets/${f}`, built: `${DIST}/assets/${f}` })),
+        ...icons.map((f) => ({ file: `icons/${f}`, built: `${DIST}/icons/${f}` })),
+        ...(checkHeaders ? icons.map((f) => ({ file: f, built: `${DIST}/icons/${f}` })) : []),
+    ];
     const get = (path) => fetch(new URL(path, origin), { cache: "no-store" });
 
     async function unservedAssets() {
         const unserved = [];
-        for (let i = 0; i < files.length; i += 16) {
+        for (let i = 0; i < census.length; i += 16) {
             await Promise.all(
-                files.slice(i, i + 16).map(async (file) => {
+                census.slice(i, i + 16).map(async ({ file, built }) => {
                     try {
-                        const r = await get(`assets/${file}`);
+                        const r = await get(file);
                         const bytes = (await r.arrayBuffer()).byteLength;
-                        const mode = assetMode(file, r, bytes, statSync(`${DIST}/assets/${file}`).size);
+                        const mode = assetMode(file, r, bytes, statSync(built).size);
                         if (!mode) return;
                         const status = r.headers.get("cf-cache-status");
                         const age = r.headers.get("age");
@@ -119,8 +132,9 @@ async function main(args) {
         const miss = await get(missPath);
         await Promise.all([asset.arrayBuffer(), miss.arrayBuffer()]);
         const missAgain = await get(missPath);
-        await missAgain.arrayBuffer();
-        return [...problems, ...headerProblems({ index, asset, miss, missAgain }, csp)];
+        const rootMiss = await get(`served-check-miss-${Date.now()}.png`);
+        await Promise.all([missAgain.arrayBuffer(), rootMiss.arrayBuffer()]);
+        return [...problems, ...headerProblems({ index, asset, miss, missAgain, rootMiss }, csp)];
     }
 
     let last = [];
@@ -134,10 +148,10 @@ async function main(args) {
                 last = await unservedAssets();
                 const problems = await siteProblems(res);
                 if (last.length === 0 && problems.length === 0) {
-                    console.log(`served-build PASS: ${origin} serves the built asset set (${built.size} in the index, ${files.length} in ${DIST}/assets) and a deep link${checkHeaders ? ", with the built headers, an immutable hit and a 404 no-store miss the edge did not cache" : ""}`);
+                    console.log(`served-build PASS: ${origin} serves the built asset set (${built.size} in the index, ${files.length} in ${DIST}/assets), the ${icons.length} icon files and a deep link${checkHeaders ? ", with the built headers, an immutable hit, the icons at their root names, a 404 no-store miss the edge did not cache and a 404 no-store root miss" : ""}`);
                     process.exit(0);
                 }
-                const assets = last.length ? `${last.length} of ${files.length} assets not served as built: ${summarize(last)}` : "every asset served as built";
+                const assets = last.length ? `${last.length} of ${census.length} files not served as built: ${summarize(last)}` : "every file served as built";
                 console.log(`try ${i}/${tries}: the index matches; ${assets}${problems.length ? `; ${problems.join("; ")}` : ""}`);
             } else console.log(`try ${i}/${tries}: HTTP ${res.status}, ${served.size} served vs ${built.size} built`);
         } catch (e) {
