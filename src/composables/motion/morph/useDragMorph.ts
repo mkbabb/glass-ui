@@ -398,13 +398,27 @@ export function useDragMorph<V = string>(
     // flip AND re-reads the snap centers: kf reads `snap` at construction.
     function armDraggable(node: HTMLElement): void {
         detachDrag?.();
+        const centres = targetsOf().map((t) => t.center);
+        [lo, hi] = centres.length
+            ? [Math.min(...centres), Math.max(...centres)]
+            : [-Infinity, Infinity];
         draggable = new Draggable({
             spring: ensureSpring(),
             axis: axisOf(),
-            snap: targetsOf().map((t) => t.center),
-            transform: (coord) => coord - grabOffset,
+            snap: centres,
+            transform: (coord) => band(coord - grabOffset),
         });
         detachDrag = draggable.attach(node);
+    }
+
+    // A pull past the first or last snap centre moves the surface a few px, never more,
+    // so it stays inside its strip.
+    const BAND_PX = 4;
+    let lo = -Infinity;
+    let hi = Infinity;
+    function band(c: number): number {
+        const edge = c > hi ? hi : c < lo ? lo : c;
+        return edge === c ? c : edge + BAND_PX * Math.tanh((c - edge) / BAND_PX);
     }
 
     // A press on a control inside the handle (a tab of a switcher whose whole list is the
@@ -472,6 +486,8 @@ export function useDragMorph<V = string>(
 
     function onPointerUpCapture(event: PointerEvent): void {
         if (!dragging.value) return;
+        // A cancelled drag chooses nothing: the surface returns to where it was taken.
+        if (event.type === "pointercancel" && spring) spring.target = dragOrigin.value;
         tapped = event.type === "pointerup" && !travelled(event) ? pressed : null;
         pressed = null;
         if (tapped) {
