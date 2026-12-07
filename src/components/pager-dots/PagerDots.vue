@@ -174,8 +174,13 @@ function flipBed(delta: number): void {
         : second.offsetLeft - first.offsetLeft;
     const offset = delta * pitch;
     for (const el of bedDotEls.values()) {
+        // From where the pip is painted, so a hop while the last one still travels starts
+        // there; such a pip sets off at once, as a delay restarted under it held it still.
+        const [x = "0", y = "0"] = (getComputedStyle(el).translate || "0").split(" ");
+        const from = parseFloat(vertical.value ? y : x) || 0;
+        el.toggleAttribute("data-retarget", from !== 0);
         el.dataset.flip = "";
-        el.style.setProperty("--pip-flip", `${offset.toFixed(2)}px`);
+        el.style.setProperty("--pip-flip", `${(offset + from).toFixed(2)}px`);
     }
     requestAnimationFrame(() => {
         for (const el of bedDotEls.values()) {
@@ -190,7 +195,8 @@ watch(
     (next, prev) => {
         windowStart.value = next;
         nextPolicy.value = "recentre";
-        void nextTick(() => flipBed((prev ?? next) - next));
+        // A pip's new cell is `next − prev` cells back from where it was drawn.
+        void nextTick(() => flipBed(next - (prev ?? next)));
     },
 );
 
@@ -580,6 +586,9 @@ const liveMessage = computed(() => {
     }
     .pager-dots[data-orientation="vertical"] .goo-dot {
         translate: 0 var(--pip-flip, 0px);
+    }
+    .goo-dot[data-retarget] {
+        transition-delay: 0s;
     }
     .goo-dot[data-flip] {
         transition: none;
