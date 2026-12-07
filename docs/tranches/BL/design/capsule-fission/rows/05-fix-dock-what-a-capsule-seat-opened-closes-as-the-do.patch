@@ -1,0 +1,238 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Mon, 7 Dec 2026 00:29:54 -0500
+Subject: [PATCH 5/6] fix(dock): what a capsule seat opened closes as the dock
+ folds
+
+---
+ .../_shared/overlay/participation.ts          |  5 +-
+ src/components/dock/GlassDock.vue             | 10 +-
+ src/components/dock/README.md                 |  9 +-
+ .../dock/composables/dockContext.ts           |  6 +-
+ .../dock/composables/useDockState.ts          |  8 +-
+ .../custom/dock/GlassDock.capsule.test.ts     | 92 ++++++++++++++++++-
+ 6 files changed, 112 insertions(+), 18 deletions(-)
+
+diff --git a/src/components/_shared/overlay/participation.ts b/src/components/_shared/overlay/participation.ts
+index 0617b11..975b7d8 100644
+--- a/src/components/_shared/overlay/participation.ts
++++ b/src/components/_shared/overlay/participation.ts
+@@ -111,8 +111,9 @@ export function useDockParticipation(o?: {
+     kind?: DockHoldKind;
+     /**
+      * Close this overlay. Called on the posture edge that hides its trigger: the
+-     * COLLAPSE for an overlay a seat of the FACE opened, the EXPAND for one opened
+-     * from `#collapsed`. So an overlay never outlives the posture it was opened from.
++     * COLLAPSE for an overlay a seat of the FACE opened (the run's or the capsule's),
++     * the EXPAND for one opened from `#collapsed`. So an overlay never outlives the
++     * posture it was opened from.
+      * The dock owns the close: the overlay states how it closes, the dock says when.
+      * Outside both faces (a `#persistent` control, whose trigger stays painted and
+      * live in both postures) and outside a dock it is never called.
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index 419f4e2..0e9e271 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -551,8 +551,9 @@ function onFullKeydown(event: KeyboardEvent): void {
+    stays, and taking it would send its own focus return to a live trigger and re-expand
+    the dock (critic-3 D-1). A persistent face has no summary to take focus: its first
+    seat takes it, never the capsule's and never the inert copy a reduced-motion fade
+-   holds beside it. Focus on a capsule seat is held the same way: the capsule goes inert
+-   as the dock folds, so its focus moves to the folded face before it would drop. */
++   holds beside it. Focus on a capsule seat, or in what one opened, is held the same
++   way: the capsule is of the face and goes inert as the dock folds, so its focus moves
++   to the folded face before it would drop. */
+ watch(visualExpanded, async (isExpanded, was) => {
+     if (!was || isExpanded) return;
+     const active = document.activeElement;
+@@ -845,7 +846,8 @@ defineExpose({
+             block is the root's, as the plate's is, and no region's opacity is above its
+             lens. It carries the held register as the plate does: one hold, both bodies.
+             The region is inert while the run is: folded, and from the first frame of a
+-            fold.
++            fold. Its seats are of the face, as the run's are (`DockFace`), so what one
++            opened closes as the dock folds.
+         -->
+         <template v-else-if="$slots.capsule">
+             <div v-if="$slots['persistent-end']" class="dock-persistent dock-persistent-end">
+@@ -857,7 +859,7 @@ defineExpose({
+                 :inert="outerCurrentLayer !== 'full' || undefined"
+                 @keydown="onFullKeydown"
+             >
+-                <slot name="capsule" />
++                <DockFace><slot name="capsule" /></DockFace>
+             </div>
+             <div class="dock-plate dock-capsule-plate" aria-hidden="true" :data-held="graspHeld || undefined">
+                 <template v-if="grasping">
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index 91b0a77..f8a22e5 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -121,9 +121,12 @@ the root's box is the pair's box, so you lay out one element. Under reduced moti
+ body's glass fades out where it stood and in where it stands, held at full strength
+ wherever the glass covers the same place before and after, its tint and a static dock's
+ veil easing across, the pair's shadow fades from its old outline to its new one, and the
+-capsule's seats fade in where they land and out where they stood. A pressed seat, a
+-tooltip and a popover anchor survive the split. A capsule seat that has focus when the
+-dock folds hands it to the folded face as the capsule merges.
++capsule's seats fade in where they land and out where they stood. The capsule's seats
++are of the dock's face, as the run's are: a popover, a menu or a tooltip a capsule seat
++opened closes as the dock folds, and focus on a capsule seat, or inside what it opened,
++moves to the folded face as the capsule merges. A browser popover (`popovertarget`) is
++not the dock's to close: hold the dock open while it is up (`keepOpen()` on its open,
++`release()` on its close), or hide it when the dock folds.
+ 
+ - While the slot is authored the root carries `data-capsule`, so a host rule can tell a
+   dock with a capsule from one without.
+diff --git a/src/components/dock/composables/dockContext.ts b/src/components/dock/composables/dockContext.ts
+index 6eccf0a..0d2d9af 100644
+--- a/src/components/dock/composables/dockContext.ts
++++ b/src/components/dock/composables/dockContext.ts
+@@ -95,8 +95,10 @@ export const useOptionalDockContext = ctx.useOptional;
+ 
+ /**
+  * THE FACE. The seats the collapse takes away are the ones authored in the dock's
+- * default slot: `<GlassDock>` renders that slot, and only that slot, inside
+- * `<DockFace>`, which adds no DOM. `#persistent`, `#persistent-end`, `#collapsed` and
++ * default slot and in `#capsule`, which hides as the dock folds: `<GlassDock>` renders
++ * those two slots, and only those, inside `<DockFace>`, which adds no DOM. So what a
++ * capsule seat opened closes on the collapse, as what a run seat opened does.
++ * `#persistent`, `#persistent-end`, `#collapsed` and
+  * `#search` stay painted and live in the collapsed posture, so an overlay opened
+  * from them is not the collapse's to close (O-102 (3) names the expanded UI's
+  * dropdowns). Where a control was authored is a fact of the component tree, so it is
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 4b83b82..ada7a91 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -503,10 +503,10 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         for (const [type, listener] of pressListeners) {
+             window.addEventListener(type, listener, true);
+         }
+-        // A capsule seat's press on an open dock is a press inside the dock that uses it,
+-        // not a reader come for one seat: the pointer that leaves after it takes the idle
+-        // window, never the fold at once. Folded, it is a seat's press like any other.
+-        seatAct = onSeat(e.target) && !(state.value !== "collapsed" && onCapsule(e.target));
++        // A capsule seat's press is a press inside the dock that uses it, not a reader
++        // come for one seat: the pointer that leaves after it takes the idle window,
++        // never the fold at once. Folded, the capsule is inert and takes no press.
++        seatAct = onSeat(e.target) && !onCapsule(e.target);
+         // A seat's press drops a running wait. No wait runs while the intent is armed,
+         // so the arm stays: a move onto the face after it is a hover.
+         if (seatAct && hoverIntentTimer) clearHoverIntent();
+diff --git a/tests/components/custom/dock/GlassDock.capsule.test.ts b/tests/components/custom/dock/GlassDock.capsule.test.ts
+index 85ca955..d746cda 100644
+--- a/tests/components/custom/dock/GlassDock.capsule.test.ts
++++ b/tests/components/custom/dock/GlassDock.capsule.test.ts
+@@ -1,9 +1,12 @@
+ import { mount, type VueWrapper } from "@vue/test-utils";
+ import { afterEach, describe, expect, it } from "vitest";
+-import { h, nextTick } from "vue";
++import { h, nextTick, ref } from "vue";
+ 
+ import GlassDock from "@glass/components/dock/GlassDock.vue";
++import DockTrigger from "@glass/components/dock/DockTrigger.vue";
+ import { HOVER_INTENT_MS } from "@glass/components/dock/constants";
++import { Popover, PopoverContent } from "@glass/components/popover";
++import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@glass/components/tooltip";
+ 
+ /**
+  * The capsule slot: seats that stand in a plate of their own while the dock is open and
+@@ -13,8 +16,10 @@ import { HOVER_INTENT_MS } from "@glass/components/dock/constants";
+  * `data-capsule`, the region is a trailing region with a plate beside it, the pair is one
+  * toolbar under the dock's name with one roving stop across the run's seats and the
+  * capsule's, and a press on a capsule seat is a press inside the dock. Folded, the
+- * capsule is inert and no part of the folded face, and focus on a capsule seat moves to
+- * the folded face as the dock folds. The paint and the motion are the browser witness's.
++ * capsule is inert and no part of the folded face, its seats are of the dock's face, so
++ * what one opened closes as the dock folds, and focus on a capsule seat, or inside what
++ * it opened, moves to the folded face. The paint and the motion are the browser
++ * witness's.
+  */
+ 
+ const wrappers: VueWrapper[] = [];
+@@ -285,3 +290,84 @@ describe("a press on the capsule is a press inside the dock", () => {
+         expect(root.classList.contains("expanded")).toBe(false);
+     });
+ });
++
++describe("what a capsule seat opened closes as the dock folds", () => {
++    const settle = async () => {
++        for (let i = 0; i < 4; i++) await nextTick();
++    };
++    // Reka mounts portalled content a task after the open flips.
++    const settleOpen = async () => {
++        await settle();
++        await wait(30);
++    };
++
++    // A default Popover on a capsule seat (no `keepDockOpen`, no hold of the host's). The
++    // fold hides the seat and makes it inert, so the popover closes on the same edge as
++    // one a run seat opened, and focus inside it moves to the folded face.
++    it("a popover closes on collapse(), and focus inside it moves to the summary", async () => {
++        const open = ref(false);
++        const wrapper = mount(GlassDock, {
++            attachTo: document.body,
++            props: { backdropMode: "static", collapse: "open" },
++            slots: {
++                default: () => ["r0", "r1"].map(declared),
++                collapsed: () => h("span", "Now"),
++                capsule: () =>
++                    h(Popover, { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
++                        h(DockTrigger, { for: "popover", "aria-label": "Music" }, () => "M"),
++                        h(PopoverContent, { "aria-label": "Music" }, () =>
++                            h("button", { "data-witness": "in-pop" }, "Play"),
++                        ),
++                    ]),
++            },
++            global: { stubs: { teleport: false } },
++        });
++        wrappers.push(wrapper);
++        const root = wrapper.find(".glass-dock").element as HTMLElement;
++        await settle();
++        open.value = true;
++        await settleOpen();
++        const content = document.querySelector('[data-slot="popover-content"]');
++        expect(content).not.toBeNull();
++        expect(content!.hasAttribute("data-glass-dock-face")).toBe(true);
++        const inside = document.querySelector<HTMLElement>('[data-witness="in-pop"]')!;
++        inside.focus();
++        expect(document.activeElement).toBe(inside);
++
++        (wrapper.vm as unknown as { collapse: () => void }).collapse();
++        await settle();
++        expect(root.classList.contains("collapsed")).toBe(true);
++        expect(open.value).toBe(false);
++        expect(root.querySelector(".dock-capsule")!.hasAttribute("inert")).toBe(true);
++        expect(document.activeElement).toBe(root.querySelector(".dock-layer--summary"));
++    });
++
++    it("a tooltip on a capsule seat closes on collapse()", async () => {
++        const open = ref(false);
++        const wrapper = mount(TooltipProvider, {
++            attachTo: document.body,
++            props: { delayDuration: 0 },
++            slots: {
++                default: () =>
++                    h(GlassDock, { backdropMode: "static", collapse: "open" }, {
++                        default: () => ["r0", "r1"].map(declared),
++                        collapsed: () => h("span", "Now"),
++                        capsule: () =>
++                            h(Tooltip, { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
++                                h(TooltipTrigger, { asChild: true }, () => declared("c0")),
++                                h(TooltipContent, {}, () => "Theme"),
++                            ]),
++                    }),
++            },
++        });
++        wrappers.push(wrapper);
++        const dock = wrapper.findComponent(GlassDock);
++        await settle();
++        open.value = true;
++        await settle();
++        expect(open.value).toBe(true);
++        (dock.vm as unknown as { collapse: () => void }).collapse();
++        await settle();
++        expect(open.value).toBe(false);
++    });
++});

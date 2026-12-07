@@ -1,0 +1,22 @@
+src/components/dock/composables/dockMorphMeasure.ts(1392,38): error TS2345: Argument of type '[SVGElement | HTMLElement, Animation, string, string]' is not assignable to parameter of type '[el: SVGElement | HTMLElement, fade: Animation, own: string, wrote: string, priority: string]'.
+  Source has 4 element(s) but target requires 5.
+error during build:
+Error: Command failed: /opt/homebrew/Cellar/node/26.0.0/bin/node /Users/mkbabb/Programming/glass-ui/node_modules/vue-tsc/bin/vue-tsc.js --project /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/capsule-fission/trees/c1/tsconfig.build.json --outDir /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/capsule-fission/trees/c1/.glass-generation-MIhsQg --pretty false
+    at genericNodeError (node:internal/errors:998:15)
+    at wrappedFn (node:internal/errors:543:14)
+    at checkExecSyncError (node:child_process:925:11)
+    at execFileSync (node:child_process:961:15)
+    at stageTypesAndRelays (file:///Users/mkbabb/Programming/glass-ui/node_modules/.vite-temp/vite.config.ts.timestamp-1796624011226-68ad36731e165.mjs:2336:3)
+    at PluginContextImpl.closeBundle (file:///Users/mkbabb/Programming/glass-ui/node_modules/.vite-temp/vite.config.ts.timestamp-1796624011226-68ad36731e165.mjs:2422:5)
+    at async plugin (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1737:4)
+    at async plugin.<computed> (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1959:12) {
+  status: 2,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 24635,
+  stdout: null,
+  stderr: null,
+  code: 'PLUGIN_ERROR',
+  plugin: 'glass-ui:publish-style-assets',
+  hook: 'closeBundle'
+}

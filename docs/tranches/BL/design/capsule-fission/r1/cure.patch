@@ -1,0 +1,1202 @@
+diff --git a/demo/stories/dock/capsule.stage.vue b/demo/stories/dock/capsule.stage.vue
+index 2eaeef486c84a2df1f2e0c6cf732c08e5a83778f..4a4c1e5680f0ca3fab6f9610ae218e6c0390501b 100644
+--- a/demo/stories/dock/capsule.stage.vue
++++ b/demo/stories/dock/capsule.stage.vue
+@@ -1,9 +1,8 @@
+ <script setup lang="ts">
+-// The capsule: day and night and the music ride inside the folded dock, and stand off its
+-// end in a capsule of their own while it is open. A press on either is a press inside the
+-// dock, so the dock stays open and nothing moves. Where the pair sits is the page's CSS:
+-// centred, the folded dock is centred and the capsule's seats travel to it; held at the
+-// end of its row, the capsule stays put and the folded dock rests where it stands.
++// The capsule: day and night and the music part from the dock's end into a capsule of
++// their own while it is open, and are hidden in it while it is folded. A press on either
++// is a press inside the dock, so the dock stays open and nothing moves. The row centres
++// the dock, folded and open.
+ import { computed, ref } from "vue";
+ import { CalendarDays, Camera, Gift, MapPin, Music, UtensilsCrossed } from "@lucide/vue";
+ import { DockControl, GlassDock } from "@glass/components/dock";
+@@ -11,8 +10,6 @@ import { DarkModeToggle } from "@glass/components/dark-mode-toggle";
+ import DockScene from "./_parts/DockScene.vue";
+ import ScenePage from "./_parts/ScenePage.vue";
+ 
+-withDefaults(defineProps<{ placement?: "centred" | "end" }>(), { placement: "centred" });
+-
+ const CARDS = [
+     { id: "day", label: "The day", icon: CalendarDays, rows: ["Doors at four", "Dinner at six", "Dancing until late"] },
+     { id: "place", label: "The place", icon: MapPin, rows: ["The hall on the green", "Parking behind it", "A short walk from the inn"] },
+@@ -38,7 +35,7 @@ const playing = ref(false);
+             </ScenePage>
+         </template>
+ 
+-        <div class="capsule-row" :data-placement="placement">
++        <div class="capsule-row">
+             <GlassDock
+                 collapse="open"
+                 fit-content
+@@ -82,22 +79,10 @@ const playing = ref(false);
+     color: var(--foreground);
+ }
+ 
+-/* Centred: the dock centres itself in its row, folded and open. */
++/* The dock centres itself in its row, folded and open. */
+ .capsule-row {
+     display: flex;
+     justify-content: center;
+     inline-size: 100%;
+ }
+-
+-/* Held at the end: the dock sits at the end of a row at least as wide as the open pair
+-   (five cards and the capsule: 462 px), so the capsule stands still through a fold and
+-   the folded dock rests beside where it stood. The dock's own auto margins would centre
+-   it, so it keeps only the leading one, which takes the row's free space. */
+-.capsule-row[data-placement="end"] {
+-    inline-size: min(100%, 30rem);
+-}
+-
+-.capsule-row[data-placement="end"] :deep(.glass-dock) {
+-    margin-inline: auto 0;
+-}
+ </style>
+diff --git a/demo/stories/dock/capsule.vue b/demo/stories/dock/capsule.vue
+index 0e4b762838b5f8e5ed56f2d605daefc4b9170a66..7c9f9854a811e0d4e63eb60c12b2561200e9396c 100644
+--- a/demo/stories/dock/capsule.vue
++++ b/demo/stories/dock/capsule.vue
+@@ -1,14 +1,9 @@
+ <script setup lang="ts">
+-import { ref } from "vue";
+ import StoryPage from "../../chassis/page/StoryPage.vue";
+ import StoryStage from "../../chassis/stage/StoryStage.vue";
+-import StoryVariants from "../../chassis/variants/StoryVariants.vue";
+-import StoryVariantRow from "../../chassis/variants/StoryVariantRow.vue";
+ import StoryCode from "../../chassis/code/StoryCode.vue";
+ import CapsuleStage from "./capsule.stage.vue";
+ 
+-const placement = ref<"centred" | "end">("centred");
+-
+ const snippet = `<GlassDock collapse="open" fit-content aria-label="Cards, day and night, and the music">
+     <DockControl
+         v-for="c in cards"
+@@ -28,36 +23,17 @@ const snippet = `<GlassDock collapse="open" fit-content aria-label="Cards, day a
+             <Music />
+         </DockControl>
+     </template>
+-</GlassDock>
+-
+-<!-- Held at the end: the capsule stays put through a fold. -->
+-<style>
+-.dock-row { display: flex; }
+-.dock-row .glass-dock { margin-inline: auto 0; }
+-</style>`;
++</GlassDock>`;
+ </script>
+ 
+ <template>
+     <StoryPage>
+         <template #stage>
+             <StoryStage size="tall" field>
+-                <CapsuleStage :placement="placement" />
++                <CapsuleStage />
+             </StoryStage>
+         </template>
+ 
+-        <template #variants>
+-            <StoryVariants>
+-                <StoryVariantRow
+-                    v-model="placement"
+-                    label="Placement"
+-                    :options="[
+-                        { value: 'centred', label: 'Centred' },
+-                        { value: 'end', label: 'Held at the end' },
+-                    ]"
+-                />
+-            </StoryVariants>
+-        </template>
+-
+         <template #code>
+             <StoryCode :code="snippet" />
+         </template>
+diff --git a/demo/stories/dock/routes.ts b/demo/stories/dock/routes.ts
+index 81cc79f5b4241f25888abc110d6b97e91a30b9c0..fd2db40dd2dde77ab1ec276d1a4c347c899a2a9f 100644
+--- a/demo/stories/dock/routes.ts
++++ b/demo/stories/dock/routes.ts
+@@ -7,7 +7,7 @@ export const section: SectionRoutes = {
+     icon: PanelBottom,
+     lede: "The dock, as the apps build it.",
+     routes: [
+-        { id: "capsule", title: "Capsule", lede: "Two seats ride in the folded dock and stand off its end while it is open.", canvas: "page" },
++        { id: "capsule", title: "Capsule", lede: "Two seats part from the dock's end while it is open and hide in it when it folds.", canvas: "page" },
+         { id: "nav", title: "Navigation", lede: "Page tabs with a few tools at the end, fixed to an edge.", canvas: "page" },
+         { id: "chrome", title: "App Chrome", lede: "The app's top bar, folding to an icon when idle.", canvas: "page" },
+         { id: "rail", title: "Section Rail", lede: "Sections down the side, folding to a narrow strip.", canvas: "page", codeFace: true },
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index 9db401c749593c8d25ee0819e1206c214afd53f2..419f4e2ef76bafd8ef7e29d90e4bb0e0f5f2f1e8 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -17,8 +17,9 @@
+ // face, which is what actually fired it. This SFC composes the dual-layer grid, the
+ // axis-aware expand/collapse transition, and the pointer/focus hold machinery.
+ // The retired fission facility (its goo bridge and its `#split` slot) stays absent, with
+-// no alias. The `#capsule` slot (THE CAPSULE, below) is no part of it: its seats are a
+-// trailing persistent region whose plate parts from the dock's on the dock's own scalar.
++// no alias. The `#capsule` slot (THE CAPSULE, below) is no part of it: its seats part from
++// the dock's trailing end into a plate of their own on the dock's own scalar, and are
++// hidden in the dock while it is folded.
+ import {
+     computed,
+     nextTick,
+@@ -435,18 +436,22 @@ const {
+    `#collapsed` that arrives later would sit in a summary with no role, tab stop or name. */
+ const slots = useSlots();
+ const persistentFace = (): boolean =>
+-    !slots.collapsed && (!!slots.persistent || !!slots["persistent-end"] || !!slots.capsule);
+-
+-/* THE CAPSULE. Seats written in `#capsule` sit inside the folded face, as a trailing
+-   persistent region (`.dock-persistent.dock-capsule`) that keeps its own pad, and stand
+-   in a plate of their own (`.dock-capsule-plate`) while the dock is open or morphing:
+-   the dock's plate rounds at the seam on the first part of the dock spring's scalar and
+-   the gap opens on the last part (capsule.css). The region is rendered once and never
+-   moved in the tree, so a focused or pressed seat, a tooltip and a popover anchor all
+-   survive the split and the merge. A press on a capsule seat is a press inside the dock
+-   (`useDockState`), and the pair is one toolbar under the name the host gives the dock:
+-   the root claims the role, with one roving stop across the run's seats and the
+-   capsule's (`useDockRun`). Unauthored, the slot renders no element and stamps no
++    !slots.collapsed && (!!slots.persistent || !!slots["persistent-end"]);
++
++/* THE CAPSULE. Seats written in `#capsule` stand in a plate of their own
++   (`.dock-capsule-plate`) while the dock is open: a trailing region
++   (`.dock-persistent.dock-capsule`) that keeps its own pad. Folded, they are no part of
++   the dock: the folded face is the dock's own, and the region is hidden and inert, so
++   its seats leave the tab order and the accessibility tree. On an expand the capsule
++   buds from the folded plate's trailing cap, the seam rounds on the first part of the
++   dock spring's scalar and the gap opens and the seats come in on the last part; a fold
++   runs the same frames back and merges it into the dock (capsule.css). The region is
++   rendered once and never moved in the tree, so a pressed seat, a tooltip and a popover
++   anchor survive the split, and a focused seat's focus moves to the folded face as it
++   merges (the collapse's hand-off, below). A press on a capsule seat is a press inside
++   the dock (`useDockState`), and the pair is one toolbar under the name the host gives
++   the dock: the root claims the role, with one roving stop across the run's seats and
++   the capsule's (`useDockRun`). Unauthored, the slot renders no element and stamps no
+    attribute, and the root keeps the attributes it had. */
+ function rootBindings(attrs: Record<string, unknown>): Record<string, unknown> {
+     if (!slots.capsule) return attrs;
+@@ -457,7 +462,8 @@ function rootBindings(attrs: Record<string, unknown>): Record<string, unknown> {
+         "aria-orientation": toolbar.value ? orientation.value : attrs["aria-orientation"],
+     };
+ }
+-/* Folded, the run is inert and its seats leave the roving set; open, they return. */
++/* Folded, the run and the capsule are inert and their seats leave the roving set; open,
++   they return. */
+ watch(
+     () => [outerCurrentLayer.value, !!slots.capsule],
+     () => {
+@@ -544,19 +550,21 @@ function onFullKeydown(event: KeyboardEvent): void {
+    overlay a `#persistent` control opened is not the face's: it stays open, focus in it
+    stays, and taking it would send its own focus return to a live trigger and re-expand
+    the dock (critic-3 D-1). A persistent face has no summary to take focus: its first
+-   seat takes it, never the inert copy a reduced-motion fade holds beside it. */
++   seat takes it, never the capsule's and never the inert copy a reduced-motion fade
++   holds beside it. Focus on a capsule seat is held the same way: the capsule goes inert
++   as the dock folds, so its focus moves to the folded face before it would drop. */
+ watch(visualExpanded, async (isExpanded, was) => {
+     if (!was || isExpanded) return;
+     const active = document.activeElement;
+     const held =
+-        (!!active && !!fullEl.value?.contains(active)) ||
++        (!!active && (!!fullEl.value?.contains(active) || !!capsuleEl.value?.contains(active))) ||
+         active?.closest("[data-glass-dock-face]")?.getAttribute("data-glass-dock-owner") ===
+             dockId;
+     if (!held) return;
+     await nextTick();
+     const target = persistentFace()
+         ? dockEl.value?.querySelector<HTMLElement>(
+-              `.dock-persistent:not([data-copy]) :is(${FOCUSABLE_SELECTOR})`,
++              `.dock-persistent:not([data-copy], .dock-capsule) :is(${FOCUSABLE_SELECTOR})`,
+           )
+         : summaryEl.value;
+     if (!target || target.hasAttribute("inert")) return;
+@@ -640,7 +648,7 @@ defineExpose({
+         :data-anchor="props.anchor === 'center' ? undefined : props.anchor"
+         :data-run="props.run === 'plain' ? 'plain' : undefined"
+         :data-held="graspHeld || undefined"
+-        :data-persistent="$slots.persistent || $slots['persistent-end'] || $slots.capsule ? '' : undefined"
++        :data-persistent="$slots.persistent || $slots['persistent-end'] ? '' : undefined"
+         @mouseenter="onMouseEnter"
+         @mouseleave="onMouseLeave($event)"
+         @focusin="onFocusIn"
+@@ -836,12 +844,19 @@ defineExpose({
+             reaches it; it sits in `.dock-controls` (no box of its own), so its containing
+             block is the root's, as the plate's is, and no region's opacity is above its
+             lens. It carries the held register as the plate does: one hold, both bodies.
++            The region is inert while the run is: folded, and from the first frame of a
++            fold.
+         -->
+         <template v-else-if="$slots.capsule">
+             <div v-if="$slots['persistent-end']" class="dock-persistent dock-persistent-end">
+                 <slot name="persistent-end" />
+             </div>
+-            <div ref="capsuleEl" class="dock-persistent dock-capsule" @keydown="onFullKeydown">
++            <div
++                ref="capsuleEl"
++                class="dock-persistent dock-capsule"
++                :inert="outerCurrentLayer !== 'full' || undefined"
++                @keydown="onFullKeydown"
++            >
+                 <slot name="capsule" />
+             </div>
+             <div class="dock-plate dock-capsule-plate" aria-hidden="true" :data-held="graspHeld || undefined">
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index b3f7a90be2bf61f626aadad1a2f1f9bf2120bea0..91b0a7715b628660c270b7572c1398456c897cce 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -100,20 +100,30 @@ backdrop by default).
+   no summary disclosure beside them.
+ - `persistent`: leading controls present in collapsed and expanded states.
+ - `persistent-end`: trailing controls present in both states.
+-- `capsule`: trailing seats that sit inside the folded face and stand in a capsule of
+-  their own, `--dock-capsule-gap` (0.5rem) off the dock's end, while the dock is open. A
+-  press on them is a press inside the dock.
++- `capsule`: trailing seats that stand in a capsule of their own, `--dock-capsule-gap`
++  (0.5rem) off the dock's end, while the dock is open, and are hidden in the dock while it
++  is folded. A press on them is a press inside the dock.
+ - `search`: a search field inside the dock's morph; authoring the slot enables it.
+ 
+ ### The capsule
+ 
+-The root's box is the pair's box, folded and open, so you lay out one element. On an
+-expand the corners at the seam round over the first part of the dock spring and the gap
+-opens over its last part; a fold runs the same frames backwards. Under reduced motion
+-each body's glass fades out where it stood and in where it stands, held at full strength
++Folded, the capsule is no part of the dock. The folded dock shows its own face (the
++`collapsed` slot, or the persistent seats) with no room kept for the capsule, and the
++capsule's seats are hidden and inert, out of the tab order and the accessibility tree. So
++a dock with a capsule needs a folded face of its own: a `collapsed` face or a persistent
++seat.
++
++On an expand the capsule buds out of the folded dock's trailing end: the folded plate's
++end cap becomes the capsule's plate, the corners at the seam round over the first part of
++the dock spring, and the gap opens and the capsule's seats come in over its last part. A
++fold runs the same frames backwards, and the capsule merges into the dock and hides. Open,
++the root's box is the pair's box, so you lay out one element. Under reduced motion each
++body's glass fades out where it stood and in where it stands, held at full strength
+ wherever the glass covers the same place before and after, its tint and a static dock's
+-veil easing across, and the pair's shadow fades from its old outline to its new one. The capsule's seats stay live through both, so a
+-focused or pressed seat, a tooltip and a popover anchor survive the split and the merge.
++veil easing across, the pair's shadow fades from its old outline to its new one, and the
++capsule's seats fade in where they land and out where they stood. A pressed seat, a
++tooltip and a popover anchor survive the split. A capsule seat that has focus when the
++dock folds hands it to the folded face as the capsule merges.
+ 
+ - While the slot is authored the root carries `data-capsule`, so a host rule can tell a
+   dock with a capsule from one without.
+@@ -129,15 +139,13 @@ focused or pressed seat, a tooltip and a popover anchor survive the split and th
+   expand to the last frame of a fold.
+ - The root casts one shadow for the pair, so a host's `box-shadow` goes on
+   `.glass-dock`.
+-- Where the pair sits is your CSS. Centred (the default), the folded dock and the open
+-  pair are both centred, and the capsule's seats travel with the dock's trailing edge.
+-  To hold the capsule still, put the dock at the end of a wrapper as wide as the open
+-  pair (`display: flex` on the wrapper, `margin-inline: auto 0` on `.glass-dock`): the
+-  folded dock rests at the trailing end of the open footprint, where the capsule stands.
++- Where the pair sits is your CSS. Centred, the folded dock and the open pair share one
++  centre and the capsule rides the pair's trailing edge out, with no width reserved for
++  the open pair.
+ - The pair is one toolbar: the root takes `role="toolbar"` and the `aria-label` you write
+   on `GlassDock`, while every child of the run and of the capsule is a declared seat
+   (`data-glass-dock-seat`). One Tab stop serves both, the arrows cross the gap, and
+-  Escape on a capsule seat folds the dock with focus kept on the seat.
++  Escape on a capsule seat folds the dock and moves focus to the folded face.
+ - A `ScrollProgressRim edge="border"` traces the root's box, which is the pair's.
+ 
+ The dock rests as a capsule: its corner is half its cross extent in every posture, open,
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index 60dcf6b59ac24bfab3eb7dca0a5d4e61565df20d..f1728f7b66e2eef1b9450dc5ec9ad0fc478c0e35 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -580,12 +580,12 @@ export function useDockExpandedSize(
+ 
+     /*
+      * THE CAPSULE'S SIZE, `--dock-capsule-px`: the capsule region's border box on the morph
+-     * axis, the same folded and open (its seats and pads do not change with the posture).
+-     * The plates read it (capsule.css): the capsule's plate is that long, and the dock's
+-     * own plate stops that far and the gap short of the root's trailing edge. It is read
+-     * wherever an endpoint is, and the region is observed, so a seat that arrives moves
+-     * it. Before it is written (a server-rendered dock before hydration) the dock paints
+-     * one body.
++     * axis, the same folded and open (its seats and pads do not change with the posture,
++     * and folded it is out of flow, hidden, at the root's trailing edge). The plates read
++     * it (capsule.css): the capsule's plate is that long open, and the dock's own plate
++     * stops that far and the gap short of the root's trailing edge. It is read wherever an
++     * endpoint is, and the region is observed, so a seat that arrives moves it. Before it
++     * is written (a server-rendered dock before hydration) the dock paints one body.
+      */
+     function publishCapsule(root: HTMLElement, a: Axis): void {
+         const region = capsuleOf(root);
+@@ -891,6 +891,7 @@ export function useDockExpandedSize(
+             radius: style.borderRadius,
+             corners: CORNERS.map((corner) => style.getPropertyValue(corner)),
+             rounds: new Map(carried(root).map((el) => [el, getComputedStyle(el).borderRadius] as const)),
++            hidden: new Set(carried(root).filter((el) => getComputedStyle(el).visibility === "hidden")),
+             shadow: style.boxShadow,
+             plate: Object.fromEntries(
+                 ["background-color", "border-color", "backdrop-filter", "--dock-expand-t"].map(
+@@ -952,6 +953,8 @@ export function useDockExpandedSize(
+         radius: string;
+         corners: string[];
+         rounds: Map<HTMLElement, string>;
++        /** The carried regions not painted (a folded dock's capsule). */
++        hidden: Set<HTMLElement>;
+         shadow: string;
+         plate: Record<string, string>;
+         /** Beside a capsule, the two bodies and the pair's cast (`pairOf`). */
+@@ -1357,13 +1360,33 @@ export function useDockExpandedSize(
+ 
+         // Each region the change moved fades out where it painted, as a copy, as it fades
+         // in where it stands. A copy is inert, with no id or name, and keeps the radius it
+-        // showed (a border rim takes the root's).
++        // showed (a border rim takes the root's). A region the change shows or hides (the
++        // capsule, which a folded dock hides) fades in where it stands or out where it
++        // painted, moved or not.
+         const fadeNow = new Map(carried(root).map((region) => [region, fadeOf(facesOf(region)[0] ?? region)] as const));
+         letGo();
+         for (const region of carried(root)) {
+             const from = paint.boxes.get(region);
+             const at = region.getBoundingClientRect();
+-            if (!from || from.width < 1 || from.height < 1 || near(at, from)) continue;
++            const shown = !paint.hidden.has(region);
++            const shows = getComputedStyle(region).visibility !== "hidden";
++            if (!shown && shows) {
++                // A copy of it still fading where it now stands (a change back) hands the
++                // region its strength.
++                const left = running.find(
++                    (el) => regionOf.get(el)?.[0] === region && near(el.getBoundingClientRect(), at),
++                );
++                const kept = left ? fadeOf(left) : 0;
++                if (left) drop(left);
++                for (const el of facesOf(region)) {
++                    const own = el.style.getPropertyValue("filter");
++                    const fade = fadeIn(el, kept);
++                    regionFades.push([el, fade, own, el.style.getPropertyValue("filter")]);
++                }
++                continue;
++            }
++            if (!shown || !from || from.width < 1 || from.height < 1) continue;
++            if (shows && near(at, from)) continue;
+             // A clone takes no animation: each one in the region (a rim's glide, a transition)
+             // is set on the copy, so the copy paints what the region painted. Glass's own, and
+             // any that is not running, are held where they stand, so nothing of glass's moves
+@@ -1446,6 +1469,7 @@ export function useDockExpandedSize(
+             }
+             const kept = left ? fadeOf(left) : 0;
+             if (left) drop(left);
++            if (!shows) continue;
+             for (const el of facesOf(region)) {
+                 const own = el.style.getPropertyValue("filter");
+                 const fade = fadeIn(el, kept);
+@@ -1513,9 +1537,7 @@ export function useDockExpandedSize(
+         if (!root) return;
+         for (const el of [root, ...rigidRegions(root), contentEl.value]) el?.style.removeProperty(ORIGIN);
+         for (const region of rigidRegions(root)) region.style.removeProperty(REGION_SHIFT);
+-        const capsulePlate = capsulePlateOf(root);
+-        if (capsulePlate) {
+-            for (const property of [ORIGIN, REGION_SHIFT]) capsulePlate.style.removeProperty(property);
++        if (capsuleOf(root)) {
+             root.style.removeProperty(CAPSULE_REACH);
+             root.style.removeProperty(CAPSULE_CLIP);
+             root.style.removeProperty(CAPSULE_CORNER);
+@@ -1614,7 +1636,11 @@ export function useDockExpandedSize(
+         const f = Math.min(1, Math.max(0, origin / local));
+         const point = (b: Span) => toLocal(b.start + f * b.size);
+ 
++        // The capsule's region holds no origin of its own: it rides the root's trailing
++        // edge, as its plate does (capsule.css, THE BUD).
++        const capsule = capsuleOf(root);
+         for (const region of rigid) {
++            if (region === capsule) continue;
+             const to = target.get(region);
+             const now = laid.get(region)!;
+             const size = getSize(region, a);
+@@ -1641,19 +1667,6 @@ export function useDockExpandedSize(
+             }
+         }
+ 
+-        // THE CAPSULE'S PLATE IS CARRIED AS ITS REGION IS. The two share one laid box in
+-        // every layout a morph reads (the trailing `--dock-capsule-px` of the root, whose
+-        // trailing pad is the region's own), so the region's origin and shift, each a
+-        // percentage of that box, hold the plate to the region's painted box on every frame.
+-        const capsule = capsuleOf(root);
+-        const capsulePlate = capsulePlateOf(root);
+-        if (capsule && capsulePlate) {
+-            for (const property of [ORIGIN, REGION_SHIFT]) {
+-                const value = capsule.style.getPropertyValue(property);
+-                if (value) capsulePlate.style.setProperty(property, value);
+-            }
+-        }
+-
+         const layersSize = getSize(layers, a);
+         if (layersSize > 0) {
+             layers.style.setProperty(
+@@ -1690,9 +1703,9 @@ export function useDockExpandedSize(
+         // THE RUN'S CLIP AT THE DOCK'S OWN PLATE. The run paints one box through the
+         // morph: an entering run its rest, a leaving one the box it painted. The plate's
+         // trailing edge moves with the root's (`reach` x (1 - s) inside the laid one) less
+-        // the capsule and the opening gap, so the run's clip is the run's trailing edge less
+-        // that edge, both read here and the rest from the scalar (capsule.css). A run past
+-        // the plate's edge would paint in the gap and on the capsule.
++        // the capsule's bud and the opening gap, so the run's clip is the run's trailing
++        // edge against the root's, read here, and the rest from the scalar (capsule.css).
++        // A run past the plate's edge would paint in the gap and on the capsule.
+         const run = expandedEl.value;
+         if (capsule && run) {
+             const rtl = a === "horizontal" && getComputedStyle(root).direction === "rtl";
+@@ -1700,7 +1713,7 @@ export function useDockExpandedSize(
+             const runEnd = rtl ? runBox.start : runBox.start + runBox.size;
+             const rootEnd = rtl ? box.start : box.start + box.size;
+             const reach = rtl ? origin : local - origin;
+-            const clip = (rtl ? rootEnd - runEnd : runEnd - rootEnd) / k + getSize(capsule, a);
++            const clip = (rtl ? rootEnd - runEnd : runEnd - rootEnd) / k;
+             root.style.setProperty(CAPSULE_REACH, `${reach}px`);
+             root.style.setProperty(CAPSULE_CLIP, `${clip}px`);
+         }
+diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
+index b42e650a9bb41ac103a5451d50dd298c2d48eeb6..0c80b64cf45d8a4a2fdd1144e0b6deb71d8ff370 100644
+--- a/src/components/dock/composables/useDockRun.ts
++++ b/src/components/dock/composables/useDockRun.ts
+@@ -151,9 +151,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+     /*
+      * THE CAPSULE'S SEATS JOIN THE RUN'S. With `#capsule` authored, the roving set is the
+      * run's declared seats, then the capsule's, in document order: one Tab stop for the
+-     * pair, and the arrows cross the gap between them. A folded dock's run is inert, so
+-     * its seats leave the set and the stop stands among the capsule's. A capsule seat is
+-     * in no scroll port, so nothing reaches for it.
++     * pair, and the arrows cross the gap between them. A folded dock's run and capsule
++     * are inert, so their seats leave the set. A capsule seat is in no scroll port, so
++     * nothing reaches for it.
+      */
+     function capsule(): HTMLElement | null {
+         return capsuleEl?.value ?? null;
+@@ -162,8 +162,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+     function rovingSet(run: HTMLElement): HTMLElement[] {
+         const region = capsule();
+         if (!region) return declaredSeatsOf(run);
+-        const live = run.hasAttribute("inert") ? [] : declaredSeatsOf(run);
+-        return [...live, ...declaredSeatsOf(region)];
++        return [run, region].flatMap((el) => (el.hasAttribute("inert") ? [] : declaredSeatsOf(el)));
+     }
+ 
+     // ONE spring for every glide. A second reach that arrives mid-glide RE-TARGETS this
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 8d2dfce63c243375fb5a5cd22359c96163edb667..4b83b82e28750da7c8219734fddb0d02701a8e4e 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -689,7 +689,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+         const along = vertical ? at.y : at.x;
+         const start = vertical ? box.top : box.left;
+         const end = vertical ? box.bottom : box.right;
+-        for (const region of root.querySelectorAll<HTMLElement>(".dock-persistent")) {
++        // An inert region (a folded dock's capsule, hidden at its trailing edge) is no
++        // part of the face.
++        for (const region of root.querySelectorAll<HTMLElement>(".dock-persistent:not([inert])")) {
+             const r = region.getBoundingClientRect();
+             const from = vertical ? r.top : r.left;
+             const to = vertical ? r.bottom : r.right;
+diff --git a/src/components/dock/styles/capsule.css b/src/components/dock/styles/capsule.css
+index c79263b8567e8a6bed426586718e3780790677b0..87dc7aa3b7d850248ba20616b21006865599de29 100644
+--- a/src/components/dock/styles/capsule.css
++++ b/src/components/dock/styles/capsule.css
+@@ -1,40 +1,47 @@
+ /* THE CAPSULE: seats written in `#capsule` (GlassDock.vue, THE CAPSULE).
+  *
+- * Folded, the capsule's seats sit inside the dock's folded face, one plate over the
+- * root's box. Open, they stand in a plate of their own, `--dock-capsule-gap` off the
+- * dock's trailing end. The root's box is the pair's box in every posture, so a host lays
+- * out one element and the morph keeps its two measured endpoints.
++ * Folded, the capsule is no part of the dock. The folded face is the dock's own, the
++ * root's box keeps no room for the capsule, and its seats are hidden and inert. Open,
++ * they stand in a plate of their own, `--dock-capsule-gap` off the dock's trailing end,
++ * and the root's box is the pair's, so a host lays out one element.
+  *
+- *     folded   ( pad | summary | pad | seat | gap | seat | pad )
++ *     folded   ( pad | summary | pad )
+  *     open     ( pad | run ... | pad )  G  ( pad | seat | gap | seat | pad )
+  *
+- * THE SPLIT RIDES THE ONE SCALAR. It reads `--dock-expand-t` (morph.css), cut by the
+- * window the two faces fade on (`--dock-fade-window`):
++ * THE SPLIT RIDES THE ONE SCALAR. It reads `--dock-expand-t` (morph.css), T, 0 folded and
++ * 1 open in both directions, cut by the window the two faces fade on
++ * (`--dock-fade-window`):
++ * - the bud: the capsule's plate is the trailing b of the pair, b = r + (K - r) T, with r
++ *   the rest corner, so as a morph leaves the folded posture the folded plate's trailing
++ *   cap is the capsule's and the rest is the dock's, and as a fold ends the two are the
++ *   folded plate again;
+  * - the neck, over the first part of the travel, rounds the four corners at the seam
+  *   from square to the rest corner and brings the two seam edges up from clear to the
+  *   plate's edge ink;
+- * - the part, over the last part, opens the gap from 0 to G.
+- * Both are 0 folded and 1 open, in both directions, so a fold is the same function of
+- * the scalar as an expand and a reversal continues from the paint on screen.
++ * - the part, over the last part, opens the gap from 0 to G and brings the capsule's
++ *   seats from clear to full strength.
++ * Each is a function of T alone, so a fold is the same function of the scalar as an
++ * expand and a reversal continues from the paint on screen.
+  *
+- * NOTHING LAYS OUT PER FRAME. The capsule's region and its plate share one laid box, the
+- * trailing K of the root (the layers take the free space before them in every posture,
+- * run.css), and one rigid rule (shape.css): the measure carries the plate with the
+- * region's own origin and shift (dockMorphMeasure.ts). The dock's own plate keeps its
+- * open box mid-morph and takes one more scale about its leading edge, so its painted
+- * size is the root's less K and the opening gap:
++ * NOTHING LAYS OUT PER FRAME. Mid-morph the root keeps the open box (layers.css), and each
++ * plate keeps its open laid box and takes one more scale, about the pair's outer edge on
++ * its side: the dock's own plate about its leading edge, the capsule's about its trailing
++ * edge. With E `--dock-expanded-px`, s `--dock-size-scale` and K `--dock-capsule-px`:
+  *
+- *     m = (E s - K - G part) / (E - K - G),   its own scale m / s
++ *     the dock's own plate    m = (E s - b - G part) / (E - K - G),   its own scale m / s
++ *     the capsule's plate     g = b / K,                             its own scale g / s
+  *
+- * where E is `--dock-expanded-px`, s `--dock-size-scale` and K `--dock-capsule-px`. Its
+- * corners are counter-scaled by m, as the root's are by s (run.css).
++ * so the two plates and the gap fill the root's painted box on every frame. Each plate's
++ * corners are counter-scaled by its own factor on the morph axis, as the root's are by s
++ * (run.css). The capsule's region rides the root's trailing edge at full size, clipped at
++ * its plate's leading edge.
+  *
+  * Every rule here is keyed on `[data-capsule]`, which the root carries only while the
+  * slot is authored, so a dock without `#capsule` matches none of them.
+  */
+ 
+ @layer components {
+-    /* ── THE LENGTHS AND THE TWO WINDOWS ─────────────────────────────────────────
++    /* ── THE LENGTHS AND THE WINDOWS ─────────────────────────────────────────────
+        K is the measure's (`--dock-capsule-px`). Until it is written (a dock rendered
+        on the server, before hydration) `on` is 0 and the dock paints one body. The
+        seam factor is the neck once K is known, and 1 before. */
+@@ -55,10 +62,19 @@
+         --_dock-capsule-seam: calc(
+             1 - var(--_dock-capsule-on) * (1 - var(--_dock-capsule-neck))
+         );
+-        /* The dock's own plate's net scale on the morph axis (1 at rest), floored for the
+-           corners it divides, as run.css floors the root's counter-scale. The plate's own
+-           scale takes it unfloored, so where the capsule alone is the folded face the
+-           plate grows out of the capsule's leading edge from nothing. */
++        /* The bud, b: the capsule's painted length on the morph axis, from the rest
++           corner (never more than K) to K. */
++        --_dock-capsule-bud: calc(
++            min(var(--dock-cap-rest), var(--_dock-capsule-k)) +
++                (var(--_dock-capsule-k) - min(var(--dock-cap-rest), var(--_dock-capsule-k))) *
++                clamp(0, var(--dock-expand-t, 1), 1)
++        );
++        /* The capsule's plate's net scale on the morph axis, g (1 at rest open), and the
++           dock's own plate's, m (1 at rest), each floored for the corners it divides, as
++           run.css floors the root's counter-scale. The plates' own scales take them
++           unfloored. */
++        --_dock-capsule-grow: calc(var(--_dock-capsule-bud) / max(var(--_dock-capsule-k), 1px));
++        --_dock-capsule-g: max(var(--_dock-capsule-grow), 0.06);
+         --_dock-capsule-m: max(var(--_dock-main-m, 1), 0.06);
+         /* The seam's corner at full seam: the rest corner, or through a fold the corner
+            the plate showed as the fold armed (an overflowing run's cut cap), which the
+@@ -87,7 +103,7 @@
+                 (
+                         var(--dock-expanded-px, 0px) * var(--dock-size-scale, 1) -
+                             (
+-                                var(--_dock-capsule-k) + var(--_dock-capsule-gap) *
++                                var(--_dock-capsule-bud) + var(--_dock-capsule-gap) *
+                                     var(--_dock-capsule-part)
+                             ) *
+                             var(--_dock-capsule-on)
+@@ -103,13 +119,16 @@
+     }
+ 
+     /* ── THE LAYOUT ──────────────────────────────────────────────────────────────
+-       The capsule keeps its own pad at both ends, the folded dock's (`--dock-pad-collapsed`,
+-       the block pad, so its end seats are concentric with its cap), and the root's
+-       trailing pad is 0. Open, the region stands the dock's pad and G off the run. */
+-    .glass-dock[data-capsule]:not(.vertical) {
++       Open, the capsule keeps its own pad at both ends, the folded dock's
++       (`--dock-pad-collapsed`, the block pad, so its end seats are concentric with its
++       cap), the root's trailing pad is 0, and the region stands the dock's pad and G off
++       the run. Folded, the root keeps its own pad and the region is out of flow at the
++       root's trailing edge, the same box it holds open, so the morph carries it from
++       there in either direction and its size never changes with the posture. */
++    .glass-dock[data-capsule]:not(.vertical):not(.collapsed) {
+         padding-inline-end: 0;
+     }
+-    .glass-dock[data-capsule].vertical {
++    .glass-dock[data-capsule].vertical:not(.collapsed) {
+         padding-block-end: 0;
+     }
+ 
+@@ -127,21 +146,27 @@
+         margin-block-start: calc(var(--dock-padding-block, 0.375rem) + var(--_dock-capsule-gap));
+     }
+ 
++    .glass-dock[data-capsule].collapsed:not(.vertical) > .dock-controls > .dock-capsule {
++        position: absolute;
++        inset-inline-end: 0;
++    }
++    .glass-dock[data-capsule].collapsed.vertical > .dock-controls > .dock-capsule {
++        position: absolute;
++        inset-block-end: 0;
++        inset-inline: var(--dock-padding-inline, 0.5rem);
++    }
++
+     /* A folded face with no summary makes each persistent region a one-cell grid
+-       (morph.css); the capsule keeps its row. When the capsule alone is that face, it
+-       is the whole folded dock and the root's leading pad is its own pad. */
++       (morph.css); the capsule keeps its row, so its length is the same folded. */
+     .glass-dock[data-capsule].collapsed[data-summary="empty"] > .dock-controls > .dock-capsule {
+         display: flex;
+     }
+-    .glass-dock[data-capsule].collapsed:not(.vertical)[data-summary="empty"]:not(
+-            :has(> .dock-controls > .dock-persistent:not(.dock-capsule))
+-        ) {
+-        padding-inline-start: 0;
+-    }
+-    .glass-dock[data-capsule].collapsed.vertical[data-summary="empty"]:not(
+-            :has(> .dock-controls > .dock-persistent:not(.dock-capsule))
+-        ) {
+-        padding-block-start: 0;
++
++    /* Folded and still, the capsule shows nothing and takes no press (it is also inert,
++       GlassDock.vue). Mid-morph its seats come in and go out with the part, and they are
++       cut at their plate's leading edge, so no seat shows past its plate. */
++    .glass-dock[data-capsule].collapsed:not([data-morphing]) > .dock-controls > .dock-capsule:not([data-copy]) {
++        visibility: hidden;
+     }
+ 
+     /* ── THE CAST ────────────────────────────────────────────────────────────────
+@@ -155,7 +180,7 @@
+     /* ── THE DOCK'S OWN PLATE ────────────────────────────────────────────────────
+        Open or morphing, it stops K and G short of the root's trailing edge, and its
+        seam corners and seam edge take the neck. Folded and still, it is the root's box
+-       and the capsule has no plate of its own, so no seam shows. */
++       and the capsule has no plate, so no seam shows. */
+     .glass-dock[data-capsule]:not(.vertical):is(.expanded, .always-expanded, [data-morphing]) > .dock-plate {
+         inset-inline-end: calc(
+             (var(--_dock-capsule-k) + var(--_dock-capsule-gap)) * var(--_dock-capsule-on)
+@@ -227,60 +252,91 @@
+     /* ── THE CAPSULE'S PLATE ─────────────────────────────────────────────────────
+        A second `.dock-plate`, so every material rule reaches it; this class carries its
+        geometry only. It is the trailing K of the root, its trailing corners the rest
+-       corner and its seam corners and seam edge the neck's. It takes no cut cap: it holds
+-       no run. Folded and still it is not painted (its box kept); from the first frame of
+-       a morph it is. A copy the reduced-motion fade makes of it keeps the paint it shows. */
++       corner and its seam corners and seam edge the neck's, each counter-scaled by g on
++       the morph axis (g is 1 at rest). It takes no cut cap: it holds no run. Folded and
++       still it is not painted; from the first frame of a morph it is. A copy the
++       reduced-motion fade makes of it keeps the paint it shows. */
+     .glass-dock[data-capsule] > .dock-controls > .dock-capsule-plate {
+         animation: none;
+         opacity: var(--_dock-capsule-on);
+     }
+     .glass-dock[data-capsule]:not(.vertical) > .dock-controls > .dock-capsule-plate {
+         inset-inline-start: calc(100% - var(--_dock-capsule-k));
+-        border-start-start-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+-        border-end-start-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+-        border-start-end-radius: var(--dock-cap-rest);
+-        border-end-end-radius: var(--dock-cap-rest);
++        border-start-start-radius: calc(
++                var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-g)
++            )
++            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
++        border-end-start-radius: calc(
++                var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-g)
++            )
++            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
++        border-start-end-radius: calc(var(--dock-cap-rest) / var(--_dock-capsule-g))
++            var(--dock-cap-rest);
++        border-end-end-radius: calc(var(--dock-cap-rest) / var(--_dock-capsule-g))
++            var(--dock-cap-rest);
+         border-inline-start-color: var(--_dock-capsule-edge);
+     }
+     .glass-dock[data-capsule].vertical > .dock-controls > .dock-capsule-plate {
+         inset-block-start: calc(100% - var(--_dock-capsule-k));
+-        border-start-start-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+-        border-start-end-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+-        border-end-start-radius: var(--dock-cap-rest);
+-        border-end-end-radius: var(--dock-cap-rest);
++        border-start-start-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam))
++            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-g));
++        border-start-end-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam))
++            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-g));
++        border-end-start-radius: var(--dock-cap-rest)
++            calc(var(--dock-cap-rest) / var(--_dock-capsule-g));
++        border-end-end-radius: var(--dock-cap-rest)
++            calc(var(--dock-cap-rest) / var(--_dock-capsule-g));
+         border-block-start-color: var(--_dock-capsule-edge);
+     }
+ 
+-    /* When the capsule alone is the folded face, it is the body the dock opens from:
+-       its leading end stays round, and the dock's own plate grows out of it. */
+-    .glass-dock[data-capsule][data-summary="empty"]:not(
+-            :has(> .dock-controls > .dock-persistent:not(.dock-capsule))
+-        )
+-        > .dock-controls
+-        > .dock-capsule-plate {
+-        --_dock-capsule-seam: 1;
+-    }
+-
+     .glass-dock[data-capsule].collapsed:not([data-morphing])
+         > .dock-controls
+         > .dock-capsule-plate:not([data-copy]) {
+         visibility: hidden;
+     }
+ 
+-    /* Mid-morph it is carried as its region is (shape.css): counter-scaled about the
+-       origin the measure copies from the region, and shifted by the region's shift. */
++    /* ── MID-MORPH: THE BUD ──────────────────────────────────────────────────────
++       The capsule's plate keeps its laid box and takes g / s about its trailing edge, so
++       it is b long at the root's painted trailing edge. Its region rides the same edge at
++       full size (the root's counter-scale, shape.css, about its own trailing edge in
++       place of the origin the other regions hold), at the part's strength, cut on its
++       leading side at the plate's leading edge, K - b inside it. */
+     .glass-dock[data-capsule][data-morphing]:not(.vertical) > .dock-controls > .dock-capsule-plate {
+-        scale: calc(1 / max(var(--dock-size-scale, 1), 0.06)) 1;
+-        transform-origin: var(--dock-morph-origin) center;
+-        translate: calc(var(--dock-region-shift) * (1 - var(--dock-morph-t))) 0;
++        scale: calc(var(--_dock-capsule-grow) / max(var(--dock-size-scale, 1), 0.06)) 1;
++        transform-origin: right center;
+         will-change: transform;
+     }
+     .glass-dock[data-capsule][data-morphing].vertical > .dock-controls > .dock-capsule-plate {
+-        scale: 1 calc(1 / max(var(--dock-size-scale, 1), 0.06));
+-        transform-origin: center var(--dock-morph-origin);
+-        translate: 0 calc(var(--dock-region-shift) * (1 - var(--dock-morph-t)));
++        scale: 1 calc(var(--_dock-capsule-grow) / max(var(--dock-size-scale, 1), 0.06));
++        transform-origin: center bottom;
+         will-change: transform;
+     }
++    .glass-dock[data-capsule][data-morphing] > .dock-controls > .dock-capsule {
++        opacity: var(--_dock-capsule-part);
++    }
++    .glass-dock[data-capsule][data-morphing]:not(.vertical) > .dock-controls > .dock-capsule {
++        transform-origin: right center;
++        translate: none;
++        clip-path: inset(
++            -100vmax -100vmax -100vmax calc(var(--_dock-capsule-k) - var(--_dock-capsule-bud))
++        );
++    }
++    .glass-dock[data-capsule][data-morphing].vertical > .dock-controls > .dock-capsule {
++        transform-origin: center bottom;
++        translate: none;
++        clip-path: inset(
++            calc(var(--_dock-capsule-k) - var(--_dock-capsule-bud)) -100vmax -100vmax -100vmax
++        );
++    }
++    .glass-dock[data-capsule][data-morphing]:not(.vertical):dir(rtl) > .dock-controls > .dock-capsule-plate {
++        transform-origin: left center;
++    }
++    .glass-dock[data-capsule][data-morphing]:not(.vertical):dir(rtl) > .dock-controls > .dock-capsule {
++        transform-origin: left center;
++        clip-path: inset(
++            -100vmax calc(var(--_dock-capsule-k) - var(--_dock-capsule-bud)) -100vmax -100vmax
++        );
++    }
+ 
+     /* ── THE RUN'S CLIP ──────────────────────────────────────────────────────────
+        The root clips at the pair's edge mid-morph (shell.css), and the run paints where
+@@ -289,8 +345,10 @@
+        dock's own plate, `--dock-run-inset` inside it as at rest: the measure writes the
+        run's trailing edge against the root's and the distance from the morph origin to
+        the root's trailing edge (`--dock-capsule-clip`, `--dock-capsule-reach`), and the
+-       rest is the scalar. The other three sides reach past the run, so nothing else is
+-       cut. Lifted with the root's clip while a pressed seat is kept alive. */
++       rest is the scalar: the root's edge comes in by the reach, and the plate stops the
++       bud and the opening gap short of it. The other three sides reach past the run, so
++       nothing else is cut. Lifted with the root's clip while a pressed seat is kept
++       alive. */
+     .glass-dock[data-capsule][data-morphing]:not(.vertical):not(:has(.is-press-keepalive))
+         > .dock-controls
+         > .dock-layers
+@@ -299,8 +357,9 @@
+             0px,
+             calc(
+                 var(--dock-capsule-clip, 0px) + var(--dock-capsule-reach, 0px) *
+-                    (1 - var(--dock-size-scale, 1)) + var(--_dock-capsule-gap) *
+-                    var(--_dock-capsule-part) + var(--dock-run-inset, 0px)
++                    (1 - var(--dock-size-scale, 1)) + var(--_dock-capsule-bud) +
++                    var(--_dock-capsule-gap) * var(--_dock-capsule-part) +
++                    var(--dock-run-inset, 0px)
+             )
+         );
+         clip-path: inset(-100vmax var(--_dock-capsule-run-clip) -100vmax -100vmax);
+@@ -319,8 +378,9 @@
+             0px,
+             calc(
+                 var(--dock-capsule-clip, 0px) + var(--dock-capsule-reach, 0px) *
+-                    (1 - var(--dock-size-scale, 1)) + var(--_dock-capsule-gap) *
+-                    var(--_dock-capsule-part) + var(--dock-run-inset, 0px)
++                    (1 - var(--dock-size-scale, 1)) + var(--_dock-capsule-bud) +
++                    var(--_dock-capsule-gap) * var(--_dock-capsule-part) +
++                    var(--dock-run-inset, 0px)
+             )
+         );
+         clip-path: inset(-100vmax -100vmax var(--_dock-capsule-run-clip) -100vmax);
+diff --git a/src/components/dock/styles/index.css b/src/components/dock/styles/index.css
+index f69c7cd0c5b07240f4443c0845647f5911c38f4c..6b683e102da3e6f0790e6cf73b21af47ae427cbd 100644
+--- a/src/components/dock/styles/index.css
++++ b/src/components/dock/styles/index.css
+@@ -69,9 +69,9 @@
+    scale register — moved to `density.css`, whose cascade it belongs in, with the ×1.17
+    inflation struck (W2). */
+ @import "./run.css";
+-/* The capsule: seats that sit inside the folded face and stand in a plate of their own,
+-   off the dock's trailing end, while the dock is open (`#capsule`). After the run, whose
+-   plate corners and clip it takes up beside a capsule. */
++/* The capsule: seats that part from the dock's trailing end into a plate of their own
++   while the dock is open, and are hidden in it while it is folded (`#capsule`). After the
++   run, whose plate corners and clip it takes up beside a capsule. */
+ @import "./capsule.css";
+ /* `morph-bridge.css` (the V↔H goo teardrop), `fission-bridge.css` +
+    `fission-island.css` (the 1→N fission goo), and `siri.css` (the Siri island) are
+diff --git a/tests/components/custom/dock/GlassDock.capsule.test.ts b/tests/components/custom/dock/GlassDock.capsule.test.ts
+index 07b1236b7b0bbc23e4dccbaa096d2a0fee3f5305..85ca955b2db5c9c142482bc6add13a68de2940f4 100644
+--- a/tests/components/custom/dock/GlassDock.capsule.test.ts
++++ b/tests/components/custom/dock/GlassDock.capsule.test.ts
+@@ -6,14 +6,15 @@ import GlassDock from "@glass/components/dock/GlassDock.vue";
+ import { HOVER_INTENT_MS } from "@glass/components/dock/constants";
+ 
+ /**
+- * The capsule slot: seats that sit inside the folded face and stand in a plate of their
+- * own while the dock is open.
++ * The capsule slot: seats that stand in a plate of their own while the dock is open and
++ * are hidden in it while it is folded.
+  *
+  * Unauthored, the slot renders nothing and stamps nothing. Authored, the root carries
+- * `data-capsule`, the region is a trailing persistent region with a plate beside it, the
+- * pair is one toolbar under the dock's name with one roving stop across the run's seats
+- * and the capsule's, and a press on a capsule seat is a press inside the dock. The paint
+- * and the motion are the browser witness's.
++ * `data-capsule`, the region is a trailing region with a plate beside it, the pair is one
++ * toolbar under the dock's name with one roving stop across the run's seats and the
++ * capsule's, and a press on a capsule seat is a press inside the dock. Folded, the
++ * capsule is inert and no part of the folded face, and focus on a capsule seat moves to
++ * the folded face as the dock folds. The paint and the motion are the browser witness's.
+  */
+ 
+ const wrappers: VueWrapper[] = [];
+@@ -89,7 +90,8 @@ describe("authored", () => {
+     it("marks the root and renders the region and its plate", () => {
+         const { root } = mountDock({ collapse: "open" }, { capsule });
+         expect(root.getAttribute("data-capsule")).toBe("");
+-        expect(root.hasAttribute("data-persistent")).toBe(true);
++        // The capsule is no part of the folded face, so it is no persistent region of it.
++        expect(root.hasAttribute("data-persistent")).toBe(false);
+         const region = root.querySelector(".dock-capsule")!;
+         expect(region.classList.contains("dock-persistent")).toBe(true);
+         expect(region.classList.contains("dock-persistent-end")).toBe(false);
+@@ -166,16 +168,22 @@ describe("one roving stop for the pair", () => {
+         expect(stops(root)).toEqual(["r0"]);
+     });
+ 
+-    it("folded: the run is inert and the stop stands among the capsule's seats", async () => {
+-        const { root } = mountDock({ collapse: "closed" }, { capsule });
+-        await nextTick();
++    it("folded: the run and the capsule are inert, and the open dock's stop comes back", async () => {
++        const { root } = mountDock({ collapse: "closed" }, { capsule, collapsed: () => h("span", "Now") });
++        await pastMount();
+         await nextTick();
+         expect(root.classList.contains("collapsed")).toBe(true);
+-        expect(stops(root)).toEqual(["c0"]);
+-        expect(root.querySelector('[data-seat="c1"]')!.getAttribute("tabindex")).toBe("-1");
++        expect(root.querySelector(".dock-run")!.hasAttribute("inert")).toBe(true);
++        expect(root.querySelector(".dock-capsule")!.hasAttribute("inert")).toBe(true);
++        root.querySelector<HTMLElement>(".dock-layer--summary")!.click();
++        await nextTick();
++        await nextTick();
++        expect(root.classList.contains("expanded")).toBe(true);
++        expect(root.querySelector(".dock-capsule")!.hasAttribute("inert")).toBe(false);
++        expect(stops(root)).toEqual(["r0"]);
+     });
+ 
+-    it("Escape on a capsule seat folds the dock and focus stays on the seat", async () => {
++    it("Escape on a capsule seat folds the dock and focus moves to the folded face", async () => {
+         const { root, seat } = mountDock({ collapse: "closed" }, { capsule, collapsed: () => h("span", "Now") });
+         await pastMount();
+         root.querySelector<HTMLElement>(".dock-layer--summary")!.click();
+@@ -187,33 +195,60 @@ describe("one roving stop for the pair", () => {
+         await nextTick();
+         await nextTick();
+         expect(root.classList.contains("collapsed")).toBe(true);
+-        expect(document.activeElement).toBe(seat("c1"));
++        expect(root.querySelector(".dock-capsule")!.hasAttribute("inert")).toBe(true);
++        expect(document.activeElement).toBe(root.querySelector(".dock-layer--summary"));
++    });
++
++    it("folded to persistent seats, focus on a capsule seat moves to the first persistent seat", async () => {
++        const { root, seat, wrapper } = mountDock(
++            { collapse: "open" },
++            { capsule, "persistent-end": () => declared("p") },
++        );
++        await nextTick();
++        seat("c0").focus();
++        (wrapper.vm as unknown as { collapse: () => void }).collapse();
++        await nextTick();
++        await nextTick();
++        expect(root.classList.contains("collapsed")).toBe(true);
++        expect(document.activeElement).toBe(seat("p"));
+     });
+ });
+ 
+ describe("a press on the capsule is a press inside the dock", () => {
+-    it("folded, a capsule seat's press is the seat's: the dock stays folded", async () => {
+-        const clicks: string[] = [];
+-        const { root, seat } = mountDock(
+-            { collapse: "closed" },
+-            {
+-                capsule: () =>
+-                    h("button", { "data-glass-dock-seat": "", "data-seat": "c0", onClick: () => clicks.push("c0") }),
+-            },
+-        );
++    it("folded, the capsule is no part of the face: the summary is the dock's disclosure", async () => {
++        const { root } = mountDock({ collapse: "closed" }, { capsule });
+         await pastMount();
+-        root.dispatchEvent(new MouseEvent("mouseenter"));
+-        moveIn(root);
+-        seat("c0").dispatchEvent(pointer("pointerdown"));
+-        seat("c0").dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+-        seat("c0").dispatchEvent(pointer("pointerup"));
+-        seat("c0").click();
+-        await wait(HOVER_INTENT_MS + 200);
+         await nextTick();
+-        expect(clicks).toEqual(["c0"]);
++        const summary = root.querySelector<HTMLElement>(".dock-layer--summary")!;
++        expect(root.querySelector(".dock-capsule")!.hasAttribute("inert")).toBe(true);
++        expect(summary.getAttribute("role")).toBe("button");
++        expect(summary.getAttribute("tabindex")).toBe("0");
+         expect(root.classList.contains("expanded")).toBe(false);
+     });
+ 
++    it("folded, a hover on the face opens the dock wherever the hidden capsule lies", async () => {
++        const { root } = mountDock({ collapse: "closed" }, { capsule, collapsed: () => h("span", "Now") });
++        await pastMount();
++        await nextTick();
++        // The folded root 100 to 190 across; the hidden capsule, out of flow at its
++        // trailing edge and about as long as the face, 102 to 190.
++        const place = (el: Element, left: number, right: number) => {
++            (el as HTMLElement).getBoundingClientRect = () => new DOMRect(left, 500, right - left, 52);
++        };
++        place(root, 100, 190);
++        place(root.querySelector(".dock-capsule")!, 102, 190);
++        // The pointer stands above the dock, then moves onto the face.
++        const at = { clientX: 145, clientY: 526, screenX: 145, screenY: 526 };
++        document.body.dispatchEvent(new MouseEvent("pointermove", { ...at, screenY: 446 }));
++        root.dispatchEvent(new MouseEvent("pointerenter", at));
++        root.dispatchEvent(new MouseEvent("mouseover", { ...at, bubbles: true }));
++        root.dispatchEvent(new MouseEvent("mouseenter", at));
++        root.dispatchEvent(new MouseEvent("mousemove", { ...at, bubbles: true }));
++        await wait(HOVER_INTENT_MS + 40);
++        await nextTick();
++        expect(root.classList.contains("expanded")).toBe(true);
++    });
++
+     it("open, the pointer that leaves after a capsule press takes the idle window, not the fold at once", async () => {
+         const { root, seat } = mountDock({ collapse: "closed" }, { capsule, collapsed: () => h("span", "Now") });
+         root.dispatchEvent(new MouseEvent("mouseenter"));
+diff --git a/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts b/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts
+index 5660ebbbd0a600b815bc93b1d984cc25459e0ce8..144eb1e9f78bd68b25051f8e33554f682cadf67b 100644
+--- a/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts
++++ b/tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts
+@@ -8,12 +8,14 @@ import { mountComposable } from "../../../utils/mountComposable";
+  * cast fades out at the root's old box and in at its new one from two copies that draw the
+  * shadow alone, with the root's own shadow down for the fade. Each body's glass fades out
+  * where it stood and in where it stands, and where a body covers a place before and after
+- * (the folded dock over the capsule held at the end), one copy holds the glass there at full
+- * strength, its ink and its veil's tier eased on the fade's clock. A dock without the slot
+- * fades as before. The fade's strength is an `opacity()` filter, so a host's opacity on
+- * either plate is left to the host, and each plate's copies take it. happy-dom has no Web
+- * Animations, so the fade runs over a small model of them: one clock, paused animations
+- * the fade steps.
++ * (the folded dock under the open dock's own plate), one copy holds the glass there at full
++ * strength, its ink and its veil's tier eased on the fade's clock. Folded, the capsule is
++ * hidden, so its plate and its seats fade in whole where they land on an expand and out
++ * where they stood on a fold, whether or not the change moved them. A dock without the
++ * slot fades as before. The fade's strength is an `opacity()` filter, so a host's opacity
++ * on either plate is left to the host, and each plate's copies take it. happy-dom has no
++ * Web Animations, so the fade runs over a small model of them: one clock, paused
++ * animations the fade steps.
+  */
+ 
+ let now = 0;
+@@ -104,22 +106,25 @@ function rectOf(el: Element): DOMRect {
+     return { left, top, width, height, x: left, y: top, right: left + width, bottom: top + height, toJSON() {} } as DOMRect;
+ }
+ 
+-/** Each posture's cast, and the capsule's plate not painted folded, as a stylesheet gives
+- *  them: the fade lifts its inline stand-downs to read the posture's own. */
++/** Each posture's cast, and the capsule's plate and seats not painted folded, as a
++ *  stylesheet gives them: the fade lifts its inline stand-downs to read the posture's own. */
+ const SHEET = `.glass-dock.folded { box-shadow: 0 0 12px rgba(0, 0, 0, 0.12); }
+ .glass-dock.open { box-shadow: 0 0 20px rgba(0, 0, 0, 0.14); }
+-.glass-dock.folded .dock-capsule-plate { visibility: hidden; }`;
++.glass-dock.folded .dock-capsule-plate { visibility: hidden; }
++.glass-dock.folded .dock-capsule[inert]:not([data-copy]) { visibility: hidden; }`;
+ 
+-/** The posture's boxes, with the capsule held at the row's end: the folded dock rests
+- *  where the capsule stands, and opening grows the dock's own body away from it. */
++/** The posture's boxes, centred on 150: the folded dock is its summary alone, 56 wide,
++ *  and opening grows the pair about the same centre, the capsule at its trailing end. */
+ const AT = {
+-    folded: { root: { left: 200, top: 0, width: 100, height: 50 }, plate: { left: 200, top: 0, width: 100, height: 50 } },
++    folded: { root: { left: 122, top: 0, width: 56, height: 50 }, plate: { left: 122, top: 0, width: 56, height: 50 } },
+     open: { root: { left: 0, top: 0, width: 300, height: 50 }, plate: { left: 0, top: 0, width: 190, height: 50 } },
+ } as const;
+ const CAPSULE_PLATE: Box = { left: 198, top: 0, width: 102, height: 50 };
+-const CAPSULE_REGION: Box = { left: 248, top: 5, width: 44, height: 40 };
++/** The capsule's region: open, the plate's box; folded, out of flow at the folded root's
++ *  trailing edge (or, for a dock held at its row's end, where it stood open). */
++const CAPSULE_REGION = { open: { left: 198, top: 5, width: 102, height: 40 }, folded: { left: 76, top: 5, width: 102, height: 40 } };
+ 
+-function dock(capsule: boolean) {
++function dock(capsule: boolean, region_at: typeof CAPSULE_REGION = CAPSULE_REGION) {
+     const sheet = document.createElement("style");
+     sheet.textContent = SHEET;
+     document.head.append(sheet);
+@@ -146,7 +151,9 @@ function dock(capsule: boolean) {
+         root.classList.add(to);
+         rects.set(root, AT[to].root);
+         rects.set(plate, AT[to].plate);
+-        rects.set(region, CAPSULE_REGION);
++        rects.set(region, region_at[to]);
++        // Folded, the dock makes its capsule inert, as GlassDock does.
++        region.inert = to === "folded";
+         rects.set(capsulePlate, CAPSULE_PLATE);
+         // The veil's tier, which a static plate paints its veil on: 0 folded, 1 open.
+         for (const el of [plate, capsulePlate]) el.style.setProperty("--dock-expand-t", to === "open" ? "1" : "0");
+@@ -158,12 +165,12 @@ function dock(capsule: boolean) {
+         at(was);
+         return shadow;
+     };
+-    return { root, plate, capsulePlate, at, shadowAt };
++    return { root, plate, capsulePlate, region, at, shadowAt };
+ }
+ 
+ /** The dock's fade over a change, as the morph runs it: `first`, the change, `fade`. */
+-function fadeOf(capsule: boolean) {
+-    const d = dock(capsule);
++function fadeOf(capsule: boolean, region_at?: typeof CAPSULE_REGION) {
++    const d = dock(capsule, region_at);
+     const { result: sized } = mountComposable(() =>
+         useDockExpandedSize({
+             rootEl: ref(d.root),
+@@ -183,6 +190,7 @@ function fadeOf(capsule: boolean) {
+ }
+ 
+ const copiesOf = (root: HTMLElement, kind: string) => [...root.querySelectorAll<HTMLElement>(`:scope > [data-copy="${kind}"]`)];
++const regionCopies = (root: HTMLElement) => [...root.querySelectorAll<HTMLElement>(`:scope > .dock-controls > [data-copy="region"]`)];
+ const strength = (el: HTMLElement) => (animationsOf.get(el) ?? []).at(-1)?.strength() ?? Number.NaN;
+ const tiers = (el: HTMLElement) => (animationsOf.get(el) ?? []).at(-1)?.effect.getKeyframes().map((k) => k["--dock-t"]);
+ const placed = (el: HTMLElement) => [el.style.left, el.style.width];
+@@ -216,7 +224,7 @@ describe("the reduced-motion fade beside a capsule", () => {
+         expect(d.root.style.getPropertyPriority("box-shadow")).toBe("important");
+         const [out, into] = copiesOf(d.root, "cast");
+         expect(copiesOf(d.root, "cast")).toHaveLength(2);
+-        expect(placed(out!)).toEqual(["200px", "100px"]);
++        expect(placed(out!)).toEqual(["122px", "56px"]);
+         expect(out!.style.boxShadow).toBe(folded);
+         expect(placed(into!)).toEqual(["0px", "300px"]);
+         expect(into!.style.boxShadow).toBe(open);
+@@ -233,49 +241,74 @@ describe("the reduced-motion fade beside a capsule", () => {
+         expect(d.root.style.getPropertyValue("box-shadow")).toBe("");
+     });
+ 
+-    it("holds the glass at full strength where the folded dock covered the capsule's plate", () => {
++    it("holds the glass where the folded dock lies under the open dock's plate, and fades the capsule's plate in whole", () => {
+         const d = fadeOf(true);
+         d.change("folded", "open");
+         const holds = copiesOf(d.root, "hold");
+-        // The old body against the new one: no overlap. Against the capsule's plate: its
+-        // whole box, which the folded dock covered.
++        // The old body against the new one: the folded box, which the open dock's own plate
++        // covers, so the copy is the new body's box cut to it. Against the capsule's plate:
++        // nothing, as the folded dock keeps no room for the capsule.
+         expect(holds).toHaveLength(1);
+-        expect(placed(holds[0]!)).toEqual(["198px", "102px"]);
++        expect(placed(holds[0]!)).toEqual(["0px", "190px"]);
+         expect(holds[0]!.style.clipPath).toMatch(/^path\("/);
+         // It never fades: only its ink and its veil's tier ease, from the folded dock's to
+-        // the open capsule's.
++        // the open dock's.
+         expect(holds[0]!.style.filter).toBe("");
+         expect(holds[0]!.style.getPropertyValue("--dock-expand-t")).toBe("var(--dock-t)");
+         expect(tiers(holds[0]!)).toEqual(["0", "1"]);
+-        // The leaving body's glass and the capsule's entering glass are cut out there.
+-        const glass = copiesOf(d.root, "glass");
+-        const leaving = glass.find((el) => el.style.left === "200px");
+-        const capsuleIn = glass.find((el) => el.style.left === "198px");
+-        expect(leaving?.style.clipPath).toMatch(/^path\(evenodd/);
+-        expect(capsuleIn?.style.clipPath).toMatch(/^path\(evenodd/);
++        // The capsule's entering glass is cut nowhere and fades in from nothing.
++        const capsuleIn = copiesOf(d.root, "glass").find((el) => el.style.left === "198px");
++        expect(capsuleIn?.style.clipPath).toBe("none");
++        expect(strength(capsuleIn!)).toBe(0);
+         expect(d.capsulePlate.style.visibility).toBe("hidden");
+         for (let i = 0; i < 16; i++) frame();
+         expect(d.capsulePlate.style.visibility).toBe("");
+         expect(d.capsulePlate.style.opacity).toBe("");
+     });
+ 
+-    it("holds the capsule's place on a fold, where the folded dock comes to cover it", () => {
++    it("fades the capsule's plate out whole where it stood on a fold", () => {
+         const d = fadeOf(true);
+         d.change("open", "folded");
+         const [out, into] = copiesOf(d.root, "cast");
+-        expect(placed(out!)).toEqual(["-200px", "300px"]);
+-        expect(placed(into!)).toEqual(["0px", "100px"]);
++        expect(placed(out!)).toEqual(["-122px", "300px"]);
++        expect(placed(into!)).toEqual(["0px", "56px"]);
++        // Placed from the root's new box, which starts at 122: the folded body's whole box,
++        // under the open dock's plate. Its tier eases from the open dock's to the folded
++        // dock's, and the capsule's leaving glass keeps the tier it painted and fades whole.
+         const holds = copiesOf(d.root, "hold");
+         expect(holds).toHaveLength(1);
+-        // Placed from the root's new box, which starts at 200: the folded body's whole box,
+-        // which lies over the capsule's 198 to 300. Its tier eases from the open capsule's to
+-        // the folded dock's, and the capsule's leaving glass keeps the tier it painted.
+-        expect(placed(holds[0]!)).toEqual(["0px", "100px"]);
++        expect(placed(holds[0]!)).toEqual(["0px", "56px"]);
+         expect(tiers(holds[0]!)).toEqual(["1", "0"]);
+-        const capsuleOut = copiesOf(d.root, "glass").find((el) => el.style.left === "-2px");
++        const capsuleOut = copiesOf(d.root, "glass").find((el) => el.style.left === "76px");
+         expect(capsuleOut?.style.getPropertyValue("--dock-expand-t")).toBe("1");
++        expect(capsuleOut?.style.clipPath).toBe("none");
++        expect(strength(capsuleOut!)).toBe(1);
+     });
+ 
++    for (const [name, at] of [
++        ["centred", CAPSULE_REGION],
++        ["held where it stood", { open: CAPSULE_REGION.open, folded: CAPSULE_REGION.open }],
++    ] as const) {
++        it(`fades the capsule's seats in where they land and out where they stood (${name})`, () => {
++            const d = fadeOf(true, at);
++            const seat = d.region.firstElementChild as HTMLElement;
++            d.change("folded", "open");
++            // Shown where it was hidden: no copy, and its seats fade in from nothing.
++            expect(regionCopies(d.root)).toHaveLength(0);
++            expect(strength(seat)).toBe(0);
++            for (let i = 0; i < 16; i++) frame();
++            d.change("open", "folded");
++            // Hidden where it was shown: a copy fades out where it stood, and the hidden
++            // region's own seats take no fade.
++            const [ghost] = regionCopies(d.root);
++            expect(ghost).toBeDefined();
++            expect(placed(ghost!)).toEqual([`${at.open.left - AT.folded.root.left}px`, "102px"]);
++            expect(strength(ghost!)).toBe(1);
++            expect(ghost!.inert).toBe(true);
++            expect((animationsOf.get(seat) ?? []).filter((a) => a.playState !== "idle")).toHaveLength(0);
++        });
++    }
++
+     it("leaves each plate's opacity and the dock's own shadow to the host", () => {
+         const d = fadeOf(true);
+         d.root.style.setProperty("box-shadow", "0 2px 4px red");
+@@ -285,7 +318,7 @@ describe("the reduced-motion fade beside a capsule", () => {
+         // The capsule's copies take its plate's opacity, the dock's its own, each frame.
+         const glass = copiesOf(d.root, "glass");
+         const capsuleIn = glass.find((el) => el.style.left === "198px");
+-        const leaving = glass.find((el) => el.style.left === "200px");
++        const leaving = glass.find((el) => el.style.left === "122px");
+         frame();
+         expect(capsuleIn?.style.opacity).toBe("0.5");
+         expect(leaving?.style.opacity).toBe("0.75");

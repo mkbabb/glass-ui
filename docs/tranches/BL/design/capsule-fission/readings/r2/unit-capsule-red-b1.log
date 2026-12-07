@@ -1,0 +1,53 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/capsule-fission/trees/c1
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts (17 tests | 2 failed) 734ms
+     × a popover closes on collapse(), and focus inside it moves to the summary 53ms
+     × a tooltip on a capsule seat closes on collapse() 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > what a capsule seat opened closes as the dock folds > a popover closes on collapse(), and focus inside it moves to the summary
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts:332:63
+    330|         const content = document.querySelector('[data-slot="popover-co…
+    331|         expect(content).not.toBeNull();
+    332|         expect(content!.hasAttribute("data-glass-dock-face")).toBe(tru…
+       |                                                               ^
+    333|         const inside = document.querySelector<HTMLElement>('[data-witn…
+    334|         inside.focus();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > what a capsule seat opened closes as the dock folds > a tooltip on a capsule seat closes on collapse()
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts:371:28
+    369|         (dock.vm as unknown as { collapse: () => void }).collapse();
+    370|         await settle();
+    371|         expect(open.value).toBe(false);
+       |                            ^
+    372|     });
+    373| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 15 passed (17)
+   Start at  00:28:54
+   Duration  1.74s (transform 480ms, setup 49ms, import 665ms, tests 734ms, environment 158ms)
+

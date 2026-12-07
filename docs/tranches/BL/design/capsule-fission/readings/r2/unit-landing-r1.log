@@ -1,0 +1,35 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/capsule-fission/trees/c1
+
+ ❯ tests/demo/landing.test.ts (3 tests | 1 failed) 37ms
+     × gives every routed story one lede of at most 16 words, one sentence 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/demo/landing.test.ts > demo landing semantics > gives every routed story one lede of at most 16 words, one sentence
+AssertionError: expected [ 'dock/capsule' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "dock/capsule",
++ ]
+
+ ❯ tests/demo/landing.test.ts:27:21
+     25|                 .map((story) => `${category.id}/${story.id}`),
+     26|         );
+     27|         expect(bad).toEqual([]);
+       |                     ^
+     28|         expect(CATEGORIES.filter((c) => words(c.lede) > 12).map((c) =>…
+     29|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  00:45:22
+   Duration  1.09s (transform 487ms, setup 46ms, import 747ms, tests 37ms, environment 137ms)
+

@@ -1,0 +1,207 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 22:48:04 -0500
+Subject: [PATCH 4/6] docs(dock): the capsule's README section and demo story
+
+---
+ demo/stories/dock/capsule.stage.vue | 27 +++++---------------
+ demo/stories/dock/capsule.vue       | 28 ++-------------------
+ demo/stories/dock/routes.ts         |  2 +-
+ src/components/dock/README.md       | 38 +++++++++++++++++------------
+ 4 files changed, 32 insertions(+), 63 deletions(-)
+
+diff --git a/demo/stories/dock/capsule.stage.vue b/demo/stories/dock/capsule.stage.vue
+index 2eaeef4..4a4c1e5 100644
+--- a/demo/stories/dock/capsule.stage.vue
++++ b/demo/stories/dock/capsule.stage.vue
+@@ -1,9 +1,8 @@
+ <script setup lang="ts">
+-// The capsule: day and night and the music ride inside the folded dock, and stand off its
+-// end in a capsule of their own while it is open. A press on either is a press inside the
+-// dock, so the dock stays open and nothing moves. Where the pair sits is the page's CSS:
+-// centred, the folded dock is centred and the capsule's seats travel to it; held at the
+-// end of its row, the capsule stays put and the folded dock rests where it stands.
++// The capsule: day and night and the music part from the dock's end into a capsule of
++// their own while it is open, and are hidden in it while it is folded. A press on either
++// is a press inside the dock, so the dock stays open and nothing moves. The row centres
++// the dock, folded and open.
+ import { computed, ref } from "vue";
+ import { CalendarDays, Camera, Gift, MapPin, Music, UtensilsCrossed } from "@lucide/vue";
+ import { DockControl, GlassDock } from "@glass/components/dock";
+@@ -11,8 +10,6 @@ import { DarkModeToggle } from "@glass/components/dark-mode-toggle";
+ import DockScene from "./_parts/DockScene.vue";
+ import ScenePage from "./_parts/ScenePage.vue";
+ 
+-withDefaults(defineProps<{ placement?: "centred" | "end" }>(), { placement: "centred" });
+-
+ const CARDS = [
+     { id: "day", label: "The day", icon: CalendarDays, rows: ["Doors at four", "Dinner at six", "Dancing until late"] },
+     { id: "place", label: "The place", icon: MapPin, rows: ["The hall on the green", "Parking behind it", "A short walk from the inn"] },
+@@ -38,7 +35,7 @@ const playing = ref(false);
+             </ScenePage>
+         </template>
+ 
+-        <div class="capsule-row" :data-placement="placement">
++        <div class="capsule-row">
+             <GlassDock
+                 collapse="open"
+                 fit-content
+@@ -82,22 +79,10 @@ const playing = ref(false);
+     color: var(--foreground);
+ }
+ 
+-/* Centred: the dock centres itself in its row, folded and open. */
++/* The dock centres itself in its row, folded and open. */
+ .capsule-row {
+     display: flex;
+     justify-content: center;
+     inline-size: 100%;
+ }
+-
+-/* Held at the end: the dock sits at the end of a row at least as wide as the open pair
+-   (five cards and the capsule: 462 px), so the capsule stands still through a fold and
+-   the folded dock rests beside where it stood. The dock's own auto margins would centre
+-   it, so it keeps only the leading one, which takes the row's free space. */
+-.capsule-row[data-placement="end"] {
+-    inline-size: min(100%, 30rem);
+-}
+-
+-.capsule-row[data-placement="end"] :deep(.glass-dock) {
+-    margin-inline: auto 0;
+-}
+ </style>
+diff --git a/demo/stories/dock/capsule.vue b/demo/stories/dock/capsule.vue
+index 0e4b762..7c9f985 100644
+--- a/demo/stories/dock/capsule.vue
++++ b/demo/stories/dock/capsule.vue
+@@ -1,14 +1,9 @@
+ <script setup lang="ts">
+-import { ref } from "vue";
+ import StoryPage from "../../chassis/page/StoryPage.vue";
+ import StoryStage from "../../chassis/stage/StoryStage.vue";
+-import StoryVariants from "../../chassis/variants/StoryVariants.vue";
+-import StoryVariantRow from "../../chassis/variants/StoryVariantRow.vue";
+ import StoryCode from "../../chassis/code/StoryCode.vue";
+ import CapsuleStage from "./capsule.stage.vue";
+ 
+-const placement = ref<"centred" | "end">("centred");
+-
+ const snippet = `<GlassDock collapse="open" fit-content aria-label="Cards, day and night, and the music">
+     <DockControl
+         v-for="c in cards"
+@@ -28,36 +23,17 @@ const snippet = `<GlassDock collapse="open" fit-content aria-label="Cards, day a
+             <Music />
+         </DockControl>
+     </template>
+-</GlassDock>
+-
+-<!-- Held at the end: the capsule stays put through a fold. -->
+-<style>
+-.dock-row { display: flex; }
+-.dock-row .glass-dock { margin-inline: auto 0; }
+-</style>`;
++</GlassDock>`;
+ </script>
+ 
+ <template>
+     <StoryPage>
+         <template #stage>
+             <StoryStage size="tall" field>
+-                <CapsuleStage :placement="placement" />
++                <CapsuleStage />
+             </StoryStage>
+         </template>
+ 
+-        <template #variants>
+-            <StoryVariants>
+-                <StoryVariantRow
+-                    v-model="placement"
+-                    label="Placement"
+-                    :options="[
+-                        { value: 'centred', label: 'Centred' },
+-                        { value: 'end', label: 'Held at the end' },
+-                    ]"
+-                />
+-            </StoryVariants>
+-        </template>
+-
+         <template #code>
+             <StoryCode :code="snippet" />
+         </template>
+diff --git a/demo/stories/dock/routes.ts b/demo/stories/dock/routes.ts
+index 81cc79f..b139672 100644
+--- a/demo/stories/dock/routes.ts
++++ b/demo/stories/dock/routes.ts
+@@ -7,7 +7,7 @@ export const section: SectionRoutes = {
+     icon: PanelBottom,
+     lede: "The dock, as the apps build it.",
+     routes: [
+-        { id: "capsule", title: "Capsule", lede: "Two seats ride in the folded dock and stand off its end while it is open.", canvas: "page" },
++        { id: "capsule", title: "Capsule", lede: "Seats part from the dock's end as it opens and merge back as it folds.", canvas: "page" },
+         { id: "nav", title: "Navigation", lede: "Page tabs with a few tools at the end, fixed to an edge.", canvas: "page" },
+         { id: "chrome", title: "App Chrome", lede: "The app's top bar, folding to an icon when idle.", canvas: "page" },
+         { id: "rail", title: "Section Rail", lede: "Sections down the side, folding to a narrow strip.", canvas: "page", codeFace: true },
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index b3f7a90..91b0a77 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -100,20 +100,30 @@ backdrop by default).
+   no summary disclosure beside them.
+ - `persistent`: leading controls present in collapsed and expanded states.
+ - `persistent-end`: trailing controls present in both states.
+-- `capsule`: trailing seats that sit inside the folded face and stand in a capsule of
+-  their own, `--dock-capsule-gap` (0.5rem) off the dock's end, while the dock is open. A
+-  press on them is a press inside the dock.
++- `capsule`: trailing seats that stand in a capsule of their own, `--dock-capsule-gap`
++  (0.5rem) off the dock's end, while the dock is open, and are hidden in the dock while it
++  is folded. A press on them is a press inside the dock.
+ - `search`: a search field inside the dock's morph; authoring the slot enables it.
+ 
+ ### The capsule
+ 
+-The root's box is the pair's box, folded and open, so you lay out one element. On an
+-expand the corners at the seam round over the first part of the dock spring and the gap
+-opens over its last part; a fold runs the same frames backwards. Under reduced motion
+-each body's glass fades out where it stood and in where it stands, held at full strength
++Folded, the capsule is no part of the dock. The folded dock shows its own face (the
++`collapsed` slot, or the persistent seats) with no room kept for the capsule, and the
++capsule's seats are hidden and inert, out of the tab order and the accessibility tree. So
++a dock with a capsule needs a folded face of its own: a `collapsed` face or a persistent
++seat.
++
++On an expand the capsule buds out of the folded dock's trailing end: the folded plate's
++end cap becomes the capsule's plate, the corners at the seam round over the first part of
++the dock spring, and the gap opens and the capsule's seats come in over its last part. A
++fold runs the same frames backwards, and the capsule merges into the dock and hides. Open,
++the root's box is the pair's box, so you lay out one element. Under reduced motion each
++body's glass fades out where it stood and in where it stands, held at full strength
+ wherever the glass covers the same place before and after, its tint and a static dock's
+-veil easing across, and the pair's shadow fades from its old outline to its new one. The capsule's seats stay live through both, so a
+-focused or pressed seat, a tooltip and a popover anchor survive the split and the merge.
++veil easing across, the pair's shadow fades from its old outline to its new one, and the
++capsule's seats fade in where they land and out where they stood. A pressed seat, a
++tooltip and a popover anchor survive the split. A capsule seat that has focus when the
++dock folds hands it to the folded face as the capsule merges.
+ 
+ - While the slot is authored the root carries `data-capsule`, so a host rule can tell a
+   dock with a capsule from one without.
+@@ -129,15 +139,13 @@ focused or pressed seat, a tooltip and a popover anchor survive the split and th
+   expand to the last frame of a fold.
+ - The root casts one shadow for the pair, so a host's `box-shadow` goes on
+   `.glass-dock`.
+-- Where the pair sits is your CSS. Centred (the default), the folded dock and the open
+-  pair are both centred, and the capsule's seats travel with the dock's trailing edge.
+-  To hold the capsule still, put the dock at the end of a wrapper as wide as the open
+-  pair (`display: flex` on the wrapper, `margin-inline: auto 0` on `.glass-dock`): the
+-  folded dock rests at the trailing end of the open footprint, where the capsule stands.
++- Where the pair sits is your CSS. Centred, the folded dock and the open pair share one
++  centre and the capsule rides the pair's trailing edge out, with no width reserved for
++  the open pair.
+ - The pair is one toolbar: the root takes `role="toolbar"` and the `aria-label` you write
+   on `GlassDock`, while every child of the run and of the capsule is a declared seat
+   (`data-glass-dock-seat`). One Tab stop serves both, the arrows cross the gap, and
+-  Escape on a capsule seat folds the dock with focus kept on the seat.
++  Escape on a capsule seat folds the dock and moves focus to the folded face.
+ - A `ScrollProgressRim edge="border"` traces the root's box, which is the pair's.
+ 
+ The dock rests as a capsule: its corner is half its cross extent in every posture, open,

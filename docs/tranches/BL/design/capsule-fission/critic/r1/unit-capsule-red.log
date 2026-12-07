@@ -1,0 +1,183 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/capsule-fission/trees/k1
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts (7 tests | 2 failed) 108ms
+     × fades the capsule's seats in where they land and out where they stood (centred) 13ms
+     × fades the capsule's seats in where they land and out where they stood (held where it stood) 8ms
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts (15 tests | 6 failed) 711ms
+     × marks the root and renders the region and its plate 14ms
+     × folded: the run and the capsule are inert, and the open dock's stop comes back 4ms
+     × Escape on a capsule seat folds the dock and focus moves to the folded face 13ms
+     × folded to persistent seats, focus on a capsule seat moves to the first persistent seat 7ms
+     × folded, the capsule is no part of the face: the summary is the dock's disclosure 5ms
+     × folded, a hover on the face opens the dock wherever the hidden capsule lies 107ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > authored > marks the root and renders the region and its plate
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts:94:54
+     92|         expect(root.getAttribute("data-capsule")).toBe("");
+     93|         // The capsule is no part of the folded face, so it is no pers…
+     94|         expect(root.hasAttribute("data-persistent")).toBe(false);
+       |                                                      ^
+     95|         const region = root.querySelector(".dock-capsule")!;
+     96|         expect(region.classList.contains("dock-persistent")).toBe(true…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > one roving stop for the pair > folded: the run and the capsule are inert, and the open dock's stop comes back
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts:177:76
+    175|         expect(root.classList.contains("collapsed")).toBe(true);
+    176|         expect(root.querySelector(".dock-run")!.hasAttribute("inert"))…
+    177|         expect(root.querySelector(".dock-capsule")!.hasAttribute("iner…
+       |                                                                            ^
+    178|         root.querySelector<HTMLElement>(".dock-layer--summary")!.click…
+    179|         await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > one roving stop for the pair > Escape on a capsule seat folds the dock and focus moves to the folded face
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts:198:76
+    196|         await nextTick();
+    197|         expect(root.classList.contains("collapsed")).toBe(true);
+    198|         expect(root.querySelector(".dock-capsule")!.hasAttribute("iner…
+       |                                                                            ^
+    199|         expect(document.activeElement).toBe(root.querySelector(".dock-…
+    200|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > one roving stop for the pair > folded to persistent seats, focus on a capsule seat moves to the first persistent seat
+AssertionError: expected <button …(4)></button> to be <button …(3)></button> // Object.is equality
+
+- Expected
++ Received
+
+  <button
+-   aria-label="p"
++   aria-label="c0"
+    data-glass-dock-seat=""
+-   data-seat="p"
++   data-seat="c0"
++   tabindex="0"
+  >
+-   p
++   c0
+  </button>
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts:213:40
+    211|         await nextTick();
+    212|         expect(root.classList.contains("collapsed")).toBe(true);
+    213|         expect(document.activeElement).toBe(seat("p"));
+       |                                        ^
+    214|     });
+    215| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > a press on the capsule is a press inside the dock > folded, the capsule is no part of the face: the summary is the dock's disclosure
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts:223:76
+    221|         await nextTick();
+    222|         const summary = root.querySelector<HTMLElement>(".dock-layer--…
+    223|         expect(root.querySelector(".dock-capsule")!.hasAttribute("iner…
+       |                                                                            ^
+    224|         expect(summary.getAttribute("role")).toBe("button");
+    225|         expect(summary.getAttribute("tabindex")).toBe("0");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > a press on the capsule is a press inside the dock > folded, a hover on the face opens the dock wherever the hidden capsule lies
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts:249:53
+    247|         await wait(HOVER_INTENT_MS + 40);
+    248|         await nextTick();
+    249|         expect(root.classList.contains("expanded")).toBe(true);
+       |                                                     ^
+    250|     });
+    251|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts > the reduced-motion fade beside a capsule > fades the capsule's seats in where they land and out where they stood (centred)
+AssertionError: expected [ <div …(5)>…(1)</div> ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts:297:42
+    295|             d.change("folded", "open");
+    296|             // Shown where it was hidden: no copy, and its seats fade …
+    297|             expect(regionCopies(d.root)).toHaveLength(0);
+       |                                          ^
+    298|             expect(strength(seat)).toBe(0);
+    299|             for (let i = 0; i < 16; i++) frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts > the reduced-motion fade beside a capsule > fades the capsule's seats in where they land and out where they stood (held where it stood)
+AssertionError: expected NaN to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ NaN
+
+ ❯ tests/components/custom/dock/dockMorphMeasure.capsule-fade.test.ts:298:36
+    296|             // Shown where it was hidden: no copy, and its seats fade …
+    297|             expect(regionCopies(d.root)).toHaveLength(0);
+    298|             expect(strength(seat)).toBe(0);
+       |                                    ^
+    299|             for (let i = 0; i < 16; i++) frame();
+    300|             d.change("open", "folded");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  8 failed | 14 passed (22)
+   Start at  00:04:27
+   Duration  1.41s (transform 394ms, setup 97ms, import 592ms, tests 819ms, environment 348ms)
+

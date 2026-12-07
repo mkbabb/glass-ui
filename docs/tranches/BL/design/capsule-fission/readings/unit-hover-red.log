@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/capsule-fission/trees/c1
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts (15 tests | 1 failed) 740ms
+     × folded, a hover on the face opens the dock wherever the hidden capsule lies 111ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > a press on the capsule is a press inside the dock > folded, a hover on the face opens the dock wherever the hidden capsule lies
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.capsule.test.ts:249:53
+    247|         await wait(HOVER_INTENT_MS + 40);
+    248|         await nextTick();
+    249|         expect(root.classList.contains("expanded")).toBe(true);
+       |                                                     ^
+    250|     });
+    251|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  22:21:25
+   Duration  2.20s (transform 540ms, setup 154ms, import 596ms, tests 740ms, environment 476ms)
+

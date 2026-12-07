@@ -1,0 +1,55 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Mon, 7 Dec 2026 00:52:53 -0500
+Subject: [PATCH 6/6] docs(dock): the capsule holds any number of seats, and a
+ run that runs out of room gives way
+
+---
+ CHANGELOG.md                  |  4 ++--
+ src/components/dock/README.md | 11 ++++++++---
+ 2 files changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 57604f7..5da8cdd 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -189,8 +189,8 @@ entry below:
+ 
+ ### Dock
+ 
+-- **A dock's capsule.** `GlassDock`'s `#capsule` slot holds one to three seats that sit
+-  inside the folded dock. When the dock opens they part from its end into a capsule of
++- **A dock's capsule.** `GlassDock`'s `#capsule` slot holds seats that sit inside the
++  folded dock. When the dock opens they part from its end into a capsule of
+   their own, `--dock-capsule-gap` (default `0.5rem`) away, and when it folds they merge
+   back: the seam rounds first and the gap opens last, on the dock's one spring. A press
+   on a capsule seat is a press inside the dock, so it never folds the dock or moves it.
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index f8a22e5..ca8bd2b 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -100,9 +100,9 @@ backdrop by default).
+   no summary disclosure beside them.
+ - `persistent`: leading controls present in collapsed and expanded states.
+ - `persistent-end`: trailing controls present in both states.
+-- `capsule`: trailing seats that stand in a capsule of their own, `--dock-capsule-gap`
+-  (0.5rem) off the dock's end, while the dock is open, and are hidden in the dock while it
+-  is folded. A press on them is a press inside the dock.
++- `capsule`: trailing seats, any number of them, that stand in a capsule of their own,
++  `--dock-capsule-gap` (0.5rem) off the dock's end, while the dock is open, and are hidden
++  in the dock while it is folded. A press on them is a press inside the dock.
+ - `search`: a search field inside the dock's morph; authoring the slot enables it.
+ 
+ ### The capsule
+@@ -113,6 +113,11 @@ capsule's seats are hidden and inert, out of the tab order and the accessibility
+ a dock with a capsule needs a folded face of its own: a `collapsed` face or a persistent
+ seat.
+ 
++The capsule keeps its seats whole. Where the run and the capsule outgrow the room the open
++dock has, the run gives way and scrolls in what is left, as it does beside any other
++trailing region. At a phone's width six seats leave the run less than one seat, so keep a
++narrow dock's capsule to a few seats, or hold many people in one seat (a stack of faces).
++
+ On an expand the capsule buds out of the folded dock's trailing end: the folded plate's
+ end cap becomes the capsule's plate, the corners at the seam round over the first part of
+ the dock spring, and the gap opens and the capsule's seats come in over its last part. A

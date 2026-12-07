@@ -288,3 +288,8 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - R70-2 (a static dock's nested surfaces compose at :root and paint a second veil) and R70-6's thumb floor and one-Escape-per-layer go to a new 11.2.1 lane, `bl-1121-sci70.js` (`wf_9849efe0-b9d`). It took the dock lane's seat and also builds R70-1's pinning test.
   - R70-3, R70-4 and R70-5 go to 11.3.0.
   - Glass holds 4: the fission, rings, the tenth pass and sci70. The desk holds 2.
+- **The capsule fission** (`wf_bcb9cedc-c44`, ended 04:33) closed after two rounds. Round 2 held after fixes, with nothing blocking: row 05 renders the capsule inside the dock's face, so what a capsule seat opens closes on the fold.
+  - The ruling at the end of its LANDING (04:36): rows 01 to 06 land on top of release/11.2.1's head. 11.2.0's published CHANGELOG section stays as published. Home Assistant's letter gets the People-sheet correction, and the invitation's figures are refreshed when its letter is sent.
+  - The landing also reads the press that a fold lands under, in both engines, and cures it in its own row if the head loses the click.
+- **04:40, the 11.2.1 landing, part 2** (`bl-1121-landing-2.js`, `wf_1aa3c435-299`, folder `driver/release/land-1121-2/`) took the fission's seat. It lands the fission, then dock-1112's rows with 01 and 12 re-cut over it. Rings and sci70 join if their LANDING carries a close ruling by the time it reads the head.
+  - Glass holds 4: the landing, rings, the tenth pass and sci70. The desk holds 2.
