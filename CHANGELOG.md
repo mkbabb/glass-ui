@@ -56,12 +56,9 @@ has its own entry below:
 - **A capsule dock keeps its own corners under a site's corner.** A `border-radius` set
   on `.glass-dock` stays on the dock's root. The dock's own plate and the capsule's plate
   take the dock's corner at rest, folded and through the morph, for every shape, so the
-  seam end stays round where a 999px host corner made it square. On a rounded or card
-  capsule dock whose seats fit or whose run sits at its start, the capsule buds from the
-  corner the folded dock shows, so the first frame of an open and the last of a fold step
-  less at the dock's trailing end; a smaller step at its leading corner, and a line where
-  the capsule parts, remain. Its stylesheet is smaller too: its plate runs the dock's own
-  cut-cap keyframes.
+  seam end stays round where a 999px host corner made it square. The capsule buds from the
+  corner the folded dock shows. Its stylesheet is smaller too: its plate runs the dock's
+  own cut-cap keyframes.
 
 - **A mouse press between the seats of a dock's run or a layer's face leaves focus where
   it was.** Before, it focused the run or the layer's face, and a key after it drew a
