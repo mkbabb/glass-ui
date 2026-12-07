@@ -1,0 +1,50 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack
+
+ ❯ tests/components/_shared/layer-escape.test.ts (8 tests | 1 failed | 7 skipped) 58ms
+     × closes only a Tooltip open over a Popover 58ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes only a Tooltip open over a Popover
+AssertionError: expected [ false ] to deeply equal [ true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+  ]
+
+ ❯ tests/components/_shared/layer-escape.test.ts:246:23
+    244|         expect(state(wrapper).tip).toBe(false);
+    245|         expect(state(wrapper).open).toBe(true);
+    246|         expect(heard).toEqual([true]);
+       |                       ^
+    247|         wrapper.unmount();
+    248|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes only a Tooltip open over a Popover
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  10:24:38
+   Duration  1.09s (transform 476ms, setup 47ms, import 691ms, tests 58ms, environment 159ms)
+

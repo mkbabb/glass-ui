@@ -1,0 +1,280 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121-3/trees/c1
+
+stderr | tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes a CommandDialog through its list and marks the key
+Warning: `DialogContent` requires a `DialogTitle` for the component to be accessible for screen reader users.
+
+If you want to hide the `DialogTitle`, you can wrap it with our VisuallyHidden component.
+
+For more information, see https://www.reka-ui.com/docs/components/dialog.html#title
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+ ❯ tests/components/_shared/layer-escape.test.ts (8 tests | 8 failed) 459ms
+     × closes a Popover and marks the key for the page 79ms
+     × stays open when its listener keeps it, and the page hears that 10ms
+     × closes a menu and marks the key for the page 35ms
+     × closes only a Select open over a Popover 92ms
+     × closes a CommandDialog through its list and marks the key 56ms
+     × closes only a Tooltip open over a Popover 78ms
+     × closes a Popover that opens on hover and marks the key 48ms
+     × closes only a Popover kept inside another, and marks the key 59ms
+ ❯ tests/components/custom/dock/GlassDock.click-integrity.test.ts (16 tests | 3 failed) 1220ms
+     × takes the capsule off the pointer through the Reduce Motion fade of a hover open 40ms
+     × leaves the capsule live in a dock a finger's long press opened 556ms
+     × writes the race mark only on a dock with a capsule 36ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes a Popover and marks the key for the page
+AssertionError: expected [ false ] to deeply equal [ true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+  ]
+
+ ❯ tests/components/_shared/layer-escape.test.ts:95:23
+     93|         await escape();
+     94|         expect(state(wrapper).open).toBe(false);
+     95|         expect(heard).toEqual([true]);
+       |                       ^
+     96|         expect(onEscape).toHaveBeenCalledOnce();
+     97|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes a Popover and marks the key for the page
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > stays open when its listener keeps it, and the page hears that
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes a menu and marks the key for the page
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes only a Select open over a Popover
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes a CommandDialog through its list and marks the key
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes only a Tooltip open over a Popover
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes a Popover that opens on hover and marks the key
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes only a Popover kept inside another, and marks the key
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > stays open when its listener keeps it, and the page hears that
+AssertionError: expected [ false ] to deeply equal [ true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+  ]
+
+ ❯ tests/components/_shared/layer-escape.test.ts:119:23
+    117|         await escape();
+    118|         expect(state(wrapper).open).toBe(true);
+    119|         expect(heard).toEqual([true]);
+       |                       ^
+    120|         wrapper.unmount();
+    121|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes a menu and marks the key for the page
+AssertionError: expected [ false ] to deeply equal [ true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+  ]
+
+ ❯ tests/components/_shared/layer-escape.test.ts:146:23
+    144|         await escape(document.querySelector('[data-slot="menu-content"…
+    145|         expect(state(wrapper).open).toBe(false);
+    146|         expect(heard).toEqual([true]);
+       |                       ^
+    147|         wrapper.unmount();
+    148|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes only a Select open over a Popover
+AssertionError: expected [ false ] to deeply equal [ true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+  ]
+
+ ❯ tests/components/_shared/layer-escape.test.ts:187:23
+    185|         expect(state(wrapper).list).toBe(false);
+    186|         expect(state(wrapper).open).toBe(true);
+    187|         expect(heard).toEqual([true]);
+       |                       ^
+    188|         wrapper.unmount();
+    189|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes a CommandDialog through its list and marks the key
+AssertionError: expected [ false ] to deeply equal [ true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+  ]
+
+ ❯ tests/components/_shared/layer-escape.test.ts:209:23
+    207|         await escape(document.querySelector('[role="dialog"] input'));
+    208|         expect(state(wrapper).open).toBe(false);
+    209|         expect(heard).toEqual([true]);
+       |                       ^
+    210|         wrapper.unmount();
+    211|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes only a Tooltip open over a Popover
+AssertionError: expected [ false ] to deeply equal [ true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+  ]
+
+ ❯ tests/components/_shared/layer-escape.test.ts:246:23
+    244|         expect(state(wrapper).tip).toBe(false);
+    245|         expect(state(wrapper).open).toBe(true);
+    246|         expect(heard).toEqual([true]);
+       |                       ^
+    247|         wrapper.unmount();
+    248|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes a Popover that opens on hover and marks the key
+AssertionError: expected [ false ] to deeply equal [ true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+  ]
+
+ ❯ tests/components/_shared/layer-escape.test.ts:269:23
+    267|         await escape(document.body);
+    268|         expect(state(wrapper).open).toBe(false);
+    269|         expect(heard).toEqual([true]);
+       |                       ^
+    270|         wrapper.unmount();
+    271|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes only a Popover kept inside another, and marks the key
+AssertionError: expected [ false ] to deeply equal [ true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+  ]
+
+ ❯ tests/components/_shared/layer-escape.test.ts:297:23
+    295|         expect(state(wrapper).inner).toBe(false);
+    296|         expect(state(wrapper).outer).toBe(true);
+    297|         expect(heard).toEqual([true]);
+       |                       ^
+    298|         wrapper.unmount();
+    299|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.click-integrity.test.ts > GlassDock click integrity — the capsule's race under a fade and a finger > takes the capsule off the pointer through the Reduce Motion fade of a hover open
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.click-integrity.test.ts:418:45
+    416|         root.setAttribute("data-fading", "");
+    417|         const capsule = wrapper.get("[data-testid='cap']").element.clo…
+    418|         expect(capsule.matches(NO_POINTER)).toBe(true);
+       |                                             ^
+    419|         root.removeAttribute("data-fading");
+    420|         expect(capsule.matches(NO_POINTER)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.click-integrity.test.ts > GlassDock click integrity — the capsule's race under a fade and a finger > leaves the capsule live in a dock a finger's long press opened
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.click-integrity.test.ts:448:45
+    446|         root.setAttribute("data-morphing", "");
+    447|         const capsule = wrapper.get("[data-testid='cap']").element.clo…
+    448|         expect(capsule.matches(NO_POINTER)).toBe(false);
+       |                                             ^
+    449|         wrapper.unmount();
+    450|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/19]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.click-integrity.test.ts > GlassDock click integrity — the capsule's race under a fade and a finger > writes the race mark only on a dock with a capsule
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.click-integrity.test.ts:472:54
+    470|         await wrapper.vm.$nextTick();
+    471|         expect(root.classList.contains("expanded")).toBe(true);
+    472|         expect(root.hasAttribute("data-press-race")).toBe(false);
+       |                                                      ^
+    473|         wrapper.unmount();
+    474|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/19]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  11 failed | 13 passed (24)
+   Start at  12:26:33
+   Duration  2.95s (transform 1.97s, setup 169ms, import 3.00s, tests 1.68s, environment 452ms)
+

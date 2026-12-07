@@ -1,0 +1,50 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack
+
+ ❯ tests/components/_shared/layer-escape.test.ts (8 tests | 1 failed | 7 skipped) 76ms
+     × closes only a Popover kept inside another, and marks the key 75ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes only a Popover kept inside another, and marks the key
+AssertionError: expected [ false ] to deeply equal [ true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+  ]
+
+ ❯ tests/components/_shared/layer-escape.test.ts:297:23
+    295|         expect(state(wrapper).inner).toBe(false);
+    296|         expect(state(wrapper).outer).toBe(true);
+    297|         expect(heard).toEqual([true]);
+       |                       ^
+    298|         wrapper.unmount();
+    299|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes only a Popover kept inside another, and marks the key
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  10:24:33
+   Duration  1.25s (transform 625ms, setup 39ms, import 883ms, tests 76ms, environment 128ms)
+

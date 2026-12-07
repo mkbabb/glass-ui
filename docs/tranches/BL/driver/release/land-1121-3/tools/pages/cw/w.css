@@ -1,0 +1,9 @@
+/* The witness page's own frame: unlayered, so it never reaches into glass's layers. */
+.m-page { min-block-size: 100vh; padding: 24px 16px; display: grid; gap: 20px; align-content: start; }
+.m-ground { padding: 20px 16px; border-radius: 24px; display: grid; gap: 14px; }
+.m-ground[data-g="band"] { background: rgb(53 42 34); }
+.m-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.m-wide { display: grid; }
+.m-wide > * { inline-size: 100%; }
+/* The profile read hides each chip's words and glyphs; the host, its fill and its flood stay. */
+html[data-blank] [data-w] > * { visibility: hidden; }

@@ -1,0 +1,47 @@
+# Read 2026-12-07 13:27 EST, git grep on each named ref
+## atlas origin/master e46ec71
+origin/master:src/charts/frame/VizPlate.vue:29:import { DockControl, DockTrigger } from "@mkbabb/glass-ui/dock";
+origin/master:src/charts/frame/VizPlate.vue:149:        <!-- THE #actions RUNG — J-VIZDOCK's ONE standardized <DockControl compact> cluster (C38).
+origin/master:src/charts/frame/VizPlate.vue:167:                    <DockControl
+origin/master:src/charts/frame/VizPlate.vue:200:                <DockControl
+origin/master:src/charts/frame/VizPlate.vue:213:                    <DockTrigger
+origin/master:src/charts/frame/VizPlate.vue:241:                <DockControl
+origin/master:src/platform/chrome/dock/Dock.vue:16:// This SFC is now the thin `<GlassDock>` shell that mounts the four and keeps ONLY what the
+origin/master:src/platform/chrome/dock/Dock.vue:17:// orchestrator itself binds: the `ctx` inject, the `useDockCollapse` `<GlassDock ref>` bind, the
+## atlas origin/release/8.0.0-rc.1 49100bc
+origin/release/8.0.0-rc.1:src/charts/frame/PlateDock.vue:19:import { DockControl, GlassDock } from "@mkbabb/glass-ui/dock";
+origin/release/8.0.0-rc.1:src/charts/frame/PlateDock.vue:135:        <GlassDock
+origin/release/8.0.0-rc.1:src/charts/frame/PlateDock.vue:148:                <DockControl
+origin/release/8.0.0-rc.1:src/platform/chrome/dock/Dock.vue:28:import { DockSeparator, GlassDock } from "@mkbabb/glass-ui/dock";
+origin/release/8.0.0-rc.1:src/platform/chrome/dock/Dock.vue:317:    <GlassDock
+origin/release/8.0.0-rc.1:src/platform/chrome/dock/Dock.vue:386:    <GlassDock
+origin/release/8.0.0-rc.1:src/platform/chrome/dock/DockSettingsMenu.vue:11:import { DockTrigger } from "@mkbabb/glass-ui/dock-trigger";
+origin/release/8.0.0-rc.1:src/platform/chrome/dock/DockSettingsMenu.vue:46:        <DockTrigger
+## gaggle origin/master 648b2b05: glass-ui in any package.json?
+## gaggle origin/host-wk10 4e6e7e9d
+origin/host-wk10:dashboard/src/App.vue:101:            <GlassDock fit-content class="dock" :collapsed-label="`${LABEL[ui.view]}, show the views`">
+origin/host-wk10:dashboard/src/App.vue:103:                    <DockControl
+origin/host-wk10:dashboard/src/App.vue:117:                        <DockControl
+origin/host-wk10:dashboard/src/App.vue:132:                        <DockTrigger for="popover" :aria-label="filtering ? `Filters, ${filtering} on` : 'Filters'" :data-active="filteri
+## gaggle origin/site-r-w6 e76a0294
+origin/site-r-w6:dashboard/src/report/kit/Lamp.vue:35:            <DockControl shape="tab" :aria-label="`${tip} Show how fresh the data is.`" data-seat="lamp">
+origin/site-r-w6:dashboard/src/report/page/DockChapters.vue:26:        <DockTrigger for="popover" aria-label="Chapters of the data view" data-seat="chapters">
+origin/site-r-w6:dashboard/src/report/page/DockSheets.team.vue:40:            <DockTrigger for="popover" aria-label="Open one of our Google Sheets" data-seat="sheets">
+origin/site-r-w6:dashboard/src/report/page/PageDock.vue:326:            <GlassDock
+origin/site-r-w6:dashboard/src/report/page/PageDock.vue:340:                        <span v-if="small && !expanded && controls && face !== 'run'" class="r-stepseat"><DockControl sh
+origin/site-r-w6:dashboard/src/report/page/PageDock.vue:357:                        <DockTrigger for="popover" :aria-label="`Level: ${levelWord}. Day, week, month or the whole run`
+origin/site-r-w6:dashboard/src/report/page/PageDock.vue:368:                            <DockControl v-if="face !== 'run'" shape="icon" :aria-label="`Earlier ${face}`" :disabled="!
+origin/site-r-w6:dashboard/src/report/page/PageDock.vue:370:                            <DockControl v-if="!isToday && face !== 'run'" shape="tab" data-seat="today" :aria-label="`B
+## value.js origin/master b447e4304
+origin/master:demo/picker/visual/HeroBlob.vue:21:        <Blob
+origin/master:demo/picker/visual/HeroBlob.vue:25:            :press-label="pressLabel"
+origin/master:demo/picker/visual/HeroBlob.vue:45:import { Blob, BLOB_CONFIG_KEY } from "@mkbabb/glass-ui/blob";
+origin/master:demo/picker/visual/HeroBlob.vue:46:import type { BlobConfig } from "@mkbabb/glass-ui/blob";
+origin/master:demo/picker/visual/HeroBlob.vue:428:    softwareRaster && route?.name !== "blob" ? "" : "Pulse blob",
+origin/master:demo/workbenches/gradient/GradientVisualizer/GradientStopInspector.vue:23:import { Input } from "@mkbabb/glass-ui/input";
+origin/master:demo/workbenches/gradient/GradientVisualizer/GradientStopInspector.vue:111:                    :invalid="refused"
+## daraksha origin/master 2ae018b
+origin/master:src/scripture/HeadDock.vue:86:        <GlassDock :collapse="false" backdrop-mode="static" dir="ltr" role="group" aria-label="Surah" class="hd" data-testid="head-dock">
+origin/master:src/scripture/HeadDock.vue:204:    --opacity-disabled: 0.382;
+origin/master:src/scripture/PhraseTray.vue:235:                        <GlassDock :collapse="canPaste ? 'closed' : false" expand-on="press" backdrop-mode="static" fit-content dir="ltr" aria-label="Phr
+origin/master:src/shell/PageCard.vue:25:    <Card v-else :shadow="false" backdrop-mode="static" class="page-card" data-page-card>

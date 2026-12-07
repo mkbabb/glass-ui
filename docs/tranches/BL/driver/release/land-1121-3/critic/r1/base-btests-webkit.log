@@ -1,0 +1,107 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121-3/trees/c1
+
+ ❯ tests/components/slider.touch-target.browser.test.ts (4 tests | 4 failed) 702ms
+     × start: a 44 px target inside the box 8ms
+     × mid: a 44 px target inside the box 3ms
+     × end: a 44 px target inside the box 3ms
+     × range: a 44 px target inside the box 4ms
+ ❯ tests/styles/dock-static-nested.browser.test.ts (10 tests | 8 failed) 822ms
+       × paints every nested rest fill as the card 21ms
+       × lets no nested surface sample a backdrop 13ms
+       × paints every nested rest fill as the card 10ms
+       × lets no nested surface sample a backdrop 8ms
+       × paints every nested rest fill as the card 10ms
+       × lets no nested surface sample a backdrop 8ms
+       × paints every nested rest fill as the card 8ms
+       × lets no nested surface sample a backdrop 9ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > start: a 44 px target inside the box
+ FAIL  tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > mid: a 44 px target inside the box
+ FAIL  tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > end: a 44 px target inside the box
+AssertionError: expected NaN to be close to 44, received difference is NaN, but expected 0.05
+ ❯ tests/components/slider.touch-target.browser.test.ts:87:33
+     85|                 expect(t.matches).toBe(true);
+     86|                 expect(t.painted).toBe(20);
+     87|                 expect(t.width).toBeCloseTo(44, 1);
+       |                                 ^
+     88|                 expect(t.inside).toBe(true);
+     89|                 expect(t.before && t.after).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/components/slider.touch-target.browser.test.ts > a Slider thumb under a coarse pointer > range: a 44 px target inside the box
+AssertionError: expected 20 to be close to 44, received difference is 24, but expected 0.05
+ ❯ tests/components/slider.touch-target.browser.test.ts:87:33
+     85|                 expect(t.matches).toBe(true);
+     86|                 expect(t.painted).toBe(20);
+     87|                 expect(t.width).toBeCloseTo(44, 1);
+       |                                 ^
+     88|                 expect(t.inside).toBe(true);
+     89|                 expect(t.before && t.after).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the default ink > paints every nested rest fill as the card
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the paper ink > paints every nested rest fill as the card
+AssertionError: --glass-plate-wash 51,34,17,15, card 253,245,236,255: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/styles/dock-static-nested.browser.test.ts:119:80
+    117|             const r = await read(scheme, ink);
+    118|             for (const [token, fill] of Object.entries(r.fills))
+    119|                 expect(near(fill, r.card), `${token} ${fill}, card ${r…
+       |                                                                                ^
+    120|                     true,
+    121|                 );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the default ink > lets no nested surface sample a backdrop
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, light > with the paper ink > lets no nested surface sample a backdrop
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the default ink > lets no nested surface sample a backdrop
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the paper ink > lets no nested surface sample a backdrop
+AssertionError: --glass-blur-wash: blur(10px) saturate(1.5): expected [ 'none', '' ] to include 'blur(10px) saturate(1.5)'
+ ❯ tests/styles/dock-static-nested.browser.test.ts:127:61
+    125|             const r = await read(scheme, ink);
+    126|             for (const [token, filter] of Object.entries(r.blurs))
+    127|                 expect(["none", ""], `${token}: ${filter}`).toContain(…
+       |                                                             ^
+    128|         });
+    129|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the default ink > paints every nested rest fill as the card
+ FAIL  tests/styles/dock-static-nested.browser.test.ts > a static dock, dark > with the paper ink > paints every nested rest fill as the card
+AssertionError: --glass-plate-wash 20,10,0,25, card 53,42,34,255: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/styles/dock-static-nested.browser.test.ts:119:80
+    117|             const r = await read(scheme, ink);
+    118|             for (const [token, fill] of Object.entries(r.fills))
+    119|                 expect(near(fill, r.card), `${token} ${fill}, card ${r…
+       |                                                                                ^
+    120|                     true,
+    121|                 );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  12 failed | 5 passed (17)
+   Start at  12:36:00
+   Duration  4.60s (transform 45ms, setup 151ms, import 660ms, tests 2.71s, environment 607ms)
+

@@ -1,0 +1,75 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack
+
+ ❯ tests/components/_shared/layer-escape.test.ts (8 tests | 3 failed) 142ms
+     × closes only a Tooltip open over a Popover 16ms
+     × closes a Popover that opens on hover and marks the key 5ms
+     × closes only a Popover kept inside another, and marks the key 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes only a Tooltip open over a Popover
+AssertionError: expected [ false ] to deeply equal [ true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+  ]
+
+ ❯ tests/components/_shared/layer-escape.test.ts:246:23
+    244|         expect(state(wrapper).tip).toBe(false);
+    245|         expect(state(wrapper).open).toBe(true);
+    246|         expect(heard).toEqual([true]);
+       |                       ^
+    247|         wrapper.unmount();
+    248|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes only a Tooltip open over a Popover
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes a Popover that opens on hover and marks the key
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes only a Popover kept inside another, and marks the key
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/components/_shared/layer-escape.test.ts > a glass layer's Escape > closes only a Popover kept inside another, and marks the key
+AssertionError: expected [ false ] to deeply equal [ true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+  ]
+
+ ❯ tests/components/_shared/layer-escape.test.ts:297:23
+    295|         expect(state(wrapper).inner).toBe(false);
+    296|         expect(state(wrapper).outer).toBe(true);
+    297|         expect(heard).toEqual([true]);
+       |                       ^
+    298|         wrapper.unmount();
+    299|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  10:24:04
+   Duration  1.11s (transform 517ms, setup 35ms, import 727ms, tests 142ms, environment 102ms)
+

@@ -1,0 +1,73 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1121/trees/stack
+
+ ❯ tests/components/custom/dock/GlassDock.click-integrity.test.ts (16 tests | 3 failed) 1212ms
+     × takes the capsule off the pointer through the Reduce Motion fade of a hover open 42ms
+     × leaves the capsule live in a dock a finger's long press opened 556ms
+     × writes the race mark only on a dock with a capsule 37ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.click-integrity.test.ts > GlassDock click integrity — the capsule's race under a fade and a finger > takes the capsule off the pointer through the Reduce Motion fade of a hover open
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/GlassDock.click-integrity.test.ts:418:45
+    416|         root.setAttribute("data-fading", "");
+    417|         const capsule = wrapper.get("[data-testid='cap']").element.clo…
+    418|         expect(capsule.matches(NO_POINTER)).toBe(true);
+       |                                             ^
+    419|         root.removeAttribute("data-fading");
+    420|         expect(capsule.matches(NO_POINTER)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.click-integrity.test.ts > GlassDock click integrity — the capsule's race under a fade and a finger > leaves the capsule live in a dock a finger's long press opened
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.click-integrity.test.ts:448:45
+    446|         root.setAttribute("data-morphing", "");
+    447|         const capsule = wrapper.get("[data-testid='cap']").element.clo…
+    448|         expect(capsule.matches(NO_POINTER)).toBe(false);
+       |                                             ^
+    449|         wrapper.unmount();
+    450|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.click-integrity.test.ts > GlassDock click integrity — the capsule's race under a fade and a finger > writes the race mark only on a dock with a capsule
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.click-integrity.test.ts:472:54
+    470|         await wrapper.vm.$nextTick();
+    471|         expect(root.classList.contains("expanded")).toBe(true);
+    472|         expect(root.hasAttribute("data-press-race")).toBe(false);
+       |                                                      ^
+    473|         wrapper.unmount();
+    474|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 13 passed (16)
+   Start at  10:20:39
+   Duration  2.74s (transform 717ms, setup 66ms, import 1.10s, tests 1.21s, environment 207ms)
+
