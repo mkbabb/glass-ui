@@ -324,7 +324,6 @@
     /* A disabled armed surface cannot wake the light. */
     .glass-specular-track:is(:disabled, [data-disabled], [aria-disabled="true"])::before {
         --specular-intensity: var(--glass-specular-intensity-rest, 0);
-        transition: none;
     }
 
     /* The state light. A selected, checked, on, pressed, expanded or current rung,
@@ -403,6 +402,26 @@
             :where(.button.glass-capsule)
         ):not(.glass-specular-track):is(:disabled, [data-disabled], [aria-disabled="true"])::before {
         --specular-intensity: 0;
-        transition: none;
+    }
+
+    /* Under reduced motion the light still fades, centred and still, as it is an opacity:
+       its clock is `!important`, since the reduced-motion layer comes later and zeroes
+       every normal one. */
+    @media (prefers-reduced-motion: reduce) {
+        .glass-specular-track::before,
+        :is(
+                .glass-wash,
+                .glass-quiet,
+                .glass-resting,
+                .glass-floating,
+                .glass-overlay,
+                .dock-icon-button,
+                .dock-tab-button,
+                .dock-select-trigger,
+                .dock-dropdown-trigger,
+                :where(.button.glass-capsule)
+            )::before {
+            transition-duration: 150ms !important;
+        }
     }
 }
