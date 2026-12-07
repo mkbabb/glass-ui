@@ -822,7 +822,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         const along = vertical ? at.y : at.x;
         const start = vertical ? box.top : box.left;
         const end = vertical ? box.bottom : box.right;
-        for (const region of root.querySelectorAll<HTMLElement>(".dock-persistent")) {
+        // An inert region (a folded dock's capsule, hidden at its trailing edge) is no
+        // part of the face.
+        for (const region of root.querySelectorAll<HTMLElement>(".dock-persistent:not([inert])")) {
             const r = region.getBoundingClientRect();
             const from = vertical ? r.top : r.left;
             const to = vertical ? r.bottom : r.right;

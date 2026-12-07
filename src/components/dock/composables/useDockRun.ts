@@ -151,9 +151,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     /*
      * THE CAPSULE'S SEATS JOIN THE RUN'S. With `#capsule` authored, the roving set is the
      * run's declared seats, then the capsule's, in document order: one Tab stop for the
-     * pair, and the arrows cross the gap between them. A folded dock's run is inert, so
-     * its seats leave the set and the stop stands among the capsule's. A capsule seat is
-     * in no scroll port, so nothing reaches for it.
+     * pair, and the arrows cross the gap between them. A folded dock's run and capsule
+     * are inert, so their seats leave the set. A capsule seat is in no scroll port, so
+     * nothing reaches for it.
      */
     function capsule(): HTMLElement | null {
         return capsuleEl?.value ?? null;
@@ -162,8 +162,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     function rovingSet(run: HTMLElement): HTMLElement[] {
         const region = capsule();
         if (!region) return declaredSeatsOf(run);
-        const live = run.hasAttribute("inert") ? [] : declaredSeatsOf(run);
-        return [...live, ...declaredSeatsOf(region)];
+        return [run, region].flatMap((el) => (el.hasAttribute("inert") ? [] : declaredSeatsOf(el)));
     }
 
     // ONE spring for every glide. A second reach that arrives mid-glide RE-TARGETS this

@@ -6,14 +6,15 @@ import GlassDock from "@glass/components/dock/GlassDock.vue";
 import { HOVER_INTENT_MS } from "@glass/components/dock/constants";
 
 /**
- * The capsule slot: seats that sit inside the folded face and stand in a plate of their
- * own while the dock is open.
+ * The capsule slot: seats that stand in a plate of their own while the dock is open and
+ * are hidden in it while it is folded.
  *
  * Unauthored, the slot renders nothing and stamps nothing. Authored, the root carries
- * `data-capsule`, the region is a trailing persistent region with a plate beside it, the
- * pair is one toolbar under the dock's name with one roving stop across the run's seats
- * and the capsule's, and a press on a capsule seat is a press inside the dock. The paint
- * and the motion are the browser witness's.
+ * `data-capsule`, the region is a trailing region with a plate beside it, the pair is one
+ * toolbar under the dock's name with one roving stop across the run's seats and the
+ * capsule's, and a press on a capsule seat is a press inside the dock. Folded, the
+ * capsule is inert and no part of the folded face, and focus on a capsule seat moves to
+ * the folded face as the dock folds. The paint and the motion are the browser witness's.
  */
 
 const wrappers: VueWrapper[] = [];
@@ -89,7 +90,8 @@ describe("authored", () => {
     it("marks the root and renders the region and its plate", () => {
         const { root } = mountDock({ collapse: "open" }, { capsule });
         expect(root.getAttribute("data-capsule")).toBe("");
-        expect(root.hasAttribute("data-persistent")).toBe(true);
+        // The capsule is no part of the folded face, so it is no persistent region of it.
+        expect(root.hasAttribute("data-persistent")).toBe(false);
         const region = root.querySelector(".dock-capsule")!;
         expect(region.classList.contains("dock-persistent")).toBe(true);
         expect(region.classList.contains("dock-persistent-end")).toBe(false);
@@ -166,16 +168,22 @@ describe("one roving stop for the pair", () => {
         expect(stops(root)).toEqual(["r0"]);
     });
 
-    it("folded: the run is inert and the stop stands among the capsule's seats", async () => {
-        const { root } = mountDock({ collapse: "closed" }, { capsule });
-        await nextTick();
+    it("folded: the run and the capsule are inert, and the open dock's stop comes back", async () => {
+        const { root } = mountDock({ collapse: "closed" }, { capsule, collapsed: () => h("span", "Now") });
+        await pastMount();
         await nextTick();
         expect(root.classList.contains("collapsed")).toBe(true);
-        expect(stops(root)).toEqual(["c0"]);
-        expect(root.querySelector('[data-seat="c1"]')!.getAttribute("tabindex")).toBe("-1");
+        expect(root.querySelector(".dock-run")!.hasAttribute("inert")).toBe(true);
+        expect(root.querySelector(".dock-capsule")!.hasAttribute("inert")).toBe(true);
+        root.querySelector<HTMLElement>(".dock-layer--summary")!.click();
+        await nextTick();
+        await nextTick();
+        expect(root.classList.contains("expanded")).toBe(true);
+        expect(root.querySelector(".dock-capsule")!.hasAttribute("inert")).toBe(false);
+        expect(stops(root)).toEqual(["r0"]);
     });
 
-    it("Escape on a capsule seat folds the dock and focus stays on the seat", async () => {
+    it("Escape on a capsule seat folds the dock and focus moves to the folded face", async () => {
         const { root, seat } = mountDock({ collapse: "closed" }, { capsule, collapsed: () => h("span", "Now") });
         await pastMount();
         root.querySelector<HTMLElement>(".dock-layer--summary")!.click();
@@ -187,31 +195,58 @@ describe("one roving stop for the pair", () => {
         await nextTick();
         await nextTick();
         expect(root.classList.contains("collapsed")).toBe(true);
-        expect(document.activeElement).toBe(seat("c1"));
+        expect(root.querySelector(".dock-capsule")!.hasAttribute("inert")).toBe(true);
+        expect(document.activeElement).toBe(root.querySelector(".dock-layer--summary"));
+    });
+
+    it("folded to persistent seats, focus on a capsule seat moves to the first persistent seat", async () => {
+        const { root, seat, wrapper } = mountDock(
+            { collapse: "open" },
+            { capsule, "persistent-end": () => declared("p") },
+        );
+        await nextTick();
+        seat("c0").focus();
+        (wrapper.vm as unknown as { collapse: () => void }).collapse();
+        await nextTick();
+        await nextTick();
+        expect(root.classList.contains("collapsed")).toBe(true);
+        expect(document.activeElement).toBe(seat("p"));
     });
 });
 
 describe("a press on the capsule is a press inside the dock", () => {
-    it("folded, a capsule seat's press is the seat's: the dock stays folded", async () => {
-        const clicks: string[] = [];
-        const { root, seat } = mountDock(
-            { collapse: "closed" },
-            {
-                capsule: () =>
-                    h("button", { "data-glass-dock-seat": "", "data-seat": "c0", onClick: () => clicks.push("c0") }),
-            },
-        );
+    it("folded, the capsule is no part of the face: the summary is the dock's disclosure", async () => {
+        const { root } = mountDock({ collapse: "closed" }, { capsule });
         await pastMount();
-        root.dispatchEvent(new MouseEvent("mouseenter"));
-        moveIn(root);
-        seat("c0").dispatchEvent(pointer("pointerdown"));
-        seat("c0").dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
-        seat("c0").dispatchEvent(pointer("pointerup"));
-        seat("c0").click();
-        await wait(HOVER_INTENT_MS + 200);
         await nextTick();
-        expect(clicks).toEqual(["c0"]);
+        const summary = root.querySelector<HTMLElement>(".dock-layer--summary")!;
+        expect(root.querySelector(".dock-capsule")!.hasAttribute("inert")).toBe(true);
+        expect(summary.getAttribute("role")).toBe("button");
+        expect(summary.getAttribute("tabindex")).toBe("0");
         expect(root.classList.contains("expanded")).toBe(false);
+    });
+
+    it("folded, a hover on the face opens the dock wherever the hidden capsule lies", async () => {
+        const { root } = mountDock({ collapse: "closed" }, { capsule, collapsed: () => h("span", "Now") });
+        await pastMount();
+        await nextTick();
+        // The folded root 100 to 190 across; the hidden capsule, out of flow at its
+        // trailing edge and about as long as the face, 102 to 190.
+        const place = (el: Element, left: number, right: number) => {
+            (el as HTMLElement).getBoundingClientRect = () => new DOMRect(left, 500, right - left, 52);
+        };
+        place(root, 100, 190);
+        place(root.querySelector(".dock-capsule")!, 102, 190);
+        // The pointer stands above the dock, then moves onto the face.
+        const at = { clientX: 145, clientY: 526, screenX: 145, screenY: 526 };
+        document.body.dispatchEvent(new MouseEvent("pointermove", { ...at, screenY: 446 }));
+        root.dispatchEvent(new MouseEvent("pointerenter", at));
+        root.dispatchEvent(new MouseEvent("mouseover", { ...at, bubbles: true }));
+        root.dispatchEvent(new MouseEvent("mouseenter", at));
+        root.dispatchEvent(new MouseEvent("mousemove", { ...at, bubbles: true }));
+        await wait(HOVER_INTENT_MS + 40);
+        await nextTick();
+        expect(root.classList.contains("expanded")).toBe(true);
     });
 
     it("open, the pointer that leaves after a capsule press takes the linger, not the fold at once", async () => {
