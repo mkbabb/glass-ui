@@ -222,7 +222,7 @@
        exactly — and a flat `:empty` avoids the nested-`:has()` form Lightning CSS
        drops. An authored `#collapsed` slot (non-empty summary) keeps its circle
        pill. */
-    .glass-dock:has(.dock-persistent) .dock-layer--summary:empty {
+    .glass-dock[data-persistent] .dock-layer--summary:empty {
         min-width: 0;
         inline-size: 0;
         padding: 0;

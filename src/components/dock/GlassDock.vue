@@ -642,7 +642,7 @@ defineExpose({
         :data-run="props.run === 'plain' ? 'plain' : undefined"
         :data-anchor="props.anchor === 'center' ? undefined : props.anchor"
         :data-held="graspHeld || undefined"
-        :data-persistent="$slots.persistent || $slots['persistent-end'] || $slots.capsule ? '' : undefined"
+        :data-persistent="$slots.persistent || $slots['persistent-end'] || $slots.capsule || regionWanted(siteId, 'persistent') || regionWanted(siteId, 'persistent-end') ? '' : undefined"
         @mouseenter="onMouseEnter"
         @mouseleave="onMouseLeave($event)"
         @focusin="onFocusIn"
