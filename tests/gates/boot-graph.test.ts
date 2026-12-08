@@ -189,8 +189,32 @@ const EAGER_SHELL_MODULES = [
 //
 //    THEN the run's end rule took its room out of the same script: the head's demo build
 //    reads 514,041 B, 1,031 B under the ceiling, which stays (502 KiB would leave 7 B).
+//
+// ── [2026-12-08 · 11.3.0, the depth scene and the Depth story] 503 -> 505 KiB.
+//
+//    MEASURED on fresh `dist-demo/` builds of 11.2.2 and of 11.2.2 with 11.3.0's depth,
+//    TextMark, scroller and substrate rows: 514,041 B and 516,046 B, 57 + 1 files each,
+//    974 B past 503 KiB. No new module is eager and no eager module's code grew. The
+//    2,005 B are preload lists: the entry's router names the front page's new imports
+//    (the Blob and its shader and colour chunks, the scene's tone) in the list it
+//    preloads with that lazy route, +383; the story manifest's chunk names the Depth
+//    story's and its stage's chunks, and the shared scroll reader's chunk for the stories
+//    that read a scroller's progress, in the lists it preloads with each lazy story,
+//    +1,622. Taking the depth lists out means loading the front page's Blob after the
+//    page, so the figure would arrive after its words. Built with 11.3.0's API rows as
+//    well, the graph reads 516,787 B.
+//
+//    SO: the byte ceiling is rebound to 505 KiB = 517,120 B, 1,074 B over the graph and
+//    333 B over it with the API rows; the count is unchanged.
+//
+//    THEN, on the assembled 11.3.0 (both lanes' rows, their fixes, and the shadow-root
+//    reads): 58 + 1 = 59 files / 516,989 B, 202 B over the two lanes' rows alone and 131 B
+//    under the ceiling, which holds. The one more file is glass's shared focus module (the
+//    focusable selector and the deep focus reader, 356 B), which Dialog, Sheet, Tabs, the
+//    Slider, PagerDots and the overlay helpers now import beside the dock, so it is a
+//    chunk of its own.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 503 * 1024;
+const MAX_EAGER_JS_BYTES = 505 * 1024;
 
 export interface BootGraphViolation {
     file: string;
