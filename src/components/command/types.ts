@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from "vue";
 import type { Surface } from "../_shared/axes";
 import type { DialogProps } from "../dialog/Dialog.vue";
+import type { DialogScrim } from "../dialog/DialogContent.vue";
 import type { ComboboxValue } from "../_shared/selection";
 
 export interface CommandProps {
@@ -23,6 +24,8 @@ export interface CommandEmits {
 
 export interface CommandDialogProps extends DialogProps {
     surface?: Surface;
+    /** How heavily the scrim dims the page behind the palette. */
+    scrim?: DialogScrim;
     modelValue?: ComboboxValue;
 }
 

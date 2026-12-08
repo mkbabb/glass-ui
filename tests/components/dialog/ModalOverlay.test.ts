@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { defineComponent, h, nextTick, ref, type PropType } from "vue";
 import { DialogRoot } from "reka-ui";
 import ModalOverlay from "@glass/components/dialog/ModalOverlay.vue";
@@ -26,11 +28,18 @@ const AlphaHost = defineComponent({
     },
 });
 
+// A mount a failing expectation leaves behind is unmounted here, so the next test starts
+// on an empty page.
+const mounted: { unmount(): void }[] = [];
+afterEach(() => {
+    for (const wrapper of mounted.splice(0)) wrapper.unmount();
+    document.body.innerHTML = "";
+});
+
 describe("ModalOverlay", () => {
-    // AMENDED by W-DIALOG: the `scrim` intensity AXIS is deleted. It had zero passers in
-    // src and demo alike — this test file was its sole exerciser, which is the definition
-    // of a knob that exists for its own gate. ONE scrim material remains.
-    it("paints ONE scrim material, dim only", () => {
+    // The weight is the host's, through the dialog family's `scrim` (below); unset, the
+    // scrim paints the one default material.
+    it("paints the default scrim material, dim only", () => {
         const wrapper = mount(DialogHost, { attachTo: document.body });
         const overlay = document.querySelector("[data-state]") as HTMLElement;
         expect(overlay.classList.contains("bg-overlay-scrim")).toBe(true);
@@ -135,5 +144,161 @@ describe("ModalOverlay", () => {
         for (let tick = 0; tick < 3; tick += 1) await nextTick();
         expect(scrim()).toBeNull();
         wrapper.unmount();
+    });
+    it.each([
+        ["subtle", "bg-overlay-scrim-subtle"],
+        ["default", "bg-overlay-scrim"],
+        ["strong", "bg-overlay-scrim-strong"],
+    ])("takes the %s weight from a Dialog, a sheet and a palette", async (weight, fill) => {
+        const { CommandDialog } = await import("@glass/components/command");
+        for (const inner of [
+            `<Dialog :open="true"><DialogContent scrim="${weight}"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></DialogContent></Dialog>`,
+            `<Dialog :open="true"><SheetContent side="right" scrim="${weight}"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></SheetContent></Dialog>`,
+            `<CommandDialog :open="true" scrim="${weight}"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></CommandDialog>`,
+        ]) {
+            const Host = defineComponent({
+                components: { CommandDialog, Dialog, DialogContent, DialogDescription, DialogTitle, SheetContent },
+                template: inner,
+            });
+            const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
+            mounted.push(wrapper);
+            await nextTick();
+            const scrim = document.querySelector<HTMLElement>('[data-slot="modal-scrim"]')!;
+            expect(scrim.classList.contains(fill)).toBe(true);
+            expect([...scrim.classList].filter((c) => c.startsWith("bg-overlay-scrim"))).toEqual([fill]);
+            const plate = document.querySelector<HTMLElement>(
+                '[data-slot="dialog-content"], [data-slot="sheet-content"]',
+            )!;
+            expect(plate.dataset.scrim).toBe(weight);
+            mounted.pop()!.unmount();
+        }
+    });
+
+    it("firms a light Dialog's plate under the strong scrim, short of the reduced-transparency plate", () => {
+        const css = readFileSync(
+            resolve(__dirname, "../../../src/components/dialog/styles.css"),
+            "utf8",
+        ).replace(/\/\*[\s\S]*?\*\//g, "");
+        const strong = css.indexOf('[data-scrim="strong"]:not(.dark *))');
+        const half = css.indexOf('[data-surface="glass"]:not(.dark *)) {\n        --glass-level: 0.5;');
+        const clear = css.indexOf("@media (prefers-reduced-transparency: reduce)");
+        expect(css.slice(strong).match(/--glass-level:\s*([\d.]+)/)?.[1]).toBe("0.3");
+        // After the half plate, so it wins over it; before the reduced-transparency plate,
+        // which still wins over it.
+        expect(half).toBeGreaterThan(-1);
+        expect(strong).toBeGreaterThan(half);
+        expect(clear).toBeGreaterThan(strong);
+    });
+
+    it("firms a light glass sheet's plate and seats its muted ink under the strong scrim", () => {
+        const read = (path: string) =>
+            readFileSync(resolve(__dirname, "../../../src", path), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+        const sheet = read("components/sheet/styles.css");
+        const strong = '[data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)';
+        const at = sheet.indexOf(strong);
+        expect(sheet.slice(at).match(/--glass-level:\s*([\d.]+)/)?.[1]).toBe("0.3");
+        // Reduced transparency still lays it down solid.
+        const clear = sheet.indexOf("@media (prefers-reduced-transparency: reduce)", at);
+        expect(sheet.slice(clear).match(/--glass-level:\s*([\d.]+)/)?.[1]).toBe("0");
+        expect(sheet.slice(clear).indexOf(strong)).toBeGreaterThan(-1);
+        // Its muted inks ride the carriers: the on-glass inks at any other weight, the seat
+        // under the strong scrim.
+        const ink = read("styles/glass/surface-axis.css");
+        const body = (selector: string) => {
+            const at = ink.indexOf(`:where(${selector})`);
+            expect(at, selector).toBeGreaterThan(-1);
+            return ink.slice(ink.indexOf("{", at), ink.indexOf("}", at));
+        };
+        const sheetSeat = body('[data-slot="sheet-content"][data-surface="glass"]:not(.dark *)');
+        expect(sheetSeat).toMatch(/--_plate-muted:\s*var\(--on-glass-muted\);/);
+        expect(sheetSeat).toMatch(/--_plate-muted-strong:\s*var\(--on-glass-muted-strong\);/);
+        expect(sheetSeat).toMatch(/--muted-foreground:\s*var\(--_plate-muted\);/);
+        expect(sheetSeat).toMatch(/--muted-foreground-strong:\s*var\(--_plate-muted-strong\);/);
+        const strongSeat = body(strong);
+        expect(strongSeat).toMatch(/--_plate-muted:\s*hsl\(28 25% 22%\);/);
+        expect(strongSeat).toMatch(/--_plate-muted-strong:\s*hsl\(28 25% 22%\);/);
+    });
+
+    it("tweens the plate's level and the sheet's muted inks on the scrim's clock", () => {
+        const read = (path: string) =>
+            readFileSync(resolve(__dirname, "../../../src", path), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+        const css = read("components/dialog/styles.css");
+        const scrimClock = css
+            .match(/:where\(\[data-slot="modal-scrim"\]\)\s*\{\s*transition:\s*background-color ([^;]*);/)?.[1];
+        expect(scrimClock).toBe("var(--duration-normal) var(--ease-standard)");
+        const legs = css.match(/--_plate-fade:([^;]*);/)?.[1] ?? "";
+        const named = legs.split(",").map((leg) => leg.trim().split(/\s+/));
+        expect(named.map(([property]) => property)).toEqual([
+            "--glass-level",
+            "--_plate-muted",
+            "--_plate-muted-strong",
+        ]);
+        for (const [, ...clock] of named) expect(clock.join(" ")).toBe(scrimClock);
+        // The carriers interpolate: registered colours, each the sheet's own.
+        const axis = read("styles/glass/surface-axis.css");
+        for (const carrier of ["--_plate-muted", "--_plate-muted-strong"]) {
+            const reg = axis.match(new RegExp(`@property ${carrier}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
+            expect(reg, carrier).toMatch(/syntax:\s*"<color>"/);
+            expect(reg, carrier).toMatch(/inherits:\s*false/);
+        }
+        // Where no spring writes the list (a detented sheet, motion off) the stylesheet adds
+        // it to the floating rung's legs; under Reduce Motion it keeps its clock, a carve
+        // past the zero clock as the scrim's fill is.
+        expect(css).toMatch(/\[data-detents\][\s\S]*?\{[^}]*outline-color[^;]*,\s*var\(--_plate-fade\);/);
+        const reduced = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
+        expect(reduced).toMatch(
+            /:where\(\[data-slot="dialog-content"\], \[data-slot="sheet-content"\]\)\s*\{\s*transition:\s*var\(--_plate-fade\) !important;/,
+        );
+    });
+
+    it("writes the plate's weight legs, not none, while its spring drives it; a non-modal plate carries no weight", async () => {
+        const { CommandDialog } = await import("@glass/components/command");
+        for (const [inner, slot] of [
+            [`<Dialog :open="true"><DialogContent scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></DialogContent></Dialog>`, "dialog-content"],
+            [`<Dialog :open="true"><SheetContent side="right" scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></SheetContent></Dialog>`, "sheet-content"],
+            [`<CommandDialog :open="true" scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></CommandDialog>`, "dialog-content"],
+        ]) {
+            const Host = defineComponent({
+                components: { CommandDialog, Dialog, DialogContent, DialogDescription, DialogTitle, SheetContent },
+                template: inner,
+            });
+            const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
+            mounted.push(wrapper);
+            await nextTick();
+            const plate = document.querySelector<HTMLElement>(`[data-slot="${slot}"]`)!;
+            expect(plate.style.transition, inner).toBe("var(--_plate-fade)");
+            mounted.pop()!.unmount();
+        }
+        for (const inner of [
+            `<Dialog :open="true" :modal="false"><DialogContent scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></DialogContent></Dialog>`,
+            `<Dialog :open="true" :modal="false"><SheetContent side="right" scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></SheetContent></Dialog>`,
+        ]) {
+            const Host = defineComponent({
+                components: { Dialog, DialogContent, DialogDescription, DialogTitle, SheetContent },
+                template: inner,
+            });
+            const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
+            mounted.push(wrapper);
+            await nextTick();
+            const plate = document.querySelector<HTMLElement>(
+                '[data-slot="dialog-content"], [data-slot="sheet-content"]',
+            )!;
+            expect(plate.hasAttribute("data-scrim"), inner).toBe(false);
+            mounted.pop()!.unmount();
+        }
+    });
+
+    it("cross-fades the fill when the weight changes on an open modal", () => {
+        const css = readFileSync(
+            resolve(__dirname, "../../../src/components/dialog/styles.css"),
+            "utf8",
+        ).replace(/\/\*[\s\S]*?\*\//g, "");
+        const rule = css.match(/:where\(\[data-slot="modal-scrim"\]\)\s*\{([^}]*)\}/)?.[1] ?? "";
+        expect(rule).toMatch(
+            /transition:\s*background-color var\(--duration-normal\) var\(--ease-standard\)/,
+        );
+        // Reduce Motion keeps it: a carve past the reduced-motion layer's zero clock.
+        const reduced = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*?:where\(\[data-slot="modal-scrim"\]\)\s*\{([^}]*)\}/)?.[1] ?? "";
+        expect(reduced).toMatch(/transition-duration:\s*var\(--duration-normal\) !important/);
     });
 });

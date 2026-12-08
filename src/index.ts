@@ -185,6 +185,7 @@ export {
     type DialogDescriptionProps,
     type DialogDismiss,
     type DialogProps,
+    type DialogScrim,
     type DialogTitleProps,
 } from "./components/dialog";
 export {

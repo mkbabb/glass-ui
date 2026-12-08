@@ -105,6 +105,12 @@
     :where([data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
         --glass-level: 0.5;
     }
+    /* Under the strong scrim (80 %) the page behind is darker, and a plate frosted halfway
+     * reads darker with it: its muted line read 4.06:1. A strong scrim firms the plate as a
+     * request for more contrast does. */
+    :where([data-slot="dialog-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
+        --glass-level: 0.3;
+    }
     @media (prefers-contrast: more) {
         :where([data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
             --glass-level: 0.3;
@@ -124,6 +130,38 @@
         flex-direction: row;
         justify-content: flex-end;
         gap: var(--space-body);
+    }
+
+    /* The scrim's weight (`scrim`) changes in a fade: a host that moves it on an open modal
+     * cross-fades the fill on the normal clock. The scrim's opacity is its surface's,
+     * written per frame, and is not transitioned here. Reduce Motion keeps the fade (the
+     * carve below), since it moves nothing. */
+    :where([data-slot="modal-scrim"]) {
+        transition: background-color var(--duration-normal) var(--ease-standard);
+    }
+
+    /* The plate moves with the weight on the scrim's clock. In light, `strong` firms a glass
+     * plate's level and seats a glass sheet's muted inks (glass/surface-axis.css), so those
+     * legs tween as the fill cross-fades: `--glass-level` and the two registered ink carriers,
+     * listed once here. Where its spring drives the plate, the content writes this list inline
+     * in place of `none`, and an inline list keeps its clock under the reduced-motion layer. A
+     * detented sheet, whose spring writes no list, and a plate with motion off add it after
+     * the floating rung's own legs. */
+    :where([data-slot="dialog-content"], [data-slot="sheet-content"]) {
+        --_plate-fade:
+            --glass-level var(--duration-normal) var(--ease-standard),
+            --_plate-muted var(--duration-normal) var(--ease-standard),
+            --_plate-muted-strong var(--duration-normal) var(--ease-standard);
+    }
+    :is([data-slot="dialog-content"], [data-slot="sheet-content"]):is(
+            [data-motion="off"],
+            [data-detents]
+        ) {
+        transition:
+            background-color var(--spring-press-duration) var(--spring-press),
+            box-shadow var(--spring-press-duration) var(--spring-press),
+            outline-color var(--duration-instant) var(--ease-standard),
+            var(--_plate-fade);
     }
 
     /* THE ✕. 44×44 hit box via the button's own padding, glyph 16, capsule on an inset
@@ -293,6 +331,18 @@
            otherwise shrink it from its hover scale. */
         :where([data-slot="dialog-close"]):is(:hover, :active)::before {
             scale: 1;
+        }
+
+        /* The scrim's cross-fade survives the reduced-motion layer's zero clock: a carve,
+           as the reveal's and the Toast's fades are. */
+        :where([data-slot="modal-scrim"]) {
+            transition-duration: var(--duration-normal) !important;
+        }
+
+        /* The plate's legs keep the scrim's clock with it, whoever writes the list; the
+           floating rung's own legs take the zero clock, as they would. */
+        :where([data-slot="dialog-content"], [data-slot="sheet-content"]) {
+            transition: var(--_plate-fade) !important;
         }
     }
 }

@@ -10,6 +10,7 @@ import { cn } from "../_shared/class-names";
 import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
 import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import ModalOverlay from "../dialog/ModalOverlay.vue";
+import type { DialogScrim } from "../dialog/DialogContent.vue";
 import type { Motion, Surface } from "../_shared/axes";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import { surfaceClass } from "../_shared/surface/resolve";
@@ -24,6 +25,7 @@ import {
 import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
 import { useDialogRoot, useShadowModal } from "../_shared/overlay/shadow-modal";
 import {
+    PLATE_FADE,
     scrimDetentRamp,
     scrimOpacity,
     sheetEdgeGap,
@@ -56,6 +58,8 @@ export interface SheetContentProps {
     detent?: number | null;
     motion?: Motion;
     scroll?: boolean;
+    /** How heavily the scrim dims the page behind a modal sheet. */
+    scrim?: DialogScrim;
 }
 
 defineOptions({ inheritAttrs: false });
@@ -66,6 +70,7 @@ const props = withDefaults(defineProps<SheetContentProps>(), {
     scroll: false,
     detents: undefined,
     detent: undefined,
+    scrim: "default",
 });
 const emits = defineEmits<
     DismissableContentEmits & { "update:detent": [value: number | null]; leaveFinished: [] }
@@ -80,6 +85,7 @@ const delegatedProps = computed(() => {
         scroll: _sl,
         detents: _dt,
         detent: _dv,
+        scrim: _sc,
         // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
         // spring's mount-hold survives reka's logical close — never forwarded, or the
         // passthrough would clobber the hold.
@@ -228,7 +234,8 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     // The slide rides the `translate` LONGHAND: the position drives a
     // side-keyed off-edge offset. The offset is the box and its gap to the edge it leaves
     // by (`edgeGap`), so a sheet a site sets in from its edge is wholly past it at 1.
-    // `animation/transition: none` make the inline values the sole source. `transform`
+    // `animation: none` and a transition of the plate's weight legs alone (`PLATE_FADE`)
+    // make the inline values the sole source of the motion. `transform`
     // carries the entry shear on the same scalar (0 unless `--sheet-enter-skew` is
     // set); a reduced register (the OS setting or `motion="reduced"`) draws none.
     // Held at its rest: a sheet docks to an edge and never travels past it, whatever room
@@ -239,7 +246,7 @@ const springStyle = computed<CSSProperties | undefined>(() => {
         opacity,
         transform: motionAxis.resolved.value === "full" ? sheetEntryShear(props.side, p) : "none",
         animation: "none",
-        transition: "none",
+        transition: PLATE_FADE,
     };
 });
 
@@ -516,6 +523,7 @@ const contentStyle = computed<CSSProperties>(() => ({
              the viewport centre, and a sheet is anchored at an edge: the pool would
              frost the middle of the page with nothing engaged inside it. -->
         <ModalOverlay
+            :weight="props.scrim"
             :opacity="scrimAlpha"
             :force-mount="scrimForceMount"
             :layer="layer.index.value"
@@ -537,6 +545,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                 :class="contentClass"
                 :style="contentStyle"
                 :data-surface="props.surface"
+                :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
                 data-slot="sheet-content"
                 @close-auto-focus="onCloseAutoFocus"
                 @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event)"

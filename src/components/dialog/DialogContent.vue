@@ -24,7 +24,7 @@ import { useResizeObserver } from "../../composables/dom";
 import type { Motion, Surface } from "../_shared/axes";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import { surfaceClass } from "../_shared/surface/resolve";
-import { scrimOpacity } from "../sheet/motion";
+import { PLATE_FADE, scrimOpacity } from "../sheet/motion";
 import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
 import {
     holdsFocus,
@@ -51,6 +51,9 @@ import type { DismissableContentEmits } from "../_shared/interaction";
  */
 export type DialogDismiss = "free" | "deliberate" | "locked";
 
+/** How heavily a modal's scrim dims the page: 40, 50 (the default) or 80 percent. */
+export type DialogScrim = "subtle" | "default" | "strong";
+
 export interface DialogContentProps {
     forceMount?: boolean;
     disableOutsidePointerEvents?: boolean;
@@ -59,6 +62,8 @@ export interface DialogContentProps {
     motion?: Motion;
     scroll?: boolean;
     dismiss?: DialogDismiss;
+    /** How heavily the scrim dims the page behind a modal Dialog. */
+    scrim?: DialogScrim;
 }
 
 defineOptions({ inheritAttrs: false });
@@ -67,6 +72,7 @@ const props = withDefaults(defineProps<DialogContentProps>(), {
     surface: "glass",
     scroll: false,
     dismiss: "free",
+    scrim: "default",
 });
 const emits = defineEmits<DismissableContentEmits & { leaveFinished: [] }>();
 
@@ -77,6 +83,7 @@ const delegatedProps = computed(() => {
         motion: _mo,
         scroll: _sl,
         dismiss: _di,
+        scrim: _sc,
         // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
         // spring's mount-hold survives reka's logical close — never forwarded, or the
         // passthrough would clobber the hold.
@@ -174,6 +181,10 @@ const reducedMotion = useReducedMotion();
 // is a `transform` laid over that centring, centre-origin like every FLIP the library
 // writes: its translate moves the plate's centre and its scale sizes the box about it.
 //
+// The transition lists only the plate's legs of a scrim weight's change (`PLATE_FADE`), so
+// the spring's values are the sole source of the motion and a weight changed while open
+// still tweens the plate on the scrim's clock.
+//
 // No `animation: none` leg: the plate composes no `animate-in`/`animate-out` utility
 // and no `.glass-reveal`, so there is no keyframe to defeat — and writing one here
 // would silence the rebuff, which needs this element's animation channel.
@@ -183,24 +194,24 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     // Under reduced motion the position is a fade's clock: the plate keeps its size and
     // its place, origin or not.
     if (reducedMotion.value)
-        return { transform: "none", scale: "1", opacity: String(1 - p), transition: "none" };
+        return { transform: "none", scale: "1", opacity: String(1 - p), transition: PLATE_FADE };
     if (from.value) {
         // Until the plate is laid out its resting box is unknown, and it paints nothing.
         if (!rest.value)
-            return { transform: "none", scale: "1", opacity: "0", transition: "none" };
+            return { transform: "none", scale: "1", opacity: "0", transition: PLATE_FADE };
         return {
             transform: originFrame(from.value, rest.value, p),
             transformOrigin: "50% 50%",
             scale: "1",
             opacity: String(1 - p),
-            transition: "none",
+            transition: PLATE_FADE,
         };
     }
     return {
         transform: "none",
         scale: String(1 - 0.05 * p),
         opacity: String(1 - p),
-        transition: "none",
+        transition: PLATE_FADE,
     };
 });
 
@@ -399,6 +410,7 @@ const contentClass = computed(() =>
              for. `sheet/SheetContent.vue` composes the same scrim and passes none. -->
         <ModalOverlay
             veil
+            :weight="props.scrim"
             :opacity="scrimAlpha"
             :force-mount="scrimForceMount"
             :layer="layer.index.value"
@@ -416,6 +428,7 @@ const contentClass = computed(() =>
             :class="contentClass"
             :style="contentStyle"
             :data-surface="props.surface"
+            :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
             data-slot="dialog-content"
             @close-auto-focus="onCloseAutoFocus"
             :data-dismiss="props.dismiss"

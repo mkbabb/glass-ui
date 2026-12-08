@@ -69,6 +69,13 @@ export function sheetEntryShear(placement: SidePlacement, p: number): string {
 }
 
 /**
+ * The plate's transition while its spring drives it: the legs a change of the scrim's
+ * weight moves on the plate, on the scrim's clock (`--_plate-fade`, dialog/styles.css), and
+ * nothing else, so the spring's inline values stay the sole source of the motion.
+ */
+export const PLATE_FADE = "var(--_plate-fade)";
+
+/**
  * Scrim opacity synced to the surface position: 1 at open (p=0), 0 at dismissed
  * (p=1). Clamped so the spring overshoot (p<0 or p>1) never pushes opacity out of
  * [0,1]. Reads the SAME live scalar as the surface → no desync through an interrupt.

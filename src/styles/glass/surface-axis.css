@@ -28,6 +28,20 @@
    Cascade: `@layer components`, @import-ed AFTER ladder.css so the attr rules
    (specificity 0-1-0, equal to the `.glass-*` classes) win by source order over
    the base rung's border/box-shadow. */
+
+/* The light glass sheet's muted inks (below), registered so a change of the scrim's weight
+   interpolates them instead of swapping them. Each is the sheet's own, so neither inherits. */
+@property --_plate-muted {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: transparent;
+}
+@property --_plate-muted-strong {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: transparent;
+}
+
 @layer components {
     /* (the unscoped `[data-grain="false"]::after` kill is RETIRED with the grain
        register it disabled — K1. It was an ATTRIBUTE-VALUE selector on a string
@@ -123,6 +137,20 @@
     :where([data-plate="firm"], [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
         --muted-foreground: hsl(28 25% 22%);
         --muted-foreground-strong: var(--muted-foreground);
+    }
+    /* So does a light glass sheet under the strong scrim (sheet/styles.css). The weight can
+       change on an open sheet, so its two muted inks ride registered carriers, which the
+       content tweens on the scrim's clock (dialog/styles.css): the on-glass inks the floating
+       rung gives at any other weight, the seat under `strong`. */
+    :where([data-slot="sheet-content"][data-surface="glass"]:not(.dark *)) {
+        --_plate-muted: var(--on-glass-muted);
+        --_plate-muted-strong: var(--on-glass-muted-strong);
+        --muted-foreground: var(--_plate-muted);
+        --muted-foreground-strong: var(--_plate-muted-strong);
+    }
+    :where([data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
+        --_plate-muted: hsl(28 25% 22%);
+        --_plate-muted-strong: hsl(28 25% 22%);
     }
     :where(.dark [data-plate="firm"]) {
         --muted-foreground: var(--on-glass-muted-strong);
