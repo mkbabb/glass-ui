@@ -3,6 +3,19 @@
 `@mkbabb/glass-ui/dialog` and `@mkbabb/glass-ui/sheet`: the modal plate and the edge
 sheet. Both are reka's dialog underneath, and share what this page describes.
 
+## A title for screen readers only
+
+`ariaLabel` on `DialogContent` or `SheetContent` names the surface when it shows no
+`DialogTitle`: it renders a title only a screen reader reads, and the surface is labelled
+by it. Render one or the other, never both: given both, the surface has two titles under
+one id, and the dev build warns.
+
+```vue
+<SheetContent side="right" aria-label="Layers">
+    <LayerList />
+</SheetContent>
+```
+
 ## The scrim's weight
 
 `scrim` on `DialogContent`, `SheetContent` and `CommandDialog` sets how heavily a modal

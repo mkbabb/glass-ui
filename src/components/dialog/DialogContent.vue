@@ -12,6 +12,7 @@ import {
     DialogClose as RekaDialogClose,
     DialogContent as RekaDialogContent,
     DialogPortal as RekaDialogPortal,
+    DialogTitle as RekaDialogTitle,
     useForwardPropsEmits,
 } from "reka-ui";
 import { cn } from "../_shared/class-names";
@@ -35,6 +36,7 @@ import {
     useOverlayOutside,
 } from "../_shared/overlay";
 import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
+import { warnTitleBeside } from "../_shared/overlay/title";
 import { useDialogRoot, useShadowModal } from "../_shared/overlay/shadow-modal";
 import type { DismissableContentEmits } from "../_shared/interaction";
 
@@ -64,6 +66,11 @@ export interface DialogContentProps {
     dismiss?: DialogDismiss;
     /** How heavily the scrim dims the page behind a modal Dialog. */
     scrim?: DialogScrim;
+    /**
+     * A title for screen readers only: the surface's accessible name when it shows no
+     * `DialogTitle` of its own. Render one or the other, never both.
+     */
+    ariaLabel?: string;
 }
 
 defineOptions({ inheritAttrs: false });
@@ -84,6 +91,7 @@ const delegatedProps = computed(() => {
         scroll: _sl,
         dismiss: _di,
         scrim: _sc,
+        ariaLabel: _al,
         // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
         // spring's mount-hold survives reka's logical close — never forwarded, or the
         // passthrough would clobber the hold.
@@ -134,6 +142,8 @@ function restRect(el: HTMLElement): Box | null {
 }
 
 const contentAnchorEl = ref<HTMLElement | null>(null);
+// Render one title or the other: the dev build names a DialogTitle drawn beside `ariaLabel`.
+if (import.meta.env.DEV) warnTitleBeside("DialogContent", () => props.ariaLabel, contentAnchorEl);
 const resolveContentEl = (): HTMLElement | null =>
     (contentAnchorEl.value?.closest(
         '[data-slot="dialog-content"]',
@@ -443,6 +453,9 @@ const contentClass = computed(() =>
             <!-- Hidden anchor — the focus-handoff watch resolves the live content root
                  via `closest`, never a Presence-transient `$el`. -->
             <span ref="contentAnchorEl" hidden />
+            <RekaDialogTitle v-if="props.ariaLabel" class="sr-only">{{
+                props.ariaLabel
+            }}</RekaDialogTitle>
             <!-- DOM-FIRST. The ✕ was reachable last by Tab while reading first visually;
                  it is authored first so tab order, DOM order and visual order agree. -->
             <!-- The glyph is inline, not an icon-package import. It is two strokes, it

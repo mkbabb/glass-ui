@@ -4,6 +4,7 @@ import {
     DialogClose as RekaDialogClose,
     DialogContent as RekaDialogContent,
     DialogPortal as RekaDialogPortal,
+    DialogTitle as RekaDialogTitle,
     useForwardPropsEmits,
 } from "reka-ui";
 import { cn } from "../_shared/class-names";
@@ -23,6 +24,7 @@ import {
     useOverlayOutside,
 } from "../_shared/overlay";
 import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
+import { warnTitleBeside } from "../_shared/overlay/title";
 import { useDialogRoot, useShadowModal } from "../_shared/overlay/shadow-modal";
 import {
     PLATE_FADE,
@@ -60,6 +62,11 @@ export interface SheetContentProps {
     scroll?: boolean;
     /** How heavily the scrim dims the page behind a modal sheet. */
     scrim?: DialogScrim;
+    /**
+     * A title for screen readers only: the surface's accessible name when it shows no
+     * `DialogTitle` of its own. Render one or the other, never both.
+     */
+    ariaLabel?: string;
 }
 
 defineOptions({ inheritAttrs: false });
@@ -86,6 +93,7 @@ const delegatedProps = computed(() => {
         detents: _dt,
         detent: _dv,
         scrim: _sc,
+        ariaLabel: _al,
         // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
         // spring's mount-hold survives reka's logical close — never forwarded, or the
         // passthrough would clobber the hold.
@@ -357,6 +365,8 @@ function onGripKeydown(event: KeyboardEvent) {
 // trap still holds it and pulls a focus moved out straight back in. By then focus is
 // still in the sheet, or on `<body>` if the inert sheet has already dropped it.
 const contentAnchorEl = ref<HTMLElement | null>(null);
+// Render one title or the other: the dev build names a DialogTitle drawn beside `ariaLabel`.
+if (import.meta.env.DEV) warnTitleBeside("SheetContent", () => props.ariaLabel, contentAnchorEl);
 const resolveContentEl = (): HTMLElement | null =>
     (contentAnchorEl.value?.closest(
         '[data-slot="sheet-content"]',
@@ -563,6 +573,9 @@ const contentStyle = computed<CSSProperties>(() => ({
                 <!-- Hidden anchor — the focus-handoff watch resolves the live content root
                      via `closest`, never a Presence-transient `$el`. -->
                 <span ref="contentAnchorEl" hidden />
+                <RekaDialogTitle v-if="props.ariaLabel" class="sr-only">{{
+                    props.ariaLabel
+                }}</RekaDialogTitle>
                 <!-- THE ✕ — the fifth of the merge's five affordances, and it is the
                      SIBLING'S control, not a second one: the 44px target, the inset
                      capsule, the hover/press split and the focus ring are authored once in
