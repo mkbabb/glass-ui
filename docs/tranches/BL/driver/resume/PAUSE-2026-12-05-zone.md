@@ -388,3 +388,12 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - **21:03, resumed** from its run id (`wf_9afbe828-dce`, task `wks0xkk13`), with a resume line for land1122-build-1. The line adds the theme-toggle row and tells the seat to read its partial work and continue. The desk has its stopgap and the routing.
 - **23:03, the 11.2.2 landing was stopped a second time** (`wks0xkk13`). It had ten commits on release/11.2.2 (`57e24e864` to `60c5e9a48`) and was waiting on its WebKit batch. The owner's 21:25 note, relayed by the desk at about 23:00, changes the centring's end rule: the run rests flush at its ends with no end room (`audit/INBOUND.md`).
   - **23:03, resumed** from its run id (`whhxya04l`), with a new resume line for land1122-build-1. It removes the end room in new commits and re-reads the witnesses at six widths and two pixel ratios. The desk has the ruling.
+- **The tenth dock pass closed** (`wf_9e2fef20-1af`, 2026-12-08 at about 04:11).
+  - **The measure** ran 19:59 to 00:40 with no refusal (187 runs) and covered every cell and plant. It says NOT READY: code lines 5,771 against 4,741, G-16 at +2,478 B, and names at 80. Five gate lines have no biting plant, and the WebKit probe rows are void by RU-150. v11.2.1, dock-linger and dock-1112 are not merged. The commits on bl/dock/wi8 are pushed (`413bf02d4`).
+  - **verify-10** holds the NOT READY claim and refutes ten of the measure's claims, each by name (`design/dock/wi8/verify-10.md`).
+- **04:16, the tenth rulings** (`dock-rulings-10.js`, `wf_f86653a4-2f3`) launched in its seat, with the same shape as the ninth: rule, three challenges, a fold and a completeness check, all Opus. It rules RU-189 onward, covering:
+  - verify-10's refutations and the budget (verify reads 108 of capsule.css's lines as computing from variables nothing writes);
+  - a second M0 over v11.2.2, with dock-linger and dock-1112;
+  - the owner's three dock words of 2026-12-07, with the phone's seat size as the redesign's part;
+  - the unbitten gates, and G-14's new failures.
+- Glass holds 3: the 11.2.2 landing, T-17 and the tenth rulings. The desk holds 3.

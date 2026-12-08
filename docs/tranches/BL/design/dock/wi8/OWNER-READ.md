@@ -146,12 +146,21 @@ The ninth build is the eighth with this round's rulings built in. It was measure
 - **A page that uses the dock loads 299 bytes more than on 11.1.0** (104,596 bytes compressed against 104,297), where the budget is no more than 11.1.0. Against 11.0.2 it is 1,965 bytes more (102,631).
 - **Opening a dock still costs a few more layout passes than allowed** in 10 of 32 first frames, and three times a figure dock forces one more in the frames after. Landing a fold or an open costs nothing extra, and a page of 18 docks forces one layout in its first frame, within its bound.
 - **One of 11.0.2's own tests fails, in both browsers.** In 11.0.2 a moving dock's current button shows the page behind it through its own small glass. This build took that away when it removed the segmented control's second channel inside the dock, and the rule that removed it and the rule that no published fix may be lost disagree. It needs a decision.
-- **Three more of the older releases' tests that 11.1.0 passes fail here**: a cockpit dock at phone width paints a sliver of a button past its round end while its row scrolls (both browsers), and a dock whose input layer is taller than one row rests with a corner 5 px short of round under touch (both browsers).
-- **Some buttons still jump instead of gliding.** When a word button's label gets shorter, the button beside it jumps about 106 px in one frame. When a button is added or removed, two buttons overlap by about 3.5 px while the row makes room (16 px with reduced motion), and in one change of the dock's regions a button jumps 15 px. In WebKit, when one face of the dock gives way to another, the leaving face moves 0.55 to 1.9 px in its first frame on six of the swaps, where it should hold still; and a wide dock at phone width starts its fold 71 to 78 ms after the tap, where 34 is allowed.
+- **Two more of the older releases' tests that 11.1.0 passes fail here**: a cockpit dock at phone width paints a sliver of a button past its round end while its row scrolls (both browsers), and a dock whose input layer is taller than one row rests with a corner 5 px short of round under touch (both browsers).
+- **Some buttons still jump instead of gliding.** When a word button's label gets shorter, that button's own end steps about 106 px in one frame while its word swaps; the button beside it glides. When a button is added or removed, two buttons overlap by about 3.5 px while the row makes room (16 px with reduced motion), and in one change of the dock's regions a button jumps 15 px. In WebKit, when one face of the dock gives way to another, the leaving face moves 0.55 to 1.9 px in its first frame on six of the swaps, where it should hold still; and a wide dock at phone width starts its fold 71 to 78 ms after the tap, where 34 is allowed.
 - **A few names and highlights read under the floors.** In dark on the warm figure page, dials's selected 5Y and Lin read 4.48 and 4.36 to 1, under the 4.5 floor for words and under today's 7.69 and 7.56. In light, the action row's highlight on Format stands 1.196 to 1 off the dock, where 1.2 is needed. The loose control's current fill stands 1.27 off the dock in dark, under today's 1.32 (1.25 against 1.27 in WebKit).
 - **A few docks are not quite round at the ends**: a crossfading dock's corner is 13 px short of a capsule, a dock with one tall row 4 px short, and a vertical dock folds 3 px off a circle.
 - **atlas's figure dock in the head row** works as atlas asked when the folded dock shows its icon directly: none of the title is covered, and nothing moves when it opens. With a 44 px handle around the icon, as atlas's figure docks have today, it folds 74 px wide instead of 52 and covers part of the title.
-- **Most of the faults we plant to show a test can fail are caught**, in every browser they are meant for. Four are not: rounding the inner corners where the dock's regions meet changes pixels and no test notices; removing the dock's memory of how its row fits changes nothing a test reads; and two small unit tests miss a fault their browser tests catch (when a finger's lift starts the pause, and the current-page mark's glide).
+- **Most of the faults we plant to show a test can fail are caught**, in every browser they are meant for. These were not caught where they were read:
+  - rounding the inner corners where the dock's regions meet changes pixels and no test notices;
+  - removing the dock's memory of how its row fits changes nothing a test reads;
+  - two small unit tests miss a fault their browser tests catch (when a finger's lift starts the pause, and the current-page mark's glide);
+  - removing the cut between neighbouring buttons passes the older test we restated, which now checks that each region stays in its lane; another planted fault fails that test;
+  - Chromium does not notice the touch fix's removal, since the fault it cures was WebKit's;
+  - Chromium's keyboard test misses the overflow fault, which its press test catches;
+  - in WebKit another planted fault catches the older releases' corner tests, and this one is caught in both browsers by the check that content stays inside the outline.
+
+*Corrected on 7 December: two older tests, not three; which button jumps when a word gets shorter; and every planted fault that was not caught where it was read.*
 
 In WebKit the morning's frames came 17 ms apart instead of the 10 they came at before, so a test that reads the first frame after a tap read a little later there. The WebKit tests that failed were read again at 10 ms: the ones about a missing face for one frame and the reduced-motion folds pass, and the ones above stay.
 
@@ -219,3 +228,125 @@ Your questions with strips from this build. Each has a default, and the work goe
 22. **The dock's code.** It is 5,180 lines against 11.1.0's 4,741, 439 more. The list of what could still go is in `MEASURE-9.md`: about 33 lines rewritten shorter with nothing you'd see, and the rest each a behaviour a ruling or a site asked for (nothing changing in a single frame, daraksha's fission seat, 11.1.0's long press, and others). With all of it removed the dock would still be about 92 lines over. Your apps could delete 425 lines of their own with 11.2.0 (their holds, folds and the controls seat), which would leave the two together 14 lines over 11.1.0.
 
     Default: keep every behaviour. The release waits until the count is met, or until you name what to drop, or let the apps' deletions count against the dock's growth.
+
+## Added 2026-12-07, after the tenth build was measured
+
+The tenth build carries this round's rulings, on top of 11.2.0's dock. It was measured on one build in two browsers. Chromium is where the glass's blur can be judged. Headless WebKit without blur is the other browser we can run here, and it is not what Safari shows.
+
+The measure stopped once and then finished. At 19:34 on 7 December the Mac's disk fell below the free space our test runs need, and the runs stopped there. Once space was freed, the same build was made again, file for file, and the rest was read from 19:59 to 00:40 on 8 December. Every test of the dock was read in both browsers, along with the older releases' tests, the word-contrast cells, the size, the code count and every fault we plant to show a test can fail. 11.2.1 was published during the day and is not in this build.
+
+It isn't ready to become 11.3.0. These stand in the way:
+
+- **The dock's code is 1,030 lines over its budget**: 5,771 against 11.1.0's 4,741. Of the lines added since 11.1.0, 706 came with the published 11.1.1 to 11.2.0 and 1,737 with the redesign. Your apps could delete 425 lines of their own once it lands.
+- **A page that uses the dock loads 2,478 bytes more than on 11.1.0** (106,775 compressed against 104,297), and 4,144 more than on 11.0.2. It loads 4,879 bytes less than on 11.2.0.
+- **Two names over the budget**: 80 names a site can use, where the budget is 78. The two are 11.2.0's `hoverIntent` and `#capsule`.
+- **Opening or folding a dock still does extra layout work in its first frame**, on every dock. With the processor slowed four times, a figure dock's segmented control forces one more layout in the next two frames on 5 of 40 opens. Landing costs nothing extra, and a page of 18 docks forces one layout in its first frame.
+- **Some buttons still jump or overlap.**
+  - When a word button's label changes width, its highlight takes the new width in one frame and overlaps the next button by about 21 px.
+  - With reduced motion, a button added or removed overlaps its neighbour by 14 px. In a dock with one wide button, the overlap is 12 px.
+  - In three region changes, the gap a closing region leaves holds at 48 to 52 px.
+  - On three swaps, the face that leaves moves up to 1 px in its first frame, where it should hold still.
+- **A second quick reach falls short.** Pressed toward a far button twice, the dock's second glide lasts 92 ms and stops 24 px short. A change of target lasts 150 ms. Both should take at least 167 ms.
+- **A few docks are not round enough.**
+  - A folded vertical dock is 64 px square on a desktop and 68 on a phone, where 56 and 60 are wanted.
+  - A dock with one tall row rests with a 28 px corner where half its height is 32.
+  - A tall input layer rests at 30 where 35 is wanted, and speedtest's result strip reads square.
+  - The corner for a dock taller than one row waits on your answer to question 25.
+- **Ten of the older releases' tests fail here and pass on master:**
+  - a menu item's icon gap inside a dock trigger (0 against 4 px), in all four test set-ups;
+  - the tall input layer's corner under touch;
+  - a press shown by colour under reduced motion;
+  - in WebKit, a trigger's corner at desktop width.
+- **The loose control's current highlight** stands 1.28 to 1 off the dock in dark, under today's 1.32 (1.25 against 1.27 in WebKit).
+- **Three lines 11.2.0's capsule brought** still scale the dock's plate mid-movement and read the old size values, which the redesign removed everywhere else.
+- **Two selected names in dark stay under the floor for words** on the warm figure page: Reports at 4.24 and Lin at 4.37 (question 21).
+- **WebKit's frame-by-frame tests could not be judged.** Its frames came 15 to 18 ms apart, too coarse for our rule, so the glide tests count in Chromium only.
+- **Some planted faults are not caught.** Of the faults we plant to show a test can fail, Chromium catches 48 of 55 and WebKit 26 of 51; 19 more in WebKit show only on frames too coarse to count.
+  - With the touch fixes for menus and sheets taken out, WebKit's touch tests still pass, so they cannot show those fixes work.
+  - With the rule that sizes a folded dock's glyph taken out, the glyph shrinks from 36 px to 24 and no test fails.
+  - With the fix that stops a row that fits from scrolling taken out, a press still moves nothing in Chromium, where last round's moved 4 px.
+  - With the hold on a dock's fixed edge taken out, the edge still holds on the build, so its test cannot fail as written.
+  - The fault for a selected button's fill no longer has a place in the code to go.
+
+These read well, in both browsers unless named:
+- A dock folds 6 s after you leave, and a controls dock 3 s.
+- A held finger keeps a dock open until the lift.
+- A dock with nothing to show folded rests open under touch, while its own `collapse()` still folds it.
+- keyframes's Play stays still, 0 px, as its dock opens and folds (in Chromium; WebKit's frames were too coarse to count).
+- atlas's head-row dock folds to 52 by 52 at phone and desktop widths and covers none of the title, the legend or the plot.
+- Picking a page in Home Assistant's form changes no width.
+- daraksha's selected ring is whole on every frame where it shows.
+- The dark dock blurs 11.2 px beside the light dock's 16.
+- Every unit test passes.
+- The older releases' tests on corners, on content staying inside the dock as it opens, on the current button carrying no glass of its own, and on layout work while folding each catch their planted fault in every test set-up they run in.
+
+Your questions with strips from this build. Each has a default, and the work goes on with it unless you say otherwise.
+
+5. **A folded card or rounded dock.** The card, the rounded dock and the pill each fold to a circle 56 px across with a 28 px corner. Open, they keep 24, 16 and 28.
+
+    ![a folded card and rounded dock](fold/strip-q5-10.chromium.png)
+
+    Default: a circle for a folded card or rounded dock.
+
+10. **A firmer dock.** In dark the dock takes the third of five steps and stands 1.44 to 1 off the warm figure page, where today's stands 1.01. On daraksha's near-black ground it stands 1.08, and in light 1.31. Picked by the readings, the rule meets no step on every dock: at the third, the round dock and the transport let a little more of the dark grid through than the light dock lets of the white one.
+
+    ![a firmer dock, on the grid page](fold/strip-q10-grid-10.chromium.png)
+
+    Also `fold/strip-q10-field-10.chromium.png` and `fold/strip-q10-daraksha-10.chromium.png`.
+    Default: the third of five in dark, with its blur; the first in light.
+
+12. **Delete what no site uses.** 80 names a site can use, against 11.1.0's 80: 17 added and 17 deleted.
+
+    ![the names](fold/strip-q12-names-10.png)
+
+    Default: delete them in the dock release.
+
+14. **A dock that sits in a row with other things.** On this build atlas's figure dock, left in a row, pushes its legend 33 px in one frame as it opens and again as it folds. atlas has moved its figure docks to the head row, where nothing moves.
+
+    ![a dock in a row](fold/strip-q14-10.chromium.png)
+
+    Default: no change in the dock release.
+
+18. **How a hovered icon differs from the current page's.** Home hovered beside the current Reports, at 5, 6.5, 8 and 10 %. At 5 % they stand 1.11 apart in light and 1.13 in dark; at 6.5 %, 1.08 and 1.09; at 8 %, 1.05 and 1.06.
+
+    ![hover strengths](fold/strip-q18-10.chromium.png)
+
+    Default: 6.5 % in light and 5 % in dark, the current page 10 %.
+
+19. **A dialog opened from the dock.** A press on the dimmed page closes the dialog, and the dock stays open for its usual pause, folding and landing 6.4 s later. A press outside a menu closes the menu and the dock together.
+
+    ![a dialog and a menu](fold/strip-q19-10.chromium.png)
+
+    Also `fold/strip-q19-10.webkit.png`, in headless WebKit without blur, with the same timing.
+
+    Default: yes.
+
+20. **The controls dock on a desktop.** With four controls it rests folded at 1440 and at 390, opens under the pointer, and folds again 3.0 s after the pointer leaves. With one control it is that control.
+
+    ![the controls dock](fold/strip-q20-10.chromium.png)
+
+    Also `fold/strip-q20-10.webkit.png`, in headless WebKit without blur, where it folds 3.1 s after the pointer leaves.
+
+    Default: yes, with icons at half the button.
+
+21. **The selected tab in dark.** On the warm figure page the selected Reports reads 4.26 to 1 on its highlight, above today's 3.26 and under the 4.5 floor. dials's 5Y reads 4.51 (today's 7.69). On the dark grid page Reports reads 10.33. In the word-contrast cells Reports reads 4.24 and dials's Lin 4.37. A fainter highlight of 9 % leaves both under 4.5, and 8 % brings both to 4.5. At 8 % in light the highlights fall under the 1.2 they need, so the step would be for dark only.
+
+    ![the selected tab in dark](fold/strip-q21-10.chromium.png)
+
+    Default: the current page at 10 % in both themes, the names that fall under 4.5 named in the README.
+
+23. **A hovered icon against the current page's, in light.** This build's 6.5 % hover beside 5 %. At 6.5 % a hover stands 1.06 to 1.09 from the current page and 1.14 to 1.15 off the dock. At 5 % it stands 1.09 to 1.13 from the current page and 1.11 off the dock.
+
+    ![hover against the current page](fold/strip-q23-10.chromium.png)
+
+    Default: as built, 6.5 % in light and 5 % in dark.
+
+25. **A dock taller than one row.** The tall dock as built is 255 by 108 with a 28 px corner, a one-row dock's corner. Beside it is the stadium you saw under question 5, 307 by 108 with a 54 px corner and its content padded in. The crossfading dock's two-line face is 101 by 82 at 28, against 127 by 82 at 41.
+
+    ![a dock taller than one row](fold/strip-q25-10.chromium.png)
+
+    Default: the one-row corner.
+
+26. **The dock's size.** The code is 5,771 lines against 11.1.0's 4,741, and a page loads 106,775 bytes against 104,297. The list of behaviours, with who asked for each, is in `MEASURE-10.md`. Your apps' 425 deletable lines are listed beside it.
+
+    Default: keep every behaviour. The release waits until the count is met, or until you name what to drop.

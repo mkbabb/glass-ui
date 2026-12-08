@@ -497,7 +497,7 @@
         "measure-10": "RESUME (orchestrator, 2026-12-07 19:55): your previous attempt stopped at 19:34:47 on the guard's disk refusal (31 GB free against its 40 GB line). It had read 13 of 53 plants in Chromium and left 91 queue items unread in harness/m10m/q/run1. The flag cleared at 19:54:37, at 73 GB free. Read part M of MEASURE-10.md, your tenth OWNER-READ section and your logs first, and keep every reading that stands. Remove STOP. Rebuild dist-m10 from the same tip, fd6dc77cc, and check that the tree's src equals it with nothing planted. Then read the 91 items and the remaining plants under the guard as before. Do not merge v11.2.1, dock-linger or dock-1112; that merge belongs to the 11.3.0 build seat, and this measure reads fd6dc77cc. Update part M and the tenth OWNER-READ section in place, keeping the stop as history, and push the logs. Return measured=true when every cell is read. If the guard refuses again, stop as before. The superseded spool and batch files may stay; list them in part M."
       }
     },
-    "state": "measure-10 stopped 19:34:47 on the disk refusal (13 of 53 plants, 91 items unread); resumed 2026-12-07 19:54 from its run id with a measure-10 resume line (harness and source from cache)"
+    "state": "closed 2026-12-08 ~04:11: measure complete, NOT READY (code lines 5,771 vs 4,741; G-16 +2,478 B; names 80; gates without biting plants; WebKit probe rows void); verify-10: the NOT READY claim holds, ten claims refuted"
   },
   "bl-m1-api.js": {
     "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-m1-api.js",
@@ -615,5 +615,13 @@
       }
     },
     "state": "stopped 23:03 at its WebKit batch with ten commits (57e24e864..60c5e9a48); resumed 23:03 from its run id with the end rule changed (clamp at the ends, no end room)"
+  },
+  "dock-rulings-10.js": {
+    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-rulings-10.js",
+    "launched": "2026-12-08 04:16",
+    "runId": "wf_f86653a4-2f3",
+    "taskId": "wlmob7eun",
+    "args": {},
+    "state": "running"
   }
 }
