@@ -177,7 +177,8 @@ export function mount(name: Scene, dark: boolean, mode: Mode = "trigger"): void 
         else if (mode === "mounted") {
             open.value = true;
             shown.value = true;
-        } else open.value = true;
+        } else if (mode === "trigger") q('[data-testid="trigger"]')!.click();
+        else open.value = true;
     };
     if (mode !== "together") app.mount(at);
 }
