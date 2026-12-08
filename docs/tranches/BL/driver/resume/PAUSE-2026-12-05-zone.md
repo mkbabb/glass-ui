@@ -421,3 +421,12 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - **07:39 and 07:40, both seats hit the account's 5-hour usage limit** ("resets 8:50am"). Each seat file's last line is the limit text, and the journals show `started` with no result. Neither workflow resumed on its own after the reset; I found them at 09:30.
   - The 11.3.0 landing had committed ten rows on release/11.3.0 (to `cb0f99c1d`) and left the dev-warning gate uncommitted in the worktree. The eleventh pass's harness had committed H1 (`eadaa3e4e`).
   - **09:31, both stopped (TaskStop) and resumed** from their run ids with a resume line each: landing `wz5o5atcy`, pass `w00q9zstj`. Each line tells the seat to keep its partial work, never reset or stash, and continue.
+- **About 11:55, the eleventh pass's harness returned `measured=false`.** H1 to H8 are built and read, pushed to `e9e4f2cf0`, and part H of MEASURE-11.md is written. Fourteen sub-cells are not built, so the driver stopped before the source seat.
+  - **Readings that matter:**
+    - On the tip, the invitation form leaves 7.5 to 28.5 px of plate beside the end seats and shows an even count, 4, at 430 and 440. No seat rests cut except with four capsule seats at 360. v11.2.2 cuts the neighbours at every phone width.
+    - The open dock sits 6 px from the right edge.
+    - RU-192's zero-scale hypothesis is false.
+    - `:493` fails on v11.2.2's own build, which is ask 10's case and needs an 11.2.x row.
+    - The fit memory can go.
+  - **11:57, resumed** (`wximbv84b`) with a second resume line: build the eleven sub-cells that can be built on the tip. The three that need the merged tree (the press settle, the strips, the counts) are the measure seat's by RULINGS-10's order, and do not block `measured=true`. A cell that cannot be built after a real attempt is printed with its reason.
+- **Ask 10's case, `release-11-0-2.spec.ts:493` (the edge colour), fails on v11.2.2's own build** in both engines. ORCH-LINES-10 item 10 gives it an 11.2.x row, booked for an 11.2.3 lane when a seat frees, after reading whether a later published change explains it.
