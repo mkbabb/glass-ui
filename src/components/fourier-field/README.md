@@ -39,6 +39,20 @@ There is one renderer. Where WebGPU is absent the field reports the failure thro
 `rendererStatus` and paints nothing — a blank stage you can ask about, never a lookalike
 drawn by a different machine.
 
+A field that cannot paint says so twice: its host carries `data-unpainted`, and it sends
+`unpainted` with the renderer's status (its `error` names the cause). A page can put a word
+over the blank stage with either:
+
+```vue
+<FourierField @unpainted="needsWebGPU = true" />
+```
+
+```css
+.stage:has(.fourier-field[data-unpainted])::after {
+    content: "This drawing needs WebGPU.";
+}
+```
+
 ## Accessibility
 
 Interactive, the host is the transport: `role="slider"` over the loop parameter, with
