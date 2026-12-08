@@ -1,0 +1,57 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1122
+
+ ❯ tests/components/custom/dock/run-press.browser.test.ts (6 tests | 2 failed) 12265ms
+     × a press held 120 ms while the run glides holds it, and chooses the seat it was made on 1948ms
+     × a press held 120 ms while the run glides holds it, and chooses the seat it was made on 1941ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/run-press.browser.test.ts > motion no-preference > a press held 120 ms while the run glides holds it, and chooses the seat it was made on
+AssertionError: seat 2 under the pointer at the down: 31 to 55, the pointer at 56: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ onRun.layers tests/components/custom/dock/run-press.browser.test.ts:215:120
+    213|             expect(down.pos - from.pos, `the run is gliding at the dow…
+    214|             expect(Math.abs(down.centres[OPEN + 3]!) > 1 && down.pos <…
+    215|             expect(dl <= x && x <= dr, `seat ${k} under the pointer at…
+       |                                                                                                                        ^
+    216|             expect(Math.abs(held.pos - down.pos), "the run holds still…
+    217|             expect(clicks, "the click lands on the pressed seat").toEq…
+ ❯ onRun tests/components/custom/dock/run-press.browser.test.ts:118:9
+ ❯ tests/components/custom/dock/run-press.browser.test.ts:176:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/run-press.browser.test.ts > motion reduce > a press held 120 ms while the run glides holds it, and chooses the seat it was made on
+AssertionError: seat 2 under the pointer at the down: 38 to 62, the pointer at 63: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ onRun.layers tests/components/custom/dock/run-press.browser.test.ts:215:120
+    213|             expect(down.pos - from.pos, `the run is gliding at the dow…
+    214|             expect(Math.abs(down.centres[OPEN + 3]!) > 1 && down.pos <…
+    215|             expect(dl <= x && x <= dr, `seat ${k} under the pointer at…
+       |                                                                                                                        ^
+    216|             expect(Math.abs(held.pos - down.pos), "the run holds still…
+    217|             expect(clicks, "the click lands on the pressed seat").toEq…
+ ❯ onRun tests/components/custom/dock/run-press.browser.test.ts:118:9
+ ❯ tests/components/custom/dock/run-press.browser.test.ts:176:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  05:31:03
+   Duration  12.72s (transform 28ms, setup 42ms, import 183ms, tests 12.26s, environment 119ms)
+

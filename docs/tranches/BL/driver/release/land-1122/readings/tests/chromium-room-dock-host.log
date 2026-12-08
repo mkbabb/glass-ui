@@ -1,0 +1,67 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1122/trees/t
+
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts (20 tests | 6 failed) 44032ms
+     × opens flush on page 1 at its start 753ms
+     × opens flush on page 6 at its end 762ms
+     × rests a page between centred, and goes flush to each end as aria-current moves there 2056ms
+     × opens flush on page 1 at its start 751ms
+     × opens flush on page 6 at its end 744ms
+     × rests a page between centred, and goes flush to each end as aria-current moves there 2049ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (page root) > opens flush on page 1 at its start
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (shadow root) > opens flush on page 1 at its start
+AssertionError: {"pos":38,"max":315,"reserve":4,"gap":8,"offset":-0.5,"start":23.5,"end":-23.5,"firstWhole":true,"lastWhole":false,"beside":[null,16.5],"lead":0,"trail":1}: expected 38 to be less than or equal to 1
+ ❯ expectStart tests/components/custom/dock/dock-host.browser.test.ts:221:24
+    219|     const why = JSON.stringify(r);
+    220|     expect(r.max, "the run scrolls").toBeGreaterThan(1);
+    221|     expect(r.pos, why).toBeLessThanOrEqual(1);
+       |                        ^
+    222|     expect(r.firstWhole, why).toBe(true);
+    223|     expect(Math.abs(r.start - r.reserve), why).toBeLessThanOrEqual(1);
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:245:34
+ ❯ onPage tests/components/custom/dock/dock-host.browser.test.ts:92:9
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:242:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (page root) > opens flush on page 6 at its end
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (shadow root) > opens flush on page 6 at its end
+AssertionError: {"pos":278,"max":315,"reserve":4,"gap":8,"offset":-0.5,"start":-24.5,"end":24.5,"firstWhole":false,"lastWhole":true,"beside":[15.5,null],"lead":1,"trail":0}: expected 278 to be greater than or equal to 314
+ ❯ expectEnd tests/components/custom/dock/dock-host.browser.test.ts:231:24
+    229|     const why = JSON.stringify(r);
+    230|     expect(r.max, "the run scrolls").toBeGreaterThan(1);
+    231|     expect(r.pos, why).toBeGreaterThanOrEqual(r.max - 1);
+       |                        ^
+    232|     expect(r.lastWhole, why).toBe(true);
+    233|     expect(Math.abs(r.end - r.reserve), why).toBeLessThanOrEqual(1);
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:246:18
+ ❯ onPage tests/components/custom/dock/dock-host.browser.test.ts:92:9
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:242:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (page root) > rests a page between centred, and goes flush to each end as aria-current moves there
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (shadow root) > rests a page between centred, and goes flush to each end as aria-current moves there
+AssertionError: {"pos":278,"max":315,"reserve":4,"gap":8,"offset":-0.5,"start":-24.5,"end":24.5,"firstWhole":false,"lastWhole":true,"beside":[15.5,null],"lead":1,"trail":0}: expected 278 to be greater than or equal to 314
+ ❯ expectEnd tests/components/custom/dock/dock-host.browser.test.ts:231:24
+    229|     const why = JSON.stringify(r);
+    230|     expect(r.max, "the run scrolls").toBeGreaterThan(1);
+    231|     expect(r.pos, why).toBeGreaterThanOrEqual(r.max - 1);
+       |                        ^
+    232|     expect(r.lastWhole, why).toBe(true);
+    233|     expect(Math.abs(r.end - r.reserve), why).toBeLessThanOrEqual(1);
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:267:17
+ ❯ onPage tests/components/custom/dock/dock-host.browser.test.ts:92:9
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:251:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 14 passed (20)
+   Start at  23:46:12
+   Duration  45.10s (transform 65ms, setup 69ms, import 525ms, tests 44.03s, environment 307ms)
+

@@ -1,0 +1,30 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1122/trees/t
+
+ ❯ tests/components/custom/dock/run-press.browser.test.ts (6 tests | 2 failed) 12328ms
+     × a key's focus on a seat the run cuts by a few pixels brings it to the middle 2090ms
+     × a key's focus on a seat the run cuts by a few pixels brings it to the middle 2104ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/run-press.browser.test.ts > motion no-preference > a key's focus on a seat the run cuts by a few pixels brings it to the middle
+ FAIL  tests/components/custom/dock/run-press.browser.test.ts > motion reduce > a key's focus on a seat the run cuts by a few pixels brings it to the middle
+AssertionError: seat 3 at 42: expected 42 to be less than or equal to 1
+ ❯ onRun.layers tests/components/custom/dock/run-press.browser.test.ts:232:86
+    230|             );
+    231|             expect(focused).toBe(OPEN);
+    232|             expect(Math.abs(r.centres[OPEN]!), `seat ${OPEN} at ${r.ce…
+       |                                                                                      ^
+    233|         }, { layers: 112, pitches: 1 });
+    234|     });
+ ❯ onRun tests/components/custom/dock/run-press.browser.test.ts:114:9
+ ❯ tests/components/custom/dock/run-press.browser.test.ts:199:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  00:24:54
+   Duration  13.00s (transform 36ms, setup 62ms, import 222ms, tests 12.33s, environment 180ms)
+

@@ -1,0 +1,43 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1122/trees/t
+
+ ❯ tests/components/custom/dock/run-press.browser.test.ts (6 tests | 2 failed) 11443ms
+     × a press held 120 ms while the run glides holds it, and chooses the seat it was made on 1842ms
+     × a press held 120 ms while the run glides holds it, and chooses the seat it was made on 1850ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/run-press.browser.test.ts > motion no-preference > a press held 120 ms while the run glides holds it, and chooses the seat it was made on
+AssertionError: the run holds still while the button is down: expected 75 to be less than or equal to 0.5
+ ❯ onRun.layers tests/components/custom/dock/run-press.browser.test.ts:229:98
+    227|             expect(Math.abs(down.centres[OPEN + 3]!) > 1 && downPos < …
+    228|             expect(k >= 0 && k < OPEN, `the button goes down on a seat…
+    229|             expect(Math.abs(held.pos - downPos), "the run holds still …
+       |                                                                                                  ^
+    230|             expect(clicks, "the click lands on the pressed seat").toEq…
+    231|             expect(after.current).toBe(k);
+ ❯ onRun tests/components/custom/dock/run-press.browser.test.ts:118:9
+ ❯ tests/components/custom/dock/run-press.browser.test.ts:176:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/run-press.browser.test.ts > motion reduce > a press held 120 ms while the run glides holds it, and chooses the seat it was made on
+AssertionError: the run holds still while the button is down: expected 84 to be less than or equal to 0.5
+ ❯ onRun.layers tests/components/custom/dock/run-press.browser.test.ts:229:98
+    227|             expect(Math.abs(down.centres[OPEN + 3]!) > 1 && downPos < …
+    228|             expect(k >= 0 && k < OPEN, `the button goes down on a seat…
+    229|             expect(Math.abs(held.pos - downPos), "the run holds still …
+       |                                                                                                  ^
+    230|             expect(clicks, "the click lands on the pressed seat").toEq…
+    231|             expect(after.current).toBe(k);
+ ❯ onRun tests/components/custom/dock/run-press.browser.test.ts:118:9
+ ❯ tests/components/custom/dock/run-press.browser.test.ts:176:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  05:36:17
+   Duration  11.97s (transform 33ms, setup 56ms, import 245ms, tests 11.44s, environment 121ms)
+

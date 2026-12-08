@@ -1,0 +1,100 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1122/trees/c1
+
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts (20 tests | 10 failed) 36892ms
+     × a theme turn pressed in the open dock leaves it open, at 1440 px 1889ms
+     × a theme turn pressed in the open dock leaves it open, at 390 px 1739ms
+     × focus on a capsule seat goes to the folded face when the dock folds (shadow root, Escape) 1814ms
+     × focus on a capsule seat goes to the folded face when the dock folds (shadow root, collapse()) 1761ms
+     × focus on a capsule seat goes to the folded face when the dock folds (shadow root, Escape) 1829ms
+     × focus on a capsule seat goes to the folded face when the dock folds (shadow root, collapse()) 1790ms
+     × opens flush on page 6 at its end 878ms
+     × rests a page between centred, and goes flush to each end as aria-current moves there 832ms
+     × opens flush on page 6 at its end 841ms
+     × rests a page between centred, and goes flush to each end as aria-current moves there 918ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > a theme turn pressed in the open dock leaves it open, at 1440 px
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > a theme turn pressed in the open dock leaves it open, at 390 px
+AssertionError: the dock stays open through the turn: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:145:91
+    143|             await page.waitForTimeout(300);
+    144|             await press(page);
+    145|             expect(await foldsWithin(page, 1600), "the dock stays open…
+       |                                                                                           ^
+    146|             expect(await dark(page)).toBe(true);
+    147|             await press(page);
+ ❯ onPage tests/components/custom/dock/dock-host.browser.test.ts:92:9
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:139:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > focus on a capsule seat goes to the folded face when the dock folds (shadow root, Escape)
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > focus on a capsule seat goes to the folded face when the dock folds (shadow root, collapse())
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > focus on a capsule seat goes to the folded face when the dock folds (shadow root, Escape)
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > focus on a capsule seat goes to the folded face when the dock folds (shadow root, collapse())
+AssertionError: focus is on the folded face: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:170:81
+    168|             await page.waitForTimeout(900);
+    169|             expect(await folded(page)).toBe(true);
+    170|             expect((await deepFocus(page)).face, "focus is on the fold…
+       |                                                                                 ^
+    171|         });
+    172|     });
+ ❯ onPage tests/components/custom/dock/dock-host.browser.test.ts:92:9
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:159:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (page root) > opens flush on page 6 at its end
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (shadow root) > opens flush on page 6 at its end
+AssertionError: {"pos":0,"max":221,"reserve":4,"gap":8,"offset":230.5,"start":4,"end":-25,"firstWhole":true,"lastWhole":false,"beside":[0,null],"lead":0,"trail":1}: expected 0 to be greater than or equal to 220
+ ❯ expectEnd tests/components/custom/dock/dock-host.browser.test.ts:231:24
+    229|     const why = JSON.stringify(r);
+    230|     expect(r.max, "the run scrolls").toBeGreaterThan(1);
+    231|     expect(r.pos, why).toBeGreaterThanOrEqual(r.max - 1);
+       |                        ^
+    232|     expect(r.lastWhole, why).toBe(true);
+    233|     expect(Math.abs(r.end - r.reserve), why).toBeLessThanOrEqual(1);
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:246:18
+ ❯ onPage tests/components/custom/dock/dock-host.browser.test.ts:92:9
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:242:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (page root) > rests a page between centred, and goes flush to each end as aria-current moves there
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (shadow root) > rests a page between centred, and goes flush to each end as aria-current moves there
+AssertionError: {"pos":0,"max":221,"reserve":4,"gap":8,"offset":86.5,"start":4,"end":-73,"firstWhole":true,"lastWhole":false,"beside":[40,0],"lead":0,"trail":1}: expected 0 to be greater than 1
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:255:32
+    253|             const r = await runRest(page);
+    254|             const why = JSON.stringify(r);
+    255|             expect(r.pos, why).toBeGreaterThan(1);
+       |                                ^
+    256|             expect(r.pos, why).toBeLessThan(r.max - 1);
+    257|             expect(Math.abs(r.offset), why).toBeLessThanOrEqual(1);
+ ❯ onPage tests/components/custom/dock/dock-host.browser.test.ts:92:9
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:251:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 10 passed (20)
+   Start at  04:18:18
+   Duration  37.78s (transform 36ms, setup 61ms, import 400ms, tests 36.89s, environment 278ms)
+

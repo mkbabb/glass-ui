@@ -1,0 +1,469 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1122/trees/c1
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts (88 tests | 19 failed) 184855ms
+     × no-preference: current 6 to 11, seat 7 pressed during the glide 2463ms
+     × no-preference: current 6 to 11, seat 8 pressed during the glide 2472ms
+     × no-preference: current 1 to 3, seat 2 pressed during the glide 2468ms
+     × reduce: current 6 to 11, seat 7 pressed during the glide 2400ms
+     × reduce: current 6 to 11, seat 8 pressed during the glide 2412ms
+     × reduce: current 6 to 2, seat 4 pressed during the glide 2408ms
+     × reduce: current 6 to 2, seat 5 pressed during the glide 2373ms
+     × reduce: current 1 to 6, seat 2 pressed during the glide 2422ms
+     × reduce: current 1 to 6, seat 3 pressed during the glide 2417ms
+     × reduce: current 1 to 4, seat 2 pressed during the glide 2420ms
+     × no-preference: current 6 to 11, seat 7 pressed during the glide 2481ms
+     × no-preference: current 1 to 4, seat 3 pressed during the glide 2461ms
+     × no-preference: current 1 to 3, seat 2 pressed during the glide 2456ms
+     × reduce: current 6 to 11, seat 7 pressed during the glide 2410ms
+     × reduce: current 6 to 11, seat 8 pressed during the glide 2398ms
+     × reduce: current 6 to 2, seat 5 pressed during the glide 2450ms
+     × reduce: current 1 to 6, seat 2 pressed during the glide 2401ms
+     × reduce: current 1 to 6, seat 3 pressed during the glide 2398ms
+     × reduce: current 1 to 4, seat 2 pressed during the glide 2409ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (page root) > no-preference: current 6 to 11, seat 7 pressed during the glide
+AssertionError: {"down":"8","up":null,"runMoved":0,"seatShift":-25.099999999999994,"clicks":[]}: expected [] to deeply equal [ 8 ]
+
+- Expected
++ Received
+
+- [
+-   8,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (page root) > no-preference: current 6 to 11, seat 8 pressed during the glide
+AssertionError: {"down":"9","up":"10","runMoved":0,"seatShift":-24.39999999999999,"clicks":[]}: expected [] to deeply equal [ 9 ]
+
+- Expected
++ Received
+
+- [
+-   9,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (page root) > no-preference: current 1 to 3, seat 2 pressed during the glide
+AssertionError: {"down":"2","up":"3","runMoved":0,"seatShift":-24.299999999999997,"clicks":[]}: expected [] to deeply equal [ 2 ]
+
+- Expected
++ Received
+
+- [
+-   2,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (page root) > reduce: current 6 to 11, seat 7 pressed during the glide
+AssertionError: {"down":"8","up":"9","runMoved":0,"seatShift":-52,"clicks":[]}: expected [] to deeply equal [ 8 ]
+
+- Expected
++ Received
+
+- [
+-   8,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (page root) > reduce: current 6 to 11, seat 8 pressed during the glide
+AssertionError: {"down":"9","up":"10","runMoved":0,"seatShift":-49.599999999999994,"clicks":[]}: expected [] to deeply equal [ 9 ]
+
+- Expected
++ Received
+
+- [
+-   9,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (page root) > reduce: current 6 to 2, seat 4 pressed during the glide
+AssertionError: {"down":"3","up":"2","runMoved":0,"seatShift":49.599999999999994,"clicks":[]}: expected [] to deeply equal [ 3 ]
+
+- Expected
++ Received
+
+- [
+-   3,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (page root) > reduce: current 6 to 2, seat 5 pressed during the glide
+AssertionError: {"down":"4","up":"3","runMoved":0,"seatShift":58.900000000000006,"clicks":[]}: expected [] to deeply equal [ 4 ]
+
+- Expected
++ Received
+
+- [
+-   4,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (page root) > reduce: current 1 to 6, seat 2 pressed during the glide
+AssertionError: {"down":"4","up":"5","runMoved":0,"seatShift":-39.900000000000006,"clicks":[]}: expected [] to deeply equal [ 4 ]
+
+- Expected
++ Received
+
+- [
+-   4,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (page root) > reduce: current 1 to 6, seat 3 pressed during the glide
+AssertionError: {"down":"4","up":"5","runMoved":0,"seatShift":-59.400000000000006,"clicks":[]}: expected [] to deeply equal [ 4 ]
+
+- Expected
++ Received
+
+- [
+-   4,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (page root) > reduce: current 1 to 4, seat 2 pressed during the glide
+AssertionError: {"down":"3","up":"4","runMoved":0,"seatShift":-58.900000000000006,"clicks":[]}: expected [] to deeply equal [ 3 ]
+
+- Expected
++ Received
+
+- [
+-   3,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (shadow root) > no-preference: current 6 to 11, seat 7 pressed during the glide
+AssertionError: {"down":"8","up":"9","runMoved":0,"seatShift":-30.800000000000004,"clicks":[]}: expected [] to deeply equal [ 8 ]
+
+- Expected
++ Received
+
+- [
+-   8,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (shadow root) > no-preference: current 1 to 4, seat 3 pressed during the glide
+AssertionError: {"down":"3","up":"4","runMoved":0,"seatShift":-23.5,"clicks":[]}: expected [] to deeply equal [ 3 ]
+
+- Expected
++ Received
+
+- [
+-   3,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (shadow root) > no-preference: current 1 to 3, seat 2 pressed during the glide
+AssertionError: {"down":"2","up":"3","runMoved":0,"seatShift":-30.299999999999997,"clicks":[]}: expected [] to deeply equal [ 2 ]
+
+- Expected
++ Received
+
+- [
+-   2,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (shadow root) > reduce: current 6 to 11, seat 7 pressed during the glide
+AssertionError: {"down":"8","up":"9","runMoved":0,"seatShift":-51.400000000000006,"clicks":[]}: expected [] to deeply equal [ 8 ]
+
+- Expected
++ Received
+
+- [
+-   8,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (shadow root) > reduce: current 6 to 11, seat 8 pressed during the glide
+AssertionError: {"down":"9","up":"10","runMoved":0,"seatShift":-52,"clicks":[]}: expected [] to deeply equal [ 9 ]
+
+- Expected
++ Received
+
+- [
+-   9,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (shadow root) > reduce: current 6 to 2, seat 5 pressed during the glide
+AssertionError: {"down":"4","up":"3","runMoved":0,"seatShift":53.2,"clicks":[]}: expected [] to deeply equal [ 4 ]
+
+- Expected
++ Received
+
+- [
+-   4,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (shadow root) > reduce: current 1 to 6, seat 2 pressed during the glide
+AssertionError: {"down":"3","up":"4","runMoved":0,"seatShift":-50.19999999999999,"clicks":[]}: expected [] to deeply equal [ 3 ]
+
+- Expected
++ Received
+
+- [
+-   3,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (shadow root) > reduce: current 1 to 6, seat 3 pressed during the glide
+AssertionError: {"down":"4","up":"5","runMoved":0,"seatShift":-50.19999999999999,"clicks":[]}: expected [] to deeply equal [ 4 ]
+
+- Expected
++ Received
+
+- [
+-   4,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/19]⎯
+
+ FAIL  tests/components/custom/dock/critic.browser.test.ts > a press held during a glide in a mounted dock (shadow root) > reduce: current 1 to 4, seat 2 pressed during the glide
+AssertionError: {"down":"3","up":"4","runMoved":0,"seatShift":-49.599999999999994,"clicks":[]}: expected [] to deeply equal [ 3 ]
+
+- Expected
++ Received
+
+- [
+-   3,
+- ]
++ []
+
+ ❯ tests/components/custom/dock/critic.browser.test.ts:373:53
+    371|                 OUT[`pressglide-${where}-${motion}-${from}-${to}-${k}`…
+    372|                 if (down.seat === null) return;
+    373|                 expect(clicks, JSON.stringify(res)).toEqual([Number(do…
+       |                                                     ^
+    374|             });
+    375|         }, 30_000);
+ ❯ onPage tests/components/custom/dock/critic.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/critic.browser.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/19]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  19 failed | 69 passed (88)
+   Start at  04:14:58
+   Duration  185.74s (transform 45ms, setup 61ms, import 337ms, tests 184.86s, environment 314ms)
+

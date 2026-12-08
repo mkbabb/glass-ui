@@ -1,0 +1,22 @@
+fix(dock): a button held down in the run holds it, so a press during a glide chooses its seat
+
+A press made while the run glided toward another seat (a press on a seat further along,
+a key, or the page moving aria-current) could miss: the glide carried the pressed seat
+from under the pointer before the button lifted, and the click landed on its neighbour
+or on the run. A mouse or pen button held down in the run now holds it as a finger
+does: a running glide stops where it is with the snap held, a reach asked meanwhile
+waits for the lift, and the click then reaches as before. The press chooses the seat it
+was made on, and a press on a cut seat brings it to the middle once the button lifts.
+The hold ends when the button lifts, when the engine cancels the pointer, or when a
+drag starts.
+
+With the run held under a pressed button, a focus no longer has to be marked visible to
+reach: a pointer's focus lands while the button holds the run and waits for the lift,
+and a script's focus on a seat the run cuts brings it to the middle, as a key's does
+and as it did on 11.2.1.
+
+The run-press browser test adds a press held 120 ms while the run glides three seats
+on, with full motion and under Reduce Motion: the run holds still until the up, the
+click chooses the pressed seat, and the seat ends in the middle. Its key case now starts
+from a rest that cuts the tab stop by a few pixels, which no engine's own focus scroll
+moves, so only the run's reach brings the seat to the middle.

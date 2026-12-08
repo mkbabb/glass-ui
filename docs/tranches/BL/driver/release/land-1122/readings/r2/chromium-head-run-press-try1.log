@@ -1,0 +1,43 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1122
+
+ ❯ tests/components/custom/dock/run-press.browser.test.ts (6 tests | 2 failed) 8651ms
+     × a press held 120 ms while the run glides holds it, and chooses the seat it was made on 438ms
+     × a press held 120 ms while the run glides holds it, and chooses the seat it was made on 437ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/run-press.browser.test.ts > motion no-preference > a press held 120 ms while the run glides holds it, and chooses the seat it was made on
+AssertionError: a seat before the old current one shows: [[-96,-72],[-64,-40],[-32,-8],[0,24],[32,56],[64,88],[96,211]]: expected -1 to be greater than or equal to 0
+ ❯ tests/components/custom/dock/run-press.browser.test.ts:189:95
+    187|                 if (Math.min(r, r0.port.right) - Math.max(l, r0.port.l…
+    188|             }
+    189|             expect(k, `a seat before the old current one shows: ${JSON…
+       |                                                                                               ^
+    190|             const [l, r] = r0.boxes[k]!;
+    191|             const x = (Math.max(l, r0.port.left) + Math.min(r, r0.port…
+ ❯ onRun tests/components/custom/dock/run-press.browser.test.ts:118:9
+ ❯ tests/components/custom/dock/run-press.browser.test.ts:176:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/dock/run-press.browser.test.ts > motion reduce > a press held 120 ms while the run glides holds it, and chooses the seat it was made on
+AssertionError: a seat before the old current one shows: [[-98,-74],[-66,-42],[-34,-10],[-2,22],[30,54],[62,86],[94,209]]: expected -1 to be greater than or equal to 0
+ ❯ tests/components/custom/dock/run-press.browser.test.ts:189:95
+    187|                 if (Math.min(r, r0.port.right) - Math.max(l, r0.port.l…
+    188|             }
+    189|             expect(k, `a seat before the old current one shows: ${JSON…
+       |                                                                                               ^
+    190|             const [l, r] = r0.boxes[k]!;
+    191|             const x = (Math.max(l, r0.port.left) + Math.min(r, r0.port…
+ ❯ onRun tests/components/custom/dock/run-press.browser.test.ts:118:9
+ ❯ tests/components/custom/dock/run-press.browser.test.ts:176:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  04:39:17
+   Duration  9.39s (transform 43ms, setup 69ms, import 281ms, tests 8.65s, environment 242ms)
+

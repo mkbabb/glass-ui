@@ -1,0 +1,16 @@
+test(dock): a dock in a site's form, on the page and in a shadow root, in a real engine
+
+dock-host.browser.test.ts builds a page with glass's sheet (Vite in memory, with Tailwind
+and the dock's sources) holding a dock in a site's form: Home, six page seats, day and
+night and the song in the capsule, and a nav that turns the theme itself in a view
+transition with a site's 610 ms cross-fade. The dock sits on the page, or in an open
+shadow root in a house's form: the sheet adopted by the shadow root alone, each bare
+:root also naming :host, and the @property rules on the document.
+
+With motion on and under Reduce Motion: day and night pressed 300 ms after the pointer
+reaches it, at 1440 and at 390, leaves the dock open, and a second press turns the theme
+back; focus on the song, then Escape or collapse(), ends on the folded face, in the
+shadow root and on the page. Under Reduce Motion the capsule's controls fade in over
+frames as the dock opens, in the shadow root as on the page. On 11.2.1 the theme cases
+with motion on, and the shadow root's focus cases, fail. GLASS_BROWSER=webkit runs it in
+Playwright's WebKit.

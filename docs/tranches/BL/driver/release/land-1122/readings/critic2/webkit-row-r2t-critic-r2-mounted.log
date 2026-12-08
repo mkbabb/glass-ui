@@ -1,0 +1,360 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1122/trees/c1
+
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts (32 tests | 24 failed) 71512ms
+     × no-preference: vertical false, current 6 to 11, a seat before both 2694ms
+     × no-preference: vertical false, current 9 to 4, a seat after both 2571ms
+     × no-preference: vertical true, current 6 to 7, a seat before both 2595ms
+     × no-preference: vertical true, current 6 to 7, a seat after both 2590ms
+     × no-preference: vertical true, current 7 to 6, a seat before both 2570ms
+     × no-preference: vertical true, current 7 to 6, a seat after both 2594ms
+     × reduce: vertical false, current 6 to 11, a seat before both 2573ms
+     × reduce: vertical false, current 9 to 4, a seat after both 2545ms
+     × reduce: vertical true, current 6 to 7, a seat before both 2574ms
+     × reduce: vertical true, current 6 to 7, a seat after both 2579ms
+     × reduce: vertical true, current 7 to 6, a seat before both 2599ms
+     × reduce: vertical true, current 7 to 6, a seat after both 2599ms
+     × no-preference: vertical false, current 6 to 11, a seat before both 2591ms
+     × no-preference: vertical false, current 9 to 4, a seat after both 2582ms
+     × no-preference: vertical true, current 6 to 7, a seat before both 2580ms
+     × no-preference: vertical true, current 6 to 7, a seat after both 2594ms
+     × no-preference: vertical true, current 7 to 6, a seat before both 2576ms
+     × no-preference: vertical true, current 7 to 6, a seat after both 2595ms
+     × reduce: vertical false, current 6 to 11, a seat before both 2566ms
+     × reduce: vertical false, current 9 to 4, a seat after both 2552ms
+     × reduce: vertical true, current 6 to 7, a seat before both 2572ms
+     × reduce: vertical true, current 6 to 7, a seat after both 2566ms
+     × reduce: vertical true, current 7 to 6, a seat before both 2576ms
+     × reduce: vertical true, current 7 to 6, a seat after both 2576ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (page root) > no-preference: vertical false, current 6 to 11, a seat before both
+AssertionError: the run holds: {"aim":5,"down":{"seat":5,"pos":337,"lo":134.5},"runHeld":167,"seatShift":-167.01010513305664,"clicks":[],"after":528,"max":624}: expected 167 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (page root) > no-preference: vertical false, current 9 to 4, a seat after both
+AssertionError: the run holds: {"aim":10,"down":{"seat":10,"pos":380,"lo":427.484375},"runHeld":166,"seatShift":165.98992919921875,"clicks":[],"after":192,"max":624}: expected 166 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (page root) > no-preference: vertical true, current 6 to 7, a seat before both
+AssertionError: the run holds: {"aim":5,"down":{"seat":5,"pos":278,"lo":80},"runHeld":31,"seatShift":-30.580684661865234,"clicks":[],"after":312,"max":576}: expected 31 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (page root) > no-preference: vertical true, current 6 to 7, a seat after both
+AssertionError: the run holds: {"aim":8,"down":{"seat":8,"pos":284,"lo":265.984375},"runHeld":25,"seatShift":-24.590667724609375,"clicks":[8],"after":360,"max":576}: expected 25 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (page root) > no-preference: vertical true, current 7 to 6, a seat before both
+AssertionError: the run holds: {"aim":5,"down":{"seat":5,"pos":298,"lo":60},"runHeld":32,"seatShift":32.46290588378906,"clicks":[],"after":264,"max":576}: expected 32 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (page root) > no-preference: vertical true, current 7 to 6, a seat after both
+AssertionError: the run holds: {"aim":8,"down":{"seat":8,"pos":293,"lo":256.984375},"runHeld":27,"seatShift":27.445465087890625,"clicks":[8],"after":360,"max":576}: expected 27 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (page root) > reduce: vertical false, current 6 to 11, a seat before both
+AssertionError: the run holds: {"aim":5,"down":{"seat":5,"pos":318,"lo":153.5},"runHeld":213,"seatShift":-213,"clicks":[],"after":528,"max":624}: expected 213 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (page root) > reduce: vertical false, current 9 to 4, a seat after both
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (shadow root) > reduce: vertical false, current 9 to 4, a seat after both
+AssertionError: the run holds: {"aim":10,"down":{"seat":10,"pos":398,"lo":409.484375},"runHeld":209,"seatShift":209,"clicks":[],"after":192,"max":624}: expected 209 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (page root) > reduce: vertical true, current 6 to 7, a seat before both
+AssertionError: the run holds: {"aim":5,"down":{"seat":5,"pos":281,"lo":77},"runHeld":31,"seatShift":-31,"clicks":[],"after":312,"max":576}: expected 31 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (page root) > reduce: vertical true, current 6 to 7, a seat after both
+AssertionError: the run holds: {"aim":8,"down":{"seat":8,"pos":280,"lo":269.984375},"runHeld":32,"seatShift":-31.984375,"clicks":[],"after":312,"max":576}: expected 32 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (page root) > reduce: vertical true, current 7 to 6, a seat before both
+AssertionError: the run holds: {"aim":5,"down":{"seat":5,"pos":292,"lo":66},"runHeld":28,"seatShift":28,"clicks":[5],"after":216,"max":576}: expected 28 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (page root) > reduce: vertical true, current 7 to 6, a seat after both
+AssertionError: the run holds: {"aim":8,"down":{"seat":8,"pos":291,"lo":258.984375},"runHeld":27,"seatShift":27.015625,"clicks":[8],"after":360,"max":576}: expected 27 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (shadow root) > no-preference: vertical false, current 6 to 11, a seat before both
+AssertionError: the run holds: {"aim":5,"down":{"seat":5,"pos":334,"lo":137.5},"runHeld":169,"seatShift":-169.00967979431152,"clicks":[],"after":528,"max":624}: expected 169 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (shadow root) > no-preference: vertical false, current 9 to 4, a seat after both
+AssertionError: the run holds: {"aim":10,"down":{"seat":10,"pos":376,"lo":431.484375},"runHeld":163,"seatShift":162.9901123046875,"clicks":[],"after":192,"max":624}: expected 163 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (shadow root) > no-preference: vertical true, current 6 to 7, a seat before both
+AssertionError: the run holds: {"aim":5,"down":{"seat":5,"pos":278,"lo":80},"runHeld":31,"seatShift":-30.549884796142578,"clicks":[],"after":312,"max":576}: expected 31 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (shadow root) > no-preference: vertical true, current 6 to 7, a seat after both
+AssertionError: the run holds: {"aim":8,"down":{"seat":8,"pos":280,"lo":269.984375},"runHeld":29,"seatShift":-28.572311401367188,"clicks":[8],"after":360,"max":576}: expected 29 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (shadow root) > no-preference: vertical true, current 7 to 6, a seat before both
+AssertionError: the run holds: {"aim":5,"down":{"seat":5,"pos":299,"lo":59},"runHeld":33,"seatShift":33.46453857421875,"clicks":[],"after":264,"max":576}: expected 33 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (shadow root) > no-preference: vertical true, current 7 to 6, a seat after both
+AssertionError: the run holds: {"aim":8,"down":{"seat":8,"pos":292,"lo":257.984375},"runHeld":26,"seatShift":26.443267822265625,"clicks":[8],"after":360,"max":576}: expected 26 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (shadow root) > reduce: vertical false, current 6 to 11, a seat before both
+AssertionError: a seat under the pointer at the down: {"aim":5,"down":{"seat":null,"pos":338,"lo":null},"runHeld":191,"seatShift":null,"clicks":[],"after":528,"max":624}: expected null not to be null
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:205:98
+    203|                 };
+    204|                 OUT[key] = res;
+    205|                 expect(seat, `a seat under the pointer at the down: ${…
+       |                                                                                                  ^
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (shadow root) > reduce: vertical true, current 6 to 7, a seat before both
+AssertionError: the run holds: {"aim":5,"down":{"seat":5,"pos":278,"lo":80},"runHeld":34,"seatShift":-34,"clicks":[],"after":312,"max":576}: expected 34 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (shadow root) > reduce: vertical true, current 6 to 7, a seat after both
+AssertionError: the run holds: {"aim":8,"down":{"seat":8,"pos":283,"lo":266.984375},"runHeld":29,"seatShift":-28.984375,"clicks":[],"after":312,"max":576}: expected 29 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (shadow root) > reduce: vertical true, current 7 to 6, a seat before both
+AssertionError: the run holds: {"aim":5,"down":{"seat":5,"pos":294,"lo":64},"runHeld":30,"seatShift":30,"clicks":[],"after":264,"max":576}: expected 30 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/24]⎯
+
+ FAIL  tests/components/custom/dock/critic-r2-mounted.browser.test.ts > a press during a glide, on a seat outside the two current seats (shadow root) > reduce: vertical true, current 7 to 6, a seat after both
+AssertionError: the run holds: {"aim":8,"down":{"seat":8,"pos":296,"lo":253.984375},"runHeld":32,"seatShift":32.015625,"clicks":[],"after":264,"max":576}: expected 32 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:208:79
+    206|                 const outside = side === "before" ? seat! < lo : seat!…
+    207|                 expect(outside, `the down lands outside the pair: ${JS…
+    208|                 expect(res.runHeld!, `the run holds: ${JSON.stringify(…
+       |                                                                               ^
+    209|                 expect(Math.abs(res.seatShift ?? 99), `the seat holds:…
+    210|                 expect(clicks, JSON.stringify(res)).toEqual([seat]);
+ ❯ onPage tests/components/custom/dock/critic-r2-mounted.browser.test.ts:75:9
+ ❯ tests/components/custom/dock/critic-r2-mounted.browser.test.ts:119:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/24]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  24 failed | 8 passed (32)
+   Start at  06:14:02
+   Duration  71.92s (transform 20ms, setup 34ms, import 192ms, tests 71.51s, environment 92ms)
+

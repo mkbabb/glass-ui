@@ -1,0 +1,18 @@
+fix(dock): a leave the pointer did not make leaves an open dock open
+
+On 11.2.1 a press on a DarkModeToggle in an open dock, on a page that turns its theme in
+a view transition, folded the dock half a second or so later, and a second press met the
+folded face. The transition lays its picture over the page: Chromium about 20 ms after
+it starts, and WebKit about 120 ms after, take :hover from the dock and send it
+pointerleave and mouseleave at the point where the pointer stands, and no enter follows
+until the pointer moves. The dock took that as the pointer leaving and started its wait,
+0.4 s after a short stay, and the wait's end, reading no :hover, folded it.
+
+A mouse or pen pointerleave at the pointer's own screen point, with that point inside
+the dock's box, is now no leave. The dock holds the pointer as present, the wait's end
+waits while it is, and the leave is owed until a move takes the pointer off the dock's
+box, when the wait starts as usual. An enter, a leave the pointer made, or a fold drops
+the presence. A mouse or pen press in the dock counts as presence too, and places the
+pointer's record where it stands. Touch, and a dock that opens on a press, are
+unchanged. The same holds for a toggle in the run, for any press whose click starts a
+view transition, and for a layer swapped under a still pointer.

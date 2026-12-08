@@ -1,0 +1,13 @@
+fix(dock): in a shadow root, focus on a capsule seat goes to the folded face as the dock folds
+
+A dock mounted in a shadow root read where focus stood from document.activeElement,
+which there is the shadow root's outermost host. As it folded with focus on a #capsule
+seat (Escape, collapse(), the idle fold), it found no focus of its own to hand over, the
+capsule went inert, and focus fell to the page's body. The run's tab stop and
+DockCrossfade's change of face read it the same way.
+
+The dock's deep reader, which follows shadowRoot.activeElement down to the element that
+holds focus, moves from useDockState to the shared focus helpers, and every read of the
+focused element in the dock goes through it: the fold's hand-over, the run's roving and
+the cross-fade's. The package exports no new name. A page with no shadow root sees no
+change.

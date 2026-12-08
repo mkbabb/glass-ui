@@ -1,0 +1,10 @@
+fix(dock): a dock with no box holds no pointer, and a leave the pointer made ends a press's presence
+
+The unit suite read two gaps in the leave the pointer did not make. A dock whose box is
+empty (one not laid out) counted every point as on it, so a leave at the pointer's
+recorded point was taken as the engine's own and the dock never folded; a dock with no
+box now holds no pointer. And a mouse or pen press's presence ended only on a move off
+the dock or a pointerleave the pointer made, so a mouseleave with no pointerleave before
+it left the dock held; any leave the pointer made now ends it. In a real engine a
+pointerleave comes before its mouseleave and a dock under a pointer has a box, so the
+browser witness reads the same.
