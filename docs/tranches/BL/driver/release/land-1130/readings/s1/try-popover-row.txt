@@ -1,0 +1,36 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1130
+
+ ❯ tests/components/_shared/shadow-root.browser.test.ts (40 tests | 4 failed | 36 skipped) 6371ms
+       × a popover opened with no trigger and closed by Escape hands focus back to where it was 1455ms
+       × a popover opened with no trigger and closed by Escape hands focus back to where it was 1434ms
+       × a popover opened with no trigger and closed by Escape hands focus back to where it was 1435ms
+       × a popover opened with no trigger and closed by Escape hands focus back to where it was 1435ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark false > the focused element is read through each shadow root > a popover opened with no trigger and closed by Escape hands focus back to where it was
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark true > the focused element is read through each shadow root > a popover opened with no trigger and closed by Escape hands focus back to where it was
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark false > the focused element is read through each shadow root > a popover opened with no trigger and closed by Escape hands focus back to where it was
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark true > the focused element is read through each shadow root > a popover opened with no trigger and closed by Escape hands focus back to where it was
+AssertionError: expected 'body' to be 'opener' // Object.is equality
+
+Expected: "opener"
+Received: "body"
+
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:177:33
+    175|             });
+    176|             expect(where.inside).toBe("inside");
+    177|             expect(where.after).toBe("opener");
+       |                                 ^
+    178|         }, 30_000);
+    179|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 36 skipped (40)
+   Start at  09:48:56
+   Duration  6.89s (transform 30ms, setup 45ms, import 256ms, tests 6.37s, environment 117ms)
+

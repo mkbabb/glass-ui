@@ -1,0 +1,26 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1130
+
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 1 failed) 73ms
+     × the eager graph stays under the modulepreload and byte ceilings 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+AssertionError: eager graph: 58 modulepreloads + 1 entry = 59 files / 516989 B: expected 516989 to be less than or equal to 515072
+ ❯ tests/gates/boot-graph.test.ts:635:44
+    633|
+    634|         expect(graph.modulepreloads, report).toBeLessThanOrEqual(MAX_M…
+    635|         expect(graph.eagerJsBytes, report).toBeLessThanOrEqual(MAX_EAG…
+       |                                            ^
+    636|     });
+    637| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 14 passed (15)
+   Start at  09:57:28
+   Duration  587ms (transform 77ms, setup 105ms, import 234ms, tests 100ms, environment 302ms)
+

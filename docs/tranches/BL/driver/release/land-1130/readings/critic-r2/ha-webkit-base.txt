@@ -1,0 +1,75 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r2
+
+stdout | tests/critic2/ha.browser.test.ts > dark false > phone at 390 ([data-slot="sheet-content"]), motion reduce
+phone-390-light-reduce {"drawn":"light","openBetween":0,"openStep":0,"closeBetween":0,"closeStep":1,"open":"1 1 1 1 1 1 1 1 1 1 1 1 1 1","tops":"800 766 747 729 713 699 687 677 669 662 657 652 649 646","log":["fit 0.201,1.000 at 457","fit 0.201,1.000 at 475"]}
+
+stdout | tests/critic2/ha.browser.test.ts > dark false > desk at 1440 ([data-slot="dialog-content"]), motion reduce
+desk-1440-light-reduce {"drawn":"light","openBetween":0,"openStep":0,"closeBetween":0,"closeStep":0,"open":"1 1 1 1 1 1 1 1 1 1 1 1 1 1","tops":"326 326 326 326 326 326 326 326 326 326 326 326 326 326","log":[]}
+
+stdout | tests/critic2/ha.browser.test.ts > dark false > trigger-phone at 390 ([data-slot="sheet-content"]), motion reduce
+trigger-phone-390-light-reduce {"drawn":"light","openBetween":0,"openStep":0,"closeBetween":0,"closeStep":1,"open":"1 1 1 1 1 1 1 1 1 1 1 1 1 1","tops":"800 774 748 719 685 656 628 602 581 561 544 531 520 511","log":[]}
+
+stdout | tests/critic2/ha.browser.test.ts > dark false > trigger-desk at 1440 ([data-slot="dialog-content"]), motion reduce
+trigger-desk-1440-light-reduce {"drawn":"light","openBetween":0,"openStep":0,"closeBetween":0,"closeStep":0,"open":"1 1 1 1 1 1 1 1 1 1 1 1 1 1","tops":"362 362 362 362 362 362 362 362 362 362 362 362 362 362","log":[]}
+
+stdout | tests/critic2/ha.browser.test.ts > dark true > phone at 390 ([data-slot="sheet-content"]), motion reduce
+phone-390-dark-reduce {"drawn":"dark","openBetween":0,"openStep":0,"closeBetween":0,"closeStep":1,"open":"1 1 1 1 1 1 1 1 1 1 1 1 1 1","tops":"800 765 745 727 711 697 686 676 668 662 656 652 648 646","log":["fit 0.201,1.000 at 391","fit 0.201,1.000 at 409"]}
+
+stdout | tests/critic2/ha.browser.test.ts > dark true > desk at 1440 ([data-slot="dialog-content"]), motion reduce
+desk-1440-dark-reduce {"drawn":"dark","openBetween":0,"openStep":0,"closeBetween":0,"closeStep":0,"open":"1 1 1 1 1 1 1 1 1 1 1 1 1 1","tops":"326 326 326 326 326 326 326 326 326 326 326 326 326 326","log":[]}
+
+stdout | tests/critic2/ha.browser.test.ts > dark true > trigger-phone at 390 ([data-slot="sheet-content"]), motion reduce
+trigger-phone-390-dark-reduce {"drawn":"dark","openBetween":0,"openStep":0,"closeBetween":0,"closeStep":1,"open":"1 1 1 1 1 1 1 1 1 1 1 1 1 1","tops":"800 778 752 719 689 660 631 605 583 563 547 532 522 512","log":[]}
+
+stdout | tests/critic2/ha.browser.test.ts > dark true > trigger-desk at 1440 ([data-slot="dialog-content"]), motion reduce
+trigger-desk-1440-dark-reduce {"drawn":"dark","openBetween":0,"openStep":0,"closeBetween":0,"closeStep":0,"open":"1 1 1 1 1 1 1 1 1 1 1 1 1 1","tops":"362 362 362 362 362 362 362 362 362 362 362 362 362 362","log":[]}
+
+ ❯ tests/critic2/ha.browser.test.ts (16 tests | 8 failed) 39750ms
+     × phone at 390 ([data-slot="sheet-content"]), motion reduce 2564ms
+     × desk at 1440 ([data-slot="dialog-content"]), motion reduce 2432ms
+     × trigger-phone at 390 ([data-slot="sheet-content"]), motion reduce 2425ms
+     × trigger-desk at 1440 ([data-slot="dialog-content"]), motion reduce 2435ms
+     × phone at 390 ([data-slot="sheet-content"]), motion reduce 2425ms
+     × desk at 1440 ([data-slot="dialog-content"]), motion reduce 2449ms
+     × trigger-phone at 390 ([data-slot="sheet-content"]), motion reduce 2445ms
+     × trigger-desk at 1440 ([data-slot="dialog-content"]), motion reduce 2459ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic2/ha.browser.test.ts > dark false > phone at 390 ([data-slot="sheet-content"]), motion reduce
+ FAIL  tests/critic2/ha.browser.test.ts > dark false > desk at 1440 ([data-slot="dialog-content"]), motion reduce
+ FAIL  tests/critic2/ha.browser.test.ts > dark false > trigger-phone at 390 ([data-slot="sheet-content"]), motion reduce
+ FAIL  tests/critic2/ha.browser.test.ts > dark false > trigger-desk at 1440 ([data-slot="dialog-content"]), motion reduce
+ FAIL  tests/critic2/ha.browser.test.ts > dark true > desk at 1440 ([data-slot="dialog-content"]), motion reduce
+ FAIL  tests/critic2/ha.browser.test.ts > dark true > trigger-phone at 390 ([data-slot="sheet-content"]), motion reduce
+ FAIL  tests/critic2/ha.browser.test.ts > dark true > trigger-desk at 1440 ([data-slot="dialog-content"]), motion reduce
+AssertionError: open 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1: expected 0 to be greater than or equal to 3
+ ❯ tests/critic2/ha.browser.test.ts:139:79
+    137|             if (motion !== "reduce") return;
+    138|             expect(cell.drawn === "dark", `color-scheme ${cell.drawn}`…
+    139|             expect(between(cell.opened), `open ${op(cell.opened).join(…
+       |                                                                               ^
+    140|             expect(largestStep(cell.opened), `open ${op(cell.opened).j…
+    141|             expect(between(cell.closed), `close ${op(cell.closed).join…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/critic2/ha.browser.test.ts > dark true > phone at 390 ([data-slot="sheet-content"]), motion reduce
+AssertionError: open 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1: expected 0 to be greater than or equal to 3
+ ❯ tests/critic2/ha.browser.test.ts:139:79
+    137|             if (motion !== "reduce") return;
+    138|             expect(cell.drawn === "dark", `color-scheme ${cell.drawn}`…
+    139|             expect(between(cell.opened), `open ${op(cell.opened).join(…
+       |                                                                               ^
+    140|             expect(largestStep(cell.opened), `open ${op(cell.opened).j…
+    141|             expect(between(cell.closed), `close ${op(cell.closed).join…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 8 passed (16)
+   Start at  13:28:35
+   Duration  40.28s (transform 26ms, setup 44ms, import 211ms, tests 39.75s, environment 168ms)
+

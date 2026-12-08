@@ -1,0 +1,366 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1130
+
+ ❯ tests/composables/glass/webgl/reducedDuringPause.test.ts (1 test | 1 failed) 7ms
+   × a change still landing when Reduce Motion turns on during an eased pause lands, then the loop parks 6ms
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts (4 tests | 4 failed) 49ms
+   × a pinned node's drift runs on through a re-render with equal objects, its anchor and leg kept 31ms
+   × new drift numbers ride the running drift, its anchor kept 8ms
+   × a pin set by pinNode stays through a re-render with equal objects, and a new pinned moves it 3ms
+   × a seeded field replaced by a live change of count is the field a load with that count shows 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/glass/webgl/reducedDuringPause.test.ts > a change still landing when Reduce Motion turns on during an eased pause lands, then the loop parks
+AssertionError: expected 34 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 34
+
+ ❯ tests/composables/glass/webgl/reducedDuringPause.test.ts:82:18
+     80|     reduce.value = true;
+     81|     frame(80);
+     82|     expect(left).toBe(0);
+       |                  ^
+     83|     const landed = draws;
+     84|     frame(10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node's drift runs on through a re-render with equal objects, its anchor and leg kept
+AssertionError: expected 0 to be greater than 12.550495557806494
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:108:30
+    106|     const rerendered = await pinnedRun(true);
+    107|     expect(control.moved).toBeGreaterThan(5);
+    108|     expect(rerendered.moved).toBeGreaterThan(control.moved * 0.9);
+       |                              ^
+    109|     expect(rerendered.sameDrift).toBe(true);
+    110|     expect(rerendered.sameLeg).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > new drift numbers ride the running drift, its anchor kept
+AssertionError: expected { anchorX: 778.1287521123886, …(11) } to be { anchorX: 778.1287521123886, …(11) } // Object.is equality
+
+- Expected
++ Received
+
+  {
+    "anchorX": 778.1287521123886,
+    "anchorY": 88.19779409095645,
+-   "durMs": 2400,
+-   "fromX": 778.1287521123886,
+-   "fromY": 88.19779409095645,
++   "durMs": 3600,
++   "fromX": 0,
++   "fromY": 0,
+    "jitter": 800,
+-   "legStart": 2920,
++   "legStart": -1,
+    "minIdle": 1200,
+-   "nextAt": 2909.6778323724866,
+-   "toX": 767.3834972977638,
+-   "toY": 133.73633773252368,
++   "nextAt": 4228.553946003318,
++   "toX": 0,
++   "toY": 0,
+    "wanderFrac": 0.16,
+  }
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:125:34
+    123|     await w.setProps({ pinnedDrift: { ...DRIFT, durMs: 3600 } });
+    124|     frame();
+    125|     expect(vm.field.pinnedDrift).toBe(drift);
+       |                                  ^
+    126|     expect(drift.durMs).toBe(3600);
+    127|     expect({ x: drift.anchorX, y: drift.anchorY }).toEqual(anchor);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > a pin set by pinNode stays through a re-render with equal objects, and a new pinned moves it
+AssertionError: expected +0 to be 7 // Object.is equality
+
+- Expected
++ Received
+
+- 7
++ 0
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:142:34
+    140|     await w.setProps({ pinnedDrift: { ...DRIFT }, opacityCeiling: 0.9 …
+    141|     frame();
+    142|     expect(vm.field.pinnedIndex).toBe(7);
+       |                                  ^
+    143|     await w.setProps({ pinned: 3 });
+    144|     frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > a seeded field replaced by a live change of count is the field a load with that count shows
+AssertionError: expected [ [ 365.086, 278.52 ], …(39) ] to deeply equal [ [ 496.993, 20.181 ], …(39) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     496.993,
+-     20.181,
++     365.086,
++     278.52,
+    ],
+    [
+-     620.231,
+-     308.988,
++     729.012,
++     134.98,
+    ],
+    [
+-     457.744,
+-     312.69,
++     612.238,
++     374.464,
+    ],
+    [
+-     185.108,
+-     123.815,
++     762.364,
++     109.258,
+    ],
+    [
+-     19.486,
+-     72.944,
++     633.116,
++     185.355,
+    ],
+    [
+-     347.659,
+-     73.747,
++     200.116,
++     85.817,
+    ],
+    [
+-     604.244,
+-     188.289,
++     118.143,
++     261.622,
+    ],
+    [
+-     457.219,
+-     149.923,
++     55.412,
++     121.258,
+    ],
+    [
+-     659.592,
+-     75.737,
++     393.429,
++     8.55,
+    ],
+    [
+-     718.365,
+-     32.455,
++     46.343,
++     300.16,
+    ],
+    [
+-     21.032,
+-     385.501,
++     758.555,
++     224.616,
+    ],
+    [
+-     757.306,
+-     132.554,
++     227.237,
++     302.132,
+    ],
+    [
+-     358.877,
+-     286.647,
++     632.208,
++     205.619,
+    ],
+    [
+-     46.839,
+-     392.136,
++     224.944,
++     191.71,
+    ],
+    [
+-     102.907,
+-     362.057,
++     191.645,
++     138.473,
+    ],
+    [
+-     430.43,
+-     129.044,
++     555.289,
++     35.921,
+    ],
+    [
+-     50.817,
+-     152.17,
++     608.136,
++     214.671,
+    ],
+    [
+-     178.794,
+-     184.462,
++     776.739,
++     393.669,
+    ],
+    [
+-     546.274,
+-     75.735,
++     701.826,
++     316.005,
+    ],
+    [
+-     626.573,
+-     38.484,
++     324.744,
++     282.677,
+    ],
+    [
+-     144.781,
+-     91.99,
++     469.38,
++     270.346,
+    ],
+    [
+-     408.59,
+-     356.711,
++     221.095,
++     223.04,
+    ],
+    [
+-     429.844,
+-     241.621,
++     207.924,
++     369.155,
+    ],
+    [
+-     527.211,
+-     58.078,
++     134.536,
++     361.755,
+    ],
+    [
+-     365.086,
+-     278.52,
++     4.454,
++     207.019,
+    ],
+    [
+-     729.012,
+-     134.98,
++     381.64,
++     366.773,
+    ],
+    [
+-     612.238,
+-     374.464,
++     512.684,
++     208.339,
+    ],
+    [
+-     762.364,
+-     109.258,
++     496.899,
++     191.607,
+    ],
+    [
+-     633.116,
+-     185.355,
++     420.113,
++     267.815,
+    ],
+    [
+-     200.116,
+-     85.817,
++     720.12,
++     326.691,
+    ],
+    [
+-     118.143,
+-     261.622,
++     617.208,
++     60.614,
+    ],
+    [
+-     55.412,
+-     121.258,
++     643.497,
++     144.307,
+    ],
+    [
+-     393.429,
+-     8.55,
++     393.507,
++     377.58,
+    ],
+    [
+-     46.343,
+-     300.16,
++     344.289,
++     10.941,
+    ],
+    [
+-     758.555,
+-     224.616,
++     73.47,
++     133.736,
+    ],
+    [
+-     227.237,
+-     302.132,
++     789.12,
++     276.981,
+    ],
+    [
+-     632.208,
+-     205.619,
++     102.1,
++     220.08,
+    ],
+    [
+-     224.944,
+-     191.71,
++     571.368,
++     252.896,
+    ],
+    [
+-     191.645,
+-     138.473,
++     63.907,
++     243.675,
+    ],
+    [
+-     555.289,
+-     35.921,
++     222.672,
++     255.923,
+    ],
+  ]
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:169:22
+    167|     fresh.unmount();
+    168|     expect(replaced).toHaveLength(40);
+    169|     expect(replaced).toEqual(loaded);
+       |                      ^
+    170| });
+    171|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed (5)
+   Start at  09:38:11
+   Duration  516ms (transform 234ms, setup 76ms, import 354ms, tests 56ms, environment 227ms)
+

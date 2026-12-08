@@ -1,0 +1,101 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r3
+
+stdout | tests/critic3/pause-drift.test.ts > a freeze thawed live runs a pinned node on from where it stood
+freeze {"legLen":46.8,"before":[0.34,0.35,0.35,0.36,0.37],"after":38.38}
+
+ ❯ tests/critic3/pause-drift.test.ts (2 tests | 2 failed) 36ms
+   × resume() runs a pinned node on from where the pause held it 23ms
+   × a freeze thawed live runs a pinned node on from where it stood 13ms
+stdout | tests/critic3/critic3.test.ts > pinNode mid-leg: the newly pinned node's step in the frames after
+critic3 pinNode {"pinSteps":[0.59,0.59,0.6,0.61,0.62],"freeSteps":[0.1,0.1,0.1],"after":[0,245.78,0.58,0.57]}
+
+stdout | tests/critic3/critic3.test.ts > a hidden tab that comes back: the pin's step on the first frames after
+critic3 hiddenTab {"before":[0.41,0.4,0.4,0.39,0.38],"held":0,"after":[8.42,0,0,0]}
+
+ ❯ tests/critic3/critic3.test.ts (6 tests | 4 failed) 62ms
+   × pinNode mid-leg: the newly pinned node's step in the frames after 24ms
+   × a new durMs while paused, then resume(): the pin runs its leg on from where it stood 7ms
+   × a hidden tab that comes back: the pin's step on the first frames after 9ms
+   × a freeze thawed while paused, then resume(): the pin runs on from where it stood 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic3/critic3.test.ts > pinNode mid-leg: the newly pinned node's step in the frames after
+AssertionError: expected 245.77584889611848 to be less than or equal to 1.8590867280017025
+ ❯ tests/critic3/critic3.test.ts:109:32
+    107|     console.log("critic3 pinNode", JSON.stringify({ pinSteps: steps.ma…
+    108|     w.unmount();
+    109|     expect(Math.max(...after)).toBeLessThanOrEqual(3 * Math.max(...ste…
+       |                                ^
+    110| });
+    111|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/critic3/critic3.test.ts > a new durMs while paused, then resume(): the pin runs its leg on from where it stood
+TypeError: vm.pause is not a function
+ ❯ tests/critic3/critic3.test.ts:114:8
+    112| it("a new durMs while paused, then resume(): the pin runs its leg on f…
+    113|     const { w, vm, pin, steps, last } = midLeg(100);
+    114|     vm.pause();
+       |        ^
+    115|     for (let i = 0; i < 60; i++) frame();
+    116|     await w.setProps({ pinnedDrift: { ...DRIFT, durMs: 3600 } });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/critic3/critic3.test.ts > a hidden tab that comes back: the pin's step on the first frames after
+AssertionError: expected 8.422037190611718 to be less than or equal to 0.8578000852289377
+ ❯ tests/critic3/critic3.test.ts:153:32
+    151|     w.unmount();
+    152|     expect(held).toBe(0);
+    153|     expect(Math.max(...after)).toBeLessThanOrEqual((1000 / 30 / 16) * …
+       |                                ^
+    154| });
+    155|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/critic3/critic3.test.ts > a freeze thawed while paused, then resume(): the pin runs on from where it stood
+TypeError: vm.pause is not a function
+ ❯ tests/critic3/critic3.test.ts:160:8
+    158|     await w.setProps({ freeze: true });
+    159|     for (let i = 0; i < 30; i++) frame();
+    160|     vm.pause();
+       |        ^
+    161|     for (let i = 0; i < 30; i++) frame();
+    162|     await w.setProps({ freeze: false });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/critic3/pause-drift.test.ts > resume() runs a pinned node on from where the pause held it
+TypeError: vm.pause is not a function
+ ❯ tests/critic3/pause-drift.test.ts:82:8
+     80| it("resume() runs a pinned node on from where the pause held it", asyn…
+     81|     const { w, vm, pin, steps, last, legLen } = await midLeg();
+     82|     vm.pause();
+       |        ^
+     83|     const held = { ...pin() };
+     84|     for (let i = 0; i < 190; i++) frame(); // about 3 s paused
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/critic3/pause-drift.test.ts > a freeze thawed live runs a pinned node on from where it stood
+AssertionError: expected 38.38479301269534 to be less than or equal to 2.2209223998946546
+ ❯ tests/critic3/pause-drift.test.ts:104:19
+    102|     console.log("freeze", JSON.stringify({ legLen: +legLen.toFixed(1),…
+    103|     w.unmount();
+    104|     expect(after).toBeLessThanOrEqual(3 * 2 * Math.max(...steps));
+       |                   ^
+    105| });
+    106|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  6 failed | 3 passed (9)
+   Start at  14:45:25
+   Duration  935ms (transform 335ms, setup 137ms, import 498ms, tests 149ms, environment 393ms)
+

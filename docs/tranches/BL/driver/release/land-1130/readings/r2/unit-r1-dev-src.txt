@@ -1,0 +1,35 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/r2
+
+ ❯ tests/gates/dev-warnings.test.ts (2 tests | 1 failed | 1 skipped) 58ms
+     × reads no import.meta.env mode in the source, which the library build would replace 58ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/dev-warnings.test.ts > the dev warnings reach a site's development build > reads no import.meta.env mode in the source, which the library build would replace
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/r2/src/components/text-mark/TextMark.vue",
++ ]
+
+ ❯ tests/gates/dev-warnings.test.ts:46:23
+     44|     it("reads no import.meta.env mode in the source, which the library…
+     45|         const reads = sources(SRC).filter((f) => /import\.meta\.env\.(…
+     46|         expect(reads).toEqual([]);
+       |                       ^
+     47|     });
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  12:27:45
+   Duration  494ms (transform 46ms, setup 68ms, import 27ms, tests 58ms, environment 190ms)
+

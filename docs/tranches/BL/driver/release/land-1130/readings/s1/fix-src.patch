@@ -1,0 +1,291 @@
+diff --git a/src/components/_shared/overlay/focus-return.ts b/src/components/_shared/overlay/focus-return.ts
+index 3f27ea273..7ea5466f6 100644
+--- a/src/components/_shared/overlay/focus-return.ts
++++ b/src/components/_shared/overlay/focus-return.ts
+@@ -1,3 +1,5 @@
++import { deepActive } from "../focus";
++
+ /**
+  * THE QUIET RETURN (U/B7b L · O-11, O-19). reka's modal content answers its
+  * close-auto-focus with a bare `triggerElement.focus()`. In WebKit a clicked button
+@@ -14,7 +16,7 @@ export function returnFocusQuietly(trigger: () => HTMLElement | null | undefined
+     return (event: Event): void => {
+         if (event.defaultPrevented) return;
+         event.preventDefault();
+-        const at = document.activeElement;
++        const at = deepActive();
+         if (at && at !== document.body && !holdsFocus(event.target as Element)) return;
+         trigger()?.focus({ preventScroll: true });
+     };
+diff --git a/src/components/_shared/overlay/leaving-popper.ts b/src/components/_shared/overlay/leaving-popper.ts
+index 667e7fd39..0d33aa463 100644
+--- a/src/components/_shared/overlay/leaving-popper.ts
++++ b/src/components/_shared/overlay/leaving-popper.ts
+@@ -1,4 +1,5 @@
+ import { computed, onBeforeUnmount, shallowRef, watch, type ComputedRef } from "vue";
++import { deepActive } from "../focus";
+ import { keepTriggerPress } from "./outside";
+ 
+ type Box = Pick<DOMRect, "x" | "y" | "width" | "height" | "top" | "right" | "bottom" | "left">;
+@@ -42,13 +43,15 @@ export function useLeavingPopper(o: {
+     let kept = false;
+     let frame = 0;
+     const content = (el = o.content()) => (el instanceof Element && el.isConnected ? el : null);
+-    // The node in the content holding `el`: itself, or the row its sub-menu opened from.
++    // The node in the content holding `el`: itself, or the row its sub-menu opened from,
++    // found in the tree that holds the sub-menu.
+     const own = (el: Element | null): Element | null => {
+         const sub = el?.closest('[data-slot="menu-sub-content"]')?.getAttribute("aria-labelledby");
+-        return !el || content()?.contains(el) ? el : own(sub ? document.getElementById(sub) : null);
++        const tree = el?.getRootNode() as Document | ShadowRoot | undefined;
++        return !el || content()?.contains(el) ? el : own(sub ? (tree?.getElementById(sub) ?? null) : null);
+     };
+     const trigger = () => o.trigger() ?? (opener instanceof HTMLElement ? opener : null);
+-    const lost = (active = document.activeElement) => active === document.body || !!own(active);
++    const lost = (active = deepActive()) => active === document.body || !!own(active);
+     const hand = (to: HTMLElement) =>
+         to.focus({ preventScroll: true, focusVisible: o.quiet?.() ? false : undefined });
+     // Each frame while mounted: closed, the box takes in a re-lay; open, it glides home.
+@@ -69,7 +72,7 @@ export function useLeavingPopper(o: {
+     watch(
+         o.open,
+         (open) => {
+-            const active = document.activeElement;
++            const active = deepActive();
+             if (open) {
+                 if (content()) lifted.forEach((n) => n.setAttribute("aria-hidden", "true"));
+                 else unlatch();
+@@ -93,7 +96,7 @@ export function useLeavingPopper(o: {
+         (open) => {
+             const to = trigger();
+             if (open) {
+-                if (focused?.isConnected && document.activeElement === to)
++                if (focused?.isConnected && deepActive() === to)
+                     focused.focus({ preventScroll: true });
+                 focused = null;
+             } else if (to && focused && lost()) {
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index 3c9fca184..77505113e 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -27,6 +27,7 @@ import { useMotionAxis } from "../_shared/useMotionAxis";
+ import { surfaceClass } from "../_shared/surface/resolve";
+ import { PLATE_FADE, scrimOpacity } from "../sheet/motion";
+ import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
++import { deepActive } from "../_shared/focus";
+ import {
+     holdsFocus,
+     keepTriggerPress,
+@@ -189,6 +190,8 @@ const springMount = useSpringMount({
+     preset: () =>
+         !from.value ? "present" : rest.value && fillsRoom(rest.value) ? "bloom" : "panel",
+     hold: () => from.value !== null && rest.value === null,
++    // The plate, or before it renders its opener: the tree the plate is drawn in.
++    within: () => resolveContentEl() ?? dialogRoot.triggerElement.value,
+ });
+ const reducedMotion = useReducedMotion();
+ 
+@@ -271,7 +274,7 @@ watch(
+     () => dialogRoot.open.value,
+     (open) => {
+         if (!live.value || open !== false) return;
+-        const active = document.activeElement;
++        const active = deepActive();
+         if (!active || active === document.body || holdsFocus(resolveContentEl()))
+             dialogRoot.triggerElement.value?.focus({ preventScroll: true });
+     },
+diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
+index 116ffc86c..2e431893a 100644
+--- a/src/components/pager-dots/PagerDots.vue
++++ b/src/components/pager-dots/PagerDots.vue
+@@ -3,6 +3,7 @@ import type { FunctionalComponent, HTMLAttributes } from "vue";
+ import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+ import { TooltipProvider as RekaTooltipProvider } from "reka-ui";
+ import { cn } from "../_shared/class-names";
++import { deepActive } from "../_shared/focus";
+ import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip";
+ import { sequenceWindow, type SequenceWindowPolicy } from "../deck";
+ import { usePagerWorm } from "./worm";
+@@ -226,8 +227,8 @@ usePagerWorm({
+ // the window (so its button unmounts), move focus to the active dot, never <body>.
+ watch(shown, (next) => {
+     const el = rootEl.value;
+-    if (!el || !el.contains(document.activeElement)) return;
+-    const focused = document.activeElement as HTMLElement;
++    const focused = deepActive() as HTMLElement | null;
++    if (!el || !focused || !el.contains(focused)) return;
+     const stillShown = next.some((i) => dotEls.get(i) === focused);
+     if (!stillShown) {
+         void nextTick(() => dotEls.get(activeIndex.value)?.focus());
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index fd50921da..4e94f9041 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -8,6 +8,7 @@ import {
+     useForwardPropsEmits,
+ } from "reka-ui";
+ import { cn } from "../_shared/class-names";
++import { deepActive } from "../_shared/focus";
+ import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
+ import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
+ import ModalOverlay from "../dialog/ModalOverlay.vue";
+@@ -163,7 +164,10 @@ const slideOpen = computed(() => !detented.value && dialogRoot.open.value);
+ // sheet's engine rides (`bloom`, `detents/use.ts`), which lands dead. `panel` rebounds
+ // by design, and on a surface docked to an edge the rebound carried the sheet past its
+ // rest (12 to 16 px on a short sheet) and a tall sheet's top edge off the screen.
+-const springMount = useSpringMount({ open: slideOpen, preset: "bloom" });
++// The sheet, or before it renders its opener: the tree the sheet is drawn in.
++const drawnIn = (): Node | null =>
++    contentAnchorEl.value ?? dialogRoot.triggerElement.value ?? null;
++const springMount = useSpringMount({ open: slideOpen, preset: "bloom", within: drawnIn });
+ const reducedMotion = useReducedMotion();
+ 
+ // The rung model. Self-controlled so an unbound sheet still has one, mirrored from the
+@@ -209,6 +213,7 @@ const sheetDetents = useSheetSlide(
+             };
+         },
+         scrim: scrimDetentRamp,
++        within: drawnIn,
+     },
+ );
+ 
+@@ -382,7 +387,7 @@ watch(
+     () => dialogRoot.open.value,
+     (open) => {
+         if (!live.value || open !== false) return;
+-        const active = document.activeElement;
++        const active = deepActive();
+         if (!active || active === document.body || holdsFocus(resolveContentEl()))
+             dialogRoot.triggerElement.value?.focus({ preventScroll: true });
+     },
+diff --git a/src/components/sheet/detents/use.ts b/src/components/sheet/detents/use.ts
+index 967202835..91152650e 100644
+--- a/src/components/sheet/detents/use.ts
++++ b/src/components/sheet/detents/use.ts
+@@ -155,6 +155,8 @@ export interface UseSheetDetentsReturn {
+ export interface SheetSlide {
+     parts: () => TravelParts | null;
+     scrim: (t: number, floor: number) => number;
++    /** A node in the tree the sheet is drawn in, where the fade's clock is read. */
++    within?: () => Node | null;
+ }
+ 
+ /** The engine with the sheet's slide, and the scrim's floor: below it the scrim scales
+@@ -275,7 +277,7 @@ export function useSheetSlide(
+      *  `done`. False where motion is not reduced or no stylesheet resolves the clock. */
+     function fade(to: 0 | 1, done: () => void): boolean {
+         if (!readReducedMotion()) return false;
+-        const clock = readExitClock(LEG_PRESET.travel, true);
++        const clock = readExitClock(LEG_PRESET.travel, true, 1, sheet?.within?.());
+         if (!clock || typeof requestAnimationFrame !== "function") return false;
+         stopFade();
+         const from = opacity.value ?? 1 - to;
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 6af64f591..4bfcffb10 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -23,6 +23,7 @@ import { frameStep } from "../../composables/motion/spring/exitClock";
+ import { useOptionalDockContext } from "../dock/composables/dockContext";
+ import { useDockHold } from "../dock/composables/useDockHold";
+ import { resolveValueMarks } from "../_shared/field/valueDomain";
++import { deepActive } from "../_shared/focus";
+ import { useHoldToken } from "../_shared/overlay";
+ import { useMotionAxis } from "../_shared/useMotionAxis";
+ import type { SliderProps, SliderSize, SliderVariant } from "./types";
+@@ -589,7 +590,7 @@ function onKeyDownCapture(event: KeyboardEvent): void {
+     const thumb = pressFocused;
+     if (!thumb || KEYS_WITHOUT_RING.has(event.key)) return;
+     pressFocused = null;
+-    if (document.activeElement === thumb && !thumb.matches(":focus-visible")) {
++    if (deepActive() === thumb && !thumb.matches(":focus-visible")) {
+         refocus(thumb, true);
+     }
+ }
+@@ -603,7 +604,7 @@ function onKeyDownCapture(event: KeyboardEvent): void {
+    `pointermove` at the press point: the offset is then the true grab, the value does
+    not move, and every later move tracks the pointer 1:1 on the same frame. */
+ function onPointerDown(event: PointerEvent): void {
+-    quietPressFocus(document.activeElement);
++    quietPressFocus(deepActive());
+     const thumb = (event.target as Element | null)?.closest?.<HTMLElement>(".slider-thumb");
+     if (!thumb || !thumb.hasPointerCapture(event.pointerId)) return;
+     thumb.dispatchEvent(
+diff --git a/src/components/tabs/composables/useTabRovingFocus.ts b/src/components/tabs/composables/useTabRovingFocus.ts
+index ec15d3a1d..acf11f5e1 100644
+--- a/src/components/tabs/composables/useTabRovingFocus.ts
++++ b/src/components/tabs/composables/useTabRovingFocus.ts
+@@ -1,5 +1,6 @@
+ import { computed, ref, watch } from "vue";
+ import type { ComputedRef, Ref } from "vue";
++import { deepActive } from "../../_shared/focus";
+ import type { SelectionValue } from "../../_shared/selection";
+ 
+ const SCROLLS = new Set(["auto", "scroll", "overlay"]);
+@@ -174,8 +175,7 @@ export function useTabRovingFocus<V extends SelectionValue = string>(
+             // A controlled selection update must not steal manual focus already
+             // inside the strip. Outside the strip, the next Tab entry follows the
+             // newly-selected (or first enabled) item.
+-            const activeElement =
+-                typeof document === "undefined" ? null : document.activeElement;
++            const activeElement = deepActive();
+             const domIndex = buttonRefs.value.findIndex(
+                 (button, index) =>
+                     button === activeElement && !stripOptions.value[index]?.disabled,
+diff --git a/src/composables/motion/morph/useElementMorph.ts b/src/composables/motion/morph/useElementMorph.ts
+index 1dc9f401b..450b10d24 100644
+--- a/src/composables/motion/morph/useElementMorph.ts
++++ b/src/composables/motion/morph/useElementMorph.ts
+@@ -443,7 +443,7 @@ export function useElementMorph(
+                   : null;
+         keepShown(null);
+         if (reveals && shown && !reduced && typeof requestAnimationFrame === "function") {
+-            const clock = readExitClock(presetName, false);
++            const clock = readExitClock(presetName, false, 1, el);
+             if (clock) {
+                 leave(el, shown, clock);
+                 return;
+diff --git a/src/composables/motion/spring/useSpringMount.ts b/src/composables/motion/spring/useSpringMount.ts
+index 7783645e0..1963f5f00 100644
+--- a/src/composables/motion/spring/useSpringMount.ts
++++ b/src/composables/motion/spring/useSpringMount.ts
+@@ -96,6 +96,12 @@ export interface UseSpringMountOptions {
+     hold?: MaybeRefOrGetter<boolean>;
+     /** Honor `prefers-reduced-motion`. Default true. */
+     respectReducedMotion?: boolean;
++    /**
++     * A node in the tree the surface is drawn in, read at each open and close. The clock
++     * is read there: in a shadow root that adopts glass's sheet, its own tokens; otherwise
++     * the document's. Default none, the document's.
++     */
++    within?: MaybeRefOrGetter<Node | null | undefined>;
+     /**
+      * Dismiss-position threshold as a fraction of full travel. When pointer
+      * release crosses this, the target snaps to 1 and on-settle fires
+@@ -230,7 +236,12 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+     function tween(to: 0 | 1): boolean {
+         const reduced = reducedMotion();
+         if (to === 0 && !reduced) return false;
+-        const exit = readExitClock(presetName, reduced, MOUNT_EXIT_STRETCH[presetName]);
++        const exit = readExitClock(
++            presetName,
++            reduced,
++            MOUNT_EXIT_STRETCH[presetName],
++            toValue(options.within),
++        );
+         if (!exit || typeof requestAnimationFrame !== "function") return false;
+         stopExit();
+         const from = exitPosition.value ?? springRef.value.value.value;
+@@ -259,7 +270,12 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+     function runLead(from: number): void {
+         stopLead();
+         leadPosition.value = from;
+-        const clock = readExitClock(presetName, reducedMotion(), MOUNT_EXIT_STRETCH[presetName]);
++        const clock = readExitClock(
++            presetName,
++            reducedMotion(),
++            MOUNT_EXIT_STRETCH[presetName],
++            toValue(options.within),
++        );
+         if (!clock || typeof requestAnimationFrame !== "function" || from === 0) return;
+         stopLead = runExitClock(clock, (k) => (leadPosition.value = from * (1 - k)), () => {});
+     }

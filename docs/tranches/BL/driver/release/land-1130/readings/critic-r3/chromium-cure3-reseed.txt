@@ -1,0 +1,148 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r3
+
+stdout | tests/critic3/reseed.browser.test.ts > at 1440 px > dark false > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+critic3-browser reseedPaused {"width":1440,"dark":false,"before":[0.06,0.08,0.07,0.07],"largestAfter":1281.49,"after":[1281.49,0.07,0.07,0.08]}
+
+ × tests/critic3/reseed.browser.test.ts > at 1440 px > dark false > paused mid-leg and given a new seed, resume() runs the pin on with no jump 4304ms
+   → {"width":1440,"dark":false,"before":[0.06,0.08,0.07,0.07],"largestAfter":1281.49,"after":[1281.49,0.07,0.07,0.08]}: expected 1281.4931730791882 to be less than or equal to 0.2275555375673375
+stdout | tests/critic3/reseed.browser.test.ts > at 1440 px > dark false > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+critic3-browser reseedAnchor {"width":1440,"dark":false,"liveAnchor":[1400.63,70.56],"loadAnchor":[120.5,142.73],"anchorGap":1282.16,"pinGap":1261.93}
+
+ × tests/critic3/reseed.browser.test.ts > at 1440 px > dark false > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it 4157ms
+   → {"width":1440,"dark":false,"liveAnchor":[1400.63,70.56],"loadAnchor":[120.5,142.73],"anchorGap":1282.16,"pinGap":1261.93}: expected 1282.1597969580318 to be less than 1
+stdout | tests/critic3/reseed.browser.test.ts > at 1440 px > dark true > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+critic3-browser reseedPaused {"width":1440,"dark":true,"before":[0.06,0.07,0.07,0.07],"largestAfter":1281.49,"after":[1281.49,0.05,0.07,0.08]}
+
+ × tests/critic3/reseed.browser.test.ts > at 1440 px > dark true > paused mid-leg and given a new seed, resume() runs the pin on with no jump 4286ms
+   → {"width":1440,"dark":true,"before":[0.06,0.07,0.07,0.07],"largestAfter":1281.49,"after":[1281.49,0.05,0.07,0.08]}: expected 1281.4922842876672 to be less than or equal to 0.21358619488873504
+stdout | tests/critic3/reseed.browser.test.ts > at 1440 px > dark true > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+critic3-browser reseedAnchor {"width":1440,"dark":true,"liveAnchor":[1400.63,70.56],"loadAnchor":[120.5,142.73],"anchorGap":1282.16,"pinGap":1261.94}
+
+ × tests/critic3/reseed.browser.test.ts > at 1440 px > dark true > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it 4157ms
+   → {"width":1440,"dark":true,"liveAnchor":[1400.63,70.56],"loadAnchor":[120.5,142.73],"anchorGap":1282.16,"pinGap":1261.94}: expected 1282.1597969580318 to be less than 1
+stdout | tests/critic3/reseed.browser.test.ts > at 390 px > dark false > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+critic3-browser reseedPaused {"width":390,"dark":false,"before":[0.07,0.06,0.06,0.06],"largestAfter":353.74,"after":[353.74,0,0.05,0.06]}
+
+stdout | tests/critic3/reseed.browser.test.ts > at 390 px > dark false > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+critic3-browser reseedAnchor {"width":390,"dark":false,"liveAnchor":[379.34,70.56],"loadAnchor":[32.64,142.73],"anchorGap":354.13,"pinGap":343.6}
+
+ × tests/critic3/reseed.browser.test.ts > at 390 px > dark false > paused mid-leg and given a new seed, resume() runs the pin on with no jump 4280ms
+   → {"width":390,"dark":false,"before":[0.07,0.06,0.06,0.06],"largestAfter":353.74,"after":[353.74,0,0.05,0.06]}: expected 353.7446105353025 to be less than or equal to 0.20867536230597472
+ × tests/critic3/reseed.browser.test.ts > at 390 px > dark false > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it 4161ms
+   → {"width":390,"dark":false,"liveAnchor":[379.34,70.56],"loadAnchor":[32.64,142.73],"anchorGap":354.13,"pinGap":343.6}: expected 354.1326378307661 to be less than 1
+stdout | tests/critic3/reseed.browser.test.ts > at 390 px > dark true > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+critic3-browser reseedPaused {"width":390,"dark":true,"before":[0.06,0.06,0.06,0.06],"largestAfter":353.74,"after":[353.74,0.08,0.05,0.07]}
+
+ × tests/critic3/reseed.browser.test.ts > at 390 px > dark true > paused mid-leg and given a new seed, resume() runs the pin on with no jump 4296ms
+   → {"width":390,"dark":true,"before":[0.06,0.06,0.06,0.06],"largestAfter":353.74,"after":[353.74,0.08,0.05,0.07]}: expected 353.7389038916943 to be less than or equal to 0.1912966437234643
+stdout | tests/critic3/reseed.browser.test.ts > at 390 px > dark true > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+critic3-browser reseedAnchor {"width":390,"dark":true,"liveAnchor":[379.34,70.56],"loadAnchor":[32.64,142.73],"anchorGap":354.13,"pinGap":343.61}
+
+ × tests/critic3/reseed.browser.test.ts > at 390 px > dark true > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it 4154ms
+   → {"width":390,"dark":true,"liveAnchor":[379.34,70.56],"loadAnchor":[32.64,142.73],"anchorGap":354.13,"pinGap":343.61}: expected 354.1326378307661 to be less than 1
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic3/reseed.browser.test.ts > at 1440 px > dark false > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+AssertionError: {"width":1440,"dark":false,"before":[0.06,0.08,0.07,0.07],"largestAfter":1281.49,"after":[1281.49,0.07,0.07,0.08]}: expected 1281.4931730791882 to be less than or equal to 0.2275555375673375
+ ❯ tests/critic3/reseed.browser.test.ts:114:61
+    112|             const out = { width, dark, before: stepsOf(r.before).slice…
+    113|             console.log("critic3-browser reseedPaused", JSON.stringify…
+    114|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    115|         }, 30_000);
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/critic3/reseed.browser.test.ts > at 1440 px > dark false > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+AssertionError: {"width":1440,"dark":false,"liveAnchor":[1400.63,70.56],"loadAnchor":[120.5,142.73],"anchorGap":1282.16,"pinGap":1261.93}: expected 1282.1597969580318 to be less than 1
+ ❯ tests/critic3/reseed.browser.test.ts:139:46
+    137|             };
+    138|             console.log("critic3-browser reseedAnchor", JSON.stringify…
+    139|             expect(gap, JSON.stringify(out)).toBeLessThan(1);
+       |                                              ^
+    140|         }, 30_000);
+    141|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/critic3/reseed.browser.test.ts > at 1440 px > dark true > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+AssertionError: {"width":1440,"dark":true,"before":[0.06,0.07,0.07,0.07],"largestAfter":1281.49,"after":[1281.49,0.05,0.07,0.08]}: expected 1281.4922842876672 to be less than or equal to 0.21358619488873504
+ ❯ tests/critic3/reseed.browser.test.ts:114:61
+    112|             const out = { width, dark, before: stepsOf(r.before).slice…
+    113|             console.log("critic3-browser reseedPaused", JSON.stringify…
+    114|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    115|         }, 30_000);
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/critic3/reseed.browser.test.ts > at 1440 px > dark true > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+AssertionError: {"width":1440,"dark":true,"liveAnchor":[1400.63,70.56],"loadAnchor":[120.5,142.73],"anchorGap":1282.16,"pinGap":1261.94}: expected 1282.1597969580318 to be less than 1
+ ❯ tests/critic3/reseed.browser.test.ts:139:46
+    137|             };
+    138|             console.log("critic3-browser reseedAnchor", JSON.stringify…
+    139|             expect(gap, JSON.stringify(out)).toBeLessThan(1);
+       |                                              ^
+    140|         }, 30_000);
+    141|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/critic3/reseed.browser.test.ts > at 390 px > dark false > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+AssertionError: {"width":390,"dark":false,"before":[0.07,0.06,0.06,0.06],"largestAfter":353.74,"after":[353.74,0,0.05,0.06]}: expected 353.7446105353025 to be less than or equal to 0.20867536230597472
+ ❯ tests/critic3/reseed.browser.test.ts:114:61
+    112|             const out = { width, dark, before: stepsOf(r.before).slice…
+    113|             console.log("critic3-browser reseedPaused", JSON.stringify…
+    114|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    115|         }, 30_000);
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/critic3/reseed.browser.test.ts > at 390 px > dark false > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+AssertionError: {"width":390,"dark":false,"liveAnchor":[379.34,70.56],"loadAnchor":[32.64,142.73],"anchorGap":354.13,"pinGap":343.6}: expected 354.1326378307661 to be less than 1
+ ❯ tests/critic3/reseed.browser.test.ts:139:46
+    137|             };
+    138|             console.log("critic3-browser reseedAnchor", JSON.stringify…
+    139|             expect(gap, JSON.stringify(out)).toBeLessThan(1);
+       |                                              ^
+    140|         }, 30_000);
+    141|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/critic3/reseed.browser.test.ts > at 390 px > dark true > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+AssertionError: {"width":390,"dark":true,"before":[0.06,0.06,0.06,0.06],"largestAfter":353.74,"after":[353.74,0.08,0.05,0.07]}: expected 353.7389038916943 to be less than or equal to 0.1912966437234643
+ ❯ tests/critic3/reseed.browser.test.ts:114:61
+    112|             const out = { width, dark, before: stepsOf(r.before).slice…
+    113|             console.log("critic3-browser reseedPaused", JSON.stringify…
+    114|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    115|         }, 30_000);
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/critic3/reseed.browser.test.ts > at 390 px > dark true > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+AssertionError: {"width":390,"dark":true,"liveAnchor":[379.34,70.56],"loadAnchor":[32.64,142.73],"anchorGap":354.13,"pinGap":343.61}: expected 354.1326378307661 to be less than 1
+ ❯ tests/critic3/reseed.browser.test.ts:139:46
+    137|             };
+    138|             console.log("critic3-browser reseedAnchor", JSON.stringify…
+    139|             expect(gap, JSON.stringify(out)).toBeLessThan(1);
+       |                                              ^
+    140|         }, 30_000);
+    141|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  15:01:53
+   Duration  34.67s (transform 20ms, setup 36ms, import 262ms, tests 34.15s, environment 102ms)
+

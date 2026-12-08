@@ -1,0 +1,99 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/wk
+
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts (12 tests | 12 failed) 18360ms
+       × a pinned node's drift runs on through a re-render with equal objects 3518ms
+       × a pin set by pinNode stays through a re-render with equal objects (motion no-preference) 548ms
+       × a pin set by pinNode stays through a re-render with equal objects (motion reduce) 532ms
+       × a pinned node's drift runs on through a re-render with equal objects 3341ms
+       × a pin set by pinNode stays through a re-render with equal objects (motion no-preference) 550ms
+       × a pin set by pinNode stays through a re-render with equal objects (motion reduce) 541ms
+       × a pinned node's drift runs on through a re-render with equal objects 3377ms
+       × a pin set by pinNode stays through a re-render with equal objects (motion no-preference) 549ms
+       × a pin set by pinNode stays through a re-render with equal objects (motion reduce) 542ms
+       × a pinned node's drift runs on through a re-render with equal objects 3358ms
+       × a pin set by pinNode stays through a re-render with equal objects (motion no-preference) 557ms
+       × a pin set by pinNode stays through a re-render with equal objects (motion reduce) 552ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pinned node's drift runs on through a re-render with equal objects
+AssertionError: [{"ready":true,"x":1381.4513746094433,"y":75.17331952121937,"index":0,"leg":-1,"anchorX":1381.4513746094433,"anchorY":75.17331952121937},{"ready":true,"x":1381.4513746094433,"y":75.17331952121937,"index":0,"leg":-1,"anchorX":1381.4513746094433,"anchorY":75.17331952121937},{"ready":true,"x":1381.4513746094433,"y":75.17331952121937,"index":0,"leg":-1,"anchorX":1381.4513746094433,"anchorY":75.17331952121937},{"ready":true,"x":1381.4513746094433,"y":75.17331952121937,"index":0,"leg":-1,"anchorX":1381.4513746094433,"anchorY":75.17331952121937},{"ready":true,"x":1381.4513746094433,"y":75.17331952121937,"index":0,"leg":-1,"anchorX":1381.4513746094433,"anchorY":75.17331952121937},{"ready":true,"x":1381.4513746094433,"y":75.17331952121937,"index":0,"leg":-1,"anchorX":1381.4513746094433,"anchorY":75.17331952121937}]: expected 0 to be greater than 4
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:114:70
+    112|             // leg (or the next, if this one ended in the read) from t…
+    113|             expect(travel(before)).toBeGreaterThan(1);
+    114|             expect(travel(after), JSON.stringify(after.slice(0, 6))).t…
+       |                                                                      ^
+    115|             expect(Math.hypot(end.anchorX - last.anchorX, end.anchorY …
+    116|             const steps = after.slice(1, 6).map((r, i) => Math.hypot(r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion no-preference)
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion reduce)
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion no-preference)
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion reduce)
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion no-preference)
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion reduce)
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion no-preference)
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion reduce)
+AssertionError: expected +0 to be 7 // Object.is equality
+
+- Expected
++ Received
+
+- 7
++ 0
+
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:129:31
+    127|                     return reads.at(-1)!.index;
+    128|                 });
+    129|                 expect(index).toBe(7);
+       |                               ^
+    130|             },
+    131|             30_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pinned node's drift runs on through a re-render with equal objects
+AssertionError: [{"ready":true,"x":1382.3043599660843,"y":74.96807856930627,"index":0,"leg":-1,"anchorX":1382.3043599660843,"anchorY":74.96807856930627},{"ready":true,"x":1382.3043599660843,"y":74.96807856930627,"index":0,"leg":-1,"anchorX":1382.3043599660843,"anchorY":74.96807856930627},{"ready":true,"x":1382.3043599660843,"y":74.96807856930627,"index":0,"leg":-1,"anchorX":1382.3043599660843,"anchorY":74.96807856930627},{"ready":true,"x":1382.3043599660843,"y":74.96807856930627,"index":0,"leg":-1,"anchorX":1382.3043599660843,"anchorY":74.96807856930627},{"ready":true,"x":1382.3043599660843,"y":74.96807856930627,"index":0,"leg":-1,"anchorX":1382.3043599660843,"anchorY":74.96807856930627},{"ready":true,"x":1382.3043599660843,"y":74.96807856930627,"index":0,"leg":-1,"anchorX":1382.3043599660843,"anchorY":74.96807856930627}]: expected 0 to be greater than 4
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:114:70
+    112|             // leg (or the next, if this one ended in the read) from t…
+    113|             expect(travel(before)).toBeGreaterThan(1);
+    114|             expect(travel(after), JSON.stringify(after.slice(0, 6))).t…
+       |                                                                      ^
+    115|             expect(Math.hypot(end.anchorX - last.anchorX, end.anchorY …
+    116|             const steps = after.slice(1, 6).map((r, i) => Math.hypot(r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pinned node's drift runs on through a re-render with equal objects
+AssertionError: [{"ready":true,"x":373.8908711547859,"y":75.39738849070751,"index":0,"leg":-1,"anchorX":373.8908711547859,"anchorY":75.39738849070751},{"ready":true,"x":373.8908711547859,"y":75.39738849070751,"index":0,"leg":-1,"anchorX":373.8908711547859,"anchorY":75.39738849070751},{"ready":true,"x":373.8908711547859,"y":75.39738849070751,"index":0,"leg":-1,"anchorX":373.8908711547859,"anchorY":75.39738849070751},{"ready":true,"x":373.8908711547859,"y":75.39738849070751,"index":0,"leg":-1,"anchorX":373.8908711547859,"anchorY":75.39738849070751},{"ready":true,"x":373.8908711547859,"y":75.39738849070751,"index":0,"leg":-1,"anchorX":373.8908711547859,"anchorY":75.39738849070751},{"ready":true,"x":373.8908711547859,"y":75.39738849070751,"index":0,"leg":-1,"anchorX":373.8908711547859,"anchorY":75.39738849070751}]: expected 0 to be greater than 4
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:114:70
+    112|             // leg (or the next, if this one ended in the read) from t…
+    113|             expect(travel(before)).toBeGreaterThan(1);
+    114|             expect(travel(after), JSON.stringify(after.slice(0, 6))).t…
+       |                                                                      ^
+    115|             expect(Math.hypot(end.anchorX - last.anchorX, end.anchorY …
+    116|             const steps = after.slice(1, 6).map((r, i) => Math.hypot(r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pinned node's drift runs on through a re-render with equal objects
+AssertionError: [{"ready":true,"x":374.1274926770674,"y":75.18716822836134,"index":0,"leg":-1,"anchorX":374.1274926770674,"anchorY":75.18716822836134},{"ready":true,"x":374.1274926770674,"y":75.18716822836134,"index":0,"leg":-1,"anchorX":374.1274926770674,"anchorY":75.18716822836134},{"ready":true,"x":374.1274926770674,"y":75.18716822836134,"index":0,"leg":-1,"anchorX":374.1274926770674,"anchorY":75.18716822836134},{"ready":true,"x":374.1274926770674,"y":75.18716822836134,"index":0,"leg":-1,"anchorX":374.1274926770674,"anchorY":75.18716822836134},{"ready":true,"x":374.1274926770674,"y":75.18716822836134,"index":0,"leg":-1,"anchorX":374.1274926770674,"anchorY":75.18716822836134},{"ready":true,"x":374.1274926770674,"y":75.18716822836134,"index":0,"leg":-1,"anchorX":374.1274926770674,"anchorY":75.18716822836134}]: expected 0 to be greater than 4
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:114:70
+    112|             // leg (or the next, if this one ended in the read) from t…
+    113|             expect(travel(before)).toBeGreaterThan(1);
+    114|             expect(travel(after), JSON.stringify(after.slice(0, 6))).t…
+       |                                                                      ^
+    115|             expect(Math.hypot(end.anchorX - last.anchorX, end.anchorY …
+    116|             const steps = after.slice(1, 6).map((r, i) => Math.hypot(r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed (12)
+   Start at  09:42:31
+   Duration  19.08s (transform 32ms, setup 59ms, import 236ms, tests 18.36s, environment 244ms)
+

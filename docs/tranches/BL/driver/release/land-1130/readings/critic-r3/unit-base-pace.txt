@@ -1,0 +1,21 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r3
+
+stdout | tests/critic3/critic3.test.ts > a leg's length in wall time at 16 ms a frame
+critic3 pace {"frameMs":16,"legMs":2400,"restMs":1296,"durMs":2400}
+
+stdout | tests/critic3/critic3.test.ts > a leg's length in wall time at 50 ms a frame
+critic3 pace {"frameMs":50,"legMs":2400,"restMs":1300,"durMs":2400}
+
+ ↓ tests/critic3/critic3.test.ts > pinNode mid-leg: the newly pinned node's step in the frames after
+ ↓ tests/critic3/critic3.test.ts > a new durMs while paused, then resume(): the pin runs its leg on from where it stood
+ ↓ tests/critic3/critic3.test.ts > a hidden tab that comes back: the pin's step on the first frames after
+ ↓ tests/critic3/critic3.test.ts > a freeze thawed while paused, then resume(): the pin runs on from where it stood
+ ✓ tests/critic3/critic3.test.ts > a leg's length in wall time at 16 ms a frame 32ms
+ ✓ tests/critic3/critic3.test.ts > a leg's length in wall time at 50 ms a frame 8ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 4 skipped (6)
+   Start at  14:45:57
+   Duration  576ms (transform 251ms, setup 54ms, import 265ms, tests 40ms, environment 110ms)
+

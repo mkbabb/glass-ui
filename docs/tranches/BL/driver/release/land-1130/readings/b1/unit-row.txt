@@ -1,0 +1,27 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1130
+
+ ❯ tests/components/dialog/ModalOverlay.test.ts (17 tests | 1 failed) 376ms
+     × firms a light glass sheet's plate and seats its muted ink under the strong scrim 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > firms a light glass sheet's plate and seats its muted ink under the strong scrim
+AssertionError: [data-slot="sheet-content"][data-surface="glass"]: expected -1 to be greater than -1
+ ❯ body tests/components/dialog/ModalOverlay.test.ts:209:34
+    207|         const body = (selector: string) => {
+    208|             const at = ink.indexOf(`:where(${selector})`);
+    209|             expect(at, selector).toBeGreaterThan(-1);
+       |                                  ^
+    210|             return ink.slice(ink.indexOf("{", at), ink.indexOf("}", at…
+    211|         };
+ ❯ tests/components/dialog/ModalOverlay.test.ts:215:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  07:35:31
+   Duration  1.63s (transform 627ms, setup 62ms, import 829ms, tests 376ms, environment 203ms)
+

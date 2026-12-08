@@ -1,0 +1,25 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1130
+
+stdout | tests/components/custom/constellation/critic-pause-drift.test.ts > resume() runs a pinned node on from where the pause held it
+pause {"legLen":46.8,"before":[0.34,0.35,0.35,0.36,0.37],"whilePaused":0,"after":0.38}
+
+stdout | tests/components/custom/constellation/critic-pause-drift.test.ts > a freeze thawed live runs a pinned node on from where it stood
+freeze {"legLen":46.8,"before":[0.34,0.35,0.35,0.36,0.37],"after":0.77}
+
+ ✓ tests/components/custom/constellation/critic-pause-drift.test.ts > resume() runs a pinned node on from where the pause held it 32ms
+ ✓ tests/components/custom/constellation/critic-pause-drift.test.ts > a freeze thawed live runs a pinned node on from where it stood 16ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node's drift runs on through a re-render with equal objects, its anchor and leg kept 39ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > new drift numbers ride the running drift, its anchor kept 9ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a new leg length mid-leg keeps the pinned node where its leg stands, at the new pace 9ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node held by pause() stays still and resume() runs its leg on from there 9ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node held by a freeze runs its leg on from there when the freeze thaws 16ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a long frame moves a pinned node's leg on by one 30 Hz frame at most 9ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pin set by pinNode stays through a re-render with equal objects, and a new pinned moves it 4ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a seeded field replaced by a live change of count is the field a load with that count shows 7ms
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  13:36:37
+   Duration  836ms (transform 631ms, setup 115ms, import 661ms, tests 151ms, environment 376ms)
+

@@ -1,0 +1,91 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1130
+
+ ❯ tests/components/sheet/sheet-flip.browser.test.ts (6 tests | 6 failed) 9683ms
+     × a right light glass Sheet's muted line keeps its ink as the scheme turns to light 1500ms
+     × a right-strong light glass Sheet's muted line keeps its ink as the scheme turns to light 1432ms
+     × a detented light glass Sheet's muted line keeps its ink as the scheme turns to light 1542ms
+     × a right light glass Sheet's muted line keeps its ink as the scheme turns to light 1454ms
+     × a right-strong light glass Sheet's muted line keeps its ink as the scheme turns to light 1513ms
+     × a detented light glass Sheet's muted line keeps its ink as the scheme turns to light 1593ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-flip.browser.test.ts > motion no-preference > a right light glass Sheet's muted line keeps its ink as the scheme turns to light
+AssertionError: lowest alpha 0 at frame 1: rgba(0, 0, 0, 0) | rgba(112, 89, 66, 0.008) | rgba(112, 89, 66, 0.016) | rgba(112, 89, 66, 0.03) | rgba(112, 89, 66, 0.086) | rgba(112, 89, 66, 0.176) | rgba(112, 89, 66, 0.24) | rgba(112, 89, 66, 0.373) | rgba(112, 89, 66, 0.53) | rgba(112, 89, 66, 0.592) | rgba(112, 89, 66, 0.694) | rgba(112, 89, 66, 0.81) | rgba(112, 89, 66, 0.84) | rgba(112, 89, 66, 0.863) | rgba(112, 89, 66, 0.886) | rgba(112, 89, 66, 0.92) | rgba(112, 89, 66, 0.95) | rgba(112, 89, 66, 0.957) | rgba(112, 89, 66, 0.97) | rgba(112, 89, 66, 0.984) | rgba(112, 89, 66, 0.996) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66): expected 0 to be greater than or equal to 0.99
+ ❯ tests/components/sheet/sheet-flip.browser.test.ts:107:108
+    105|             expect(rest).toBeGreaterThan(0.99);
+    106|             const low = Math.min(...alphas);
+    107|             expect(low, `lowest alpha ${low} at frame ${alphas.indexOf…
+       |                                                                                                            ^
+    108|             // It arrives at the light ink: the last frames read one c…
+    109|             expect(colours.at(-1)).toBe(colours.at(-2));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/components/sheet/sheet-flip.browser.test.ts > motion no-preference > a right-strong light glass Sheet's muted line keeps its ink as the scheme turns to light
+AssertionError: lowest alpha 0 at frame 1: rgba(0, 0, 0, 0) | rgba(70, 55, 42, 0.008) | rgba(70, 55, 42, 0.016) | rgba(70, 55, 42, 0.03) | rgba(70, 55, 42, 0.055) | rgba(70, 55, 42, 0.086) | rgba(70, 55, 42, 0.12) | rgba(70, 55, 42, 0.235) | rgba(70, 55, 42, 0.306) | rgba(70, 55, 42, 0.38) | rgba(70, 55, 42, 0.53) | rgba(70, 55, 42, 0.59) | rgba(70, 55, 42, 0.694) | rgba(70, 55, 42, 0.737) | rgba(70, 55, 42, 0.776) | rgba(70, 55, 42, 0.835) | rgba(70, 55, 42, 0.863) | rgba(70, 55, 42, 0.882) | rgba(70, 55, 42, 0.9) | rgba(70, 55, 42, 0.937) | rgba(70, 55, 42, 0.95) | rgba(70, 55, 42, 0.96) | rgba(70, 55, 42, 0.976) | rgba(70, 55, 42, 0.98) | rgba(70, 55, 42, 0.992) | rgba(70, 55, 42, 0.996) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42): expected 0 to be greater than or equal to 0.99
+ ❯ tests/components/sheet/sheet-flip.browser.test.ts:107:108
+    105|             expect(rest).toBeGreaterThan(0.99);
+    106|             const low = Math.min(...alphas);
+    107|             expect(low, `lowest alpha ${low} at frame ${alphas.indexOf…
+       |                                                                                                            ^
+    108|             // It arrives at the light ink: the last frames read one c…
+    109|             expect(colours.at(-1)).toBe(colours.at(-2));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/components/sheet/sheet-flip.browser.test.ts > motion no-preference > a detented light glass Sheet's muted line keeps its ink as the scheme turns to light
+AssertionError: lowest alpha 0 at frame 1: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgba(112, 89, 66, 0) | rgba(112, 89, 66, 0.008) | rgba(112, 89, 66, 0.016) | rgba(112, 89, 66, 0.055) | rgba(112, 89, 66, 0.125) | rgba(112, 89, 66, 0.294) | rgba(112, 89, 66, 0.455) | rgba(112, 89, 66, 0.58) | rgba(112, 89, 66, 0.69) | rgba(112, 89, 66, 0.808) | rgba(112, 89, 66, 0.863) | rgba(112, 89, 66, 0.9) | rgba(112, 89, 66, 0.95) | rgba(112, 89, 66, 0.97) | rgba(112, 89, 66, 0.984) | rgba(112, 89, 66, 0.996) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66): expected 0 to be greater than or equal to 0.99
+ ❯ tests/components/sheet/sheet-flip.browser.test.ts:107:108
+    105|             expect(rest).toBeGreaterThan(0.99);
+    106|             const low = Math.min(...alphas);
+    107|             expect(low, `lowest alpha ${low} at frame ${alphas.indexOf…
+       |                                                                                                            ^
+    108|             // It arrives at the light ink: the last frames read one c…
+    109|             expect(colours.at(-1)).toBe(colours.at(-2));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/components/sheet/sheet-flip.browser.test.ts > motion reduce > a right light glass Sheet's muted line keeps its ink as the scheme turns to light
+AssertionError: lowest alpha 0 at frame 1: rgba(0, 0, 0, 0) | rgba(112, 89, 66, 0.008) | rgba(112, 89, 66, 0.016) | rgba(112, 89, 66, 0.03) | rgba(112, 89, 66, 0.055) | rgba(112, 89, 66, 0.086) | rgba(112, 89, 66, 0.176) | rgba(112, 89, 66, 0.306) | rgba(112, 89, 66, 0.384) | rgba(112, 89, 66, 0.518) | rgba(112, 89, 66, 0.592) | rgba(112, 89, 66, 0.686) | rgba(112, 89, 66, 0.737) | rgba(112, 89, 66, 0.776) | rgba(112, 89, 66, 0.835) | rgba(112, 89, 66, 0.863) | rgba(112, 89, 66, 0.9) | rgba(112, 89, 66, 0.937) | rgba(112, 89, 66, 0.95) | rgba(112, 89, 66, 0.96) | rgba(112, 89, 66, 0.97) | rgba(112, 89, 66, 0.976) | rgba(112, 89, 66, 0.99) | rgba(112, 89, 66, 0.996) | rgba(112, 89, 66, 0.996) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66): expected 0 to be greater than or equal to 0.99
+ ❯ tests/components/sheet/sheet-flip.browser.test.ts:107:108
+    105|             expect(rest).toBeGreaterThan(0.99);
+    106|             const low = Math.min(...alphas);
+    107|             expect(low, `lowest alpha ${low} at frame ${alphas.indexOf…
+       |                                                                                                            ^
+    108|             // It arrives at the light ink: the last frames read one c…
+    109|             expect(colours.at(-1)).toBe(colours.at(-2));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/components/sheet/sheet-flip.browser.test.ts > motion reduce > a right-strong light glass Sheet's muted line keeps its ink as the scheme turns to light
+AssertionError: lowest alpha 0 at frame 1: rgba(0, 0, 0, 0) | rgba(70, 55, 42, 0.008) | rgba(70, 55, 42, 0.016) | rgba(70, 55, 42, 0.027) | rgba(70, 55, 42, 0.055) | rgba(70, 55, 42, 0.125) | rgba(70, 55, 42, 0.235) | rgba(70, 55, 42, 0.298) | rgba(70, 55, 42, 0.443) | rgba(70, 55, 42, 0.514) | rgba(70, 55, 42, 0.647) | rgba(70, 55, 42, 0.773) | rgba(70, 55, 42, 0.808) | rgba(70, 55, 42, 0.835) | rgba(70, 55, 42, 0.86) | rgba(70, 55, 42, 0.92) | rgba(70, 55, 42, 0.933) | rgba(70, 55, 42, 0.957) | rgba(70, 55, 42, 0.97) | rgba(70, 55, 42, 0.984) | rgba(70, 55, 42, 0.992) | rgba(70, 55, 42, 0.996) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42) | rgb(70, 55, 42): expected 0 to be greater than or equal to 0.99
+ ❯ tests/components/sheet/sheet-flip.browser.test.ts:107:108
+    105|             expect(rest).toBeGreaterThan(0.99);
+    106|             const low = Math.min(...alphas);
+    107|             expect(low, `lowest alpha ${low} at frame ${alphas.indexOf…
+       |                                                                                                            ^
+    108|             // It arrives at the light ink: the last frames read one c…
+    109|             expect(colours.at(-1)).toBe(colours.at(-2));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/components/sheet/sheet-flip.browser.test.ts > motion reduce > a detented light glass Sheet's muted line keeps its ink as the scheme turns to light
+AssertionError: lowest alpha 0 at frame 1: rgba(0, 0, 0, 0) | rgba(112, 89, 66, 0) | rgba(112, 89, 66, 0.03) | rgba(112, 89, 66, 0.055) | rgba(112, 89, 66, 0.125) | rgba(112, 89, 66, 0.235) | rgba(112, 89, 66, 0.447) | rgba(112, 89, 66, 0.59) | rgba(112, 89, 66, 0.737) | rgba(112, 89, 66, 0.835) | rgba(112, 89, 66, 0.9) | rgba(112, 89, 66, 0.937) | rgba(112, 89, 66, 0.97) | rgba(112, 89, 66, 0.984) | rgba(112, 89, 66, 0.996) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66) | rgb(112, 89, 66): expected 0 to be greater than or equal to 0.99
+ ❯ tests/components/sheet/sheet-flip.browser.test.ts:107:108
+    105|             expect(rest).toBeGreaterThan(0.99);
+    106|             const low = Math.min(...alphas);
+    107|             expect(low, `lowest alpha ${low} at frame ${alphas.indexOf…
+       |                                                                                                            ^
+    108|             // It arrives at the light ink: the last frames read one c…
+    109|             expect(colours.at(-1)).toBe(colours.at(-2));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  07:35:37
+   Duration  10.56s (transform 34ms, setup 59ms, import 338ms, tests 9.68s, environment 313ms)
+

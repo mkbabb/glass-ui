@@ -1,0 +1,39 @@
+diff --git a/tests/components/_shared/shadow-root.browser.test.ts b/tests/components/_shared/shadow-root.browser.test.ts
+index ddc6af7ca..7338a8c7a 100644
+--- a/tests/components/_shared/shadow-root.browser.test.ts
++++ b/tests/components/_shared/shadow-root.browser.test.ts
+@@ -2,9 +2,9 @@
+ // resolves none of glass's tokens and names the shadow host as its focused element.
+ //
+ // - The clocks a surface leaves and fades on are read in its own tree: a Dialog and a Sheet
+-//   under Reduce Motion fade in and out over frames, as a detented Sheet does, each opened as
+-//   Home Assistant opens its sheet (no trigger: by its `open`, or mounted open into its box)
+-//   and mounted open in the render that makes its box; and a reveal from a second trigger
++//   under Reduce Motion fade in and out over frames, as a detented Sheet does, each opened by
++//   its trigger, as Home Assistant opens its sheet (no trigger: by its `open`, or mounted open
++//   into its box) and mounted open in the render that makes its box; and a reveal from a second trigger
+ //   lets the shown plate leave before it blooms again.
+ // - The focused element is read through each shadow root: a menu closed by Escape hands focus
+ //   back to its trigger, a popover opened with no trigger hands it back to where it was, manual Tabs keep the focused tab as the tab stop when the selection
+@@ -131,6 +131,7 @@ describe.each(CELLS)("at $width px, dark $dark", ({ width, dark }) => {
+             ["detented", '[data-slot="sheet-content"]'],
+         ] as const;
+         const MODES: [Mode, string][] = [
++            ["trigger", "by its trigger"],
+             ["prop", "by its open, with no trigger"],
+             ["mounted", "mounted open into its box"],
+             ["together", "mounted open with its box"],
+diff --git a/tests/components/_shared/shadow-root.fixture.ts b/tests/components/_shared/shadow-root.fixture.ts
+index ba3a33bc3..2513c0f82 100644
+--- a/tests/components/_shared/shadow-root.fixture.ts
++++ b/tests/components/_shared/shadow-root.fixture.ts
+@@ -177,7 +177,8 @@ export function mount(name: Scene, dark: boolean, mode: Mode = "trigger"): void
+         else if (mode === "mounted") {
+             open.value = true;
+             shown.value = true;
+-        } else open.value = true;
++        } else if (mode === "trigger") q('[data-testid="trigger"]')!.click();
++        else open.value = true;
+     };
+     if (mode !== "together") app.mount(at);
+ }

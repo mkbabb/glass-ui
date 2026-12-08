@@ -1,0 +1,152 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1130
+
+ ✓ tests/gates/dev-warnings.test.ts > the dev warnings reach a site's development build > reads no import.meta.env mode in the source, which the library build would replace 44ms
+ ✓ tests/gates/dev-warnings.test.ts > the dev warnings reach a site's development build > keeps each warning in dist, behind process.env.NODE_ENV, each read in a try 76ms
+ ✓ tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > a line-local `//` regex is defeated — `https://…` is CODE 2ms
+ ✓ tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > a `/*` inside a string does NOT open a block over the lines beneath it 0ms
+ ✓ tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > the interior of a multi-line template literal is CODE, `//` lines and all 1ms
+ ✓ tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > a `"` string does NOT carry across a newline — only a template can 0ms
+ ✓ tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > block continuation lines are counted, and the closer with them 0ms
+ ✓ tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > a line carrying code AND a trailing comment scores as CODE 1ms
+ ✓ tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > CSS has no `//` comment form — a bare `url(//host/x)` is CODE 0ms
+ ✓ tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > an SFC is lexed per block — HTML in template, JS in script, CSS in style 0ms
+ ✓ tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > a phase id in a comment convicts — the class that had a hole 1ms
+ ✓ tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > a TOKEN obituary convicts in either order, and a live contract does not 0ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > every seat and every rostered row resolves to an executable 56ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > states both figures — the 60 doc seats and the measured code register 10ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > holds the roster drift set as a pinned record, not an allowlist 33ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a mutated roster byte REDs the sha pin 9ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a stale `counts` object REDs the recomputation 9ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — severing a rostered `it(` title REDs as an undeclared drift 10ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a rostered title that survives only in a COMMENT does not count as bound 11ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — an `it.skip(`'d registration is ABSENT, not bound 9ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a registration commented out with `// it(` is ABSENT, not bound 12ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a `describe.skip(` block leaves every rostered row beneath it ABSENT 56ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a live `it.only(` leaves its rostered siblings ABSENT, itself bound 13ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — `#`-commenting release.sh's pixel-floor commands REDs both floor rows 9ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — dropping only the flood leg from release.sh REDs the blob row alone 10ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — gutting release.sh's pixel-floor commands REDs the FOLDED anchor 9ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — dropping `tests/` from tsconfig.test.json REDs all EIGHT folded type rows 9ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a `#`-commented command inside a `run: |` block scalar REDs the anchor 10ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — an EMBEDDING seat rename (`XX-…-RETIRED`) REDs instead of binding 11ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a seat name surviving only in a COMMENT does not count as bound 9ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a §B.5 family movement REDs Figure A against its authority 8ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a seat claiming a binding its file does not carry REDs 9ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a seat register that is not exactly 60 rows REDs the budget 12ms
+ ✓ tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a missing external enrollment anchor REDs 9ms
+ ✓ tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > the census is internally consistent — comment + code = non-blank 261ms
+ ✓ tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > the COMMITTED figure is derivable at a named revision, free of lane dirt 1081ms
+ ✓ tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > REPO-WIDE ≤20% AND zero tranche/wave/round names — OWED AT BATCH CLOSE 225ms
+ ✓ tests/gates/comment-ratio.test.ts > G-MUTATION-BITE · DETECTOR-BLIND arm — prose cannot defeat a detector > the convicting detector actually fires — a dead declaration is FOUND 0ms
+ ✓ tests/gates/comment-ratio.test.ts > G-MUTATION-BITE · DETECTOR-BLIND arm — prose cannot defeat a detector > src carries ZERO commented-out declarations 225ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (a) — `[data-active]` is the state, on all four combinations > variant='pill' semantics='toggle' marks exactly the selected tab, by PRESENCE 24ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (a) — `[data-active]` is the state, on all four combinations > variant='pill' semantics='tabs' marks exactly the selected tab, by PRESENCE 5ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (a) — `[data-active]` is the state, on all four combinations > variant='underline' semantics='toggle' marks exactly the selected tab, by PRESENCE 6ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (a) — `[data-active]` is the state, on all four combinations > variant='underline' semantics='tabs' marks exactly the selected tab, by PRESENCE 3ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (a) — `[data-active]` is the state, on all four combinations > the ARIA attributes are untouched by the seam — both spellings still ship 10ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (b) — no styles partial keys an ARIA attribute as a state selector 1ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (c) — exactly ONE indicator node, every variant > variant='pill' semantics='toggle' renders one `.segmented-indicator` 2ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (c) — exactly ONE indicator node, every variant > variant='pill' semantics='tabs' renders one `.segmented-indicator` 2ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (c) — exactly ONE indicator node, every variant > variant='underline' semantics='toggle' renders one `.segmented-indicator` 3ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (c) — exactly ONE indicator node, every variant > variant='underline' semantics='tabs' renders one `.segmented-indicator` 2ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (c) — exactly ONE indicator node, every variant > the material composes onto that one node — glass fills it, paper draws its edge 4ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (c) — exactly ONE indicator node, every variant > the indicator is decoration, so it is hidden from the tablist it lives in 4ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (c) — exactly ONE indicator node, every variant > CARVED: the responsive collapse renders zero, because it renders a Select instead 2ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (d) — no anchor-positioning engine survives in the tabs sheets 1ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (e) — the indicator glides; nothing else moves > no eyeglass survives anywhere in src 58ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (e) — the indicator glides; nothing else moves > the indicator transition is translate/width/height on the dock spring, plus opacity 1ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (e) — the indicator glides; nothing else moves > no scale, deform channel or label delay in the tabs sheet 0ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (e) — the indicator glides; nothing else moves > the SFC carries no press animation and no capsule hover, and deforms nothing 0ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (e) — the indicator glides; nothing else moves > hover on an inactive pill tab is colour only, on the shared hover weight 0ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM arm (e) — the indicator glides; nothing else moves > a real commit writes geometry and no deform onto the node 5ms
+ ✓ tests/gates/tabs-seam.test.ts > gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide > G-TABS-SEAM — the tooltip fork is gone, so nine attributes cannot diverge 0ms
+ ✓ tests/gates/boot-graph.test.ts > gate:boot-graph — source arm > AppShell reaches Aurora and PresetEditor through defineAsyncComponent 31ms
+ ✓ tests/gates/boot-graph.test.ts > gate:boot-graph — source arm > AppShell actually declares the async boundaries 19ms
+ ✓ tests/gates/boot-graph.test.ts > gate:boot-graph — source arm > the shell field's frame-0 ground is EAGER, not inside the async chunk 14ms
+ ✓ tests/gates/boot-graph.test.ts > gate:boot-graph — source arm > the shell-field config reads its defaults off the barrel-free leaf 7ms
+ ✓ tests/gates/boot-graph.test.ts > gate:boot-graph — source arm > no EAGER shell module imports the configurator barrel 5ms
+ ✓ tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the built demo has a dist-demo to measure 0ms
+ ✓ tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the dist-demo it measures is NEWER than every source it is built from 27ms
+ × tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings 4ms
+   → eager graph: 58 modulepreloads + 1 entry = 59 files / 517246 B: expected 517246 to be less than or equal to 517120
+ ✓ tests/gates/boot-graph.test.ts > gate:boot-graph — self-test > the static-import detector reds on a planted top-level Aurora import 0ms
+ ✓ tests/gates/boot-graph.test.ts > gate:boot-graph — self-test > the static-import detector ignores comments and type-only imports 0ms
+ ✓ tests/gates/boot-graph.test.ts > gate:boot-graph — self-test > the barrel detector reds on a planted barrel value import 0ms
+ ✓ tests/gates/boot-graph.test.ts > gate:boot-graph — self-test > the configurator-barrel detector reds on a planted barrel import 0ms
+ ✓ tests/gates/boot-graph.test.ts > gate:boot-graph — self-test > the build-arm parser reds rather than greens on an unparsed manifest 0ms
+ ✓ tests/gates/boot-graph.test.ts > gate:boot-graph — self-test > the build-arm parser reds on a planted oversized manifest 0ms
+ ✓ tests/gates/feedback-tint-seam.test.ts > gate:G-FEEDBACK-TINT-SEAM — the tone register tints its own rung > (a) `.feedback-tone` mixes over `--glass-veil`, the rung's published plate value 2ms
+ ✓ tests/gates/feedback-tint-seam.test.ts > gate:G-FEEDBACK-TINT-SEAM — the tone register tints its own rung > (b) nothing in `src/` re-points `--feedback-tone-rung` — it is a fallback, not a seam 53ms
+ ✓ tests/gates/feedback-tint-seam.test.ts > gate:G-FEEDBACK-TINT-SEAM — the tone register tints its own rung > self-test — the detectors bite on the pre-cut shapes 0ms
+ ✓ tests/gates/token-hygiene.test.ts > gate:token-hygiene — radius/backdrop-blur literals off the ladder > src/ carries no off-ladder radius or backdrop blur 3ms
+ ✓ tests/gates/token-hygiene.test.ts > gate:token-hygiene — radius/backdrop-blur literals off the ladder > self-test bite — a planted literal reds on both channels 0ms
+ ✓ tests/gates/token-hygiene.test.ts > gate:token-hygiene — radius/backdrop-blur literals off the ladder > self-test bite — the allowlisted forms do not red 1ms
+ ✓ tests/gates/token-hygiene.test.ts > gate:token-hygiene — radius/backdrop-blur literals off the ladder > BK #87 — every divider ink resolves to the one-ink ladder 28ms
+ ✓ tests/gates/no-orphan-lightningcss-polyfill.test.ts > the shipped CSS has no orphan lightningcss polyfill variable > declares every --lightningcss-light / --lightningcss-dark it references 42ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > the closure is anchored — roots resolve, the walk and the JS reach set are non-trivial 3ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > declaredCssRoots recurses conditional-object CSS export leaves (and skips non-styles leaves) 1ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > no src/ CSS partial is orphaned 0ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > self-test bite — a planted orphan partial reds 0ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > self-test bite — a partial referenced ONLY by an unreachable SFC is NOT rescued (RED) 0ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > self-test bite — a reachable exported SFC keeps its partial GREEN 0ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > self-test bite — channel 2 rescues what channel 1 cannot reach, and carries real weight 8ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > every top-level style rule the reach union ships sits inside an @layer 0ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > self-test bite — a non-token `:root` rule and a block `@variant` each print a row 1ms
+ ✓ tests/gates/trap-gates.test.ts > trap gates — the B4/B5 arms (G-RUNG-ONLY · G-CSS-REACH-UNION, seats +0) > no shadow declaration in src/ carries an `inset` fragment inside a light-dark() call 2ms
+ ✓ tests/gates/trap-gates.test.ts > trap gates — the B4/B5 arms (G-RUNG-ONLY · G-CSS-REACH-UNION, seats +0) > no `<style scoped>` block in src/ contains `:global(` 0ms
+ ✓ tests/gates/trap-gates.test.ts > trap gates — the B4/B5 arms (G-RUNG-ONLY · G-CSS-REACH-UNION, seats +0) > BITE — a planted inset inside light-dark() REDs the shadow arm 0ms
+ ✓ tests/gates/trap-gates.test.ts > trap gates — the B4/B5 arms (G-RUNG-ONLY · G-CSS-REACH-UNION, seats +0) > BITE — the shadow arm does not fire on the legal forms it must permit 0ms
+ ✓ tests/gates/trap-gates.test.ts > trap gates — the B4/B5 arms (G-RUNG-ONLY · G-CSS-REACH-UNION, seats +0) > BITE — a planted `:global()` in a scoped block REDs the reach arm 1ms
+ ✓ tests/gates/trap-gates.test.ts > trap gates — the B4/B5 arms (G-RUNG-ONLY · G-CSS-REACH-UNION, seats +0) > BITE — the reach arm does not fire on an UNSCOPED block or on the cured form 0ms
+ ✓ tests/gates/type-hygiene.test.ts > gate:type-hygiene — off-ladder type utilities and declarations > no `text-sm`/`text-xs` utility or raw `text-[<len>]` arbitrary in src/ + demo/ 1ms
+ ✓ tests/gates/type-hygiene.test.ts > gate:type-hygiene — off-ladder type utilities and declarations > no raw font-size / caps-tracking literal in src/components/**/*.css 1ms
+ ✓ tests/gates/type-hygiene.test.ts > gate:type-hygiene — off-ladder type utilities and declarations > no `var(--text-sm)`/`var(--text-xs)` reference to a cleared @theme key in src/**/*.css 0ms
+ ✓ tests/gates/type-hygiene.test.ts > gate:type-hygiene — off-ladder type utilities and declarations > self-test bite — a planted `text-sm` in a .vue and a raw `text-[13px]` red 0ms
+ ✓ tests/gates/type-hygiene.test.ts > gate:type-hygiene — off-ladder type utilities and declarations > self-test bite — a planted raw `font-size:13px` reds on the CSS arm 0ms
+ ✓ tests/gates/type-hygiene.test.ts > gate:type-hygiene — off-ladder type utilities and declarations > self-test bite — a planted `var(--text-sm)`/`var(--text-xs)` reds on the cleared-var arm 0ms
+ ✓ tests/gates/type-hygiene.test.ts > gate:type-hygiene — off-ladder type utilities and declarations > self-test bite — the on-ladder + token-ref forms do NOT red 0ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — EXPORT-REACH arm (the TS twin of orphan-css-partial) > every runtime export is reachable — no export leaks (zero external site AND unpublished) 2ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — EXPORT-REACH arm (the TS twin of orphan-css-partial) > the census sees a real population (the detector is not vacuously green) 0ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — EXPORT-REACH arm (the TS twin of orphan-css-partial) > self-test bite — an unpublished, self-referenced-only export IS a leak 0ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — EXPORT-REACH arm (the TS twin of orphan-css-partial) > self-test bite — a named re-export publishes its listed names and nothing else 5ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — EXPORT-REACH arm (the TS twin of orphan-css-partial) > self-test bite — a BARREL re-export does not rescue a leak 0ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — NO-SHIM arm (the no-legacy edict, enforced) > zero re-export-only modules — a barrel points at the real owner 13ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — NO-SHIM arm (the no-legacy edict, enforced) > zero runtime deny-lists of retired props 1ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — NO-SHIM arm (the no-legacy edict, enforced) > zero `void`-kept dead arrays 5ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — NO-SHIM arm (the no-legacy edict, enforced) > self-test bites — each shim detector matches its own shape 0ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — ONE-SELECTION arm (one selection engine, no forks) > no component assembles roving selection outside `useSelectionGroup` 5ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — ONE-SELECTION arm (one selection engine, no forks) > the engine is genuinely consumed (the claim has a live import graph behind it) 3ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — OVERLAY-SEAM arm (BK #89 W-OVERLAY) > PORTAL-ONE — the dock-portal stamp has exactly one writer 4ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — OVERLAY-SEAM arm (BK #89 W-OVERLAY) > PORTAL-ONE — every portalled overlay root actually takes the seam 0ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — OVERLAY-SEAM arm (BK #89 W-OVERLAY) > ONE-LATCH — exactly one keep-open token implementation 3ms
+ ✓ tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — OVERLAY-SEAM arm (BK #89 W-OVERLAY) > self-test bites — each overlay detector matches its own shape 0ms
+ ✓ tests/gates/ci-sparse-checkout.test.ts > the sparse checkout and the CI trigger name the same docs files > ci.yml checks out a docs list 2ms
+ ✓ tests/gates/ci-sparse-checkout.test.ts > the sparse checkout and the CI trigger name the same docs files > both `paths` filters trigger on exactly that list 1ms
+ ✓ tests/gates/ci-sparse-checkout.test.ts > the sparse checkout and the CI trigger name the same docs files > release.yml checks out the same list 0ms
+ ✓ tests/gates/ci-sparse-checkout.test.ts > the sparse checkout and the CI trigger name the same docs files > every listed docs file is on disk 1ms
+ ✓ tests/gates/ci-browser-free.test.ts > the Actions are browser-free > finds the workflows 2ms
+ ✓ tests/gates/ci-browser-free.test.ts > the Actions are browser-free > ci.yml installs and drives no browser 1ms
+ ✓ tests/gates/ci-browser-free.test.ts > the Actions are browser-free > deploy-demo.yml installs and drives no browser 1ms
+ ✓ tests/gates/ci-browser-free.test.ts > the Actions are browser-free > release.yml installs and drives no browser 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+AssertionError: eager graph: 58 modulepreloads + 1 entry = 59 files / 517246 B: expected 517246 to be less than or equal to 517120
+ ❯ tests/gates/boot-graph.test.ts:659:44
+    657|
+    658|         expect(graph.modulepreloads, report).toBeLessThanOrEqual(MAX_M…
+    659|         expect(graph.eagerJsBytes, report).toBeLessThanOrEqual(MAX_EAG…
+       |                                            ^
+    660|     });
+    661| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  1 failed | 125 passed | 1 expected fail (127)
+   Start at  12:37:39
+   Duration  6.73s (transform 938ms, setup 599ms, import 5.05s, tests 2.71s, environment 2.90s)
+

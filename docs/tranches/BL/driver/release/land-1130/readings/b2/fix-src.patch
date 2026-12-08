@@ -1,0 +1,198 @@
+diff --git a/src/components/_shared/overlay/title.ts b/src/components/_shared/overlay/title.ts
+index 91bd6c355..69d75e4f5 100644
+--- a/src/components/_shared/overlay/title.ts
++++ b/src/components/_shared/overlay/title.ts
+@@ -2,8 +2,8 @@ import { watch, type Ref } from "vue";
+ 
+ /**
+  * A surface given `ariaLabel` renders a title only a screen reader reads. A `DialogTitle`
+- * drawn beside it is a second title under the same id, so the dev build says so, once
+- * per surface. `anchor` is an element the content renders as its own child.
++ * drawn beside it is a second title under the same id, so a site's development build says
++ * so, once per surface. `anchor` is an element the content renders as its own child.
+  */
+ export function warnTitleBeside(
+     surface: string,
+diff --git a/src/components/button/Button.vue b/src/components/button/Button.vue
+index 1423a5a98..d74a28163 100644
+--- a/src/components/button/Button.vue
++++ b/src/components/button/Button.vue
+@@ -139,22 +139,27 @@ const hostClass = computed(() =>
+ // warning, no paint — so a consumer pinned two majors back reads `variant="glass"` as
+ // working until the day it adopts. This is a cosmetic failure, so it is LOUD and
+ // non-fatal (a throw would crash every consumer dev page on adopt) and it is stripped
+-// from the production bundle with the branch.
+-if (import.meta.env.DEV) {
+-    watchEffect(() => {
+-        const retired: string[] = [];
+-        if ("variant" in attrs) retired.push(`variant="${String(attrs.variant)}"`);
+-        const size: string = props.size;
+-        if (size === "icon" || size === "default") retired.push(`size="${size}"`);
+-        if (retired.length === 0) return;
+-        console.error(
+-            `[glass-ui] <Button> was given ${retired.join(" and ")}, which no longer ` +
+-                `exists and paints nothing. \`variant\` split into \`emphasis\` ` +
+-                `("primary" | "secondary" | "quiet" | "text") and \`tone\` ` +
+-                `("neutral" | "destructive"); \`size="icon"\` is \`icon-only\`; ` +
+-                `\`size="default"\` is \`size="md"\`.`,
+-        );
+-    });
++// from a site's production build with the branch: the site's bundler replaces
++// `process.env.NODE_ENV`, as it does for Vue's own warnings, and glass's library build
++// leaves it in place. The try keeps a page built with no replacement from throwing.
++try {
++    if (process.env.NODE_ENV !== "production")
++        watchEffect(() => {
++            const retired: string[] = [];
++            if ("variant" in attrs) retired.push(`variant="${String(attrs.variant)}"`);
++            const size: string = props.size;
++            if (size === "icon" || size === "default") retired.push(`size="${size}"`);
++            if (retired.length === 0) return;
++            console.error(
++                `[glass-ui] <Button> was given ${retired.join(" and ")}, which no longer ` +
++                    `exists and paints nothing. \`variant\` split into \`emphasis\` ` +
++                    `("primary" | "secondary" | "quiet" | "text") and \`tone\` ` +
++                    `("neutral" | "destructive"); \`size="icon"\` is \`icon-only\`; ` +
++                    `\`size="default"\` is \`size="md"\`.`,
++            );
++        });
++} catch {
++    // No replacement: no warning.
+ }
+ 
+ /**
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index e6e44bc14..3c9fca184 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -142,8 +142,16 @@ function restRect(el: HTMLElement): Box | null {
+ }
+ 
+ const contentAnchorEl = ref<HTMLElement | null>(null);
+-// Render one title or the other: the dev build names a DialogTitle drawn beside `ariaLabel`.
+-if (import.meta.env.DEV) warnTitleBeside("DialogContent", () => props.ariaLabel, contentAnchorEl);
++// Render one title or the other: a site's development build names a DialogTitle drawn beside
++// `ariaLabel`. The site's bundler replaces `process.env.NODE_ENV`, as it does for Vue's own
++// warnings, and drops this from its production build; glass's library build leaves it in
++// place. The try keeps a page built with no replacement from throwing.
++try {
++    if (process.env.NODE_ENV !== "production")
++        warnTitleBeside("DialogContent", () => props.ariaLabel, contentAnchorEl);
++} catch {
++    // No replacement: no warning.
++}
+ const resolveContentEl = (): HTMLElement | null =>
+     (contentAnchorEl.value?.closest(
+         '[data-slot="dialog-content"]',
+diff --git a/src/components/music-staff/MusicStaff.vue b/src/components/music-staff/MusicStaff.vue
+index f9e7be154..6ebe37904 100644
+--- a/src/components/music-staff/MusicStaff.vue
++++ b/src/components/music-staff/MusicStaff.vue
+@@ -51,12 +51,19 @@ const loading = computed(() => props.mode === "loading");
+ 
+ // The loading surface engraves its own motif, composed for the treble staff; a
+ // forced clef re-reads all fourteen notes in the wrong register (in bass, every
+-// one of them lands on ledgers). Loud in DEV, per Progress.
++// one of them lands on ledgers). Loud in a site's development build, where it throws; a
++// production build logs it. The build is read as Button's warning reads it.
+ watchEffect(() => {
+     if (!loading.value || props.clef === "auto") return;
+     const message = "[glass-ui] MusicStaff: `clef` does not apply in loading mode — "
+         + "the composed motif is engraved for the treble staff.";
+-    if (import.meta.env.DEV) throw new Error(message);
++    let dev = false;
++    try {
++        dev = process.env.NODE_ENV !== "production";
++    } catch {
++        // No replacement: a production build.
++    }
++    if (dev) throw new Error(message);
+     console.error(message);
+ });
+ 
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index 67e88d509..fd50921da 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -365,8 +365,14 @@ function onGripKeydown(event: KeyboardEvent) {
+ // trap still holds it and pulls a focus moved out straight back in. By then focus is
+ // still in the sheet, or on `<body>` if the inert sheet has already dropped it.
+ const contentAnchorEl = ref<HTMLElement | null>(null);
+-// Render one title or the other: the dev build names a DialogTitle drawn beside `ariaLabel`.
+-if (import.meta.env.DEV) warnTitleBeside("SheetContent", () => props.ariaLabel, contentAnchorEl);
++// Render one title or the other: a site's development build names a DialogTitle drawn beside
++// `ariaLabel`, gated as DialogContent's is.
++try {
++    if (process.env.NODE_ENV !== "production")
++        warnTitleBeside("SheetContent", () => props.ariaLabel, contentAnchorEl);
++} catch {
++    // No replacement: no warning.
++}
+ const resolveContentEl = (): HTMLElement | null =>
+     (contentAnchorEl.value?.closest(
+         '[data-slot="sheet-content"]',
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 020d2d750..6af64f591 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -808,11 +808,11 @@ function thumbLabelledBy(index: number): string | undefined {
+ /* The never-nameless floor's DX signal. reka's SliderThumbImpl names the thumb
+    `$attrs['aria-label'] || getLabel(index, count)`, and getLabel returns UNDEFINED for
+    a single-thumb slider. So a bare single-thumb <Slider> with no `aria-label` yields a
+-   role="slider" thumb that is nameless to a screen reader. Warn in DEV only — no
+-   runtime name is invented, because that would be a lie. */
++   role="slider" thumb that is nameless to a screen reader. Warn in a site's development
++   build only, gated as Button's warning is — no runtime name is invented, because that
++   would be a lie. */
+ const attrs = useAttrs();
+-onMounted(() => {
+-    if (!import.meta.env.DEV) return;
++const warnNameless = () => {
+     const named = attrs["aria-label"] != null || attrs["aria-labelledby"] != null;
+     const values = props.modelValue ?? props.defaultValue ?? [0];
+     const singleThumb = values.length <= 1;
+@@ -824,7 +824,12 @@ onMounted(() => {
+                 "<LabeledField>, or pass an explicit `aria-label`.",
+         );
+     }
+-});
++};
++try {
++    if (process.env.NODE_ENV !== "production") onMounted(warnNameless);
++} catch {
++    // No replacement: no warning.
++}
+ </script>
+ 
+ <template>
+diff --git a/src/components/timeline/geometry.ts b/src/components/timeline/geometry.ts
+index 1c4b93c14..1723ed878 100644
+--- a/src/components/timeline/geometry.ts
++++ b/src/components/timeline/geometry.ts
+@@ -72,13 +72,19 @@ export function layout(segments: readonly TimelineSegment[]): TimelineSpan[] {
+         return held;
+     });
+ 
+-    if (violated && import.meta.env.DEV) {
+-        console.warn(
+-            "[Timeline] non-monotone `at`: a segment's END boundary sits before " +
+-                "its predecessor's. The boundaries are CLAMPED monotone (author " +
+-                "order preserved, the offending span rendered zero-width) rather " +
+-                "than sorted — sorting would silently reorder the phases.",
+-        );
++    // Said in a site's development build only, gated as Button's warning is.
++    if (violated) {
++        try {
++            if (process.env.NODE_ENV !== "production")
++                console.warn(
++                    "[Timeline] non-monotone `at`: a segment's END boundary sits before " +
++                        "its predecessor's. The boundaries are CLAMPED monotone (author " +
++                        "order preserved, the offending span rendered zero-width) rather " +
++                        "than sorted — sorting would silently reorder the phases.",
++                );
++        } catch {
++            // No replacement: no warning.
++        }
+     }
+ 
+     // Pass 2 — omitted runs share the remainder between pinned anchors.

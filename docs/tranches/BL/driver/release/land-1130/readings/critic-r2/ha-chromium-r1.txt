@@ -1,0 +1,45 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r2
+
+stdout | tests/critic2/ha.browser.test.ts > dark false > phone at 390 ([data-slot="sheet-content"]), motion reduce
+phone-390-light-reduce {"drawn":"light","openBetween":0,"openStep":0,"closeBetween":17,"closeStep":0.067,"open":"1 1 1 1 1 1 1 1 1 1 1 1 1 1","tops":"800 757 747 738 729 720 713 705 699 693 687 682 677 673","log":["fit 0.201,1.000 at 447","fit 0.201,1.000 at 451"]}
+
+stdout | tests/critic2/ha.browser.test.ts > dark true > phone at 390 ([data-slot="sheet-content"]), motion reduce
+phone-390-dark-reduce {"drawn":"dark","openBetween":0,"openStep":0,"closeBetween":17,"closeStep":0.06999999999999995,"open":"1 1 1 1 1 1 1 1 1 1 1 1 1 1","tops":"800 767 757 747 738 729 721 713 705 699 692 687 682 677","log":["fit 0.201,1.000 at 434","fit 0.201,1.000 at 437"]}
+
+ ❯ tests/critic2/ha.browser.test.ts (16 tests | 2 failed) 38558ms
+     × phone at 390 ([data-slot="sheet-content"]), motion reduce 2368ms
+     × phone at 390 ([data-slot="sheet-content"]), motion reduce 2345ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic2/ha.browser.test.ts > dark false > phone at 390 ([data-slot="sheet-content"]), motion reduce
+AssertionError: open 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1: expected 0 to be greater than or equal to 3
+ ❯ tests/critic2/ha.browser.test.ts:139:79
+    137|             if (motion !== "reduce") return;
+    138|             expect(cell.drawn === "dark", `color-scheme ${cell.drawn}`…
+    139|             expect(between(cell.opened), `open ${op(cell.opened).join(…
+       |                                                                               ^
+    140|             expect(largestStep(cell.opened), `open ${op(cell.opened).j…
+    141|             expect(between(cell.closed), `close ${op(cell.closed).join…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/critic2/ha.browser.test.ts > dark true > phone at 390 ([data-slot="sheet-content"]), motion reduce
+AssertionError: open 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1: expected 0 to be greater than or equal to 3
+ ❯ tests/critic2/ha.browser.test.ts:139:79
+    137|             if (motion !== "reduce") return;
+    138|             expect(cell.drawn === "dark", `color-scheme ${cell.drawn}`…
+    139|             expect(between(cell.opened), `open ${op(cell.opened).join(…
+       |                                                                               ^
+    140|             expect(largestStep(cell.opened), `open ${op(cell.opened).j…
+    141|             expect(between(cell.closed), `close ${op(cell.closed).join…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 14 passed (16)
+   Start at  13:19:25
+   Duration  39.45s (transform 59ms, setup 90ms, import 393ms, tests 38.56s, environment 231ms)
+

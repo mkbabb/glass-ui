@@ -1,0 +1,83 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r3
+
+stdout | tests/critic3/critic3.test.ts > pinNode mid-leg: the newly pinned node's step in the frames after
+critic3 pinNode {"pinSteps":[0.59,0.59,0.6,0.61,0.62],"freeSteps":[0.1,0.1,0.1],"after":[0,245.78,0.58,0.57]}
+
+stdout | tests/critic3/critic3.test.ts > a new durMs while paused, then resume(): the pin runs its leg on from where it stood
+critic3 durWhilePaused {"before":[0.41,0.4,0.4,0.39,0.38],"held":0,"after":[0.25,0.24,0.24]}
+
+stdout | tests/critic3/critic3.test.ts > a hidden tab that comes back: the pin's step on the first frames after
+critic3 hiddenTab {"before":[0.41,0.4,0.4,0.39,0.38],"held":0,"after":[0.76,0.35,0.34,0.34]}
+
+stdout | tests/critic3/critic3.test.ts > a freeze thawed while paused, then resume(): the pin runs on from where it stood
+critic3 freezeThenPause {"before":[0.41,0.4,0.4,0.39,0.38],"held":0,"after":[0.37,0.36,0.35]}
+
+stdout | tests/critic3/critic3.test.ts > a pinned drifting field replaced by a live seed change, against a load with that seed
+critic3 reseedPinned {"index":[0,0],"liveOthers":23,"oldAnchor":[778.13,88.2],"liveAnchor":[778.13,88.2],"freshAnchor":[66.95,178.41],"anchorGap":716.88,"pinGap":701.86}
+
+stdout | tests/critic3/critic3.test.ts > a pinned drifting field paused mid-leg, given a new seed, then resumed: the pin's step after
+critic3 reseedPausedResume {"before":[0.34,0.35,0.35,0.36,0.37],"shownWhileHeld":[66.95,178.41],"after":[713.85,0.39,0.4]}
+
+stdout | tests/critic3/critic3.test.ts > a leg's length in wall time at 16 ms a frame
+critic3 pace {"frameMs":16,"legMs":2400,"restMs":1296,"durMs":2400}
+
+stdout | tests/critic3/critic3.test.ts > a leg's length in wall time at 50 ms a frame
+critic3 pace {"frameMs":50,"legMs":3650,"restMs":1950,"durMs":2400}
+
+ × tests/critic3/critic3.test.ts > pinNode mid-leg: the newly pinned node's step in the frames after 21ms
+   → expected 245.77584889611848 to be less than or equal to 1.8590867280017025
+ ✓ tests/critic3/critic3.test.ts > a new durMs while paused, then resume(): the pin runs its leg on from where it stood 6ms
+ ✓ tests/critic3/critic3.test.ts > a hidden tab that comes back: the pin's step on the first frames after 6ms
+ ✓ tests/critic3/critic3.test.ts > a freeze thawed while paused, then resume(): the pin runs on from where it stood 5ms
+ × tests/critic3/critic3.test.ts > a pinned drifting field replaced by a live seed change, against a load with that seed 8ms
+   → expected 716.88 to be less than 1
+ × tests/critic3/critic3.test.ts > a pinned drifting field paused mid-leg, given a new seed, then resumed: the pin's step after 5ms
+   → expected 713.8450803141271 to be less than or equal to 1.1104611999473273
+ ✓ tests/critic3/critic3.test.ts > a leg's length in wall time at 16 ms a frame 5ms
+ ✓ tests/critic3/critic3.test.ts > a leg's length in wall time at 50 ms a frame 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic3/critic3.test.ts > pinNode mid-leg: the newly pinned node's step in the frames after
+AssertionError: expected 245.77584889611848 to be less than or equal to 1.8590867280017025
+ ❯ tests/critic3/critic3.test.ts:109:32
+    107|     console.log("critic3 pinNode", JSON.stringify({ pinSteps: steps.ma…
+    108|     w.unmount();
+    109|     expect(Math.max(...after)).toBeLessThanOrEqual(3 * Math.max(...ste…
+       |                                ^
+    110| });
+    111|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/critic3/critic3.test.ts > a pinned drifting field replaced by a live seed change, against a load with that seed
+AssertionError: expected 716.88 to be less than 1
+ ❯ tests/critic3/critic3.test.ts:215:40
+    213|         }),
+    214|     );
+    215|     expect(d(liveAnchor, freshAnchor)).toBeLessThan(1);
+       |                                        ^
+    216| });
+    217|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/critic3/critic3.test.ts > a pinned drifting field paused mid-leg, given a new seed, then resumed: the pin's step after
+AssertionError: expected 713.8450803141271 to be less than or equal to 1.1104611999473273
+ ❯ tests/critic3/critic3.test.ts:234:32
+    232|     console.log("critic3 reseedPausedResume", JSON.stringify({ before:…
+    233|     w.unmount();
+    234|     expect(Math.max(...after)).toBeLessThanOrEqual(3 * Math.max(...ste…
+       |                                ^
+    235| });
+    236|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  15:01:08
+   Duration  467ms (transform 166ms, setup 37ms, import 174ms, tests 59ms, environment 102ms)
+

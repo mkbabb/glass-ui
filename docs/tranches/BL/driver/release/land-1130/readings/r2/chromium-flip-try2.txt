@@ -1,0 +1,28 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1130
+
+ ❯ tests/components/sheet/sheet-flip.browser.test.ts (6 tests | 2 failed) 9276ms
+     × a right light glass Sheet's muted line holds its contrast as the scheme turns to light 1434ms
+     × a right light glass Sheet's muted line holds its contrast as the scheme turns to light 1410ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-flip.browser.test.ts > motion no-preference > a right light glass Sheet's muted line holds its contrast as the scheme turns to light
+ FAIL  tests/components/sheet/sheet-flip.browser.test.ts > motion reduce > a right light glass Sheet's muted line holds its contrast as the scheme turns to light
+AssertionError: 1:1.52 2:1.52 3:1.52 4:1.52 5:1.52 6:1.52 7:1.52 8:1.52 9:1.52 10:1.52 11:1.52 12:1.52 13:1.52 14:1.52 15:1.52 16:1.52 17:1.52 18:1.52 19:1.52 20:1.52 21:1.52 22:1.52 23:1.52 24:1.52 25:1.52 26:1.52 27:1.52 28:1.52 29:1.52 30:1.52 31:1.52 32:1.52 33:1.52 34:1.52 35:1.52 36:1.52 37:1.52 38:1.52 39:1.52 40:1.52 41:1.52 42:1.52 43:1.52 44:1.52 45:1.52: expected 1.52 to be greater than or equal to 3
+ ❯ tests/components/sheet/sheet-flip.browser.test.ts:146:48
+    144|             const { contrasts, colours } = await turn(shape, motion, 4…
+    145|             const at = contrasts.map((c, i) => `${i + 1}:${c}`).join("…
+    146|             expect(Math.min(...contrasts), at).toBeGreaterThanOrEqual(…
+       |                                                ^
+    147|             // It rests at the light ink: the last frames read one col…
+    148|             expect(colours.at(-1)).toBe(colours.at(-2));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  12:09:47
+   Duration  10.02s (transform 34ms, setup 59ms, import 307ms, tests 9.28s, environment 195ms)
+

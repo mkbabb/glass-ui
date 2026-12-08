@@ -1,0 +1,262 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1130
+
+ ❯ tests/components/_shared/shadow-root.browser.test.ts (40 tests | 32 failed) 62439ms
+       × a dialog fades in and out over frames 2050ms
+       × a sheet fades in and out over frames 2040ms
+       × a detented fades in and out over frames 2033ms
+     × a reveal from a second trigger lets the shown plate leave over frames 2325ms
+       × a popover opened with no trigger and closed by Escape hands focus back to where it was 1435ms
+       × manual Tabs keep the focused tab as the tab stop when the selection changes 735ms
+       × a pressed Slider thumb drops its ring, and a key brings it back 744ms
+       × a PagerDots dot that leaves the window hands focus to the active dot 829ms
+       × a dialog fades in and out over frames 2038ms
+       × a sheet fades in and out over frames 2033ms
+       × a detented fades in and out over frames 2034ms
+     × a reveal from a second trigger lets the shown plate leave over frames 2334ms
+       × a popover opened with no trigger and closed by Escape hands focus back to where it was 1434ms
+       × manual Tabs keep the focused tab as the tab stop when the selection changes 727ms
+       × a pressed Slider thumb drops its ring, and a key brings it back 754ms
+       × a PagerDots dot that leaves the window hands focus to the active dot 820ms
+       × a dialog fades in and out over frames 2037ms
+       × a sheet fades in and out over frames 2026ms
+       × a detented fades in and out over frames 2032ms
+     × a reveal from a second trigger lets the shown plate leave over frames 2325ms
+       × a popover opened with no trigger and closed by Escape hands focus back to where it was 1444ms
+       × manual Tabs keep the focused tab as the tab stop when the selection changes 733ms
+       × a pressed Slider thumb drops its ring, and a key brings it back 745ms
+       × a PagerDots dot that leaves the window hands focus to the active dot 834ms
+       × a dialog fades in and out over frames 2034ms
+       × a sheet fades in and out over frames 2032ms
+       × a detented fades in and out over frames 2034ms
+     × a reveal from a second trigger lets the shown plate leave over frames 2332ms
+       × a popover opened with no trigger and closed by Escape hands focus back to where it was 1436ms
+       × manual Tabs keep the focused tab as the tab stop when the selection changes 731ms
+       × a pressed Slider thumb drops its ring, and a key brings it back 759ms
+       × a PagerDots dot that leaves the window hands focus to the active dot 833ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 32 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark false > under Reduce Motion, the clock is read in the surface's own tree > a dialog fades in and out over frames
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark true > under Reduce Motion, the clock is read in the surface's own tree > a dialog fades in and out over frames
+AssertionError: open: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1: expected 0 to be greater than or equal to 3
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:131:66
+    129|                 return { opened, closed };
+    130|             });
+    131|             expect(between(opened), `open: ${opened.join(" ")}`).toBeG…
+       |                                                                  ^
+    132|             expect(largestStep(opened), `open: ${opened.join(" ")}`).t…
+    133|             expect(between(closed), `close: ${closed.join(" ")}`).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/32]⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark false > under Reduce Motion, the clock is read in the surface's own tree > a sheet fades in and out over frames
+AssertionError: open: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1: expected 0 to be greater than or equal to 3
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:131:66
+    129|                 return { opened, closed };
+    130|             });
+    131|             expect(between(opened), `open: ${opened.join(" ")}`).toBeG…
+       |                                                                  ^
+    132|             expect(largestStep(opened), `open: ${opened.join(" ")}`).t…
+    133|             expect(between(closed), `close: ${closed.join(" ")}`).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/32]⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark false > under Reduce Motion, the clock is read in the surface's own tree > a detented fades in and out over frames
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark true > under Reduce Motion, the clock is read in the surface's own tree > a detented fades in and out over frames
+AssertionError: open: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1: expected 0 to be greater than or equal to 3
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:131:66
+    129|                 return { opened, closed };
+    130|             });
+    131|             expect(between(opened), `open: ${opened.join(" ")}`).toBeG…
+       |                                                                  ^
+    132|             expect(largestStep(opened), `open: ${opened.join(" ")}`).t…
+    133|             expect(between(closed), `close: ${closed.join(" ")}`).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/32]⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark false > a reveal from a second trigger lets the shown plate leave over frames
+AssertionError: 0 0.008 0.028 0.057 0.094 0.135 0.181 0.228 0.277 0.326 0.374 0.422 0.468 0.512 0.554 0.594 0.631 0.663 0.699 0.729 0.757 0.781 0.807 0.828 0.847 0.865 0.879 0.896 0.909 0.919 0.931 0.94 0.947 0.956 0.962 0.967 0.973 0.977 0.981 0.984 0.987 0.99 0.992 0.994 0.995 0.996 0.998 0.998 0.999 1: expected 0 to be greater than 0.5
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:144:43
+    142|             return fade(page, '[data-testid="surface"]', "b", 400);
+    143|         });
+    144|         expect(reads[0], reads.join(" ")).toBeGreaterThan(0.5);
+       |                                           ^
+    145|         expect(largestStep(reads.slice(0, 8)), reads.join(" ")).toBeLe…
+    146|     }, 30_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/32]⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark false > the focused element is read through each shadow root > a popover opened with no trigger and closed by Escape hands focus back to where it was
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark true > the focused element is read through each shadow root > a popover opened with no trigger and closed by Escape hands focus back to where it was
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark false > the focused element is read through each shadow root > a popover opened with no trigger and closed by Escape hands focus back to where it was
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark true > the focused element is read through each shadow root > a popover opened with no trigger and closed by Escape hands focus back to where it was
+AssertionError: expected 'body' to be 'opener' // Object.is equality
+
+Expected: "opener"
+Received: "body"
+
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:177:33
+    175|             });
+    176|             expect(where.inside).toBe("inside");
+    177|             expect(where.after).toBe("opener");
+       |                                 ^
+    178|         }, 30_000);
+    179|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/32]⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark false > the focused element is read through each shadow root > manual Tabs keep the focused tab as the tab stop when the selection changes
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark true > the focused element is read through each shadow root > manual Tabs keep the focused tab as the tab stop when the selection changes
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark false > the focused element is read through each shadow root > manual Tabs keep the focused tab as the tab stop when the selection changes
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark true > the focused element is read through each shadow root > manual Tabs keep the focused tab as the tab stop when the selection changes
+AssertionError: expected [ -1, -1, +0 ] to deeply equal [ -1, +0, -1 ]
+
+- Expected
++ Received
+
+  [
+    -1,
+-   0,
+    -1,
++   0,
+  ]
+
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:193:27
+    191|                 );
+    192|             });
+    193|             expect(stops).toEqual([-1, 0, -1]);
+       |                           ^
+    194|         }, 30_000);
+    195|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/32]⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark false > the focused element is read through each shadow root > a pressed Slider thumb drops its ring, and a key brings it back
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark true > the focused element is read through each shadow root > a pressed Slider thumb drops its ring, and a key brings it back
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark false > the focused element is read through each shadow root > a pressed Slider thumb drops its ring, and a key brings it back
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark true > the focused element is read through each shadow root > a pressed Slider thumb drops its ring, and a key brings it back
+AssertionError: expected { keyed: true, pressed: true, …(2) } to deeply equal { keyed: true, pressed: false, …(2) }
+
+- Expected
++ Received
+
+  {
+    "again": true,
+    "keyed": true,
+-   "pressed": false,
++   "pressed": true,
+    "where": "slider",
+  }
+
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:217:27
+    215|                 return { keyed, pressed, again: await ring(), where: a…
+    216|             });
+    217|             expect(rings).toEqual({ keyed: true, pressed: false, again…
+       |                           ^
+    218|         }, 30_000);
+    219|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/32]⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark false > the focused element is read through each shadow root > a PagerDots dot that leaves the window hands focus to the active dot
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark true > the focused element is read through each shadow root > a PagerDots dot that leaves the window hands focus to the active dot
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark false > the focused element is read through each shadow root > a PagerDots dot that leaves the window hands focus to the active dot
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark true > the focused element is read through each shadow root > a PagerDots dot that leaves the window hands focus to the active dot
+AssertionError: expected 'body' to be 'Go to slide 12' // Object.is equality
+
+Expected: "Go to slide 12"
+Received: "body"
+
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:234:33
+    232|                 });
+    233|             });
+    234|             expect(where.label).toBe("Go to slide 12");
+       |                                 ^
+    235|         }, 30_000);
+    236|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/32]⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark true > under Reduce Motion, the clock is read in the surface's own tree > a sheet fades in and out over frames
+AssertionError: open: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1: expected 0 to be greater than or equal to 3
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:131:66
+    129|                 return { opened, closed };
+    130|             });
+    131|             expect(between(opened), `open: ${opened.join(" ")}`).toBeG…
+       |                                                                  ^
+    132|             expect(largestStep(opened), `open: ${opened.join(" ")}`).t…
+    133|             expect(between(closed), `close: ${closed.join(" ")}`).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/32]⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark true > a reveal from a second trigger lets the shown plate leave over frames
+AssertionError: 0 0.007 0.028 0.053 0.094 0.134 0.18 0.227 0.267 0.327 0.373 0.421 0.467 0.511 0.553 0.593 0.631 0.665 0.698 0.728 0.757 0.782 0.806 0.828 0.847 0.864 0.881 0.896 0.909 0.92 0.93 0.94 0.948 0.956 0.962 0.968 0.973 0.977 0.981 0.984 0.987 0.989 0.992 0.994 0.995 0.996 0.997 0.998 0.999 1: expected 0 to be greater than 0.5
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:144:43
+    142|             return fade(page, '[data-testid="surface"]', "b", 400);
+    143|         });
+    144|         expect(reads[0], reads.join(" ")).toBeGreaterThan(0.5);
+       |                                           ^
+    145|         expect(largestStep(reads.slice(0, 8)), reads.join(" ")).toBeLe…
+    146|     }, 30_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/32]⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark false > under Reduce Motion, the clock is read in the surface's own tree > a dialog fades in and out over frames
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark false > under Reduce Motion, the clock is read in the surface's own tree > a sheet fades in and out over frames
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark false > under Reduce Motion, the clock is read in the surface's own tree > a detented fades in and out over frames
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark true > under Reduce Motion, the clock is read in the surface's own tree > a dialog fades in and out over frames
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark true > under Reduce Motion, the clock is read in the surface's own tree > a detented fades in and out over frames
+AssertionError: open: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1: expected 0 to be greater than or equal to 3
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:131:66
+    129|                 return { opened, closed };
+    130|             });
+    131|             expect(between(opened), `open: ${opened.join(" ")}`).toBeG…
+       |                                                                  ^
+    132|             expect(largestStep(opened), `open: ${opened.join(" ")}`).t…
+    133|             expect(between(closed), `close: ${closed.join(" ")}`).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/32]⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark false > a reveal from a second trigger lets the shown plate leave over frames
+AssertionError: 0 0.029 0.064 0.097 0.144 0.186 0.238 0.285 0.335 0.381 0.431 0.476 0.52 0.561 0.593 0.638 0.67 0.704 0.734 0.762 0.787 0.81 0.831 0.851 0.868 0.884 0.897 0.911 0.923 0.933 0.942 0.949 0.957 0.963 0.969 0.974 0.978 0.982 0.985 0.988 0.99 0.992 0.994 0.995 0.997 0.998 0.999 0.999 1: expected 0 to be greater than 0.5
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:144:43
+    142|             return fade(page, '[data-testid="surface"]', "b", 400);
+    143|         });
+    144|         expect(reads[0], reads.join(" ")).toBeGreaterThan(0.5);
+       |                                           ^
+    145|         expect(largestStep(reads.slice(0, 8)), reads.join(" ")).toBeLe…
+    146|     }, 30_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/32]⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark true > under Reduce Motion, the clock is read in the surface's own tree > a sheet fades in and out over frames
+AssertionError: open: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1: expected 0 to be greater than or equal to 3
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:131:66
+    129|                 return { opened, closed };
+    130|             });
+    131|             expect(between(opened), `open: ${opened.join(" ")}`).toBeG…
+       |                                                                  ^
+    132|             expect(largestStep(opened), `open: ${opened.join(" ")}`).t…
+    133|             expect(between(closed), `close: ${closed.join(" ")}`).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/32]⎯
+
+ FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark true > a reveal from a second trigger lets the shown plate leave over frames
+AssertionError: 0 0.007 0.025 0.058 0.093 0.134 0.18 0.228 0.274 0.325 0.374 0.421 0.465 0.512 0.547 0.589 0.632 0.665 0.694 0.724 0.758 0.78 0.806 0.828 0.844 0.866 0.878 0.896 0.909 0.919 0.931 0.94 0.948 0.956 0.961 0.968 0.973 0.977 0.981 0.984 0.987 0.99 0.992 0.994 0.995 0.996 0.997 0.998 0.999 1: expected 0 to be greater than 0.5
+ ❯ tests/components/_shared/shadow-root.browser.test.ts:144:43
+    142|             return fade(page, '[data-testid="surface"]', "b", 400);
+    143|         });
+    144|         expect(reads[0], reads.join(" ")).toBeGreaterThan(0.5);
+       |                                           ^
+    145|         expect(largestStep(reads.slice(0, 8)), reads.join(" ")).toBeLe…
+    146|     }, 30_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/32]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  32 failed | 8 passed (40)
+   Start at  09:51:14
+   Duration  62.91s (transform 27ms, setup 41ms, import 219ms, tests 62.44s, environment 113ms)
+

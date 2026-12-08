@@ -1,0 +1,172 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r3
+
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pinned node's drift runs on through a re-render with equal objects 3267ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by pause stays still and runs its leg on from where it stood 3900ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by freeze stays still and runs its leg on from where it stood 3901ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by reduce stays still and runs its leg on from where it stood 3905ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion no-preference) 451ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion reduce) 445ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pinned node's drift runs on through a re-render with equal objects 3259ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by pause stays still and runs its leg on from where it stood 3940ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by freeze stays still and runs its leg on from where it stood 3945ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by reduce stays still and runs its leg on from where it stood 3921ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion no-preference) 469ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion reduce) 459ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pinned node's drift runs on through a re-render with equal objects 3251ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by pause stays still and runs its leg on from where it stood 3904ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by freeze stays still and runs its leg on from where it stood 3973ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by reduce stays still and runs its leg on from where it stood 3948ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion no-preference) 486ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion reduce) 506ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pinned node's drift runs on through a re-render with equal objects 3280ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by pause stays still and runs its leg on from where it stood 3940ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by freeze stays still and runs its leg on from where it stood 3954ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by reduce stays still and runs its leg on from where it stood 3944ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion no-preference) 499ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion reduce) 475ms
+stdout | tests/critic3/offscreen.browser.test.ts > at 1440 px > dark false > a pin parked mid-leg off screen runs its leg on from where it stood
+critic3-browser offscreen {"width":1440,"dark":false,"before":[0.21,0.21,0.18,0.27],"heldTravel":0,"after":[0,0,0,0.98,0.23,0.26,0.3,0.28,0.28,0.37],"maxAfter":0.98}
+
+ × tests/critic3/offscreen.browser.test.ts > at 1440 px > dark false > a pin parked mid-leg off screen runs its leg on from where it stood 4076ms
+   → {"width":1440,"dark":false,"before":[0.21,0.21,0.18,0.27],"heldTravel":0,"after":[0,0,0,0.98,0.23,0.26,0.3,0.28,0.28,0.37],"maxAfter":0.98}: expected 0.9843202221490548 to be less than or equal to 0.8156986982123038
+stdout | tests/critic3/offscreen.browser.test.ts > at 1440 px > dark false > pinNode mid-leg: the newly pinned node's step on each frame after
+critic3-browser pinNode {"width":1440,"dark":false,"pinBefore":[0.43,0.48,0.58,0.52],"index":7,"after":[0,309.41,0.49,0.59,0.54,0.56,0.57,0.57,0.57,0.58,0.59]}
+
+stdout | tests/critic3/offscreen.browser.test.ts > at 1440 px > dark true > a pin parked mid-leg off screen runs its leg on from where it stood
+critic3-browser offscreen {"width":1440,"dark":true,"before":[0.19,0.19,0.24,0.21],"heldTravel":0,"after":[0,0,0.96,0.26,0.21,0.29,0.26,0.27,0.35,0.28],"maxAfter":0.96}
+
+ × tests/critic3/offscreen.browser.test.ts > at 1440 px > dark false > pinNode mid-leg: the newly pinned node's step on each frame after 2809ms
+   → {"width":1440,"dark":false,"pinBefore":[0.43,0.48,0.58,0.52],"index":7,"after":[0,309.41,0.49,0.59,0.54,0.56,0.57,0.57,0.57,0.58,0.59]}: expected 309.40794744461874 to be less than or equal to 1.7534360564034217
+ × tests/critic3/offscreen.browser.test.ts > at 1440 px > dark true > a pin parked mid-leg off screen runs its leg on from where it stood 4036ms
+   → {"width":1440,"dark":true,"before":[0.19,0.19,0.24,0.21],"heldTravel":0,"after":[0,0,0.96,0.26,0.21,0.29,0.26,0.27,0.35,0.28],"maxAfter":0.96}: expected 0.9586011733453803 to be less than or equal to 0.7100146917089961
+stdout | tests/critic3/offscreen.browser.test.ts > at 1440 px > dark true > pinNode mid-leg: the newly pinned node's step on each frame after
+critic3-browser pinNode {"width":1440,"dark":true,"pinBefore":[0.45,0.45,0.57,0.45],"index":7,"after":[0,309.58,0.57,0.56,0.52,0.53,0.62,0.51,0.69,0.53,0.52]}
+
+ × tests/critic3/offscreen.browser.test.ts > at 1440 px > dark true > pinNode mid-leg: the newly pinned node's step on each frame after 2780ms
+   → {"width":1440,"dark":true,"pinBefore":[0.45,0.45,0.57,0.45],"index":7,"after":[0,309.58,0.57,0.56,0.52,0.53,0.62,0.51,0.69,0.53,0.52]}: expected 309.5810829562732 to be less than or equal to 1.7962662533148035
+stdout | tests/critic3/offscreen.browser.test.ts > at 390 px > dark false > a pin parked mid-leg off screen runs its leg on from where it stood
+critic3-browser offscreen {"width":390,"dark":false,"before":[0.07,0.09,0.07,0.08],"heldTravel":0,"after":[0,0,0.34,0.08,0.09,0.09,0.1,0.1,0.1,0.1],"maxAfter":0.34}
+
+ × tests/critic3/offscreen.browser.test.ts > at 390 px > dark false > a pin parked mid-leg off screen runs its leg on from where it stood 4004ms
+   → {"width":390,"dark":false,"before":[0.07,0.09,0.07,0.08],"heldTravel":0,"after":[0,0,0.34,0.08,0.09,0.09,0.1,0.1,0.1,0.1],"maxAfter":0.34}: expected 0.3394148432612848 to be less than or equal to 0.26478392627341185
+stdout | tests/critic3/offscreen.browser.test.ts > at 390 px > dark false > pinNode mid-leg: the newly pinned node's step on each frame after
+critic3-browser pinNode {"width":390,"dark":false,"pinBefore":[0.17,0.17,0.17,0.22],"index":7,"after":[0,175.7,0.21,0.19,0.19,0.19,0.2,0.2,0.2,0.2,0.2]}
+
+ × tests/critic3/offscreen.browser.test.ts > at 390 px > dark false > pinNode mid-leg: the newly pinned node's step on each frame after 2769ms
+   → {"width":390,"dark":false,"pinBefore":[0.17,0.17,0.17,0.22],"index":7,"after":[0,175.7,0.21,0.19,0.19,0.19,0.2,0.2,0.2,0.2,0.2]}: expected 175.7008098056307 to be less than or equal to 0.6715689184091191
+stdout | tests/critic3/offscreen.browser.test.ts > at 390 px > dark true > a pin parked mid-leg off screen runs its leg on from where it stood
+critic3-browser offscreen {"width":390,"dark":true,"before":[0.06,0.07,0.08,0.08],"heldTravel":0,"after":[0,0,0.34,0.1,0.09,0.1,0.1,0.1,0.08,0.12],"maxAfter":0.34}
+
+ × tests/critic3/offscreen.browser.test.ts > at 390 px > dark true > a pin parked mid-leg off screen runs its leg on from where it stood 4000ms
+   → {"width":390,"dark":true,"before":[0.06,0.07,0.08,0.08],"heldTravel":0,"after":[0,0,0.34,0.1,0.09,0.1,0.1,0.1,0.08,0.12],"maxAfter":0.34}: expected 0.3370199537730667 to be less than or equal to 0.25281911083058195
+stdout | tests/critic3/offscreen.browser.test.ts > at 390 px > dark true > pinNode mid-leg: the newly pinned node's step on each frame after
+critic3-browser pinNode {"width":390,"dark":true,"pinBefore":[0.17,0.17,0.21,0.15],"index":7,"after":[0,175.47,0.16,0.21,0.16,0.2,0.19,0.2,0.21,0.2,0.21]}
+
+ × tests/critic3/offscreen.browser.test.ts > at 390 px > dark true > pinNode mid-leg: the newly pinned node's step on each frame after 2777ms
+   → {"width":390,"dark":true,"pinBefore":[0.17,0.17,0.21,0.15],"index":7,"after":[0,175.47,0.16,0.21,0.16,0.2,0.19,0.2,0.21,0.2,0.21]}: expected 175.4666271058378 to be less than or equal to 0.6241763468649059
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic3/offscreen.browser.test.ts > at 1440 px > dark false > a pin parked mid-leg off screen runs its leg on from where it stood
+AssertionError: {"width":1440,"dark":false,"before":[0.21,0.21,0.18,0.27],"heldTravel":0,"after":[0,0,0,0.98,0.23,0.26,0.3,0.28,0.28,0.37],"maxAfter":0.98}: expected 0.9843202221490548 to be less than or equal to 0.8156986982123038
+ ❯ tests/critic3/offscreen.browser.test.ts:128:70
+    126|             expect(largest).toBeGreaterThan(0);
+    127|             expect(travel(held), "the pin holds still while parked").t…
+    128|             expect(Math.max(...stepsOf(after)), JSON.stringify(out)).t…
+       |                                                                      ^
+    129|             expect(travel(after)).toBeGreaterThan(0);
+    130|         }, 30_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/critic3/offscreen.browser.test.ts > at 1440 px > dark false > pinNode mid-leg: the newly pinned node's step on each frame after
+AssertionError: {"width":1440,"dark":false,"pinBefore":[0.43,0.48,0.58,0.52],"index":7,"after":[0,309.41,0.49,0.59,0.54,0.56,0.57,0.57,0.57,0.58,0.59]}: expected 309.40794744461874 to be less than or equal to 1.7534360564034217
+ ❯ tests/critic3/offscreen.browser.test.ts:163:72
+    161|             console.log("critic3-browser pinNode", JSON.stringify(out)…
+    162|             expect(r.after.at(-1)!.index).toBe(7);
+    163|             expect(Math.max(...stepsOf(r.after)), JSON.stringify(out))…
+       |                                                                        ^
+    164|         }, 30_000);
+    165|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/critic3/offscreen.browser.test.ts > at 1440 px > dark true > a pin parked mid-leg off screen runs its leg on from where it stood
+AssertionError: {"width":1440,"dark":true,"before":[0.19,0.19,0.24,0.21],"heldTravel":0,"after":[0,0,0.96,0.26,0.21,0.29,0.26,0.27,0.35,0.28],"maxAfter":0.96}: expected 0.9586011733453803 to be less than or equal to 0.7100146917089961
+ ❯ tests/critic3/offscreen.browser.test.ts:128:70
+    126|             expect(largest).toBeGreaterThan(0);
+    127|             expect(travel(held), "the pin holds still while parked").t…
+    128|             expect(Math.max(...stepsOf(after)), JSON.stringify(out)).t…
+       |                                                                      ^
+    129|             expect(travel(after)).toBeGreaterThan(0);
+    130|         }, 30_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/critic3/offscreen.browser.test.ts > at 1440 px > dark true > pinNode mid-leg: the newly pinned node's step on each frame after
+AssertionError: {"width":1440,"dark":true,"pinBefore":[0.45,0.45,0.57,0.45],"index":7,"after":[0,309.58,0.57,0.56,0.52,0.53,0.62,0.51,0.69,0.53,0.52]}: expected 309.5810829562732 to be less than or equal to 1.7962662533148035
+ ❯ tests/critic3/offscreen.browser.test.ts:163:72
+    161|             console.log("critic3-browser pinNode", JSON.stringify(out)…
+    162|             expect(r.after.at(-1)!.index).toBe(7);
+    163|             expect(Math.max(...stepsOf(r.after)), JSON.stringify(out))…
+       |                                                                        ^
+    164|         }, 30_000);
+    165|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/critic3/offscreen.browser.test.ts > at 390 px > dark false > a pin parked mid-leg off screen runs its leg on from where it stood
+AssertionError: {"width":390,"dark":false,"before":[0.07,0.09,0.07,0.08],"heldTravel":0,"after":[0,0,0.34,0.08,0.09,0.09,0.1,0.1,0.1,0.1],"maxAfter":0.34}: expected 0.3394148432612848 to be less than or equal to 0.26478392627341185
+ ❯ tests/critic3/offscreen.browser.test.ts:128:70
+    126|             expect(largest).toBeGreaterThan(0);
+    127|             expect(travel(held), "the pin holds still while parked").t…
+    128|             expect(Math.max(...stepsOf(after)), JSON.stringify(out)).t…
+       |                                                                      ^
+    129|             expect(travel(after)).toBeGreaterThan(0);
+    130|         }, 30_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/critic3/offscreen.browser.test.ts > at 390 px > dark false > pinNode mid-leg: the newly pinned node's step on each frame after
+AssertionError: {"width":390,"dark":false,"pinBefore":[0.17,0.17,0.17,0.22],"index":7,"after":[0,175.7,0.21,0.19,0.19,0.19,0.2,0.2,0.2,0.2,0.2]}: expected 175.7008098056307 to be less than or equal to 0.6715689184091191
+ ❯ tests/critic3/offscreen.browser.test.ts:163:72
+    161|             console.log("critic3-browser pinNode", JSON.stringify(out)…
+    162|             expect(r.after.at(-1)!.index).toBe(7);
+    163|             expect(Math.max(...stepsOf(r.after)), JSON.stringify(out))…
+       |                                                                        ^
+    164|         }, 30_000);
+    165|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/critic3/offscreen.browser.test.ts > at 390 px > dark true > a pin parked mid-leg off screen runs its leg on from where it stood
+AssertionError: {"width":390,"dark":true,"before":[0.06,0.07,0.08,0.08],"heldTravel":0,"after":[0,0,0.34,0.1,0.09,0.1,0.1,0.1,0.08,0.12],"maxAfter":0.34}: expected 0.3370199537730667 to be less than or equal to 0.25281911083058195
+ ❯ tests/critic3/offscreen.browser.test.ts:128:70
+    126|             expect(largest).toBeGreaterThan(0);
+    127|             expect(travel(held), "the pin holds still while parked").t…
+    128|             expect(Math.max(...stepsOf(after)), JSON.stringify(out)).t…
+       |                                                                      ^
+    129|             expect(travel(after)).toBeGreaterThan(0);
+    130|         }, 30_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/critic3/offscreen.browser.test.ts > at 390 px > dark true > pinNode mid-leg: the newly pinned node's step on each frame after
+AssertionError: {"width":390,"dark":true,"pinBefore":[0.17,0.17,0.21,0.15],"index":7,"after":[0,175.47,0.16,0.21,0.16,0.2,0.19,0.2,0.21,0.2,0.21]}: expected 175.4666271058378 to be less than or equal to 0.6241763468649059
+ ❯ tests/critic3/offscreen.browser.test.ts:163:72
+    161|             console.log("critic3-browser pinNode", JSON.stringify(out)…
+    162|             expect(r.after.at(-1)!.index).toBe(7);
+    163|             expect(Math.max(...stepsOf(r.after)), JSON.stringify(out))…
+       |                                                                        ^
+    164|         }, 30_000);
+    165|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  8 failed | 24 passed (32)
+   Start at  14:55:38
+   Duration  93.86s (transform 42ms, setup 94ms, import 656ms, tests 92.29s, environment 530ms)
+

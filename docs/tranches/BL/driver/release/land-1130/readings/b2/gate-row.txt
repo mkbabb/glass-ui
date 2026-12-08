@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1130
+
+ ❯ tests/gates/dev-warnings.test.ts (1 test | 1 failed) 20ms
+     × keeps each warning in dist, behind process.env.NODE_ENV, each read in a try 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/dev-warnings.test.ts > the dev warnings reach a site's development build > keeps each warning in dist, behind process.env.NODE_ENV, each read in a try
+AssertionError: ] <Button> was given : expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gates/dev-warnings.test.ts:40:63
+     38|         expect(files.some((s) => s.includes("import.meta.env"))).toBe(…
+     39|         for (const [text, gatedAt] of WARNINGS) {
+     40|             expect(files.some((s) => s.includes(text)), text).toBe(tru…
+       |                                                               ^
+     41|             const own = gatedAt.source === GATE ? files.filter((s) => …
+     42|             expect(own.some((s) => gatedAt.test(s)), `${text}: ${gated…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  07:40:01
+   Duration  459ms (transform 22ms, setup 47ms, import 10ms, tests 20ms, environment 266ms)
+

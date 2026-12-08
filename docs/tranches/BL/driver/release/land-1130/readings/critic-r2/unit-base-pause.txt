@@ -1,0 +1,42 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r2
+
+stdout | tests/critic2/pause-drift.test.ts > a freeze thawed live runs a pinned node on from where it stood
+freeze {"legLen":46.8,"before":[0.34,0.35,0.35,0.36,0.37],"after":38.38}
+
+ ❯ tests/critic2/pause-drift.test.ts (2 tests | 2 failed) 49ms
+   × resume() runs a pinned node on from where the pause held it 30ms
+   × a freeze thawed live runs a pinned node on from where it stood 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic2/pause-drift.test.ts > resume() runs a pinned node on from where the pause held it
+TypeError: vm.pause is not a function
+ ❯ tests/critic2/pause-drift.test.ts:82:8
+     80| it("resume() runs a pinned node on from where the pause held it", asyn…
+     81|     const { w, vm, pin, steps, last, legLen } = await midLeg();
+     82|     vm.pause();
+       |        ^
+     83|     const held = { ...pin() };
+     84|     for (let i = 0; i < 190; i++) frame(); // about 3 s paused
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/critic2/pause-drift.test.ts > a freeze thawed live runs a pinned node on from where it stood
+AssertionError: expected 38.38479301269534 to be less than or equal to 2.2209223998946546
+ ❯ tests/critic2/pause-drift.test.ts:104:19
+    102|     console.log("freeze", JSON.stringify({ legLen: +legLen.toFixed(1),…
+    103|     w.unmount();
+    104|     expect(after).toBeLessThanOrEqual(3 * 2 * Math.max(...steps));
+       |                   ^
+    105| });
+    106|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  13:16:11
+   Duration  923ms (transform 375ms, setup 64ms, import 386ms, tests 49ms, environment 267ms)
+

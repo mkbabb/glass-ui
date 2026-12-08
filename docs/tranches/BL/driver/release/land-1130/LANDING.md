@@ -1,0 +1,664 @@
+# glass-ui 11.3.0's landing: the build seat, rounds 1 to 3
+
+Built by the build seat (claude-opus-5-5) on 2026-12-08. Round 1 ran from 07:23, stopped at 07:40
+on the account's usage limit, and resumed at 09:31; its critic (`critique.md`) did not hold, on
+five items. Round 2 ran from 11:54 and cured the five; its critic did not hold, on two. Round 3
+ran from 13:32 and cured the two (below). The base is release/11.3.0 in
+`/Users/mkbabb/Programming/.glass-release-1130`, cut from v11.2.2 (`3dcbcec54`). Its head is
+**`80ec2eb80`**, 44 commits over v11.2.2, none pushed, tagged or published. The worktree is clean.
+Round 1 read its head twice, at `2e619d85f` (`readings/head/`) and at `d4f549d19`
+(`readings/head2/`, `readings/probes2/`); round 2 read `fb3bb470c` (`readings/r2/head/`), and its
+witnesses red and green on three trees (`readings/r2/`); round 3 read the head (`readings/r3/head/`)
+and its witnesses red on `fb3bb470c` and green on the head (`readings/r3/`).
+
+The release ships the API lane (`design/m1-api`, M-23 held out) and the marks and depth lane
+(`design/t17-1130`), each with the fix its close ruling names, the shadow-root reads outside the
+dock (ORCH-LINES-10 item 8), and no R70-5 build (item 9: the token exists, below). The dock
+redesign is not in it.
+
+## Round 3: the round 2 critic's two items, and their cures
+
+Round 3 ran from 13:32. Each cure is a commit on top (40 to 42), with its witness red on round 2's
+head (`fb3bb470c`; the cure's source, `readings/r3/fix-src.patch`, reversed and applied back)
+and green on the head, then the ratchet (43) and the critic's note on the trigger (44).
+
+1. **Constellation's `resume()` jumped a pinned node.** The drift read a leg's progress on the
+   wall clock, `(now − legStart) / durMs`, and nothing moved the leg's start while the field was
+   held. And `pause()` parks a Canvas2D field at once, with no held frame drawn, so `previousNow`
+   kept the last stepped time and the first frame after a resume carried the whole held span in
+   `deltaMs` as well: the comment "the first frame after a pause steps nothing" held only for a
+   freeze. **Cure (commit 40):** the field keeps its own clock, `fieldNow`, which `stepField`
+   gets in place of `render`'s `now`, so a pin's drift and the wander's waits (the only times the
+   step keeps) run on it. It starts at the first stepped frame's `now` and advances between two
+   frames that both step by `frameStep`, the 30 Hz cap glass's own clocks take. So it equals the
+   wall clock until the first hold, stands still while the field is held (a pause, a freeze,
+   Reduce Motion), and a park or a long frame moves it 33 ms at most. `pause()` and a freeze mark
+   the hold (`previousNow = -1`). Commit 37's rebase reads `fieldNow`, the clock the step reads,
+   where it read `performance.now()`. `render`'s `now` still reaches the ripples and
+   `drawOverlay`, which are a site's wall clock.
+   **Witnesses:**
+   - Unit, `Constellation.rerender.test.ts` (the real Canvas2D substrate and rAF queue): a
+     pause, a thawed freeze and a long frame (3 s with no frame), each 1.6 s into a 2.4 s leg,
+     where it slows. The pin holds still while held; its largest step after is no larger than
+     its largest before (the long frame: at most 33/16 of it); and it moves again. Round 2's head:
+     3 red (8.42 px in one frame, to the leg's end, against 0.38 to 0.41 px before); the head 3
+     green. The critic's `pause-drift.test.ts`: round 2's head 38.37 px after the resume and
+     after the thaw, red; the head 0.38 px after the resume and 0.77 px over the two frames after
+     the thaw, green.
+   - Browser, `constellation-rerender.browser.test.ts`: the pin read on every frame across a
+     1.2 s hold early in its leg and its release, by `pause()`, by `freeze` and by Reduce Motion
+     turned on and off live (`page.emulateMedia`), light and dark, 1440 and 390, 12 cells. It
+     holds still while held, and its largest step after is at most three times its largest
+     before. Chromium: round 2's head 12 red (88.5 to 89.6 px in one frame at 1440, 31.1 to 31.6
+     px at 390, against 0.07 to 0.22 px a frame before), the head 24 of 24. Playwright WebKit:
+     round 2's head 12 red (89.7 px against 0.28 to 0.47 px at 1440, and the like), the head 24 of
+     24 in test:browser.
+   - Constellation's CHANGELOG entry gains the line: the drift and the wander's waits run on the
+     field's own time, so a pinned node also runs its leg on after a `freeze` thaws, Reduce
+     Motion turns off or a hidden tab comes back, where it jumped along its leg (v11.2.2 jumped
+     there too: the critic's 38.38 px on a thawed freeze).
+   - No consumer at origin/master pins a drifting node (`git grep` of `pinnedDrift` and
+     `pinned` in atlas, value.js, keyframes, fourier, daraksha, gaggle and Home Assistant), so no
+     letter changes.
+2. **The CHANGELOG and Home Assistant's letter described 11.2.2's bottom sheet wrongly.**
+   **Cure (commit 41 and SITES.md):** the CHANGELOG's shadow-root entry says a Dialog and a
+   Sheet without detents appeared and left at once, and a detented Sheet slid in from its edge
+   and back out at full opacity. The letter says Home Assistant's wide dialog appeared and left
+   in one frame, and its phone sheet slid up from the bottom edge and back down at full opacity.
+   Both are from the critic's v11.2.2 readings (`readings/critic-r2/ha-*-base.txt`: the phone
+   sheet's tops 800, 757, 747 and on at opacity 1; the Dialog at one top, at opacity 1 from the
+   first frame). A Sheet without detents takes the spring mount the Dialog takes, and a detented
+   one the detent engine (`SheetContent.vue`); the witness read the right Sheet. Row 3's table
+   below says the same.
+
+The critic's notes:
+- The trigger is back in the shadow-root witness's fade cells (commit 44): the Dialog, the right
+  Sheet and the detented Sheet opened by a click on their trigger, light and dark, 1440 and 390,
+  12 more cells (below).
+- A detented Sheet whose clock does not resolve: booked ("Found at the landing").
+- How Home Assistant flips, and the detented Sheet's line on glass's flip: written into Row 1's B1.
+- The critic's two trees: deleted at 13:49 and logged in `DELETED.tsv`.
+
+## Round 2: the critic's five items, and their cures
+
+Each cure is a commit on top (34 to 37), with its witness red on round 1's head (`d4f549d19`,
+"r1"), and where it applies on v11.2.2 ("base"), and green on the fix, in Chromium and Playwright
+WebKit (`tools/r2-run.sh`, on `trees/r2`, a git archive of the head made its own git root, with
+`src` set to each state's tree). Then the boot graph (38) and the ratchet (39) were measured again.
+
+1. **Row 3: a surface opened with no trigger, or mounted open, did not fade in a shadow root.**
+   At the open the content had not rendered, so the node the clock was read in (the content, else
+   the trigger) was null for Home Assistant's markup, which has no trigger, and the clock came from
+   the document, which holds none of glass's tokens in that form. **Cure (commit 34):** the node is
+   the content, else the layer reka teleports it to: the `ConfigProvider`'s `teleportTo`, known from
+   the content's setup (`useTeleportTarget`, `_shared/overlay/shadow-modal.ts`, which `useInShadow`
+   now reads too). A detented Sheet's engine reads its fade's clock during its own setup when it
+   mounts open; where the layer is made in that same render (the critic's fixture), nothing is
+   known yet, so a sheet not drawn whose clock does not resolve waits at 0 for its first frame and
+   reads the clock there. The trigger is no longer read for the clock.
+   **Witness:** `shadow-root.browser.test.ts` opens the Dialog, the right Sheet and the detented
+   Sheet three ways with no trigger: by `open` after mount, mounted open into a box already on the
+   page (Home Assistant's sheet, `open = shallowRef(true)` in `tiles/sheet.ts` at `apx/ui-r18`), and
+   mounted open in the render that makes the box and its layer. 36 fade cells (three surfaces,
+   three ways, light and dark, 1440 and 390), each asserting at least 3 frames between 0.02 and
+   0.98 and no one-frame step over 0.6, in and out. The critic's own witness
+   (`tests/critic/shadow-bare.*`) was run on the fix as well.
+2. **B1: the muted line lagged the plate on a turn to light.** **Cure (commit 35), by the dock's
+   precedent:** under `:root[data-glass-scheme-flip]` the plate's legs (`--_plate-fade`: the level
+   and the two muted carriers) take `0s`, so the inline list and the reduced-motion carve, which both
+   read that list, take no time in the frame glass marks a flip. **Witness:**
+   `sheet-flip.browser.test.ts` turns the scheme through glass's own dark mode (`useGlobalDark`, as
+   `DarkModeToggle` does in keyframes' controls pane) and reads, each frame for 45 frames, the
+   contrast of the muted line over its ground (the page, the scrim and the plate's fill at their
+   opacities, composited on a canvas pixel) against the contrast its resting light ink has on that
+   same frame's ground; no frame may read under it by more than 0.05. The ground may still turn;
+   the ink may not lag it.
+3. **B2: TextMark's warning never reached a site.** **Cure (commit 36):** the same gate, in a
+   `try`; the gate lists its text and reads `src/` for any `import.meta.env.DEV`, `PROD` or `MODE`;
+   the CHANGELOG's list and TextMark's README ("a site's development build says so") updated. The
+   head's `dist/text-mark.js` holds `process.env.NODE_ENV !== "production" && console.warn("[TextMark]
+   …")`.
+4. **Row 3's dark cells were light.** **Cure (in commit 34):** the fixture puts `dark` on the box
+   inside the shadow root (`glass-root dark`, as Home Assistant's `KitBox` does,
+   `frontend/src/core/define.ts`), and every fade cell asserts the surface's `color-scheme` is
+   `dark` in a dark cell and not in a light one.
+5. **T-17's B1: a new `durMs` mid-leg jumped the pinned node.** **Cure (commit 37):** when
+   `pinnedDrift.durMs` changes during a leg, the leg's start moves so `(now − legStart) / durMs`
+   holds (`now` read with `performance.now()`, the clock `render` steps on), and the rest of the leg
+   runs at the new pace. **Witness:** a mid-leg case in `Constellation.rerender.test.ts` (the
+   share of the leg holds across the change, and the next frame's step is no larger than the
+   steps before it), and the critic's `drift-dur.test.ts`.
+
+The critic's notes:
+- `deepActive()`'s comment names its callers now (in commit 34).
+- The API lane's booked list has a home each (below, "Booked by the lanes, and where each goes").
+- `dist/collapsible.css` and the reworded subjects of commits 16 to 18 stay the release seat's
+  calls (below).
+- MusicStaff throwing in a site's development build is the gate its comment intends and the
+  CHANGELOG says so; no consumer read mounts one.
+
+## The commits
+
+Witness columns: "row" is the release with that fix's source patch reversed (red expected),
+"fix" the release with it. Every reading is under `readings/`. "Lane" means the row's own tests,
+written and witnessed in its lane (its LANDING), which pass in the head's full suite (below).
+
+| # | Commit | Row | Witness | State |
+|---|---|---|---|---|
+| 1 | `686ce8f46` feat(command): CommandDialog re-emits and declares leave-finished | API G-RC1-4 | lane | landed |
+| 2 | `98340fd8d` feat(types): the package root exports LeaveFinishedDetail and LeaveKind | API G-RC1-5 | lane | landed |
+| 3 | `4f0c3655a` feat(tooltip): TooltipContent takes collisionPadding, default 16 | API M-18 | lane | landed |
+| 4 | `c1012ff84` feat(tooltip): TooltipContent declares reference | API T-30 | lane | landed |
+| 5 | `2676d4657` feat(dialog): the dialog family takes a scrim weight | API M-20 | lane | landed |
+| 6 | `209e28901` fix(sheet): a light glass Sheet's muted inks hold in every scheme | API ruling's B1 | unit: `ModalOverlay.test.ts`, the carriers' rule not scoped to light, 1 red on the row, 17 of 17 on the fix (`b1/unit-*`). Browser: `sheet-flip.browser.test.ts`, dark to light under an open right, right-strong and detented light glass Sheet, with and without Reduce Motion, 45 frames, no frame under the resting alpha: Chromium 6 red, 6 green (`b1/flip-chromium-*`); WebKit 6 red, 6 green (`wk1/b1-flip-webkit-*`) | landed |
+| 7 | `5e854c442` feat(fourier-field): data-unpainted and unpainted | API M-21 | lane | landed |
+| — | M-23 `data-dock-reserve` | API M-23 | not applied (ORCH-LINES-10 item 1) | held for 12.0.0 |
+| 8 | `6b7435031` feat(card): --type-card-title | API T-29 | lane | landed |
+| 9 | `a3d049569` feat(card): Card's corner="room" | API M-17 | lane | landed |
+| 10 | `c38fdb9cb` feat(dot-ring): DotRing on ./dot-ring and the root | API T-31 | lane | landed |
+| 11 | `db1c892e1` feat(exports): ./alert, ./skeleton and ./accordion | API T-33 | lane | landed |
+| 12 | `d857ad73f` docs(migration): the 7.0.0 section's three rows | API T-32 | lane | landed |
+| 13 | `2267d3a3d` feat(pager-dots): the #count slot and --pager-text-ink | API O-336 | lane | landed |
+| 14 | `cb0f99c1d` feat(dialog): ariaLabel on DialogContent and SheetContent | API M-19 | lane (`hidden-title.test.ts`) | landed |
+| 15 | `c07f05e3f` fix(dev): development warnings read process.env.NODE_ENV | API ruling's B2 | `tests/gates/dev-warnings.test.ts` on a built `dist/`: red on the row's build (no warning text in dist, `b2/gate-row.txt`, `b2/dist-row.txt`), green on the fix's (`b2/gate-fix.txt`; each warning's text and its gate in its own chunk, `b2/dist-fix.txt`); the seven unit files that cover them, 82 of 82 on the fix (`b2/unit-fix.txt`). On the head's build: passes in the full suite | landed |
+| 16 | `ab0cb4d2a` "Sweep 5 (minor): the search engine's floor, word starts" | API Sweep 5 | lane | landed; message below |
+| 17 | `f64de76dd` "G-CH-1 (minor): Command filters and ranks its rows with the" | API G-CH-1 | lane | landed; message below |
+| 18 | `557fce23a` "G-CH-2 (minor): CommandList's rows glide to their new rank," | API G-CH-2 | lane | landed; message below |
+| 19 | `6f968b632` chore(command): the list-size comment, "moves at once" | API ruling's note | none (a comment) | landed |
+| 20 | `2ba6f063e` feat(text-mark): TextMark and its three utilities, on ./text-mark | T-17 W-B.16 | lane | landed |
+| 21 | `e79edca1f` feat(depth): depth.css; the precepts take depth and parallax | T-17 W-B.19 depth, and the precepts gitlink | lane | landed; gitlink `docs/precepts` at `af883ee54` |
+| 22 | `2beeebaeb` feat(demo): the front page's depth title and the Depth composition | T-17 W-B.19 demo | lane (its boot-graph hunk is commit 29) | landed |
+| 23 | `32e1b8e06` feat(motion-core): useScrollProgress takes scroller | T-17 O-388 (e) | lane | landed |
+| 24 | `dae47f195` feat(aurora, blob, fourier-field): a new config is taken over frames | T-17 O-375 L3 | lane | landed |
+| 25 | `70b10e486` feat(constellation): every prop reaches the running field, pause() and resume() | T-17 O-375 L1 | lane | landed |
+| 26 | `e747eb2bb` fix(constellation): a behaviour prop acts on a change of its value | T-17 ruling's B1, and its notes 1 and 2 | unit: `Constellation.rerender.test.ts` (4: the drift through an equal re-render, new drift numbers on the running drift, a pin through an equal re-render and a new `pinned`, a seeded live count change against a fresh load) and `reducedDuringPause.test.ts` (1): 5 red on the row, 5 green (`t1/unit-*`). Browser: `constellation-rerender.browser.test.ts`, a parent passing the demo's inline objects and re-rendering on a ceiling change, light and dark, 1440 and 390, the drift with motion and the pin with and without Reduce Motion: Chromium 12 red (the node stops dead, its anchor moves, the pin goes to node 0), 12 green (`t1/browser-chromium-*`); WebKit 12 red, 12 green (`wk1/t1-constellation-webkit-*`) | landed |
+| — | G-C1-5, the note on a zeroed floating blur | T-17 | a CHANGELOG entry only, in commit 28 | landed |
+| 27 | `4729d3201` fix(shadow-root): clocks and focus reads outside the dock | ORCH-LINES-10 item 8 | `shadow-root.browser.test.ts` (below) | landed; its Sheet fault is fixed by commit 32 |
+| 28 | `c6b8e6b40` chore(release): 11.3.0, version and CHANGELOG entry | the work | `consumer-prose.test.ts` 6 of 6; the register lint | landed |
+| 29 | `ebe05c3ef` test(boot-graph): 503 -> 505 KiB; the assembled 11.3.0 reads 516,989 B | the work | the gate on the head's demo build: 14 of 14 | landed |
+| 30 | `2e619d85f` chore(build): bundle-ratchet rebind 3284202 -> 3349383 | the work | `npm pack` of the committed tree's build; verify:package (below) | landed |
+| 31 | `96c8b11a3` docs(changelog): a page with no replacement for process.env.NODE_ENV logs MusicStaff's line | the work | `consumer-prose.test.ts` 6 of 6 | landed |
+| 32 | `85247b764` fix(sheet): a Sheet mounted open under Reduce Motion renders | row 3's regression | `sheet-open-reduced.test.ts` (a right and a bottom Sheet mounted open under Reduce Motion): 2 red on the head before it (`ReferenceError: Cannot access 'contentAnchorEl' before initialization`), 2 green (`s2/unit-*`); the API lane's `plateLive` and `plateOff` right-Sheet cells under Reduce Motion, which threw on `2e619d85f` in Chromium (`probes/api-chromium-*-rm.json`), read again on the head (below) | landed |
+| 33 | `d4f549d19` chore(build): bundle-ratchet rebind 3349383 -> 3349366 | the work | `npm pack` of the committed tree's build: the Sheet's chunk 17 B shorter | landed |
+| 34 | `11f73c135` fix(shadow-root): a Dialog and a Sheet opened with no trigger read their fade's clock in the layer they teleport to | row 3, the critic's items 1 and 4 | `shadow-root.browser.test.ts`, 64 cells: Chromium fix 64 of 64, r1 20 red (the detented Sheet all three ways, the Dialog and the right Sheet opened by `open`, each in 4 cells), base 56 red (the 36 fades, the reveal and four focus reads) and the 8 control cells green; Playwright WebKit the same: fix 64 of 64, r1 the same 20 red, base the same 56 red (`readings/r2/*-witness.txt`) | landed |
+| 35 | `b1b638e77` fix(sheet): on a scheme flip glass marks, a plate's level and muted inks change with the plate | the critic's item 2 | `sheet-flip.browser.test.ts`, 6 cells: Chromium fix 6 of 6, r1 6 red, base 6 green; Playwright WebKit the same: fix 6 of 6, r1 6 red, base 6 green | landed |
+| 36 | `0a89fc64f` fix(text-mark): TextMark's development warning reads process.env.NODE_ENV | the critic's item 3 | `dev-warnings.test.ts`: its source check red on r1 (`TextMark.vue`), green on the fix; its dist check green on the head's build, TextMark's text in `dist/text-mark.js` behind the gate | landed |
+| 37 | `fb28b7742` fix(constellation): a new pinnedDrift durMs runs the running leg on from where it stands | the critic's item 5 | `Constellation.rerender.test.ts`'s mid-leg case: r1 red (the share of the leg 0.50 → 0.33 at the change), fix green; the critic's `drift-dur.test.ts` on the fix: the step after the change 0.41 px against 0.59 to 0.62 before (12.72 px on r1) | landed |
+| 38 | `937a1127f` test(boot-graph): 505 -> 506 KiB; the head reads 517,246 B | the work | the gate on the head's demo build: 14 of 14 | landed |
+| 39 | `fb3bb470c` chore(build): bundle-ratchet rebind 3349366 -> 3350682 | the work | `npm pack --dry-run` of the committed tree's build, file by file against round 1's head built in `trees/r2` (`readings/r2/ratchet-diff.txt`); verify:package (below) | landed |
+| 40 | `5bcc6100a` fix(constellation): a pinned node's drift runs on the field's own clock, so resume() and a thawed freeze run its leg on from where it stood | round 2 critic's item 1 | unit, `Constellation.rerender.test.ts`'s pause, thawed-freeze and long-frame cases: round 2's head (the source reversed) 3 red, the head 3 green; the critic's `pause-drift.test.ts` 2 red (38.37 px), 2 green (0.38 and 0.77 px) (`readings/r3/unit-row-verbose.txt`, `unit-fix-verbose.txt`) | landed |
+| 41 | `2f25c0104` docs(changelog): in a shadow root on 11.2.2 a detented Sheet slid in and out under Reduce Motion; a Dialog and a Sheet without detents appeared and left at once | round 2 critic's item 2 | the critic's v11.2.2 readings (`readings/critic-r2/ha-*-base.txt`); `consumer-prose.test.ts`; the register lint | landed |
+| 42 | `df1c22412` test(constellation): a pin held by pause(), a freeze or Reduce Motion runs its leg on from where it stood, in a real engine | round 2 critic's item 1 | `constellation-rerender.browser.test.ts`, 12 new cells: Chromium round 2's head 12 red (88.5 to 89.6 px at 1440, 31.1 to 31.6 px at 390), the head 24 of 24; Playwright WebKit round 2's head 12 red (89.7 px at 1440 and the like), the head 24 of 24 (`readings/r3/cbrowser-*`) | landed |
+| 43 | `c7d8cadd4` chore(build): bundle-ratchet rebind 3350682 -> 3350705 | the work | `npm pack --dry-run` of the committed tree's build against round 2's listing: +23 B, `dist/constellation.js` alone (`readings/r3/ratchet-diff.txt`); verify:package (below) | landed |
+| 44 | `80ec2eb80` test(shadow-root): the fade cells open each surface by its trigger as well | round 2 critic's note | `shadow-root.browser.test.ts`, 12 more cells (below) | landed |
+
+Every row applied over the head three-way (`tools/apply-row.sh`, CHANGELOG.md and
+`boot-graph.test.ts` left out), so no row was re-cut. The two hand merges the rulings name are
+commit 28 (one 11.3.0 section above 11.2.2's, which stays as published) and commit 29 (11.2.2's
+note kept, the lane's block after it, and the assembled reading added).
+
+### Three commit messages to reword
+
+Commits 16 to 18 took their lane patches' subject lines, cut at the first line and carrying the
+lane's ids. I did not amend them (the brief forbids amending a commit on the branch). Their
+content is the lanes' rows exactly. If the release seat rewords them before the push, the
+subjects are:
+- `ab0cb4d2a` feat(search): a match holds on to a word's start or a run of letters, and each word of a query finds its own field
+- `f64de76dd` feat(command): Command filters and ranks its rows on the text they draw, and marks the matched letters
+- `557fce23a` feat(command): a row that stays glides to its new rank, and a shrinking list holds its size until what leaves has faded
+
+Commit 30's group figures are rounded and three are off; the exact sums, from
+`readings/head/ratchet-by-name.txt`: Command and search +22,769 B; the substrates and
+Constellation +10,834 B; the alert, skeleton, accordion and dot-ring doors +12,227 B; TextMark
+and depth +12,280 B; the scroll reader +1,944 B; MIGRATION, README and package.json +3,220 B;
+the rest +1,907 B net (the overlays' scrim, title and focus reads, the development warnings,
+Card, PagerDots and Tooltip, less code that moved between chunks). The total, +65,181 B in 25
+more files, is exact.
+
+## Row 1: the API lane, and its ruling's two fixes
+
+Landed as LANDING.md's rows list them, in order, M-23 held out (ORCH-LINES-10 item 1, the
+ruling's added line of 2026-12-08). Row 18 (the CHANGELOG) went into commit 28 and row 19 (the
+boot ceiling) is superseded by commit 29.
+
+**B1, the muted-ink carriers** (commits 6 and 35). `--_plate-muted` and `--_plate-muted-strong`
+take the on-glass inks on `:where([data-slot="sheet-content"][data-surface="glass"])` with no
+scheme scope; the light-only rule keeps the `--muted-foreground` pointers and the strong seat
+(commit 6). That stopped the blank but left the line tweening from the dark scheme's light ink
+while the plate turned in frame 1, which round 1's witness, reading alpha, could not see. Commit
+35 gives the plate's legs no time in the frame glass marks a flip, so the right Sheet's line
+changes with its plate. A detented Sheet's fill keeps its own `background-color` tween, so its
+line reads 3.86:1 rising to 4.45:1 over the flip, as on v11.2.2 (the round 2 critic's note).
+Read as contrast (the witness's ground: page, scrim, plate; the critic's: page and plate),
+45 frames at 1440, with and without Reduce Motion (`readings/r2/*-flip-read.json`,
+`tools/r2-summary.py`):
+
+| Light glass Sheet, glass's flip | v11.2.2 | r1 (`d4f549d19`) | The head |
+|---|---|---|---|
+| right, default | 1.52 from frame 1 \| 4.62 | 2.24 at frame 1, down to 1.01, 10 or 11 frames under the resting ink \| 1.36, 8 to 9 frames under 2:1 | 1.52 from frame 1 \| 4.62 |
+| right, strong | (no weight on v11.2.2) 1.52 \| 4.62 | 5.25, down to 1.07, 14 frames under \| 1.36, 6 to 7 under 2:1 | 6.22 from frame 1 \| 9.75 |
+| detented | 3.86 rising to 4.45 (4.45 under Reduce Motion) | 1.14 or 1.31, 14 or 15 frames under \| the same | 3.86 rising to 4.45 (4.45 under Reduce Motion), as v11.2.2 |
+
+These are Chromium's. WebKit's agree to the second decimal but for the strong Sheet's rest, 6.32
+and 9.81 (`readings/r2/webkit-summary.txt`). The detented Sheet's rise from 3.86 is its own
+fill's tween (the `[data-detents]` list's `background-color` leg), on v11.2.2 as on the head.
+
+Not cured, for a ruling: a flip a site makes with its own switch carries no mark, and there the
+line still lags as on r1 (the same rows of the summary, "site"). Every consumer read flips
+through glass's `useGlobalDark` (atlas's dashboards, value.js, keyframes, fourier, daraksha) but
+for sci-report's `dashboards/main.ts`, which sets the class at boot. Home Assistant sets its own
+`dark` on its box inside the shadow root, with no mark; its light sheets are opaque, so the
+carriers do not apply there. Whether the carriers should
+tween on anything but a change of weight is the owner's question below.
+
+The witness's ground puts the default-weight right Sheet's muted line at 1.52:1 at rest in light on
+the fixture's white page under the 50 % scrim, on v11.2.2 as on the head: the lane's booked "light
+glass Sheet at the default weight under the text floor" (below). Without the scrim in the ground,
+as the critic read it, the same line reads 4.62:1.
+
+**B2, the development warnings** (commits 15 and 36). Each warning sits behind
+`process.env.NODE_ENV !== "production"`, which Vite's library build leaves in place, inside a
+`try`, so a page bundled with no replacement neither throws nor warns. The four DEV reads the
+ruling names take the gate their comments intend:
+- Button's retired-prop warning: `console.error` in a site's development build.
+- The second-title warning (DialogContent, SheetContent): once per surface.
+- Slider's nameless thumb: `console.warn` on mount.
+- Timeline's non-monotone `at`: `console.warn`.
+- MusicStaff's `clef` in loading mode: thrown in a development build, `console.error` in a
+  production one, as its source had it ("loud in DEV"). No consumer at the commits read mounts
+  a MusicStaff.
+- TextMark's host that is not an inline box: `console.warn` (commit 36; TextMark landed after
+  commit 15 with `import.meta.env.DEV`, which the library build replaced with false). The gate now
+  reads `src/` for any `import.meta.env` mode, which its dist check could not see.
+
+The four consumers' bundlers, read at origin/master: value.js (Vite ^8.0.13), keyframes.js (Vite
+^8.0.16), fourier's `web/` (Vite ^7.3.6) and daraksha (Vite 7.3.6) build their apps with Vite,
+which replaces `process.env.NODE_ENV` in a production build. In development, Vite's dependency
+optimizer pre-bundles glass-ui from `node_modules` with `process.env.NODE_ENV` defined as
+"development"; none of the four excludes glass-ui from it, and none source-resolves it. atlas
+(sci-report) builds with Vite too. The README, the CHANGELOG and value.js's note now say "a
+site's development build".
+
+**The ruling's notes.** The list-size comment now says a growing list "moves at once" (commit
+19). Booked for the cut, and not built: under Reduce Motion a shrinking list's last step is one
+frame (v11.2.1 takes the whole change in frame 1), and the final-sigma case beside a dotted
+capital I.
+
+## Row 2: T-17, and its ruling's fix
+
+Landed as its LANDING's rows list them; G-C1-5 is a CHANGELOG entry only. The CHANGELOG went
+into commit 28 and the boot ceiling into commit 29.
+
+**B1, Constellation's behaviour watch** (commits 26 and 37). The watch now takes one string per
+prop (`JSON.stringify` of its value), so it runs only when a value changes, and a parent that
+renders again with equal objects changes nothing. New `pinnedDrift` numbers are written onto the
+running drift (its anchor and its leg kept); turning the drift on or off replaces it.
+`pinnedIndex` is set only when `pinned` changes, and then the drift re-arms its anchor on the new
+node. A new `durMs` written mid-leg moved the node to another point of its leg in one frame (the
+critic's item 5); commit 37 moves the leg's start with it, so the share of the leg run so far
+holds. `wanderFrac`, `minIdle` and `jitter` act at the next leg and the next rest, so they need
+nothing. A hold jumped the node the same way (round 2's critic): commit 40 runs the drift and the
+wander's waits on the field's own clock, which stands still while the field is held, and commit
+37's rebase reads that clock (Round 3, above).
+
+**Its notes.**
+- A seeded field's live count or seed change reseeds from a fresh generator made from the seed at
+  the replacement, so it is the field a load with those props shows (built, witnessed).
+- Reduce Motion switched on while a pause eases calls `parkHolding()` (built, witnessed).
+- LANDING's line that HandMark "names TextMark as its successor" is corrected: HandMark's files
+  are untouched; only the CHANGELOG names TextMark as its successor.
+
+Booked, not built: a held frame drops the pointer layer in one frame (the same on the base), and
+FourierField's stop count could take its figure fade.
+
+**The precepts.** `precepts.patch` (sha256 `396fff87…`) applied on precepts' main at `576ef9d`,
+which was origin/main after a fetch, with a clean tree. Committed in
+`/Users/mkbabb/Programming/glass-ui/docs/precepts` as `af883ee54` ("Depth and parallax, spent once
+where they mean something", 3 files, +32 −2), on main, one commit ahead of origin/main. The
+gitlink on release/11.3.0 points at it, in commit 21 with the depth sheet, written to the index
+(`update-index --cacheinfo`), since the worktree's `docs/precepts` is an empty, uninitialised
+directory. Nothing is pushed. master's gitlink still names `576ef9d`, so the main checkout shows
+`docs/precepts` as moved until the release merges.
+
+The push order for the release seat, as 11.2.0's release did it (`final-1120/RECORD.md`, "The
+precepts"):
+1. `git -C /Users/mkbabb/Programming/glass-ui/docs/precepts push origin main` (`af883ee54`,
+   a fast-forward from `576ef9d`), and check `git -C … rev-parse origin/main` reads it;
+2. then the release branch and its tag;
+3. then `git -C /Users/mkbabb/Programming/precepts pull --ff-only` in the local clone.
+
+## Row 3: the shadow-root reads outside the dock (ORCH-LINES-10 item 8)
+
+**The clocks.** `useSpringMount` takes `within` (a node, read at each open and close), passed to
+`readExitClock`; DialogContent passes its plate or, before the plate renders, the layer reka
+teleports it to (the `ConfigProvider`'s `teleportTo`, an element, else the document), and
+SheetContent the same (commit 34; round 1 named the trigger, which Home Assistant's sheet does not
+have). The sheet's engine (`SheetSlide.within`, internal) reads the Reduce Motion fade's clock
+there, and a detented sheet mounted open in the render that makes its layer waits at 0 for its
+first frame and reads it then. `useElementMorph` reads the leave's clock in the element it
+animates.
+
+**The focus reads.** `deepActive()` (`_shared/focus.ts`, its comment naming its callers since
+commit 34) now serves `returnFocusQuietly`,
+`useLeavingPopper` (its opener, `lost()` and the reopen's hand-back), DialogContent's and
+SheetContent's hand-off at the close, Tabs' roving reset, the Slider's quiet press and its key
+refocus, and PagerDots' window recompute. `holdsFocus` keeps its own walk (it asks at each
+level). A sub-menu's row is looked up in its own tree rather than the document. Not in this row,
+and still reading `document.activeElement`: DataTable's row focus and ExpandableContainer's
+(neither is named in item 8).
+
+**The witness** (as round 2 left it). `tests/components/_shared/shadow-root.browser.test.ts`, its
+page `shadow-root.fixture.ts`: glass in an open shadow root in Home Assistant's form (every sheet
+on the page disabled on the document, `@property` rules on the document, the rest adopted by the
+shadow root alone with each bare `:root` rewritten to `:root,:host`), a box in the shadow root
+that carries `dark` in a dark cell, overlays teleported to a layer inside the box. Light and dark,
+1440 and 390: 16 witnesses in four cells each, 64 cells, and from commit 44 the three surfaces
+opened by their trigger as well, 76 cells.
+
+| Witness | 11.2.2 | r1 (`d4f549d19`) | The head |
+|---|---|---|---|
+| A Dialog under Reduce Motion fades in and out (3 or more frames between, no one-frame step over 0.6), dark resolving `color-scheme: dark`: opened by `open` with no trigger | red: opacity 1 from the first frame | red | green |
+| the same, mounted open into its box (Home Assistant's sheet) | red | green | green |
+| the same, mounted open with its box | red | green | green |
+| the same, opened by its trigger (commit 44, read on the head only) | | | green |
+| A right Sheet, the three ways | red: opacity 1 from the first frame | red opened by `open`, green mounted open | green |
+| A detented Sheet, the three ways | red: it travels in from its edge and back out at full opacity, over more than 20 frames (the critic's round 2 reading) | red all three | green |
+| The right and the detented Sheet opened by their trigger (commit 44, read on the head only) | | | green |
+| A reveal from a second trigger: the shown plate leaves over frames | red: the plate jumps to 0 at the new trigger | green | green |
+| A popover opened with no trigger, closed by Escape: focus back on its opener | red: focus on `body` | green | green |
+| Manual Tabs: the focused tab stays the tab stop when the selection changes | red: the stop jumps to the selected tab | green | green |
+| A pressed Slider thumb drops its ring; a key brings it back | red: the ring stays through the press | green | green |
+| A PagerDots dot that leaves the window hands focus to the current dot | red: focus on `body` | green | green |
+| A menu closed by Escape: focus back on its trigger (control) | green | green | green |
+| A Dialog closed by Escape: focus back on its trigger (control) | green | green | green |
+
+Readings (`readings/r2/`): Chromium base 56 red and 8 green, r1 20 red and 44 green, round 2's head
+64 of 64 (`chromium-*-witness.txt`); Playwright WebKit the same: base 56 red and 8 green, r1 20 red
+and 44 green, round 2's head 64 of 64 (`webkit-*-witness.txt`). Round 3's head, with the trigger
+cells: 76 of 76 in Chromium (in `readings/r3/head/test-browser-chromium.txt`) and in WebKit
+(`readings/r3/head/shadow-root-webkit.txt`). The trigger cells were not read on v11.2.2 or r1 in
+this file; the round 2 critic read a Dialog and a detented Sheet opened by their trigger green on
+round 2's head in both engines (`readings/critic-r2/ha-*-cure.txt`). The
+critic's own witness on the head, the three surfaces opened by `open` and mounted open, both
+widths, its two labelled schemes: every open and close fades in both engines, 5 to 17 frames
+between in Chromium and 7 to 9 in WebKit, no step over 0.25 (`*-fix-critic-shadow-bare.json`,
+summarized in `*-summary.txt`).
+
+Round 1's readings of the same file, before these modes and with the dark cells light, stand in
+`s1/` and `wk2/`: 40 cells, 32 red on v11.2.2, 40 green on round 1's head.
+
+**A regression in this row, found and fixed at the landing.** The Sheet named its node for the
+clock through a function written before the anchor's `ref` was made. A Sheet that mounts already
+open under Reduce Motion reads its clock during its own setup, so the setup threw
+(`Cannot access 'contentAnchorEl' before initialization`) and the Sheet never rendered. The row's
+witness opens its sheets after mounting, so it did not meet this; the API lane's `plateLive` and
+`plateOff` probes mount theirs open, and their four right-Sheet cells under Reduce Motion threw on
+`2e619d85f` in Chromium, light and dark (`readings/probes/api-chromium-*-rm.json`). Commit 32 makes
+the `ref` first and adds `sheet-open-reduced.test.ts`; commit 33 rebinds the ratchet for the
+Sheet's chunk, 17 B shorter. The Dialog names its plate through `resolveContentEl`, which is made
+before its spring mount, and its cells read clean on both heads.
+
+Two of the focus reads have no case that differs: the Dialog's and Sheet's hand-off at the close
+and `returnFocusQuietly` already asked `holdsFocus`, which walks the shadow roots, and a focus the
+plate drops lands on the document's body in both engines either way. They take the deep reader
+for one reading of the focused element; the Dialog control above reads them.
+
+## Row 4: R70-5, a token for the Slider's liquid fill (ORCH-LINES-10 item 9)
+
+Nothing to build. The Slider's fill already has its own token: `--slider-range-bg` paints the
+fill and the loupe's fill (`slider/styles.css`, `--liquid-fill-tint:
+var(--slider-range-bg, var(--slider-fill-ink))`), wins over the default in both themes, and has
+had its README line since 11.0.2 (README.md: "A Slider's colours have tokens of their own:
+`--slider-range-bg` paints the fill…"). `liquid-fill.tint-tween.browser.test.ts` and
+`tests/styles/slider-thumb-bg.test.ts` pin it. `--glass-capsule-warm` is shared by the capsule,
+the overlay plates and the segmented tabs, so it is the wrong knob for the Slider alone.
+sci-report's letter says so (SITES.md). Nothing goes to the next minor for it.
+
+## The work
+
+- **Version and CHANGELOG** (commit 28): `package.json` and `package-lock.json`'s root at 11.3.0;
+  `## 11.3.0 — 2026-12-08` above 11.2.2's section, which stays as published. From the lanes'
+  `CHANGELOG-11.3.0.md` drafts as their rulings correct them: the reserve's entry and the
+  deprecation sentence go with M-23; the second title says "a site's development build";
+  Constellation's entry says a re-render with equal objects changes nothing and a live reseed is
+  the load's field; the loop's entry names a Reduce Motion turn during a pause. Added: a list of
+  the defaults a site sees change, the shadow-root entry (with `useSpringMount`'s `within`) and
+  the development warnings' entry. Grouped by what a site sees. The register lint finds nothing.
+  Round 2's commits carry their own lines: the shadow-root entry names the three ways a surface
+  opens and the layer it is read in (34), the warnings' list adds TextMark (36), and
+  Constellation's entry says a new `durMs` runs the leg on from where it stands (37). Round 3's:
+  Constellation's entry says its drift and the wander's waits run on the field's own time (40),
+  and the shadow-root entry says what 11.2.2's surfaces did, a detented Sheet sliding (41). The
+  register lint finds nothing in the 11.3.0 section.
+- **The boot graph** (commit 29): the fresh `dist-demo/` at the version commit reads 58 + 1 = 59
+  files and 516,989 B (516,985 B at the head, after commit 32). 11.2.2's 503 KiB ceiling (515,072 B) does not hold it; T-17's 505 KiB (517,120 B)
+  does, with 131 B to spare, so the rebind is T-17's own, with its reason, plus the assembled
+  reading: 202 B and one file over the two lanes' rows together (T-17's `both1122`, 516,787 B in
+  58 files). The one file is the shared focus module (356 B), which six more components import
+  now, so it splits into a chunk of its own. Nothing was slimmed at the cause: the depth preload
+  lists are what puts the Blob beside its words (T-17's reason), and the focus module is shared
+  code now, not new code. 131 B of room is little: the dock-redesign minor rebinds on its own tree.
+  Round 2 (commit 38): the head's demo build reads 58 + 1 files and 517,246 B, 126 B over 505 KiB.
+  Round 1's head, built in `trees/r2`, reads 516,985 B in the same files
+  (`readings/r2/eager-*.txt`): the 261 B are the shadow-root cure's own code in the entry, which
+  carries the Dialog's and Sheet's content (+170), and in the shared overlay chunk (+91). They are
+  what makes a surface opened with no trigger fade, so nothing was slimmed; the ceiling goes to
+  506 KiB (518,144 B), 898 B over the graph, with that reason in the gate's notes. Round 3: the
+  head's demo build reads the same 58 + 1 files and 517,246 B, file for file
+  (`readings/r3/eager-head.txt` against `readings/r2/eager-fix.txt`), since Constellation's chunk
+  is not eager; no rebind.
+- **The ratchet** (commits 30 and 33): `npm pack --ignore-scripts` of the committed tree's build:
+  3,349,383 B in 954 files at `2e619d85f` against 11.2.2's published 3,284,202 B in 929 (the
+  registry tarball, which equals the old datum), read file by file in
+  `readings/head/ratchet-diff.txt` and by name in `ratchet-by-name.txt`; then 3,349,366 B in 954
+  files at `d4f549d19`, after commit 32 (`readings/head2/npm-pack.txt`). Round 2 (commit 39):
+  3,350,682 B in 954 files at `fb28b7742`, the last commit that changes the package, against
+  3,349,366 B for round 1's head built in `trees/r2` (which reproduces its datum exactly), +1,316 B
+  file by file: the Sheet's chunk +270, the Dialog's +2, the shared overlay chunk +123 and the
+  shadow-modal declaration +324 (`useTeleportTarget`), the dialog sheet +171 (the flip rule),
+  `text-mark.js` +177, `constellation.js` +167, the focus declaration +82 (its comment)
+  (`readings/r2/ratchet-diff.txt`). Round 3 (commit 43): 3,350,705 B in 954 files for the build
+  of `df1c22412`, the last commit that changes the package, against round 2's listing
+  (`readings/r2/npm-pack-dry.json`), +23 B, all in `dist/constellation.js`: the field clock and
+  the hold `pause()` marks (`readings/r3/ratchet-diff.txt`).
+- **regen-exports**: exact reproduction, 75 of 75 export keys, 68 JS subpaths, no drop and no add
+  (`readings/head/regen-exports.txt`; at round 2's head and at round 3's, the same,
+  `readings/r2/head/regen-exports.txt`, `readings/r3/head/regen-exports.txt`).
+- **The roster and the surface.** `.published-roster` 292 → 295 entries: 246 theme rows
+  unchanged, 46 → 49 utilities (`mark-underline`, `mark-highlight`, `mark-clear`). The package's
+  exports 70 → 75 keys and typesVersions 63 → 68: `./accordion`, `./alert`, `./dot-ring`,
+  `./skeleton`, `./text-mark`. The root's runtime surface gains `DotRing` and `fuzzyMatch`
+  (`public-surface.spec.ts` lists both, and `/command`'s exact list gains `fuzzyMatch`); its type
+  surface gains `LeaveFinishedDetail`, `LeaveKind`, `DialogScrim` and `CardCorner`. The build
+  projects 69 public declaration entries. New public options with no new export:
+  `useSpringMount`'s `within`, `useScrollProgress`'s `scroller` and `enabled`,
+  `AuroraInstance.settling`, the props and tokens the CHANGELOG lists. M-23 being held out,
+  nothing in the dock's names changes, so its bound stays at 79, under 80. Round 2 adds no export
+  and no public option: `useTeleportTarget` is internal (`_shared/overlay`), though its
+  declaration ships in `dist/` as every internal module's does. Round 3 adds none either: the
+  field clock is private to `useConstellation`, and the roster reads 295 of 295.
+
+## Reading the head (`80ec2eb80`)
+
+Round 3 read the head with `tools/r3-head.sh` (Chromium, each step under the seat lock and its
+own guarded call, 14:03 to 14:21, then typecheck again at `80ec2eb80`, 14:22) and two WebKit locks
+(`tools/r3-webkit.sh`, 13:50 to 13:59; `tools/r3-webkit2.sh`, 14:13 to 14:19), into
+`readings/r3/head/`. The library build ran at `df1c22412`; the two commits after it change no
+package file (the ratchet's datum, and two test files), so its `dist/` is the head's. The
+WebKit test:browser ran at `df1c22412` too, and the one test file commit 44 changes was read
+again in WebKit after it. Round 2's reading stands beside it; round 1's are in `readings/head2/`.
+
+| Reading | The head, `80ec2eb80` (`readings/r3/head/`) | Round 2's head, `fb3bb470c` (`readings/r2/head/`) |
+|---|---|---|
+| The library build (`npm run build`) | exit 0; 69 public declaration entries | exit 0; the same |
+| Typecheck after the build (`npm run typecheck`, src and tests) | exit 0 at `c7d8cadd4` and again at `80ec2eb80` | exit 0 |
+| The demo build (`demo:dist:build`) and its eager graph | exit 0; 58 + 1 files, 517,246 B, 898 B under 506 KiB | the same |
+| vitest, `--maxWorkers=2`, the whole suite | 388 files; 3,320 pass, 5 fail as expected (the 3 more: the pause, the thawed freeze and the long frame); boot-graph, dev-warnings, public-surface and consumer-prose among them | 388 files; 3,317 and 5 |
+| test:browser, Chromium | 14 files, 235 of 235 (Constellation's file 24, was 12; the shadow-root file 76, was 64) | 14 files, 211 of 211 |
+| test:browser, Playwright WebKit (`GLASS_BROWSER=webkit`; two files read Chromium only) | 14 files, 223 of 223 at `df1c22412`, then the shadow-root file at the head 76 of 76 | 14 files, 211 of 211 |
+| verify:package | terminal CLEAN: 212 claims, 480 declarations, 157 CSS files, the roster 295 of 295, the packed tarball's install and type resolution, the ratchet equal at 3,350,705 | CLEAN, the ratchet equal at 3,350,682 |
+| regen-exports | exact: 75 of 75 export keys, 68 JS subpaths, no drop and no add | exact |
+| The exits gate, part 4 (`(site\|fade\|fold\|mark\|press\|still) · `), through the private-cache wrappers in the scratch tree, `--workers=1`, `GLASS_UI_DEMO_OWN=1` on a free port | chromium-phone 17 passed, 1 skipped; chromium-desktop 18 passed; webkit-phone 16 passed, 2 skipped; webkit-desktop 18 passed; 0 unexpected, 0 flaky, no retry | the same counts |
+
+The browser suite carries every row's own browser witnesses in the repository: the Sheet's flip
+(1440, with and without Reduce Motion, read as contrast), Constellation's re-render and holds
+(light and dark, 1440 and 390, the pin under Reduce Motion, and a pin held by a pause, a freeze
+and Reduce Motion turned on and off live), the shadow-root reads (light and dark, 1440 and 390,
+the fades under Reduce Motion, each surface opened by its trigger and three ways with no
+trigger), TextMark's draw, and the earlier releases' own (the dock host, the run's
+centring and press, the trigger press, the exit clock, a static dock's nested surfaces, the
+Slider's size tokens and touch target, the segmented caption floor, the liquid fill's tint).
+
+**The lanes' own probes on the head** (`tools/lane-probes.sh`, `readings/probes2/`; the first read
+at `2e619d85f` in `readings/probes/`, Chromium only):
+- The API lane's round-4 probe (`tools/api-probe.mjs`, its `tools/r4/probe.mjs` pointed at
+  `trees/wk/w-head`, the lane's witness page built over the head by `tools/api-build.sh`):
+  `plateLive` and `plateOff` (a light glass Dialog and right Sheet, the weight moved both ways, live
+  and with motion off) and `shrink`, light and dark, with and without Reduce Motion, read by the
+  lane's `summary.py` (`api-*-summary.txt`). Chromium: 32 of 32 plate cases with no leg landing in
+  frame 1 (the level, the plate's fill, the Sheet's muted ink and the scrim over the same frames,
+  f2 to f29 at the latest); dark holds the plate still while the scrim cross-fades; `shrink` holds
+  384 px to f35, then glides (or under Reduce Motion takes 106 px at f35), no row cut and no frame
+  clipped. WebKit 26.5: 32 of 32, the legs over the same frames to f19 at the latest; `shrink` holds 384 px to f18 or f19, then glides to rest at f35 (or under Reduce Motion takes 106 px at f18), no row cut and no frame clipped.
+- T-17's Constellation probe (`design/t17-1130/tools/r3/l1/probe.cjs`, on the head's built
+  `dist/`), read by its `summarize.py` (`l1-*-summary.txt`): Chromium holds all 20 cells (the pause
+  lands the new field at full peak and holds; `link` and `opacityCeiling` take at most 0.05 to 0.24
+  of a change in a frame, running or paused, with and without Reduce Motion). WebKit 26.5:
+  all 20 hold, at most 0.08 of a change in a frame with motion and 0.43 under Reduce Motion.
+  Round 3 ran it again on the head's `dist/` (built at `df1c22412`), since commit 40 changes what
+  `pause()` marks (`readings/r3/probes/l1-*-summary.txt`): Chromium all 20 hold, at most 0.08 of
+  a change in a frame with motion and 0.24 under Reduce Motion; WebKit 26.5 all 20 hold, at most
+  0.14 and 0.45. Each pause lands the field at full peak and holds it still to the end.
+
+Not read again on the head: T-17's depth and marks gates (read by the lane on v11.2.1; nothing in
+their files changed at this landing) and its substrate change probe (the landing changed the
+shared loop only in its Reduce Motion park, which the Constellation probe and
+`reducedDuringPause.test.ts` read), and the API lane's round-3 cells other than these three, whose
+code this landing did not change.
+
+## The owner's open questions the lanes booked
+
+- **Command's order** (the API lane): should Command keep a built-in way to filter in the host's
+  own order (for example `rank="off"`), beside `ignore-filter`, which leaves filtering to the
+  host? Nothing is built for it; daraksha's letter asks whether it would want one.
+- **T-17's design asks** (`design/t17-1130/DESIGN-ASKS.md`), for the owner and one design seat:
+  1. the Metric's voice (with fourier's, speedtest's, gaggle's and Home Assistant's asks as
+     inputs), and whether the plain form is the default;
+  2. a token for the held scrubber's grasp blur, and whether a turned-off grasp still shows the
+     hand;
+  3. one edge on the Input (the border or the rim), and whether Textarea and Select's trigger
+     follow;
+  4. the three Card elevations on a dark stage.
+- **Safari's look at depth** (T-17's OQ-4): the Blob against the words during a fast flick on an
+  iPhone; if it shivers, Safari ships the still picture.
+- From the API lane's record, standing: M-19's close chip, held for a design pass and the
+  owner's look.
+- **A scheme flip glass does not mark** (round 2, the critic's item 2): a site that turns the scheme
+  with its own switch, under an open light glass Sheet, still sees the muted line take a third of
+  a second to reach the light ink (the "site" rows of `readings/r2/*-summary.txt`). The carriers
+  exist to tween a change of weight; CSS cannot tell a flip from a weight change without the mark.
+  Should they tween on a change of weight alone (the content would mark the weight's change, as
+  glass marks the flip), or is the mark the contract for a site's own switch? No consumer read
+  flips that way with a sheet open.
+- **The ranking's cost on a phone** (the API lane's booked list, below): a reading on an iPhone
+  before the tag, since Playwright's WebKit is not the phone.
+
+## Booked by the lanes, and where each goes
+
+The API lane's "Booked for 11.3.0's release cut", its ruling's notes, and T-17's:
+- **A row whose label changes in place stays matched on its first label** (`CommandItem` reads its
+  text in `onUpdated`). v11.2.1 does the same through reka; not a change in 11.3.0. For the next
+  minor.
+- **The ranking's cost per keystroke**, about twice v11.2.1's in both engines (daraksha's 115 rows:
+  WebKit 33 to 62 ms a key against 10 to 33; 400 rows 138 to 147 ms against 27 to 33). Not read on a
+  phone by this seat (no device; the machine's law keeps Safari out). For the owner's phone reading
+  before the tag (above); if it drops frames there, unmounting the rows that do not match is
+  G-CH-1's named option, for the next minor. daraksha's letter names the ranking, not its cost.
+- **DotRing wrapped directly leaves in one frame under Reduce Motion**, as its wrapped-row arm did on
+  v11.2.1. For the next minor.
+- **The light glass Sheet at the default weight under the text floor**, on v11.2.1 itself. Round 2's
+  flip reads put its muted line at 1.52:1 at rest in light over the 50 % scrim on a white page (the
+  witness's ground) and the detented one at 4.45:1. For the owner and the sheets work, with
+  `scrim="strong"` the way a site holds the floor today.
+- **Under Reduce Motion a shrinking Command list takes its last step in one frame**, and **the
+  final-sigma case beside a dotted capital I** (the ruling's notes). For the next minor.
+- **lightningcss's warning on `::highlight(glass-command-match)`**: the rule survives the minifier
+  (the head's dist holds it). Nothing to do.
+- T-17's: a held frame drops the pointer layer in one frame (the same on the base), and
+  FourierField's stop count could take its figure fade. For the next minor.
+
+## Found at the landing, for the release seat
+
+- **`dist/collapsible.css` is gone from 11.3.0's build.** The Collapsible's rules now come in
+  `dist/disclosure-context.css` (3,076 B, the size `collapsible.css` had in 11.2.2's package),
+  since the new `./accordion` entry shares that chunk and the bundler names the shared CSS after
+  it. The file is not in the package's exports, but Home Assistant's `frontend/src/core/sheet.css`
+  imports it by its dist path at `apx/ui-r18`, and that import fails on 11.3.0. Its letter says
+  so. A chunk name pinned in the build would keep the old path; I did not build that, since no
+  ruling names it.
+- **Home Assistant's `@source` list** names glass's dist chunks by their hashed names; 24 of them
+  are gone from 11.3.0's dist. Its letter asks it to regenerate the list.
+- **A detented Sheet whose clock does not resolve appears with no word** (the round 2 critic's
+  note). Where no tree the sheet reads holds glass's tokens, a detented Sheet mounted open waits
+  at 0 for its first frame and then sets its opacity to 1 at once; v11.2.2 travelled there. No
+  form read reaches it. A development warning, gated as the others are, would name it. Booked
+  for the next minor, not built here.
+
+## Not run
+
+- Push, tag and publish: not this seat's. The precepts commit is unpushed too (above).
+- Real Safari: no `safaridriver` by the machine's law; Playwright's WebKit stands in, and it can
+  differ from the shipping app. The owner's look at depth on an iPhone stands (above).
+- No consumer was built against the head, and nothing was deployed. Home Assistant's
+  `collapsible.css` import is read from its files, not from a failed build.
+- The Sheet's flip witness reads at 1440 only (a scheme change, not a layout one).
+- T-17's depth and marks gates and its substrate change probe on the head (above).
+- Round 3 ran T-17's Constellation probe again on the head (below, "Machine events", and
+  `readings/r3/probes/`), since commit 40 changes what `pause()` marks; it did not run the API
+  lane's probe again, since nothing of round 3 reaches a Dialog's or a Sheet's code.
+- Round 3's trigger cells (commit 44) were read on the head only, in both engines; the round 2
+  critic's trigger cells read green on round 2's head.
+- Round 2 did not run the lanes' own probes again (round 1's `readings/probes2/` stand): its
+  changes reach the plate's legs only in the frame a flip is marked, which no probe cell makes,
+  the detented Sheet's fade only before its first frame, the clock's node only where a
+  `ConfigProvider` teleports into a shadow root, and Constellation's drift only when `durMs`
+  changes mid-leg. Each has its own witness above.
+- Firefox (the machine's law names Chromium and Playwright WebKit).
+
+## Machine events
+
+- 07:23 to 07:40: the first attempt, stopped on the account's usage limit with the
+  development-warning gate uncommitted. 09:31: resumed.
+- No run was refused or stopped by the guard. The zone stood near 529,000 elements; free disk
+  88 GB at 10:58. The guard held one build for headroom (load 37 over 36, at about 10:28) and
+  then let it run; the second reading's build and typecheck ran slower under a one-minute load
+  near 24.
+- WebKit, five locks: the two fixes' witnesses (09:41:44 to 09:42:50), the shadow-root witness on
+  the head and on v11.2.2 (09:56:40 to 09:58:56), the first head reading's WebKit step (lock at
+  about 10:16, done 10:21:46), the second's (queued 10:47:39, lock at about 10:54, done 10:59:38),
+  and the probes' (queued 11:02, lock at about 11:32, done 11:34:47).
+- I stopped one run myself: the first probe run's WebKit block, while it waited for the lock
+  (about 10:26), once its Chromium cells had found the Sheet throwing, so WebKit would not read a
+  build about to change (`readings/probes.log`). It was run again on the fixed head.
+- The WebKit batches and the light runs (the boot-graph gate, `npm pack`, regen-exports) overlapped
+  for about two minutes at 09:56; no two heavy runs of this seat ran together otherwise.
+- Browsers: one per run, a context per cell, each closed in `finally`. The exits gate's demo
+  servers were started and stopped by Playwright (`GLASS_UI_DEMO_OWN=1`). No process from this seat
+  remains.
+- Round 2, from 11:54: no run refused or stopped by the guard; the zone near 530,000 elements,
+  free disk 78 GB at 11:54. One WebKit lock: queued 12:40:30, held 12:40:40 (another seat's WebKit
+  run had just ended), released 12:56:01. The Chromium head readings waited for it (each step of
+  `tools/r2-head.sh` waits while the batch holds the lock), so no two heavy runs of this seat
+  overlapped. The flip witness was run three times while it was written (`readings/r2/chromium-try1.txt`,
+  `chromium-flip-try2.txt`, `chromium-flip-debug.txt`): its first form asserted 3:1 at rest in dark
+  and in every frame, which the fixture's white page under a 50 % scrim cannot meet on any
+  version, so it now reads the line against its resting ink on each frame's ground.
+- Round 3, from 13:32: no run refused or stopped by the guard; the zone near 533,000 elements,
+  free disk 63 GB at 13:40 and 59 GB at 14:34. Three WebKit locks: the batch on `trees/r3`
+  (queued 13:50:24, held 13:50:25, done 13:59:08), the shadow-root file after the trigger cells
+  (queued 14:05:24, another seat's run held the lock until 14:13:55, done 14:19:03), and T-17's
+  Constellation probe (queued 14:26:15, held 14:36:18, done 14:37:02). Every heavy step took the seat lock, so no two of this
+  seat's heavy runs overlapped; the second batch held the WebKit lock idle from 14:13:55 to 14:16:35
+  while `verify:package` finished, after which `tools/r3-step.sh` makes a Chromium step wait
+  while a WebKit batch holds that lock. The unit runs were `--light`; the browser witnesses' red
+  and green runs in Chromium ran one at a time before the first WebKit queue.

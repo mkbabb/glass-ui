@@ -1,0 +1,158 @@
+# The 11.3.0 landing's build seat: how it ran, and what remains
+
+## Round 3 (claude-opus-5-5, 2026-12-08, from 13:32)
+
+Read first: `critique.md` (round 2's critic: two blocking items, four notes), LANDING, ROOT,
+SITES, and the critic's witnesses in `readings/critic-r2/tests/`. Each item was cured at its root
+in its own commit on top (40 to 42), the ratchet measured again (43), and the critic's note on
+the trigger taken (44); LANDING's "Round 3" section names each cure and witness.
+
+How it ran:
+1. The clock's fix and its unit cases in the worktree; the unit witnesses green, then red with
+   the fix's source reversed (`git apply -R readings/r3/fix-src.patch`) and applied back; never
+   a reset, a stash or a checkout. The critic's `pause-drift.test.ts` was copied into the
+   worktree for those two runs and removed. The browser cases the same way in Chromium.
+2. One scratch tree, `trees/r3`: a git archive of the head (`df1c22412`, then the trigger
+   commit's test diff on top), without `docs/`, its own git root, `node_modules` a symlink to
+   the main checkout's, the private-cache wrappers copied in.
+3. Two WebKit locks on `trees/r3`: `tools/r3-webkit.sh` (test:browser in WebKit, the
+   Constellation witness with the fix reversed and restored, the exits gate's part 4 in its
+   WebKit projects) and `tools/r3-webkit2.sh` (the shadow-root witness after the trigger cells).
+4. `tools/r3-head.sh` read the head in Chromium, each step through `tools/r3-step.sh`, which
+   holds a seat lock (`readings/r3/.seat`) that the WebKit batches take too, so no two heavy
+   runs of this seat overlapped; from 14:16 a step also waits while a WebKit batch holds the
+   WebKit lock, so that lock is not held idle behind a Chromium step.
+
+Tools added: `tools/r3-step.sh`, `tools/r3-head.sh`, `tools/r3-webkit.sh`, `tools/r3-webkit2.sh`,
+`tools/r3-ratchet.py` (two `npm pack --dry-run --json` listings, file by file).
+
+### Trees that remain
+
+None: `trees/` is empty. The release worktree holds the head's own builds, `dist/` (built at
+`df1c22412`, whose package files equal the head's) and `dist-demo/` (built at `c7d8cadd4`), both
+ignored by git, and its tree is clean at `80ec2eb80`.
+
+### Deleted
+
+Each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`:
+- `trees/critic-r2` (34 MB) and `trees/critic-r2-patches` (732 KB), the round 2 critic's tree
+  and patches, which its record says can go once read, at 13:49 (the permission check let
+  `rm -rf` through this time);
+- `trees/r3` (30 MB), the scratch tree, and `trees/vite-cache` (10 MB), the exits gate's private
+  Vite cache, at 14:24:30, once their readings were taken.
+
+### No process remains
+
+Every browser run went through `guarded`, the WebKit runs through `guarded --exclusive webkit`,
+one browser per run with a context per cell, closed in `finally`; the exits gate's demo servers
+were Playwright's own. The seat lock is released, and none of this seat's processes remains.
+
+## Round 2 (claude-opus-5-5, 2026-12-08, from 11:54)
+
+Read first: `critique.md` (round 1's critic, five blocking items), LANDING, ROOT, SITES, and the
+critic's witnesses in `readings/critic-r1/tests/`. Each item was cured at its root in its own
+commit on top (34 to 37), then the boot graph (38) and the ratchet (39) measured again; LANDING's
+"Round 2" section names each cure and witness.
+
+How it ran:
+1. The four fixes in the worktree, their unit suites (sheet, dialog, the shared overlay, motion:
+   62 files, 411 tests) and the build and typecheck, then a commit each.
+2. One scratch tree, `trees/r2`: git archives of v11.2.2 ("base"), round 1's head `d4f549d19`
+   ("r1") and the fixes' head `fb28b7742` ("fix"), each a commit in the tree's own git root, then
+   the final head `fb3bb470c` ("final"); `node_modules` a symlink to the main checkout's. Its
+   `tests/critic/` holds the critic's two witnesses, its `tests/r2/` the flip probe, both untracked.
+   `tools/r2-run.sh <engine> <state...>` sets `src` to a state's tree and runs the witnesses,
+   restoring the fix's `src` after each.
+3. Chromium on fix, r1 and base; the unit states; round 1's head built in the tree for the ratchet
+   and the eager graph's file-by-file comparison; the two rebinds.
+4. One WebKit lock (`tools/r2-webkit.sh`): the witnesses on fix, r1 and base, test:browser on the
+   head, and the exits gate's part 4 in its WebKit projects on `trees/r2` with the private-cache
+   wrappers. `tools/r2-head.sh` read the head in Chromium after it, each step waiting while the
+   WebKit batch ran.
+
+Tools added: `tools/r2-run.sh`, `tools/r2-webkit.sh`, `tools/r2-head.sh`, `tools/r2-summary.py`
+(the flip and shadow-bare reads summarized), `tools/eager.py` (the demo's eager files by size),
+and `tools/r2-flip-read.browser.test.ts`, a copy of the flip probe that ran from the tree's
+`tests/r2/` (the witness's reads printed for glass's flip and a site's, with the critic's ground
+beside the witness's). The critic's two witnesses ran from the tree's `tests/critic/`, copied from
+`readings/critic-r1/tests/`.
+
+### Trees that remain
+
+None: `trees/` is empty. The release worktree holds the head's own builds, `dist/` and
+`dist-demo/` (both ignored by git), from round 2's reading at `fb3bb470c`, and its tree is clean.
+
+### Deleted
+
+Each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`, at 13:08, once the readings were taken:
+- `trees/r2` (40 MB), the scratch tree with its four states and the witnesses;
+- `trees/vite-cache` (11 MB), the exits gate's private Vite cache.
+
+### No process remains
+
+Every browser run went through `guarded` (the WebKit batch through `guarded --exclusive
+webkit`), one browser per run with a context per cell, closed in `finally`; the exits gate's demo
+servers were Playwright's own. None of this seat's processes remains.
+
+## Round 1
+
+Seat: Opus (claude-opus-5-5), round 1, 2026-12-08. The first attempt ran from 07:23 to 07:40 and
+stopped on the account's usage limit; it committed the API lane's rows 1 to 14 and the Sheet's
+carrier fix, and left the development-warning gate uncommitted with its readings in
+`readings/b1/` and `readings/b2/`. The resumed attempt ran from 09:31. It read the branch, the
+worktree's diff and the readings first, found the uncommitted diff equal to
+`readings/b2/fix-src.patch` (the source the gate read green), kept it, added the Dialog README's
+line, and committed it as commit 15. LANDING.md has every commit, its row, witness and state.
+
+### How it ran
+
+1. The API lane's remaining rows (15 to 17) and the ruling's comment note, then T-17's rows,
+   each applied by `tools/apply-row.sh` (three-way, CHANGELOG.md and the boot-graph gate left out,
+   a commit per row). The depth row was applied by hand so the precepts gitlink went into its
+   commit.
+2. T-17's fix and its two code notes, witnessed red and green by reversing the fix's source patch
+   (`readings/t1/fix-src.patch`) in the worktree for the red run and applying it back; never a
+   reset, a stash or a checkout. The same for the shadow-root row (`readings/s1/fix-src.patch`).
+3. WebKit ran in a scratch tree (`trees/wk`, a git archive of the head made its own git root), so
+   the worktree never waited on the lock with a fix reversed: `tools/wk-batch.sh` under one
+   `guarded --exclusive webkit` call per batch.
+4. The shadow-root witness also ran on v11.2.2 itself: a git archive of the tag with the three
+   test files (`trees/v1122`, since deleted).
+5. The version commit, the boot-graph rebind, the ratchet rebind, regen-exports, then
+   `tools/read-head.sh` for the head's readings and the exits gate's part 4.
+6. `tools/lane-probes.sh` ran the lanes' own probes on the head. In Chromium the API lane's
+   probe found a Sheet mounted open under Reduce Motion throwing in its setup, a fault of the
+   shadow-root commit. I stopped that run's WebKit block while it waited for the lock, fixed the
+   Sheet with its witness (commit 32), rebound the ratchet (commit 33), and read the head and the
+   probes again (`readings/head2/`, `readings/probes2/`).
+
+### Tools
+
+- `tools/apply-row.sh`: one lane row onto the worktree, three-way, committed.
+- `tools/wk-batch.sh`: witnesses in WebKit on a tree, as it stands and with a fix reversed.
+- `tools/read-head.sh [out]`: the head's build, typecheck, demo build, full suite, test:browser in
+  both engines, verify:package, and the exits gate's part 4 in all four projects.
+- `tools/api-build.sh`, `tools/api-probe.mjs`: the API lane's witness page and probe, over
+  `trees/wk`.
+- `tools/lane-probes.sh [out]`: the API lane's probe and T-17's Constellation probe on the head, in
+  Chromium and then WebKit.
+
+### Trees that remain
+
+None: `trees/` is empty. The release worktree holds the head's own builds, `dist/` and
+`dist-demo/` (both ignored by git), from the second reading at `d4f549d19`.
+
+### Deleted
+
+Each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`:
+- `trees/pack` (2.3 MB), the two tarballs the ratchet was read from, at 10:01.
+- `trees/v1122` (29 MB), v11.2.2 with the shadow-root witness, read in both engines, at 10:01.
+- `trees/pack` again (1.2 MB), the fixed head's tarball, at 10:32.
+- `trees/wk` (32 MB), the copy of the head the WebKit witnesses, the exits gate and the lanes'
+  probes ran in, with the private-cache wrappers, at 11:35.
+- `trees/vite-cache` (10 MB), the exits gate's private Vite cache, at 11:35.
+
+### The precepts repository
+
+`/Users/mkbabb/Programming/glass-ui/docs/precepts` is on main at `af883ee54`, one commit ahead of
+origin/main (`576ef9d`), unpushed (LANDING.md, "The precepts").

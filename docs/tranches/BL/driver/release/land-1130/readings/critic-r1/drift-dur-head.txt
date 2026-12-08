@@ -1,0 +1,29 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r1
+
+stdout | tests/critic/drift-dur.test.ts > a new durMs mid-leg moves the pinned node no more in one frame than the leg did
+{"legLen":46.8,"before":[0.59,0.59,0.6,0.61,0.62],"after":12.72}
+
+ ❯ tests/critic/drift-dur.test.ts (1 test | 1 failed) 26ms
+   × a new durMs mid-leg moves the pinned node no more in one frame than the leg did 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic/drift-dur.test.ts > a new durMs mid-leg moves the pinned node no more in one frame than the leg did
+AssertionError: expected 12.717853800978055 to be less than or equal to 1.8590867280017025
+ ❯ tests/critic/drift-dur.test.ts:77:19
+     75|     console.log(JSON.stringify({ legLen: +legLen.toFixed(1), before: s…
+     76|     w.unmount();
+     77|     expect(after).toBeLessThanOrEqual(3 * Math.max(...steps));
+       |                   ^
+     78| });
+     79|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  11:51:12
+   Duration  671ms (transform 274ms, setup 59ms, import 284ms, tests 26ms, environment 168ms)
+

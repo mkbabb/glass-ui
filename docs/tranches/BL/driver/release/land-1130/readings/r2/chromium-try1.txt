@@ -1,0 +1,43 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1130
+
+ ❯ tests/components/sheet/sheet-flip.browser.test.ts (6 tests | 4 failed) 9645ms
+     × a right light glass Sheet's muted line holds its contrast as the scheme turns to light 1442ms
+     × a detented light glass Sheet's muted line holds its contrast as the scheme turns to light 1668ms
+     × a right light glass Sheet's muted line holds its contrast as the scheme turns to light 1441ms
+     × a detented light glass Sheet's muted line holds its contrast as the scheme turns to light 1426ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/sheet-flip.browser.test.ts > motion no-preference > a right light glass Sheet's muted line holds its contrast as the scheme turns to light
+ FAIL  tests/components/sheet/sheet-flip.browser.test.ts > motion reduce > a right light glass Sheet's muted line holds its contrast as the scheme turns to light
+AssertionError: at rest in dark: expected 2.55 to be greater than or equal to 3
+ ❯ tests/components/sheet/sheet-flip.browser.test.ts:147:45
+    145|             const { rest, contrasts, colours } = await turn(shape, mot…
+    146|             const at = contrasts.map((c, i) => `${i + 1}:${c}`).join("…
+    147|             expect(rest, "at rest in dark").toBeGreaterThanOrEqual(3);
+       |                                             ^
+    148|             expect(Math.min(...contrasts), at).toBeGreaterThanOrEqual(…
+    149|             // It rests at the light ink: the last frames read one col…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/sheet/sheet-flip.browser.test.ts > motion no-preference > a detented light glass Sheet's muted line holds its contrast as the scheme turns to light
+ FAIL  tests/components/sheet/sheet-flip.browser.test.ts > motion reduce > a detented light glass Sheet's muted line holds its contrast as the scheme turns to light
+AssertionError: at rest in dark: expected 1.14 to be greater than or equal to 3
+ ❯ tests/components/sheet/sheet-flip.browser.test.ts:147:45
+    145|             const { rest, contrasts, colours } = await turn(shape, mot…
+    146|             const at = contrasts.map((c, i) => `${i + 1}:${c}`).join("…
+    147|             expect(rest, "at rest in dark").toBeGreaterThanOrEqual(3);
+       |                                             ^
+    148|             expect(Math.min(...contrasts), at).toBeGreaterThanOrEqual(…
+    149|             // It rests at the light ink: the last frames read one col…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 66 passed (70)
+   Start at  12:07:12
+   Duration  125.97s (transform 66ms, setup 123ms, import 763ms, tests 124.05s, environment 688ms)
+
