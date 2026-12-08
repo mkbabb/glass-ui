@@ -207,7 +207,8 @@
 /* ── Reduced-motion carve (the vestibular floor — WCAG 2.3.3) ──
    Under `prefers-reduced-motion: reduce` the entrance keeps the FADE and drops the
    transform + squish + bounce + blur + stagger + cast in ONE arm (opacity is not a
-   vestibular trigger). One calm paint on the short clock, delay → 0. This mirrors the
+   vestibular trigger). One calm paint on 150 ms, delay → 0, `!important` so the
+   reduced-motion fallback, a later layer, does not cut it. This mirrors the
    `.glass-reveal` PRM precedent. `--motion-weight → 0` already zeroes the arc; this
    carve is the belt-and-suspenders floor that also drops the keyframe channels
    outright. */
@@ -215,9 +216,7 @@
     @media (prefers-reduced-motion: reduce) {
         .liquid-enter,
         .liquid-enter.is-cel {
-            animation: gl-liquid-enter-reduced var(--duration-fast) var(--ease-out)
-                both;
-            animation-delay: 0s;
+            animation: gl-liquid-enter-reduced 150ms var(--ease-out) both !important;
         }
         .liquid-enter.is-cel > .cartoon-cast {
             /* the cast still appears (its ink is a legibility asset) but does not fly */

@@ -79,7 +79,7 @@ describe("GlassDock lattice port — one run, both axes", () => {
         const status = wrapper.get(".dock-run-status");
         expect(status.attributes("role")).toBe("status");
         expect(status.attributes("aria-live")).toBe("polite");
-        // Every direct child of the run is a snap target (`scroll-snap-align: start`,
+        // Every direct child of the run is a snap target (`scroll-snap-align: center`,
         // run.css). A zero-width announcement node inside it would be a snap point the
         // user can scroll to and land on, so it sits outside — asserted, not assumed.
         expect(wrapper.get(".dock-run").element.contains(status.element)).toBe(false);

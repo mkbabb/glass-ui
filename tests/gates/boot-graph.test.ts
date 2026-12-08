@@ -124,8 +124,73 @@ const EAGER_SHELL_MODULES = [
 //        (14 click + 14 context), and every menu SFC imports `useMenuPart` from it — so a
 //        consumer using only the click arm eagerly pays for the context arm too. That is
 //        a menu-lane cut with its own paint, not a ceiling's business.
+//
+// ── [2026-12-07 · 11.2.1] THE BYTE CEILING FOLLOWS THE 11.2.1 BUILD, AND WHY.
+//
+//    MEASURED on a fresh `dist-demo/`: 11.2.0 is 58 modulepreloads + 1 entry = 59 files /
+//    502,959 B; 11.2.1 is 57 + 1 = 58 files / 505,220 B, 1,412 B past 492 KiB. Built after
+//    each group of its fixes in turn, the 2,261 B come from: the dock's dwell fold +1,318
+//    (its keyboard-focus rule in `useDockState`, which both shell docks mount at boot, and
+//    which alone passes 492 KiB), the menu and Select fixes +846, the sheet fixes +286, the
+//    reduced-motion fades +120, the surface fixes -526 (one chunk fewer), the demo's own
+//    fixes +18 and the control fixes +199. Each is behaviour the eager docks, menus and
+//    Select carry, not a new eager module, so no cut at the cause takes them back out; the
+//    routed cuts above (the dock menu's async boundary, the menu parts table) are the way
+//    to take bytes out, and each owes its own paint.
+//
+//    SO: the byte ceiling is rebound to 494 KiB = 505,856 B, 636 B over the measured
+//    graph, so the next eager growth is read and reasoned in its turn; the count is
+//    unchanged.
+//
+// ── [2026-12-07 · 11.2.1, the dock's capsule and fixes] 494 -> 495 KiB.
+//
+//    MEASURED on a fresh `dist-demo/` of the committed tree: 57 + 1 = 58 files / 506,580 B,
+//    724 B past 494 KiB. Built after each group in turn, the 1,360 B come from: the
+//    capsule hidden while the dock is folded and budding out as it opens +281, its press
+//    a fold lands under +81, and the dock's own fixes +998 (the press between seats, the
+//    tap into a frame, the resting finger and the font wait, in the script both shell
+//    docks mount at boot). Each is behaviour the eager docks carry, not a new eager
+//    module, so no cut at the cause takes it out without undoing a fix; the routed cuts
+//    above stay the way to take bytes out.
+//
+//    SO: the byte ceiling is rebound to 495 KiB = 506,880 B, 300 B over the measured
+//    graph; the count is unchanged.
+//
+// ── [2026-12-07 · 11.2.1, focus rings, the Chip, a static dock, the Slider and Escape]
+//    495 -> 496 KiB.
+//
+//    MEASURED on a fresh `dist-demo/` of the committed tree: 57 + 1 = 58 files / 507,706 B,
+//    826 B past 495 KiB. Built after each group in turn, the 948 B come from: a press where
+//    a hover opened the dock under Reduce Motion and a finger's long press +105 (the race
+//    mark in the click guard both shell docks mount at boot), the focus rings and inks -8,
+//    the Chip, the static dock and the Slider's touch target 0 (stylesheets, or a Slider no
+//    shell part mounts), and one Escape per layer +851 (the hook every Select, Popover,
+//    menu, Command list and Tooltip takes, in the overlay chunk the shell's dock menus and
+//    tooltips load at boot). Each is behaviour the eager overlays and docks carry, not a
+//    new eager module, so no cut at the cause takes it out without undoing a fix; the
+//    routed cuts above stay the way to take bytes out.
+//
+//    SO: the byte ceiling is rebound to 496 KiB = 507,904 B, 198 B over the measured
+//    graph; the count is unchanged.
+//
+// ── [2026-12-07 · 11.2.2, the dock run's centring and the dock's fixes] 496 -> 503 KiB.
+//
+//    MEASURED on a fresh `dist-demo/` of the committed tree: 57 + 1 = 58 files / 514,568 B,
+//    6,664 B past 496 KiB. The 6,862 B over 11.2.1's graph come from: the run resting its
+//    current seat in the middle, its room, its glide and its Reduce Motion clock +5,595 (as
+//    its lane read the row's build, 513,301 B), and the press held in the run, the leave
+//    the pointer did not make and the shared focus reader +1,267, all in the script both
+//    shell docks mount at boot. Each is behaviour the eager docks carry, not a new eager
+//    module, so no cut at the cause takes it out without undoing a fix; the routed cuts
+//    above stay the way to take bytes out.
+//
+//    SO: the byte ceiling is rebound to 503 KiB = 515,072 B, 504 B over the measured
+//    graph; the count is unchanged.
+//
+//    THEN the run's end rule took its room out of the same script: the head's demo build
+//    reads 514,041 B, 1,031 B under the ceiling, which stays (502 KiB would leave 7 B).
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 492 * 1024;
+const MAX_EAGER_JS_BYTES = 503 * 1024;
 
 export interface BootGraphViolation {
     file: string;
@@ -533,7 +598,7 @@ describe("gate:boot-graph — build arm", () => {
     // OPEN-P0: fail loud, never skip. A skipped measurement greens a regressed graph.
     const built = existsSync(indexHtml);
     const buildHint =
-        "dist-demo/index.html is absent — run `npm run demo:dist:build` (npm test runs it first)";
+        "dist-demo/index.html is absent — run `npm run demo:dist:build` first; `npm test` does not build it (CI builds it before the tests)";
 
     it("the built demo has a dist-demo to measure", () => {
         expect(built, buildHint).toBe(true);

@@ -10,6 +10,7 @@ import {
 import { cn } from "../_shared/class-names";
 import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
 import DropdownMenuTrigger from "../menu/DropdownMenuTrigger.vue";
+import { injectSelectOpenInput } from "../select/openInput";
 import { DOCK_SEAT_ATTR } from "./constants";
 
 /**
@@ -52,6 +53,10 @@ const props = withDefaults(
 
 const seat = { [DOCK_SEAT_ATTR]: "" };
 
+/* rings 139 (11.2.1): the select arm records how its list was opened, as the Select's own
+ * trigger does, so a list opened by a pointer shows its highlight without the keyboard ring. */
+const openInput = injectSelectOpenInput();
+
 /**
  * The trigger's `<button>`, under each reka trigger's `as-child`. reka's own guards keep
  * a disabled select and menu shut (they read the state, not the attribute); the click
@@ -89,6 +94,7 @@ const select = props.for === "select" ? injectSelectRootContext(null) : null;
 const menu = props.for === "dropdown" ? injectDropdownMenuRootContext(null) : null;
 let closeOnUp = false;
 function onSelectPointerdown(event: PointerEvent): void {
+    openInput?.mark("pointer");
     closeOnUp = event.pointerType === "touch" && !!select?.open.value;
 }
 function onSelectPointerup(event: PointerEvent): void {
@@ -114,6 +120,7 @@ const triggerClass = computed(() =>
         :class="triggerClass"
         @pointerdown="onSelectPointerdown"
         @pointerup="onSelectPointerup"
+        @keydown="openInput?.mark('keyboard')"
     >
         <SeatHost>
             <slot />

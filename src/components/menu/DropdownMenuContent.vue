@@ -12,6 +12,7 @@ import {
     overlayContentAttrs,
     restingAnchor,
     useDockParticipation,
+    useLayerEscape,
     useLeaveFinished,
     useModalShortcutBarrier,
     useOverlayOutside,
@@ -121,6 +122,13 @@ const leaving = useLeavingPopper({
     trigger: () => dropdownRoot?.triggerElement.value,
     content: () => unrefElement(contentRef),
 });
+// One Escape closes the menu and nothing under it (`_shared/overlay/escape.ts`).
+const onEscapeKeyDown = useLayerEscape({
+    open: () => menuRoot?.open.value ?? false,
+    element: () => unrefElement(contentRef),
+    emit: (event) => emit("escapeKeyDown", event),
+    close: () => menuRoot?.onOpenChange(false),
+});
 const contentAttrs = computed(() =>
     overlayContentAttrs({
         role: "menu",
@@ -146,7 +154,7 @@ const contentAttrs = computed(() =>
             :data-plate="firm ? 'firm' : undefined"
             :inert="leaving.inert.value"
             ref="contentRef"
-            @escape-key-down="emit('escapeKeyDown', $event)"
+            @escape-key-down="onEscapeKeyDown"
             @pointer-down-outside="emit('pointerDownOutside', $event)"
             @focus-outside="emit('focusOutside', $event)"
             @interact-outside="

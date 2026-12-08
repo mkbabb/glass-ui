@@ -28,27 +28,28 @@
  * table, the bias filter, the flick projector and the rubber band all go unwritten.
  *
  * THE DETENT ENGINE IS THE PLATFORM. `scroll-snap-type: <axis> mandatory` +
- * `scroll-snap-align: start` + `scroll-padding: P/2` + `touch-action: pan-<axis>` +
+ * `scroll-snap-align: center` + `scroll-padding` + `touch-action: pan-<axis>` +
  * `overscroll-behavior-<axis>: contain`. All five measured supported in Chromium 149 AND real
  * Safari 26.4. A JS flick projector cannot coexist with them — `touchmove` is
  * non-cancelable once native scroll begins, so owning the gesture means
  * `touch-action: none`, which un-scrollers the run and takes reach and
  * overscroll-behavior with it.
  *
- * THE MODULAR CORRECTION (GF-DOCK R-B′) — the clause every prior draft got backwards.
- * With `scroll-padding: P/2` and `snap-align: start`, an interior seat rests at
- * `(i−1)·P − P/2`, i.e. **≡ P/2 (mod P)**, NOT ≡ 0. Terminals are 0 and max (flush =
- * completeness). A gate asserting ≡ 0 REDs the design it protects; the reach anchor
- * carries the same −P/2 term for the same reason (useDockRun.ts).
+ * A SEAT RESTS CENTRED. Every seat's snap position puts its centre on the port's, so a
+ * swipe or a wheel rests on the seat nearest the middle, with the seats either side of it
+ * peeking, and the seat with `aria-current` is brought there when the dock opens and when
+ * it moves (useDockRun.ts), wherever the run can scroll to centre it. A run takes no room
+ * at its ends: a seat near an end whose centre the run cannot reach rests with the run
+ * flush at that end, the end seat whole beside the reserve, as the engine clamps a snap
+ * position to the scroll range. The scroll padding is the reserve on both sides, so it
+ * moves no centre.
  *
- * THE RESIDUE CLAUSE (R-B″) — why the peek is honest on one edge and generic on the
- * other. At an interior rest the LEADING edge shows exactly `P/2 − gap` of the
- * neighbouring seat: exact, guaranteed, independent of the port width. The TRAILING
- * edge shows a partial seat only generically — it is cut at `(V − P/2) mod P`, and on
- * the gap-width residue of port widths (~gap/P of all V) that cut lands inside a gap
- * and shows nothing despite hidden content. That residue is precisely why the plate's
- * cut cap (W5) is neither redundant nor decorative: it is the V-INDEPENDENT cue, on
- * both edges, where the content-level peek is only conditionally available.
+ * THE PEEK IS GENERIC ON BOTH EDGES. Around a centred seat of width s each edge is cut at
+ * `(V/2 − s/2) mod P` from the next seat out, and on the gap-width residue of port widths
+ * (~gap/P of all V) that cut lands inside a gap and shows nothing despite hidden content.
+ * That residue is why the plate's cut cap (THE CUT CAP, below) is neither redundant nor
+ * decorative: it is the V-INDEPENDENT cue, on both edges, where the content-level peek is
+ * only conditionally available.
  *
  * THE BUDGET LAW. The run is the SOLE `flex: 1 1 auto` member of the dock; every other
  * member is counted (`flex: 0 0 auto`) and at most one leading aperture sits outside
@@ -252,13 +253,13 @@
            is a snap position. `proximity` lets a rest land off-pitch, which voids the
            peek, the reach anchor and the modular gate in one. */
         scroll-snap-type: x mandatory;
-        /* THE MODULAR CORRECTION, in one declaration. With `snap-align: start` on the
-           seats, this half-pitch of scroll padding is what puts interior rests at
-           ≡ P/2 (mod P) and guarantees the leading peek of `P/2 − gap` at EVERY interior
-           rest, for every port width a `flex: 1` run can take. The rejected alternative
-           sized the port itself (`V = (k−1)·P + gap + seat/2`) — unbuildable under the
-           budget law directly above, where V is an OUTPUT of layout, not an input. */
-        scroll-padding-inline: calc(var(--dock-pitch) / 2 + var(--dock-run-reserve-inline));
+        /* The snapport is the port less the ring's room. The same on both sides, so it
+           moves no centred rest. [2026-12-07 · 11.2.2] ~~`calc(P/2 + reserve)`~~: the half
+           pitch put a seat at a pitch from the edge when seats rested at the start, and
+           under the centre it only shrank the snapport, so an open seat wider than what
+           was left (148px of a 167px phone port) counted as oversized and a swipe could
+           rest anywhere across it. */
+        scroll-padding-inline: var(--dock-run-reserve-inline);
         /* The gesture has ONE owner. `pan-x` hands the inline gesture to the scroller,
            which is what makes the deleted `useDockTouchGate` a second owner rather than
            a collaborator, and `contain` keeps a bottomed-out flick from chaining into
@@ -339,9 +340,8 @@
            be cut at the run's edge. The inline padding is the same content-box reserve
            the block axis takes, handed back by the same negative margin, so the run's
            outer box and every seat's position are unchanged and the ring ends inside the
-           padding box. The scroll axis carries it too: `scroll-padding` above adds the
-           reserve back, so every snap rest, and the reach that lands on one
-           (`useDockRun`), keeps its scroll offset. */
+           padding box. The scroll axis carries it too: the `scroll-padding` above is the
+           reserve, so the engine's own scroll to a focused seat keeps its ring inside. */
         box-sizing: content-box;
         padding: var(--dock-run-reserve-block) var(--dock-run-reserve-inline);
         margin: calc(-1 * var(--dock-run-reserve-block)) calc(-1 * var(--dock-run-reserve-inline));
@@ -467,27 +467,34 @@
 
     /* THE SEATS. Every direct child of the run is a snap target and none of them flex —
        a seat that grows is a seat that is no longer an integer number of pitches, and
-       the lattice dies quietly the moment one does. `start` alignment is what the
-       `scroll-padding` above is measured against. The run's mark (THE ACTIVE MARK,
-       below) is its one child that is not a seat, and every seat rule says so with
-       `:not(.dock-run-mark)`; script says it once, `isRunSeat` (useDockRunMark.ts). */
+       the lattice dies quietly the moment one does. Each rests centred in the port, or,
+       near an end, with the run flush there. The run's mark (THE ACTIVE MARK, below) is its one child that is not a seat, and every
+       seat rule says so with `:not(.dock-run-mark)`; script says it once, `isRunSeat`
+       (useDockRunMark.ts).
+       [2026-12-07 · 11.2.2] ~~`scroll-snap-align: start`~~: a seat rested at the port's
+       start with half a seat of its neighbour peeking, so the current page sat at the
+       strip's edge. */
     .glass-dock :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
-        scroll-snap-align: start;
+        scroll-snap-align: center;
         flex: 0 0 auto;
     }
 
     /* A LAYER GROUP IN THE RUN IS A FRAME, NOT A SEAT. Its active face's seats are the
-       snap targets, so the run rests where the lattice says: the first seat's start less
-       the scroll padding, clamped to 0, with the leading reserve whole. As one snap area
-       wider than the port, the group let Chromium rest the run on an arbitrary covering
-       offset (8 px at a 260 px cap), which cut the leading corner and the first seat's
-       ring. */
+       snap targets, so the run rests with one of them centred. As one snap area wider
+       than the port, the group let Chromium rest the run on an arbitrary covering offset
+       (8 px at a 260 px cap), which cut the leading corner and the first seat's ring. */
     .glass-dock :where(.dock-layers) > .dock-run > .dock-layer-group {
         scroll-snap-align: none;
     }
 
     .glass-dock :where(.dock-layers) > .dock-run > .dock-layer-group .dock-face.is-active > .dock-face-content > * {
-        scroll-snap-align: start;
+        scroll-snap-align: center;
+    }
+
+    /* A SEPARATOR IS NO REST. Glass's `<DockSeparator>` divides the run's seats and is
+       none of them, so the run never rests with it in the middle. */
+    .glass-dock :where(.dock-layers) > .dock-run > .dock-separator {
+        scroll-snap-align: none;
     }
 
     /* W-I.8 step 7 (the group as a frame): a direct child of the run with role="group" is a frame
@@ -498,7 +505,7 @@
     }
 
     .glass-dock :where(.dock-layers) > .dock-run > [role="group"] > * {
-        scroll-snap-align: start;
+        scroll-snap-align: center;
     }
     /* group frame end */
 
@@ -518,14 +525,15 @@
         overflow-x: hidden;
         overflow-y: auto;
         scroll-snap-type: y mandatory;
-        scroll-padding-block: calc(var(--dock-pitch) / 2 + var(--dock-run-reserve-block));
+        scroll-padding-block: var(--dock-run-reserve-block);
         touch-action: pan-y;
         /* The base rule's axis split, rotated. */
         overscroll-behavior-x: auto;
         overscroll-behavior-y: contain;
         min-block-size: 0;
         /* The reserve is on both axes in the base rule, and this axis's
-           `scroll-padding-block` adds it back, so it shifts no snap position.
+           `scroll-padding-block` is that reserve, the same at both ends, so it shifts no
+           centred rest.
 
            [2026-08-29 · BK π-RERUN-R2] The `box-sizing: content-box` this rotation needs
            is NOT restated here. It is one fact about the run and the base rule declares
@@ -632,15 +640,14 @@
        either axis, which is exactly the half-state `shell.css`'s own strike forbids.
        This closes it.
 
-       WHY A CAP AND NOT A BETTER FADE. The leading peek is EXACT at every interior rest
-       — `P/2 − gap` of the neighbouring seat, guaranteed by the `scroll-padding` above
-       for every port width a `flex: 1` run can take. The trailing peek is only GENERIC:
-       it is cut at `(V − P/2) mod P`, and on the gap-width residue of port widths
-       (~gap/P ≈ 15% of all V) that cut lands inside a gap and shows nothing at all
-       despite hidden content. So the content-level peek is available on one edge
-       unconditionally and on the other conditionally — and the cap is the
-       V-INDEPENDENT cue that covers both. It is neither a redundant third channel nor
-       the sole leading cue; it is the silhouette-level half of a two-scale report.
+       WHY A CAP AND NOT A BETTER FADE. A seat rests centred, so each edge's peek is
+       GENERIC: it is cut at `(V/2 − s/2) mod P` from the next seat out, and on the
+       gap-width residue of port widths (~gap/P ≈ 15% of all V) that cut lands inside a
+       gap and shows nothing at all despite hidden content. So the content-level peek is
+       available on either edge only conditionally, and the cap is the V-INDEPENDENT cue
+       that covers both. It is neither a redundant third channel nor the sole cue; it is
+       the silhouette-level half of a two-scale report. [2026-12-07 · 11.2.2] ~~The
+       leading peek is EXACT~~: it was, at `P/2 − gap`, while a seat rested at the start.
 
        THE MECHANISM — a NAMED, SCOPED timeline, and the name is load-bearing.
        `timeline-scope: --dock-run` on `.glass-dock` (already the common ancestor of
@@ -974,9 +981,10 @@
 /* A RUN UNDER REDUCED MOTION, in the reduced-motion layer: normal declarations more
    specific than its zero clock, so a site's own transition on a seat, in its own
    stylesheet, still wins, as the layer promises (utilities/a11y-overrides.css).
-   - The seats' plates cross-fade over `--dock-fade-reduced` on `--exit-curve`: the seat
-     the destination leaves and the one it reaches, wherever each sits in the run, and
-     what a seat holds. What it holds takes the fade at the weight of one attribute, so a
+   - The seats' plates cross-fade over `--dock-fade-reduced` on `--exit-curve`, a seat's
+     ink with its plate: the seat the destination leaves and the one it reaches, wherever
+     each sits in the run, and what a seat holds (its plate only, so an icon that takes
+     its ink from the seat follows it and never chases it). What it holds takes the fade at the weight of one attribute, so a
      component's own rule in this layer keeps its fade there (the disclosure chevron's
      cross-fade, utilities/a11y-overrides.css).
    - Every child of the run takes the plates' fade, since which seat is current next is
@@ -988,13 +996,19 @@
    took the chevron's cross-fade off every dock Select. */
 @layer reduced-motion {
     @media (prefers-reduced-motion: reduce) {
-        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat],
+        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat] {
+            transition:
+                background-color var(--dock-fade-reduced) var(--exit-curve),
+                color var(--dock-fade-reduced) var(--exit-curve);
+        }
         :where(.glass-dock .dock-layers > .dock-run) [data-glass-dock-seat] * {
             transition: background-color var(--dock-fade-reduced) var(--exit-curve);
         }
 
         .glass-dock :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
-            transition: background-color var(--dock-fade-reduced) var(--exit-curve);
+            transition:
+                background-color var(--dock-fade-reduced) var(--exit-curve),
+                color var(--dock-fade-reduced) var(--exit-curve);
         }
     }
 }

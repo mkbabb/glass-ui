@@ -107,7 +107,7 @@
            L* 0.15 and a page at L* 0.99, and the token that tries is this defect
            re-minted at library scope. */
         --control-bit-fill: color-mix(in oklab, var(--foreground) 4%, transparent);
-        /* The PERIMETER rung — a control's own edge AND its focus ring, 0.48, 3.0:1
+        /* The PERIMETER rung — a control's own edge, 0.48, 3.0:1
            (tokens/color-radius.css §1.2). This retires `--control-ring`, whose only
            two readers were the two faces this register replaces. It was a
            COLOUR-VALUED ink at a hand-set alpha sitting beside the one-ink register,
@@ -237,6 +237,15 @@
         cursor: not-allowed;
     }
 
+    /* An unchecked face's fill recedes with the ink, as the checked fill does below. */
+    .control-bit:is(:disabled, [data-disabled]):not(
+            [data-state="checked"],
+            [data-state="indeterminate"]
+        )
+        .control-bit__face {
+        background-color: color-mix(in oklab, var(--control-bit-fill) 45%, transparent);
+    }
+
     .control-bit:is(:disabled, [data-disabled]):is(
             [data-state="checked"],
             [data-state="indeterminate"]
@@ -254,6 +263,12 @@
     }
 
     .control-bit__face {
+        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+        --_transition-reduced:
+            background-color var(--duration-control) var(--ease-standard),
+            border-color var(--duration-control) var(--ease-standard),
+            outline-color var(--duration-control) var(--ease-standard),
+            box-shadow var(--duration-control) var(--ease-standard);
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -274,12 +289,17 @@
            the resting material, which is exactly what `box-shadow` delivery did on
            all three members. */
         box-shadow: var(--glass-rim-top), var(--glass-rim-bottom);
+        /* The ring at rest (`.focus-ring`), on the face that carries it. */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
         /* Longhand legs on the FACE element. The host declares none, so no shorthand
            anywhere in this lane can clobber `.tap-squish`'s scale leg. */
         transition:
             background-color var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard),
-            outline-color var(--duration-fast) var(--ease-standard);
+            outline-color var(--duration-fast) var(--ease-standard),
+            /* the focus glow below comes and goes with the ring */
+            box-shadow var(--duration-fast) var(--ease-standard);
     }
 
     /* ENGAGEMENT (D8) — the lane shipped ZERO hover rules across all three members
@@ -310,7 +330,7 @@
         );
     }
 
-    /* FOCUS — PROPORTION A1 verbatim, ON THE FACE: a 2px perimeter-ink outline at
+    /* FOCUS — PROPORTION A1, ON THE FACE: the house ring (`--focus-ring-color`) at
        offset 2 PLUS the 8px @15% glow leg. `outline` is a channel nothing else in
        this cascade competes for, so the ring sits BESIDE the material instead of
        replacing it — the switch used to re-list `--glass-material-rim,
@@ -318,7 +338,7 @@
        delivery forced it to. The two rim legs here are byte-identical to the resting
        rule above; that identity is a gate clause, not a coincidence. */
     .control-bit:focus-visible .control-bit__face {
-        outline: 2px solid var(--control-bit-ink);
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;
         box-shadow:
             var(--glass-rim-top),
@@ -330,11 +350,12 @@
        unreachable through its own typed surface: it keyed `[aria-invalid="true"]`
        while exposing no `invalid` prop, so nothing in the library or the demo ever
        set it. The ancestor arm serves RadioGroup's root `invalid` with zero
-       threading through the item. Declared AFTER the focus rule so the destructive
-       recolour reaches the outline at equal specificity. */
+       threading through the item. The ring rests clear on every face, so the arm
+       names the ring's colour on its face rather than the outline's: the focus rule
+       above draws the destructive ring, and nothing draws it at rest. */
     :is(.control-bit[data-invalid], [data-invalid] .control-bit) .control-bit__face {
+        --focus-ring-color: var(--destructive);
         border-color: var(--destructive);
-        outline-color: var(--destructive);
     }
 
     /* THE MARK (D4) — always mounted, state-keyed. The defect it cures: both
@@ -365,11 +386,12 @@
     }
 
     /* ONE reduced-motion arm for the whole triad (the radio hand-rolled its own).
-       The mark still resolves its state — the entrance becomes a static swap. */
+       The mark still resolves its state — the entrance becomes a fade on the control
+       clock, the list the reduced-motion layer runs (utilities/a11y-overrides.css). */
     @media (prefers-reduced-motion: reduce) {
         .control-bit__mark {
             scale: 1;
-            transition: opacity var(--duration-fast) var(--ease-standard);
+            --_transition-reduced: opacity var(--duration-control) var(--ease-standard);
         }
     }
 

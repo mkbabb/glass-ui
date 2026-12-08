@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, provide } from "vue";
+import { computed, provide, useAttrs } from "vue";
 import Command from "./Command.vue";
 import { COMMAND_INPUT_REGISTER } from "./register";
 import Dialog from "../dialog/Dialog.vue";
@@ -33,6 +33,10 @@ const props = withDefaults(defineProps<CommandDialogProps>(), {
     unmountOnHide: undefined,
 });
 const emit = defineEmits<CommandDialogEmits>();
+/* The attributes a host sets on the dialog are the palette's: `ignore-filter`,
+ * `multiple`, `filter-function` and the rest of reka's combobox options reach the
+ * inner Command, whose own attribute forward hands them to reka. */
+const attrs = useAttrs();
 // The search row is the plate's header here, not a field (register.ts).
 provide(COMMAND_INPUT_REGISTER, "palette");
 
@@ -61,6 +65,7 @@ const dialogProps = computed(() => {
 /* The palette's own `open` axis, controlled by the dialog when the dialog has an
  * owner and left to reka when it does not. */
 const commandProps = computed(() => ({
+    ...attrs,
     modelValue: props.modelValue,
     ...(props.open === undefined ? {} : { open: props.open }),
 }));

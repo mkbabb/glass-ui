@@ -198,21 +198,6 @@
        additively — the plate still darkens-over-light for AA AND carries the data hue.
        The registration is at the foot of this file. */
 
-    /* `--glass-fill-tinted` is the ONE per-instance data-hue plate the fill-tint
-       consumers (Badge-glass · Chip via `.glass-atom`/`.glass-chip`) READ instead of
-       each re-spelling the mix. It reads the tint/strength axis DIRECTLY, so a
-       consumer's `:tone`/`:section` hue reaches the plate. It is the LATER
-       `background-image` layer over the `.glass-capsule` warm-transmissive body —
-       painting OVER the translucent fill and UNDER content — so the capsule's warm floor
-       carries the idle warmth and this layer is the data-hue event alone.
-       THE TRAP: the 0-alpha stop is warm `oklch(… / 0)`, NEVER bare `transparent` (the
-       WebKit black-premultiply hole). */
-    --glass-fill-tinted: color-mix(
-        in oklab,
-        var(--glass-fill-tint, oklch(0.9 0.05 75 / 0)) var(--glass-fill-strength, 0%),
-        oklch(0.9 0.05 75 / 0)
-    );
-
     /* Composed borders. The perimeter hairline is NOT the silhouette device: a
        full-perimeter warm-ink hairline at 11-22% α over a near-white cream plate reads
        as a black bar — worst on the TOP edge, where the bright catch-light ring sits
@@ -275,6 +260,33 @@
 .dark {
     --glass-level-dock: 0.7;
     --dock-hover-step: 5%;
+}
+
+/* `--glass-fill-tinted` is the ONE per-instance data-hue plate the fill-tint
+   consumers (Badge-glass · Chip via `.glass-atom`/`.glass-chip`) READ instead of
+   each re-spelling the mix. It reads the tint/strength axis DIRECTLY, so a
+   consumer's `:tone`/`:section` hue reaches the plate. It is the LATER
+   `background-image` layer over the `.glass-capsule` warm-transmissive body —
+   painting OVER the translucent fill and UNDER content — so the capsule's warm floor
+   carries the idle warmth and this layer is the data-hue event alone.
+   THE TRAP: the 0-alpha stop is warm `oklch(… / 0)`, NEVER bare `transparent` (the
+   WebKit black-premultiply hole).
+   It is declared on each element that reads it as well as on `:root`: declared on
+   `:root` alone it resolved there, against the root's empty tint, and no static Chip's
+   own `--glass-fill-tint` reached its plate. A Chip a person can press is left out: its
+   tone shows as the selected band (chip/accent-tone.css), and a tint over the band
+   would lighten the ground under its words. In the components layer, as the dark
+   arm's per-element declaration is (tokens/dark-arm-glass.css). */
+@layer components {
+    :root,
+    .glass-chip:not(.glass-chip--interactive),
+    .glass-atom {
+        --glass-fill-tinted: color-mix(
+            in oklab,
+            var(--glass-fill-tint, oklch(0.9 0.05 75 / 0)) var(--glass-fill-strength, 0%),
+            oklch(0.9 0.05 75 / 0)
+        );
+    }
 }
 
 /* The typed per-instance axes — @property no-op floors. Registered here beside the §8

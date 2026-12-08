@@ -7,20 +7,15 @@ export interface TreeNode {
 }
 
 /**
- * The flat-hierarchy fields shared by every flattened tree row. Both the
- * sidebar's `TreeIndexEntry` and the demo windower's `FlatSection`
- * (`demo/composables/virtual`) extend this — the four fields are declared ONCE,
- * not redeclared independently ( type-reconcile).
+ * The flat-hierarchy fields shared by every flattened tree row. The sidebar's
+ * `TreeIndexEntry` extends this, and a site's own windowed rows can too: the four
+ * fields are declared once.
  */
 export interface SectionHierarchy {
     depth: number;
     /** ID of the root-level ancestor (self.id when depth === 0). */
     rootId: string;
-    /**
-     * Direct parent ID (null for root nodes). [2026-09-22 · O-32 §3.4: the index used
-     * to write self.id for roots and the root id at every depth; read `rootId` for the
-     * root-level ancestor.]
-     */
+    /** Direct parent ID (null for root nodes); `rootId` is the root-level ancestor. */
     parentId: string | null;
     /** Index within root-level nodes. */
     rootIndex: number;
@@ -72,8 +67,7 @@ export interface ScrollToOptions {
     /**
      * Tree index for resolving a target id to its root section index. When
      * provided, `scrollTo` loads only up to the target's root section + buffer
-     * (`rootIndex + 2`) instead of all content. Shares the same `TreeIndexEntry`
-     * the windowing `FlatSection` hierarchy fields reconcile with.
+     * (`rootIndex + 2`) instead of all content.
      */
     treeIndex?: Map<string, TreeIndexEntry>;
 }

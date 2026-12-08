@@ -411,7 +411,9 @@ const exitPress = useExitPress(
 // overflows, and holds nothing outside a list. So the sheet cancels a wheel that no box
 // from the one under it up to the sheet can take, walking the event's composed path, so a
 // scroller inside a component's open shadow root counts. A box that can take it scrolls,
-// and a pinch (a wheel with ctrl) is the browser's.
+// and a pinch (a wheel with ctrl) is the browser's. A modal sheet binds none: its root lock
+// holds the page already, and a listener that can cancel puts every wheel in the sheet on
+// the main thread.
 function scrollsBy(el: Element, dx: number, dy: number): boolean {
     const style = getComputedStyle(el);
     const scrolls = (overflow: string) => /auto|scroll|overlay/.test(overflow);
@@ -540,6 +542,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                     inert: closingInert,
                     disableOutsidePointerEvents: exitPress.blockOutside.value,
                     ...leave.attrs,
+                    ...(dialogRoot.modal.value ? {} : { onWheel: keepWheel }),
                 }"
                 :aria-modal="dialogRoot.modal.value ? 'true' : undefined"
                 :force-mount="contentForceMount"
@@ -548,7 +551,6 @@ const contentStyle = computed<CSSProperties>(() => ({
                 :data-surface="props.surface"
                 data-slot="sheet-content"
                 @close-auto-focus="onCloseAutoFocus"
-                @wheel="keepWheel"
                 @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event)"
                 @focus-outside="shadow.focusOutside"
                 @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"

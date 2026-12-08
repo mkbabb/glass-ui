@@ -33,7 +33,7 @@ describe("Slider range focus ring", () => {
         const at = css.indexOf(RANGE_END);
         expect(at).toBeGreaterThan(-1);
         const body = css.slice(css.indexOf("{", at) + 1, css.indexOf("}", at));
-        expect(body).toMatch(/outline:\s*var\(--focus-ring-width\)\s+solid\s+color-mix\(in oklab, var\(--foreground\) calc\(var\(--ink-perimeter\) \* 100%\), transparent\)/);
+        expect(body).toMatch(/outline:\s*var\(--focus-ring-width\)\s+solid\s+var\(--focus-ring-color\);/);
         expect(body).toMatch(/outline-offset:\s*2px/);
         // the single-thumb suppressor stays: a lone thumb rings through its track only
         expect(css).toMatch(/\.glass-slider:not\(\[data-variant="spectrum"\]\) \.slider-thumb:focus-visible\s*\{\s*outline:\s*none;/);

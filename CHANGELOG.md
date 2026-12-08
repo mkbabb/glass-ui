@@ -1,5 +1,658 @@
 # Changelog
 
+## 11.2.2 — 2026-12-08
+
+A patch on 11.2.1. Nothing is removed or renamed, and the package exports no new name.
+
+These defaults change how a page looks or answers without you doing anything, and each
+has its own entry below:
+
+- a dock's run that scrolls rests the seat with `aria-current` in its middle wherever it
+  can scroll to centre it, and flush on its end seat at either end, glides there when
+  `aria-current` moves and keeps it there when the dock changes size; a mouse or pen button
+  held down in the run holds it still until the button lifts;
+- an open dock stays open when a press in it starts a view transition, a theme turn say,
+  and a press in a dock counts as the pointer resting on it;
+- in a dock mounted in a shadow root, focus on a `#capsule` control goes to the folded face
+  as the dock folds;
+- on a touch screen, the tap area around a dock's compact seat or trigger stands over it
+  right to left.
+
+### Dock
+
+- **A dock's run that scrolls rests its current seat in the middle.** Where the run's
+  seats outgrow the open dock, the seat with `aria-current` rests centred in the run, with
+  the seats on either side showing, wherever the run can scroll to centre it: when the
+  dock opens, whenever `aria-current` moves, from a route change, a carousel or the page's
+  own code, and when the dock changes size, unless the reader has scrolled the run away
+  from it. A key move brings the seat it focuses to the middle, and so does any focus on a
+  seat the run cuts, a key's or a script's. A finger on the run, or a mouse or pen button
+  held down in it, stops a glide where it is, and the run waits for the lift, so a glide
+  no longer carries the pressed seat from under the pointer, and a press on a cut seat
+  brings it to the middle once the button lifts. As `aria-current` moves, the seat
+  leaving it and the seat taking it still exchange lengths, so the seats between them
+  slide as on 11.2.1, and a press on one of those while they slide can still choose
+  nothing. A swipe or a wheel stops with the nearest seat in the middle, or flush at an
+  end, and a `DockSeparator` is never a rest. The run takes no
+  room at its ends: near either end it rests flush on its end seat, whole, with no empty
+  plate beside it, as on 11.2.1, and the plate's cut cap at that end is off; a cap is cut
+  only where more seats lie beyond. The open seat is at most the run's window less one
+  seat pitch, so half a pitch of each neighbour shows on a phone; with less than a pitch
+  of seats beside it, it keeps its length. A run with no current seat opens at its start.
+  A run whose seats sit in one `DockLayerGroup` takes no limit on its open seat. The run's
+  `scroll-padding` is the focus ring's room at each end, where it was half a seat more.
+  The run glides on the dock spring and turns mid-glide toward a new seat; with Reduce
+  Motion on it eases on the dock's short reduced clock (about 125 ms, at most 150 ms),
+  read where the dock's own document or shadow root states it, so a dock mounted in a
+  shadow root eases too; where that clock does not resolve, the run moves in one frame and
+  the console says why, once. A wheel or a swipe during a glide stops it and travels, and
+  the run then settles on the nearest seat. A reopened run centres its current seat again.
+  A vertical run centres on its block axis and a right-to-left run the same, and a wheel
+  on a right-to-left run is contained at that run's own ends. A run whose seats all fit,
+  and a `run="plain"` one, are unchanged.
+- **An open dock stays open through a theme turn pressed in it.** On 11.2.1 a press on a
+  `DarkModeToggle` in an open dock, on a page that turns its theme in a view transition,
+  folded the dock half a second or so later, and a second press met the folded face. The
+  transition lays its picture over the page, so the engine takes `:hover` from the dock
+  and sends it a leave at the point where the pointer stands, and after a short stay the
+  dock folded 0.4 s after that leave. A leave at the pointer's own point, over the dock,
+  now starts no wait: the dock stays open until the pointer moves off it, then waits as
+  usual. A press in the dock counts as the pointer resting there. The same holds for a
+  toggle in the run, for any press whose click starts a view transition (a route change
+  in one, say) and for a layer swapped under a still pointer. A page that held the dock
+  open with `keepOpen()` through its theme turn can let that hold go.
+- **In a shadow root, focus on a capsule control goes to the folded face as the dock
+  folds.** In a dock mounted in a shadow root, focus on a `#capsule` control fell to the
+  page's body when the dock folded (Escape, `collapse()`, the idle fold), because the dock
+  read where focus stood from `document`, which names only the shadow root's host. The
+  dock now reads focus through shadow roots wherever it reads it: as it folds, when its
+  run picks the seat that holds the tab stop, and when a `DockCrossfade` changes face. A
+  page with no shadow root sees no change.
+- **On a touch screen, a dock's tap area stands over its control right to left.** The
+  44 px tap area around a compact seat or a dock trigger stood its own length to the left
+  of the control in a right-to-left dock, and past a scrolling run's last seat it let the
+  run scroll on into empty room. It now stands over the control in either direction.
+
+## 11.2.1 — 2026-12-07
+
+A patch on 11.2.0. Nothing is removed or renamed, and the package exports no new name.
+
+These defaults change how a page looks or answers without you doing anything, and each
+has its own entry below:
+
+- a folded dock hides its `#capsule`, which buds from the dock's trailing end as it
+  opens and merges back as it folds, and a dock with a capsule needs a folded face of
+  its own;
+- a mouse press between a dock's seats leaves focus where it was, an open dock folds
+  when a press goes into a frame on the page, a finger resting on a dock's control holds
+  it open, and on a touch screen tab seats, layer tabs and a dock-size theme toggle are
+  44px;
+- a dock that a hover or focus opened waits half the time it was used, from 0.4 to six
+  seconds, before it folds, and Escape folds it from its persistent controls too;
+- in a dock with `backdrop-mode="static"` the controls rest on the card, with no second
+  veil, and at rest nothing in it samples a backdrop;
+- most focus rings are outlines in `--focus-ring-color` at full strength, and they fade
+  in and out;
+- one Escape closes only the `Select`, `Popover`, menu, `Command` list or `Tooltip` on
+  top (a submenu closes with its menu), and marks the key for the page;
+- a tooltip stands above a popover, a Dialog and a toast (`--z-tooltip` is 170);
+- a glass `Dialog` over a light page is frosted halfway toward the card;
+- below 30rem a `Select`'s sheet opens clear of its trigger, names the field it sets, and
+  opens without scroll buttons;
+- a menu row marked as the current page rests on a half fill, and in a group whose rows
+  carry glyphs a check or radio mark sits on the row's trailing side;
+- a bottom `Toaster` position sits at the bottom of a phone's screen;
+- a `Card` no longer lifts when something inside it takes keyboard focus, and a glass
+  surface at level 0 samples no backdrop;
+- a `Button`'s press is one uniform shrink from the scale it is drawn at, and a loading
+  `Button` opens and closes a slot for its mark;
+- a quiet `Button` with `aria-pressed="true"` shows a fill, a disabled `Switch`'s thumb
+  and face recede, `Badge`'s `md` size is 28 px tall, a disabled `Button`'s words and a
+  `Slider`'s marks are darker in light and lighter in dark, and a destructive quiet or
+  text `Button`'s words are darker in light;
+- in light a `Chip` rests on the quiet glass with no lift, and a selected `Chip` is lit
+  evenly from end to end, less brightly in dark;
+- on a touch screen every `Slider` thumb is a 44 px target;
+- a dragged `SegmentedTabs` pill follows the hand one to one;
+- a scroll chrome paints no shadow at rest, and a bare `SortableHandle` shows a grip;
+- a plain view transition runs on `--vt-duration`;
+- under reduced motion a Dialog, a sheet, a tooltip, a popover and a menu fade over 150
+  ms, and controls, a `Button`'s fill and words, a `Chip`'s selection, an Aurora, an
+  `ExpandableContainer`, a deck's turn and a ring on a dock's plate fade where they cut.
+
+### Dock
+
+- **A folded dock hides its capsule, which parts from the dock as it opens.** Folded,
+  `GlassDock`'s `#capsule` slot takes no room in the dock, and its seats are hidden and
+  out of the tab order and the accessibility tree. On an expand the capsule buds from the
+  dock's trailing end: its corners round and its gap opens as the dock grows, and its
+  seats come in as it parts. A fold runs the same way back, and a reversal continues from
+  where the dock is. With Reduce Motion on, the capsule's seats fade in where they land
+  and out where they stood. A popover, menu or tooltip opened from a capsule seat closes
+  as the dock folds, as one opened from a run seat does; a browser popover
+  (`popovertarget`) on a capsule seat is the page's to hold open or hide. Focus on a
+  capsule seat, or inside what it opened, moves to the folded face, and Escape on a
+  capsule seat folds the dock and moves focus there. A capsule seat pressed as the dock
+  folds keeps its click while it stays under the pointer, as in 11.2.0. While a hover is
+  still opening the dock, and with Reduce Motion on while the capsule's seats fade in, a
+  press where the pointer rested reaches no capsule seat, so a menu or select in the
+  capsule stays shut; with motion on its click is dropped, as a run seat's is. A press
+  after the pointer moves reaches the seat under it, and so does a finger's tap on a dock
+  a long press opened. The capsule holds any number of seats; where the run and the
+  capsule outgrow the open dock, the run gives way and scrolls. A dock with a capsule
+  needs a folded face of its own: a `collapsed` face or a persistent seat. The capsule
+  alone no longer puts `data-persistent` on the root.
+
+- **A capsule dock keeps its own corners under a site's corner.** A `border-radius` set
+  on `.glass-dock` stays on the dock's root. The dock's own plate and the capsule's plate
+  take the dock's corner at rest, folded and through the morph, for every shape, so the
+  seam end stays round where a 999px host corner made it square. The capsule buds from the
+  corner the folded dock shows. Its stylesheet is smaller too: its plate runs the dock's
+  own cut-cap keyframes.
+
+- **A mouse press between the seats of a dock's run or a layer's face leaves focus where
+  it was.** Before, it focused the run or the layer's face, and a key after it drew a
+  ring around the whole run. A press on text the browser edits in the dock still puts the
+  caret there. Only a press that can do nothing but move focus is held: a middle press,
+  which starts autoscroll on some systems, a press on or inside a draggable element, an
+  image or a link, and a press on text a site lets the reader select keep their
+  defaults, so a drag or a selection that starts between seats still starts. A press in
+  the padding of a capsule or a persistent region still moves focus to the page, as
+  before. A keyboard user's focus on the run, where no seat can take it, keeps its ring.
+
+- **An open dock folds when a press goes into a frame on the page** (a map, a video, an
+  embed): after a tap on a touch screen, and after a mouse press on a dock that opens on
+  press. A frame inside a shadow root counts too.
+
+- **A finger resting on an open dock's control holds the dock open**, as a resting mouse
+  does. After the lift the dock behaves as after any tap.
+
+- **On a touch screen, tab seats, layer tabs and a dock-size theme toggle are 44px**, as
+  the dock's other controls are. Tab seats were 38px, layer tabs 28px, and the toggle
+  outside a dock 40px.
+
+- **`data-reserve` passes presses through only on an element that holds a dock.** A
+  page's own `data-reserve` elsewhere keeps its presses.
+
+- **Dock separators have round ends, and a tab seat's icon stands 4px off its word.**
+
+- **A dock no longer waits on `document.fonts.ready` where a ResizeObserver runs**, which
+  saves forced layouts in Chromium after web fonts land.
+
+- **A dock waits by how long you used it.** When the pointer and focus leave a dock that
+  a hover or a focus opened, it now waits half the time they spent inside since it
+  opened, at least 0.4 s and at most six seconds, then folds, where 11.2.0 waited six
+  seconds. A pointer that sweeps past folds it about 0.4 s after it leaves; a reader who
+  worked in it for 12 seconds or more still finds it waiting six. Coming back within the
+  wait cancels it, and the dwell adds up. A pointer resting on the dock holds it open,
+  and keyboard focus resting in it, or in a menu or popover it opened, now does too.
+  Focus counts as the keyboard's only where Tab, an arrow, Home or End moved it, where
+  another key moved it on from focus the keyboard already had, or in a field being typed
+  in, until the dock next folds. A click and then Space, Enter or Page Down leaves the
+  dock to fold by the wait, and so does the focus a menu, select or popover opened with
+  the mouse hands back on a pick or on Escape, unless a key moved focus in it, or typed
+  in a field of it, first. One opened from the keyboard hands focus back to the dock,
+  which holds it until focus leaves. A menu, select or popover the dock opened keeps it
+  open while open; a hint keeps nothing open. Escape and a press outside fold the dock at
+  once, Escape now from its persistent controls too, and a dock whose folded face is its
+  persistent controls stays folded after Escape, where it opened again. A dock that opens
+  on a press, and a dock mounted `"open"` that no pointer or focus has reached, keep the
+  six-second window.
+
+- **A mouse click on a layer switcher's tab selects it.** A mouse click on a tab of
+  `DockLayerGroup`'s layer switcher selects that tab, where with motion on it selected
+  nothing (a finger's tap already did), and the switcher's indicator no longer vanishes
+  after such a click or a small nudge.
+
+- **A drag or a double press on a dock selects no text.** A drag or a double press that
+  starts on `GlassDock` or on a `SegmentedTabs` strip, its padding included, selects no
+  text. A field inside the dock keeps its own selection.
+
+- **A dock menu's submenu at phone width wears the menu's firm plate.** Below 30rem a
+  submenu opened from a dock's menu had the floating plate.
+
+- **Under reduced motion a dock never writes its own `style`.** While its fade runs the
+  dock carries `data-fading` and its shadow stands down by a rule. A plain `box-shadow`
+  you give the dock in its `style` no longer shows twice during the fade, and keeps its
+  `!important` after it, as does a seat's own `filter`. A `box-shadow` given there with
+  `!important` outranks the rule, so it still paints through the fade beside the dock's
+  own, as it did on 11.2.0. One a stylesheet gives the dock stands down for the fade and
+  rides the copies, `!important` or not, unless its layer comes before glass's.
+
+- **Under reduced motion a ring on the dock's plate fades with the dock.** An inset
+  `box-shadow` you give `.dock-plate` went for the 140 ms of the dock's fade and came
+  back in one frame; it now fades out with the old outline and in with the new one.
+
+- **In a static dock the controls rest on the card.** In a dock with
+  `backdrop-mode="static"`, a `SegmentedTabs` track, a `Select` trigger and every other
+  control's resting fill is the card under the dock's ink, where each painted a second
+  veil over the plate, and nothing in the dock samples what is behind it. With a page's
+  ink set to the card the wells match the plate; with glass's own ink they read a step
+  lighter than it. A hover, a press and a choice still show.
+
+### Menus, Select and Command
+
+- **A menu row marked as the current page rests on half the highlight's fill.** A
+  `DropdownMenu` row marked `aria-current="page"` stays distinct from the row under the
+  pointer.
+
+- **Pressing the current page's row closes the menu.** Pressing a menu row marked
+  `aria-current="page"` (or given `ariaCurrent: "page"` from a render function) closes
+  the menu without emitting `select`.
+
+- **The highlighted row shows under forced colours.** The menu row the pointer or
+  keyboard is on shows a system-highlight outline. The spectrum `Slider`'s thumb reads
+  `--corner-shape-thumb`.
+
+- **A menu's glyphs share one column.** In a group whose rows carry glyphs, a check or
+  radio mark moves to the row's trailing side.
+
+- **Below 30rem a `Select`'s sheet opens clear of its trigger.** Under a trigger in the
+  upper half of the screen it rises from the foot and stops under the trigger; above a
+  trigger in the lower half it opens as a rounded card 16 px in from each side. A list
+  opened while its trigger is off screen rises from the foot as before, and now reaches
+  16 px from the top of the screen, where it stopped at 32 px. The sheet holds its place
+  on the screen while it is open, as the sheet at the foot always has, so a page scrolled
+  under it moves the trigger and not the list.
+
+- **Below 30rem a `Select`'s sheet names the field it sets.** It shows the field's name
+  and takes it as the list's accessible name.
+
+- **Below 30rem a `Select`'s sheet opens without the scroll buttons at its ends.** It
+  scrolls by touch, wheel and keys, and its faded edges show there is more. `cn()` keeps
+  its result for each class string it has worked out (up to 1,024 of them), so a list's
+  rows and a component's later renders skip the class-conflict walk. Together they hold
+  the cost of the sheet's new place: the open stays within a frame of 11.2.0's now that
+  the sheet scrolls, and a second open is quicker.
+
+- **`CommandDialog` passes its attributes to the palette inside it.** `ignore-filter`,
+  `multiple` and the rest of the combobox options, and `class`, `id`, `style` and ARIA
+  attributes, land on the palette's root, where before they were dropped.
+
+- **The `Command` list contains its own scroll.** A wheel or swipe past its end no longer
+  scrolls the page.
+
+- **A `Command` that opens with a value chosen shows that row in its list.**
+
+- **`DataTable`'s sort button carries its label in the header cell's alignment,** so a
+  `headerClass` that aligns the head moves the label too.
+
+### Dialog, sheets and overlays
+
+- **One Escape closes only the `Select`, `Popover`, menu, `Command` list or `Tooltip` on
+  top.** A `Select`, a `Popover` (opened by a click or a hover), a menu, a submenu, a
+  `Command` list and a `Tooltip` now mark the key handled before any `window` listener on
+  the page hears it, so a page panel that closes on an unhandled Escape stays open, and a
+  tooltip over a popover closes alone. An Escape in a submenu closes its menu with it. A
+  glass `Dialog` or `Sheet` does not mark its Escape yet, so a page listener under one
+  still hears it.
+
+- **A tooltip stands above a popover, a Dialog and a toast.** `--z-tooltip` moves to 170,
+  and a site element set on `var(--z-tooltip)` moves with it.
+
+- **A glass `Dialog` over a light page reads.** It is frosted halfway toward the card, so
+  its words read 8:1 and its muted line 5.3:1, where they read 3.4:1 and 1.3:1. With more
+  contrast requested it firms further, and with reduced transparency or forced colours it
+  is opaque. Dark is unchanged.
+
+- **A double click leaves a `dismiss="deliberate"` Dialog open.** An outside press in the
+  first half second after the open no longer dismisses it (WebKit took the double click's
+  second press as one). Escape and any later outside press dismiss as before.
+
+- **Focus handed back to a tooltip's trigger after a pointer close does not open it.** A
+  focus handed back after a pointer or touch close (a dialog's close button, say) no
+  longer opens the tooltip. A focus from the keyboard still does.
+
+- **A modal sheet listens to no wheel events.** Its scroll lock already holds the page,
+  so a wheel inside the sheet no longer waits on the page's script. A sheet with
+  `:modal="false"` keeps the listener that stops a wheel on its head from scrolling the
+  page behind it.
+
+- **A context menu or a native drag ends the press it interrupts.** When a mouse or pen
+  press on a detented sheet is taken by a context menu or a native drag that the page
+  leaves uncancelled, the press ends as its release would, so the sheet no longer follows
+  the pointer afterwards with no button held. A finger's long press keeps its drag.
+
+- **A Dialog or a sheet with motion off takes its scrim with it.** With `motion="off"`,
+  the scrim stands whole on the first frame and leaves with the plate, where it used to
+  fade in over about half a second and fade out for about 200 ms after the Dialog or the
+  sheet had gone.
+
+- **An open Dialog or Sheet renders on a server.** The keyboard shortcut registry read
+  `window` to add its listeners and threw `ReferenceError: window is not defined` on a
+  server, where an open Dialog creates it while it renders. It now adds them to the
+  window only where there is one, and an open overlay raises no shortcut barrier on a
+  server.
+
+- **A non-modal Dialog or Sheet leaves focus where the person put it.** When one closes
+  because focus moved to a field outside it, focus stays on that field instead of going
+  back to the trigger as the plate leaves. A close by Escape, by the close button or from
+  inside the plate still returns focus to the trigger.
+
+- **A bottom `Toaster` position sits at the bottom on a phone.** Below `sm`,
+  `bottom-right`, `bottom-left` and `bottom-center` used to stack at the top of the
+  screen. They now sit on the bottom edge at every width; `bottom-center` is full width
+  below `sm` as before.
+
+### Focus rings
+
+- **The focus rings drawn as a faint shadow are outlines.** The rings that were drawn as
+  a faint shadow (the `Slider`'s track and hue thumb, `SortableList`'s handle,
+  `Timeline`'s marks, a selected `DataTable` card, a focused popover, the input bar and
+  `DarkModeToggle`) are outlines now, so they show under forced colours and read at full
+  strength. A selected `DataTable` card is marked inside its edge, by its border in
+  `--focus-ring-color` and a band just inside it, so it still shows the keyboard ring
+  when focused. A shadow layer that sat beside the ring stays. `--focus-ring-shadow`,
+  `--shadow-focus-ring` and `--dock-ring` are still defined for sites that read them.
+
+- **A `PagerDots` dot's focus ring is round,** where it drew a square around the dot, and
+  a `Timeline` mark is round before it is focused, so focus no longer changes its shape.
+
+- **Glass's focus rings are drawn in `--focus-ring-color` at full strength.** Before, most
+  mixed the page's ink at 48 % and read about 2.6:1 to 3:1; now they read 3:1 and up on
+  paper, cards, tinted cards and glass in both schemes, and 4.5:1 and up in light. A site
+  that sets `--focus-ring-color` now colours them, the dock's included; in light the
+  default is the same ink as before, and in dark it is the token's mid-tone. Three rings
+  keep their own ink: the `.input-pill` class's, still a faint shadow; the music staff's
+  window, in the staff's accent; and the Blob's painted ring.
+
+- **A tab's and a scroller's focus ring show whole.** `SegmentedTabs` draws its focus ring
+  just inside the focused tab, where the strip's edge used to cut it, and `FadingScroll`
+  draws its ring inside the scroll port, clear of its fade. After a `Select`'s option is
+  picked with a pointer, focus returns to the trigger without a keyboard ring; a key
+  pressed in the list brings the ring back. A Select opened from a dock trigger does the
+  same.
+
+- **Glass's focus rings fade in and out,** where they appeared and vanished in one frame:
+  most over 100 ms, a `Switch`'s, `Checkbox`'s or `Radio`'s face over 120 or 200 ms, and
+  a field on its own spring. They still fade with reduced motion on, since a fade moves
+  nothing. Under forced colours a ring appears at once, in the system colour. In a
+  `Select` or menu opened with a pointer, the focused row rests with a clear ring, so the
+  first key fades it in. The dock's ring and the Blob's ring are unchanged and still
+  appear at once.
+
+- **Under forced colours a `Button` disabled with `aria-disabled` shows as disabled**
+  (GrayText), as a natively disabled one does, and the rings that lacked a forced-colours
+  colour take Highlight. A focused tab's ring steps inside the selected tab's forced edge
+  so both show.
+
+### Reduced motion
+
+Under reduced motion most changes now fade in place, over 150 ms at most, and nothing travels,
+grows or blurs. A few still change in one frame: glass's view transitions, a CardHeader's title,
+a Switch's thumb as it slides and a text Button's hover underline. A later release fades them.
+
+- **A Dialog or a Sheet fades over 150 ms.** It faded over 200 ms. The detented sheet's
+  fade in place is on the same clock.
+
+- **A tooltip, popover or menu fades over 150 ms,** as an accordion's or a collapsible's
+  content does. Each faded over 200 ms.
+
+- **An entrance or exit that names no fade fades.** A tw-animate `animate-in` or
+  `animate-out` with a slide, a zoom or a spin and no `fade-in` or `fade-out` used to
+  appear or go whole; it now fades over its own clock, held to 150 ms.
+
+- **An Aurora fades in.** Its entrance, the live field's arrival over its ground, and a
+  new ground each fade over 150 ms, where each appeared in one frame.
+
+- **A control's state light fades out when the control is disabled.** A selected, pressed
+  or current control that was disabled lost its light in one frame; it now fades, with
+  motion and without. Under reduced motion the light fades over 150 ms, centred and
+  still.
+
+- **A control's fill, rim, label and focus ring fade.** A toggle-group item's pick, a
+  menu row's highlight, a checkbox, radio or switch and its mark, a field's focus ring, a
+  segmented tab's label, an enlarged view's trigger, and a control surface's or dock
+  control's fill changed in one frame. Each now fades over 120 ms, and a seat in a dock's
+  run fades its icon with its plate. Presses, lifts and sizes stay at rest, including any
+  a utility class sets. A `fade` or `tab-fade` transition keeps its fade on these
+  controls, and on a menu row or an `.interactive-item` it now fades where it cut. A rule
+  of your own in an unlayered stylesheet still wins. A `transition: none` set in a
+  cascade layer (a utility class, say) now gives way to the fade.
+
+- **A `Button`'s fill and words fade.** With reduced motion on they fade over 120 ms as
+  they change, as the other controls' do, where they changed in one frame: its hover, its
+  press, a toggle's on fill and a quiet Button's words. Its press still keeps its size,
+  and a primary or secondary Button's press shows as a clear step in its fill, from the
+  hover and, on a touch screen, from rest. A primary with its own fill
+  (`--glass-capsule-fill`) steps that fill.
+
+- **A `Chip`'s fill and ink, and a selected Chip's light, fade.** Under reduced motion
+  they changed in one frame; they now fade over 120 ms.
+
+- **An `ExpandableContainer` fades in at home.** On a close its panel faded out and its
+  content then appeared whole in its place; it now fades in there over 120 ms.
+
+- **A deck's turn, a music staff's busy breath and a liquid entrance fade.** Each carried
+  its own fade for reduced motion, which the reduced-motion layer zeroed. A turn now
+  cross-fades its two slides in place over 150 ms where it cut, and no slide leaves its
+  place. A busy staff breathes where it held still. An element with `liquid-enter` fades
+  in over 150 ms where it appeared whole.
+
+### View transitions
+
+- **Every view transition the route grammar does not type runs on one clock.** A plain
+  `startViewTransition` cross-faded the page on the browser's 0.25 s beside its list
+  rows' 0.3 s. The page and every named group a page leaves unclocked now ride
+  `--vt-duration` on `--vt-ease`, each snapshot with its group. A typed route's page
+  group, which draws nothing, takes no clock, so a route with nothing else named ends
+  with its own fade, 50 ms sooner, and one with an unclocked named group ends with that
+  group, at 0.3 s.
+
+### Cards and surfaces
+
+- **A `Card` no longer lifts when something inside it takes keyboard focus.** The lift
+  ran the Card's shadow and edge transition when a field or a button inside a resting
+  Card took focus. A selectable Card keeps its own focus ring and its hover and press
+  answers. A Card whose whole face is one button stretched over it can keep the lift with
+  a rule of its own, such as:
+
+  ```css
+  .my-card:has(.my-open:focus-visible) {
+      --card-cast-rung: var(--glass-shadow-floating);
+  }
+  ```
+
+- **A glass surface at level 0 samples no backdrop.** A `glass-opaque` plate (the
+  detached Configurator's stage and side cards included), and a glass rung inside it or
+  inside Card's opaque tier, now computes `backdrop-filter: none`, where it kept blurring
+  the page behind an opaque fill. The search bar (`input-bar`) and `SegmentedTabs`'
+  capsule track inside one stop sampling too, so over an image or a plot inside an opaque
+  plate they keep their tint without the frost. A deep rung, a `Select` trigger, a toggle
+  item, the command input and a dock inside one keep their own blur.
+
+- **A `CardHeader` reads scroll only while it shrinks, and only its host's.** A header
+  without `shrink` used to read the page's scroll position at mount and listen to the
+  document's scroll for nothing. A header given `shrink` after it mounts now starts
+  reading its host, and one that loses it stops.
+
+- **A condensing `CardHeader` glides its title from where it stood.** The title used to
+  jump to its new place and ease only its size. The header now measures how far the title
+  moves when it condenses or releases, for a title on one line or several and for either
+  card size, and the title travels that distance. Under reduced motion the title changes
+  at once with no animation, where the glide's first frame could paint.
+
+- **`card-scroll-host` keeps the scroll where the person left it.** The browser's scroll
+  anchoring is off inside it, so a shrinking header that condenses or releases no longer
+  moves the scroll position back across its own threshold.
+
+- **A detached Configurator fits a column narrower than its floor plus its margins.** The
+  shell's 20rem floor is now its intrinsic size, capped at its column's width: a block or
+  flex column lays it out in the room its margins leave (313 px in a 345 px column with
+  16 px margins, where it ran past at 320), a flex row narrower than 20rem gives it the
+  row, and it keeps 20rem beside a wide sibling in a flex row or in an `auto` grid track
+  beside a `1fr` one, where it used to collapse to nothing. A grid track that sizes from
+  content (`auto`, `1fr`) and is narrower than 20rem holds the studio at 20rem;
+  `minmax(0, 1fr)` gives it the track.
+
+- **A heading that wears `truncate` stays on one line.** The heading and body type
+  utilities set balanced or pretty wrapping with `text-wrap-style`, which leaves
+  `truncate`'s `nowrap` in place, where the `text-wrap` shorthand reset it. A heading or
+  body line inside a parent that sets `white-space: nowrap` now keeps that `nowrap` too.
+
+- **A scroll chrome paints no shadow at rest.** The `.scroll-chrome` recipe's separation
+  shadow now grows from none as content scrolls under the bar. Fully collapsed it is as
+  before: 8 px down, 20 px of blur, at the same strength. A bar at rest used to show a
+  faint band under it, square on a bar with no radius. The recipe paints no plate and
+  sets no corner, so the chrome that composes it brings both.
+
+### Controls
+
+- **A `Button`'s press is one uniform shrink.** It is the same on both axes and written
+  by script alone: the stylesheet's `scale` leg no longer chases the spring during a
+  press and trails the release. A press starts from the scale the Button is drawn at, so
+  a site's own `scale` on it (a hover's, say) shrinks with the press and eases back
+  after, where before the press cut it.
+
+- **A press holds until its own pointer comes up.** A press on a `Button` lasts until its
+  pointer comes up, even when a list or menu opening on that press takes the page's
+  pointer, so a Button inside a `Select`'s trigger shows its press. Where nothing has
+  taken the pointer, sliding off a Button still releases it at once. Only the pressing
+  pointer's own release ends the press, so a second finger lifting leaves it down.
+
+- **A loading `Button` grows and shrinks over its mark.** When `loading` turns on, the
+  in-flight mark's slot opens from no width as the ring forms. When it turns off, the
+  slot closes as the ring draws in and fades. If `loading` turns on again before the slot
+  has closed, the same mark turns back from where it is. The Button and its neighbours no
+  longer jump by the mark and its gap in one frame, with or without reduced motion: under
+  reduced motion the slot still eases its width, and the ring fades in and out at its
+  full size within 150 ms. A Button with `asChild` that is loading stays its child and
+  shows no mark. Before, the mark took the Button's attributes and the child rendered
+  bare beside it.
+
+- **A primary or secondary `Button` with a host fill answers a hover in light.** One
+  whose host gives it its own fill through `--glass-capsule-fill` steps its fill 8 %
+  toward the foreground, as it does in dark.
+
+- **`DarkModeToggle` keeps a wrapper's own handlers.** The pointer, key and blur handlers
+  a wrapper sets on it (a `TooltipTrigger as-child`, say) run first, then the toggle's
+  press, where before the press overwrote them.
+
+- **A `Slider` takes a value from the main button only.** A right or middle press on it,
+  or a Control-click on a Mac, no longer moves the value, and in WebKit no longer leaves
+  a slide running that never ends.
+
+- **A finger's tap leaves no hover paint on a `Slider`.** On a screen that both hovers
+  and takes touch, the hover returns once a mouse or pen moves over it.
+
+- **On a touch screen every `Slider` thumb is a 44 px target.** Its target is 44 px wide
+  and as tall as the slider at every point of its travel, a range's ends included, and its
+  painted size is unchanged. When a range's two ends sit close, a tap goes to the nearer
+  one.
+
+- **A dragged `SegmentedTabs` pill follows the hand and rests where it lands.** A
+  draggable pill, and the indicator of `DockLayerGroup`'s layer switcher, follow the hand
+  one to one while held. On release the pill stays where it lands until the model selects
+  that tab, then rests there with no glide back from the old one; an owner that writes
+  the model late still sees no jump, and one that declines the choice gets the pill back
+  on the spring.
+
+- **A cancelled drag returns the pill to its start.** A `SegmentedTabs` or layer-switcher
+  drag ended by `pointercancel` returns the pill to the tab it started on and selects
+  nothing. A dragged pill stays in its strip, with a 4 px give at either end.
+
+- **A choice made while a flung pill still flies wins.** A click on another tab, or the
+  model written by script, while a flung `SegmentedTabs` pill is still flying sends the
+  pill to that tab, and the fling selects nothing, where before the fling then selected
+  its own tab over that choice. A reflow of the strip during the fling is no choice, and
+  the fling still selects its tab.
+
+- **An element morph runs on its spring's own settle time.** A reveal started while its
+  plate is on screen, from a new trigger or after the plate has come to rest, lets the
+  plate fade where it stands on its exit clock before it blooms from the trigger. A plate
+  its host hid without a conceal (`v-show`) blooms from the trigger at once.
+
+- **A seeded `EasingPicker` curve that matches a catalogue curve keeps its name** instead
+  of reading "custom".
+
+- **A static `Chip` passes a `role` that claims no control,** so a status chip can carry
+  `role="status"`. A role that names a control (`button`, `checkbox`, `combobox`, `tab`
+  and the like) is still dropped.
+
+- **In light a `Chip` rests on the quiet glass with no lift,** closer to the dark Chip,
+  and an untoned Chip's words read 4.6:1 on a card. An icon Chip's glyph fills its box
+  at every size, where at the larger sizes it was squeezed to a sliver. A static Chip
+  with a `tone` paints its tone; a Chip a person can press still shows its tone only as
+  its selected band.
+
+- **A selected `Chip` is lit evenly from end to end.** The light over a selected Chip was
+  brightest at its centre, so in dark a long Chip read brighter in its middle than at its
+  ends. It is now one even wash, on a pill, a cell and an icon Chip of any length, and it
+  still fades in and out just after the fill. In light it keeps the strength its centre
+  had and lies inside the Chip's rim, so a selected Chip is white inside a rim that reads
+  whole. In dark it is a quarter of the band and covers the rim, whose lit edge stays, so
+  the words read 4.5:1 or more with no tone and with a tone as light as a pale green or
+  amber (oklch lightness 0.85), where at the centre's strength they read 3.1 to 3.8:1.
+
+- **A disabled `Switch` looks disabled.** Its thumb fades and loses its lift, and its off
+  track fades, so it no longer looks live; the change eases both ways. An unchecked
+  disabled `Checkbox`'s box fades the same way.
+
+- **A quiet `Button` with `aria-pressed="true"` shows a fill in its tone,** so a toggle
+  that is on looks on, and it still answers a pointer and a press with a step past that
+  fill. A disabled one keeps the fill and draws the disabled words. A `DataTable` sort
+  header answers a mouse with a fill and full-strength words.
+
+- **`Badge`'s default `md` size is 4 px taller (28 px),** so it no longer draws the same
+  box as `sm` on a wide window.
+
+- **Disabled, destructive and muted words read.** A disabled `Button`'s words take more
+  of the page's ink and a `Slider`'s marks take all of it, so both are darker in light
+  and lighter in dark, and `LabeledField`'s description is darker in light, each
+  reaching the contrast its kind needs. A site's `--value-mark-color` still sets the
+  marks. A destructive quiet or text Button's words in light are drawn 30 % toward the
+  page's ink, and read 5.1:1 and up at rest on a page or a card. A quiet Button's words
+  step toward the page's ink while it is hovered, held or on, as a neutral one's muted
+  words step to the full ink, and a touch screen's press now takes that step too; a
+  destructive one's words go to 50 % in light and 30 % in dark, so they read 4.8:1 and
+  up over the fill under them, on a page or a card, in both schemes. A selected Chip's
+  words lie above its glow, which washed them to about 3:1 in light; they take the
+  tone's ink in light and the page's ink in dark.
+
+- **`Input`'s `enterkeyhint` type holds under every Vue 3.5 release the peer range
+  allows,** where before it failed the type check under Vue 3.5.24 and earlier.
+
+- **A `SortableList` drop lands each row in its new slot,** in its own list or in another
+  list of the same group; the rows below the drop no longer jump a further row and glide
+  back.
+
+- **A bare `<SortableHandle />` shows a vertical grip.** A glyph slotted into it takes
+  the grip's place.
+
+- **A `Timeline` mark's hover swell and fill ease in and out** on the control clock,
+  where they changed in one frame. Under reduced motion the mark keeps its size and its
+  fill still fades.
+
+- **`Timeline`'s detail pane fades out under the next one** when the current mark
+  changes, and `InfiniteScroll`'s end line fades in. Under reduced motion the two panes
+  cross-fade in place over 150 ms, where the new one cut in.
+
+- **A `Timeline` whose progress falls drains its fill with the travelling front,** where
+  the span cut back in one frame.
+
+- **A bare `PagerDots` rail whose parent squeezes it draws its end dot whole.**
+
+- **A `LabeledSwitch` no longer reads its label's text while it mounts**, a read that
+  laid out the page. Its accessible name is unchanged.
+
+- **`PagerDots`' window slide carries each dot on from where it is drawn,** in the
+  direction the window moves, and a hop made while the last one still travels no longer
+  stalls or jumps the dots.
+
+- **A `HandMark` under an ancestor's `scale` draws as long as its words,** where it drew
+  short by the ancestor's scale.
+
+- **A block in `InfiniteScroll`'s `loading` slot takes the list's width.** A block
+  slotted there (a site's skeleton rows) takes the list's full width and sits where the
+  page it stands for lands, so the rows that replace it land on it. Before, the loading
+  row shrank it to its narrowest width, centred it and padded it 16 px above and below.
+  The default ring is centred and spaced as before; a site's own small mark there now
+  sits at the list's left edge unless it centres itself.
+
+- **`useDragVelocity`'s header names what reads its two variables:** the `Slider`'s loupe
+  reads `--flex-vel`, and `--atom-drag-v` is left for sites. The sidebar's hierarchy type
+  no longer names a demo path that was removed.
+
 ## 11.2.0 — 2026-12-06
 
 A minor on 11.1.4. Your code keeps working as it is: the API only grows. One exception is

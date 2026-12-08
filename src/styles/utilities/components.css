@@ -33,12 +33,17 @@
         height: var(--control-pill-h, var(--control-h-sm));
         max-width: var(--max-width-input);
         width: 100%;
+        /* The ring at rest (`.focus-ring`). */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
         transition:
             box-shadow var(--duration-fast) var(--ease-standard),
-            border-color var(--duration-fast) var(--ease-standard);
+            border-color var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
     }
     .input-bar:focus-within {
-        box-shadow: var(--focus-ring-shadow);
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: 2px;
         border-color: var(--border);
     }
 

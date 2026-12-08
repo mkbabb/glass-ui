@@ -1,0 +1,9 @@
+# Cloudflare Pages reads this from dist-demo/. A root path that names a file (a dot in
+# its one segment) is looked up in /icons/: the icon set answers at the names browsers
+# ask for (/favicon.svg, /apple-touch-icon.png), and any other such name meets
+# icons/404.html, a 404 that no cache keeps. Client routes have no dot, and every other
+# path is untouched: /assets/ keeps its own 404 page, and the rest get the app.
+# /index.html keeps the answer Pages gives it without this file. A static rule is
+# matched before the dynamic one, and only above it.
+/index.html  /  308
+/:file.:ext  /icons/:file.:ext  200

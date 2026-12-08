@@ -18,6 +18,7 @@ import {
     computed,
     ref,
     useAttrs,
+    watch,
     watchEffect,
     type ButtonHTMLAttributes,
     type CSSProperties,
@@ -76,6 +77,20 @@ const nativelyDisabled = computed(
     () => props.disabled === true || props.disabled === "true",
 );
 const nativeButton = computed(() => !props.asChild && props.as === "button");
+
+// The in-flight mark's slot mounts the first time the work starts and then stays, hidden
+// while no work is in flight. Hidden rather than removed, a press during the slot's
+// leave turns the same slot and ring back from where they are, where a new one would
+// open from nothing. A Button that mounts loading shows the mark at once.
+const markMounted = ref(props.loading);
+const markAppears = !props.loading;
+watch(
+    () => props.loading,
+    (loading) => {
+        if (loading) markMounted.value = true;
+    },
+);
+
 /**
  * Emphasis alone decides the material. Tone tints the SAME plate (glass stays glass
  * under a destructive command), so the class gate no longer disagrees with the paint:
@@ -95,10 +110,6 @@ const hostAttrs = computed(() => ({
         !nativeButton.value && activationBlocked.value ? "true" : undefined,
 }));
 
-// The pressed element itself, so `useLiquidPress` derives its cap off the LIVE
-// `--motion-weight` at this host rather than off the static default. The half-wire —
-// an option the primitive documents and the one consumer never passed — is gone; a
-// silent static path is a fallback masking an unthreaded primitive.
 const hostEl = ref<HTMLElement | null>(null);
 function captureHost(value: Element | ComponentPublicInstance | null): void {
     hostEl.value = asElement(value as HTMLElement | ComponentPublicInstance | null);
@@ -106,10 +117,12 @@ function captureHost(value: Element | ComponentPublicInstance | null): void {
 
 const barShape = useBarShape(hostEl);
 
+// A press is a uniform shrink, the same on both axes, from the scale the Button is drawn at.
 const press = useLiquidPress({
     el: hostEl,
     disabled: () => activationBlocked.value,
     pressVar: "--glass-btn-press-t",
+    squish: false,
 });
 const hostStyle = computed<CSSProperties>(() => press.pressStyle.value);
 const hostClass = computed(() =>
@@ -170,6 +183,7 @@ function guardDisabledActivation(event: MouseEvent): void {
         data-control-target=""
         :data-loading="loading || undefined"
         :data-press-armed="press.armed ? '' : undefined"
+        :data-pressing="hostStyle.scale ? '' : undefined"
         :aria-busy="loading || undefined"
         v-bind="hostAttrs"
         :class="hostClass"
@@ -184,12 +198,15 @@ function guardDisabledActivation(event: MouseEvent): void {
         @keyup="press.handlers.onKeyup"
         @blur="press.handlers.onBlur"
     >
-        <!-- The library's ONE work-in-flight mark (#28 W-FEEDBACK-MOTION). No
-             <Transition>: the ring hands off to the label the moment the work ends,
-             which is the hand-off the register names, and a <Transition> here would
-             schedule a rAF shim this component's contract asserts it leaves none of
-             (the EasingPicker precedent). -->
-        <DotRing v-if="loading" class="button-mark" />
+        <!-- The library's one work-in-flight mark (`DotRing`), in a slot that opens
+             and closes with it under the register's <Transition> (`styles.css`): the
+             label beside it stays, so nothing lands in the mark's place, and without
+             the leave the Button lost the mark's width in one frame. With `asChild`
+             the child is the whole Button and takes no mark: the <Transition> would be
+             the first child and take the child's props. -->
+        <Transition v-if="!asChild && markMounted" name="glass-dot-ring" :appear="markAppears">
+            <span v-show="loading" class="button-mark"><DotRing /></span>
+        </Transition>
         <slot />
     </Primitive>
 </template>

@@ -17,6 +17,16 @@
            uses. There is no second axis left to zero — the earned-darken clamp rides
            the veil's alpha, and at level 0 that alpha is multiplied out. */
         --glass-level: 0;
+        /* The rungs' blur recipes are composed where they are declared, so the level
+           does not reach them here, and at level 0 a recipe would still sample the
+           backdrop it can no longer show. The plate samples nothing, and neither does
+           a piece inside it whose blur is composed from these five tokens alone: a
+           rung, the search bar and the capsule track. */
+        --glass-blur-wash: none;
+        --glass-blur-quiet: none;
+        --glass-blur-resting: none;
+        --glass-blur-floating: none;
+        --glass-blur-overlay: none;
     }
 
     /* ── Content-aware under-shadow modifier ──────────────

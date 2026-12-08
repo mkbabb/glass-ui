@@ -26,12 +26,17 @@ defineSlots<{ default?: () => unknown }>();
 </script>
 
 <template>
+    <!-- A hint opens on a pointer over its trigger or on keyboard focus. A focus handed
+       back after a pointer or touch close (a Dialog's, a Sheet's or a menu's) leaves it
+       shut, as does a tap's own focus; one handed back after Escape opens it, since that
+       reader is on the keyboard. -->
     <RekaTooltipRoot
         data-slot="tooltip"
         :open="open"
         :default-open="defaultOpen"
         :delay-duration="delayDuration"
         :disabled="disabled"
+        ignore-non-keyboard-focus
         @update:open="emit('update:open', $event)"
     >
         <slot />

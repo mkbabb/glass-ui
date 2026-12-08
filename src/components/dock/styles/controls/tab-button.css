@@ -10,6 +10,10 @@
 
 @layer components {
     .dock-tab-button {
+        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+        --_transition-reduced:
+            background-color var(--duration-control) var(--ease-standard),
+            color var(--duration-control) var(--ease-standard);
         display: inline-flex;
         align-items: center;
         flex-shrink: 0;
@@ -24,6 +28,9 @@
         min-height: var(--dock-tab-h, var(--dock-tab-min-height, auto));
         padding-inline: var(--dock-tab-padding-inline, 0.75rem);
         padding-block: var(--dock-tab-padding-block, 0.375rem);
+        /* An icon beside a word stands off it by the house's icon-to-label gap, as
+           the dock's triggers do. */
+        gap: var(--icon-label-gap);
         border: none;
         background: transparent;
         /* The control-plate clearance inset. The tab's

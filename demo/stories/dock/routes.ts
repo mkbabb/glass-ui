@@ -7,7 +7,7 @@ export const section: SectionRoutes = {
     icon: PanelBottom,
     lede: "The dock, as the apps build it.",
     routes: [
-        { id: "capsule", title: "Capsule", lede: "Two seats ride in the folded dock and stand off its end while it is open.", canvas: "page" },
+        { id: "capsule", title: "Capsule", lede: "Seats part from the dock's end as it opens and merge back as it folds.", canvas: "page" },
         { id: "nav", title: "Navigation", lede: "Page tabs with a few tools at the end, fixed to an edge.", canvas: "page" },
         { id: "chrome", title: "App Chrome", lede: "The app's top bar, folding to an icon when idle.", canvas: "page" },
         { id: "rail", title: "Section Rail", lede: "Sections down the side, folding to a narrow strip.", canvas: "page", codeFace: true },

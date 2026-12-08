@@ -13,7 +13,14 @@
  * carve is isomorphic (same layer, same source order → ZERO visual delta). */
 
 @layer components {
+    /* A field inside the dock keeps its own selection (the dock takes none, below). */
+    .glass-dock :is(input, textarea, [contenteditable]) {
+        user-select: text;
+    }
+
     .glass-dock {
+        /* A drag or a double press on the dock selects no text. */
+        user-select: none;
         /* The dock's backdrop re-points onto the SHARED
            `--glass-blur-resting` (the unified 7px material), so the dock reads the
            SAME `blur(7px)` radius leg as the ordinary `.button`, the

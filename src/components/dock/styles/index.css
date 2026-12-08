@@ -69,9 +69,9 @@
    scale register — moved to `density.css`, whose cascade it belongs in, with the ×1.17
    inflation struck (W2). */
 @import "./run.css";
-/* The capsule: seats that sit inside the folded face and stand in a plate of their own,
-   off the dock's trailing end, while the dock is open (`#capsule`). After the run, whose
-   plate corners and clip it takes up beside a capsule. */
+/* The capsule: seats that part from the dock's trailing end into a plate of their own
+   while the dock is open, and are hidden in it while it is folded (`#capsule`). After the
+   run, whose plate corners and clip it takes up beside a capsule. */
 @import "./capsule.css";
 /* `morph-bridge.css` (the V↔H goo teardrop), `fission-bridge.css` +
    `fission-island.css` (the 1→N fission goo), and `siri.css` (the Siri island) are
@@ -213,16 +213,14 @@
            `--focus-ring-width`'s value; it is READ here rather than restated, so a
            retune of the house ring moves the dock with it.
 
-           COLOR at 0.48α against the house 0.30. The ring now sits on `outline`, which
-           paints OUTSIDE the control box over the dock's own frosted plate rather than
-           over the page: the plate is a blurred, saturated, mid-luminance surface, and a
-           30% wash of the accent over it lands well under the contrast a focus indicator
-           owes. 48% is the rung that clears it while staying a ring rather than a fill.
-           The two-stop `--focus-ring-shadow` this replaces spent its second stop on a
+           COLOR is the house ring's, `--focus-ring-color` at full strength. The ring
+           paints OUTSIDE the control box over the dock's own frosted plate, a blurred,
+           mid-luminance surface, where a 48% mix of the accent read under 3:1. The
+           two-stop `--focus-ring-shadow` this replaces spent its second stop on a
            spread halo the outline gets for free from `outline-offset`. */
         --dock-ring-width: var(--focus-ring-width);
         --dock-ring-offset: var(--focus-ring-width);
-        --dock-ring-color: color-mix(in srgb, var(--focus-ring-color) 48%, transparent);
+        --dock-ring-color: var(--focus-ring-color);
 
         /* [2026-08-28 · BK π-CURE · R2 · owner #47 W8 MATERIAL + W3 LATTICE] THE RING'S
            OUTER EXTENT, as a length any box that must contain the ring can reserve.

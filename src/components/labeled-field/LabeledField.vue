@@ -116,6 +116,12 @@ const required = computed(() => props.requirement === "required");
         color: var(--muted-foreground);
     }
 
+    /* In light the description sits at 4.5:1 on a glass card with the muted rung; the
+       strong muted rung holds it at 6:1. */
+    .labeled-field-description:not(.dark *) {
+        color: var(--muted-foreground-strong);
+    }
+
     .labeled-field-error {
         color: var(--destructive);
     }

@@ -43,15 +43,17 @@ const controlAttrs = computed(() =>
         ),
     ),
 );
+/* A static chip claims no control, so a role that names one is dropped; any other role
+   passes, as a status chip's `role="status"`. */
+const CONTROL_ROLE = /^(button|checkbox|combobox|gridcell|link|menuitem\w*|option|radio|scrollbar|searchbox|slider|spinbutton|switch|tab|textbox|treeitem)$/i;
 const staticAttrs = computed(() =>
     Object.fromEntries(
         Object.entries(attrs).filter(
-            ([key]) =>
+            ([key, value]) =>
                 key !== "style" &&
                 !/^on/i.test(key) &&
-                !/^(role|tabindex|aria-pressed|data-state|name|required)$/i.test(
-                    key,
-                ),
+                !(key === "role" && CONTROL_ROLE.test(String(value))) &&
+                !/^(tabindex|aria-pressed|data-state|name|required)$/i.test(key),
         ),
     ),
 );

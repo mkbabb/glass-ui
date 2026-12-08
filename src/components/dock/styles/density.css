@@ -280,7 +280,11 @@
             );
             --dock-control-glyph-size: var(--dock-icon-glyph);
             --dock-collapsed-padding: calc(0.25rem * var(--dock-scale));
-            --dock-layer-tab-size: calc(1.75rem * var(--dock-scale));
+            /* The layer switcher's tabs take the touch floor too (28px before). */
+            --dock-layer-tab-size: max(
+                calc(1.75rem * var(--dock-scale)),
+                var(--dock-control-floor)
+            );
             --dock-collapsed-summary-min-size: calc(
                 var(--dock-layer-height, 2.5rem) * 0.85
             );

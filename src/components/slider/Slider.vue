@@ -229,7 +229,22 @@ let replaying = false;
 let pressHost: HTMLElement | null = null;
 const HELD_EVENTS = ["pointermove", "pointerup", "pointercancel", "lostpointercapture"] as const;
 
+/* A finger's tap leaves the slider `:hover` in a browser that hovers, so the hover paint
+   waits, keyed to the last pointer's type, until a mouse or pen moves over it again. */
+const touched = ref(false);
+function onMove(event: PointerEvent): void {
+    if (event.pointerType !== "touch") touched.value = false;
+}
+
 function onPress(event: PointerEvent): void {
+    // Only the main button takes a value, as for the grab: reka slides on any button, and
+    // after a right press in WebKit no release ever comes to end that slide. On a Mac a
+    // Control-click is the secondary click, and its context menu takes the release too.
+    if (event.button > 0 || (event.ctrlKey && /Mac|iPhone|iPad|iPod/.test(navigator.platform))) {
+        event.stopPropagation();
+        return;
+    }
+    touched.value = event.pointerType === "touch";
     stopped.delete(event.pointerId);
     leftToPage = false;
     const finger = event.pointerType === "touch" || event.pointerType === "pen";
@@ -250,9 +265,38 @@ function onPress(event: PointerEvent): void {
     }
     // A finger beside two resting ones is read on its own, and the dock's hold is its.
     resting.clear();
-    intent = { press: event, target: event.target, across: false, moved: false };
+    intent = {
+        press: event,
+        target: nearestThumb(event) ?? event.target,
+        across: false,
+        moved: false,
+    };
     listenForIntent(true);
     pressHold.acquire();
+}
+
+/** On a thumb's target, the thumb nearest the press along the track. Under a coarse
+ *  pointer each thumb's target is the touch floor wide (styles.css), so two ends of a
+ *  range set close share some of it, and the later end's target lies over the earlier
+ *  end. The finger takes the end it is nearer. Anywhere else, nothing: the track's
+ *  press stays the track's. */
+function nearestThumb(event: PointerEvent): Element | null {
+    const target = event.target;
+    if (!(target instanceof Element) || !target.closest(".slider-thumb")) return null;
+    const vertical = props.orientation === "vertical";
+    const at = vertical ? event.clientY : event.clientX;
+    let nearest: Element | null = null;
+    let least = Infinity;
+    for (const thumb of getRootEl()?.querySelectorAll(".slider-thumb") ?? []) {
+        const box = thumb.getBoundingClientRect();
+        const centre = vertical ? box.top + box.height / 2 : box.left + box.width / 2;
+        const off = Math.abs(at - centre);
+        if (off < least) {
+            least = off;
+            nearest = thumb;
+        }
+    }
+    return nearest;
 }
 
 /** A second finger: it goes to the page, with the press it found still held. The two
@@ -798,6 +842,7 @@ onMounted(() => {
         :data-inverted="props.inverted || undefined"
         :data-focus-veil="veiled || undefined"
         :data-motion="motionAxis.dataMotion.value"
+        :data-touch="touched || undefined"
         :style="hostStyle"
         v-bind="forwarded"
         :model-value="own"
@@ -807,6 +852,7 @@ onMounted(() => {
         @pointercancel="onLetGo"
         @lostpointercapture="onLetGo"
         @pointerdown="onPointerDown"
+        @pointermove="onMove"
         @focusin="onFocusIn"
         @keydown.capture="onKeyDownCapture"
     >

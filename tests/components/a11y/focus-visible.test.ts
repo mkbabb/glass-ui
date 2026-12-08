@@ -21,7 +21,7 @@
 // what the forced-colors arm restores), and happy-dom applies no stylesheet, so a
 // mounted assert here would prove nothing that the bytes do not already say.
 
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const read = (path: string): string => readFileSync(path, "utf8");
@@ -43,12 +43,9 @@ describe("G-FOCUS-VISIBLE — every library-rendered trigger shows keyboard focu
         );
         expect(rule, `${MENU_CSS} declares .menu__trigger:focus-visible`)
             .not.toBeNull();
-        // The ONE house focus register, not a second ring minted beside it.
-        expect(rule![1]).toMatch(/box-shadow:\s*var\(--focus-ring-shadow\)/);
-        // …paired with `outline: none`, since the ring rides `box-shadow` here.
-        // (`.focus-ring` itself no longer does — BK #80 inverted the shared utility
-        // onto `outline`; retiring THIS component's box-shadow ring is its lane's.)
-        expect(rule![1]).toMatch(/outline:\s*none/);
+        // The ONE house focus register, an outline, not a second ring minted beside it.
+        expect(rule![1]).toMatch(/outline:\s*var\(--focus-ring-width\)\s+solid/);
+        expect(rule![1].replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/var\(--focus-ring-shadow\)/);
     });
 
     it("it is :focus-visible, never bare :focus — a pointer-opened menu paints no ring", () => {
@@ -99,13 +96,18 @@ describe("W2-E — the Slider's two focus registers agree on what focus means", 
         expect(live).not.toMatch(/:focus-within/);
     });
 
-    it("both track registers — valid and invalid — use the same predicate", () => {
+    it("one track rule rings a valid and an invalid slider alike", () => {
+        // The ring is an outline, so the invalid slider's inset edge (its own
+        // box-shadow) stays beside it and no second focus arm restates the pair.
         const source = read(SLIDER);
         expect(source).toMatch(
             /\.glass-slider:not\(\[data-variant="spectrum"\]\):has\(:focus-visible\) \.slider-track/,
         );
-        expect(source).toMatch(
+        expect(source).not.toMatch(
             /\.glass-slider\[data-invalid\]:has\(:focus-visible\) \.slider-track/,
+        );
+        expect(source).toMatch(
+            /\.glass-slider\[data-invalid\] \.slider-track\s*\{\s*box-shadow:\s*inset 0 0 0 1px var\(--destructive\);/,
         );
     });
 
@@ -114,9 +116,35 @@ describe("W2-E — the Slider's two focus registers agree on what focus means", 
         const rules = [
             ...source.matchAll(/:has\(:focus-visible\) \.slider-track\s*\{([\s\S]*?)\}/g),
         ];
-        expect(rules.length).toBe(2);
+        expect(rules.length).toBe(1);
         for (const [, body] of rules) {
-            expect(body).toMatch(/var\(--focus-ring-shadow\)/);
+            expect(body).toMatch(/outline:\s*var\(--focus-ring-width\)\s+solid/);
         }
+    });
+});
+
+describe("every focus ring is an outline", () => {
+    // The 30 % shadow ring measured 1.91:1; each reader moved to the outline in one
+    // change. The token and its two aliases stay defined for the sites that read them.
+    const files = (dir: string): string[] =>
+        readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+            e.isDirectory()
+                ? files(`${dir}/${e.name}`)
+                : /\.(css|vue)$/.test(e.name)
+                  ? [`${dir}/${e.name}`]
+                  : [],
+        );
+
+    it("no rule under src reads var(--focus-ring-shadow)", () => {
+        const readers = files("src").filter((f) =>
+            /var\(--focus-ring-shadow/.test(read(f).replace(/\/\*[\s\S]*?\*\//g, "")),
+        );
+        expect(readers).toEqual([
+            "src/styles/theme/bridges.css",
+            "src/styles/tokens/sizing.css",
+        ]);
+        expect(read("src/styles/theme/bridges.css")).toMatch(/--shadow-focus-ring:\s*var\(--focus-ring-shadow\);/);
+        expect(read("src/styles/tokens/sizing.css")).toMatch(/--dock-ring:\s*var\(--focus-ring-shadow\);/);
+        expect(read("src/styles/tokens/scale-paper.css")).toMatch(/--focus-ring-shadow:\s*0 0 0 var\(--focus-ring-width\)/);
     });
 });

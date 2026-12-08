@@ -39,8 +39,22 @@ export type ClassValue =
  * `tests/components/_shared/classNames.test.ts` reads the roster to hold it.]
  */
 export function cn(...inputs: ClassValue[]): string {
-    return dedupClasses(joinClassValues(...inputs));
+    const joined = joinClassValues(...inputs);
+    let out = deduped.get(joined);
+    if (out === undefined) {
+        out = dedupClasses(joined);
+        if (deduped.size >= DEDUPED_MAX) deduped.clear();
+        deduped.set(joined, out);
+    }
+    return out;
 }
+
+/* The same joined string always comes out the same, and a component's classes repeat
+ * across its instances and renders, so each result is kept: a list of eighteen rows walks
+ * the conflict table once, not eighteen times. The store is bounded; when it fills it
+ * starts again. */
+const DEDUPED_MAX = 1024;
+const deduped = new Map<string, string>();
 
 /** Normalize Vue-compatible class values without shipping a runtime class helper. */
 export function joinClassValues(...inputs: ClassValue[]): string {

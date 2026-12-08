@@ -324,8 +324,10 @@
        reserved-footprint host (SPRING-UNIFY / OVERFLOW) sets. Retired the
        `.glass-dock-frame` `display:contents` frame-escape (the fan/menu/search surfaces are
        TOP-LAYER popovers now — nothing to escape from), so the reserve is a
-       plain `[data-reserve]` attribute, never the retired escape frame. */
-    [data-reserve] {
+       plain `[data-reserve]` attribute, never the retired escape frame. Only a wrapper
+       that holds a dock passes presses through: the attribute's name is a plain word, and
+       a page's own `data-reserve` elsewhere keeps its presses. */
+    [data-reserve]:has(.glass-dock) {
         pointer-events: none;
     }
 

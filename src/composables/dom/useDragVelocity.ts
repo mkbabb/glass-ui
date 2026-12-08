@@ -1,8 +1,8 @@
 // UseDragVelocity: the ONE honest velocity bridge.
 //
-// The slider weight-train (anticipation → saturating smear → follow-through) needs
-// a LIVE drag velocity the fill `transform` + the inert `.cartoon-cast` `translate`
-// can read as a CSS var. The renderer-side `usePointerVelocityField` is the WRONG
+// A drag that answers its own speed in CSS (the slider's loupe backs off during a fast
+// throw by `--flex-vel`; a site's own smear can read `--atom-drag-v`) needs a LIVE drag
+// velocity as a CSS var. The renderer-side `usePointerVelocityField` is the WRONG
 // shape: it is a no-own-rAF PUSH-API physics model that returns JS refs
 // (`PointerVec2`) and emits NO CSS var, built for the WebGPU/Canvas viz family that
 // already owns a frame loop. A slider has no renderer and no frame loop. So this is
@@ -19,16 +19,16 @@
 // THE BOUNDED SMEAR (challenge #3 R3). The raw px/frame velocity is normalized then
 // SATURATED through `tanh(k·v)` and clamped at `clamp` (~0.7) before it is written to
 // `--atom-drag-v` (0..1). Mass WINS past a threshold: a faster pull does not ratchet
-// the smear unboundedly (the tight-springy rubber-band failure inverted). The CSS
-// recipe reads `--atom-drag-v` for the fill stretch + the cast lag.
+// the smear unboundedly (the tight-springy rubber-band failure inverted). No glass rule
+// reads `--atom-drag-v` now that the slider's fill keeps its shape; it stays for sites.
 //
 // PRM-SAFE. Under `prefers-reduced-motion: reduce` the gate early-returns: it sets
 // `--atom-drag-v: 0` once on grab and never opens the rAF — the value still tracks
 // (reka owns it), it just does not smear.
 //
-// COMPOSITOR-ONLY. This composable writes exactly ONE CSS var; it never reads layout,
-// never touches `box-shadow`, never animates a paint property. The MOVEMENT the var
-// drives is `transform`/`scale`/`translate` in the consuming CSS — the §L7 paint-fence.
+// COMPOSITOR-ONLY. This composable writes two CSS vars from one measurement; it never
+// reads layout, never touches `box-shadow`, never animates a paint property. The
+// MOVEMENT the vars drive is `transform`/`scale`/`translate` in the consuming CSS.
 
 import { onMounted, onScopeDispose, readonly, ref, type Ref } from "vue";
 
@@ -84,13 +84,13 @@ function prefersReducedMotion(): boolean {
 /**
  * The drag-window-gated velocity bridge — writes `--atom-drag-v` (0..1, bounded by a
  * saturating `tanh`) on the host while a pointer drag is live, and tears the rAF DOWN
- * on release (the no-idle-cost contract). The slider weight-train is its first
- * consumer; any pull-to-smear atom reads the same var.
+ * on release (the no-idle-cost contract). The slider's loupe reads `--flex-vel`; any
+ * pull-to-smear atom reads `--atom-drag-v`.
  *
  * @example
  * ```ts
  * const { dragging, detach } = useDragVelocity({ host: getRootEl })
- * // CSS: .slider-range { transform: scaleX(calc(1 + 0.08 * var(--atom-drag-v))) }
+ * // CSS: .my-handle { scale: calc(1 + 0.08 * var(--atom-drag-v)) 1 }
  * ```
  */
 export function useDragVelocity(

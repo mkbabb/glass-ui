@@ -9,6 +9,13 @@
     .glass-menu-row {
         --menu-row-bg: var(--glass-plate-quiet);
         --menu-row-lift: -1px;
+        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+        --_transition-reduced:
+            background-color var(--duration-control) var(--ease-standard),
+            color var(--duration-control) var(--ease-standard),
+            border-color var(--duration-control) var(--ease-standard),
+            box-shadow var(--duration-control) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
         min-block-size: max(2rem, var(--touch-target, 2.75rem));
         /* THE FULL LEG SET IS LOAD-BEARING, and this rule is where it is decided.
            `transition` is a SHORTHAND: it RESETS the property list. This rule sits in
@@ -32,6 +39,7 @@
             color var(--engage-control-engage-release) var(--ease-standard),
             border-color var(--engage-control-engage-release) var(--ease-standard),
             box-shadow var(--engage-control-engage-release) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard),
             translate var(--spring-dock-duration) var(--spring-dock),
             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
         translate: 0 0;
@@ -50,16 +58,38 @@
             color var(--engage-control-engage-attack) var(--ease-standard),
             border-color var(--engage-control-engage-attack) var(--ease-standard),
             box-shadow var(--engage-control-engage-attack) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard),
             translate var(--spring-dock-duration) var(--spring-dock),
             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+    }
+
+    /* THE CURRENT PAGE'S ROW (`aria-current="page"`) rests on the highlight's fill at half
+       its strength: no weight, no caps and no second glyph. The highlight and the hover
+       outrank it, so the row the keyboard or the pointer is on still reads as the one
+       full fill in the list. */
+    .glass-menu-row[aria-current="page"] {
+        background: color-mix(in oklab, var(--menu-row-bg) 50%, transparent);
     }
 
     /* ONE INDICATOR after a pointer open. The listbox focuses its checked row by
        script, which the engines report as `:focus-visible`; a list opened by a pointer
        is marked `data-open-input="pointer"` (select/openInput.ts), so the highlight
-       fill alone marks the row until a key is pressed inside the list. */
+       fill alone marks the row until a key is pressed inside the list. The ring keeps
+       its clear resting outline rather than `none`, which would reset its colour to the
+       words' ink, so the first key fades the ring in from clear. */
     [data-open-input="pointer"] .glass-menu-row:focus-visible {
-        outline: none;
+        outline-color: transparent;
+    }
+
+    /* UNDER FORCED COLOURS the system paints every row's background, so the highlight's
+       fill is gone and, after a pointer open, so is the ring. The row the list is on
+       takes the system's highlight colour as an outline instead. */
+    @media (forced-colors: active) {
+        [data-open-input="pointer"] .glass-menu-row:focus-visible,
+        .glass-menu-row[data-highlighted] {
+            outline: 2px solid Highlight;
+            outline-offset: -2px;
+        }
     }
 
     /* G7 HOVER GUARD at the menu-row seat. `:hover` latches on a coarse pointer and
@@ -81,6 +111,7 @@
                 color var(--engage-control-engage-attack) var(--ease-standard),
                 border-color var(--engage-control-engage-attack) var(--ease-standard),
                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
+                outline-color var(--duration-instant) var(--ease-standard),
                 translate var(--spring-dock-duration) var(--spring-dock),
                 scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
         }

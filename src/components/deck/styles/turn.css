@@ -188,16 +188,27 @@
         }
     }
 
-    /* ── PRM — the turn becomes a cut ───────────────────────────────────────── */
+    /* ── PRM — the turn becomes a cross-fade in place ─────────────────────────
+       Every slide holds its place, whatever its state, and the one that leaves keeps its
+       visibility until its fade is done. The clocks are `!important` so the reduced-motion
+       fallback, a later layer, does not zero them. */
     @media (prefers-reduced-motion: reduce) {
-        .deck-stage[data-register="turn"] .deck-slide,
-        .deck-stage[data-register="turn"] .deck-slide[data-state="active"] {
+        .deck-stage[data-register="turn"] .deck-slide[data-state] {
             --turn-x: 0px;
             --turn-s: 1;
             --turn-r: 0deg;
             transition:
-                opacity var(--duration-fast) var(--ease-out),
-                visibility 0s linear 0s;
+                opacity 150ms var(--ease-out),
+                visibility 0s linear 150ms !important;
+        }
+        .deck-stage[data-register="turn"] .deck-slide[data-state="active"] {
+            transition:
+                opacity 150ms var(--ease-out),
+                visibility 0s linear 0s !important;
+        }
+        /* No tone dip, so the leaving slide never darkens in one frame. */
+        .deck-stage[data-register="turn"] .deck-slide::after {
+            opacity: 0;
         }
     }
 }

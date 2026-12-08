@@ -16,7 +16,7 @@
 // spring without a visual jump.
 //
 // REDUCED MOTION: the entrance and the exit are a tween of the position on `--exit-curve`
-// over the row's exit clock held to at most `--duration-fast` (200 ms), which the host
+// over the row's exit clock held to at most 150 ms, which the host
 // reads as an opacity fade with no travel. A drag still tracks the pointer, and its
 // release snaps (`useSpring`'s `respectReducedMotion`).
 //

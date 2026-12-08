@@ -1,17 +1,14 @@
 <script setup lang="ts">
-// The capsule: day and night and the music ride inside the folded dock, and stand off its
-// end in a capsule of their own while it is open. A press on either is a press inside the
-// dock, so the dock stays open and nothing moves. Where the pair sits is the page's CSS:
-// centred, the folded dock is centred and the capsule's seats travel to it; held at the
-// end of its row, the capsule stays put and the folded dock rests where it stands.
+// The capsule: day and night and the music part from the dock's end into a capsule of
+// their own while it is open, and are hidden in it while it is folded. A press on either
+// is a press inside the dock, so the dock stays open and nothing moves. The row centres
+// the dock, folded and open.
 import { computed, ref } from "vue";
 import { CalendarDays, Camera, Gift, MapPin, Music, UtensilsCrossed } from "@lucide/vue";
 import { DockControl, GlassDock } from "@glass/components/dock";
 import { DarkModeToggle } from "@glass/components/dark-mode-toggle";
 import DockScene from "./_parts/DockScene.vue";
 import ScenePage from "./_parts/ScenePage.vue";
-
-withDefaults(defineProps<{ placement?: "centred" | "end" }>(), { placement: "centred" });
 
 const CARDS = [
     { id: "day", label: "The day", icon: CalendarDays, rows: ["Doors at four", "Dinner at six", "Dancing until late"] },
@@ -38,7 +35,7 @@ const playing = ref(false);
             </ScenePage>
         </template>
 
-        <div class="capsule-row" :data-placement="placement">
+        <div class="capsule-row">
             <GlassDock
                 collapse="open"
                 fit-content
@@ -82,22 +79,10 @@ const playing = ref(false);
     color: var(--foreground);
 }
 
-/* Centred: the dock centres itself in its row, folded and open. */
+/* The dock centres itself in its row, folded and open. */
 .capsule-row {
     display: flex;
     justify-content: center;
     inline-size: 100%;
-}
-
-/* Held at the end: the dock sits at the end of a row at least as wide as the open pair
-   (five cards and the capsule: 462 px), so the capsule stands still through a fold and
-   the folded dock rests beside where it stood. The dock's own auto margins would centre
-   it, so it keeps only the leading one, which takes the row's free space. */
-.capsule-row[data-placement="end"] {
-    inline-size: min(100%, 30rem);
-}
-
-.capsule-row[data-placement="end"] :deep(.glass-dock) {
-    margin-inline: auto 0;
 }
 </style>

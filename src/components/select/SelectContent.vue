@@ -17,7 +17,7 @@ export interface SelectContentEmits {
 </script>
 
 <script setup lang="ts">
-import { computed, useAttrs } from "vue";
+import { computed, shallowRef, useAttrs, useId, watch } from "vue";
 import {
     injectSelectRootContext,
     SelectContent as RekaSelectContent,
@@ -31,6 +31,7 @@ import {
     restingAnchor,
     useDockParticipation,
     useExitPress,
+    useLayerEscape,
     useLeaveFinished,
     useOverlayOutside,
 } from "../_shared/overlay";
@@ -72,9 +73,66 @@ const selectRoot = injectSelectRootContext(null);
 const { sheet, layer: outsideLayer } = useOverlayOutside(
     () => selectRoot?.open.value ?? false,
 );
+
+/* THE SHEET OPENS CLEAR OF ITS TRIGGER. Its seat is read once as it opens and held while
+ * it is open and through its exit, as the form is: a trigger in the upper half of the
+ * screen keeps the sheet below it (the sheet rises from the foot and stops 8 px short of
+ * the trigger), and a trigger in the lower half has the sheet stand 8 px above it as a
+ * card, 16 px in from each side, a dock's trigger at the foot included. Either way a long
+ * list scrolls inside the room that is left. Only the part of the trigger on screen
+ * counts: a list opened while its trigger is scrolled away rises from the foot as the
+ * plain sheet, and the sheet never leaves the screen. The seat is a place on the screen,
+ * as the foot is for the plain sheet: a page that scrolls under an open list moves the
+ * trigger, never the sheet. */
+const SHEET_GAP = 8;
+const EDGE = 16;
+const seat = shallowRef<{ seated: boolean; padTop: number; foot: number; name: string } | null>(
+    null,
+);
+const restingTrigger = () => restingAnchor(selectRoot?.triggerElement.value);
+watch(
+    () => sheet.value && (selectRoot?.open.value ?? false),
+    (opening) => {
+        if (!opening) return;
+        const trigger = restingTrigger()?.getBoundingClientRect();
+        const height = window.innerHeight;
+        const shown = !!trigger && trigger.bottom > 0 && trigger.top < height;
+        const seated = shown && Math.min(trigger.bottom, height) > height / 2;
+        seat.value = {
+            seated,
+            padTop: shown && !seated ? Math.max(EDGE, trigger.bottom + SHEET_GAP) : EDGE,
+            foot: seated ? Math.max(EDGE, trigger.top - SHEET_GAP) : height,
+            name: fieldName(selectRoot?.triggerElement.value),
+        };
+    },
+    { flush: "sync", immediate: true },
+);
+
+/* A sheet covers the page the field sits in, its label often with it, so it says which
+ * field it sets: the trigger's own name, from `aria-label`, `aria-labelledby` or a
+ * `<label>` for it, set over the list and naming the listbox. A trigger with no name
+ * gets no line. */
+const nameId = useId();
+function fieldName(trigger: HTMLElement | null | undefined): string {
+    if (!trigger) return "";
+    const own = trigger.getAttribute("aria-label")?.trim();
+    if (own) return own;
+    const named = (trigger.getAttribute("aria-labelledby") ?? "")
+        .split(/\s+/)
+        .map((id) => (id ? trigger.ownerDocument.getElementById(id)?.textContent?.trim() : ""))
+        .filter(Boolean)
+        .join(" ");
+    if (named) return named;
+    return (trigger as HTMLButtonElement).labels?.[0]?.textContent?.trim() ?? "";
+}
+const sheetName = computed(() => (sheet.value ? (seat.value?.name ?? "") : ""));
 const viewportFoot = {
-    getBoundingClientRect: () =>
-        new DOMRect(0, window.innerHeight, document.documentElement.clientWidth, 0),
+    getBoundingClientRect: () => {
+        const width = document.documentElement.clientWidth;
+        const height = window.innerHeight;
+        if (!seat.value?.seated) return new DOMRect(0, height, width, 0);
+        return new DOMRect(EDGE, Math.min(seat.value.foot, height), width - 2 * EDGE, 0);
+    },
 };
 
 /* reka's body lock stays off. It writes `overflow: hidden` onto `body`; under a root
@@ -86,7 +144,6 @@ const rootAttrs = computed(() => ({
     ...attrs,
     position: "popper" as const,
     bodyLock: false,
-    collisionPadding: 16,
     ...(sheet.value
         ? {
               side: "top" as const,
@@ -94,6 +151,7 @@ const rootAttrs = computed(() => ({
               align: "start" as const,
               alignOffset: 0,
               avoidCollisions: false,
+              collisionPadding: { top: seat.value?.padTop ?? EDGE, right: 0, bottom: 0, left: 0 },
           }
         : {
               side: props.side,
@@ -101,6 +159,7 @@ const rootAttrs = computed(() => ({
               align: props.align,
               alignOffset: props.alignOffset,
               avoidCollisions: true,
+              collisionPadding: 16,
           }),
     reference: leaving.reference.value,
     inert: leaving.inert.value,
@@ -145,6 +204,8 @@ const leaving = useLeavingPopper({
               restingAnchor(selectRoot?.triggerElement.value)),
     trigger: () => selectRoot?.triggerElement.value,
     content: () => document.getElementById(selectRoot?.contentId ?? ""),
+    // A list opened and picked by a pointer hands the trigger back without the ring.
+    quiet: () => openInput?.input.value === "pointer",
 });
 
 const dock = useDockParticipation({
@@ -153,6 +214,13 @@ const dock = useDockParticipation({
     close: () => {
         if (selectRoot?.open.value) selectRoot.onOpenChange(false);
     },
+});
+// One Escape closes the list and nothing under it (`_shared/overlay/escape.ts`).
+const onEscapeKeyDown = useLayerEscape({
+    open: () => selectRoot?.open.value ?? false,
+    element: () => document.getElementById(selectRoot?.contentId ?? ""),
+    emit: (event) => emit("escapeKeyDown", event),
+    close: () => selectRoot?.onOpenChange(false),
 });
 </script>
 
@@ -181,22 +249,37 @@ const dock = useDockParticipation({
             data-reveal="menu"
             data-slot="select-content"
             :data-form="sheet ? 'sheet' : undefined"
+            :data-seated="sheet && seat?.seated ? '' : undefined"
             :data-plate="sheet ? 'firm' : undefined"
             :data-open-input="openInput?.input.value"
+            :aria-labelledby="sheetName ? nameId : undefined"
             :class="
                 cn(
                     'relative z-popover overflow-hidden text-popover-foreground glass-reveal',
-                    sheet ? 'rounded-t-card' : 'rounded-card',
+                    sheet && !seat?.seated ? 'rounded-t-card' : 'rounded-card',
                     'glass-floating glass-field-portal',
                     props.class,
                 )
             "
             @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
-            @escape-key-down="emit('escapeKeyDown', $event)"
+            @escape-key-down="onEscapeKeyDown"
             @pointer-down-outside="onPointerDownOutside"
             @keydown="openInput?.mark('keyboard')"
         >
-            <SelectScrollButton direction="up" />
+            <div
+                v-if="sheetName"
+                :id="nameId"
+                aria-hidden="true"
+                data-slot="select-name"
+                class="menu__label"
+            >
+                {{ sheetName }}
+            </div>
+            <!-- The scroll buttons serve a mouse resting over the anchored list. The phone
+                 sheet scrolls by touch and wheel, and its fade edges show there is more, so it
+                 opens without them: on an overflowing sheet they were a mount in its first
+                 frame and a row of its room. -->
+            <SelectScrollButton v-if="!sheet" direction="up" />
             <!-- The viewport is the scroll port AND the fade port: one element, so the
                  edge feather reads the SAME scroll state reka scrolls. Its inset and
                  the option corner derived from it are precompiled together in
@@ -214,7 +297,7 @@ const dock = useDockParticipation({
             >
                 <slot />
             </RekaSelectViewport>
-            <SelectScrollButton direction="down" />
+            <SelectScrollButton v-if="!sheet" direction="down" />
         </RekaSelectContent>
     </RekaSelectPortal>
 </template>

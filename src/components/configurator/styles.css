@@ -66,10 +66,14 @@
          * which makes the box's inline size independent of its CONTENTS — so its
          * min-content contribution is ZERO. In a definite track that is harmless; as a
          * flex item it is fatal, and `flex-shrink` collapses the whole studio to 0px with
-         * its controls intact and unpaintable. Same hazard, same cure, same reasoning as
-         * `demo/chassis/section/StorySection.vue` — `min()`-guarded so the floor can
-         * still fall below itself inside a phone-width column. */
-        min-inline-size: min(20rem, 100%);
+         * its controls intact and unpaintable. The floor is the box's own intrinsic size,
+         * which a flex row or a grid track sizes it from, and the column caps it, so it
+         * can still fall below itself inside a phone-width column. A floor in percent
+         * counted the shell's own margins as room, and ran past a column narrower than
+         * 20rem plus them. A grid track that sizes from content (`auto`, `1fr`) holds the
+         * floor even below 20rem: `minmax(0, 1fr)` gives it the column instead. */
+        contain-intrinsic-inline-size: 20rem;
+        max-inline-size: 100%;
     }
 
     .configurator > .configurator-presets,

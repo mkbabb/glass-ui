@@ -118,6 +118,13 @@ defineExpose(expose);
         contain-intrinsic-size: auto none;
     }
 
+    /* The ring rests clear at its place (`.focus-ring`), so focus tweens its ink. */
+    .constellation[role="button"] {
+        outline: 2px var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+
     .constellation[role="button"]:focus-visible {
         outline: 2px solid var(--focus-ring-color);
         outline-offset: 2px;
