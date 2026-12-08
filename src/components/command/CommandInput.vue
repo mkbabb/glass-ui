@@ -9,6 +9,7 @@ import type {
     ComboboxInputProps,
 } from "../_shared/selection";
 import { COMMAND_INPUT_REGISTER } from "./register";
+import { useCommandRanker } from "./rank";
 
 defineOptions({ name: "CommandInput", inheritAttrs: false });
 
@@ -29,6 +30,15 @@ const forwardedAttrs = computed(() => ({
    it sits in has closed, those writes wait: the query clears when the exit has finished
    and the input leaves with the plate, and a dialog reopened before then keeps the query
    it had. */
+/* While the palette ranks a query its rows are drawn out of DOM order, so the arrow keys
+   walk them as drawn here, before reka's own walk of the DOM. */
+const ranker = useCommandRanker();
+function step(event: KeyboardEvent): void {
+    if (event.isComposing || !ranker?.step(event)) return;
+    event.preventDefault();
+    event.stopPropagation();
+}
+
 const dialogRoot = injectDialogRootContext(null);
 const leaving = computed(() => (dialogRoot ? !dialogRoot.open.value : false));
 let held = false;
@@ -48,6 +58,7 @@ onBeforeUnmount(() => {
     <div
         data-slot="command-input-wrapper"
         :data-register="register"
+        @keydown.capture="step"
         :class="
             cn(
                 'command__input-wrapper',

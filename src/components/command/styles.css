@@ -192,6 +192,9 @@
         overflow: hidden;
         padding: 0.25rem;
         color: var(--foreground);
+        /* A column, so a ranked row's `order` places it among its group's rows. */
+        display: flex;
+        flex-direction: column;
     }
 
     .command__group-label {
@@ -199,6 +202,12 @@
         color: var(--muted-foreground);
         font-size: var(--dropdown-text-secondary);
         font-weight: 500;
+    }
+
+    /* The letters a query matched, marked where they are drawn (`rank.ts`). */
+    ::highlight(glass-command-match) {
+        color: var(--foreground);
+        background-color: color-mix(in oklab, var(--foreground) 16%, transparent);
     }
 
     /* `.command__item` carries NO geometry: the row register is `rowClass()`

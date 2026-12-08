@@ -1,9 +1,20 @@
 <script setup lang="ts">
-import { computed, useAttrs } from "vue";
+import {
+    type ComponentPublicInstance,
+    computed,
+    inject,
+    onBeforeUnmount,
+    onMounted,
+    onUpdated,
+    shallowRef,
+    useAttrs,
+    watch,
+} from "vue";
 import { ComboboxItem as RekaComboboxItem } from "reka-ui";
 import { cn } from "../_shared/class-names";
 import { rowClass } from "../_shared/menu/rowClass";
 import { fixedHostAttrs } from "../_shared/primitive";
+import { COMMAND_GROUP, drawnText, markLetters, type RankedRow, useCommandRanker } from "./rank";
 import type {
     ComboboxItemEmits,
     ComboboxItemProps,
@@ -22,6 +33,64 @@ const emit = defineEmits<ComboboxItemEmits>();
 const attrs = useAttrs();
 const forwardedAttrs = computed(() => fixedHostAttrs(attrs));
 
+/* The row in the palette's ranking: matched against its `textValue`, or its drawn text
+ * (its text with any `CommandShortcut` left out). A row the query does not match is hidden
+ * and disabled (so reka's keys pass it), a match takes its place by score, and its matched
+ * letters are marked where they are drawn: wherever the matched text appears in the drawn
+ * text, so a `textValue` equal to the label marks as the label does. */
+const ranker = useCommandRanker();
+const itemRef = shallowRef<ComponentPublicInstance>();
+const row: RankedRow = {
+    el: shallowRef(),
+    text: shallowRef(props.textValue ?? ""),
+    group: inject(COMMAND_GROUP, null),
+};
+const drawn = shallowRef("");
+function read(): void {
+    const el = itemRef.value?.$el as HTMLElement | undefined;
+    row.el.value = el instanceof HTMLElement ? el : undefined;
+    drawn.value = row.el.value ? drawnText(row.el.value) : "";
+    row.text.value = props.textValue ?? drawn.value.trim();
+}
+const unregister = ranker?.register(row);
+onMounted(read);
+onUpdated(read);
+const match = computed(() => ranker?.match(row));
+const unmatched = computed(() => match.value === null);
+const rank = computed(() => ranker?.rank(row));
+
+/* Reka memoizes the row's vnode on its own filter state, which the palette's ranking does
+ * not touch, so the rank is written on the element, not passed as an attr. */
+watch(
+    [rank, row.el],
+    ([order, el]) => {
+        if (!el) return;
+        if (order) el.style.order = String(order);
+        else el.style.removeProperty("order");
+    },
+    { flush: "post" },
+);
+
+let unmark = () => {};
+watch(
+    [match, row.el, drawn],
+    ([m, el]) => {
+        unmark();
+        unmark = () => {};
+        // Marks land on the drawn text where the matched text sits in it; a `textValue`
+        // the row does not draw marks nothing.
+        if (!m || !el) return;
+        const at = drawn.value.indexOf(row.text.value);
+        if (at < 0) return;
+        unmark = markLetters(el, at === 0 ? m.matches : m.matches.map((i) => i + at));
+    },
+    { flush: "post" },
+);
+onBeforeUnmount(() => {
+    unmark();
+    unregister?.();
+});
+
 type CommandSelectEvent = ComboboxItemEmits["select"][0];
 
 function handleSelect(event: CommandSelectEvent) {
@@ -38,10 +107,12 @@ function handleSelect(event: CommandSelectEvent) {
 
 <template>
     <RekaComboboxItem
+        v-show="!unmatched"
+        ref="itemRef"
         v-bind="forwardedAttrs"
         data-slot="command-item"
         :value="props.value"
-        :disabled="props.disabled"
+        :disabled="props.disabled || unmatched"
         :text-value="props.textValue"
         :class="cn('command__item', rowClass(), props.class)"
         @select="handleSelect"
