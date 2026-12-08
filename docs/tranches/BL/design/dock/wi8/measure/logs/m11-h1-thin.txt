@@ -1,0 +1,71 @@
+== p3-fold-ctl-ts-parent-dark.wi8.webkit.1440-fine-dark: 10 ms rows median 10 largest 20; thinned median 21 largest 30
+   position CHANGES  10 ms: pass | 20 ms: FAIL carriage held 0.81 RED (plate row 56)
+== p3-fold-ctl6-c360.wi8.webkit.360-coarse-light: 10 ms rows median 10 largest 29; thinned median 21 largest 43
+   position CHANGES  10 ms: pass | 20 ms: FAIL carriage held 3.31 RED (plate row 3)
+== p3-fold-seat-rm.wi8.webkit.1440-fine-light-rm: 10 ms rows median 10 largest 21; thinned median 20 largest 31
+   every clause passes both ways
+== p3-fold-transport-rm.wi8.webkit.1440-fine-light-rm: 10 ms rows median 10 largest 16; thinned median 21 largest 26
+   every clause passes both ways
+== p3-fold-vert-rm.wi8.webkit.1440-fine-light-rm: 10 ms rows median 10 largest 27; thinned median 20 largest 38
+   every clause passes both ways
+== p3-fold-wide-coarse.wi8.webkit.390-coarse-light: 10 ms rows median 11 largest 90; thinned median 21 largest 124
+   position CHANGES  10 ms: pass | 20 ms: FAIL carriage held 23.31 RED (plate row 34)
+   rate     CHANGES  10 ms: pass | 20 ms: FAIL L step 47.7% > 31.1% (f35, 84.0 ms) | under RU-196: 10 ms GREEN; 20 ms GREEN (rate, 47.7 px over 21 ms = 2.2714 px/ms against 31.1 px over 11 ms = 2.8273 px/ms)
+   rate     CHANGES  10 ms: pass | 20 ms: FAIL R step 47.7% > 31.1% (f35, 84.0 ms) | under RU-196: 10 ms GREEN; 20 ms GREEN (rate, 47.7 px over 21 ms = 2.2714 px/ms against 31.1 px over 11 ms = 2.8273 px/ms)
+   time     CHANGES  10 ms: FAIL first row 71 ms after outside (bound 34 ms) | 20 ms: pass | under RU-196: 10 ms RED (time, 71 against 34 is 37.0 ms off, past two intervals (22.0 ms)); 20 ms GREEN
+   time     CHANGES  10 ms: FAIL first row 78 ms after tap (bound 34 ms) | 20 ms: pass | under RU-196: 10 ms RED (time, 78 against 34 is 44.0 ms off, past two intervals (22.0 ms)); 20 ms GREEN
+   rate     CHANGES  10 ms: pass | 20 ms: FAIL a unit moves 11.30 px in the window's first row (seat#1 row 34) | under RU-196: 10 ms GREEN; 20 ms RED (rate, no numbers (judged as the judge read it))
+== p3-fold-wide-dark.wi8.webkit.1440-fine-dark: 10 ms rows median 10 largest 28; thinned median 20 largest 53
+   position CHANGES  10 ms: pass | 20 ms: FAIL carriage held 14.55 RED (plate row 12)
+== p3-region-fine.wi8.webkit.1440-fine-light: 10 ms rows median 10 largest 19; thinned median 20 largest 29
+   position same     10 ms: FAIL carriage held 15.00 RED (seat#3 row 165) | 20 ms: FAIL carriage held 15.00 RED (seat#3 row 83)
+   time     CHANGES  10 ms: pass | 20 ms: FAIL first row 325 ms after leave-open (bound 34 ms) | under RU-196: 10 ms GREEN; 20 ms RED (time, 325 against 34 is 291.0 ms off, past two intervals (40.0 ms))
+   position same     10 ms: FAIL leaving face summary moves 0.63 px in the first row (plate 0.64 px) | 20 ms: FAIL leaving face summary moves 0.63 px in the first row (plate 0.64 px)
+   rate     same     10 ms: FAIL a unit moves 15.00 px in the window's first row (seat#3 row 165) | 20 ms: FAIL a unit moves 15.00 px in the window's first row (seat#3 row 83) | under RU-196: 10 ms RED (rate, no numbers (judged as the judge read it)); 20 ms RED (rate, no numbers (judged as the judge read it))
+== p3-seatset-coarse.wi8.webkit.390-coarse-light: 10 ms rows median 10 largest 19; thinned median 20 largest 28
+   position CHANGES  10 ms: pass | 20 ms: FAIL carriage held 1.05 RED (plate row 3)
+   time     CHANGES  10 ms: pass | 20 ms: FAIL first row 83 ms after add (bound 34 ms) | under RU-196: 10 ms GREEN; 20 ms RED (time, 83 against 34 is 49.0 ms off, past two intervals (40.0 ms))
+   position CHANGES  10 ms: pass | 20 ms: FAIL leaving face full moves 0.82 px in the first row (plate 0.83 px)
+   position CHANGES  10 ms: FAIL two seats overlap by 2.56 px (seat#3 over seat#4 row 179) | 20 ms: pass
+== p3-seatset-fine.wi8.webkit.1440-fine-light: 10 ms rows median 10 largest 19; thinned median 20 largest 29
+   position CHANGES  10 ms: pass | 20 ms: FAIL carriage held 0.57 RED (plate row 11)
+   time     CHANGES  10 ms: pass | 20 ms: FAIL first row 367 ms after add (bound 34 ms) | under RU-196: 10 ms GREEN; 20 ms RED (time, 367 against 34 is 333.0 ms off, past two intervals (40.0 ms))
+   position CHANGES  10 ms: pass | 20 ms: FAIL leaving face full moves 0.76 px in the first row (plate 0.77 px)
+   position same     10 ms: FAIL two seats overlap by 3.82 px (seat#0 over seat#1 row 286) | 20 ms: FAIL two seats overlap by 3.82 px (seat#0 over seat#1 row 143)
+== p3-swap-color-coarse.wi8.webkit.390-coarse-light: 10 ms rows median 10 largest 20; thinned median 20 largest 39
+   position CHANGES  10 ms: pass | 20 ms: FAIL carriage held 0.57 RED (plate row 3)
+   rate     CHANGES  10 ms: pass | 20 ms: FAIL L last 0.45 px (5.6%, f46) | under RU-196: 10 ms GREEN; 20 ms RED (rate, no numbers (judged as the judge read it))
+   rate     CHANGES  10 ms: pass | 20 ms: FAIL R last 0.46 px (5.7%, f46) | under RU-196: 10 ms GREEN; 20 ms RED (rate, no numbers (judged as the judge read it))
+   position same     10 ms: FAIL leaving face full moves 0.55 px in the first row (plate 0.57 px) | 20 ms: FAIL leaving face full moves 0.92 px in the first row (plate 0.92 px)
+== p3-swap-color-fine.wi8.webkit.1440-fine-light: 10 ms rows median 10 largest 31; thinned median 20 largest 42
+   position CHANGES  10 ms: pass | 20 ms: FAIL carriage held 0.66 RED (plate row 37)
+   position same     10 ms: FAIL leaving face full moves 0.65 px in the first row (plate 0.66 px) | 20 ms: FAIL leaving face full moves 0.65 px in the first row (plate 0.66 px)
+== p3-swap-fold-during.wi8.webkit.1440-fine-light: 10 ms rows median 10 largest 16; thinned median 20 largest 29
+   position CHANGES  10 ms: pass | 20 ms: FAIL carriage held 1.91 RED (plate row 11)
+== p3-swap-layers-dark.wi8.webkit.1440-fine-dark: 10 ms rows median 10 largest 17; thinned median 20 largest 30
+   position CHANGES  10 ms: pass | 20 ms: FAIL carriage held 2.41 RED (plate row 11)
+   rate     CHANGES  10 ms: pass | 20 ms: FAIL R last 0.38 px (6.2%, f60) | under RU-196: 10 ms GREEN; 20 ms RED (rate, no numbers (judged as the judge read it))
+   time     CHANGES  10 ms: pass | 20 ms: FAIL no face showing for 21 ms (1 rows; bound 17 ms) | under RU-196: 10 ms GREEN; 20 ms printed (time, 21 against 17 is within two intervals (40.0 ms))
+== p3-swap-layers-fine.wi8.webkit.1440-fine-light: 10 ms rows median 10 largest 22; thinned median 20 largest 32
+   position CHANGES  10 ms: pass | 20 ms: FAIL carriage held 2.83 RED (plate row 11)
+   rate     CHANGES  10 ms: pass | 20 ms: FAIL L last 0.39 px (6.4%, f60) | under RU-196: 10 ms GREEN; 20 ms RED (rate, no numbers (judged as the judge read it))
+   rate     CHANGES  10 ms: pass | 20 ms: FAIL R last 0.39 px (6.4%, f60) | under RU-196: 10 ms GREEN; 20 ms RED (rate, no numbers (judged as the judge read it))
+== p3-swap-return-15.wi8.webkit.1440-fine-light: 10 ms rows median 10 largest 12; thinned median 21 largest 23
+   every clause passes both ways
+== p3-swap-return-30.wi8.webkit.1440-fine-light: 10 ms rows median 10 largest 15; thinned median 20 largest 26
+   position same     10 ms: FAIL leaving face full moves 0.64 px in the first row (plate 0.66 px) | 20 ms: FAIL leaving face full moves 1.22 px in the first row (plate 1.24 px)
+== p3-swap-return-60.wi8.webkit.1440-fine-light: 10 ms rows median 10 largest 18; thinned median 20 largest 28
+   every clause passes both ways
+== p3-swap-xf-coarse.wi8.webkit.390-coarse-light: 10 ms rows median 10 largest 13; thinned median 20 largest 23
+   position CHANGES  10 ms: pass | 20 ms: FAIL leaving face full moves 1.83 px in the first row (plate 1.85 px)
+== p3-swap-xf-dark.wi8.webkit.1440-fine-dark: 10 ms rows median 10 largest 16; thinned median 20 largest 30
+   position CHANGES  10 ms: pass | 20 ms: FAIL carriage held 0.66 RED (plate row 4)
+   position same     10 ms: FAIL leaving face full moves 0.64 px in the first row (plate 0.66 px) | 20 ms: FAIL leaving face full moves 1.11 px in the first row (plate 1.13 px)
+== p3-swap-xf-fine.wi8.webkit.1440-fine-light: 10 ms rows median 10 largest 17; thinned median 20 largest 28
+   position same     10 ms: FAIL leaving face full moves 0.62 px in the first row (plate 0.63 px) | 20 ms: FAIL leaving face full moves 2.16 px in the first row (plate 2.18 px)
+== p4-swap-layers-rtl-fine.wi8.webkit.1440-fine-light: 10 ms rows median 10 largest 19; thinned median 20 largest 30
+   position CHANGES  10 ms: pass | 20 ms: FAIL carriage held 2.02 RED (plate row 11)
+   rate     CHANGES  10 ms: pass | 20 ms: FAIL L last 0.39 px (6.4%, f60) | under RU-196: 10 ms GREEN; 20 ms RED (rate, no numbers (judged as the judge read it))
+   rate     CHANGES  10 ms: pass | 20 ms: FAIL R last 0.39 px (6.4%, f60) | under RU-196: 10 ms GREEN; 20 ms RED (rate, no numbers (judged as the judge read it))
+thin11: 22 cells; failing clause keys by class (both ways / verdict changed by thinning): position 25/17, rate 11/10, time 6/6, share 0/0
+thin11: the witness holds where position's changed count is 0

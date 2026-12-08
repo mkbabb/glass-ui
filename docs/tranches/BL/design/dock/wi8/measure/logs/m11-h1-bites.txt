@@ -1,0 +1,318 @@
+dark             chromium bites         | claimed clause: 2 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: dock-dark-in-light FAIL {"id": "dock-dark-in-light", "want": "0.7", "wantBlur": "saturate(1.3) brightness(1.14)", "target": "dock root", "plateFilter" (Chromium decides)
+    counted  - [position] +1: {"summary":{"cells":12,"ok":11,"fail":["dock-dark-in-light"]}} (Chromium decides)
+dark             webkit   bites         | claimed clause: 2 counted, 0 printed | 0 other added clause(s) apart | 4 reduced-transparency cell(s) not run in this engine
+    counted  - [position] +1: dock-dark-in-light FAIL {"id": "dock-dark-in-light", "want": "0.7", "wantBlur": "saturate(1.3) brightness(1.14)", "target": "dock root", "plateFilter" (no rows (a DOM cell): counts as position)
+    counted  - [position] +1: {"summary":{"cells":8,"ok":7,"fail":["dock-dark-in-light"]}} (no rows (a DOM cell): counts as position)
+facerule         chromium does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+facerule         webkit   does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+fill1            chromium NOT APPLIED: plant site not on the tip
+fill1            webkit   NOT APPLIED: plant site not on the tip
+g1-afterseat     chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"k2":{"seat":"home","opened":true,"openAtLeave":true,"foldAfterLeaveMs":6010.2,"pass":false}} (Chromium decides)
+g1-afterseat     webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"k2":{"seat":"home","opened":true,"openAtLeave":true,"foldAfterLeaveMs":6004,"pass":false}} (no rows (a DOM cell): counts as position)
+g1-frompress     chromium bites         | claimed clause: 4 counted, 0 printed | 2 other added clause(s) apart
+    counted  - [position] +1: × tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while th (Chromium decides)
+    counted  - [position] +1: × tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while th (Chromium decides)
+    counted  - [position] +1: FAIL  tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds whil (Chromium decides)
+    apart    - [position] +1: AssertionError: not before one linger from the lift: expected 'collapsed' to be 'hover' // Object.is equality (Chromium decides)
+    apart    - [position] +1: Tests  2 failed | 20 skipped (22) (Chromium decides)
+g1-lift          chromium bites         | claimed clause: 2 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"finger":{"how":"CDP touchStart/touchEnd","opened":true,"foldedWhileHeld":false,"lifted":{"open":true,"pinned":false,"focus":"w-pill-read","focusSumm (Chromium decides)
+    counted  - [position] +1: {"tapseat":{"foldAfterSeatTapMs":null,"end":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true} (Chromium decides)
+g1-lift          webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"tapseat":{"foldAfterSeatTapMs":null,"end":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true} (no rows (a DOM cell): counts as position)
+g1-linger        chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"k":{"seat":"search","opened":true,"openAtLeave":true,"foldAfterLeaveMs":3606.9,"pass":false}} (Chromium decides)
+g1-linger        webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"k":{"seat":"search","opened":true,"openAtLeave":true,"foldAfterLeaveMs":3604,"pass":false}} (no rows (a DOM cell): counts as position)
+g1-presshold     chromium bites         | claimed clause: 6 counted, 0 printed | 1 other added clause(s) apart
+    counted  - [position] +1: × tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while th (Chromium decides)
+    counted  - [position] +1: × tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while th (Chromium decides)
+    counted  - [position] +1: FAIL  tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds whil (Chromium decides)
+    apart    - [position] +1: Tests  2 failed | 20 skipped (22) (Chromium decides)
+g1-presshold     webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"finger":{"how":"dispatched pointerdown/pointerup, pointerType touch (WebKit 2287 has no held touch in Playwright)","restsFolded":true,"opened":true, (no rows (a DOM cell): counts as position)
+g10-rm           chromium bites         | claimed clause: 17 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-fold-pill-rm [time] +2: geometry moves on 36 frames (Chromium decides)
+    counted  p3-fold-pill-rm [time] +2: full fade 30 values over 224 ms (Chromium decides)
+    counted  p3-fold-pill-rm [time] +2: summary fade 30 values over 224 ms (Chromium decides)
+g10-rm           webkit   bites         | claimed clause: 18 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-fold-pill-rm [time] +4: geometry moves on 16 frames (time, no reading and bound to set the margin)
+    counted  p3-fold-pill-rm [time] +4: full fade 16 values over 249 ms (time, no reading and bound to set the margin)
+    counted  p3-fold-pill-rm [time] +4: summary fade 16 values over 249 ms (time, no reading and bound to set the margin)
+g12-scale        chromium bites         | claimed clause: 3 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +2: FAIL · no scale on .glass-dock or its regions · src/components/dock/styles/capsule.css: .glass-dock[data-capsule][data-morphing]:not(.vertical) > .doc (Chromium decides)
+    counted  - [position] +2: FAIL · --dock-morph-origin, --dock-size-scale, --dock-pane-shift, --dock-rest-t absent · src/components/dock/styles/capsule.css: --dock-morph-origin;  (Chromium decides)
+    counted  - [position] +2: FAIL · no rule of glass reads --dock-expanded-px, --dock-collapsed-px or --dock-plate-cross-px · src/components/dock/styles/capsule.css: --dock-expand (Chromium decides)
+g13-safe         chromium does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+g13-shown        chromium bites         | claimed clause: 3 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +2: w-seat-390 {"folded":{"open":false,"hiddenFaces":["dock-layer--full"],"rects":24,"outside":19,"worstPx":225,"where":["site 225.0px","Search 44.0px","s (Chromium decides)
+    counted  - [position] +1: w-ctl-390 {"folded":{"open":false,"hiddenFaces":["dock-layer--full"],"rects":18,"outside":15,"worstPx":156,"where":["Figure controls 156.0px","Filter  (Chromium decides)
+    counted  - [position] +2: daraksha-390 {"folded":{"open":false,"hiddenFaces":["dock-layer--full"],"rects":31,"outside":20,"worstPx":208,"where":["Page controls 208.0px","Picker (Chromium decides)
+g13-shown        webkit   bites         | claimed clause: 3 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +2: w-seat-390 {"folded":{"open":false,"hiddenFaces":["dock-layer--full"],"rects":24,"outside":19,"worstPx":225,"where":["site 225.0px","Search 44.0px","s (no rows (a DOM cell): counts as position)
+    counted  - [position] +1: w-ctl-390 {"folded":{"open":false,"hiddenFaces":["dock-layer--full"],"rects":18,"outside":15,"worstPx":156,"where":["Figure controls 156.0px","Filter  (no rows (a DOM cell): counts as position)
+    counted  - [position] +2: daraksha-390 {"folded":{"open":false,"hiddenFaces":["dock-layer--full"],"rects":31,"outside":20,"worstPx":208,"where":["Page controls 208.0px","Picker (no rows (a DOM cell): counts as position)
+g13-tabsvg       chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"pass":false} (Chromium decides)
+g13-tabsvg       webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"pass":false} (no rows (a DOM cell): counts as position)
+g13-trigseat     chromium bites         | claimed clause: 2 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"pass":false} (Chromium decides)
+    counted  - [position] +1: {"trig":{"1440 fine":{"trigger":[54.19,30.41],"seat":[40,40],"padInline":12,"tabPad":12,"pass":false},"390 coarse":{"trigger":[49.77,28],"seat":[44,44 (Chromium decides)
+g13-trigseat     webkit   bites         | claimed clause: 2 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"pass":false} (no rows (a DOM cell): counts as position)
+    counted  - [position] +1: {"trig":{"1440 fine":{"trigger":[54.19,30.39],"seat":[40,40],"padInline":12,"tabPad":12,"pass":false},"390 coarse":{"trigger":[49.77,28],"seat":[44,44 (no rows (a DOM cell): counts as position)
+g14-rmclock      chromium bites         | claimed clause: 2 counted, 0 printed | 2 other added clause(s) apart
+    counted  - [position] +1: × tests/components/custom/dock/GlassDock.motion-parity.test.ts > GlassDock isTransitioning — spring-settle source > settles an active morph immediatel (Chromium decides)
+    counted  - [position] +1: FAIL  tests/components/custom/dock/GlassDock.motion-parity.test.ts > GlassDock isTransitioning — spring-settle source > settles an active morph immedi (Chromium decides)
+    apart    - [position] +1: AssertionError: expected true to be false // Object.is equality (Chromium decides)
+    apart    - [position] +1: Tests  1 failed | 4 passed (5) (Chromium decides)
+g15-baked        chromium does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+g15-baked        webkit   does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+g15-onestep      chromium does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+g15-onestep      webkit   does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+g2-clock         chromium bites         | claimed clause: 3 counted, 0 printed | 4 other added clause(s) apart
+    counted  p3-fold-pill-fine [time] +1: summary fade lasts 55.6 ms interpolated (bound 66.7 ms) (Chromium decides)
+    counted  p3-fold-pill-fine [time] +1: full fade lasts 55.5 ms interpolated (bound 66.7 ms) (Chromium decides)
+    counted  p3-fold-pill-fine [time] +1: seat#0 fade lasts 55.5 ms interpolated (bound 66.7 ms) (+3) (Chromium decides)
+    apart    p3-fold-pill-fine [rate] +2: L from rest 15.4% > 0.8% at 5.7 ms (Chromium decides)
+    apart    p3-fold-pill-fine [rate] +2: L step 15.4% > 5.5% (f137, 5.7 ms) (Chromium decides)
+    apart    p3-fold-pill-fine [rate] +2: R from rest 15.4% > 0.8% at 5.7 ms (Chromium decides)
+g2-clock         webkit   bite printed  | claimed clause: 0 counted, 3 printed | 2 other added clause(s) apart
+    printed  p3-fold-pill-fine [time] +1: full fade lasts 64.3 ms interpolated (bound 66.7 ms) (time, 64.3 against 66.7, margin 34.0 ms)
+    printed  p3-fold-pill-fine [time] +2: seat#1 fade lasts 64.3 ms interpolated (bound 66.7 ms) (time, 64.3 against 66.7, margin 34.0 ms)
+    printed  p3-fold-pill-fine [time] +1: seat#2 fade lasts 64.3 ms interpolated (bound 66.7 ms) (+1) (time, 64.3 against 66.7, margin 34.0 ms)
+    apart    p3-fold-pill-fine [rate] +2: L from rest 16.0% > 6.6% at 18.0 ms (rate, 0.9412 px/ms against 0.7923)
+    apart    p3-fold-pill-fine [rate] +2: R from rest 16.0% > 6.6% at 18.0 ms (rate, 0.9412 px/ms against 0.7923)
+g2-curve         chromium bites         | claimed clause: 4 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-fold-flow-fine [position] +1: content 11.05 px outside the plate's curve (kid#0 row 82 (rest)) (Chromium decides)
+    counted  p3-swap-layers-fine [position] +1: content 11.05 px outside the plate's curve (kid#0 row 82 (rest)) (Chromium decides)
+    counted  p9-tall-dark [position] +1: content 11.05 px outside the plate's curve (kid#0 row 82 (rest)) (Chromium decides)
+g2-curve         webkit   bites         | claimed clause: 4 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-fold-flow-fine [position] +1: content 11.05 px outside the plate's curve (kid#0 row 38 (rest)) (position fail, counts at any interval (largest gap 20.0 ms))
+    counted  p3-swap-layers-fine [position] +1: content 11.05 px outside the plate's curve (kid#0 row 36 (rest)) (position fail, counts at any interval (largest gap 26.0 ms))
+    counted  p9-tall-dark [position] +1: content 11.05 px outside the plate's curve (kid#0 row 37 (rest)) (position fail, counts at any interval (largest gap 27.0 ms))
+g2-facehalf      chromium bites         | claimed clause: 3 counted, 0 printed | 18 other added clause(s) apart
+    counted  p3-fold-ctl-te-parent-coarse [time] +2: no face showing for 75 ms (10 rows; bound 17 ms) (Chromium decides)
+    counted  p3-fold-pill-fine [time] +2: no face showing for 75 ms (10 rows; bound 17 ms) (Chromium decides)
+    counted  p3-fold-rim-coarse [time] +2: no face showing for 75 ms (10 rows; bound 17 ms) (Chromium decides)
+    apart    p3-fold-ctl-te-parent-coarse [position] +1: opacity 0.44 in 60 Hz at summary f15 (Chromium decides)
+    apart    p3-fold-ctl-te-parent-coarse [time] +1: summary fade lasts 45.5 ms interpolated (bound 66.7 ms) (Chromium decides)
+    apart    p3-fold-ctl-te-parent-coarse [position] +1: opacity 0.45 in 60 Hz at full f125 (Chromium decides)
+g2-facehalf      webkit   bites         | claimed clause: 3 counted, 0 printed | 18 other added clause(s) apart
+    counted  p3-fold-ctl-te-parent-coarse [time] +4: no face showing for 67 ms (4 rows; bound 17 ms) (time, 67.0 against 17.0, margin 34.0 ms)
+    counted  p3-fold-pill-fine [time] +4: no face showing for 79 ms (5 rows; bound 17 ms) (time, 79.0 against 17.0, margin 34.0 ms)
+    counted  p3-fold-rim-coarse [time] +4: no face showing for 67 ms (4 rows; bound 17 ms) (time, 67.0 against 17.0, margin 34.0 ms)
+    apart    p3-fold-ctl-te-parent-coarse [position] +2: opacity 0.45 in 60 Hz at summary f6 (position fail, counts at any interval (largest gap 19.0 ms))
+    apart    p3-fold-ctl-te-parent-coarse [time] +2: summary fade lasts 45.3 ms interpolated (bound 66.7 ms) (time, 45.3 against 66.7, margin 34.0 ms)
+    apart    p3-fold-ctl-te-parent-coarse [position] +2: opacity 0.42 in 60 Hz at full f55 (position fail, counts at any interval (largest gap 19.0 ms))
+g2-lane          chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: lane10: 2 files, 2 RED (Chromium decides)
+g2-lane          webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: lane10: 2 files, 2 RED (no rows (a DOM cell): counts as position)
+g2-nocut         chromium bites         | claimed clause: 2 counted, 0 printed | 3 other added clause(s) apart
+    counted  p3-fold-outlet-fine [position] +2: a region's clip is off its lane in 114 region-rows, up to 252.00 px (persistent f137) (Chromium decides)
+    counted  p3-region-fine [position] +4: a region's clip is off its lane in 72 region-rows, up to 53.97 px (pend f573) (Chromium decides)
+    apart    p3-fold-outlet-fine [position] +1: regions overlap in 15 unit-rows, up to 39.5 px (pend×seat#3 f44) (Chromium decides)
+    apart    p3-fold-outlet-fine [position] +1: regions overlap in 12 unit-rows, up to 25.9 px (persistent×seat#0 f147) (Chromium decides)
+    apart    p3-region-fine [position] +3: regions overlap in 5 unit-rows, up to 22.3 px (pend×seat#3 f333) (Chromium decides)
+g2-nocut         webkit   bites         | claimed clause: 2 counted, 0 printed | 3 other added clause(s) apart
+    counted  p3-fold-outlet-fine [position] +4: a region's clip is off its lane in 54 region-rows, up to 252.00 px (persistent f78) (position fail, counts at any interval (largest gap 20.0 ms))
+    counted  p3-region-fine [position] +8: a region's clip is off its lane in 32 region-rows, up to 53.92 px (pend f260) (position fail, counts at any interval (largest gap 21.0 ms))
+    apart    p3-fold-outlet-fine [position] +2: regions overlap in 7 unit-rows, up to 39.9 px (pend×seat#3 f21) (position fail, counts at any interval (largest gap 20.0 ms))
+    apart    p3-fold-outlet-fine [position] +2: regions overlap in 6 unit-rows, up to 23.3 px (persistent×seat#0 f82) (position fail, counts at any interval (largest gap 20.0 ms))
+    apart    p3-region-fine [position] +6: regions overlap in 3 unit-rows, up to 21.3 px (pend×seat#3 f152) (position fail, counts at any interval (largest gap 21.0 ms))
+g2-rim           chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-fold-rim-fine [position] +1: rim 72.00 px off the plate's edge (Chromium decides)
+g2-rim           webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-fold-rim-fine [position] +2: rim 72.00 px off the plate's edge (position fail, counts at any interval (largest gap 21.0 ms))
+g2-touch         chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-fold-transport-coarse [position] +1: keyframes's transport is folded under touch (glass-dock horizontal shape-pill collapsed) (Chromium decides)
+g2-touch         webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-fold-transport-coarse [position] +2: keyframes's transport is folded under touch (glass-dock horizontal shape-pill collapsed) (position fail, counts at any interval (largest gap 20.0 ms))
+g3-hold          chromium bites         | claimed clause: 6 counted, 0 printed | 8 other added clause(s) apart
+    counted  p3-rev-fold-25-ptr [time] +1: L reverses 93 ms after reverse-25 (bound 26 ms; 12 rows against 4, largest row gap 1.4 rows) (Chromium decides)
+    counted  p3-rev-fold-25-ptr [time] +1: R reverses 93 ms after reverse-25 (bound 26 ms; 12 rows against 4, largest row gap 1.4 rows) (Chromium decides)
+    counted  p3-rev-fold-50-ptr [time] +1: L reverses 96 ms after reverse-50 (bound 27 ms; 13 rows against 4, largest row gap 1.2 rows) (Chromium decides)
+    apart    p3-rev-fold-25-ptr [position] +1: a region's clip is off its lane in 12 region-rows, up to 72.00 px (layers f149) (Chromium decides)
+    apart    p3-rev-fold-25-ptr [position] +1: content 72.0 px outside the plate (layers f149) (Chromium decides)
+    apart    p3-rev-fold-50-ptr [position] +1: L leaves its path 90 ms after reverse-50 (Chromium decides)
+g3-hold          webkit   bites         | claimed clause: 6 counted, 0 printed | 6 other added clause(s) apart
+    counted  p3-rev-fold-25-ptr [time] +1: L reverses 99 ms after reverse-25 (bound 45 ms; 6 rows against 3, largest row gap 1.2 rows) (time, 99.0 against 45.0, margin 34.0 ms)
+    counted  p3-rev-fold-25-ptr [time] +1: R reverses 99 ms after reverse-25 (bound 45 ms; 6 rows against 3, largest row gap 1.2 rows) (time, 99.0 against 45.0, margin 34.0 ms)
+    counted  p3-rev-fold-50-ptr [time] +1: L reverses 83 ms after reverse-50 (bound 35 ms; 5 rows against 3, largest row gap 1.1 rows) (time, 83.0 against 35.0, margin 34.0 ms)
+    apart    p3-rev-fold-25-ptr [position] +1: a region's clip is off its lane in 6 region-rows, up to 72.01 px (layers f70) (position fail, counts at any interval (largest gap 25.0 ms))
+    apart    p3-rev-fold-25-ptr [position] +1: content 72.0 px outside the plate (layers f70) (position fail, counts at any interval (largest gap 25.0 ms))
+    apart    p3-rev-fold-50-ptr [position] +1: a region's clip is off its lane in 5 region-rows, up to 72.01 px (layers f71) (position fail, counts at any interval (largest gap 35.0 ms))
+g3-return        chromium does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+g3-return        webkit   does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+g4-ghost         chromium bites         | claimed clause: 2 counted, 0 printed | 6 other added clause(s) apart
+    counted  p3-seatset-coarse [position] +1: p3-seatset-coarse.wi8.chromium.390-coarse-light | ink overlap 13.56 RED (seat#3 glyph over seat#4 glyph, row 255) [1281 glyph readings] | carriage hel (Chromium decides)
+    counted  p3-seatset-fine [position] +1: p3-seatset-fine.wi8.chromium.1440-fine-light | ink overlap 14.93 RED (seat#5 glyph over seat#1 glyph, row 356) [1764 glyph readings] | carriage held 0 (Chromium decides)
+    apart    p3-seatset-coarse [position] +1: joining seat steps 1.00 in 16.7 ms (Chromium decides)
+    apart    p3-seatset-coarse [position] +1: joining seat cut in 1 rows (Chromium decides)
+    apart    p3-seatset-coarse [position] +1: joining seat fade out 8ms (bound 75 ms) (Chromium decides)
+g4-ghost         webkit   bites         | claimed clause: 2 counted, 0 printed | 6 other added clause(s) apart
+    counted  p3-seatset-coarse [position] +1: p3-seatset-coarse.wi8.webkit.390-coarse-light | ink overlap 13.59 RED (seat#3 glyph over seat#4 glyph, row 112) [569 glyph readings] | carriage held 0 (position fail, counts at any interval (largest gap 19.0 ms))
+    counted  p3-seatset-fine [position] +1: p3-seatset-fine.wi8.webkit.1440-fine-light | ink overlap 14.91 RED (seat#5 glyph over seat#1 glyph, row 182) [880 glyph readings] | carriage held 0.00 (position fail, counts at any interval (largest gap 20.0 ms))
+    apart    p3-seatset-coarse [position] +1: joining seat steps 1.00 in 16.7 ms (position fail, counts at any interval (largest gap 19.0 ms))
+    apart    p3-seatset-coarse [position] +1: joining seat cut in 1 rows (position fail, counts at any interval (largest gap 19.0 ms))
+    apart    p3-seatset-coarse [position] +1: joining seat fade out 18ms (bound 75 ms) (position fail, counts at any interval (largest gap 19.0 ms))
+g4-openseat      chromium bites         | claimed clause: 3 counted, 0 printed | 2 other added clause(s) apart
+    counted  - [position] +1: o427 w-seat: largest width change 96.00 px (w-seat-read after w-seat-search) over 5 choices -> FAIL (Chromium decides)
+    counted  - [position] +1: o427 w-ha: largest width change 39.61 px (w-ha-home after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL (Chromium decides)
+    counted  - [position] +1: o427 w-ha&chev=ha: largest width change 39.61 px (w-ha-home after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL (Chromium decides)
+    apart    p3-seat-fine [rate] +1: a unit moves 96.00 px in the window's first row (seat#0 row 143) (Chromium decides)
+    apart    p3-seat-fine [position] +1: a change of open seat moves a box 96.00 px in one row (seat#1 width, row 237) (Chromium decides)
+g4-openseat      webkit   bites         | claimed clause: 3 counted, 0 printed | 2 other added clause(s) apart
+    counted  - [position] +1: o427 w-seat: largest width change 96.00 px (w-seat-read after w-seat-search) over 5 choices -> FAIL (no rows (a DOM cell): counts as position)
+    counted  - [position] +1: o427 w-ha: largest width change 39.61 px (w-ha-home after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL (no rows (a DOM cell): counts as position)
+    counted  - [position] +1: o427 w-ha&chev=ha: largest width change 39.61 px (w-ha-home after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL (no rows (a DOM cell): counts as position)
+    apart    p3-seat-fine [rate] +2: a unit moves 96.00 px in the window's first row (seat#0 row 65) (rate, no bound)
+    apart    p3-seat-fine [position] +2: a change of open seat moves a box 96.00 px in one row (seat#1 width, row 108) (position fail, counts at any interval (largest gap 24.0 ms))
+g4-scroll        chromium bites         | claimed clause: 3 counted, 0 printed | 1 other added clause(s) apart
+    counted  p3-seat-long-coarse [rate] +6: far: seat#5 from rest 3.4% > 1.8% (Chromium decides)
+    counted  p3-seat-long-coarse [rate] +6: twice: seat#5 from rest 3.2% > 1.7% (Chromium decides)
+    counted  p3-seat-long-coarse [position] +1: content 3.30 px outside the plate's curve (seat#2 row 220 (rest)) (Chromium decides)
+    apart    p3-seat-long-coarse [position] +1: at open rest: row 414: a run that does not fit rests 326.0 px wide in a room of 374 (Chromium decides)
+g4-scroll        webkit   bites         | claimed clause: 3 counted, 2 printed | 1 other added clause(s) apart
+    counted  p3-seat-long-coarse [rate] +3: far: seat#2 last 8.00 px (rate, no bound)
+    counted  p3-seat-long-coarse [rate] +3: twice: seat#2 last 2.00 px (rate, no bound)
+    counted  p3-seat-long-coarse [position] +2: content 3.30 px outside the plate's curve (seat#3 row 102 (rest)) (position fail, counts at any interval (largest gap 22.0 ms))
+    printed  p3-seat-long-coarse [rate] +9: far: seat#2 from rest 7.4% > 5.9% (rate, 0.1176 px/ms against 0.7083)
+    printed  p3-seat-long-coarse [rate] +9: twice: seat#2 from rest 8.9% > 5.3% (rate, 0.1176 px/ms against 0.6363)
+    apart    p3-seat-long-coarse [position] +2: at open rest: row 186: a run that does not fit rests 326.0 px wide in a room of 374 (position fail, counts at any interval (largest gap 22.0 ms))
+g4-snap2         chromium bites         | claimed clause: 4 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-seat-long-coarse [rate] +3: neighbour: seat#2 step 100.0% > 7.4% (Chromium decides)
+    counted  p3-seat-long-coarse [rate] +3: neighbour: seat#2 last 8.99 px (Chromium decides)
+    counted  p3-seat-long-coarse [rate] +6: twice: seat#5 last 14.99 px (Chromium decides)
+g4-snap2         webkit   bites         | claimed clause: 3 counted, 1 printed | 0 other added clause(s) apart
+    counted  p3-seat-long-coarse [rate] +6: neighbour: seat#2 last 8.97 px (rate, no bound)
+    counted  p3-seat-long-coarse [rate] +12: twice: seat#5 last 2.85 px (rate, no bound)
+    counted  p3-seat-coarse [position] +2: at open rest: row 136: a run that fits shows 4 of 5 seats whole (partial [31]) (+3 rests) (position fail, counts at any interval (largest gap 21.0 ms))
+    printed  p3-seat-long-coarse [rate] +6: neighbour: seat#2 step 100.0% > 16.3% (rate, 0.1176 px/ms against 1.9568)
+g6-flow          chromium bites         | claimed clause: 2 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-hover-fine [position] +1: FAIL p3-hover-fine.wi8.chromium.1440-fine-light.rows.json: rows 1097, largest box change 24.03 px (seat#1 row 1052), folded rows 0 (Chromium decides)
+    counted  p4-hover-390 [position] +1: FAIL p4-hover-390.wi8.chromium.390-fine-light.rows.json: rows 1088, largest box change 24.00 px (seat#0 row 133), folded rows 0 (Chromium decides)
+g6-flow          webkit   bites         | claimed clause: 4 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-hover-fine [position] +1: FAIL p3-hover-fine.wi8.chromium.1440-fine-light.rows.json: rows 1097, largest box change 24.03 px (seat#1 row 1052), folded rows 0 (position fail, counts at any interval (largest gap 27.0 ms))
+    counted  p3-hover-fine [position] +1: FAIL p3-hover-fine.wi8.webkit.1440-fine-light.rows.json: rows 531, largest box change 24.03 px (seat#2 row 436), folded rows 0 (position fail, counts at any interval (largest gap 27.0 ms))
+    counted  p4-hover-390 [position] +1: FAIL p4-hover-390.wi8.chromium.390-fine-light.rows.json: rows 1088, largest box change 24.00 px (seat#0 row 133), folded rows 0 (position fail, counts at any interval (largest gap 26.0 ms))
+g6-overflow      chromium does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+g6-overflow      webkit   does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+g7-provide       chromium does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+g7-provide       webkit   does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+g8-exempt        chromium bites         | claimed clause: 3 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: cell menu-mouse FAIL (Chromium decides)
+    counted  - [position] +1: cell select-mouse FAIL (Chromium decides)
+    counted  - [position] +1: cell popover-mouse FAIL (Chromium decides)
+g8-exempt        webkit   bites         | claimed clause: 3 counted, 0 printed | 1 other added clause(s) apart
+    counted  - [position] +1: cell menu-mouse FAIL (no rows (a DOM cell): counts as position)
+    counted  - [position] +1: cell select-mouse FAIL (no rows (a DOM cell): counts as position)
+    counted  - [position] +1: cell popover-mouse FAIL (no rows (a DOM cell): counts as position)
+    apart    - [position] +1: {"pass":false} (no rows (a DOM cell): counts as position)
+g8-hold          chromium bites         | claimed clause: 2 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"menu-outside":{"opened":true,"foldMs":null,"after":{"open":true,"focus":"BODY","focusInert":false,"focusSummary":false,"overlay":false}}} (Chromium decides)
+    counted  - [position] +1: {"hover-outside":{"opened":true,"foldMs":null,"after":{"open":true,"focus":"BODY","focusInert":false,"focusSummary":false,"overlay":false}}} (Chromium decides)
+g8-hold          webkit   bites         | claimed clause: 2 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"menu-outside":{"opened":true,"foldMs":null,"after":{"open":true,"focus":"BODY","focusInert":false,"focusSummary":false,"overlay":false}}} (no rows (a DOM cell): counts as position)
+    counted  - [position] +1: {"hover-outside":{"opened":true,"foldMs":null,"after":{"open":true,"focus":"BODY","focusInert":false,"focusSummary":false,"overlay":false}}} (no rows (a DOM cell): counts as position)
+g8-nohold        chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"menu":{"restsFolded":true,"opened":true,"menuOpened":true,"after72s":{"dockOpen":false,"menuOpen":false},"pass":false}} (Chromium decides)
+g8-nohold        webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"menu":{"restsFolded":true,"opened":true,"menuOpened":true,"after72s":{"dockOpen":false,"menuOpen":false},"pass":false}} (no rows (a DOM cell): counts as position)
+g9-scope         chromium bites         | claimed clause: 2 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-fold-pill-fine [position] +1: p3-fold-pill-fine chromium 1440-fine-light: sample interval 7.70 ms (237 rows) | op60 0.23 at summary f34, shortest fade 74.7 ms | op60 0.25 at full f (Chromium decides)
+    counted  p9-tiers-fine [position] +1: p9-tiers-fine chromium 1440-fine-light: sample interval 7.50 ms (244 rows) | op60 0.25 at summary f38, shortest fade 73.4 ms | op60 0.22 at full f145, (Chromium decides)
+g9-scope         webkit   bites         | claimed clause: 4 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-fold-pill-fine [position] +1: p3-fold-pill-fine chromium 1440-fine-light: sample interval 7.70 ms (237 rows) | op60 0.23 at summary f34, shortest fade 74.7 ms | op60 0.25 at full f (position fail, counts at any interval (largest gap 22.0 ms))
+    counted  p9-tiers-fine [position] +1: p9-tiers-fine chromium 1440-fine-light: sample interval 7.50 ms (244 rows) | op60 0.25 at summary f38, shortest fade 73.4 ms | op60 0.22 at full f145, (position fail, counts at any interval (largest gap 20.0 ms))
+    counted  p3-fold-pill-fine [position] +1: p3-fold-pill-fine webkit 1440-fine-light: sample interval 17.00 ms (126 rows) | op60 0.25 at summary f18, shortest fade 81.5 ms | op60 0.24 at full f8 (position fail, counts at any interval (largest gap 22.0 ms))
+g9-three         chromium bites         | claimed clause: 2 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-fold-pill-fine [position] +1: p3-fold-pill-fine chromium 1440-fine-light: sample interval 7.70 ms (242 rows) | op60 0.23 at summary f35, shortest fade 76.2 ms | op60 0.24 at full f (Chromium decides)
+    counted  p9-tiers-fine [position] +1: p9-tiers-fine chromium 1440-fine-light: sample interval 7.70 ms (243 rows) | op60 0.24 at summary f38, shortest fade 74.2 ms | op60 0.25 at full f144, (Chromium decides)
+g9-three         webkit   bites         | claimed clause: 4 counted, 0 printed | 0 other added clause(s) apart
+    counted  p3-fold-pill-fine [position] +1: p3-fold-pill-fine chromium 1440-fine-light: sample interval 7.70 ms (242 rows) | op60 0.23 at summary f35, shortest fade 76.2 ms | op60 0.24 at full f (position fail, counts at any interval (largest gap 23.0 ms))
+    counted  p9-tiers-fine [position] +1: p9-tiers-fine chromium 1440-fine-light: sample interval 7.70 ms (243 rows) | op60 0.24 at summary f38, shortest fade 74.2 ms | op60 0.25 at full f144, (position fail, counts at any interval (largest gap 24.0 ms))
+    counted  p3-fold-pill-fine [position] +1: p3-fold-pill-fine webkit 1440-fine-light: sample interval 16.00 ms (125 rows) | op60 0.25 at summary f18, shortest fade 81.6 ms | op60 0.25 at full f8 (position fail, counts at any interval (largest gap 23.0 ms))
+hc3              chromium does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+hc3              webkit   does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+hc6              chromium bites         | claimed clause: 14 counted, 0 printed | 2 other added clause(s) apart
+    counted  - [position] +1: × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a dropdown opened  (Chromium decides)
+    counted  - [position] +1: × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened f (Chromium decides)
+    counted  - [position] +1: × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > an expand opens no (Chromium decides)
+    apart    - [position] +7: AssertionError: expected true to be false // Object.is equality (Chromium decides)
+    apart    - [position] +1: Tests  7 failed | 1 passed (8) (Chromium decides)
+hc6              webkit   does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+iconword         chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"pass":false} (Chromium decides)
+iconword         webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: {"pass":false} (no rows (a DOM cell): counts as position)
+mark             chromium bites         | claimed clause: 4 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [share] +1: mark demo rail -> Substrates: travel 48 px over 46 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 7.13 px (1 (Chromium decides)
+    counted  - [share] +1: mark demo rail -> Forms: travel 96 px over 73 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 25.45 px (26.5  (Chromium decides)
+    counted  - [share] +1: mark w-std -> w-std-library: travel 0 px over 114 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 0 px (- %), (Chromium decides)
+mark             webkit   bites         | claimed clause: 4 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [share] +1: mark demo rail -> Substrates: travel 48 px over 51 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 5.07 px (1 (no rows (a DOM cell): counts as position)
+    counted  - [share] +1: mark demo rail -> Forms: travel 96 px over 52 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 10.48 px (10.9  (no rows (a DOM cell): counts as position)
+    counted  - [share] +1: mark w-std -> w-std-library: travel 0 px over 55 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 0 px (- %),  (no rows (a DOM cell): counts as position)
+ru127-hold       chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: rail w-arail (hover: none true): rest open 68.0x280.0 | collapse() open 68.0x280.0 | expand() open 68.0x280.0 | 6.5 s later open 68.0x280.0; want open (Chromium decides)
+ru127-hold       webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: rail w-arail (hover: none true): rest open 68.0x280.0 | collapse() open 68.0x280.0 | expand() open 68.0x280.0 | 6.5 s later open 68.0x280.0; want open (no rows (a DOM cell): counts as position)
+ru140-out        chromium does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+ru140-out        webkit   does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+s3-moresel       chromium bites         | claimed clause: 3 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: static-more want 0 level 0.3 FAIL (Chromium decides)
+    counted  - [position] +1: static-more-dark want 0 level 0.3 FAIL (Chromium decides)
+    counted  - [position] +1: level10: {"cells":14,"ok":12,"fail":["static-more","static-more-dark"]} (Chromium decides)
+s3-moresel       webkit   bites         | claimed clause: 3 counted, 0 printed | 0 other added clause(s) apart | 4 reduced-transparency cell(s) not run in this engine
+    counted  - [position] +1: static-more want 0 level 0.3 FAIL (no rows (a DOM cell): counts as position)
+    counted  - [position] +1: static-more-dark want 0 level 0.3 FAIL (no rows (a DOM cell): counts as position)
+    counted  - [position] +1: level10: {"cells":10,"ok":8,"fail":["static-more","static-more-dark"]} (no rows (a DOM cell): counts as position)
+s3-nodark        chromium bites         | claimed clause: 4 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: dark FAIL {"id": "dark", "want": "0.7", "wantBlur": "saturate(1.3) brightness(1.14)", "target": "dock root", "plateFilter": "blur(16px) saturate(1.3)  (Chromium decides)
+    counted  - [position] +1: dock-dark-in-light FAIL {"id": "dock-dark-in-light", "want": "0.7", "wantBlur": "saturate(1.3) brightness(1.14)", "target": "dock root", "plateFilter" (Chromium decides)
+    counted  - [position] +1: recipe-dark FAIL {"id": "recipe-dark", "want": "0.7", "wantBlur": null, "target": "recipe plate", "plateFilter": "blur(16px) saturate(1.3) brightness( (Chromium decides)
+s3-nodark        webkit   bites         | claimed clause: 4 counted, 0 printed | 0 other added clause(s) apart | 4 reduced-transparency cell(s) not run in this engine
+    counted  - [position] +1: dark FAIL {"id": "dark", "want": "0.7", "wantBlur": "saturate(1.3) brightness(1.14)", "target": "dock root", "plateFilter": "blur(16px) saturate(1.3)  (no rows (a DOM cell): counts as position)
+    counted  - [position] +1: dock-dark-in-light FAIL {"id": "dock-dark-in-light", "want": "0.7", "wantBlur": "saturate(1.3) brightness(1.14)", "target": "dock root", "plateFilter" (no rows (a DOM cell): counts as position)
+    counted  - [position] +1: recipe-dark FAIL {"id": "recipe-dark", "want": "0.7", "wantBlur": null, "target": "recipe plate", "plateFilter": "blur(16px) saturate(1.3) brightness( (no rows (a DOM cell): counts as position)
+s4-cureqhover    chromium does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+s4-cureqhover    webkit   does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+s4-toggle08      chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: summary {"fail":["toggle light","toggle dark"]} (Chromium decides)
+s4-toggle08      webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: summary {"fail":["w-segpair light folded","toggle light","toggle dark"]} (no rows (a DOM cell): counts as position)
+s5-ctlglyph      chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: summary {"trigger":{"reads":12,"fail":[]},"tab seat":{"reads":6,"fail":[]},"controls glyph":{"reads":2,"fail":["1440  x/22","390  x/22"]}} (Chromium decides)
+s5-ctlglyph      webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: summary {"trigger":{"reads":12,"fail":[]},"tab seat":{"reads":6,"fail":[]},"controls glyph":{"reads":2,"fail":["1440  x/22","390  x/22"]}} (no rows (a DOM cell): counts as position)
+s5-tab38         chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: summary {"trigger":{"reads":12,"fail":[]},"tab seat":{"reads":6,"fail":["Home 1440  x38.59/40","Image 1440  x38.59/40","Picture 1440  x38.59/40","Home (Chromium decides)
+s5-tab38         webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: summary {"trigger":{"reads":12,"fail":[]},"tab seat":{"reads":6,"fail":["Home 1440  x38.59/40","Image 1440  x38.59/40","Picture 1440  x38.59/40","Home (no rows (a DOM cell): counts as position)
+s5-trigrun       chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: summary {"trigger":{"reads":12,"fail":["w-trigr-h-start 1440 persistent 66.23x35.91/40","w-trigr-h-end 1440 persistent-end 63.02x35.91/40","w-trigr-v- (Chromium decides)
+s5-trigrun       webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: summary {"trigger":{"reads":12,"fail":["w-trigr-h-start 1440 persistent 66.25x35.89/40","w-trigr-h-end 1440 persistent-end 63.03x35.89/40","w-trigr-v- (no rows (a DOM cell): counts as position)
+s6-nogate        chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  p9-press-fine [position] +1: FAIL p9-press-fine.wi8.chromium.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 569 to the lift; largest box change 2 (Chromium decides)
+s6-nogate        webkit   bites         | claimed clause: 2 counted, 0 printed | 0 other added clause(s) apart
+    counted  p9-press-fine [position] +1: FAIL p9-press-fine.wi8.chromium.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 569 to the lift; largest box change 2 (position fail, counts at any interval (largest gap 31.0 ms))
+    counted  p9-press-fine [position] +1: FAIL p9-press-fine.wi8.webkit.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 278 to the lift; largest box change 217 (position fail, counts at any interval (largest gap 31.0 ms))
+s6-words         chromium bites         | claimed clause: 2 counted, 0 printed | 0 other added clause(s) apart
+    counted  p6-words-fine [position] +1: p6-words-fine.wi8.chromium.1440-fine-light | ink overlap 21.88 RED (seat#1 glyph over seat#2 glyph, row 53) [1488 glyph readings] | carriage held 0.33 (Chromium decides)
+    counted  p6-words-fine [position] +1: two seats overlap by 85.00 px (seat#1 over seat#2 row 47) (Chromium decides)
+s6-words         webkit   bites         | claimed clause: 2 counted, 0 printed | 0 other added clause(s) apart
+    counted  p6-words-fine [position] +1: p6-words-fine.wi8.webkit.1440-fine-light | ink overlap 19.52 RED (seat#1 glyph over seat#2 glyph, row 27) [714 glyph readings] | carriage held 0.33 GR (position fail, counts at any interval (largest gap 20.0 ms))
+    counted  p6-words-fine [position] +1: two seats overlap by 85.00 px (seat#1 over seat#2 row 23) (position fail, counts at any interval (largest gap 20.0 ms))
+touchcure        chromium does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+touchcure        webkit   does not bite | claimed clause: 0 counted, 0 printed | 0 other added clause(s) apart
+xf-outguard      chromium bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: xfout: rest host 59.56 px, reserve auto (faces 42, 187); to long: host 204.95..204.95 over 119 frames, reserve auto | to short: host 59.56..59.56 over (Chromium decides)
+xf-outguard      webkit   bites         | claimed clause: 1 counted, 0 printed | 0 other added clause(s) apart
+    counted  - [position] +1: xfout: rest host 59.56 px, reserve auto (faces 42, 187); to long: host 204.95..204.95 over 56 frames, reserve auto | to short: host 59.56..59.56 over  (no rows (a DOM cell): counts as position)
