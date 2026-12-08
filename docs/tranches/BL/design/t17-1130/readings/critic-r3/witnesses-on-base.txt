@@ -1,0 +1,625 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/critic3
+
+ ❯ tests/components/custom/constellation/Constellation.lifecycle.test.ts (3 tests | 3 failed) 31ms
+   × a pause that lands while a new count fades in draws on in held frames until it lands 24ms
+   × a new link eases in over painted frames (under reduced motion) 4ms
+   × a new link eases in over painted frames (while paused) 3ms
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts (11 tests | 10 failed) 124ms
+     × pause holds every node where it is and resume runs on with no jump 18ms
+     × a theme change repaints a paused field without running it 6ms
+     × resume does not thaw a freeze 2ms
+     × link, warpOnClick, gravityWell, pinned and freeze change the running field with no remount 5ms
+     × a new count fades the field out, replaces it and fades it in, with no frame at a cut 17ms
+     × a new seed is replaced the same way; under reduced motion the fade is kept, shorter 7ms
+     × a new link and a new opacity ceiling ease in over frames (with motion) 5ms
+     × a new link and a new opacity ceiling ease in over frames (under reduced motion) 4ms
+     × a new link and a new opacity ceiling ease in over frames (while paused) 3ms
+     × a pause that lands while a new seed fades in leaves the field settling, so its held frames finish it 3ms
+ ❯ tests/components/text-mark/text-mark.test.ts (0 test)
+stderr | tests/components/custom/blob/blob-config-ease.test.ts > steps the ease before each frame, shorter under reduced motion, and settles only once it lands
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+stderr | tests/components/custom/blob/blob-config-ease.test.ts > under reduced motion, draws on while a satellite fades, then settles
+[Vue warn]: onUnmounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement.
+
+ ❯ tests/components/custom/blob/blob-config-ease.test.ts (5 tests | 5 failed) 28ms
+   × eases the config the renderer reads to a new one, and wakes the loop for it 16ms
+   × steps the ease before each frame, shorter under reduced motion, and settles only once it lands 5ms
+   × merges a satellite past a new count into the body before it goes, and emerges one added 3ms
+   × on a clock that does not run, fades a satellite out where it stands and one added in 1ms
+   × under reduced motion, draws on while a satellite fades, then settles 2ms
+ ❯ tests/composables/useScrollProgress.test.ts (4 tests | 4 failed) 20ms
+     × reads the scroller's own scroll as 0..1, on each scroll 14ms
+     × is 0 while the scroller does not overflow, and re-reads when its content grows 2ms
+     × observes a child appended after it attached, and re-reads on the append 1ms
+     × leaves no listener after unmount, and attaches only while enabled 2ms
+ ❯ tests/components/fourier-field/fourier-config-ease.test.ts (3 tests | 3 failed) 9ms
+   × eases an edit and a new ramp in over frames, the hue the short way round 5ms
+   × fades the field out for a new figure, takes it at the bottom and fades back in 3ms
+   × is 95% there inside 150 ms under reduced motion 1ms
+ ❯ tests/components/custom/aurora/config-ease.test.ts (4 tests | 4 failed) 12ms
+   × eases a number to a new config over frames, uploading each 8ms
+   × fades the field down to its ground to change its medium, then back 1ms
+   × under reduced motion, keeps the ease on a shorter clock 1ms
+   × draws each config exactly in a capture 1ms
+ ❯ tests/composables/glass/configEase.test.ts (0 test)
+ ❯ tests/styles/depth.test.ts (0 test)
+ ❯ tests/composables/glass/webgl/settlingPaint.test.ts (6 tests | 6 failed) 12ms
+   × under reduced motion, draws a change until it lands, then parks 8ms
+   × over a pause, paints held frames until a change lands 1ms
+   × a pause that lands while a change eases in draws on until it lands (a wall-clock field) 1ms
+   × a pause that lands while a change eases in draws on until it lands (an eased pause) 1ms
+   × a pause that lands while a change eases in draws on until it lands (reduced motion) 1ms
+   × a paused surface back from off screen draws on a change it had not landed 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/depth.test.ts [ tests/styles/depth.test.ts ]
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/critic3/src/styles/depth.css'
+ ❯ tests/styles/depth.test.ts:9:15
+      7| // its one animated property and its gates. What it paints is read in …
+      8| const ROOT = process.cwd();
+      9| const SHEET = readFileSync(resolve(ROOT, "src/styles/depth.css"), "utf…
+       |               ^
+     10| // Comments carry prose ("no script", "the travel"), so the bans read …
+     11| const RULES = SHEET.replace(/\/\*[\s\S]*?\*\//g, "");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/38]⎯
+
+ FAIL  tests/components/text-mark/text-mark.test.ts [ tests/components/text-mark/text-mark.test.ts ]
+Error: Failed to resolve import "@glass/components/text-mark" from "tests/components/text-mark/text-mark.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/critic3/tests/components/text-mark/text-mark.test.ts:8:25
+  6  |  import { mount } from "@vue/test-utils";
+  7  |  import { renderToString } from "vue/server-renderer";
+  8  |  import { TextMark } from "@glass/components/text-mark";
+     |                            ^
+  9  |  const observers = [];
+  10 |  class FakeIO {
+ ❯ TransformPluginContext._formatLog ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30416:39
+ ❯ TransformPluginContext.error ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30413:14
+ ❯ normalizeUrl ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27438:18
+ ❯ ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27506:30
+ ❯ TransformPluginContext.transform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27474:4
+ ❯ EnvironmentPluginContainer.transform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30201:14
+ ❯ loadAndTransform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:20124:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/38]⎯
+
+ FAIL  tests/composables/glass/configEase.test.ts [ tests/composables/glass/configEase.test.ts ]
+Error: Failed to resolve import "@glass/composables/glass/configEase" from "tests/composables/glass/configEase.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/critic3/tests/composables/glass/configEase.test.ts:5:33
+  3  |  // grows from its last entry, and the ease lands on its target exactly.
+  4  |  import { expect, it } from "vitest";
+  5  |  import { createConfigEase } from "@glass/composables/glass/configEase";
+     |                                    ^
+  6  |  const A = {
+  7  |  	radius: .2,
+ ❯ TransformPluginContext._formatLog ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30416:39
+ ❯ TransformPluginContext.error ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30413:14
+ ❯ normalizeUrl ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27438:18
+ ❯ ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27506:30
+ ❯ TransformPluginContext.transform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27474:4
+ ❯ EnvironmentPluginContainer.transform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30201:14
+ ❯ loadAndTransform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:20124:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/38]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 35 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/useScrollProgress.test.ts > useScrollProgress({ scroller }) > reads the scroller's own scroll as 0..1, on each scroll
+AssertionError: expected +0 to be 0.5 // Object.is equality
+
+- Expected
++ Received
+
+- 0.5
++ 0
+
+ ❯ tests/composables/useScrollProgress.test.ts:71:28
+     69|         expect(progress()).toBe(0);
+     70|         frame();
+     71|         expect(progress()).toBe(0.5);
+       |                            ^
+     72|         el.scrollTop = 600;
+     73|         el.dispatchEvent(new Event("scroll"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/38]⎯
+
+ FAIL  tests/composables/useScrollProgress.test.ts > useScrollProgress({ scroller }) > is 0 while the scroller does not overflow, and re-reads when its content grows
+AssertionError: expected +0 to be 0.5 // Object.is equality
+
+- Expected
++ Received
+
+- 0.5
++ 0
+
+ ❯ tests/composables/useScrollProgress.test.ts:88:28
+     86|         sizeCallbacks.forEach((cb) => cb());
+     87|         frame();
+     88|         expect(progress()).toBe(0.5);
+       |                            ^
+     89|         w.unmount();
+     90|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/38]⎯
+
+ FAIL  tests/composables/useScrollProgress.test.ts > useScrollProgress({ scroller }) > observes a child appended after it attached, and re-reads on the append
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/composables/useScrollProgress.test.ts:99:28
+     97|         el.dispatchEvent(new Event("scroll"));
+     98|         frame();
+     99|         expect(progress()).toBe(1);
+       |                            ^
+    100|         // A row lands at the column's end: the extent grows with no s…
+    101|         const row = document.createElement("div");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/38]⎯
+
+ FAIL  tests/composables/useScrollProgress.test.ts > useScrollProgress({ scroller }) > leaves no listener after unmount, and attaches only while enabled
+AssertionError: expected "addEventListener" to be called 1 times, but got 0 times
+ ❯ tests/composables/useScrollProgress.test.ts:124:21
+    122|         enabled.value = true;
+    123|         await nextTick();
+    124|         expect(add).toHaveBeenCalledTimes(1);
+       |                     ^
+    125|         el.scrollTop = 150;
+    126|         el.dispatchEvent(new Event("scroll"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/38]⎯
+
+ FAIL  tests/components/fourier-field/fourier-config-ease.test.ts > eases an edit and a new ramp in over frames, the hue the short way round
+TypeError: opts.settling is not a function
+ ❯ tests/components/fourier-field/fourier-config-ease.test.ts:91:17
+     89| it("eases an edit and a new ramp in over frames, the hue the short way…
+     90|     const { live, opts, frame } = await field();
+     91|     expect(opts.settling()).toBe(false);
+       |                 ^
+     92|     live.config.trailArc = 0.8;
+     93|     live.palette = [{ L: 0.7, C: 0.15, h: 10 }];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/38]⎯
+
+ FAIL  tests/components/fourier-field/fourier-config-ease.test.ts > fades the field out for a new figure, takes it at the bottom and fades back in
+AssertionError: expected 0 to be greater than 3
+ ❯ tests/components/fourier-field/fourier-config-ease.test.ts:117:19
+    115|     expect(before).not.toBe(live.spectrum);
+    116|     const taken = path.findIndex((p) => p.b);
+    117|     expect(taken).toBeGreaterThan(3);
+       |                   ^
+    118|     expect(path.slice(0, taken).every((p, n) => n === 0 || p.i < path[…
+    119|     expect(path[taken]!.i).toBeLessThanOrEqual(0.02);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/38]⎯
+
+ FAIL  tests/components/fourier-field/fourier-config-ease.test.ts > is 95% there inside 150 ms under reduced motion
+TypeError: opts.settling is not a function
+ ❯ tests/components/fourier-field/fourier-config-ease.test.ts:133:17
+    131|     for (let i = 0; i < 12; i++) frame();
+    132|     expect(opts.config.trailArc).toBe(0.8);
+    133|     expect(opts.settling()).toBe(false);
+       |                 ^
+    134| });
+    135|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/38]⎯
+
+ FAIL  tests/components/custom/aurora/config-ease.test.ts > eases a number to a new config over frames, uploading each
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ tests/components/custom/aurora/config-ease.test.ts:83:30
+     81|     const { runtime, hooks, frame } = await armed();
+     82|     runtime.update({ ...A, warpAmount: 0.5 });
+     83|     expect(runtime.settling).toBe(true);
+       |                              ^
+     84|     const uploads = gl.uploads;
+     85|     const path = Array.from({ length: 90 }, () => frame().config.warpA…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/38]⎯
+
+ FAIL  tests/components/custom/aurora/config-ease.test.ts > fades the field down to its ground to change its medium, then back
+AssertionError: expected 0 to be greater than 3
+ ❯ tests/components/custom/aurora/config-ease.test.ts:99:20
+     97|     const path = Array.from({ length: 120 }, frame);
+     98|     const bottom = path.findIndex((f) => f.config.medium === "watercol…
+     99|     expect(bottom).toBeGreaterThan(3);
+       |                    ^
+    100|     // Until the bottom the old medium paints, fading; it is taken the…
+    101|     expect(path.slice(0, bottom).every((f) => f.config.medium === "smo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/38]⎯
+
+ FAIL  tests/components/custom/aurora/config-ease.test.ts > under reduced motion, keeps the ease on a shorter clock
+AssertionError: expected 0.5 to be less than 0.5
+ ❯ tests/components/custom/aurora/config-ease.test.ts:114:21
+    112|     const path = Array.from({ length: 30 }, () => frame().config.warpA…
+    113|     expect(path[0]).toBeGreaterThan(0.1);
+    114|     expect(path[0]).toBeLessThan(0.5);
+       |                     ^
+    115|     expect(path.at(-1)).toBe(0.5);
+    116| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/38]⎯
+
+ FAIL  tests/components/custom/aurora/config-ease.test.ts > draws each config exactly in a capture
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected:
+false
+
++ Received:
+undefined
+
+ ❯ tests/components/custom/aurora/config-ease.test.ts:123:30
+    121|     expect(gl.deps!.getConfig().warpAmount).toBe(0.5);
+    122|     expect(gl.deps!.getConfig().medium).toBe("oil");
+    123|     expect(runtime.settling).toBe(false);
+       |                              ^
+    124| });
+    125|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/38]⎯
+
+ FAIL  tests/components/custom/blob/blob-config-ease.test.ts > eases the config the renderer reads to a new one, and wakes the loop for it
+AssertionError: expected "vi.fn()" to be called at least once
+ ❯ tests/components/custom/blob/blob-config-ease.test.ts:55:27
+     53|     };
+     54|     await wrapper.setProps({ config: withRadius(0.3) });
+     55|     expect(renderer.wake).toHaveBeenCalled();
+       |                           ^
+     56|     expect(options.config.geometry.bodyRadius).toBe(0.22);
+     57|     let now = 1000;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/38]⎯
+
+ FAIL  tests/components/custom/blob/blob-config-ease.test.ts > steps the ease before each frame, shorter under reduced motion, and settles only once it lands
+TypeError: sim.settling is not a function
+ ❯ tests/components/custom/blob/blob-config-ease.test.ts:103:20
+    101|         let t = 1;
+    102|         sim.resolveFrame((t += 1 / 60));
+    103|         expect(sim.settling()).toBe(true);
+       |                    ^
+    104|         sim.resolveFrame((t += 1 / 60));
+    105|         sim.resolveFrame((t += 1 / 60));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/38]⎯
+
+ FAIL  tests/components/custom/blob/blob-config-ease.test.ts > merges a satellite past a new count into the body before it goes, and emerges one added
+AssertionError: expected [ { x: -0.011924727105116092, …(4) } ] to have a length of 3 but got 1
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ tests/components/custom/blob/blob-config-ease.test.ts:126:26
+    124|     tick(200);
+    125|     // Two merge in, still drawn, fading as they reach the body.
+    126|     expect(sats.sources).toHaveLength(3);
+       |                          ^
+    127|     tick(config.satellites.mergeDuration + 200);
+    128|     expect(sats.sources).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/38]⎯
+
+ FAIL  tests/components/custom/blob/blob-config-ease.test.ts > on a clock that does not run, fades a satellite out where it stands and one added in
+AssertionError: expected [ { x: -0.006697563132101153, …(4) } ] to have a length of 3 but got 1
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ tests/components/custom/blob/blob-config-ease.test.ts:151:26
+    149|     config.geometry.satelliteCount = 1;
+    150|     frame();
+    151|     expect(sats.sources).toHaveLength(3);
+       |                          ^
+    152|     expect(sats.fading()).toBe(true);
+    153|     expect(sats.sources[2]!.opacity).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/38]⎯
+
+ FAIL  tests/components/custom/blob/blob-config-ease.test.ts > under reduced motion, draws on while a satellite fades, then settles
+TypeError: sim.settling is not a function
+ ❯ tests/components/custom/blob/blob-config-ease.test.ts:181:16
+    179|     };
+    180|     frame();
+    181|     expect(sim.settling()).toBe(false);
+       |                ^
+    182|     config.geometry.satelliteCount = config.geometry.satelliteCount - …
+    183|     frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/38]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.lifecycle.test.ts > a pause that lands while a new count fades in draws on in held frames until it lands
+TypeError: vm.pause is not a function
+ ❯ tests/components/custom/constellation/Constellation.lifecycle.test.ts:93:8
+     91|     await w.setProps({ count: 40 });
+     92|     for (let i = 0; i < 4; i++) frame();
+     93|     vm.pause();
+       |        ^
+     94|     const held = Array.from({ length: 90 }, frame);
+     95|     // Replaced and faded back in while held; then nothing more is dra…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/38]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.lifecycle.test.ts > a new link eases in over painted frames (under reduced motion)
+AssertionError: expected 0 to be greater than 3
+ ❯ tests/components/custom/constellation/Constellation.lifecycle.test.ts:126:30
+    124|         await w.setProps({ link: 260 });
+    125|         const trace = Array.from({ length: 60 }, frame).filter((f) => …
+    126|         expect(trace.length).toBeGreaterThan(3);
+       |                              ^
+    127|         const after = trace.at(-1)!.edges;
+    128|         expect(after).toBeGreaterThan(before * 1.5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/38]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.lifecycle.test.ts > a new link eases in over painted frames (while paused)
+TypeError: vm.pause is not a function
+ ❯ tests/components/custom/constellation/Constellation.lifecycle.test.ts:117:39
+    115|         let before = strokes.reduce((a, b) => a + b, 0);
+    116|         for (let i = 0; i < 10; i++) {
+    117|             if (paused && i === 5) vm.pause();
+       |                                       ^
+    118|             const f = frame();
+    119|             if (f.painted) before = f.edges;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/38]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: pause and resume > pause holds every node where it is and resume runs on with no jump
+TypeError: vm.pause is not a function
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:94:12
+     92|         frame();
+     93|         frame();
+     94|         vm.pause();
+       |            ^
+     95|         expect(substrate.suspend).toHaveBeenCalledWith("manual");
+     96|         const held = vm.field.nodes.map((n) => [n.x, n.y]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/38]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: pause and resume > a theme change repaints a paused field without running it
+TypeError: vm.pause is not a function
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:114:12
+    112|         const vm = w.vm as unknown as Exposed;
+    113|         frame();
+    114|         vm.pause();
+       |            ^
+    115|         substrate.wake.mockClear();
+    116|         document.documentElement.classList.add("dark");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/38]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: pause and resume > resume does not thaw a freeze
+TypeError: vm.pause is not a function
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:127:12
+    125|         const vm = w.vm as unknown as Exposed;
+    126|         frame();
+    127|         vm.pause();
+       |            ^
+    128|         vm.resume();
+    129|         expect(substrate.resume).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/38]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > link, warpOnClick, gravityWell, pinned and freeze change the running field with no remount
+AssertionError: expected -1 to be greater than or equal to 0
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:146:38
+    144|         expect(host.attributes("role")).toBe("button");
+    145|         host.element.dispatchEvent(new KeyboardEvent("keydown", { key:…
+    146|         expect(field.warp.targetIdx).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    147|
+    148|         await w.setProps({ gravityWell: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/38]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new count fades the field out, replaces it and fades it in, with no frame at a cut
+AssertionError: expected -1 to be greater than 2
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:181:28
+    179|             if (replacedAt < 0 && vm.field.nodes.length === 40) replac…
+    180|         }
+    181|         expect(replacedAt).toBeGreaterThan(2);
+       |                            ^
+    182|         // Out, then in: every frame's step is a fraction of the whole…
+    183|         const steps = trace.map((a, i) => Math.abs(a - (i ? trace[i - …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/38]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new seed is replaced the same way; under reduced motion the fade is kept, shorter
+AssertionError: expected -1 to be greater than 0
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:211:28
+    209|         }
+    210|         // Replaced while out of sight, then in again; each way under …
+    211|         expect(replacedAt).toBeGreaterThan(0);
+       |                            ^
+    212|         expect(replacedAt).toBeLessThanOrEqual(10);
+    213|         expect(trace[replacedAt]).toBeLessThan(before * 0.1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/38]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new link and a new opacity ceiling ease in over frames (with motion)
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new link and a new opacity ceiling ease in over frames (under reduced motion)
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected:
+false
+
++ Received:
+undefined
+
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:258:44
+    256|             frame();
+    257|             const before = edgeInk();
+    258|             expect(substrate.settling?.()).toBe(false);
+       |                                            ^
+    259|             substrate.wake.mockClear();
+    260|             await w.setProps({ link: 260 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/38]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new link and a new opacity ceiling ease in over frames (while paused)
+TypeError: vm.pause is not a function
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:254:26
+    252|             const vm = w.vm as unknown as Exposed;
+    253|             frame();
+    254|             if (held) vm.pause();
+       |                          ^
+    255|             frame();
+    256|             frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/38]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a pause that lands while a new seed fades in leaves the field settling, so its held frames finish it
+TypeError: vm.pause is not a function
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:299:12
+    297|         await w.setProps({ seed: "b" });
+    298|         for (let i = 0; i < 5; i++) frame();
+    299|         vm.pause();
+       |            ^
+    300|         expect(substrate.suspend).toHaveBeenCalledWith("manual");
+    301|         expect(substrate.settling?.()).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/38]⎯
+
+ FAIL  tests/composables/glass/webgl/settlingPaint.test.ts > under reduced motion, draws a change until it lands, then parks
+AssertionError: expected 1 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 1
+
+ ❯ tests/composables/glass/webgl/settlingPaint.test.ts:101:32
+     99|     s.change(6);
+    100|     frame(20);
+    101|     expect(s.draws() - before).toBe(6);
+       |                                ^
+    102|     expect(s.life.running).toBe(true);
+    103|     const landed = s.draws();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/38]⎯
+
+ FAIL  tests/composables/glass/webgl/settlingPaint.test.ts > over a pause, paints held frames until a change lands
+AssertionError: expected 1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 1
+
+ ❯ tests/composables/glass/webgl/settlingPaint.test.ts:116:32
+    114|     s.change(5);
+    115|     frame(20);
+    116|     expect(s.draws() - before).toBe(5);
+       |                                ^
+    117|     frame(20);
+    118|     expect(s.draws() - before).toBe(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/38]⎯
+
+ FAIL  tests/composables/glass/webgl/settlingPaint.test.ts > a pause that lands while a change eases in draws on until it lands (a wall-clock field)
+AssertionError: expected 9 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 9
+
+ ❯ tests/composables/glass/webgl/settlingPaint.test.ts:138:26
+    136|         s.life.suspend("manual");
+    137|         frame(owed + 40);
+    138|         expect(s.left()).toBe(0);
+       |                          ^
+    139|         // and parks once it has landed
+    140|         const landed = s.draws();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/38]⎯
+
+ FAIL  tests/composables/glass/webgl/settlingPaint.test.ts > a pause that lands while a change eases in draws on until it lands (an eased pause)
+AssertionError: expected 13 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 13
+
+ ❯ tests/composables/glass/webgl/settlingPaint.test.ts:138:26
+    136|         s.life.suspend("manual");
+    137|         frame(owed + 40);
+    138|         expect(s.left()).toBe(0);
+       |                          ^
+    139|         // and parks once it has landed
+    140|         const landed = s.draws();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/38]⎯
+
+ FAIL  tests/composables/glass/webgl/settlingPaint.test.ts > a pause that lands while a change eases in draws on until it lands (reduced motion)
+AssertionError: expected 11 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 11
+
+ ❯ tests/composables/glass/webgl/settlingPaint.test.ts:138:26
+    136|         s.life.suspend("manual");
+    137|         frame(owed + 40);
+    138|         expect(s.left()).toBe(0);
+       |                          ^
+    139|         // and parks once it has landed
+    140|         const landed = s.draws();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/38]⎯
+
+ FAIL  tests/composables/glass/webgl/settlingPaint.test.ts > a paused surface back from off screen draws on a change it had not landed
+AssertionError: expected 9 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 9
+
+ ❯ tests/composables/glass/webgl/settlingPaint.test.ts:159:22
+    157|     s.life.resume("off-screen");
+    158|     frame(held + 5);
+    159|     expect(s.left()).toBe(0);
+       |                      ^
+    160|     s.life.dispose();
+    161| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/38]⎯
+
+
+ Test Files  10 failed (10)
+      Tests  35 failed | 1 passed (36)
+   Start at  00:56:13
+   Duration  2.52s (transform 626ms, setup 405ms, import 872ms, tests 236ms, environment 1.85s)
+

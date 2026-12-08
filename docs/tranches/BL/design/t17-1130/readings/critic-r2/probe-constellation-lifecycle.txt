@@ -1,0 +1,22 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/critic2
+
+stdout | tests/critic/constellation-lifecycle.probe.test.ts > reduced motion, real substrate: a new count fades out and in over frames
+PROBE reduced-real [[0.587,24,1],[0.344,24,1],[0.202,24,1],[0.118,24,1],[0.069,24,1],[0.041,24,1],[0.024,24,1],[0.014,24,1],[0,40,1],[0.413,40,1],[0.656,40,1],[0.798,40,1],[0.882,40,1],[0.931,40,1],[0.959,40,1],[0.976,40,1],[0.986,40,1],[1,40,1],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0],[0,40,0]]
+
+stdout | tests/critic/constellation-lifecycle.probe.test.ts > full motion, real substrate: pause() in the middle of a count fade
+PROBE pause-mid-fade {"before":[1,0.875,0.766,0.67],"heldPainted":0,"heldN":24}
+PROBE pause-mid-fade resumed {"n":40,"last":1}
+
+stdout | tests/critic/constellation-lifecycle.probe.test.ts > full motion, real substrate: a count change while paused
+PROBE paused-change {"painted":30,"n":40,"peaks":[1,0.766,0.587,0.449,0.344,0.264,0.202,0.155,0.118,0.091,0.069,0.053,0.041,0.031,0.024,0.018,0.014,0.011,0,0.234,0.413,0.551,0.656,0.736,0.798,0.845,0.882,0.909,0.931,0.947]}
+
+ ✓ tests/critic/constellation-lifecycle.probe.test.ts > reduced motion, real substrate: a new count fades out and in over frames 14ms
+ ✓ tests/critic/constellation-lifecycle.probe.test.ts > full motion, real substrate: pause() in the middle of a count fade 8ms
+ ✓ tests/critic/constellation-lifecycle.probe.test.ts > full motion, real substrate: a count change while paused 2ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  22:59:46
+   Duration  505ms (transform 185ms, setup 46ms, import 187ms, tests 24ms, environment 140ms)
+

@@ -1,0 +1,365 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 2f901ab..ad230cc 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,32 @@
+ # Changelog
+ 
++## 11.3.0 (unreleased)
++
++A minor. Nothing is removed or renamed.
++
++- **Depth: text behind and in front of a figure, and one layer that trails the page.**
++  `depth.css`, in `@mkbabb/glass-ui/styles`. A scene (`class="depth"`) is one picture:
++  a run of text marked `data-depth="behind"` passes behind the one element marked
++  `data-depth="figure"` (a Blob, a picture's frame, a Card, an instrument), and a run
++  marked `data-depth="front"` stands on it. Each string is written once, in reading
++  order, so it is read and selected once. `data-depth-scene` names one of three
++  placements, each sized in the scene's own width so the picture is the same from 360
++  to 1920 px: `title` (a heading's runs set to the end edge, the figure at their end,
++  `--depth-figure` wide, a fifth of the scene unless set),
++  `caption` (a frame at `--depth-aspect`, its caption's plate lapping its lower edge)
++  and `stage` (a name behind the instrument, the value on it). `data-depth-lag` on the
++  figure, or `data-depth-lag="within"` on the picture inside it, makes that one layer
++  trail the page on a scroll timeline: `translate` alone, no script, no listener, and
++  never the text. `--depth-lag` (the travel's share of half the viewport; an eighth,
++  the route push's own `--route-parallax`) may be lowered on a scene. Under reduced
++  motion, and on an engine without view timelines (Safari before 26), the travel stops
++  and the picture is the one drawn. A caption over a photograph or a chart rides an
++  opaque plate (`surface="opaque"`): a frosted one reads 2.5 to 2.9 to 1 there. The
++  attributes mean something only inside a scene: an element outside one that carries
++  `data-depth` for its own reasons (a tree's level, say) keeps its box. No component,
++  no composable and no default changes; a page that writes no `depth` class sees
++  nothing new.
++
+ ## 11.2.2 — 2026-12-07
+ 
+ A patch on 11.2.1. Nothing is removed or renamed, and the package exports no new name.
+diff --git a/src/styles/depth.css b/src/styles/depth.css
+new file mode 100644
+index 0000000..c313e46
+--- /dev/null
++++ b/src/styles/depth.css
+@@ -0,0 +1,175 @@
++/*
++ * depth.css — text behind and in front of a figure, and one layer that trails the page.
++ *
++ * A scene (`.depth`) is one stacking context holding three rungs: a run of text marked
++ * `behind`, one `figure`, a run marked `front`. Each run exists once, in reading order.
++ * One element per scene may trail the page under scroll: the figure (`data-depth-lag`)
++ * or the picture inside its window (`data-depth-lag="within"`). The words never move.
++ *
++ * A scene names one of three ruled placements (`data-depth-scene`) and writes no
++ * geometry: a title with the figure at the end of its lines, a figure with its caption
++ * on its lower edge, a stage with its name behind the instrument and its value on it.
++ * Each is sized in the scene's own width, and its cover is read from 360 to 1920.
++ *
++ * Scroll is the only driver (a view timeline on `translate`); there is no clock and no
++ * script. Under reduced motion, and on an engine without view timelines, the animation
++ * never binds and every layer rests where the composition was drawn: the cover stays,
++ * the travel stops.
++ */
++
++:root {
++    /* The travel's share of half the viewport. A scene may lower it. It is the route
++       push's ratio, an eighth, read from the one place that number is written. */
++    --depth-lag: var(--route-parallax);
++}
++
++@layer components {
++    .depth {
++        /* Each way. The house travel (the ratio over half the block viewport), held
++           to half the scene's own width so a narrow scene stays one picture. Declared
++           on the scene, not the root: an unregistered property resolves its var() where
++           it is declared, so a root declaration would never see a scene's lower lag. */
++        --depth-travel: calc(var(--depth-lag) * min(50lvb, 50cqi));
++        display: grid;
++        isolation: isolate;
++        container-type: inline-size;
++        view-timeline: --depth block;
++    }
++
++    /* A figure that trails whole keeps its travel's room inside its scene, above and
++       below, so it never leaves the scene's box and its rate never changes on screen.
++       The viewport term alone: it is never less than the travel. */
++    .depth:has(> [data-depth-lag]:not([data-depth-lag="within"])) {
++        padding-block: calc(var(--depth-lag) * 50lvb);
++    }
++
++    /* One cell. Each layer places itself in it (place-self, margin). */
++    :where(.depth) > * {
++        grid-area: 1 / 1;
++        min-inline-size: 0;
++    }
++
++    /* Every rule below that reads `data-depth` is scoped to a scene, so the attribute
++       means nothing outside one: a page's own `data-depth` (a tree's level) keeps its
++       box. The scope is `:where(.depth)`, so it adds no specificity. */
++
++    /* A run inside a heading is not a grid item, so it is positioned to take a
++       z-index. Zero specificity: a figure that positions itself keeps its own. */
++    :where(.depth [data-depth]) {
++        position: relative;
++    }
++
++    :where(.depth) [data-depth="behind"] {
++        z-index: var(--z-background);
++    }
++    :where(.depth) [data-depth="figure"] {
++        z-index: var(--z-content);
++    }
++    :where(.depth) [data-depth="front"] {
++        z-index: calc(var(--z-content) + 1);
++    }
++
++    /* The window of a picture that trails. */
++    :where(.depth) [data-depth="figure"]:has(> [data-depth-lag="within"]) {
++        overflow: clip;
++    }
++    :where(.depth) [data-depth-lag="within"] {
++        position: absolute;
++        inset: 0;
++        inline-size: 100%;
++        block-size: 100%;
++        object-fit: cover;
++    }
++
++    /* ── Placement 1: a title, the figure at the end of its lines ───────────────
++       One run a line, set to the end edge. The figure's centre sits on that edge,
++       below the first line's baseline: it takes the foot of the last letter above and
++       the last letters of the line below stand on its body. */
++    .depth[data-depth-scene="title"] {
++        /* A figure that crosses letters travels half as far: a letter is small. */
++        --depth-travel: calc(var(--depth-lag) * min(50lvb, 25cqi));
++        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
++        align-items: center;
++    }
++    :where(.depth[data-depth-scene="title"]) > :where(h1, h2, h3) {
++        grid-column: 2;
++        margin: 0;
++        font-size: 17cqi;
++        /* One em from baseline to baseline: a descender above (the "q" of "Liquid") and
++           an ascender below (the "l" of "glass") take about 0.95em together in a sans,
++           so a tighter leading lets the two lines touch. */
++        line-height: 1;
++    }
++    /* Each run is a line, as wide as its word and no wider: the box a run takes
++       from the pointer is its own. */
++    :where(.depth[data-depth-scene="title"]) > :where(h1, h2, h3) > [data-depth] {
++        display: block;
++        inline-size: fit-content;
++        margin-inline-start: auto;
++        white-space: nowrap;
++    }
++    :where(.depth[data-depth-scene="title"]) > [data-depth="figure"] {
++        grid-column: 3;
++        justify-self: start;
++        inline-size: var(--depth-figure, 20cqi);
++        margin-inline-start: calc(-0.5 * var(--depth-figure, 20cqi) - 1cqi);
++        margin-block-start: 16.5cqi;
++    }
++
++    /* ── Placement 2: a figure, its caption on the lower edge ───────────────────
++       The caption's plate laps the frame from inside its lower edge. */
++    :where(.depth[data-depth-scene="caption"]) > [data-depth="figure"] {
++        aspect-ratio: var(--depth-aspect, 4 / 3);
++    }
++    :where(.depth[data-depth-scene="caption"]) > [data-depth="front"] {
++        place-self: end start;
++        margin: 0 0 -1.5rem 1rem;
++        max-inline-size: 70%;
++    }
++
++    /* ── Placement 3: a stage, its name behind the instrument, its value on it ── */
++    .depth[data-depth-scene="stage"] {
++        justify-items: center;
++    }
++    :where(.depth[data-depth-scene="stage"]) > [data-depth="behind"] {
++        align-self: start;
++        margin: 0;
++        font-size: 19cqi;
++        line-height: 1;
++    }
++    :where(.depth[data-depth-scene="stage"]) > [data-depth="figure"] {
++        inline-size: 78cqi;
++        margin-block-start: 11.5cqi;
++    }
++    :where(.depth[data-depth-scene="stage"]) > [data-depth="front"] {
++        align-self: center;
++        margin-block: 11.5cqi 0;
++        font-size: 14cqi;
++        line-height: 1;
++    }
++
++    @media (prefers-reduced-motion: no-preference) {
++        @supports ((animation-timeline: view()) and (animation-range: cover)) {
++            .depth [data-depth-lag] {
++                animation: depth-lag linear both;
++                animation-timeline: --depth;
++                animation-range: cover;
++            }
++            /* The picture is taller than its window by the travel, each way. */
++            .depth [data-depth-lag="within"] {
++                inset-block: calc(-1 * var(--depth-travel));
++                block-size: calc(100% + 2 * var(--depth-travel));
++            }
++        }
++    }
++
++    /* A far layer moves up less than the page, so it falls behind it. */
++    @keyframes depth-lag {
++        from {
++            translate: 0 calc(-1 * var(--depth-travel));
++        }
++        to {
++            translate: 0 var(--depth-travel);
++        }
++    }
++}
+diff --git a/src/styles/index.css b/src/styles/index.css
+index ead6eca..4a3e2e9 100644
+--- a/src/styles/index.css
++++ b/src/styles/index.css
+@@ -218,6 +218,8 @@
+ @import "./viz-reveal.css";
+ @import "./scroll-driven.css";
+ @import "./scroll-choreography.css";
++/* Text behind and in front of a figure; one layer that trails the page. */
++@import "./depth.css";
+ /* Component-owned real-box contraction for <CardHeader shrink>, and the scroll
+    owner + edge feather it requires. */
+ @import "../components/card/scroll.css";
+diff --git a/tests/styles/depth.test.ts b/tests/styles/depth.test.ts
+new file mode 100644
+index 0000000..c268138
+--- /dev/null
++++ b/tests/styles/depth.test.ts
+@@ -0,0 +1,128 @@
++import { readFileSync } from "node:fs";
++import { resolve } from "node:path";
++
++import { describe, expect, it } from "vitest";
++
++// The depth sheet's static half: what it may not add, its one token and its two travels,
++// its one animated property and its gates. What it paints is read in a browser.
++const ROOT = process.cwd();
++const SHEET = readFileSync(resolve(ROOT, "src/styles/depth.css"), "utf8");
++// Comments carry prose ("no script", "the travel"), so the bans read the rules only.
++const RULES = SHEET.replace(/\/\*[\s\S]*?\*\//g, "");
++const REGISTERS = readFileSync(resolve(ROOT, "src/styles/tokens/motion-registers.css"), "utf8");
++
++describe("depth.css", () => {
++    it("is imported once, after the scroll registers", () => {
++        const index = readFileSync(resolve(ROOT, "src/styles/index.css"), "utf8");
++        const at = (s: string) => index.indexOf(`@import "./${s}"`);
++        expect(index.match(/@import "\.\/depth\.css"/g)).toHaveLength(1);
++        expect(at("depth.css")).toBeGreaterThan(at("scroll-choreography.css"));
++        expect(at("scroll-choreography.css")).toBeGreaterThan(at("scroll-driven.css"));
++    });
++
++    it("adds no shading, mask, blend, pin, snap or layer hint", () => {
++        for (const banned of [
++            "mix-blend-mode",
++            "mask",
++            "clip-path",
++            "filter",
++            "box-shadow",
++            "text-shadow",
++            "gradient",
++            "will-change",
++            "sticky",
++            "scroll-snap",
++        ]) {
++            expect(RULES, banned).not.toContain(banned);
++        }
++    });
++
++    it("reads no clock: no spring and no duration token", () => {
++        expect(RULES).not.toMatch(/--spring-|--duration-|transition/);
++    });
++
++    it("holds the lag at an eighth and the travel to the two bounds", () => {
++        expect(RULES).toMatch(/:root\s*\{\s*--depth-lag:\s*var\(--route-parallax\);\s*\}/);
++        expect(REGISTERS).toMatch(/--route-parallax:\s*0\.125;/);
++        // On the scene, so a scene's lower --depth-lag reaches it (a :root declaration
++        // resolves its var() at the root and never sees the scene's value).
++        expect(RULES).toMatch(
++            /\.depth\s*\{\s*--depth-travel:\s*calc\(var\(--depth-lag\) \* min\(50lvb, 50cqi\)\);/,
++        );
++    });
++
++    it("sets a title's lines an em apart, so a descender above never meets an ascender below", () => {
++        const title = RULES.match(
++            /:where\(\.depth\[data-depth-scene="title"\]\) > :where\(h1, h2, h3\) \{([^}]*)\}/,
++        );
++        expect(title).not.toBeNull();
++        const lh = title![1].match(/line-height:\s*([\d.]+)\s*;/);
++        expect(Number(lh?.[1])).toBeGreaterThanOrEqual(1);
++    });
++
++    it("animates one property, translate, across the whole pass", () => {
++        const frames = RULES.match(/@keyframes depth-lag\s*\{([\s\S]*?)\n {4}\}/);
++        expect(frames).not.toBeNull();
++        const props = [...frames![1].matchAll(/([a-z-]+)\s*:/g)].map((m) => m[1]);
++        expect(new Set(props)).toEqual(new Set(["translate"]));
++        expect(RULES).toMatch(/animation-range:\s*cover;/);
++        expect(RULES).toMatch(/animation:\s*depth-lag linear both;/);
++    });
++
++    it("binds the animation only under no-preference and a supporting engine", () => {
++        const gate = RULES.indexOf("@media (prefers-reduced-motion: no-preference)");
++        const supports = RULES.indexOf(
++            "@supports ((animation-timeline: view()) and (animation-range: cover))",
++        );
++        const bind = RULES.indexOf("animation: depth-lag");
++        expect(gate).toBeGreaterThan(-1);
++        expect(supports).toBeGreaterThan(gate);
++        expect(bind).toBeGreaterThan(supports);
++        expect(RULES.match(/animation:/g)).toHaveLength(1);
++    });
++
++    it("stacks the three rungs in order inside an isolated scene", () => {
++        expect(RULES).toMatch(/\.depth\s*\{[^}]*isolation:\s*isolate;/);
++        expect(RULES).toMatch(/\[data-depth="behind"\]\s*\{\s*z-index:\s*var\(--z-background\);/);
++        expect(RULES).toMatch(/\[data-depth="figure"\]\s*\{\s*z-index:\s*var\(--z-content\);/);
++        expect(RULES).toMatch(
++            /\[data-depth="front"\]\s*\{\s*z-index:\s*calc\(var\(--z-content\) \+ 1\);/,
++        );
++    });
++
++    it("styles a data-depth element only inside a scene, at no added specificity", () => {
++        // Every selector that reads the attribute starts at a scene: `.depth…` or
++        // `:where(.depth…`. A page's own `data-depth` outside one keeps its box.
++        const selectors = [...RULES.matchAll(/([^{};]+)\{/g)]
++            .map((m) => m[1].trim())
++            .filter((sel) => !sel.startsWith("@"))
++            .flatMap((sel) => sel.split(/,(?![^(]*\))/).map((s) => s.trim()))
++            .filter((sel) => sel.includes("[data-depth"));
++        expect(selectors.length).toBeGreaterThan(10);
++        for (const sel of selectors) expect(sel, sel).toMatch(/^(\.depth|:where\(\.depth)/);
++        // The position rule stays at zero specificity, so a figure that positions itself
++        // keeps its own.
++        expect(RULES).toMatch(/:where\(\.depth \[data-depth\]\)\s*\{\s*position:\s*relative;/);
++    });
++
++    it("rules three placements, sized in the scene's own width", () => {
++        for (const scene of ["title", "caption", "stage"]) {
++            expect(RULES, scene).toContain(`.depth[data-depth-scene="${scene}"]`);
++        }
++        // No placement sizes anything against the viewport's width or in fixed pixels.
++        const placements = RULES.slice(RULES.indexOf('.depth[data-depth-scene="title"]'), RULES.indexOf("@media"));
++        expect(placements).not.toMatch(/\d(vw|vi|px)\b/);
++    });
++
++    it("halves the travel where the figure crosses letters", () => {
++        expect(RULES).toMatch(
++            /\.depth\[data-depth-scene="title"\]\s*\{\s*--depth-travel:\s*calc\(var\(--depth-lag\) \* min\(50lvb, 25cqi\)\);/,
++        );
++    });
++
++    it("keeps the travel's room inside a scene whose figure trails whole", () => {
++        expect(RULES).toMatch(
++            /\.depth:has\(> \[data-depth-lag\]:not\(\[data-depth-lag="within"\]\)\)\s*\{\s*padding-block:\s*calc\(var\(--depth-lag\) \* 50lvb\);/,
++        );
++    });
++});

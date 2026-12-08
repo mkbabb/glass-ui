@@ -1,0 +1,427 @@
+{
+ "engine": "chromium",
+ "throttle": 4,
+ "taskMs": 50,
+ "cells": [
+  {
+   "cell": "ctl-h85-underline",
+   "lines": 1,
+   "errors": [],
+   "animatedProperties": [
+    "transform",
+    "opacity"
+   ],
+   "runningAtTask": 3,
+   "taskMs": 50.4,
+   "readsInsideTask": 0,
+   "framesInsideTask": 4,
+   "controlMovedInsideTask": true,
+   "measurable": true,
+   "progressAtTaskStart": 0.465,
+   "progressInsideTask": [
+    0.548,
+    0.67,
+    0.726,
+    0.77
+   ],
+   "progressFirstFrameAfter": 0.857,
+   "rise": 0.305,
+   "drawnEvents": 1,
+   "reads": {
+    "mount": {
+     "Range.getClientRects": 3,
+     "getComputedStyle": 6,
+     "Element.getBoundingClientRect": 9
+    },
+    "ro-callback": {
+     "Range.getClientRects": 1,
+     "getComputedStyle": 2,
+     "Element.getBoundingClientRect": 3
+    }
+   }
+  },
+  {
+   "cell": "ctl-h85-highlight",
+   "lines": 1,
+   "errors": [],
+   "animatedProperties": [
+    "transform",
+    "opacity"
+   ],
+   "runningAtTask": 3,
+   "taskMs": 50,
+   "readsInsideTask": 0,
+   "framesInsideTask": 5,
+   "controlMovedInsideTask": true,
+   "measurable": true,
+   "progressAtTaskStart": 0.357,
+   "progressInsideTask": [
+    0.502,
+    0.684,
+    0.739,
+    0.781,
+    0.856
+   ],
+   "progressFirstFrameAfter": 0.941,
+   "rise": 0.499,
+   "drawnEvents": 1,
+   "reads": {
+    "mount": {
+     "Range.getClientRects": 3,
+     "getComputedStyle": 6,
+     "Element.getBoundingClientRect": 9
+    },
+    "ro-callback": {
+     "Range.getClientRects": 1,
+     "getComputedStyle": 2,
+     "Element.getBoundingClientRect": 3
+    }
+   }
+  },
+  {
+   "cell": "ctl-atlas42-underline",
+   "lines": 1,
+   "errors": [],
+   "animatedProperties": [
+    "transform",
+    "opacity"
+   ],
+   "runningAtTask": 3,
+   "taskMs": 50.7,
+   "readsInsideTask": 0,
+   "framesInsideTask": 4,
+   "controlMovedInsideTask": true,
+   "measurable": true,
+   "progressAtTaskStart": 0.314,
+   "progressInsideTask": [
+    0.491,
+    0.565,
+    0.618,
+    0.726
+   ],
+   "progressFirstFrameAfter": 0.774,
+   "rise": 0.412,
+   "drawnEvents": 1,
+   "reads": {
+    "mount": {
+     "Range.getClientRects": 3,
+     "getComputedStyle": 6,
+     "Element.getBoundingClientRect": 9
+    },
+    "ro-callback": {
+     "Range.getClientRects": 1,
+     "getComputedStyle": 2,
+     "Element.getBoundingClientRect": 3
+    }
+   }
+  }
+ ],
+ "traces": [
+  {
+   "cell": "ctl-h85-underline",
+   "mountToDrawMs": 53.7,
+   "drawToDrawnMs": 325.1,
+   "mountTask": {
+    "main:UpdateLayoutTree": {
+     "n": 14,
+     "ms": 20.45
+    },
+    "main:Layout": {
+     "n": 12,
+     "ms": 2.6
+    },
+    "other:Display::DrawAndSwap": {
+     "n": 6,
+     "ms": 0.34
+    },
+    "main:FireAnimationFrame": {
+     "n": 3,
+     "ms": 2.45
+    },
+    "main:PrePaint": {
+     "n": 4,
+     "ms": 0.31
+    },
+    "main:IntersectionObserverController::computeIntersections": {
+     "n": 7,
+     "ms": 0.01
+    },
+    "main:Paint": {
+     "n": 6,
+     "ms": 0.18
+    },
+    "main:Layerize": {
+     "n": 3,
+     "ms": 0.07
+    },
+    "main:Commit": {
+     "n": 3,
+     "ms": 0.09
+    },
+    "main:TimerFire": {
+     "n": 1,
+     "ms": 0.04
+    }
+   },
+   "duringDraw": {
+    "main:FireAnimationFrame": {
+     "n": 6,
+     "ms": 1.99
+    },
+    "main:UpdateLayoutTree": {
+     "n": 13,
+     "ms": 6.25
+    },
+    "main:PrePaint": {
+     "n": 11,
+     "ms": 2.39
+    },
+    "main:IntersectionObserverController::computeIntersections": {
+     "n": 22,
+     "ms": 0.01
+    },
+    "main:Layerize": {
+     "n": 11,
+     "ms": 0.04
+    },
+    "main:Commit": {
+     "n": 11,
+     "ms": 0.63
+    },
+    "other:Display::DrawAndSwap": {
+     "n": 39,
+     "ms": 2.74
+    },
+    "main:Paint": {
+     "n": 4,
+     "ms": 0.06
+    },
+    "main:TimerFire": {
+     "n": 1,
+     "ms": 52.96
+    }
+   },
+   "displayFramesDuringDraw": 39,
+   "displayFramesInsideTask": 6,
+   "worstFrameGapMs": 10.2,
+   "animationVerdicts": {
+    "": {
+     "events": 3,
+     "compositeFailed": [],
+     "unsupported": []
+    },
+    "?": {
+     "events": 6,
+     "compositeFailed": [
+      0
+     ],
+     "unsupported": []
+    }
+   }
+  },
+  {
+   "cell": "ctl-h85-highlight",
+   "mountToDrawMs": 62.5,
+   "drawToDrawnMs": 323.4,
+   "mountTask": {
+    "main:UpdateLayoutTree": {
+     "n": 14,
+     "ms": 22.48
+    },
+    "main:Layout": {
+     "n": 12,
+     "ms": 2.41
+    },
+    "other:Display::DrawAndSwap": {
+     "n": 7,
+     "ms": 0.45
+    },
+    "main:FireAnimationFrame": {
+     "n": 3,
+     "ms": 3.17
+    },
+    "main:PrePaint": {
+     "n": 4,
+     "ms": 0.69
+    },
+    "main:IntersectionObserverController::computeIntersections": {
+     "n": 7,
+     "ms": 0.01
+    },
+    "main:Paint": {
+     "n": 6,
+     "ms": 0.51
+    },
+    "main:Layerize": {
+     "n": 3,
+     "ms": 0.77
+    },
+    "main:Commit": {
+     "n": 3,
+     "ms": 0.11
+    },
+    "main:TimerFire": {
+     "n": 1,
+     "ms": 0.03
+    }
+   },
+   "duringDraw": {
+    "main:FireAnimationFrame": {
+     "n": 6,
+     "ms": 2.32
+    },
+    "main:UpdateLayoutTree": {
+     "n": 12,
+     "ms": 4.63
+    },
+    "main:PrePaint": {
+     "n": 10,
+     "ms": 2.67
+    },
+    "main:IntersectionObserverController::computeIntersections": {
+     "n": 20,
+     "ms": 0.01
+    },
+    "main:Layerize": {
+     "n": 10,
+     "ms": 0.51
+    },
+    "main:Commit": {
+     "n": 10,
+     "ms": 1.14
+    },
+    "other:Display::DrawAndSwap": {
+     "n": 39,
+     "ms": 3.18
+    },
+    "main:Paint": {
+     "n": 4,
+     "ms": 0.15
+    },
+    "main:TimerFire": {
+     "n": 1,
+     "ms": 53.93
+    }
+   },
+   "displayFramesDuringDraw": 39,
+   "displayFramesInsideTask": 6,
+   "worstFrameGapMs": 10.3,
+   "animationVerdicts": {
+    "": {
+     "events": 3,
+     "compositeFailed": [],
+     "unsupported": []
+    },
+    "?": {
+     "events": 6,
+     "compositeFailed": [
+      0
+     ],
+     "unsupported": []
+    }
+   }
+  },
+  {
+   "cell": "ctl-atlas42-underline",
+   "mountToDrawMs": 69.1,
+   "drawToDrawnMs": 324.3,
+   "mountTask": {
+    "other:Display::DrawAndSwap": {
+     "n": 8,
+     "ms": 0.6
+    },
+    "main:UpdateLayoutTree": {
+     "n": 14,
+     "ms": 23.02
+    },
+    "main:Layout": {
+     "n": 12,
+     "ms": 3.89
+    },
+    "main:FireAnimationFrame": {
+     "n": 3,
+     "ms": 2.6
+    },
+    "main:PrePaint": {
+     "n": 4,
+     "ms": 0.15
+    },
+    "main:IntersectionObserverController::computeIntersections": {
+     "n": 7,
+     "ms": 0.01
+    },
+    "main:Paint": {
+     "n": 6,
+     "ms": 3.28
+    },
+    "main:Layerize": {
+     "n": 3,
+     "ms": 0.07
+    },
+    "main:Commit": {
+     "n": 3,
+     "ms": 0.11
+    },
+    "main:TimerFire": {
+     "n": 1,
+     "ms": 0.32
+    }
+   },
+   "duringDraw": {
+    "main:FireAnimationFrame": {
+     "n": 6,
+     "ms": 2.56
+    },
+    "main:UpdateLayoutTree": {
+     "n": 13,
+     "ms": 6.05
+    },
+    "main:PrePaint": {
+     "n": 11,
+     "ms": 1.34
+    },
+    "main:IntersectionObserverController::computeIntersections": {
+     "n": 22,
+     "ms": 0.01
+    },
+    "main:Layerize": {
+     "n": 11,
+     "ms": 0.04
+    },
+    "main:Commit": {
+     "n": 11,
+     "ms": 1.59
+    },
+    "other:Display::DrawAndSwap": {
+     "n": 39,
+     "ms": 3.33
+    },
+    "main:Paint": {
+     "n": 4,
+     "ms": 0.07
+    },
+    "main:TimerFire": {
+     "n": 1,
+     "ms": 54.89
+    }
+   },
+   "displayFramesDuringDraw": 39,
+   "displayFramesInsideTask": 6,
+   "worstFrameGapMs": 10.2,
+   "animationVerdicts": {
+    "": {
+     "events": 3,
+     "compositeFailed": [],
+     "unsupported": []
+    },
+    "?": {
+     "events": 6,
+     "compositeFailed": [
+      0
+     ],
+     "unsupported": []
+    }
+   }
+  }
+ ]
+}

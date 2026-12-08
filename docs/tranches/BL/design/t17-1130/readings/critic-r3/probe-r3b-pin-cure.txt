@@ -1,0 +1,38 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/critic3
+
+stdout | tests/critic3/r3b.probe.test.ts > PROBE an imperative pin survives an equal re-render
+PROBE pinNode {"before":7,"after":0}
+
+ ↓ tests/critic3/r3b.probe.test.ts > PROBE pinned drift through an equal re-render keeps its leg
+ ↓ tests/critic3/r3b.probe.test.ts > PROBE a held frame with no change draws what the parked frame showed (pointer off)
+ × tests/critic3/r3b.probe.test.ts > PROBE an imperative pin survives an equal re-render 23ms
+   → expected +0 to be 7 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic3/r3b.probe.test.ts > PROBE an imperative pin survives an equal re-render
+AssertionError: expected +0 to be 7 // Object.is equality
+
+- Expected
++ Received
+
+- 7
++ 0
+
+ ❯ tests/critic3/r3b.probe.test.ts:148:19
+    146|     const after = vm.field.pinnedIndex;
+    147|     console.log("PROBE pinNode", JSON.stringify({ before, after }));
+    148|     expect(after).toBe(7);
+       |                   ^
+    149|     w.unmount();
+    150| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  04:07:55
+   Duration  630ms (transform 232ms, setup 56ms, import 241ms, tests 23ms, environment 180ms)
+

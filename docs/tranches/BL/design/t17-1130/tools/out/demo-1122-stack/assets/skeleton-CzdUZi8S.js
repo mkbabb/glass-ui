@@ -1,0 +1,10 @@
+import{D as e,On as t,_ as n,k as r,mt as i,qt as a,v as o}from"./runtime-core.esm-bundler-BKdLzFmX.js";import{n as s,t as c}from"./StoryCode-4G_LoNbE.js";import{t as l}from"./_plugin-vue_export-helper-BDNMzG2s.js";import{t as u}from"./StoryPage-BsiKHW3b.js";import{t as d}from"./Skeleton-BSU-3Ma0.js";import{n as f,t as p}from"./StoryVariantRow-D94EqKfw.js";import{t as m}from"./skeleton.stage-C38wC7db.js";var h={class:`skeleton-row-text`,"aria-busy":`true`,"aria-label":`Loading text`},g={class:`skeleton-row-avatar`,"aria-busy":`true`,"aria-label":`Loading a profile`},_={class:`skeleton-row-text`},v={class:`skeleton-row-card`,"aria-busy":`true`,"aria-label":`Loading a card`},y=`<script setup lang="ts">
+import { Skeleton } from "@mkbabb/glass-ui";
+<\/script>
+
+<template>
+    <div aria-busy="true" aria-label="Loading">
+        <Skeleton class="h-4 w-2/5" />
+        <Skeleton shimmer class="aspect-video w-full rounded-card" />
+    </div>
+</template>`,b=l(r({__name:`skeleton`,setup(r){return(r,l)=>(i(),o(u,null,{stage:a(()=>[e(s,{size:`fit`},{default:a(()=>[e(m)]),_:1})]),variants:a(()=>[e(f,null,{default:a(()=>[e(p,{label:`Shapes`},{default:a(()=>[n(`div`,h,[e(t(d),{class:`h-4 w-full`}),e(t(d),{class:`h-4 w-4/5`}),e(t(d),{class:`h-4 w-3/5`})]),n(`div`,g,[e(t(d),{class:`size-10 shrink-0 rounded-full`}),n(`div`,_,[e(t(d),{class:`h-4 w-full`}),e(t(d),{class:`h-3 w-3/5`})])]),n(`div`,v,[e(t(d),{class:`aspect-[16/9] w-full rounded-card`}),e(t(d),{class:`h-4 w-1/2`})])]),_:1})]),_:1})]),code:a(()=>[e(c,{code:y})]),_:1}))}}),[[`__scopeId`,`data-v-d39f7f29`]]);export{b as default};

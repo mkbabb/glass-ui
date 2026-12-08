@@ -1,0 +1,45 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/critic2
+
+stdout | tests/critic/constellation-live.probe.test.ts > link 132 -> 260: edge ink one frame after the change, against the frame before
+PROBE link {"before":{"edges":3.96875120462681,"n":47,"peak":1},"after1":{"edges":16.459416012023656,"n":183,"peak":1},"after2":{"edges":16.459416012023656,"n":183,"peak":1},"after30":{"edges":16.459416012023656,"n":183,"peak":1}}
+
+stdout | tests/critic/constellation-live.probe.test.ts > opacityCeiling 1 -> 0.3: node ink one frame after the change
+PROBE opacityCeiling {"before":{"edges":3.96875120462681,"n":47,"peak":1},"after1":{"edges":1.1906253613880429,"n":47,"peak":0.3},"after30":{"edges":1.1906253613880429,"n":47,"peak":0.3}}
+
+ ❯ tests/critic/constellation-live.probe.test.ts (2 tests | 2 failed) 27ms
+   × link 132 -> 260: edge ink one frame after the change, against the frame before 22ms
+   × opacityCeiling 1 -> 0.3: node ink one frame after the change 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic/constellation-live.probe.test.ts > link 132 -> 260: edge ink one frame after the change, against the frame before
+AssertionError: expected 16.459416012023656 to be less than 10.214083608325232
+ ❯ tests/critic/constellation-live.probe.test.ts:58:26
+     56|     console.log("PROBE link", JSON.stringify({ before, after1, after2,…
+     57|     // A tween would put the first frame's edge ink well short of the …
+     58|     expect(after1.edges).toBeLessThan(before.edges + 0.5 * (after30.ed…
+       |                          ^
+     59|     w.unmount();
+     60| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/critic/constellation-live.probe.test.ts > opacityCeiling 1 -> 0.3: node ink one frame after the change
+AssertionError: expected 0.3 to be greater than 0.6499999999999999
+ ❯ tests/critic/constellation-live.probe.test.ts:70:25
+     68|     const after30 = Array.from({ length: 30 }, frame).at(-1)!;
+     69|     console.log("PROBE opacityCeiling", JSON.stringify({ before, after…
+     70|     expect(after1.peak).toBeGreaterThan(after30.peak + 0.5 * (before.p…
+       |                         ^
+     71|     w.unmount();
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  22:51:03
+   Duration  515ms (transform 169ms, setup 53ms, import 174ms, tests 27ms, environment 150ms)
+

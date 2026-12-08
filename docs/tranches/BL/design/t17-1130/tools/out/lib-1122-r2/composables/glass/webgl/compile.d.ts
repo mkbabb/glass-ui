@@ -1,0 +1,15 @@
+/**
+ * Shared WebGL2 shader compile/link pair: the single error-checked
+ * source the aurora GL setup (`glSetup.ts`) and the goo-blob renderer
+ * (`useMetaballRenderer.ts`) both build their program from. Each consumer was
+ * hand-rolling a byte-identical `compile`/`link` differing only in the error
+ * log prefix; the `label` parameter preserves that per-consumer diagnostic.
+ *
+ * On a compile/link failure the GL resource is deleted before the throw (so a
+ * caller that catches does not leak a dead shader/program), and the GPU info
+ * log is named in the message — the loud failure, not a silent draw of garbage.
+ */
+/** Compile a single shader; throws (and deletes the shader) on COMPILE_STATUS failure. */
+export declare function compileShader(gl: WebGL2RenderingContext, type: number, src: string, label?: string): WebGLShader;
+/** Link a vertex/fragment shader pair; throws (and deletes the program) on LINK_STATUS failure. */
+export declare function linkProgram(gl: WebGL2RenderingContext, vs: WebGLShader, fs: WebGLShader, label?: string): WebGLProgram;

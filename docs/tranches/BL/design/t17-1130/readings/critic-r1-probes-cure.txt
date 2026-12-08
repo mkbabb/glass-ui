@@ -1,0 +1,96 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/critic
+
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 1 failed) 59ms
+     × the eager graph stays under the modulepreload and byte ceilings 3ms
+ ❯ tests/critic/critic-probes.test.ts (3 tests | 3 failed) 44ms
+     × a well turned off and on again while its pull eases away is still there after the ease 39ms
+     × under reduced motion a new count fades (P6), it does not cut 2ms
+     × a child appended after attach is observed, so growth by a new child re-reads 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic/critic-probes.test.ts > critic: Constellation > a well turned off and on again while its pull eases away is still there after the ease
+AssertionError: expected { pulled: 0.9835754095946978, …(1) } to deeply equal { pulled: 0.9835754095946978, …(1) }
+
+- Expected
++ Received
+
+  {
+    "pulled": 0.9835754095946978,
+-   "wellPresent": true,
++   "wellPresent": false,
+  }
+
+ ❯ tests/critic/critic-probes.test.ts:97:70
+     95|         for (let i = 0; i < 120; i++) frame();
+     96|         // gravityWell is true; the field must still have a well
+     97|         expect({ pulled, wellPresent: vm.field.well !== undefined }).t…
+       |                                                                      ^
+     98|         w.unmount();
+     99|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/critic/critic-probes.test.ts > critic: Constellation > under reduced motion a new count fades (P6), it does not cut
+AssertionError: expected { nodes: 40, before: 1, after: 1 } to deeply equal { nodes: 24, before: 1, after: 1 }
+
+- Expected
++ Received
+
+  {
+    "after": 1,
+    "before": 1,
+-   "nodes": 24,
++   "nodes": 40,
+  }
+
+ ❯ tests/critic/critic-probes.test.ts:112:65
+    110|         const after = peak();
+    111|         // the first frame after the change: is the old field gone and…
+    112|         expect({ nodes: vm.field.nodes.length, before, after }).toEqua…
+       |                                                                 ^
+    113|         w.unmount();
+    114|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/critic/critic-probes.test.ts > critic: useScrollProgress({ scroller }) > a child appended after attach is observed, so growth by a new child re-reads
+AssertionError: expected { newChildObserved: false } to deeply equal { newChildObserved: true }
+
+- Expected
++ Received
+
+  {
+-   "newChildObserved": true,
++   "newChildObserved": false,
+  }
+
+ ❯ tests/critic/critic-probes.test.ts:166:62
+    164|         sh = 1600;
+    165|         await nextTick();
+    166|         expect({ newChildObserved: observed.includes(row) }).toEqual({…
+       |                                                              ^
+    167|         w.unmount();
+    168|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+AssertionError: eager graph: 58 modulepreloads + 1 entry = 59 files / 504944 B: expected 504944 to be less than or equal to 503808
+ ❯ tests/gates/boot-graph.test.ts:570:44
+    568|
+    569|         expect(graph.modulepreloads, report).toBeLessThanOrEqual(MAX_M…
+    570|         expect(graph.eagerJsBytes, report).toBeLessThanOrEqual(MAX_EAG…
+       |                                            ^
+    571|     });
+    572| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 13 passed (17)
+   Start at  10:25:15
+   Duration  772ms (transform 385ms, setup 100ms, import 585ms, tests 103ms, environment 461ms)
+

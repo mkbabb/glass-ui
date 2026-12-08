@@ -1,0 +1,29 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/critic3
+
+stdout | tests/critic3/r3b.probe.test.ts > PROBE pinned drift through an equal re-render keeps its leg
+PROBE drift {"control":{"rerender":false,"guard":120,"speedBefore":0.565,"stepsAfter":[0.579,0.593,0.607,0.621,0.634,0.648,0.662,0.676],"movedAfter":14.22,"legStartAfter":2920,"anchorMoved":0},"probe":{"rerender":true,"guard":120,"speedBefore":0.565,"stepsAfter":[0,0,0,0,0,0,0,0],"movedAfter":0,"legStartAfter":-1,"anchorMoved":11.72}}
+
+ ❯ tests/critic3/r3b.probe.test.ts (2 tests | 1 failed | 1 skipped) 36ms
+   × PROBE pinned drift through an equal re-render keeps its leg 36ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic3/r3b.probe.test.ts > PROBE pinned drift through an equal re-render keeps its leg
+AssertionError: expected 0 to be greater than 7.11
+ ❯ tests/critic3/r3b.probe.test.ts:113:30
+    111|     const probe = await pinnedRun(true);
+    112|     console.log("PROBE drift", JSON.stringify({ control, probe }));
+    113|     expect(probe.movedAfter).toBeGreaterThan(control.movedAfter * 0.5);
+       |                              ^
+    114| });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  04:05:05
+   Duration  700ms (transform 275ms, setup 59ms, import 284ms, tests 36ms, environment 180ms)
+

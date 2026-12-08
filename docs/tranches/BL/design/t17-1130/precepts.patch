@@ -1,0 +1,95 @@
+diff --git a/affordance-map.md b/affordance-map.md
+index f45e0ed..625abb8 100644
+--- a/affordance-map.md
++++ b/affordance-map.md
+@@ -230,6 +230,9 @@ it is NOT counted against the "no inert pointer-element" floor.
+ - **The reka stale-binding e2e check** (MEMORY feedback_glass_ui_binding_verification): the
+   affordance is verified LIVE (a real pointer hover/press/click in the π), not a source
+   assert — a `:pressed`/`v-model` that silently no-ops is caught only by the e2e.
++- A figure in a depth scene that a run of text crosses is not a control: the run's box
++  takes the pointer over the figure's body (read: 0.53 to 0.66 of it). A pressable figure
++  keeps clear of both runs, or is not put in a scene.
+ 
+ ## Booked-successor gaps (recorded, NOT this wave's footprint)
+ 
+diff --git a/motion-canon.md b/motion-canon.md
+index d30d324..c4ec7cf 100644
+--- a/motion-canon.md
++++ b/motion-canon.md
+@@ -67,6 +67,7 @@ and Apple's sites and the design references on 2026-11-12 (the study of INBOUND
+ | a glyph | one motion of its own strokes; 2 px, 15 degrees, or a twelfth of its size. Less than that is not seen |
+ | a press | 2 % of colour, or a scale no deeper than 0.96 |
+ | overshoot | none on a control. The one spring that overshoots in the records is a morph: 3.5 % growing, 8.5 % shrinking |
++| a layer at depth | travels no farther each way than an eighth of half the viewport's height or of half its scene's width, whichever is less (`--depth-lag`, `--depth-travel`), and half of that where it crosses letters. That is 4 to 6 px of lag per 100 scrolled on a desktop and 1.4 to 4 on a phone. One per scene, never text |
+ 
+ **How long.**
+ 
+@@ -255,6 +256,10 @@ color fades are NOT vestibular triggers; scale, translate, and spin ARE (WCAG 2.
+ web.dev guidance). A drag or gesture still FUNCTIONS under PRM — the physics is off, the
+ gesture works (the PRM-safe-by-construction principle).
+ 
++A layer that trails the page under scroll (`depth.css`) is travel: under reduced motion
++its animation never binds, the layer rests where the composition was drawn, the scene
++keeps its height, and what covers what does not change.
++
+ A fill's length, such as a progress line's reveal, is an effect, not a body's travel.
+ Under reduced motion it keeps a tween on an ease-out: 100 to 150 ms on the compositor, 167
+ to 200 ms on the page's thread (P0a's 30 fps line). A transform that is a state's only
+@@ -307,7 +312,9 @@ by the SAME frame discipline, snapped by the SAME `prefers-reduced-motion` gate,
+ CLOCKED by the SAME per-spring `--spring-<name>-duration` analytic settle the SAME
+ table derives. There is genuinely ONE source and ONE clock under all of it, so the
+ whole demo reads as ONE coherent physical material (the iOS-27 "everything is the same
+-liquid" feel).
++liquid" feel). A depth scene has no clock: its one timeline is the scroll position
++(`view-timeline`), it reads no `--spring-*` and no `--duration-*`, and it adds no engine,
++frame loop or listener.
+ 
+ **The ONE source AND the ONE clock fall out of the SAME table.** The `SPRING_PRESETS`
+ `(response, ζ)` pair derives BOTH the `--spring-<name>` `linear()` curve (via
+diff --git a/restraint.md b/restraint.md
+index 71503bb..fb79ef3 100644
+--- a/restraint.md
++++ b/restraint.md
+@@ -60,6 +60,9 @@ He wrote: "OVERLY shaded, lighted and reek of affectation and slop" (C-1);
+ - One blur level everywhere, and never a blur inside a blur. "The double blur
+   is a bit gratuituous" (C-1). Check: one `backdrop-filter` value across the
+   app; no blurred element with a blurred ancestor.
++- A frosted plate does not carry text over a picture (read: 2.5 to 2.9 against 4.5,
++  every tier). A caption on a photograph or a chart rides an opaque plate. A frosted
++  plate carries text over a ground whose tone is ruled.
+ - Glass is frosted and flat-lit: "a bit flatter, more refined, deft, and
+   slightly less blur" (C-4). Not shiny, not see-through: "Too glassy is this
+   card--too transparent." (C-59)
+@@ -141,7 +144,23 @@ eased." (C-13); "I don't like how these indent on click" (C-39).
+   Small controls are still at rest. Check: zero infinite animations on controls; a
+   `prefers-reduced-motion` branch for every ambient one; at most one idle element
+   declared per view.
+-- No fade-up on every element, no parallax, no `transition-all`.
++- No fade-up on every element, no `transition-all`.
++- Depth and parallax are spent once, where they mean something (owner, 2026-11-14: "text
++  behind and in front of figures and areas--deftly"). Text may pass behind or in front of
++  a figure only where the two are one subject: a title and its figure, a figure and its
++  caption, a stage and its readout. Never on body text, a control, a list, a table or
++  chrome. The figure has a body where a word passes behind it; a ring or a line is not
++  one. Both depths are shown: the figure hides part of the word behind it, and the word
++  in front stands on the figure. One layer per scene may trail the page, and it is the
++  figure or the picture in its window, never the text and never a stage's instrument. It
++  travels an eighth of half the viewport at most, and half of that where it crosses
++  letters. Scroll alone drives it: no pointer, no tilt, no pin, no smoothed or snapped
++  wheel. Under reduced motion the cover stays and the travel stops. Check: at most one
++  animated layer per `.depth` scene; one lag in a view; no text with a scroll-driven
++  transform; zero scroll, wheel or pointer listeners added; no line of covered text
++  loses more than a quarter of its ink, and no word and no letter more than half, with
++  the figure at either end of its travel; text in front reads at 4.5:1 there too; the
++  same cover under `prefers-reduced-motion: reduce`.
+ - Choreographed, not batched: "the fading happens FASTER than the stretching"
+   (C-12). Transform and opacity only.
+ 
+@@ -209,6 +228,7 @@ against that. Past any line below is too many.
+ | marks for one state | 1 |
+ | transition legs declared | 4 |
+ | listeners per control | 0 |
++| moving layers in a depth scene | 1 |
+ 
+ Counting (the BM study's choice 19 B, ratified 2026-11-23). Two words trading ink count
+ once, as the mark's colour leg. A window with what it reveals counts as one shape, and a

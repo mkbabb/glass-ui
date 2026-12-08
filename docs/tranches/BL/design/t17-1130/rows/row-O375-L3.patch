@@ -1,0 +1,1798 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 2f901ab..4412dd7 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,24 @@
+ # Changelog
+ 
++## 11.3.0 (unreleased)
++
++A minor. Nothing is removed or renamed.
++
++- **Aurora, Blob and FourierField take a new config over frames.** A prop change, a
++  preset or a studio edit used to be drawn whole on the next frame. Now each number in
++  the config eases from what the last frame drew toward the new value, 95% there in
++  about half a second (120 ms under reduced motion), and a colour's hue turns the short
++  way round. A change that makes a different picture fades the surface out, is taken at
++  the bottom and fades back in: Aurora's medium, a mode, the octave or layer count, the
++  pattern, the source or image, the number of stops or nuclei, and FourierField's
++  figure. A Blob satellite past a new `satelliteCount` merges into the body before it
++  goes, and one added emerges from it; under reduced motion or at `tempo` 0, where the
++  satellites hold still, one fades out where it stands and one added fades in, each in
++  120 ms. Each loop draws until the change lands, under reduced motion and while paused
++  too, whether the pause came before the change or during it, then parks.
++  `AuroraInstance`'s `settling` is true while a change is easing in, and
++  `data-aurora-settled` waits for it.
++
+ ## 11.2.2 — 2026-12-07
+ 
+ A patch on 11.2.1. Nothing is removed or renamed, and the package exports no new name.
+diff --git a/src/components/aurora/README.md b/src/components/aurora/README.md
+index e3b5bb4..8d9f9b6 100644
+--- a/src/components/aurora/README.md
++++ b/src/components/aurora/README.md
+@@ -52,6 +52,14 @@ the promise covers WebGPU device acquisition and resolves immediately for the
+ WebGL2 path. Setup and pipeline failures are reported rather than disguised as a
+ different successful renderer.
+ 
++A new config reaches the field over frames. Each number eases from what the last
++frame drew toward the new value, 95% there in about half a second (120 ms under
++reduced motion), and a hue turns the short way round. A change that makes a different
++field (the medium, a mode, the octave or layer count, the pattern, the source or image,
++the number of stops or nuclei) fades the field out, is taken at the bottom and fades
++back in. The loop draws until the change lands, under reduced motion and while paused
++too, then parks again; `data-aurora-settled` waits for it.
++
+ ## Public surface
+ 
+ ```ts
+@@ -79,6 +87,7 @@ interface AuroraInstance {
+     arm(): void;
+     armAsync(): Promise<void>;
+     update(config: AuroraConfig): void;
++    readonly settling: boolean; // the frames still easing to the last update
+     setCursor(x: number, y: number, strength?: number): void;
+     clearCursor(): void;
+     setCursorRadius(radius: number): void;
+diff --git a/src/components/aurora/composables/runtime.ts b/src/components/aurora/composables/runtime.ts
+index bd001d4..d725146 100644
+--- a/src/components/aurora/composables/runtime.ts
++++ b/src/components/aurora/composables/runtime.ts
+@@ -30,6 +30,12 @@ import type { AuroraCursorScalars } from "./frameLoop";
+ import type { createAuroraGLSetup } from "./glSetup";
+ import type { createAuroraWGPUSetup } from "./wgpuSetup";
+ import { usePointerVelocityField } from "../../../composables/motion/pointer/usePointerVelocityField";
++import { frameStep } from "../../../composables/motion/spring/exitClock";
++import {
++    CONFIG_EASE_MS,
++    CONFIG_EASE_REDUCED_MS,
++    createConfigEase,
++} from "../../../composables/glass/configEase";
+ 
+ export type AuroraRuntimeMode = "live" | "capture";
+ 
+@@ -161,6 +167,41 @@ export function resolveAuroraPresentation(mode: AuroraRuntimeMode = "live") {
+ 
+ const clampAlpha = (alpha: number): number => Math.min(1, Math.max(0, alpha));
+ 
++// The counts the shader's loops run to change whole, never by blending.
++const WHOLE = new Set(["noiseOctaves", "strokeLayers"]);
++// Whether two configs paint on the same shader branch, with the same stop and nucleus counts.
++const sameBranch = (a: AuroraConfig, b: AuroraConfig): boolean =>
++    a.medium === b.medium &&
++    a.warpMode === b.warpMode &&
++    a.noiseOctaves === b.noiseOctaves &&
++    a.strokeMode === b.strokeMode &&
++    a.strokeLayers === b.strokeLayers &&
++    a.flow.pattern === b.flow.pattern &&
++    a.source === b.source &&
++    a.src === b.src &&
++    a.huePath === b.huePath &&
++    a.strokeOrient === b.strokeOrient &&
++    a.palette.length === b.palette.length &&
++    a.nuclei.length === b.nuclei.length;
++// `to` held on the branch `at` paints, for the frames that fade the field down.
++const onBranch = (to: AuroraConfig, at: AuroraConfig): AuroraConfig => ({
++    ...to,
++    medium: at.medium,
++    warpMode: at.warpMode,
++    noiseOctaves: at.noiseOctaves,
++    strokeMode: at.strokeMode,
++    strokeLayers: at.strokeLayers,
++    flow: { ...to.flow, pattern: at.flow.pattern },
++    source: at.source,
++    src: at.src,
++    huePath: at.huePath,
++    strokeOrient: at.strokeOrient,
++    palette: to.palette.length === at.palette.length ? to.palette : at.palette,
++    nuclei: to.nuclei.length === at.nuclei.length ? to.nuclei : at.nuclei,
++});
++// The field's share at the bottom of that fade, where the new branch is taken.
++const PRESENCE_FLOOR = 0.02;
++
+ /**
+  * The concrete `createAurora` return shape. It IS an {@link AuroraInstance}
+  * (structurally assignable — every member matches) but widens `pause`/`resume` to
+@@ -256,7 +297,18 @@ export function createAurora(
+     // GL path arms. The substrate's `setup(gl)` folds them into the live program
+     // (via `setConfig`); until then the imperative setters mutate them harmlessly
+     // and `setup` picks up the latest values.
++    // `config` is the last config set; `drawn` is the one the frames paint, which reaches it
++    // on an ease. Numbers ease. A change of branch (a medium, a mode, a count) fades the
++    // field down to its ground, which crossfades to the new config's own, takes the new
++    // branch there and fades back up. Until the first frame, and in a capture, `drawn` is
++    // the config set.
+     let config: AuroraConfig = initial;
++    const ease = createConfigEase<AuroraConfig>(WHOLE);
++    let drawn = ease.snap(initial);
++    let presence = 1;
++    let easing = false;
++    let framed = false;
++    let lastStepMs = 0;
+     let scrollProgress = 0;
+     // The substrate owns and live-monitors reduced motion. Aurora reads its live
+     // getter so runtime preference changes freeze or wake the surface immediately.
+@@ -294,6 +346,36 @@ export function createAurora(
+     // `config` for the next `setup` to upload.
+     let setConfig: ((cfg: AuroraConfig) => void) | null = null;
+ 
++    // One frame of the ease, run before the frame draws. The fade runs on half the
++    // ease's clock, so the field is back before its numbers settle.
++    function advanceConfig(): void {
++        if (!easing) return;
++        const now = performance.now();
++        const easeMs = canvasHandle.reducedMotion ? CONFIG_EASE_REDUCED_MS : CONFIG_EASE_MS;
++        const k = 1 - Math.exp(-frameStep(now, lastStepMs) / (easeMs / 2));
++        lastStepMs = now;
++        const swap = !sameBranch(config, drawn);
++        const down = swap && presence > PRESENCE_FLOOR;
++        drawn = ease.step(down ? onBranch(config, drawn) : config, now, easeMs);
++        // The frame that takes the new branch draws it at the bottom; the next ones rise.
++        if (down) presence *= 1 - k;
++        else if (!swap) presence += (1 - presence) * k;
++        if (presence > 0.999) presence = 1;
++        syncPresentationAlpha(drawn.alpha * presence);
++        setConfig?.(drawn);
++        easing = swap || presence < 1 || !ease.settled;
++    }
++    // Both engines' frame hooks, with the ease run before each frame.
++    const eased = <F extends { frame: (timeSec: number) => void }>(hooks: F) => ({
++        ...hooks,
++        frame: (timeSec: number) => {
++            framed = true;
++            advanceConfig();
++            hooks.frame(timeSec);
++        },
++        settling: () => easing,
++    });
++
+     // the `source:"image"` decode/upload coordination leaf (`wake`
+     // is deferred over `canvasHandle` below, only fired post-construction).
+     const imageCoord = createAuroraImageCoordinator({ wake: () => canvasHandle.wake(), onError: options.onInitError });
+@@ -389,11 +471,11 @@ export function createAurora(
+                 canvas,
+                 opaquePresentation: presentation.opaque,
+                 getCursorScalars,
+-                getConfig: () => config,
++                getConfig: () => drawn,
+                 getReducedMotion: () => canvasHandle.reducedMotion,
+                 getRenderTime: (elapsedSec) =>
+                     resolveAuroraRenderTime(
+-                        config,
++                        drawn,
+                         elapsedSec,
+                         scrollProgress,
+                         canvasHandle.reducedMotion,
+@@ -405,16 +487,16 @@ export function createAurora(
+                 getDecodedImage: () => imageCoord.getDecodedImage(),
+                 registerImageUploader: (fn) => imageCoord.setImageUploader(fn),
+             });
+-            return wgpuSetup(device, context, format);
++            return eased(wgpuSetup(device, context, format));
+         },
+         setupGL: (gl) => {
+             glSetup ??= loaded(glModule, "WebGL 2").createAuroraGLSetup({
+                 opaquePresentation: presentation.opaque,
+-                getConfig: () => config,
++                getConfig: () => drawn,
+                 getReducedMotion: () => canvasHandle.reducedMotion,
+                 getRenderTime: (elapsedSec) =>
+                     resolveAuroraRenderTime(
+-                        config,
++                        drawn,
+                         elapsedSec,
+                         scrollProgress,
+                         canvasHandle.reducedMotion,
+@@ -426,7 +508,7 @@ export function createAurora(
+                     setConfig = upload;
+                 },
+             });
+-            return glSetup(gl);
++            return eased(glSetup(gl));
+         },
+         onInitError: options.onInitError
+             ? (error) => options.onInitError?.(error instanceof Error ? error : new Error(String(error)))
+@@ -511,15 +593,22 @@ export function createAurora(
+         arm: () => armRuntime(),
+         armAsync: () => armRuntimeAsync(),
+         update: (cfg) => {
+-            // Pre-arm: stash the config so the next `setup` uploads the latest.
+-            // Post-arm: upload immediately. Either way the next drawn frame is
+-            // correct.
++            // Before the first frame, and in a capture, the config is drawn as set and
++            // the next `setup` uploads it. After it, the frames ease to it.
+             config = cfg;
+-            syncPresentationAlpha(cfg.alpha);
++            if (options.mode === "capture" || !framed) {
++                drawn = ease.snap(cfg);
++                presence = 1;
++                easing = false;
++                syncPresentationAlpha(cfg.alpha);
++                setConfig?.(drawn);
++            } else {
++                easing = true;
++                lastStepMs = performance.now();
++            }
+             if (!isAuroraPointerEnabled(cfg)) {
+                 pointerField.setActive(false);
+             }
+-            setConfig?.(cfg);
+             imageCoord.ensureDecoded(cfg); //  — a `src` swap re-decodes
+             // A config change may raise a drift uniform (slider drag) — re-arm a
+             // parked loop so the new motion is rendered. wake() re-parks
+@@ -537,6 +626,9 @@ export function createAurora(
+         get reducedMotion() {
+             return canvasHandle.reducedMotion;
+         },
++        get settling() {
++            return easing;
++        },
+         // Public pause/resume key on the `"manual"` reason by default. The Vue
+         // wrapper passes `"off-screen"` for the intersection seam so the two
+         // sources never alias. Both delegate to the substrate's three-reason
+diff --git a/src/components/aurora/composables/useAurora.ts b/src/components/aurora/composables/useAurora.ts
+index 65ea8f3..7a9aacb 100644
+--- a/src/components/aurora/composables/useAurora.ts
++++ b/src/components/aurora/composables/useAurora.ts
+@@ -206,7 +206,7 @@ export function useAurora(
+         // beacon without stacking a chain per frame of the drag.
+         if (settleRaf !== 0) return;
+         const step = (now: number): void => {
+-            if (now < settleDeadline) {
++            if (now < settleDeadline || inst?.settling) {
+                 settleRaf = requestAnimationFrame(step);
+                 return;
+             }
+diff --git a/src/components/aurora/constants/presets.ts b/src/components/aurora/constants/presets.ts
+index 5d8e9e8..b698f69 100644
+--- a/src/components/aurora/constants/presets.ts
++++ b/src/components/aurora/constants/presets.ts
+@@ -397,6 +397,8 @@ export interface AuroraInstance extends AuroraCursorApi {
+      */
+     armAsync(): Promise<void>;
+     update(cfg: AuroraConfig): void;
++    /** Whether the frames are still easing to the last config set (`update`). */
++    readonly settling: boolean;
+     /** Render a single deterministic frame at time `t` (seconds). Used for thumbnail bakes. */
+     renderAt(timeSec: number): void;
+     pause(): void;
+diff --git a/src/components/blob/Blob.vue b/src/components/blob/Blob.vue
+index fc5da07..ef64abc 100644
+--- a/src/components/blob/Blob.vue
++++ b/src/components/blob/Blob.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts">
+ import { inject, useTemplateRef, watch, ref, computed, onScopeDispose } from "vue";
+ import { createTokenColorCache } from "../../composables/dom";
++import { createConfigEase } from "../../composables/glass/configEase";
+ import type { BlobMood, BlobConfig } from "./types";
+ import { BLOB_CONFIG_KEY } from "./types";
+ import { POS_SCALE } from "./constants";
+@@ -87,14 +88,21 @@ if (!cfg) {
+ // The `config` PROP is reactive: a consumer that drives a seed or harmony UI feeds a
+ // fresh config object (the demo's `heroConfig` computed re-emits `color.paletteStops`
+ // from the seed). `liveConfig()` re-reads the prop, falling back to the injected config,
+-// and `live` is a view of it: the renderer and the satellite system read their atoms
+-// through it on every frame, so a new config object reaches them with no remount, and a
+-// geometry change is followed by the satellites' own count and radius sync.
++// and `live` is a view of it on an ease: the renderer and the satellite system read their
++// atoms through it on every frame, and the renderer steps it toward the live config before
++// each one, so a new config object or an edited one arrives over a few frames with no
++// remount. The satellites follow a new count by merging into the body or emerging from it.
+ const liveConfig = (): BlobConfig => config ?? injectedConfig ?? cfg!;
++const configEase = createConfigEase<BlobConfig>(new Set(["satelliteCount", "canvasSize"]));
++let shown = configEase.snap(liveConfig());
+ const live = new Proxy({} as BlobConfig, {
+-    get: (_target, key) => Reflect.get(liveConfig(), key),
+-    has: (_target, key) => Reflect.has(liveConfig(), key),
++    get: (_target, key) => Reflect.get(shown, key),
++    has: (_target, key) => Reflect.has(shown, key),
+ });
++function easeConfig(nowMs: number, easeMs: number): boolean {
++    shown = configEase.step(liveConfig(), nowMs, easeMs);
++    return configEase.settled;
++}
+ 
+ const canvasRef = useTemplateRef<HTMLCanvasElement>("canvasRef");
+ const wrapperRef = useTemplateRef<HTMLElement>("wrapperRef");
+@@ -162,6 +170,7 @@ const renderer = useMetaballRenderer({
+     pointer,
+     satellites: satelliteSystem,
+     config: live,
++    easeConfig,
+ });
+ if (renderer.rendererStatus) {
+     watch(renderer.rendererStatus, (status) => emit("rendererStatus", status), {
+@@ -214,6 +223,9 @@ watch(
+     { deep: true },
+ );
+ 
++// A config change wakes a parked loop, which eases to it.
++watch(liveConfig, () => renderer.wake(), { deep: true });
++
+ // Wake the demand loop when pointer activity begins. The loop parks when fully at rest
+ // (all satellites orbiting,
+ // the pointer at rest). The park re-arms on a scheduled satellite-phase wake OR the
+diff --git a/src/components/blob/README.md b/src/components/blob/README.md
+index 62130ca..87994a5 100644
+--- a/src/components/blob/README.md
++++ b/src/components/blob/README.md
+@@ -238,6 +238,13 @@ interface BlobConfig {
+ > (the polynomial smin is non-rigid), so keep it in the contained range (roughly ≤ 0.10 at the default
+ > radii). Mood `smoothK` is a unitless multiplier on this band, not a second absolute length.
+ 
++A new config reaches the Blob over frames: each number eases from what the last frame
++drew toward the new value, 95% there in about half a second (120 ms under reduced
++motion), and the loop draws until it lands. A satellite past a new `satelliteCount`
++merges into the body before it goes, and one added emerges from it; under reduced motion
++or at `tempo` 0, where the satellites hold still, one fades out where it stands and one
++added fades in, each in 120 ms. `canvasSize` takes its new value at once.
++
+ ---
+ 
+ ## Interaction model
+diff --git a/src/components/blob/composables/blobSimulation.ts b/src/components/blob/composables/blobSimulation.ts
+index 2889ac5..1f3d57d 100644
+--- a/src/components/blob/composables/blobSimulation.ts
++++ b/src/components/blob/composables/blobSimulation.ts
+@@ -4,6 +4,7 @@ import { usePointerVelocityField } from "../../../composables/motion/pointer/use
+ import { cssToOklch, oklchToGammaRgb, type OklchStop } from "../../../composables/color";
+ import { frameStep } from "../../../composables/motion/spring/exitClock";
+ import { PALETTE_EASE_MS } from "../constants";
++import { CONFIG_EASE_MS, CONFIG_EASE_REDUCED_MS } from "../../../composables/glass/configEase";
+ import type { BlobConfig, MoodParams } from "../types";
+ import type { BlobMoodSystem } from "./useBlobMood";
+ import type { BlobPointer } from "./useBlobPointer";
+@@ -88,6 +89,11 @@ interface BlobSimulationDeps {
+     pointer: BlobPointer;
+     satellites: BlobSatelliteSystem;
+     config: BlobConfig;
++    /**
++     * Step the config the frame reads toward the live one by the wall clock, at the
++     * given time constant; returns whether it has landed (`createConfigEase`).
++     */
++    easeConfig?: (nowMs: number, easeMs: number) => boolean;
+     getReducedMotion: () => boolean;
+     wake: () => void;
+ }
+@@ -105,6 +111,7 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
+     let backingSize: BackingSize | null = null;
+     let wakeTimer: ReturnType<typeof setTimeout> | null = null;
+     let wasDecelerating = false;
++    let configSettled = true;
+ 
+     deps.satellites.onPinch((impulse) => deps.pointer.click(impulse));
+ 
+@@ -210,8 +217,12 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
+         stops.every((s) => s.settled) &&
+         sats.every((s) => !s || s.settled);
+ 
++    // The palette and the config both still on their way.
++    const easesLanded = (): boolean =>
++        paletteSettled() && configSettled && !deps.satellites.fading();
++
+     const isQuiescent = (): boolean =>
+-        paletteSettled() &&
++        easesLanded() &&
+         deps.mood.isSettled() &&
+         deps.pointer.isAtRest() &&
+         deps.satellites.isQuiescent();
+@@ -248,6 +259,10 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
+         lastTimeSec = timeSec;
+         const dtMs = Math.max(0, Math.min(rawDtMs, 50));
+         const reduced = deps.getReducedMotion();
++        // The config this frame reads, eased toward the live one (shorter under reduced
++        // motion, where the body's size eases as a box does).
++        configSettled =
++            deps.easeConfig?.(wallMs, reduced ? CONFIG_EASE_REDUCED_MS : CONFIG_EASE_MS) ?? true;
+         // A pause reaches the motion through the canvas clock, which eases to a stop
+         // before the loop parks, so the motion slows to rest rather than stopping dead.
+         const tempo = reduced ? 0 : deps.config.tempo;
+@@ -286,12 +301,12 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
+         deps.mood.tick(stepMs);
+         if (reduced) deps.pointer.rest();
+         else deps.pointer.tick(stepMs);
+-        deps.satellites.tick(simTimeMs, deps.mood.params.value);
++        deps.satellites.tick(simTimeMs, deps.mood.params.value, tempo === 0, paletteMs);
+         easePalette(paletteMs, reduced);
+         // A paused Blob's colour still on its way asks for the next frame, one at a time:
+         // a held frame at the time its clock stopped, so the body stays still. While a
+         // pause still eases the motion, each of its frames pushes the wake back.
+-        if (paused && !paletteSettled()) scheduleWake(simTimeMs);
++        if (paused && !easesLanded()) scheduleWake(simTimeMs);
+ 
+         return {
+             params: deps.mood.params.value,
+@@ -323,6 +338,8 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
+     return {
+         resolveFrame,
+         shouldContinue,
++        /** A config still easing in: the loop draws on under reduced motion until it lands. */
++        settling: (): boolean => !configSettled || deps.satellites.fading(),
+         recordBackingSize: (size: BackingSize) => {
+             backingSize = size;
+         },
+@@ -335,7 +352,7 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
+             // A colour still on its way goes on over held frames. A pause that parks the
+             // loop at once (a slow loop, a hidden tab, a field already at rest) draws no
+             // frame of its own to ask for the next, so the pause asks for it.
+-            if (base && !paletteSettled()) scheduleWake(simTimeMs);
++            if (base && !easesLanded()) scheduleWake(simTimeMs);
+             else clearWake();
+         },
+         resume: () => {
+diff --git a/src/components/blob/composables/useBlobSatellites.ts b/src/components/blob/composables/useBlobSatellites.ts
+index f5652e3..fb8918d 100644
+--- a/src/components/blob/composables/useBlobSatellites.ts
++++ b/src/components/blob/composables/useBlobSatellites.ts
+@@ -9,6 +9,7 @@ import {
+     FISSION_PROB_AT_FULL,
+ } from "../constants";
+ import { FISSION_GATHER_END, easeIn, easeOut, fissionSnap } from "./easing";
++import { CONFIG_EASE_REDUCED_MS } from "../../../composables/glass/configEase";
+ // The stateless orbit/eccentricity/wobble math is the
+ // colocated satelliteKinematics.ts leaf; the driver COMPOSES it (one writer of the
+ // satellite state here, the pure kinematics beside it).
+@@ -76,6 +77,16 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
+     // this is -1.
+     let fissioningIndex = -1;
+ 
++    // A satellite past the count merges into the body and is dropped once absorbed; one
++    // added after the first frame emerges from it. A clock that does not run (reduced
++    // motion, tempo 0) can play neither, so there the satellite fades where it stands on
++    // the wall clock instead: `shown` holds each such fade's share, 0 to 1.
++    const leaving = new Set<SatelliteInternal>();
++    const shown = new Map<SatelliteInternal, number>();
++    // Three of the reduced ease's time constants: 120 ms, inside the 150 ms reduced fades keep.
++    const FROZEN_FADE_MS = 3 * CONFIG_EASE_REDUCED_MS;
++    let seeded = false;
++
+     // A callback the renderer wires so a pinch-off SNAP kicks the EXISTING body-pulse
+     // spring (the cartoon follow-through recoil — the SAME `pulseVel` oscillator
+     // tunes; no new spring, no new clock). Null until wired.
+@@ -93,33 +104,85 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
+         }
+     }
+ 
+-    function syncCount(now: number) {
++    function add(now: number, emerge: boolean) {
++        const s = createSatellite(
++            rng,
++            internals.length,
++            config.geometry.orbitRadius,
++            config.geometry.eccentricity,
++            now,
++        );
++        // Absorbed for no time: the next tick sends it out on the emerge.
++        if (emerge) setPhase(s, "absorbed", now, 0);
++        else if (seeded) shown.set(s, 0);
++        internals.push(s);
++        sources.push({
++            x: 0,
++            y: 0,
++            radius: config.geometry.satelliteRadius,
++            opacity: 0,
++            fissioning: false,
++        });
++        orbitBlendOrigins.push({ x: 0, y: 0, start: 0 });
++    }
++
++    function drop(i: number) {
++        leaving.delete(internals[i]!);
++        shown.delete(internals[i]!);
++        internals.splice(i, 1);
++        sources.splice(i, 1);
++        orbitBlendOrigins.splice(i, 1);
++        // A satellite dropped mid-split hands back the single-fissioner token.
++        if (fissioningIndex === i) fissioningIndex = -1;
++        else if (fissioningIndex > i) fissioningIndex--;
++    }
++
++    function syncCount(now: number, frozen: boolean) {
+         const count = config.geometry.satelliteCount;
+-        while (internals.length < count) {
+-            internals.push(
+-                createSatellite(
+-                    rng,
+-                    internals.length,
+-                    config.geometry.orbitRadius,
+-                    config.geometry.eccentricity,
+-                    now,
+-                ),
+-            );
+-            sources.push({
+-                x: 0,
+-                y: 0,
+-                radius: config.geometry.satelliteRadius,
+-                opacity: 0,
+-                fissioning: false,
+-            });
+-            orbitBlendOrigins.push({ x: 0, y: 0, start: 0 });
++        let staying = internals.length - leaving.size;
++        for (const s of leaving) {
++            if (staying >= count) break;
++            leaving.delete(s);
++            staying++;
++        }
++        for (; staying < count; staying++) add(now, seeded && !frozen);
++        for (let i = internals.length - 1; i >= 0 && staying > count; i--) {
++            const s = internals[i]!;
++            if (leaving.has(s)) continue;
++            staying--;
++            leaving.add(s);
++            if (frozen || shown.has(s) || s.phase === "merging" || s.phase === "absorbed") continue;
++            // It merges in from where it is drawn.
++            const drawn = sources[i]!;
++            const dist = Math.hypot(drawn.x, drawn.y);
++            const sc = dist > 0.01 ? 0.08 / dist : 0;
++            s.startX = drawn.x;
++            s.startY = drawn.y;
++            s.endX = drawn.x * sc;
++            s.endY = drawn.y * sc;
++            s.fissioning = false;
++            if (fissioningIndex === i) fissioningIndex = -1;
++            setPhase(s, "merging", now, config.satellites.mergeDuration);
++        }
++        for (let i = internals.length - 1; i >= 0; i--) {
++            const s = internals[i]!;
++            if (!leaving.has(s)) continue;
++            // On a clock that does not run, a leaver (one caught mid-merge too) fades out.
++            if (frozen && s.phase !== "absorbed" && !shown.has(s)) shown.set(s, 1);
++            if (s.phase === "absorbed" || shown.get(s) === 0) drop(i);
+         }
+-        if (internals.length > count) {
+-            internals.length = count;
+-            sources.length = count;
+-            orbitBlendOrigins.length = count;
+-            // A satellite cut mid-split hands back the single-fissioner token.
+-            if (fissioningIndex >= count) fissioningIndex = -1;
++        seeded = true;
++    }
++
++    // Each wall-clock fade steps toward 0 for a leaver and 1 for the rest; a fade in that
++    // lands is done with.
++    function stepFades(wallMs: number) {
++        for (const [s, at] of shown) {
++            const to = leaving.has(s) ? 0 : 1;
++            const step = wallMs / FROZEN_FADE_MS;
++            const next = to > at ? Math.min(1, at + step) : Math.max(0, at - step);
++            if (next === 1) shown.delete(s);
++            else shown.set(s, next);
+         }
+     }
+ 
+@@ -127,8 +190,9 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
+     // tempo clock), NOT at construction — so their phase clocks share the renderer's
+     // tempo-integrated `now` base rather than `performance.now()`.
+ 
+-    function tick(now: number, mood: MoodParams) {
+-        syncCount(now);
++    function tick(now: number, mood: MoodParams, frozen = false, wallMs = 0) {
++        syncCount(now, frozen);
++        stepFades(wallMs);
+         syncOrbitRadius();
+ 
+         const speed = mood.orbitSpeedScale;
+@@ -382,7 +446,7 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
+             src.x = x;
+             src.y = y;
+             src.radius = satelliteRadius * scale;
+-            src.opacity = opacity;
++            src.opacity = opacity * (shown.get(s) ?? 1);
+             // Publish the per-source SPLIT token so the
+             // uniform packers PHASE-SCOPE `orbitWiden`: drop the bridge to nominal for the
+             // fissioning satellite ALONE (its neck snaps), full+capped for every other
+@@ -445,7 +509,10 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
+         return soonest === Infinity ? now + 30_000 : soonest;
+     }
+ 
+-    return { sources, tick, nudge, reseed, onPinch, isQuiescent, nextEventMs };
++    /** Whether a satellite is fading in or out on the wall clock (a frozen clock's count change). */
++    const fading = (): boolean => shown.size > 0;
++
++    return { sources, tick, nudge, reseed, onPinch, isQuiescent, nextEventMs, fading };
+ }
+ 
+ export type BlobSatelliteSystem = ReturnType<typeof useBlobSatellites>;
+diff --git a/src/components/blob/composables/useMetaballRenderer.ts b/src/components/blob/composables/useMetaballRenderer.ts
+index 8e22eeb..d947596 100644
+--- a/src/components/blob/composables/useMetaballRenderer.ts
++++ b/src/components/blob/composables/useMetaballRenderer.ts
+@@ -44,6 +44,8 @@ interface UseMetaballRendererOptions {
+     pointer: BlobPointer;
+     satellites: BlobSatelliteSystem;
+     config: BlobConfig;
++    /** Step the config `config` reads toward the live one; see `createBlobSimulation`. */
++    easeConfig?: (nowMs: number, easeMs: number) => boolean;
+     /**
+      * Reveal-bloom consumer door, paired with `AuroraRuntimeOptions.revealBloom`.
+      * chromatic runtimes). The one-shot cold-first-VISIBLE `filter`-bloom
+@@ -129,6 +131,7 @@ export function useMetaballRenderer(
+         pointer,
+         satellites,
+         config,
++        easeConfig,
+     } = options;
+ 
+     let canvasHandle: ReturnType<typeof createGpuSubstrate> | null = null;
+@@ -145,6 +148,7 @@ export function useMetaballRenderer(
+         pointer,
+         satellites,
+         config,
++        easeConfig,
+         getReducedMotion: () => canvasHandle?.reducedMotion ?? false,
+         wake: () => canvasHandle?.wake(),
+     });
+@@ -187,6 +191,7 @@ export function useMetaballRenderer(
+                 satellites,
+                 resolveFrame: simulation.resolveFrame,
+                 shouldContinue: simulation.shouldContinue,
++                settling: simulation.settling,
+                 onResize: simulation.recordBackingSize,
+                 onDraw: simulation.recordDraw,
+             }),
+@@ -222,6 +227,7 @@ export function useMetaballRenderer(
+                 return {
+                     frame: drawFrame,
+                     shouldContinue: simulation.shouldContinue,
++                    settling: simulation.settling,
+                     resize,
+                     teardown: () => {
+                         gl.deleteProgram(prog);
+diff --git a/src/components/blob/composables/wgpuSetup.ts b/src/components/blob/composables/wgpuSetup.ts
+index bd718e5..f07d253 100644
+--- a/src/components/blob/composables/wgpuSetup.ts
++++ b/src/components/blob/composables/wgpuSetup.ts
+@@ -45,6 +45,8 @@ export interface BlobWGPUSetupDeps {
+     resolveFrame: (timeSec: number) => BlobFrameState;
+     /** Demand-gate (the renderer's quiescence layer — substrate-agnostic). */
+     shouldContinue: () => boolean;
++    /** A config still easing in (`CanvasFrameHooks.settling`). */
++    settling: () => boolean;
+     /** Records the backing geometry already measured by the shared lifecycle. */
+     onResize: (size: BackingSize) => void;
+     /** Records a frame only after its draw submission succeeds. */
+@@ -70,6 +72,7 @@ export function createBlobWGPUSetup(
+         satellites,
+         resolveFrame,
+         shouldContinue,
++        settling,
+         onResize,
+         onDraw,
+     } = deps;
+@@ -174,6 +177,7 @@ export function createBlobWGPUSetup(
+         return {
+             frame,
+             shouldContinue,
++            settling,
+             resize,
+             teardown: () => {
+                 uniformBuffer.destroy();
+diff --git a/src/components/fourier-field/README.md b/src/components/fourier-field/README.md
+index 4336df1..18e4275 100644
+--- a/src/components/fourier-field/README.md
++++ b/src/components/fourier-field/README.md
+@@ -33,6 +33,14 @@ diameter reaches the mark's stroke. Below that rung the term is still summed and
+ chained; only the outline elides. That is why the machine reads on a phone and in a cel
+ with zero media queries.
+ 
++## A change of config
++
++An edit reaches the field over frames: each number in the config and in the palette
++eases from what the last frame drew toward the new value, 95% there in about half a
++second (120 ms under reduced motion), a hue the short way round. A new figure (a new
++`source` or `seed`) fades the field out, is taken at the bottom and fades back in. The
++clock keeps its own time through all of it.
++
+ ## WebGPU only
+ 
+ There is one renderer. Where WebGPU is absent the field reports the failure through
+diff --git a/src/components/fourier-field/renderer/wgpu.ts b/src/components/fourier-field/renderer/wgpu.ts
+index 51fc809..24b978a 100644
+--- a/src/components/fourier-field/renderer/wgpu.ts
++++ b/src/components/fourier-field/renderer/wgpu.ts
+@@ -69,6 +69,8 @@ export interface FourierRendererDeps {
+     getHeadT: () => number;
+     /** Demand-gate (the renderer's quiescence layer). */
+     shouldContinue: () => boolean;
++    /** A change still easing in (`CanvasFrameHooks.settling`). */
++    settling?: () => boolean;
+     /** The per-frame hook — the clock advances here, inside the substrate's own frame. */
+     onFrame?: (timeSec: number) => void;
+ }
+@@ -81,8 +83,16 @@ export function createFourierWGPUSetup(
+     context: GPUCanvasContext,
+     format: GPUTextureFormat,
+ ) => WebGPUCanvasFrame {
+-    const { canvas, config, getSpectrum, getPalette, getHeadT, shouldContinue, onFrame } =
+-        deps;
++    const {
++        canvas,
++        config,
++        getSpectrum,
++        getPalette,
++        getHeadT,
++        shouldContinue,
++        settling,
++        onFrame,
++    } = deps;
+ 
+     return function setupWGPU(device, context, format) {
+         const computeModule = device.createShaderModule({
+@@ -351,6 +361,7 @@ export function createFourierWGPUSetup(
+         return {
+             frame,
+             shouldContinue,
++            settling,
+             resize,
+             teardown: () => {
+                 releaseSpectrumBuffers();
+diff --git a/src/components/fourier-field/useFourierField.ts b/src/components/fourier-field/useFourierField.ts
+index 23aaae3..d41da03 100644
+--- a/src/components/fourier-field/useFourierField.ts
++++ b/src/components/fourier-field/useFourierField.ts
+@@ -28,6 +28,12 @@ import {
+ } from "../../composables/glass/webgpu/useGpuSubstrate";
+ import { pendingRenderer } from "../../composables/glass/webgpu/rendererStatus";
+ import { usePointerVelocityField } from "../../composables/motion/pointer/usePointerVelocityField";
++import { frameStep } from "../../composables/motion/spring/exitClock";
++import {
++    CONFIG_EASE_MS,
++    CONFIG_EASE_REDUCED_MS,
++    createConfigEase,
++} from "../../composables/glass/configEase";
+ import type { OklchStop } from "../../composables/color";
+ import { FOURIER_DPR_CAP, type FourierFieldConfig } from "./constants";
+ import { createFourierClock } from "./clock";
+@@ -79,6 +85,9 @@ export interface FourierFieldHandle {
+     dispose: () => void;
+ }
+ 
++/** The field's share at the bottom of a figure swap's fade, where the new figure is taken. */
++const PRESENCE_FLOOR = 0.02;
++
+ export function useFourierField(
+     canvasRef: Ref<HTMLCanvasElement | null>,
+     options: UseFourierFieldOptions,
+@@ -99,11 +108,50 @@ export function useFourierField(
+         respectReducedMotion: config.respectReducedMotion,
+     });
+ 
++    // ── What the frames paint: the config and the ramp eased toward the live ones, so an
++    //    edit or a preset arrives over a few frames. A new spectrum is a new figure: the
++    //    field fades out, takes it at the bottom and fades back in. The first frame draws
++    //    the live values as they stand; until it, the renderer reads them directly. ──
++    const configEase = createConfigEase<FourierFieldConfig>();
++    const paletteEase = createConfigEase<OklchStop[]>();
++    let drawn: FourierFieldConfig | null = null;
++    let palette: OklchStop[] | null = null;
++    let spectrum: MintedSpectrum | null = null;
++    let presence = 1;
++    let easing = false;
++    let lastEaseMs = 0;
++    function easeFrame(): void {
++        const now = performance.now();
++        const easeMs = handle?.reducedMotion ? CONFIG_EASE_REDUCED_MS : CONFIG_EASE_MS;
++        const k = 1 - Math.exp(-frameStep(now, lastEaseMs) / (easeMs / 2));
++        lastEaseMs = now;
++        const next = getSpectrum();
++        spectrum ??= next;
++        const swap = next !== spectrum;
++        const down = swap && presence > PRESENCE_FLOOR;
++        // The frame that takes the new figure draws it at the bottom; the next ones rise.
++        if (swap && !down) spectrum = next;
++        if (down) presence *= 1 - k;
++        else if (!swap) presence += (1 - presence) * k;
++        if (presence > 0.999) presence = 1;
++        drawn = configEase.step(config, now, easeMs);
++        palette = paletteEase.step(getPalette(), now, easeMs);
++        easing = swap || presence < 1 || !configEase.settled || !paletteEase.settled;
++    }
++    const shownConfig = new Proxy({} as FourierFieldConfig, {
++        get: (_t, key) => {
++            const at = drawn ?? config;
++            return key === "intensity" ? at.intensity * presence : Reflect.get(at, key);
++        },
++        has: (_t, key) => Reflect.has(drawn ?? config, key),
++    });
++
+     /** Frozen means the CLOCK holds. Reduced motion is the same event, not a second one. */
+     const isFrozen = (): boolean =>
+         (options.freeze?.() ?? false) || (handle?.reducedMotion ?? false);
+ 
+     function onFrame(timeSec: number): void {
++        easeFrame();
+         const deltaMs = lastFrameSec >= 0 ? (timeSec - lastFrameSec) * 1000 : 16.7;
+         lastFrameSec = timeSec;
+         pointer.tick(deltaMs);
+@@ -111,7 +159,7 @@ export function useFourierField(
+         const engaged = isInteractive() && pointer.active.value;
+         clock.step({
+             dt: deltaMs / 1000,
+-            speed: config.speed,
++            speed: shownConfig.speed,
+             scrubVelocity: engaged ? pointer.velocity.value.x : 0,
+             burst: engaged ? pointer.burst.value : 0,
+             engaged,
+@@ -198,11 +246,12 @@ export function useFourierField(
+                 revealBloom: true,
+                 setupWGPU: createFourierWGPUSetup({
+                     canvas,
+-                    config,
+-                    getSpectrum,
+-                    getPalette,
++                    config: shownConfig,
++                    getSpectrum: () => spectrum ?? getSpectrum(),
++                    getPalette: () => palette ?? getPalette(),
+                     getHeadT: () => clock.headT,
+                     shouldContinue: () => true,
++                    settling: () => easing,
+                     onFrame,
+                 }),
+                 // Declared closed — see `createFourierUnsupportedSetup`. There is one
+diff --git a/src/composables/glass/configEase.ts b/src/composables/glass/configEase.ts
+new file mode 100644
+index 0000000..2fc1abf
+--- /dev/null
++++ b/src/composables/glass/configEase.ts
+@@ -0,0 +1,90 @@
++// A surface that draws every frame from a config reads it through an ease, so a new
++// config arrives over a few frames rather than in one. Each number in it eases from what
++// the last frame drew toward the live value, closing 1 - exp(-dt / easeMs) of the gap a
++// frame on the wall clock; a colour's hue (`h` beside `L` and `C`) turns along the
++// shorter arc. A string, a flag, a mode and any key named in `whole` take the new value at
++// once, so the surface owns how those change. A longer array grows from its last entry;
++// a shorter one drops its tail at once.
++import { frameStep } from "../motion/spring/exitClock";
++
++/** The ease's time constant, in ms: a change is 95% there after three of them. */
++export const CONFIG_EASE_MS = 160;
++/** Under reduced motion: 95% there in 120 ms, inside the 150 ms the reduced fades keep. */
++export const CONFIG_EASE_REDUCED_MS = 40;
++
++export interface ConfigEase<T> {
++    /** The config this frame draws: `target`, eased from the last frame's by the time since it. */
++    step(target: T, nowMs: number, easeMs: number): T;
++    /** Draw `target` exactly from now on. */
++    snap(target: T): T;
++    /** Whether the last step drew its target. */
++    readonly settled: boolean;
++}
++
++type Tree = Record<string, unknown>;
++const isTree = (v: unknown): v is Tree =>
++    v !== null &&
++    typeof v === "object" &&
++    (Array.isArray(v) || [Object.prototype, null].includes(Object.getPrototypeOf(v)));
++
++export function createConfigEase<T extends object>(
++    whole: ReadonlySet<string> = new Set(),
++): ConfigEase<T> {
++    let drawn: unknown = null;
++    let last = -1;
++    let moving = false;
++
++    function towards(at: unknown, to: unknown, k: number, key: string, hue: boolean): unknown {
++        if (typeof to === "number") {
++            if (typeof at !== "number" || whole.has(key) || !Number.isFinite(at + to)) return to;
++            const gap = hue ? ((((to - at) % 360) + 540) % 360) - 180 : to - at;
++            if (Math.abs(gap) * (1 - k) <= 1e-4 + 1e-3 * Math.abs(to)) return to;
++            moving = true;
++            const next = at + gap * k;
++            return hue ? ((next % 360) + 360) % 360 : next;
++        }
++        if (Array.isArray(to)) {
++            const list = Array.isArray(at) ? at : [];
++            list.length = Math.min(list.length, to.length);
++            for (let i = 0; i < to.length; i++) {
++                const from = i < list.length ? list[i] : towards(null, list[i - 1] ?? to[i], 1, key, false);
++                list[i] = towards(from, to[i], k, key, false);
++            }
++            return list;
++        }
++        if (isTree(to)) {
++            const tree = isTree(at) && !Array.isArray(at) ? at : {};
++            for (const name of Object.keys(tree)) if (!(name in to)) delete tree[name];
++            const lch = "L" in to && "C" in to && "h" in to;
++            for (const name of Object.keys(to)) {
++                tree[name] = towards(tree[name], to[name], k, name, lch && name === "h");
++            }
++            return tree;
++        }
++        return to;
++    }
++
++    function snap(target: T): T {
++        moving = false;
++        last = -1;
++        drawn = towards(null, target, 1, "", false);
++        return drawn as T;
++    }
++
++    return {
++        step(target, nowMs, easeMs) {
++            if (drawn === null) return snap(target);
++            // The first step after a snap is one 60 Hz frame long.
++            const dt = last < 0 ? 1000 / 60 : frameStep(nowMs, last);
++            const k = easeMs > 0 ? 1 - Math.exp(-dt / easeMs) : 1;
++            last = nowMs;
++            moving = false;
++            drawn = towards(drawn, target, k, "", false);
++            return drawn as T;
++        },
++        snap,
++        get settled() {
++            return !moving;
++        },
++    };
++}
+diff --git a/src/composables/glass/webgl/createCanvasLifecycle.ts b/src/composables/glass/webgl/createCanvasLifecycle.ts
+index 0ce30b7..9b4434c 100644
+--- a/src/composables/glass/webgl/createCanvasLifecycle.ts
++++ b/src/composables/glass/webgl/createCanvasLifecycle.ts
+@@ -53,6 +53,11 @@ export interface CanvasFrameHooks {
+     frame: (timeSec: number) => void;
+     /** Demand-gate: is there live motion to render next frame? `false` → park. */
+     shouldContinue: () => boolean;
++    /**
++     * A change the surface is still easing in, such as a new config. While it is, the loop
++     * keeps drawing, under reduced motion and over a pause as well, and parks when it lands.
++     */
++    settling?: () => boolean;
+     /** Frame time from elapsed seconds — the consumer owns frozen/reduced-motion. */
+     time?: (elapsedSec: number) => number;
+     /**
+@@ -287,6 +292,12 @@ export function createCanvasLifecycle(
+         intervals.length = 0;
+         if (suspended.has("manual")) holdRate(0);
+     }
++    // A pause that parks the loop while a change is still landing hands that change to
++    // held frames, which draw until it lands.
++    function parkHolding(): void {
++        park();
++        if (hooks?.settling?.()) paintPaused();
++    }
+     // The loop's pace: the middle of its last three intervals (of two, the longer), so
+     // one late or early frame cannot decide for it. 0 until two frames have drawn.
+     function loopFrameMs(): number {
+@@ -315,18 +326,18 @@ export function createCanvasLifecycle(
+ 
+     function tick(): void {
+         const easingOut = settling();
+-        if ((!isRunning() && !easingOut) || !hooks) return park();
++        if ((!isRunning() && !easingOut) || !hooks) return parkHolding();
+         const elapsed = advance(performance.now());
+         const t = hooks.time ? hooks.time(elapsed) : elapsed;
+         hooks.frame(t);
+         painted();
+-        const next = reducedMotion
+-            ? false
+-            : easingOut
+-              ? rate > 0
+-              : hooks.shouldContinue();
++        // A pause whose ease has landed parks the loop, and held frames draw on whatever
++        // change is still landing.
++        const next = easingOut
++            ? rate > 0
++            : (!reducedMotion && hooks.shouldContinue()) || (hooks.settling?.() ?? false);
+         if (next) raf = requestAnimationFrame(tick);
+-        else park();
++        else parkHolding();
+     }
+ 
+     function wake(): void {
+@@ -373,6 +384,7 @@ export function createCanvasLifecycle(
+             if (!armed || disposed || raf || !hooks || !onlyPaused()) return;
+             hooks.frame(hooks.time ? hooks.time(clockSec) : clockSec);
+             painted();
++            if (hooks.settling?.()) paintPaused();
+         });
+     }
+ 
+@@ -402,7 +414,7 @@ export function createCanvasLifecycle(
+         if (eases) easeRate(0, performance.now());
+         else if (wasRunning || wasSettling) {
+             cancelAnimationFrame(raf);
+-            park();
++            parkHolding();
+         } else if (reason === "manual") holdRate(0);
+     }
+ 
+@@ -425,7 +437,7 @@ export function createCanvasLifecycle(
+             // A frame already painted in this animation frame stands for this one.
+             if (paintedThisFrame()) raf = requestAnimationFrame(tick);
+             else tick();
+-        } else if (owesFrame) paintPaused();
++        } else if (owesFrame || hooks.settling?.()) paintPaused();
+     }
+ 
+     // ── Visibility, parking, and reveal observers ─────────────────────
+diff --git a/src/composables/glass/webgl/useWebGLCanvas.ts b/src/composables/glass/webgl/useWebGLCanvas.ts
+index 4b6a224..37b8dd6 100644
+--- a/src/composables/glass/webgl/useWebGLCanvas.ts
++++ b/src/composables/glass/webgl/useWebGLCanvas.ts
+@@ -87,6 +87,8 @@ export interface WebGLCanvasFrame {
+     frame: (timeSec: number) => void;
+     /** Demand-gate: is there live motion to render next frame? `false` → park. */
+     shouldContinue: () => boolean;
++    /** A change still easing in; the loop draws until it lands (`CanvasFrameHooks`). */
++    settling?: () => boolean;
+     /**
+      * Upload the backing geometry to the viewport/uniforms. The leaf MEASURES + sizes
+      * the backing and passes the live `BackingSize` here, so the consumer body is
+@@ -182,6 +184,7 @@ export function createWebGLCanvas(
+         return {
+             frame: frameHooks.frame,
+             shouldContinue: frameHooks.shouldContinue,
++            settling: frameHooks.settling,
+             time: frameHooks.time,
+             teardown: () => {
+                 frameHooks?.teardown?.();
+diff --git a/src/composables/glass/webgpu/useWebGPUCanvas.ts b/src/composables/glass/webgpu/useWebGPUCanvas.ts
+index 6bb36f8..5a92f1c 100644
+--- a/src/composables/glass/webgpu/useWebGPUCanvas.ts
++++ b/src/composables/glass/webgpu/useWebGPUCanvas.ts
+@@ -248,6 +248,7 @@ export function createWebGPUCanvas(
+         return {
+             frame: (t) => frameHooks?.frame(t),
+             shouldContinue: () => frameHooks?.shouldContinue() ?? false,
++            settling: () => frameHooks?.settling?.() ?? false,
+             time: (e) => frameHooks?.time?.(e) ?? e,
+             teardown: releaseContext,
+         };
+diff --git a/src/composables/glass/webgpu/webgpuCanvasTypes.ts b/src/composables/glass/webgpu/webgpuCanvasTypes.ts
+index 22d4420..3be5091 100644
+--- a/src/composables/glass/webgpu/webgpuCanvasTypes.ts
++++ b/src/composables/glass/webgpu/webgpuCanvasTypes.ts
+@@ -28,6 +28,8 @@ export interface WebGPUCanvasFrame {
+     frame: (timeSec: number) => void;
+     /** Demand-gate: is there live motion to render next frame? `false` → park. */
+     shouldContinue: () => boolean;
++    /** A change still easing in; the loop draws until it lands (`CanvasFrameHooks`). */
++    settling?: () => boolean;
+     /**
+      * Upload the backing geometry: the leaf sizes the backing + passes the live
+      * `BackingSize` here (the WGSL swap chain auto-tracks the backing, so the consumer
+diff --git a/tests/components/custom/aurora/config-ease.test.ts b/tests/components/custom/aurora/config-ease.test.ts
+new file mode 100644
+index 0000000..7c6991f
+--- /dev/null
++++ b/tests/components/custom/aurora/config-ease.test.ts
+@@ -0,0 +1,124 @@
++// A config change reaches the frames on an ease. Its numbers arrive over frames; a change
++// of shader branch (a medium) fades the field down to its ground, is taken there, and
++// fades the field back; a capture draws each config exactly. Read through the WebGL 2
++// setup's own config reads and uploads, with the engine itself stubbed.
++import { afterEach, beforeEach, expect, it, vi } from "vitest";
++import { effectScope } from "vue";
++
++const substrate = vi.hoisted(() => ({ create: vi.fn() }));
++const gl = vi.hoisted(() => ({
++    deps: null as null | { getConfig: () => import("@glass/components/aurora/constants/presets").AuroraConfig },
++    uploads: 0,
++}));
++
++vi.mock("@glass/components/aurora/constants/renderMode", () => ({
++    isSoftwareWebGLRenderer: () => false,
++}));
++vi.mock("@glass/composables/glass/webgpu/useGpuSubstrate", () => ({
++    createGpuSubstrate: substrate.create,
++}));
++vi.mock("@glass/components/aurora/composables/glSetup", () => ({
++    createAuroraGLSetup: (deps: {
++        getConfig: () => never;
++        registerConfigUploader: (fn: (c: unknown) => void) => void;
++    }) => () => {
++        gl.deps = deps;
++        deps.registerConfigUploader(() => void (gl.uploads += 1));
++        return { frame: () => {}, shouldContinue: () => false, resize: () => {} };
++    },
++}));
++
++import { createAurora } from "@glass/components/aurora/composables/runtime";
++import { DEFAULT_AURORA_CONFIG, type AuroraConfig } from "@glass/components/aurora/constants/presets";
++
++const handle = {
++    backend: "webgl2",
++    arm: vi.fn(),
++    armAsync: vi.fn(async () => undefined),
++    suspend: vi.fn(),
++    resume: vi.fn(),
++    wake: vi.fn(),
++    renderAt: vi.fn(),
++    dispose: vi.fn(),
++    presize: vi.fn(),
++    reducedMotion: false,
++};
++
++let clock = 1000;
++beforeEach(() => {
++    clock = 1000;
++    gl.deps = null;
++    gl.uploads = 0;
++    handle.reducedMotion = false;
++    substrate.create.mockReset().mockReturnValue(handle);
++    vi.spyOn(performance, "now").mockImplementation(() => clock);
++});
++afterEach(() => vi.restoreAllMocks());
++
++const A: AuroraConfig = { ...DEFAULT_AURORA_CONFIG, alpha: 0.8, warpAmount: 0.1, medium: "smooth" };
++
++async function armed(options: Parameters<typeof createAurora>[2] = {}) {
++    const canvas = document.createElement("canvas");
++    const scope = effectScope();
++    const runtime = scope.run(() =>
++        createAurora(canvas, A, { forceWebGLUnderSoftwareRaster: true, ...options }),
++    )!;
++    const opts = substrate.create.mock.calls[0]![1];
++    await opts.prepare("webgl2");
++    const hooks = opts.setupGL({} as WebGL2RenderingContext);
++    let t = 0;
++    const frame = () => {
++        clock += 1000 / 60;
++        hooks.frame((t += 1 / 60));
++        // The frames draw one config object, eased in place: read it as this frame drew it.
++        return { config: { ...gl.deps!.getConfig() }, opacity: Number(canvas.style.opacity) };
++    };
++    frame();
++    return { runtime, hooks, frame, canvas, scope };
++}
++
++it("eases a number to a new config over frames, uploading each", async () => {
++    const { runtime, hooks, frame } = await armed();
++    runtime.update({ ...A, warpAmount: 0.5 });
++    expect(runtime.settling).toBe(true);
++    const uploads = gl.uploads;
++    const path = Array.from({ length: 90 }, () => frame().config.warpAmount);
++    expect(path[0]).toBeGreaterThan(0.1);
++    expect(path[0]).toBeLessThan(0.2);
++    expect(path.at(-1)).toBe(0.5);
++    expect(gl.uploads - uploads).toBeGreaterThan(10);
++    expect(hooks.settling?.()).toBe(false);
++    expect(runtime.settling).toBe(false);
++});
++
++it("fades the field down to its ground to change its medium, then back", async () => {
++    const { runtime, frame } = await armed();
++    runtime.update({ ...A, medium: "watercolor" });
++    const path = Array.from({ length: 120 }, frame);
++    const bottom = path.findIndex((f) => f.config.medium === "watercolor");
++    expect(bottom).toBeGreaterThan(3);
++    // Until the bottom the old medium paints, fading; it is taken there, nearly clear.
++    expect(path.slice(0, bottom).every((f) => f.config.medium === "smooth")).toBe(true);
++    expect(path[bottom]!.opacity).toBeLessThan(0.05);
++    for (let i = 1; i < bottom; i++) expect(path[i]!.opacity).toBeLessThan(path[i - 1]!.opacity);
++    expect(path.at(-1)!.opacity).toBe(0.8);
++    expect(runtime.settling).toBe(false);
++});
++
++it("under reduced motion, keeps the ease on a shorter clock", async () => {
++    handle.reducedMotion = true;
++    const { runtime, frame } = await armed();
++    runtime.update({ ...A, warpAmount: 0.5 });
++    const path = Array.from({ length: 30 }, () => frame().config.warpAmount);
++    expect(path[0]).toBeGreaterThan(0.1);
++    expect(path[0]).toBeLessThan(0.5);
++    expect(path.at(-1)).toBe(0.5);
++});
++
++it("draws each config exactly in a capture", async () => {
++    const { runtime } = await armed({ mode: "capture" });
++    runtime.update({ ...A, warpAmount: 0.5, medium: "oil" });
++    expect(gl.deps!.getConfig().warpAmount).toBe(0.5);
++    expect(gl.deps!.getConfig().medium).toBe("oil");
++    expect(runtime.settling).toBe(false);
++});
+diff --git a/tests/components/custom/blob/blob-config-ease.test.ts b/tests/components/custom/blob/blob-config-ease.test.ts
+new file mode 100644
+index 0000000..32d9b6e
+--- /dev/null
++++ b/tests/components/custom/blob/blob-config-ease.test.ts
+@@ -0,0 +1,187 @@
++// A new Blob config arrives over frames. The renderer and the satellites read the config
++// through an ease the renderer steps before each frame; a satellite past a new count
++// merges into the body before it goes, and one added emerges from it.
++import { mount } from "@vue/test-utils";
++import { effectScope, readonly, ref } from "vue";
++import { afterEach, expect, it, vi } from "vitest";
++
++const renderer = vi.hoisted(() => ({
++    options: null as null | Record<string, unknown>,
++    wake: vi.fn(),
++}));
++vi.mock("@glass/components/blob/composables/useMetaballRenderer", () => ({
++    useMetaballRenderer: (options: Record<string, unknown>) => {
++        renderer.options = options;
++        return {
++            pause: vi.fn(),
++            resume: vi.fn(),
++            wake: renderer.wake,
++            settled: readonly(ref(true)),
++            settledFrame: readonly(ref(null)),
++        };
++    },
++}));
++
++import Blob from "@glass/components/blob/Blob.vue";
++import { BLOB_CONFIG_DEFAULTS, type BlobConfig } from "@glass/components/blob/types";
++import { BASE_OPACITY } from "@glass/components/blob/constants";
++import { createBlobSimulation } from "@glass/components/blob/composables/blobSimulation";
++import { useBlobMood } from "@glass/components/blob/composables/useBlobMood";
++import { useBlobPointer } from "@glass/components/blob/composables/useBlobPointer";
++import { useBlobSatellites } from "@glass/components/blob/composables/useBlobSatellites";
++
++afterEach(() => {
++    renderer.options = null;
++    vi.clearAllMocks();
++    vi.restoreAllMocks();
++    document.body.innerHTML = "";
++});
++
++const withRadius = (bodyRadius: number): BlobConfig => ({
++    ...BLOB_CONFIG_DEFAULTS,
++    geometry: { ...BLOB_CONFIG_DEFAULTS.geometry, bodyRadius },
++});
++
++it("eases the config the renderer reads to a new one, and wakes the loop for it", async () => {
++    const wrapper = mount(Blob, {
++        props: { color: "#c98f67", config: withRadius(0.22) },
++        attachTo: document.body,
++    });
++    const options = renderer.options as {
++        config: BlobConfig;
++        easeConfig: (nowMs: number, easeMs: number) => boolean;
++    };
++    await wrapper.setProps({ config: withRadius(0.3) });
++    expect(renderer.wake).toHaveBeenCalled();
++    expect(options.config.geometry.bodyRadius).toBe(0.22);
++    let now = 1000;
++    const path = Array.from({ length: 90 }, () => {
++        const landed = options.easeConfig((now += 1000 / 60), 160);
++        return { r: options.config.geometry.bodyRadius, landed };
++    });
++    expect(path[0]!.r).toBeGreaterThan(0.22);
++    expect(path[0]!.r).toBeLessThan(0.24);
++    expect(path[0]!.landed).toBe(false);
++    expect(path.at(-1)).toEqual({ r: 0.3, landed: true });
++    wrapper.unmount();
++});
++
++function simulation(
++    reduced: boolean,
++    easeConfig: (nowMs: number, easeMs: number) => boolean,
++    config: BlobConfig = BLOB_CONFIG_DEFAULTS,
++) {
++    const scope = effectScope();
++    const host = document.createElement("div");
++    document.body.append(host);
++    return scope.run(() =>
++        createBlobSimulation({
++            color: ref("#c98f67"),
++            rimColor: ref("#ffffff"),
++            paletteStops: ref([]),
++            mood: useBlobMood(),
++            pointer: useBlobPointer(ref(host)),
++            satellites: useBlobSatellites(config, "#c98f67"),
++            config: BLOB_CONFIG_DEFAULTS,
++            easeConfig,
++            getReducedMotion: () => reduced,
++            wake: vi.fn(),
++        }),
++    )!;
++}
++
++it("steps the ease before each frame, shorter under reduced motion, and settles only once it lands", () => {
++    for (const [reduced, ms] of [[false, 160], [true, 40]] as const) {
++        let left = 3;
++        const easeMs: number[] = [];
++        const sim = simulation(reduced, (_now, e) => {
++            easeMs.push(e);
++            return --left <= 0;
++        });
++        let t = 1;
++        sim.resolveFrame((t += 1 / 60));
++        expect(sim.settling()).toBe(true);
++        sim.resolveFrame((t += 1 / 60));
++        sim.resolveFrame((t += 1 / 60));
++        expect(sim.settling()).toBe(false);
++        expect(easeMs).toEqual([ms, ms, ms]);
++    }
++});
++
++it("merges a satellite past a new count into the body before it goes, and emerges one added", () => {
++    const config = structuredClone(BLOB_CONFIG_DEFAULTS);
++    config.geometry.satelliteCount = 3;
++    const sats = useBlobSatellites(config, "#c98f67");
++    const mood = useBlobMood().params.value;
++    let now = 0;
++    const tick = (ms: number) => {
++        for (let i = 0; i < ms / 16; i++) sats.tick((now += 16), mood);
++    };
++    tick(500);
++    expect(sats.sources).toHaveLength(3);
++
++    config.geometry.satelliteCount = 1;
++    tick(200);
++    // Two merge in, still drawn, fading as they reach the body.
++    expect(sats.sources).toHaveLength(3);
++    tick(config.satellites.mergeDuration + 200);
++    expect(sats.sources).toHaveLength(1);
++
++    config.geometry.satelliteCount = 2;
++    tick(16);
++    expect(sats.sources).toHaveLength(2);
++    expect(sats.sources[1]!.opacity).toBeLessThan(BASE_OPACITY);
++    tick(config.satellites.emergeDuration + 200);
++    expect(sats.sources[1]!.opacity).toBe(BASE_OPACITY);
++});
++
++it("on a clock that does not run, fades a satellite out where it stands and one added in", () => {
++    const config = structuredClone(BLOB_CONFIG_DEFAULTS);
++    config.geometry.satelliteCount = 3;
++    const sats = useBlobSatellites(config, "#c98f67");
++    const mood = useBlobMood().params.value;
++    let now = 0;
++    for (let i = 0; i < 30; i++) sats.tick((now += 16), mood);
++    const held = sats.sources.map((s) => ({ x: s.x, y: s.y }));
++    // Frozen from here: the sim clock stands, the wall clock runs 16 ms a frame.
++    const frame = () => sats.tick(now, mood, true, 16);
++
++    config.geometry.satelliteCount = 1;
++    frame();
++    expect(sats.sources).toHaveLength(3);
++    expect(sats.fading()).toBe(true);
++    expect(sats.sources[2]!.opacity).toBeGreaterThan(0);
++    expect(sats.sources[2]!.opacity).toBeLessThan(BASE_OPACITY);
++    expect({ x: sats.sources[2]!.x, y: sats.sources[2]!.y }).toEqual(held[2]);
++    for (let i = 0; i < 9; i++) frame();
++    expect(sats.sources).toHaveLength(1);
++    expect(sats.fading()).toBe(false);
++
++    config.geometry.satelliteCount = 2;
++    frame();
++    expect(sats.sources).toHaveLength(2);
++    expect(sats.sources[1]!.opacity).toBeGreaterThan(0);
++    expect(sats.sources[1]!.opacity).toBeLessThan(BASE_OPACITY / 2);
++    for (let i = 0; i < 8; i++) frame();
++    expect(sats.sources[1]!.opacity).toBe(BASE_OPACITY);
++    expect(sats.fading()).toBe(false);
++});
++
++it("under reduced motion, draws on while a satellite fades, then settles", () => {
++    const config = structuredClone(BLOB_CONFIG_DEFAULTS);
++    let wall = 1000;
++    vi.spyOn(performance, "now").mockImplementation(() => wall);
++    const sim = simulation(true, () => true, config);
++    let t = 1;
++    const frame = () => {
++        wall += 1000 / 60;
++        sim.resolveFrame((t += 1 / 60));
++    };
++    frame();
++    expect(sim.settling()).toBe(false);
++    config.geometry.satelliteCount = config.geometry.satelliteCount - 1;
++    frame();
++    expect(sim.settling()).toBe(true);
++    for (let i = 0; i < 9; i++) frame();
++    expect(sim.settling()).toBe(false);
++});
+diff --git a/tests/components/fourier-field/fourier-config-ease.test.ts b/tests/components/fourier-field/fourier-config-ease.test.ts
+new file mode 100644
+index 0000000..f21fffa
+--- /dev/null
++++ b/tests/components/fourier-field/fourier-config-ease.test.ts
+@@ -0,0 +1,134 @@
++// A new FourierField config, ramp or figure arrives over frames. The renderer reads the
++// config and the ramp through an ease the field steps before each frame; a new spectrum
++// fades the field out, is taken at the bottom and fades back in. While any of it moves,
++// the field tells its loop it is still settling.
++import { effectScope, shallowRef } from "vue";
++import { afterEach, expect, it, vi } from "vitest";
++
++import type { OklchStop } from "@glass/composables/color";
++
++interface Captured {
++    config: { trailArc: number; intensity: number };
++    getSpectrum: () => unknown;
++    getPalette: () => OklchStop[];
++    settling: () => boolean;
++    onFrame: (timeSec: number) => void;
++}
++const renderer = vi.hoisted(() => ({ opts: null as null | Captured, reduced: false }));
++vi.mock("@glass/components/fourier-field/renderer/wgpu", () => ({
++    createFourierWGPUSetup: (o: Captured) => {
++        renderer.opts = o;
++        return () => {
++            throw new Error("no device in this test");
++        };
++    },
++    createFourierUnsupportedSetup: () => () => {
++        throw new Error("unsupported");
++    },
++}));
++vi.mock("@glass/composables/glass/webgpu/useGpuSubstrate", () => ({
++    createGpuSubstrate: () => ({
++        backend: "webgpu",
++        armAsync: async () => {},
++        arm: () => {},
++        presize: () => {},
++        suspend: () => {},
++        resume: () => {},
++        wake: () => {},
++        renderAt: () => {},
++        dispose: () => {},
++        get reducedMotion() {
++            return renderer.reduced;
++        },
++    }),
++}));
++
++import { useFourierField } from "@glass/components/fourier-field/useFourierField";
++import { DEFAULT_FOURIER_CONFIG } from "@glass/components/fourier-field/constants";
++
++const scopes: ReturnType<typeof effectScope>[] = [];
++afterEach(() => {
++    for (const s of scopes.splice(0)) s.stop();
++    vi.restoreAllMocks();
++    document.body.innerHTML = "";
++    renderer.opts = null;
++    renderer.reduced = false;
++});
++
++async function field() {
++    const canvas = document.createElement("canvas");
++    document.body.append(canvas);
++    const live = {
++        config: { ...DEFAULT_FOURIER_CONFIG, respectReducedMotion: false },
++        spectrum: { figure: "a" } as unknown,
++        palette: [{ L: 0.7, C: 0.15, h: 350 }] as OklchStop[],
++    };
++    const scope = effectScope();
++    scopes.push(scope);
++    scope.run(() =>
++        useFourierField(shallowRef(canvas), {
++            config: live.config,
++            getSpectrum: () => live.spectrum as never,
++            getPalette: () => live.palette,
++            interactive: () => false,
++        }),
++    );
++    await Promise.resolve();
++    let now = 1000;
++    vi.spyOn(performance, "now").mockImplementation(() => now);
++    const opts = renderer.opts!;
++    let t = 0;
++    const frame = () => {
++        now += 1000 / 60;
++        opts.onFrame((t += 1 / 60));
++    };
++    for (let i = 0; i < 4; i++) frame();
++    return { live, opts, frame };
++}
++
++it("eases an edit and a new ramp in over frames, the hue the short way round", async () => {
++    const { live, opts, frame } = await field();
++    expect(opts.settling()).toBe(false);
++    live.config.trailArc = 0.8;
++    live.palette = [{ L: 0.7, C: 0.15, h: 10 }];
++    frame();
++    expect(opts.settling()).toBe(true);
++    expect(opts.config.trailArc).toBeGreaterThan(0.43);
++    expect(opts.config.trailArc).toBeLessThan(0.5);
++    const h = opts.getPalette()[0]!.h;
++    expect(h > 350 || h < 10).toBe(true);
++    for (let i = 0; i < 90; i++) frame();
++    expect(opts.config.trailArc).toBe(0.8);
++    expect(opts.getPalette()[0]!.h).toBe(10);
++    expect(opts.settling()).toBe(false);
++});
++
++it("fades the field out for a new figure, takes it at the bottom and fades back in", async () => {
++    const { live, opts, frame } = await field();
++    const before = opts.getSpectrum();
++    live.spectrum = { figure: "b" };
++    const path: { b: boolean; i: number }[] = [];
++    for (let i = 0; i < 120; i++) {
++        frame();
++        path.push({ b: opts.getSpectrum() === live.spectrum, i: opts.config.intensity });
++    }
++    expect(before).not.toBe(live.spectrum);
++    const taken = path.findIndex((p) => p.b);
++    expect(taken).toBeGreaterThan(3);
++    expect(path.slice(0, taken).every((p, n) => n === 0 || p.i < path[n - 1]!.i)).toBe(true);
++    expect(path[taken]!.i).toBeLessThanOrEqual(0.02);
++    expect(path[taken + 1]!.i).toBeGreaterThan(path[taken]!.i);
++    expect(path.at(-1)!.i).toBe(1);
++    expect(opts.settling()).toBe(false);
++});
++
++it("is 95% there inside 150 ms under reduced motion", async () => {
++    renderer.reduced = true;
++    const { live, opts, frame } = await field();
++    live.config.trailArc = 0.8;
++    for (let i = 0; i < 9; i++) frame();
++    expect(opts.config.trailArc).toBeGreaterThan(0.43 + 0.95 * (0.8 - 0.43));
++    for (let i = 0; i < 12; i++) frame();
++    expect(opts.config.trailArc).toBe(0.8);
++    expect(opts.settling()).toBe(false);
++});
+diff --git a/tests/components/fourier-field/fourier-enter.test.ts b/tests/components/fourier-field/fourier-enter.test.ts
+index 9b66ce8..d15641d 100644
+--- a/tests/components/fourier-field/fourier-enter.test.ts
++++ b/tests/components/fourier-field/fourier-enter.test.ts
+@@ -44,6 +44,7 @@ afterEach(() => {
+     renderer.onFrame = null;
+ });
+ 
++const SPECTRUM = { terms: [] } as never;
+ const WIDTH = 400;
+ const HEIGHT = 200;
+ const DT = 1 / 60;
+@@ -62,9 +63,8 @@ async function enter(enterX: number, drift: number): Promise<number[]> {
+     const field = scope.run(() =>
+         useFourierField(shallowRef(canvas), {
+             config: { ...DEFAULT_FOURIER_CONFIG, respectReducedMotion: false },
+-            getSpectrum: () => {
+-                throw new Error("unused");
+-            },
++            // Read each frame only to notice a new figure.
++            getSpectrum: () => SPECTRUM,
+             getPalette: () => [],
+             interactive: () => true,
+         }),
+diff --git a/tests/composables/glass/configEase.test.ts b/tests/composables/glass/configEase.test.ts
+new file mode 100644
+index 0000000..0a25099
+--- /dev/null
++++ b/tests/composables/glass/configEase.test.ts
+@@ -0,0 +1,63 @@
++// A config read through the ease: its numbers arrive over frames on the wall clock, a hue
++// takes the shorter arc, a mode or a whole count takes the new value at once, an array
++// grows from its last entry, and the ease lands on its target exactly.
++import { expect, it } from "vitest";
++import { createConfigEase } from "@glass/composables/glass/configEase";
++
++interface Cfg {
++    radius: number;
++    count: number;
++    mode: string;
++    stops: { L: number; C: number; h: number }[];
++    dir: number[];
++}
++
++const A: Cfg = { radius: 0.2, count: 3, mode: "smooth", stops: [{ L: 0.6, C: 0.1, h: 350 }], dir: [0, 1] };
++
++function frames(ease: ReturnType<typeof createConfigEase<Cfg>>, to: Cfg, n: number, at = { t: 0 }) {
++    const out: Cfg[] = [];
++    for (let i = 0; i < n; i++) out.push(structuredClone(ease.step(to, (at.t += 1000 / 60), 160)));
++    return out;
++}
++
++it("eases a number over frames and lands on it exactly", () => {
++    const ease = createConfigEase<Cfg>();
++    ease.snap(A);
++    const to = { ...A, radius: 0.4 };
++    const path = frames(ease, to, 120).map((c) => c.radius);
++    expect(path[0]).toBeGreaterThan(0.2);
++    expect(path[0]).toBeLessThan(0.25);
++    for (let i = 1; i < path.length; i++) expect(path[i]).toBeGreaterThanOrEqual(path[i - 1]!);
++    expect(path.at(-1)).toBe(0.4);
++    expect(ease.settled).toBe(true);
++});
++
++it("turns a hue along the shorter arc", () => {
++    const ease = createConfigEase<Cfg>();
++    ease.snap(A);
++    const hues = frames(ease, { ...A, stops: [{ L: 0.6, C: 0.1, h: 20 }] }, 120).map((c) => c.stops[0]!.h);
++    // 350 to 20 crosses 0, never the long way through 180
++    expect(hues.every((h) => h >= 350 || h <= 20)).toBe(true);
++    expect(hues.at(-1)).toBe(20);
++});
++
++it("takes a mode and a whole count at once, and grows an array from its last entry", () => {
++    const ease = createConfigEase<Cfg>(new Set(["count"]));
++    ease.snap(A);
++    const [first] = frames(ease, { ...A, count: 5, mode: "oil", dir: [0, 1, 1] }, 1);
++    expect(first!.count).toBe(5);
++    expect(first!.mode).toBe("oil");
++    expect(first!.dir).toEqual([0, 1, 1]);
++});
++
++it("reads unsettled until the step that lands, and never aliases its target", () => {
++    const ease = createConfigEase<Cfg>();
++    const to = structuredClone(A);
++    const drawn = ease.snap(to);
++    expect(drawn).not.toBe(to);
++    expect(drawn.stops).not.toBe(to.stops);
++    to.radius = 0.3;
++    ease.step(to, 16, 160);
++    expect(ease.settled).toBe(false);
++    expect(drawn.radius).toBeLessThan(0.3);
++});
+diff --git a/tests/composables/glass/webgl/settlingPaint.test.ts b/tests/composables/glass/webgl/settlingPaint.test.ts
+new file mode 100644
+index 0000000..7edfba1
+--- /dev/null
++++ b/tests/composables/glass/webgl/settlingPaint.test.ts
+@@ -0,0 +1,161 @@
++// A surface still easing a change in keeps drawing until it lands: under reduced motion,
++// where its loop otherwise paints one frame and parks, and over a pause, where a change
++// otherwise paints one held frame, whether the pause comes before the change or lands
++// while it is still easing in.
++import { afterEach, beforeEach, expect, it, vi } from "vitest";
++import { createCanvasLifecycle } from "@glass/composables/glass/webgl/createCanvasLifecycle";
++
++let clock = 1000;
++let frames: Array<() => void> = [];
++let reduced = false;
++
++beforeEach(() => {
++    clock = 1000;
++    frames = [];
++    let id = 0;
++    const pending = new Map<number, () => void>();
++    vi.stubGlobal("requestAnimationFrame", (cb: () => void) => {
++        const mine = ++id;
++        pending.set(mine, cb);
++        frames.push(() => {
++            const f = pending.get(mine);
++            pending.delete(mine);
++            f?.();
++        });
++        return mine;
++    });
++    vi.stubGlobal("cancelAnimationFrame", (h: number) => pending.delete(h));
++    vi.stubGlobal("ResizeObserver", undefined);
++    vi.stubGlobal("IntersectionObserver", undefined);
++    vi.stubGlobal("performance", { now: () => clock });
++    vi.stubGlobal("document", {
++        hidden: false,
++        addEventListener: vi.fn(),
++        removeEventListener: vi.fn(),
++    });
++    vi.stubGlobal("window", {
++        devicePixelRatio: 1,
++        matchMedia: (q: string) => ({
++            matches: reduced && q.includes("reduce"),
++            addEventListener: vi.fn(),
++            removeEventListener: vi.fn(),
++        }),
++    });
++});
++afterEach(() => {
++    reduced = false;
++    vi.unstubAllGlobals();
++});
++
++function frame(n = 1): void {
++    for (let i = 0; i < n; i++) {
++        clock += 1000 / 60;
++        for (const f of frames.splice(0)) f();
++    }
++}
++
++/** A surface whose change takes `left` more frames to land. */
++function surface(wallClock = false) {
++    let draws = 0;
++    let left = 0;
++    const canvas = {
++        width: 0,
++        height: 0,
++        parentElement: null,
++        getBoundingClientRect: () => ({ width: 100, height: 50, left: 0, top: 0 }),
++        dispatchEvent: () => true,
++    } as unknown as HTMLCanvasElement;
++    const life = createCanvasLifecycle({
++        canvas,
++        dprPolicy: 1,
++        resize: () => {},
++        buildContext: () => ({
++            frame: () => {
++                draws += 1;
++                if (left > 0) left -= 1;
++            },
++            shouldContinue: () => true,
++            settling: () => left > 0,
++            wallClock,
++        }),
++    });
++    life.arm();
++    frame(10);
++    return {
++        life,
++        draws: () => draws,
++        left: () => left,
++        change: (n: number) => {
++            left = n;
++            life.wake();
++        },
++    };
++}
++
++it("under reduced motion, draws a change until it lands, then parks", () => {
++    reduced = true;
++    const s = surface();
++    const before = s.draws();
++    s.change(6);
++    frame(20);
++    expect(s.draws() - before).toBe(6);
++    expect(s.life.running).toBe(true);
++    const landed = s.draws();
++    frame(20);
++    expect(s.draws()).toBe(landed);
++    s.life.dispose();
++});
++
++it("over a pause, paints held frames until a change lands", () => {
++    const s = surface();
++    s.life.suspend("manual");
++    frame(30);
++    const before = s.draws();
++    s.change(5);
++    frame(20);
++    expect(s.draws() - before).toBe(5);
++    frame(20);
++    expect(s.draws() - before).toBe(5);
++    s.life.dispose();
++});
++
++// A pause that lands while a change is easing in: a field drawn at the wall clock parks
++// at once, one drawn at its own clock eases its pace to a stop first, and under reduced
++// motion the loop is drawing only for the change. In each the change still lands.
++for (const [name, wallClock, isReduced, owed] of [
++    ["a wall-clock field", true, false, 12],
++    ["an eased pause", false, false, 40],
++    ["reduced motion", false, true, 12],
++] as const) {
++    it(`a pause that lands while a change eases in draws on until it lands (${name})`, () => {
++        reduced = isReduced;
++        const s = surface(wallClock);
++        s.change(owed);
++        frame(3);
++        expect(s.left()).toBeGreaterThan(0);
++        s.life.suspend("manual");
++        frame(owed + 40);
++        expect(s.left()).toBe(0);
++        // and parks once it has landed
++        const landed = s.draws();
++        frame(20);
++        expect(s.draws()).toBe(landed);
++        s.life.dispose();
++    });
++}
++
++it("a paused surface back from off screen draws on a change it had not landed", () => {
++    const s = surface(true);
++    s.life.suspend("manual");
++    frame(5);
++    s.change(10);
++    frame(2);
++    s.life.suspend("off-screen");
++    frame(20);
++    const held = s.left();
++    expect(held).toBeGreaterThan(0);
++    s.life.resume("off-screen");
++    frame(held + 5);
++    expect(s.left()).toBe(0);
++    s.life.dispose();
++});

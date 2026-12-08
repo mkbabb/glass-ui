@@ -1,0 +1,356 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/critic3
+
+stdout | tests/critic3/r3b.probe.test.ts > PROBE pinned drift through an equal re-render keeps its leg
+PROBE drift {"control":{"rerender":false,"guard":120,"speedBefore":0.565,"stepsAfter":[0.579,0.593,0.607,0.621,0.634,0.648,0.662,0.676],"movedAfter":14.22,"legStartAfter":2920,"anchorMoved":0},"probe":{"rerender":true,"guard":120,"speedBefore":0.565,"stepsAfter":[0,0,0,0,0,0,0,0],"movedAfter":0,"legStartAfter":-1,"anchorMoved":11.72}}
+
+ ❯ tests/critic3/r3b.probe.test.ts (2 tests | 1 failed) 47ms
+   × PROBE pinned drift through an equal re-render keeps its leg 40ms
+stdout | tests/critic3/edges.probe.test.ts > PROBE seed determinism: a live count change lands the seed's own layout (as a fresh mount)
+PROBE determinism {"liveFirst":[365.086,278.52],"freshFirst":[496.993,20.181],"n":[40,40],"equal":false}
+
+stdout | tests/critic3/edges.probe.test.ts > PROBE paused pointer layer: a held frame keeps what the pointer drew
+PROBE pointer {"running":{"painted":true,"fills":49,"ink":55.087274843111295,"strokes":63},"held":{"painted":true,"fills":48,"ink":54.184273406617926,"strokes":60},"held2":{"painted":true,"fills":48,"ink":53.642430672551754,"strokes":60}}
+
+stdout | tests/critic3/edges.probe.test.ts > PROBE FourierField ramp: a third stop arrives over frames (no frame takes most of the change)
+PROBE ramp {"first":0.656,"second":0.068,"max":0.656,"landed":0}
+
+ ❯ tests/critic3/edges.probe.test.ts (3 tests | 3 failed) 71ms
+   × PROBE seed determinism: a live count change lands the seed's own layout (as a fresh mount) 37ms
+   × PROBE paused pointer layer: a held frame keeps what the pointer drew 9ms
+   × PROBE FourierField ramp: a third stop arrives over frames (no frame takes most of the change) 24ms
+stdout | tests/critic3/r3b-loop.probe.test.ts > PROBE Reduce Motion switched on during an eased pause: the change still lands
+PROBE rm-toggle {"owedAtToggle":34,"leftAfter":34}
+
+ ❯ tests/critic3/r3b-loop.probe.test.ts (1 test | 1 failed) 10ms
+   × PROBE Reduce Motion switched on during an eased pause: the change still lands 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic3/edges.probe.test.ts > PROBE seed determinism: a live count change lands the seed's own layout (as a fresh mount)
+AssertionError: expected [ [ 365.086, 278.52 ], …(39) ] to deeply equal [ [ 496.993, 20.181 ], …(39) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     496.993,
+-     20.181,
++     365.086,
++     278.52,
+    ],
+    [
+-     620.231,
+-     308.988,
++     729.012,
++     134.98,
+    ],
+    [
+-     457.744,
+-     312.69,
++     612.238,
++     374.464,
+    ],
+    [
+-     185.108,
+-     123.815,
++     762.364,
++     109.258,
+    ],
+    [
+-     19.486,
+-     72.944,
++     633.116,
++     185.355,
+    ],
+    [
+-     347.659,
+-     73.747,
++     200.116,
++     85.817,
+    ],
+    [
+-     604.244,
+-     188.289,
++     118.143,
++     261.622,
+    ],
+    [
+-     457.219,
+-     149.923,
++     55.412,
++     121.258,
+    ],
+    [
+-     659.592,
+-     75.737,
++     393.429,
++     8.55,
+    ],
+    [
+-     718.365,
+-     32.455,
++     46.343,
++     300.16,
+    ],
+    [
+-     21.032,
+-     385.501,
++     758.555,
++     224.616,
+    ],
+    [
+-     757.306,
+-     132.554,
++     227.237,
++     302.132,
+    ],
+    [
+-     358.877,
+-     286.647,
++     632.208,
++     205.619,
+    ],
+    [
+-     46.839,
+-     392.136,
++     224.944,
++     191.71,
+    ],
+    [
+-     102.907,
+-     362.057,
++     191.645,
++     138.473,
+    ],
+    [
+-     430.43,
+-     129.044,
++     555.289,
++     35.921,
+    ],
+    [
+-     50.817,
+-     152.17,
++     608.136,
++     214.671,
+    ],
+    [
+-     178.794,
+-     184.462,
++     776.739,
++     393.669,
+    ],
+    [
+-     546.274,
+-     75.735,
++     701.826,
++     316.005,
+    ],
+    [
+-     626.573,
+-     38.484,
++     324.744,
++     282.677,
+    ],
+    [
+-     144.781,
+-     91.99,
++     469.38,
++     270.346,
+    ],
+    [
+-     408.59,
+-     356.711,
++     221.095,
++     223.04,
+    ],
+    [
+-     429.844,
+-     241.621,
++     207.924,
++     369.155,
+    ],
+    [
+-     527.211,
+-     58.078,
++     134.536,
++     361.755,
+    ],
+    [
+-     365.086,
+-     278.52,
++     4.454,
++     207.019,
+    ],
+    [
+-     729.012,
+-     134.98,
++     381.64,
++     366.773,
+    ],
+    [
+-     612.238,
+-     374.464,
++     512.684,
++     208.339,
+    ],
+    [
+-     762.364,
+-     109.258,
++     496.899,
++     191.607,
+    ],
+    [
+-     633.116,
+-     185.355,
++     420.113,
++     267.815,
+    ],
+    [
+-     200.116,
+-     85.817,
++     720.12,
++     326.691,
+    ],
+    [
+-     118.143,
+-     261.622,
++     617.208,
++     60.614,
+    ],
+    [
+-     55.412,
+-     121.258,
++     643.497,
++     144.307,
+    ],
+    [
+-     393.429,
+-     8.55,
++     393.507,
++     377.58,
+    ],
+    [
+-     46.343,
+-     300.16,
++     344.289,
++     10.941,
+    ],
+    [
+-     758.555,
+-     224.616,
++     73.47,
++     133.736,
+    ],
+    [
+-     227.237,
+-     302.132,
++     789.12,
++     276.981,
+    ],
+    [
+-     632.208,
+-     205.619,
++     102.1,
++     220.08,
+    ],
+    [
+-     224.944,
+-     191.71,
++     571.368,
++     252.896,
+    ],
+    [
+-     191.645,
+-     138.473,
++     63.907,
++     243.675,
+    ],
+    [
+-     555.289,
+-     35.921,
++     222.672,
++     255.923,
+    ],
+  ]
+
+ ❯ tests/critic3/edges.probe.test.ts:64:15
+     62|     fresh.unmount();
+     63|     console.log("PROBE determinism", JSON.stringify({ liveFirst: a[0],…
+     64|     expect(a).toEqual(b);
+       |               ^
+     65| });
+     66|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/critic3/edges.probe.test.ts > PROBE paused pointer layer: a held frame keeps what the pointer drew
+AssertionError: expected 48 to be 49 // Object.is equality
+
+- Expected
++ Received
+
+- 49
++ 48
+
+ ❯ tests/critic3/edges.probe.test.ts:83:24
+     81|     const held2 = frame();
+     82|     console.log("PROBE pointer", JSON.stringify({ running, held, held2…
+     83|     expect(held.fills).toBe(running.fills);
+       |                        ^
+     84|     expect(held.strokes).toBe(running.strokes);
+     85|     w.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/critic3/edges.probe.test.ts > PROBE FourierField ramp: a third stop arrives over frames (no frame takes most of the change)
+AssertionError: expected 0.656 to be less than 0.3
+ ❯ tests/critic3/edges.probe.test.ts:113:32
+    111|     }
+    112|     console.log("PROBE ramp", JSON.stringify({ first: steps[0], second…
+    113|     expect(Math.max(...steps)).toBeLessThan(0.3);
+       |                                ^
+    114| });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/critic3/r3b-loop.probe.test.ts > PROBE Reduce Motion switched on during an eased pause: the change still lands
+AssertionError: expected 34 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 34
+
+ ❯ tests/critic3/r3b-loop.probe.test.ts:68:18
+     66|     frame(80);
+     67|     console.log("PROBE rm-toggle", JSON.stringify({ owedAtToggle: owed…
+     68|     expect(left).toBe(0);
+       |                  ^
+     69|     life.dispose();
+     70| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/critic3/r3b.probe.test.ts > PROBE pinned drift through an equal re-render keeps its leg
+AssertionError: expected 0 to be greater than 7.11
+ ❯ tests/critic3/r3b.probe.test.ts:113:30
+    111|     const probe = await pinnedRun(true);
+    112|     console.log("PROBE drift", JSON.stringify({ control, probe }));
+    113|     expect(probe.movedAfter).toBeGreaterThan(control.movedAfter * 0.5);
+       |                              ^
+    114| });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  5 failed | 1 passed (6)
+   Start at  04:04:36
+   Duration  935ms (transform 421ms, setup 126ms, import 464ms, tests 127ms, environment 497ms)
+

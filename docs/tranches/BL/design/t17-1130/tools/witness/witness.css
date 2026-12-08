@@ -1,0 +1,15 @@
+@import "tailwindcss" source("./");
+@source "../src/components/**/*.vue";
+@source "../src/components/_shared/**/*.ts";
+@source "../src/components/**/*Variants.ts";
+@source "../src/components/**/index.ts";
+@import "tw-animate-css";
+@import "../src/styles/index.css";
+
+html,
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-text);
+}

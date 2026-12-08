@@ -1,0 +1,22 @@
+import { type Ref } from "vue";
+/**
+ * Scope-aware `document.visibilityState` leaf: the single source for
+ * the `visibilitychange → document.hidden` pattern that the motion composables
+ * (`useRAFLoop`, `useIntersectionPause`) and the WebGL substrate hand-rolled
+ * four times over. Returns a `Ref<boolean>` `hidden` that flips on
+ * `visibilitychange`; SSR-safe (defaults `false` when `document` is absent) and
+ * self-disposing (the listener is removed on scope teardown).
+ *
+ * KISS: a per-call listener bound to the calling scope — NOT a global singleton.
+ * Each consumer's reactive `hidden` ref is independent, so a consumer's own
+ * pause policy (which `hidden`-true states it actually reacts to) is never
+ * fragmented by a shared global flag; the de-dup is the listener boilerplate +
+ * disposal, not the policy.
+ */
+export interface UseDocumentVisibilityReturn {
+    /** Reactive `document.hidden` — `false` under SSR / when the API is absent. */
+    hidden: Ref<boolean>;
+    /** Detach the visibility listener before scope teardown. */
+    dispose: () => void;
+}
+export declare function useDocumentVisibility(): UseDocumentVisibilityReturn;

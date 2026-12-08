@@ -397,3 +397,5 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - the owner's three dock words of 2026-12-07, with the phone's seat size as the redesign's part;
   - the unbitten gates, and G-14's new failures.
 - Glass holds 3: the 11.2.2 landing, T-17 and the tenth rulings. The desk holds 3.
+- **T-17 closed** (`wf_30384686-180`, 2026-12-08 at about 04:25) after three rounds. Round 3's one item: Constellation's behaviour watch acts on identity, so equal re-renders reset the pinned drift and `pinNode`. The ruling at the end of its LANDING (04:26) sends the rows to the 11.3.0 landing with that fix and three small notes.
+- Glass holds 2: the 11.2.2 landing (critic 1) and the tenth rulings. Free disk read 49 GB at 04:16. The freed seat is held for 11.2.2's release.

@@ -1,0 +1,420 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index ad230cc..b652df1 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -27,6 +27,13 @@ A minor. Nothing is removed or renamed.
+   no composable and no default changes; a page that writes no `depth` class sees
+   nothing new.
+ 
++- **The demo shows depth.** The front page opens on one title scene, "Glass" behind the
++  Blob and "UI" in front of it, the Blob trailing the page as the catalog rises under
++  it. A new composition, Depth, holds the three placements with the travel as set, at
++  half, and still (the form reduced motion shows, as tall as the travel's form); each
++  amount has its own address (`?travel=half`, `?travel=still`), and a switch between
++  them cross-fades.
++
+ ## 11.2.2 — 2026-12-07
+ 
+ A patch on 11.2.1. Nothing is removed or renamed, and the package exports no new name.
+diff --git a/demo/chassis/depth/depth-blob.ts b/demo/chassis/depth/depth-blob.ts
+new file mode 100644
+index 0000000..dfee2b3
+--- /dev/null
++++ b/demo/chassis/depth/depth-blob.ts
+@@ -0,0 +1,31 @@
++// The Blob as the figure of a title scene, toned per theme. Its body paints its config's
++// palette stops (its `color` prop does not tint the body), so the tone is written as
++// stops: a light body under dark ink, a deep one under light ink. In dark the stock
++// highlight and warm rim are light patches on a deep body that light ink cannot cross
++// at 4.5:1, so both are quieted there.
++import { computed } from "vue";
++import { BLOB_CONFIG_DEFAULTS, type BlobConfig } from "@glass/components/blob";
++import { useGlobalDark } from "@glass/composables/dark";
++
++const STOPS = {
++    light: ["oklch(0.84 0.06 250)", "oklch(0.88 0.05 244)", "oklch(0.93 0.035 238)"],
++    dark: ["oklch(0.24 0.08 268)", "oklch(0.27 0.09 262)", "oklch(0.30 0.08 256)"],
++} as const;
++
++export function useDepthBlob() {
++    const { isDark } = useGlobalDark();
++    const stops = computed(() => [...STOPS[isDark.value ? "dark" : "light"]]);
++    const config = computed<BlobConfig>(() => ({
++        ...BLOB_CONFIG_DEFAULTS,
++        color: {
++            ...BLOB_CONFIG_DEFAULTS.color,
++            paletteStops: stops.value,
++            satelliteColors: stops.value.slice(1),
++        },
++        surface: {
++            ...BLOB_CONFIG_DEFAULTS.surface,
++            ...(isDark.value ? { rimColor: "#2b3350", rimStrength: 0.06, specStrength: 0.04 } : {}),
++        },
++    }));
++    return { color: computed(() => stops.value[0]), config };
++}
+diff --git a/demo/chassis/depth/depth-scene.css b/demo/chassis/depth/depth-scene.css
+new file mode 100644
+index 0000000..3bbedae
+--- /dev/null
++++ b/demo/chassis/depth/depth-scene.css
+@@ -0,0 +1,16 @@
++/* A Blob that is a scene's figure rests flat: its own grounded shadow would fall on
++   the words. Its box is larger than its body, so its size is named. */
++.depth-blob {
++    --depth-figure: 46cqi;
++    --blob-shadow-ambient: 0 0 0 transparent;
++    --blob-shadow-contact: 0 0 0 transparent;
++    --blob-shadow-hover: 0 0 0 transparent;
++    --blob-shadow-contact-hover: 0 0 0 transparent;
++}
++
++.depth-title {
++    font-family: var(--font-display);
++    font-weight: var(--type-weight-display);
++    letter-spacing: var(--type-tracking-display);
++    color: var(--foreground);
++}
+diff --git a/demo/chassis/landing/CatalogLanding.vue b/demo/chassis/landing/CatalogLanding.vue
+index f5c6676..2b39e75 100644
+--- a/demo/chassis/landing/CatalogLanding.vue
++++ b/demo/chassis/landing/CatalogLanding.vue
+@@ -1,14 +1,25 @@
+ <script setup lang="ts">
+-// `/`: the front door. The title, one line, and a card per section.
+-import StoryHero from "../hero/StoryHero.vue";
++// `/`: the front door. One title scene, "Glass" behind the Blob and "UI" in front of
++// it, the Blob trailing the page as the catalog rises under it; one line; a card per
++// section. The heading takes no route label: a view-transition name on it would make
++// it a stacking context, and both words would land on one side of the Blob.
++import { Blob } from "@glass/components/blob";
+ import SectionPreviewCard from "./SectionPreviewCard.vue";
+ import { CATEGORIES } from "../../stories/manifest";
+ import { resolveCategoryTile } from "./storyTile";
++import { useDepthBlob } from "../depth/depth-blob";
++
++const blob = useDepthBlob();
+ </script>
+ 
+ <template>
+     <article class="optical-bench w-full">
+-        <StoryHero title="Glass UI" lede="Warm glass components, each shown live.">
++        <div class="story-hero">
++            <header class="depth landing-scene" data-depth-scene="title" data-story-header>
++                <h1 data-story-title class="depth-title"><span data-depth="behind">Glass</span> <span data-depth="front">UI</span></h1>
++                <Blob data-depth="figure" data-depth-lag class="depth-blob" :color="blob.color.value" :config="blob.config.value" />
++            </header>
++            <p class="story-hero-lede">Warm glass components, each shown live.</p>
+             <section aria-label="Component categories" class="story-card-grid">
+                 <SectionPreviewCard
+                     v-for="category in CATEGORIES"
+@@ -18,6 +29,18 @@ import { resolveCategoryTile } from "./storyTile";
+                     :tile="resolveCategoryTile(category)"
+                 />
+             </section>
+-        </StoryHero>
++        </div>
+     </article>
+ </template>
++
++<style scoped>
++/* The scene is 62.5 % of its width tall; the width is capped to keep it in one view.
++   It is sized, not stretched: its auto margins centre it, and a container sized by its
++   content would be zero wide. */
++.landing-scene {
++    inline-size: 100%;
++    max-inline-size: 72rem;
++    min-block-size: 100svh;
++    margin-inline: auto;
++}
++</style>
+diff --git a/demo/demo.css b/demo/demo.css
+index 9ee5af1..2250a2c 100644
+--- a/demo/demo.css
++++ b/demo/demo.css
+@@ -108,6 +108,7 @@
+    does not fork a second source critical/deferred block. */
+ @import "../src/styles/index.css";
+ @import "./chassis/hero/story-hero.css";
++@import "./chassis/depth/depth-scene.css";
+ /* THE ONE LAYOUT — the ladder, the four measures, the article law, the cel field.
+    Imported AFTER story-hero.css so the chassis rungs win over anything the hero
+    sheet still declares on `:root`. */
+diff --git a/demo/stories/compositions/depth.stage.vue b/demo/stories/compositions/depth.stage.vue
+new file mode 100644
+index 0000000..82e33c8
+--- /dev/null
++++ b/demo/stories/compositions/depth.stage.vue
+@@ -0,0 +1,119 @@
++<script setup lang="ts">
++// Depth's stage: the three placements of the depth sheet on glass's own pieces. A title
++// behind and in front of a Blob, a figure with its caption on a plate, and a stage with
++// its name behind the instrument and its value on it. The page writes where each scene
++// sits; the sheet places everything inside one.
++import { computed } from "vue";
++import { Blob } from "@glass/components/blob";
++import { Card } from "@glass/components/card";
++import { useDepthBlob } from "../../chassis/depth/depth-blob";
++
++export type DepthTravel = "set" | "half" | "still";
++
++const props = withDefaults(defineProps<{ travel?: DepthTravel }>(), { travel: "set" });
++
++// "half" lowers the lag, and the room with it. "still" is the form reduced motion shows:
++// the room is kept, so the scene is as tall as it is with the travel, and nothing moves.
++const sceneStyle = computed(() => (props.travel === "half" ? { "--depth-lag": "0.0625" } : undefined));
++const blob = useDepthBlob();
++
++// The stand-in instrument (glass ships none): a ring whose arc is the value.
++const mbps = 412;
++const R = 46;
++const C = 2 * Math.PI * R;
++</script>
++
++<template>
++    <div class="depth-stage" :data-travel="travel">
++        <header class="depth depth-stage-title" data-depth-scene="title" :style="sceneStyle">
++            <h2 class="depth-title"><span data-depth="behind">Liquid</span> <span data-depth="front">glass</span></h2>
++            <Blob data-depth="figure" data-depth-lag class="depth-blob" :color="blob.color.value" :config="blob.config.value" />
++        </header>
++
++        <p class="depth-stage-prose">
++            Body text sits at the page's own rate. One layer per scene trails the page as it
++            scrolls, and never the words.
++        </p>
++
++        <figure class="depth depth-stage-figure" data-depth-scene="caption" :style="sceneStyle">
++            <div data-depth="figure" class="depth-stage-frame">
++                <div data-depth-lag="within" class="depth-stage-picture" role="img" aria-label="Slate blue light over a sand ground." />
++            </div>
++            <Card as="figcaption" data-depth="front" surface="opaque" class="depth-stage-caption">
++                The picture trails inside its frame; the frame and this caption hold still.
++            </Card>
++        </figure>
++
++        <section class="depth" data-depth-scene="stage" :style="sceneStyle" aria-labelledby="depth-stage-word">
++            <h2 id="depth-stage-word" data-depth="behind" class="depth-title">download</h2>
++            <svg data-depth="figure" class="depth-stage-dial" viewBox="0 0 100 100" aria-hidden="true">
++                <circle class="depth-stage-dial-face" cx="50" cy="50" :r="R" />
++                <circle class="depth-stage-dial-track" cx="50" cy="50" :r="R" />
++                <circle
++                    class="depth-stage-dial-arc"
++                    cx="50"
++                    cy="50"
++                    :r="R"
++                    :stroke-dasharray="`${C * (mbps / 1000)} ${C}`"
++                    transform="rotate(-90 50 50)"
++                />
++            </svg>
++            <p data-depth="front" class="depth-title">{{ mbps }} <abbr title="megabits per second">Mbps</abbr></p>
++        </section>
++    </div>
++</template>
++
++<style scoped>
++.depth-stage {
++    inline-size: 100%;
++    padding-block: var(--sp-6);
++}
++/* "still": what reduced motion shows. The layer does not run and the picture fills its
++   window; the scene keeps its room, which reads the lag, not the travel. */
++.depth-stage[data-travel="still"] [data-depth-lag] {
++    animation: none;
++}
++.depth-stage[data-travel="still"] .depth {
++    --depth-travel: 0px;
++}
++.depth-stage-title {
++    max-inline-size: 72rem;
++    min-block-size: 100svh;
++    margin-inline: auto;
++}
++.depth-stage-prose {
++    max-inline-size: var(--measure-prose);
++    margin: var(--sp-8) auto;
++    padding-inline: var(--sp-4);
++}
++.depth-stage-figure {
++    max-inline-size: min(44rem, 100% - 2rem);
++    margin: 0 auto var(--sp-8);
++}
++.depth-stage-frame {
++    border-radius: var(--radius-card, 1.25rem);
++}
++.depth-stage-picture {
++    background:
++        radial-gradient(60% 45% at 30% 28%, oklch(0.62 0.07 250), transparent),
++        radial-gradient(70% 50% at 70% 85%, oklch(0.82 0.06 75), transparent),
++        linear-gradient(170deg, oklch(0.5 0.06 255), oklch(0.78 0.05 80));
++}
++.depth-stage-caption {
++    padding: 0.75rem 1rem;
++}
++.depth-stage-dial-face {
++    fill: var(--card);
++}
++.depth-stage-dial-track {
++    fill: none;
++    stroke: color-mix(in oklab, var(--foreground) 14%, transparent);
++    stroke-width: 6;
++}
++.depth-stage-dial-arc {
++    fill: none;
++    stroke: var(--primary);
++    stroke-width: 6;
++    stroke-linecap: round;
++}
++</style>
+diff --git a/demo/stories/compositions/depth.vue b/demo/stories/compositions/depth.vue
+new file mode 100644
+index 0000000..b72d598
+--- /dev/null
++++ b/demo/stories/compositions/depth.vue
+@@ -0,0 +1,60 @@
++<script setup lang="ts">
++import { computed } from "vue";
++import { useRoute, useRouter } from "vue-router";
++import StoryPage from "../../chassis/page/StoryPage.vue";
++import StoryStage from "../../chassis/stage/StoryStage.vue";
++import StoryVariants from "../../chassis/variants/StoryVariants.vue";
++import StoryVariantRow from "../../chassis/variants/StoryVariantRow.vue";
++import StoryCode from "../../chassis/code/StoryCode.vue";
++import StageSwap from "../../chassis/variants/StageSwap.vue";
++import DepthStage, { type DepthTravel } from "./depth.stage.vue";
++
++// Each amount is its own address (`?travel=half`, `?travel=still`), so the three can be
++// opened, shared and compared by scrolling. A switch between them goes through the
++// stage's cross-fade, its height travelling with it.
++const route = useRoute();
++const router = useRouter();
++const AMOUNTS = ["set", "half", "still"] as const;
++const travel = computed<DepthTravel>({
++    get: () => {
++        const q = route.query.travel;
++        return (AMOUNTS as readonly string[]).includes(q as string) ? (q as DepthTravel) : "set";
++    },
++    set: (next) => {
++        void router.replace({ query: { ...route.query, travel: next === "set" ? undefined : next } });
++    },
++});
++
++const TRAVEL: { value: DepthTravel; label: string }[] = [
++    { value: "set", label: "As set" },
++    { value: "half", label: "Half" },
++    { value: "still", label: "Still" },
++];
++
++const snippet = `<header class="depth" data-depth-scene="title">
++    <h2><span data-depth="behind">Liquid</span> <span data-depth="front">glass</span></h2>
++    <Blob data-depth="figure" data-depth-lag :config="blobConfig" />
++</header>`;
++</script>
++
++<template>
++    <StoryPage>
++        <template #stage>
++            <StoryStage size="fit">
++                <StageSwap :swap-key="travel">
++                    <DepthStage :travel="travel" />
++                </StageSwap>
++            </StoryStage>
++        </template>
++
++        <template #variants>
++            <StoryVariants>
++                <StoryVariantRow v-model="travel" label="Travel" :options="TRAVEL" />
++            </StoryVariants>
++        </template>
++
++        <template #code>
++            <StoryCode :code="snippet" />
++        </template>
++    </StoryPage>
++</template>
+diff --git a/demo/stories/compositions/routes.ts b/demo/stories/compositions/routes.ts
+index 7d073a2..f17cea7 100644
+--- a/demo/stories/compositions/routes.ts
++++ b/demo/stories/compositions/routes.ts
+@@ -10,5 +10,6 @@ export const section: SectionRoutes = {
+         { id: "auth-shell", title: "Auth Shell", lede: "A sign-in screen beside a brand field.", canvas: "card" },
+         { id: "settings", title: "Settings", lede: "A settings panel in three tabs." },
+         { id: "empty-states", title: "Empty States", lede: "What a view shows before it has anything." },
++        { id: "depth", title: "Depth", lede: "Text behind and in front of a figure, and one layer that trails.", canvas: "card" },
+     ],
+ };
+diff --git a/tests-visual/ba-animate.spec.ts b/tests-visual/ba-animate.spec.ts
+index ebf1c08..e4c1544 100644
+--- a/tests-visual/ba-animate.spec.ts
++++ b/tests-visual/ba-animate.spec.ts
+@@ -99,8 +99,9 @@ test("(d) the hero <h1> fade-rises on entrance with no overshoot past 0", async
+     page,
+ }) => {
+     await page.emulateMedia({ reducedMotion: "no-preference" });
+-    // The home/landing route carries the StoryHero display <h1>.
+-    await page.goto("/", { waitUntil: "commit" });
++    // A section landing carries the StoryHero display <h1>. The front page opens on a
++    // depth scene, whose heading has no entrance.
++    await page.goto("/forms", { waitUntil: "commit" });
+ 
+     // Sample the hero title transform across the entrance window. The fade-slide
+     // enter-from is translateY(-4px) settling to 0; the SETTLE register never
+diff --git a/tests/demo/landing.test.ts b/tests/demo/landing.test.ts
+index ec77c3c..e8f7b82 100644
+--- a/tests/demo/landing.test.ts
++++ b/tests/demo/landing.test.ts
+@@ -33,10 +33,7 @@ describe("demo landing semantics", () => {
+             global: {
+                 stubs: {
+                     TooltipProvider: { template: "<div><slot /></div>" },
+-                    StoryHero: {
+-                        props: ["title"],
+-                        template: "<div><h1>{{ title }}</h1><slot /></div>",
+-                    },
++                    Blob: { template: "<div />" },
+                     SectionPreviewCard: {
+                         props: ["to", "title"],
+                         template: '<a :href="to">{{ title }}</a>',
+diff --git a/tests/demo/skip-link.a11y.test.ts b/tests/demo/skip-link.a11y.test.ts
+index 778f87b..301d63b 100644
+--- a/tests/demo/skip-link.a11y.test.ts
++++ b/tests/demo/skip-link.a11y.test.ts
+@@ -71,7 +71,7 @@ describe("W1-F — no composition skips a heading level", () => {
+     // discharged RT-18C by deleting the story it duplicated the dismissal grammar in);
+     // a name kept here after its file is deleted reds this gate on an ENOENT, which
+     // says nothing about heading outlines.
+-    const COMPOSITIONS = ["auth-shell", "empty-states", "settings"];
++    const COMPOSITIONS = ["auth-shell", "depth", "empty-states", "settings"];
+ 
+     /** A page and its stage, read as one outline: the stage holds the page's headings. */
+     const readComposition = (name: string): string => {
+diff --git a/tests/gates/boot-graph.test.ts b/tests/gates/boot-graph.test.ts
+index 5dfd7f7..dd61122 100644
+--- a/tests/gates/boot-graph.test.ts
++++ b/tests/gates/boot-graph.test.ts
+@@ -186,8 +186,25 @@ const EAGER_SHELL_MODULES = [
+ //
+ //    SO: the byte ceiling is rebound to 503 KiB = 515,072 B, 504 B over the measured
+ //    graph; the count is unchanged.
++//
++// ── [2026-12-08 · 11.3.0, the depth scene and the Depth story] 503 -> 505 KiB.
++//
++//    MEASURED on fresh `dist-demo/` builds of 11.2.2 and of 11.2.2 with 11.3.0's depth,
++//    TextMark, scroller and substrate rows: 514,041 B and 516,046 B, 57 + 1 files each,
++//    974 B past 503 KiB. No new module is eager and no eager module's code grew. The
++//    2,005 B are preload lists: the entry's router names the front page's new imports
++//    (the Blob and its shader and colour chunks, the scene's tone) in the list it
++//    preloads with that lazy route, +383; the story manifest's chunk names the Depth
++//    story's and its stage's chunks, and the shared scroll reader's chunk for the stories
++//    that read a scroller's progress, in the lists it preloads with each lazy story,
++//    +1,622. Taking the depth lists out means loading the front page's Blob after the
++//    page, so the figure would arrive after its words. Built with 11.3.0's API rows as
++//    well, the graph reads 516,787 B.
++//
++//    SO: the byte ceiling is rebound to 505 KiB = 517,120 B, 1,074 B over the graph and
++//    333 B over it with the API rows; the count is unchanged.
+ const MAX_MODULEPRELOADS = 68;
+-const MAX_EAGER_JS_BYTES = 503 * 1024;
++const MAX_EAGER_JS_BYTES = 505 * 1024;
+ 
+ export interface BootGraphViolation {
+     file: string;

@@ -1,0 +1,1 @@
+import{ct as e,g as t,it as n}from"./runtime-core.esm-bundler-BKdLzFmX.js";function r(r,i){let a=!1,o=()=>{a=!r()};return e(()=>document.addEventListener(`pointerdown`,o,!0)),n(()=>document.removeEventListener(`pointerdown`,o,!0)),{blockOutside:t(()=>r()&&i()),letThrough:e=>(a&&e.preventDefault(),a)}}export{r as t};

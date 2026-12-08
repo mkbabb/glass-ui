@@ -1,0 +1,174 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/critic3
+
+ ❯ tests/components/custom/constellation/Constellation.lifecycle.test.ts (3 tests | 3 failed) 35ms
+   × a pause that lands while a new count fades in draws on in held frames until it lands 27ms
+   × a new link eases in over painted frames (under reduced motion) 4ms
+   × a new link eases in over painted frames (while paused) 3ms
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts (11 tests | 4 failed) 181ms
+     × a new link and a new opacity ceiling ease in over frames (with motion) 11ms
+     × a new link and a new opacity ceiling ease in over frames (under reduced motion) 4ms
+     × a new link and a new opacity ceiling ease in over frames (while paused) 4ms
+     × a pause that lands while a new seed fades in leaves the field settling, so its held frames finish it 4ms
+ ❯ tests/composables/glass/webgl/settlingPaint.test.ts (6 tests | 4 failed) 12ms
+   × a pause that lands while a change eases in draws on until it lands (a wall-clock field) 4ms
+   × a pause that lands while a change eases in draws on until it lands (an eased pause) 1ms
+   × a pause that lands while a change eases in draws on until it lands (reduced motion) 1ms
+   × a paused surface back from off screen draws on a change it had not landed 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/glass/webgl/settlingPaint.test.ts > a pause that lands while a change eases in draws on until it lands (a wall-clock field)
+AssertionError: expected 9 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 9
+
+ ❯ tests/composables/glass/webgl/settlingPaint.test.ts:138:26
+    136|         s.life.suspend("manual");
+    137|         frame(owed + 40);
+    138|         expect(s.left()).toBe(0);
+       |                          ^
+    139|         // and parks once it has landed
+    140|         const landed = s.draws();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/composables/glass/webgl/settlingPaint.test.ts > a pause that lands while a change eases in draws on until it lands (an eased pause)
+AssertionError: expected 13 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 13
+
+ ❯ tests/composables/glass/webgl/settlingPaint.test.ts:138:26
+    136|         s.life.suspend("manual");
+    137|         frame(owed + 40);
+    138|         expect(s.left()).toBe(0);
+       |                          ^
+    139|         // and parks once it has landed
+    140|         const landed = s.draws();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/composables/glass/webgl/settlingPaint.test.ts > a pause that lands while a change eases in draws on until it lands (reduced motion)
+AssertionError: expected 8 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 8
+
+ ❯ tests/composables/glass/webgl/settlingPaint.test.ts:138:26
+    136|         s.life.suspend("manual");
+    137|         frame(owed + 40);
+    138|         expect(s.left()).toBe(0);
+       |                          ^
+    139|         // and parks once it has landed
+    140|         const landed = s.draws();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/composables/glass/webgl/settlingPaint.test.ts > a paused surface back from off screen draws on a change it had not landed
+AssertionError: expected 8 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 8
+
+ ❯ tests/composables/glass/webgl/settlingPaint.test.ts:159:22
+    157|     s.life.resume("off-screen");
+    158|     frame(held + 5);
+    159|     expect(s.left()).toBe(0);
+       |                      ^
+    160|     s.life.dispose();
+    161| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.lifecycle.test.ts > a pause that lands while a new count fades in draws on in held frames until it lands
+AssertionError: expected [ Array(24) ] to have a length of 40 but got 24
+
+- Expected
++ Received
+
+- 40
++ 24
+
+ ❯ tests/components/custom/constellation/Constellation.lifecycle.test.ts:96:28
+     94|     const held = Array.from({ length: 90 }, frame);
+     95|     // Replaced and faded back in while held; then nothing more is dra…
+     96|     expect(vm.field.nodes).toHaveLength(40);
+       |                            ^
+     97|     const lastPaint = held.findLastIndex((f) => f.painted);
+     98|     expect(held[lastPaint]!.peak).toBeCloseTo(before, 2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.lifecycle.test.ts > a new link eases in over painted frames (under reduced motion)
+ FAIL  tests/components/custom/constellation/Constellation.lifecycle.test.ts > a new link eases in over painted frames (while paused)
+AssertionError: expected 0 to be greater than 3
+ ❯ tests/components/custom/constellation/Constellation.lifecycle.test.ts:126:30
+    124|         await w.setProps({ link: 260 });
+    125|         const trace = Array.from({ length: 60 }, frame).filter((f) => …
+    126|         expect(trace.length).toBeGreaterThan(3);
+       |                              ^
+    127|         const after = trace.at(-1)!.edges;
+    128|         expect(after).toBeGreaterThan(before * 1.5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new link and a new opacity ceiling ease in over frames (with motion)
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new link and a new opacity ceiling ease in over frames (under reduced motion)
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new link and a new opacity ceiling ease in over frames (while paused)
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected:
+false
+
++ Received:
+undefined
+
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:258:44
+    256|             frame();
+    257|             const before = edgeInk();
+    258|             expect(substrate.settling?.()).toBe(false);
+       |                                            ^
+    259|             substrate.wake.mockClear();
+    260|             await w.setProps({ link: 260 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a pause that lands while a new seed fades in leaves the field settling, so its held frames finish it
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:301:40
+    299|         vm.pause();
+    300|         expect(substrate.suspend).toHaveBeenCalledWith("manual");
+    301|         expect(substrate.settling?.()).toBe(true);
+       |                                        ^
+    302|         // The substrate draws held frames while the field settles.
+    303|         let held = 0;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+
+ Test Files  3 failed | 7 passed (10)
+      Tests  11 failed | 51 passed (62)
+   Start at  00:56:21
+   Duration  3.33s (transform 1.69s, setup 714ms, import 1.69s, tests 355ms, environment 1.75s)
+

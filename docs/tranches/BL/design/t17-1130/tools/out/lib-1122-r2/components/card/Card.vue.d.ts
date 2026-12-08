@@ -1,0 +1,48 @@
+import { type SurfaceProps } from "../surface/Surface.vue.js";
+export type CardSize = "sm" | "md";
+/**
+ * A semantic content group. Material concerns are forwarded to Surface; the card
+ * owns proportion, anatomy, and — when `selected` is present — engagement.
+ *
+ * `material` is SEVERED (DAG, via `_shared/surface`): the card is the elevated
+ * role by construction, which is Surface's own default, so the axis added a knob
+ * and no capacity. `shadow` is CARD's own — Surface went three-prop and the
+ * card is the one component with a real elevation grammar, so it stamps its own
+ * `data-shadow` for the edge keying instead of routing the flag through a
+ * primitive that no longer reads it. `grain` and `specular` are gone as PROPS,
+ * not as capacities: `v-specular` ships with `createSpecularWriter` and
+ * `useSpecularTracking` (`src/index.ts:475-479`) over the
+ * `.glass-specular-track` opt-in (`styles/index.css:205`), and grain lives on
+ * as `--glass-grain-opacity` (`styles/tokens/glass-fx.css:10`) and
+ * `@utility paper-grain-overlay` (`styles/paper.css:125`). A card that wants
+ * either arms it on the element.
+ * `cartoon` / `grid` / `metal` / `variant` / `dataHue` /
+ * `dataHueStrength` are struck: three of them wrote a class a consumer can write
+ * (`cartoon-surface`, `paper-grid`), and `variant`+`dataHue`+`selected` were one
+ * state wearing three props. A per-instance rim hue is `--glass-accent`, written
+ * by the consumer on the element.
+ */
+export interface CardProps extends SurfaceProps {
+    size?: CardSize;
+    /** The opt-in elevation. Card owns this axis; Surface no longer has one. */
+    shadow?: boolean;
+    /** Presence makes the card an option: role, tabindex, aria-selected, states. */
+    selected?: boolean;
+}
+declare var __VLS_8: {};
+type __VLS_Slots = {} & {
+    default?: (props: typeof __VLS_8) => any;
+};
+declare const __VLS_base: import("vue").DefineComponent<CardProps, {}, {}, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<CardProps> & Readonly<{}>, {
+    size: CardSize;
+    shadow: boolean;
+    selected: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, false, {}, any>;
+declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;
+declare const _default: typeof __VLS_export;
+export default _default;
+type __VLS_WithSlots<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};

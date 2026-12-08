@@ -1,0 +1,61 @@
+== webkit 26.5 (webkit.json)
+stack  light         pause            FAILS  no pause()
+stack  light         link             FAILS  ink 93808 -> 93637 (-0%), first frame 0.36 of it, largest frame 2.13, 90% at 31 ms over 42 frames
+stack  light         ceiling          FAILS  ink 93808 -> 37410 (-60%), first frame 1.00 of it, largest frame 1.00, 90% at 18 ms over 1 frames
+stack  light         link, paused     FAILS  n/a
+stack  light         ceiling, paused  FAILS  n/a
+stack  light-reduced pause            FAILS  no pause()
+stack  light-reduced link             FAILS  ink 92147 -> 92147 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+stack  light-reduced ceiling          FAILS  ink 92147 -> 92147 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+stack  light-reduced link, paused     FAILS  n/a
+stack  light-reduced ceiling, paused  FAILS  n/a
+stack  dark          pause            FAILS  no pause()
+stack  dark          link             FAILS  ink 93747 -> 93637 (-0%), first frame 1.55 of it, largest frame 3.32, 90% at 17 ms over 42 frames
+stack  dark          ceiling          FAILS  ink 93603 -> 37439 (-60%), first frame 1.00 of it, largest frame 1.00, 90% at 14 ms over 1 frames
+stack  dark          link, paused     FAILS  n/a
+stack  dark          ceiling, paused  FAILS  n/a
+stack  dark-reduced  pause            FAILS  no pause()
+stack  dark-reduced  link             FAILS  ink 92147 -> 92147 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+stack  dark-reduced  ceiling          FAILS  ink 92147 -> 92147 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+stack  dark-reduced  link, paused     FAILS  n/a
+stack  dark-reduced  ceiling, paused  FAILS  n/a
+r2     light         pause            FAILS  peak 255 -> held 137 (0.54), ink 93807 -> 47435, still at the end True
+r2     light         link             FAILS  ink 83768 -> 129338 (+54%), first frame 0.83 of it, largest frame 0.83, 90% at 82 ms over 2 frames
+r2     light         ceiling          FAILS  ink 88373 -> 35761 (-60%), first frame 1.00 of it, largest frame 1.00, 90% at 17 ms over 1 frames
+r2     light         link, paused     FAILS  ink 88686 -> 88686 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+r2     light         ceiling, paused  FAILS  ink 88632 -> 88632 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+r2     light-reduced pause            holds  peak 255 -> held 255 (1.00), ink 92147 -> 89144, still at the end True
+r2     light-reduced link             FAILS  ink 89144 -> 89144 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+r2     light-reduced ceiling          FAILS  ink 89144 -> 89144 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+r2     light-reduced link, paused     FAILS  ink 89144 -> 89144 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+r2     light-reduced ceiling, paused  FAILS  ink 89144 -> 89144 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+r2     dark          pause            FAILS  peak 255 -> held 154 (0.60), ink 93808 -> 53684, still at the end True
+r2     dark          link             FAILS  ink 82053 -> 129338 (+58%), first frame 0.79 of it, largest frame 0.79, 90% at 117 ms over 4 frames
+r2     dark          ceiling          FAILS  ink 88290 -> 35716 (-60%), first frame 1.00 of it, largest frame 1.00, 90% at 17 ms over 1 frames
+r2     dark          link, paused     FAILS  ink 88653 -> 88653 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+r2     dark          ceiling, paused  FAILS  ink 88575 -> 88575 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+r2     dark-reduced  pause            holds  peak 255 -> held 255 (1.00), ink 92147 -> 89144, still at the end True
+r2     dark-reduced  link             FAILS  ink 89144 -> 89144 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+r2     dark-reduced  ceiling          FAILS  ink 89144 -> 89144 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+r2     dark-reduced  link, paused     FAILS  ink 89144 -> 89144 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+r2     dark-reduced  ceiling, paused  FAILS  ink 89144 -> 89144 (+0%), first frame 0.00 of it, largest frame inf, 90% at None ms over 0 frames
+cure   light         pause            holds  peak 255 -> held 255 (1.00), ink 93808 -> 89144, still at the end True
+cure   light         link             holds  ink 88859 -> 129794 (+46%), first frame -0.00 of it, largest frame 0.08, 90% at 349 ms over 15 frames
+cure   light         ceiling          holds  ink 88584 -> 35268 (-60%), first frame 0.00 of it, largest frame 0.13, 90% at 318 ms over 15 frames
+cure   light         link, paused     holds  ink 88413 -> 130908 (+48%), first frame 0.00 of it, largest frame 0.09, 90% at 351 ms over 15 frames
+cure   light         ceiling, paused  holds  ink 88561 -> 35615 (-60%), first frame -0.00 of it, largest frame 0.12, 90% at 320 ms over 14 frames
+cure   light-reduced pause            holds  peak 255 -> held 255 (1.00), ink 92147 -> 89144, still at the end True
+cure   light-reduced link             holds  ink 89144 -> 127440 (+43%), first frame 0.00 of it, largest frame 0.32, 90% at 101 ms over 6 frames
+cure   light-reduced ceiling          holds  ink 89144 -> 35938 (-60%), first frame -0.00 of it, largest frame 0.43, 90% at 100 ms over 7 frames
+cure   light-reduced link, paused     holds  ink 89144 -> 127440 (+43%), first frame 0.00 of it, largest frame 0.32, 90% at 115 ms over 6 frames
+cure   light-reduced ceiling, paused  holds  ink 89144 -> 35938 (-60%), first frame -0.00 of it, largest frame 0.43, 90% at 117 ms over 7 frames
+cure   dark          pause            holds  peak 255 -> held 255 (1.00), ink 93807 -> 89144, still at the end True
+cure   dark          link             holds  ink 88973 -> 129613 (+46%), first frame -0.00 of it, largest frame 0.08, 90% at 354 ms over 16 frames
+cure   dark          ceiling          holds  ink 88746 -> 35268 (-60%), first frame 0.00 of it, largest frame 0.12, 90% at 314 ms over 14 frames
+cure   dark          link, paused     holds  ink 88332 -> 130801 (+48%), first frame 0.00 of it, largest frame 0.12, 90% at 351 ms over 15 frames
+cure   dark          ceiling, paused  holds  ink 88561 -> 35615 (-60%), first frame -0.00 of it, largest frame 0.15, 90% at 317 ms over 13 frames
+cure   dark-reduced  pause            holds  peak 255 -> held 255 (1.00), ink 92147 -> 89144, still at the end True
+cure   dark-reduced  link             holds  ink 89144 -> 127440 (+43%), first frame 0.00 of it, largest frame 0.33, 90% at 103 ms over 6 frames
+cure   dark-reduced  ceiling          holds  ink 89144 -> 35938 (-60%), first frame -0.00 of it, largest frame 0.45, 90% at 89 ms over 5 frames
+cure   dark-reduced  link, paused     holds  ink 89144 -> 127440 (+43%), first frame 0.00 of it, largest frame 0.28, 90% at 115 ms over 6 frames
+cure   dark-reduced  ceiling, paused  holds  ink 89144 -> 35938 (-60%), first frame -0.00 of it, largest frame 0.37, 90% at 117 ms over 7 frames

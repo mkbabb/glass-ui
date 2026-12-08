@@ -1,0 +1,1067 @@
+diff --git a/.published-roster b/.published-roster
+index aa04c9d..c290be0 100644
+--- a/.published-roster
++++ b/.published-roster
+@@ -250,6 +250,9 @@ utility fira-code
+ utility fourier-f
+ utility ghost-slot
+ utility glass-plate
++utility mark-clear
++utility mark-highlight
++utility mark-underline
+ utility paper-grain-overlay
+ utility paper-underpaint
+ utility rainbow-pastel
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 2f901ab..c6f336c 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,24 @@
+ # Changelog
+ 
++## 11.3.0 (unreleased)
++
++A minor. Nothing is removed or renamed.
++
++- **TextMark, an underline and a highlight from the type.** Three classes,
++  `mark-underline`, `mark-highlight` and `mark-clear`, in `@mkbabb/glass-ui/styles`, and
++  `TextMark` on `@mkbabb/glass-ui/text-mark`, which draws them in. The mark is the
++  browser's own text decoration: it stops where the words stop, breaks around
++  descenders, wraps line by line, reads from the right in an RTL run, prints, and needs
++  no script. `TextMark` lays the ink once along the line, on the `present` spring, when
++  any part of the run comes into view; under reduced motion, in print, under forced
++  colours and with no script the mark is simply there. Props: `shape` (`underline` or
++  `highlight`, which renders `<mark>`), `seat` (`skip`, or `clear` for one unbroken rule
++  under the descenders of a phrase like "by program"), `draw`, `retrigger`; event
++  `drawn`. Tokens: `--mark-ink` (default `var(--primary)`), `--mark-band`,
++  `--mark-weight` (`max(0.07em, 2px)`) and `--mark-offset` (`0.08em`, `0.26em` under
++  `mark-clear`). A selected highlight keeps its band and its words. `HandMark` is
++  unchanged and is its predecessor: it leaves in 12.0.0 with its strike and ring.
++
+ ## 11.2.2 — 2026-12-07
+ 
+ A patch on 11.2.1. Nothing is removed or renamed, and the package exports no new name.
+diff --git a/package.json b/package.json
+index 697730f..7d4ff00 100644
+--- a/package.json
++++ b/package.json
+@@ -187,6 +187,9 @@
+             "tabs": [
+                 "dist/tabs.d.ts"
+             ],
++            "text-mark": [
++                "dist/text-mark.d.ts"
++            ],
+             "textarea": [
+                 "dist/textarea.d.ts"
+             ],
+@@ -444,6 +447,10 @@
+             "types": "./dist/tabs.d.ts",
+             "import": "./dist/tabs.js"
+         },
++        "./text-mark": {
++            "types": "./dist/text-mark.d.ts",
++            "import": "./dist/text-mark.js"
++        },
+         "./textarea": {
+             "types": "./dist/textarea.d.ts",
+             "import": "./dist/textarea.js"
+diff --git a/scripts/lib/canon-doc.mjs b/scripts/lib/canon-doc.mjs
+index 9c6cf79..850f1a5 100644
+--- a/scripts/lib/canon-doc.mjs
++++ b/scripts/lib/canon-doc.mjs
+@@ -53,6 +53,7 @@ export const CANON_HOMES = Object.freeze({
+     "component:dock": "src/components/dock/README.md",
+     "component:easing": "src/components/easing/README.md",
+     "component:handmark": "src/components/handmark/README.md",
++    "component:text-mark": "src/components/text-mark/README.md",
+ });
+ 
+ /** Resolve a canon key to an ABSOLUTE path. Throws on unknown key (fail-explicit). */
+diff --git a/scripts/lib/subpath-policy.mjs b/scripts/lib/subpath-policy.mjs
+index 23c7b2c..edb9c34 100644
+--- a/scripts/lib/subpath-policy.mjs
++++ b/scripts/lib/subpath-policy.mjs
+@@ -104,6 +104,8 @@ export const COMPONENT_CLASS = {
+     // BI.W-GLASS-DEDUP retired glass-panel (FAM-10; the Surface/Card axis is the one plate).
+     "fading-scroll": "PUBLISH", "fourier-field": "PUBLISH",
+     blob: "PUBLISH", handmark: "PUBLISH",
++    // The typographic mark: the `mark-*` classes' draw (HandMark's successor).
++    "text-mark": "PUBLISH",
+     // BI.W-OVERLAY-UNION retired hover-popover (folded onto <Popover trigger="hover">).
+     "labeled-field": "PUBLISH",
+     metric: "PUBLISH",
+diff --git a/src/components/text-mark/README.md b/src/components/text-mark/README.md
+new file mode 100644
+index 0000000..11f5e9e
+--- /dev/null
++++ b/src/components/text-mark/README.md
+@@ -0,0 +1,94 @@
++# TextMark — an underline or a highlight, from the type
++
++A mark tells a reader which words carry the weight. It is the browser's own text
++decoration, placed from the font: it stops where the words stop, breaks around descenders,
++wraps line by line, reads right to left in an RTL run, prints, and holds under forced
++colours. The mark is three classes and needs no script. `<TextMark>` adds one thing, the
++draw: the ink is laid once along the line, on the `present` spring, when any part of the
++run comes into view. Under reduced motion, in print, under forced colours and with no
++script, the mark is simply there.
++
++It reaches consumers via `@mkbabb/glass-ui/text-mark`; the classes ship in
++`@mkbabb/glass-ui/styles`.
++
++```html
++<!-- no component, no script -->
++<span class="mark-underline">4,485</span>
++<mark class="mark-highlight">Wake County</mark>
++<span class="mark-underline mark-clear">by program</span>
++```
++
++```vue
++<script setup lang="ts">
++import { TextMark } from "@mkbabb/glass-ui/text-mark";
++</script>
++
++<template>
++    <h1>Schools at <TextMark>4,485</TextMark> sites</h1>
++    <p>Funds by <TextMark seat="clear">by program</TextMark></p>
++    <p><TextMark shape="highlight">Wake County</TextMark> leads the state.</p>
++</template>
++```
++
++## Props and event
++
++| prop, event | type | default | meaning |
++| --- | --- | --- | --- |
++| `shape` | `"underline"` \| `"highlight"` | `"underline"` | the highlight renders `<mark>` |
++| `seat` | `"skip"` \| `"clear"` | `"skip"` | underline only; `clear` adds `.mark-clear` |
++| `draw` | `boolean` | `true` | `false` stands drawn |
++| `retrigger` | `boolean` | `false` | undraw on leaving the viewport, draw on each entry |
++| `@drawn` | | | once per draw, one frame after the last line lands; at mount when nothing will move; at the first observation for a host that is not inline |
++
++## Tokens
++
++Set on the mark or any ancestor (a route's root, say). `.mark-clear` sets its own
++`--mark-offset` on the mark, so a clear seat's offset is set on the mark itself.
++
++| token | default | what it is |
++| --- | --- | --- |
++| `--mark-ink` | `var(--primary)` | the underline's colour, and the hue the band takes |
++| `--mark-band` | the ink's hue at L 0.86 light and 0.44 dark, chroma `min(0.16, c × 40)` of the ink's own | the highlight's colour, and its ground when selected |
++| `--mark-weight` | `max(0.07em, 2px)` | the underline's thickness |
++| `--mark-offset` | `0.08em`; `0.26em` under `.mark-clear` | baseline to the underline's top edge |
++
++## Two seats
++
++The default seat sits 0.08em under the baseline and lets the browser break the rule around
++each descender. A phrase dense with descenders ("by program", "typography") then reads as
++dashes. For such a phrase choose `seat="clear"`: one unbroken rule 0.26em under the
++baseline, below every descender, with nothing skipped. The choice is the author's, per
++phrase. Seats of 0.10 to 0.16em are not supported: both engines' skip fails there. 0.26em
++is a constant, not a font metric, so a face whose descenders run deeper sets a deeper
++`--mark-offset` on the clear mark itself.
++
++## Use
++
++- A mark sits inside the heading's text as an inline box. A mark that is itself a flex or
++  grid item, or `inline-block`, stands drawn with no draw, and a dev build says so once.
++- Not inside a link: a link's underline is the same device, and in WebKit the highlight's
++  copy paints over it until the draw lands.
++- The clear seat wants leading of 1.15 or more on a run that wraps; at tighter leading the
++  rule meets the next line's capitals.
++- On letter-spaced type the mark runs one letter-space past the last glyph: the decoration
++  covers the run's advance, and no engine can trim it.
++- In glass's light theme the default ink is the text colour, so an unstyled underline reads
++  like a link. Set `--mark-ink` to the page's focal colour.
++- An ink with no hue gives a neutral band; set `--mark-band` for a coloured one.
++- One mark a section, on one to three words of a heading, reads as emphasis. More reads as
++  noise.
++
++## What the draw costs
++
++While a mark draws, each line holds a transparent copy of its text in a clipped window
++behind the real text, `aria-hidden` and `inert`, so a selection or a screen reader reads the
++words once. The host's `textContent` holds the copies too until the draw lands, one frame
++before `drawn`. At rest the copies are gone and the host is the class alone. The draw reads
++layout once, inside its observer's callback, and animates `transform` alone.
++
++## HandMark
++
++`TextMark` succeeds `HandMark` (`./handmark`), which stays unchanged through 11.x and leaves
++in 12.0.0 with its strike and ring shapes. `color` becomes the token `--mark-ink`, `weight`
++the token `--mark-weight`, and `--hm-band` becomes `--mark-band`. `seed`, `trigger` and
++`play()` have no successor: the rule is straight and the draw runs on entry.
+diff --git a/src/components/text-mark/TextMark.vue b/src/components/text-mark/TextMark.vue
+new file mode 100644
+index 0000000..a9ec5e8
+--- /dev/null
++++ b/src/components/text-mark/TextMark.vue
+@@ -0,0 +1,235 @@
++<!--
++  TextMark — the draw for a typographic mark.
++
++  The mark itself is CSS: the `mark-underline` and `mark-highlight` classes
++  (`styles/typography/utilities.css`), a text decoration the browser places from the
++  glyphs and the font. This component adds one thing, the draw. When any part of the run
++  is first seen it copies each line of the run into a clipped window, the copy carrying
++  the same class with transparent glyphs, and slides the window open on the `present`
++  spring. When the last line lands the copies are removed and the run's own decoration
++  shows. At rest the component holds no geometry, no observer and no listener.
++-->
++<script lang="ts">
++/** Where a draw can run: the stylesheet's own media condition (`text-mark.css`). */
++const MOTION =
++    "screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) and (forced-colors: none)";
++
++/**
++ * One observer for every waiting mark. Its callback runs after layout, so reads there
++ * force none. Each mark reads first and hands back its writes; the writes run after every
++ * mark in the batch has read, so one mark's copies never dirty layout under another's reads.
++ */
++type Entered = (entry: IntersectionObserverEntry) => (() => void) | void;
++const seen = new WeakMap<Element, Entered>();
++let io: IntersectionObserver | null = null;
++function watch(el: Element, fn: Entered): void {
++    io ??= new IntersectionObserver(
++        (entries) => entries.map((e) => seen.get(e.target)?.(e)).forEach((write) => write?.()),
++        { threshold: 0 },
++    );
++    seen.set(el, fn);
++    io.observe(el);
++}
++function unwatch(el: Element): void {
++    seen.delete(el);
++    io?.unobserve(el);
++}
++
++interface Line {
++    rect: DOMRect;
++    range: Range;
++}
++
++/**
++ * The run's line fragments, each with the range of text it holds. One fragment is the
++ * whole run. A wrapped run is walked once, a character at a time, and each character
++ * joins the fragment its box sits in.
++ */
++function lines(host: HTMLElement, layer: HTMLElement): Line[] {
++    const rects = Array.from(host.getClientRects()).filter((r) => r.width > 0 && r.height > 0);
++    if (rects.length === 0) return [];
++    if (rects.length === 1) {
++        const range = document.createRange();
++        range.selectNodeContents(host);
++        range.setEndBefore(layer);
++        return [{ rect: rects[0], range }];
++    }
++    const out: (Line | null)[] = rects.map(() => null);
++    const walk = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
++    const probe = document.createRange();
++    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
++        if (layer.contains(n)) continue;
++        const len = (n as Text).length;
++        for (let i = 0; i < len; i++) {
++            probe.setStart(n, i);
++            probe.setEnd(n, i + 1);
++            const c = probe.getClientRects()[0];
++            if (!c || c.width === 0) continue;
++            const x = c.left + c.width / 2;
++            const y = c.top + c.height / 2;
++            const k = rects.findIndex((r) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
++            if (k < 0) continue;
++            const line = (out[k] ??= { rect: rects[k], range: document.createRange() });
++            if (line.range.collapsed && line.range.startContainer === document) line.range.setStart(n, i);
++            line.range.setEnd(n, i + 1);
++        }
++    }
++    return out.filter((l): l is Line => l !== null);
++}
++
++/** The line's text, with the inline markup between it and the host put back around it. */
++function copyOf(host: HTMLElement, range: Range): HTMLElement {
++    let content: Node = range.cloneContents();
++    let a: Node | null = range.commonAncestorContainer;
++    if (a.nodeType === Node.TEXT_NODE) a = a.parentNode;
++    for (; a && a !== host; a = a.parentNode) {
++        const wrap = a.cloneNode(false);
++        wrap.appendChild(content);
++        content = wrap;
++    }
++    // The copy carries what sets the decoration and nothing else: the class and the inline style.
++    const copy = document.createElement(host.localName);
++    copy.className = host.className;
++    if (host.style.cssText) copy.style.cssText = host.style.cssText;
++    copy.appendChild(content);
++    return copy;
++}
++</script>
++
++<script setup lang="ts">
++import "./text-mark.css";
++import { computed, onBeforeUnmount, onMounted, ref } from "vue";
++
++export type TextMarkShape = "underline" | "highlight";
++export type TextMarkSeat = "skip" | "clear";
++
++const props = withDefaults(
++    defineProps<{
++        /** An underline on the type, or a band on its x-height. The highlight renders `<mark>`. */
++        shape?: TextMarkShape;
++        /**
++         * Where an underline sits. `skip` sits close under the baseline and breaks around
++         * descenders; `clear` is one unbroken rule set under them, for a phrase whose
++         * descenders would cut it into dashes. Ignored by the highlight.
++         */
++        seat?: TextMarkSeat;
++        /** Draw the mark in when it is first seen. Off, it stands drawn. */
++        draw?: boolean;
++        /** Undraw on leaving the viewport and draw again on each entry. */
++        retrigger?: boolean;
++    }>(),
++    { shape: "underline", seat: "skip", draw: true, retrigger: false },
++);
++
++const emit = defineEmits<{
++    /** The mark stands complete: once per draw, one frame after its last line lands. */
++    drawn: [];
++}>();
++
++const root = ref<HTMLElement | null>(null);
++const layer = ref<HTMLElement | null>(null);
++/** `wait` holds the ink back, `draw` runs the copies, `rest` is the stylesheet alone. */
++const ink = ref<"wait" | "draw" | "rest">(props.draw ? "wait" : "rest");
++
++const classes = computed(() =>
++    props.shape === "highlight"
++        ? "mark-highlight"
++        : props.seat === "clear"
++          ? "mark-underline mark-clear"
++          : "mark-underline",
++);
++
++let pending = 0;
++let query: MediaQueryList | null = null;
++
++const still = () => !(window.matchMedia?.(MOTION)?.matches ?? false);
++
++function rest(): void {
++    if (ink.value === "rest") return;
++    ink.value = "rest";
++    if (!props.retrigger) release();
++    requestAnimationFrame(() => emit("drawn"));
++}
++
++function release(): void {
++    query?.removeEventListener("change", rest);
++    query = null;
++    if (root.value) unwatch(root.value);
++}
++
++/** Reads now (the host's box, the layer's origin, the line fragments); returns the writes. */
++function begin(): (() => void) | void {
++    const host = root.value;
++    const at = layer.value;
++    if (!host || !at) return;
++    // The draw is for an inline box. A host its parent has made a block (a flex or grid
++    // item, inline-block) has no line fragments to read, so it stands drawn.
++    if (getComputedStyle(host).display !== "inline") {
++        if (import.meta.env.DEV)
++            console.warn("[TextMark] the host is not an inline box; the mark stands drawn with no draw.");
++        return rest;
++    }
++    const origin = at.getBoundingClientRect();
++    const found = lines(host, at);
++    if (found.length === 0) return rest;
++    const windows = found.map(({ rect, range }, i) => {
++        const win = document.createElement("span");
++        win.className = "mark-line";
++        // The window is the line's box and one pixel a side (`text-mark.css` pads it back),
++        // so a decoration the engine snaps a fraction past the box is not clipped.
++        win.style.cssText =
++            `left:${rect.left - origin.left - 1}px;top:${rect.top - origin.top}px;` +
++            `width:${rect.width + 2}px;height:${rect.height}px;line-height:${rect.height}px;` +
++            `--mark-i:${i};--mark-w:${rect.width + 2}px`;
++        const slide = document.createElement("span");
++        slide.className = "mark-slide";
++        slide.appendChild(copyOf(host, range));
++        win.appendChild(slide);
++        return win;
++    });
++    return () => {
++        at.replaceChildren(...windows);
++        pending = windows.length;
++        ink.value = "draw";
++        // A face that lands under the draw moves the text and the copies would be stale,
++        // so the draw lands with it.
++        if (document.fonts?.status === "loading")
++            void document.fonts.ready.then(() => {
++                if (ink.value === "draw") rest();
++            });
++    };
++}
++
++function onEntry(entry: IntersectionObserverEntry): (() => void) | void {
++    if (still()) return rest;
++    if (ink.value === "wait" && entry.isIntersecting) return begin();
++    if (ink.value === "rest" && props.retrigger && !entry.isIntersecting) ink.value = "wait";
++}
++
++function onEnd(e: AnimationEvent): void {
++    if (ink.value !== "draw" || e.animationName !== "text-mark-window") return;
++    if (--pending <= 0) rest();
++}
++
++onMounted(() => {
++    if (ink.value === "rest") return void requestAnimationFrame(() => emit("drawn"));
++    if (still() || typeof IntersectionObserver === "undefined") return rest();
++    query = window.matchMedia(MOTION);
++    query.addEventListener("change", rest);
++    if (root.value) watch(root.value, onEntry);
++});
++
++onBeforeUnmount(release);
++</script>
++
++<template>
++    <component
++        :is="shape === 'highlight' ? 'mark' : 'span'"
++        ref="root"
++        :class="classes"
++        :data-ink="ink"
++        @animationend="onEnd"
++    >
++        <slot /><span v-if="ink !== 'rest'" ref="layer" class="mark-layer" aria-hidden="true" inert />
++    </component>
++</template>
+diff --git a/src/components/text-mark/index.ts b/src/components/text-mark/index.ts
+new file mode 100644
+index 0000000..10d5980
+--- /dev/null
++++ b/src/components/text-mark/index.ts
+@@ -0,0 +1 @@
++export { default as TextMark, type TextMarkSeat, type TextMarkShape } from "./TextMark.vue";
+diff --git a/src/components/text-mark/text-mark.css b/src/components/text-mark/text-mark.css
+new file mode 100644
+index 0000000..7203f13
+--- /dev/null
++++ b/src/components/text-mark/text-mark.css
+@@ -0,0 +1,94 @@
++/*
++  The draw. The mark itself is the `mark-underline` / `mark-highlight` classes
++  (styles/typography/utilities.css) and needs none of this. These rules exist only while
++  `TextMark` draws (`data-ink` is `wait` or `draw`); at rest the host is the class alone.
++*/
++@layer components {
++    :is(.mark-underline, .mark-highlight):is([data-ink="wait"], [data-ink="draw"]) {
++        position: relative;
++    }
++    .mark-layer {
++        position: absolute;
++        left: 0;
++        top: 0;
++        width: 0;
++        height: 0;
++        z-index: -1;
++        pointer-events: none;
++    }
++    .mark-line {
++        position: absolute;
++        box-sizing: border-box;
++        padding-inline: 1px;
++        overflow-x: clip;
++        overflow-y: visible;
++        text-align: start;
++        white-space: nowrap;
++    }
++    .mark-slide {
++        display: block;
++    }
++    /* The window's strut is the line's own box. Nothing inside the copy may grow it, or a
++       larger child would push the copy's baseline down. */
++    .mark-slide * {
++        line-height: 0;
++    }
++    .mark-line:dir(rtl) {
++        --mark-dir: -1;
++    }
++    /* The copies paint the decoration and no glyphs. The mark classes sit in the utilities
++       layer, which outranks this one, so their colour and decoration take the draw's values
++       through two properties: the host's own decoration is hidden while it draws (below),
++       and the copies under the layer take the decoration back and drop the glyphs. */
++    .mark-layer {
++        --_mark-text: transparent;
++        --_mark-deco: initial;
++    }
++    .mark-layer :is(.mark-underline, .mark-highlight),
++    .mark-layer :is(.mark-underline, .mark-highlight) * {
++        color: transparent;
++    }
++
++    /* The mark waits and draws only where a draw can run: a screen, motion allowed,
++       script on, author colours. Everywhere else it stands drawn from the first frame.
++       `TextMark.vue` reads the same condition (MOTION). */
++    @media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) and (forced-colors: none) {
++        :is(.mark-underline, .mark-highlight):is([data-ink="wait"], [data-ink="draw"]) {
++            isolation: isolate;
++            --_mark-deco: transparent;
++        }
++        /* One line's window slides open along the writing direction while its copy slides
++           back by the same distance: the ink holds still and the window's edge travels.
++           Line i starts when line i-1 lands. The travel is the line's width and one pixel,
++           so a window that waits on a fractional edge shows no sliver of the ink. */
++        .mark-line,
++        .mark-slide {
++            animation-duration: var(--spring-present-duration);
++            animation-timing-function: var(--spring-present);
++            animation-delay: calc(var(--mark-i, 0) * var(--spring-present-duration));
++            animation-fill-mode: both;
++        }
++        .mark-line {
++            animation-name: text-mark-window;
++        }
++        .mark-slide {
++            animation-name: text-mark-slide;
++        }
++    }
++}
++@keyframes text-mark-window {
++    from {
++        transform: translateX(calc((-100% - 1px) * var(--mark-dir, 1)));
++    }
++    to {
++        transform: translateX(0);
++    }
++}
++@keyframes text-mark-slide {
++    from {
++        transform: translateX(calc((var(--mark-w) + 1px) * var(--mark-dir, 1)));
++    }
++    to {
++        transform: translateX(0);
++    }
++}
+diff --git a/src/styles/typography/utilities.css b/src/styles/typography/utilities.css
+index 3071912..6516b87 100644
+--- a/src/styles/typography/utilities.css
++++ b/src/styles/typography/utilities.css
+@@ -180,3 +180,82 @@
+         text-shadow: var(--text-shadow-engraved);
+     }
+ }
++
++/* ═══════════════════════════════════════════════
++   MARKS — an underline and a highlight, from the type
++   ═══════════════════════════════════════════════ */
++/* The mark is a text decoration: the browser places it from the run's own glyphs and the
++   font's own metrics, per line box, in either direction, and it never leaves the text. These
++   classes are the whole mark and need no script, so they read the same on the server, in
++   print and under forced colours. `<TextMark>` (`./text-mark`) only draws them in. While it
++   draws, the run's own decoration reads `--_mark-deco` (transparent on the drawing host,
++   unset on its copies) and the copies' text reads `--_mark-text` (`text-mark.css`): this
++   layer outranks that sheet's, so the draw reaches these declarations through the two
++   properties and not by overriding them.
++
++   Tokens (set on the mark or any ancestor):
++     --mark-ink     the underline's colour, and the hue the band takes   var(--primary)
++     --mark-band    the highlight's colour, and its ground when selected  the ink's hue at
++                    L 0.86 light and 0.44 dark, chroma min(0.16, c × 40) of the ink's own
++     --mark-weight  the underline's thickness                             max(0.07em, 2px)
++     --mark-offset  baseline to the underline's top edge                  0.08em; 0.26em clear */
++@utility mark-underline {
++    text-decoration: underline solid var(--_mark-deco, var(--mark-ink, var(--primary)));
++    text-decoration-thickness: var(--mark-weight, max(0.07em, 2px));
++    /* 0.08em: at 0.10 to 0.14em Chromium leaves a descender uncut at 2 or 3 of every 64
++       sub-pixel line positions; at 0.08em and under it cuts at all 64. */
++    text-underline-offset: var(--mark-offset, 0.08em);
++    text-decoration-skip-ink: auto;
++}
++
++/* The clear seat: one unbroken rule set under the descenders, with nothing skipped. For a
++   phrase the skip would cut into dashes ("by program"). 0.26em is a constant, not a font
++   metric: a face whose descenders run deeper takes a deeper `--mark-offset`. */
++@utility mark-clear {
++    --mark-offset: 0.26em;
++    text-decoration-skip-ink: none;
++}
++
++/* The highlight is the same decoration grown to the x-height and pulled up behind the
++   glyphs: `ex` is the face's own x-height, so the band sits on the lowercase in any face.
++   A decoration paints under its text, so the words stay on top. The band takes the ink's
++   hue; an ink with no hue gives a band with none.
++
++   Selected, the band fills the line. Chromium repaints a selected run's decoration in the
++   text colour, so the selection repeats the band over it; WebKit drops its own tint under
++   any selection rule, so the selection's ground is the band too. Under forced colours the
++   highlight is the system's own. */
++@utility mark-highlight {
++    --mark-band-paint: var(
++        --mark-band,
++        light-dark(
++            oklch(from var(--mark-ink, var(--primary)) 0.86 min(0.16, c * 40) h),
++            oklch(from var(--mark-ink, var(--primary)) 0.44 min(0.16, c * 40) h)
++        )
++    );
++    background: none;
++    /* The text keeps its own colour over a `<mark>`. */
++    color: var(--_mark-text, inherit);
++    text-decoration: underline solid var(--_mark-deco, var(--mark-band-paint));
++    text-decoration-thickness: calc(1ex + 0.16em);
++    text-underline-offset: calc(-1ex - 0.08em);
++    text-decoration-skip-ink: none;
++
++    &::selection {
++        background-color: var(--mark-band-paint);
++        text-decoration: underline solid var(--mark-band-paint);
++        text-decoration-thickness: calc(1ex + 0.16em);
++        text-underline-offset: calc(-1ex - 0.08em);
++        text-decoration-skip-ink: none;
++    }
++
++    @media (forced-colors: active) {
++        text-decoration: none;
++        background: Mark;
++        color: MarkText;
++
++        &::selection {
++            text-decoration: none;
++        }
++    }
++}
+diff --git a/tests/components/text-mark/text-mark-draw.browser.test.ts b/tests/components/text-mark/text-mark-draw.browser.test.ts
+new file mode 100644
+index 0000000..1b11fc5
+--- /dev/null
++++ b/tests/components/text-mark/text-mark-draw.browser.test.ts
+@@ -0,0 +1,120 @@
++// While TextMark draws, the run's own mark is hidden and only the copies paint it.
++//
++// The mark classes are Tailwind `@utility` rules, emitted into `@layer utilities`; the
++// draw's rules are in `text-mark.css`'s `@layer components`, which that layer outranks
++// whatever the specificity. So a draw rule that overrode the class's decoration lost,
++// and the run's own underline or band painted for the whole draw under the copies.
++// A REAL ENGINE, because the fault is the cascade's layer order: the sheet below is the
++// two source files with each `@utility` emitted as Tailwind emits it.
++
++import { readFileSync } from "node:fs";
++import { chromium, webkit, type Browser, type BrowserContext, type Page } from "playwright";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++
++const engine = process.env.GLASS_BROWSER === "webkit" ? webkit : chromium;
++const UTILITIES = readFileSync("src/styles/typography/utilities.css", "utf8");
++const DRAW = readFileSync("src/components/text-mark/text-mark.css", "utf8");
++
++/** `@utility name { body }` as Tailwind writes it: `.name { body }` in the utilities layer. */
++function utility(name: string): string {
++    const at = UTILITIES.indexOf(`@utility ${name} {`);
++    if (at < 0) throw new Error(`no @utility ${name}`);
++    let depth = 0;
++    let i = UTILITIES.indexOf("{", at);
++    const open = i;
++    for (; i < UTILITIES.length; i++) {
++        if (UTILITIES[i] === "{") depth++;
++        else if (UTILITIES[i] === "}" && --depth === 0) break;
++    }
++    return `.${name} ${UTILITIES.slice(open, i + 1)}`;
++}
++
++const SHEET =
++    "@layer theme, base, components, utilities;\n" +
++    ":root { color-scheme: light; --primary: rgb(30, 90, 200); color: rgb(20, 20, 20); }\n" +
++    `@layer utilities {\n${["mark-underline", "mark-clear", "mark-highlight"].map(utility).join("\n")}\n}\n` +
++    DRAW;
++
++/** A host in one state, with one line's copy under its layer while it draws. */
++const host = (id: string, cls: string, ink: string, tag = "span") =>
++    `<p style="font: 22px/1.4 sans-serif">Attendance <${tag} id="${id}" class="${cls}" data-ink="${ink}">rose in a year` +
++    (ink === "rest"
++        ? ""
++        : `<span class="mark-layer" aria-hidden="true" inert><span class="mark-line"><span class="mark-slide">` +
++          `<${tag} class="${cls}">rose in a year</${tag}></span></span></span>`) +
++    `</${tag}>.</p>`;
++
++const PAGE =
++    host("u-wait", "mark-underline", "wait") +
++    host("u-draw", "mark-underline", "draw") +
++    host("u-rest", "mark-underline", "rest") +
++    host("c-draw", "mark-underline mark-clear", "draw") +
++    host("h-draw", "mark-highlight", "draw", "mark") +
++    host("h-rest", "mark-highlight", "rest", "mark");
++
++let browser: Browser;
++const contexts: BrowserContext[] = [];
++
++async function open(reducedMotion: "reduce" | "no-preference"): Promise<Page> {
++    const context = await browser.newContext({ reducedMotion });
++    contexts.push(context);
++    const page = await context.newPage();
++    await page.setContent(`<style>${SHEET}</style>${PAGE}`);
++    return page;
++}
++
++/** The host's own decoration colour and text colour, and its copy's. */
++function read(page: Page, id: string) {
++    return page.evaluate((hostId) => {
++        const el = document.getElementById(hostId)!;
++        const copy = el.querySelector(".mark-slide > *");
++        const s = (e: Element) => {
++            const c = getComputedStyle(e);
++            return { deco: c.textDecorationColor, line: c.textDecorationLine, text: c.color };
++        };
++        return { host: s(el), copy: copy ? s(copy) : null };
++    }, id);
++}
++
++const CLEAR = "rgba(0, 0, 0, 0)";
++
++beforeAll(async () => {
++    browser = await engine.launch();
++}, 60_000);
++
++afterAll(async () => {
++    for (const c of contexts) await c.close().catch(() => {});
++    await browser?.close();
++});
++
++describe("TextMark's draw paints the mark from the copies alone", () => {
++    it("an underline waiting or drawing hides its own rule, and its copy carries the ink", async () => {
++        const page = await open("no-preference");
++        for (const id of ["u-wait", "u-draw", "c-draw"]) {
++            const { host: h, copy } = await read(page, id);
++            expect({ id, host: h.deco }).toEqual({ id, host: CLEAR });
++            expect(copy!.deco).toBe("rgb(30, 90, 200)");
++            expect(copy!.line).toBe("underline");
++            expect(copy!.text).toBe(CLEAR);
++        }
++        const rest = await read(page, "u-rest");
++        expect(rest.host.deco).toBe("rgb(30, 90, 200)");
++    });
++
++    it("a drawing highlight hides its own band; its copy carries the band and no glyphs", async () => {
++        const page = await open("no-preference");
++        const draw = await read(page, "h-draw");
++        const rest = await read(page, "h-rest");
++        expect(draw.host.deco).toBe(CLEAR);
++        expect(draw.host.text).toBe("rgb(20, 20, 20)");
++        expect(draw.copy!.deco).toBe(rest.host.deco);
++        expect(draw.copy!.deco).not.toBe(CLEAR);
++        expect(draw.copy!.text).toBe(CLEAR);
++    });
++
++    it("under reduced motion a mark stands drawn: the host keeps its own rule", async () => {
++        const page = await open("reduce");
++        expect((await read(page, "u-wait")).host.deco).toBe("rgb(30, 90, 200)");
++        expect((await read(page, "h-draw")).host.deco).toBe((await read(page, "h-rest")).host.deco);
++    });
++});
+diff --git a/tests/components/text-mark/text-mark.test.ts b/tests/components/text-mark/text-mark.test.ts
+new file mode 100644
+index 0000000..819e1f8
+--- /dev/null
++++ b/tests/components/text-mark/text-mark.test.ts
+@@ -0,0 +1,307 @@
++// TextMark in happy-dom: the mount reads nothing, the server renders it, `drawn` fires once
++// per draw a frame after the last line lands, the copies live only under the one inert layer,
++// and the props admit only what the mark draws.
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { createSSRApp, defineComponent, h, nextTick } from "vue";
++import { mount, type VueWrapper } from "@vue/test-utils";
++import { renderToString } from "vue/server-renderer";
++import { TextMark } from "@glass/components/text-mark";
++
++// ── a hand-driven IntersectionObserver ────────────────────────────────────────
++type IOCallback = (entries: IntersectionObserverEntry[]) => void;
++const observers: { cb: IOCallback; els: Set<Element> }[] = [];
++class FakeIO {
++    els = new Set<Element>();
++    constructor(public cb: IOCallback) {
++        observers.push(this);
++    }
++    observe(el: Element) {
++        this.els.add(el);
++    }
++    unobserve(el: Element) {
++        this.els.delete(el);
++    }
++    disconnect() {
++        this.els.clear();
++    }
++    takeRecords() {
++        return [];
++    }
++}
++function enter(el: Element, isIntersecting = true) {
++    for (const o of observers)
++        if (o.els.has(el))
++            o.cb([{ target: el, isIntersecting, intersectionRatio: isIntersecting ? 0.25 : 0 } as never]);
++}
++
++// ── layout reads, counted ─────────────────────────────────────────────────────
++let reads = 0;
++const restore: (() => void)[] = [];
++function count(proto: object, key: string) {
++    const d = Object.getOwnPropertyDescriptor(proto, key);
++    if (!d) return;
++    if (typeof d.value === "function") {
++        const f = d.value;
++        Object.defineProperty(proto, key, {
++            ...d,
++            value(this: unknown, ...a: unknown[]) {
++                reads++;
++                return f.apply(this, a);
++            },
++        });
++    } else if (d.get) {
++        const g = d.get;
++        Object.defineProperty(proto, key, {
++            ...d,
++            get(this: unknown) {
++                reads++;
++                return g.call(this);
++            },
++        });
++    }
++    restore.push(() => Object.defineProperty(proto, key, d));
++}
++
++let motion = true;
++let frames: FrameRequestCallback[] = [];
++function flushFrame() {
++    const f = frames;
++    frames = [];
++    f.forEach((cb) => cb(0));
++}
++
++beforeEach(() => {
++    // The component keeps one observer for the page, so the list is never cleared.
++    frames = [];
++    motion = true;
++    reads = 0;
++    vi.stubGlobal("IntersectionObserver", FakeIO);
++    vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => frames.push(cb));
++    vi.stubGlobal("matchMedia", (q: string) => ({
++        matches: q.includes("prefers-reduced-motion: no-preference") ? motion : false,
++        media: q,
++        addEventListener() {},
++        removeEventListener() {},
++    }));
++    // happy-dom gives inline boxes no geometry; one 120 x 20 line per host.
++    const rect = { left: 10, top: 10, right: 130, bottom: 30, width: 120, height: 20, x: 10, y: 10 };
++    vi.spyOn(Element.prototype, "getClientRects").mockImplementation(
++        () => [rect] as unknown as DOMRectList,
++    );
++    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(() => rect as DOMRect);
++    count(Element.prototype, "getBoundingClientRect");
++    count(Element.prototype, "getClientRects");
++    count(Range.prototype, "getClientRects");
++    for (const k of ["offsetWidth", "offsetHeight", "offsetTop", "offsetLeft"])
++        count(HTMLElement.prototype, k);
++    for (const k of ["clientWidth", "clientHeight", "scrollWidth", "scrollHeight", "scrollTop"])
++        count(Element.prototype, k);
++    // happy-dom computes no display for an inline element; an inline host reads "inline"
++    // unless its own style says otherwise.
++    const gcs = window.getComputedStyle.bind(window);
++    vi.stubGlobal("getComputedStyle", (el: Element) => {
++        reads++;
++        const cs = gcs(el);
++        return new Proxy(cs, {
++            get: (t, k) =>
++                k === "display" ? (el as HTMLElement).style.display || "inline" : Reflect.get(t, k),
++        });
++    });
++});
++
++afterEach(() => {
++    restore.splice(0).forEach((r) => r());
++    vi.restoreAllMocks();
++    vi.unstubAllGlobals();
++});
++
++function marks(n: number, props: Record<string, unknown> = {}) {
++    const drawn: number[] = Array(n).fill(0);
++    const w = mount(
++        defineComponent({
++            render: () =>
++                h(
++                    "p",
++                    Array.from({ length: n }, (_, i) =>
++                        h(TextMark, { ...props, onDrawn: () => drawn[i]++ }, () => `run ${i}`),
++                    ),
++                ),
++        }),
++        { attachTo: document.body },
++    );
++    return { w, drawn, hosts: () => w.findAll("[data-ink]").map((x) => x.element as HTMLElement) };
++}
++
++function land(host: HTMLElement) {
++    // The draw's last line ends; happy-dom runs no CSS animation, so the event is sent by hand.
++    for (let i = 0; i < host.querySelectorAll(".mark-line").length; i++) {
++        const e = new Event("animationend", { bubbles: true }) as AnimationEvent;
++        Object.defineProperty(e, "animationName", { value: "text-mark-window" });
++        host.dispatchEvent(e);
++    }
++}
++
++let wrapper: VueWrapper | null = null;
++afterEach(() => {
++    wrapper?.unmount();
++    wrapper = null;
++});
++
++describe("TextMark: the mount reads nothing", () => {
++    it("eleven marks read no layout until the observer reports, and none from the first draw frame to drawn", async () => {
++        const { w, drawn, hosts } = marks(11);
++        wrapper = w;
++        await nextTick();
++        expect(reads).toBe(0);
++        hosts().forEach((el) => enter(el));
++        await nextTick();
++        const afterRead = reads;
++        expect(afterRead).toBeGreaterThan(0);
++        hosts().forEach((el) => expect(el.dataset.ink).toBe("draw"));
++        hosts().forEach(land);
++        await nextTick();
++        flushFrame();
++        expect(reads).toBe(afterRead);
++        expect(drawn).toEqual(Array(11).fill(1));
++    });
++});
++
++describe("TextMark: on a server", () => {
++    const DOM = ["window", "document", "navigator", "getComputedStyle", "matchMedia", "requestAnimationFrame"];
++    async function ssr(props: Record<string, unknown>, text: string) {
++        const app = createSSRApp({ render: () => h(TextMark, props, () => text) });
++        for (const name of DOM) vi.stubGlobal(name, undefined);
++        try {
++            return await renderToString(app);
++        } finally {
++            vi.unstubAllGlobals();
++        }
++    }
++    it("renders the underline's host, its slot and one empty layer, and nothing else", async () => {
++        expect(await ssr({}, "4,485")).toBe(
++            '<span class="mark-underline" data-ink="wait"><!--[-->4,485<!--]--><span class="mark-layer" aria-hidden="true" inert></span></span>',
++        );
++    });
++    it("renders the highlight as a mark", async () => {
++        expect(await ssr({ shape: "highlight" }, "Wake County")).toBe(
++            '<mark class="mark-highlight" data-ink="wait"><!--[-->Wake County<!--]--><span class="mark-layer" aria-hidden="true" inert></span></mark>',
++        );
++    });
++    it("renders the clear seat's class, and a mark that does not draw with no layer", async () => {
++        expect(await ssr({ seat: "clear", draw: false }, "by program")).toBe(
++            '<span class="mark-underline mark-clear" data-ink="rest"><!--[-->by program<!--]--><!--v-if--></span>',
++        );
++    });
++});
++
++describe("TextMark: drawn", () => {
++    it("fires one frame after the last line lands, not inside the animationend handler", async () => {
++        const { w, drawn, hosts } = marks(1);
++        wrapper = w;
++        await nextTick();
++        enter(hosts()[0]);
++        await nextTick();
++        land(hosts()[0]);
++        expect(drawn[0]).toBe(0);
++        await nextTick();
++        expect(hosts()[0].dataset.ink).toBe("rest");
++        flushFrame();
++        expect(drawn[0]).toBe(1);
++    });
++    it("fires at mount when draw is off, and when the draw's media does not match", async () => {
++        const off = marks(1, { draw: false });
++        await nextTick();
++        flushFrame();
++        expect(off.drawn[0]).toBe(1);
++        off.w.unmount();
++        motion = false;
++        const still = marks(1);
++        wrapper = still.w;
++        await nextTick();
++        expect(still.hosts()[0].dataset.ink).toBe("rest");
++        flushFrame();
++        expect(still.drawn[0]).toBe(1);
++    });
++    it("a host that is not inline stands drawn at its first observation, with one warning", async () => {
++        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
++        const { w, drawn, hosts } = marks(1);
++        wrapper = w;
++        await nextTick();
++        hosts()[0].style.display = "inline-block";
++        enter(hosts()[0]);
++        await nextTick();
++        expect(hosts()[0].dataset.ink).toBe("rest");
++        expect(hosts()[0].querySelector(".mark-line")).toBeNull();
++        flushFrame();
++        expect(drawn[0]).toBe(1);
++        expect(warn).toHaveBeenCalledTimes(1);
++    });
++    it("fires again after each retrigger cycle", async () => {
++        const { w, drawn, hosts } = marks(1, { retrigger: true });
++        wrapper = w;
++        for (let cycle = 1; cycle <= 2; cycle++) {
++            await nextTick();
++            enter(hosts()[0]);
++            await nextTick();
++            land(hosts()[0]);
++            await nextTick();
++            flushFrame();
++            expect(drawn[0]).toBe(cycle);
++            enter(hosts()[0], false);
++            await nextTick();
++            expect(hosts()[0].dataset.ink).toBe("wait");
++        }
++    });
++});
++
++describe("TextMark: the text", () => {
++    it("holds the slot's text before the draw and at rest, and copies only under the inert layer while drawing", async () => {
++        const w = mount(
++            defineComponent({
++                render: () => h(TextMark, { "data-x": "1", style: "color: red" }, () => "4,485"),
++            }),
++            { attachTo: document.body },
++        );
++        wrapper = w;
++        const host = w.element as HTMLElement;
++        await nextTick();
++        expect(host.textContent).toBe("4,485");
++        enter(host);
++        await nextTick();
++        const layers = host.querySelectorAll(".mark-layer");
++        expect(layers).toHaveLength(1);
++        expect(layers[0].getAttribute("aria-hidden")).toBe("true");
++        expect(layers[0].hasAttribute("inert")).toBe(true);
++        const copies = layers[0].querySelectorAll(".mark-slide > *");
++        expect(copies.length).toBeGreaterThan(0);
++        for (const c of copies) expect(c.getAttributeNames().sort()).toEqual(["class", "style"]);
++        // A consumer's data-* selector matches the host and no copy.
++        expect(document.querySelectorAll("[data-x]")).toHaveLength(1);
++        land(host);
++        await nextTick();
++        expect(host.textContent).toBe("4,485");
++        expect(host.querySelector(".mark-layer")).toBeNull();
++        expect(host.children).toHaveLength(0);
++    });
++});
++
++describe("TextMark: the props", () => {
++    it("admits only the two shapes and the two seats", () => {
++        type Props = InstanceType<typeof TextMark>["$props"];
++        const ok: Props[] = [{ shape: "underline" }, { shape: "highlight", seat: "clear" }, { draw: false, retrigger: true }];
++        expect(ok).toHaveLength(3);
++        // @ts-expect-error the strike and ring are not marks
++        const circle: Props = { shape: "circle" };
++        // @ts-expect-error a seat is skip or clear
++        const deep: Props = { seat: "deep" };
++        // @ts-expect-error the weight is a token
++        const weight: Props = { weight: 3 };
++        // @ts-expect-error the ink is a token
++        const color: Props = { color: "red" };
++        // @ts-expect-error there is no seed
++        const seed: Props = { seed: 1 };
++        // @ts-expect-error the draw runs on entry
++        const trigger: Props = { trigger: "load" };
++        expect([circle, deep, weight, color, seed, trigger]).toHaveLength(6);
++    });
++});

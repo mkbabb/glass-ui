@@ -1,0 +1,172 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/r1
+
+ ❯ tests/components/text-mark/text-mark.test.ts (0 test)
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts (5 tests | 5 failed) 44ms
+     × pause holds every node where it is and resume runs on with no jump 16ms
+     × a paused field is not resumed by a theme change, and a resume does not thaw a freeze 4ms
+     × link, warpOnClick, gravityWell, pinned and freeze change the running field with no remount 5ms
+     × a new count fades the field out, replaces it and fades it in, with no frame at a cut 14ms
+     × a new seed is replaced the same way; under reduced motion it is drawn at once 4ms
+ ❯ tests/composables/useScrollProgress.test.ts (3 tests | 3 failed) 14ms
+     × reads the scroller's own scroll as 0..1, on each scroll 10ms
+     × is 0 while the scroller does not overflow, and re-reads when its content grows 1ms
+     × leaves no listener after unmount, and attaches only while enabled 1ms
+ ❯ tests/styles/depth.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/depth.test.ts [ tests/styles/depth.test.ts ]
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/r1/src/styles/depth.css'
+ ❯ tests/styles/depth.test.ts:9:15
+      7| // its one animated property and its gates. What it paints is read in …
+      8| const ROOT = process.cwd();
+      9| const SHEET = readFileSync(resolve(ROOT, "src/styles/depth.css"), "utf…
+       |               ^
+     10| // Comments carry prose ("no script", "the travel"), so the bans read …
+     11| const RULES = SHEET.replace(/\/\*[\s\S]*?\*\//g, "");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/components/text-mark/text-mark.test.ts [ tests/components/text-mark/text-mark.test.ts ]
+Error: Failed to resolve import "@glass/components/text-mark" from "tests/components/text-mark/text-mark.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/r1/tests/components/text-mark/text-mark.test.ts:8:25
+  6  |  import { mount } from "@vue/test-utils";
+  7  |  import { renderToString } from "vue/server-renderer";
+  8  |  import { TextMark } from "@glass/components/text-mark";
+     |                            ^
+  9  |  const observers = [];
+  10 |  class FakeIO {
+ ❯ TransformPluginContext._formatLog ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30416:39
+ ❯ TransformPluginContext.error ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30413:14
+ ❯ normalizeUrl ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27438:18
+ ❯ ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27506:30
+ ❯ TransformPluginContext.transform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27474:4
+ ❯ EnvironmentPluginContainer.transform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30201:14
+ ❯ loadAndTransform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:20124:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/useScrollProgress.test.ts > useScrollProgress({ scroller }) > reads the scroller's own scroll as 0..1, on each scroll
+AssertionError: expected +0 to be 0.5 // Object.is equality
+
+- Expected
++ Received
+
+- 0.5
++ 0
+
+ ❯ tests/composables/useScrollProgress.test.ts:65:28
+     63|         expect(progress()).toBe(0);
+     64|         frame();
+     65|         expect(progress()).toBe(0.5);
+       |                            ^
+     66|         el.scrollTop = 600;
+     67|         el.dispatchEvent(new Event("scroll"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/composables/useScrollProgress.test.ts > useScrollProgress({ scroller }) > is 0 while the scroller does not overflow, and re-reads when its content grows
+AssertionError: expected +0 to be 0.5 // Object.is equality
+
+- Expected
++ Received
+
+- 0.5
++ 0
+
+ ❯ tests/composables/useScrollProgress.test.ts:82:28
+     80|         sizeCallbacks.forEach((cb) => cb());
+     81|         frame();
+     82|         expect(progress()).toBe(0.5);
+       |                            ^
+     83|         w.unmount();
+     84|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/composables/useScrollProgress.test.ts > useScrollProgress({ scroller }) > leaves no listener after unmount, and attaches only while enabled
+AssertionError: expected "addEventListener" to be called 1 times, but got 0 times
+ ❯ tests/composables/useScrollProgress.test.ts:96:21
+     94|         enabled.value = true;
+     95|         await nextTick();
+     96|         expect(add).toHaveBeenCalledTimes(1);
+       |                     ^
+     97|         el.scrollTop = 150;
+     98|         el.dispatchEvent(new Event("scroll"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: pause and resume > pause holds every node where it is and resume runs on with no jump
+TypeError: vm.pause is not a function
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:86:12
+     84|         frame();
+     85|         frame();
+     86|         vm.pause();
+       |            ^
+     87|         expect(substrate.suspend).toHaveBeenCalledWith("manual");
+     88|         const held = vm.field.nodes.map((n) => [n.x, n.y]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: pause and resume > a paused field is not resumed by a theme change, and a resume does not thaw a freeze
+TypeError: vm.pause is not a function
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:106:12
+    104|         const vm = w.vm as unknown as Exposed;
+    105|         frame();
+    106|         vm.pause();
+       |            ^
+    107|         vm.resume();
+    108|         expect(substrate.resume).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > link, warpOnClick, gravityWell, pinned and freeze change the running field with no remount
+AssertionError: expected -1 to be greater than or equal to 0
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:125:38
+    123|         expect(host.attributes("role")).toBe("button");
+    124|         host.element.dispatchEvent(new KeyboardEvent("keydown", { key:…
+    125|         expect(field.warp.targetIdx).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    126|
+    127|         await w.setProps({ gravityWell: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new count fades the field out, replaces it and fades it in, with no frame at a cut
+AssertionError: expected -1 to be greater than 2
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:160:28
+    158|             if (replacedAt < 0 && vm.field.nodes.length === 40) replac…
+    159|         }
+    160|         expect(replacedAt).toBeGreaterThan(2);
+       |                            ^
+    161|         // Out, then in: every frame's step is a fraction of the whole…
+    162|         const steps = trace.map((a, i) => Math.abs(a - (i ? trace[i - …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new seed is replaced the same way; under reduced motion it is drawn at once
+AssertionError: expected [ 191.589731303975, …(23) ] to not deeply equal [ 191.589731303975, …(23) ]
+
+Compared values have no visual difference.
+
+ ❯ tests/components/custom/constellation/Constellation.live.test.ts:178:52
+    176|         await nextTick();
+    177|         frame();
+    178|         expect(vm.field.nodes.map((n) => n.x)).not.toEqual(first);
+       |                                                    ^
+    179|         w.unmount();
+    180|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  8 failed (8)
+   Start at  09:52:30
+   Duration  797ms (transform 318ms, setup 142ms, import 328ms, tests 58ms, environment 490ms)
+

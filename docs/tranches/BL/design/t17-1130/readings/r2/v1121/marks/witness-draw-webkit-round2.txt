@@ -1,0 +1,53 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/t17-1130/trees/r1
+
+ ❯ tests/components/text-mark/text-mark-draw.browser.test.ts (3 tests | 2 failed) 1527ms
+     × an underline waiting or drawing hides its own rule, and its copy carries the ink 513ms
+     × a drawing highlight hides its own band; its copy carries the band and no glyphs 225ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/text-mark/text-mark-draw.browser.test.ts > TextMark's draw paints the mark from the copies alone > an underline waiting or drawing hides its own rule, and its copy carries the ink
+AssertionError: expected { id: 'u-wait', …(1) } to deeply equal { id: 'u-wait', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "host": "rgba(0, 0, 0, 0)",
++   "host": "rgb(30, 90, 200)",
+    "id": "u-wait",
+  }
+
+ ❯ tests/components/text-mark/text-mark-draw.browser.test.ts:95:42
+     93|         for (const id of ["u-wait", "u-draw", "c-draw"]) {
+     94|             const { host: h, copy } = await read(page, id);
+     95|             expect({ id, host: h.deco }).toEqual({ id, host: CLEAR });
+       |                                          ^
+     96|             expect(copy!.deco).toBe("rgb(30, 90, 200)");
+     97|             expect(copy!.line).toBe("underline");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/text-mark/text-mark-draw.browser.test.ts > TextMark's draw paints the mark from the copies alone > a drawing highlight hides its own band; its copy carries the band and no glyphs
+AssertionError: expected 'oklch(0.86 0.16 261.30658)' to be 'rgba(0, 0, 0, 0)' // Object.is equality
+
+Expected: "rgba(0, 0, 0, 0)"
+Received: "oklch(0.86 0.16 261.30658)"
+
+ ❯ tests/components/text-mark/text-mark-draw.browser.test.ts:108:32
+    106|         const draw = await read(page, "h-draw");
+    107|         const rest = await read(page, "h-rest");
+    108|         expect(draw.host.deco).toBe(CLEAR);
+       |                                ^
+    109|         expect(draw.host.text).toBe("rgb(20, 20, 20)");
+    110|         expect(draw.copy!.deco).toBe(rest.host.deco);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  22:24:53
+   Duration  2.62s (transform 81ms, setup 148ms, import 500ms, tests 1.53s, environment 252ms)
+

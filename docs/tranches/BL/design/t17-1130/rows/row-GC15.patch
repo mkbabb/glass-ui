@@ -1,0 +1,25 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 2f901ab..e84b998 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,20 @@
+ # Changelog
+ 
++## 11.3.0 (unreleased)
++
++A minor. Nothing is removed or renamed.
++
++- **A note for a site that flattens glass's floating plates.** Menus, popovers,
++  tooltips, hover cards, selects, command palettes, dialogs and sheets sit on the
++  floating rung, and read through its blur. Their fill is a thin veil, about a quarter
++  opaque. A site that sets `--glass-blur-floating-radius` (or
++  `--glass-blur-overlay-radius`) to `0` keeps that veil and loses the blur, so every one
++  of those surfaces becomes see-through over the page. Flatten a plate with its fill:
++  `surface="opaque"` on `DialogContent` or `SheetContent`, and `data-surface="opaque"`
++  on the content of a menu, popover, tooltip or select, which takes the blur to zero and
++  lays the solid `--card` ground in one step. A zeroed radius on its own is not a
++  supported look.
++
+ ## 11.2.2 — 2026-12-07
+ 
+ A patch on 11.2.1. Nothing is removed or renamed, and the package exports no new name.
