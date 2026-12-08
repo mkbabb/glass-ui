@@ -38,12 +38,23 @@ function shadowRootOf(node: unknown): ShadowRoot | null {
 }
 
 /**
- * Whether reka's portal puts its content inside a shadow root: its target is the
- * ConfigProvider's `teleportTo`, else `body`.
+ * The element reka's portal puts its content in: the ConfigProvider's `teleportTo` where it
+ * is an element, else null, for `body` (a selector names an element of the document). It is
+ * known from the content's setup, before the content renders, so a surface reads the tree it
+ * will be drawn in from its first open.
  */
-export function useInShadow(): ComputedRef<boolean> {
+export function useTeleportTarget(): () => Node | null {
     const config = injectConfigProviderContext(null);
-    return computed(() => shadowRootOf(config?.teleportTo?.value) !== null);
+    return () => {
+        const to = config?.teleportTo?.value;
+        return typeof to === "object" && to !== null ? to : null;
+    };
+}
+
+/** Whether reka's portal puts its content inside a shadow root. */
+export function useInShadow(): ComputedRef<boolean> {
+    const target = useTeleportTarget();
+    return computed(() => shadowRootOf(target()) !== null);
 }
 
 /** Called by the dialog root: the modality it was declared with, for its content to read. */

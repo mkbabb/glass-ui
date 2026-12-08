@@ -26,7 +26,7 @@ import {
 } from "../_shared/overlay";
 import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
 import { warnTitleBeside } from "../_shared/overlay/title";
-import { useDialogRoot, useShadowModal } from "../_shared/overlay/shadow-modal";
+import { useDialogRoot, useShadowModal, useTeleportTarget } from "../_shared/overlay/shadow-modal";
 import {
     PLATE_FADE,
     scrimDetentRamp,
@@ -167,10 +167,15 @@ const slideOpen = computed(() => !detented.value && dialogRoot.open.value);
 // An element the content renders as its own child: the sheet's node for the clock's tree, the
 // focus hand-off and the title warning below.
 const contentAnchorEl = ref<HTMLElement | null>(null);
-// The sheet, or before it renders its opener: the tree the sheet is drawn in. A sheet mounted
-// open under Reduce Motion reads it during this setup.
-const drawnIn = (): Node | null =>
-    contentAnchorEl.value ?? dialogRoot.triggerElement.value ?? null;
+const resolveContentEl = (): HTMLElement | null =>
+    (contentAnchorEl.value?.closest(
+        '[data-slot="sheet-content"]',
+    ) as HTMLElement | null) ?? null;
+// The sheet, or before it renders the layer it is drawn in: the tree its clock is read in. A
+// sheet opened by its `open` with no trigger, or mounted open (read during this setup), reads
+// it there from its first open.
+const teleportTarget = useTeleportTarget();
+const drawnIn = (): Node | null => contentAnchorEl.value ?? teleportTarget();
 const springMount = useSpringMount({ open: slideOpen, preset: "bloom", within: drawnIn });
 const reducedMotion = useReducedMotion();
 
@@ -381,10 +386,6 @@ try {
 } catch {
     // No replacement: no warning.
 }
-const resolveContentEl = (): HTMLElement | null =>
-    (contentAnchorEl.value?.closest(
-        '[data-slot="sheet-content"]',
-    ) as HTMLElement | null) ?? null;
 const shadow = useShadowModal({ modal: () => dialogRoot.modal.value, content: resolveContentEl });
 watch(
     () => dialogRoot.open.value,

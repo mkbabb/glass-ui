@@ -65,6 +65,7 @@ import {
     frameStep,
     readExitClock,
     runExitClock,
+    type ExitClock,
 } from "../../../composables/motion/spring/exitClock";
 import { springPreset } from "../../../composables/motion/spring/springPresets";
 import { nearestRung, resolveRelease } from "./projection";
@@ -274,23 +275,40 @@ export function useSheetSlide(
     let stopFade = () => {};
 
     /** Under reduced motion, fades the sheet to `to` from the opacity it shows, then calls
-     *  `done`. False where motion is not reduced or no stylesheet resolves the clock. */
+     *  `done`. The clock is read in the sheet's tree. A sheet not drawn yet whose tree does
+     *  not resolve it (one mounted open in the render that makes the layer it is drawn in)
+     *  waits at `from` for its first frame and reads it there. False where motion is not
+     *  reduced or no stylesheet resolves the clock. */
     function fade(to: 0 | 1, done: () => void): boolean {
-        if (!readReducedMotion()) return false;
-        const clock = readExitClock(LEG_PRESET.travel, true, 1, sheet?.within?.());
-        if (!clock || typeof requestAnimationFrame !== "function") return false;
+        if (!readReducedMotion() || typeof requestAnimationFrame !== "function") return false;
+        const read = () => readExitClock(LEG_PRESET.travel, true, 1, sheet?.within?.());
+        const clock = read();
+        if (!clock && !(sheet && !sheet.parts())) return false;
         stopFade();
         const from = opacity.value ?? 1 - to;
         fadeTo = to;
         opacity.value = from;
-        stopFade = runExitClock(
-            clock,
-            (k) => (opacity.value = from + (to - from) * k),
-            () => {
-                fadeTo = null;
-                done();
-            },
-        );
+        const end = () => {
+            fadeTo = null;
+            done();
+        };
+        const run = (at: ExitClock) =>
+            (stopFade = runExitClock(at, (k) => (opacity.value = from + (to - from) * k), end));
+        if (clock) {
+            run(clock);
+            return true;
+        }
+        let first = requestAnimationFrame(() => {
+            first = 0;
+            const late = read();
+            if (late) return void run(late);
+            opacity.value = to;
+            end();
+        });
+        stopFade = () => {
+            if (first) cancelAnimationFrame(first);
+            first = 0;
+        };
         return true;
     }
 

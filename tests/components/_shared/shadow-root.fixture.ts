@@ -1,8 +1,13 @@
 // The page shadow-root.browser.test.ts drives: one glass surface in an open shadow root, in a
 // house's form, as Home Assistant mounts glass. Every sheet on the page is disabled on the
 // document, its `@property` rules go on the document, and the rest is adopted by the shadow
-// root alone, each bare `:root` also naming `:host`. Overlays teleport to a layer inside the
-// shadow root. The document resolves none of glass's tokens.
+// root alone, each bare `:root` also naming `:host`. The box glass is drawn in sits in the
+// shadow root and carries `dark` in dark, and overlays teleport to a layer inside it. The
+// document resolves none of glass's tokens.
+//
+// A Dialog or a Sheet is opened as a site opens it (`Mode`): by a trigger; by its `open`, with
+// no trigger; mounted open into a box already on the page, as Home Assistant's sheet is; or
+// mounted open in the same render as the box and its layer.
 
 import "./shadow-root.fixture.css";
 import { ConfigProvider } from "reka-ui";
@@ -17,19 +22,23 @@ import { Popover, PopoverContent } from "@glass/components/popover";
 import { useLiquidReveal } from "@glass/composables/motion/reveal/useLiquidReveal";
 
 export type Scene = "dialog" | "sheet" | "detented" | "reveal" | "menu" | "popover" | "tabs" | "slider" | "pager";
+export type Mode = "trigger" | "prop" | "mounted" | "together";
 
 const BARE_ROOT = /(?<=(?:^|[{};,])\s*):root(?=\s*\{|\s*,(?!\s*:host\b))/g;
 const FLIP_ROOT = /:where\(:root:not\(\[data-glass-scheme-flip\]\)\)/g;
 
 let shadow: ShadowRoot;
+let box: HTMLElement;
+let start = (): void => {};
 const open = ref(false);
+const shown = ref(true);
 const value = ref("one");
 const active = ref(0);
 const source = shallowRef<HTMLElement | null>(null);
 const opener = shallowRef<HTMLElement | null>(null);
 let reveal = (): void => {};
 
-function inShadow(at: HTMLElement): HTMLElement {
+function inShadow(at: HTMLElement, dark: boolean): HTMLElement {
     const scoped: string[] = [];
     const props: string[] = [];
     for (const sheet of [...document.styleSheets]) {
@@ -45,20 +54,23 @@ function inShadow(at: HTMLElement): HTMLElement {
     );
     shadow = at.attachShadow({ mode: "open" });
     shadow.adoptedStyleSheets = [shadowSheet];
-    const inner = document.createElement("div");
-    inner.className = "glass-root";
-    shadow.append(inner);
-    return inner;
+    // Glass's dark material is keyed on a `.dark` ancestor, and `<html>` is no ancestor of
+    // anything in a shadow root, so the box carries it, as Home Assistant's does.
+    box = document.createElement("div");
+    box.className = dark ? "glass-root dark" : "glass-root";
+    shadow.append(box);
+    return box;
 }
 
 const button = (testid: string, text: string, extra: Record<string, unknown> = {}) =>
     h("button", { type: "button", "data-testid": testid, ...extra }, text);
 
-function scene(name: Scene, layer: Ref<HTMLElement | undefined>) {
+function scene(name: Scene, mode: Mode, layer: Ref<HTMLElement | undefined>) {
     switch (name) {
         case "dialog":
         case "sheet":
         case "detented": {
+            if (!shown.value) return null;
             const content = () =>
                 name === "dialog"
                     ? h(DialogContent, null, () => [h(DialogTitle, () => "People"), button("inside", "Inside")])
@@ -69,8 +81,8 @@ function scene(name: Scene, layer: Ref<HTMLElement | undefined>) {
                               : { side: "bottom", detents: [0.4, 0.9], detent: 0.4 },
                           () => [h(DialogTitle, () => "People"), button("inside", "Inside")],
                       );
-            return h(Dialog, { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
-                h(DialogTrigger, { asChild: true }, () => button("trigger", "Open")),
+            return h(Dialog, { open: open.value, modal: true, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
+                mode === "trigger" ? h(DialogTrigger, { asChild: true }, () => button("trigger", "Open")) : null,
                 content(),
             ]);
         }
@@ -144,19 +156,39 @@ const Reveal = {
     },
 };
 
-export function mount(name: Scene, dark: boolean): void {
-    if (dark) document.documentElement.classList.add("dark");
+/** Builds the page for `name`. A Dialog or a Sheet opened by `mode` "together" is mounted by
+ *  `show()`, with the box; every other page is mounted here. */
+export function mount(name: Scene, dark: boolean, mode: Mode = "trigger"): void {
     const host = document.createElement("div");
     document.body.append(host);
-    const at = inShadow(host);
+    const at = inShadow(host, dark);
     const layer = ref<HTMLElement>();
-    createApp({
+    open.value = mode === "together";
+    shown.value = mode !== "mounted";
+    const app = createApp({
         render: () =>
             h(ConfigProvider, layer.value ? { teleportTo: layer.value } : {}, () => [
-                scene(name, layer),
+                scene(name, mode, layer),
                 h("div", { ref: layer, class: "glass-layer" }),
             ]),
-    }).mount(at);
+    });
+    start = () => {
+        if (mode === "together") app.mount(at);
+        else if (mode === "mounted") {
+            open.value = true;
+            shown.value = true;
+        } else open.value = true;
+    };
+    if (mode !== "together") app.mount(at);
+}
+
+/** Opens the Dialog or the Sheet as its mode opens it. */
+export const show = (): void => start();
+
+/** The colour scheme `selector` resolves in the shadow root, or the box's. */
+export function scheme(selector?: string): string {
+    const el = (selector ? shadow.querySelector(selector) : null) ?? box;
+    return getComputedStyle(el).colorScheme;
 }
 
 /** The element in the shadow root that holds focus, read through each shadow root. */

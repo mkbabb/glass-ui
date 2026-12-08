@@ -22,7 +22,8 @@ export const FOCUSABLE_SELECTOR = [
 /**
  * The focused element, through open shadow roots. In a page whose glass sits in a shadow
  * root, `document.activeElement` is that root's outermost host; this is the element inside
- * it that holds focus. Every read of the focused element in the dock goes through it.
+ * it that holds focus. The dock's reads of the focused element go through it, as do the
+ * overlays', the Dialog's and the Sheet's, Tabs', the Slider's and PagerDots'.
  */
 export function deepActive(): Element | null {
     let at = globalThis.document?.activeElement ?? null;

@@ -38,7 +38,7 @@ import {
 } from "../_shared/overlay";
 import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
 import { warnTitleBeside } from "../_shared/overlay/title";
-import { useDialogRoot, useShadowModal } from "../_shared/overlay/shadow-modal";
+import { useDialogRoot, useShadowModal, useTeleportTarget } from "../_shared/overlay/shadow-modal";
 import type { DismissableContentEmits } from "../_shared/interaction";
 
 /**
@@ -183,6 +183,7 @@ watch(
 // Grown from an origin, the entrance waits at the opener until the plate has a box to grow
 // into, so a plate whose body lays out late still grows from its opener; the scrim comes in
 // meanwhile (the mount's lead), so the page shows that the press took.
+const teleportTarget = useTeleportTarget();
 const fillsRoom = (box: Box): boolean =>
     box.width * 2 >= window.innerWidth && box.height * 2 >= window.innerHeight;
 const springMount = useSpringMount({
@@ -190,8 +191,9 @@ const springMount = useSpringMount({
     preset: () =>
         !from.value ? "present" : rest.value && fillsRoom(rest.value) ? "bloom" : "panel",
     hold: () => from.value !== null && rest.value === null,
-    // The plate, or before it renders its opener: the tree the plate is drawn in.
-    within: () => resolveContentEl() ?? dialogRoot.triggerElement.value,
+    // The plate, or before it renders the layer it is drawn in: a Dialog opened by its `open`
+    // with no trigger reads the clock there from its first open.
+    within: () => resolveContentEl() ?? teleportTarget(),
 });
 const reducedMotion = useReducedMotion();
 

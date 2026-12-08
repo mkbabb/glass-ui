@@ -2,15 +2,18 @@
 // resolves none of glass's tokens and names the shadow host as its focused element.
 //
 // - The clocks a surface leaves and fades on are read in its own tree: a Dialog and a Sheet
-//   under Reduce Motion fade in and out over frames, as a detented Sheet does, and a reveal
-//   from a second trigger lets the shown plate leave before it blooms again.
+//   under Reduce Motion fade in and out over frames, as a detented Sheet does, each opened as
+//   Home Assistant opens its sheet (no trigger: by its `open`, or mounted open into its box)
+//   and mounted open in the render that makes its box; and a reveal from a second trigger
+//   lets the shown plate leave before it blooms again.
 // - The focused element is read through each shadow root: a menu closed by Escape hands focus
 //   back to its trigger, a popover opened with no trigger hands it back to where it was, manual Tabs keep the focused tab as the tab stop when the selection
 //   changes, a pressed Slider thumb drops its ring and a key brings it back, and a PagerDots
 //   dot that leaves the window hands focus to the active dot. A Dialog closed by Escape
 //   returns focus to its trigger (a control: read the same before).
 //
-// Light and dark, at 1440 and 390. A REAL ENGINE: `GLASS_BROWSER=webkit` runs it in
+// Light and dark (`dark` on the box in the shadow root, which every surface reads), at 1440
+// and 390. A REAL ENGINE: `GLASS_BROWSER=webkit` runs it in
 // Playwright's WebKit. The page is built by Vite in memory with glass's sheet.
 
 import { fileURLToPath } from "node:url";
@@ -19,7 +22,7 @@ import vue from "@vitejs/plugin-vue";
 import { chromium, webkit, type Browser, type Page } from "playwright";
 import { build } from "vite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { Scene } from "./shadow-root.fixture";
+import type { Mode, Scene } from "./shadow-root.fixture";
 
 type Fixture = typeof import("./shadow-root.fixture");
 type Win = Window & { fixture: Fixture };
@@ -62,6 +65,7 @@ async function open<T>(
     scene: Scene,
     cell: { width: number; dark: boolean; motion: "no-preference" | "reduce" },
     body: (page: Page) => Promise<T>,
+    mode: Mode = "trigger",
 ): Promise<T> {
     const context = await browser.newContext({
         reducedMotion: cell.motion,
@@ -71,7 +75,10 @@ async function open<T>(
         const page = await context.newPage();
         await page.setContent(`<style>${sheet}</style>`);
         await page.addScriptTag({ content: bundle });
-        await page.evaluate(([s, d]) => (window as unknown as Win).fixture.mount(s, d), [scene, cell.dark] as const);
+        await page.evaluate(
+            ([s, d, m]) => (window as unknown as Win).fixture.mount(s, d, m),
+            [scene, cell.dark, mode] as const,
+        );
         await page.waitForTimeout(300);
         return await body(page);
     } finally {
@@ -80,14 +87,15 @@ async function open<T>(
 }
 
 /** Each frame for `ms`, the opacity of `selector` in the shadow root (-1 while it is absent),
- *  after `act` runs in the same task. */
+ *  after `act` runs in the same task: "open" opens the surface as its mode does. */
 function fade(page: Page, selector: string, act: "open" | "close" | "b", ms = 700): Promise<number[]> {
     return page.evaluate(
         ([selector, act, ms]) =>
             new Promise<number[]>((done) => {
                 const f = (window as unknown as Win).fixture;
                 if (act === "b") f.q('[data-testid="b"]')!.click();
-                else f.setOpen(act === "open");
+                else if (act === "open") f.show();
+                else f.setOpen(false);
                 const reads: number[] = [];
                 const t0 = performance.now();
                 const step = () => {
@@ -117,22 +125,39 @@ const CELLS = [1440, 390].flatMap((width) => [false, true].map((dark) => ({ widt
 describe.each(CELLS)("at $width px, dark $dark", ({ width, dark }) => {
     describe("under Reduce Motion, the clock is read in the surface's own tree", () => {
         const reduce = { width, dark, motion: "reduce" as const };
-        it.each([
+        const SURFACES = [
             ["dialog", '[data-slot="dialog-content"]'],
             ["sheet", '[data-slot="sheet-content"]'],
             ["detented", '[data-slot="sheet-content"]'],
-        ] as const)("a %s fades in and out over frames", async (scene, selector) => {
-            const { opened, closed } = await open(scene, reduce, async (page) => {
-                const opened = await fade(page, selector, "open");
-                await page.waitForTimeout(200);
-                const closed = await fade(page, selector, "close");
-                return { opened, closed };
-            });
-            expect(between(opened), `open: ${opened.join(" ")}`).toBeGreaterThanOrEqual(3);
-            expect(largestStep(opened), `open: ${opened.join(" ")}`).toBeLessThan(0.6);
-            expect(between(closed), `close: ${closed.join(" ")}`).toBeGreaterThanOrEqual(3);
-            expect(largestStep(closed), `close: ${closed.join(" ")}`).toBeLessThan(0.6);
-        }, 30_000);
+        ] as const;
+        const MODES: [Mode, string][] = [
+            ["prop", "by its open, with no trigger"],
+            ["mounted", "mounted open into its box"],
+            ["together", "mounted open with its box"],
+        ];
+        it.each(SURFACES.flatMap(([scene, selector]) => MODES.map(([mode, how]) => [scene, how, selector, mode] as const)))(
+            "a %s opened %s fades in and out over frames",
+            async (scene, _how, selector, mode) => {
+                const { opened, closed, drawn } = await open(
+                    scene,
+                    reduce,
+                    async (page) => {
+                        const opened = await fade(page, selector, "open");
+                        const drawn = await page.evaluate((s) => (window as unknown as Win).fixture.scheme(s), selector);
+                        await page.waitForTimeout(200);
+                        const closed = await fade(page, selector, "close");
+                        return { opened, closed, drawn };
+                    },
+                    mode,
+                );
+                expect(drawn === "dark", `color-scheme ${drawn}`).toBe(dark);
+                expect(between(opened), `open: ${opened.join(" ")}`).toBeGreaterThanOrEqual(3);
+                expect(largestStep(opened), `open: ${opened.join(" ")}`).toBeLessThan(0.6);
+                expect(between(closed), `close: ${closed.join(" ")}`).toBeGreaterThanOrEqual(3);
+                expect(largestStep(closed), `close: ${closed.join(" ")}`).toBeLessThan(0.6);
+            },
+            30_000,
+        );
     });
 
     it("a reveal from a second trigger lets the shown plate leave over frames", async () => {
