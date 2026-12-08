@@ -631,3 +631,10 @@ The owner, 21:25, with a crop of the invitation's dock, verbatim: "the dock caro
 - **The desk's design seat read release/11.2.2 at `57e24e864`:** the centring's end room, there so the first and last seats can centre, shows as empty plate beside an end seat. That is the same blank.
 - **Ruled at 23:03:** the run takes no end room. The current seat rests centred where the run can scroll to centre it, and at either end the run rests flush on its end seat, with that end's fade off. This is the default, with no option, and the end-room code comes out. The 11.2.2 landing was stopped at 23:03 and resumed with the rule. It re-reads the invitation's form at 390, 1024, 1280, 1440, 1920 and 2560 and at pixel ratios 1 and 2 ("another screen"), in both engines and both schemes.
 - The desk said the invitation would keep its own reel if the end room stayed. It now has the ruling.
+
+## 2026-12-08 09:30: the invitation on 11.2.2, and its reel (glass-ui-cb)
+
+- **On 11.2.2:** the theme toggle no longer folds the dock in any of 24 cells in both engines, and the stopgap is dropped. The JS cap is 219.4 KB, and all of the added bytes are glass's.
+- **It keeps its own reel.** Glass's run centred and rested flush at the ends in every cell, but it cuts the neighbouring seats at the port's edges wherever it scrolls: 21 Chromium cells at 320, 390 and 430, and 7 WebKit cells at 390. At 390, 15 to 16 px of a neighbour shows; at 320, a 9 px sliver with no icon. The site's reel avoids this with a window a whole number of seats wide, resting on a seat's edge.
+- **Also:** with Home in `#persistent`, the folded dock shows Home and the divider beside the current page, while the owner's L9 wants the current seat alone. And the open phone dock reaches 8 px from the screen's sides.
+- **Routed:** to the eleventh dock pass as ORCH-LINES-10 items 12 to 14. The whole-seat window is RU-224's case and binds as ruled, with the cells added at 320. The folded face goes to the owner as question 33, with as-built as the default. The phone inset is read beside RU-224.

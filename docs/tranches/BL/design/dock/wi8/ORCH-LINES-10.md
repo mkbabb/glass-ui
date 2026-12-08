@@ -18,3 +18,13 @@ RULINGS-10.md, "Asked of the orchestrator", after fold 10's two rounds:
 11. **GM-12's plate cross-fade under Reduce Motion:** agreed. RU-240 carries it on the carrier, counted in the projection and question 26.
 
 The eleventh pass runs from RULINGS-10's order once v11.2.2 is tagged (its release is running, `driver/release/final-1122/`). Its H seat starts with the second M0. The owner's questions 10, 21, 23 to 29, 31 and 32, with 5, 12, 18, 19 and 20 standing, are on his page with their defaults, and the work goes on with the defaults.
+
+## Added 09:30 on 2026-12-08: the invitation's readings of 11.2.2's run
+
+12. **The invitation's desk on 11.2.2's run** (`audit/INBOUND.md`, this day). The invitation is on 11.2.2: the theme toggle holds in 24 of 24 cells, and its JS cap is 219.4 KB. It keeps its own reel rather than glass's run. Its readings, from its repository's `design/tools/dock-1122.mjs` and reports, read-only:
+   - Centred where the run can scroll, and flush and whole at the first and last page, in every cell.
+   - Wherever the run scrolls, the port cuts the neighbouring seats at its edges: 21 cells in Chromium at 320, 390 and 430; 7 in WebKit at 390. Beside Kids at 390 only 15 to 16 px of Details and RSVP show, and at 320 a 9 px sliver shows with no icon. This is what the owner calls blank or cut.
+
+   **This is RU-224's case, and it binds the eleventh pass as RU-224 rules it.** Where the window is whole seats, the plate sheds the leftover, so no seat rests cut and the dock is as long as what it shows. On a coarse pointer the count is odd with a floor of two. The source seat reads these readings before S1, and the measure takes the invitation-form cells at 320 as well as 360 to 440, in both engines, judged as "no seat rests cut at rest".
+13. **The folded face with Home in `#persistent`.** The folded dock shows Home and the divider beside the current page, and the desk relays the owner's L9: the current seat alone there. This is a question for the owner, with a default: as built, a persistent region stays in the folded face, since that is what `#persistent` is for. The site's way out stands either way: Home leaves `#persistent`. RULINGS-10's owner list gains it as question 33, and the measure seat adds a strip of both.
+14. **An open phone dock 8 px from the screen's sides.** The measure reads the open dock's inset at 320 to 440 on the invitation-form page beside RU-224's shedding form. If the shed dock still reaches nearer than the page's own gutter, that is a line in MEASURE-11's top line, not a new ruling.
