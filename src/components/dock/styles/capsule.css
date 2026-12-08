@@ -23,18 +23,12 @@
  * Each is a function of T alone, so a fold is the same function of the scalar as an
  * expand and a reversal continues from the paint on screen.
  *
- * NOTHING LAYS OUT PER FRAME. Mid-morph the root keeps the open box (layers.css), and each
- * plate keeps its open laid box and takes one more scale, about the pair's outer edge on
- * its side: the dock's own plate about its leading edge, the capsule's about its trailing
- * edge. With E `--dock-expanded-px`, s `--dock-size-scale` and K `--dock-capsule-px`:
- *
- *     the dock's own plate    m = (E s - b - G part) / (E - K - G),   its own scale m / s
- *     the capsule's plate     g = b / K,                             its own scale g / s
- *
- * so the two plates and the gap fill the root's painted box on every frame. Each plate's
- * corners are counter-scaled by its own factor on the morph axis, as the root's are by s
- * (run.css). The capsule's region rides the root's trailing edge at full size, clipped at
- * its plate's leading edge.
+ * THE CARRIER DRAWS THE TWO PLATES (W-I.8 RU-223). With K `--dock-capsule-px` (the
+ * capsule's length, which the carrier writes) and T `--dock-expand-t`, every frame of a
+ * travel the carrier writes the capsule's plate as the bud b at the dock's painted trailing
+ * edge and the dock's own plate stopping b + G part short of it, each a carried edge, with
+ * no scale. These rules hold the open and folded rests, the seam's neck and the capsule's
+ * strength and cut; the capsule's region rides the dock's trailing edge at full size.
  *
  * Every rule here is keyed on `[data-capsule]`, which the root carries only while the
  * slot is authored, so a dock without `#capsule` matches none of them.
@@ -70,17 +64,7 @@
                 (var(--_dock-capsule-k) - min(var(--_dock-capsule-lead), var(--_dock-capsule-k))) *
                 clamp(0, var(--dock-expand-t, 1), 1)
         );
-        /* The capsule's plate's net scale on the morph axis, g (1 at rest open), and the
-           dock's own plate's, m (1 at rest), each floored for the corners it divides, as
-           run.css floors the root's counter-scale. The plates' own scales take them
-           unfloored. */
-        --_dock-capsule-grow: calc(var(--_dock-capsule-bud) / max(var(--_dock-capsule-k), 1px));
-        --_dock-capsule-g: max(var(--_dock-capsule-grow), 0.06);
-        --_dock-capsule-m: max(var(--_dock-main-m, 1), 0.06);
-        /* The seam's corner at full seam: the rest corner, or through a fold the corner
-           the plate showed as the fold armed (an overflowing run's cut cap), which the
-           measure writes over this value in the root's own style for the fold's length,
-           so the fold takes it down the neck from there. */
+        /* The seam's corner at full seam: the rest corner. */
         --_dock-capsule-corner: var(--dock-cap-rest);
     }
 
@@ -115,27 +99,6 @@
         );
     }
 
-    .glass-dock[data-capsule][data-morphing] {
-        --_dock-main-m: max(
-            0,
-            calc(
-                (
-                        var(--dock-expanded-px, 0px) * var(--dock-size-scale, 1) -
-                            (
-                                var(--_dock-capsule-bud) + var(--_dock-capsule-gap) *
-                                    var(--_dock-capsule-part)
-                            ) *
-                            var(--_dock-capsule-on)
-                    ) /
-                    max(
-                        1px,
-                        var(--dock-expanded-px, 0px) -
-                            (var(--_dock-capsule-k) + var(--_dock-capsule-gap)) *
-                            var(--_dock-capsule-on)
-                    )
-            )
-        );
-    }
 
     /* ── THE LAYOUT ──────────────────────────────────────────────────────────────
        Open, the capsule keeps its own pad at both ends, the folded dock's
@@ -223,25 +186,21 @@
        capsule it would sit beside the seam's corner, the engine would scale every corner
        of the plate down until each end fits, and the seam would paint square. */
     .glass-dock[data-capsule]:not(.vertical) > .dock-plate {
-        border-radius: calc(var(--_dock-capsule-lead) / var(--_dock-capsule-m)) /
-            var(--_dock-capsule-lead);
+        border-radius: var(--_dock-capsule-lead);
     }
     .glass-dock[data-capsule].vertical > .dock-plate {
-        border-radius: var(--_dock-capsule-lead) /
-            calc(var(--_dock-capsule-lead) / var(--_dock-capsule-m));
+        border-radius: var(--_dock-capsule-lead);
     }
     .glass-dock[data-capsule]:not(.vertical):is(.expanded, .always-expanded, [data-morphing]) > .dock-plate {
         inset-inline-end: calc(
             (var(--_dock-capsule-k) + var(--_dock-capsule-gap)) * var(--_dock-capsule-on)
         );
         border-start-end-radius: calc(
-                var(--_dock-capsule-corner) * var(--_dock-capsule-seam) / var(--_dock-capsule-m)
-            )
-            calc(var(--_dock-capsule-corner) * var(--_dock-capsule-seam));
+                var(--_dock-capsule-corner) * var(--_dock-capsule-seam)
+            );
         border-end-end-radius: calc(
-                var(--_dock-capsule-corner) * var(--_dock-capsule-seam) / var(--_dock-capsule-m)
-            )
-            calc(var(--_dock-capsule-corner) * var(--_dock-capsule-seam));
+                var(--_dock-capsule-corner) * var(--_dock-capsule-seam)
+            );
         border-inline-end-color: var(--_dock-capsule-edge);
     }
     .glass-dock[data-capsule].vertical:is(.expanded, .always-expanded, [data-morphing]) > .dock-plate {
@@ -249,38 +208,15 @@
             (var(--_dock-capsule-k) + var(--_dock-capsule-gap)) * var(--_dock-capsule-on)
         );
         border-end-start-radius: calc(var(--_dock-capsule-corner) * var(--_dock-capsule-seam))
-            calc(var(--_dock-capsule-corner) * var(--_dock-capsule-seam) / var(--_dock-capsule-m));
+            calc(var(--_dock-capsule-corner) * var(--_dock-capsule-seam));
         border-end-end-radius: calc(var(--_dock-capsule-corner) * var(--_dock-capsule-seam))
-            calc(var(--_dock-capsule-corner) * var(--_dock-capsule-seam) / var(--_dock-capsule-m));
+            calc(var(--_dock-capsule-corner) * var(--_dock-capsule-seam));
         border-block-end-color: var(--_dock-capsule-edge);
     }
 
-    /* Mid-morph its own scale about its leading edge brings its painted size to m of
-       its open box. The root's stadium corner is counter-scaled by s (run.css); the
-       plate's leading corners are counter-scaled by m instead. */
-    .glass-dock[data-capsule][data-morphing]:not(.vertical) > .dock-plate {
-        scale: calc(var(--_dock-main-m, 1) / max(var(--dock-size-scale, 1), 0.06)) 1;
-        transform-origin: left center;
-    }
-    .glass-dock[data-capsule][data-morphing]:not(.vertical):dir(rtl) > .dock-plate {
-        transform-origin: right center;
-    }
-    .glass-dock[data-capsule][data-morphing].vertical > .dock-plate {
-        scale: 1 calc(var(--_dock-main-m, 1) / max(var(--dock-size-scale, 1), 0.06));
-        transform-origin: center top;
-    }
-    .glass-dock[data-capsule].shape-pill[data-morphing]:not(.vertical) > .dock-plate {
-        border-start-start-radius: calc(var(--dock-cap-rest) / var(--_dock-capsule-m))
-            var(--dock-cap-rest);
-        border-end-start-radius: calc(var(--dock-cap-rest) / var(--_dock-capsule-m))
-            var(--dock-cap-rest);
-    }
-    .glass-dock[data-capsule].shape-pill[data-morphing].vertical > .dock-plate {
-        border-start-start-radius: var(--dock-cap-rest)
-            calc(var(--dock-cap-rest) / var(--_dock-capsule-m));
-        border-start-end-radius: var(--dock-cap-rest)
-            calc(var(--dock-cap-rest) / var(--_dock-capsule-m));
-    }
+    /* W-I.8 RU-223: mid-morph the carrier writes this plate's edges and corners from the
+       law (useDockBody, THE CAPSULE'S TWO PLATES): it stops the bud and the opening gap
+       short of the painted trailing edge, with no scale. */
 
     /* W-I.8 R-1 (RU-13): the cut cap's writes to the dock's own plate beside a capsule
        are deleted with the plate's cap (run.css); the carrier is the plate's only corner
@@ -288,41 +224,28 @@
 
     /* ── THE CAPSULE'S PLATE ─────────────────────────────────────────────────────
        A second `.dock-plate`, so every material rule reaches it; this class carries its
-       geometry only. It is the trailing K of the root, its trailing corners the dock's
-       own corner and its seam corners and seam edge the neck's, each counter-scaled by g
-       on the morph axis (g is 1 at rest). It takes no cut cap: it holds no run. Folded
-       and still it is not painted; from the first frame of a morph it is. A copy the
-       reduced-motion fade makes of it keeps the paint it shows. */
+       geometry at rest only. Open, it is the trailing K of the root, its trailing corners
+       the dock's own corner and its seam corners the neck's. It takes no cut cap: it holds
+       no run. Folded and still it is not painted; mid-morph the carrier writes its edges
+       and corners from the law (useDockBody), the bud at the dock's painted trailing edge. */
     .glass-dock[data-capsule] > .dock-controls > .dock-capsule-plate {
         animation: none;
         opacity: var(--_dock-capsule-on);
     }
     .glass-dock[data-capsule]:not(.vertical) > .dock-controls > .dock-capsule-plate {
         inset-inline-start: calc(100% - var(--_dock-capsule-k));
-        border-start-start-radius: calc(
-                var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-g)
-            )
-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
-        border-end-start-radius: calc(
-                var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-g)
-            )
-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
-        border-start-end-radius: calc(var(--_dock-capsule-lead) / var(--_dock-capsule-g))
-            var(--_dock-capsule-lead);
-        border-end-end-radius: calc(var(--_dock-capsule-lead) / var(--_dock-capsule-g))
-            var(--_dock-capsule-lead);
+        border-start-start-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+        border-end-start-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+        border-start-end-radius: var(--_dock-capsule-lead);
+        border-end-end-radius: var(--_dock-capsule-lead);
         border-inline-start-color: var(--_dock-capsule-edge);
     }
     .glass-dock[data-capsule].vertical > .dock-controls > .dock-capsule-plate {
         inset-block-start: calc(100% - var(--_dock-capsule-k));
-        border-start-start-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam))
-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-g));
-        border-start-end-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam))
-            calc(var(--dock-cap-rest) * var(--_dock-capsule-seam) / var(--_dock-capsule-g));
-        border-end-start-radius: var(--_dock-capsule-lead)
-            calc(var(--_dock-capsule-lead) / var(--_dock-capsule-g));
-        border-end-end-radius: var(--_dock-capsule-lead)
-            calc(var(--_dock-capsule-lead) / var(--_dock-capsule-g));
+        border-start-start-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+        border-start-end-radius: calc(var(--dock-cap-rest) * var(--_dock-capsule-seam));
+        border-end-start-radius: var(--_dock-capsule-lead);
+        border-end-end-radius: var(--_dock-capsule-lead);
         border-block-start-color: var(--_dock-capsule-edge);
     }
 
@@ -333,89 +256,29 @@
     }
 
     /* ── MID-MORPH: THE BUD ──────────────────────────────────────────────────────
-       The capsule's plate keeps its laid box and takes g / s about its trailing edge, so
-       it is b long at the root's painted trailing edge. Its region rides the same edge at
-       full size (the root's counter-scale, shape.css, about its own trailing edge in
-       place of the origin the other regions hold), at the part's strength, cut on its
-       leading side at the plate's leading edge, K - b inside it. */
-    .glass-dock[data-capsule][data-morphing]:not(.vertical) > .dock-controls > .dock-capsule-plate {
-        scale: calc(var(--_dock-capsule-grow) / max(var(--dock-size-scale, 1), 0.06)) 1;
-        transform-origin: right center;
-        will-change: transform;
-    }
-    .glass-dock[data-capsule][data-morphing].vertical > .dock-controls > .dock-capsule-plate {
-        scale: 1 calc(var(--_dock-capsule-grow) / max(var(--dock-size-scale, 1), 0.06));
-        transform-origin: center bottom;
-        will-change: transform;
-    }
+       The capsule's region rides the dock's painted trailing edge (the carrier's
+       translate), at the part's strength, cut on its leading side at its plate's leading
+       edge, K - b inside it. */
     .glass-dock[data-capsule][data-morphing] > .dock-controls > .dock-capsule {
         opacity: var(--_dock-capsule-part);
     }
     .glass-dock[data-capsule][data-morphing]:not(.vertical) > .dock-controls > .dock-capsule {
-        transform-origin: right center;
-        translate: none;
         clip-path: inset(
             -100vmax -100vmax -100vmax calc(var(--_dock-capsule-k) - var(--_dock-capsule-bud))
         );
     }
     .glass-dock[data-capsule][data-morphing].vertical > .dock-controls > .dock-capsule {
-        transform-origin: center bottom;
-        translate: none;
         clip-path: inset(
             calc(var(--_dock-capsule-k) - var(--_dock-capsule-bud)) -100vmax -100vmax -100vmax
         );
     }
-    .glass-dock[data-capsule][data-morphing]:not(.vertical):dir(rtl) > .dock-controls > .dock-capsule-plate {
-        transform-origin: left center;
-    }
     .glass-dock[data-capsule][data-morphing]:not(.vertical):dir(rtl) > .dock-controls > .dock-capsule {
-        transform-origin: left center;
         clip-path: inset(
             -100vmax calc(var(--_dock-capsule-k) - var(--_dock-capsule-bud)) -100vmax -100vmax
         );
     }
 
-    /* ── THE RUN'S CLIP ──────────────────────────────────────────────────────────
-       The root clips at the pair's edge mid-morph (shell.css), and the run paints where
-       it rests while the box grows over it, so on a centred dock its seats would show in
-       the gap and on the capsule. Mid-morph the run's trailing side is clipped at the
-       dock's own plate, `--dock-run-inset` inside it as at rest: the measure writes the
-       run's trailing edge against the root's and the distance from the morph origin to
-       the root's trailing edge (`--dock-capsule-clip`, `--dock-capsule-reach`), and the
-       rest is the scalar: the root's edge comes in by the reach, and the plate stops the
-       bud and the opening gap short of it. The other three sides reach past the run, so
-       nothing else is cut. Lifted with the root's clip while a pressed seat is kept
-       alive. */
-    .glass-dock[data-capsule][data-morphing]:not(:has(.is-press-keepalive))
-        > .dock-controls
-        > .dock-layers
-        > .dock-run {
-        --_dock-capsule-run-clip: max(
-            0px,
-            calc(
-                var(--dock-capsule-clip, 0px) + var(--dock-capsule-reach, 0px) *
-                    (1 - var(--dock-size-scale, 1)) + var(--_dock-capsule-bud) +
-                    var(--_dock-capsule-gap) * var(--_dock-capsule-part) +
-                    var(--dock-run-inset, 0px)
-            )
-        );
-    }
-    .glass-dock[data-capsule][data-morphing]:not(.vertical):not(:has(.is-press-keepalive))
-        > .dock-controls
-        > .dock-layers
-        > .dock-run {
-        clip-path: inset(-100vmax var(--_dock-capsule-run-clip) -100vmax -100vmax);
-    }
-    .glass-dock[data-capsule][data-morphing]:not(.vertical):dir(rtl):not(:has(.is-press-keepalive))
-        > .dock-controls
-        > .dock-layers
-        > .dock-run {
-        clip-path: inset(-100vmax -100vmax -100vmax var(--_dock-capsule-run-clip));
-    }
-    .glass-dock[data-capsule][data-morphing].vertical:not(:has(.is-press-keepalive))
-        > .dock-controls
-        > .dock-layers
-        > .dock-run {
-        clip-path: inset(-100vmax -100vmax var(--_dock-capsule-run-clip) -100vmax);
-    }
+    /* W-I.8 RU-223: the run's trailing side mid-morph is clipped to its lane, the dock's own
+       plate's painted box (useDockBody's lanes), so its seats never show in the gap or on
+       the capsule. */
 }

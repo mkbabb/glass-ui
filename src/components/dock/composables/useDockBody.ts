@@ -244,6 +244,10 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     let scrollEase: { d0: number; clock: ExitClock; ms: number; last: number | null } | null = null;
     let scrollLand: (() => void) | null = null;
     let clockMissing = false;
+    /* W-I.8 RU-223: the capsule's plate, its length K and the gap G (read at a sync). */
+    let capPlate: HTMLElement | null = null;
+    let capK = 0;
+    let capG = 8;
     let savedScroll: number | null = null;
     let closedFace: HTMLElement | null = null;
     // O-268: whether the root or an ancestor is `position: fixed`, read once and again on a resize.
@@ -699,6 +703,29 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         put("--dock-plate-cross-px", v ? w : h);
     }
 
+    /** W-I.8 RU-223: the capsule's plate, its length K (its region's laid length, the same
+     *  folded and open) written on the root as `--dock-capsule-px`, and the gap G, read from
+     *  the open capsule's margin less the root's pad. Read on a trigger frame. */
+    function readCapsule(el: HTMLElement, open: boolean): void {
+        capPlate = el.hasAttribute("data-capsule")
+            ? el.querySelector<HTMLElement>(":scope > .dock-controls > .dock-capsule-plate")
+            : null;
+        const ct = regions.get("capsule");
+        const k = capPlate && ct ? (o.vertical() ? ct.h : ct.w) : 0;
+        if (k !== capK) {
+            capK = k;
+            if (k > 0) el.style.setProperty("--dock-capsule-px", `${k}px`);
+            else el.style.removeProperty("--dock-capsule-px");
+        }
+        if (!capPlate || !ct || !open) return;
+        const v = o.vertical();
+        const cs = getComputedStyle(ct.el);
+        const rs = getComputedStyle(el);
+        const m = Number.parseFloat(v ? cs.marginTop : flip ? cs.marginRight : cs.marginLeft) || 0;
+        const pad = Number.parseFloat(v ? rs.paddingTop : flip ? rs.paddingRight : rs.paddingLeft) || 0;
+        if (m - pad > 0) capG = m - pad;
+    }
+
     /** RU-36: the open run's seats at the last reading, and whether this reading is a change of room. */
     let lastSeats: { span: number; n: number } | null = null;
     let roomChange = false;
@@ -770,6 +797,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             restR[posture ? 1 : 0] = rNext;
             restR[posture ? 0 : 1] = rNext;
             readRegions();
+            readCapsule(el, posture);
             e = posture ? 1 : 0;
             writeExpandT();
             writeOutputs(el, next, posture);
@@ -799,6 +827,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 postureTravel = true;
             }
             readRegions();
+            readCapsule(el, posture);
             // RU-29: every read of this sync before its first write. The returned faces'
             // rectangles, the run's resting offset and the leaving faces' containing blocks
             // are read here; placeLeaves, the offset and write() come after.
@@ -1055,8 +1084,44 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const W = P.r - P.l;
         const H = P.b - P.t;
         const R = currentRadius(W, H);
-        plate.style.inset = `${P.t - layout.t}px ${layout.r - P.r}px ${layout.b - P.b}px ${P.l - layout.l}px`;
-        plate.style.borderRadius = `${R}px`;
+        const L = layout;
+        const insetOf = (b: Box) => `${b.t - L.t}px ${L.r - b.r}px ${L.b - b.b}px ${b.l - L.l}px`;
+        // W-I.8 RU-223: THE CAPSULE'S TWO PLATES, on capsule-fission's law with no scale. The
+        // capsule's plate is the bud b = r + (K − r)·T at the painted trailing edge (r the
+        // dock's own corner, the folded plate's end cap at T 0), the dock's own plate stops b
+        // and the gap G·part short of it, and the seam's corners take the neck, T over the
+        // window. `Pd` is the dock's own plate, the box its regions' lanes are cut from.
+        let Pd: Box = P;
+        if (capPlate && capK > 0) {
+            const vert = o.vertical();
+            const neck = clamp01(e / 0.55);
+            const part = clamp01(1 - (1 - e) / 0.55);
+            const r0 = Math.min(R, capK);
+            const bud = r0 + (capK - r0) * e;
+            const cut = bud + capG * part;
+            const C: Box = vert
+                ? { ...P, t: P.b - bud }
+                : flip ? { ...P, r: P.l + bud } : { ...P, l: P.r - bud };
+            Pd = vert ? { ...P, b: P.b - cut } : flip ? { ...P, l: P.l + cut } : { ...P, r: P.r - cut };
+            const s = R * neck;
+            // Corners in border-radius order: top-left, top-right, bottom-right, bottom-left.
+            const [dock, cap] = vert
+                ? [[R, R, s, s], [s, s, R, R]]
+                : flip ? [[s, R, R, s], [R, s, s, R]] : [[R, s, s, R], [s, R, R, s]];
+            plate.style.inset = insetOf(Pd);
+            plate.style.borderRadius = dock.map((c) => `${c}px`).join(" ");
+            capPlate.style.inset = insetOf(C);
+            capPlate.style.borderRadius = cap.map((c) => `${c}px`).join(" ");
+            const ct = regions.get("capsule");
+            if (ct) {
+                ct.tx = vert ? 0 : flip ? P.l - L.l : P.r - L.r;
+                ct.ty = vert ? P.b - L.b : 0;
+                ct.el.style.translate = `${ct.tx}px ${ct.ty}px`;
+            }
+        } else {
+            plate.style.inset = insetOf(P);
+            plate.style.borderRadius = `${R}px`;
+        }
 
         // Regions ride the plate, clipped to its painted box while travel runs.
         // A lane rounds only the corners it shares with the plate: `round r` on all four
@@ -1070,14 +1135,14 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             // paints up to 4.39 px outside the plate's curve (keyframes's transport under
             // reduced motion), and nothing whole fits in a band inside a cap.
             const vAxis = o.vertical();
-            const shares = vAxis ? on(box.t, P.t) || on(box.b, P.b) : on(box.l, P.l) || on(box.r, P.r);
+            const shares = vAxis ? on(box.t, Pd.t) || on(box.b, Pd.b) : on(box.l, Pd.l) || on(box.r, Pd.r);
             const along = vAxis ? box.b - box.t : box.r - box.l;
             if (shares && rIn > 0 && along < rIn) {
                 t.el.style.clipPath = "inset(50%)";
                 t.clipped = true;
                 return;
             }
-            const cr =(y: "t" | "b", x: "l" | "r") => (on(box[y], P[y]) && on(box[x], P[x]) ? rIn : 0);
+            const cr =(y: "t" | "b", x: "l" | "r") => (on(box[y], Pd[y]) && on(box[x], Pd[x]) ? rIn : 0);
             const r = `${cr("t", "l")}px ${cr("t", "r")}px ${cr("b", "r")}px ${cr("b", "l")}px`;
             const left = t.cx - t.w / 2 + t.tx;
             const top = t.cy - t.h / 2 + t.ty;
@@ -1145,7 +1210,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const boundary = (a: RegionTrack, b: RegionTrack): number =>
             a.key === "layers" ? (b.fresh ? Math.max(lo(b), hi(a)) : lo(b)) : a.fresh ? Math.min(hi(a), lo(b)) : hi(a);
         order.forEach((t, i) => {
-            const lane = { ...P };
+            const lane = { ...Pd };
             const prev = order[i - 1];
             const next = order[i + 1];
             if (vert) {
@@ -1215,6 +1280,10 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         if (plate) {
             plate.style.removeProperty("inset");
             plate.style.removeProperty("border-radius");
+        }
+        if (capPlate) {
+            capPlate.style.removeProperty("inset");
+            capPlate.style.removeProperty("border-radius");
         }
         for (const [el, t] of seats) {
             el.style.removeProperty("translate");
