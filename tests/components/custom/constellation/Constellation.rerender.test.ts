@@ -1,6 +1,6 @@
 // A parent that re-renders a Constellation with equal behaviour objects changes nothing in the
 // running field: a pinned node's drift runs on with its anchor and its leg, and a pin set by
-// `pinNode` stays. A site's stage that passes `pinnedDrift` and `wander` as inline objects
+// `pinNode` stays. A new leg length taken mid-leg runs the leg on from where it stands. A site's stage that passes `pinnedDrift` and `wander` as inline objects
 // re-renders on every live control. And a seeded field replaced by a live change of count is
 // the field a load with that count shows. On the real Canvas2D substrate and lifecycle.
 import { mount } from "@vue/test-utils";
@@ -125,6 +125,33 @@ it("new drift numbers ride the running drift, its anchor kept", async () => {
     expect(vm.field.pinnedDrift).toBe(drift);
     expect(drift.durMs).toBe(3600);
     expect({ x: drift.anchorX, y: drift.anchorY }).toEqual(anchor);
+    w.unmount();
+});
+
+it("a new leg length mid-leg keeps the pinned node where its leg stands, at the new pace", async () => {
+    const w = mount(Constellation, {
+        props: { seed: "glass-ui", count: 24, pointerReactive: false, pinned: true, pinnedDrift: { ...DRIFT } },
+        attachTo: document.body,
+    });
+    const vm = w.vm as unknown as Vm & { field: Field & { pinnedDrift: Drift & { durMs: number } } };
+    for (let guard = 0; !(vm.field.pinnedDrift.legStart >= 0) && guard < 400; guard++) frame();
+    for (let i = 0; i < 70; i++) frame(); // about 1.1 s into a 2.4 s leg
+    const pin = () => vm.field.nodes[vm.field.pinnedIndex]!;
+    const drift = vm.field.pinnedDrift;
+    const steps: number[] = [];
+    let last = { x: pin().x, y: pin().y };
+    for (let i = 0; i < 5; i++) {
+        frame();
+        steps.push(Math.hypot(pin().x - last.x, pin().y - last.y));
+        last = { x: pin().x, y: pin().y };
+    }
+    const share = (clock - drift.legStart) / drift.durMs;
+    await w.setProps({ pinnedDrift: { ...DRIFT, durMs: 3600 } });
+    expect((clock - drift.legStart) / drift.durMs).toBeCloseTo(share, 9);
+    frame();
+    const after = Math.hypot(pin().x - last.x, pin().y - last.y);
+    expect(after, `before ${steps.join(", ")}`).toBeLessThanOrEqual(Math.max(...steps));
+    expect(after).toBeGreaterThan(0);
     w.unmount();
 });
 

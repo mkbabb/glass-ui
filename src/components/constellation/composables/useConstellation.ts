@@ -217,6 +217,13 @@ export function useConstellation(
                 // New numbers ride the drift that is running; only turning it on or off
                 // replaces it.
                 if (live && nextDrift) {
+                    // A new leg length keeps the running leg where it stands: its start moves
+                    // so the share of the leg run so far holds, and the rest runs at the new
+                    // pace. The step reads the same clock (`render`'s `now`).
+                    if (live.legStart >= 0 && live.durMs > 0 && nextDrift.durMs > 0) {
+                        const now = performance.now();
+                        live.legStart = now - ((now - live.legStart) / live.durMs) * nextDrift.durMs;
+                    }
                     live.wanderFrac = nextDrift.wanderFrac;
                     live.durMs = nextDrift.durMs;
                     live.minIdle = nextDrift.minIdle;

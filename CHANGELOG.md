@@ -219,7 +219,8 @@ has its own entry below:
   `warpAutoRelease` and `freeze` change the field in place, the nodes keeping their
   places, when their value changes: a parent that renders again with equal objects
   changes nothing, so a pinned node's drift runs on and a pin set by `pinNode` stays. New
-  `pinnedDrift` numbers ride the drift that is running. A gravity well turned off eases
+  `pinnedDrift` numbers ride the drift that is running: a new `durMs` runs the leg on
+  from where it stands, at the new pace. A gravity well turned off eases
   its pull away, and one turned back on during that ease stays. A new `link` or
   `opacityCeiling` eases to its value, 95% there in about a third of a second. A new
   `count` or `seed` replaces the field through a fade: out, replaced, in, about a second
