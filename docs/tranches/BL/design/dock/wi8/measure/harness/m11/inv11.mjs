@@ -1,4 +1,6 @@
-// inv11.mjs <chromium|webkit> <label=dist-dir,...> <out.json> [--only scale,rmrun,tab,press,shadowpress,corner,open5,rmfade]
+// inv11.mjs <chromium|webkit> <label=dist-dir,...> <out.json> [--only scale,rmrun,tab,press,shadowpress,corner,open5,rmfade,pressglide,pressmenu,rmvar]
+// (the second resume adds pressglide's cause read, pressmenu (RU-239's press-glide variant) and rmvar (RU-240's variants);
+// each is described above its function)
 // MEASURE-11 part H4 and H5: the cells RULINGS-10 puts on the invitation-form page (m11/wpage, 11.2.2's landing page,
 // built by m11/wbuild11.sh over a tree's src: `tip` the tenth tip, `v1122` v11.2.2), served from disk through the
 // context's routes as m11/ends11.mjs serves it. One browser per run, a new context per cell, each closed in a finally;
@@ -272,24 +274,143 @@ async function cellPressglide(b, label, dist) {
         try {
             const p = await open(c, `n=12&mount=open&compact=0&cur=1${shadow ? "&shadow=1" : ""}`);
             await p.evaluate(() => window.__dock?.keepOpen()); await sleep(1400);
+            // the second resume (RU-211, read for cause): every pointerdown, pointerup and click the window sees in its
+            // capture phase, with the seat its composed path holds (data-page) and the current page then, and whether
+            // the click reached the window's bubble phase (a handler on the way that stops it leaves no bubble row)
+            await p.evaluate(() => {
+                const seatOf = (e) => { const el = e.composedPath().find((n) => n instanceof Element && n.hasAttribute("data-page")); return el ? +el.getAttribute("data-page") : null; };
+                const top = (e) => { const n = e.composedPath()[0]; return n instanceof Element ? `${n.tagName.toLowerCase()}${n.className && typeof n.className === "string" ? "." + n.className.split(" ")[0] : ""}` : String(n?.nodeName); };
+                window.__pg = [];
+                for (const ty of ["pointerdown", "pointerup", "click"]) {
+                    addEventListener(ty, (e) => window.__pg.push({ t: +performance.now().toFixed(1), ty, phase: "capture", seat: seatOf(e), top: top(e), cur: window.__cur() }), true);
+                    addEventListener(ty, (e) => window.__pg.push({ t: +performance.now().toFixed(1), ty, phase: "bubble", seat: seatOf(e), prevented: e.defaultPrevented, cur: window.__cur() }), false);
+                }
+            });
             const sP = series(p, () => { const r = window.__root.querySelector(".glass-dock .dock-run"); const s0 = r.children[0]; return { s0: +(s0.getBoundingClientRect().left - r.getBoundingClientRect().left).toFixed(2), down: window.__down === true }; }, 1600);
             await sleep(20);
             await p.evaluate(() => { window.__down = false; window.__setCur(12); });
             await sleep(60);
-            const tgt = await p.evaluate(() => { const run = window.__root.querySelector(".glass-dock .dock-run"); const port = run.getBoundingClientRect(); const mid = port.left + port.width / 2; const seats = [...run.querySelectorAll("[data-page]")].filter((e) => { const r = e.getBoundingClientRect(); return r.left >= port.left - 0.5 && r.right <= port.right + 0.5; }); seats.sort((a, b2) => Math.abs(a.getBoundingClientRect().left + a.getBoundingClientRect().width / 2 - mid) - Math.abs(b2.getBoundingClientRect().left + b2.getBoundingClientRect().width / 2 - mid)); const s = seats[0]; if (!s) return null; const r = s.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, page: +s.getAttribute("data-page") }; });
+            const tgt = await p.evaluate(() => { const run = window.__root.querySelector(".glass-dock .dock-run"); const port = run.getBoundingClientRect(); const mid = port.left + port.width / 2; const seats = [...run.querySelectorAll("[data-page]")].filter((e) => { const r = e.getBoundingClientRect(); return r.left >= port.left - 0.5 && r.right <= port.right + 0.5; }); seats.sort((a, b2) => Math.abs(a.getBoundingClientRect().left + a.getBoundingClientRect().width / 2 - mid) - Math.abs(b2.getBoundingClientRect().left + b2.getBoundingClientRect().width / 2 - mid)); const s = seats[0]; if (!s) return null; const r = s.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, page: +s.getAttribute("data-page"), t: +performance.now().toFixed(1) }; });
             if (!tgt) { say(`pressglide ${label}: no whole seat in the port`); continue; }
-            await p.mouse.move(tgt.x, tgt.y); await p.evaluate(() => (window.__down = true)); await p.mouse.down(); await sleep(300); await p.evaluate(() => (window.__down = false)); await p.mouse.up();
+            // what lies under the pointer, read in the same task as the press's dispatch is not possible from here; read
+            // right before the down and right before the up (the seat there and the target seat's box against the point)
+            // the seat under the pointer and, for a named page, that seat's box (viewport px)
+            const under = (pt, pg) => p.evaluate(([x, y, pg]) => { const r = window.__root; const e = (r.elementFromPoint ? r : document).elementFromPoint(x, y); const s = e?.closest?.("[data-page]"); const tb = r.querySelector(`[data-page="${pg}"]`)?.getBoundingClientRect(); const db = s?.getBoundingClientRect(); return { t: +performance.now().toFixed(1), seat: s ? +s.getAttribute("data-page") : null, seatLeft: db ? +db.left.toFixed(2) : null, el: e ? e.tagName.toLowerCase() + (typeof e.className === "string" && e.className ? "." + e.className.split(" ")[0] : "") : null, pageLeft: tb ? +tb.left.toFixed(2) : null }; }, [pt.x, pt.y, pg]);
+            await p.mouse.move(tgt.x, tgt.y);
+            const atDown = await under(tgt, tgt.page);
+            await p.evaluate(() => (window.__down = true)); await p.mouse.down(); await sleep(300);
+            const atUp = await under(tgt, atDown.seat);
+            await p.evaluate(() => (window.__down = false)); await p.mouse.up();
             const rows = await sP; await sleep(900);
             const cur = await p.evaluate(() => window.__cur());
+            const ev = await p.evaluate(() => window.__pg);
             const held = rows.filter((r) => r.down); const heldMove = held.length ? +(Math.max(...held.map((r) => r.s0)) - Math.min(...held.map((r) => r.s0))).toFixed(2) : null;
             const g = gaps(rows.map((r) => r.t));
-            results.push({ cell: "pressglide", label, shadow, page: tgt.page, heldFrames: held.length, heldMove, chosen: cur === tgt.page, cur, gaps: g });
-            say(`pressglide ${label}${shadow ? " shadow" : ""}: the page's glide to page 12 pressed 60 ms in on page ${tgt.page}; while the button was down (${held.length} frames) the run moved ${heldMove} px; current after the lift ${cur} -> ${heldMove !== null && heldMove <= 0.5 && cur === tgt.page ? "held and chosen" : "not held or not chosen"}`);
+            const cause = { read: tgt.t, atDown, atUp, events: ev };
+            // restated on the cause read: the seat pressed is the one under the pointer at the down (the box read 60 ms
+            // in is a moment earlier, and the glide moves on before the down), and it must not move under the button
+            const pressedMove = atDown.seat !== null && atUp.pageLeft !== null ? +Math.abs(atUp.pageLeft - atDown.seatLeft).toFixed(2) : null;
+            const okHeld = pressedMove !== null && pressedMove <= 0.5, okChosen = cur === atDown.seat;
+            results.push({ cell: "pressglide", label, shadow, page: tgt.page, downSeat: atDown.seat, upSeat: atUp.seat, pressedMove, heldFrames: held.length, heldMove, chosen: okChosen, cur, ok: okHeld && okChosen, gaps: g, cause });
+            say(`pressglide ${label}${shadow ? " shadow" : ""}: the page's glide to page 12; page ${tgt.page} read nearest the port's middle 60 ms in, page ${atDown.seat} under the pointer at the down, page ${atUp.seat} at the up; the pressed seat moved ${pressedMove} px under the button (the first seat ${heldMove} px over ${held.length} frames); current after the lift ${cur} -> ${okHeld ? "held" : "not held"}, ${okChosen ? "chosen" : "not chosen"} (gaps ${g.med}/${g.max})`);
+            say(`   cause: the seat's box read at ${tgt.t} ms; under the pointer at the down ${JSON.stringify(atDown)}, at the up ${JSON.stringify(atUp)}`);
+            say(`   events: ${ev.map((e) => `${e.ty}/${e.phase}@${e.t} seat ${e.seat}${e.top ? ` ${e.top}` : ""}${e.prevented ? " prevented" : ""} cur ${e.cur}`).join(" | ")}`);
         } finally { await c.close(); }
     }
 }
 
-const CELLS = { scale: cellScale, rmrun: cellRmrun, tab: cellTab, press: cellPress, shadowpress: cellShadowpress, corner: cellCorner, open5: cellOpen5, rmfade: cellRmfade, pressglide: cellPressglide };
+// RU-239's press-glide variant: twelve pages at 390, fine, every page seat a seat whose click opens a menu (`menu=all`)
+// and moves no `aria-current`; the page moves the current page from 1 to 12 (a glide the page began) and 60 ms into it a
+// mouse button is pressed on the whole seat nearest the port's middle, held 300 ms and lifted; the menu is closed by
+// Escape 700 ms later. Wanted: the run rests on its current seat's rest (page 12's: centred, or flush at an end) within
+// 0.5 px, read 1.5 s after the lift. Plant: the settle to the nearest seat (11.2.2's), read on v11.2.2's build.
+async function cellPressmenu(b, label, dist) {
+    for (const shadow of [false, true]) {
+        const c = await ctxFor(b, dist, { w: 390 });
+        try {
+            const p = await open(c, `n=12&mount=open&compact=0&cur=1&menu=all${shadow ? "&shadow=1" : ""}`);
+            await p.evaluate(() => window.__dock?.keepOpen()); await sleep(1400);
+            const sP = series(p, () => { const r = window.__root.querySelector(".glass-dock .dock-run"); const s0 = r.querySelector("[data-page]"); return { s0: +(s0.getBoundingClientRect().left - r.getBoundingClientRect().left).toFixed(2), down: window.__down === true }; }, 2600);
+            await sleep(20);
+            await p.evaluate(() => { window.__down = false; window.__setCur(12); });
+            await sleep(60);
+            const tgt = await p.evaluate(() => { const run = window.__root.querySelector(".glass-dock .dock-run"); const port = run.getBoundingClientRect(); const mid = port.left + port.width / 2; const seats = [...run.querySelectorAll("[data-page]")].filter((e) => { const r = e.getBoundingClientRect(); return r.left >= port.left - 0.5 && r.right <= port.right + 0.5; }); seats.sort((a, b2) => Math.abs(a.getBoundingClientRect().left + a.getBoundingClientRect().width / 2 - mid) - Math.abs(b2.getBoundingClientRect().left + b2.getBoundingClientRect().width / 2 - mid)); const s = seats[0]; if (!s) return null; const r = s.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, page: +s.getAttribute("data-page") }; });
+            if (!tgt) { say(`pressmenu ${label}: no whole seat in the port`); continue; }
+            const MENU = () => { const m = document.querySelector("[role=menu]"); const s = window.__root.querySelector("[data-menu-seat][aria-expanded=true]"); return m || s ? `open (${s ? "page " + s.getAttribute("data-page") : "no seat"})` : "closed"; };
+            // the cause of a menu that does not open: each pointerdown/pointerup/click at the window (capture and bubble),
+            // its seat, whether a handler cancelled it, and the seat's menu state after it
+            await p.evaluate(() => { const seatOf = (e) => e.composedPath().find((n) => n instanceof Element && n.hasAttribute("data-page")); window.__pm = []; for (const ty of ["pointerdown", "pointerup", "click"]) { addEventListener(ty, (e) => { const s = seatOf(e); window.__pm.push(`${ty}/cap seat ${s?.getAttribute("data-page") ?? "-"} ${s?.getAttribute("data-state") ?? ""}`); }, true); addEventListener(ty, (e) => { const s = seatOf(e); window.__pm.push(`${ty}/bub seat ${s?.getAttribute("data-page") ?? "-"}${e.defaultPrevented ? " prevented" : ""} state ${s?.getAttribute("data-state") ?? ""} expanded ${s?.getAttribute("aria-expanded") ?? ""}`); }, false); } });
+            await p.mouse.move(tgt.x, tgt.y); await p.evaluate(() => (window.__down = true)); await p.mouse.down(); await sleep(150);
+            const menuHeld = await p.evaluate(MENU); await sleep(150);
+            await p.evaluate(() => (window.__down = false)); await p.mouse.up();
+            await sleep(700);
+            const menuOpen = `${menuHeld} while held, ${await p.evaluate(MENU)} after the lift`;
+            await p.keyboard.press("Escape");
+            const rows = await sP; await sleep(800);
+            const rest = await p.evaluate(() => { const r = window.__root.querySelector(".glass-dock .dock-run"); const seats = [...r.querySelectorAll("[data-page]")]; const cur = seats.find((s) => s.matches("[aria-current]:not([aria-current=false])")); const port = r.getBoundingClientRect(); const b = cur.getBoundingClientRect(); const max = r.scrollWidth - r.clientWidth; const off = b.left + b.width / 2 - (port.left + port.width / 2); const want = Math.min(Math.max(r.scrollLeft + off, 0), max); const near = seats.map((s) => { const q = s.getBoundingClientRect(); return { pg: +s.getAttribute("data-page"), d: Math.abs(q.left + q.width / 2 - (port.left + port.width / 2)) }; }).sort((a, b2) => a.d - b2.d)[0]; return { pos: +r.scrollLeft.toFixed(2), want: +want.toFixed(2), max, cur: +cur.getAttribute("data-page"), middle: near.pg }; });
+            const off = +Math.abs(rest.pos - rest.want).toFixed(2);
+            const held = rows.filter((r) => r.down); const heldMove = held.length ? +(Math.max(...held.map((r) => r.s0)) - Math.min(...held.map((r) => r.s0))).toFixed(2) : null;
+            const g = gaps(rows.map((r) => r.t));
+            const pm = await p.evaluate(() => window.__pm);
+            results.push({ cell: "pressmenu", label, shadow, pressed: tgt.page, menuOpen, events: pm, heldFrames: held.length, heldMove, rest, off, ok: off <= 0.5, gaps: g });
+            say(`pressmenu ${label}${shadow ? " shadow" : ""}: the page's glide to page 12, a menu seat (page ${tgt.page}) pressed 60 ms in and lifted (its menu ${menuOpen}); while held the run moved ${heldMove} px over ${held.length} frames; at rest the offset ${rest.pos} against page ${rest.cur}'s rest ${rest.want} (of ${rest.max}; page ${rest.middle} nearest the middle) -> ${off <= 0.5 ? "rests on its current seat" : `off by ${off} px`} (gaps ${g.med}/${g.max})`);
+            say(`   events: ${pm.join(" | ")}`);
+        } finally { await c.close(); }
+    }
+}
+
+// RU-240's variants of the plate's reduced cross-fade (the base cell is rmfade): Reduce Motion, 1440 fine, six pages,
+// mounted folded, opened by a hover, folded by a press outside, two takes each:
+//   shadow   a `box-shadow` in the dock's own `style` with `!important` (11.2.1 row 09): per frame every element of the dock
+//            that paints that shadow, and the root's computed value; wanted the page's value on the root in every frame,
+//            and no second element painting it
+//   filter   Home's own `filter`: per frame Home's computed filter (every copy); wanted the page's value
+//   ring     an inset ring the page gives `.dock-plate` (row 12): per frame each plate's computed box-shadow and opacity;
+//            wanted no frame where the ring returns at full strength after fading (never back in one frame)
+//   anim     Home running a page animation (6 px translate, 700 ms each way): per frame Home's computed translate (each
+//            copy); wanted no one-frame change over the animation's own largest step (about 0.25 px a frame) by 1 px
+//   shoff    the shadow (as `shadow`) turned off by the page 60 ms into the fold: wanted no frame after that paints it
+async function cellRmvar(b, label, dist) {
+    const forms = (process.env.RMVAR ?? "shadow,filter,ring,anim,shoff").split(",");
+    for (const form of forms) for (let take = 1; take <= 2; take++) {
+        const c = await ctxFor(b, dist, { w: 1440, rm: true });
+        try {
+            const qs = { shadow: "&vshadow=1", filter: "&vfilter=1", ring: "&vring=1", anim: "&vanim=1", shoff: "&vshadow=1" }[form];
+            const p = await open(c, `n=6&mount=closed&compact=0&cur=1${qs}`);
+            const at = await dockBox(p);
+            await p.mouse.move(at.x, at.y); await sleep(1300);
+            const FR = () => { const d = window.__root.querySelector(".glass-dock"); const all = [d, ...d.querySelectorAll("*")]; const sh = all.filter((e) => /0px 6px 18px/.test(getComputedStyle(e).boxShadow)).map((e) => e === d ? "root" : (e.className && typeof e.className === "string" ? e.className.split(" ")[0] : e.tagName.toLowerCase())); const homes = [...window.__root.querySelectorAll("[data-testid=home]")]; const plates = [...d.querySelectorAll(".dock-plate:not(.dock-capsule-plate)")].map((pl) => { const cs = getComputedStyle(pl); const r = pl.getBoundingClientRect(); return { bs: cs.boxShadow.slice(0, 60), op: +(+cs.opacity).toFixed(3), w: +r.width.toFixed(1) }; }); return { root: getComputedStyle(d).boxShadow.slice(0, 60), sh, homes: homes.map((h) => ({ f: getComputedStyle(h).filter, tr: getComputedStyle(h).translate })), plates, folded: d.classList.contains("collapsed") }; };
+            const sP = series(p, FR, 900); await sleep(30);
+            await p.mouse.click(4, 4);
+            if (form === "shoff") { await sleep(60); await p.evaluate(() => window.__shadowOff()); }
+            const rows = await sP;
+            const g = gaps(rows.map((r) => r.t));
+            let rec = { cell: "rmvar", label, form, take, frames: rows.length, gaps: g, homesMax: Math.max(...rows.map((r) => r.homes.length)), platesMax: Math.max(...rows.map((r) => r.plates.length)) };
+            if (form === "shadow") {
+                const rootVals = [...new Set(rows.map((r) => r.root))]; const extra = rows.filter((r) => r.sh.some((x) => x !== "root"));
+                rec = { ...rec, rootVals, framesWithAnotherPainter: extra.length, painters: [...new Set(rows.flatMap((r) => r.sh))], ok: rootVals.length === 1 && /0px 6px 18px/.test(rootVals[0]) && extra.length === 0 };
+            } else if (form === "filter") {
+                const vals = [...new Set(rows.flatMap((r) => r.homes.map((h) => h.f)))];
+                rec = { ...rec, filters: vals, ok: vals.length === 1 && /saturate/.test(vals[0]) };
+            } else if (form === "ring") {
+                const first = rows.map((r) => r.plates[0]).filter(Boolean); let back = 0, steps = [];
+                for (let i = 1; i < first.length; i++) { const a = first[i - 1], z = first[i]; if (a.bs !== z.bs || Math.abs(a.op - z.op) > 0.2) steps.push({ t: rows[i].t, from: `${a.bs} @${a.op}`, to: `${z.bs} @${z.op}` }); if (z.op - a.op > 0.5) back++; }
+                rec = { ...rec, ringVals: [...new Set(first.map((x) => x.bs))], opacities: [...new Set(first.map((x) => x.op))].slice(0, 12), steps: steps.slice(0, 6), backInOneFrame: back, ok: back === 0 };
+            } else if (form === "anim") {
+                const ty = (h) => { const v = String(h?.tr ?? "0px").split(" "); return parseFloat(v[1] ?? v[0]) || 0; }; let worst = 0, at = null;
+                for (let i = 1; i < rows.length; i++) { const a = rows[i - 1].homes, z = rows[i].homes; if (!a.length || !z.length) continue; const d = Math.abs(ty(z[0]) - ty(a[0])); if (d > worst) (worst = d), (at = { t: rows[i].t, from: a[0].tr, to: z[0].tr, copies: z.length }); }
+                rec = { ...rec, worstStep: +worst.toFixed(2), at, ok: worst <= 1.25 };
+            } else if (form === "shoff") {
+                const offAt = rows.findIndex((r, i) => i > 0 && r.root !== rows[0].root); const after = offAt < 0 ? [] : rows.slice(offAt).filter((r) => r.sh.length > 0);
+                rec = { ...rec, offAt: offAt < 0 ? null : rows[offAt].t, framesPaintingAfter: after.length, ok: offAt >= 0 && after.length === 0 };
+            }
+            results.push(rec);
+            say(`rmvar ${label} ${form} take ${take}: ${JSON.stringify(Object.fromEntries(Object.entries(rec).filter(([k]) => !["cell", "label", "form", "take"].includes(k))))} -> ${rec.ok ? "pass" : "FAIL"}`);
+        } finally { await c.close(); }
+    }
+}
+
+const CELLS = { scale: cellScale, rmrun: cellRmrun, tab: cellTab, press: cellPress, shadowpress: cellShadowpress, corner: cellCorner, open5: cellOpen5, rmfade: cellRmfade, pressglide: cellPressglide, pressmenu: cellPressmenu, rmvar: cellRmvar };
 const browser = await engine.launch(engineName === "webkit" ? { executablePath: `${process.env.HOME}/Library/Caches/ms-playwright/webkit-2287/pw_run.sh` } : {});
 try {
     for (const [label, dist] of Object.entries(DIST)) for (const k of only) {

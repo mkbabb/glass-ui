@@ -114,6 +114,20 @@ const cell = q.get("cell") ?? "w-std";
 const indShow = ref(false);
 const docksFixed = Number(q.get("fixed") ?? 0);
 const segScale = ref("b");
+// MEASURE-11, the second resume. RU-207: w-drawer, a SegmentedTabs (its second option current) in a drawer (a Dialog's
+// SheetContent from the right, atlas's filter drawer form), mounted as the drawer opens. RU-228 and RU-241: w-arail11,
+// atlas's desktop rail (u/o73-int1-atlas `ada6c8f`, src/platform/chrome/dock/Dock.vue :594-684, a vertical static dock
+// anchored at its start with the crest in #persistent, the rungs in the run and the foot in #persistent-end) with
+// Dock.css's rules in place (:10-70 the host, :81-100 the width ride on `--dock-expand-t` and the region's, :124-127 the
+// open pane's width; `:deep()` dropped, the scope unneeded on this page): `&ride=0` takes the ride (:81-100) out, and
+// `&xlate=1` moves the rail's rest shift from its insets to a host `translate` keyed on `--dock-expand-t` (atlas's rc.1
+// note: "a host translate on --dock-expand-t fails on the close"). RU-218: `&stagecap=<px>` caps the stage's inline size
+// (g6-overflow's sweep finds the width where a run overflows its port by 1 to 8 px).
+const drawerOpen = ref(false);
+const segDrawer = ref("b");
+const railRide = q.get("ride") !== "0";
+const railXlate = q.get("xlate") === "1";
+const stageCap = q.get("stagecap");
 const filmsLift = q.get("lift") === "expanded" ? "expanded" : "full";
 const films = ref<{ expanded?: unknown } | null>(null);
 // atlas's seat keeps the rest box (PlateDock.vue's `seatStyle`): the tools box is held at the folded dock's box
@@ -270,7 +284,8 @@ const dropN = Math.max(1, Number(q.get("drop") ?? 4));
 const seat184 = ref<"x" | "y">("x");
 const seats184All = [Home, Search, Library, Bookmark, Settings, Layers, Palette, Filter, Table2].map((icon, i) => ({ id: `s${i}`, label: `Seat ${i}`, icon }));
 const seats184 = computed(() => (seat184.value === "x" ? seats184All : seats184All.slice(0, seats184All.length - dropN)));
-const stageStyle = computed(() =>
+const stageStyle = computed(() => ({ ...(stageCap ? { maxInlineSize: `${stageCap}px`, marginInline: "auto", boxSizing: "border-box" as const } : {}), ...stageGround.value }));
+const stageGround = computed(() =>
     ground === "stripes"
         ? { background: "repeating-linear-gradient(90deg, #111 0 6px, #f4f4f4 6px 12px)" }
         : ground === "flat"
@@ -1374,6 +1389,29 @@ const stageStyle = computed(() =>
                 <Layers aria-hidden="true" />
             </template>
         </GlassDock>
+        <!-- MEASURE-11, the second resume (RU-207): w-drawer, 11.2.0's first placement in a drawer -->
+        <template v-if="cell === 'w-drawer'">
+            <Dialog v-model:open="drawerOpen">
+                <DialogTrigger as-child>
+                    <button type="button" data-testid="w-drawer-open">filters</button>
+                </DialogTrigger>
+                <SheetContent side="right" data-testid="w-drawer-content">
+                    <DialogTitle>Filters</DialogTitle>
+                    <SegmentedTabs v-model="segDrawer" aria-label="Range" :options="[{ value: 'a', label: '1Y' }, { value: 'b', label: '5Y' }, { value: 'c', label: 'All' }]" data-testid="w-drawer-seg" />
+                    <DialogClose as-child><button type="button" data-testid="w-drawer-close">Done</button></DialogClose>
+                </SheetContent>
+            </Dialog>
+        </template>
+        <!-- MEASURE-11, the second resume (RU-228, RU-241): w-arail11, atlas's rail with Dock.css's ride (see the script) -->
+        <GlassDock v-if="cell === 'w-arail11'" class="m11-usf" :class="{ 'm11-usf--ride': railRide, 'm11-usf--xlate': railXlate }" orientation="vertical" anchor="start" backdrop-mode="static" collapse="closed" aria-label="Site and sections" data-testid="w-arail11">
+            <template #persistent>
+                <DockControl aria-label="Crest" data-testid="w-arail11-crest"><BookOpen /></DockControl>
+            </template>
+            <DockControl v-for="(k, i) in ['Overview', 'Rates', 'Counties', 'Trend', 'Map', 'Notes']" :key="k" :aria-label="k" :aria-current="i === 1 ? 'true' : undefined"><component :is="[Home, Search, Library, Bookmark, Layers, Filter][i]" /></DockControl>
+            <template #persistent-end>
+                <DockControl aria-label="Theme" data-testid="w-arail11-theme"><Sun /></DockControl>
+            </template>
+        </GlassDock>
         <!-- MEASURE-11 H4 (RU-207): w-indscale, 11.2.0's first placement under a scaled parent -->
         <div v-if="cell === 'w-indscale'" data-testid="w-indscale">
             <button type="button" data-testid="w-indscale-toggle" @click="indShow = !indShow">show</button>
@@ -1443,6 +1481,52 @@ const stageStyle = computed(() =>
 </template>
 
 <style>
+/* MEASURE-11, the second resume (RU-228, RU-241): atlas's rail host, Dock.css at u/o73-int1-atlas ada6c8f, unscoped */
+.m11-usf {
+    --cp-inset: 1.25rem; --cp-disc-inset: 2.125rem; --cp-dock-w: 4.5rem;
+    --dock-w: var(--cp-dock-w, 4.5rem);
+    --dock-control-size: 2.75rem;
+    --dock-separator-height: 1.5rem;
+    --dock-max-block-size: calc(100dvh - 2 * var(--cp-inset, 1.25rem));
+    position: fixed;
+    z-index: 40;
+    --_rail-rest-shift: calc(var(--cp-disc-inset, 2.125rem) - var(--cp-inset, 1.25rem));
+    inset-block-start: calc(var(--cp-inset, 1.25rem) + (1 - var(--usf-rail-t, var(--dock-expand-t, 1))) * var(--_rail-rest-shift));
+    inset-block-end: auto;
+    inset-inline-start: calc(var(--cp-inset, 1.25rem) + (1 - var(--dock-expand-t, 1)) * var(--_rail-rest-shift));
+    inset-inline-end: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    --dock-control-radius: 9999px;
+    --dock-layer-tab-radius: 9999px;
+    --dock-padding-block: 0.875rem;
+    --dock-padding-inline: 0px;
+    --dock-collapsed-padding: 0px;
+    --dock-collapsed-summary-min-size: 2.75rem;
+    --dock-layer-gap: 0.5rem;
+    --usf-rail-w: var(--cp-dock-w, 4.5rem);
+}
+.m11-usf.m11-usf--ride[data-morphing] {
+    --_rail-w-now: calc(var(--dock-collapsed-summary-min-size) + var(--dock-expand-t, 0) * (var(--usf-rail-w) - var(--dock-collapsed-summary-min-size)));
+    inline-size: var(--_rail-w-now);
+}
+.m11-usf.m11-usf--ride[data-morphing] .dock-layer--full {
+    inline-size: calc(var(--_rail-w-now) + 2 * var(--dock-ring-reserve, 0px));
+}
+.m11-usf.m11-usf--ride[data-morphing] > .dock-controls > .dock-layers {
+    inline-size: var(--_rail-w-now);
+}
+.m11-usf .dock-layer--full {
+    box-sizing: border-box;
+    inline-size: calc(var(--usf-rail-w) + 2 * var(--dock-ring-reserve, 0px));
+}
+.m11-usf { --dock-morph-t: 1; }
+.m11-usf.m11-usf--xlate {
+    inset-block-start: var(--cp-inset);
+    inset-inline-start: var(--cp-inset);
+    translate: calc((1 - var(--dock-expand-t, 1)) * var(--_rail-rest-shift)) calc((1 - var(--dock-expand-t, 1)) * var(--_rail-rest-shift));
+}
 /* MEASURE-11 H4 (RU-193): atlas's head row and its lift, unscoped copies of ChartFrame.css's rules */
 .m11-films { container: plate / inline-size; inline-size: 100%; padding: 12px; box-sizing: border-box; }
 .m11-films__controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 1rem; min-inline-size: 0; }

@@ -21,8 +21,15 @@
 // (`--dock-control-size` and its floor) for question 31's 48 px strip, and `home=out` leaves #persistent empty
 // (question 33's choice B: the folded dock shows the current page alone), and `shape=pill|rounded|card` the dock's
 // shape (RU-241's corner cell; `toggle=run` is the dock with no capsule).
+// MEASURE-11 (harness-11, the second resume): `menu=all` makes every page seat a seat whose click opens a menu
+// (a DropdownMenu with the seat as its trigger) and moves no `aria-current` (RU-239's press-glide variant; the page
+// moves the current page by `window.__setCur`). RU-240's variants of the reduced cross-fade: `vshadow=1` a
+// `box-shadow` in the dock's own `style` with `!important` (11.2.1 row 09), `vfilter=1` Home's own `filter`, `vring=1`
+// an inset ring the page gives `.dock-plate` (row 12), `vanim=1` Home running a page animation (a 6 px `translate`
+// loop, 700 ms each way). The cell turns the shadow off itself (`window.__shadowOff()`).
 import { computed, onMounted, ref, useTemplateRef } from "vue";
 import { DockControl, DockSeparator, GlassDock } from "@glass/components/dock";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@glass/components/menu";
 import { DarkModeToggle } from "@glass/components/dark-mode-toggle";
 import { useGlobalDark } from "@glass/composables/dark";
 
@@ -38,6 +45,13 @@ const sepInRun = q.get("sep") === "run";
 const seatPx = q.get("seat");
 const shape = (["pill", "rounded", "card"].includes(q.get("shape") ?? "") ? q.get("shape") : "pill") as "pill" | "rounded" | "card";
 const homeOut = q.get("home") === "out";
+const menuSeats = q.get("menu") === "all";
+const vShadow = ref(q.get("vshadow") === "1");
+const vFilter = q.get("vfilter") === "1";
+const vRing = q.get("vring") === "1";
+const vAnim = q.get("vanim") === "1";
+const dockStyle = computed(() => ({ ...(seatStyle ?? {}), ...(vShadow.value ? { "box-shadow": "0 6px 18px rgb(0 0 0 / 0.35) !important" } : {}) }));
+const homeStyle = vFilter ? { filter: "saturate(0.4) brightness(0.9)" } : undefined;
 const seatStyle = seatPx ? { "--dock-control-size": `${seatPx}px`, "--dock-control-floor": `${seatPx}px` } : undefined;
 const WORDS = ["Details", "Afternoon", "Kids", "Menu", "RSVP", "Theme", "Travel", "Stay", "Photos", "Registry", "Gifts", "Questions"];
 const n = Number(q.get("n") ?? 6);
@@ -94,6 +108,7 @@ onMounted(() => {
     w.__cur = () => cur.value;
     w.__log = log;
     w.__turning = () => turning;
+    w.__shadowOff = () => (vShadow.value = false);
     const root = (dock.value?.$el as HTMLElement | undefined) ?? null;
     if (!root) return;
     for (const type of ["pointerenter", "pointerleave", "mouseenter", "mouseleave"]) {
@@ -118,7 +133,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <main class="w-page" data-testid="page">
+    <main class="w-page" :class="{ 'w-vring': vRing, 'w-vanim': vAnim }" data-testid="page">
         <button type="button" data-testid="before" class="w-before">before</button>
         <p class="w-text">The witness page. The dock stands at the foot.</p>
         <nav class="w-dock w-foot" aria-label="Site" @click.capture="onDockClick">
@@ -134,13 +149,32 @@ onMounted(() => {
                     aria-label="Pages, day and night, and the song"
                     :collapsed-label="`Open the dock. On top: ${pages[cur - 1]}`"
                     data-testid="dock"
-                    :style="seatStyle"
+                    :style="dockStyle"
                 >
                     <template v-if="!homeOut" #persistent>
-                        <DockControl as="a" href="#home" aria-label="Home" data-testid="home" @click.prevent>⌂</DockControl>
+                        <DockControl as="a" href="#home" aria-label="Home" data-testid="home" :style="homeStyle" @click.prevent>⌂</DockControl>
                         <DockSeparator v-if="!sepInRun" />
                     </template>
                     <DockSeparator v-if="sepInRun" />
+                    <template v-if="menuSeats">
+                        <DropdownMenu v-for="(word, i) in pages" :key="word">
+                            <DropdownMenuTrigger as-child>
+                                <DockControl
+                                    :shape="wide ? 'tab' : 'icon'"
+                                    :compact="compact && !wide"
+                                    :data-page="i + 1"
+                                    data-menu-seat
+                                    :aria-label="wide ? undefined : word"
+                                    :aria-current="cur === i + 1 ? 'true' : undefined"
+                                >
+                                    <span class="w-glyph" aria-hidden="true">{{ word[0] }}</span>
+                                    <span v-if="wide" class="w-word">{{ word }}</span>
+                                </DockControl>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent :data-testid="`menu-${i + 1}`"><DropdownMenuItem>Open {{ word }}</DropdownMenuItem></DropdownMenuContent>
+                        </DropdownMenu>
+                    </template>
+                    <template v-else>
                     <DockControl
                         v-for="(word, i) in pages"
                         :key="word"
@@ -156,6 +190,7 @@ onMounted(() => {
                         <span class="w-glyph" aria-hidden="true">{{ word[0] }}</span>
                         <span v-if="wide" class="w-word">{{ word }}</span>
                     </DockControl>
+                    </template>
                     <DarkModeToggle v-if="inRun" data-glass-dock-seat size="dock" class="theme-seat" data-testid="theme" :aria-label="label" />
                     <template v-if="!inRun" #capsule>
                         <DarkModeToggle data-glass-dock-seat size="dock" class="theme-seat" data-testid="theme" :aria-label="label" />
@@ -211,5 +246,15 @@ onMounted(() => {
 }
 .w-face {
     padding-inline: 0.75rem;
+}
+.w-vring .glass-dock > .dock-plate {
+    box-shadow: inset 0 0 0 2px rgb(200 40 40 / 0.6);
+}
+@keyframes w-bob {
+    from { translate: 0 0; }
+    to { translate: 0 -6px; }
+}
+.w-vanim [data-testid="home"] {
+    animation: w-bob 700ms ease-in-out infinite alternate;
 }
 </style>

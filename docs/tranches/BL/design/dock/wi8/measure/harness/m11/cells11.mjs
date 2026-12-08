@@ -42,6 +42,18 @@
 //   vpane  RU-228: w-vpane (a vertical dock whose open face holds an 80 px pane centred on its cross axis), opened by a
 //          hover and folded by a press outside, at 1440: per frame the pane's cross start (its left) and its block
 //          start while it shows (opacity over 0.1); its move in the fold's first frame (bound 0.5 px; a position clause).
+// The second resume adds:
+//   drawer  RU-207: w-drawer, a SegmentedTabs (second option current) in a drawer (SheetContent from the right) mounted as
+//          the drawer opens: every frame for 900 ms from the click, the indicator against its selected tab while it shows
+//          (opacity over 0.1, width over 0.5 px); GREEN when its first shown frame is at its rest against the tab (0.5 px)
+//          and it moves no more (no glide from its 0 px seed). Plant: ind-flush.
+//   arail11 RU-228 and RU-241: w-arail11 (atlas's rail with Dock.css in place) at 1440, opened by a hover on the crest
+//          and folded by a press outside, each for 1100 ms: per frame the plate's four edges against the rail's border
+//          box (its root), the root's width, and the reads of the root's box the page makes (getBoundingClientRect on
+//          the root, counted per animation frame by an init script: the carrier's syncs read it); in Chromium a trace of
+//          each phase, the forced layouts (a Layout with a stack) and those in the dock's chunk. `--q &ride=0` takes the
+//          ride out; `--q &xlate=1` is the host translate on `--dock-expand-t` (RU-241: the plate's edge against the rail's
+//          box through the close, bound 0.5 px).
 // cells10's header:
 // cells10.mjs <port> <tag> [--engine chromium|webkit] [--only conc,glyph,o427,rail,xfout,ringd,hc1]: MEASURE-10 part H8,
 // the static and per-frame cells the tenth adds. dock-wi8 cells at 1440 by 900 fine, light, unless named; one browser, a
@@ -78,7 +90,7 @@ const pw = require("playwright");
 const a = process.argv.slice(2);
 const [port, tag] = a;
 const engine = a.includes("--engine") ? a[a.indexOf("--engine") + 1] : "chromium";
-const only = a.includes("--only") ? a[a.indexOf("--only") + 1].split(",") : ["conc", "glyph", "o427", "rail", "xfout", "ringd", "hc1", "hasym", "indic", "gregg", "toolbar", "vpane", "writes", "films", "selexit", "popnb", "indscale", "insert"];
+const only = a.includes("--only") ? a[a.indexOf("--only") + 1].split(",") : ["conc", "glyph", "o427", "rail", "xfout", "ringd", "hc1", "hasym", "indic", "gregg", "toolbar", "vpane", "writes", "films", "selexit", "popnb", "indscale", "insert", "drawer", "arail11"];
 const extra = a.includes("--q") ? a[a.indexOf("--q") + 1] : "";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const U = (c, x = "") => `http://127.0.0.1:${port}/?c=dock-wi8&cell=${c}${x}${extra}`;
@@ -495,7 +507,7 @@ try {
                 await load(p, U("w-films"), sel);
                 const FR = () => new Promise((res) => { const q = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }; const rows = [], t0 = performance.now(); const tick = () => { rows.push({ t: performance.now() - t0, key: q("[data-testid=w-films-key]"), fig: q("[data-testid=w-films-figure]"), tools: q(".m11-films__tools"), lifted: getComputedStyle(document.querySelector("[data-testid=w-films-seat]")).position === "absolute", morph: document.querySelector("[data-testid=w-films]").getAttribute("data-morphing") }); if (performance.now() - t0 < 1300) requestAnimationFrame(tick); else res(rows); }; requestAnimationFrame(tick); });
                 const rest = await p.evaluate(() => { const q = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }; return { key: q("[data-testid=w-films-key]"), fig: q("[data-testid=w-films-figure]"), tools: q(".m11-films__tools") }; });
-                const judge = (phase, fr) => { let mv = 0, what = "", seat = 0; for (const f of fr) { for (const k of ["key", "fig"]) { const d = Math.max(...f[k].map((v, i) => Math.abs(v - rest[k][i]))); if (d > mv) (mv = d), (what = `${k} at ${f.t.toFixed(0)} ms`); } seat = Math.max(seat, Math.abs(f.tools[2] - rest.tools[2])); } return { phase, frames: fr.length, move: +mv.toFixed(2), what, seat: +seat.toFixed(2), liftedFrames: fr.filter((f) => f.lifted).length }; };
+                const judge = (phase, fr) => { let mv = 0, what = "", seat = 0; const moved = []; for (const f of fr) { let fm = 0; for (const k of ["key", "fig"]) { const d = Math.max(...f[k].map((v, i) => Math.abs(v - rest[k][i]))); fm = Math.max(fm, d); if (d > mv) (mv = d), (what = `${k} at ${f.t.toFixed(0)} ms`); } if (fm > 0.5) moved.push(f.t); seat = Math.max(seat, Math.abs(f.tools[2] - rest.tools[2])); } return { phase, frames: fr.length, move: +mv.toFixed(2), what: what + (moved.length ? `, ${moved.length} frames moved, ${moved[0].toFixed(0)} to ${moved.at(-1).toFixed(0)} ms` : ""), seat: +seat.toFixed(2), liftedFrames: fr.filter((f) => f.lifted).length }; };
                 const bx = await p.locator(sel).boundingBox();
                 const phases = [];
                 let fP = p.evaluate(FR); await p.mouse.move(bx.x + bx.width / 2, bx.y + bx.height / 2); phases.push(judge("open (hover)", await fP));
@@ -552,6 +564,63 @@ try {
             const moves = shown.filter((f) => Math.abs(f.dx - rest.dx) > 0.5 || Math.abs(f.dw - rest.dw) > 0.5);
             out.indscale = { frames: fr.length, shown: shown.length, first: shown[0] ?? null, rest, moving: moves.length, ok: !!shown[0] && moves.length === 0 };
             log(`indscale w-indscale: the indicator shows on ${shown.length} frames, first ${shown[0] ? `dx ${shown[0].dx} dw ${shown[0].dw}` : "-"}, rest dx ${rest?.dx} dw ${rest?.dw}; ${moves.length} shown frames off its rest -> ${out.indscale.ok ? "pass" : "FAIL"}`);
+        } finally { await c.close(); }
+    }
+    if (only.includes("drawer")) {
+        const [c, p] = await ctx();
+        try {
+            await load(p, U("w-drawer"), "[data-testid=w-drawer-open]");
+            const FR = () => new Promise((res) => { const rows = [], t0 = performance.now(); const tick = () => { const seg = document.querySelector("[data-testid=w-drawer-seg]"); const ind = seg?.querySelector(".segmented-indicator"); const tab = seg?.querySelector(".segmented-tab[data-active]"); if (ind && tab) { const a2 = ind.getBoundingClientRect(), b2 = tab.getBoundingClientRect(); let op = 1; for (let n = ind; n; n = n.parentElement) op *= +getComputedStyle(n).opacity; rows.push({ t: +(performance.now() - t0).toFixed(1), dx: +(a2.left - b2.left).toFixed(2), dw: +(a2.width - b2.width).toFixed(2), w: +a2.width.toFixed(2), x: +a2.left.toFixed(2), op: +op.toFixed(3) }); } else rows.push({ t: +(performance.now() - t0).toFixed(1), none: true }); if (performance.now() - t0 < 900) requestAnimationFrame(tick); else res(rows); }; requestAnimationFrame(tick); });
+            const fP = p.evaluate(FR); await p.click("[data-testid=w-drawer-open]"); const fr = await fP;
+            const live = fr.filter((f) => !f.none);
+            const shown = live.filter((f) => f.op > 0.1 && f.w > 0.5); const rest = live.at(-1);
+            const moves = shown.filter((f) => Math.abs(f.dx - rest.dx) > 0.5 || Math.abs(f.dw - rest.dw) > 0.5);
+            const ts = fr.map((f) => f.t); const gg = ts.slice(1).map((t, i) => t - ts[i]).sort((x, y) => x - y);
+            out.drawer = { frames: fr.length, gaps: { med: gg[gg.length >> 1], max: gg.at(-1) }, mountedAt: live[0]?.t ?? null, shown: shown.length, first: shown[0] ?? null, rest, moving: moves.length, firstMove: moves[0] ?? null, ok: !!shown[0] && moves.length === 0 };
+            log(`drawer w-drawer: the strip mounts at ${live[0]?.t ?? "-"} ms; the indicator shows on ${shown.length} frames, first ${shown[0] ? `dx ${shown[0].dx} dw ${shown[0].dw} (w ${shown[0].w})` : "-"}, rest dx ${rest?.dx} dw ${rest?.dw}; ${moves.length} shown frames off its rest${moves[0] ? ` (first t ${moves[0].t}: dx ${moves[0].dx} dw ${moves[0].dw})` : ""} (gaps ${out.drawer.gaps.med}/${out.drawer.gaps.max?.toFixed?.(1)}) -> ${out.drawer.ok ? "pass" : "FAIL"}`);
+        } finally { await c.close(); }
+    }
+    if (only.includes("arail11")) {
+        const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "light" });
+        await c.addInitScript(() => {
+            const B = Element.prototype.getBoundingClientRect; window.__bcr0 = B; window.__rr = { frame: 0, reads: {} };
+            Element.prototype.getBoundingClientRect = function () { if (this.matches?.("[data-testid=w-arail11]")) { const k = window.__rr.frame; window.__rr.reads[k] = (window.__rr.reads[k] || 0) + 1; } return B.call(this); };
+            const tick = () => { window.__rr.frame++; requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+        });
+        const p = await c.newPage();
+        try {
+            const sel = "[data-testid=w-arail11]";
+            await load(p, U("w-arail11"), sel);
+            const FR = () => new Promise((res) => { const d = document.querySelector("[data-testid=w-arail11]"); const B = window.__bcr0; const rows = [], t0 = performance.now(); const f0 = window.__rr.frame; const tick = () => { const fr = window.__rr.frame; const reads = window.__rr.reads[fr - 1] || 0; const r = B.call(d), pl = B.call(d.querySelector(":scope > .dock-plate")); const cs = getComputedStyle(d); rows.push({ t: +(performance.now() - t0).toFixed(1), reads, rl: +r.left.toFixed(2), rr: +r.right.toFixed(2), rt: +r.top.toFixed(2), rb: +r.bottom.toFixed(2), w: +r.width.toFixed(2), dl: +(pl.left - r.left).toFixed(2), dr: +(pl.right - r.right).toFixed(2), dt: +(pl.top - r.top).toFixed(2), db: +(pl.bottom - r.bottom).toFixed(2), et: cs.getPropertyValue("--dock-expand-t").trim(), tr: cs.translate, morph: d.hasAttribute("data-morphing"), open: d.classList.contains("expanded") }); if (performance.now() - t0 < 1100) requestAnimationFrame(tick); else res({ rows, frames: window.__rr.frame - f0 }); }; requestAnimationFrame(tick); });
+            const tracing = engine === "chromium";
+            const phase = async (name, act) => {
+                if (tracing) await browser.startTracing(p, { categories: ["devtools.timeline", "disabled-by-default-devtools.timeline", "disabled-by-default-devtools.timeline.stack"] });
+                const fP = p.evaluate(FR); await sleep(20); await act(); const { rows } = await fP;
+                let forced = null;
+                if (tracing) { const ev = JSON.parse((await browser.stopTracing()).toString()).traceEvents ?? []; const lay = ev.filter((e) => e.name === "Layout" && e.args?.beginData?.stackTrace?.length); const dk = lay.filter((e) => e.args.beginData.stackTrace.some((f) => /dock/i.test((f.url || "").split("/").pop()))); forced = { layouts: ev.filter((e) => e.name === "Layout").length, forced: lay.length, inDock: dk.length, tops: [...new Set(dk.map((e) => { const f = e.args.beginData.stackTrace[0]; return `${(f.url || "").split("/").pop()}:${f.lineNumber} ${f.functionName || ""}`; }))].slice(0, 6) }; }
+                const mv = rows.filter((r) => r.morph);
+                const worst = (k) => Math.max(0, ...rows.map((r) => Math.abs(r[k])));
+                const restA = rows[0], restZ = rows.at(-1);
+                // the clause is the cross axis (the rail's inline edges, which atlas's ride and the host translate move);
+                // on the block axis the plate's travel between the two boxes is the morph itself, printed apart
+                const off = Math.max(...["dl", "dr"].map((k) => Math.max(0, ...rows.map((r) => Math.abs(r[k] - restZ[k])))));
+                const at = rows.reduce((m, r) => { const v = Math.max(...["dl", "dr"].map((k) => Math.abs(r[k] - restZ[k]))); return v > m.v ? { v, r } : m; }, { v: -1, r: null }).r;
+                const blockTravel = Math.max(...["dt", "db"].map((k) => Math.max(0, ...rows.map((r) => Math.abs(r[k] - restZ[k])))));
+                // the plate's own inline edges on screen (the root's edge plus the plate's offset), largest one-frame step
+                let plateStep = 0, stepAt = null; for (let i = 1; i < rows.length; i++) for (const [e, d] of [["rl", "dl"], ["rr", "dr"]]) { const v = Math.abs(rows[i][e] + rows[i][d] - rows[i - 1][e] - rows[i - 1][d]); if (v > plateStep) (plateStep = v), (stepAt = rows[i].t); }
+                const readsPer = mv.map((r) => r.reads);
+                const ts = rows.map((r) => r.t); const gg = ts.slice(1).map((t, i) => t - ts[i]).sort((x, y) => x - y);
+                return { phase: name, frames: rows.length, morphFrames: mv.length, gaps: { med: +gg[gg.length >> 1].toFixed(1), max: +gg.at(-1).toFixed(1) }, widths: [rows[0].w, ...new Set(mv.map((r) => r.w))].slice(0, 5).concat([restZ.w]), restStart: { dl: restA.dl, dr: restA.dr, dt: restA.dt, db: restA.db }, restEnd: { dl: restZ.dl, dr: restZ.dr, dt: restZ.dt, db: restZ.db }, worstEdge: { l: worst("dl"), r: worst("dr"), t: worst("dt"), b: worst("db") }, offRest: +off.toFixed(2), worstAt: at ? { t: at.t, dl: at.dl, dr: at.dr, dt: at.dt, db: at.db, w: at.w, et: at.et, tr: at.tr } : null, blockTravel: +blockTravel.toFixed(2), plateStep: +plateStep.toFixed(2), plateStepAt: stepAt, rootReads: { total: readsPer.reduce((x, y) => x + y, 0), maxInFrame: Math.max(0, ...readsPer), framesWithRead: readsPer.filter((x) => x > 0).length }, forced };
+            };
+            const cr = await p.locator("[data-testid=w-arail11-crest]").boundingBox();
+            const ph = [];
+            ph.push(await phase("open (hover on the crest)", () => p.mouse.move(cr.x + cr.width / 2, cr.y + cr.height / 2)));
+            await sleep(500);
+            ph.push(await phase("close (press outside)", () => p.mouse.click(1000, 600)));
+            const ok = ph.every((r) => r.offRest <= 0.5);
+            out.arail11 = { extra, phases: ph, ok };
+            for (const r of ph) log(`arail11${extra ? ` (${extra})` : ""} ${r.phase}: ${r.frames} frames (${r.morphFrames} morphing, gaps ${r.gaps.med}/${r.gaps.max}); root width ${JSON.stringify(r.widths)}; plate edges against the rail's box at rest ${JSON.stringify(r.restEnd)}, the inline edges' worst off that rest through the phase ${r.offRest} px${r.worstAt ? ` (t ${r.worstAt.t}: l ${r.worstAt.dl} r ${r.worstAt.dr} t ${r.worstAt.dt} b ${r.worstAt.db}, width ${r.worstAt.w}, expand-t ${r.worstAt.et}, translate ${r.worstAt.tr})` : ""}; the plate's inline edges' largest one-frame step on screen ${r.plateStep} px (t ${r.plateStepAt}); the block axis's travel (the morph) ${r.blockTravel} px; root box read ${r.rootReads.total} times on ${r.rootReads.framesWithRead} of ${r.morphFrames} morph frames (at most ${r.rootReads.maxInFrame} in one)${r.forced ? `; ${r.forced.layouts} layouts, ${r.forced.forced} forced, ${r.forced.inDock} in the dock's chunk (${r.forced.tops.join(" | ")})` : "; forced layouts: Chromium's"}`);
+            log(`arail11${extra ? ` (${extra})` : ""} -> ${ok ? "pass" : "FAIL"} (the plate's inline edges against the rail's box, bound 0.5 px off their rest)`);
         } finally { await c.close(); }
     }
     if (only.includes("insert") && engine === "chromium") {
