@@ -100,6 +100,8 @@ export const COMPONENT_CLASS = {
     // BI.W-DIALOG-PLACEMENT demoted confirm-dialog to a consumer Dialog preset.
     configurator: "PUBLISH", constellation: "PUBLISH",
     "dark-mode-toggle": "PUBLISH", deck: "PUBLISH", dock: "PUBLISH",
+    // The work-in-flight mark, on its own door (its source stays in `_shared/feedback`).
+    "dot-ring": "PUBLISH",
     easing: "PUBLISH", "expandable-container": "PUBLISH",
     // BI.W-GLASS-DEDUP retired glass-panel (FAM-10; the Surface/Card axis is the one plate).
     "fading-scroll": "PUBLISH", "fourier-field": "PUBLISH",

@@ -189,6 +189,8 @@ export {
     type DialogScrim,
     type DialogTitleProps,
 } from "./components/dialog";
+// The work-in-flight mark (no props; a host says the state in text).
+export { DotRing } from "./components/dot-ring";
 export {
     DropdownMenu,
     DropdownMenuCheckboxItem,

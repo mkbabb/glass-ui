@@ -40,6 +40,7 @@ import * as Sidebar from "@glass/composables/sidebar";
 import * as ScrollProgressRimSurface from "@glass/components/scroll-progress-rim";
 import * as SortableListSurface from "@glass/components/sortable-list";
 import * as StatusDotSurface from "@glass/components/status-dot";
+import * as DotRingSurface from "@glass/components/dot-ring";
 import * as SurfacePackage from "@glass/components/surface";
 import * as TabsSurface from "@glass/components/tabs";
 import * as TimelineSurface from "@glass/components/timeline";
@@ -80,6 +81,7 @@ const uiRuntimeExports = [
     "Command",
     "DataTable",
     "Dialog",
+    "DotRing",
     "ContextMenu",
     "DropdownMenu",
     // HoverCard folded onto <Popover trigger="hover"> (clean break).
@@ -321,6 +323,7 @@ const subpathRuntimeExports = [
     { subpath: "aurora", surface: Aurora, name: "Aurora" },
     { subpath: "aurora", surface: Aurora, name: "useAurora" },
     { subpath: "status-dot", surface: StatusDotSurface, name: "StatusDot" },
+    { subpath: "dot-ring", surface: DotRingSurface, name: "DotRing" },
     { subpath: "handmark", surface: HandMarkSurface, name: "HandMark" },
     // ToggleChip + SelectableChip FOLDED onto the ONE <Chip>
     // (shape × tone; clean break, no alias). Chip ships subpath-ONLY (/chip, OFF the
@@ -551,6 +554,8 @@ describe("public runtime surface", () => {
         const manifest = JSON.parse(readFileSync("package.json", "utf8"));
         expect(manifest.exports).toHaveProperty("./metric");
         expect(manifest.typesVersions["*"]).toHaveProperty("metric");
+        expect(manifest.exports).toHaveProperty("./dot-ring");
+        expect(manifest.typesVersions["*"]).toHaveProperty("dot-ring");
         for (const retired of [
             // [2026-08-09 · BK #66 CLOSE · RT-65-C] the batched export cut's own falsifiers:
             // the two keys it RETIRED must be gone from both maps, or the "clean

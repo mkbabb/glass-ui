@@ -33,11 +33,13 @@ does. Showing it again is the fission.
    (`--success` / `--warning` / `--info` / `--destructive`, the `--glass-plate-*` ladder,
    the spring and duration families). Presets live in consumers; this surface has none.
 
-## Why there is no barrel
+## Why there is no barrel here
 
-`DotRing.vue` has three importers, each reaching it by relative path, and a barrel would
-add a module and an edge to the graph this row exists to shrink — an indirection whose
-only product is a shorter specifier. The two stylesheets are reached by `@import` from
+`DotRing.vue` has three importers inside the library, each reaching it by relative path.
+Hosts reach it from `@mkbabb/glass-ui/dot-ring` or the root, through
+`components/dot-ring/index.ts`, which re-exports this file and adds nothing. It leaves
+under `<Transition name="glass-dot-ring">`, wrapping either the row that holds it or the
+ring itself; both draw the mass home as it fades. The two stylesheets are reached by `@import` from
 `src/styles/index.css` (7a, 7b), which is the cascade's own ordering seam and cannot be
 delegated to a barrel without losing the load-order guarantee that entry documents.
 **The charter is the consolidation.** When a fourth member arrives the rules above decide

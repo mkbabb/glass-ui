@@ -157,6 +157,21 @@
         --dot-ring-extent: 0;
     }
 
+    /* THE DIRECT WRAP. A ring that is itself the transitioned element
+       (`<Transition name="glass-dot-ring"><DotRing v-if="busy" /></Transition>`) carries
+       both legs on one clock, which Vue measures on it, and draws its mass home as it
+       fades. Without these the ring's own extent transition lost to the wrapper arm's
+       fade on source order, and the ring faded at full extent. */
+    .glass-dot-ring.glass-dot-ring-leave-active {
+        transition:
+            opacity var(--spring-dock-exit-duration) var(--exit-curve),
+            --dot-ring-extent var(--spring-dock-exit-duration) var(--exit-curve);
+    }
+
+    .glass-dot-ring.glass-dot-ring-leave-to {
+        --dot-ring-extent: 0;
+    }
+
     /* THE SPOKE. It exists for one reason and it is a hard one: the individual
        transform properties compose in the FIXED order translate → rotate → scale, so a
        bead carrying both `rotate` and `translate` is translated in the UNROTATED frame
@@ -249,7 +264,8 @@
            leave instant here: with nothing to measure Vue resolves on the spot, and the
            ring goes when the work goes rather than travelling home. */
         .glass-dot-ring-leave-active,
-        .glass-dot-ring-leave-active .glass-dot-ring {
+        .glass-dot-ring-leave-active .glass-dot-ring,
+        .glass-dot-ring.glass-dot-ring-leave-active {
             transition: none;
         }
     }
