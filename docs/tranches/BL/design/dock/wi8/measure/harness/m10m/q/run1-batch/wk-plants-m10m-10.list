@@ -8,3 +8,22 @@ plant-tip-hc3 plant webkit 45 ../logs/m10m-plant-tip-hc3.webkit.txt env WK_HELD=
 plant-hc3 plant webkit 45 ../logs/m10m-plant-hc3.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh hc3
 plant-tip-hc6 plant webkit 45 ../logs/m10m-plant-tip-hc6.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh tip-hc6
 plant-hc6 plant webkit 45 ../logs/m10m-plant-hc6.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh hc6
+# MEASURE-10 part M's resume (2026-12-08 00:2x): batches 11 and 12, G-14's WebKit plants and touchcure's re-read joined to this batch's one lock
+plant-tip-g4-scroll plant webkit 45 ../logs/m10m-plant-tip-g4-scroll.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh tip-g4-scroll
+plant-g4-scroll plant webkit 45 ../logs/m10m-plant-g4-scroll.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh g4-scroll
+plant-tip-g4-snap2 plant webkit 45 ../logs/m10m-plant-tip-g4-snap2.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh tip-g4-snap2
+plant-g4-snap2 plant webkit 45 ../logs/m10m-plant-g4-snap2.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh g4-snap2
+plant-tip-g2-touch plant webkit 45 ../logs/m10m-plant-tip-g2-touch.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh tip-g2-touch
+plant-g2-touch plant webkit 45 ../logs/m10m-plant-g2-touch.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh g2-touch
+plant-tip-g2-rim plant webkit 45 ../logs/m10m-plant-tip-g2-rim.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh tip-g2-rim
+plant-g2-rim plant webkit 45 ../logs/m10m-plant-g2-rim.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh g2-rim
+plant-tip-g2-facehalf plant webkit 45 ../logs/m10m-plant-tip-g2-facehalf.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh tip-g2-facehalf
+plant-g2-facehalf plant webkit 45 ../logs/m10m-plant-g2-facehalf.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh g2-facehalf
+plant-tip-g2-nocut plant webkit 45 ../logs/m10m-plant-tip-g2-nocut.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh tip-g2-nocut
+plant-g2-nocut plant webkit 45 ../logs/m10m-plant-g2-nocut.webkit.txt env WK_HELD=1 PLANT_PFX=m10m PLANT_ENGINES=webkit bash m10/plantrun10.sh g2-nocut
+g14p-g14-lane plant webkit 40 ../logs/m10-pw/m10m-g14p.g14-lane.webkit.json bash m10/pw10.sh m10m-g14p g14-lane webkit m10-g14.config.ts webkit,webkit-touch release-11-0-2.spec.ts:1605 > ../logs/m10m-g14p-g14-lane.webkit.out 2>&1
+g14p-s4-channel plant webkit 40 ../logs/m10-pw/m10m-g14p.s4-channel.webkit.json bash m10/pw10.sh m10m-g14p s4-channel webkit m10-g14.config.ts webkit,webkit-touch release-11-0-2.spec.ts:810 > ../logs/m10m-g14p-s4-channel.webkit.out 2>&1
+g14p-g14-corner plant webkit 40 ../logs/m10-pw/m10m-g14p.g14-corner.webkit.json bash m10/pw10.sh m10m-g14p g14-corner webkit release-11-0-1.config.ts webkit,webkit-touch release-10-1-5.spec.ts:217 release-10-1-5.spec.ts:294 release-10-1-5.spec.ts:318 release-10-1-5.spec.ts:336 release-10-1-5.spec.ts:999 release-11-0-1.spec.ts:105 release-11-0-1.spec.ts:115 release-11-0-1.spec.ts:126 release-11-0-1.spec.ts:142 > ../logs/m10m-g14p-g14-corner.webkit.out 2>&1
+# MEASURE-10 part M's resume: touchcure's WebKit pair read once more (the first, 21:5x at start load 34, read no bite), printed beside it
+plant-tip-touchcure plant webkit 45 ../logs/m10m2-plant-tip-touchcure.webkit.txt env WK_HELD=1 PLANT_PFX=m10m2 PLANT_ENGINES=webkit bash m10/plantrun10.sh tip-touchcure
+plant-touchcure plant webkit 45 ../logs/m10m2-plant-touchcure.webkit.txt env WK_HELD=1 PLANT_PFX=m10m2 PLANT_ENGINES=webkit bash m10/plantrun10.sh touchcure

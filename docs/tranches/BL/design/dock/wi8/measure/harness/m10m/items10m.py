@@ -266,6 +266,45 @@ def orch5():
     item(3102, "orch5-roattr-tip", f"plant raw 0 {L}/m10m-roattr-tip.json {G} --exclusive webkit --timeout 30 -- node m10/ro/roattr10.mjs http://127.0.0.1:5594 {L}/m10m-roattr-tip.json 3 webkit-touch >> {lg} 2>&1")
     item(3103, "orch5-roattr-noguard", f"plant raw 0 {L}/m10m-roattr-noguard.json python3 m10/plant10.py {T} noguard apply >> {lg} 2>&1 && sleep 4 && {G} --exclusive webkit --timeout 30 -- node m10/ro/roattr10.mjs http://127.0.0.1:5594 {L}/m10m-roattr-noguard.json 3 webkit-touch >> {lg} 2>&1; python3 m10/plant10.py {T} noguard revert >> {lg} 2>&1; python3 pm/clean.py {T} >> {lg} 2>&1")
 
+# The resume (2026-12-07 after the guard's disk refusal at 19:34:47): the plants this file's first queue left out, written
+# into the same spool (M10M_RUN=run1) after its unread items, in the gates' engines.
+# - The unit plants g1-frompress and g14-rmclock (plantrun10.sh reads their unit; each against the tip's same unit).
+# - G-14's plants by m10/pw10.sh on the dev server, judged against part M's tip runs (m10m-*.tip.*) by m10m/g14p10m.py:
+#   g14-lane on `:1551`'s restatement (`release-11-0-2.spec.ts:1605` at fd6dc77cc) and s4-channel on `:810`, in four
+#   projects; O-268's plant on the faced `:727` (`m10-g14.spec.ts:114`) in Chromium's two (WebKit has no layout
+#   counter); g14-corner on the corner group (the ninth's nine sites, at the same lines on fd6dc77cc) in four.
+# - The return run's plant on builds (RU-182): g3-return2 built to dist-plant and read by r30b10.sh, twenty runs in
+#   each engine, then dist-plant deleted. The tip's reading is part M's (rows/m10m-r30, m10-r30b-m10m.webkit.txt).
+G14SITES = {"g14-lane": "release-11-0-2.spec.ts:1605", "s4-channel": "release-11-0-2.spec.ts:810", "o268": "m10-g14.spec.ts:114",
+            "g14-corner": "release-10-1-5.spec.ts:217 release-10-1-5.spec.ts:294 release-10-1-5.spec.ts:318 release-10-1-5.spec.ts:336 release-10-1-5.spec.ts:999 release-11-0-1.spec.ts:105 release-11-0-1.spec.ts:115 release-11-0-1.spec.ts:126 release-11-0-1.spec.ts:142"}
+G14WKCFG = {"g14-lane": "m10-g14.config.ts", "s4-channel": "m10-g14.config.ts", "g14-corner": "release-11-0-1.config.ts"}
+
+@phase
+def resume_chromium():
+    n = 7106
+    for p in ("g1-frompress", "g14-rmclock"):
+        for st in (f"tip-{p}", p):
+            item(n, f"plant-chromium-{st}", f"plant raw 0 {L}/m10m-plant-{st}.txt env PLANT_PFX=m10m PLANT_ENGINES=chromium bash m10/plantrun10.sh {st}"); n += 1
+    for p in ("g14-lane", "s4-channel", "o268", "g14-corner"):
+        item(n, f"g14p-chromium-{p}", f"none raw 0 {L}/m10-pw/m10m-g14p.{p}.chromium.json bash m10/pw10.sh m10m-g14p {p} chromium playwright.config.ts chromium-headless-new,coarse-touch {G14SITES[p]} > {L}/m10m-g14p-{p}.chromium.out 2>&1"); n += 1
+    lg = f"{L}/m10m-r30p.log"
+    item(n, "r30p-g3-return2", f"none raw 0 {L}/m10-r30b-m10m-g3-return2.webkit.txt if bash m10/buildplant10.sh g3-return2 >> {lg} 2>&1 && bash m10/serve10.sh pprev start >> {lg} 2>&1; then R30B_TAG=m10m-g3-return2 bash m10/r30b10.sh g3-return2 chromium 20 >> {lg} 2>&1; rc=$?; if [ $rc != 75 ]; then R30B_TAG=m10m-g3-return2 bash m10/r30b10.sh g3-return2 webkit 20 >> {lg} 2>&1; rc=$?; fi; else rc=$?; fi; bash m10/serve10.sh pprev stop > /dev/null 2>&1; rm -rf {T}/dist-plant; echo \"$(date '+%F %T') m10m: removed dist-plant (g3-return2) after the return run's rows\" >> {L}/m10-disk.log; exit $rc")
+
+# hc3 on builds (part H8's form): on the dev server the tip's own fixed edge moves 83.5 px in all four windows, where the
+# build reads 0 px (M1), so the plant is read on a planted build (5592) against the tip's build rows (rows/m10m, edge10).
+# Chromium on the GPU lane's core count; WebKit under its lock, its rows void by RU-150 and printed.
+@phase
+def resume_hc3b():
+    lg = f"{L}/m10m-hc3b.log"; W_ = W
+    pr = lambda e, s: f"node probe.mjs {W_} dock-wi8 scenarios-m10/{s}.json --port 5592 --engine {e} --out ../rows/m10m-plant-hc3b --no-strip 2>&1 | cut -c1-200"
+    item(7115, "hc3b", f"none raw 0 {L}/m10m-plant-hc3b.txt if bash m10/buildplant10.sh hc3 >> {lg} 2>&1 && bash m10/serve10.sh pprev start >> {lg} 2>&1; then mkdir -p ../rows/m10m-plant-hc3b; rm -f ../rows/m10m-plant-hc3b/*; {G} --cpu-cores 0 --timeout 20 -- ./m10/at10.sh plant-hc3b.chromium sh -c '{pr('chromium', 'p10-edge-fine')}; {pr('chromium', 'p10-edge-390')}' >> {lg} 2>&1; rc=$?; if [ $rc != 75 ]; then {G} --exclusive webkit --timeout 20 -- ./m10/at10.sh plant-hc3b.webkit sh -c '{pr('webkit', 'p10-edge-fine')}; {pr('webkit', 'p10-edge-390')}' >> {lg} 2>&1; rc=$?; fi; else rc=$?; fi; bash m10/serve10.sh pprev stop > /dev/null 2>&1; rm -rf {T}/dist-plant; echo \"$(date '+%F %T') m10m: removed dist-plant (hc3) after its edge rows\" >> {L}/m10-disk.log; {{ echo '== tip (dist-m10, rows/m10m)'; node m10/edge10.mjs ../rows/m10m/p10-edge-*.chromium.*.rows.json.gz ../rows/m10m/p10-edge-*.webkit.*.json.gz; echo '== hc3 planted build (dist-plant, 5592)'; node m10/edge10.mjs ../rows/m10m-plant-hc3b/*.rows.json; echo '-- the WebKit row clock'; node m10/clock10.mjs ../rows/m10m-plant-hc3b/*.webkit.*.rows.json; }} > {L}/m10m-plant-hc3b.txt 2>&1; exit $rc")
+
+@phase
+def resume_webkit():
+    n = 7612
+    for p in ("g14-lane", "s4-channel", "g14-corner"):
+        item(n, f"g14p-webkit-{p}", f"none raw 0 {L}/m10-pw/m10m-g14p.{p}.webkit.json bash m10/pw10.sh m10m-g14p {p} webkit {G14WKCFG[p]} webkit,webkit-touch {G14SITES[p]} > {L}/m10m-g14p-{p}.webkit.out 2>&1"); n += 1
+
 @phase
 def end():
     open(os.path.join(SP, "END"), "w").write("end\n")

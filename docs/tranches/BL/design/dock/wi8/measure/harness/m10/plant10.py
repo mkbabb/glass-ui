@@ -145,6 +145,16 @@ add("ru127-hold", "RU-127 plant (S5's crossing taken back): R-2's rest holds the
     [(ST, "    function collapse() {\n        if (getAlwaysExpanded()) {", "    function collapse() {\n        if (isQuiet()) {"),
      (ST, "    function expand() {\n        if (getAlwaysExpanded()) {", "    function expand() {\n        if (isQuiet()) {")])
 
+# Part M's resume (2026-12-07): g15-baked re-anchored. The ninth read it from m7's table, keyed on the "/* W-I.8 RU-56:"
+# comment, which S's commits folded into the R-1 comment, so on fd6dc77cc it had no site (KeyError at 20:30:28). Its
+# form here: the dock's own-ink fills (RU-56, RU-94) removed from `.glass-dock`, so the `:root`-baked plates of
+# tokens/sizing.css reach inside the dock, as RU-56's block cut did.
+add("g15-baked", "G-15 / RU-56 (re-anchored on fd6dc77cc): the dock's own-ink fills removed inside the dock, the :root-baked plates there",
+    [(D + "styles/dock.css",
+      "        --dock-control-hover-bg: color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) var(--dock-hover-step), transparent);\n"
+      "        --dock-control-active-bg: color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) 10%, transparent);\n"
+      "        --glass-capsule-fill: var(--dock-control-active-bg);\n", "")])
+
 if __name__ == "__main__":
     tree, name, act = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "list")
     if act == "list" or name == "-":

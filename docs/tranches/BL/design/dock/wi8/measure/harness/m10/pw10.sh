@@ -2,7 +2,8 @@
 # pw10.sh <label> <state> <engine> <config> <projects> [sites...] [-g <grep>]: MEASURE-10 part H. One Playwright run of
 # the tree's specs against .m10-tip's dev server (5594, which reads src live), the state being `tip` or a plant or
 # candidate of m10/plant10.py (applied before, reverted after, also on exit, and the tree checked clean). <engine> is
-# chromium (no lock) or webkit (`guarded --exclusive webkit`, WebKit 2287 by the config). <projects> is a comma list.
+# chromium (no lock) or webkit (`guarded --exclusive webkit`, WebKit 2287 by the config; with WK_HELD=1, inside an
+# m10/wkbatch10.py batch that holds the lock, plain `guarded`). <projects> is a comma list.
 # Out: logs/m10-pw/<label>.<state>.<engine>.{log,json}; the 1-minute load at the start in the log and in m10-q.log.
 # A run the guard refuses (rc 75) stops here with rc 75. --workers=1, retries 0.
 # H4 (RU-151): the run goes through m10/at10.sh, which records its start load as the guard read it (logs/m10-load.log); a
@@ -24,7 +25,7 @@ echo "$(date '+%F %T') pw10 $LAB $ST $EN start load $ld" >> "$L/m10-q.log"
 "$H/m10/serve10.sh" plant fresh >> "$out.log" 2>&1
 if [ "$ST" != tip ]; then python3 "$H/m10/plant10.py" "$T" "$ST" apply >> "$out.log" 2>&1 || { echo "apply failed" >> "$out.log"; exit 2; }; fi
 P=(); IFS=, read -ra PS <<< "$PR"; for p in "${PS[@]}"; do P+=("--project=$p"); done
-FL=(); [ "$EN" = webkit ] && FL=(--exclusive webkit)
+FL=(); [ "$EN" = webkit ] && [ "${WK_HELD:-0}" != 1 ] && FL=(--exclusive webkit)
 # one counted Playwright run: <json-out> <log> <timeout-flag or ""> <sites...>
 pwrun() {
   local jo="$1" lo="$2" to="$3"; shift 3; local k rc=0 ld

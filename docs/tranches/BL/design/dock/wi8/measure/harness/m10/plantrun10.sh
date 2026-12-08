@@ -8,7 +8,11 @@
 # else as m9m/plantrunm.sh's header says. `tip-<plant>` reads <plant>'s cells, side cells and judges with nothing applied;
 # PLANT_CELLS overrides the probe cells. H8 adds hc3 (edge10), hc6 (the overlay unit), cand-ru143 (law10's hard cell 4),
 # g4-scroll's reach in law 7's form (law10), mark10 beside mark8, and cells10's o427 and xfout for g4-openseat and
-# xf-outguard. Below, the ninth's header:
+# xf-outguard. Part M's resume (2026-12-07): ru140-out, S3's cure taken back, reads cand-ru140's cells (face9 and the
+# head row), since on fd6dc77cc the cure is built and the plant is its absence; ru127-hold reads cells10's rail (atlas's
+# rail form, part S's S5 cell), its RU-127 cell. ru140-out's WebKit leg reads the head row alone: face9's box clause cannot
+# separate it (part H5), and face9's composed pages wait out 60 s each in WebKit on the dev server (22 min a run, 22:08).
+# Below, the ninth's header:
 set -u
 H="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; L="$H/../logs"; R="$H/../rows"; T=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip; G=~/.claude/guard/guarded
 W=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8
@@ -50,6 +54,7 @@ side_cmd() { local E="$2"; case "$1" in
   g13-tabsvg|iconword) echo "node m8/census8.mjs 5594 m10-$1 --engine $E";;
   facerule|s1-facepad) echo "node m9/face9.mjs 5594 m10-plant-$1 --engine $E";;
   cand-ru140) echo "node m9/face9.mjs 5594 m10-plant-$1 --engine $E; node m9m/atlashead.mjs 5594 m10-plant-$1 --engine $E";;
+  ru140-out) [ "$E" = webkit ] && echo "node m9m/atlashead.mjs 5594 m10-plant-$1 --engine $E" || echo "node m9/face9.mjs 5594 m10-plant-$1 --engine $E; node m9m/atlashead.mjs 5594 m10-plant-$1 --engine $E";;
   g13-trigseat|g4-groupframe) echo "node m7/adds7.mjs 5594 m10-$1 --engine $E";;
   s5-tab38|s5-trigrun|s5-ctlglyph) echo "node s9/trig9.mjs 5594 m10-plant-$1 --engine $E";;
   s4-channel|s4-toggle08) echo "node s9/seg9.mjs 5594 m10-plant-$1 --engine $E";;
@@ -59,6 +64,7 @@ side_cmd() { local E="$2"; case "$1" in
   mark) echo "node s8/mark8.mjs 5594 m10-mark --engine $E; node m10/mark10.mjs 5594 m10-plant-mark --engine $E";;
   g4-openseat) echo "node m10/cells10.mjs 5594 m10-plant-g4-openseat --engine $E --only o427";;
   xf-outguard) echo "node m10/cells10.mjs 5594 m10-plant-xf-outguard --engine $E --only xfout";;
+  ru127-hold) echo "node m10/cells10.mjs 5594 m10-plant-ru127-hold --engine $E --only rail";;
   *) echo "";; esac; }
 unit_cmd() { case "$1" in
   g1-lift|g1-presshold|g1-frompress) echo "tests/components/custom/dock/GlassDock.posture.test.ts -t G-1";;
