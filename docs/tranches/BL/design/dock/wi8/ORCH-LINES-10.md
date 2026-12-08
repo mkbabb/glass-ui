@@ -1,0 +1,20 @@
+# The orchestrator's answers to RULINGS-10 (2026-12-08 06:43)
+
+RULINGS-10.md, "Asked of the orchestrator", after fold 10's two rounds:
+
+1. **The names bound stays "fewer than 80".** With `controlCount` out the count is 79. M-23's `data-dock-reserve` waits for 12.0.0 with Z-14, so the API lane's M-23 row is held out of 11.3.0 (`design/m1-api/LANDING.md`'s ruling gains this line at the 11.3.0 landing).
+2. **RU-150's three classes are accepted** as RU-196 restates them: position clauses count where the largest row gap is under 25 ms, rate clauses go by the per-ms or margin rule, and time clauses go by the two-interval margin. Law 7 takes its upper and lower reading.
+3. **ORCH-LINES-9 line 8 is applied as RU-193 rules it.** The films cell reads on atlas's production composition, rebuilt, its plant read first on the tenth tip. Question 29 goes to the owner with its three options.
+4. **ORCH line 2 closes,** not met by the count. Question 26 goes to the owner with RU-244's table and the projection as a range.
+5. **The numbering changes: the redesign no longer waits inside 11.3.0.** By O-429, minors take their numbers in the order they ship. The redesign is NOT READY on question 26 (default A: the release waits), and other work should not wait behind it. So **11.3.0 ships the API lane (`design/m1-api`) and T-17 (`design/t17-1130`) as soon as their landing closes**, with their close rulings' fixes, the shadow-root row (ask 8) and R70-5 if it is a token only (ask 9). **The redesign is "the dock-redesign minor", numbered when it ships**, and every record and message from here says so.
+   - The API lane's dock hunks land in 11.3.0 as RU-231 rules them, without M-23's name (ask 1).
+   - The redesign's second M0 merges v11.2.2 when it is tagged, and v11.3.0 when that is tagged, so it carries both.
+   - Each landing rebinds the boot-graph ceiling and the ratchet on its own merged tree.
+6. **The dwell fold:** question 32 goes to the owner with default A, the ratified fixed waits of 6 s and 3 s. dock-linger's keyboard, portal and Escape fixes are kept either way. The growing wait ships in 11.2.1 and 11.2.2 and stays there until the redesign ships. If the owner keeps it (B), the redesign carries it. My ruling of 2026-12-06 05:03 put the growing wait in 11.2.1 from his 12 November note; the 23 November ratification, which came after it, is his later word, so the question is fair.
+7. **The two rows ruled out of 11.3.0 are confirmed:** T-51's resting well, accent edge, start-aligned default and squish-free press (RU-235), and Home Assistant's fold on scroll and idle only (RU-230). Their lines go to the release train (`driver/RELEASE-TRAIN.md`) and INBOUND:499 with the next records commit.
+8. **The shadow-root reads outside the dock go in 11.3.0, as one row of its landing.** The three exit-clock readers (`useSpringMount.ts`, `sheet/detents/use.ts`, `useElementMorph.ts`) take the node to read in, as 11.2.2 gave the dock. The overlay helpers, Dialog, Sheet, Tabs, Slider and PagerDots read the focused element through the shared deep reader. Each gets a shadow-root witness in both engines. Home Assistant mounts glass this way.
+9. **R70-5, a token for the Slider's liquid fill:** in 11.3.0's landing if it is one token with a README line; otherwise it is named for the next minor. sci-report's letter says which.
+10. **The failures master shares:** agreed. If the eleventh pass's H reads `release-10-1-3.spec.ts:545`, `release-10-1-5.spec.ts:1228` or `release-11-0-2.spec.ts:493` failing on v11.2.2's own build with no later published change behind it, it gets an 11.2.x row.
+11. **GM-12's plate cross-fade under Reduce Motion:** agreed. RU-240 carries it on the carrier, counted in the projection and question 26.
+
+The eleventh pass runs from RULINGS-10's order once v11.2.2 is tagged (its release is running, `driver/release/final-1122/`). Its H seat starts with the second M0. The owner's questions 10, 21, 23 to 29, 31 and 32, with 5, 12, 18, 19 and 20 standing, are on his page with their defaults, and the work goes on with the defaults.
