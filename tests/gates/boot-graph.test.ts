@@ -186,6 +186,9 @@ const EAGER_SHELL_MODULES = [
 //
 //    SO: the byte ceiling is rebound to 503 KiB = 515,072 B, 504 B over the measured
 //    graph; the count is unchanged.
+//
+//    THEN the run's end rule took its room out of the same script: the head's demo build
+//    reads 514,041 B, 1,031 B under the ceiling, which stays (502 KiB would leave 7 B).
 const MAX_MODULEPRELOADS = 68;
 const MAX_EAGER_JS_BYTES = 503 * 1024;
 
