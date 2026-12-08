@@ -6,8 +6,9 @@ critic's B1: a press on a seat between the old and the new current seat can stil
 (`git show`, `git grep`, `git log`), each site at the commit named in its note. The centring lane's
 notes (`design/run-centre-1121/SITES.md`) are the base; this file carries them as the
 orchestrator's ruling at that lane's close corrects them, and adds the landing's three other rows.
-The bytes are measured on glass-ui's own build of the release head against 11.2.1's (`LANDING.md`,
-Bytes).
+The bytes are measured on the published 11.2.2 package against the published 11.2.1 package, as
+npm's tarballs unpack (`final-1122/PUBLISH.md`), the same to the byte as the release head's
+(`LANDING.md`, Bytes).
 
 What 11.2.2 changes on every site, beside the centring lane's list (which stands, with the lines
 below in place of its press line and of its three lines on the room at the run's ends):
@@ -69,7 +70,7 @@ so its note on `reach()` and `reachOf()` holds line for line. The house relays t
 
 > Hi,
 >
-> The next glass-ui release, 11.2.2, has both of the dock items you sent over, and the run
+> glass-ui 11.2.2 is published, with both of the dock items you sent over, and the run
 > centring I wrote about earlier.
 >
 > First, focus as the dock folds. With focus on a resident's face or the gear, Escape, the idle
@@ -153,8 +154,8 @@ or touch (let go once the pointer leaves the dock); through a turn of the theme 
   layer on top, as one Escape closes only the top layer in glass from 11.2.1. A tap that also
   folded the dock would take the dock from under a guest who only meant to put the links away.
 - **The bytes.** `scripts/check-public.mjs` at `6c0c2f2` caps all of the site's JS at 212.4 KB
-  gzipped with 212.29 KB used, 0.11 KB left. Measured on glass-ui's own build of the release
-  head against the published 11.2.1 package (gzip level 9, file by file, hashes set aside):
+  gzipped with 212.29 KB used, 0.11 KB left. Measured on the published 11.2.2 package against
+  the published 11.2.1 package (gzip level 9, file by file, hashes set aside):
   the dock's script grows by 2,155 B gzipped (`dist/dock.js`, +7,660 B before gzip) and the
   three small modules it imports by 268 B (`constants.js` +138, `focus.js` +89, `exitClock.js`
   +41), 2.42 KB in all, all of it glass's own; the end rule took 0.27 KB off the script. The
@@ -181,7 +182,7 @@ or touch (let go once the pointer leaves the dock); through a turn of the theme 
 
 > Hi,
 >
-> The next glass-ui release, 11.2.2, fixes the fold you found under day and night. The theme's
+> glass-ui 11.2.2 is published, and it fixes the fold you found under day and night. The theme's
 > crossing lays the browser's picture over the page, and the browser tells the dock the pointer
 > left even though it never moved; from 11.2.1 the dock then folded after its short wait. From
 > 11.2.2 the dock knows a leave the pointer didn't make: it stays open until the pointer really
@@ -194,12 +195,12 @@ or touch (let go once the pointer leaves the dock); through a turn of the theme 
 >    `onCrossing(onCross)` subscription and its `offCrossing` clean-up, and `onCrossing` in
 >    `theme.ts` if nothing else reads it. Keep the hold at mount and the links' hold; glass can't
 >    see the browser's own popover, so that one stays yours.
-> 3. Raise the JS cap in `scripts/check-public.mjs` by about 2.3 KB, to about 214.7 KB. On
->    glass's own build the dock's scripts grow by 2.42 KB gzipped, all of it glass's own, and
+> 3. Raise the JS cap in `scripts/check-public.mjs` by about 2.3 KB, to about 214.7 KB. In
+>    the published package the dock's scripts grow by 2.42 KB gzipped, all of it glass's own, and
 >    the check has 0.11 KB left; dropping the turn's hold gives back about 0.07 KB, and your
 >    own build's minifier may take a little more, so set the cap from what the check reads.
->    The dock's stylesheets grow by 0.09 KB gzipped on glass's build, under the 0.6 KB your CSS
->    cap has left. Both figures are measured on glass's own files; your check reads your
+>    The dock's stylesheets grow by 0.09 KB gzipped in the published package, under the 0.6 KB
+>    your CSS cap has left. Both figures are measured on glass's own files; your check reads your
 >    build, so go by what it says.
 >
 > On the touch question: the first tap outside while the song's links are up closes only the
@@ -234,7 +235,7 @@ focuses dock seats from script (`restoreFocus`, the glossary and search handlers
 
 > Hi,
 >
-> A heads-up on glass-ui's dock in the next release, 11.2.2, which I'd take straight from where
+> A heads-up on glass-ui's dock in 11.2.2, which is now published. I'd take it straight from where
 > you are, skipping 11.2.1.
 >
 > Wherever a dock's run scrolls, the seat with `aria-current` now rests in the middle of the run,
@@ -290,7 +291,7 @@ these sites hold. What 11.2.2 adds for them, by my reading:
 
 > Hi,
 >
-> The next glass-ui release, 11.2.2, changes where a dock's run rests when it scrolls. The seat
+> glass-ui 11.2.2 is published, and it changes where a dock's run rests when it scrolls. The seat
 > with `aria-current` rests in the middle of the run, with the seats either side showing, and the
 > run glides there when the dock opens and whenever `aria-current` moves. A swipe or a wheel stops
 > with the nearest seat in the middle. Near either end the run rests flush on its first or last
