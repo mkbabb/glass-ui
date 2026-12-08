@@ -32,6 +32,11 @@ Group related controls with ordinary DOM (`role="group"` and an accessible name)
 place `DockSeparator` between groups. Menus and other transient surfaces should compose
 the existing Reka-backed menu, select, or popover families.
 
+A dock of many pages: put Home in `#persistent` with a `DockSeparator` after it, the
+pages in the run as seats of one size, and the day-and-night toggle and the music in
+`#capsule`. Keep the separator in `#persistent`, never in the run: a separator, a layer
+group or a `role="group"` frame in the run leaves it a plain scroll, with no carousel.
+
 ## GlassDock props
 
 | Prop | Values | Default |
@@ -129,7 +134,15 @@ The run takes no room at its ends: at either end it rests flush on its end seat,
 with no empty plate beside it. A key brings the seat it focuses to the middle, as does a
 press on a seat the run cuts, and a swipe or a wheel stops on the seat nearest the
 middle, or flush at an end. With no current seat it opens at its start. The run glides on
-the dock spring. A finger on it, or a mouse or pen button held down in it, stops a glide
+the dock spring.
+
+Where the run's seats are all one size and do not fit, it shows a whole number of them
+and the dock is only as long as what it shows, so no empty plate sits beside an end seat.
+On a phone (a coarse pointer) it shows an odd number from three, with the current page in
+the middle; where three do not fit it shows two, and where two do not fit, the current
+page alone. The buttons stay 44 px. A host that places the dock by its width reads the
+narrower dock. Keep a phone's capsule short: beside four capsule seats a 320 px dock has
+no room for a whole page. A finger on it, or a mouse or pen button held down in it, stops a glide
 where it is, and the run waits for the lift, so the glide does not carry a pressed seat
 away. A run whose seats all fit is unchanged. `run="plain"` lays the run out as a plain
 row instead: it clips on both axes and scrolls nothing, so no layer of the dock is a
@@ -149,7 +162,11 @@ transparency and 0.3 under more contrast, so the plate follows the dock in each.
 A selected seat's highlight is the faintest that still reads as selected, so on a warm
 dark page a selected name can read under 4.5:1. Read in Chromium on the demo's warm dark
 ground: the navigation dock's Reports at 4.24:1 resting and 4.25:1 open, and the dials
-dock's 5Y at 4.48:1 resting, and Lin at 4.37:1 resting and 4.42:1 open.
+dock's Lin at 4.37:1 resting and 4.39:1 open.
+
+A horizontal dock's end pad follows `--dock-density-comfortable-padding-inline` where a
+site sets it, and the block pad otherwise, so a dock with only a block pad keeps its ends
+concentric with its corners.
 
 ## Slots
 
@@ -177,8 +194,10 @@ dock has, the run gives way and scrolls in what is left, as it does beside any o
 trailing region. At a phone's width six seats leave the run less than one seat, so keep a
 narrow dock's capsule to a few seats, or hold many people in one seat (a stack of faces).
 
-On an expand the capsule buds out of the folded dock's trailing end: the folded plate's
-end cap becomes the capsule's plate, the corners at the seam round over the first part of
+The capsule has a plate of its own, a second `.dock-plate` beside the dock's, and both are
+drawn edge by edge on every frame of a fold or an open, never scaled. On an expand the
+capsule buds out of the folded dock's trailing end: the folded plate's end cap becomes the
+capsule's plate, the corners at the seam round over the first part of
 the dock spring, and the gap opens and the capsule's seats come in over its last part. A
 fold runs the same frames backwards, and the capsule merges into the dock and hides. Open,
 the root's box is the pair's box, so you lay out one element. Under reduced motion each
