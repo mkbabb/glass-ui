@@ -65,7 +65,11 @@ spent inside it since it opened, at least 400 ms and at most `DOCK_COLLAPSE_DELA
 (6000 ms), then folds: a sweep past folds soon after, and a reader who worked in the
 dock finds it waiting. Coming back within the wait cancels it. A pointer resting on the
 dock holds it open, and so does keyboard focus in it or in a menu or popover of its own,
-which counts as time inside. Focus is the keyboard's only where the keyboard put it
+which counts as time inside. A press in the dock counts as the pointer resting there. A
+leave the pointer did not make starts no wait: when a page lays a view transition's
+picture over the dock, or swaps a layer under a still pointer, the engine takes `:hover`
+away and sends the dock a leave where the pointer stands, and the dock stays open until
+the pointer moves off it. Focus is the keyboard's only where the keyboard put it
 since the dock last folded: where Tab, an arrow, Home or End moved it, where another key
 moved it on from focus the keyboard already had, or in a field a key has typed into (a
 modifier alone or a shortcut is no key here). A key pressed over the focus a click left

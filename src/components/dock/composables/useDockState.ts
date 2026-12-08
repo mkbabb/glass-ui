@@ -95,7 +95,8 @@ export interface UseDockStateReturn {
    the last mouse or pen move this page saw. Every engine sends a dock its `pointerenter`
    before the move that carried the pointer in, so at that enter the record is where the
    pointer was before it. An enter at another point is the pointer moving into the dock;
-   an enter at the same point is the dock moving under a pointer that stands still.
+   an enter at the same point is the dock moving under a pointer that stands still. A
+   mouse or pen press places the pointer too: it is where the pointer stands.
    The record holds only while the page sees the pointer's moves, so it is forgotten when
    it stops seeing them: the pointer goes into a frame, whose moves are the frame's; it
    leaves the page (a `pointerout` to nothing); a context menu or a select's list opens;
@@ -163,8 +164,13 @@ const POINTER_RECORD: ReadonlyArray<readonly [string, (e: Event) => void]> = [
     [
         "pointerdown",
         (e) => {
+            const p = e as PointerEvent;
             keyed = false;
             keyFocus = null;
+            if (p.pointerType !== "touch") {
+                pointerX = p.screenX;
+                pointerY = p.screenY;
+            }
             if (hitOf(e)?.closest("select")) forgetPointer();
         },
     ],
@@ -417,6 +423,10 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
        or a pointer that has left it (`onMouseLeave`) withdraws what it asked for. A
        keyboard focus, with no press holding, expands at once. */
     let press: "down" | "tap" | "compat" | null = null;
+    /** The pointer is on the dock where the engine took `:hover` away, and a leave was held
+     *  back for it (A LEAVE THE POINTER DID NOT MAKE, below). */
+    let present = false;
+    let leaveOwed = false;
     let expandOnPressEnd: "focus" | "hover" | null = null;
     let pressEndTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -596,6 +606,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     function onPressStart(e: PointerEvent) {
         if (press) dropPress();
         press = "down";
+        if (e.pointerType !== "touch" && !pressOnly()) holdPresence(false);
         // A press inside the dock is activity: an armed wait starts again from it.
         // A touch pointer never enters or leaves, so without this a dock mounted open
         // folded under a finger panning its run.
@@ -636,6 +647,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
             if (!root) return;
             root.addEventListener("pointerdown", onPressStart, true);
             root.addEventListener("pointerenter", onPointerEnter);
+            root.addEventListener("pointerleave", onPointerLeave);
             root.addEventListener("pointermove", onPointerMove, { passive: true });
             root.addEventListener("mouseover", onMouseMoveInside);
             root.addEventListener("mousemove", onMouseMoveInside);
@@ -644,7 +656,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
             onCleanup(() => {
                 root.removeEventListener("pointerdown", onPressStart, true);
                 root.removeEventListener("pointerenter", onPointerEnter);
+                root.removeEventListener("pointerleave", onPointerLeave);
                 root.removeEventListener("pointermove", onPointerMove);
+                dropPresence();
                 root.removeEventListener("mouseover", onMouseMoveInside);
                 root.removeEventListener("mousemove", onMouseMoveInside);
                 window.removeEventListener("pointerdown", onAnyPressStart, true);
@@ -674,6 +688,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         // A fold ends the keyboard's hold: focus left on a seat holds nothing after it.
         const folded = prevState !== "collapsed" && state.value === "collapsed";
         if (folded && ownsFocus(keyFocus)) keyFocus = null;
+        if (folded) dropPresence();
         if (onStateChange && prevState !== state.value) {
             onStateChange(state.value, prevState);
         }
@@ -712,6 +727,50 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         matchMedia("(hover: hover)").matches &&
         !!rootEl.value?.matches(":hover");
 
+    /* A LEAVE THE POINTER DID NOT MAKE. The page can lay something over a dock under a
+       pointer that stands still: a view transition's picture of the page while it runs (a
+       theme's turn, a route's), or any layer swapped in. The engine then takes `:hover` away
+       and sends the dock a leave at the very point the pointer last stood. A leave at that
+       point, while it lies on the dock's box, is not the pointer leaving: no wait starts,
+       and the pointer stays on the dock (`present`) until a move carries it off the dock's
+       box, which is then its leave, or the engine sees it on the dock again (an enter). A
+       mouse or pen press inside the dock is presence too, until such a move or a leave the
+       pointer made: a wait that lapses meanwhile, however it started (a hold let go, a
+       leave), starts again rather than folding. A touch has no hover and takes neither. */
+    function onDockBox(x: number, y: number): boolean {
+        const box = rootEl.value?.getBoundingClientRect();
+        return !!box && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+    }
+
+    function holdPresence(owed: boolean) {
+        if (!present) window.addEventListener("pointermove", onPresenceMove, true);
+        present = true;
+        if (owed) leaveOwed = true;
+    }
+
+    function dropPresence() {
+        if (!present) return;
+        present = false;
+        leaveOwed = false;
+        window.removeEventListener("pointermove", onPresenceMove, true);
+    }
+
+    function onPresenceMove(e: PointerEvent) {
+        if (e.pointerType === "touch" || onDockBox(e.clientX, e.clientY)) return;
+        const owed = leaveOwed;
+        dropPresence();
+        if (owed) onMouseLeave();
+    }
+
+    /** The root's `pointerleave`, which every engine sends before the move that carries
+     *  the pointer out (the compatibility `mouseleave` can follow that move). */
+    function onPointerLeave(e: PointerEvent) {
+        if (e.pointerType === "touch" || pressOnly()) return;
+        const still = !Number.isNaN(pointerX) && e.screenX === pointerX && e.screenY === pointerY;
+        if (still && onDockBox(e.clientX, e.clientY)) holdPresence(true);
+        else dropPresence();
+    }
+
     /* So does the keyboard's focus (THE KEYBOARD'S FOCUS, above) while it stands in
        the dock or in a menu or popover of its own. The focus a press leaves on a
        button, the ringed focus a select hands back after a pointer pick, and a key
@@ -742,8 +801,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         collapseTimer = setTimeout(() => {
             if (pointerRests()) return;
             // A finger or a button still down on the dock holds it as a resting pointer
-            // does: a touch never hovers, so the rest above never reads it.
-            if (press === "down" || focusRests() || portalOpen()) return scheduleCollapse();
+            // does: a touch never hovers, so the rest above never reads it. So does a
+            // pointer the dock still has where the engine took `:hover` away (`present`).
+            if (press === "down" || present || focusRests() || portalOpen()) return scheduleCollapse();
             state.value = "collapsed";
             syncDerived();
         }, ms);
@@ -880,6 +940,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     // --- Mouse handlers ---
 
     function onPointerEnter(e: PointerEvent) {
+        if (e.pointerType !== "touch") dropPresence();
         if (e.pointerType === "touch" || isQuiet() || pressOnly()) return;
         if (state.value !== "collapsed") return;
         clearHoverIntent();
@@ -920,6 +981,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     }
 
     function onMouseLeave(e?: MouseEvent) {
+        // The engine's leave at the point the pointer stands on (A LEAVE THE POINTER DID NOT
+        // MAKE): the pointer is still on the dock.
+        if (e && leaveOwed) return;
         hoverArmed = false;
         pointerAt = null;
         pointerInside = false;
