@@ -163,6 +163,12 @@ about a second in all, and a pinned node's drift starts afresh in the new field,
 does. Under reduced motion each of these is kept and shortened, each way
 about 150 ms. A paused or frozen field draws such a change until it lands, then holds again.
 
+A pinned node's drift and the wander's waits run on the field's own clock, which moves on with
+each frame the field steps, by that frame's time up to one 30 Hz frame. It stands still while
+the field is held, and a long frame or a hidden tab moves it one 30 Hz frame at most. Below 30
+frames a second it runs slow, so a leg and a rest take longer than their `durMs`, `minIdle` and
+`jitter`, as the nodes' own drift, which moves by the frame, slows too.
+
 ### Exposed methods (`defineExpose`)
 
 | Method | Signature | Notes |
