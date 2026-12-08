@@ -314,7 +314,10 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
         // the current page sits in the middle of the strip with a seat peeking either side,
         // where `start` put it at the strip's edge (the owner, 2026-12-07).
         expect(run).toMatch(/\.dock-run > :not\(\.dock-run-mark\)\s*\{[^{}]*scroll-snap-align:\s*center/);
-        expect(run).not.toMatch(/scroll-snap-align:\s*start/);
+        // W-I.8 RU-224: start alignment only for an even whole-seat window, whose centred rest
+        // would cut two seats.
+        expect(run.match(/scroll-snap-align:\s*start/g) ?? []).toHaveLength(1);
+        expect(run).toMatch(/\[data-run-window="even"\] > :not\(\.dock-run-mark\)\s*\{\s*scroll-snap-align:\s*start/);
     });
 
     /** `proximity` anywhere in the band is the de-quantisation mutation, spelled out. */
@@ -806,7 +809,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
             /* CAP   · W-I.8 RU-27's whole-seat window, on the scroll axis. It caps the CONTENT
                        box (the run is content-box), so the leading reserve stays in the padding
                        and the trailing one is inside the cap: the ring keeps its room. */
-            `${STYLES}/run.css: .glass-dock.expanded:not(.vertical) :where(.dock-layers) > .dock-run[data-run-whole] { max-inline-size: calc( round(down, 100% - var(--dock-run-reserve-inline) + var(--dock-run-gap), var(--dock-pitch)) - var(--dock-run-gap) + var(--dock-run-reserve-inline) ) }`,
+            `${STYLES}/run.css: .glass-dock.expanded:not(.vertical) :where(.dock-layers) > .dock-run[data-run-whole] { inline-size: var(--_dock-run-window) }`,
             /* FLOOR · the same release, rotated */
             `${STYLES}/run.css: .glass-dock.vertical :where(.dock-layers) > .dock-run { min-block-size: 0 }`,
             /* FLOOR · vertical layer stack */

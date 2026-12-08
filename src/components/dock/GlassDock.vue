@@ -274,7 +274,18 @@ const {
     restingScroll,
     halt: haltReach,
     syncRoving,
-} = useDockRun({ runEl: fullEl, statusEl, orientation, capsuleEl });
+} = useDockRun({
+    runEl: fullEl,
+    statusEl,
+    orientation,
+    capsuleEl,
+    // W-I.8 S1 (RU-222): the carrier is the offset's one writer; the run aims it.
+    carry: {
+        aim: (to, land) => body.aimScroll(to, land),
+        halt: () => body.haltScroll(),
+        seat: (to) => body.seatScroll(to),
+    },
+});
 /* One selected plate for a navigation run, gliding between `aria-current` seats: the
    run renders its inert `.dock-run-mark` while `marked` (run.css, THE ACTIVE MARK). */
 const { marked: runMarked } = useDockRunMark({ runEl: fullEl });

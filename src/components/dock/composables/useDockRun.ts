@@ -42,11 +42,8 @@
 
 import { onMounted, onUnmounted, ref, watch, type ComputedRef, type Ref } from "vue";
 
-import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
-import { readExitClock, runExitClock } from "../../../composables/motion/spring/exitClock";
 import { FOCUSABLE_SELECTOR, deepActive } from "../../_shared/focus";
-import { DOCK_RUN_READING_ATTRS, DOCK_SEAT_ATTR, DOCK_SPRING, dockRunReadingOf } from "../constants";
-import { useDockSpring } from "./useDockSpring";
+import { DOCK_RUN_READING_ATTRS, DOCK_SEAT_ATTR, dockRunReadingOf } from "../constants";
 import { isRunSeat } from "./useDockRunMark";
 
 export interface UseDockRunOptions {
@@ -61,6 +58,17 @@ export interface UseDockRunOptions {
      * the run's in one roving set, and the toolbar claim reads both containers.
      */
     capsuleEl?: Ref<HTMLElement | null>;
+    /**
+     * W-I.8 S1 (RU-222): the run's offset has one writer, the dock's carrier, and the run
+     * says only where it goes and when it holds. `aim` carries the offset to `to` and calls
+     * `land`; `halt` stops it where it paints; `seat` puts it at `to` with no travel. With
+     * no carrier (the composable alone), the offset is written at its destination.
+     */
+    carry?: {
+        aim: (to: number, land: () => void) => void;
+        halt: () => void;
+        seat: (to: number) => void;
+    };
 }
 
 export interface UseDockRunReturn {
@@ -124,9 +132,9 @@ function openIndexOf(seats: HTMLElement[]): number {
     return seats.findIndex((seat) => {
         const marked = seat.matches("[aria-current]")
             ? seat
-            : seat.querySelector("[aria-current]");
+            : seat.querySelector("[aria-current]:not([aria-current=\"false\"])");
         const current = marked?.getAttribute("aria-current");
-        return current != null && current !== "false";
+        return current != null && current !== "false" && marked!.getClientRects().length > 0;
     });
 }
 
@@ -174,9 +182,6 @@ const FORM_SELECT = 'select[aria-hidden="true"][tabindex="-1"]';
  *  (a cancel; a drag, which WebKit starts on a link with neither). */
 const PRESS_ENDS = ["pointerup", "pointercancel", "dragstart"] as const;
 
-/** The run's destination, as the run's mark reads it (useDockRunMark.ts). */
-const CURRENT = '[aria-current]:not([aria-current="false"])';
-
 /** The element's border box on one axis, in its own layout px, to the fraction. */
 function laidLength(el: HTMLElement, vertical: boolean): number {
     const style = getComputedStyle(el);
@@ -209,7 +214,7 @@ function isToolbar(run: HTMLElement): boolean {
 }
 
 export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
-    const { runEl, statusEl, orientation, capsuleEl } = options;
+    const { runEl, statusEl, orientation, capsuleEl, carry } = options;
 
     /*
      * THE CAPSULE'S SEATS JOIN THE RUN'S. With `#capsule` authored, the roving set is the
@@ -228,17 +233,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return [run, region].flatMap((el) => (el.hasAttribute("inert") ? [] : declaredSeatsOf(el)));
     }
 
-    // ONE spring for every glide. A second reach that arrives mid-glide RE-TARGETS this
-    // spring from its live (value, velocity) rather than racing a second episode — the
-    // interruptible-physics continuity, and the reason a fast tab-through reads as one
-    // continuous travel instead of a stutter of restarts.
     const toolbar = ref(false);
     const controls = ref(0);
-
-    const glide = useDockSpring({
-        response: DOCK_SPRING.response,
-        dampingFraction: DOCK_SPRING.dampingFraction,
-    });
 
     function vertical(): boolean {
         return orientation.value === "vertical";
@@ -310,7 +306,26 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         // Right to left, a horizontal run scrolls from 0 toward −max.
         const rtl = !v && getComputedStyle(run).direction === "rtl";
         const [lo, hi] = rtl ? [-max, 0] : [0, max];
-        return Math.min(Math.max(scrollPos(run) + offset / (k > 0 ? k : 1), lo), hi);
+        const now = scrollPos(run);
+        let to = now + offset / (k > 0 ? k : 1);
+        // W-I.8 RU-224: an even whole-seat window rests its seats at their starts (run.css), a
+        // pitch apart from the run's start, so the current seat rests in the nearer middle slot.
+        if (run.dataset.runWindow === "even" && seat.parentElement === run) {
+            const pitch = pitchOf(run);
+            if (pitch > 0) {
+                const a = Math.floor(to / pitch) * pitch;
+                const b = a + pitch;
+                to = Math.abs(a - now) <= Math.abs(b - now) ? a : b;
+            }
+        }
+        return Math.min(Math.max(to, lo), hi);
+    }
+
+    /** The run's pitch: the distance between its first two seats' starts. */
+    function pitchOf(run: HTMLElement): number {
+        const seats = seatsOf(run);
+        if (seats.length < 2) return 0;
+        return extentOf(run, seats[1]!)[0] - extentOf(run, seats[0]!)[0];
     }
 
     /**
@@ -347,20 +362,18 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return start < pos + reserve - slack || end > pos + port - reserve + slack;
     }
 
+    /** Where the offset rests after the seats change under an open run (the carrier's sync,
+     *  RU-222): the current seat centred, as 11.2.2's centring has it, unless the reader
+     *  scrolled the run away from it; else `from`, clamped to the range. */
     function restingScroll(from: number): number | null {
         const run = runEl.value;
         if (!run) return null;
         const max = scrollMax(run);
         if (max <= 0.5) return null;
-        const clamped = Math.min(Math.max(from, 0), max);
-        const seats = declaredSeatsOf(run);
-        const open = seats[openIndexOf(seats)];
-        if (!open) return clamped;
-        const port = vertical() ? run.clientHeight : run.clientWidth;
-        const reserve = reserveOf(run);
-        const [start, end] = extentOf(run, open);
-        const inView = start >= clamped + reserve - 0.5 && end <= clamped + port - reserve + 0.5;
-        return inView ? clamped : centreFor(run, open);
+        const rtl = !vertical() && getComputedStyle(run).direction === "rtl";
+        const clamped = rtl ? Math.min(Math.max(from, -max), 0) : Math.min(Math.max(from, 0), max);
+        const seat = currentSeatOf(run);
+        return seat && !strayed ? centreFor(run, seat) : clamped;
     }
 
     function announce(seat: HTMLElement): void {
@@ -398,29 +411,38 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     let glideTo: number | null = null;
     /** The seat the running glide centres. */
     let glideSeat: HTMLElement | null = null;
-    /** Stops the reduced clock, while one runs. */
-    let stopClock: (() => void) | null = null;
-    /** The run has said that its reduced clock does not resolve. */
-    let clockMissing = false;
+    /** The offset the run last saw at rest or in its own travel (RU-239, the engine's focus
+     *  scroll). */
+    let seenPos = 0;
+
+    /** The run's offset now, with no travel (the carrier's, or the composable's alone). */
+    function seatAt(run: HTMLElement, to: number): void {
+        if (carry) carry.seat(to);
+        else writeScroll(run, to);
+        seenPos = to;
+    }
+
+    /** Drop the run's glide without touching the offset (the carrier takes it over). */
+    function dropGlide(): void {
+        glideTo = null;
+        glideSeat = null;
+    }
 
     /** End the glide where it is. `hand` gives the snap back; a finger or a wheel that
      *  stopped it keeps the snap held until the run settles (`settle`). */
     function stopGlide(hand = true): void {
-        glide.dispose();
-        stopClock?.();
-        stopClock = null;
-        glideTo = null;
-        glideSeat = null;
+        if (glideSeat) carry?.halt();
+        dropGlide();
         if (hand) holdSnap(runEl.value, false);
     }
 
     /**
-     * Glide the run until `seat` is centred. Each frame reads the seat where it stands, so
-     * a seat that is still widening (the exchange, on the same spring) is followed to its
-     * rest: the frame writes `from + (centre(t) − from) · p(t)`, as the run's mark does.
+     * Carry the run until `seat` is centred. W-I.8 S1 (RU-222): the carrier writes the
+     * offset on the dock spring from where it paints, a retarget keeping its velocity for
+     * one whole leg (RU-211), and under reduced motion on the dock's short reduced clock
+     * read in the run's own tree (RU-238). 11.2.2's own spring loop and clock are gone.
      */
     function glideTowards(run: HTMLElement, seat: HTMLElement): void {
-        const from = scrollPos(run);
         // A glide to a seat other than the current one (a key's, a press's, the settle's)
         // leaves the run away from its current seat.
         strayed = seat !== currentSeatOf(run);
@@ -429,48 +451,18 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         glideSeat = seat;
         glideTo = centreFor(run, seat);
         holdSnap(run, true);
-        const write = (k: number) => {
-            const el = runEl.value;
-            if (!el || !glideSeat) return;
-            glideTo = centreFor(el, glideSeat);
-            writeScroll(el, from + (glideTo - from) * k);
-        };
+        const to = glideTo;
         const land = () => {
-            stopClock = null;
-            glideTo = null;
-            glideSeat = null;
+            if (glideSeat !== seat) return;
+            dropGlide();
+            seenPos = to;
             holdSnap(runEl.value, false);
         };
-        stopClock?.();
-        stopClock = null;
-        // Under reduced motion the run travels as its exchange does there: a short ease
-        // (`--spring-dock-exit-duration` held to 150 ms, on `--exit-curve`), never one frame.
-        // The clock is read in the run's own tree, as its exchange's is: a dock mounted in a
-        // shadow root resolves the dock's tokens there and nowhere else.
-        if (readReducedMotion()) {
-            glide.dispose();
-            const clock = readExitClock("dock", true, 1, run);
-            if (!clock) {
-                // No stylesheet in the run's tree resolves the clock. The seat still comes
-                // into view, in one frame, and the dock says why, once.
-                if (!clockMissing) {
-                    clockMissing = true;
-                    console.warn(
-                        "[GlassDock] Reduce Motion: `--spring-dock-exit-duration` and `--exit-curve` " +
-                            "do not resolve where the dock is mounted, so its run moves in one frame. " +
-                            "Load glass-ui's stylesheet in the dock's document or shadow root.",
-                    );
-                }
-                write(1);
-                land();
-                return;
-            }
-            stopClock = runExitClock(clock, write, land);
-            return;
+        if (carry) carry.aim(to, land);
+        else {
+            writeScroll(run, to);
+            land();
         }
-        // The spring writes a 0→1 progress; the position is the lerp. A glide that
-        // arrives mid-glide re-bases it from its live velocity.
-        glide.playTo(0, 1, { onFrame: write, onSettle: land });
     }
 
     /** A reach asked while a finger or a button held the run, with its own terms: it runs
@@ -526,6 +518,15 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     }
 
     function onScroll(): void {
+        const run = runEl.value;
+        if (run && focusSeat && performance.now() - focusAt < 100 && engineScroll(run)) {
+            const seat = focusSeat;
+            focusSeat = null;
+            reach(seat, focusRing);
+            return;
+        }
+        // Every other scroll (the carrier's travel, a hand's, a wheel's) is where the run stands.
+        if (run) seenPos = scrollPos(run);
         if (settling && !holding()) settleSoon();
     }
 
@@ -567,13 +568,12 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         glideTowards(run, seat);
     }
 
-    /** The seat that holds the run's destination, or null. */
+    /** The seat that holds the run's destination, or null. W-I.8 RU-239: one predicate,
+     *  `openIndexOf`'s (a child of the run that is or holds a rendered `aria-current`), read
+     *  by the tab stop and the centring as by the mark. */
     function currentSeatOf(run: HTMLElement): HTMLElement | null {
-        for (const el of run.querySelectorAll<HTMLElement>(CURRENT)) {
-            if (el.getClientRects().length === 0) continue;
-            return seatHolding(run, el) ?? null;
-        }
-        return null;
+        const seats = seatsOf(run);
+        return seats[openIndexOf(seats)] ?? null;
     }
 
     /** The current seat last brought to the centre, and the run's posture at its last read. */
@@ -613,7 +613,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             if (end - start > (vertical() ? run.clientHeight : run.clientWidth)) {
                 if (!glides) {
                     stopGlide();
-                    writeScroll(run, 0);
+                    seatAt(run, 0);
                 }
                 return;
             }
@@ -624,7 +624,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             return;
         }
         stopGlide();
-        writeScroll(run, centreFor(run, target));
+        seatAt(run, centreFor(run, target));
     }
 
     /**
@@ -640,7 +640,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const seat = currentSeatOf(run);
         if (!seat) return;
         const to = centreFor(run, seat);
-        if (Math.abs(to - scrollPos(run)) >= 0.5) writeScroll(run, to);
+        if (Math.abs(to - scrollPos(run)) >= 0.5) seatAt(run, to);
     }
 
     /**
@@ -708,7 +708,14 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             if (asked.always) settling = false;
             reach(asked.seat, asked.ring, asked.always, true);
         }
-        if (settling && !glideSeat) settleSoon();
+        // W-I.8 RU-239: a hand that stopped a glide and lifted without moving the run rests
+        // it on the seat it reached (above) or on its current seat's rest, never on a third
+        // seat; a swipe is the reader's scroll and settles on the nearest seat.
+        if (settling && !glideSeat && !moved && currentSeatOf(run)) {
+            settling = false;
+            window.clearTimeout(settleTimer);
+            centreCurrent(true);
+        } else if (settling && !glideSeat) settleSoon();
         else if (glideSeat === null) holdSnap(run, false);
     }
 
@@ -929,7 +936,31 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         if (!run) return;
         const ring = event.type === "focusin" && (event.target as Element).matches?.(":focus-visible") === true;
         const seat = seatHolding(run, event.target as Node);
-        if (seat) reach(seat, ring);
+        if (!seat) return;
+        if (event.type === "focusin") {
+            focusSeat = seat;
+            focusRing = ring;
+            focusAt = performance.now();
+            engineScroll(run);
+        }
+        reach(seat, ring);
+    }
+
+    /**
+     * W-I.8 RU-239: THE ENGINE'S FOCUS SCROLL IS A RETARGET. A focus that moves onto a seat
+     * the port hides scrolls the run in the engine, in one frame, before script answers
+     * (Chromium); that is a write the carrier did not make. Read at the focus and at the
+     * scroll it sends, it is taken back to where the run stood, and the reach the focus
+     * asks glides from there.
+     */
+    let focusSeat: HTMLElement | null = null;
+    let focusRing = false;
+    let focusAt = -Infinity;
+    function engineScroll(run: HTMLElement): boolean {
+        if (glideSeat || holding() || settling || !open || !isPort(run)) return false;
+        if (Math.abs(scrollPos(run) - seenPos) <= 0.5) return false;
+        seatAt(run, seenPos);
+        return true;
     }
 
     /**
@@ -1128,5 +1159,5 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     // a tab order that now reads across the wrong axis.
     watch(orientation, () => syncRoving());
 
-    return { reach, syncRoving, toolbar, controls, restingScroll, halt: stopGlide };
+    return { reach, syncRoving, toolbar, controls, restingScroll, halt: dropGlide };
 }
