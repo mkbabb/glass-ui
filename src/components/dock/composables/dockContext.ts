@@ -4,6 +4,7 @@ import {
     provide,
     type ComputedRef,
     type InjectionKey,
+    type Ref,
 } from "vue";
 import { createStrictContext } from "../../../composables/context";
 import { DOCK_CONTEXT_LABEL } from "../constants";
@@ -77,6 +78,13 @@ const ctx = createStrictContext<DockContext>(
 );
 
 export const { KEY: DOCK_CONTEXT_KEY } = ctx;
+
+/**
+ * W-I.8 RU-205: the run's control count, handed to the controls preset that wraps a dock
+ * (`<ControlsDock>` provides the ref, `<GlassDock>` writes it). An internal channel: not
+ * exported from the package, and no part of GlassDock's exposed surface.
+ */
+export const DOCK_CONTROL_COUNT_KEY: InjectionKey<Ref<number>> = Symbol("glass-dock-control-count");
 
 export function provideDockContext(context: DockContext): void {
     ctx.provide(context);

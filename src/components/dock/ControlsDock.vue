@@ -3,10 +3,11 @@
 // controls, a figure's filters, a canvas's tools, a code pane's actions, the theme seat.
 // It renders one GlassDock and adds nothing to the DOM. Its run is plain (no scroll, no
 // snap, no scroll timeline) and has no current page, so no open seat and no mark.
-import { Comment, Fragment, Text, useAttrs, useTemplateRef, watchEffect, type Slots, type VNode } from "vue";
+import { Comment, Fragment, Text, provide, ref, useAttrs, watchEffect, type Slots, type VNode } from "vue";
 import GlassDock from "./GlassDock.vue";
 import DockSeparator from "./DockSeparator.vue";
 import type { DockCollapse } from "./composables/useDockShellProps";
+import { DOCK_CONTROL_COUNT_KEY } from "./composables/dockContext";
 
 defineOptions({ inheritAttrs: false });
 
@@ -30,10 +31,12 @@ const attrs = useAttrs();
    say) grows it by R-5, and from then it folds.
    What counts is a control: any child of the run, a glass seat or not (a slider, a
    consumer's own element), a DockSeparator aside. Once the dock is mounted the count is
-   the run's own (GlassDock's `controlCount`, which includes contributed controls);
+   the run's own (GlassDock writes it to the internal channel, W-I.8 RU-205, and it includes
+   contributed controls);
    before that, on the server included, it is the authored slot's, so a one-control dock
    never paints its folded glyph first. Nothing is looked up in the DOM. */
-const dockRef = useTemplateRef<{ controlCount?: number }>("dockRef");
+const controlCount = ref(0);
+provide(DOCK_CONTROL_COUNT_KEY, controlCount);
 function authored(nodes: VNode[]): number {
     let n = 0;
     for (const v of nodes) {
@@ -49,21 +52,20 @@ function authored(nodes: VNode[]): number {
    them behind one seat's menu. */
 if (import.meta.env.DEV) {
     watchEffect(() => {
-        const n = dockRef.value?.controlCount ?? 0;
+        const n = controlCount.value;
         if (n > 6) console.warn(`[glass-ui] ControlsDock "${props.label}" holds ${n} controls; it holds six. Group the rest behind one seat's menu.`);
     });
 }
 /* Called from the template, so the slot is read inside render. */
 function collapseFor(slots: Slots): DockCollapse {
-    const mounted = dockRef.value?.controlCount;
-    const count = mounted !== undefined && mounted > 0 ? mounted : authored(slots.default?.() ?? []);
+    const mounted = controlCount.value;
+    const count = mounted > 0 ? mounted : authored(slots.default?.() ?? []);
     return count === 1 ? false : "closed";
 }
 </script>
 
 <template>
     <GlassDock
-        ref="dockRef"
         v-bind="attrs"
         class="controls-dock"
         data-preset="controls"

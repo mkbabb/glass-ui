@@ -10,6 +10,7 @@
 // the dock's trailing end into a plate of their own on the dock's own scalar, and are
 // hidden in the dock while it is folded.
 import {
+    inject,
     computed,
     nextTick,
     onBeforeUnmount,
@@ -35,7 +36,7 @@ import { FOCUSABLE_SELECTOR, deepActive } from "../_shared/focus";
 import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import { useGlassBackdropLuminance } from "../../composables/glass/useGlassBackdropLuminance";
 import { OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
-import { DockFace, provideDockContext } from "./composables/dockContext";
+import { DOCK_CONTROL_COUNT_KEY, DockFace, provideDockContext } from "./composables/dockContext";
 import { handFocus, handingFocus, useDockState } from "./composables/useDockState";
 import { useDockBody } from "./composables/useDockBody";
 import { dockRegistry, regionWanted } from "./composables/dockRegistry";
@@ -678,6 +679,11 @@ function onGraspReleaseEnd(event: TransitionEvent): void {
     if (event.propertyName === "opacity" && !graspHeld.value) grasping.value = false;
 }
 
+/* W-I.8 RU-205: how many controls the run holds (R-12; `useDockRun`'s `controls`), written
+   to the controls preset that wraps this dock through an internal channel, never exposed. */
+const controlCountOut = inject(DOCK_CONTROL_COUNT_KEY, null);
+if (controlCountOut) watch(controlCount, (n) => (controlCountOut.value = n), { immediate: true });
+
 defineExpose({
     expanded,
     isPinned,
@@ -688,8 +694,6 @@ defineExpose({
     collapse,
     keepOpen,
     release,
-    /** How many controls the run holds (W-I.8 R-12; `useDockRun`'s `controls`). */
-    controlCount,
 });
 </script>
 
