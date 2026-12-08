@@ -112,6 +112,7 @@ const cell = q.get("cell") ?? "w-std";
 // plant: `[data-expanded]` alone, as on 10.1.2).
 // MEASURE-11 H4 (RU-207): w-indscale, a SegmentedTabs mounted inside a parent scaled to 0.8, its second option current.
 const indShow = ref(false);
+const docksFixed = Number(q.get("fixed") ?? 0);
 const segScale = ref("b");
 const filmsLift = q.get("lift") === "expanded" ? "expanded" : "full";
 const films = ref<{ expanded?: unknown } | null>(null);
@@ -538,7 +539,8 @@ const stageStyle = computed(() =>
             </template>
         </GlassDock>
         <div v-if="cell === 'w-docks'" class="wi8-docks" data-testid="w-docks">
-            <GlassDock v-for="k in manyDocks" :key="k" :data-testid="`w-docks-${k}`" :aria-label="`dock ${k}`" collapse="closed">
+            <!-- MEASURE-11 H4 (RU-241 item 88): `&fixed=2` mounts the first two docks with :collapse="false" -->
+            <GlassDock v-for="k in manyDocks" :key="k" :data-testid="`w-docks-${k}`" :aria-label="`dock ${k}`" :collapse="k < docksFixed ? false : 'closed'">
                 <DockControl v-for="p in pages" :key="p.id" :aria-label="p.label"><component :is="p.icon" /></DockControl>
                 <template #collapsed>
                     <BookOpen aria-hidden="true" />

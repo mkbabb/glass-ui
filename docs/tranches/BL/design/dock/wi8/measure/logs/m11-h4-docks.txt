@@ -1,0 +1,27 @@
+applied fitmem-out - RU-130 reading: RU-54's fit memory removed (fitKey, its hit, the room's re-read)
+reverted fitmem-out
+tree clean: 698 src files equal HEAD
+fine {"cell":"fine","reasonsInTrace":true,"docks":18,"mountReads":18,"readReasons":[["mount",18]],"firstFrameLayouts":3,"firstFrameForcedUnderDock":0,"firstFrameSpanMs":15.7,"byStack":[],"allForcedAfterLoad":0,"pass":true}
+node:fs:436
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/MISSING-env DOCKS_FIXED=2 node m11/tra
+    at readFileSync (node:fs:436:20)
+    at file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/probe.mjs:87:29
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:642:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/MISSING-env DOCKS_FIXED=2 node m11/trace11.mjs 5595 fitmem-out-docks18-fixed2
+}
+
+Node.js v26.0.0
+applied fitmem-out - RU-130 reading: RU-54's fit memory removed (fitKey, its hit, the room's re-read)
+reverted fitmem-out
+tree clean: 698 src files equal HEAD
+-- side: node m11/trace11.mjs 5595 fitmem-out-docks18-fixed2 --mode docks --n 18
+fine {"cell":"fine","reasonsInTrace":true,"docks":18,"mountReads":18,"readReasons":[["mount",18]],"firstFrameLayouts":3,"firstFrameForcedUnderDock":0,"firstFrameSpanMs":13.3,"byStack":[],"allForcedAfterLoad":0,"pass":true}
+fine {"cell":"fine","reasonsInTrace":true,"docks":18,"mountReads":18,"readReasons":[["mount",18]],"firstFrameLayouts":3,"firstFrameForcedUnderDock":0,"firstFrameSpanMs":13.3,"byStack":[],"allForcedAfterLoad":0,"pass":true}
