@@ -32,6 +32,13 @@
 //          from the pick, the listbox's box; its move in the first exit frame against its last open one (bound 0.5 px).
 //   popnb  RU-241 item 198: w-trigr-h at 1440 and 390, the run's menu and then the start Select opened by a click: every
 //          other seat of the dock per frame for 700 ms from the click, against its box before (bound 0.5 px).
+//   indscale RU-207: w-indscale, a SegmentedTabs mounted (by a button) inside a parent scaled to 0.8 with its second
+//          option current: every frame for 600 ms from the mount, the indicator against its selected tab; GREEN when the
+//          first frame it shows is at its rest against the tab (0.5 px) and it moves no more (no glide from its seed).
+//   insert RU-195 (Chromium): w-rounded folded at rest; a trace (devtools.timeline with invalidation tracking) over an
+//          element inserted at the end of the body, then one in the page's stage, two frames each: every style
+//          invalidation the trace names, counted where its node is the dock's (a node name with "dock"), and the
+//          UpdateLayoutTree events' element counts. GREEN when no invalidation lands under the dock.
 //   vpane  RU-228: w-vpane (a vertical dock whose open face holds an 80 px pane centred on its cross axis), opened by a
 //          hover and folded by a press outside, at 1440: per frame the pane's cross start (its left) and its block
 //          start while it shows (opacity over 0.1); its move in the fold's first frame (bound 0.5 px; a position clause).
@@ -71,7 +78,7 @@ const pw = require("playwright");
 const a = process.argv.slice(2);
 const [port, tag] = a;
 const engine = a.includes("--engine") ? a[a.indexOf("--engine") + 1] : "chromium";
-const only = a.includes("--only") ? a[a.indexOf("--only") + 1].split(",") : ["conc", "glyph", "o427", "rail", "xfout", "ringd", "hc1", "hasym", "indic", "gregg", "toolbar", "vpane", "writes", "films", "selexit", "popnb"];
+const only = a.includes("--only") ? a[a.indexOf("--only") + 1].split(",") : ["conc", "glyph", "o427", "rail", "xfout", "ringd", "hc1", "hasym", "indic", "gregg", "toolbar", "vpane", "writes", "films", "selexit", "popnb", "indscale", "insert"];
 const extra = a.includes("--q") ? a[a.indexOf("--q") + 1] : "";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const U = (c, x = "") => `http://127.0.0.1:${port}/?c=dock-wi8&cell=${c}${x}${extra}`;
@@ -533,6 +540,36 @@ try {
                 out.popnb.push({ w, opener, seats: before.length, move: +mv.toFixed(2), ok: mv <= 0.5 });
                 log(`popnb ${w} ${opener}: the dock's ${before.length} other seats move at most ${mv.toFixed(2)} px over ${fr.length} frames -> ${mv <= 0.5 ? "pass" : "FAIL"}`);
             } catch (err) { out.popnb.push({ w, opener, error: String(err).slice(0, 200) }); log(`popnb ${w} ${opener}: not read (${String(err).slice(0, 160)})`); } finally { await c.close(); }
+        }
+    }
+    if (only.includes("indscale")) {
+        const [c, p] = await ctx();
+        try {
+            await load(p, U("w-indscale"), "[data-testid=w-indscale]");
+            const FR = () => new Promise((res) => { const rows = [], t0 = performance.now(); const tick = () => { const ind = document.querySelector("[data-testid=w-indscale] .segmented-indicator"); const tab = document.querySelector("[data-testid=w-indscale] .segmented-tab[data-active]"); if (ind && tab) { const a = ind.getBoundingClientRect(), b = tab.getBoundingClientRect(); let op = 1; for (let n = ind; n; n = n.parentElement) op *= +getComputedStyle(n).opacity; rows.push({ t: +(performance.now() - t0).toFixed(1), dx: +(a.left - b.left).toFixed(2), dw: +(a.width - b.width).toFixed(2), w: +a.width.toFixed(2), op: +op.toFixed(3) }); } if (performance.now() - t0 < 600) requestAnimationFrame(tick); else res(rows); }; requestAnimationFrame(tick); });
+            const fP = p.evaluate(FR); await p.click("[data-testid=w-indscale-toggle]"); const fr = await fP;
+            const shown = fr.filter((f) => f.op > 0.1 && f.w > 0.5); const rest = fr.at(-1);
+            const moves = shown.filter((f) => Math.abs(f.dx - rest.dx) > 0.5 || Math.abs(f.dw - rest.dw) > 0.5);
+            out.indscale = { frames: fr.length, shown: shown.length, first: shown[0] ?? null, rest, moving: moves.length, ok: !!shown[0] && moves.length === 0 };
+            log(`indscale w-indscale: the indicator shows on ${shown.length} frames, first ${shown[0] ? `dx ${shown[0].dx} dw ${shown[0].dw}` : "-"}, rest dx ${rest?.dx} dw ${rest?.dw}; ${moves.length} shown frames off its rest -> ${out.indscale.ok ? "pass" : "FAIL"}`);
+        } finally { await c.close(); }
+    }
+    if (only.includes("insert") && engine === "chromium") {
+        out.insert = [];
+        for (const where of ["body", "[data-testid=wi8-stage]"]) {
+            const [c, p] = await ctx();
+            try {
+                const sel = "[data-testid=w-rounded]"; await load(p, U("w-rounded"), sel); await sleep(600);
+                await browser.startTracing(p, { categories: ["devtools.timeline", "disabled-by-default-devtools.timeline", "disabled-by-default-devtools.timeline.invalidationTracking"] });
+                await p.evaluate((w) => new Promise((ok) => { const n = document.createElement("div"); n.textContent = "inserted"; (document.querySelector(w) ?? document.body).appendChild(n); requestAnimationFrame(() => requestAnimationFrame(ok)); }), where);
+                const ev = JSON.parse((await browser.stopTracing()).toString()).traceEvents ?? [];
+                const inv = ev.filter((e) => /Invalidation/.test(e.name) && e.args?.data?.nodeName);
+                const dockInv = inv.filter((e) => /dock/i.test(e.args.data.nodeName));
+                const ult = ev.filter((e) => e.name === "UpdateLayoutTree" && e.args?.elementCount != null);
+                const r = { where, invalidations: inv.length, underDock: dockInv.length, names: [...new Set(dockInv.map((e) => `${e.name.replace("InvalidationTracking", "")}: ${e.args.data.reason ?? ""} ${e.args.data.nodeName.slice(0, 40)}`))].slice(0, 6), elements: ult.map((e) => e.args.elementCount), ok: dockInv.length === 0 };
+                out.insert.push(r);
+                log(`insert w-rounded, an element appended to ${where}: ${inv.length} style invalidations traced, ${dockInv.length} on the dock's nodes${dockInv.length ? ` (${r.names.join(" | ")})` : ""}; UpdateLayoutTree element counts ${JSON.stringify(r.elements.slice(0, 8))} -> ${r.ok ? "pass" : "FAIL"}`);
+            } finally { await c.close(); }
         }
     }
 } finally {

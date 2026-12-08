@@ -110,6 +110,9 @@ const cell = q.get("cell") ?? "w-std";
 // MEASURE-11 H4 (RU-193): w-films, atlas's figure head row (u/o73-int1-atlas ChartFrame.css :105-135, :436-478,
 // PlateDock.vue :438-470): the lift keyed on `[data-expanded]` or a running open/close morph (`&lift=expanded`, the
 // plant: `[data-expanded]` alone, as on 10.1.2).
+// MEASURE-11 H4 (RU-207): w-indscale, a SegmentedTabs mounted inside a parent scaled to 0.8, its second option current.
+const indShow = ref(false);
+const segScale = ref("b");
 const filmsLift = q.get("lift") === "expanded" ? "expanded" : "full";
 const films = ref<{ expanded?: unknown } | null>(null);
 // atlas's seat keeps the rest box (PlateDock.vue's `seatStyle`): the tools box is held at the folded dock's box
@@ -1369,6 +1372,13 @@ const stageStyle = computed(() =>
                 <Layers aria-hidden="true" />
             </template>
         </GlassDock>
+        <!-- MEASURE-11 H4 (RU-207): w-indscale, 11.2.0's first placement under a scaled parent -->
+        <div v-if="cell === 'w-indscale'" data-testid="w-indscale">
+            <button type="button" data-testid="w-indscale-toggle" @click="indShow = !indShow">show</button>
+            <div style="transform: scale(0.8); transform-origin: 0 0; margin: 24px">
+                <SegmentedTabs v-if="indShow" v-model="segScale" aria-label="Scaled" :options="[{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }, { value: 'c', label: 'Gamma' }]" data-testid="w-indscale-seg" />
+            </div>
+        </div>
         <!-- MEASURE-11 H4 (RU-193): w-films, atlas's figure head row in the films' form (see the script) -->
         <div v-if="cell === 'w-films'" class="m11-films" :data-lift="filmsLift" data-testid="w-films-plate">
             <div class="m11-films__controls" data-testid="w-films-row">

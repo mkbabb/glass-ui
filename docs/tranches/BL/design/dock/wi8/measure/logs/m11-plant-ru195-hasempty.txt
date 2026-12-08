@@ -1,0 +1,6 @@
+applied ru195-hasempty - RU-195 plant: one :has(:empty) rule back over the folded dock's layers (v11.1.1 morph.css:277's selector)
+reverted ru195-hasempty
+tree clean: 698 src files equal HEAD
+-- side: node m11/cells11.mjs 5595 m11-plant-ru195-hasempty --engine chromium --only insert
+insert w-rounded, an element appended to body: 12 style invalidations traced, 0 on the dock's nodes; UpdateLayoutTree element counts [4] -> pass
+insert w-rounded, an element appended to [data-testid=wi8-stage]: 21 style invalidations traced, 13 on the dock's nodes (ScheduleStyle:  DIV class='glass-dock horizontal shape-r | StyleInvalidator: Invalidation set invalidates self DIV class='glass-dock horizontal shape-r | StyleRecalc: Related style rule DIV class='glass-dock horizontal shape-r | StyleRecalc: Affected by :has() DIV class='glass-d

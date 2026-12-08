@@ -89,6 +89,12 @@ add("diag-indic", "H5 diagnostic: the indicator's landing conditions (!placed, !
     [("src/composables/motion/morph/useSelectionIndicator.ts", "        if (!placed || !inView || landing) {\n",
       "        if (!placed || !inView || landing) {\n            ((globalThis as unknown as { __indic?: unknown[] }).__indic ??= []).push({ t: performance.now(), notPlaced: !placed, notInView: !inView, landing });\n")])
 
+# H4 (RU-195's insertion cell): one `:has(:empty)` rule back (v11.1.1's `morph.css:277` form), with a declaration that
+# paints nothing, so an insertion anywhere can invalidate the dock's style again.
+add("ru195-hasempty", "RU-195 plant: one :has(:empty) rule back over the folded dock's layers (v11.1.1 morph.css:277's selector)",
+    [(D + "styles/morph.css", "    .glass-dock .dock-layer--summary {\n        min-width: auto;",
+      "    .glass-dock.collapsed:has(.dock-layer--summary:empty) > .dock-controls > .dock-layers {\n        --m11-plant-hasempty: 1;\n    }\n    .glass-dock .dock-layer--summary {\n        min-width: auto;")])
+
 if __name__ == "__main__":
     tree, name, act = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "list")
     if act == "list" or name == "-":
