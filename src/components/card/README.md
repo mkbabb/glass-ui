@@ -16,9 +16,22 @@ The default plate (`glass-resting`, like `glass-wash`, `glass-quiet` and `glass-
 `contain: paint`. That clips the Card's children and pseudo-elements to its rounded padding
 box, and leaves the Card's own border, `border-image` and shadow unclipped. So a frame drawn
 by `border-image-outset` on the Card itself draws outward, and one drawn by a child is cut
-at the Card's edge. The `floating` and `overlay` plates do not clip.
+at the Card's edge. The `tier="floating"` and `tier="overlay"` plates do not clip.
 
 ## The title's size
 
 `CardTitle` reads `--type-card-title`, √φ above the body (`calc(var(--type-body) * 1.272)`,
 about 24 px at 1440). Set it on `:root` for every Card, or on one Card for its title alone.
+
+## The room's corner
+
+A Card that floats over the page, such as a tray at the screen's foot or a panel over a
+canvas, sets `corner="room"`. Its corner is then 24 px (`--radius-3xl`), the corner a Dialog
+and a Sheet have. The Card publishes it as `--radius-ctx`, with its padding as
+`--radius-inset`, so whatever reads that pair inside it follows. `corner` sets the corner
+only: the plate's material is still `tier`'s, so `tier="floating"` and `corner="room"` are
+two choices, and a Card may take either or both.
+
+```vue
+<Card corner="room" tier="floating" size="sm">…</Card>
+```

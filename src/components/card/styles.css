@@ -40,6 +40,15 @@
         color: var(--card-foreground);
     }
 
+    /* The room's corner, the rung Dialog and Sheet read (theme/radius.css). It is
+       published on the relay, as the Dialog publishes its own, so the plate's clip and a
+       nested surface that derives its corner from `--radius-ctx` follow it. */
+    .card[data-corner="room"] {
+        --radius-ctx: var(--radius-3xl); /* 24 */
+        --radius-inset: var(--card-pad);
+        border-radius: var(--radius-ctx);
+    }
+
     .card[data-size="sm"] {
         --card-pad: var(--space-atom); /* 8 */
         --card-gap: var(--space-residue); /* 4 */

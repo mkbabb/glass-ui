@@ -1,4 +1,4 @@
-export { default as Card, type CardProps, type CardSize } from "./Card.vue";
+export { default as Card, type CardCorner, type CardProps, type CardSize } from "./Card.vue";
 export { default as CardHeader } from "./CardHeader.vue";
 export { default as CardTitle } from "./CardTitle.vue";
 export { default as CardDescription } from "./CardDescription.vue";
