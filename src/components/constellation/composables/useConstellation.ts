@@ -129,11 +129,14 @@ export function useConstellation(
     const gravityWell = () =>
         props.gravityWell || (routePointer ? { ...ROUTE_WELL_OVERRIDE } : false);
 
-    const rng = computed<() => number>(() => {
+    // A seeded field draws from a generator made from its seed, fresh at each seeding, so a
+    // field replaced by a live change of count or seed is the one a load with those props shows.
+    const seeded = (): (() => number) => {
         const seed = props.seed;
         if (seed === undefined) return Math.random;
         return mulberry32(typeof seed === "string" ? hashString(seed) : seed);
-    });
+    };
+    let rng = seeded();
 
     const urlFreeze = (): boolean =>
         typeof window !== "undefined" &&
@@ -190,17 +193,44 @@ export function useConstellation(
         }
     }
 
-    // A behaviour prop changes the running field in place. The nodes keep their places;
-    // a well that leaves lets its pull ease off before it goes.
+    // A behaviour prop changes the running field in place, on a change of its value: a parent
+    // that re-renders with equal objects changes nothing. The nodes keep their places, a pin's
+    // drift keeps its anchor and its leg, and a well that leaves lets its pull ease off before
+    // it goes.
     let wellLeaving = false;
+    const valueOf = (value: unknown): string => JSON.stringify(value ?? false);
     watch(
-        () => [props.wander, props.gravityWell, props.pinned, props.pinnedDrift, props.warpAutoRelease],
-        () => {
+        [
+            () => valueOf(props.wander),
+            () => valueOf(props.gravityWell),
+            () => valueOf(props.pinned),
+            () => valueOf(props.pinnedDrift),
+            () => valueOf(props.warpAutoRelease),
+        ],
+        ([, , pinned, drift], [, , wasPinned, wasDrift]) => {
             const next = behaviour();
             wanderOverride = next.wanderOverride;
             wellOverride = next.wellOverride;
-            field.pinnedIndex = next.field.pinnedIndex;
-            field.pinnedDrift = next.field.pinnedDrift;
+            const live = field.pinnedDrift;
+            const nextDrift = next.field.pinnedDrift;
+            if (drift !== wasDrift) {
+                // New numbers ride the drift that is running; only turning it on or off
+                // replaces it.
+                if (live && nextDrift) {
+                    live.wanderFrac = nextDrift.wanderFrac;
+                    live.durMs = nextDrift.durMs;
+                    live.minIdle = nextDrift.minIdle;
+                    live.jitter = nextDrift.jitter;
+                } else field.pinnedDrift = nextDrift;
+            }
+            if (pinned !== wasPinned) {
+                // A new pin takes its drift's anchor where it stands.
+                field.pinnedIndex = next.field.pinnedIndex;
+                if (field.pinnedDrift) {
+                    field.pinnedDrift.nextAt = -1;
+                    field.pinnedDrift.legStart = -1;
+                }
+            }
             field.warpAutoRelease = next.field.warpAutoRelease;
             field.wander = field.wander && next.field.wander ? field.wander : next.field.wander;
             if (next.field.well) {
@@ -215,7 +245,6 @@ export function useConstellation(
             layerInteraction();
             handle?.wake();
         },
-        { deep: true },
     );
 
     // A frozen field paints one still frame and parks; thawed, it runs on unless paused.
@@ -408,7 +437,7 @@ export function useConstellation(
                         if (field.nodes.length) {
                             refitField(field, previousWidth, previousHeight);
                         } else {
-                            field.nodes = seedField(rng.value, count(), w, h, speed);
+                            field.nodes = seedField(rng, count(), w, h, speed);
                             field.warp.x = w / 2;
                             field.warp.y = h / 2;
                         }
@@ -444,7 +473,8 @@ export function useConstellation(
                     ceilingDrawn = approach(ceilingDrawn, ceiling(), share, PRESENCE_EPSILON);
                     if (replaceQueued && presence <= PRESENCE_EPSILON) {
                         replaceQueued = false;
-                        field.nodes = seedField(rng.value, count(), w, h, speed);
+                        rng = seeded();
+                        field.nodes = seedField(rng, count(), w, h, speed);
                         field.focalIndex = -1;
                         field.warp.targetIdx = -1;
                         field.warp.x = w / 2;
@@ -516,7 +546,7 @@ export function useConstellation(
                             livePointer,
                             dt,
                             now,
-                            rng.value,
+                            rng,
                             velocity,
                         );
 

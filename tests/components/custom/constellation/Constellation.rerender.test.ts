@@ -1,0 +1,170 @@
+// A parent that re-renders a Constellation with equal behaviour objects changes nothing in the
+// running field: a pinned node's drift runs on with its anchor and its leg, and a pin set by
+// `pinNode` stays. A site's stage that passes `pinnedDrift` and `wander` as inline objects
+// re-renders on every live control. And a seeded field replaced by a live change of count is
+// the field a load with that count shows. On the real Canvas2D substrate and lifecycle.
+import { mount } from "@vue/test-utils";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import Constellation from "@glass/components/constellation/Constellation.vue";
+
+let clock = 1000;
+let queue: Array<[number, FrameRequestCallback]> = [];
+function frame(): void {
+    clock += 16;
+    for (const [, cb] of queue.splice(0)) cb(clock);
+}
+
+beforeEach(() => {
+    clock = 1000;
+    queue = [];
+    vi.spyOn(performance, "now").mockImplementation(() => clock);
+    let id = 0;
+    vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => (queue.push([++id, cb]), id));
+    vi.stubGlobal("cancelAnimationFrame", (h: number) => {
+        queue = queue.filter(([i]) => i !== h);
+    });
+    vi.stubGlobal("IntersectionObserver", undefined);
+    vi.stubGlobal("ResizeObserver", undefined);
+    const media = (q: string) => ({
+        matches: false,
+        media: q,
+        addEventListener() {},
+        removeEventListener() {},
+        addListener() {},
+        removeListener() {},
+    });
+    vi.stubGlobal("matchMedia", media);
+    window.matchMedia = media as never;
+    const ctx = new Proxy({ globalAlpha: 1 } as Record<string | symbol, unknown>, {
+        get(t, k) {
+            if (k in t) return t[k];
+            if (k === "canvas") return undefined;
+            return () => ({ addColorStop() {} });
+        },
+        set(t, k, v) {
+            t[k] = v;
+            return true;
+        },
+    });
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation((() => ctx) as never);
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+        () =>
+            ({ x: 0, y: 0, left: 0, top: 0, right: 800, bottom: 400, width: 800, height: 400, toJSON() {} }) as DOMRect,
+    );
+});
+afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+});
+
+type Drift = { legStart: number; anchorX: number; anchorY: number };
+type Field = { nodes: { x: number; y: number }[]; pinnedIndex: number; pinnedDrift?: Drift };
+type Vm = { field: Field; pinNode(i: number): void };
+const DRIFT = { wanderFrac: 0.16, durMs: 2400, minIdle: 1200, jitter: 800 };
+const WANDER = { minIdle: 1400, jitter: 600 };
+
+/** A pinned field well into a drift leg; then the parent re-renders, handing it equal
+ *  objects or only a new ceiling, and the pinned node is read for 20 frames. */
+async function pinnedRun(equalObjects: boolean) {
+    const w = mount(Constellation, {
+        props: { seed: "glass-ui", count: 24, pointerReactive: false, pinned: true, pinnedDrift: { ...DRIFT }, wander: { ...WANDER } },
+        attachTo: document.body,
+    });
+    const vm = w.vm as unknown as Vm;
+    for (let guard = 0; !((vm.field.pinnedDrift?.legStart ?? -1) >= 0) && guard < 400; guard++) frame();
+    for (let i = 0; i < 40; i++) frame();
+    const pin = () => vm.field.nodes[0]!;
+    const drift = vm.field.pinnedDrift!;
+    const leg = drift.legStart;
+    const anchor = { x: drift.anchorX, y: drift.anchorY };
+    await w.setProps(
+        equalObjects
+            ? { pinnedDrift: { ...DRIFT }, wander: { ...WANDER }, opacityCeiling: 0.9 }
+            : { opacityCeiling: 0.9 },
+    );
+    let moved = 0;
+    let last = { x: pin().x, y: pin().y };
+    for (let i = 0; i < 20; i++) {
+        frame();
+        moved += Math.hypot(pin().x - last.x, pin().y - last.y);
+        last = { x: pin().x, y: pin().y };
+    }
+    const now = vm.field.pinnedDrift!;
+    const out = {
+        moved,
+        sameDrift: now === drift,
+        sameLeg: now.legStart === leg,
+        anchorMoved: Math.hypot(now.anchorX - anchor.x, now.anchorY - anchor.y),
+    };
+    w.unmount();
+    return out;
+}
+
+it("a pinned node's drift runs on through a re-render with equal objects, its anchor and leg kept", async () => {
+    const control = await pinnedRun(false);
+    queue = [];
+    const rerendered = await pinnedRun(true);
+    expect(control.moved).toBeGreaterThan(5);
+    expect(rerendered.moved).toBeGreaterThan(control.moved * 0.9);
+    expect(rerendered.sameDrift).toBe(true);
+    expect(rerendered.sameLeg).toBe(true);
+    expect(rerendered.anchorMoved).toBe(0);
+});
+
+it("new drift numbers ride the running drift, its anchor kept", async () => {
+    const w = mount(Constellation, {
+        props: { seed: "glass-ui", count: 24, pointerReactive: false, pinned: true, pinnedDrift: { ...DRIFT } },
+        attachTo: document.body,
+    });
+    const vm = w.vm as unknown as Vm & { field: Field & { pinnedDrift: Drift & { durMs: number } } };
+    for (let guard = 0; !(vm.field.pinnedDrift.legStart >= 0) && guard < 400; guard++) frame();
+    const drift = vm.field.pinnedDrift;
+    const anchor = { x: drift.anchorX, y: drift.anchorY };
+    await w.setProps({ pinnedDrift: { ...DRIFT, durMs: 3600 } });
+    frame();
+    expect(vm.field.pinnedDrift).toBe(drift);
+    expect(drift.durMs).toBe(3600);
+    expect({ x: drift.anchorX, y: drift.anchorY }).toEqual(anchor);
+    w.unmount();
+});
+
+it("a pin set by pinNode stays through a re-render with equal objects, and a new pinned moves it", async () => {
+    const w = mount(Constellation, {
+        props: { seed: "glass-ui", count: 24, pointerReactive: false, pinned: true, pinnedDrift: { ...DRIFT } },
+        attachTo: document.body,
+    });
+    const vm = w.vm as unknown as Vm;
+    for (let i = 0; i < 10; i++) frame();
+    vm.pinNode(7);
+    for (let i = 0; i < 5; i++) frame();
+    await w.setProps({ pinnedDrift: { ...DRIFT }, opacityCeiling: 0.9 });
+    frame();
+    expect(vm.field.pinnedIndex).toBe(7);
+    await w.setProps({ pinned: 3 });
+    frame();
+    expect(vm.field.pinnedIndex).toBe(3);
+    w.unmount();
+});
+
+it("a seeded field replaced by a live change of count is the field a load with that count shows", async () => {
+    const at = (vm: Vm) => vm.field.nodes.map((n) => [+n.x.toFixed(3), +n.y.toFixed(3)]);
+    const live = mount(Constellation, {
+        props: { seed: "s", count: 24, pointerReactive: false, freeze: true },
+        attachTo: document.body,
+    });
+    for (let i = 0; i < 5; i++) frame();
+    await live.setProps({ count: 40 });
+    for (let i = 0; i < 200; i++) frame();
+    const replaced = at(live.vm as unknown as Vm);
+    live.unmount();
+    queue = [];
+    const fresh = mount(Constellation, {
+        props: { seed: "s", count: 40, pointerReactive: false, freeze: true },
+        attachTo: document.body,
+    });
+    for (let i = 0; i < 5; i++) frame();
+    const loaded = at(fresh.vm as unknown as Vm);
+    fresh.unmount();
+    expect(replaced).toHaveLength(40);
+    expect(replaced).toEqual(loaded);
+});

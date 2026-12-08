@@ -393,7 +393,8 @@ export function createCanvasLifecycle(
         reducedMotion = next;
         if (next) {
             cancelAnimationFrame(raf);
-            park();
+            // A pause still easing when the preference turns hands its change to held frames.
+            parkHolding();
             if (!suspended.has("manual")) holdRate(1);
             if (armed && isRunning() && hooks) tick();
         } else {
