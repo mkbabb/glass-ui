@@ -44,6 +44,7 @@ const row: RankedRow = {
     el: shallowRef(),
     text: shallowRef(props.textValue ?? ""),
     group: inject(COMMAND_GROUP, null),
+    leave: shallowRef(false),
 };
 const drawn = shallowRef("");
 function read(): void {
@@ -60,13 +61,15 @@ const unmatched = computed(() => match.value === null);
 const rank = computed(() => ranker?.rank(row));
 
 /* Reka memoizes the row's vnode on its own filter state, which the palette's ranking does
- * not touch, so the rank is written on the element, not passed as an attr. */
+ * not touch, so the rank and the leave are written on the element, not passed as attrs. */
 watch(
-    [rank, row.el],
-    ([order, el]) => {
+    [rank, () => row.leave.value, row.el],
+    ([order, leaving, el]) => {
         if (!el) return;
         if (order) el.style.order = String(order);
         else el.style.removeProperty("order");
+        if (leaving) el.setAttribute("aria-hidden", "true");
+        else el.removeAttribute("aria-hidden");
     },
     { flush: "post" },
 );
@@ -107,7 +110,7 @@ function handleSelect(event: CommandSelectEvent) {
 
 <template>
     <RekaComboboxItem
-        v-show="!unmatched"
+        v-show="!unmatched || row.leave.value"
         ref="itemRef"
         v-bind="forwardedAttrs"
         data-slot="command-item"

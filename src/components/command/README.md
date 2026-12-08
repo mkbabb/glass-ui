@@ -33,8 +33,23 @@ matched text appears in the drawn text, so a `text-value` that equals the label 
 the label does, and one the row does not draw marks nothing.
 
 Ranked rows take CSS `order` inside their group (or the list), so rows outside a group
-follow the groups while a query ranks them. The arrow keys, Home and End walk the rows
-as they are drawn.
+follow the groups while a query ranks them. The arrow keys, Home and End walk the rows in
+that order: by rank within each group, the groups in the order you wrote them, also while
+the rows are still gliding to their places.
+
+When a query changes the rows, they move on the press clock: a row that stays glides from
+where it was drawn to its new place, a row that arrives fades in, a row that leaves fades
+out where it stood while the rows that stay close up under it, a group whose last row
+leaves fades out whole the same way, and the empty row fades in and out the same way. A
+list that grows eases to its new height. A list that shrinks keeps its height until what
+leaves has faded, so each fade is seen through to its end, then eases to the new one. A
+query typed mid-glide carries on from where the rows are. Under Reduce Motion nothing
+travels: a row whose place changes fades out where it was and in where it lands, a row
+that arrives or leaves fades, and a list takes its new height at once, or, when it
+shrinks, once what leaves has faded. Only what the list
+shows moves: a row scrolled out of view before and after the change takes its new state at
+once, so a long list costs what its view holds. A row or empty row fading out is hidden
+from assistive tech, and a row fading out from the keys.
 
 To filter for yourself (an async source, a server's ranking), pass `ignore-filter` to
 `Command`: every row you render shows as you wrote it. That is also the way to keep rows

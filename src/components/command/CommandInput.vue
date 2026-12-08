@@ -30,8 +30,8 @@ const forwardedAttrs = computed(() => ({
    it sits in has closed, those writes wait: the query clears when the exit has finished
    and the input leaves with the plate, and a dialog reopened before then keeps the query
    it had. */
-/* While the palette ranks a query its rows are drawn out of DOM order, so the arrow keys
-   walk them as drawn here, before reka's own walk of the DOM. */
+/* While the palette ranks a query its rows are laid out by rank, out of DOM order, so the
+   arrow keys walk them by rank here, before reka's own walk of the DOM. */
 const ranker = useCommandRanker();
 function step(event: KeyboardEvent): void {
     if (event.isComposing || !ranker?.step(event)) return;

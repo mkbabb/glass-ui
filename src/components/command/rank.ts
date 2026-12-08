@@ -5,6 +5,7 @@ import {
     nextTick,
     provide,
     shallowReactive,
+    shallowRef,
     watch,
     type ComputedRef,
     type InjectionKey,
@@ -12,6 +13,7 @@ import {
 } from "vue";
 import { injectComboboxRootContext, injectListboxRootContext } from "reka-ui";
 import { matchText } from "../../composables/search/match";
+import { useRowMotion } from "./motion";
 
 /* THE PALETTE'S RANKING. Without a host filter, Command filters and ranks its own rows
  * with the library's fuzzy matcher: a row that does not match the query is hidden and
@@ -19,9 +21,10 @@ import { matchText } from "../../composables/search/match";
  * reka and keeps its place in the host's order); the rows that match are ordered by score
  * with CSS `order`, ties in the host's order; and their matched letters are marked with
  * the CSS Custom Highlight API, so the host's row markup is never rewritten. Reka's
- * keyboard walks the DOM, so while a query ranks the rows the arrow keys walk them as
- * they are drawn (`step`). A host that filters for itself (`ignore-filter`) gets none of
- * this. */
+ * keyboard walks the DOM, so while a query ranks the rows the arrow keys walk them in the
+ * order they are laid out (`step`): by rank within each group, the groups in the host's
+ * order. The walk reads ranks and the DOM, never a box, so a row mid-glide is where its
+ * rank puts it. A host that filters for itself (`ignore-filter`) gets none of this. */
 
 export interface RankedRow {
     /** The row's element, once it has rendered. */
@@ -30,6 +33,8 @@ export interface RankedRow {
     text: ShallowRef<string>;
     /** The group it sits in, or null outside a group. */
     group: symbol | null;
+    /** True while a row the query dropped fades out where it stood (`motion.ts`). */
+    leave: ShallowRef<boolean>;
 }
 
 export interface RowMatch {
@@ -47,10 +52,12 @@ export interface CommandRanker {
     match(row: RankedRow): RowMatch | null | undefined;
     /** The row's place among the matches (1 is first); undefined while no query ranks. */
     rank(row: RankedRow): number | undefined;
-    /** How many rows of a group match. */
+    /** How many rows of a group match, or are still fading out. */
     matchedIn(group: symbol): number;
     /** Whether nothing shows: no row matches the query, or there are no rows. */
     none: ComputedRef<boolean>;
+    /** True while the empty row fades out after a query that matches (`motion.ts`). */
+    emptyLeave: ShallowRef<boolean>;
     /** Moves the highlight one step through the rows as drawn; true when it handled the key. */
     step(event: KeyboardEvent): boolean;
 }
@@ -65,16 +72,47 @@ function hostOrder(a: RankedRow, b: RankedRow): number {
     return x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
 }
 
-/** The rows a key can reach, in the order they are drawn. */
-function drawn(rows: Iterable<RankedRow>): HTMLElement[] {
-    const out: { el: HTMLElement; top: number; left: number }[] = [];
+/* The layout order, read from ranks and the DOM. The list and each group are flex columns
+ * and a ranked row's CSS `order` is its rank, so at each level from the list down an
+ * element sits by its `order` (a row's rank, 0 for anything else), then by its place among
+ * its siblings. A row's path is that pair at each level; paths compare level by level. */
+function layoutPath(el: HTMLElement, rank: number, places: Map<Element, Map<Element, number>>): number[] {
+    const path: number[] = [];
+    let node: HTMLElement | null = el;
+    let order = rank;
+    while (node && node.dataset.slot !== "command-list") {
+        const parent: HTMLElement | null = node.parentElement;
+        if (!parent) break;
+        // Each parent's children are indexed once per walk, so a long list costs one pass.
+        let place = places.get(parent);
+        if (!place) {
+            place = new Map();
+            let i = 0;
+            for (let child = parent.firstElementChild; child; child = child.nextElementSibling) place.set(child, i++);
+            places.set(parent, place);
+        }
+        path.unshift(order, place.get(node) ?? 0);
+        node = parent;
+        order = 0;
+    }
+    return path;
+}
+
+function byPath(a: number[], b: number[]): number {
+    for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return a[i]! - b[i]!;
+    return a.length - b.length;
+}
+
+/** The rows a key can reach, in the order they are laid out. */
+function laidOut(rows: Iterable<RankedRow>, rankOf: (row: RankedRow) => number): HTMLElement[] {
+    const out: { el: HTMLElement; path: number[] }[] = [];
+    const places = new Map<Element, Map<Element, number>>();
     for (const row of rows) {
         const el = row.el.value;
         if (!el || !el.isConnected || el.dataset.disabled === "") continue;
-        const box = el.getBoundingClientRect();
-        out.push({ el, top: box.top, left: box.left });
+        out.push({ el, path: layoutPath(el, rankOf(row), places) });
     }
-    out.sort((a, b) => a.top - b.top || a.left - b.left);
+    out.sort((a, b) => byPath(a.path, b.path));
     return out.map((r) => r.el);
 }
 
@@ -109,8 +147,10 @@ function createRanker(hostFilters: () => boolean): CommandRanker {
 
     const perGroup = computed(() => {
         const out = new Map<symbol, number>();
-        for (const row of ranks.value.keys()) {
-            if (row.group) out.set(row.group, (out.get(row.group) ?? 0) + 1);
+        for (const row of rows) {
+            if (row.group && (ranks.value.has(row) || row.leave.value)) {
+                out.set(row.group, (out.get(row.group) ?? 0) + 1);
+            }
         }
         return out;
     });
@@ -118,7 +158,7 @@ function createRanker(hostFilters: () => boolean): CommandRanker {
     function step(event: KeyboardEvent): boolean {
         if (!query.value || !root.open.value || !STEPS.has(event.key)) return false;
         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return false;
-        const list = drawn(ranks.value.keys());
+        const list = laidOut(ranks.value.keys(), (row) => ranks.value.get(row) ?? 0);
         if (list.length === 0) return true;
         const at = list.indexOf(listbox.highlightedElement.value as HTMLElement);
         const last = list.length - 1;
@@ -138,11 +178,18 @@ function createRanker(hostFilters: () => boolean): CommandRanker {
         return true;
     }
 
-    // A new query highlights the first row as drawn, as reka's own filter does.
+    const none = computed(() => (query.value ? ranks.value.size === 0 : rows.size === 0));
+    const emptyLeave = shallowRef(false);
+    useRowMotion(rows, query, (row) => matches.value.get(row) === null, {
+        leave: emptyLeave,
+        leaving: () => !none.value,
+    });
+
+    // A new query highlights the first row as laid out, as reka's own filter does.
     watch(query, () => {
         void nextTick(() => {
             if (!root.open.value) return;
-            const first = drawn(query.value ? ranks.value.keys() : rows)[0];
+            const first = laidOut(query.value ? ranks.value.keys() : rows, (row) => ranks.value.get(row) ?? 0)[0];
             if (first) listbox.changeHighlight(first);
         });
     });
@@ -157,7 +204,8 @@ function createRanker(hostFilters: () => boolean): CommandRanker {
         match: (row) => (query.value ? (matches.value.get(row) ?? null) : undefined),
         rank: (row) => ranks.value.get(row),
         matchedIn: (group) => perGroup.value.get(group) ?? 0,
-        none: computed(() => (query.value ? ranks.value.size === 0 : rows.size === 0)),
+        none,
+        emptyLeave,
         step,
     };
 }
