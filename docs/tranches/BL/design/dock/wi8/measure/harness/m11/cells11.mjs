@@ -23,6 +23,11 @@
 //          (CSSStyleDeclaration's setProperty and the property setters the carrier uses, wrapped by an init script)
 //          counted from the press to 1 s after, and those whose value equals the value already there counted apart,
 //          by property; and the same for 600 ms at rest after (a parked loop writes nothing).
+//   films  RU-193: w-films (atlas's figure head row, its lift as ChartFrame.css has it; `--q &lift=expanded` is the plant,
+//          the lift keyed on [data-expanded] alone) at 1440 and 390, fine, light: opened by a hover, then closed by a
+//          press outside and, opened again, by Escape. Every frame for 1300 ms from each open and each close: the key's
+//          and the figure's boxes against their rest, and the dock's seat in the row (the tools box) against its rest
+//          width. GREEN when nothing beside the dock moves (0.5 px) and the seat keeps its rest width in every frame.
 //   vpane  RU-228: w-vpane (a vertical dock whose open face holds an 80 px pane centred on its cross axis), opened by a
 //          hover and folded by a press outside, at 1440: per frame the pane's cross start (its left) and its block
 //          start while it shows (opacity over 0.1); its move in the fold's first frame (bound 0.5 px; a position clause).
@@ -62,7 +67,7 @@ const pw = require("playwright");
 const a = process.argv.slice(2);
 const [port, tag] = a;
 const engine = a.includes("--engine") ? a[a.indexOf("--engine") + 1] : "chromium";
-const only = a.includes("--only") ? a[a.indexOf("--only") + 1].split(",") : ["conc", "glyph", "o427", "rail", "xfout", "ringd", "hc1", "hasym", "indic", "gregg", "toolbar", "vpane", "writes"];
+const only = a.includes("--only") ? a[a.indexOf("--only") + 1].split(",") : ["conc", "glyph", "o427", "rail", "xfout", "ringd", "hc1", "hasym", "indic", "gregg", "toolbar", "vpane", "writes", "films"];
 const extra = a.includes("--q") ? a[a.indexOf("--q") + 1] : "";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const U = (c, x = "") => `http://127.0.0.1:${port}/?c=dock-wi8&cell=${c}${x}${extra}`;
@@ -469,6 +474,29 @@ try {
             out.writes = { fold, rest };
             log(`writes w-pill fold: ${fold.all} style writes in the fold's first second, ${fold.same} of them the value already there (${JSON.stringify(fold.by)}); at rest after it ${rest.all} writes, ${rest.same} unchanged`);
         } finally { await c.close(); }
+    }
+    if (only.includes("films")) {
+        out.films = [];
+        for (const w of [1440, 390]) {
+            const [c, p] = await ctx({ viewport: { width: w, height: 900 } });
+            try {
+                const sel = "[data-testid=w-films]";
+                await load(p, U("w-films"), sel);
+                const FR = () => new Promise((res) => { const q = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }; const rows = [], t0 = performance.now(); const tick = () => { rows.push({ t: performance.now() - t0, key: q("[data-testid=w-films-key]"), fig: q("[data-testid=w-films-figure]"), tools: q(".m11-films__tools"), lifted: getComputedStyle(document.querySelector("[data-testid=w-films-seat]")).position === "absolute", morph: document.querySelector("[data-testid=w-films]").getAttribute("data-morphing") }); if (performance.now() - t0 < 1300) requestAnimationFrame(tick); else res(rows); }; requestAnimationFrame(tick); });
+                const rest = await p.evaluate(() => { const q = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }; return { key: q("[data-testid=w-films-key]"), fig: q("[data-testid=w-films-figure]"), tools: q(".m11-films__tools") }; });
+                const judge = (phase, fr) => { let mv = 0, what = "", seat = 0; for (const f of fr) { for (const k of ["key", "fig"]) { const d = Math.max(...f[k].map((v, i) => Math.abs(v - rest[k][i]))); if (d > mv) (mv = d), (what = `${k} at ${f.t.toFixed(0)} ms`); } seat = Math.max(seat, Math.abs(f.tools[2] - rest.tools[2])); } return { phase, frames: fr.length, move: +mv.toFixed(2), what, seat: +seat.toFixed(2), liftedFrames: fr.filter((f) => f.lifted).length }; };
+                const bx = await p.locator(sel).boundingBox();
+                const phases = [];
+                let fP = p.evaluate(FR); await p.mouse.move(bx.x + bx.width / 2, bx.y + bx.height / 2); phases.push(judge("open (hover)", await fP));
+                fP = p.evaluate(FR); await p.mouse.click(4, 890); phases.push(judge("close (press outside)", await fP));
+                await sleep(400);
+                fP = p.evaluate(FR); await p.mouse.move(bx.x + bx.width / 2, bx.y + bx.height / 2); phases.push(judge("open again", await fP));
+                fP = p.evaluate(FR); await p.keyboard.press("Escape"); phases.push(judge("close (Escape)", await fP));
+                const ok = phases.every((r) => r.move <= 0.5 && r.seat <= 0.5);
+                out.films.push({ w, phases, ok });
+                log(`films ${w}${extra ? ` (${extra})` : ""}: ${phases.map((r) => `${r.phase} ${r.frames} frames, beside the dock ${r.move} px${r.what ? ` (${r.what})` : ""}, the seat ${r.seat} px off its rest width, lifted on ${r.liftedFrames}`).join(" | ")} -> ${ok ? "pass" : "FAIL"}`);
+            } finally { await c.close(); }
+        }
     }
 } finally {
     if (browser) await browser.close();

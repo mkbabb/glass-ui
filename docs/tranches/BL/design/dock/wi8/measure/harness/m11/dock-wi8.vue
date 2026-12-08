@@ -107,6 +107,22 @@ const proto = !!DockOutlet;
 
 const q = new URLSearchParams(location.search);
 const cell = q.get("cell") ?? "w-std";
+// MEASURE-11 H4 (RU-193): w-films, atlas's figure head row (u/o73-int1-atlas ChartFrame.css :105-135, :436-478,
+// PlateDock.vue :438-470): the lift keyed on `[data-expanded]` or a running open/close morph (`&lift=expanded`, the
+// plant: `[data-expanded]` alone, as on 10.1.2).
+const filmsLift = q.get("lift") === "expanded" ? "expanded" : "full";
+const films = ref<{ expanded?: unknown } | null>(null);
+// atlas's seat keeps the rest box (PlateDock.vue's `seatStyle`): the tools box is held at the folded dock's box
+const filmsTools = ref<HTMLElement | null>(null);
+const filmsSeat = ref<Record<string, string>>({});
+onMounted(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+    const r = filmsTools.value?.querySelector("[data-plate-dock]")?.getBoundingClientRect();
+    if (r) filmsSeat.value = { minInlineSize: `${r.width}px`, minBlockSize: `${r.height}px` };
+})));
+const filmsOpen = computed(() => {
+    const e = films.value?.expanded as { value?: boolean } | boolean | undefined;
+    return typeof e === "boolean" ? e : Boolean(e?.value);
+});
 const neck = q.get("neck") === "b" ? "b" : "a";
 const labelEnter = q.get("label") === "b" ? "b" : "a";
 const ground = q.get("ground") ?? "";
@@ -1353,6 +1369,26 @@ const stageStyle = computed(() =>
                 <Layers aria-hidden="true" />
             </template>
         </GlassDock>
+        <!-- MEASURE-11 H4 (RU-193): w-films, atlas's figure head row in the films' form (see the script) -->
+        <div v-if="cell === 'w-films'" class="m11-films" :data-lift="filmsLift" data-testid="w-films-plate">
+            <div class="m11-films__controls" data-testid="w-films-row">
+                <div class="m11-films__key" data-testid="w-films-key"><span>Revenue by band, 2019 to 2025</span> <a href="#src" data-testid="w-films-link">source</a></div>
+                <div ref="filmsTools" class="m11-films__tools" :style="filmsSeat">
+                    <div class="plate-dock" data-plate-dock :data-expanded="filmsOpen || undefined" data-testid="w-films-seat">
+                        <GlassDock ref="films" class="plate-dock__dock" orientation="horizontal" collapse="closed" expand-on="hover" run="plain" anchor="end" backdrop-mode="static" shape="pill" data-preset="cockpit" aria-label="Tools for the figure" data-testid="w-films">
+                            <DockControl aria-label="Table" data-testid="w-films-table"><Table2 /></DockControl>
+                            <DockControl aria-label="Filter"><Filter /></DockControl>
+                            <DockControl aria-label="Download"><Download /></DockControl>
+                            <DockControl aria-label="More"><Ellipsis /></DockControl>
+                            <template #collapsed>
+                                <SlidersHorizontal aria-hidden="true" />
+                            </template>
+                        </GlassDock>
+                    </div>
+                </div>
+            </div>
+            <div class="m11-films__figure" data-testid="w-films-figure">figure</div>
+        </div>
         <GlassDock v-if="cell === 'w-slides'" data-testid="w-slides" aria-label="deck" collapse="closed" style="--dock-control-size: 2.25rem">
             <DockControl aria-label="Previous"><SkipBack /></DockControl>
             <DockControl aria-label="Play"><Play /></DockControl>
@@ -1395,6 +1431,17 @@ const stageStyle = computed(() =>
 </template>
 
 <style>
+/* MEASURE-11 H4 (RU-193): atlas's head row and its lift, unscoped copies of ChartFrame.css's rules */
+.m11-films { container: plate / inline-size; inline-size: 100%; padding: 12px; box-sizing: border-box; }
+.m11-films__controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 1rem; min-inline-size: 0; }
+.m11-films__key { display: flex; align-items: flex-start; gap: 0.5rem; inline-size: 220px; }
+.m11-films__tools { display: flex; flex: none; align-items: center; gap: 0.75rem; margin-inline-start: auto; position: relative; min-block-size: calc(2.75rem + 0.5rem); min-inline-size: 52px; }
+.m11-films__figure { block-size: 240px; margin-block-start: 0.75rem; background: color-mix(in oklab, currentColor 6%, transparent); border-radius: 12px; }
+.m11-films[data-lift="full"] [data-plate-dock]:is([data-expanded], :has(.glass-dock[data-morphing=""])),
+.m11-films[data-lift="expanded"] [data-plate-dock][data-expanded] { position: absolute; inset-block-start: 0; inset-inline-end: 0; z-index: 1; inline-size: max-content; max-inline-size: calc(100cqi - 1rem); }
+.m11-films[data-lift="full"] [data-plate-dock]:is([data-expanded], :has(.glass-dock[data-morphing=""])) .glass-dock,
+.m11-films[data-lift="expanded"] [data-plate-dock][data-expanded] .glass-dock { inline-size: max-content; max-inline-size: 100%; }
+
 .wi8-figure {
     position: relative;
     width: min(92vw, 640px);

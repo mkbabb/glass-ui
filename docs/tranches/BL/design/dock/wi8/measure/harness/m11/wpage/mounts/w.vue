@@ -19,7 +19,8 @@
 // the song, then plain seats; RU-243's counts), `sep=run` moves the DockSeparator into the
 // run as the invitation has it today (RU-226 puts it in #persistent, the default here), `seat=<px>` sets the seat
 // (`--dock-control-size` and its floor) for question 31's 48 px strip, and `home=out` leaves #persistent empty
-// (question 33's choice B: the folded dock shows the current page alone).
+// (question 33's choice B: the folded dock shows the current page alone), and `shape=pill|rounded|card` the dock's
+// shape (RU-241's corner cell; `toggle=run` is the dock with no capsule).
 import { computed, onMounted, ref, useTemplateRef } from "vue";
 import { DockControl, DockSeparator, GlassDock } from "@glass/components/dock";
 import { DarkModeToggle } from "@glass/components/dark-mode-toggle";
@@ -35,6 +36,7 @@ const cap = q.get("cap");
 const capn = Math.max(2, Math.min(4, Number(q.get("capn") ?? 2)));
 const sepInRun = q.get("sep") === "run";
 const seatPx = q.get("seat");
+const shape = (["pill", "rounded", "card"].includes(q.get("shape") ?? "") ? q.get("shape") : "pill") as "pill" | "rounded" | "card";
 const homeOut = q.get("home") === "out";
 const seatStyle = seatPx ? { "--dock-control-size": `${seatPx}px`, "--dock-control-floor": `${seatPx}px` } : undefined;
 const WORDS = ["Details", "Afternoon", "Kids", "Menu", "RSVP", "Theme", "Travel", "Stay", "Photos", "Registry", "Gifts", "Questions"];
@@ -128,7 +130,7 @@ onMounted(() => {
                     fit-content
                     :expand-on="coarse ? 'press' : 'hover'"
                     backdrop-mode="static"
-                    shape="pill"
+                    :shape="shape"
                     aria-label="Pages, day and night, and the song"
                     :collapsed-label="`Open the dock. On top: ${pages[cur - 1]}`"
                     data-testid="dock"

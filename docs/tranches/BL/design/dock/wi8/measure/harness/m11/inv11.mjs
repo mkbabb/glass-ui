@@ -20,7 +20,8 @@
 //                its box from down to up (bound 0.5 px) and whether it is then current.
 //   shadowpress  H4, RU-195: in an open shadow root and on the page, the dock opened by a hover at 1440, a press on a
 //                page seat: the dock still open 800 ms later (a press inside folds nothing).
-//   corner       H4, RU-241: twelve pages, 1440 fine and 390 coarse, open, the run scrolled to its middle and to its
+//   corner       H4, RU-241: twelve pages, 1440 fine and 390 coarse, each shape CORNER_FORMS names (default pill), with
+//                and without a capsule, open, the run scrolled to its middle and to its
 //                end, folded by collapse() and opened by expand(): per frame the plate's two leading corners (the used
 //                radius: the computed one clamped to half the plate's box), the largest one-frame change; then the reopened run's offset against its current seat's rest
 //                (centred or flush, as ends.mjs reads it), bound 0.5 px.
@@ -197,10 +198,11 @@ async function cellShadowpress(b, label, dist) {
 }
 
 async function cellCorner(b, label, dist) {
-    for (const o of [{ w: 1440 }, { w: 390, coarse: true }]) for (const where of ["middle", "end"]) {
+    const forms = (process.env.CORNER_FORMS ?? "pill").split(",").flatMap((f) => [[f, ""], [f, "&toggle=run"]]);
+    for (const [shape, nocap] of forms) for (const o of [{ w: 1440 }, { w: 390, coarse: true }]) for (const where of ["middle", "end"]) {
         const c = await ctxFor(b, dist, o);
         try {
-            const p = await open(c, `n=12&mount=open&compact=0&cur=6&cap=640`);
+            const p = await open(c, `n=12&mount=open&compact=0&cur=6&cap=640&shape=${shape}${nocap}`);
             await p.evaluate(() => window.__dock?.keepOpen()); await sleep(1400);
             await p.evaluate((w) => { const r = window.__root.querySelector(".glass-dock .dock-run"); r.scrollLeft = w === "end" ? r.scrollWidth : (r.scrollWidth - r.clientWidth) / 2; }, where);
             await sleep(900);
@@ -213,9 +215,9 @@ async function cellCorner(b, label, dist) {
             const reopen = await p.evaluate(() => { const r = window.__root.querySelector(".glass-dock .dock-run"); const seats = [...r.children].filter((e) => !e.classList.contains("dock-run-mark")); const cur = seats.findIndex((s) => s.matches("[aria-current]:not([aria-current=false])")); const port = r.getBoundingClientRect(); const b = seats[cur].getBoundingClientRect(); const max = r.scrollWidth - r.clientWidth; const off = b.left + b.width / 2 - (port.left + port.width / 2); const want = Math.min(Math.max(r.scrollLeft + off, 0), max); return { pos: +r.scrollLeft.toFixed(2), want: +want.toFixed(2), max }; });
             const step = (fr) => { let m = 0, at = null; for (let i = 1; i < fr.length; i++) for (const k of ["ss", "es"]) { const d = Math.abs(fr[i][k] - fr[i - 1][k]); if (d > m) (m = d), (at = { t: fr[i].t, k, from: fr[i - 1][k], to: fr[i][k] }); } return { m: +m.toFixed(2), at }; };
             const sf = step(fold), so = step(op), g = gaps(fold.map((r) => r.t));
-            const rec = { cell: "corner", label, ...o, where, gaps: g, foldStep: sf, openStep: so, reopen, reopenOff: +Math.abs(reopen.pos - reopen.want).toFixed(2) };
+            const rec = { cell: "corner", label, shape, capsule: !nocap, ...o, where, gaps: g, foldStep: sf, openStep: so, reopen, reopenOff: +Math.abs(reopen.pos - reopen.want).toFixed(2) };
             results.push(rec);
-            say(`corner ${label} ${o.w} scrolled to its ${where}: the leading corner's largest one-frame change ${sf.m} px on the fold${sf.at ? ` (t ${sf.at.t}, ${sf.at.from} -> ${sf.at.to})` : ""}, ${so.m} px on the open (gaps ${g.med}/${g.max}); reopened at ${reopen.pos} of ${reopen.max}, its rest ${reopen.want} -> ${rec.reopenOff <= 0.5 ? "rests" : `off by ${rec.reopenOff}`}`);
+            say(`corner ${label} ${shape}${nocap ? " no capsule" : ""} ${o.w} scrolled to its ${where}: the leading corner's largest one-frame change ${sf.m} px on the fold${sf.at ? ` (t ${sf.at.t}, ${sf.at.from} -> ${sf.at.to})` : ""}, ${so.m} px on the open (gaps ${g.med}/${g.max}); reopened at ${reopen.pos} of ${reopen.max}, its rest ${reopen.want} -> ${rec.reopenOff <= 0.5 ? "rests" : `off by ${rec.reopenOff}`}`);
         } finally { await c.close(); }
     }
 }
