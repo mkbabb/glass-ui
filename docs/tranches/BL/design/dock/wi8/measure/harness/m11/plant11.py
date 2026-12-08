@@ -95,6 +95,24 @@ add("ru195-hasempty", "RU-195 plant: one :has(:empty) rule back over the folded 
     [(D + "styles/morph.css", "    .glass-dock .dock-layer--summary {\n        min-width: auto;",
       "    .glass-dock.collapsed:has(.dock-layer--summary:empty) > .dock-controls > .dock-layers {\n        --m11-plant-hasempty: 1;\n    }\n    .glass-dock .dock-layer--summary {\n        min-width: auto;")])
 
+# The second resume (RU-193 as amended, hard cell 1's second plant): 10.1.2's mechanism, the dock's box held at its open
+# width until landing. On a fold the root's inline size is held at the width it had open (read before the posture
+# class changes, where the carrier reads the leaving face) and let go when the travel lands (the carrier's onSettle,
+# registered after the posture sync has started the travel). With the films' lift keyed on [data-expanded] alone it
+# must wrap the 390 row until the landing, as 10.1.2 did on atlas's films.
+GDV = D + "GlassDock.vue"
+add("films-held", "RU-193 plant (hard cell 1, the second): the dock's box held at its open width until landing (10.1.2's)",
+    [(GDV, """        dockEl.value?.setAttribute("data-morphing", "");
+        outerLeavingLayer.value = outerCurrentLayer.value;""",
+      """        if (!open && dockEl.value) dockEl.value.style.minInlineSize = `${dockEl.value.getBoundingClientRect().width}px`;
+        dockEl.value?.setAttribute("data-morphing", "");
+        outerLeavingLayer.value = outerCurrentLayer.value;"""),
+     (GDV, """watch(visualExpanded, () => body.sync("posture"), { flush: "post" });""",
+      """watch(visualExpanded, (open) => {
+    body.sync("posture");
+    if (!open) body.onSettle(() => dockEl.value?.style.removeProperty("min-inline-size"));
+}, { flush: "post" });""")])
+
 if __name__ == "__main__":
     tree, name, act = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "list")
     if act == "list" or name == "-":
