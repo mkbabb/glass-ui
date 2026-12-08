@@ -164,7 +164,11 @@ const slideOpen = computed(() => !detented.value && dialogRoot.open.value);
 // sheet's engine rides (`bloom`, `detents/use.ts`), which lands dead. `panel` rebounds
 // by design, and on a surface docked to an edge the rebound carried the sheet past its
 // rest (12 to 16 px on a short sheet) and a tall sheet's top edge off the screen.
-// The sheet, or before it renders its opener: the tree the sheet is drawn in.
+// An element the content renders as its own child: the sheet's node for the clock's tree, the
+// focus hand-off and the title warning below.
+const contentAnchorEl = ref<HTMLElement | null>(null);
+// The sheet, or before it renders its opener: the tree the sheet is drawn in. A sheet mounted
+// open under Reduce Motion reads it during this setup.
 const drawnIn = (): Node | null =>
     contentAnchorEl.value ?? dialogRoot.triggerElement.value ?? null;
 const springMount = useSpringMount({ open: slideOpen, preset: "bloom", within: drawnIn });
@@ -369,7 +373,6 @@ function onGripKeydown(event: KeyboardEvent) {
 // at the LOGICAL close, after the render that closes the sheet: until then reka's focus
 // trap still holds it and pulls a focus moved out straight back in. By then focus is
 // still in the sheet, or on `<body>` if the inert sheet has already dropped it.
-const contentAnchorEl = ref<HTMLElement | null>(null);
 // Render one title or the other: a site's development build names a DialogTitle drawn beside
 // `ariaLabel`, gated as DialogContent's is.
 try {
