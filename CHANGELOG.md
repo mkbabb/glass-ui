@@ -121,8 +121,8 @@ has its own entry below:
   `size` that no longer exists, a `DialogTitle` drawn beside `ariaLabel`, a single-thumb
   `Slider` with no accessible name, and a `Timeline` whose `at` runs backwards. A
   `MusicStaff` given a `clef` in loading mode throws in a development build and logs in a
-  production one. A page built with no replacement for `process.env.NODE_ENV` shows none
-  of them and throws nothing.
+  production one. A page built with no replacement for `process.env.NODE_ENV` throws
+  nothing and is told only of the MusicStaff, as a production build is.
 
 ### Components and tokens
 
