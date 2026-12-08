@@ -1,0 +1,13 @@
+== ru190-o427 cells: node m10/cells10.mjs 5592 m11-plant-ru190-o427 --engine chromium --only o427 2026-12-08 10:30:35 (load { 34.50 19.52 16.50 })
+applied ru190-o427 - RU-190 plant (O-427's HA form): S7's run-trigger rule removed (triggers.css's .dock-run .dock-trigger block)
+reverted ru190-o427
+tree clean: 698 src files equal HEAD
+-- chromium 10:30:45 (load { 36.91 20.57 16.91 })
+[guarded] waiting for headroom (load 37 > 36)
+-- side: node m10/cells10.mjs 5592 m11-plant-ru190-o427 --engine chromium --only o427
+o427 w-seat: largest width change 0.00 px (none) over 5 choices -> pass
+o427 w-trigr: largest width change 0.00 px (none) over 6 choices; marks past their seat 0 of 3 -> pass
+o427 w-ha: largest width change 18.75 px (w-ha-rooms after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+o427 w-ha&chev=ha: largest width change 46.75 px (w-ha-rooms after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+chromium rc=0
+== chromium done 2026-12-08 10:31:53

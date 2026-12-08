@@ -1,0 +1,12 @@
+== ha3pitch cells: node m11/cells11.mjs 5592 m11-plant-ha3pitch --engine chromium --only hasym 2026-12-08 10:35:12 (load { 15.46 19.61 17.73 })
+applied ha3pitch - RU-251 plant: a run's current seat declared three pitches wide (11.2.0's open seat), nested on the root's rule
+reverted ha3pitch
+tree clean: 698 src files equal HEAD
+-- chromium 10:35:19 (load { 15.90 19.64 17.75 })
+-- side: node m11/cells11.mjs 5592 m11-plant-ha3pitch --engine chromium --only hasym
+hasym w-ha home: mark 136 px, room before the glyph 31.8, after the word 31.81 -> pass
+hasym w-ha rooms: mark 136 px, room before the glyph 28.72, after the word 27.94 -> FAIL
+hasym w-ha energy: mark 136 px, room before the glyph 28.08, after the word 28.61 -> FAIL
+hasym w-ha media: mark 136 px, room before the glyph 31.81, after the word 31.72 -> pass
+chromium rc=0
+== chromium done 2026-12-08 10:35:31

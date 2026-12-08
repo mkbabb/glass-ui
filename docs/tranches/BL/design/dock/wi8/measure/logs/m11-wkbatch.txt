@@ -1,0 +1,200 @@
+== wkbatch11 2026-12-08 10:38:58 (load { 18.14 18.21 17.46 })
+prev up already
+[guarded] waiting for the 'webkit' lock
+== plant ru208-nofresh 10:42:47
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":287,"firstChange":220,"lastChange":4347,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-fold-outlet-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":124,"firstChange":244,"lastChange":1667,"screencast":null,"consoleErrors":0}
+== plant ru209-nohold 10:42:59
+{"cell":"1440-fine-light","rows":"p3-swap-color-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":89,"firstChange":70,"lastChange":1051,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-swap-return-15.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":57,"firstChange":67,"lastChange":419,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":213,"firstChange":218,"lastChange":3112,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":291,"firstChange":227,"lastChange":4422,"screencast":null,"consoleErrors":0}
+-- side: node m11/cells11.mjs 5592 m11-plant-ru209-nohold --engine webkit --only vpane
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid=w-vpane]') to be visible[22m
+
+    at load (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m11/cells11.mjs:109:70)
+    at async file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m11/cells11.mjs:428:13 {
+  log: [ "  - waiting for locator('[data-testid=w-vpane]') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.0.0
+== plant ru190-ends12 10:43:50
+-- side: node m10/cells10.mjs 5592 m11-plant-ru190-ends12 --engine webkit --only conc
+conc w-seat folded: start 0 end 0 (cross 0/0), r 28, plate 102x56, w-seat-home .. face, padding block 8px inline 8px -> pass
+conc w-seat open: start 4 end 4 (cross 0/0), r 28, plate 327x56, w-seat-home .. w-seat-settings, padding block 8px inline 12px -> FAIL
+conc w-vert folded: start 0 end 0 (cross 0/0), r 32, plate 64x64, face .. face, padding block 12px inline 12px -> pass
+conc w-vert open: start 0 end 0 (cross 0/0), r 32, plate 64x160, Home .. Library, padding block 12px inline 12px -> pass
+conc w-cockpit folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 4px inline 4px -> pass
+conc w-cockpit open: start 8 end 8 (cross 0/0), r 26, plate 172x52, Table .. Chart, padding block 4px inline 12px -> FAIL
+conc w-blockpad folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 6px inline 6px -> pass
+conc w-blockpad open: start 6 end 6 (cross 0/0), r 26, plate 160x52, Home .. Library, padding block 6px inline 12px -> FAIL
+conc w-ctl folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 4px inline 4px -> pass
+conc w-ctl open: start 0 end 0 (cross 0/0), r 26, plate 208x52, Table .. Panel, padding block 4px inline 4px -> pass
+conc demo-rail open: start 0 end 0 (cross 0/0), r 32, plate 64x661, Foundations .. Open the configurator, padding block 12px inline 12px -> pass
+== plant ru190-o427 10:44:07
+-- side: node m10/cells10.mjs 5592 m11-plant-ru190-o427 --engine webkit --only o427
+o427 w-seat: largest width change 0.00 px (none) over 5 choices -> pass
+o427 w-trigr: largest width change 0.00 px (none) over 6 choices; marks past their seat 0 of 3 -> pass
+o427 w-ha: largest width change 18.79 px (w-ha-rooms after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+o427 w-ha&chev=ha: largest width change 46.79 px (w-ha-rooms after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+== plant ru190-snap 10:44:38
+{"cell":"390-coarse-light","rows":"p3-fold-wide-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":100,"firstChange":82,"lastChange":1265,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p10-edge-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":113,"firstChange":235,"lastChange":1464,"screencast":null,"consoleErrors":0}
+== plant ru190-segpress 10:44:47
+-- side: node m9/ink9.mjs 5592 m11-plant-ru190-segpress --engine webkit --pages nav,dials --grounds field --base ../logs/m8-ink-base.webkit.json
+{"cells":8,"failing":0,"minText":4.96,"minIcon":5.78,"marks":6,"markFails":3,"minMark":1.229,"hoverReads":4,"hoverFails":4,"hoverNotes":4,"unsettledFails":0,"unsettledSteady":0,"notOpened":0,"minHover":1.071,"looseFails":0,"schemeMismatch":0}
+nav field dark open Site: mark Reports 1.284 < v11.0.2 1.32, hover Home against its ground 1.142 < v11.0.2 1.17
+nav field light open Site: mark Reports 1.236 < v11.0.2 1.363, hover Home against its ground 1.156 < v11.0.2 1.284
+dials field dark open Fund balance filters: hover 1Y against its ground 1.148 < v11.0.2 1.201
+dials field light open Fund balance filters: mark Lin 1.255 < v11.0.2 1.44, hover 1Y against its ground 1.15 < v11.0.2 1.181
+plate nav field dark rest (no dock folds): 
+plate nav field dark open Site: Site 1.666 (spread 0.007)
+plate nav field light rest (no dock folds): 
+plate nav field light open Site: Site 1.301 (spread 0.01)
+plate dials field dark rest (no dock folds): 
+plate dials field dark open Fund balance filters: Fund balance filters 1.628 (spread 0.002)
+plate dials field light rest (no dock folds): 
+plate dials field light open Fund balance filters: Fund balance filters 1.288 (spread 0.001)
+== plant ru190-platedock 10:46:41
+-- side: node m10/cause10.mjs 5592 m11-plant-ru190-platedock --engine webkit --only atlas
+atlas head row (PlateDock's seat) folded: containing block {"el":"div.wi8-plate-dock-seat","w":44,"padL":"0px","padR":"0px"} insets ["-24px","16px"] | root {"el":"div.controls-dock.glass-dock.horizontal","display":"flex","position":"absolute","w":52,"minW":"auto","maxW":"none","width":52,"contain":"layout style","containerType":"normal","overflowX":"visible","flex":"0 1 auto","scrollW":52,"clientW
+atlas head row (PlateDock's seat) open: containing block {"el":"div.wi8-plate-dock-seat","w":44,"padL":"0px","padR":"0px"} insets ["0px","16px"] | root {"el":"div.controls-dock.glass-dock.horizontal","display":"flex","position":"absolute","w":28,"minW":"auto","maxW":"none","width":28,"contain":"layout style","containerType":"normal","overflowX":"visible","flex":"0 1 auto","scrollW":28,"clientW":28
+atlas head row, glyph face folded: containing block {"el":"div.wi8-plate-dock-seat","w":44,"padL":"0px","padR":"0px"} insets ["-24px","16px"] | root {"el":"div.controls-dock.glass-dock.horizontal","display":"flex","position":"absolute","w":52,"minW":"auto","maxW":"none","width":52,"contain":"layout style","containerType":"normal","overflowX":"visible","flex":"0 1 auto","scrollW":52,"clientW":52,"i
+atlas head row, glyph face open: containing block {"el":"div.wi8-plate-dock-seat","w":44,"padL":"0px","padR":"0px"} insets ["0px","16px"] | root {"el":"div.controls-dock.glass-dock.horizontal","display":"flex","position":"absolute","w":28,"minW":"auto","maxW":"none","width":28,"contain":"layout style","containerType":"normal","overflowX":"visible","flex":"0 1 auto","scrollW":28,"clientW":28,"inset
+== plant dwell-half 10:46:47
+-- side: node m9/h1.mjs 5592 m11-plant-dwell-half --engine webkit --only k
+{"k":{"seat":"search","opened":true,"openAtLeave":true,"foldAfterLeaveMs":3004,"pass":false}}
+== plant ind-flush 10:47:03
+-- side: node m11/cells11.mjs 5592 m11-plant-ind-flush --engine webkit --only indic
+indic w-flow unfold: 55 frames, the indicator shows on 45; first shown x 678.5 w 28, rest x 661.13 w 28; 1 shown frames off the rest (first t 168: x 678.5 w 28) -> FAIL; the drawer and scaled-parent forms: not built
+== plant ha3pitch 10:47:06
+-- side: node m11/cells11.mjs 5592 m11-plant-ha3pitch --engine webkit --only hasym
+hasym w-ha home: mark 136 px, room before the glyph 31.8, after the word 31.81 -> pass
+hasym w-ha rooms: mark 136 px, room before the glyph 28.72, after the word 27.94 -> FAIL
+hasym w-ha energy: mark 136 px, room before the glyph 28.08, after the word 28.61 -> FAIL
+hasym w-ha media: mark 136 px, room before the glyph 31.81, after the word 31.72 -> pass
+== plant hc3-font 10:47:15
+{"cell":"1440-fine-light","rows":"p10-edge-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":111,"firstChange":236,"lastChange":1417,"screencast":null,"consoleErrors":0}
+{"cell":"390-fine-light","rows":"p10-edge-390.wi8.webkit.390-fine-light.rows.json","strips":[],"frames":108,"firstChange":170,"lastChange":1368,"screencast":null,"consoleErrors":0}
+-- side: node m11/cells11.mjs 5592 m11-plant-hc3-font --engine webkit --only toolbar
+toolbar folded: 40 height steps, the plate's bottom off the root's by at most 0 px; forced layouts: Chromium's (not traced in this engine) -> pass
+toolbar open: 40 height steps, the plate's bottom off the root's by at most 0 px; forced layouts: Chromium's (not traced in this engine) -> pass
+== plant facerule 10:47:29
+-- side: node m11/face11.mjs 5592 m11-plant-facerule --engine webkit
+figure-tools 1440 [["Revenue tools","folded","glyph",40,40,24,36,[102,56],"FAIL",9.79],["Headcount tools","folded","glyph",40,40,24,36,[102,56],"FAIL",9.79],["Churn tools","folded","glyph",40,40,24,36,[102,56],"FAIL",9.79]]
+pill 1440 [["Pill","folded","glyph",40,40,24,36,[56,56],"FAIL",12.78]]
+chrome 1440 [["App","folded","glyph",40,40,24,36,[56,56],"FAIL",12.78]]
+nav 1440 [["Site","open","empty",null,null,null,null,[482.44,56],null,null]]
+rail 1440 [["Sections","folded","empty",0,0,null,null,[68,179],null,null]]
+canvas-tools 1440 [["Canvas tools","folded","composed",40,40,null,null,[121,56],null,null]]
+transport 1440 [["Transport","folded","composed",96,40,null,null,[158,56],null,null]]
+pager 1440 [["Pages","open","empty",null,null,null,null,[264,56],null,null]]
+corner-controls 1440 [["Page controls","open","empty",null,null,null,null,[117.97,56],null,null]]
+action-row 1440 [["Stylesheet actions","open","empty",null,null,null,null,[248.05,56],null,null]]
+w-pill 1440 [["pill","folded","glyph",40,40,24,36,[56,56],"FAIL",11.97]]
+w-card 1440 [["card","folded","glyph",40,40,24,36,[56,56],"FAIL",11.97]]
+w-rounded 1440 [["rounded","folded","empty",40,40,null,null,[56,56],null,null]]
+w-vert 1440 [["vertical","folded","glyph",40,40,24,36,[64,64],"FAIL",11.95]]
+figure-tools 390 [["Revenue tools","folded","glyph",44,44,24,39.59,[110,60],"FAIL",9.79],["Headcount tools","folded","glyph",44,44,24,39.59,[110,60],"FAIL",9.79],["Churn tools","folded","glyph",44,44,24,39.59,[110,60],"FAIL",9.79]]
+pill 390 [["Pill","folded","glyph",44,44,24,39.59,[60,60],"FAIL",12.76]]
+chrome 390 [["App","folded","glyph",44,44,24,39.59,[60,60],"FAIL",12.76]]
+nav 390 [["Site","open","empty",null,null,null,null,[236.97,60],null,null]]
+rail 390 [["Sections","open","empty",null,null,null,null,[68,453],null,null]]
+canvas-tools 390 [["Canvas tools","folded","composed",44,44,null,null,[129,60],null,null]]
+transport 390 [["Transport","folded","composed",88,44,null,null,[154,60],null,null]]
+pager 390 [["Pages","open","empty",null,null,null,null,[268,60],null,null]]
+corner-controls 390 [["Page controls","open","empty",null,null,null,null,[109.78,60],null,null]]
+action-row 390 [["Stylesheet actions","open","empty",null,null,null,null,[226.97,60],null,null]]
+w-pill 390 [["pill","folded","glyph",44,44,24,39.59,[60,60],"FAIL",11.95]]
+w-card 390 [["card","folded","glyph",44,44,24,39.59,[60,60],"FAIL",11.95]]
+w-rounded 390 [["rounded","open","empty",null,null,null,null,[164,60],null,null]]
+w-vert 390 [["vertical","folded","glyph",44,44,24,39.59,[68,68],"FAIL",11.98]]
+== the tip's build 10:48:35
+ringd open: 56 frames with a current seat (Reader), gaps median 17 largest 20 ms, shadows rgb(194, 65, 12) 0px 0px 0px 1.5px; the seat itself cut on 4; the ring cut on a whole seat on 4 (first t 1 by dock-layer, 1.5 px; worst 1.5 px) -> FAIL
+ringd current changes: 56 frames with a current seat (Search), gaps median 17 largest 19 ms, shadows rgba(194, 65, 12, 0) 0px 0px 0px 0.000079px / rgba(194, 65, 12, 0.004) 0px 0px 0px 0.005422px / rgba(194, 65, 12, 0.047) 0px 0px 0px 0.070598px / rgba(194, 65, 12, 0.153) 0px 0px 0px 0.227412px / rgba(194, 65, 12, 0.353) 0px 0px 0px 0.530455px / rgba(194, 65, 12, 0.56) 0px 0px 0px 0.839595px / rgba
+hasym w-ha home: mark 96 px, room before the glyph 12, after the word 11.61 -> pass
+hasym w-ha rooms: mark 103 px, room before the glyph 12.39, after the word 11.27 -> FAIL
+hasym w-ha energy: mark 103 px, room before the glyph 11.73, after the word 11.95 -> pass
+hasym w-ha media: mark 96 px, room before the glyph 12.05, after the word 11.48 -> FAIL
+indic w-flow unfold: 56 frames, the indicator shows on 45; first shown x 679.18 w 28, rest x 661.13 w 28; 0 shown frames off the rest -> pass; the drawer and scaled-parent forms: not built
+gregg folded: start 0 end 0, r 24, plate 48x48, padding block 4px inline 4px -> pass
+gregg open: start 0 end 0, r 24, plate 144x48, padding block 4px inline 4px -> FAIL (wanted inline 6 px)
+toolbar folded: 40 height steps, the plate's bottom off the root's by at most 0 px; forced layouts: Chromium's (not traced in this engine) -> pass
+toolbar open: 40 height steps, the plate's bottom off the root's by at most 0 px; forced layouts: Chromium's (not traced in this engine) -> pass
+vpane w-vpane fold: the pane's cross start moves 0 px in the fold's first frame (bound 0.5); across the frames it shows it spans 0 px -> pass
+pill 1440 [["Pill","folded","glyph",40,40,36,36,[56,56],"pass",12.72]]
+w-pill 1440 [["pill","folded","glyph",40,40,36,36,[56,56],"pass",11.96]]
+w-vert 1440 [["vertical","folded","glyph",40,40,36,36,[64,64],"pass",11.93]]
+pill 390 [["Pill","folded","glyph",44,44,39.59,39.59,[60,60],"pass",12.7]]
+w-pill 390 [["pill","folded","glyph",44,44,39.59,39.59,[60,60],"pass",11.93]]
+w-vert 390 [["vertical","folded","glyph",44,44,39.59,39.59,[68,68],"pass",11.95]]
+== the invitation form 10:50:05
+scale tip 1440: 68 frames (gaps 17/29), opened true; plate scale ["none","1"]; capsule scale ["none","1"], width [3]; --dock-expanded-px ["","794px"]; a 0 scale on 0 frames
+scale tip 390 coarse: 68 frames (gaps 17/24), opened true; plate scale ["none","1 1"]; capsule scale ["none","1"], width [3]; --dock-expanded-px ["","374px"]; a 0 scale on 0 frames
+rmrun tip: the first seat 4 -> -148 px over 1 frame(s), leg 25 ms (gaps 17/25); steps against the travel 0 -> one frame (RED by RU-238)
+rmrun tip shadow: the first seat 4 -> -148 px over 1 frame(s), leg 25 ms (gaps 17/25); steps against the travel 0 -> one frame (RED by RU-238)
+tab tip 390 Tab: focus 1 -> BODY; the first seat -9 -> 4 px over 5 frame(s) (gaps 17/20); the first frame with the new focus at -1 px -> glides
+tab tip 390 Shift+Tab: focus theme -> 1; the first seat 4 -> 4 px over 0 frame(s) (gaps 17/19); the first frame with the new focus at 4 px -> no move
+tab tip 1440 Tab: focus 1 -> BODY; the first seat -66 -> 4 px over 6 frame(s) (gaps 17/19); the first frame with the new focus at -24 px -> glides
+tab tip 1440 Shift+Tab: focus theme -> 1; the first seat 4 -> 4 px over 0 frame(s) (gaps 17/19); the first frame with the new focus at 4 px -> no move
+press tip: no whole seat after the current one
+press tip: no whole seat after the current one
+press tip: no whole seat after the current one
+press tip: no whole seat after the current one
+shadowpress tip page: opened true; a press on page 3 -> open 800 ms later true, current 3 -> pass
+shadowpress tip shadow root: opened true; a press on page 3 -> open 800 ms later true, current 3 -> pass
+corner tip 1440 scrolled to its middle: the leading corner's largest one-frame change 0 px on the fold, 0 px on the open (gaps 17/19); reopened at 384 of 766, its rest 329.44 -> off by 54.56
+corner tip 1440 scrolled to its end: the leading corner's largest one-frame change 0 px on the fold, 0 px on the open (gaps 17/19); reopened at 481 of 766, its rest 329.44 -> off by 151.56
+corner tip 390 scrolled to its middle: the leading corner's largest one-frame change 0 px on the fold, 0 px on the open (gaps 17/19); reopened at 208 of 464, its rest 206 -> off by 2
+corner tip 390 scrolled to its end: the leading corner's largest one-frame change 0 px on the fold, 0 px on the open (gaps 17/19); reopened at 260 of 464, its rest 206 -> off by 54
+open5 tip run 1: the first seat 0 -> -148 px (gaps 17/19); steps against the travel: none -> pass
+open5 tip run 2: the first seat 0 -> -148 px (gaps 17/19); steps against the travel: none -> pass
+rmfade tip take 1: summary fade 98 ms, full 98 ms (gaps 17/19); the plate's outline changes on 1 frame(s) (first at 42 ms: width 794 -> 258.7); plates painted at most 1
+rmfade tip take 2: summary fade 116 ms, full 116 ms (gaps 16/22); the plate's outline changes on 1 frame(s) (first at 40 ms: width 794 -> 258.7); plates painted at most 1
+rmfade tip take 3: summary fade 98 ms, full 98 ms (gaps 17/19); the plate's outline changes on 1 frame(s) (first at 44 ms: width 794 -> 258.7); plates painted at most 1
+rmfade tip take 4: summary fade 116 ms, full 116 ms (gaps 17/19); the plate's outline changes on 1 frame(s) (first at 43 ms: width 794 -> 258.7); plates painted at most 1
+rmfade tip take 5: summary fade 100 ms, full 100 ms (gaps 17/19); the plate's outline changes on 1 frame(s) (first at 43 ms: width 794 -> 258.7); plates painted at most 1
+rmfade tip take 6: summary fade 99 ms, full 99 ms (gaps 17/19); the plate's outline changes on 1 frame(s) (first at 44 ms: width 794 -> 258.7); plates painted at most 1
+rmfade tip take 7: summary fade 102 ms, full 102 ms (gaps 17/19); the plate's outline changes on 1 frame(s) (first at 41 ms: width 794 -> 258.7); plates painted at most 1
+rmfade tip take 8: summary fade 100 ms, full 100 ms (gaps 17/19); the plate's outline changes on 1 frame(s) (first at 44 ms: width 794 -> 258.7); plates painted at most 1
+rmfade tip take 9: summary fade 100 ms, full 100 ms (gaps 17/19); the plate's outline changes on 1 frame(s) (first at 42 ms: width 794 -> 258.7); plates painted at most 1
+rmfade tip take 10: summary fade 102 ms, full 102 ms (gaps 17/19); the plate's outline changes on 1 frame(s) (first at 42 ms: width 794 -> 258.7); plates painted at most 1
+scale v1122 1440: 68 frames (gaps 17/19), opened true; plate scale ["none","0.951276 1","0.951344 1","0.963276 1","0.980874 1","0.992749 1","0.998956 1","0.999572 1"]; capsule scale ["none","1.438091 1","1.437593 1","1.34951 1","1.219611 1","1.131957 1","1.086135 1","1.058943 1"], width [102,28,28.02,31.41,39.81,50.71]; --dock-expanded-px ["740.921875px","862.921875px"]; a 0 scale on 0 frames
+scale v1122 390 coarse: 68 frames (gaps 16/33), opened true; plate scale ["none","1.187599 1","1.186907 1","1.170036 1","1.137691 1","1.11953 1","1.105134 1","1.079006 1"]; capsule scale ["none","0.636133 1","0.637744 1","0.677006 1","0.752282 1","0.794549 1","0.828052 1","0.883724 1"], width [110,30,30.15,34.12,43.39,49.88]; --dock-expanded-px ["374px"]; a 0 scale on 0 frames
+rmrun v1122: the first seat 4 -> -130 px over 9 frame(s), leg 166 ms (gaps 17/19); steps against the travel 1 -> eases
+rmrun v1122 shadow: the first seat 4 -> -130 px over 10 frame(s), leg 158 ms (gaps 17/26); steps against the travel 1 -> eases
+tab v1122 390 Tab: focus 1 -> BODY; the first seat -14 -> 4 px over 5 frame(s) (gaps 16/19); the first frame with the new focus at -3 px -> glides
+tab v1122 390 Shift+Tab: focus theme -> 1; the first seat 4 -> 4 px over 0 frame(s) (gaps 17/19); the first frame with the new focus at 4 px -> no move
+tab v1122 1440 Tab: focus 1 -> BODY; the first seat -55 -> 4 px over 6 frame(s) (gaps 16/19); the first frame with the new focus at -36 px -> glides
+tab v1122 1440 Shift+Tab: focus theme -> 1; the first seat 4 -> 4 px over 0 frame(s) (gaps 17/19); the first frame with the new focus at 4 px -> no move
+press v1122: no whole seat after the current one
+press v1122: no whole seat after the current one
+press v1122: no whole seat after the current one
+press v1122: no whole seat after the current one
+shadowpress v1122 page: opened true; a press on page 3 -> open 800 ms later true, current 3 -> pass
+shadowpress v1122 shadow root: opened true; a press on page 3 -> open 800 ms later true, current 3 -> pass
+corner v1122 1440 scrolled to its middle: the leading corner's largest one-frame change 12 px on the fold (t 55, 16 -> 28), 3.23 px on the open (gaps 16/29); reopened at 374 of 860, its rest 374.38 -> rests
+corner v1122 1440 scrolled to its end: the leading corner's largest one-frame change 12 px on the fold (t 53, 16 -> 28), 3.88 px on the open (gaps 17/27); reopened at 374 of 860, its rest 374.38 -> rests
+corner v1122 390 scrolled to its middle: the leading corner's largest one-frame change 14 px on the fold (t 72, 16 -> 30), 4.02 px on the open (gaps 17/48); reopened at 238 of 528, its rest 238 -> rests
+corner v1122 390 scrolled to its end: the leading corner's largest one-frame change 14 px on the fold (t 71, 16 -> 30), 3.66 px on the open (gaps 17/46); reopened at 238 of 528, its rest 238 -> rests
+open5 v1122 run 1: the first seat 4 -> -182 px (gaps 16/19); steps against the travel: none -> pass
+open5 v1122 run 2: the first seat 4 -> -182 px (gaps 17/21); steps against the travel: none -> pass
+rmfade v1122 take 1: summary fade 142 ms, full 142 ms (gaps 16/24); the plate's outline changes on 2 frame(s) (first at 49 ms: width 752.9 -> 862.9); plates painted at most 10
+rmfade v1122 take 2: summary fade 142 ms, full 142 ms (gaps 16/26); the plate's outline changes on 2 frame(s) (first at 50 ms: width 752.9 -> 862.9); plates painted at most 10
+rmfade v1122 take 3: summary fade 144 ms, full 144 ms (gaps 16/25); the plate's outline changes on 2 frame(s) (first at 49 ms: width 752.9 -> 862.9); plates painted at most 10
+rmfade v1122 take 4: summary fade 144 ms, full 144 ms (gaps 16/26); the plate's outline changes on 2 frame(s) (first at 49 ms: width 752.9 -> 862.9); plates painted at most 10
+rmfade v1122 take 5: summary fade 146 ms, full 146 ms (gaps 16/24); the plate's outline changes on 2 frame(s) (first at 47 ms: width 752.9 -> 862.9); plates painted at most 10
+rmfade v1122 take 6: summary fade 142 ms, full 142 ms (gaps 17/26); the plate's outline changes on 2 frame(s) (first at 50 ms: width 752.9 -> 862.9); plates painted at most 10
+rmfade v1122 take 7: summary fade 148 ms, full 148 ms (gaps 16/24); the plate's outline changes on 2 frame(s) (first at 47 ms: width 752.9 -> 862.9); plates painted at most 10
+rmfade v1122 take 8: summary fade 150 ms, full 127 ms (gaps 17/29); the plate's outline changes on 2 frame(s) (first at 51 ms: width 752.9 -> 862.9); plates painted at most 10
+rmfade v1122 take 9: summary fade 141 ms, full 141 ms (gaps 16/26); the plate's outline changes on 2 frame(s) (first at 49 ms: width 752.9 -> 862.9); plates painted at most 10
+rmfade v1122 take 10: summary fade 146 ms, full 146 ms (gaps 17/25); the plate's outline changes on 2 frame(s) (first at 49 ms: width 752.9 -> 862.9); plates painted at most 10
+== done 10:53:23
+webkit rc=0 2026-12-08 10:53:29

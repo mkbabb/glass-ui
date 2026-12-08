@@ -1,0 +1,19 @@
+== ru190-ends12 cells: node m10/cells10.mjs 5592 m11-plant-ru190-ends12 --engine chromium --only conc 2026-12-08 10:20:49 (load { 11.93 16.17 15.58 })
+applied ru190-ends12 - RU-190 plant (concentric ends): the default end padding back at 12 px (RU-139's horizontal rule out)
+reverted ru190-ends12
+tree clean: 698 src files equal HEAD
+-- chromium 10:22:48 (load { 10.37 14.44 14.98 })
+-- side: node m10/cells10.mjs 5592 m11-plant-ru190-ends12 --engine chromium --only conc
+conc w-seat folded: start 0 end 0 (cross 0/0), r 28, plate 102x56, w-seat-home .. face, padding block 8px inline 8px -> pass
+conc w-seat open: start 4 end 4 (cross 0/0), r 28, plate 327x56, w-seat-home .. w-seat-settings, padding block 8px inline 12px -> FAIL
+conc w-vert folded: start 0 end 0 (cross 0/0), r 32, plate 64x64, face .. face, padding block 12px inline 12px -> pass
+conc w-vert open: start 0 end 0 (cross 0/0), r 32, plate 64x160, Home .. Library, padding block 12px inline 12px -> pass
+conc w-cockpit folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 4px inline 4px -> pass
+conc w-cockpit open: start 8 end 8 (cross 0/0), r 26, plate 172x52, Table .. Chart, padding block 4px inline 12px -> FAIL
+conc w-blockpad folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 6px inline 6px -> pass
+conc w-blockpad open: start 6 end 6 (cross 0/0), r 26, plate 160x52, Home .. Library, padding block 6px inline 12px -> FAIL
+conc w-ctl folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 4px inline 4px -> pass
+conc w-ctl open: start 0 end 0 (cross 0/0), r 26, plate 208x52, Table .. Panel, padding block 4px inline 4px -> pass
+conc demo-rail open: start 0 end 0 (cross 0/0), r 32, plate 64x661, Foundations .. Open the configurator, padding block 12px inline 12px -> pass
+chromium rc=0
+== chromium done 2026-12-08 10:23:07
