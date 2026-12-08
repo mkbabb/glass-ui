@@ -65,7 +65,8 @@ is a constant, not a font metric, so a face whose descenders run deeper sets a d
 ## Use
 
 - A mark sits inside the heading's text as an inline box. A mark that is itself a flex or
-  grid item, or `inline-block`, stands drawn with no draw, and a dev build says so once.
+  grid item, or `inline-block`, stands drawn with no draw, and a site's development build
+  says so.
 - Not inside a link: a link's underline is the same device, and in WebKit the highlight's
   copy paints over it until the draw lands.
 - The clear seat wants leading of 1.15 or more on a run that wraps; at tighter leading the

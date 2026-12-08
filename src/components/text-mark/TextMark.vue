@@ -165,8 +165,15 @@ function begin(): (() => void) | void {
     // The draw is for an inline box. A host its parent has made a block (a flex or grid
     // item, inline-block) has no line fragments to read, so it stands drawn.
     if (getComputedStyle(host).display !== "inline") {
-        if (import.meta.env.DEV)
-            console.warn("[TextMark] the host is not an inline box; the mark stands drawn with no draw.");
+        // A site's development build says so: its bundler replaces `process.env.NODE_ENV`, as
+        // for glass's other development warnings. The try keeps a page built with no
+        // replacement from throwing.
+        try {
+            if (process.env.NODE_ENV !== "production")
+                console.warn("[TextMark] the host is not an inline box; the mark stands drawn with no draw.");
+        } catch {
+            // No replacement: no warning.
+        }
         return rest;
     }
     const origin = at.getBoundingClientRect();

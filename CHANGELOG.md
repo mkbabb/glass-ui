@@ -121,10 +121,11 @@ has its own entry below:
   a development build keeps them and a production build drops them. Before, glass's own
   build removed them, so no site saw them. They are: a `Button` given a `variant` or a
   `size` that no longer exists, a `DialogTitle` drawn beside `ariaLabel`, a single-thumb
-  `Slider` with no accessible name, and a `Timeline` whose `at` runs backwards. A
-  `MusicStaff` given a `clef` in loading mode throws in a development build and logs in a
-  production one. A page built with no replacement for `process.env.NODE_ENV` throws
-  nothing and is told only of the MusicStaff, as a production build is.
+  `Slider` with no accessible name, a `Timeline` whose `at` runs backwards, and a `TextMark`
+  whose host is not an inline box. A `MusicStaff` given a `clef` in loading mode throws in
+  a development build and logs in a production one. A page built with no replacement for
+  `process.env.NODE_ENV` throws nothing and is told only of the MusicStaff, as a
+  production build is.
 
 ### Components and tokens
 

@@ -1,5 +1,6 @@
 // The warnings glass gives a site's development build reach it. Reads the built dist
-// (`npm run build` first), which is what every site installs.
+// (`npm run build` first), which is what every site installs, and the source, where a read of
+// `import.meta.env` would be replaced by the library build and leave nothing in dist to find.
 //
 // Each warning sits behind `process.env.NODE_ENV !== "production"`, which glass's library
 // build leaves in place, so the site's own bundler decides, as it does for Vue's own
@@ -28,9 +29,23 @@ const WARNINGS: [text: string, gatedAt: RegExp][] = [
     ["[Slider] no accessible name", new RegExp(GATE)],
     ["[Timeline] non-monotone", new RegExp(GATE)],
     ["MusicStaff: `clef` does not apply in loading mode", new RegExp(GATE)],
+    ["[TextMark] the host is not an inline box", new RegExp(GATE)],
 ];
 
+const SRC = resolve(__dirname, "../../src");
+function sources(dir: string): string[] {
+    return readdirSync(dir).flatMap((f) => {
+        const p = join(dir, f);
+        return statSync(p).isDirectory() ? sources(p) : /\.(ts|vue)$/.test(p) ? [p] : [];
+    });
+}
+
 describe("the dev warnings reach a site's development build", () => {
+    it("reads no import.meta.env mode in the source, which the library build would replace", () => {
+        const reads = sources(SRC).filter((f) => /import\.meta\.env\.(DEV|PROD|MODE)\b/.test(readFileSync(f, "utf8")));
+        expect(reads).toEqual([]);
+    });
+
     it("keeps each warning in dist, behind process.env.NODE_ENV, each read in a try", () => {
         expect(existsSync(DIST), "build dist first").toBe(true);
         const files = scripts(DIST).map((f) => readFileSync(f, "utf8"));
