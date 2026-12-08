@@ -227,7 +227,11 @@ has its own entry below:
   in all, and a seeded field replaced this way is the one a load with those props shows.
   Under reduced motion each of these is kept and shortened, each way about 150 ms. The
   exposed `pause()` holds the field where it is and `resume()` runs it on from there with
-  no jump. A held field still repaints a change of colour or size, and draws a change of
+  no jump. A pinned node's drift and the wander's waits run on the field's own time, which
+  stands still while the field is held and moves at most one 30 Hz frame across a long
+  frame, so a pinned node also runs its leg on from where it stood after a `freeze` thaws,
+  Reduce Motion turns off or a hidden tab comes back, where it jumped along its leg. A
+  held field still repaints a change of colour or size, and draws a change of
   these props until it lands, whether the change came before the pause or during it;
   `resume()` does not thaw a `freeze`. Before, these props were read once at mount, so a
   change needed a remount, and the field had no pause. `useCanvas2D`'s `setup` may return

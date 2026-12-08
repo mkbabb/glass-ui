@@ -193,6 +193,15 @@ export function useConstellation(
         }
     }
 
+    // The field's own clock (ms), which a pin's drift and the wander's waits run on. It
+    // advances between two frames that both step, by at most one 30 Hz frame, so it stands
+    // still while the field is held (a pause, a freeze, reduced motion), and a park or a long
+    // frame moves it one 30 Hz frame at most: a leg or a wait runs on from where it stood.
+    // `previousNow` is the last stepped frame's wall time, -1 once the field is held: the
+    // first frame after a hold steps nothing.
+    let fieldNow = -1;
+    let previousNow = -1;
+
     // A behaviour prop changes the running field in place, on a change of its value: a parent
     // that re-renders with equal objects changes nothing. The nodes keep their places, a pin's
     // drift keeps its anchor and its leg, and a well that leaves lets its pull ease off before
@@ -217,12 +226,13 @@ export function useConstellation(
                 // New numbers ride the drift that is running; only turning it on or off
                 // replaces it.
                 if (live && nextDrift) {
-                    // A new leg length keeps the running leg where it stands: its start moves
-                    // so the share of the leg run so far holds, and the rest runs at the new
-                    // pace. The step reads the same clock (`render`'s `now`).
+                    // A new leg length keeps the running leg where it stands: its start moves,
+                    // on the field's clock, so the share of the leg run so far holds, and the
+                    // rest runs at the new pace.
                     if (live.legStart >= 0 && live.durMs > 0 && nextDrift.durMs > 0) {
-                        const now = performance.now();
-                        live.legStart = now - ((now - live.legStart) / live.durMs) * nextDrift.durMs;
+                        live.legStart =
+                            fieldNow -
+                            ((fieldNow - live.legStart) / live.durMs) * nextDrift.durMs;
                     }
                     live.wanderFrac = nextDrift.wanderFrac;
                     live.durMs = nextDrift.durMs;
@@ -256,8 +266,10 @@ export function useConstellation(
 
     // A frozen field paints one still frame and parks; thawed, it runs on unless paused.
     watch(isFrozen, (frozen) => {
-        if (frozen) handle?.wake();
-        else if (!paused.value) handle?.resume("manual");
+        if (frozen) {
+            previousNow = -1;
+            handle?.wake();
+        } else if (!paused.value) handle?.resume("manual");
     });
 
     // A change of count or seed replaces the field, through a fade; a new link or
@@ -286,7 +298,6 @@ export function useConstellation(
 
         let palette: ConstellationPalette = { ...DEFAULT_PALETTE };
         let paletteDirty = true;
-        let previousNow = -1;
         let freezeParkQueued = false;
         let holdTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -465,6 +476,12 @@ export function useConstellation(
                     // pause or a freeze steps nothing.
                     const deltaMs = previousNow < 0 || staticFrame ? 0 : now - previousNow;
                     const dt = deltaMs / 1000;
+                    if (!staticFrame)
+                        fieldNow =
+                            fieldNow < 0
+                                ? now
+                                : fieldNow +
+                                  (previousNow < 0 ? 0 : frameStep(now, previousNow));
                     previousNow = staticFrame ? -1 : now;
 
                     // The fade that carries a new count or seed in, and the ease of a
@@ -552,7 +569,7 @@ export function useConstellation(
                             speed,
                             livePointer,
                             dt,
-                            now,
+                            fieldNow,
                             rng,
                             velocity,
                         );
@@ -654,6 +671,8 @@ export function useConstellation(
         pause(): void {
             if (paused.value) return;
             paused.value = true;
+            // The loop can park with no held frame drawn, so the hold is marked here.
+            previousNow = -1;
             handle?.suspend("manual");
         },
         resume(): void {

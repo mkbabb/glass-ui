@@ -1,8 +1,10 @@
 // A parent that re-renders a Constellation with equal behaviour objects changes nothing in the
 // running field: a pinned node's drift runs on with its anchor and its leg, and a pin set by
-// `pinNode` stays. A new leg length taken mid-leg runs the leg on from where it stands. A site's stage that passes `pinnedDrift` and `wander` as inline objects
-// re-renders on every live control. And a seeded field replaced by a live change of count is
-// the field a load with that count shows. On the real Canvas2D substrate and lifecycle.
+// `pinNode` stays. A new leg length taken mid-leg runs the leg on from where it stands, and so
+// does a leg held by pause(), by a freeze or by a long frame. A site's stage that passes
+// `pinnedDrift` and `wander` as inline objects re-renders on every live control. And a seeded
+// field replaced by a live change of count is the field a load with that count shows. On the
+// real Canvas2D substrate and lifecycle.
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import Constellation from "@glass/components/constellation/Constellation.vue";
@@ -151,6 +153,74 @@ it("a new leg length mid-leg keeps the pinned node where its leg stands, at the 
     frame();
     const after = Math.hypot(pin().x - last.x, pin().y - last.y);
     expect(after, `before ${steps.join(", ")}`).toBeLessThanOrEqual(Math.max(...steps));
+    expect(after).toBeGreaterThan(0);
+    w.unmount();
+});
+
+/** A pinned field 1.6 s into a 2.4 s leg, where the leg slows, with the pin's last five steps. */
+async function slowingLeg(props: Record<string, unknown> = {}) {
+    const w = mount(Constellation, {
+        props: { seed: "glass-ui", count: 24, pointerReactive: false, pinned: true, pinnedDrift: { ...DRIFT }, ...props },
+        attachTo: document.body,
+    });
+    const vm = w.vm as unknown as Vm & { pause(): void; resume(): void };
+    for (let guard = 0; !((vm.field.pinnedDrift?.legStart ?? -1) >= 0) && guard < 400; guard++) frame();
+    for (let i = 0; i < 100; i++) frame();
+    const pin = () => ({ ...vm.field.nodes[vm.field.pinnedIndex]! });
+    const steps: number[] = [];
+    let last = pin();
+    for (let i = 0; i < 5; i++) {
+        frame();
+        steps.push(Math.hypot(pin().x - last.x, pin().y - last.y));
+        last = pin();
+    }
+    /** The pin's step on each of `n` frames from `from`. */
+    const stepsFrom = (from: { x: number; y: number }, n: number): number[] => {
+        const out: number[] = [];
+        let at = from;
+        for (let i = 0; i < n; i++) {
+            frame();
+            out.push(Math.hypot(pin().x - at.x, pin().y - at.y));
+            at = pin();
+        }
+        return out;
+    };
+    return { w, vm, pin, steps, last, stepsFrom };
+}
+
+it("a pinned node held by pause() stays still and resume() runs its leg on from there", async () => {
+    const { w, vm, pin, steps, last, stepsFrom } = await slowingLeg();
+    vm.pause();
+    for (let i = 0; i < 190; i++) frame();
+    expect(Math.hypot(pin().x - last.x, pin().y - last.y)).toBe(0);
+    vm.resume();
+    const after = stepsFrom(last, 3);
+    expect(Math.max(...after), `before ${steps.join(", ")}; after ${after.join(", ")}`).toBeLessThanOrEqual(
+        Math.max(...steps),
+    );
+    expect(after.reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
+    w.unmount();
+});
+
+it("a pinned node held by a freeze runs its leg on from there when the freeze thaws", async () => {
+    const { w, pin, steps, last, stepsFrom } = await slowingLeg({ freeze: false });
+    await w.setProps({ freeze: true });
+    for (let i = 0; i < 190; i++) frame();
+    expect(Math.hypot(pin().x - last.x, pin().y - last.y)).toBe(0);
+    await w.setProps({ freeze: false });
+    const after = stepsFrom(last, 3);
+    expect(Math.max(...after), `before ${steps.join(", ")}; after ${after.join(", ")}`).toBeLessThanOrEqual(
+        Math.max(...steps),
+    );
+    expect(after.reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
+    w.unmount();
+});
+
+it("a long frame moves a pinned node's leg on by one 30 Hz frame at most", async () => {
+    const { w, steps, last, stepsFrom } = await slowingLeg();
+    clock += 3000;
+    const [after] = stepsFrom(last, 1);
+    expect(after, `before ${steps.join(", ")}`).toBeLessThanOrEqual(((1000 / 30) / 16) * Math.max(...steps));
     expect(after).toBeGreaterThan(0);
     w.unmount();
 });
