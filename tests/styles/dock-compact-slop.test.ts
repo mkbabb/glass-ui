@@ -46,4 +46,25 @@ describe("compact dock icon button on a coarse pointer", () => {
         );
         expect(own[0]!.toString()).not.toMatch(/block-size/);
     });
+
+    // The transform moves the slop left and up by half its size, so its anchor is the
+    // physical left and top: a logical inline start is the right in a right-to-left dock,
+    // where the slop stood its own length past the door and past the run's last seat.
+    it("is anchored on the axis its transform moves, so a right-to-left run gains no scroll width", () => {
+        const slops: postcss.Rule[] = [];
+        sheet.walkAtRules("media", (m) => {
+            if (!/pointer:\s*coarse/.test(m.params)) return;
+            m.walkRules((r) => {
+                const moved = r.some((n) => n.type === "decl" && n.value === "translate(-50%, -50%)");
+                if (r.selector.trim().endsWith("::after") && moved) slops.push(r);
+            });
+        });
+        expect(slops).toHaveLength(1);
+        const decls: Record<string, string> = {};
+        slops[0]!.walkDecls((d) => void (decls[d.prop] = d.value));
+        expect(decls.left).toBe("50%");
+        expect(decls.top).toBe("50%");
+        expect(decls["inset-inline-start"]).toBeUndefined();
+        expect(decls["inset-block-start"]).toBeUndefined();
+    });
 });

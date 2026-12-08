@@ -1,5 +1,78 @@
 # Changelog
 
+## 11.2.2 — 2026-12-08
+
+A patch on 11.2.1. Nothing is removed or renamed, and the package exports no new name.
+
+These defaults change how a page looks or answers without you doing anything, and each
+has its own entry below:
+
+- a dock's run that scrolls rests the seat with `aria-current` in its middle wherever it
+  can scroll to centre it, and flush on its end seat at either end, glides there when
+  `aria-current` moves and keeps it there when the dock changes size; a mouse or pen button
+  held down in the run holds it still until the button lifts;
+- an open dock stays open when a press in it starts a view transition, a theme turn say,
+  and a press in a dock counts as the pointer resting on it;
+- in a dock mounted in a shadow root, focus on a `#capsule` control goes to the folded face
+  as the dock folds;
+- on a touch screen, the tap area around a dock's compact seat or trigger stands over it
+  right to left.
+
+### Dock
+
+- **A dock's run that scrolls rests its current seat in the middle.** Where the run's
+  seats outgrow the open dock, the seat with `aria-current` rests centred in the run, with
+  the seats on either side showing, wherever the run can scroll to centre it: when the
+  dock opens, whenever `aria-current` moves, from a route change, a carousel or the page's
+  own code, and when the dock changes size, unless the reader has scrolled the run away
+  from it. A key move brings the seat it focuses to the middle, and so does any focus on a
+  seat the run cuts, a key's or a script's. A finger on the run, or a mouse or pen button
+  held down in it, stops a glide where it is, and the run waits for the lift, so a glide
+  no longer carries the pressed seat from under the pointer, and a press on a cut seat
+  brings it to the middle once the button lifts. As `aria-current` moves, the seat
+  leaving it and the seat taking it still exchange lengths, so the seats between them
+  slide as on 11.2.1, and a press on one of those while they slide can still choose
+  nothing. A swipe or a wheel stops with the nearest seat in the middle, or flush at an
+  end, and a `DockSeparator` is never a rest. The run takes no
+  room at its ends: near either end it rests flush on its end seat, whole, with no empty
+  plate beside it, as on 11.2.1, and the plate's cut cap at that end is off; a cap is cut
+  only where more seats lie beyond. The open seat is at most the run's window less one
+  seat pitch, so half a pitch of each neighbour shows on a phone; with less than a pitch
+  of seats beside it, it keeps its length. A run with no current seat opens at its start.
+  A run whose seats sit in one `DockLayerGroup` takes no limit on its open seat. The run's
+  `scroll-padding` is the focus ring's room at each end, where it was half a seat more.
+  The run glides on the dock spring and turns mid-glide toward a new seat; with Reduce
+  Motion on it eases on the dock's short reduced clock (about 125 ms, at most 150 ms),
+  read where the dock's own document or shadow root states it, so a dock mounted in a
+  shadow root eases too; where that clock does not resolve, the run moves in one frame and
+  the console says why, once. A wheel or a swipe during a glide stops it and travels, and
+  the run then settles on the nearest seat. A reopened run centres its current seat again.
+  A vertical run centres on its block axis and a right-to-left run the same, and a wheel
+  on a right-to-left run is contained at that run's own ends. A run whose seats all fit,
+  and a `run="plain"` one, are unchanged.
+- **An open dock stays open through a theme turn pressed in it.** On 11.2.1 a press on a
+  `DarkModeToggle` in an open dock, on a page that turns its theme in a view transition,
+  folded the dock half a second or so later, and a second press met the folded face. The
+  transition lays its picture over the page, so the engine takes `:hover` from the dock
+  and sends it a leave at the point where the pointer stands, and after a short stay the
+  dock folded 0.4 s after that leave. A leave at the pointer's own point, over the dock,
+  now starts no wait: the dock stays open until the pointer moves off it, then waits as
+  usual. A press in the dock counts as the pointer resting there. The same holds for a
+  toggle in the run, for any press whose click starts a view transition (a route change
+  in one, say) and for a layer swapped under a still pointer. A page that held the dock
+  open with `keepOpen()` through its theme turn can let that hold go.
+- **In a shadow root, focus on a capsule control goes to the folded face as the dock
+  folds.** In a dock mounted in a shadow root, focus on a `#capsule` control fell to the
+  page's body when the dock folded (Escape, `collapse()`, the idle fold), because the dock
+  read where focus stood from `document`, which names only the shadow root's host. The
+  dock now reads focus through shadow roots wherever it reads it: as it folds, when its
+  run picks the seat that holds the tab stop, and when a `DockCrossfade` changes face. A
+  page with no shadow root sees no change.
+- **On a touch screen, a dock's tap area stands over its control right to left.** The
+  44 px tap area around a compact seat or a dock trigger stood its own length to the left
+  of the control in a right-to-left dock, and past a scrolling run's last seat it let the
+  run scroll on into empty room. It now stands over the control in either direction.
+
 ## 11.2.1 — 2026-12-07
 
 A patch on 11.2.0. Nothing is removed or renamed, and the package exports no new name.

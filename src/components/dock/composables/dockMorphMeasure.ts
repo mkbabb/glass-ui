@@ -257,6 +257,13 @@ const CAPSULE_CLIP = "--dock-capsule-clip";
    fold takes it down the neck from there (capsule.css). Written over the rule's own value
    on the root for the fold's length, so it is the dock's alone. */
 const CAPSULE_CORNER = "--_dock-capsule-corner";
+/* The run's reading for its open seat's bound (run.css, THE OPEN SEAT GIVES WAY): its port
+   and the seats beside its open seat. */
+const RUN_PORT = "--_dock-run-port";
+const RUN_BESIDE = "--_dock-run-beside";
+/* The open seat, as run.css and `useDockRun` read it. */
+const OPEN_SEAT =
+    '[aria-current]:not([aria-current="false"]), [data-glass-dock-seat]:has([aria-current]:not([aria-current="false"]))';
 
 /** The capsule region (`#capsule`), when authored: the live one, never a fade's copy. */
 function capsuleOf(root: HTMLElement): HTMLElement | null {
@@ -530,7 +537,9 @@ export function useDockExpandedSize(
      * horizontal run it sets `--dock-run-yield` to 1 (THE RESERVE YIELDS), so the two
      * reserve boxes shrink into the room the seats leave, down to the ring's reach. On a
      * vertical run whose seats fit it also writes `--dock-run-room-block`, half the room
-     * they leave, which the run's block padding yields to. On either axis it takes the cut
+     * they leave, which the run's block padding yields to. On either axis it writes the port
+     * and the length of the seats beside the open seat, which bound the open seat (THE OPEN
+     * SEAT GIVES WAY). On either axis it takes the cut
      * cap's scroll-driven animations off the plate and the run (THE CAP RUNS ONLY ON A
      * RUN THAT HIDES SOMETHING), so a run whose seats all show rests round, and a run
      * whose overflow vanished while it was scrolled does not hold the keyframe its
@@ -563,26 +572,42 @@ export function useDockExpandedSize(
         const horizontal = axis.value === "horizontal";
         let start = Infinity;
         let end = -Infinity;
+        // The open seat's length.
+        let open = -1;
         for (const seat of run.children) {
             if (!(seat instanceof HTMLElement) || !isRunSeat(seat) || seat.offsetParent !== run) continue;
             const offset = horizontal ? seat.offsetLeft : seat.offsetTop;
+            const length = horizontal ? seat.offsetWidth : seat.offsetHeight;
             start = Math.min(start, offset);
-            end = Math.max(end, offset + (horizontal ? seat.offsetWidth : seat.offsetHeight));
+            end = Math.max(end, offset + length);
+            if (open < 0 && seat.matches(OPEN_SEAT)) open = length;
         }
         const client = horizontal ? run.clientWidth : run.clientHeight;
         const layers = contentEl.value;
         if (!morphing && layers) runEdge = getSize(layers, axis.value) - client;
         const port = restPort ?? client;
         const fits = end > start && end - start <= port;
+        const px = (n: number) => `${Math.floor(n * 100) / 100}px`;
         // The vertical reserve yields as padding (run.css THE VERTICAL RESERVE YIELDS AS
         // PADDING): half the room the seats leave in the port. The port is the run's
         // padding box, which its margins fix, so the padding this writes does not move it.
-        const room = !horizontal && fits ? `${Math.floor(((port - (end - start)) / 2) * 100) / 100}px` : "";
-        const value = `${fits ? "1" : "0"} ${room}`;
+        const room = !horizontal && fits ? px((port - (end - start)) / 2) : "";
+        // The open seat's bound reads the port and the seats beside it, at rest, in either
+        // state: the bound never meets a run whose seats fit, so writing it there moves nothing.
+        // The bound asks only whether the seats beside reach a pitch, so they are read no
+        // longer than the port, and a long run's exchange does not write them every frame.
+        const portPx = end > start ? px(port) : "";
+        const beside = end > start && open >= 0 ? px(Math.min(port, end - start - open)) : "";
+        const value = `${fits ? "1" : "0"} ${room} ${portPx} ${beside}`;
         if (value === yieldPublished) return;
         yieldPublished = value;
-        if (room) root.style.setProperty("--dock-run-room-block", room);
-        else root.style.removeProperty("--dock-run-room-block");
+        const write = (name: string, v: string) => {
+            if (v) root.style.setProperty(name, v);
+            else root.style.removeProperty(name);
+        };
+        write("--dock-run-room-block", room);
+        write(RUN_PORT, portPx);
+        write(RUN_BESIDE, beside);
         root.toggleAttribute("data-run-fits", fits);
     }
 

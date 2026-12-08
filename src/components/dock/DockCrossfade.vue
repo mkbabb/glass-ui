@@ -2,6 +2,7 @@
 import { useMediaQuery } from "@vueuse/core";
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
 import { useResizeObserver } from "../../composables/dom/useResizeObserver";
+import { deepActive } from "../_shared/focus";
 import { useDockSpring } from "./composables/useDockSpring";
 import { DOCK_SPRING } from "./constants";
 import {
@@ -155,7 +156,7 @@ watch(prefersReducedMotion, (reduced) => {
 async function transferFocusOnDissolve(fromId: string, toId: string): Promise<void> {
     if (typeof document === "undefined") return;
     const fromHost = faceEl(fromId);
-    const held = document.activeElement;
+    const held = deepActive();
     if (!fromHost || !held || !fromHost.contains(held)) return;
     await nextTick();
     (faceEl(toId) ?? document.body).focus?.();
