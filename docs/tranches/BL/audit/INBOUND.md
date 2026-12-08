@@ -623,3 +623,11 @@ The house's apx/ui-r17 is at `da966160b`, in review and not live. It pins 11.2.1
 - **The desk's guess, unverified:** the view transition's snapshot lays over the page, the dock hears the pointer leave, and 11.2.1's leave-wait (half the time inside, at least 0.4 s) folds it. Its site holds the dock open through the theme crossing until a fix lands.
 - **Routed:** to 11.2.2, a fourth row of its landing, added at 21:03. The row reads the cause first. A leave the pointer did not make does not start the fold, and a press inside counts as presence.
 - **Smaller notes:** by touch, the first tap outside after the song's links popover closes only the popover, and a second tap folds; the landing rules whether that is the layer order or a fault. The 11.2.1 bump's CSS measured +1.2 KB where the letter estimated +0.3 KB.
+
+## 2026-12-07 21:25: the owner on the invitation's dock at the ends (relayed by the desk, glass-ui-cb, at about 23:00)
+
+The owner, 21:25, with a crop of the invitation's dock, verbatim: "the dock carousel doesn't display properly when on another screen--it's blank to the left".
+- **On the live site** (11.2.1, the site's own reel), the blank was a seat cut at the run's start under the end fade.
+- **The desk's design seat read release/11.2.2 at `57e24e864`:** the centring's end room, there so the first and last seats can centre, shows as empty plate beside an end seat. That is the same blank.
+- **Ruled at 23:03:** the run takes no end room. The current seat rests centred where the run can scroll to centre it, and at either end the run rests flush on its end seat, with that end's fade off. This is the default, with no option, and the end-room code comes out. The 11.2.2 landing was stopped at 23:03 and resumed with the rule. It re-reads the invitation's form at 390, 1024, 1280, 1440, 1920 and 2560 and at pixel ratios 1 and 2 ("another screen"), in both engines and both schemes.
+- The desk said the invitation would keep its own reel if the end room stayed. It now has the ruling.
