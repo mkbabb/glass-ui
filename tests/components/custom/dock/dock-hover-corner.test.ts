@@ -84,7 +84,10 @@ describe("U/B8r I-3: the two-cell collapsed dock is not drawn as a circle", () =
         // root, read by no rule of glass.
         expect(run).toMatch(/--dock-cross:\s*calc\(var\(--dock-layer-height\) \+ 2 \* var\(--dock-padding-block\)\);/);
         expect(run).toMatch(/\.glass-dock\.vertical\s*\{\s*--dock-cross:\s*calc\(var\(--dock-control-size\) \+ 2 \* var\(--dock-padding-inline\)\);/);
-        expect(run).not.toMatch(/var\(\s*--dock-plate-cross-px/);
+        // W-I.8 RU-213: one rule reads it again: a pill whose face lays its content in one
+        // line rests as a capsule of its measured cross, as v11.1.0's did.
+        expect(run.match(/var\(\s*--dock-plate-cross-px/g) ?? []).toHaveLength(1);
+        expect(run).toMatch(/\.glass-dock\.shape-pill:not\(\[data-dock-lines\]\)\s*\{\s*--dock-cap-rest:\s*calc\(var\(--dock-plate-cross-px, var\(--dock-cross\)\) \/ 2\);/);
         // W-I.8 R-1 (RU-13), restated: mid-travel nothing is scaled, so no counter-scaled
         // corner exists; the carrier writes the plate's corner, bounded by the root's.
         expect(run).not.toMatch(/--dock-size-scale/);

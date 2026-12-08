@@ -247,7 +247,11 @@
        only the block pad gets ends that follow it, and one that sets its own inline pad
        keeps it. */
     .glass-dock:not(.vertical) {
-        --dock-padding-inline: var(--dock-padding-block);
+        /* W-I.8 RU-237: the inline density input where a site sets one (gregg's 6 px beside a
+           4 px block), else the block pad. The private value is invalid while the input is
+           unset, so the block pad is its fallback. */
+        --_dock-pad-inline-input: calc(var(--dock-density-comfortable-padding-inline) * var(--dock-scale));
+        --dock-padding-inline: var(--_dock-pad-inline-input, var(--dock-padding-block));
     }
 
     /* ── THE COARSE-POINTER REGISTER ──────────────────────────────────────────────

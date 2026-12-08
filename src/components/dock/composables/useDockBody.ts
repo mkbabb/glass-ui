@@ -704,6 +704,36 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         put("--dock-plate-cross-px", v ? w : h);
     }
 
+    /** W-I.8 RU-213: THE LINE SENTENCE. A face is one line when every leaf box it shows (an
+     *  element with no element child; an `svg`, `img` or `picture` is one leaf) overlaps the
+     *  tallest one on the cross axis; then a pill rests as a capsule of its measured cross,
+     *  and a face of more than one line keeps the one-row corner (`data-dock-lines`, run.css).
+     *  Read on the frame a face changes, beside the layout that frame reads, never at rest. */
+    function readLines(el: HTMLElement, open: boolean): void {
+        const face = open ? openFace : closedFace;
+        if (!face) return;
+        const v = o.vertical();
+        const spans: Array<[number, number]> = [];
+        let lo = 0;
+        let hi = 0;
+        const walk = (n: Element): void => {
+            for (const c of n.children) {
+                if (c.childElementCount > 0 && !c.matches("svg, img, picture")) {
+                    walk(c);
+                    continue;
+                }
+                const r = c.getBoundingClientRect();
+                if (r.width === 0 || r.height === 0) continue;
+                const a = v ? r.left : r.top;
+                const b = v ? r.right : r.bottom;
+                spans.push([a, b]);
+                if (b - a > hi - lo) [lo, hi] = [a, b];
+            }
+        };
+        walk(face);
+        el.toggleAttribute("data-dock-lines", spans.some(([a, b]) => b <= lo + 0.5 || a >= hi - 0.5));
+    }
+
     /** W-I.8 RU-223: the capsule's plate, its length K (its region's laid length, the same
      *  folded and open) written on the root as `--dock-capsule-px`, and the gap G, read from
      *  the open capsule's margin less the root's pad. Read on a trigger frame. */
@@ -794,6 +824,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         // The rest corners, read from the root (the plate inherits it).
         const w = next.r - next.l;
         const h = next.b - next.t;
+        if (postureChanged || !layout || pendingLeaves.length) readLines(el, posture);
         const rNext = restRadius(el, w, h);
         const changed =
             !layout ||
