@@ -83,6 +83,7 @@ const commandProps = computed(() => ({
             :surface="props.surface"
             dismiss="deliberate"
             class="command-dialog__content"
+            @leave-finished="emit('leaveFinished')"
         >
             <!-- No plate class here, and none inside `Command` either — DialogContent
                  above IS the plate. The struck `command-dialog__command` hook never

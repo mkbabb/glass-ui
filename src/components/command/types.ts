@@ -29,6 +29,8 @@ export interface CommandDialogProps extends DialogProps {
 export interface CommandDialogEmits {
     "update:open": [value: boolean];
     "update:modelValue": [value: ComboboxValue];
+    /** The dialog's exit has finished, once per close (the dialog's own `leave-finished`). */
+    leaveFinished: [];
 }
 
 export interface CommandListProps {
