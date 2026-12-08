@@ -2,8 +2,10 @@
 // (constellation-rerender.fixture.ts). The pinned node's drift runs on through the re-render
 // with its anchor and its leg, and a pin set by `pinNode` stays. A pin held mid-leg by
 // `pause()`, by a freeze or by Reduce Motion turned on stays still, and runs its leg on from
-// where it stood when let go. Light and dark, at 1440 and 390, with and without Reduce Motion
-// for the pin (under Reduce Motion nothing drifts).
+// where it stood when let go. A new pin set by `pinNode` mid-leg, and a new seed under the pin,
+// paused or running, start its drift afresh where the pin stands, as a load does. Light and
+// dark, at 1440 and 390, with and without Reduce Motion for the pin (under Reduce Motion nothing
+// drifts).
 //
 // A REAL ENGINE, so the field runs on the engine's own frames. `GLASS_BROWSER=webkit` runs it
 // in Playwright's WebKit. The page is built by Vite in memory with glass's sheet.
@@ -59,13 +61,17 @@ async function open<T>(
     dark: boolean,
     motion: "no-preference" | "reduce",
     body: (page: Page) => Promise<T>,
+    seed = "glass-ui",
 ): Promise<T> {
     const context = await browser.newContext({ reducedMotion: motion, viewport: { width, height: 800 } });
     try {
         const page = await context.newPage();
         await page.setContent(`<style>${sheet}</style>`);
         await page.addScriptTag({ content: bundle });
-        await page.evaluate((d) => (window as unknown as { fixture: Fixture }).fixture.mount(d), dark);
+        await page.evaluate(
+            ([d, s]) => (window as unknown as { fixture: Fixture }).fixture.mount(d, s),
+            [dark, seed] as const,
+        );
         await page.waitForFunction(() => (window as unknown as { fixture: Fixture }).fixture.read().ready);
         return await body(page);
     } finally {
@@ -93,22 +99,23 @@ function frames(page: Page, ms: number, rerender: boolean): Promise<Read[]> {
     );
 }
 
-const stepsOf = (reads: Read[]) => reads.slice(1).map((r, i) => Math.hypot(r.x - reads[i]!.x, r.y - reads[i]!.y));
-const travel = (reads: Read[]) => stepsOf(reads).reduce((sum, s) => sum + s, 0);
+type Point = { x: number; y: number };
+const stepsOf = (reads: Point[]) => reads.slice(1).map((r, i) => Math.hypot(r.x - reads[i]!.x, r.y - reads[i]!.y));
+const travel = (reads: Point[]) => stepsOf(reads).reduce((sum, s) => sum + s, 0);
 
 type Recorder = { fixture: Fixture; reads: Read[]; stop: boolean };
-/** Read the pinned node on every frame from now until `stopRecording`. */
-function record(page: Page): Promise<void> {
-    return page.evaluate(() => {
+/** Read the pinned node, or node `index`, on every frame from now until `stopRecording`. */
+function record(page: Page, index = -1): Promise<void> {
+    return page.evaluate((i) => {
         const w = window as unknown as Recorder;
         w.reads = [];
         w.stop = false;
         const step = () => {
-            w.reads.push(w.fixture.read());
+            w.reads.push(i < 0 ? w.fixture.read() : { ...w.fixture.read(), ...w.fixture.nodeAt(i) });
             if (!w.stop) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
-    });
+    }, index);
 }
 const recorded = (page: Page) => page.evaluate(() => (window as unknown as Recorder).reads.length);
 const stopRecording = (page: Page) =>
@@ -195,5 +202,89 @@ describe.each([1440, 390])("at %i px", (width) => {
             },
             30_000,
         );
+
+        const onLeg = (page: Page) =>
+            page.waitForFunction(() => (window as unknown as { fixture: Fixture }).fixture.read().leg >= 0, null, {
+                timeout: 8000,
+            });
+
+        it("a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed", async () => {
+            const reads = await open(width, dark, "no-preference", async (page) => {
+                await onLeg(page);
+                await record(page);
+                await page.waitForTimeout(300);
+                const heldAt = await recorded(page);
+                await page.evaluate(() => {
+                    const f = (window as unknown as { fixture: Fixture }).fixture;
+                    f.hold("pause", true);
+                    f.reseed("other");
+                });
+                await page.waitForTimeout(1600);
+                const resumedAt = await recorded(page);
+                await page.evaluate(() => (window as unknown as { fixture: Fixture }).fixture.hold("pause", false));
+                await page.waitForTimeout(400);
+                return { all: await stopRecording(page), heldAt, resumedAt };
+            });
+            const before = reads.all.slice(0, reads.heldAt);
+            const shown = reads.all[reads.resumedAt - 1]!;
+            const last = before.at(-1)!;
+            const largest = Math.max(...stepsOf(before));
+            const after = stepsOf(reads.all.slice(reads.resumedAt - 1));
+            const note = JSON.stringify({ before: stepsOf(before).slice(-4), after: after.filter((s) => s > 0).slice(0, 4) });
+            expect(largest, "the pin moves on its leg before the pause").toBeGreaterThan(0);
+            expect(Math.hypot(shown.x - last.x, shown.y - last.y), "the new field is drawn while held").toBeGreaterThan(1);
+            expect(Math.max(...after), note).toBeLessThanOrEqual(3 * largest);
+        }, 30_000);
+
+        it("a running pin given a new seed anchors its drift where a load with that seed does", async () => {
+            const live = await open(width, dark, "no-preference", async (page) => {
+                await onLeg(page);
+                await page.waitForTimeout(300);
+                await page.evaluate(() => (window as unknown as { fixture: Fixture }).fixture.reseed("other"));
+                await page.waitForTimeout(1800);
+                return page.evaluate(() => (window as unknown as { fixture: Fixture }).fixture.read());
+            });
+            const loaded = await open(
+                width,
+                dark,
+                "no-preference",
+                async (page) => {
+                    await page.waitForFunction(() => (window as unknown as { fixture: Fixture }).fixture.read().armed, null, {
+                        timeout: 8000,
+                    });
+                    return page.evaluate(() => (window as unknown as { fixture: Fixture }).fixture.read());
+                },
+                "other",
+            );
+            const gap = Math.hypot(live.anchorX - loaded.anchorX, live.anchorY - loaded.anchorY);
+            expect(gap, JSON.stringify({ live, loaded })).toBeLessThan(1);
+        }, 30_000);
+
+        it("pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg", async () => {
+            const reads = await open(width, dark, "no-preference", async (page) => {
+                await onLeg(page);
+                await page.waitForTimeout(300);
+                await record(page, 7);
+                await page.waitForTimeout(200);
+                const pinnedAt = await recorded(page);
+                const at = await page.evaluate(() => {
+                    const f = (window as unknown as { fixture: Fixture }).fixture;
+                    const node = f.nodeAt(7);
+                    f.pinNode(7);
+                    return node;
+                });
+                await page.waitForTimeout(400);
+                return { all: await stopRecording(page), pinnedAt, at };
+            });
+            const before = reads.all.slice(0, reads.pinnedAt);
+            const largest = Math.max(...stepsOf(before));
+            const after = stepsOf(reads.all.slice(reads.pinnedAt - 1));
+            const end = reads.all.at(-1)!;
+            const note = JSON.stringify({ before: stepsOf(before).slice(-4), after: after.filter((s) => s > 0).slice(0, 4) });
+            expect(largest, "node 7 drifts before it is pinned").toBeGreaterThan(0);
+            expect(Math.max(...after), note).toBeLessThanOrEqual(3 * largest);
+            expect(end.index).toBe(7);
+            expect(Math.hypot(end.anchorX - reads.at.x, end.anchorY - reads.at.y), "anchored where it was pinned").toBeLessThan(0.01);
+        }, 30_000);
     });
 });
