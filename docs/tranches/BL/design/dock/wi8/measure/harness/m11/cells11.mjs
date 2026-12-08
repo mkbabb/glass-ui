@@ -1,0 +1,445 @@
+// cells11.mjs <port> <tag> [--engine chromium|webkit] [--only conc,glyph,o427,rail,xfout,ringd,hc1,hasym,indic]: MEASURE-11
+// part H. m10/cells10.mjs with these changes and nothing else (log: logs/m11-cells-<tag>.<engine>.json):
+//   ringd  RU-249: each phase also prints its frames' median and largest gap (ms); the WebKit leg counts where the
+//          largest gap is under 25 ms and is printed otherwise ("printed (largest gap ...)").
+//   hasym  RU-251: w-ha, each tab chosen in turn, open at 1440: the current seat's fill (the run mark's box where the run
+//          is marked, else the seat's border box) against its glyph and word: the room before the glyph and the room
+//          after the word, equal within 0.5 px (a position clause). Plant: ha3pitch (m11/plant11.py).
+//   indic  RU-207: 11.2.0's first placement in an entering dock face. w-flow folded, opened by a hover: every frame for
+//          900 ms, the layer group's indicator (`.dock-layer-tab-indicator`, useSelectionIndicator) in the entering face where its face shows
+//          (opacity over 0.1): its first shown width and its left against its own tab's, against its rest, and the frames
+//          it moves after it shows (against its tab, since the entering face carries both). GREEN when it shows at its rest (0.5 px) and moves no more (no glide from its 0 px seed). The drawer
+//          and the scaled parent forms are not built (no page cell). Plant: ind-flush.
+//   gregg  RU-237: w-gregg (gregg's comfortable-density inputs, block 4 px and inline 6 px, on the dock's wrapper), folded
+//          and open, read as conc reads its ends; wanted the open ends at 6 px (the inline input), concentric. The tip
+//          is the plant's state (the input ignored, ends from the block pad).
+//   toolbar RU-194: w-toolbar (a dock fixed at the window's foot) at 390 by 844, folded and open at rest: the window's
+//          height stepped 60 px down over 20 frames (3 px a frame, one step per animation frame) and back: per step the
+//          plate's bottom edge against the root's (bound 0 px, 0.05 for subpixel noise), both engines; in Chromium a
+//          trace of the run (devtools.timeline): every Layout event with a stack (a layout script forced), counted with
+//          its top frame's script and position, and those in the dock's own code (a chunk whose name holds "dock" or
+//          "Dock") counted apart. The tip carries the at-rest resize sync, RU-194's plant state.
+//   vpane  RU-228: w-vpane (a vertical dock whose open face holds an 80 px pane centred on its cross axis), opened by a
+//          hover and folded by a press outside, at 1440: per frame the pane's cross start (its left) and its block
+//          start while it shows (opacity over 0.1); its move in the fold's first frame (bound 0.5 px; a position clause).
+// cells10's header:
+// cells10.mjs <port> <tag> [--engine chromium|webkit] [--only conc,glyph,o427,rail,xfout,ringd,hc1]: MEASURE-10 part H8,
+// the static and per-frame cells the tenth adds. dock-wi8 cells at 1440 by 900 fine, light, unless named; one browser, a
+// context per cell, closed in finally; WebKit is 2287. Log: logs/m10-cells-<tag>.<engine>.json; a line per reading.
+//   conc   RU-139, RU-188: concentric ends. Per cell and posture, the end seat's centre against the plate end's centre:
+//          along the axis, (seat centre - plate start) - r at the start and (plate end - seat centre) - r at the end, r the
+//          plate's used corner (its computed radius, clamped to half its cross); on the cross axis, the seat centre
+//          against the plate's middle. Open: the first and last visible seats of the showing face. Folded: the same over
+//          the visible seats (a persistent seat beside the face) and the folded face's ink (its leaves' union). Cells: w-seat, w-vert, w-cockpit, w-blockpad (only the block padding
+//          set: its ends follow it), w-ctl (the controls preset), folded and open; the demo rail (`/foundations`, the
+//          sidebar dock, which never folds) open. Bound 0.5 px on each end.
+//   glyph  RU-133: every icon-only seat's glyph (its svg's box) against the glyph ratio (`--dock-icon-glyph-ratio`: nine
+//          tenths, the controls preset's one half) of the seat's inline size, ± 0.5 px; w-seat, w-slides (2.25rem seat, default row), w-vert, w-cockpit, w-ctl.
+//   o427   RU-165: w-seat (each page seat pressed in turn), w-trigr's row (each seat pressed in turn, a menu closed by
+//          Escape) and w-ha (each tab chosen in turn): every seat's inline size against its first reading, bound 0 px
+//          (0.05 for subpixel noise); and each trigger's mark (its chevron) inside its own box.
+//   rail   RU-127: w-arail (atlas's rail form) under a pointer that cannot hover (touch, 1024 by 768): it rests open,
+//          collapse() folds it, expand() opens it, and 6.5 s later it has not folded on its own.
+//   xfout  RU-181: w-xfout (a DockCrossfade outside any dock, reserve="inline"), its key swapped twice: the host's
+//          inline size on every frame for 900 ms after each swap against its rest, bound 0.5 px, and the reserve latched
+//          at the peak face (min-inline-size equal to the widest face's scroll width).
+//   ringd  RU-146: w-ringd (daraksha's form: compact icon seats, the current one `active` with a 1.5 px ring outside it;
+//          &inset=1 for daraksha's shipped inset ring): every frame for 900 ms of an open by hover and of a change of the
+//          current seat, whether any part of the current seat's ring box (its border box grown by the ring's spread for an
+//          outer ring) lies outside the visible rect the seat's own and its ancestors' clips leave (clip-path insets and
+//          non-visible overflow, up to the dock root), bound 0.25 px.
+//   hc1    RU-145 hard cell 1: w-atlas-preset in the head row at 375 (pass &reserve=live for its plant): every frame for
+//          1200 ms of an open by hover and of a fold by the pointer leaving, the title's and the legend's boxes against
+//          their rest, bound 0.5 px. Out-of-flow docks are printed "cannot fail on this build".
+import { createRequire } from "node:module";
+import { writeFileSync } from "node:fs";
+const require = createRequire("/Users/mkbabb/Programming/glass-ui/package.json");
+const pw = require("playwright");
+const a = process.argv.slice(2);
+const [port, tag] = a;
+const engine = a.includes("--engine") ? a[a.indexOf("--engine") + 1] : "chromium";
+const only = a.includes("--only") ? a[a.indexOf("--only") + 1].split(",") : ["conc", "glyph", "o427", "rail", "xfout", "ringd", "hc1", "hasym", "indic", "gregg", "toolbar", "vpane"];
+const extra = a.includes("--q") ? a[a.indexOf("--q") + 1] : "";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const U = (c, x = "") => `http://127.0.0.1:${port}/?c=dock-wi8&cell=${c}${x}${extra}`;
+const out = { engine, tag, port, extra };
+const log = (s) => console.log(s);
+const fx = (v) => +(+v).toFixed(2);
+
+// in-page: the dock's plate, its posture, the visible seats of the showing face, the folded face's ink
+const DOCK = (sel) => {
+    const d = document.querySelector(sel);
+    const plate = d.querySelector(":scope > .dock-plate");
+    const P = plate.getBoundingClientRect();
+    const vert = d.classList.contains("vertical") || d.getAttribute("aria-orientation") === "vertical";
+    const rad = Math.min(parseFloat(getComputedStyle(plate).borderTopLeftRadius) || 0, Math.min(P.width, P.height) / 2);
+    const eop = (e) => { let o = 1; for (let n = e; n && n !== document.documentElement; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display !== "contents") o *= +cs.opacity; if (cs.visibility === "hidden") return 0; } return o; };
+    const open = d.classList.contains("expanded") || !d.classList.contains("collapsed");
+    const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0.5 && r.height > 0.5 && eop(e) > 0.5 && r.right > P.left && r.left < P.right && r.bottom > P.top && r.top < P.bottom; };
+    const seats = [...d.querySelectorAll("[data-glass-dock-seat]")].filter(vis).map((e) => { const r = e.getBoundingClientRect(); return { id: e.getAttribute("data-testid") || e.getAttribute("aria-label") || e.className.split(" ")[0], x: r.left, y: r.top, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; });
+    const sum = d.querySelector(".dock-layer--summary");
+    let ink = null;
+    if (sum && vis(sum)) {
+        const leaves = [...sum.querySelectorAll("*")].filter((e) => (e.children.length === 0 || e instanceof SVGSVGElement) && !(e.parentElement?.closest("svg")) && vis(e));
+        if (leaves.length) { const rs = leaves.map((e) => e.getBoundingClientRect()); const l = Math.min(...rs.map((r) => r.left)), t = Math.min(...rs.map((r) => r.top)), r = Math.max(...rs.map((r) => r.right)), b = Math.max(...rs.map((r) => r.bottom)); ink = { x: l, y: t, w: r - l, h: b - t, cx: (l + r) / 2, cy: (t + b) / 2 }; }
+    }
+    const cs = getComputedStyle(d);
+    return { open: d.classList.contains("expanded"), folded: d.classList.contains("collapsed"), vert, P: { x: P.left, y: P.top, w: P.width, h: P.height }, rad, seats, ink, padB: cs.paddingBlockStart, padI: cs.paddingInlineStart, tokB: cs.getPropertyValue("--dock-padding-block").trim(), tokI: cs.getPropertyValue("--dock-padding-inline").trim() };
+};
+const ends = (s, posture) => {
+    const { P, rad, vert } = s;
+    const A = vert ? "cy" : "cx", C = vert ? "cx" : "cy";
+    const p0 = vert ? P.y : P.x, p1 = vert ? P.y + P.h : P.x + P.w, mid = vert ? P.x + P.w / 2 : P.y + P.h / 2;
+    let first, last;
+    const ss = [...s.seats, ...(posture === "folded" && s.ink ? [{ ...s.ink, id: "face" }] : [])].sort((u, v) => u[A] - v[A]);
+    if (!ss.length) return null; first = ss[0]; last = ss.at(-1);
+    const start = first[A] - p0 - rad, end = p1 - last[A] - rad;
+    return { start: fx(start), end: fx(end), crossStart: fx(first[C] - mid), crossEnd: fx(last[C] - mid), rad: fx(rad), plate: `${fx(P.w)}x${fx(P.h)}`, first: first.id ?? "ink", last: last.id ?? "ink", ok: Math.abs(start) <= 0.5 && Math.abs(end) <= 0.5 };
+};
+let browser;
+try {
+    browser = await pw[engine].launch({ headless: true, ...(engine === "webkit" ? { executablePath: `${process.env.HOME}/Library/Caches/ms-playwright/webkit-2287/pw_run.sh` } : {}) });
+    const ctx = async (o = {}) => { const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "light", ...o }); return [c, await c.newPage()]; };
+    const openByHover = async (p, sel) => {
+        const b = await p.locator(sel).boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+        await p.waitForFunction((s) => document.querySelector(s).classList.contains("expanded"), sel, { timeout: 8000 }).catch(() => {});
+        await p.waitForFunction((s) => !document.querySelector(s).hasAttribute("data-morphing"), sel, { timeout: 4000 }).catch(() => {});
+        await sleep(700);
+    };
+    const load = async (p, url, sel) => { await p.goto(url); await p.waitForSelector(sel, { timeout: 30000 }); await p.evaluate(() => document.fonts.ready); await p.mouse.move(4, 890); await sleep(900); };
+
+    if (only.includes("conc")) {
+        out.conc = [];
+        for (const id of ["w-seat", "w-vert", "w-cockpit", "w-blockpad", "w-ctl"]) {
+            const [c, p] = await ctx();
+            try {
+                const sel = `[data-testid=${id}]`;
+                await load(p, U(id), sel);
+                const f = await p.evaluate(DOCK, sel);
+                await openByHover(p, sel);
+                const o = await p.evaluate(DOCK, sel);
+                for (const [posture, s] of [["folded", f], ["open", o]]) {
+                    const e = ends(s, posture);
+                    out.conc.push({ cell: id, posture, read: s.folded ? "folded" : s.open ? "open" : "rest", pad: `block ${s.padB} inline ${s.padI}`, ...e });
+                    log(`conc ${id} ${posture}${(posture === "folded") !== s.folded ? ` (read ${s.folded ? "folded" : "open"})` : ""}: ${e ? `start ${e.start} end ${e.end} (cross ${e.crossStart}/${e.crossEnd}), r ${e.rad}, plate ${e.plate}, ${e.first} .. ${e.last}, padding block ${s.padB} inline ${s.padI} -> ${e.ok ? "pass" : "FAIL"}` : "no seat read"}`);
+                }
+            } finally { await c.close(); }
+        }
+        // the demo rail (glass.babb.dev's sidebar, collapse false)
+        const [c, p] = await ctx();
+        try {
+            const sel = "[data-testid=sidebar-dock-collapsible]";
+            await p.goto(`http://127.0.0.1:${port}/foundations`); await p.waitForSelector(sel, { timeout: 30000 }); await p.evaluate(() => document.fonts.ready); await p.mouse.move(900, 450); await sleep(1200);
+            const s = await p.evaluate(DOCK, sel);
+            const e = ends(s, "open");
+            out.conc.push({ cell: "demo rail", posture: "open", pad: `block ${s.padB} inline ${s.padI}`, ...e });
+            log(`conc demo-rail open: ${e ? `start ${e.start} end ${e.end} (cross ${e.crossStart}/${e.crossEnd}), r ${e.rad}, plate ${e.plate}, ${e.first} .. ${e.last}, padding block ${s.padB} inline ${s.padI} -> ${e.ok ? "pass" : "FAIL"}` : "no seat read"}`);
+        } catch (err) { log(`conc demo-rail: not read (${String(err).slice(0, 120)})`); } finally { await c.close(); }
+    }
+
+    if (only.includes("glyph")) {
+        out.glyph = [];
+        for (const id of ["w-seat", "w-slides", "w-vert", "w-cockpit", "w-ctl"]) {
+            const [c, p] = await ctx();
+            try {
+                const sel = `[data-testid=${id}]`;
+                await load(p, U(id), sel); await openByHover(p, sel);
+                const rows = await p.evaluate((sel) => {
+                    const d = document.querySelector(sel);
+                    const probe = document.createElement("div"); probe.style.cssText = "position:absolute;inline-size:var(--dock-control-size);block-size:0;visibility:hidden"; d.appendChild(probe);
+                    const cs = probe.getBoundingClientRect().width; probe.remove();
+                    return [...d.querySelectorAll("[data-glass-dock-seat]")].filter((s) => { const r = s.getBoundingClientRect(); return r.width > 0 && s.querySelectorAll("svg").length === 1 && !s.querySelector(".dock-word") && s.textContent.trim() === ""; }).map((s) => {
+                        const r = s.getBoundingClientRect(), g = s.querySelector("svg").getBoundingClientRect();
+                        return { seat: s.getAttribute("aria-label"), seatW: +r.width.toFixed(2), glyph: +g.width.toFixed(2), controlSize: +cs.toFixed(2), ratio: getComputedStyle(s).getPropertyValue("--dock-icon-glyph-ratio").trim(), tokGlyph: getComputedStyle(s).getPropertyValue("--dock-icon-glyph").trim().slice(0, 40) };
+                    });
+                }, sel);
+                for (const r of rows) { r.want = +((parseFloat(r.ratio) || 0.9) * r.seatW).toFixed(2); r.off = +(r.glyph - r.want).toFixed(2); r.ok = Math.abs(r.off) <= 0.5; }
+                out.glyph.push({ cell: id, rows });
+                const worst = rows.reduce((m, r) => (Math.abs(r.off) > Math.abs(m.off) ? r : m), rows[0] ?? { off: 0 });
+                log(`glyph ${id}: ${rows.length} icon seats, seat ${rows[0]?.seatW} (--dock-control-size ${rows[0]?.controlSize}), glyph ${rows[0]?.glyph} against ${rows[0]?.ratio} of it, ${rows[0]?.want}; worst ${worst?.seat} ${worst?.off} px -> ${rows.every((r) => r.ok) ? "pass" : "FAIL"}`);
+            } finally { await c.close(); }
+        }
+    }
+
+    if (only.includes("o427")) {
+        out.o427 = [];
+        const widths = (sel) => document.querySelectorAll(sel).length && [...document.querySelector(sel).querySelectorAll("[data-glass-dock-seat]")].filter((s) => s.getBoundingClientRect().width > 0).map((s) => [s.getAttribute("data-testid") || s.getAttribute("aria-label"), +s.getBoundingClientRect().width.toFixed(2)]);
+        const marks = (sel) => [...document.querySelector(sel).querySelectorAll(".dock-trigger, [data-glass-dock-seat]")].map((s) => { const ch = s.querySelector(".dock-select-trigger__chevron, [data-ha-chev], svg[class*=chevron]"); if (!ch) return null; const r = s.getBoundingClientRect(), m = ch.getBoundingClientRect(); return { seat: s.getAttribute("data-testid") || s.getAttribute("aria-label"), past: +Math.max(r.left - m.left, m.right - r.right, r.top - m.top, m.bottom - r.bottom, 0).toFixed(2) }; }).filter(Boolean);
+        const judge = (name, reads, mk) => {
+            const base = Object.fromEntries(reads[0].w);
+            let worst = 0, at = "";
+            for (const r of reads) for (const [k, w] of r.w) { const dlt = Math.abs(w - (base[k] ?? w)); if (dlt > worst) (worst = dlt), (at = `${k} after ${r.chosen}`); }
+            const mOut = (mk ?? []).filter((m) => m.past > 0.5);
+            out.o427.push({ cell: name, reads, worst: +worst.toFixed(2), at, marks: mk });
+            log(`o427 ${name}: largest width change ${worst.toFixed(2)} px (${at || "none"}) over ${reads.length} choices${mk ? `; marks past their seat ${mOut.length} of ${mk.length}${mOut[0] ? ` (${mOut[0].seat} ${mOut[0].past})` : ""}` : ""} -> ${worst <= 0.05 && !mOut.length ? "pass" : "FAIL"}`);
+        };
+        { // w-seat
+            const [c, p] = await ctx();
+            try {
+                const sel = "[data-testid=w-seat]"; await load(p, U("w-seat"), sel); await openByHover(p, sel);
+                const ids = await p.evaluate(() => [...document.querySelectorAll("[data-testid=w-seat] [aria-current], [data-testid=w-seat] [data-testid^=w-seat-]")].map((e) => e.getAttribute("data-testid")).filter((x) => x && !/home|settings/.test(x)));
+                const reads = [{ chosen: "rest", w: await p.evaluate(widths, sel) }];
+                for (const id of [...new Set(ids)]) { await p.locator(`[data-testid=${id}]`).click(); await sleep(800); reads.push({ chosen: id, w: await p.evaluate(widths, sel) }); }
+                judge("w-seat", reads);
+            } finally { await c.close(); }
+        }
+        { // w-trigr's row
+            const [c, p] = await ctx();
+            try {
+                const sel = "[data-testid=w-trigr-h]"; await load(p, U("w-trigr"), sel); await sleep(400);
+                const reads = [{ chosen: "rest", w: await p.evaluate(widths, sel) }];
+                const n = (await p.evaluate(widths, sel)).length;
+                for (let i = 0; i < n; i++) {
+                    const b = await p.evaluate(([sel, i]) => { const s = [...document.querySelector(sel).querySelectorAll("[data-glass-dock-seat]")].filter((s) => s.getBoundingClientRect().width > 0)[i]; const r = s.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, s.getAttribute("data-testid") || s.getAttribute("aria-label")]; }, [sel, i]);
+                    await p.mouse.click(b[0], b[1]); await sleep(500); await p.keyboard.press("Escape"); await sleep(600); await p.mouse.move(4, 890); await sleep(300);
+                    reads.push({ chosen: b[2], w: await p.evaluate(widths, sel) });
+                }
+                judge("w-trigr", reads, await p.evaluate(marks, sel));
+            } finally { await c.close(); }
+        }
+        for (const chev of ["", "&chev=ha"]) { // the HA form
+            const [c, p] = await ctx();
+            try {
+                const sel = "[data-testid=w-ha]"; await load(p, U("w-ha", chev), sel); await openByHover(p, sel);
+                const reads = [];
+                for (const id of ["home", "rooms", "energy", "media", "home"]) { await p.evaluate((id) => document.querySelector(`[data-testid=w-ha-pick-${id}]`).click(), id); await sleep(900); reads.push({ chosen: id, w: await p.evaluate(widths, sel) }); }
+                judge(`w-ha${chev}`, reads, await p.evaluate(marks, sel));
+            } finally { await c.close(); }
+        }
+    }
+
+    if (only.includes("rail")) {
+        const [c, p] = await ctx({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true });
+        try {
+            const sel = "[data-testid=w-arail]";
+            await p.goto(U("w-arail")); await p.waitForSelector(sel); await p.evaluate(() => document.fonts.ready); await sleep(1200);
+            const post = () => p.evaluate((sel) => { const d = document.querySelector(sel); const r = d.querySelector(":scope > .dock-plate").getBoundingClientRect(); return { posture: d.classList.contains("expanded") ? "open" : d.classList.contains("collapsed") ? "folded" : "rest", plate: `${r.width.toFixed(1)}x${r.height.toFixed(1)}` }; }, sel);
+            const hoverNone = await p.evaluate(() => matchMedia("(hover: none)").matches);
+            const steps = [["rest", await post()]];
+            await p.locator("[data-testid=w-arail-collapse]").tap(); await sleep(1000); steps.push(["collapse()", await post()]);
+            await p.locator("[data-testid=w-arail-expand]").tap(); await sleep(1000); steps.push(["expand()", await post()]);
+            await sleep(6500); steps.push(["6.5 s later", await post()]);
+            const want = ["open", "folded", "open", "open"];
+            const ok = steps.every(([, s], i) => s.posture === want[i]);
+            out.rail = { hoverNone, steps, want, ok };
+            log(`rail w-arail (hover: none ${hoverNone}): ${steps.map(([k, s]) => `${k} ${s.posture} ${s.plate}`).join(" | ")}; want ${want.join(", ")} -> ${ok ? "pass" : "FAIL"}`);
+        } finally { await c.close(); }
+    }
+
+    if (only.includes("xfout")) {
+        const [c, p] = await ctx();
+        try {
+            const sel = "[data-testid=w-xfout-host]"; await load(p, U("w-xfout"), sel);
+            const rest = await p.evaluate(() => { const h = document.querySelector("[data-testid=w-xfout-host]").getBoundingClientRect(), x = document.querySelector("[data-testid=w-xfout]"); const faces = [...document.querySelectorAll(".wi8-xfout-face")].map((f) => f.scrollWidth); return { host: +h.width.toFixed(2), min: getComputedStyle(x).minInlineSize, faces }; });
+            const swaps = [];
+            for (const id of ["long", "short"]) {
+                const fr = await p.evaluate((id) => new Promise((res) => { const h = document.querySelector("[data-testid=w-xfout-host]"), rows = [], t0 = performance.now(); const tick = () => { rows.push(+h.getBoundingClientRect().width.toFixed(2)); if (performance.now() - t0 < 900) requestAnimationFrame(tick); else res(rows); }; document.querySelector(`[data-testid=w-xfout-${id}]`).click(); requestAnimationFrame(tick); }), id);
+                const min = await p.evaluate(() => getComputedStyle(document.querySelector("[data-testid=w-xfout]")).minInlineSize);
+                swaps.push({ to: id, frames: fr.length, lo: Math.min(...fr), hi: Math.max(...fr), min });
+            }
+            const worst = Math.max(...swaps.map((s) => Math.max(Math.abs(s.hi - rest.host), Math.abs(s.lo - rest.host))));
+            out.xfout = { rest, swaps, worst, ok: worst <= 0.5 };
+            log(`xfout: rest host ${rest.host} px, reserve ${rest.min} (faces ${rest.faces.join(", ")}); ${swaps.map((s) => `to ${s.to}: host ${s.lo}..${s.hi} over ${s.frames} frames, reserve ${s.min}`).join(" | ")}; largest change ${worst.toFixed(2)} px -> ${worst <= 0.5 ? "pass" : "FAIL"}`);
+        } finally { await c.close(); }
+    }
+
+    if (only.includes("ringd")) {
+        out.ringd = [];
+        const RING = () => new Promise((res) => {
+            const d = document.querySelector("[data-testid=w-ringd]"), rows = [], t0 = performance.now();
+            const tick = () => {
+                const s = d.querySelector(".dock-icon-button[data-active]");
+                if (s) {
+                    const cs = getComputedStyle(s), sh = cs.boxShadow;
+                    const m = sh.match(/(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px(\s+inset)?|inset.*?(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/);
+                    const inset = /inset/.test(sh), spread = m ? Math.abs(parseFloat(m[4] ?? m[9] ?? 0)) : 0;
+                    const r = s.getBoundingClientRect();
+                    const ring = inset ? { l: r.left, t: r.top, r: r.right, b: r.bottom } : { l: r.left - spread, t: r.top - spread, r: r.right + spread, b: r.bottom + spread };
+                    let vis = { l: -1e9, t: -1e9, r: 1e9, b: 1e9 }, by = "";
+                    for (let n = s; n && n !== d.parentElement; n = n.parentElement) {
+                        const ncs = getComputedStyle(n), nb = n.getBoundingClientRect();
+                        const cp = ncs.clipPath;
+                        if (cp && cp.startsWith("inset(")) {
+                            const v = cp.match(/inset\(([^)]*?)(?: round [^)]*)?\)/)[1].trim().split(/\s+/).map(parseFloat);
+                            const [it, ir, ib, il] = [v[0], v[1] ?? v[0], v[2] ?? v[0], v[3] ?? v[1] ?? v[0]];
+                            const c = { l: nb.left + il, t: nb.top + it, r: nb.right - ir, b: nb.bottom - ib };
+                            if (c.l > vis.l) (vis.l = c.l), (by = n.className.split(" ")[0]); if (c.t > vis.t) (vis.t = c.t), (by = n.className.split(" ")[0]); if (c.r < vis.r) (vis.r = c.r), (by = n.className.split(" ")[0]); if (c.b < vis.b) (vis.b = c.b), (by = n.className.split(" ")[0]);
+                        }
+                        if (n !== s && (ncs.overflowX !== "visible" || ncs.overflowY !== "visible")) {
+                            if (ncs.overflowX !== "visible") { if (nb.left > vis.l) (vis.l = nb.left), (by = n.className.split(" ")[0]); if (nb.right < vis.r) (vis.r = nb.right), (by = n.className.split(" ")[0]); }
+                            if (ncs.overflowY !== "visible") { if (nb.top > vis.t) (vis.t = nb.top), (by = n.className.split(" ")[0]); if (nb.bottom < vis.b) (vis.b = nb.bottom), (by = n.className.split(" ")[0]); }
+                        }
+                    }
+                    const cut = Math.max(vis.l - ring.l, ring.r - vis.r, vis.t - ring.t, ring.b - vis.b, 0);
+                    const seatCut = Math.max(vis.l - r.left, r.right - vis.r, vis.t - r.top, r.bottom - vis.b, 0);
+                    rows.push({ t: +(performance.now() - t0).toFixed(1), seat: s.getAttribute("aria-label"), shadow: sh.slice(0, 50), spread, inset, cut: +cut.toFixed(2), seatCut: +seatCut.toFixed(2), by, op: +getComputedStyle(s).opacity, morph: d.hasAttribute("data-morphing") });
+                }
+                if (performance.now() - t0 < 900) requestAnimationFrame(tick); else res(rows);
+            };
+            requestAnimationFrame(tick);
+        });
+        const [c, p] = await ctx();
+        try {
+            const sel = "[data-testid=w-ringd]"; await load(p, U("w-ringd"), sel);
+            const b = await p.locator(sel).boundingBox();
+            const openP = p.evaluate(RING); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); const open = await openP;
+            await sleep(600);
+            const chP = p.evaluate(RING); await p.evaluate(() => document.querySelector("[data-testid=w-ringd-3]").click()); const change = await chP;
+            for (const [k, fr] of [["open", open], ["current changes", change]]) {
+                // the ring is judged where its seat shows whole; a frame whose seat is itself cut (the lane still
+                // revealing it) is counted apart
+                const bad = fr.filter((f) => f.spread > 0 && f.cut > 0.25 && f.seatCut <= 0.25), hidden = fr.filter((f) => f.seatCut > 0.25), shadows = [...new Set(fr.map((f) => f.shadow))];
+                const gaps = fr.slice(1).map((f, i) => f.t - fr[i].t).sort((x, y) => x - y);
+                const gMed = gaps.length ? +gaps[gaps.length >> 1].toFixed(1) : null, gMax = gaps.length ? +gaps.at(-1).toFixed(1) : null;
+                const counts = engine !== "webkit" || (gMax !== null && gMax < 25);
+                out.ringd.push({ phase: k, frames: fr.length, gapMedian: gMed, gapLargest: gMax, counts, cut: bad.length, seatCut: hidden.length, worst: Math.max(0, ...bad.map((f) => f.cut)), first: bad[0] ?? null, shadows });
+                log(`ringd ${k}: ${fr.length} frames with a current seat (${[...new Set(fr.map((f) => f.seat))].join(", ")}), gaps median ${gMed} largest ${gMax} ms, shadows ${shadows.join(" / ")}; the seat itself cut on ${hidden.length}; the ring cut on a whole seat on ${bad.length}${bad[0] ? ` (first t ${bad[0].t} by ${bad[0].by}, ${bad[0].cut} px; worst ${Math.max(...bad.map((f) => f.cut))} px)` : ""} -> ${bad.length ? "FAIL" : counts ? "pass" : `printed (largest gap ${gMax} ms)`}`);
+            }
+        } finally { await c.close(); }
+    }
+
+    if (only.includes("hc1")) {
+        const [c, p] = await ctx({ viewport: { width: 375, height: 800 } });
+        try {
+            const sel = "[data-testid=w-atlas-preset]"; await load(p, U("w-atlas-preset"), sel);
+            const FR = (ms) => new Promise((res) => { const q = (s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }; const rows = [], t0 = performance.now(); const tick = () => { rows.push({ t: performance.now() - t0, title: q("[data-testid=w-atlas-preset-title]"), legend: q("[data-testid=w-atlas-preset-legend]"), body: q("[data-testid=w-atlas-preset-body]") }); if (performance.now() - t0 < ms) requestAnimationFrame(tick); else res(rows); }; requestAnimationFrame(tick); });
+            const b = await p.locator(sel).boundingBox();
+            const oP = p.evaluate(FR, 1200); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); const open = await oP;
+            await sleep(500);
+            const fP = p.evaluate(FR, 1200); await p.mouse.move(4, 790); const fold = await fP;
+            const res = [];
+            for (const [k, fr] of [["open", open], ["fold", fold]]) {
+                let worst = 0, what = "";
+                for (const f of fr) for (const key of ["title", "legend", "body"]) { const r0 = fr[0][key], r1 = f[key]; if (!r0 || !r1) continue; const dl = Math.max(...r1.map((v, i) => Math.abs(v - r0[i]))); if (dl > worst) (worst = dl), (what = `${key} at ${f.t.toFixed(0)} ms`); }
+                res.push({ phase: k, frames: fr.length, worst: +worst.toFixed(2), what });
+            }
+            out.hc1 = { res, ok: res.every((r) => r.worst <= 0.5) };
+            log(`hc1 w-atlas-preset head row${extra ? ` (${extra})` : ""}: ${res.map((r) => `${r.phase} ${r.frames} frames, largest move ${r.worst} px${r.what ? ` (${r.what})` : ""}`).join(" | ")} -> ${out.hc1.ok ? "pass" : "FAIL"}; out-of-flow docks: cannot fail on this build`);
+        } finally { await c.close(); }
+    }
+
+    if (only.includes("hasym")) {
+        out.hasym = [];
+        const [c, p] = await ctx();
+        try {
+            const sel = "[data-testid=w-ha]"; await load(p, U("w-ha"), sel);
+            const ids = await p.evaluate(() => [...document.querySelectorAll("[data-testid^=w-ha-pick-]")].map((b) => b.getAttribute("data-testid").slice(10)));
+            for (const id of ids) {
+                await p.evaluate((i) => document.querySelector(`[data-testid=w-ha-pick-${i}]`).click(), id);
+                await sleep(300); await openByHover(p, sel);
+                const r = await p.evaluate((i) => {
+                    const d = document.querySelector("[data-testid=w-ha]");
+                    const s = d.querySelector(`[data-testid=w-ha-${i}]`); if (!s) return null;
+                    const run = s.closest(".dock-run"); const mark = run?.hasAttribute("data-marked") ? run.querySelector(".dock-run-mark") : null;
+                    const F = (mark && mark.getBoundingClientRect().width > 0.5 ? mark : s).getBoundingClientRect();
+                    const g = s.querySelector(":scope > svg:not([data-ha-chev])")?.getBoundingClientRect(), w = s.querySelector(".dock-word")?.getBoundingClientRect();
+                    if (!g || !w) return { fill: mark ? "mark" : "seat", missing: true };
+                    return { fill: mark ? "mark" : "seat", fillW: +F.width.toFixed(2), before: +(g.left - F.left).toFixed(2), after: +(F.right - w.right).toFixed(2) };
+                }, id);
+                const ok = r && !r.missing && Math.abs(r.before - r.after) <= 0.5;
+                out.hasym.push({ tab: id, ...r, ok });
+                log(`hasym w-ha ${id}: ${r ? `${r.fill} ${r.fillW} px, room before the glyph ${r.before}, after the word ${r.after}` : "no seat"} -> ${ok ? "pass" : "FAIL"}`);
+                await p.mouse.move(4, 890); await sleep(400);
+            }
+        } finally { await c.close(); }
+    }
+
+    if (only.includes("indic")) {
+        const [c, p] = await ctx();
+        try {
+            const sel = "[data-testid=w-flow]"; await load(p, U("w-flow"), sel);
+            const FR = () => new Promise((res) => {
+                const d = document.querySelector("[data-testid=w-flow]"), rows = [], t0 = performance.now();
+                const eop = (e) => { let o = 1; for (let n = e; n && n !== document.documentElement; n = n.parentElement) o *= +getComputedStyle(n).opacity; return o; };
+                const tick = () => {
+                    const ind = d.querySelector(".dock-layer-tab-indicator, .segmented-indicator");
+                    if (ind) { const r = ind.getBoundingClientRect(), tab = ind.parentElement?.querySelector("[aria-selected=true], [data-state=active], .is-active")?.getBoundingClientRect(); rows.push({ t: +(performance.now() - t0).toFixed(1), x: +r.left.toFixed(2), w: +r.width.toFixed(2), op: +eop(ind).toFixed(3), tabX: tab ? +tab.left.toFixed(2) : null, tabW: tab ? +tab.width.toFixed(2) : null, tr: getComputedStyle(ind).transition.slice(0, 60) }); }
+                    if (performance.now() - t0 < 900) requestAnimationFrame(tick); else res(rows);
+                };
+                requestAnimationFrame(tick);
+            });
+            const b = await p.locator(sel).boundingBox();
+            const fP = p.evaluate(FR); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); const fr = await fP;
+            const shown = fr.filter((f) => f.op > 0.1);
+            const rest = fr.at(-1);
+            const first = shown[0];
+            const rel = (f) => (f.tabX === null ? f.x : f.x - f.tabX); // against its own tab: the face carrying it is not the indicator's glide
+            const moves = shown.filter((f) => Math.abs(f.w - rest.w) > 0.5 || Math.abs(rel(f) - rel(rest)) > 0.5);
+            const ok = !!first && moves.length === 0;
+            out.indic = { frames: fr.length, shown: shown.length, first, rest, moving: moves.length, firstMove: moves[0] ?? null, ok };
+            log(`indic w-flow unfold: ${fr.length} frames, the indicator shows on ${shown.length}; first shown ${first ? `x ${first.x} w ${first.w}` : "-"}, rest x ${rest?.x} w ${rest?.w}; ${moves.length} shown frames off the rest${moves[0] ? ` (first t ${moves[0].t}: x ${moves[0].x} w ${moves[0].w})` : ""} -> ${ok ? "pass" : "FAIL"}; the drawer and scaled-parent forms: not built`);
+        } finally { await c.close(); }
+    }
+
+    if (only.includes("gregg")) {
+        out.gregg = [];
+        const [c, p] = await ctx();
+        try {
+            const sel = "[data-testid=w-gregg]";
+            await load(p, U("w-gregg"), sel);
+            const f = await p.evaluate(DOCK, sel);
+            await openByHover(p, sel);
+            const o = await p.evaluate(DOCK, sel);
+            for (const [posture, st] of [["folded", f], ["open", o]]) {
+                const e = ends(st, posture);
+                const pad = parseFloat(st.padI);
+                const ok = posture === "open" ? !!e && e.ok && Math.abs(pad - 6) <= 0.5 : !!e && e.ok;
+                out.gregg.push({ posture, pad: `block ${st.padB} inline ${st.padI}`, ...e, ok });
+                log(`gregg ${posture}: ${e ? `start ${e.start} end ${e.end}, r ${e.rad}, plate ${e.plate}, padding block ${st.padB} inline ${st.padI}` : "no seat read"} -> ${ok ? "pass" : "FAIL"}${posture === "open" ? " (wanted inline 6 px)" : ""}`);
+            }
+        } finally { await c.close(); }
+    }
+
+    if (only.includes("toolbar")) {
+        out.toolbar = [];
+        for (const posture of ["folded", "open"]) {
+            const [c, p] = await ctx({ viewport: { width: 390, height: 844 } });
+            try {
+                const sel = "[data-testid=w-toolbar]";
+                await load(p, U("w-toolbar"), sel);
+                if (posture === "open") { await openByHover(p, sel); }
+                const tracing = engine === "chromium";
+                if (tracing) await browser.startTracing(p, { categories: ["devtools.timeline", "disabled-by-default-devtools.timeline", "disabled-by-default-devtools.timeline.stack"] });
+                const reads = [];
+                const one = async (h) => { await p.setViewportSize({ width: 390, height: h }); const r = await p.evaluate((s) => new Promise((res) => requestAnimationFrame(() => { const d = document.querySelector(s); const pl = d.querySelector(":scope > .dock-plate"); const a = pl.getBoundingClientRect(), b = d.getBoundingClientRect(); res({ plateB: +a.bottom.toFixed(2), rootB: +b.bottom.toFixed(2), open: d.classList.contains("expanded") }); })), sel); reads.push({ h, ...r, off: +Math.abs(r.plateB - r.rootB).toFixed(2) }); };
+                for (let k = 1; k <= 20; k++) await one(844 - 3 * k);
+                for (let k = 19; k >= 0; k--) await one(844 - 3 * k);
+                let forced = null;
+                if (tracing) {
+                    const buf = await browser.stopTracing();
+                    const ev = JSON.parse(buf.toString()).traceEvents ?? [];
+                    const lay = ev.filter((e) => e.name === "Layout" && e.args?.beginData?.stackTrace?.length);
+                    const top = lay.map((e) => { const f = e.args.beginData.stackTrace[0]; return `${(f.url || "").split("/").pop()}:${f.lineNumber}:${f.columnNumber} ${f.functionName || ""}`; });
+                    const dock = lay.filter((e) => e.args.beginData.stackTrace.some((f) => /dock/i.test((f.url || "").split("/").pop())));
+                    forced = { layouts: ev.filter((e) => e.name === "Layout").length, all: lay.length, inDock: dock.length, tops: [...new Set(top)].slice(0, 8) };
+                }
+                const worst = Math.max(...reads.map((r) => r.off));
+                const ok = worst <= 0.05 && (!forced || forced.inDock === 0);
+                out.toolbar.push({ posture, steps: reads.length, worst, forced, ok, stayed: reads.every((r) => r.open === (posture === "open")) });
+                log(`toolbar ${posture}: ${reads.length} height steps, the plate's bottom off the root's by at most ${worst} px; ${forced ? `${forced.layouts} layouts traced, ${forced.all} with a stack (forced), ${forced.inDock} with a frame in the dock's chunk (${forced.tops.join(" | ")})` : "forced layouts: Chromium's (not traced in this engine)"} -> ${ok ? "pass" : "FAIL"}`);
+            } finally { await c.close(); }
+        }
+    }
+
+    if (only.includes("vpane")) {
+        const [c, p] = await ctx();
+        try {
+            const sel = "[data-testid=w-vpane]";
+            await load(p, U("w-vpane"), sel);
+            await openByHover(p, sel);
+            const FR = () => new Promise((res) => { const pane = document.querySelector("[data-testid=w-vpane-pane]"); const d = document.querySelector("[data-testid=w-vpane]"); const rows = [], t0 = performance.now(); const eop = (e) => { let o = 1; for (let n = e; n && n !== document.documentElement; n = n.parentElement) o *= +getComputedStyle(n).opacity; return o; }; const tick = () => { const r = pane.getBoundingClientRect(); rows.push({ t: +(performance.now() - t0).toFixed(1), x: +r.left.toFixed(2), y: +r.top.toFixed(2), op: +eop(pane).toFixed(3), morph: d.hasAttribute("data-morphing") }); if (performance.now() - t0 < 900) requestAnimationFrame(tick); else res(rows); }; requestAnimationFrame(tick); });
+            const fP = p.evaluate(FR); await sleep(30); await p.mouse.click(4, 890); const fr = await fP; // a press outside folds it at once
+            const i0 = fr.findIndex((r) => r.morph);
+            const a = fr[Math.max(0, i0 - 1)], b = fr[i0] ?? a, b2 = fr[i0 + 1] ?? b;
+            const first = i0 >= 0 ? +Math.abs(b2.x - a.x).toFixed(2) : null;
+            const shown = fr.filter((r) => r.op > 0.1);
+            const drift = shown.length ? +(Math.max(...shown.map((r) => r.x)) - Math.min(...shown.map((r) => r.x))).toFixed(2) : null;
+            const ok = first !== null && first <= 0.5;
+            out.vpane = { frames: fr.length, morphAt: i0, firstMove: first, crossDriftWhileShown: drift, ok };
+            log(`vpane w-vpane fold: the pane's cross start moves ${first} px in the fold's first frame (bound 0.5); across the frames it shows it spans ${drift} px -> ${ok ? "pass" : "FAIL"}`);
+        } finally { await c.close(); }
+    }
+} finally {
+    if (browser) await browser.close();
+}
+writeFileSync(new URL(`../../logs/m11-cells-${tag}.${engine}.json`, import.meta.url), JSON.stringify(out, null, 1));

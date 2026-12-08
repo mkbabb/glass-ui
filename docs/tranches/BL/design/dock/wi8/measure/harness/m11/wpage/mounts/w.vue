@@ -1,0 +1,213 @@
+<script setup lang="ts">
+// The 11.2.2 landing's witness: the invitation's dock in its 11.2.1 form. Home in
+// #persistent with a DockSeparator after it, N page seats in the run (aria-current on one; a
+// press moves it, and so does `window.__setCur`), day and night (DarkModeToggle, size
+// "dock") and the song in #capsule, or with `toggle=run` day and night in the run. Mounted
+// open (`mount=open`, the site's `collapse="open"`), opening on hover under a fine pointer and
+// on a press under a coarse one. The nav takes the toggle's click in the capture phase and
+// turns the theme itself (`onDockClick`), as the site does: `turn=vt` in a view transition
+// whatever the motion setting (a page calling `document.startViewTransition` itself);
+// `turn=site` in one with motion on and under a veil that takes no pointer under Reduce
+// Motion (the invitation's src/theme.ts); `turn=none` leaves the toggle's own click. The
+// transition's cross-fade is 610 ms, 233 under Reduce Motion, as the site's. It stands fixed
+// at the foot, centred; from 72.5rem the page seats are word tabs. The dock is `window.__dock`;
+// `window.__log` notes the dock root's boundary events and its posture, with times.
+// `compact=0` gives the page seats glass's 44 px square (the site's form from refine), where
+// they are compact under 72.5rem by default; `cap=<px>` caps the dock's slot, so its run
+// scrolls at any width.
+// MEASURE-11 (harness-11, H4): `capn=<2..4>` puts that many seats in #capsule (the toggle,
+// the song, then plain seats; RU-243's counts), `sep=run` moves the DockSeparator into the
+// run as the invitation has it today (RU-226 puts it in #persistent, the default here), `seat=<px>` sets the seat
+// (`--dock-control-size` and its floor) for question 31's 48 px strip, and `home=out` leaves #persistent empty
+// (question 33's choice B: the folded dock shows the current page alone).
+import { computed, onMounted, ref, useTemplateRef } from "vue";
+import { DockControl, DockSeparator, GlassDock } from "@glass/components/dock";
+import { DarkModeToggle } from "@glass/components/dark-mode-toggle";
+import { useGlobalDark } from "@glass/composables/dark";
+
+const q = new URLSearchParams(window.location.search);
+const mount = (q.get("mount") ?? "open") as "open" | "closed";
+const turn = q.get("turn") ?? "vt";
+const inRun = q.get("toggle") === "run";
+const plain = q.get("plain") === "1";
+const compact = q.get("compact") !== "0";
+const cap = q.get("cap");
+const capn = Math.max(2, Math.min(4, Number(q.get("capn") ?? 2)));
+const sepInRun = q.get("sep") === "run";
+const seatPx = q.get("seat");
+const homeOut = q.get("home") === "out";
+const seatStyle = seatPx ? { "--dock-control-size": `${seatPx}px`, "--dock-control-floor": `${seatPx}px` } : undefined;
+const WORDS = ["Details", "Afternoon", "Kids", "Menu", "RSVP", "Theme", "Travel", "Stay", "Photos", "Registry", "Gifts", "Questions"];
+const n = Number(q.get("n") ?? 6);
+const pages = WORDS.slice(0, n);
+const cur = ref(Number(q.get("cur") ?? 1));
+const coarse = window.matchMedia("(pointer: coarse)").matches;
+const wide = window.matchMedia("(min-width: 72.5rem)").matches;
+const { isDark, toggleDark } = useGlobalDark();
+const label = computed(() => (isDark.value ? "Switch to day" : "Switch to night"));
+const playing = ref(false);
+const dock = useTemplateRef<InstanceType<typeof GlassDock>>("dock");
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+type Note = { t: number; type: string; x?: number; y?: number; sx?: number; sy?: number; to?: string };
+const log: Note[] = [];
+let turning = 0;
+
+/** The page's own theme turn, as the site's `crossTheme`. */
+function turnTheme(): void {
+    const doc = document as Document & { startViewTransition?: (cb: () => unknown) => { finished: Promise<void> } };
+    const veiled = turn === "site" && reduced();
+    log.push({ t: performance.now(), type: veiled ? "turn:veil" : "turn:vt" });
+    if (veiled || !doc.startViewTransition) {
+        const veil = document.createElement("div");
+        veil.setAttribute("aria-hidden", "true");
+        veil.style.cssText = "position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:black;opacity:0";
+        document.body.append(veil);
+        veil.animate({ opacity: [0, 0.35] }, { duration: 89, fill: "forwards" }).finished.then(() => {
+            toggleDark();
+            veil.animate({ opacity: [0.35, 0] }, { duration: 144, fill: "forwards" }).finished.finally(() => veil.remove());
+        });
+        return;
+    }
+    turning++;
+    const t = doc.startViewTransition(() => toggleDark());
+    void t.finished.finally(() => {
+        turning--;
+        log.push({ t: performance.now(), type: "turn:end" });
+    });
+}
+
+function onDockClick(event: MouseEvent): void {
+    if (turn === "none") return;
+    if (!(event.target instanceof Element) || !event.target.closest(".theme-seat")) return;
+    event.stopPropagation();
+    event.preventDefault();
+    turnTheme();
+}
+
+onMounted(() => {
+    const w = window as unknown as Record<string, unknown>;
+    w.__dock = dock.value;
+    w.__setCur = (i: number) => (cur.value = i);
+    w.__cur = () => cur.value;
+    w.__log = log;
+    w.__turning = () => turning;
+    const root = (dock.value?.$el as HTMLElement | undefined) ?? null;
+    if (!root) return;
+    for (const type of ["pointerenter", "pointerleave", "mouseenter", "mouseleave"]) {
+        root.addEventListener(type, (e) => {
+            const m = e as MouseEvent;
+            const to = (m.relatedTarget as Element | null)?.nodeName?.toLowerCase();
+            log.push({ t: performance.now(), type, x: m.clientX, y: m.clientY, sx: m.screenX, sy: m.screenY, to });
+        });
+    }
+    for (const type of ["pointerdown", "pointerup", "click"]) {
+        window.addEventListener(type, (e) => {
+            const m = e as MouseEvent;
+            log.push({ t: performance.now(), type, x: m.clientX, y: m.clientY });
+        }, true);
+    }
+    new MutationObserver(() => {
+        const state = root.classList.contains("collapsed") ? "collapsed" : "expanded";
+        const last = [...log].reverse().find((e) => e.type.startsWith("dock:"));
+        if (last?.type !== `dock:${state}`) log.push({ t: performance.now(), type: `dock:${state}` });
+    }).observe(root, { attributes: true, attributeFilter: ["class"] });
+});
+</script>
+
+<template>
+    <main class="w-page" data-testid="page">
+        <button type="button" data-testid="before" class="w-before">before</button>
+        <p class="w-text">The witness page. The dock stands at the foot.</p>
+        <nav class="w-dock w-foot" aria-label="Site" @click.capture="onDockClick">
+            <span class="w-seat" :style="cap ? { maxInlineSize: `${cap}px` } : undefined">
+                <GlassDock
+                    ref="dock"
+                    :collapse="mount"
+                    :run="plain ? 'plain' : undefined"
+                    fit-content
+                    :expand-on="coarse ? 'press' : 'hover'"
+                    backdrop-mode="static"
+                    shape="pill"
+                    aria-label="Pages, day and night, and the song"
+                    :collapsed-label="`Open the dock. On top: ${pages[cur - 1]}`"
+                    data-testid="dock"
+                    :style="seatStyle"
+                >
+                    <template v-if="!homeOut" #persistent>
+                        <DockControl as="a" href="#home" aria-label="Home" data-testid="home" @click.prevent>⌂</DockControl>
+                        <DockSeparator v-if="!sepInRun" />
+                    </template>
+                    <DockSeparator v-if="sepInRun" />
+                    <DockControl
+                        v-for="(word, i) in pages"
+                        :key="word"
+                        :shape="wide ? 'tab' : 'icon'"
+                        :compact="compact && !wide"
+                        as="a"
+                        :href="`#${word.toLowerCase()}`"
+                        :data-page="i + 1"
+                        :aria-label="wide ? undefined : word"
+                        :aria-current="cur === i + 1 ? 'true' : undefined"
+                        @click.prevent="cur = i + 1"
+                    >
+                        <span class="w-glyph" aria-hidden="true">{{ word[0] }}</span>
+                        <span v-if="wide" class="w-word">{{ word }}</span>
+                    </DockControl>
+                    <DarkModeToggle v-if="inRun" data-glass-dock-seat size="dock" class="theme-seat" data-testid="theme" :aria-label="label" />
+                    <template v-if="!inRun" #capsule>
+                        <DarkModeToggle data-glass-dock-seat size="dock" class="theme-seat" data-testid="theme" :aria-label="label" />
+                        <DockControl data-testid="song" :aria-pressed="playing ? 'true' : 'false'" aria-label="The song" @click="playing = !playing">♪</DockControl>
+                        <DockControl v-for="k in capn - 2" :key="`x${k}`" :data-testid="`cap${k + 2}`" :aria-label="`Capsule seat ${k + 2}`">{{ k + 2 }}</DockControl>
+                    </template>
+                    <template #collapsed>
+                        <span class="w-face" data-testid="face">{{ pages[cur - 1] }}</span>
+                    </template>
+                </GlassDock>
+            </span>
+        </nav>
+    </main>
+</template>
+
+<style>
+.w-page {
+    min-height: 100vh;
+    padding: 1rem;
+}
+.w-dock {
+    position: fixed;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.w-foot {
+    inset-inline: 1rem;
+    inset-block-end: 1rem;
+}
+@media (width < 620px) {
+    .w-foot {
+        inset-inline: 0.5rem;
+    }
+}
+.w-seat {
+    display: flex;
+    flex: 0 1 auto;
+    justify-content: center;
+    min-inline-size: 0;
+}
+.w-dock .w-seat > .glass-dock {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    margin-inline: 0;
+}
+.w-glyph {
+    font-weight: 600;
+}
+.w-word {
+    margin-inline-start: 0.375rem;
+}
+.w-face {
+    padding-inline: 0.75rem;
+}
+</style>
