@@ -108,6 +108,8 @@ export const COMPONENT_CLASS = {
     // BI.W-GLASS-DEDUP retired glass-panel (FAM-10; the Surface/Card axis is the one plate).
     "fading-scroll": "PUBLISH", "fourier-field": "PUBLISH",
     blob: "PUBLISH", handmark: "PUBLISH",
+    // The typographic mark: the `mark-*` classes' draw (HandMark's successor).
+    "text-mark": "PUBLISH",
     // BI.W-OVERLAY-UNION retired hover-popover (folded onto <Popover trigger="hover">).
     "labeled-field": "PUBLISH",
     metric: "PUBLISH",
