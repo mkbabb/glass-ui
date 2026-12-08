@@ -178,13 +178,17 @@ describe.each([1440, 390])("at %i px", (width) => {
                 });
                 const before = reads.all.slice(0, reads.heldAt);
                 const held = reads.all.slice(reads.heldAt + 10, reads.releasedAt);
-                const after = reads.all.slice(reads.releasedAt - 1);
+                const after = stepsOf(reads.all.slice(reads.releasedAt - 1));
+                // The first three frames the pin moves on once let go, early in its leg, where
+                // the leg's ease-in has not yet grown the steps.
+                const moving = after.findIndex((s) => s > 0);
+                const firstThree = after.slice(moving, moving + 3);
                 const largest = Math.max(...stepsOf(before));
-                const note = JSON.stringify({ before: stepsOf(before).slice(-4), after: stepsOf(after).slice(0, 8) });
+                const note = JSON.stringify({ before: stepsOf(before).slice(-4), after: after.slice(0, 8) });
                 expect(largest, "the pin moves on its leg before the hold").toBeGreaterThan(0);
                 expect(travel(held), "the pin holds still while held").toBe(0);
-                expect(Math.max(...stepsOf(after)), note).toBeLessThanOrEqual(3 * largest);
-                expect(travel(after), "the pin moves again once let go").toBeGreaterThan(0);
+                expect(moving, "the pin moves again once let go").toBeGreaterThanOrEqual(0);
+                expect(Math.max(...firstThree), note).toBeLessThanOrEqual(3 * largest);
             },
             30_000,
         );
