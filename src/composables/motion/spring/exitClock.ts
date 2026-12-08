@@ -73,16 +73,23 @@ export function readReducedClock(host?: Element | null): ExitClock | null {
 
 /** The row's exit clock, `stretch` times its duration, and the exit curve, read from the
  *  stylesheet. Under reduced motion the clock is held to at most 150 ms. Null
- *  where no stylesheet resolves them. */
+ *  where no stylesheet resolves them. With `within`, the probe is read in that node's
+ *  tree: in the shadow root that holds it, where a host that adopts glass's sheet in its
+ *  shadow roots (its `:root` rules also naming `:host`) resolves the tokens and its
+ *  document does not; otherwise in the document's body. */
 export function readExitClock(
     row: SpringPresetName,
     reduced: boolean,
     stretch = 1,
+    within?: Node | null,
 ): ExitClock | null {
-    if (typeof document === "undefined" || !document.body) return null;
+    if (typeof document === "undefined") return null;
+    const root = within?.getRootNode();
+    const parent = typeof ShadowRoot !== "undefined" && root instanceof ShadowRoot ? root : document.body;
+    if (!parent) return null;
     const probe = document.createElement("div");
     probe.style.cssText = `position:absolute;visibility:hidden;transition-duration:var(--spring-${row}-exit-duration);transition-timing-function:var(--exit-curve)`;
-    document.body.appendChild(probe);
+    parent.appendChild(probe);
     const cs = getComputedStyle(probe);
     const exitMs = msOf(cs.transitionDuration.trim()) * stretch;
     const ms = reduced ? Math.min(exitMs, REDUCED_FADE_MS) : exitMs;

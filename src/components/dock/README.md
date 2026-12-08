@@ -102,15 +102,26 @@ the end of a row, say). `collapsedLabel` names the collapsed summary, e.g. "Tool
 Fund balance by year". A dock whose collapsed face is its persistent seats (below) has
 no summary to name.
 
-A run that exceeds its size cap scrolls natively, and the plate's end caps show which
-way more seats lie. `run="plain"` lays the run out as a plain row instead: it clips on both
-axes and scrolls nothing, so no layer of the dock is a scroll container in any posture,
-the plate keeps its resting corner, and a swipe that starts on the dock moves the page.
-Use it for a dock that changes form instead of scrolling. Seats wider than the dock are
-cut at its edge, and nothing scrolls a cut seat into view when it takes focus, so give
-such a dock seats that fit. `backdropMode="static"` paints an opaque plate from the dock's
-veil ink with no backdrop sampling or filtering (a `"live"` dock samples the painted
-backdrop by default).
+A run that exceeds its size cap scrolls natively, and the plate's end caps show which way
+more seats lie. It rests the seat with `aria-current` in its middle, with the seats on
+either side showing, when the dock opens, when `aria-current` moves (a route change, a
+carousel on the page) and when the dock changes size, unless the reader has scrolled away
+from it. A key brings the seat it focuses to the middle, as does a press on a seat the
+run cuts, and a swipe or a wheel stops on the seat nearest the middle. A run that scrolls
+has room at each end, so its first and last seats rest in the middle too, and its open
+seat is at most the run's window less one pitch, so its neighbours show. With no current
+seat it opens with its first seat in the middle, or at its start where that seat is
+longer than the run's window. A run whose seats sit in one `DockLayerGroup` takes no room
+at its ends and no limit on its open seat: the group is one child with no rest of its
+own. The run glides on the dock spring and waits while a finger is on it. A run whose
+seats all fit is unchanged. `run="plain"` lays the run out as a plain row instead: it
+clips on both axes and scrolls nothing, so no layer of the dock is a scroll container in
+any posture, the plate keeps its resting corner, and a swipe that starts on the dock
+moves the page. Use it for a dock that changes form instead of scrolling. Seats wider
+than the dock are cut at its edge, and nothing scrolls a cut seat into view when it takes
+focus, so give such a dock seats that fit. `backdropMode="static"` paints an opaque plate
+from the dock's veil ink with no backdrop sampling or filtering (a `"live"` dock samples
+the painted backdrop by default).
 
 ## Slots
 
@@ -209,7 +220,8 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
   regions and anything placed in the dock's box (a border rim) fade out where they were
   and in where they are, the run's selected plate fades from the seat it leaves to the
   seat it reaches, and the open seat's width eases on the same clock, as does a run that
-  gains its first current seat or loses it. The fade leaves the opacity of the plate and
+  gains its first current seat or loses it, and a run bringing its current seat to the
+  middle. The fade leaves the opacity of the plate and
   of each seat to the host: its own strength is an `opacity()` filter after the element's
   own, so a host's fade of the dock (a veil), running at the change or begun during it,
   goes on under the fade, which ends on the host's value. Where a persistent region now

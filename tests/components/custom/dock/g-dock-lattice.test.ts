@@ -301,21 +301,23 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
     ] as const)("the %s run is a snapped, contained, single-owner scroller", (_o, axis, pad, pan, side) => {
         const run = declarations(`${STYLES}/run.css`);
         expect(run).toContain(`scroll-snap-type: ${axis} mandatory`);
-        // The half pitch, plus the run's reserve, which the padding box adds before the
-        // first seat (O-129 r1): every rest keeps its scroll offset.
-        expect(run).toMatch(
-            new RegExp(
-                `${pad}:\\s*calc\\(var\\(--dock-pitch\\) / 2 \\+ var\\(--dock-run-reserve-${side}\\)\\)`,
-            ),
-        );
+        // The run's reserve, the same at both ends, so it moves no centred rest. The half
+        // pitch it once added held a seat off the edge while seats rested at the start;
+        // under the centre it only shrank the snapport, and an open seat wider than the
+        // rest of it counted as oversized, so a swipe could stop anywhere across it.
+        expect(run).toMatch(new RegExp(`${pad}:\\s*var\\(--dock-run-reserve-${side}\\);`));
+        expect(run).not.toMatch(new RegExp(`${pad}:\\s*calc\\(var\\(--dock-pitch\\)`));
         expect(run).toContain(`touch-action: ${pan}`);
         // Contained on the scroll axis only; the cross axis chains to the page, or a
         // wheel on that axis over the dock moves the page 0 px.
         expect(run).toContain(`overscroll-behavior-${axis}: contain`);
         expect(run).toContain(`overscroll-behavior-${axis === "x" ? "y" : "x"}: auto`);
         expect(run).not.toMatch(/overscroll-behavior:\s*contain/);
-        // Every child but the run's mark is a seat, and a snap target.
-        expect(run).toMatch(/\.dock-run > :not\(\.dock-run-mark\)\s*\{[^{}]*scroll-snap-align:\s*start/);
+        // Every child but the run's mark is a seat, and a snap target that rests centred:
+        // the current page sits in the middle of the strip with a seat peeking either side,
+        // where `start` put it at the strip's edge (the owner, 2026-12-07).
+        expect(run).toMatch(/\.dock-run > :not\(\.dock-run-mark\)\s*\{[^{}]*scroll-snap-align:\s*center/);
+        expect(run).not.toMatch(/scroll-snap-align:\s*start/);
     });
 
     /** `proximity` anywhere in the band is the de-quantisation mutation, spelled out. */
@@ -415,33 +417,107 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
 // G-DOCK-REACH
 // ═════════════════════════════════════════════════════════════════════════════
 
-describe("G-DOCK-REACH — the anchor is the seat's snap position, read from its layout box", () => {
+describe("G-DOCK-REACH — the anchor is the seat's centred snap position", () => {
     /**
      * The open seat is `m·P − gap` wide by declaration, so every seat after it sits
      * `(m−1)·P` further along the run.
      */
     it("the open seat's width is authored from the pitch", () => {
         const css = declarations(`${STYLES}/run.css`);
-        expect(css).toMatch(/inline-size:\s*var\(--dock-open-seat\)/);
+        expect(css).toMatch(/inline-size:\s*min\(var\(--dock-open-seat\), var\(--_dock-run-open, var\(--dock-open-seat\)\)\)/);
         expect(css).toMatch(
             /--dock-open-seat:\s*calc\(\s*var\(--dock-open-pitches\) \* var\(--dock-pitch\) - var\(--dock-run-gap\)\s*\)/,
         );
     });
 
     /**
-     * The anchor is where the platform's snap puts the seat: its start from its layout
-     * box, less the run's `scroll-padding` start, clamped to the real terminals. A
-     * label-wide tab is wider than one pitch, so `i·P` lands a narrow run's end seat
-     * short of flush (critique-5 K1). Occlusion reads the same layout box, never the
-     * transformed rect: a seat's hover scale is not reach.
+     * THE OPEN SEAT GIVES WAY. A centred open seat shows its neighbours only where the port
+     * is longer than it: at 390 px the port is 167 px and three pitches are 148, so each
+     * neighbour showed 1.5 px, and under 375 px the seat outgrew the snapport. The open
+     * seat is at most the port less a pitch, held at once (`max-*-size`) and eased toward
+     * on the exchange's clock, never under a closed seat. A run with less than a pitch of
+     * seats beside it keeps the seat whole, so the run's fitting never turns on the bound.
+     * The measure writes the port and the seats beside the open seat.
      */
-    it("the anchor and the occlusion read the seat's layout box, and the anchor clamps to the terminals", () => {
+    it("the open seat gives way to a pitch of its neighbours", () => {
+        const css = declarations(`${STYLES}/run.css`);
+        expect(css).toMatch(
+            /--_dock-run-open:\s*max\(\s*var\(--dock-seat\),\s*var\(--_dock-run-port\) - var\(--dock-pitch\) \+ 1000 \* max\(0px, var\(--dock-pitch\) - var\(--_dock-run-beside\)\)\s*\)/,
+        );
+        expect(css).toMatch(/max-inline-size:\s*var\(--_dock-run-open, none\)/);
+        expect(css).toMatch(/max-block-size:\s*var\(--_dock-run-open, none\)/);
+        const measure = read(`${DOCK}/composables/dockMorphMeasure.ts`);
+        expect(measure).toMatch(/const RUN_PORT = "--_dock-run-port"/);
+        expect(measure).toMatch(/const RUN_BESIDE = "--_dock-run-beside"/);
+        expect(measure).toMatch(/end - start - open/);
+    });
+
+    /**
+     * The anchor is where the platform's snap puts the seat: centred in the port. It was
+     * the seat's start less the run's `scroll-padding` start, which rested the current
+     * page at the strip's edge; the owner asked for it in the middle (2026-12-07). The
+     * centre is read from the seat's and the port's boxes on the scroll axis, divided by
+     * the run's own scale (a morph, a host's zoom), so a seat still widening in the
+     * exchange is read where it stands and a press's scale about the seat's centre moves
+     * nothing. It clamps to the run's range, which runs to −max right to left. Occlusion
+     * still reads the layout box: a seat's hover scale is not reach.
+     */
+    it("the anchor centres the seat in the port, and the occlusion reads its layout box", () => {
         const js = read(`${DOCK}/composables/useDockRun.ts`);
+        const centre = /function centreFor[\s\S]*?\n {4}\}/.exec(js)?.[0] ?? "";
+        expect(centre).toMatch(/box\.left \+ box\.width \/ 2 - \(port\.left \+ port\.width \/ 2\)/);
+        expect(centre).toMatch(/box\.top \+ box\.height \/ 2 - \(port\.top \+ port\.height \/ 2\)/);
+        expect(centre).toMatch(/rtl \? \[-max, 0\] : \[0, max\]/);
+        expect(js).not.toMatch(/scrollPaddingInlineStart/);
+        const occluded = /function occluded[\s\S]*?\n {4}\}/.exec(js)?.[0] ?? "";
+        expect(occluded).toMatch(/extentOf\(run, seat\)/);
+        expect(occluded).not.toMatch(/getBoundingClientRect/);
         expect(js).toMatch(/el\.offsetLeft/);
         expect(js).toMatch(/seat\.offsetWidth/);
-        expect(js).toMatch(/style\.scrollPaddingInlineStart/);
-        expect(js).toMatch(/Math\.min\(Math\.max\(start - padding, 0\), scrollMax\(run\)\)/);
-        expect(js).not.toMatch(/getBoundingClientRect/);
+    });
+
+    /**
+     * THE ROOM AT THE ENDS. Every seat, the first and the last included, can rest centred,
+     * so a run that scrolls has room at each end: half the port less half its shortest
+     * seat, which the measure reads with `data-run-fits` and writes as the private
+     * `--_dock-run-seat`. On a horizontal run the room is a share of the run's own box, so
+     * it adds nothing to the run's content size and a `fit-content` dock does not resize
+     * inside the measure's observer when its run starts or stops scrolling (the
+     * ResizeObserver loop error a length threw there). Only a run the measure has read
+     * as scrolling takes it: until the shortest seat is written the seat taken is the
+     * whole run, so a run not yet read (a first layout, a dock rendered on the server) keeps
+     * its reserves, as a run whose seats fit and a plain run do.
+     */
+    it("a scrolling run has room at each end for its end seats to centre", () => {
+        const run = declarations(`${STYLES}/run.css`);
+        expect(run).toMatch(
+            /\.glass-dock:not\(\.vertical, \[data-run-fits\], \[data-run="plain"\]\)[\s\S]*?::after\s*\{\s*inline-size:\s*calc\(50% \+ var\(--dock-run-reserve-inline\) - var\(--_dock-run-seat, 100%\) \/ 2\);\s*min-inline-size:\s*var\(--dock-run-reserve-inline\)/,
+        );
+        expect(run).toMatch(
+            /\.glass-dock\.vertical:not\(\[data-run-fits\], \[data-run="plain"\]\)[^{]*\{\s*padding-block:\s*max\(\s*var\(--dock-run-reserve-block\),\s*\(var\(--_dock-run-port, 0px\) - var\(--_dock-run-seat, var\(--dock-seat\)\)\) \/ 2\s*\)/,
+        );
+        const measure = read(`${DOCK}/composables/dockMorphMeasure.ts`);
+        expect(measure).toMatch(/const RUN_SEAT = "--_dock-run-seat"/);
+        expect(measure).toMatch(/\(port - shortest\) \/ 2/);
+    });
+
+    /**
+     * THE CUT CAP AT A CURRENT END SEAT. An end seat longer than the shortest (an open one)
+     * rests that far from its terminal, so each cap's range starts at its end seat's rest
+     * (`--_dock-run-lead`, `--_dock-run-trail`, the measure's reading): at rest on an end
+     * seat the cap is round, as no seat lies past it. Both ranges, on the plate and on the
+     * run's clip.
+     */
+    it("the cut caps start at the end seats' rests", () => {
+        const run = declarations(`${STYLES}/run.css`);
+        const ranges = run.match(
+            /animation-range:\s*var\(--_dock-run-lead, 0px\) calc\(var\(--_dock-run-lead, 0px\) \+ var\(--dock-pitch\)\),\s*calc\(100% - var\(--dock-pitch\) - var\(--_dock-run-trail, 0px\)\) calc\(100% - var\(--_dock-run-trail, 0px\)\)/g,
+        );
+        expect(ranges?.length).toBe(3);
+        expect(run).not.toMatch(/animation-range:\s*0 var\(--dock-pitch\)/);
+        const measure = read(`${DOCK}/composables/dockMorphMeasure.ts`);
+        expect(measure).toMatch(/const RUN_LEAD = "--_dock-run-lead"/);
+        expect(measure).toMatch(/const RUN_TRAIL = "--_dock-run-trail"/);
     });
 
     /** `touch-action: auto` on the run gives the gesture back to the document. */
@@ -927,7 +1003,7 @@ describe("G-DOCK-STATE — one selected seat, carried on at least two channels",
         // …and the rail's m is SMALLER, deliberately: at m=3 a block-axis open seat is
         // 148px tall around a 24px glyph and an 11.5px label.
         expect(block).toBeLessThan(inline);
-        expect(css).toMatch(/block-size:\s*var\(--dock-open-seat\)/);
+        expect(css).toMatch(/block-size:\s*min\(var\(--dock-open-seat\), var\(--_dock-run-open, var\(--dock-open-seat\)\)\)/);
     });
 
     /**

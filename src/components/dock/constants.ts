@@ -92,3 +92,23 @@ export const MORPH_SETTLE_MS = 840;
  * undeclared child keeps its natural tab stop and its own keys.
  */
 export const DOCK_SEAT_ATTR = "data-glass-dock-seat";
+
+/**
+ * THE RUN'S READING, as the measure last wrote it on the dock's root (dockMorphMeasure.ts,
+ * `publishYield`): the fit flag, the plain flag and the lengths that set the room at the
+ * run's ends and the open seat's bound, as one string. A change in it can move every seat
+ * along the run without resizing one, so the run's hold (useDockRun.ts) and its mark
+ * (useDockRunMark.ts) re-read the run when it changes, observing these attributes.
+ */
+export const DOCK_RUN_READING_ATTRS = ["style", "data-run-fits", "data-run"];
+
+export function dockRunReadingOf(root: HTMLElement): string {
+    const style = root.style;
+    return [
+        root.hasAttribute("data-run-fits"),
+        root.getAttribute("data-run"),
+        ...["--dock-run-room-block", "--_dock-run-seat", "--_dock-run-port", "--_dock-run-beside"].map(
+            (name) => style.getPropertyValue(name),
+        ),
+    ].join(" ");
+}

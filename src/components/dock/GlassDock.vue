@@ -933,7 +933,7 @@ defineExpose({
         <!--
             THE LIVE REGION. Reach announces the seat it glided to
             ([2026-08-24 · BK #47 W6]). It sits OUTSIDE `.dock-run` on purpose: every
-            direct child of the run is a lattice seat (`scroll-snap-align: start`,
+            direct child of the run is a lattice seat (`scroll-snap-align: center`,
             `flex: 0 0 auto`, run.css), and a zero-width announcement node inside it
             would be a snap target the user could scroll to and land on. Visually hidden
             by the one-pixel clip rather than `display: none`, which would take it out of

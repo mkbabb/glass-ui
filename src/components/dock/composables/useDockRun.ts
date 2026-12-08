@@ -6,26 +6,44 @@
 //
 // WHAT IS *NOT* HERE, and why that is the point. No flick projector, no detent table,
 // no item census, no bias filter, no rubber band, no per-detent damping. The run is a
-// native snap scroller (`scroll-snap-type: mandatory` + `scroll-padding: P/2`,
+// native snap scroller (`scroll-snap-type: mandatory` + `scroll-snap-align: center`,
 // run.css) so the platform owns momentum and rest, and a JS gesture owner cannot
 // coexist with it — `touchmove` is non-cancelable once native scroll begins, so
 // claiming the gesture means `touch-action: none`, which un-scrollers the run and
 // takes reach and `overscroll-behavior` with it. What remains for JS is exactly the
 // part the platform has no opinion about: WHICH seat to bring into view, and when.
 //
-// THE ANCHOR. A seat rests where the platform's own snap puts it: its start on the
-// scroll axis, measured from the seat's LAYOUT box (`offsetLeft`/`offsetTop`, summed up
-// the offset-parent chain to the run, which is positioned, so the offset is in the
-// run's scroll coordinates), less the run's `scroll-padding` start (`P/2` plus the
-// run's reserve, run.css), clamped to [0, scrollMax]. A label-wide tab or the open seat is
-// wider than one pitch, so the seat's measured start, not `i·P`, is the start the snap
-// reads. The clamp makes the terminals flush (0 and scrollMax): completeness at the
-// ends, peek in the middle.
+// THE ANCHOR. A seat rests where the platform's own snap puts it: centred in the port
+// (run.css, `scroll-snap-align: center`). The offset is the seat's centre less the port's,
+// read from their boxes on the scroll axis and divided by whatever scales the run (a
+// morph, a host's zoom), clamped to the run's range, which runs to −max right to left. A
+// run that scrolls has room at each end (run.css, THE ROOM AT THE ENDS), so the first and
+// the last seat centre at its two terminals.
+//
+// WHICH SEAT, AND WHEN. The seat with `aria-current` comes to the centre when the dock
+// opens and whenever the attribute moves (a route change, the page's own carousel); a key
+// move brings the seat it focuses; a press (once its button lifts) or a key's focus brings
+// a seat only when the port cuts it. A run with no current seat opens on its first seat. A
+// swipe and a wheel rest where the platform's snap puts them. A run the dock shows travels
+// on the dock spring, and under reduced motion on the run's short reduced clock, as its
+// exchange does; a run that was not painted (folded, then opened) takes its offset at once,
+// before its first frame. A finger on the run owns it: no glide starts while one is down,
+// and one that lands stops a glide where it is. A wheel stops one too. Either gesture
+// travels as it would, and once it is still the run settles on the seat nearest its centre.
+//
+// THE CURRENT SEAT HOLDS THE CENTRE while the run's geometry changes under it: a resize or
+// a rotation, the run starting to scroll, seats added or taken away, the open seat's
+// length easing. Each is read where the measure writes the run's reading
+// (dockMorphMeasure.ts) or where the current seat's box changes, and the offset is written
+// at once, before the frame paints: the seat stays where the eye is, and nothing travels.
+// A run the reader has swiped or wheeled away from its current seat keeps its offset.
 
 import { onMounted, onUnmounted, ref, watch, type ComputedRef, type Ref } from "vue";
 
+import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
+import { readExitClock, runExitClock } from "../../../composables/motion/spring/exitClock";
 import { FOCUSABLE_SELECTOR } from "../../_shared/focus";
-import { DOCK_SEAT_ATTR, DOCK_SPRING } from "../constants";
+import { DOCK_RUN_READING_ATTRS, DOCK_SEAT_ATTR, DOCK_SPRING, dockRunReadingOf } from "../constants";
 import { useDockSpring } from "./useDockSpring";
 import { isRunSeat } from "./useDockRunMark";
 
@@ -45,9 +63,9 @@ export interface UseDockRunOptions {
 
 export interface UseDockRunReturn {
     /**
-     * Bring `seat` fully into view at its lattice anchor, on the DOCK spring. Exposed
-     * so a consumer driving selection programmatically reaches the same anchor the
-     * pointer and keyboard paths do — one reach, three callers.
+     * Bring `seat` to the centre of the port, on the DOCK spring, when the port cuts it.
+     * Exposed so a consumer driving selection programmatically reaches the same anchor
+     * the pointer and keyboard paths do — one reach, three callers.
      */
     reach: (seat: HTMLElement) => void;
     /** Re-derive the tab stop. Called on mount, on focus moves, and on content change. */
@@ -131,6 +149,20 @@ const DOCK_SEPARATOR = ".dock-separator";
  */
 const FORM_SELECT = 'select[aria-hidden="true"][tabindex="-1"]';
 
+/** The run's destination, as the run's mark reads it (useDockRunMark.ts). */
+const CURRENT = '[aria-current]:not([aria-current="false"])';
+
+/** The element's border box on one axis, in its own layout px, to the fraction. */
+function laidLength(el: HTMLElement, vertical: boolean): number {
+    const style = getComputedStyle(el);
+    const px = (value: string) => Number.parseFloat(value) || 0;
+    const size = px(vertical ? style.height : style.width);
+    if (style.boxSizing === "border-box") return size;
+    return vertical
+        ? size + px(style.paddingTop) + px(style.paddingBottom) + px(style.borderTopWidth) + px(style.borderBottomWidth)
+        : size + px(style.paddingLeft) + px(style.paddingRight) + px(style.borderLeftWidth) + px(style.borderRightWidth);
+}
+
 /**
  * THE TOOLBAR CLAIM. `role="toolbar"` promises one stop with arrows across the run, so
  * the run makes it only when it has a declared seat and every child is one, glass's
@@ -213,10 +245,12 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return [start, start + (vertical() ? seat.offsetHeight : seat.offsetWidth)];
     }
 
-    /** Whether the run clips and scrolls on its scroll axis (run.css). */
+    /** Whether the run scrolls on its scroll axis (run.css). A run that clips without
+     *  scrolling (`run="plain"`, a folded run) is no port: no offset can be written into it. */
     function isPort(run: HTMLElement): boolean {
         const style = getComputedStyle(run);
-        return (vertical() ? style.overflowY : style.overflowX) !== "visible";
+        const overflow = vertical() ? style.overflowY : style.overflowX;
+        return overflow !== "visible" && overflow !== "clip";
     }
 
     /** The run's reserve: its leading padding on the scroll axis (run.css `--dock-run-reserve-*`). */
@@ -225,13 +259,26 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return Number.parseFloat(vertical() ? style.paddingBlockStart : style.paddingInlineStart) || 0;
     }
 
-    /** The snap position of `seat`, clamped to the run's terminals. See the header. */
-    function anchorFor(run: HTMLElement, seat: HTMLElement): number {
-        const style = getComputedStyle(run);
-        const padding =
-            Number.parseFloat(vertical() ? style.scrollPaddingBlockStart : style.scrollPaddingInlineStart) || 0;
-        const [start] = extentOf(run, seat);
-        return Math.min(Math.max(start - padding, 0), scrollMax(run));
+    /**
+     * The snap position of `seat`: the offset that puts its centre on the port's, clamped
+     * to the run's range. See the header. Read from the two boxes as they stand, so a
+     * seat whose width is still changing (the exchange) is read where it is this frame,
+     * and divided by the run's own scale, the box's length over its laid length.
+     */
+    function centreFor(run: HTMLElement, seat: HTMLElement): number {
+        const v = vertical();
+        const port = run.getBoundingClientRect();
+        const box = seat.getBoundingClientRect();
+        const laid = laidLength(run, v);
+        const k = laid > 0 ? (v ? port.height : port.width) / laid : 1;
+        const offset = v
+            ? box.top + box.height / 2 - (port.top + port.height / 2)
+            : box.left + box.width / 2 - (port.left + port.width / 2);
+        const max = scrollMax(run);
+        // Right to left, a horizontal run scrolls from 0 toward −max.
+        const rtl = !v && getComputedStyle(run).direction === "rtl";
+        const [lo, hi] = rtl ? [-max, 0] : [0, max];
+        return Math.min(Math.max(scrollPos(run) + offset / (k > 0 ? k : 1), lo), hi);
     }
 
     /**
@@ -291,7 +338,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      * written frame by frame landed as one jump to the next snap position, the frame it
      * passed the midpoint (fourier's theme seat: 4 px at 1440, 12 to 14 px at 390, in one
      * frame, both engines). Snapping is lifted for the glide and handed back where
-     * it ends, on the snap position `anchorFor` read, so the hand-back moves nothing.
+     * it ends, on the snap position `centreFor` read, so the hand-back moves nothing.
      */
     function holdSnap(run: HTMLElement | null, on: boolean): void {
         if (!run) return;
@@ -301,50 +348,316 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
 
     /** Where the running glide lands, or null when none runs. */
     let glideTo: number | null = null;
+    /** The seat the running glide centres. */
+    let glideSeat: HTMLElement | null = null;
+    /** Stops the reduced clock, while one runs. */
+    let stopClock: (() => void) | null = null;
+    /** The run has said that its reduced clock does not resolve. */
+    let clockMissing = false;
 
-    function stopGlide(): void {
+    /** End the glide where it is. `hand` gives the snap back; a finger or a wheel that
+     *  stopped it keeps the snap held until the run settles (`settle`). */
+    function stopGlide(hand = true): void {
         glide.dispose();
+        stopClock?.();
+        stopClock = null;
         glideTo = null;
-        holdSnap(runEl.value, false);
+        glideSeat = null;
+        if (hand) holdSnap(runEl.value, false);
     }
 
-    function reach(seat: HTMLElement, ring = true): void {
+    /**
+     * Glide the run until `seat` is centred. Each frame reads the seat where it stands, so
+     * a seat that is still widening (the exchange, on the same spring) is followed to its
+     * rest: the frame writes `from + (centre(t) − from) · p(t)`, as the run's mark does.
+     */
+    function glideTowards(run: HTMLElement, seat: HTMLElement): void {
+        const from = scrollPos(run);
+        // A glide to a seat other than the current one (a key's, a press's, the settle's)
+        // leaves the run away from its current seat.
+        strayed = seat !== currentSeatOf(run);
+        settling = false;
+        window.clearTimeout(settleTimer);
+        glideSeat = seat;
+        glideTo = centreFor(run, seat);
+        holdSnap(run, true);
+        const write = (k: number) => {
+            const el = runEl.value;
+            if (!el || !glideSeat) return;
+            glideTo = centreFor(el, glideSeat);
+            writeScroll(el, from + (glideTo - from) * k);
+        };
+        const land = () => {
+            stopClock = null;
+            glideTo = null;
+            glideSeat = null;
+            holdSnap(runEl.value, false);
+        };
+        stopClock?.();
+        stopClock = null;
+        // Under reduced motion the run travels as its exchange does there: a short ease
+        // (`--spring-dock-exit-duration` held to 150 ms, on `--exit-curve`), never one frame.
+        // The clock is read in the run's own tree, as its exchange's is: a dock mounted in a
+        // shadow root resolves the dock's tokens there and nowhere else.
+        if (readReducedMotion()) {
+            glide.dispose();
+            const clock = readExitClock("dock", true, 1, run);
+            if (!clock) {
+                // No stylesheet in the run's tree resolves the clock. The seat still comes
+                // into view, in one frame, and the dock says why, once.
+                if (!clockMissing) {
+                    clockMissing = true;
+                    console.warn(
+                        "[GlassDock] Reduce Motion: `--spring-dock-exit-duration` and `--exit-curve` " +
+                            "do not resolve where the dock is mounted, so its run moves in one frame. " +
+                            "Load glass-ui's stylesheet in the dock's document or shadow root.",
+                    );
+                }
+                write(1);
+                land();
+                return;
+            }
+            stopClock = runExitClock(clock, write, land);
+            return;
+        }
+        // The spring writes a 0→1 progress; the position is the lerp. A glide that
+        // arrives mid-glide re-bases it from its live velocity.
+        glide.playTo(0, 1, { onFrame: write, onSettle: land });
+    }
+
+    /** A centring asked while a finger was on the run: it runs when the finger lifts. */
+    let deferred: HTMLElement | null = null;
+    let touching = false;
+    let touchFrom = 0;
+    /** The reader moved the run away from its current seat (a swipe, a wheel, a key). */
+    let strayed = false;
+
+    /**
+     * A wheel or a finger that stopped a glide leaves the run between rests with the snap
+     * held, and the engine hands a held snap back off a rest by jumping to one. So once the
+     * gesture's own travel is still for a beat, the run glides to the seat nearest its
+     * centre and hands the snap back there.
+     */
+    let settling = false;
+    let settleTimer = 0;
+    const SNAP_TARGETS =
+        ":scope > *, :scope > .dock-layer-group .dock-face.is-active > .dock-face-content > *";
+
+    function nearestSeat(run: HTMLElement): HTMLElement | null {
+        const pos = scrollPos(run);
+        let best: HTMLElement | null = null;
+        let gap = Infinity;
+        for (const el of run.querySelectorAll<HTMLElement>(SNAP_TARGETS)) {
+            if (el.getClientRects().length === 0 || getComputedStyle(el).scrollSnapAlign === "none") continue;
+            const d = Math.abs(centreFor(run, el) - pos);
+            if (d < gap) {
+                gap = d;
+                best = el;
+            }
+        }
+        return best;
+    }
+
+    function settle(): void {
+        const run = runEl.value;
+        if (!run || !settling || touching || !open) return;
+        settling = false;
+        const seat = nearestSeat(run);
+        if (seat && Math.abs(centreFor(run, seat) - scrollPos(run)) >= 0.5) glideTowards(run, seat);
+        else holdSnap(run, false);
+    }
+
+    function settleSoon(): void {
+        settling = true;
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(settle, 120);
+    }
+
+    function onScroll(): void {
+        if (settling && !touching) settleSoon();
+    }
+
+    /**
+     * `ring`: a keyboard focus, whose ring needs the reserve in view. `always`: centre
+     * the seat even when the port shows it whole (a key move, the current seat). `quiet`:
+     * no announcement, for a move the user did not make in the dock.
+     */
+    function reach(seat: HTMLElement, ring = true, always = false, quiet = false): void {
         const run = runEl.value;
         if (!run) return;
-        announce(seat);
-        // The latest reach owns the travel, and a reach that needs none leaves it alone. A
-        // glide still running keeps its course when it lands with this seat in view, so it
-        // ends on the snap position it set out for and hands the snap back there; with no
-        // glide, a seat in view needs no travel. A glide that would leave this seat out of
-        // view (the engine's own focus scroll can bring it into view before `focusin`) is
-        // taken over by this reach.
+        if (!quiet) announce(seat);
+        if (touching) {
+            deferred = seat;
+            return;
+        }
+        if (glideSeat === seat) return;
+        // A press or a focus reaches only for a seat the port cuts. A glide still running
+        // keeps its course when it lands with this seat in view, so it ends on the snap
+        // position it set out for and hands the snap back there; with no glide, a seat in
+        // view needs no travel.
         // [2026-11-23 · 11.1.2] ~~A seat in view stops a running glide~~: with the
         // snap held for the glide, a glide stopped mid-way handed the snap back off a snap
         // position, and the engine re-snapped in one frame.
-        if (glideTo !== null ? !occluded(run, seat, ring, glideTo) : !occluded(run, seat, ring)) {
+        if (
+            !always &&
+            (glideTo !== null ? !occluded(run, seat, ring, glideTo) : !occluded(run, seat, ring))
+        ) {
             return;
         }
-        const from = scrollPos(run);
-        const to = anchorFor(run, seat);
-        if (Math.abs(to - from) < 1) {
-            stopGlide();
+        if (!isPort(run)) return;
+        if (glideTo === null && Math.abs(centreFor(run, seat) - scrollPos(run)) < 0.5) return;
+        glideTowards(run, seat);
+    }
+
+    /** The seat that holds the run's destination, or null. */
+    function currentSeatOf(run: HTMLElement): HTMLElement | null {
+        for (const el of run.querySelectorAll<HTMLElement>(CURRENT)) {
+            if (el.getClientRects().length === 0) continue;
+            return seatHolding(run, el) ?? null;
+        }
+        return null;
+    }
+
+    /** The current seat last brought to the centre, and the run's posture at its last read. */
+    let current: HTMLElement | null = null;
+    let open = false;
+    let painted = false;
+
+    /** The run's first seat it rests on, in document order. */
+    function firstSeatOf(run: HTMLElement): HTMLElement | null {
+        for (const el of run.querySelectorAll<HTMLElement>(SNAP_TARGETS)) {
+            if (el.getClientRects().length === 0 || getComputedStyle(el).scrollSnapAlign === "none") continue;
+            return el;
+        }
+        return null;
+    }
+
+    /**
+     * Centre the current seat. A run the dock shows glides; a run that was not painted
+     * (an open from folded, the first frame) takes the offset at once, before it paints.
+     * `opening`: the dock opens, and a run with no current seat opens on its first seat,
+     * where the engine's own first snap would rest on whichever seat it met first. A
+     * first seat longer than the port (one box holding a toolbar's controls) has no
+     * centred rest: a run that was not painted opens at its start, and one shown stays.
+     */
+    function centreCurrent(glides: boolean, opening = false): void {
+        const run = runEl.value;
+        if (!run) return;
+        const seat = currentSeatOf(run);
+        current = seat;
+        strayed = false;
+        if (!isPort(run)) return;
+        let target = seat;
+        if (!target && opening) {
+            target = firstSeatOf(run);
+            if (!target) return;
+            const [start, end] = extentOf(run, target);
+            if (end - start > (vertical() ? run.clientHeight : run.clientWidth)) {
+                if (!glides) {
+                    stopGlide();
+                    writeScroll(run, 0);
+                }
+                return;
+            }
+        }
+        if (!target) return;
+        if (glides) {
+            reach(target, false, true, true);
             return;
         }
-        glideTo = to;
+        stopGlide();
+        writeScroll(run, centreFor(run, target));
+    }
+
+    /**
+     * THE HOLD. The run's geometry changed under a resting run: the current seat comes back
+     * to the centre at once. Not while a glide, a finger or a settle owns the run, not for a
+     * run the reader moved away from its current seat, and not for a run with no current
+     * seat, whose offset the platform keeps.
+     */
+    function hold(): void {
+        const run = runEl.value;
+        if (!run || !open || touching || settling || glideSeat || strayed) return;
+        if (!isPort(run)) return;
+        const seat = currentSeatOf(run);
+        if (!seat) return;
+        const to = centreFor(run, seat);
+        if (Math.abs(to - scrollPos(run)) >= 0.5) writeScroll(run, to);
+    }
+
+    /**
+     * `aria-current` moved, or the seats changed: a new current seat comes to the centre.
+     * The snap is held before the new layout is read: the engine re-snaps a `mandatory`
+     * port on the layout a read forces, so a seat that changes width at once (an
+     * auto-sized seat's exchange) would move the run in that frame. With no glide to run,
+     * the snap goes back to the engine.
+     */
+    function followCurrent(): void {
+        const run = runEl.value;
+        if (!run || !open) return;
+        const held = run.style.getPropertyValue("scroll-snap-type") !== "";
         holdSnap(run, true);
-        // The spring writes a 0→1 progress; the position is the lerp. `useDockSpring` is
-        // armed `respectReducedMotion: true`, so under `reduce` this JUMPS in one frame
-        // — the destination is identical, only the travel is removed.
-        glide.playTo(0, 1, {
-            onFrame: (t) => {
-                const el = runEl.value;
-                if (el) writeScroll(el, from + (to - from) * t);
-            },
-            onSettle: () => {
-                glideTo = null;
-                holdSnap(runEl.value, false);
-            },
-        });
+        if (currentSeatOf(run) !== current) centreCurrent(true);
+        if (!held && glideSeat === null && !touching) holdSnap(run, false);
+    }
+
+    /**
+     * The run's posture, from its classes. On the open the current seat centres. On the
+     * fold a glide stops where it is and keeps the snap held, so the leaving run fades
+     * out where it shows; the next open hands the snap back. A REOPENED RUN CENTRES ITS
+     * CURRENT SEAT whatever the reader scrolled since, as the dock opens on where they
+     * are; with no current seat it opens where the fold left it.
+     */
+    function readPosture(): void {
+        const run = runEl.value;
+        if (!run) return;
+        const active = run.classList.contains("is-active");
+        const shown = painted;
+        painted = active || run.classList.contains("is-leaving");
+        if (active === open) return;
+        open = active;
+        if (!active) {
+            const held = glideSeat !== null || settling;
+            settling = false;
+            window.clearTimeout(settleTimer);
+            stopGlide(!held);
+            return;
+        }
+        holdSnap(run, false);
+        centreCurrent(shown, true);
+    }
+
+    /** A finger on the run takes it over: a running glide stops where it is, with the
+     *  snap held, so the run neither fights the finger nor jumps to a snap under it. */
+    function onTouchStart(): void {
+        const run = runEl.value;
+        if (!run) return;
+        if (!touching) touchFrom = scrollPos(run);
+        touching = true;
+        if (glideSeat) {
+            stopGlide(false);
+            settling = true;
+        }
+    }
+
+    /** The last finger on the run lifts: the platform takes the run's rest, and a centring
+     *  asked meanwhile runs, unless the finger moved the run (its swipe owns the rest). A
+     *  finger that stopped a glide settles the run once its travel is still. */
+    function onTouchEnd(event: TouchEvent): void {
+        const run = runEl.value;
+        if (!run || !touching) return;
+        if ([...event.touches].some((touch) => run.contains(touch.target as Node))) return;
+        touching = false;
+        const seat = deferred;
+        deferred = null;
+        const moved = Math.abs(scrollPos(run) - touchFrom) >= 1;
+        if (moved) strayed = true;
+        if (seat && !moved) {
+            settling = false;
+            reach(seat, false, true, true);
+        }
+        if (settling) settleSoon();
+        else if (glideSeat === null) holdSnap(run, false);
     }
 
     /**
@@ -408,7 +721,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         // engine's own scroll-into-view, which lands at the engine's anchor rather than
         // the lattice's and then fights the spring for the same scroll offset.
         // `preventScroll` refuses that, and reach owns the travel.
-        if (!capsule()?.contains(seat)) reach(seat);
+        if (!capsule()?.contains(seat)) reach(seat, true, true);
         writeStop(seat, 0);
         seat.focus({ preventScroll: true });
         syncRoving();
@@ -473,14 +786,20 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      * mechanism: it is strictly fewer public bytes than the refused context member, it
      * needs no cooperation from the seats, and it works for a seat a consumer authored
      * five components deep.
+     *
+     * A FOCUS REACHES ONLY WHEN THE ENGINE MARKS IT VISIBLE (a key's), and then with its
+     * ring. A pointer's focus lands on the press's down, while the button is still held: a
+     * glide begun there carried the pressed seat out from under the pointer before the
+     * button lifted, and the click landed on its neighbour or on the run, so the press
+     * chose nothing. The press's own click reaches instead, once the button is up, as a
+     * finger's tap does.
      */
     function onActivate(event: Event): void {
         const run = runEl.value;
         if (!run) return;
-        const seat = seatHolding(run, event.target as Node);
-        // A ring paints only for a focus the engine marks visible (a key's); a click,
-        // a tap and a pointer's focus draw none.
         const ring = event.type === "focusin" && (event.target as Element).matches?.(":focus-visible") === true;
+        if (event.type === "focusin" && !ring) return;
+        const seat = seatHolding(run, event.target as Node);
         if (seat) reach(seat, ring);
     }
 
@@ -506,10 +825,48 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             ? run.scrollHeight - run.clientHeight
             : run.scrollWidth - run.clientWidth;
         if (max <= 0) return;
-        if ((delta > 0 && pos >= max - 0.5) || (delta < 0 && pos <= 0.5)) event.preventDefault();
+        strayed = true;
+        // A wheel on the run's own axis takes it over from a glide: the glide stops where it
+        // is, the wheel travels, and the run settles on a seat once it is still.
+        if (glideSeat) {
+            stopGlide(false);
+            settleSoon();
+        }
+        // Right to left the run's offset runs from −max to 0, and a wheel's positive delta
+        // still moves it toward the larger offset.
+        const rtl = !vertical && getComputedStyle(run).direction === "rtl";
+        const [lo, hi] = rtl ? [-max, 0] : [0, max];
+        if ((delta > 0 && pos >= hi - 0.5) || (delta < 0 && pos <= lo + 0.5)) event.preventDefault();
     }
 
     let mo: MutationObserver | null = null;
+    let posture: MutationObserver | null = null;
+    let firstFrame = 0;
+    let sizes: ResizeObserver | null = null;
+    let sized = false;
+    /** The seat `sizes` observes besides the run: the current seat, whose length eases. */
+    let watched: HTMLElement | null = null;
+    let geometry: MutationObserver | null = null;
+    /** The run's reading the measure last wrote on the root, and its fit flag. */
+    let reading = "";
+
+    function watchCurrent(run: HTMLElement): void {
+        const seat = currentSeatOf(run);
+        if (!sizes || seat === watched) return;
+        if (watched) sizes.unobserve(watched);
+        watched = seat;
+        if (seat) sizes.observe(seat);
+    }
+
+    /** The measure wrote the run's reading or flipped its fit flag: hold the current seat. */
+    function onGeometry(): void {
+        const root = runEl.value?.closest<HTMLElement>(".glass-dock");
+        if (!root) return;
+        const now = dockRunReadingOf(root);
+        if (now === reading) return;
+        reading = now;
+        hold();
+    }
 
     function feedsRun(run: HTMLElement, record: MutationRecord): boolean {
         if (record.type !== "attributes") return true;
@@ -549,18 +906,60 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         run.addEventListener("wheel", onWheel, { passive: false });
         run.addEventListener("click", onActivate, { capture: true });
         run.addEventListener("focusin", onActivate, { capture: true });
+        run.addEventListener("touchstart", onTouchStart, { passive: true });
+        run.addEventListener("scroll", onScroll, { passive: true });
+        run.addEventListener("touchend", onTouchEnd, { passive: true });
+        run.addEventListener("touchcancel", onTouchEnd, { passive: true });
         syncRoving();
+        // The run's posture is its classes (GlassDock.vue): read after the patch that
+        // opens or folds the dock and its arm, before the frame paints.
+        posture = new MutationObserver(readPosture);
+        posture.observe(run, { attributes: true, attributeFilter: ["class"] });
+        // An open dock's first centring waits for the first frame's layout, so the mount
+        // task forces none: an observer made in the first frame is told after the
+        // measure's (made at mount), which writes the run's reading, and before the
+        // first paint. Its later deliveries are the run's port and the current seat
+        // changing length: the hold.
+        firstFrame = requestAnimationFrame(() => {
+            firstFrame = 0;
+            if (typeof ResizeObserver === "undefined") {
+                readPosture();
+                return;
+            }
+            sizes = new ResizeObserver(() => {
+                if (sized) {
+                    hold();
+                    return;
+                }
+                sized = true;
+                readPosture();
+            });
+            sizes.observe(run);
+            watchCurrent(run);
+        });
+        // The measure writes the run's reading on the dock's root (dockMorphMeasure.ts,
+        // `publishYield`) inside its own observer's delivery, after this frame's layout; a
+        // record of it is read in that delivery's microtask, before the paint.
+        const root = run.closest<HTMLElement>(".glass-dock");
+        if (root && typeof MutationObserver !== "undefined") {
+            geometry = new MutationObserver(onGeometry);
+            geometry.observe(root, { attributes: true, attributeFilter: DOCK_RUN_READING_ATTRS });
+        }
         // The seat set is consumer content: it changes when a route list changes, when a
         // face swaps, when `aria-current` moves, when a child declares itself a seat, and
         // when a direct child's `aria-hidden` or `tabindex` moves it into or out of the
         // `FORM_SELECT` shape the toolbar claim waives. Re-derive the tab stop and the
-        // claim on those, and on nothing else: no scroll listener, no resize observer,
-        // because reach reads the seat's layout box when it fires and holds nothing
-        // between reaches. A `tabindex` record on a declared seat is the run's own write and
-        // one deeper in the tree is a seat's interior; neither feeds the claim, and
-        // reacting to the first would loop.
+        // claim on those, and on nothing else: a scroll or a resize changes neither. A
+        // `tabindex` record on a declared seat is the run's own write and one deeper in the
+        // tree is a seat's interior; neither feeds the claim, and reacting to the first
+        // would loop. A record that moves `aria-current` or the seats brings the new
+        // current seat to the centre (`followCurrent`).
         mo = new MutationObserver((records) => {
             if (records.some((record) => feedsRun(run, record))) syncRoving();
+            if (records.some((record) => record.type === "childList" || record.attributeName === "aria-current")) {
+                followCurrent();
+                watchCurrent(run);
+            }
         });
         mo.observe(run, {
             childList: true,
@@ -576,7 +975,16 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         run?.removeEventListener("wheel", onWheel);
         run?.removeEventListener("click", onActivate, { capture: true });
         run?.removeEventListener("focusin", onActivate, { capture: true });
+        run?.removeEventListener("touchstart", onTouchStart);
+        run?.removeEventListener("scroll", onScroll);
+        window.clearTimeout(settleTimer);
+        run?.removeEventListener("touchend", onTouchEnd);
+        run?.removeEventListener("touchcancel", onTouchEnd);
+        cancelAnimationFrame(firstFrame);
+        sizes?.disconnect();
+        geometry?.disconnect();
         mo?.disconnect();
+        posture?.disconnect();
         if (capsuleEl) watchCapsule(null, capsule());
         stopGlide();
     });

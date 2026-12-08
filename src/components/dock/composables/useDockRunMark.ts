@@ -12,7 +12,9 @@
 //
 // THE MARK RIDES THE RUN'S OWN COORDINATES. Its box is the run's scrolled content box, so
 // a run that scrolls carries the mark with it natively: no scroll listener, no per-scroll
-// write. Script writes only when the destination changes or a seat resizes.
+// write. Script writes only when the destination changes, a seat resizes, or the run's
+// reading on the root changes: the room at the run's ends (run.css, THE ROOM AT THE ENDS)
+// moves every seat along the run and resizes none.
 //
 // THE MARK READS LAYOUT BOXES, NEVER RECTS. Its lengths are laid out in the run's own
 // coordinates and then carried by every transform and zoom above the run, so they are
@@ -42,7 +44,7 @@
 
 import { onMounted, onUnmounted, readonly, ref, type Ref } from "vue";
 
-import { DOCK_SEAT_ATTR, DOCK_SPRING } from "../constants";
+import { DOCK_RUN_READING_ATTRS, DOCK_SEAT_ATTR, DOCK_SPRING, dockRunReadingOf } from "../constants";
 import { useDockSpring } from "./useDockSpring";
 
 export interface UseDockRunMarkOptions {
@@ -229,6 +231,7 @@ export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMark
     }
 
     let mutations: MutationObserver | null = null;
+    let geometry: MutationObserver | null = null;
     let resizes: ResizeObserver | null = null;
     let firstFrame = 0;
 
@@ -263,6 +266,19 @@ export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMark
             attributes: true,
             attributeFilter: ["aria-current"],
         });
+        // The measure writes the run's reading on the dock's root inside its own observer's
+        // delivery; a change of it is read in that delivery's microtask, before the paint.
+        const root = run.closest<HTMLElement>(".glass-dock");
+        if (root) {
+            let reading = dockRunReadingOf(root);
+            geometry = new MutationObserver(() => {
+                const now = dockRunReadingOf(root);
+                if (now === reading) return;
+                reading = now;
+                if (!spring.live) sync();
+            });
+            geometry.observe(root, { attributes: true, attributeFilter: DOCK_RUN_READING_ATTRS });
+        }
         // Without a ResizeObserver (an embedded or older host) the mark still lands on
         // each destination change; only a seat's own resize goes unread, as the dock's
         // endpoints do there (dockMorphMeasure.ts).
@@ -280,6 +296,7 @@ export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMark
     onUnmounted(() => {
         cancelAnimationFrame(firstFrame);
         mutations?.disconnect();
+        geometry?.disconnect();
         resizes?.disconnect();
         spring.dispose();
     });
