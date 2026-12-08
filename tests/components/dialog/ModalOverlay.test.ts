@@ -209,9 +209,18 @@ describe("ModalOverlay", () => {
             expect(at, selector).toBeGreaterThan(-1);
             return ink.slice(ink.indexOf("{", at), ink.indexOf("}", at));
         };
+        // The carriers hold their inks in every scheme: a carrier given a value only in
+        // light rests at its initial transparent in dark, and a flip to light tweens it up
+        // from transparent, blanking the muted lines. The pointers to them stay light only.
+        const carriers = body('[data-slot="sheet-content"][data-surface="glass"]');
+        expect(carriers).toMatch(/--_plate-muted:\s*var\(--on-glass-muted\);/);
+        expect(carriers).toMatch(/--_plate-muted-strong:\s*var\(--on-glass-muted-strong\);/);
+        const lightOnly = ink.match(/:where\([^)]*:not\(\.dark \*\)\)\s*\{[^}]*\}/g) ?? [];
+        for (const rule of lightOnly) {
+            if (!rule.includes('[data-slot="sheet-content"][data-surface="glass"]:not')) continue;
+            expect(rule).not.toMatch(/--_plate-muted(-strong)?:\s*var\(--on-glass/);
+        }
         const sheetSeat = body('[data-slot="sheet-content"][data-surface="glass"]:not(.dark *)');
-        expect(sheetSeat).toMatch(/--_plate-muted:\s*var\(--on-glass-muted\);/);
-        expect(sheetSeat).toMatch(/--_plate-muted-strong:\s*var\(--on-glass-muted-strong\);/);
         expect(sheetSeat).toMatch(/--muted-foreground:\s*var\(--_plate-muted\);/);
         expect(sheetSeat).toMatch(/--muted-foreground-strong:\s*var\(--_plate-muted-strong\);/);
         const strongSeat = body(strong);

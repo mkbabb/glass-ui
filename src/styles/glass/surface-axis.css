@@ -141,10 +141,15 @@
     /* So does a light glass sheet under the strong scrim (sheet/styles.css). The weight can
        change on an open sheet, so its two muted inks ride registered carriers, which the
        content tweens on the scrim's clock (dialog/styles.css): the on-glass inks the floating
-       rung gives at any other weight, the seat under `strong`. */
-    :where([data-slot="sheet-content"][data-surface="glass"]:not(.dark *)) {
+       rung gives at any other weight, the seat under `strong`. The carriers hold their inks
+       in every scheme, so a flip to light under an open sheet tweens them from the dark
+       inks; held only in light, they rested transparent in dark and the muted lines
+       blanked as the scheme turned. */
+    :where([data-slot="sheet-content"][data-surface="glass"]) {
         --_plate-muted: var(--on-glass-muted);
         --_plate-muted-strong: var(--on-glass-muted-strong);
+    }
+    :where([data-slot="sheet-content"][data-surface="glass"]:not(.dark *)) {
         --muted-foreground: var(--_plate-muted);
         --muted-foreground-strong: var(--_plate-muted-strong);
     }
