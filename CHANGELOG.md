@@ -1,5 +1,247 @@
 # Changelog
 
+## 11.3.0 — 2026-12-08
+
+A minor on 11.2.2: TextMark and the depth sheet, new props, slots, events, tokens,
+attributes and subpaths, the search engine's ranking, and surfaces that take a change over
+frames. Nothing is removed or renamed.
+
+These defaults change how a page looks or answers without you doing anything, and each
+has its own entry below:
+
+- `Command` ranks its rows as you type, where it kept them in the order you wrote them
+  (`ignore-filter` keeps your order);
+- the dock's search and `Command` take a match only from a word's start or a run of
+  letters, and no longer from letters scattered through the middle of words;
+- Aurora, Blob, FourierField and Constellation take a change of their props over frames,
+  where they drew it whole on the next frame, and Constellation reads every prop live,
+  where it read most of them once, at mount;
+- a site's development build shows glass's development warnings, which no build showed
+  before, and a MusicStaff given a `clef` in loading mode throws there; a production
+  build drops them;
+- in a shadow root that adopts glass's sheet, a Dialog's and a Sheet's fade under Reduce
+  Motion, a reveal's leave, and focus in menus, popovers, Tabs, the Slider and PagerDots
+  work as they do on the page.
+
+### Search and Command
+
+- **Search ranks what you meant first.** The engine behind the dock's search and
+  `Command` now takes a match only when it holds on to something: its first letter starts
+  a word, or its letters are one run. Letters scattered from the middle of words no longer
+  match, a word typed from its start outranks the same letters gathered from across a
+  title ("wcpss" still finds "Wake County Public School System"), and a whole word
+  outranks a word it begins ("wake" puts "Wake County" before "Wakefield"). Each word of a
+  query finds its own best field, so a query can name a title and a kind at once. From
+  five letters on, one wrong letter is forgiven at half the score. The results
+  `useDockSearch` hands back gain `textIndices` and `typeIndices`, the matched positions in
+  the text and the kind; `matchIndices` stays the label's. The dock's ghost completion
+  also completes a word inside the top title ("ing" offers "ress" in "The Ingress"), and
+  never a word the query already holds. `fuzzyMatch(pattern, text)`, the matcher for one
+  word, is exported from `/command` and the package root.
+
+- **`Command` filters and ranks its own rows.** Typing in `CommandInput` ranks the rows
+  with the same matcher, ties in the order the host wrote them. A row is matched on the
+  text it draws, with its `CommandShortcut` left out, so "⌘K" is neither found nor marked,
+  and with a space where its text passes from one element into the next, so a number and a
+  name in two spans are two words; `text-value` is needed only where a row should be found
+  by other words than it draws. Rows that do not match hide and the arrow keys pass them; a
+  group with no match hides; `CommandEmpty` shows when nothing matches. The arrow keys,
+  Home and End walk the matches by rank within each group. The matched letters are marked
+  where they are drawn, through the CSS Custom Highlight API
+  (`::highlight(glass-command-match)`), so a row's markup is never rewritten. When the
+  query changes, a row that stays glides to its new place, and a row or the empty row that
+  arrives or leaves fades. A list that shrinks keeps its height until what leaves has
+  faded, then eases to the new one, so no fade is cut by its edge. Under Reduce Motion
+  nothing travels: a row whose place changes fades out where it was and in where it lands,
+  and a list takes its new height once what leaves has faded.
+  A palette that left filtering to `Command` kept its rows in the order it wrote them; its
+  matches now rank. A host that wants its own order, or filters for itself, passes
+  `ignore-filter` to `Command`, keeps every row as it wrote it and filters them itself.
+
+- **`CommandDialog` sends `leave-finished`** once its dialog's exit has painted its last
+  frame, once per close. `LeaveFinishedDetail` and `LeaveKind`, the types of the DOM
+  `leave-finished` event every overlay dispatches, are exported from the package root.
+
+### Dialog, Sheet and Tooltip
+
+- **A modal's scrim takes a weight.** `scrim` on `DialogContent`, `SheetContent` and
+  `CommandDialog` is `"subtle"` (40 %), `"default"` (50 %, as before) or `"strong"`
+  (80 %). In light, the strong scrim firms a glass Dialog's or Sheet's plate, as a request
+  for more contrast does, so its words and muted lines keep the text contrast floor. A
+  weight changed on an open modal cross-fades the scrim, and the plate fades to its new
+  level and ink on the same clock, under Reduce Motion too. A modal's content carries its
+  weight as `data-scrim`; a non-modal surface has no scrim, and `scrim` changes nothing on
+  it. Its type, `DialogScrim`, is on `/dialog` and the package root.
+
+- **A title for screen readers only.** `ariaLabel` on `DialogContent` and `SheetContent`
+  renders a title only a screen reader reads, and labels the surface by it, for a surface
+  that shows no `DialogTitle`. Given beside a `DialogTitle`, a site's development build
+  warns.
+
+- **`TooltipContent` takes `collisionPadding`** (default 16, the edge a menu, a select
+  and a popover keep), one number or one per side. It also declares **`reference`**, an
+  element or a virtual element to place the hint against instead of a trigger, as
+  `PopoverContent` does. A `reference` passed before already reached the placement and
+  placed the hint the same way; the prop's type and its README line are what is new.
+
+- **A note for a site that flattens glass's floating plates.** Menus, popovers,
+  tooltips, hover cards, selects, command palettes, dialogs and sheets sit on the
+  floating rung, and read through its blur. Their fill is a thin veil, about a quarter
+  opaque. A site that sets `--glass-blur-floating-radius` (or
+  `--glass-blur-overlay-radius`) to `0` keeps that veil and loses the blur, so every one
+  of those surfaces becomes see-through over the page. Flatten a plate with its fill:
+  `surface="opaque"` on `DialogContent` or `SheetContent`, and `data-surface="opaque"`
+  on the content of a menu, popover, tooltip or select, which takes the blur to zero and
+  lays the solid `--card` ground in one step. A zeroed radius on its own is not a
+  supported look.
+
+### In a shadow root
+
+- **Glass in a shadow root reads its clocks and its focus there.** A page that mounts
+  glass in an open shadow root and adopts glass's sheet there (each `:root` rule also
+  naming `:host`) gets the same motion and focus as on the page:
+  - Under Reduce Motion a Dialog and a Sheet fade in and out over about 150 ms, and a
+    detented Sheet fades as well, where they appeared and left at once. A reveal
+    from a second trigger lets the shown plate leave before it blooms again, where it
+    jumped.
+  - A popover opened with no trigger hands focus back to where it was when it closes,
+    manual Tabs keep the focused tab as the tab stop when the selection changes, a
+    pressed Slider thumb drops its focus ring and a key brings it back, and a PagerDots
+    dot that leaves the window hands focus to the current dot. A sub-menu's row is found
+    in its own tree.
+  - `useSpringMount` takes `within`, a node in the tree the surface is drawn in, where
+    its exit clock is read; `DialogContent` and `SheetContent` pass their own.
+
+### Development warnings
+
+- **Glass's development warnings reach a site's development build.** They read
+  `process.env.NODE_ENV`, which your bundler replaces, as it does for Vue's own warnings:
+  a development build keeps them and a production build drops them. Before, glass's own
+  build removed them, so no site saw them. They are: a `Button` given a `variant` or a
+  `size` that no longer exists, a `DialogTitle` drawn beside `ariaLabel`, a single-thumb
+  `Slider` with no accessible name, and a `Timeline` whose `at` runs backwards. A
+  `MusicStaff` given a `clef` in loading mode throws in a development build and logs in a
+  production one. A page built with no replacement for `process.env.NODE_ENV` shows none
+  of them and throws nothing.
+
+### Components and tokens
+
+- **TextMark, an underline and a highlight from the type.** Three classes,
+  `mark-underline`, `mark-highlight` and `mark-clear`, in `@mkbabb/glass-ui/styles`, and
+  `TextMark` on `@mkbabb/glass-ui/text-mark`, which draws them in. The mark is the
+  browser's own text decoration: it stops where the words stop, breaks around
+  descenders, wraps line by line, reads from the right in an RTL run, prints, and needs
+  no script. `TextMark` lays the ink once along the line, on the `present` spring, when
+  any part of the run comes into view; under reduced motion, in print, under forced
+  colours and with no script the mark is simply there. Props: `shape` (`underline` or
+  `highlight`, which renders `<mark>`), `seat` (`skip`, or `clear` for one unbroken rule
+  under the descenders of a phrase like "by program"), `draw`, `retrigger`; event
+  `drawn`. Tokens: `--mark-ink` (default `var(--primary)`), `--mark-band`,
+  `--mark-weight` (`max(0.07em, 2px)`) and `--mark-offset` (`0.08em`, `0.26em` under
+  `mark-clear`). A selected highlight keeps its band and its words. `HandMark` is
+  unchanged and is its predecessor: it leaves in 12.0.0 with its strike and ring.
+
+- **Depth: text behind and in front of a figure, and one layer that trails the page.**
+  `depth.css`, in `@mkbabb/glass-ui/styles`. A scene (`class="depth"`) is one picture:
+  a run of text marked `data-depth="behind"` passes behind the one element marked
+  `data-depth="figure"` (a Blob, a picture's frame, a Card, an instrument), and a run
+  marked `data-depth="front"` stands on it. Each string is written once, in reading
+  order, so it is read and selected once. `data-depth-scene` names one of three
+  placements, each sized in the scene's own width so the picture is the same from 360
+  to 1920 px: `title` (a heading's runs set to the end edge, the figure at their end,
+  `--depth-figure` wide, a fifth of the scene unless set),
+  `caption` (a frame at `--depth-aspect`, its caption's plate lapping its lower edge)
+  and `stage` (a name behind the instrument, the value on it). `data-depth-lag` on the
+  figure, or `data-depth-lag="within"` on the picture inside it, makes that one layer
+  trail the page on a scroll timeline: `translate` alone, no script, no listener, and
+  never the text. `--depth-lag` (the travel's share of half the viewport; an eighth,
+  the route push's own `--route-parallax`) may be lowered on a scene. Under reduced
+  motion, and on an engine without view timelines (Safari before 26), the travel stops
+  and the picture is the one drawn. A caption over a photograph or a chart rides an
+  opaque plate (`surface="opaque"`): a frosted one reads 2.5 to 2.9 to 1 there. The
+  attributes mean something only inside a scene: an element outside one that carries
+  `data-depth` for its own reasons (a tree's level, say) keeps its box. No component,
+  no composable and no default changes; a page that writes no `depth` class sees
+  nothing new.
+
+- **`FourierField` says when it cannot paint.** Without WebGPU, or when its renderer
+  fails, its host carries `data-unpainted` and it sends `unpainted` with the renderer's
+  status, so a page can put a word over the blank stage.
+
+- **A Card can take the room's corner.** `corner="room"` on `Card` gives it the 24 px
+  corner a Dialog and a Sheet have (`--radius-3xl`), for a tray or a panel over the page,
+  and publishes it on the radius relay (`--radius-ctx`, with its padding as
+  `--radius-inset`), so what nests inside follows. The default is `"card"`, 16 px. The
+  material stays `tier`'s. Its type, `CardCorner`, is on `/card` and the package root.
+
+- **`--type-card-title`** is the size `CardTitle` reads (√φ above the body, as before).
+  Set it on `:root`, or on one Card.
+
+- **`PagerDots` shows a count.** Its `#count` slot (`{ active, count }`) draws inside the
+  rail, after the dots, in `--pager-text-ink`, a new token at the text contrast floor. The
+  number holds the room of its widest value from the start, so a step that adds a digit
+  moves nothing, and a cramped rail shrinks its dots, not the number.
+
+- **New subpaths.** `DotRing` is on `/dot-ring` and the package root; a ring wrapped
+  directly in its leave transition draws home as it leaves. `/alert`, `/skeleton` and
+  `/accordion` are their components' own doors (each was on the root only).
+
+### Motion and the substrates
+
+- **A scroller's own progress.** `useScrollProgress` (`@mkbabb/glass-ui/motion-core`)
+  takes `scroller` in place of `target`: the number is then that element's own scroll, 0
+  at its top and 1 at its end (`scrollTop` over `scrollHeight − clientHeight`), and 0
+  while it does not overflow. It is read once per scroll frame on the scroller's own
+  listener and again when the scroller or a child of it changes size or a child is added
+  or removed, so it can feed `ScrollProgressRim` for a column that scrolls inside a
+  page. `enabled` attaches it only while true. The viewport form is unchanged.
+
+- **Aurora, Blob and FourierField take a new config over frames.** A prop change, a
+  preset or a studio edit used to be drawn whole on the next frame. Now each number in
+  the config eases from what the last frame drew toward the new value, 95% there in
+  about half a second (120 ms under reduced motion), and a colour's hue turns the short
+  way round. A change that makes a different picture fades the surface out, is taken at
+  the bottom and fades back in: Aurora's medium, a mode, the octave or layer count, the
+  pattern, the source or image, the number of stops or nuclei, and FourierField's
+  figure. A Blob satellite past a new `satelliteCount` merges into the body before it
+  goes, and one added emerges from it; under reduced motion or at `tempo` 0, where the
+  satellites hold still, one fades out where it stands and one added fades in, each in
+  120 ms. Each loop draws until the change lands, under reduced motion and while paused
+  too, whether the pause came before the change or during it, and when Reduce Motion
+  turns on while a pause is easing, then parks. `AuroraInstance`'s `settling` is true
+  while a change is easing in, and `data-aurora-settled` waits for it.
+
+- **Constellation takes a change with no remount, and pauses.** Every prop now reaches
+  the running field. `warpOnClick`, `wander`, `gravityWell`, `pinned`, `pinnedDrift`,
+  `warpAutoRelease` and `freeze` change the field in place, the nodes keeping their
+  places, when their value changes: a parent that renders again with equal objects
+  changes nothing, so a pinned node's drift runs on and a pin set by `pinNode` stays. New
+  `pinnedDrift` numbers ride the drift that is running. A gravity well turned off eases
+  its pull away, and one turned back on during that ease stays. A new `link` or
+  `opacityCeiling` eases to its value, 95% there in about a third of a second. A new
+  `count` or `seed` replaces the field through a fade: out, replaced, in, about a second
+  in all, and a seeded field replaced this way is the one a load with those props shows.
+  Under reduced motion each of these is kept and shortened, each way about 150 ms. The
+  exposed `pause()` holds the field where it is and `resume()` runs it on from there with
+  no jump. A held field still repaints a change of colour or size, and draws a change of
+  these props until it lands, whether the change came before the pause or during it;
+  `resume()` does not thaw a `freeze`. Before, these props were read once at mount, so a
+  change needed a remount, and the field had no pause. `useCanvas2D`'s `setup` may return
+  `settling`: while it returns `true` the loop draws on, under reduced motion and while
+  paused, and parks once the change lands.
+
+### Documentation
+
+- **MIGRATION's 7.0.0 section** now names the aged paper texture's removal, the Button
+  variant table (`variant` into `emphasis` and `tone`) and `.btn-interactive`.
+
+- **The demo shows depth.** The front page opens on one title scene, "Glass" behind the
+  Blob and "UI" in front of it, the Blob trailing the page as the catalog rises under
+  it. A new composition, Depth, holds the three placements with the travel as set, at
+  half, and still (the form reduced motion shows, as tall as the travel's form); each
+  amount has its own address (`?travel=half`, `?travel=still`), and a switch between
+  them cross-fades.
+
 ## 11.2.2 — 2026-12-08
 
 A patch on 11.2.1. Nothing is removed or renamed, and the package exports no new name.
