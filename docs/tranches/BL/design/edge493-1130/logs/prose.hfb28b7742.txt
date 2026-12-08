@@ -1,0 +1,41 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/edge493-1130/trees/t
+
+ ❯ tests/docs/consumer-prose.test.ts (6 tests | 2 failed) 14ms
+     × docs/design/tunable-anim.md 3ms
+     × docs/design/affordance-map.md 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/docs/consumer-prose.test.ts > the live design docs describe 11.0.0's tunables > docs/design/tunable-anim.md
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/edge493-1130/trees/t/docs/design/tunable-anim.md'
+ ❯ read tests/docs/consumer-prose.test.ts:12:32
+     10| import { describe, expect, it } from "vitest";
+     11|
+     12| const read = (path: string) => readFileSync(resolve(process.cwd(), pat…
+       |                                ^
+     13|
+     14| // Each pattern names one family of internal id. A hit prints the file…
+ ❯ tests/docs/consumer-prose.test.ts:80:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/docs/consumer-prose.test.ts > the live design docs describe 11.0.0's tunables > docs/design/affordance-map.md
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/edge493-1130/trees/t/docs/design/affordance-map.md'
+ ❯ read tests/docs/consumer-prose.test.ts:12:32
+     10| import { describe, expect, it } from "vitest";
+     11|
+     12| const read = (path: string) => readFileSync(resolve(process.cwd(), pat…
+       |                                ^
+     13|
+     14| // Each pattern names one family of internal id. A hit prints the file…
+ ❯ tests/docs/consumer-prose.test.ts:80:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  12:24:56
+   Duration  472ms (transform 26ms, setup 59ms, import 11ms, tests 14ms, environment 230ms)
+

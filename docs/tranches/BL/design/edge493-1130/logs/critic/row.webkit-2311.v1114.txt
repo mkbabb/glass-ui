@@ -1,0 +1,52 @@
+
+Running 2 tests using 1 worker
+
+  ✘  1 [webkit-2311] › tests-visual/release-11-0-2.spec.ts:496:5 › edge · a host's --glass-border-floating colours the folded edge and a held dock's edge, its --glass-border-dock a static dock's (light) (1.3s)
+  ✘  2 [webkit-2311] › tests-visual/release-11-0-2.spec.ts:496:5 › edge · a host's --glass-border-floating colours the folded edge and a held dock's edge, its --glass-border-dock a static dock's (dark) (1.3s)
+
+
+  1) [webkit-2311] › tests-visual/release-11-0-2.spec.ts:496:5 › edge · a host's --glass-border-floating colours the folded edge and a held dock's edge, its --glass-border-dock a static dock's (light) 
+
+    Error: literal as --glass-border-floating, static dock, t = 0: 200,0,0,0.5 against 28.00002,24.999945,22.99998,0.08
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1.5
+    Received:   171.99998
+
+      554 |         const near = (a: number[], b: number[], what: string) => {
+      555 |             const d = Math.max(...a.slice(0, 3).map((v, i) => Math.abs(v - b[i]!)), Math.abs(a[3]! - b[3]!) * 255);
+    > 556 |             expect(d, `${what}: ${a} against ${b}`).toBeLessThan(1.5);
+          |                                                     ^
+      557 |         };
+      558 |         // The even mix of two colours in srgb, interpolated premultiplied.
+      559 |         const half = (x: number[], y: number[]) => {
+        at near (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/edge493-1130/trees/c1/tests-visual/release-11-0-2.spec.ts:556:53)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/edge493-1130/trees/c1/tests-visual/release-11-0-2.spec.ts:570:13
+
+    Error Context: tests-visual/test-results/release-11-0-2-edge-·-a-ho-5f082-dock-a-static-dock-s-light--webkit-2311/error-context.md
+
+  2) [webkit-2311] › tests-visual/release-11-0-2.spec.ts:496:5 › edge · a host's --glass-border-floating colours the folded edge and a held dock's edge, its --glass-border-dock a static dock's (dark) 
+
+    Error: literal as --glass-border-floating, static dock, t = 0: 200,0,0,0.5 against 233.00013,230.000055,226.000125,0.08
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1.5
+    Received:   230.000055
+
+      554 |         const near = (a: number[], b: number[], what: string) => {
+      555 |             const d = Math.max(...a.slice(0, 3).map((v, i) => Math.abs(v - b[i]!)), Math.abs(a[3]! - b[3]!) * 255);
+    > 556 |             expect(d, `${what}: ${a} against ${b}`).toBeLessThan(1.5);
+          |                                                     ^
+      557 |         };
+      558 |         // The even mix of two colours in srgb, interpolated premultiplied.
+      559 |         const half = (x: number[], y: number[]) => {
+        at near (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/edge493-1130/trees/c1/tests-visual/release-11-0-2.spec.ts:556:53)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/edge493-1130/trees/c1/tests-visual/release-11-0-2.spec.ts:570:13
+
+    Error Context: tests-visual/test-results/release-11-0-2-edge-·-a-ho-3a5b3--dock-a-static-dock-s-dark--webkit-2311/error-context.md
+
+  2 failed
+    [webkit-2311] › tests-visual/release-11-0-2.spec.ts:496:5 › edge · a host's --glass-border-floating colours the folded edge and a held dock's edge, its --glass-border-dock a static dock's (light) 
+    [webkit-2311] › tests-visual/release-11-0-2.spec.ts:496:5 › edge · a host's --glass-border-floating colours the folded edge and a held dock's edge, its --glass-border-dock a static dock's (dark) 

@@ -1,0 +1,15 @@
+test(dock): the edge witness reads a static dock's edge as 11.2.0 made it
+
+11.2.0's "A static dock keeps its own hairline" (d853acd8d) moved both ends of a
+static dock's edge, with neither end knob set, from --glass-border-floating to
+--glass-border-dock: an opaque static plate has no blur to part it from the page,
+so it keeps the dock's own hairline, and a host's --glass-border-dock colours it.
+There a host's --glass-border-floating no longer reaches it. The 11.0.2 witness
+still asked the static edge for the host's --glass-border-floating, and has failed
+at that clause on every build since v11.2.0, in Chromium and WebKit.
+
+The witness now reads, light and dark, with no end knob set: a host's
+--glass-border-floating colours a live dock's folded end and both ends of a held
+dock's edge, as before; it leaves a static dock's edge on the library's dock edge;
+and a host's --glass-border-dock, a literal or a translucent color-mix(), colours
+both ends of a static dock's edge, with the page alive.
