@@ -1,6 +1,7 @@
 // The page the dock-host browser tests drive: a dock in a site's form, on the page or in an
-// open shadow root. Home first, six page seats in the run, day and night and the song in the
-// capsule, a face for the folded dock; mounted open or folded, opening on hover. The nav takes
+// open shadow root. Home first, six page seats in the run (page `current` the current one,
+// and `window.setCurrent` moves it), day and night and the song in the capsule, a face for the
+// folded dock; mounted open or folded, opening on hover. The nav takes
 // day and night's click and turns the theme itself in a view transition, as a site's own
 // theme turn does, with a site's 610 ms cross-fade, with motion on and under Reduce Motion.
 //
@@ -18,7 +19,7 @@ import { useGlobalDark } from "@glass/composables/dark";
 export type Where = "page" | "shadow";
 
 type Dock = ComponentPublicInstance & { collapse: () => void; expand: () => void };
-type Page = Window & { dock?: Dock; root?: Document | ShadowRoot };
+type Page = Window & { dock?: Dock; root?: Document | ShadowRoot; setCurrent?: (page: number) => void };
 
 const BARE_ROOT = /(?<=(?:^|[{};,])\s*):root(?=\s*\{|\s*,(?!\s*:host\b))/g;
 const FLIP_ROOT = /:where\(:root:not\(\[data-glass-scheme-flip\]\)\)/g;
@@ -46,7 +47,7 @@ function inShadow(at: HTMLElement): HTMLElement {
     return inner;
 }
 
-export function mount(where: Where, collapse: "open" | "closed"): void {
+export function mount(where: Where, collapse: "open" | "closed", start = 2): void {
     const page = window as Page;
     const before = document.createElement("button");
     before.dataset.testid = "before";
@@ -63,7 +64,8 @@ export function mount(where: Where, collapse: "open" | "closed"): void {
     const App = {
         setup() {
             const { toggleDark } = useGlobalDark();
-            const current = ref(2);
+            const current = ref(start);
+            page.setCurrent = (k) => (current.value = k);
             const dock = ref<Dock | null>(null);
             const turn = (event: MouseEvent) => {
                 if (!(event.target instanceof Element) || !event.target.closest(".theme-seat")) return;

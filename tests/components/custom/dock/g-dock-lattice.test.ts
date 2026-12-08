@@ -477,47 +477,28 @@ describe("G-DOCK-REACH — the anchor is the seat's centred snap position", () =
     });
 
     /**
-     * THE ROOM AT THE ENDS. Every seat, the first and the last included, can rest centred,
-     * so a run that scrolls has room at each end: half the port less half its shortest
-     * seat, which the measure reads with `data-run-fits` and writes as the private
-     * `--_dock-run-seat`. On a horizontal run the room is a share of the run's own box, so
-     * it adds nothing to the run's content size and a `fit-content` dock does not resize
-     * inside the measure's observer when its run starts or stops scrolling (the
-     * ResizeObserver loop error a length threw there). Only a run the measure has read
-     * as scrolling takes it: until the shortest seat is written the seat taken is the
-     * whole run, so a run not yet read (a first layout, a dock rendered on the server) keeps
-     * its reserves, as a run whose seats fit and a plain run do.
+     * THE RUN TAKES NO ROOM AT ITS ENDS (the owner, 2026-12-07). Room at each end let the
+     * first and the last seat rest centred, and at rest it showed as empty plate beside an
+     * end seat: the blank he saw. The engine clamps a centred snap position to the scroll
+     * range, and `centreFor` clamps the same way, so a seat near an end rests with the run
+     * flush there, the end seat whole beside the reserve. The reserve boxes and the vertical
+     * padding stay the reserve, and the measure reads no shortest seat and no end rest.
+     * Each cut cap's range starts at its terminal, on the plate and on the run's clip, so
+     * at a flush end the cap is off: it cuts only where more seats lie beyond.
      */
-    it("a scrolling run has room at each end for its end seats to centre", () => {
+    it("a scrolling run takes no room at its ends, and each cut cap starts at its terminal", () => {
         const run = declarations(`${STYLES}/run.css`);
         expect(run).toMatch(
-            /\.glass-dock:not\(\.vertical, \[data-run-fits\], \[data-run="plain"\]\)[\s\S]*?::after\s*\{\s*inline-size:\s*calc\(50% \+ var\(--dock-run-reserve-inline\) - var\(--_dock-run-seat, 100%\) \/ 2\);\s*min-inline-size:\s*var\(--dock-run-reserve-inline\)/,
+            /\.dock-run:has\(> :not\(\.dock-run-mark\)\)::after\s*\{\s*content: "";\s*flex: 0 var\(--dock-run-yield\) auto;\s*inline-size:\s*var\(--dock-run-reserve-inline\);/,
         );
-        expect(run).toMatch(
-            /\.glass-dock\.vertical:not\(\[data-run-fits\], \[data-run="plain"\]\)[^{]*\{\s*padding-block:\s*max\(\s*var\(--dock-run-reserve-block\),\s*\(var\(--_dock-run-port, 0px\) - var\(--_dock-run-seat, var\(--dock-seat\)\)\) \/ 2\s*\)/,
-        );
-        const measure = read(`${DOCK}/composables/dockMorphMeasure.ts`);
-        expect(measure).toMatch(/const RUN_SEAT = "--_dock-run-seat"/);
-        expect(measure).toMatch(/\(port - shortest\) \/ 2/);
-    });
-
-    /**
-     * THE CUT CAP AT A CURRENT END SEAT. An end seat longer than the shortest (an open one)
-     * rests that far from its terminal, so each cap's range starts at its end seat's rest
-     * (`--_dock-run-lead`, `--_dock-run-trail`, the measure's reading): at rest on an end
-     * seat the cap is round, as no seat lies past it. Both ranges, on the plate and on the
-     * run's clip.
-     */
-    it("the cut caps start at the end seats' rests", () => {
-        const run = declarations(`${STYLES}/run.css`);
+        expect(run).not.toMatch(/inline-size:\s*calc\(50%/);
+        expect(run).not.toMatch(/--_dock-run-(seat|lead|trail)/);
         const ranges = run.match(
-            /animation-range:\s*var\(--_dock-run-lead, 0px\) calc\(var\(--_dock-run-lead, 0px\) \+ var\(--dock-pitch\)\),\s*calc\(100% - var\(--dock-pitch\) - var\(--_dock-run-trail, 0px\)\) calc\(100% - var\(--_dock-run-trail, 0px\)\)/g,
+            /animation-range:\s*0 var\(--dock-pitch\),\s*calc\(100% - var\(--dock-pitch\)\) 100%;/g,
         );
         expect(ranges?.length).toBe(3);
-        expect(run).not.toMatch(/animation-range:\s*0 var\(--dock-pitch\)/);
         const measure = read(`${DOCK}/composables/dockMorphMeasure.ts`);
-        expect(measure).toMatch(/const RUN_LEAD = "--_dock-run-lead"/);
-        expect(measure).toMatch(/const RUN_TRAIL = "--_dock-run-trail"/);
+        expect(measure).not.toMatch(/--_dock-run-(seat|lead|trail)/);
     });
 
     /** `touch-action: auto` on the run gives the gesture back to the document. */

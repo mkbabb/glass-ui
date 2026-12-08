@@ -107,17 +107,17 @@ Fund balance by year". A dock whose collapsed face is its persistent seats (belo
 no summary to name.
 
 A run that exceeds its size cap scrolls natively, and the plate's end caps show which way
-more seats lie. It rests the seat with `aria-current` in its middle, with the seats on
-either side showing, when the dock opens, when `aria-current` moves (a route change, a
-carousel on the page) and when the dock changes size, unless the reader has scrolled away
-from it. A key brings the seat it focuses to the middle, as does a press on a seat the
-run cuts, and a swipe or a wheel stops on the seat nearest the middle. A run that scrolls
-has room at each end, so its first and last seats rest in the middle too, and its open
-seat is at most the run's window less one pitch, so its neighbours show. With no current
-seat it opens with its first seat in the middle, or at its start where that seat is
-longer than the run's window. A run whose seats sit in one `DockLayerGroup` takes no room
-at its ends and no limit on its open seat: the group is one child with no rest of its
-own. The run glides on the dock spring. A finger on it, or a mouse or pen button held
+more seats lie: the leading cap is off at the run's start and the trailing cap at its
+end. It rests the seat with `aria-current` in its middle, with the seats on either side
+showing, wherever the run can scroll to centre it, when the dock opens, when
+`aria-current` moves (a route change, a carousel on the page) and when the dock changes
+size, unless the reader has scrolled away from it. The run takes no room at its ends: at
+either end it rests flush on its end seat, whole, with no empty plate beside it. A key
+brings the seat it focuses to the middle, as does a press on a seat the run cuts, and a
+swipe or a wheel stops on the seat nearest the middle, or flush at an end. Its open seat
+is at most the run's window less one pitch, so its neighbours show. With no current seat
+it opens at its start. A run whose seats sit in one `DockLayerGroup` takes no limit on
+its open seat: the group is one child with no rest of its own. The run glides on the dock spring. A finger on it, or a mouse or pen button held
 down in it, stops a glide where it is, and the run waits for the lift, so a press chooses
 the seat it was made on. A run whose seats all fit is unchanged. `run="plain"` lays the run out as a plain row instead: it
 clips on both axes and scrolls nothing, so no layer of the dock is a scroll container in

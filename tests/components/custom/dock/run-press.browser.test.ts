@@ -87,12 +87,11 @@ async function onRun(
                 `<div role="status"></div>`,
         );
         await page.evaluate(
-            ({ seat, open }) => {
+            (open) => {
                 const dock = document.querySelector<HTMLElement>(".glass-dock")!;
                 const run = dock.querySelector<HTMLElement>(".dock-run")!;
                 const links = [...run.querySelectorAll<HTMLElement>("a")];
                 const span = Math.max(...links.map((s) => s.offsetLeft + s.offsetWidth)) - Math.min(...links.map((s) => s.offsetLeft));
-                dock.style.setProperty("--_dock-run-seat", `${seat}px`);
                 dock.style.setProperty("--_dock-run-port", `${run.clientWidth}px`);
                 dock.style.setProperty("--_dock-run-beside", `${Math.min(run.clientWidth, span - links[open]!.offsetWidth)}px`);
                 // The page's router: a click on a seat makes it the current one.
@@ -107,7 +106,7 @@ async function onRun(
                     link.setAttribute("aria-current", "true");
                 });
             },
-            { seat: SEAT, open: OPEN },
+            OPEN,
         );
         await page.addScriptTag({ content: bundle });
         await page.evaluate(() => (window as unknown as { fixture: Fixture }).fixture.mount());

@@ -13,8 +13,8 @@
 // THE MARK RIDES THE RUN'S OWN COORDINATES. Its box is the run's scrolled content box, so
 // a run that scrolls carries the mark with it natively: no scroll listener, no per-scroll
 // write. Script writes only when the destination changes, a seat resizes, or the run's
-// reading on the root changes: the room at the run's ends (run.css, THE ROOM AT THE ENDS)
-// moves every seat along the run and resizes none.
+// reading on the root changes: the reserves' yield (run.css, THE RESERVE YIELDS) moves
+// every seat along the run and resizes none.
 //
 // THE MARK READS LAYOUT BOXES, NEVER RECTS. Its lengths are laid out in the run's own
 // coordinates and then carried by every transform and zoom above the run, so they are

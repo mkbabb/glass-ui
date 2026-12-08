@@ -16,14 +16,14 @@
 // THE ANCHOR. A seat rests where the platform's own snap puts it: centred in the port
 // (run.css, `scroll-snap-align: center`). The offset is the seat's centre less the port's,
 // read from their boxes on the scroll axis and divided by whatever scales the run (a
-// morph, a host's zoom), clamped to the run's range, which runs to −max right to left. A
-// run that scrolls has room at each end (run.css, THE ROOM AT THE ENDS), so the first and
-// the last seat centre at its two terminals.
+// morph, a host's zoom), clamped to the run's range, which runs to −max right to left. The
+// run takes no room at its ends, so a seat near an end whose centre the range cannot reach
+// rests with the run flush at that end, its end seat whole.
 //
 // WHICH SEAT, AND WHEN. The seat with `aria-current` comes to the centre when the dock
 // opens and whenever the attribute moves (a route change, the page's own carousel); a key
 // move brings the seat it focuses; a press (once its button lifts) or a key's focus brings
-// a seat only when the port cuts it. A run with no current seat opens on its first seat. A
+// a seat only when the port cuts it. A run with no current seat opens at its start. A
 // swipe and a wheel rest where the platform's snap puts them. A run the dock shows travels
 // on the dock spring, and under reduced motion on the run's short reduced clock, as its
 // exchange does; a run that was not painted (folded, then opened) takes its offset at once,

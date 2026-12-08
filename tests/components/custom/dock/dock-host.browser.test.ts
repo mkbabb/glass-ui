@@ -13,6 +13,12 @@
 // Under reduced motion the capsule fades in over frames as the dock opens, in the shadow
 // root as on the page.
 //
+// Where the run scrolls (six pages in a 390 px window's dock), it takes no room at its ends:
+// with the first or the last page current it rests flush on that seat, whole, with only the
+// ring's reserve beside it and that end's cut cap off, and a page between rests centred with
+// a neighbour peeking each side. Room at each end, so the end seats could centre, showed as
+// empty plate beside an end seat at rest.
+//
 // A REAL ENGINE, because happy-dom lays nothing out, starts no view transition and has no
 // `:hover`. `GLASS_BROWSER=webkit` runs it in Playwright's WebKit. The page is built by Vite
 // in memory with glass's sheet.
@@ -62,10 +68,11 @@ afterAll(async () => {
     await browser?.close();
 });
 
-/** A fresh page `width` wide holding the dock `where`, mounted `collapse`, under `motion`;
- *  `body` runs on it and the page's context closes after. */
+/** A fresh page `width` wide holding the dock `where`, mounted `collapse` with page
+ *  `current` current (2 by default), under `motion`; `body` runs on it and the page's context
+ *  closes after. */
 async function onPage(
-    how: { where: Where; collapse: "open" | "closed"; motion: Motion; width: number },
+    how: { where: Where; collapse: "open" | "closed"; motion: Motion; width: number; current?: number },
     body: (page: Page) => Promise<void>,
 ) {
     const context = await browser.newContext({
@@ -77,7 +84,10 @@ async function onPage(
         const page = await context.newPage();
         await page.setContent(`<style>${sheet}</style>`);
         await page.addScriptTag({ content: bundle });
-        await page.evaluate(({ where, collapse }) => (window as unknown as { fixture: Fixture }).fixture.mount(where, collapse), how);
+        await page.evaluate(
+            ({ where, collapse, current }) => (window as unknown as { fixture: Fixture }).fixture.mount(where, collapse, current),
+            how,
+        );
         await page.waitForTimeout(600);
         await body(page);
     } finally {
@@ -158,6 +168,104 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
             await page.waitForTimeout(900);
             expect(await folded(page)).toBe(true);
             expect((await deepFocus(page)).face, "focus is on the folded face").toBe(true);
+        });
+    });
+});
+
+/**
+ * The run's rest: its offset and range, its reserve and gap, the current seat's centre from
+ * the port's, the empty plate at each side of the port (from its edge to the first seat's
+ * pixel inside it), whether each end seat shows whole, how much of each neighbour of the
+ * current seat shows, and the plate's two cut-cap arms' progress (0 is the rest corner; null
+ * where the engine runs no scroll-driven animation).
+ */
+function runRest(page: Page) {
+    return page.evaluate(() => {
+        const root = (window as unknown as { root: ParentNode }).root.querySelector<HTMLElement>(".glass-dock")!;
+        const run = root.querySelector<HTMLElement>(".dock-run.is-active")!;
+        const style = getComputedStyle(run);
+        const port = run.getBoundingClientRect();
+        const seats = [...run.children].filter((el) => !el.classList.contains("dock-run-mark"));
+        const boxes = seats.map((s) => s.getBoundingClientRect());
+        const shows = boxes.map((b) => Math.max(0, Math.min(b.right, port.right) - Math.max(b.left, port.left)));
+        const inside = boxes.filter((b) => b.right > port.left + 0.5 && b.left < port.right - 0.5);
+        const cur = seats.findIndex((s) => s.matches('[aria-current="true"]'));
+        const plate = root.querySelector(":scope > .dock-plate:not(.dock-capsule-plate)")!;
+        const arm = (name: string) => {
+            const a = plate.getAnimations().find((x) => (x as CSSAnimation).animationName === name);
+            return a?.effect?.getComputedTiming().progress ?? null;
+        };
+        return {
+            pos: run.scrollLeft,
+            max: run.scrollWidth - run.clientWidth,
+            reserve: Number.parseFloat(style.paddingInlineStart),
+            gap: Number.parseFloat(style.columnGap),
+            offset: boxes[cur]!.left + boxes[cur]!.width / 2 - (port.left + port.width / 2),
+            start: Math.min(...inside.map((b) => b.left)) - port.left,
+            end: port.right - Math.max(...inside.map((b) => b.right)),
+            firstWhole: Math.abs(shows[0]! - boxes[0]!.width) < 0.5,
+            lastWhole: Math.abs(shows.at(-1)! - boxes.at(-1)!.width) < 0.5,
+            beside: [shows[cur - 1] ?? null, shows[cur + 1] ?? null],
+            lead: arm("gl-dock-cap-inline-start"),
+            trail: arm("gl-dock-cap-inline-end"),
+        };
+    });
+}
+
+type Rest = Awaited<ReturnType<typeof runRest>>;
+
+/** Flush at the run's start: its first seat whole beside the reserve, the leading cap off. */
+function expectStart(r: Rest) {
+    const why = JSON.stringify(r);
+    expect(r.max, "the run scrolls").toBeGreaterThan(1);
+    expect(r.pos, why).toBeLessThanOrEqual(1);
+    expect(r.firstWhole, why).toBe(true);
+    expect(Math.abs(r.start - r.reserve), why).toBeLessThanOrEqual(1);
+    expect(r.lead ?? 0, why).toBeLessThanOrEqual(0.02);
+}
+
+/** Flush at the run's end: its last seat whole beside the reserve, the trailing cap off. */
+function expectEnd(r: Rest) {
+    const why = JSON.stringify(r);
+    expect(r.max, "the run scrolls").toBeGreaterThan(1);
+    expect(r.pos, why).toBeGreaterThanOrEqual(r.max - 1);
+    expect(r.lastWhole, why).toBe(true);
+    expect(Math.abs(r.end - r.reserve), why).toBeLessThanOrEqual(1);
+    expect(r.trail ?? 0, why).toBeLessThanOrEqual(0.02);
+}
+
+describe.each(["page", "shadow"] as const)("a run that scrolls, at its ends (%s root)", (where) => {
+    it.each([
+        [1, "start"],
+        [6, "end"],
+    ] as const)("opens flush on page %i at its %s", async (current, end) => {
+        await onPage({ where, collapse: "open", motion: "no-preference", width: 390, current }, async (page) => {
+            await page.mouse.move(5, 5);
+            const r = await runRest(page);
+            if (end === "start") expectStart(r);
+            else expectEnd(r);
+        });
+    });
+
+    it("rests a page between centred, and goes flush to each end as aria-current moves there", async () => {
+        await onPage({ where, collapse: "open", motion: "no-preference", width: 390, current: 3 }, async (page) => {
+            await page.mouse.move(5, 5);
+            const r = await runRest(page);
+            const why = JSON.stringify(r);
+            expect(r.pos, why).toBeGreaterThan(1);
+            expect(r.pos, why).toBeLessThan(r.max - 1);
+            expect(Math.abs(r.offset), why).toBeLessThanOrEqual(1);
+            expect(r.beside[0]!, why).toBeGreaterThan(0);
+            expect(r.beside[1]!, why).toBeGreaterThan(0);
+            expect(Math.max(r.start, r.end), why).toBeLessThanOrEqual(r.reserve + r.gap + 1);
+            for (const [k, check] of [
+                [6, expectEnd],
+                [1, expectStart],
+            ] as const) {
+                await page.evaluate((to) => (window as unknown as { setCurrent: (k: number) => void }).setCurrent(to), k);
+                await page.waitForTimeout(1300);
+                check(await runRest(page));
+            }
         });
     });
 });

@@ -7,10 +7,10 @@ A patch on 11.2.1. Nothing is removed or renamed, and the package exports no new
 These defaults change how a page looks or answers without you doing anything, and each
 has its own entry below:
 
-- a dock's run that scrolls rests the seat with `aria-current` in its middle, glides there
-  when `aria-current` moves, keeps it there when the dock changes size, and has room at
-  each end, so its first and last seats rest in the middle too; a mouse or pen button held
-  down in the run holds it still until the button lifts;
+- a dock's run that scrolls rests the seat with `aria-current` in its middle wherever it
+  can scroll to centre it, and flush on its end seat at either end, glides there when
+  `aria-current` moves and keeps it there when the dock changes size; a mouse or pen button
+  held down in the run holds it still until the button lifts;
 - an open dock stays open when a press in it starts a view transition, a theme turn say,
   and a press in a dock counts as the pointer resting on it;
 - in a dock mounted in a shadow root, focus on a `#capsule` control goes to the folded face
@@ -21,33 +21,32 @@ has its own entry below:
 ### Dock
 
 - **A dock's run that scrolls rests its current seat in the middle.** Where the run's
-  seats outgrow the open dock, the seat with `aria-current` rests centred in the run,
-  with the seats on either side showing: when the dock opens, whenever `aria-current`
-  moves, from a route change, a carousel or the page's own code, and when the dock
-  changes size, unless the reader has scrolled the run away from it. A key move brings
-  the seat it focuses to the middle, and so does any focus on a seat the run cuts, a
-  key's or a script's. A finger on the run, or a mouse or pen button held down in it,
-  stops a glide where it is, and the run waits for the lift: a press chooses the seat it
-  was made on, during a glide too, and a press on a cut seat brings it to the middle once
-  the button lifts. A swipe or a wheel stops with the nearest seat in the middle, and a
-  `DockSeparator` is never a rest. While the run scrolls it has room at each end, so its
-  first and last seats rest in the middle too, and the plate's cut caps start where the
-  end seats rest, so a cap is cut only where a seat lies past the one in the middle. The
-  open seat is at most the run's window less one seat pitch, so half a pitch of each
-  neighbour shows on a phone; with less than a pitch of seats beside it, it keeps its
-  length. A run with no current seat opens with its first seat in the middle, or at its
-  start where that seat is longer than the window. A run whose seats sit in one
-  `DockLayerGroup` takes no room at its ends and no limit on its open seat. The run's
+  seats outgrow the open dock, the seat with `aria-current` rests centred in the run, with
+  the seats on either side showing, wherever the run can scroll to centre it: when the
+  dock opens, whenever `aria-current` moves, from a route change, a carousel or the page's
+  own code, and when the dock changes size, unless the reader has scrolled the run away
+  from it. A key move brings the seat it focuses to the middle, and so does any focus on a
+  seat the run cuts, a key's or a script's. A finger on the run, or a mouse or pen button
+  held down in it, stops a glide where it is, and the run waits for the lift: a press
+  chooses the seat it was made on, during a glide too, and a press on a cut seat brings it
+  to the middle once the button lifts. A swipe or a wheel stops with the nearest seat in
+  the middle, or flush at an end, and a `DockSeparator` is never a rest. The run takes no
+  room at its ends: near either end it rests flush on its end seat, whole, with no empty
+  plate beside it, as on 11.2.1, and the plate's cut cap at that end is off; a cap is cut
+  only where more seats lie beyond. The open seat is at most the run's window less one
+  seat pitch, so half a pitch of each neighbour shows on a phone; with less than a pitch
+  of seats beside it, it keeps its length. A run with no current seat opens at its start.
+  A run whose seats sit in one `DockLayerGroup` takes no limit on its open seat. The run's
   `scroll-padding` is the focus ring's room at each end, where it was half a seat more.
   The run glides on the dock spring and turns mid-glide toward a new seat; with Reduce
   Motion on it eases on the dock's short reduced clock (about 125 ms, at most 150 ms),
   read where the dock's own document or shadow root states it, so a dock mounted in a
-  shadow root eases too; where that clock does not resolve, the run moves in one frame
-  and the console says why, once. A wheel or a swipe during a glide stops it and travels,
-  and the run then settles on the nearest seat. A reopened run centres its current seat
-  again. A vertical run centres on its block axis and a right-to-left run the same, and a
-  wheel on a right-to-left run is contained at that run's own ends. A run whose seats all
-  fit, and a `run="plain"` one, are unchanged.
+  shadow root eases too; where that clock does not resolve, the run moves in one frame and
+  the console says why, once. A wheel or a swipe during a glide stops it and travels, and
+  the run then settles on the nearest seat. A reopened run centres its current seat again.
+  A vertical run centres on its block axis and a right-to-left run the same, and a wheel
+  on a right-to-left run is contained at that run's own ends. A run whose seats all fit,
+  and a `run="plain"` one, are unchanged.
 - **An open dock stays open through a theme turn pressed in it.** On 11.2.1 a press on a
   `DarkModeToggle` in an open dock, on a page that turns its theme in a view transition,
   folded the dock half a second or so later, and a second press met the folded face. The

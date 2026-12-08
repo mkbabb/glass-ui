@@ -257,14 +257,10 @@ const CAPSULE_CLIP = "--dock-capsule-clip";
    fold takes it down the neck from there (capsule.css). Written over the rule's own value
    on the root for the fold's length, so it is the dock's alone. */
 const CAPSULE_CORNER = "--_dock-capsule-corner";
-/* A scrolling run's reading (run.css, THE ROOM AT THE ENDS, THE OPEN SEAT GIVES WAY, THE
-   CUT CAP): its shortest seat, its port, the seats beside its open seat, and how far its
-   first and last seats rest from the run's two terminals. */
-const RUN_SEAT = "--_dock-run-seat";
+/* The run's reading for its open seat's bound (run.css, THE OPEN SEAT GIVES WAY): its port
+   and the seats beside its open seat. */
 const RUN_PORT = "--_dock-run-port";
 const RUN_BESIDE = "--_dock-run-beside";
-const RUN_LEAD = "--_dock-run-lead";
-const RUN_TRAIL = "--_dock-run-trail";
 /* The open seat, as run.css and `useDockRun` read it. */
 const OPEN_SEAT =
     '[aria-current]:not([aria-current="false"]), [data-glass-dock-seat]:has([aria-current]:not([aria-current="false"]))';
@@ -437,9 +433,8 @@ export function useDockExpandedSize(
     let lastPostureExpanded = false;
     let disposed = false;
 
-    /** `arming`: the posture morph's own read as it arms (`measure`). `delivered`: read in
-     *  the observer's delivery at rest. */
-    function capture(arming = false, delivered = false): void {
+    /** `arming`: the posture morph's own read as it arms (`measure`). */
+    function capture(arming = false): void {
         const root = rootEl.value;
         const layers = contentEl.value;
         const full = expandedEl.value;
@@ -516,7 +511,6 @@ export function useDockExpandedSize(
             morphing && expandedPx !== restEndpoint && expandedChrome !== null && runEdge !== null
                 ? expandedPx - expandedChrome - runEdge
                 : undefined,
-            delivered,
         );
         if (!expanded) {
             collapsedPx = !morphing
@@ -543,12 +537,9 @@ export function useDockExpandedSize(
      * horizontal run it sets `--dock-run-yield` to 1 (THE RESERVE YIELDS), so the two
      * reserve boxes shrink into the room the seats leave, down to the ring's reach. On a
      * vertical run whose seats fit it also writes `--dock-run-room-block`, half the room
-     * they leave, which the run's block padding yields to. Where the seats scroll, on either
-     * axis, it writes the run's shortest seat, the run's room at each end being half the port
-     * less half of it (run.css, THE ROOM AT THE ENDS), and how far the first and the last
-     * seat rest from the terminals, where the cut cap's ranges start. On either axis it
-     * writes the port and the length of the seats beside the open seat, which bound the open
-     * seat (THE OPEN SEAT GIVES WAY). On either axis it takes the cut
+     * they leave, which the run's block padding yields to. On either axis it writes the port
+     * and the length of the seats beside the open seat, which bound the open seat (THE OPEN
+     * SEAT GIVES WAY). On either axis it takes the cut
      * cap's scroll-driven animations off the plate and the run (THE CAP RUNS ONLY ON A
      * RUN THAT HIDES SOMETHING), so a run whose seats all show rests round, and a run
      * whose overflow vanished while it was scrolled does not hold the keyframe its
@@ -574,18 +565,14 @@ export function useDockExpandedSize(
     let yieldPublished = "";
     let runEdge: number | null = null;
 
-    function publishYield(root: HTMLElement, run: HTMLElement, restPort?: number, delivered = false): void {
+    function publishYield(root: HTMLElement, run: HTMLElement, restPort?: number): void {
         if (!run.classList.contains("is-active")) return;
         const morphing = root.hasAttribute("data-morphing");
         if (morphing && restPort === undefined) return;
         const horizontal = axis.value === "horizontal";
         let start = Infinity;
         let end = -Infinity;
-        // The seats the run rests on: the shortest, the first and the last (a separator is
-        // no rest), and the open seat's length.
-        let shortest = Infinity;
-        let first: number | null = null;
-        let last = 0;
+        // The open seat's length.
         let open = -1;
         for (const seat of run.children) {
             if (!(seat instanceof HTMLElement) || !isRunSeat(seat) || seat.offsetParent !== run) continue;
@@ -593,12 +580,6 @@ export function useDockExpandedSize(
             const length = horizontal ? seat.offsetWidth : seat.offsetHeight;
             start = Math.min(start, offset);
             end = Math.max(end, offset + length);
-            if (seat.matches(".dock-separator")) continue;
-            // A layer group rests on its face's seats, whose ends the run does not read.
-            const rest = seat.matches(".dock-layer-group") ? 0 : length;
-            first ??= rest;
-            last = rest;
-            if (rest) shortest = Math.min(shortest, rest);
             if (open < 0 && seat.matches(OPEN_SEAT)) open = length;
         }
         const client = horizontal ? run.clientWidth : run.clientHeight;
@@ -611,51 +592,20 @@ export function useDockExpandedSize(
         // PADDING): half the room the seats leave in the port. The port is the run's
         // padding box, which its margins fix, so the padding this writes does not move it.
         const room = !horizontal && fits ? px((port - (end - start)) / 2) : "";
-        // A run that scrolls: its shortest seat, which sets the room at each end, and how far
-        // its end seats rest from the terminals (to the whole pixel above, so an end seat at
-        // rest is never past a cap's range start by a rounding).
-        const scrolls = end > start && !fits && shortest < Infinity;
-        const seat = scrolls ? px(shortest) : "";
-        let lead = "";
-        let trail = "";
-        if (scrolls) {
-            // The run hands its reserve back by an equal negative margin (run.css), and the
-            // room is never less than the reserve.
-            const style = getComputedStyle(run);
-            const reserve = -Number.parseFloat(horizontal ? style.marginLeft : style.marginTop) || 0;
-            const ends = Math.max(reserve, (port - shortest) / 2);
-            // A seat longer than the port has no centred rest: the run rests anywhere along
-            // it, so the cap's range starts at the terminal.
-            const restOf = (length: number) =>
-                length && length <= port ? Math.max(0, Math.ceil(ends + length / 2 - port / 2 - 0.01)) : 0;
-            lead = `${restOf(first ?? 0)}px`;
-            trail = `${restOf(last)}px`;
-        }
         // The open seat's bound reads the port and the seats beside it, at rest, in either
         // state: the bound never meets a run whose seats fit, so writing it there moves nothing.
         // The bound asks only whether the seats beside reach a pitch, so they are read no
         // longer than the port, and a long run's exchange does not write them every frame.
         const portPx = end > start ? px(port) : "";
         const beside = end > start && open >= 0 ? px(Math.min(port, end - start - open)) : "";
-        const value = `${fits ? "1" : "0"} ${room} ${seat} ${lead} ${trail} ${portPx} ${beside}`;
+        const value = `${fits ? "1" : "0"} ${room} ${portPx} ${beside}`;
         if (value === yieldPublished) return;
-        // A vertical run's room is its block padding, which a dock sized by its seats grows
-        // by, so the run that stops scrolling with its room in place shrinks the dock. Inside
-        // the observer's delivery that shrink is left undelivered (the ResizeObserver loop
-        // error), so the reading is owed to the next frame, before its layout.
-        if (delivered && !horizontal && fits && root.style.getPropertyValue(RUN_SEAT)) {
-            owe();
-            return;
-        }
         yieldPublished = value;
         const write = (name: string, v: string) => {
             if (v) root.style.setProperty(name, v);
             else root.style.removeProperty(name);
         };
         write("--dock-run-room-block", room);
-        write(RUN_SEAT, seat);
-        write(RUN_LEAD, lead);
-        write(RUN_TRAIL, trail);
         write(RUN_PORT, portPx);
         write(RUN_BESIDE, beside);
         root.toggleAttribute("data-run-fits", fits);
@@ -775,7 +725,7 @@ export function useDockExpandedSize(
             // skipping it keeps the capture's measuring layouts out of every morph frame.
             observer = new ResizeObserver((entries) => {
                 if (!rootEl.value?.hasAttribute("data-morphing")) {
-                    capture(false, true);
+                    capture();
                     return;
                 }
                 const own = [rootEl.value, contentEl.value, expandedEl.value, collapsedEl.value];

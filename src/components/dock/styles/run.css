@@ -38,11 +38,12 @@
  * A SEAT RESTS CENTRED. Every seat's snap position puts its centre on the port's, so a
  * swipe or a wheel rests on the seat nearest the middle, with the seats either side of it
  * peeking, and the seat with `aria-current` is brought there when the dock opens and when
- * it moves (useDockRun.ts). A run that scrolls has room at each end, half the port less
- * half its shortest seat (THE ROOM AT THE ENDS, below), so its first and its last seat rest
- * centred too, and its open seat leaves a pitch of the port to the seats either side (THE
- * OPEN SEAT GIVES WAY, below). The scroll padding is the reserve on both sides, so it moves
- * no centre and every seat that leaves the seats beside it room snaps centred.
+ * it moves (useDockRun.ts), wherever the run can scroll to centre it. A run takes no room
+ * at its ends: a seat near an end whose centre the run cannot reach rests with the run
+ * flush at that end, the end seat whole beside the reserve, as the engine clamps a snap
+ * position to the scroll range. Its open seat leaves a pitch of the port to the seats
+ * either side (THE OPEN SEAT GIVES WAY, below). The scroll padding is the reserve on both
+ * sides, so it moves no centre.
  *
  * THE PEEK IS GENERIC ON BOTH EDGES. Around a centred seat of width s each edge is cut at
  * `(V/2 − s/2) mod P` from the next seat out, and on the gap-width residue of port widths
@@ -453,52 +454,10 @@
         margin-inline: calc(-1 * var(--dock-run-gap)) calc(-1 * var(--dock-run-reserve-inline));
     }
 
-    /* THE ROOM AT THE ENDS. A run that scrolls rests a seat centred, its first and its
-       last included, so each end has room for its seat to reach the port's middle: half
-       the port less half the run's shortest seat (`--_dock-run-seat`, which the measure
-       reads with the flag, dockMorphMeasure.ts), and never less than the reserve. A wider
-       end seat (an open one) rests that much further in, and the cut cap's range starts at
-       its rest (THE CUT CAP, below). Only a run the measure has read as scrolling takes
-       it: a run whose seats fit (`data-run-fits`), a plain run, and a run not yet read (the
-       first layout, a dock rendered on the server, a host with no ResizeObserver) keep
-       their reserves as they were. The room moves every seat along the run and resizes
-       none, so the run's mark re-reads its seat when the reading changes
-       (useDockRunMark.ts).
-
-       On a horizontal run the reserve boxes are that long, as a share of the run's own
-       box: half its content box and the reserve is half the port. A share of the run is
-       resolved where the run is laid out, so the room follows the port in the same
-       layout, and it adds nothing to the run's content size, so a dock sized by its seats
-       (`fit-content`) is the same size with the room as without it. A length here would
-       size such a dock: the frame its run stopped scrolling, the dock would shrink inside
-       the measure's observer, which throws the ResizeObserver loop error. Until the
-       measure writes the shortest seat, the seat taken is the whole run (`100%`), and
-       the share is the reserve alone.
-
-       On a vertical run the block padding is that long. A share of a padding is a share
-       of the run's inline size, so the vertical room is the measure's length,
-       `--_dock-run-port` less the seat, halved. */
-    .glass-dock:not(.vertical, [data-run-fits], [data-run="plain"])
-        :where(.dock-layers)
-        > .dock-run:has(> :not(.dock-run-mark))::before,
-    .glass-dock:not(.vertical, [data-run-fits], [data-run="plain"])
-        :where(.dock-layers)
-        > .dock-run:has(> :not(.dock-run-mark))::after {
-        inline-size: calc(50% + var(--dock-run-reserve-inline) - var(--_dock-run-seat, 100%) / 2);
-        min-inline-size: var(--dock-run-reserve-inline);
-    }
-
-    .glass-dock.vertical:not([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run {
-        padding-block: max(
-            var(--dock-run-reserve-block),
-            (var(--_dock-run-port, 0px) - var(--_dock-run-seat, var(--dock-seat))) / 2
-        );
-    }
-
     /* THE SEATS. Every direct child of the run is a snap target and none of them flex —
        a seat that grows is a seat that is no longer an integer number of pitches, and
-       the lattice dies quietly the moment one does. Each rests centred in the port. The
-       run's mark (THE ACTIVE MARK, below) is its one child that is not a seat, and every
+       the lattice dies quietly the moment one does. Each rests centred in the port, or,
+       near an end, with the run flush there. The run's mark (THE ACTIVE MARK, below) is its one child that is not a seat, and every
        seat rule says so with `:not(.dock-run-mark)`; script says it once, `isRunSeat`
        (useDockRunMark.ts).
        [2026-12-07 · 11.2.2] ~~`scroll-snap-align: start`~~: a seat rested at the port's
@@ -962,8 +921,8 @@
                 gl-dock-clip-inline-end linear both;
             animation-timeline: --dock-run, --dock-run;
             animation-range:
-                var(--_dock-run-lead, 0px) calc(var(--_dock-run-lead, 0px) + var(--dock-pitch)),
-                calc(100% - var(--dock-pitch) - var(--_dock-run-trail, 0px)) calc(100% - var(--_dock-run-trail, 0px));
+                0 var(--dock-pitch),
+                calc(100% - var(--dock-pitch)) 100%;
             animation-direction: normal, reverse;
         }
 
@@ -1003,15 +962,9 @@
        the lattice moves in, rather than easing across the entire scroll length where it
        would read as a slow deformation instead of a state.
 
-       THE RANGE STARTS AT THE END SEAT'S REST. In a run that scrolls an end seat rests
-       centred, and one longer than the run's shortest seat (an open one) rests that far
-       from the terminal (THE ROOM AT THE ENDS). `--_dock-run-lead` and `--_dock-run-trail`
-       are those distances, the measure's reading to the whole pixel above, so a run
-       resting on its first or last seat holds that end round, and the cap cuts over the
-       pitch past it: no seat lies past an end seat at rest. Where the end seat is the
-       shortest, or nothing is read, the range starts at the terminal, as before.
-
-       The TRAILING arm runs the same keyframes in REVERSE over the last pitch: at
+       The LEADING arm starts at the terminal: a run resting flush at its start, its first
+       seat whole, holds that end round, and the cap cuts over the first pitch past it, as
+       a seat comes to lie beyond. The TRAILING arm runs the same keyframes in REVERSE over the last pitch: at
        `100%` (flush against the end) it holds the `from` rest corner, and anywhere
        before it holds the cut. That is the whole "flush = completeness" grammar in one
        declaration pair, and it means one keyframe set serves both edges per axis.
@@ -1033,8 +986,8 @@
                     gl-dock-cap-inline-end linear both;
                 animation-timeline: --dock-run, --dock-run;
                 animation-range:
-                    var(--_dock-run-lead, 0px) calc(var(--_dock-run-lead, 0px) + var(--dock-pitch)),
-                    calc(100% - var(--dock-pitch) - var(--_dock-run-trail, 0px)) calc(100% - var(--_dock-run-trail, 0px));
+                    0 var(--dock-pitch),
+                    calc(100% - var(--dock-pitch)) 100%;
                 animation-direction: normal, reverse;
             }
 
@@ -1044,8 +997,8 @@
                     gl-dock-cap-block-end linear both;
                 animation-timeline: --dock-run, --dock-run;
                 animation-range:
-                    var(--_dock-run-lead, 0px) calc(var(--_dock-run-lead, 0px) + var(--dock-pitch)),
-                    calc(100% - var(--dock-pitch) - var(--_dock-run-trail, 0px)) calc(100% - var(--_dock-run-trail, 0px));
+                    0 var(--dock-pitch),
+                    calc(100% - var(--dock-pitch)) 100%;
                 animation-direction: normal, reverse;
             }
         }
