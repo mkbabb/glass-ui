@@ -248,6 +248,7 @@ export function createWebGPUCanvas(
         return {
             frame: (t) => frameHooks?.frame(t),
             shouldContinue: () => frameHooks?.shouldContinue() ?? false,
+            settling: () => frameHooks?.settling?.() ?? false,
             time: (e) => frameHooks?.time?.(e) ?? e,
             teardown: releaseContext,
         };

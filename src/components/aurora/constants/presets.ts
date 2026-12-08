@@ -397,6 +397,8 @@ export interface AuroraInstance extends AuroraCursorApi {
      */
     armAsync(): Promise<void>;
     update(cfg: AuroraConfig): void;
+    /** Whether the frames are still easing to the last config set (`update`). */
+    readonly settling: boolean;
     /** Render a single deterministic frame at time `t` (seconds). Used for thumbnail bakes. */
     renderAt(timeSec: number): void;
     pause(): void;

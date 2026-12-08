@@ -52,6 +52,14 @@ the promise covers WebGPU device acquisition and resolves immediately for the
 WebGL2 path. Setup and pipeline failures are reported rather than disguised as a
 different successful renderer.
 
+A new config reaches the field over frames. Each number eases from what the last
+frame drew toward the new value, 95% there in about half a second (120 ms under
+reduced motion), and a hue turns the short way round. A change that makes a different
+field (the medium, a mode, the octave or layer count, the pattern, the source or image,
+the number of stops or nuclei) fades the field out, is taken at the bottom and fades
+back in. The loop draws until the change lands, under reduced motion and while paused
+too, then parks again; `data-aurora-settled` waits for it.
+
 ## Public surface
 
 ```ts
@@ -79,6 +87,7 @@ interface AuroraInstance {
     arm(): void;
     armAsync(): Promise<void>;
     update(config: AuroraConfig): void;
+    readonly settling: boolean; // the frames still easing to the last update
     setCursor(x: number, y: number, strength?: number): void;
     clearCursor(): void;
     setCursorRadius(radius: number): void;

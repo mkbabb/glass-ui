@@ -238,6 +238,13 @@ interface BlobConfig {
 > (the polynomial smin is non-rigid), so keep it in the contained range (roughly ≤ 0.10 at the default
 > radii). Mood `smoothK` is a unitless multiplier on this band, not a second absolute length.
 
+A new config reaches the Blob over frames: each number eases from what the last frame
+drew toward the new value, 95% there in about half a second (120 ms under reduced
+motion), and the loop draws until it lands. A satellite past a new `satelliteCount`
+merges into the body before it goes, and one added emerges from it; under reduced motion
+or at `tempo` 0, where the satellites hold still, one fades out where it stands and one
+added fades in, each in 120 ms. `canvasSize` takes its new value at once.
+
 ---
 
 ## Interaction model

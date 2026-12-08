@@ -33,6 +33,14 @@ diameter reaches the mark's stroke. Below that rung the term is still summed and
 chained; only the outline elides. That is why the machine reads on a phone and in a cel
 with zero media queries.
 
+## A change of config
+
+An edit reaches the field over frames: each number in the config and in the palette
+eases from what the last frame drew toward the new value, 95% there in about half a
+second (120 ms under reduced motion), a hue the short way round. A new figure (a new
+`source` or `seed`) fades the field out, is taken at the bottom and fades back in. The
+clock keeps its own time through all of it.
+
 ## WebGPU only
 
 There is one renderer. Where WebGPU is absent the field reports the failure through

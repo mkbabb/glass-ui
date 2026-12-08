@@ -53,6 +53,11 @@ export interface CanvasFrameHooks {
     frame: (timeSec: number) => void;
     /** Demand-gate: is there live motion to render next frame? `false` → park. */
     shouldContinue: () => boolean;
+    /**
+     * A change the surface is still easing in, such as a new config. While it is, the loop
+     * keeps drawing, under reduced motion and over a pause as well, and parks when it lands.
+     */
+    settling?: () => boolean;
     /** Frame time from elapsed seconds — the consumer owns frozen/reduced-motion. */
     time?: (elapsedSec: number) => number;
     /**
@@ -287,6 +292,12 @@ export function createCanvasLifecycle(
         intervals.length = 0;
         if (suspended.has("manual")) holdRate(0);
     }
+    // A pause that parks the loop while a change is still landing hands that change to
+    // held frames, which draw until it lands.
+    function parkHolding(): void {
+        park();
+        if (hooks?.settling?.()) paintPaused();
+    }
     // The loop's pace: the middle of its last three intervals (of two, the longer), so
     // one late or early frame cannot decide for it. 0 until two frames have drawn.
     function loopFrameMs(): number {
@@ -315,18 +326,18 @@ export function createCanvasLifecycle(
 
     function tick(): void {
         const easingOut = settling();
-        if ((!isRunning() && !easingOut) || !hooks) return park();
+        if ((!isRunning() && !easingOut) || !hooks) return parkHolding();
         const elapsed = advance(performance.now());
         const t = hooks.time ? hooks.time(elapsed) : elapsed;
         hooks.frame(t);
         painted();
-        const next = reducedMotion
-            ? false
-            : easingOut
-              ? rate > 0
-              : hooks.shouldContinue();
+        // A pause whose ease has landed parks the loop, and held frames draw on whatever
+        // change is still landing.
+        const next = easingOut
+            ? rate > 0
+            : (!reducedMotion && hooks.shouldContinue()) || (hooks.settling?.() ?? false);
         if (next) raf = requestAnimationFrame(tick);
-        else park();
+        else parkHolding();
     }
 
     function wake(): void {
@@ -373,6 +384,7 @@ export function createCanvasLifecycle(
             if (!armed || disposed || raf || !hooks || !onlyPaused()) return;
             hooks.frame(hooks.time ? hooks.time(clockSec) : clockSec);
             painted();
+            if (hooks.settling?.()) paintPaused();
         });
     }
 
@@ -402,7 +414,7 @@ export function createCanvasLifecycle(
         if (eases) easeRate(0, performance.now());
         else if (wasRunning || wasSettling) {
             cancelAnimationFrame(raf);
-            park();
+            parkHolding();
         } else if (reason === "manual") holdRate(0);
     }
 
@@ -425,7 +437,7 @@ export function createCanvasLifecycle(
             // A frame already painted in this animation frame stands for this one.
             if (paintedThisFrame()) raf = requestAnimationFrame(tick);
             else tick();
-        } else if (owesFrame) paintPaused();
+        } else if (owesFrame || hooks.settling?.()) paintPaused();
     }
 
     // ── Visibility, parking, and reveal observers ─────────────────────

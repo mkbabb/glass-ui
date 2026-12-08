@@ -9,6 +9,7 @@ import {
     FISSION_PROB_AT_FULL,
 } from "../constants";
 import { FISSION_GATHER_END, easeIn, easeOut, fissionSnap } from "./easing";
+import { CONFIG_EASE_REDUCED_MS } from "../../../composables/glass/configEase";
 // The stateless orbit/eccentricity/wobble math is the
 // colocated satelliteKinematics.ts leaf; the driver COMPOSES it (one writer of the
 // satellite state here, the pure kinematics beside it).
@@ -76,6 +77,16 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
     // this is -1.
     let fissioningIndex = -1;
 
+    // A satellite past the count merges into the body and is dropped once absorbed; one
+    // added after the first frame emerges from it. A clock that does not run (reduced
+    // motion, tempo 0) can play neither, so there the satellite fades where it stands on
+    // the wall clock instead: `shown` holds each such fade's share, 0 to 1.
+    const leaving = new Set<SatelliteInternal>();
+    const shown = new Map<SatelliteInternal, number>();
+    // Three of the reduced ease's time constants: 120 ms, inside the 150 ms reduced fades keep.
+    const FROZEN_FADE_MS = 3 * CONFIG_EASE_REDUCED_MS;
+    let seeded = false;
+
     // A callback the renderer wires so a pinch-off SNAP kicks the EXISTING body-pulse
     // spring (the cartoon follow-through recoil — the SAME `pulseVel` oscillator
     // tunes; no new spring, no new clock). Null until wired.
@@ -93,33 +104,85 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
         }
     }
 
-    function syncCount(now: number) {
+    function add(now: number, emerge: boolean) {
+        const s = createSatellite(
+            rng,
+            internals.length,
+            config.geometry.orbitRadius,
+            config.geometry.eccentricity,
+            now,
+        );
+        // Absorbed for no time: the next tick sends it out on the emerge.
+        if (emerge) setPhase(s, "absorbed", now, 0);
+        else if (seeded) shown.set(s, 0);
+        internals.push(s);
+        sources.push({
+            x: 0,
+            y: 0,
+            radius: config.geometry.satelliteRadius,
+            opacity: 0,
+            fissioning: false,
+        });
+        orbitBlendOrigins.push({ x: 0, y: 0, start: 0 });
+    }
+
+    function drop(i: number) {
+        leaving.delete(internals[i]!);
+        shown.delete(internals[i]!);
+        internals.splice(i, 1);
+        sources.splice(i, 1);
+        orbitBlendOrigins.splice(i, 1);
+        // A satellite dropped mid-split hands back the single-fissioner token.
+        if (fissioningIndex === i) fissioningIndex = -1;
+        else if (fissioningIndex > i) fissioningIndex--;
+    }
+
+    function syncCount(now: number, frozen: boolean) {
         const count = config.geometry.satelliteCount;
-        while (internals.length < count) {
-            internals.push(
-                createSatellite(
-                    rng,
-                    internals.length,
-                    config.geometry.orbitRadius,
-                    config.geometry.eccentricity,
-                    now,
-                ),
-            );
-            sources.push({
-                x: 0,
-                y: 0,
-                radius: config.geometry.satelliteRadius,
-                opacity: 0,
-                fissioning: false,
-            });
-            orbitBlendOrigins.push({ x: 0, y: 0, start: 0 });
+        let staying = internals.length - leaving.size;
+        for (const s of leaving) {
+            if (staying >= count) break;
+            leaving.delete(s);
+            staying++;
         }
-        if (internals.length > count) {
-            internals.length = count;
-            sources.length = count;
-            orbitBlendOrigins.length = count;
-            // A satellite cut mid-split hands back the single-fissioner token.
-            if (fissioningIndex >= count) fissioningIndex = -1;
+        for (; staying < count; staying++) add(now, seeded && !frozen);
+        for (let i = internals.length - 1; i >= 0 && staying > count; i--) {
+            const s = internals[i]!;
+            if (leaving.has(s)) continue;
+            staying--;
+            leaving.add(s);
+            if (frozen || shown.has(s) || s.phase === "merging" || s.phase === "absorbed") continue;
+            // It merges in from where it is drawn.
+            const drawn = sources[i]!;
+            const dist = Math.hypot(drawn.x, drawn.y);
+            const sc = dist > 0.01 ? 0.08 / dist : 0;
+            s.startX = drawn.x;
+            s.startY = drawn.y;
+            s.endX = drawn.x * sc;
+            s.endY = drawn.y * sc;
+            s.fissioning = false;
+            if (fissioningIndex === i) fissioningIndex = -1;
+            setPhase(s, "merging", now, config.satellites.mergeDuration);
+        }
+        for (let i = internals.length - 1; i >= 0; i--) {
+            const s = internals[i]!;
+            if (!leaving.has(s)) continue;
+            // On a clock that does not run, a leaver (one caught mid-merge too) fades out.
+            if (frozen && s.phase !== "absorbed" && !shown.has(s)) shown.set(s, 1);
+            if (s.phase === "absorbed" || shown.get(s) === 0) drop(i);
+        }
+        seeded = true;
+    }
+
+    // Each wall-clock fade steps toward 0 for a leaver and 1 for the rest; a fade in that
+    // lands is done with.
+    function stepFades(wallMs: number) {
+        for (const [s, at] of shown) {
+            const to = leaving.has(s) ? 0 : 1;
+            const step = wallMs / FROZEN_FADE_MS;
+            const next = to > at ? Math.min(1, at + step) : Math.max(0, at - step);
+            if (next === 1) shown.delete(s);
+            else shown.set(s, next);
         }
     }
 
@@ -127,8 +190,9 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
     // tempo clock), NOT at construction — so their phase clocks share the renderer's
     // tempo-integrated `now` base rather than `performance.now()`.
 
-    function tick(now: number, mood: MoodParams) {
-        syncCount(now);
+    function tick(now: number, mood: MoodParams, frozen = false, wallMs = 0) {
+        syncCount(now, frozen);
+        stepFades(wallMs);
         syncOrbitRadius();
 
         const speed = mood.orbitSpeedScale;
@@ -382,7 +446,7 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
             src.x = x;
             src.y = y;
             src.radius = satelliteRadius * scale;
-            src.opacity = opacity;
+            src.opacity = opacity * (shown.get(s) ?? 1);
             // Publish the per-source SPLIT token so the
             // uniform packers PHASE-SCOPE `orbitWiden`: drop the bridge to nominal for the
             // fissioning satellite ALONE (its neck snaps), full+capped for every other
@@ -445,7 +509,10 @@ export function useBlobSatellites(config: BlobConfig, initialColor: string) {
         return soonest === Infinity ? now + 30_000 : soonest;
     }
 
-    return { sources, tick, nudge, reseed, onPinch, isQuiescent, nextEventMs };
+    /** Whether a satellite is fading in or out on the wall clock (a frozen clock's count change). */
+    const fading = (): boolean => shown.size > 0;
+
+    return { sources, tick, nudge, reseed, onPinch, isQuiescent, nextEventMs, fading };
 }
 
 export type BlobSatelliteSystem = ReturnType<typeof useBlobSatellites>;
