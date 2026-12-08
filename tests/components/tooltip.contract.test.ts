@@ -221,4 +221,27 @@ describe("Tooltip composition contract", () => {
         expect(wrapper.getComponent(RekaTooltipContent).props("collisionPadding")).toEqual({ top: 24, bottom: 4 });
         wrapper.unmount();
     });
+    it("places against a declared reference with no trigger", async () => {
+        vi.useFakeTimers();
+        const point = {
+            getBoundingClientRect: () => ({ x: 300, y: 400, width: 0, height: 0, top: 400, right: 300, bottom: 400, left: 300 }),
+        };
+        const Host = defineComponent({
+            components: { Tooltip, TooltipContent, TooltipProvider },
+            setup: () => ({ point }),
+            template: `
+                <TooltipProvider :delay-duration="0">
+                    <Tooltip :open="true">
+                        <TooltipContent :reference="point">Wake County</TooltipContent>
+                    </Tooltip>
+                </TooltipProvider>
+            `,
+        });
+        const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
+        await vi.runAllTimersAsync();
+        await nextTick();
+        expect(wrapper.getComponent(TooltipContent).props("reference")).toBe(point);
+        expect(wrapper.getComponent({ name: "PopperContent" }).props("reference")).toBe(point);
+        wrapper.unmount();
+    });
 });

@@ -14,6 +14,7 @@ import {
     type FloatingPlacementProps,
     type FloatingSide,
 } from "../_shared/overlay";
+import type { PopoverVirtualElement } from "../popover";
 
 export interface TooltipContentProps extends FloatingPlacementProps {
     class?: HTMLAttributes["class"];
@@ -22,6 +23,13 @@ export interface TooltipContentProps extends FloatingPlacementProps {
      * one per side. Default 16, the edge a menu, a select and a popover keep.
      */
     collisionPadding?: number | Partial<Record<FloatingSide, number>>;
+    /**
+     * Place the hint against this instead of its trigger: an element, or a virtual element
+     * whose `getBoundingClientRect()` gives the point or box it names (a chart's datum, a
+     * map's place). Side, align and the edge work as they do on a trigger. To move it, pass
+     * a new object. Open it with `v-model:open` on `<Tooltip>`; no `TooltipTrigger` is needed.
+     */
+    reference?: Element | PopoverVirtualElement;
 }
 
 export interface TooltipContentEmits {
@@ -51,6 +59,7 @@ const placementProps = computed(() => ({
     alignOffset: props.alignOffset,
     avoidCollisions: true,
     collisionPadding: props.collisionPadding,
+    reference: props.reference,
 }));
 
 /* THE HINT PARTICIPATES IN THE DOCK. It emitted no portal stamp at all, so a
