@@ -1,6 +1,6 @@
 # Changelog
 
-## 11.2.2 — 2026-12-07
+## 11.2.2 — 2026-12-08
 
 A patch on 11.2.1. Nothing is removed or renamed, and the package exports no new name.
 
