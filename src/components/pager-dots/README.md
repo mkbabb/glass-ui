@@ -86,8 +86,33 @@ finger stays down; lifting the finger after it selects nothing. A key always sel
 tooltip keeps a 16 px gutter from the screen's edge. Without `slideLabel` a dot is
 "Go to slide 3" and the rail renders no tooltip.
 
+## The number
+
+The `#count` slot puts a number inside the rail, after the dots and inside the pill.
+It receives `active` (0-based, as `v-model:active`) and `count`, changes on the step
+the dots take, and is hidden from assistive tech, since the rail already says where it is.
+The rail also renders the slot once more, unseen, at the last step, so the number's room
+is its widest from the start and a step that adds a digit moves nothing. Keep the slot
+free of ids. When the rail has less room than its cells, the dots shrink and the number
+keeps its size.
+
+```vue
+<PagerDots v-model:active="at" :count="18">
+    <template #count="{ active, count }">
+        <span class="now">{{ active + 1 }}</span>/{{ count }}
+    </template>
+</PagerDots>
+```
+
+It sits at caption size on the dots' centre line, with tabular figures, in
+`--pager-text-ink`: the foreground at 72 %, which holds 4.5:1 on the pill in both
+themes, where the resting pip ink (52 %, a shape's 3:1) does not hold as text. A host
+that retints the pips sets `--pager-text-ink` beside them.
+
 ## Props
 
 `count` · `v-model:active` · `orientation` · `windowFit` · `ring` · `pattern`
 (`"group"` default — `"tabs"` is only correct with real `panelIds`) · `panelIds` ·
 `slideLabel` · `announce` · `ariaLabel`.
+
+Slot: `#count` (`{ active, count }`).

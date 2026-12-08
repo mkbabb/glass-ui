@@ -86,6 +86,15 @@ const props = withDefaults(defineProps<PagerDotsProps>(), {
 
 const emit = defineEmits<{ (e: "select", index: number): void }>();
 
+defineSlots<{
+    /**
+     * The rail's own number, after the dots and inside the pill: "7/18" is
+     * `{{ active + 1 }}/{{ count }}`. It changes on the step the dots take, and it is
+     * hidden from assistive tech because the rail already says where it is.
+     */
+    count?: (props: { active: number; count: number }) => unknown;
+}>();
+
 /** v-model:active — the active 0-based index. */
 const active = defineModel<number>("active", { default: 0 });
 
@@ -425,84 +434,100 @@ const liveMessage = computed(() => {
             )
         "
     >
-        <!-- THE BED LAYER — N crisp pips, never filtered. It mirrors the button
-             grid off the SAME gap token, so a bed pip centre IS a dot centre. -->
-        <div class="pager-bed-layer" aria-hidden="true">
-            <span
-                v-for="i in shown"
-                :key="i"
-                :ref="(el) => setBedDot(i, el as Element | null)"
-                class="goo-dot"
-                :style="{ '--pip-rank': pipRank(i) }"
-                :data-active="i === activeIndex ? '' : undefined"
-                :data-hover="i === hoverIndex ? '' : undefined"
-                :data-press="i === pressIndex ? '' : undefined"
-                :data-edge="
-                    (i === shown[0] && win.clippedStart) ||
-                    (i === shown[shown.length - 1] && win.clippedEnd)
-                        ? ''
-                        : undefined
-                "
-            />
-        </div>
+        <!-- THE TRACK — the dots' own box. The three layers below measure inside it, so
+             the number after it takes room in the pill without moving a pip. -->
+        <div class="pager-track">
+            <!-- THE BED LAYER — N crisp pips, never filtered. It mirrors the button
+                 grid off the SAME gap token, so a bed pip centre IS a dot centre. -->
+            <div class="pager-bed-layer" aria-hidden="true">
+                <span
+                    v-for="i in shown"
+                    :key="i"
+                    :ref="(el) => setBedDot(i, el as Element | null)"
+                    class="goo-dot"
+                    :style="{ '--pip-rank': pipRank(i) }"
+                    :data-active="i === activeIndex ? '' : undefined"
+                    :data-hover="i === hoverIndex ? '' : undefined"
+                    :data-press="i === pressIndex ? '' : undefined"
+                    :data-edge="
+                        (i === shown[0] && win.clippedStart) ||
+                        (i === shown[shown.length - 1] && win.clippedEnd)
+                            ? ''
+                            : undefined
+                    "
+                />
+            </div>
 
-        <!-- THE WORM LAYER — the three masses, the ink once, no filter. -->
-        <div ref="wormLayerEl" class="pager-worm-layer" aria-hidden="true">
-            <span ref="bodyAEl" class="goo-body" />
-            <span ref="neckEl" class="goo-neck" />
-            <span ref="bodyBEl" class="goo-body" />
-        </div>
+            <!-- THE WORM LAYER — the three masses, the ink once, no filter. -->
+            <div ref="wormLayerEl" class="pager-worm-layer" aria-hidden="true">
+                <span ref="bodyAEl" class="goo-body" />
+                <span ref="neckEl" class="goo-neck" />
+                <span ref="bodyBEl" class="goo-body" />
+            </div>
 
-        <!-- THE INTERACTION LAYER — the transparent hit-targets. -->
-        <!-- With `slideLabel` each dot names its slide in a Tooltip: on hover, on a focus the
-             keyboard gave it, and on a touch or pen press held half a second. Without it the
-             wrappers render nothing of their own. -->
-        <component :is="named ? RekaTooltipProvider : Bare" ignore-non-keyboard-focus>
-            <component
-                :is="named ? Tooltip : Bare"
-                v-for="(i, k) in shown"
-                :key="i"
-                :open="nameIndex === i"
-                @update:open="setNameOpen(i, $event)"
-            >
-                <component :is="named ? TooltipTrigger : Bare" as-child>
-                    <button
-                        :ref="(el) => setDot(i, el as Element | null)"
-                        type="button"
-                        :role="pattern === 'group' ? undefined : 'tab'"
-                        :aria-selected="pattern === 'group' ? undefined : i === activeIndex"
-                        :aria-controls="
-                            pattern === 'group' ? undefined : panelIds?.[i] || undefined
-                        "
-                        :aria-current="
-                            pattern === 'group' && i === activeIndex ? 'true' : undefined
-                        "
-                        :aria-label="dotLabel(i)"
-                        :tabindex="rovingTabindex(i)"
-                        :data-active="i === activeIndex ? '' : undefined"
-                        :data-edge="
-                            (k === 0 && win.clippedStart) ||
-                            (k === shown.length - 1 && win.clippedEnd)
-                                ? ''
-                                : undefined
-                        "
-                        data-slot="pager-dot"
-                        class="pager-dot focus-ring"
-                        @click="press(i, $event)"
-                        @pointerenter="hoverIndex = i"
-                        @pointerleave="hoverIndex === i && (hoverIndex = null)"
-                        @pointerdown="onDotDown(i, $event)"
-                        @pointermove="onDotMove"
-                        @pointerup="onDotEnd"
-                        @pointercancel="onDotEnd"
-                        @contextmenu="onDotContextMenu"
-                    />
+            <!-- THE INTERACTION LAYER — the transparent hit-targets. -->
+            <!-- With `slideLabel` each dot names its slide in a Tooltip: on hover, on a focus the
+                 keyboard gave it, and on a touch or pen press held half a second. Without it the
+                 wrappers render nothing of their own. -->
+            <component :is="named ? RekaTooltipProvider : Bare" ignore-non-keyboard-focus>
+                <component
+                    :is="named ? Tooltip : Bare"
+                    v-for="(i, k) in shown"
+                    :key="i"
+                    :open="nameIndex === i"
+                    @update:open="setNameOpen(i, $event)"
+                >
+                    <component :is="named ? TooltipTrigger : Bare" as-child>
+                        <button
+                            :ref="(el) => setDot(i, el as Element | null)"
+                            type="button"
+                            :role="pattern === 'group' ? undefined : 'tab'"
+                            :aria-selected="pattern === 'group' ? undefined : i === activeIndex"
+                            :aria-controls="
+                                pattern === 'group' ? undefined : panelIds?.[i] || undefined
+                            "
+                            :aria-current="
+                                pattern === 'group' && i === activeIndex ? 'true' : undefined
+                            "
+                            :aria-label="dotLabel(i)"
+                            :tabindex="rovingTabindex(i)"
+                            :data-active="i === activeIndex ? '' : undefined"
+                            :data-edge="
+                                (k === 0 && win.clippedStart) ||
+                                (k === shown.length - 1 && win.clippedEnd)
+                                    ? ''
+                                    : undefined
+                            "
+                            data-slot="pager-dot"
+                            class="pager-dot focus-ring"
+                            @click="press(i, $event)"
+                            @pointerenter="hoverIndex = i"
+                            @pointerleave="hoverIndex === i && (hoverIndex = null)"
+                            @pointerdown="onDotDown(i, $event)"
+                            @pointermove="onDotMove"
+                            @pointerup="onDotEnd"
+                            @pointercancel="onDotEnd"
+                            @contextmenu="onDotContextMenu"
+                        />
+                    </component>
+                    <TooltipContent v-if="named" :side="vertical ? 'left' : 'top'">{{
+                        slideLabel!(i)
+                    }}</TooltipContent>
                 </component>
-                <TooltipContent v-if="named" :side="vertical ? 'left' : 'top'">{{
-                    slideLabel!(i)
-                }}</TooltipContent>
             </component>
-        </component>
+        </div>
+
+        <!-- The number, and under it the same slot at its last step, unseen: the two share
+             one cell, so the number's box is its widest from the start and a step that
+             adds a digit moves nothing. -->
+        <span v-if="$slots.count" class="pager-count" data-slot="pager-count" aria-hidden="true">
+            <span class="pager-count-now"
+                ><slot name="count" :active="activeIndex" :count="count"
+            /></span>
+            <span class="pager-count-room"
+                ><slot name="count" :active="Math.max(0, count - 1)" :count="count"
+            /></span>
+        </span>
 
         <!-- The step announcement's owned region. -->
         <span
@@ -536,6 +561,10 @@ const liveMessage = computed(() => {
         --pager-dot-active: var(--foreground);
         --pager-dot-inactive: color-mix(in srgb, var(--foreground) 52%, transparent);
         --pager-dot-hover: color-mix(in srgb, var(--foreground) 72%, transparent);
+        /* Text in the rail (the `#count` slot). The resting pip ink is a shape's 3:1 and
+           reads 3.4:1 as text on the light page; this holds 4.5:1 on the pill in both
+           themes. Its own token, so a host that retints the pips keeps a legible number. */
+        --pager-text-ink: color-mix(in srgb, var(--foreground) 72%, transparent);
 
         /* the worm layer's ink, ONCE at the layer. OPAQUE: it is the sole carrier of
            the active/inactive distinction, and it occludes the bed it sits on. */
@@ -547,6 +576,47 @@ const liveMessage = computed(() => {
 
         gap: var(--pager-rail-gap);
         position: relative;
+    }
+
+    /* THE TRACK — the dots' box: the bed and the worm are inset to it, and the
+       buttons are its flow. It shrinks as the cells do (no floor at its content), so
+       a rail given less room than its cells still fits the box it is given. */
+    .pager-track {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--pager-rail-gap);
+        min-inline-size: 0;
+        min-block-size: 0;
+    }
+    .pager-dots[data-orientation="vertical"] .pager-track {
+        flex-direction: column;
+    }
+
+    /* THE NUMBER — caption size on the dots' centre line, tabular so a turn moves
+       only the digit. It keeps its room when the rail is cramped: the dots give way. */
+    .pager-count {
+        display: inline-grid;
+        justify-items: end;
+        align-items: baseline;
+        flex: none;
+        padding: var(--space-residue);
+        font-size: var(--type-caption);
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        white-space: nowrap;
+        color: var(--pager-text-ink);
+    }
+    .pager-dots[data-orientation="vertical"] .pager-count {
+        justify-items: center;
+    }
+    .pager-count-now,
+    .pager-count-room {
+        grid-area: 1 / 1;
+    }
+    .pager-count-room {
+        visibility: hidden;
     }
 
     /* THE BED LAYER — N crisp pips, NEVER filtered. */
