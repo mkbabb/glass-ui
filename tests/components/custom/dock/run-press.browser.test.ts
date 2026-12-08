@@ -176,10 +176,27 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
         await onRun(motion, async (page) => {
             // Twelve seats in a 320 px port, so the seats before the open one show as the
             // glide begins. The page moves `aria-current` three seats on, and the run glides
-            // there; once it is 4 px along, the seat before the old current one that shows
-            // the most of itself (the later on a tie) is pressed in the middle of what shows,
-            // and held.
+            // there; once it is 4 px along, the button goes down 3 px inside the leading edge
+            // of the seat two before the old current one, and is held. The seat pressed is
+            // the one the engine sends the `pointerdown` to: the run travels a few pixels
+            // between the read and the down (about half a seat in WebKit), and a pointer
+            // aimed at a seat's leading part stays on a seat before both current seats.
             const from = await read(page);
+            await page.evaluate(() => {
+                const run = document.querySelector<HTMLElement>(".dock-run")!;
+                const links = [...run.querySelectorAll("a")];
+                const w = window as unknown as { downOn: number | null; downPos: number | null };
+                w.downOn = w.downPos = null;
+                run.addEventListener(
+                    "pointerdown",
+                    (event) => {
+                        const link = (event.target as Element).closest("a");
+                        w.downOn = link ? links.indexOf(link) : -1;
+                        w.downPos = run.scrollLeft;
+                    },
+                    { capture: true, once: true },
+                );
+            });
             await setCurrent(page, OPEN + 3);
             await page.waitForFunction(
                 (p0) => document.querySelector<HTMLElement>(".dock-run")!.scrollLeft > p0 + 4,
@@ -187,17 +204,10 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
                 { polling: "raf", timeout: 1000 },
             );
             const r0 = await read(page);
-            let k = -1;
-            let most = 0;
-            for (let j = 0; j < OPEN; j++) {
-                const [l, r] = r0.boxes[j]!;
-                const shows = Math.min(r, r0.port.right) - Math.max(l, r0.port.left);
-                if (shows >= most) [k, most] = [j, shows];
-            }
-            expect(most, `a seat before the old current one shows: ${JSON.stringify(r0.boxes)}`).toBeGreaterThanOrEqual(16);
-            const [l, r] = r0.boxes[k]!;
-            const x = (Math.max(l, r0.port.left) + Math.min(r, r0.port.right)) / 2;
-            await page.mouse.move(x, r0.port.mid);
+            const aim = OPEN - 2;
+            const [l, r] = r0.boxes[aim]!;
+            expect(l >= r0.port.left && r <= r0.port.right, `seat ${aim} shows whole: ${l} to ${r} in ${JSON.stringify(r0.port)}`).toBe(true);
+            await page.mouse.move(l + 3, r0.port.mid);
             await page.mouse.down();
             const down = await read(page);
             await page.waitForTimeout(HOLD_MS);
@@ -205,15 +215,18 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
             await page.mouse.up();
             await page.waitForTimeout(1300);
             const after = await read(page);
-            const clicks = await page.evaluate(() => (window as unknown as { clicks: number[] }).clicks);
-            const [dl, dr] = down.boxes[k]!;
-            const at = `the run at ${from.pos}, then ${down.pos} of ${down.max}; seat ${OPEN + 3} at ${down.centres[OPEN + 3]}`;
+            const { clicks, downOn, downPos } = await page.evaluate(() => {
+                const w = window as unknown as { clicks: number[]; downOn: number; downPos: number };
+                return { clicks: w.clicks, downOn: w.downOn, downPos: w.downPos };
+            });
+            const k = downOn;
+            const at = `the run at ${from.pos}, ${r0.pos} at the read, ${downPos} at the down, of ${down.max}; seat ${OPEN + 3} at ${down.centres[OPEN + 3]}`;
             // At the down the glide has begun and has not reached its rest: the new current
             // seat in the middle, or the run flush at its end.
-            expect(down.pos - from.pos, `the run is gliding at the down: ${at}`).toBeGreaterThan(0.5);
-            expect(Math.abs(down.centres[OPEN + 3]!) > 1 && down.pos < down.max - 0.5, `the glide is short of its rest at the down: ${at}`).toBe(true);
-            expect(dl <= x && x <= dr, `seat ${k} under the pointer at the down: ${dl} to ${dr}, the pointer at ${x}`).toBe(true);
-            expect(Math.abs(held.pos - down.pos), "the run holds still while the button is down").toBeLessThanOrEqual(0.5);
+            expect(downPos - from.pos, `the run is gliding at the down: ${at}`).toBeGreaterThan(0.5);
+            expect(Math.abs(down.centres[OPEN + 3]!) > 1 && downPos < down.max - 0.5, `the glide is short of its rest at the down: ${at}`).toBe(true);
+            expect(k >= 0 && k < OPEN, `the button goes down on a seat before both current seats: seat ${k}; ${at}`).toBe(true);
+            expect(Math.abs(held.pos - downPos), "the run holds still while the button is down").toBeLessThanOrEqual(0.5);
             expect(clicks, "the click lands on the pressed seat").toEqual([k]);
             expect(after.current).toBe(k);
             // The pressed seat rests in the middle where the run can scroll to centre it, and
