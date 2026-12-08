@@ -736,10 +736,12 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
        box, which is then its leave, or the engine sees it on the dock again (an enter). A
        mouse or pen press inside the dock is presence too, until such a move or a leave the
        pointer made: a wait that lapses meanwhile, however it started (a hold let go, a
-       leave), starts again rather than folding. A touch has no hover and takes neither. */
+       leave), starts again rather than folding. A touch has no hover and takes neither. A
+       dock with no box holds no pointer. */
     function onDockBox(x: number, y: number): boolean {
         const box = rootEl.value?.getBoundingClientRect();
-        return !!box && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+        if (!box || box.width <= 0 || box.height <= 0) return false;
+        return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
     }
 
     function holdPresence(owed: boolean) {
@@ -982,8 +984,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
 
     function onMouseLeave(e?: MouseEvent) {
         // The engine's leave at the point the pointer stands on (A LEAVE THE POINTER DID NOT
-        // MAKE): the pointer is still on the dock.
+        // MAKE): the pointer is still on the dock. Any other leave ends a press's presence.
         if (e && leaveOwed) return;
+        dropPresence();
         hoverArmed = false;
         pointerAt = null;
         pointerInside = false;
