@@ -100,11 +100,12 @@ has its own entry below:
 - **Glass in a shadow root reads its clocks and its focus there.** A page that mounts
   glass in an open shadow root and adopts glass's sheet there (each `:root` rule also
   naming `:host`) gets the same motion and focus as on the page:
-  - Under Reduce Motion a Dialog and a Sheet fade in and out over about 150 ms, and a
-    detented Sheet fades as well, where they appeared and left at once: opened by a
-    trigger, by their `open` with no trigger, or mounted already open, in the dark scheme
-    as in the light. A reveal from a second trigger lets the shown plate leave before it
-    blooms again, where it jumped.
+  - Under Reduce Motion a Dialog and a Sheet fade in and out over about 150 ms, a
+    detented Sheet included: opened by a trigger, by their `open` with no trigger, or
+    mounted already open, in the dark scheme as in the light. A Dialog and a Sheet without
+    detents appeared and left at once, and a detented Sheet slid in from its edge and back
+    out at full opacity. A reveal from a second trigger lets the shown plate leave before
+    it blooms again, where it jumped.
   - A popover opened with no trigger hands focus back to where it was when it closes,
     manual Tabs keep the focused tab as the tab stop when the selection changes, a
     pressed Slider thumb drops its focus ring and a key brings it back, and a PagerDots
