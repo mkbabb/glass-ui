@@ -213,8 +213,23 @@ const EAGER_SHELL_MODULES = [
 //    focusable selector and the deep focus reader, 356 B), which Dialog, Sheet, Tabs, the
 //    Slider, PagerDots and the overlay helpers now import beside the dock, so it is a
 //    chunk of its own.
+//
+// ── [2026-12-08 · 11.3.0, a Dialog and a Sheet opened with no trigger] 505 -> 506 KiB.
+//
+//    MEASURED on fresh `dist-demo/` builds of the assembled 11.3.0 before and after the
+//    fixes of its second round: 516,985 B and 517,246 B, 58 + 1 files each, 126 B past
+//    505 KiB. The 261 B are the shadow-root cure's own code in two eager chunks: the entry,
+//    which carries the Dialog's and the Sheet's content, +170 (the Sheet's fade that waits
+//    for its first frame, and both surfaces naming the layer they teleport to), and the
+//    shared overlay chunk, +91 (the teleport target read from reka's ConfigProvider). The
+//    rest of the round (the flip's legs, TextMark's warning, the drift's leg) is in no eager
+//    module. Without that code a Dialog or a Sheet opened with no trigger in a shadow root
+//    appears at once under Reduce Motion.
+//
+//    SO: the byte ceiling is rebound to 506 KiB = 518,144 B, 898 B over the graph; the
+//    count is unchanged.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 505 * 1024;
+const MAX_EAGER_JS_BYTES = 506 * 1024;
 
 export interface BootGraphViolation {
     file: string;
