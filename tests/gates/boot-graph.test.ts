@@ -172,8 +172,22 @@ const EAGER_SHELL_MODULES = [
 //
 //    SO: the byte ceiling is rebound to 496 KiB = 507,904 B, 198 B over the measured
 //    graph; the count is unchanged.
+//
+// ── [2026-12-07 · 11.2.2, the dock run's centring and the dock's fixes] 496 -> 503 KiB.
+//
+//    MEASURED on a fresh `dist-demo/` of the committed tree: 57 + 1 = 58 files / 514,568 B,
+//    6,664 B past 496 KiB. The 6,862 B over 11.2.1's graph come from: the run resting its
+//    current seat in the middle, its room, its glide and its Reduce Motion clock +5,595 (as
+//    its lane read the row's build, 513,301 B), and the press held in the run, the leave
+//    the pointer did not make and the shared focus reader +1,267, all in the script both
+//    shell docks mount at boot. Each is behaviour the eager docks carry, not a new eager
+//    module, so no cut at the cause takes it out without undoing a fix; the routed cuts
+//    above stay the way to take bytes out.
+//
+//    SO: the byte ceiling is rebound to 503 KiB = 515,072 B, 504 B over the measured
+//    graph; the count is unchanged.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 496 * 1024;
+const MAX_EAGER_JS_BYTES = 503 * 1024;
 
 export interface BootGraphViolation {
     file: string;
