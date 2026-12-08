@@ -99,6 +99,7 @@ type TooltipContentContract = [
     Assert<Lacks<"asChild", TooltipContentProps>>,
     Assert<Lacks<"forceMount", TooltipContentProps>>,
     Assert<Lacks<"collisionBoundary", TooltipContentProps>>,
+    Assert<Has<"collisionPadding", TooltipContentProps>>,
     Assert<Has<"onEscapeKeyDown", InstanceType<typeof TooltipContent>["$props"]>>,
     Assert<Has<"onPointerDownOutside", InstanceType<typeof TooltipContent>["$props"]>>,
 ];

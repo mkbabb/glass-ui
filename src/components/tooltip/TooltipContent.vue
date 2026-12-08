@@ -12,10 +12,16 @@ import {
     useLayerEscape,
     useLeaveFinished,
     type FloatingPlacementProps,
+    type FloatingSide,
 } from "../_shared/overlay";
 
 export interface TooltipContentProps extends FloatingPlacementProps {
     class?: HTMLAttributes["class"];
+    /**
+     * How far the hint keeps from the screen's edges, in px: one number for every edge, or
+     * one per side. Default 16, the edge a menu, a select and a popover keep.
+     */
+    collisionPadding?: number | Partial<Record<FloatingSide, number>>;
 }
 
 export interface TooltipContentEmits {
@@ -31,6 +37,7 @@ const props = withDefaults(defineProps<TooltipContentProps>(), {
     sideOffset: 4,
     align: "center",
     alignOffset: 0,
+    collisionPadding: 16,
 });
 const emit = defineEmits<TooltipContentEmits>();
 defineSlots<{ default?: () => unknown }>();
@@ -43,9 +50,7 @@ const placementProps = computed(() => ({
     align: props.align,
     alignOffset: props.alignOffset,
     avoidCollisions: true,
-    // The family's edge: a hint ends 16px short of the screen, as a menu, a select and a
-    // popover do, so a name over an end dot stays whole.
-    collisionPadding: 16,
+    collisionPadding: props.collisionPadding,
 }));
 
 /* THE HINT PARTICIPATES IN THE DOCK. It emitted no portal stamp at all, so a
