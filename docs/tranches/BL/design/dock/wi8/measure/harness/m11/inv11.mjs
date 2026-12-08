@@ -29,6 +29,11 @@
 //                opened by a tap), two runs: the first seat's left against the run's port per frame (the offset with
 //                its fraction, since the carrier writes the offset whole and carries the fraction on the seats'
 //                translate) and any step against the travel in the open's last frames.
+//   pressglide   H4, RU-211's pointer-press variant (B1): twelve pages at 390, fine, `aria-current` moved from page 1 to
+//                page 12 (a glide the page began), and 60 ms into it a mouse button pressed on the whole seat nearest the
+//                port's middle, held 300 ms and lifted: the run's offset per frame from the page's move; where the glide
+//                stood at the press, whether it moved while the button was down (B1 holds it), and which page is
+//                current after the lift (the pressed one is chosen).
 //   rmfade       H5, RU-200 and RU-240: Reduce Motion, 1440 fine, six pages, mounted folded, opened by a hover and
 //                folded by a press outside, ten takes: per frame the faces' opacity (summary, full) and the plate's
 //                box and opacity (and any second plate copy), the fold's fade length per face, and the frames on which
@@ -261,7 +266,30 @@ async function cellRmfade(b, label, dist) {
     }
 }
 
-const CELLS = { scale: cellScale, rmrun: cellRmrun, tab: cellTab, press: cellPress, shadowpress: cellShadowpress, corner: cellCorner, open5: cellOpen5, rmfade: cellRmfade };
+async function cellPressglide(b, label, dist) {
+    for (const shadow of [false, true]) {
+        const c = await ctxFor(b, dist, { w: 390 });
+        try {
+            const p = await open(c, `n=12&mount=open&compact=0&cur=1${shadow ? "&shadow=1" : ""}`);
+            await p.evaluate(() => window.__dock?.keepOpen()); await sleep(1400);
+            const sP = series(p, () => { const r = window.__root.querySelector(".glass-dock .dock-run"); const s0 = r.children[0]; return { s0: +(s0.getBoundingClientRect().left - r.getBoundingClientRect().left).toFixed(2), down: window.__down === true }; }, 1600);
+            await sleep(20);
+            await p.evaluate(() => { window.__down = false; window.__setCur(12); });
+            await sleep(60);
+            const tgt = await p.evaluate(() => { const run = window.__root.querySelector(".glass-dock .dock-run"); const port = run.getBoundingClientRect(); const mid = port.left + port.width / 2; const seats = [...run.querySelectorAll("[data-page]")].filter((e) => { const r = e.getBoundingClientRect(); return r.left >= port.left - 0.5 && r.right <= port.right + 0.5; }); seats.sort((a, b2) => Math.abs(a.getBoundingClientRect().left + a.getBoundingClientRect().width / 2 - mid) - Math.abs(b2.getBoundingClientRect().left + b2.getBoundingClientRect().width / 2 - mid)); const s = seats[0]; if (!s) return null; const r = s.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, page: +s.getAttribute("data-page") }; });
+            if (!tgt) { say(`pressglide ${label}: no whole seat in the port`); continue; }
+            await p.mouse.move(tgt.x, tgt.y); await p.evaluate(() => (window.__down = true)); await p.mouse.down(); await sleep(300); await p.evaluate(() => (window.__down = false)); await p.mouse.up();
+            const rows = await sP; await sleep(900);
+            const cur = await p.evaluate(() => window.__cur());
+            const held = rows.filter((r) => r.down); const heldMove = held.length ? +(Math.max(...held.map((r) => r.s0)) - Math.min(...held.map((r) => r.s0))).toFixed(2) : null;
+            const g = gaps(rows.map((r) => r.t));
+            results.push({ cell: "pressglide", label, shadow, page: tgt.page, heldFrames: held.length, heldMove, chosen: cur === tgt.page, cur, gaps: g });
+            say(`pressglide ${label}${shadow ? " shadow" : ""}: the page's glide to page 12 pressed 60 ms in on page ${tgt.page}; while the button was down (${held.length} frames) the run moved ${heldMove} px; current after the lift ${cur} -> ${heldMove !== null && heldMove <= 0.5 && cur === tgt.page ? "held and chosen" : "not held or not chosen"}`);
+        } finally { await c.close(); }
+    }
+}
+
+const CELLS = { scale: cellScale, rmrun: cellRmrun, tab: cellTab, press: cellPress, shadowpress: cellShadowpress, corner: cellCorner, open5: cellOpen5, rmfade: cellRmfade, pressglide: cellPressglide };
 const browser = await engine.launch(engineName === "webkit" ? { executablePath: `${process.env.HOME}/Library/Caches/ms-playwright/webkit-2287/pw_run.sh` } : {});
 try {
     for (const [label, dist] of Object.entries(DIST)) for (const k of only) {
