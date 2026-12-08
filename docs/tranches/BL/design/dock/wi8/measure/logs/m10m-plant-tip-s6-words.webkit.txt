@@ -1,0 +1,13 @@
+== tip-s6-words [webkit] 2026-12-07 21:36:22 (load { 14.43 12.15 11.80 })
+plant up on 5594 (32 min)
+-- webkit 21:36:27 (load { 14.88 12.28 11.84 })
+{"cell":"1440-fine-light","rows":"p6-words-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":119,"firstChange":369,"lastChange":1450,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p6-words-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [705 glyph readings] | carriage held 0.33 GREEN over 2 windows
+p6-words-fine | webkit | 1440-fine-light | curve 0 | held 93.32 | whole {"row":118,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":343.6,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 93.32 px in the window's first row (seat#1 row 70)
+-- the WebKit row clock (RU-150)
+p6-words-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  119  interval median 17 p90 17 max 20 ms  load 15.93,15.93  VOID (over 12 ms)
+clock10: 1 cells, 1 void
+== done 2026-12-07 21:36:39

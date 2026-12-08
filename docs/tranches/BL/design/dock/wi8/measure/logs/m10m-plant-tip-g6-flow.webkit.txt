@@ -1,0 +1,18 @@
+== tip-g6-flow [webkit] 2026-12-07 21:38:15 (load { 31.72 18.72 14.38 })
+plant up on 5594 (34 min)
+-- webkit 21:38:19 (load { 31.72 18.72 14.38 })
+{"cell":"1440-fine-light","rows":"p3-hover-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":619,"firstChange":229,"lastChange":9530,"screencast":null,"consoleErrors":0}
+{"cell":"390-fine-light","rows":"p4-hover-390.wi8.webkit.390-fine-light.rows.json","strips":[],"frames":600,"firstChange":230,"lastChange":9209,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p4-hover-key.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":203,"firstChange":84,"lastChange":3080,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+pass p3-hover-fine.wi8.webkit.1440-fine-light.rows.json: rows 542, largest box change 0.00 px (-), folded rows 0
+pass p4-hover-390.wi8.webkit.390-fine-light.rows.json: rows 536, largest box change 0.00 px (-), folded rows 0
+pass p4-hover-key.wi8.webkit.1440-fine-light.rows.json: rows 149, largest box change 0.00 px (-), folded rows 0
+-- the WebKit row clock (RU-150)
+p3-hover-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  619  interval median 17 p90 20 max 54 ms  load 30.7,29.98  VOID (over 12 ms)
+p4-hover-390.wi8.webkit.390-fine-light.rows.json                 webkit   rows  600  interval median 17 p90 19 max 38 ms  load 31.42,30.1  VOID (over 12 ms)
+p4-hover-key.wi8.webkit.1440-fine-light.rows.json                webkit   rows  203  interval median 17 p90 20 max 27 ms  load 29.37,29.37  VOID (over 12 ms)
+clock10: 3 cells, 3 void
+== done 2026-12-07 21:39:00

@@ -1,0 +1,17 @@
+== tip-g4-ghost [webkit] 2026-12-07 21:34:39 (load { 10.21 10.88 11.36 })
+plant up on 5594 (30 min)
+-- webkit 21:34:43 (load { 10.11 10.85 11.35 })
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":215,"firstChange":215,"lastChange":3162,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":148,"firstChange":61,"lastChange":2045,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p3-seatset-coarse.wi8.webkit.390-coarse-light | ink overlap 0.00 GREEN [608 glyph readings] | carriage held 0.00 GREEN over 3 windows
+p3-seatset-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [803 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-coarse | webkit | 390-coarse-light | curve 0.01 | held 0 | overlap 3.6 | ghost {"rows":5,"hidden":0} | join {"step":0.27,"cuts":0,"fades":"in 183ms out 84ms"} | whole {"row":147,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":216,"over":0,"room":374,"offset":0,"focused":false} | touch true | FAIL: two seats overlap by 3.60 px (seat#3 over seat#4 row 111)
+p3-seatset-fine | webkit | 1440-fine-light | curve 0.02 | held 0 | overlap 2.52 | ghost {"rows":20,"hidden":0} | join {"step":0.25,"cuts":0,"fades":"in 183ms out 83ms"} | whole {"row":214,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 2.52 px (seat#0 over seat#1 row 177)
+-- the WebKit row clock (RU-150)
+p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json          webkit   rows  148  interval median 17 p90 18 max 21 ms  load 10.76,10.76  VOID (over 12 ms)
+p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  215  interval median 17 p90 17 max 21 ms  load 10.74,10.74  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-07 21:34:59

@@ -1,0 +1,10 @@
+== ru127-hold [webkit] 2026-12-08 00:31:25 (load { 15.82 13.92 14.97 })
+plant up on 5594 (2 min)
+OK   ru127-hold
+applied ru127-hold - RU-127 plant (S5's crossing taken back): R-2's rest holds the imperative pair (expand() and collapse() pin under restsOpen)
+-- webkit 00:31:30 (load { 16.39 14.07 15.01 })
+rail w-arail (hover: none true): rest open 68.0x280.0 | collapse() open 68.0x280.0 | expand() open 68.0x280.0 | 6.5 s later open 68.0x280.0; want open, folded, open, open -> FAIL
+webkit rc=0
+reverted ru127-hold
+tree clean: 698 src files equal fd6dc77cc
+== done 2026-12-08 00:31:46

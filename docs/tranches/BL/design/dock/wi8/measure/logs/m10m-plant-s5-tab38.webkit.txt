@@ -1,0 +1,16 @@
+== s5-tab38 [webkit] 2026-12-07 22:39:55 (load { 16.14 19.80 20.71 })
+plant up on 5594 (1 min)
+OK   s5-tab38
+applied s5-tab38 - RU-98 plant: the comfortable tab height back to 38 px
+-- webkit 22:39:59 (load { 16.14 19.80 20.71 })
+trigger 1440 [["w-trigr-h-start","persistent",66.25,40,40,true],["w-trigr-h-run","run",40,40,40,true],["w-trigr-h-end","persistent-end",63.03,40,40,true],["w-trigr-v-start","persistent",54.19,40,40,true],["w-trigr-v-run","run",54.19,40,40,true],["w-trigr-v-run2","run",54.19,40,40,true]]
+tab seat 1440 [["Home",38.59,40,false],["Image",38.59,40,false],["Picture",38.59,40,false]]
+controls glyph 1440 {"posture":"folded","lh":44,"glyph":[22,22]} {"posture":"open","lh":44,"seats":[["Table",22,22],["Filter",22,22],["Palette",22,22],["Panel",22,22]]} want 22 true true
+trigger 390 [["w-trigr-h-start","persistent",61.45,44,44,true],["w-trigr-h-run","run",44,44,44,true],["w-trigr-h-end","persistent-end",58.69,44,44,true],["w-trigr-v-start","persistent",49.77,44,44,true],["w-trigr-v-run","run",49.77,44,44,true],["w-trigr-v-run2","run",49.77,44,44,true]]
+tab seat 390 [["Home",38,44,false],["Image",38,44,false],["Picture",38,44,false]]
+controls glyph 390 {"posture":"folded","lh":44,"glyph":[22,22]} {"posture":"open","lh":44,"seats":[["Table",22,22],["Filter",22,22],["Palette",22,22],["Panel",22,22]]} want 22 true true
+summary {"trigger":{"reads":12,"fail":[]},"tab seat":{"reads":6,"fail":["Home 1440  x38.59/40","Image 1440  x38.59/40","Picture 1440  x38.59/40","Home 390  x38/44","Image 390  x38/44","Picture 390  x38/44"]},"controls glyph":{"reads":2,"fail":[]}}
+webkit rc=0
+reverted s5-tab38
+tree clean: 698 src files equal fd6dc77cc
+== done 2026-12-07 22:40:20

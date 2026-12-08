@@ -1,0 +1,22 @@
+== g9-three [webkit] 2026-12-07 21:55:33 (load { 20.75 28.90 24.40 })
+plant up on 5594 (51 min)
+OK   g9-three
+applied g9-three - RU-104 (C8-M17): the published progress compressed to three frames
+-- webkit 21:55:37 (load { 21.49 28.92 24.44 })
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":125,"firstChange":244,"lastChange":1661,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p9-tiers-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":125,"firstChange":249,"lastChange":1650,"screencast":null,"consoleErrors":0}
+webkit rc=0
+reverted g9-three
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+-- op9 chromium
+p3-fold-pill-fine chromium 1440-fine-light: sample interval 7.70 ms (242 rows) | op60 0.23 at summary f35, shortest fade 76.2 ms | op60 0.24 at full f141, shortest fade 74.4 ms | root --dock-expand-t: 242 rows, largest 60 Hz move 1.000 at 241 ms, travels 0.02-0.98 15.5, 15.4 ms -> root clause FAIL
+p9-tiers-fine chromium 1440-fine-light: sample interval 7.70 ms (243 rows) | op60 0.24 at summary f38, shortest fade 74.2 ms | op60 0.25 at full f144, shortest fade 73.1 ms | root --dock-expand-t: 243 rows, largest 60 Hz move 1.000 at 249 ms, travels 0.02-0.98 14.8, 15.7 ms -> root clause FAIL
+-- op9 webkit
+p3-fold-pill-fine webkit 1440-fine-light: sample interval 16.00 ms (125 rows) | op60 0.25 at summary f18, shortest fade 81.6 ms | op60 0.25 at full f80, shortest fade 79.6 ms | root --dock-expand-t: 125 rows, largest 60 Hz move 0.667 at 1259 ms, travels 0.02-0.98 30.5, 30.5 ms -> root clause FAIL
+p9-tiers-fine webkit 1440-fine-light: sample interval 17.00 ms (125 rows) | op60 0.25 at summary f18, shortest fade 77.4 ms | op60 0.23 at full f80, shortest fade 76.5 ms | root --dock-expand-t: 125 rows, largest 60 Hz move 0.333 at 247 ms, travels 0.02-0.98 30.6, 31.6 ms -> root clause FAIL
+-- the WebKit row clock (RU-150)
+p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json           webkit   rows  125  interval median 17 p90 19 max 23 ms  load 23.37,23.37  VOID (over 12 ms)
+p9-tiers-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  125  interval median 17 p90 20 max 24 ms  load 26.3,26.3  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-07 21:55:55

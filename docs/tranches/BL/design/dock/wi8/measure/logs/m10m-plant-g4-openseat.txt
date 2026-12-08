@@ -1,0 +1,16 @@
+== g4-openseat [chromium] 2026-12-07 20:48:30 (load { 19.15 15.90 16.40 })
+plant up on 5594 (49 min)
+OK   g4-openseat
+applied g4-openseat - G-4 (RU-28): the open seat's width rule restored (three pitches)
+-- chromium 20:48:35 (load { 18.18 15.75 16.34 })
+{"cell":"1440-fine-light","rows":"p3-seat-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":464,"firstChange":231.6,"lastChange":2974.2,"screencast":null,"consoleErrors":0}
+o427 w-seat: largest width change 96.00 px (w-seat-read after w-seat-search) over 5 choices -> FAIL
+o427 w-trigr: largest width change 0.00 px (none) over 6 choices; marks past their seat 0 of 3 -> pass
+o427 w-ha: largest width change 39.61 px (w-ha-home after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+o427 w-ha&chev=ha: largest width change 39.61 px (w-ha-home after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+chromium rc=0
+reverted g4-openseat
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p3-seat-fine | chromium | 1440-fine-light | curve 0 | held 96 | whole {"row":463,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":415,"over":0,"room":1424,"offset":0,"focused":false} | openSeat 96 | FAIL: a unit moves 96.00 px in the window's first row (seat#0 row 143); a change of open seat moves a box 96.00 px in one row (seat#1 width, row 237)
+== done 2026-12-07 20:49:13

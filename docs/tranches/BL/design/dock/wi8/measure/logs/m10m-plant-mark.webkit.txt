@@ -1,0 +1,14 @@
+== mark [webkit] 2026-12-08 00:28:58 (load { 10.87 12.50 14.74 })
+plant up on 5594 (0 min)
+OK   mark
+applied mark - RU-66: the run mark's move removed (the plate jumps)
+-- webkit 00:29:03 (load { 10.87 12.50 14.74 })
+{"engine":"webkit","before":null,"firstPress":{"to":"w-std-library","markBefore":false,"after":[718.5,32],"seat":[714.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":55,"first":718.5,"last":718.5,"travel":0,"between":0,"largestStep":0,"stepShare":null,"onSeat":true,"glides":false},"secondPress":{"to":"w-std-marks","markBefore":true,"after":[766.5,32],"seat":[762.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":118,"first":718.5,"last":766.5,"travel":48,"between":0,"largestStep":48,"stepShare":1,"onSeat":true,"glides":false}}
+mark demo rail -> Substrates: travel 48 px over 51 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 5.07 px (10.6 %), leg 158 ms -> FAIL | hard cell 4: last step 48 against the median 0, 0 back step(s) -> FAIL
+mark demo rail -> Forms: travel 96 px over 52 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 10.48 px (10.9 %), leg 153 ms -> FAIL | hard cell 4: last step 96 against the median 0, 0 back step(s) -> FAIL
+mark w-std -> w-std-library: travel 0 px over 55 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 0 px (- %), leg 0 ms -> no travel | hard cell 4: last step null against the median 0, 0 back step(s) -> FAIL
+mark w-std -> w-std-marks: travel 48 px over 59 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 48 px (100.0 %), leg 16 ms -> FAIL | hard cell 4: last step 48 against the median 0, 0 back step(s) -> FAIL
+webkit rc=0
+reverted mark
+tree clean: 698 src files equal fd6dc77cc
+== done 2026-12-08 00:29:29

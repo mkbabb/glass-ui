@@ -1,0 +1,12 @@
+== g2-rim [chromium] 2026-12-07 20:52:26 (load { 8.81 11.55 14.32 })
+plant up on 5594 (53 min)
+OK   g2-rim
+applied g2-rim - G-2 (the rim): the rim drawn on the root, not the plate
+-- chromium 20:52:30 (load { 8.27 11.39 14.25 })
+{"cell":"1440-fine-light","rows":"p3-fold-rim-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":242,"firstChange":255.5,"lastChange":1409.2,"screencast":null,"consoleErrors":0}
+chromium rc=0
+reverted g2-rim
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p3-fold-rim-fine | chromium | 1440-fine-light | curve 0.02 | held 0 | rim {"dev":72,"fill":"Infinity..-Infinity%"} | whole {"row":135,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: rim 72.00 px off the plate's edge
+== done 2026-12-07 20:52:38

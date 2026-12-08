@@ -1,0 +1,16 @@
+== s6-words [webkit] 2026-12-07 21:36:39 (load { 15.72 12.60 11.97 })
+plant up on 5594 (32 min)
+OK   s6-words
+applied s6-words - RU-101 plant: the grown seat's width glide removed (no cut)
+-- webkit 21:36:43 (load { 15.72 12.60 11.97 })
+{"cell":"1440-fine-light","rows":"p6-words-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":119,"firstChange":387,"lastChange":1469,"screencast":null,"consoleErrors":0}
+webkit rc=0
+reverted s6-words
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p6-words-fine.wi8.webkit.1440-fine-light | ink overlap 19.52 RED (seat#1 glyph over seat#2 glyph, row 27) [714 glyph readings] | carriage held 0.33 GREEN over 2 windows
+p6-words-fine | webkit | 1440-fine-light | curve 0 | held 93.33 | overlap 85 | whole {"row":118,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":343.6,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 93.33 px in the window's first row (seat#1 row 23); two seats overlap by 85.00 px (seat#1 over seat#2 row 23)
+-- the WebKit row clock (RU-150)
+p6-words-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  119  interval median 17 p90 19 max 20 ms  load 15.66,15.66  VOID (over 12 ms)
+clock10: 1 cells, 1 void
+== done 2026-12-07 21:36:55

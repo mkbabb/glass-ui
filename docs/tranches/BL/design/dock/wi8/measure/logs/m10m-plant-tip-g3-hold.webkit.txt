@@ -1,0 +1,22 @@
+== tip-g3-hold [webkit] 2026-12-07 21:37:15 (load { 21.36 14.34 12.62 })
+plant up on 5594 (33 min)
+-- webkit 21:37:19 (load { 21.36 14.34 12.62 })
+{"cell":"1440-fine-light","rows":"p3-rev-fold-25-ptr.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":133,"firstChange":247,"lastChange":1696,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-fold-50-ptr.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":134,"firstChange":230,"lastChange":1697,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-unfold-50-out.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":69,"firstChange":216,"lastChange":627,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+-- judge8 chromium
+-- judge8 webkit
+p3-rev-fold-25-ptr | wi8 | webkit | 1440-fine-light | load 25.81/26.15 | f15-f31 267ms | L 72px first 5.2% max 13.9% last 0.23px; R 72px first 5.2% max 13.9% last 0.24px | op60 0.25 | out 0px | pass
+p3-rev-fold-25-ptr | wi8 | webkit | 1440-fine-light | load 25.81/26.15 | f77-f99 367ms | L 36.6px first 6.3% max 14.8% last 0.02px; R 36.6px first 6.3% max 14.8% last 0.01px | op60 0.2 | out 0px | pass
+p3-rev-fold-50-ptr | wi8 | webkit | 1440-fine-light | load 26.15/25.82 | f14-f30 268ms | L 72px first 5.7% max 14% last 0.22px; R 72px first 5.7% max 14% last 0.22px | op60 0.25 | out 0px | pass
+p3-rev-fold-50-ptr | wi8 | webkit | 1440-fine-light | load 26.15/25.82 | f63-f85 366ms | L 43.9px first 4.1% max 15.4% last 0.17px; R 43.9px first 4.1% max 15.4% last 0.17px | op60 0.24 | out 0px | pass
+p3-rev-unfold-50-out | wi8 | webkit | 1440-fine-light | load 25.82/25.82 | f13-f36 377ms | L 49.8px first 2% max 14.1% last 0.19px; R 49.8px first 1.9% max 14.2% last 0.19px | op60 0.26 | out 0px | pass
+-- the WebKit row clock (RU-150)
+p3-rev-fold-25-ptr.wi8.webkit.1440-fine-light.rows.json          webkit   rows  133  interval median 17 p90 18 max 20 ms  load 25.81,26.15  VOID (over 12 ms)
+p3-rev-fold-50-ptr.wi8.webkit.1440-fine-light.rows.json          webkit   rows  134  interval median 17 p90 18 max 22 ms  load 26.15,25.82  VOID (over 12 ms)
+p3-rev-unfold-50-out.wi8.webkit.1440-fine-light.rows.json        webkit   rows   69  interval median 17 p90 18 max 24 ms  load 25.82,25.82  VOID (over 12 ms)
+clock10: 3 cells, 3 void
+== done 2026-12-07 21:37:39

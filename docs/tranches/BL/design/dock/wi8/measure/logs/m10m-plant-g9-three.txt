@@ -1,0 +1,16 @@
+== g9-three [chromium] 2026-12-07 20:10:52 (load { 16.19 21.10 20.04 })
+plant up on 5594 (11 min)
+OK   g9-three
+applied g9-three - RU-104 (C8-M17): the published progress compressed to three frames
+-- chromium 20:10:56 (load { 19.06 21.62 20.23 })
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":242,"firstChange":252.3,"lastChange":1417.5,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p9-tiers-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":243,"firstChange":259.6,"lastChange":1416.7,"screencast":null,"consoleErrors":0}
+chromium rc=0
+reverted g9-three
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+-- op9 chromium
+p3-fold-pill-fine chromium 1440-fine-light: sample interval 7.70 ms (242 rows) | op60 0.23 at summary f35, shortest fade 76.2 ms | op60 0.24 at full f141, shortest fade 74.4 ms | root --dock-expand-t: 242 rows, largest 60 Hz move 1.000 at 241 ms, travels 0.02-0.98 15.5, 15.4 ms -> root clause FAIL
+p9-tiers-fine chromium 1440-fine-light: sample interval 7.70 ms (243 rows) | op60 0.24 at summary f38, shortest fade 74.2 ms | op60 0.25 at full f144, shortest fade 73.1 ms | root --dock-expand-t: 243 rows, largest 60 Hz move 1.000 at 249 ms, travels 0.02-0.98 14.8, 15.7 ms -> root clause FAIL
+-- op9 webkit
+== done 2026-12-07 20:11:08

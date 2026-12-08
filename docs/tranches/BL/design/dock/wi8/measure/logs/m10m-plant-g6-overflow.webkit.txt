@@ -1,0 +1,20 @@
+== g6-overflow [webkit] 2026-12-07 21:41:42 (load { 26.41 21.68 16.55 })
+plant up on 5594 (37 min)
+OK   g6-overflow
+applied g6-overflow - G-6 / RU-52: the cure removed (a fitting run a scroll port again, reach spending its reserve; re-anchored)
+-- webkit 21:41:46 (load { 26.45 21.76 16.61 })
+{"cell":"1440-fine-light","rows":"p4-hover-key.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":203,"firstChange":82,"lastChange":3063,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p9-press-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":371,"firstChange":223,"lastChange":6167,"screencast":null,"consoleErrors":0}
+webkit rc=0
+reverted g6-overflow
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+pass p4-hover-key.wi8.chromium.1440-fine-light.rows.json: rows 295, largest box change 0.00 px (-), folded rows 0
+pass p4-hover-key.wi8.webkit.1440-fine-light.rows.json: rows 149, largest box change 0.00 px (-), folded rows 0
+pass p9-press-fine.wi8.chromium.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 570 to the lift; largest box change 0.01 px (seat#2 row 415 (press-library)); folded rows 0; per press read 0.01, search 0.01, library 0.01, marks 0.01, settings 0.00, home 0.00
+pass p9-press-fine.wi8.webkit.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 277 to the lift; largest box change 0.01 px (seat#4 row 307 (press-settings)); folded rows 0; per press read 0.01, search 0.01, library 0.00, marks 0.01, settings 0.01, home 0.00
+-- the WebKit row clock (RU-150)
+p4-hover-key.wi8.webkit.1440-fine-light.rows.json                webkit   rows  203  interval median 17 p90 19 max 23 ms  load 27.22,27.22  VOID (over 12 ms)
+p9-press-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  371  interval median 17 p90 20 max 27 ms  load 32.24,32.46  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-07 21:42:09

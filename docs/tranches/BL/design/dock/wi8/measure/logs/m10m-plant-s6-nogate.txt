@@ -1,0 +1,12 @@
+== s6-nogate [chromium] 2026-12-07 20:01:17 (load { 19.22 18.40 16.74 })
+plant up on 5594 (1 min)
+OK   s6-nogate
+applied s6-nogate - RU-89 plant: the press gate removed from the persistent seat's fold
+-- chromium 20:01:22 (load { 19.12 18.40 16.75 })
+{"cell":"1440-fine-light","rows":"p9-press-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":761,"firstChange":239.6,"lastChange":6119.2,"screencast":null,"consoleErrors":0}
+chromium rc=0
+reverted s6-nogate
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+FAIL p9-press-fine.wi8.chromium.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 569 to the lift; largest box change 217.00 px (dock row 727 (press-home)); folded rows 9 (first 293 ms after its press); per press read 0.01, search 0.01, library 0.01, marks 0.00, settings 0.01, home 217.00
+== done 2026-12-07 20:01:36

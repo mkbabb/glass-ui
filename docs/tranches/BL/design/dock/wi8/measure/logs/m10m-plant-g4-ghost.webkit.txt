@@ -1,0 +1,20 @@
+== g4-ghost [webkit] 2026-12-07 21:34:59 (load { 11.90 11.20 11.46 })
+plant up on 5594 (31 min)
+OK   g4-ghost
+applied g4-ghost - G-4 (RU-81): a removed seat keeps painting at its own opacity through its exit and is cut at the landing
+-- webkit 21:35:04 (load { 11.90 11.20 11.46 })
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":226,"firstChange":220,"lastChange":3351,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":138,"firstChange":61,"lastChange":1879,"screencast":null,"consoleErrors":0}
+webkit rc=0
+reverted g4-ghost
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p3-seatset-coarse.wi8.webkit.390-coarse-light | ink overlap 13.59 RED (seat#3 glyph over seat#4 glyph, row 112) [569 glyph readings] | carriage held 0.00 GREEN over 3 windows
+p3-seatset-fine.wi8.webkit.1440-fine-light | ink overlap 14.91 RED (seat#5 glyph over seat#1 glyph, row 182) [880 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-coarse | webkit | 390-coarse-light | curve 0.02 | held 0 | overlap 18 | ghost {"rows":17,"hidden":0} | join {"step":1,"cuts":1,"fades":"in 184ms out 18ms"} | whole {"row":137,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":216,"over":0,"room":374,"offset":0,"focused":false} | touch true | FAIL: two seats overlap by 18.00 px (seat#3 over seat#4 row 112); joining seat steps 1.00 in 16.7 ms; joining seat cut in 1 rows; joining seat fade out 18ms (bound 75 ms)
+p3-seatset-fine | webkit | 1440-fine-light | curve 0.02 | held 0 | overlap 26.6 | ghost {"rows":65,"hidden":0} | join {"step":1,"cuts":1,"fades":"in 183ms out 17ms"} | whole {"row":225,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 26.60 px (seat#5 over seat#1 row 178); joining seat steps 1.00 in 16.7 ms; joining seat cut in 1 rows; joining seat fade out 17ms (bound 75 ms)
+-- the WebKit row clock (RU-150)
+p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json          webkit   rows  138  interval median 17 p90 18 max 19 ms  load 12.22,11.89  VOID (over 12 ms)
+p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  226  interval median 17 p90 17 max 20 ms  load 12.07,12.22  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-07 21:35:20

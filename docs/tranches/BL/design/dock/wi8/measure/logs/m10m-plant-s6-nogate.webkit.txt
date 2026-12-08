@@ -1,0 +1,16 @@
+== s6-nogate [webkit] 2026-12-07 21:42:28 (load { 28.82 23.16 17.37 })
+plant up on 5594 (38 min)
+OK   s6-nogate
+applied s6-nogate - RU-89 plant: the press gate removed from the persistent seat's fold
+-- webkit 21:42:33 (load { 27.15 22.91 17.32 })
+{"cell":"1440-fine-light","rows":"p9-press-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":384,"firstChange":243,"lastChange":6381,"screencast":null,"consoleErrors":0}
+webkit rc=0
+reverted s6-nogate
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+FAIL p9-press-fine.wi8.chromium.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 569 to the lift; largest box change 217.00 px (dock row 727 (press-home)); folded rows 9 (first 293 ms after its press); per press read 0.01, search 0.01, library 0.01, marks 0.00, settings 0.01, home 217.00
+FAIL p9-press-fine.wi8.webkit.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 278 to the lift; largest box change 217.00 px (dock row 367 (press-home)); folded rows 4 (first 298 ms after its press); per press read 0.00, search 0.01, library 0.01, marks 0.00, settings 0.01, home 217.00
+-- the WebKit row clock (RU-150)
+p9-press-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  384  interval median 17 p90 19 max 31 ms  load 26.18,25.36  VOID (over 12 ms)
+clock10: 1 cells, 1 void
+== done 2026-12-07 21:42:51

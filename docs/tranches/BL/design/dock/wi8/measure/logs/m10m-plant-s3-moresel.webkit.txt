@@ -1,0 +1,24 @@
+== s3-moresel [webkit] 2026-12-07 23:28:25 (load { 34.50 21.62 15.50 })
+plant up on 5594 (1 min)
+OK   s3-moresel
+applied s3-moresel - RU-178 plant: the eighth tip's `:root .glass-dock` back in the more-contrast bracket
+-- webkit 23:28:29 (load { 32.30 21.38 15.45 })
+light want 1 level 1 ok
+dark want 0.7 level 0.7 ok
+rt-light want 0 level undefined FAIL
+rt-dark want 0 level undefined FAIL
+contrast-more want 0.3 level 0.3 ok
+contrast-more-dark want 0.3 level 0.3 ok
+static want 0 level 0 ok
+static-more want 0 level 0.3 FAIL
+static-more-dark want 0 level 0.3 FAIL
+dock-dark-in-light want 0.7 level 0.7 ok
+dock-dark-in-light-rt want 0 level undefined FAIL
+recipe-dark want 0.7 level 0.7 ok
+recipe-dark-rt want 0 level undefined FAIL
+recipe-dark-more want 0.3 level 0.3 ok
+level10: {"cells":10,"ok":8,"fail":["static-more","static-more-dark"]}
+webkit rc=0
+reverted s3-moresel
+tree clean: 698 src files equal fd6dc77cc
+== done 2026-12-07 23:28:43

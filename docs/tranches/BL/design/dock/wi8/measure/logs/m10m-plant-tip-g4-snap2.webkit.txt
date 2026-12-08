@@ -1,0 +1,21 @@
+== tip-g4-snap2 [webkit] 2026-12-08 00:33:00 (load { 11.83 13.27 14.62 })
+plant up on 5594 (4 min)
+-- webkit 00:33:04 (load { 12.40 13.36 14.64 })
+{"cell":"390-coarse-light","rows":"p3-seat-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":189,"firstChange":84,"lastChange":2618,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":186,"firstChange":66,"lastChange":2586,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p3-seat-coarse chromium 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]}]
+p3-seat-coarse webkit 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]}]
+p3-seat-long-coarse chromium 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":10,"largestPx":204,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":10,"largestPx":204,"plateMovePx":0,"viol":[]}]
+p3-seat-long-coarse webkit 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":10,"largestPx":204,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":10,"largestPx":204,"plateMovePx":0,"viol":[]}]
+p3-seat-coarse | chromium | 390-coarse-light | curve 2.55 | held 0 | whole {"row":418,"fits":true,"whole":4,"of":5,"partial":[31],"absent":0,"ext":326,"over":17,"room":374,"offset":0,"focused":false} | touch true | openSeat 0 | FAIL: content 2.55 px outside the plate's curve (seat#4 row 63 (rest)); at open rest: row 418: a run that fits shows 4 of 5 seats whole (partial [31])
+p3-seat-coarse | webkit | 390-coarse-light | curve 2.55 | held 0 | whole {"row":188,"fits":true,"whole":4,"of":5,"partial":[31],"absent":0,"ext":326,"over":17,"room":374,"offset":0,"focused":false} | touch true | openSeat 0 | FAIL: content 2.55 px outside the plate's curve (seat#4 row 28 (rest)); at open rest: row 188: a run that fits shows 4 of 5 seats whole (partial [31])
+p3-seat-long-coarse | chromium | 390-coarse-light | curve 0.01 | held 0 | whole {"row":407,"fits":false,"whole":6,"of":10,"partial":[],"absent":4,"ext":326,"over":203,"room":374,"offset":0,"focused":false} | touch true | openSeat 0 | FAIL: at open rest: row 201: a run that does not fit rests 326.0 px wide in a room of 374 (+2 rests)
+p3-seat-long-coarse | webkit | 390-coarse-light | curve 0 | held 0 | whole {"row":185,"fits":false,"whole":6,"of":10,"partial":[],"absent":4,"ext":326,"over":203,"room":374,"offset":0,"focused":false} | touch true | openSeat 0 | FAIL: at open rest: row 92: a run that does not fit rests 326.0 px wide in a room of 374 (+2 rests)
+-- the WebKit row clock (RU-150)
+p3-seat-coarse.wi8.webkit.390-coarse-light.rows.json             webkit   rows  189  interval median 17 p90 18 max 20 ms  load 12.4,12.45  VOID (over 12 ms)
+p3-seat-long-coarse.wi8.webkit.390-coarse-light.rows.json        webkit   rows  186  interval median 17 p90 18 max 22 ms  load 12.45,13.21  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-08 00:33:21

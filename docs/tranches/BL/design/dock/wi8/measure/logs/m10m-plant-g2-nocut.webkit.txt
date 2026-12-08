@@ -1,0 +1,34 @@
+== g2-nocut [webkit] 2026-12-08 00:35:40 (load { 7.10 10.90 13.43 })
+plant up on 5594 (6 min)
+OK   g2-nocut
+applied g2-nocut - G-2 (RU-25): the neighbour cut removed (each lane is the plate's whole box)
+-- webkit 00:35:44 (load { 7.25 10.86 13.40 })
+{"cell":"1440-fine-light","rows":"p3-fold-outlet-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":127,"firstChange":250,"lastChange":1685,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":287,"firstChange":216,"lastChange":4343,"screencast":null,"consoleErrors":0}
+webkit rc=0
+reverted g2-nocut
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+-- judge8 chromium
+p3-fold-outlet-fine | wi8 | chromium | 1440-fine-light | load 6.86/6.71 | f31-f67 270ms | L 76px first 1.7% max 7.2% last 0.06px; R 76px first 1.7% max 7.2% last 0.06px | op60 0.23 | out 0px | FAIL: a region's clip is off its lane in 114 region-rows, up to 252.00 px (persistent f67); regions overlap in 15 unit-rows, up to 39.5 px (pend×seat#3 f44)
+p3-fold-outlet-fine | wi8 | chromium | 1440-fine-light | load 6.86/6.71 | f137-f173 266ms | L 76px first 0.4% max 7.1% last 0.11px; R 76px first 0.4% max 7.1% last 0.11px | op60 0.25 | out 0px | FAIL: a region's clip is off its lane in 114 region-rows, up to 252.00 px (persistent f137); regions overlap in 12 unit-rows, up to 25.9 px (persistent×seat#0 f147)
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 6.71/6.57 | f29-f65 275ms | L 74px first 1.2% max 7.8% last 0.02px; R 74px first 1.2% max 7.8% last 0.01px | op60 0.24 | out 0px | FAIL: a region's clip is off its lane in 76 region-rows, up to 202.00 px (pend f65); regions overlap in 14 unit-rows, up to 37.1 px (pend×seat#3 f42)
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 6.71/6.57 | f135-f171 267ms | L 25px first 1.2% max 7.3% last 0.03px; R 25px first 1.2% max 7.3% last 0.03px | op60 0 | out 0px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 6.71/6.57 | f230-f266 266ms | L 25px first 0.6% max 6.6% last 0.03px; R 25px first 0.6% max 6.6% last 0.03px | op60 0 | out 0px | FAIL: a region's clip is off its lane in 72 region-rows, up to 201.96 px (pend f265); regions overlap in 12 unit-rows, up to 15.0 px (pend×seat#3 f230)
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 6.71/6.57 | f324-f360 267ms | L 74px first 1.2% max 6.7% last 0.09px; R 74px first 1.2% max 6.6% last 0.1px | op60 0.24 | out 0px | FAIL: a region's clip is off its lane in 76 region-rows, up to 202.00 px (pend f324); regions overlap in 5 unit-rows, up to 22.3 px (pend×seat#3 f333)
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 6.71/6.57 | f444-f480 267ms | L 23px first 1.3% max 7.1% last 0.02px; R 23px first 1.3% max 7% last 0.01px | op60 0 | out 0px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 6.71/6.57 | f538-f574 267ms | L 23px first 1.2% max 7.1% last 0.02px; R 23px first 1.2% max 7.1% last 0.01px | op60 0 | out 0px | FAIL: a region's clip is off its lane in 72 region-rows, up to 53.97 px (pend f573)
+-- judge8 webkit
+p3-fold-outlet-fine | wi8 | webkit | 1440-fine-light | load 7.25/7.07 | f15-f31 267ms | L 76px first 5.2% max 14% last 0.25px; R 76px first 5.2% max 14% last 0.25px | op60 0.25 | out 0px | FAIL: a region's clip is off its lane in 54 region-rows, up to 252.00 px (persistent f31); regions overlap in 7 unit-rows, up to 39.9 px (pend×seat#3 f21)
+p3-fold-outlet-fine | wi8 | webkit | 1440-fine-light | load 7.25/7.07 | f78-f94 267ms | L 76px first 5.7% max 15.6% last 0.25px; R 76px first 5.7% max 15.6% last 0.25px | op60 0.22 | out 0px | FAIL: a region's clip is off its lane in 54 region-rows, up to 252.00 px (persistent f78); regions overlap in 6 unit-rows, up to 23.3 px (persistent×seat#0 f82)
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.07/6.74 | f13-f30 279ms | L 74px first 2.7% max 13.3% last 0.05px; R 74px first 2.7% max 13.3% last 0.04px | op60 0.24 | out 0px | FAIL: a region's clip is off its lane in 38 region-rows, up to 202.00 px (pend f30); regions overlap in 7 unit-rows, up to 36.4 px (pend×seat#3 f19)
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.07/6.74 | f65-f81 267ms | L 25px first 5.2% max 14% last 0.06px; R 25px first 5.2% max 14% last 0.07px | op60 0 | out 0px | FAIL: leaving face full moves 1.29 px in the first row (plate 1.30 px)
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.07/6.74 | f106-f122 267ms | L 25px first 5.8% max 14.8% last 0.08px; R 25px first 5.8% max 14.8% last 0.08px | op60 0 | out 0px | FAIL: a region's clip is off its lane in 32 region-rows, up to 201.92 px (pend f121); regions overlap in 6 unit-rows, up to 15.0 px (pend×seat#3 f106); leaving face full moves 1.42 px in the first row (plate 1.44 px)
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.07/6.74 | f148-f164 265ms | L 74px first 4.1% max 14% last 0.27px; R 74px first 4.1% max 14% last 0.26px | op60 0.26 | out 0px | FAIL: a region's clip is off its lane in 36 region-rows, up to 202.00 px (pend f148); regions overlap in 3 unit-rows, up to 21.3 px (pend×seat#3 f152)
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.07/6.74 | f203-f219 267ms | L 23px first 5.7% max 15.6% last 0.06px; R 23px first 5.7% max 15.7% last 0.07px | op60 0 | out 0px | FAIL: leaving face summary moves 1.31 px in the first row (plate 1.31 px)
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.07/6.74 | f245-f261 268ms | L 23px first 4.1% max 14% last 0.06px; R 23px first 4.2% max 14% last 0.06px | op60 0 | out 0px | FAIL: a region's clip is off its lane in 32 region-rows, up to 53.92 px (pend f260); leaving face summary moves 0.94 px in the first row (plate 0.96 px)
+-- the WebKit row clock (RU-150)
+p3-fold-outlet-fine.wi8.webkit.1440-fine-light.rows.json         webkit   rows  127  interval median 17 p90 19 max 20 ms  load 7.25,7.07  VOID (over 12 ms)
+p3-region-fine.wi8.webkit.1440-fine-light.rows.json              webkit   rows  287  interval median 17 p90 19 max 21 ms  load 7.07,6.74  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-08 00:36:00

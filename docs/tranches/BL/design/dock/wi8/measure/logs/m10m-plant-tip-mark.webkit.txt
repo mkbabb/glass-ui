@@ -1,0 +1,17 @@
+== tip-mark [webkit] 2026-12-07 23:29:12 (load { 26.80 21.61 15.86 })
+plant up on 5594 (2 min)
+-- webkit 23:29:16 (load { 26.80 21.61 15.86 })
+{"engine":"webkit","before":null,"firstPress":{"to":"w-std-library","markBefore":false,"after":[718.5,32],"seat":[714.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":53,"first":624.72,"last":718.5,"travel":93.78,"between":13,"largestStep":13.41,"stepShare":0.143,"onSeat":true,"glides":true},"secondPress":{"to":"w-std-marks","markBefore":true,"after":[766.5,32],"seat":[762.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":116,"first":718.5,"last":766.5,"travel":48,"between":26,"largestStep":7.19,"stepShare":0.15,"onSeat":true,"glides":true}}
+mark demo rail -> Substrates: travel 48 px over 46 frames, 11 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 10.23 px (21.3 %), leg 199 ms -> pass | hard cell 4: last step 0.031 against the median 0.266, 0 back step(s) -> pass
+file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m10/mark10.mjs:23
+    const pts = fr.filter((f) => f.c != null).map((f) => [f.t, f.c]);
+                   ^
+
+TypeError: Cannot read properties of undefined (reading 'filter')
+    at judge (file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m10/mark10.mjs:23:20)
+    at file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m10/mark10.mjs:65:27
+
+Node.js v26.0.0
+webkit rc=1
+tree clean: 698 src files equal fd6dc77cc
+== done 2026-12-07 23:29:35

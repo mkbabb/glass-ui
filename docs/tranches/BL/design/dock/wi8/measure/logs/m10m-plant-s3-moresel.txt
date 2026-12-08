@@ -1,0 +1,24 @@
+== s3-moresel [chromium] 2026-12-07 20:46:09 (load { 12.01 13.48 15.79 })
+plant up on 5594 (46 min)
+OK   s3-moresel
+applied s3-moresel - RU-178 plant: the eighth tip's `:root .glass-dock` back in the more-contrast bracket
+-- chromium 20:46:13 (load { 12.01 13.48 15.79 })
+light want 1 level 1 ok
+dark want 0.7 level 0.7 ok
+rt-light want 0 level 0 ok
+rt-dark want 0 level 0 ok
+contrast-more want 0.3 level 0.3 ok
+contrast-more-dark want 0.3 level 0.3 ok
+static want 0 level 0 ok
+static-more want 0 level 0.3 FAIL
+static-more-dark want 0 level 0.3 FAIL
+dock-dark-in-light want 0.7 level 0.7 ok
+dock-dark-in-light-rt want 0 level 0 ok
+recipe-dark want 0.7 level 0.7 ok
+recipe-dark-rt want 0 level 0 ok
+recipe-dark-more want 0.3 level 0.3 ok
+level10: {"cells":14,"ok":12,"fail":["static-more","static-more-dark"]}
+chromium rc=0
+reverted s3-moresel
+tree clean: 698 src files equal fd6dc77cc
+== done 2026-12-07 20:46:22

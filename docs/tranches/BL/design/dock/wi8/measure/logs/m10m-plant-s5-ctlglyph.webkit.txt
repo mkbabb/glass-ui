@@ -1,0 +1,16 @@
+== s5-ctlglyph [webkit] 2026-12-07 22:44:28 (load { 20.18 18.62 19.82 })
+plant up on 5594 (0 min)
+OK   s5-ctlglyph
+applied s5-ctlglyph - RU-100 plant: the controls preset's glyph line removed
+-- webkit 22:44:33 (load { 19.44 18.49 19.77 })
+trigger 1440 [["w-trigr-h-start","persistent",66.25,40,40,true],["w-trigr-h-run","run",40,40,40,true],["w-trigr-h-end","persistent-end",63.03,40,40,true],["w-trigr-v-start","persistent",54.19,40,40,true],["w-trigr-v-run","run",54.19,40,40,true],["w-trigr-v-run2","run",54.19,40,40,true]]
+tab seat 1440 [["Home",40,40,true],["Image",40,40,true],["Picture",40,40,true]]
+controls glyph 1440 {"posture":"folded","lh":44,"glyph":[39.59,39.59]} {"posture":"open","lh":44,"seats":[["Table",39.59,39.59],["Filter",39.59,39.59],["Palette",39.59,39.59],["Panel",39.59,39.59]]} want 22 false false
+trigger 390 [["w-trigr-h-start","persistent",61.45,44,44,true],["w-trigr-h-run","run",44,44,44,true],["w-trigr-h-end","persistent-end",58.69,44,44,true],["w-trigr-v-start","persistent",49.77,44,44,true],["w-trigr-v-run","run",49.77,44,44,true],["w-trigr-v-run2","run",49.77,44,44,true]]
+tab seat 390 [["Home",44,44,true],["Image",44,44,true],["Picture",44,44,true]]
+controls glyph 390 {"posture":"folded","lh":44,"glyph":[39.59,39.59]} {"posture":"open","lh":44,"seats":[["Table",39.59,39.59],["Filter",39.59,39.59],["Palette",39.59,39.59],["Panel",39.59,39.59]]} want 22 false false
+summary {"trigger":{"reads":12,"fail":[]},"tab seat":{"reads":6,"fail":[]},"controls glyph":{"reads":2,"fail":["1440  x/22","390  x/22"]}}
+webkit rc=0
+reverted s5-ctlglyph
+tree clean: 698 src files equal fd6dc77cc
+== done 2026-12-07 22:44:53

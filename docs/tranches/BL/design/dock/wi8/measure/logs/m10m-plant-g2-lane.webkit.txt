@@ -1,0 +1,44 @@
+== g2-lane [webkit] 2026-12-07 21:34:11 (load { 10.14 10.91 11.39 })
+plant up on 5594 (30 min)
+OK   g2-lane
+applied g2-lane - G-2 (inside the plate): every lane corner rounded, as before (CSS scales them down)
+-- webkit 21:34:15 (load { 10.29 10.93 11.39 })
+{"cell":"1440-fine-light","rows":"p9-persist-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":125,"firstChange":229,"lastChange":1643,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":287,"firstChange":214,"lastChange":4343,"screencast":null,"consoleErrors":0}
+m10m-plant-g2-lane w-persist light webkit: 28 frames, t 1.0000 0.9503 0.8378 0.7014 0.5645 0.4395 0.3323 0.2443 0.1747 0.1213 0.0815 0.0526 ...
+webkit rc=0
+reverted g2-lane
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p3-region-fine.wi8.webkit.1440-fine-light.rows.json: 6 travels, RED
+  travel 1 frame 2 (row 14): layers: inner none | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 3 (row 15): layers: inner none | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 4 (row 16): layers: inner none | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 2 frame 2 (row 66): layers: inner none
+  travel 2 frame 3 (row 67): layers: inner none
+  travel 2 frame 4 (row 68): layers: inner none
+  travel 3 frame 2 (row 108): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 3 frame 3 (row 109): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 3 frame 4 (row 110): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 4 frame 2 (row 149): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 28, bl 28 ROUNDS
+  travel 4 frame 3 (row 150): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 28, bl 28 ROUNDS
+  travel 4 frame 4 (row 151): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 28, bl 28 ROUNDS
+  travel 5 frame 2 (row 204): layers: inner none
+  travel 5 frame 3 (row 205): layers: inner none
+  travel 5 frame 4 (row 206): layers: inner none
+  travel 6 frame 2 (row 246): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 6 frame 3 (row 247): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 6 frame 4 (row 248): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+p9-persist-fine.wi8.webkit.1440-fine-light.rows.json: 2 travels, RED
+  travel 1 frame 2 (row 15): persistent: inner tr 28, br 28 ROUNDS | layers: inner tl 28, bl 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 3 (row 16): persistent: inner tr 28, br 28 ROUNDS | layers: inner tl 28, bl 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 4 (row 17): persistent: inner tr 28, br 28 ROUNDS | layers: inner tl 28, bl 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 2 frame 2 (row 77): persistent: inner tr 28, br 28 ROUNDS | layers: inner tl 28, tr 28, br 28, bl 28 ROUNDS | pend: inner tl 28, bl 28 ROUNDS
+  travel 2 frame 3 (row 78): persistent: inner tr 28, br 28 ROUNDS | layers: inner tl 28, tr 28, br 28, bl 28 ROUNDS | pend: inner tl 28, bl 28 ROUNDS
+  travel 2 frame 4 (row 79): persistent: inner tr 28, br 28 ROUNDS | layers: inner tl 28, tr 28, br 28, bl 28 ROUNDS | pend: inner tl 28, bl 28 ROUNDS
+lane10: 2 files, 2 RED
+-- the WebKit row clock (RU-150)
+p3-region-fine.wi8.webkit.1440-fine-light.rows.json              webkit   rows  287  interval median 17 p90 17 max 21 ms  load 10.82,10.44  VOID (over 12 ms)
+p9-persist-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  125  interval median 17 p90 17 max 22 ms  load 10.29,10.82  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-07 21:34:39

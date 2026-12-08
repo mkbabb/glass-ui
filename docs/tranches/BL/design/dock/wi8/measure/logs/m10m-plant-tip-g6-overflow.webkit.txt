@@ -1,0 +1,17 @@
+== tip-g6-overflow [webkit] 2026-12-07 21:41:14 (load { 23.95 20.81 16.08 })
+plant up on 5594 (37 min)
+-- webkit 21:41:18 (load { 24.60 20.99 16.17 })
+{"cell":"1440-fine-light","rows":"p4-hover-key.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":201,"firstChange":83,"lastChange":3045,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p9-press-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":383,"firstChange":258,"lastChange":6365,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+pass p4-hover-key.wi8.chromium.1440-fine-light.rows.json: rows 309, largest box change 0.00 px (-), folded rows 0
+pass p4-hover-key.wi8.webkit.1440-fine-light.rows.json: rows 147, largest box change 0.00 px (-), folded rows 0
+pass p9-press-fine.wi8.chromium.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 572 to the lift; largest box change 0.01 px (seat#1 row 309 (press-search)); folded rows 0; per press read 0.00, search 0.01, library 0.01, marks 0.01, settings 0.01, home 0.00
+pass p9-press-fine.wi8.webkit.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 276 to the lift; largest box change 0.01 px (seat#1 row 164 (press-search)); folded rows 0; per press read 0.01, search 0.01, library 0.00, marks 0.00, settings 0.00, home 0.00
+-- the WebKit row clock (RU-150)
+p4-hover-key.wi8.webkit.1440-fine-light.rows.json                webkit   rows  201  interval median 17 p90 20 max 30 ms  load 23.91,24.48  VOID (over 12 ms)
+p9-press-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  383  interval median 17 p90 20 max 31 ms  load 24.48,26.18  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-07 21:41:42

@@ -1,0 +1,23 @@
+== g10-rm [chromium] 2026-12-07 20:11:29 (load { 18.94 21.35 20.19 })
+plant up on 5594 (12 min)
+OK   g10-rm
+applied g10-rm - G-10: reduced motion's seat removed (geometry glides on the spring; re-anchored on the three R-11 reads)
+-- chromium 20:11:33 (load { 17.90 21.09 20.10 })
+{"cell":"1440-fine-light-rm","rows":"p3-fold-pill-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":244,"firstChange":245.1,"lastChange":1407.9,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-swap-xf-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":314,"firstChange":79.9,"lastChange":1868.4,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-swap-layers-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":349,"firstChange":237.9,"lastChange":2097.4,"screencast":null,"consoleErrors":0}
+chromium rc=0
+reverted g10-rm
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+-- judge8 chromium
+p3-fold-pill-rm | wi8 | chromium | 1440-fine-light-rm | load 17.9/17.9 | f32-f68 267ms | L 72px first 1.3% max 6.4% last 0.08px; R 72px first 1.3% max 6.4% last 0.08px | op60 0.13 | out 0px | FAIL: geometry moves on 36 frames; full fade 29 values over 217 ms; summary fade 29 values over 217 ms; seat#0 fade 29 values over 217 ms; seat#1 fade 29 values over 217 ms; seat#2 fade 29 values over 217 ms (+1)
+p3-fold-pill-rm | wi8 | chromium | 1440-fine-light-rm | load 17.9/17.9 | f139-f175 267ms | L 72px first 1.2% max 6.8% last 0.09px; R 72px first 1.2% max 6.8% last 0.1px | op60 0.13 | out 0px | FAIL: geometry moves on 36 frames; full fade 30 values over 224 ms; summary fade 30 values over 224 ms; seat#0 fade 30 values over 224 ms; seat#1 fade 30 values over 224 ms; seat#2 fade 30 values over 224 ms (+1)
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 17.67/16.97 | f29-f65 267ms | L 99.5px first 1.1% max 7.4% last 0.11px; R 99.5px first 1.1% max 7.4% last 0.11px; T 26px first 1.2% max 7.4% last 0.02px; B 26px first 1.1% max 7.4% last 0.01px | op60 0.13 | out 0px | FAIL: geometry moves on 36 frames; full fade 30 values over 231 ms; summary fade 30 values over 231 ms; face#0 fade 30 values over 231 ms
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 17.67/16.97 | f136-f170 253ms | L 6.1px first 1.3% max 6.9% last 0.01px; R 6.1px first 1.3% max 6.9% last 0.02px | op60 0.14 | out 0px | FAIL: geometry moves on 27 frames; face#0 fade 29 values over 216 ms; face#1 fade 29 values over 216 ms
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 17.67/16.97 | f228-f277 362ms | L 3.7px first 0% max 0.4% last 0.02px; R 3.7px first 0% max 0.4% last 0.02px | op60 0.13 | out 0px | FAIL: key2: geometry on 12 rows, first 2 rows after its cause; third: geometry on 26 rows; face#1 still fading 215 ms after third; face#2 still fading 215 ms after third
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 17.67/17.67 | f7-f40 269ms | T 17.8px first 2.8% max 7.2% last 0.01px; B 17.8px first 2.8% max 7.2% last 0.02px | op60 0.14 | out 0px | FAIL: geometry moves on 31 frames; face#0 fade 27 values over 218 ms; face#1 fade 27 values over 218 ms
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 17.67/17.67 | f98-f133 265ms | L 6.6px first 1.2% max 6.8% last 0.02px; R 6.6px first 1.1% max 6.9% last 0.01px; T 26.6px first 1.1% max 6.8% last 0.03px; B 26.6px first 1.1% max 6.8% last 0.03px | op60 0.13 | out 0px | FAIL: geometry moves on 34 frames; face#1 fade 28 values over 221 ms; face#2 fade 28 values over 221 ms
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 17.67/17.67 | f191-f242 376ms | L 7.4px first 1.1% max 5.3% last 0.02px; R 7.4px first 1.1% max 5.3% last 0.01px; T 12.4px first 0.9% max 4.8% last 0.02px; B 12.4px first 0.9% max 4.8% last 0.01px | op60 0.14 | out 0px | FAIL: to3: geometry on 12 rows; third: geometry on 29 rows; face#0 still fading 207 ms after third; face#2 still fading 170 ms after third; face#3 still fading 185 ms after third
+-- judge8 webkit
+== done 2026-12-07 20:11:50

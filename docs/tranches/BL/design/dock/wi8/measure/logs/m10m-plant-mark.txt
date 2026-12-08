@@ -1,0 +1,29 @@
+== mark [chromium] 2026-12-07 20:47:14 (load { 17.21 14.47 15.97 })
+plant up on 5594 (47 min)
+OK   mark
+applied mark - RU-66: the run mark's move removed (the plate jumps)
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is drawn while a seat is the run's destination, and only then 59ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > takes its first measure in the next frame, not in the mount task 9ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > leaves a destination inside its own scroller to paint itself 9ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is one plate on the run, under the seats, and the marked seat paints no plate of its own 1ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > a current item inside a seat that is not the run's destination draws no mark 11ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > still marks a declared seat that a site holds in a group of its own 11ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > still marks the current link inside a declared seat 7ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is no seat: not a roving stop, and the run stays a toolbar of its seats 15ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > mounts and marks without a ResizeObserver 8ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > re-measures when any seat resizes, not only the run and the destination 13ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > measures layout boxes, so a zoom or a transform above the run scales the plate once 7ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > glides on the dock spring preset, never a literal 0ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+unit rc=0
+-- chromium 20:47:25 (load { 17.82 14.68 16.03 })
+{"engine":"chromium","before":null,"firstPress":{"to":"w-std-library","markBefore":false,"after":[718.5,32],"seat":[714.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":118,"first":718.5,"last":718.5,"travel":0,"between":0,"largestStep":0,"stepShare":null,"onSeat":true,"glides":false},"secondPress":{"to":"w-std-marks","markBefore":true,"after":[766.5,32],"seat":[762.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":117,"first":718.5,"last":766.5,"travel":48,"between":0,"largestStep":48,"stepShare":1,"onSeat":true,"glides":false}}
+mark demo rail -> Substrates: travel 48 px over 46 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 7.13 px (14.8 %), leg 113 ms -> FAIL | hard cell 4: last step 48 against the median 0, 0 back step(s) -> FAIL
+mark demo rail -> Forms: travel 96 px over 73 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 25.45 px (26.5 %), leg 63 ms -> FAIL | hard cell 4: last step 96 against the median 0, 0 back step(s) -> FAIL
+mark w-std -> w-std-library: travel 0 px over 114 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 0 px (- %), leg 0 ms -> no travel | hard cell 4: last step null against the median 0, 0 back step(s) -> FAIL
+mark w-std -> w-std-marks: travel 48 px over 118 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 48 px (100.0 %), leg 7 ms -> FAIL | hard cell 4: last step 48 against the median 0, 0 back step(s) -> FAIL
+chromium rc=0
+reverted mark
+tree clean: 698 src files equal fd6dc77cc
+== done 2026-12-07 20:47:46

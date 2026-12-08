@@ -1,0 +1,18 @@
+== g2-clock [webkit] 2026-12-07 21:32:42 (load { 13.49 11.50 11.63 })
+plant up on 5594 (28 min)
+OK   g2-clock
+applied g2-clock - G-2: the loop's clock started at the trigger (the first frame advances 33 ms)
+-- webkit 21:32:46 (load { 13.53 11.54 11.64 })
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":108,"firstChange":234,"lastChange":1363,"screencast":null,"consoleErrors":0}
+webkit rc=0
+reverted g2-clock
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+-- judge8 chromium
+-- judge8 webkit
+p3-fold-pill-fine | wi8 | webkit | 1440-fine-light | load 13.53/13.65 | f13-f29 266ms | L 72px first 16% max 16% last 0.05px; R 72px first 16% max 16% last 0.04px | op60 0.24 | out 0px | FAIL: L from rest 16.0% > 8.6% at 21.0 ms; R from rest 16.0% > 8.6% at 21.0 ms
+p3-fold-pill-fine | wi8 | webkit | 1440-fine-light | load 13.53/13.65 | f60-f75 250ms | L 72px first 16% max 16% last 0.25px; R 72px first 16% max 16% last 0.25px | op60 0.24 | out 0px | FAIL: L from rest 16.0% > 6.6% at 18.0 ms; R from rest 16.0% > 6.6% at 18.0 ms; full fade lasts 64.3 ms interpolated (bound 66.7 ms); seat#0 fade lasts 64.3 ms interpolated (bound 66.7 ms); seat#1 fade lasts 64.3 ms interpolated (bound 66.7 ms); seat#2 fade lasts 64.3 ms interpolated (bound 66.7 ms) (+1)
+-- the WebKit row clock (RU-150)
+p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json           webkit   rows  108  interval median 17 p90 18 max 22 ms  load 13.53,13.65  VOID (over 12 ms)
+clock10: 1 cells, 1 void
+== done 2026-12-07 21:32:54

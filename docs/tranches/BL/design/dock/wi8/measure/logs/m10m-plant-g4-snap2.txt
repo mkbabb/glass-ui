@@ -1,0 +1,16 @@
+== g4-snap2 [chromium] 2026-12-07 20:51:29 (load { 7.49 11.94 14.64 })
+plant up on 5594 (52 min)
+OK   g4-snap2
+applied g4-snap2 - G-4 (the open seat changes in a scrolling run): the rest 9 px off its snap position
+-- chromium 20:51:33 (load { 7.49 11.94 14.64 })
+{"cell":"390-coarse-light","rows":"p3-seat-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":428,"firstChange":106.6,"lastChange":2668,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":424,"firstChange":71.5,"lastChange":2624.3,"screencast":null,"consoleErrors":0}
+chromium rc=0
+reverted g4-snap2
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p3-seat-coarse chromium 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":5,"largestPx":8,"plateMovePx":0,"viol":[]}]
+p3-seat-long-coarse chromium 390-coarse-light [{"mark":"neighbour","seatsMoved":10,"largestPx":9,"plateMovePx":0,"viol":["seat#0 step 100.0% > 7.4%","seat#0 last 8.99 px","seat#1 step 100.0% > 7.4%","seat#1 last 8.99 px","seat#2 step 100.0% > 7.4%","seat#2 last 8.99 px"]},{"mark":"far","seatsMoved":10,"largestPx":204,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":10,"largestPx":195,"plateMovePx":0,"viol":["seat#0 last 14.99 px","seat#1 last 14.99 px","seat#2 last 14.99 px","seat#3 last 14.99 px","seat#4 last 14.99 px","seat#5 last 14.99 px"]}]
+p3-seat-coarse | chromium | 390-coarse-light | curve 0 | held 0 | whole {"row":427,"fits":true,"whole":4,"of":5,"partial":[31],"absent":0,"ext":326,"over":17,"room":374,"offset":17,"focused":false} | touch true | openSeat 0 | FAIL: at open rest: row 306: a run that fits shows 4 of 5 seats whole (partial [31]) (+3 rests)
+p3-seat-long-coarse | chromium | 390-coarse-light | curve 0 | held 0 | whole {"row":423,"fits":false,"whole":6,"of":10,"partial":[],"absent":4,"ext":326,"over":202,"room":374,"offset":104,"focused":false} | touch true | openSeat 0 | FAIL: at open rest: row 114: a run that does not fit rests 326.0 px wide in a room of 374 (+3 rests)
+== done 2026-12-07 20:51:50

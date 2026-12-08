@@ -1,0 +1,25 @@
+== tip-g2-curve [webkit] 2026-12-07 21:32:54 (load { 12.88 11.47 11.62 })
+plant up on 5594 (29 min)
+-- webkit 21:32:58 (load { 12.88 11.47 11.62 })
+{"cell":"1440-fine-light","rows":"p9-tall-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":111,"firstChange":239,"lastChange":1414,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-dark","rows":"p9-tall-dark.wi8.webkit.1440-fine-dark.rows.json","strips":[],"frames":111,"firstChange":231,"lastChange":1426,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-swap-layers-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":158,"firstChange":220,"lastChange":2116,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-fold-flow-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":111,"firstChange":233,"lastChange":1425,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p3-fold-flow-fine | webkit | 1440-fine-light | curve 0.28 | held 0 | pass
+p3-swap-layers-fine | webkit | 1440-fine-light | curve 0.28 | held 0 | pass
+p9-tall-dark | webkit | 1440-fine-dark | curve 0.28 | held 0 | pass
+p9-tall-fine | webkit | 1440-fine-light | curve 0.28 | held 0 | pass
+p3-fold-flow-fine webkit 1440-fine-light: folded {"w":56,"h":56,"computed":28,"used":28,"halfCross":28,"short":0} open {"w":137.72,"h":108,"computed":28,"used":28,"halfCross":54,"short":26} taller than one row: open corner 28 px, half its cross 54 px, half one row 28 px
+p3-swap-layers-fine webkit 1440-fine-light: folded {"w":56,"h":56,"computed":28,"used":28,"halfCross":28,"short":0} open {"w":267.23,"h":108,"computed":28,"used":28,"halfCross":54,"short":26} taller than one row: open corner 28 px, half its cross 54 px, half one row 28 px
+p9-tall-dark webkit 1440-fine-dark: folded {"w":56,"h":56,"computed":28,"used":28,"halfCross":28,"short":0} open {"w":255.06,"h":108,"computed":28,"used":28,"halfCross":54,"short":26} taller than one row: open corner 28 px, half its cross 54 px, half one row 28 px
+p9-tall-fine webkit 1440-fine-light: folded {"w":56,"h":56,"computed":28,"used":28,"halfCross":28,"short":0} open {"w":255.06,"h":108,"computed":28,"used":28,"halfCross":54,"short":26} taller than one row: open corner 28 px, half its cross 54 px, half one row 28 px
+-- the WebKit row clock (RU-150)
+p3-fold-flow-fine.wi8.webkit.1440-fine-light.rows.json           webkit   rows  111  interval median 17 p90 18 max 26 ms  load 11.13,11.13  VOID (over 12 ms)
+p3-swap-layers-fine.wi8.webkit.1440-fine-light.rows.json         webkit   rows  158  interval median 17 p90 18 max 22 ms  load 11.67,11.13  VOID (over 12 ms)
+p9-tall-dark.wi8.webkit.1440-fine-dark.rows.json                 webkit   rows  111  interval median 17 p90 18 max 23 ms  load 11.67,11.67  VOID (over 12 ms)
+p9-tall-fine.wi8.webkit.1440-fine-light.rows.json                webkit   rows  111  interval median 17 p90 18 max 26 ms  load 12.25,12.25  VOID (over 12 ms)
+clock10: 4 cells, 4 void
+== done 2026-12-07 21:33:19

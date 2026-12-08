@@ -1,0 +1,13 @@
+== tip-g4-snap2 [chromium] 2026-12-07 20:51:10 (load { 7.38 12.23 14.80 })
+plant up on 5594 (51 min)
+-- chromium 20:51:15 (load { 7.51 12.18 14.77 })
+{"cell":"390-coarse-light","rows":"p3-seat-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":419,"firstChange":100.9,"lastChange":2623.8,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":408,"firstChange":70.6,"lastChange":2550.7,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p3-seat-coarse chromium 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]}]
+p3-seat-long-coarse chromium 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":10,"largestPx":204,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":10,"largestPx":204,"plateMovePx":0,"viol":[]}]
+p3-seat-coarse | chromium | 390-coarse-light | curve 2.55 | held 0 | whole {"row":418,"fits":true,"whole":4,"of":5,"partial":[31],"absent":0,"ext":326,"over":17,"room":374,"offset":0,"focused":false} | touch true | openSeat 0 | FAIL: content 2.55 px outside the plate's curve (seat#4 row 63 (rest)); at open rest: row 418: a run that fits shows 4 of 5 seats whole (partial [31])
+p3-seat-long-coarse | chromium | 390-coarse-light | curve 0.01 | held 0 | whole {"row":407,"fits":false,"whole":6,"of":10,"partial":[],"absent":4,"ext":326,"over":203,"room":374,"offset":0,"focused":false} | touch true | openSeat 0 | FAIL: at open rest: row 201: a run that does not fit rests 326.0 px wide in a room of 374 (+2 rests)
+== done 2026-12-07 20:51:29

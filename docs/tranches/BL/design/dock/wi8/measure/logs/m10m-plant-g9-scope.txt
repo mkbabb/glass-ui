@@ -1,0 +1,16 @@
+== g9-scope [chromium] 2026-12-07 20:10:18 (load { 15.65 21.59 20.17 })
+plant up on 5594 (10 min)
+OK   g9-scope
+applied g9-scope - G-9: the published progress write removed (the root's --dock-expand-t)
+-- chromium 20:10:23 (load { 15.65 21.59 20.17 })
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":237,"firstChange":250.7,"lastChange":1419.9,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p9-tiers-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":244,"firstChange":250.6,"lastChange":1426,"screencast":null,"consoleErrors":0}
+chromium rc=0
+reverted g9-scope
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+-- op9 chromium
+p3-fold-pill-fine chromium 1440-fine-light: sample interval 7.70 ms (237 rows) | op60 0.23 at summary f34, shortest fade 74.7 ms | op60 0.25 at full f144, shortest fade 73.8 ms | root --dock-expand-t: 237 rows, largest 60 Hz move 1.000 at 238 ms, travels 0.02-0.98 7.3, 9.6 ms -> root clause FAIL
+p9-tiers-fine chromium 1440-fine-light: sample interval 7.50 ms (244 rows) | op60 0.25 at summary f38, shortest fade 73.4 ms | op60 0.22 at full f145, shortest fade 75.0 ms | root --dock-expand-t: 244 rows, largest 60 Hz move 1.000 at 239 ms, travels 0.02-0.98 8.5, 8.9 ms -> root clause FAIL
+-- op9 webkit
+== done 2026-12-07 20:10:35

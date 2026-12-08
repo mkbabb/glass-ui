@@ -1,0 +1,25 @@
+== g3-hold [webkit] 2026-12-07 21:37:39 (load { 25.75 15.88 13.22 })
+plant up on 5594 (33 min)
+OK   g3-hold
+applied g3-hold - RU-104: a posture change mid-travel read 85 ms late (the plate goes on along its old travel), then turned
+-- webkit 21:37:43 (load { 26.33 16.17 13.34 })
+{"cell":"1440-fine-light","rows":"p3-rev-fold-25-ptr.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":125,"firstChange":225,"lastChange":1554,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-fold-50-ptr.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":133,"firstChange":221,"lastChange":1714,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-unfold-50-out.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":77,"firstChange":232,"lastChange":767,"screencast":null,"consoleErrors":0}
+webkit rc=0
+reverted g3-hold
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+-- judge8 chromium
+-- judge8 webkit
+p3-rev-fold-25-ptr | wi8 | webkit | 1440-fine-light | load 27.67/29.37 | f13-f30 276ms | L 72px first 2% max 15% last 0.03px; R 72px first 1.9% max 15% last 0.03px | op60 0.24 | out 0px | pass
+p3-rev-fold-25-ptr | wi8 | webkit | 1440-fine-light | load 27.67/29.37 | f62-f88 433ms | L 63.3px first 4.6% max 15.5% last 0.06px; R 63.3px first 4.6% max 15.5% last 0.06px | op60 0.22 | out 72px | FAIL: L reverses 99 ms after reverse-25 (bound 45 ms; 6 rows against 3, largest row gap 1.2 rows); R reverses 99 ms after reverse-25 (bound 45 ms; 6 rows against 3, largest row gap 1.2 rows); a region's clip is off its lane in 6 region-rows, up to 72.01 px (layers f70); content 72.0 px outside the plate (layers f70)
+p3-rev-fold-50-ptr | wi8 | webkit | 1440-fine-light | load 29.37/29.37 | f13-f30 276ms | L 72px first 5.7% max 15% last 0.05px; R 72px first 5.7% max 15% last 0.04px | op60 0.2 | out 0px | pass
+p3-rev-fold-50-ptr | wi8 | webkit | 1440-fine-light | load 29.37/29.37 | f63-f90 451ms | L 66.2px first 5.2% max 14% last 0.02px; R 66.2px first 5.2% max 14% last 0.01px | op60 0.25 | out 72px | FAIL: L reverses 83 ms after reverse-50 (bound 35 ms; 5 rows against 3, largest row gap 1.1 rows); R reverses 83 ms after reverse-50 (bound 35 ms; 5 rows against 3, largest row gap 1.1 rows); a region's clip is off its lane in 5 region-rows, up to 72.01 px (layers f71); content 72.0 px outside the plate (layers f71)
+p3-rev-unfold-50-out | wi8 | webkit | 1440-fine-light | load 30.7/30.7 | f14-f41 450ms | L 66.2px first 4.6% max 14.5% last 0.05px; R 66.2px first 4.6% max 14.5% last 0.04px | op60 0.24 | out 0px | FAIL: L reverses 70 ms after reverse-50 (bound 30 ms; 4 rows against 2, largest row gap 1.2 rows); R reverses 70 ms after reverse-50 (bound 30 ms; 4 rows against 2, largest row gap 1.2 rows); a region's clip is off its lane in 5 region-rows, up to 72.00 px (layers f20); a seat that meets its lane is hidden in 7 unit-rows (seat#1 f20 meets its lane by 25.8 px)
+-- the WebKit row clock (RU-150)
+p3-rev-fold-25-ptr.wi8.webkit.1440-fine-light.rows.json          webkit   rows  125  interval median 17 p90 20 max 25 ms  load 27.67,29.37  VOID (over 12 ms)
+p3-rev-fold-50-ptr.wi8.webkit.1440-fine-light.rows.json          webkit   rows  133  interval median 17 p90 20 max 35 ms  load 29.37,29.37  VOID (over 12 ms)
+p3-rev-unfold-50-out.wi8.webkit.1440-fine-light.rows.json        webkit   rows   77  interval median 17 p90 19 max 22 ms  load 30.7,30.7  VOID (over 12 ms)
+clock10: 3 cells, 3 void
+== done 2026-12-07 21:38:05

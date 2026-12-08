@@ -1,0 +1,41 @@
+== tip-g2-lane [webkit] 2026-12-07 21:33:45 (load { 11.27 11.18 11.50 })
+plant up on 5594 (30 min)
+-- webkit 21:33:49 (load { 11.27 11.18 11.50 })
+{"cell":"1440-fine-light","rows":"p9-persist-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":123,"firstChange":231,"lastChange":1629,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":288,"firstChange":217,"lastChange":4381,"screencast":null,"consoleErrors":0}
+m10m-plant-tip-g2-lane w-persist light webkit: 28 frames, t 1.0000 0.9503 0.8378 0.7014 0.5645 0.4395 0.3323 0.2443 0.1747 0.1213 0.0815 0.0526 ...
+webkit rc=0
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p3-region-fine.wi8.webkit.1440-fine-light.rows.json: 6 travels, GREEN
+  travel 1 frame 2 (row 14): layers: inner none | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 3 (row 15): layers: inner none | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 4 (row 16): layers: inner none | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 2 frame 2 (row 66): layers: inner none
+  travel 2 frame 3 (row 67): layers: inner none
+  travel 2 frame 4 (row 68): layers: inner none
+  travel 3 frame 2 (row 108): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 3 frame 3 (row 109): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 3 frame 4 (row 110): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 4 frame 2 (row 150): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 4 frame 3 (row 151): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 4 frame 4 (row 152): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 5 frame 2 (row 205): layers: inner none
+  travel 5 frame 3 (row 206): layers: inner none
+  travel 5 frame 4 (row 207): layers: inner none
+  travel 6 frame 2 (row 247): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 6 frame 3 (row 248): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 6 frame 4 (row 249): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+p9-persist-fine.wi8.webkit.1440-fine-light.rows.json: 2 travels, GREEN
+  travel 1 frame 2 (row 15): persistent: inner tr 0, br 0 | layers: inner tl 0, bl 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 3 (row 16): persistent: inner tr 0, br 0 | layers: inner tl 0, bl 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 4 (row 17): persistent: inner tr 0, br 0 | layers: inner tl 0, bl 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 2 frame 2 (row 76): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 3 (row 77): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 4 (row 78): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+lane10: 2 files, 0 RED
+-- the WebKit row clock (RU-150)
+p3-region-fine.wi8.webkit.1440-fine-light.rows.json              webkit   rows  288  interval median 17 p90 18 max 20 ms  load 10.76,10.06  VOID (over 12 ms)
+p9-persist-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  123  interval median 17 p90 18 max 22 ms  load 11,11  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-07 21:34:11

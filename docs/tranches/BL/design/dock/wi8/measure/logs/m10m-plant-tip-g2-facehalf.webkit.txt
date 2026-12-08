@@ -1,0 +1,29 @@
+== tip-g2-facehalf [webkit] 2026-12-08 00:34:39 (load { 8.57 11.90 13.95 })
+plant up on 5594 (5 min)
+-- webkit 00:34:43 (load { 8.04 11.74 13.88 })
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":124,"firstChange":248,"lastChange":1632,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-fold-rim-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":102,"firstChange":62,"lastChange":1261,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-fold-ctl-te-parent-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":103,"firstChange":68,"lastChange":1261,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+-- judge8 chromium
+p3-fold-ctl-te-parent-coarse | wi8 | chromium | 390-coarse-light | load 8.12/8.12 | f10-f46 269ms | L 156px first 1.3% max 7% last 0.17px | op60 0.24 | out 0px | pass
+p3-fold-ctl-te-parent-coarse | wi8 | chromium | 390-coarse-light | load 8.12/8.12 | f117-f153 267ms | L 156px first 1.3% max 6.6% last 0.21px | op60 0.24 | out 0px | pass
+p3-fold-pill-fine | wi8 | chromium | 1440-fine-light | load 8.31/8.31 | f34-f70 266ms | L 72px first 1.3% max 6.4% last 0.08px; R 72px first 1.3% max 6.4% last 0.08px | op60 0.23 | out 0px | pass
+p3-fold-pill-fine | wi8 | chromium | 1440-fine-light | load 8.31/8.31 | f140-f176 271ms | L 72px first 0.7% max 6.6% last 0.03px; R 72px first 0.7% max 6.6% last 0.03px | op60 0.24 | out 0px | pass
+p3-fold-rim-coarse | wi8 | chromium | 390-coarse-light | load 8.31/8.12 | f11-f47 271ms | L 78px first 1.5% max 6.8% last 0.05px; R 78px first 1.5% max 6.9% last 0.04px | op60 0.24 | out 0px | pass
+p3-fold-rim-coarse | wi8 | chromium | 390-coarse-light | load 8.31/8.12 | f121-f157 265ms | L 78px first 0.7% max 6.9% last 0.09px; R 78px first 0.7% max 6.9% last 0.1px | op60 0.25 | out 0px | pass
+-- judge8 webkit
+p3-fold-ctl-te-parent-coarse | wi8 | webkit | 390-coarse-light | load 8.2/8.74 | f4-f21 281ms | L 156px first 3.6% max 14.1% last 0.04px | op60 0.26 | out 0px | pass
+p3-fold-ctl-te-parent-coarse | wi8 | webkit | 390-coarse-light | load 8.2/8.74 | f54-f70 266ms | L 156px first 4.6% max 14.6% last 0.52px | op60 0.25 | out 0px | pass
+p3-fold-pill-fine | wi8 | webkit | 1440-fine-light | load 8.04/8.04 | f15-f31 265ms | L 72px first 4.6% max 13.9% last 0.23px; R 72px first 4.6% max 13.9% last 0.24px | op60 0.25 | out 0px | pass
+p3-fold-pill-fine | wi8 | webkit | 1440-fine-light | load 8.04/8.04 | f75-f91 266ms | L 72px first 4.6% max 13.9% last 0.23px; R 72px first 4.6% max 13.9% last 0.24px | op60 0.25 | out 0px | pass
+p3-fold-rim-coarse | wi8 | webkit | 390-coarse-light | load 8.2/8.2 | f4-f20 266ms | L 78px first 2.7% max 14.9% last 0.31px; R 78px first 2.7% max 14.9% last 0.31px | op60 0.22 | out 0px | pass
+p3-fold-rim-coarse | wi8 | webkit | 390-coarse-light | load 8.2/8.2 | f53-f69 268ms | L 78px first 6.3% max 14.7% last 0.22px; R 78px first 6.3% max 14.7% last 0.22px | op60 0.25 | out 0px | pass
+-- the WebKit row clock (RU-150)
+p3-fold-ctl-te-parent-coarse.wi8.webkit.390-coarse-light.rows.json webkit   rows  103  interval median 17 p90 18 max 19 ms  load 8.2,8.74  VOID (over 12 ms)
+p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json           webkit   rows  124  interval median 17 p90 18 max 19 ms  load 8.04,8.04  VOID (over 12 ms)
+p3-fold-rim-coarse.wi8.webkit.390-coarse-light.rows.json         webkit   rows  102  interval median 17 p90 19 max 20 ms  load 8.2,8.2  VOID (over 12 ms)
+clock10: 3 cells, 3 void
+== done 2026-12-08 00:34:59

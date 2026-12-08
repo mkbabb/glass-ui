@@ -1,9 +1,16 @@
-== g6-flow [chromium] 2026-12-07 19:34:43 (load { 27.81 22.52 18.25 })
-plant up on 5594 (1 min)
+== g6-flow [chromium] 2026-12-07 19:59:53 (load { 21.25 18.58 16.65 })
+plant up on 5594 (0 min)
 OK   g6-flow
 applied g6-flow - G-6: a name put in flow on hover (the hovered seat 24 px wider)
--- chromium 19:34:47 (load { 27.81 22.52 18.25 })
-[guarded] REFUSED: disk low (2026-12-07 19:34:36 free=31G (set below 40G; clears above 60G)): free your own worktrees, target/, node_modules/, dist/ and frame output per ~/.dev-logs/disk-watch/RULES.md, then retry
-chromium rc=75
-guard REFUSED
+-- chromium 19:59:57 (load { 21.25 18.58 16.65 })
+{"cell":"1440-fine-light","rows":"p3-hover-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":1257,"firstChange":242,"lastChange":9693.4,"screencast":null,"consoleErrors":0}
+{"cell":"390-fine-light","rows":"p4-hover-390.wi8.chromium.390-fine-light.rows.json","strips":[],"frames":1216,"firstChange":231.2,"lastChange":9211,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p4-hover-key.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":409,"firstChange":86.5,"lastChange":464.7,"screencast":null,"consoleErrors":0}
+chromium rc=0
 reverted g6-flow
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+FAIL p3-hover-fine.wi8.chromium.1440-fine-light.rows.json: rows 1097, largest box change 24.03 px (seat#1 row 1052), folded rows 0
+FAIL p4-hover-390.wi8.chromium.390-fine-light.rows.json: rows 1088, largest box change 24.00 px (seat#0 row 133), folded rows 0
+pass p4-hover-key.wi8.chromium.1440-fine-light.rows.json: rows 299, largest box change 0.00 px (-), folded rows 0
+== done 2026-12-07 20:00:35

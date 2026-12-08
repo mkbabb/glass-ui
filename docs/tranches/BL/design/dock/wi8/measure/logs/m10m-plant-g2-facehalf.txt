@@ -1,0 +1,21 @@
+== g2-facehalf [chromium] 2026-12-07 20:52:56 (load { 7.71 11.02 14.03 })
+plant up on 5594 (53 min)
+OK   g2-facehalf
+applied g2-facehalf - G-2/G-4 (RU-70): the content window halved, 0.55 to 0.275
+-- chromium 20:53:00 (load { 7.65 10.95 13.99 })
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":247,"firstChange":250.3,"lastChange":1412.3,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-fold-rim-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":223,"firstChange":91.4,"lastChange":1253.4,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-fold-ctl-te-parent-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":225,"firstChange":83.7,"lastChange":1267,"screencast":null,"consoleErrors"
+chromium rc=0
+reverted g2-facehalf
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+-- judge8 chromium
+p3-fold-ctl-te-parent-coarse | wi8 | chromium | 390-coarse-light | load 7.36/6.93 | f11-f48 270ms | L 156px first 0.1% max 7.1% last 0.01px | op60 0.44 | out 0px | FAIL: no face showing for 72 ms (9 rows; bound 17 ms); opacity 0.44 in 60 Hz at summary f15; summary fade lasts 45.5 ms interpolated (bound 66.7 ms)
+p3-fold-ctl-te-parent-coarse | wi8 | chromium | 390-coarse-light | load 7.36/6.93 | f121-f157 267ms | L 156px first 1.3% max 6.4% last 0.18px | op60 0.45 | out 0px | FAIL: no face showing for 75 ms (10 rows; bound 17 ms); opacity 0.45 in 60 Hz at full f125; full fade lasts 46.3 ms interpolated (bound 66.7 ms); seat#0 fade lasts 46.3 ms interpolated (bound 66.7 ms); seat#1 fade lasts 46.3 ms interpolated (bound 66.7 ms); seat#2 fade lasts 46.3 ms interpolated (bound 66.7 ms) (+1)
+p3-fold-pill-fine | wi8 | chromium | 1440-fine-light | load 7.65/7.36 | f32-f68 267ms | L 72px first 1.2% max 6.4% last 0.09px; R 72px first 1.2% max 6.4% last 0.1px | op60 0.43 | out 0px | FAIL: no face showing for 73 ms (10 rows; bound 17 ms); opacity 0.43 in 60 Hz at summary f35; summary fade lasts 46.4 ms interpolated (bound 66.7 ms)
+p3-fold-pill-fine | wi8 | chromium | 1440-fine-light | load 7.65/7.36 | f139-f175 267ms | L 72px first 1.3% max 6.8% last 0.09px; R 72px first 1.3% max 6.8% last 0.1px | op60 0.45 | out 0px | FAIL: no face showing for 75 ms (10 rows; bound 17 ms); opacity 0.45 in 60 Hz at full f143; full fade lasts 46.8 ms interpolated (bound 66.7 ms); seat#0 fade lasts 46.8 ms interpolated (bound 66.7 ms); seat#1 fade lasts 46.8 ms interpolated (bound 66.7 ms); seat#2 fade lasts 46.8 ms interpolated (bound 66.7 ms) (+1)
+p3-fold-rim-coarse | wi8 | chromium | 390-coarse-light | load 7.36/7.36 | f12-f47 265ms | L 78px first 1.2% max 7.5% last 0.17px; R 78px first 1.2% max 7.5% last 0.17px | op60 0.43 | out 0px | FAIL: no face showing for 67 ms (9 rows; bound 17 ms); opacity 0.43 in 60 Hz at summary f15; summary fade lasts 47 ms interpolated (bound 66.7 ms)
+p3-fold-rim-coarse | wi8 | chromium | 390-coarse-light | load 7.36/7.36 | f118-f154 267ms | L 78px first 1.3% max 6.4% last 0.09px; R 78px first 1.3% max 6.4% last 0.1px | op60 0.45 | out 0px | FAIL: no face showing for 75 ms (10 rows; bound 17 ms); opacity 0.45 in 60 Hz at full f122; full fade lasts 46.7 ms interpolated (bound 66.7 ms); seat#0 fade lasts 46.7 ms interpolated (bound 66.7 ms); seat#1 fade lasts 46.7 ms interpolated (bound 66.7 ms); seat#2 fade lasts 46.7 ms interpolated (bound 66.7 ms) (+1)
+-- judge8 webkit
+== done 2026-12-07 20:53:14

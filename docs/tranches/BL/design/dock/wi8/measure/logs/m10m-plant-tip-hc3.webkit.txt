@@ -1,0 +1,21 @@
+== tip-hc3 [webkit] 2026-12-08 00:31:47 (load { 17.29 14.39 15.11 })
+plant up on 5594 (2 min)
+-- webkit 00:31:51 (load { 16.39 14.25 15.06 })
+{"cell":"1440-fine-light","rows":"p10-edge-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":111,"firstChange":238,"lastChange":1426,"screencast":null,"consoleErrors":0}
+{"cell":"390-fine-light","rows":"p10-edge-390.wi8.webkit.390-fine-light.rows.json","strips":[],"frames":111,"firstChange":229,"lastChange":1403,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p10-edge-390 chromium 390-fine-light r30-r80: fixed edge first row 0 px, largest 83.5 px at r67 -> FAIL | r29 t235 root 206.0+56.0 plate 206.0+56.0 (rest) | r30 t243 root 122.5+223.0 plate 206.0+56.0 | r31 t251 root 122.5+223.0 plate 205.1+57.8 | r32 t257 root 122.5+223.0 plate 203.1+61.8 | r33 t267 root 122.5+223.0 plate 198.5+71.1
+p10-edge-390 chromium 390-fine-light r138-r187: fixed edge first row 0 px, largest 83.5 px at r174 -> FAIL | r137 t1034 root 122.5+223.0 plate 122.5+223.0 (rest) | r138 t1042 root 206.0+56.0 plate 122.5+223.0 | r139 t1049 root 206.0+56.0 plate 123.4+221.2 | r140 t1057 root 206.0+56.0 plate 125.9+216.2 | r141 t1066 root 206.0+56.0 plate 130.2+207.6
+p10-edge-390 webkit 390-fine-light r14-r36: fixed edge first row 0 px, largest 83.5 px at r31 -> FAIL | r13 t208 root 206.0+56.0 plate 206.0+56.0 (rest) | r14 t229 root 122.5+223.0 plate 206.0+56.0 | r15 t242 root 122.5+223.0 plate 203.4+61.3 | r16 t259 root 122.5+223.0 plate 194.6+78.8 | r17 t275 root 122.5+223.0 plate 183.9+100.3
+p10-edge-390 webkit 390-fine-light r62-r84: fixed edge first row 0 px, largest 83.5 px at r79 -> FAIL | r61 t1009 root 122.5+223.0 plate 122.5+223.0 (rest) | r62 t1025 root 206.0+56.0 plate 122.5+223.0 | r63 t1042 root 206.0+56.0 plate 126.8+214.4 | r64 t1060 root 206.0+56.0 plate 137.1+193.7 | r65 t1073 root 206.0+56.0 plate 146.1+175.9
+p10-edge-fine chromium 1440-fine-light r30-r79: fixed edge first row 0 px, largest 83.5 px at r66 -> FAIL | r29 t233 root 218.0+56.0 plate 218.0+56.0 (rest) | r30 t240 root 134.5+223.0 plate 218.0+56.0 | r31 t247 root 134.5+223.0 plate 217.2+57.8 | r32 t255 root 134.5+223.0 plate 214.7+62.7 | r33 t263 root 134.5+223.0 plate 210.7+70.6
+p10-edge-fine chromium 1440-fine-light r138-r186: fixed edge first row 0 px, largest 83.5 px at r174 -> FAIL | r137 t1034 root 134.5+223.0 plate 134.5+223.0 (rest) | r138 t1042 root 218.0+56.0 plate 134.5+223.0 | r139 t1051 root 218.0+56.0 plate 135.8+220.5 | r140 t1059 root 218.0+56.0 plate 138.7+214.8 | r141 t1066 root 218.0+56.0 plate 142.3+207.4
+p10-edge-fine webkit 1440-fine-light r14-r36: fixed edge first row 0 px, largest 83.5 px at r31 -> FAIL | r13 t215 root 224.0+56.0 plate 224.0+56.0 (rest) | r14 t237 root 140.5+223.0 plate 224.0+56.0 | r15 t248 root 140.5+223.0 plate 222.1+59.9 | r16 t266 root 140.5+223.0 plate 213.2+77.6 | r17 t282 root 140.5+223.0 plate 202.6+98.9
+p10-edge-fine webkit 1440-fine-light r63-r85: fixed edge first row 0 px, largest 83.5 px at r80 -> FAIL | r62 t1032 root 140.5+223.0 plate 140.5+223.0 (rest) | r63 t1049 root 224.0+56.0 plate 140.5+223.0 | r64 t1065 root 224.0+56.0 plate 144.4+215.3 | r65 t1080 root 224.0+56.0 plate 152.6+198.9 | r66 t1095 root 224.0+56.0 plate 162.6+178.7
+-- the WebKit row clock (RU-150)
+p10-edge-390.wi8.webkit.390-fine-light.rows.json                 webkit   rows  111  interval median 17 p90 18 max 21 ms  load 16.04,15.71  VOID (over 12 ms)
+p10-edge-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  111  interval median 17 p90 18 max 24 ms  load 16.04,16.04  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-08 00:32:03

@@ -1,0 +1,10 @@
+== g13-trigseat [chromium] 2026-12-07 20:16:57 (load { 16.39 17.70 18.77 })
+plant up on 5594 (17 min)
+OK   g13-trigseat
+applied g13-trigseat - step 7: a DockTrigger in a run no longer takes the run's seat height and padding
+-- chromium 20:17:01 (load { 16.28 17.65 18.75 })
+{"engine":"chromium","tag":"m10m-g13-trigseat","pass":false,"trig":{"1440 fine":{"trigger":[54.19,30.41],"seat":[40,40],"padInline":12,"tabPad":12,"pass":false},"390 coarse":{"trigger":[49.77,28],"seat":[44,44],"padInline":12,"tabPad":12,"pass":false}},"bad":["trig 1440 fine: {\"trigger\":[54.19,30.41],\"seat\":[40,40],\"padInline\":12,\"tabPad\":12,\"pass\":false}","trig 390 coarse: {\"trigger\":[49.77,28],\"seat\":[44,44],\"padInline\":12,\"tabPad\":12,\"pass\":false}"]}
+chromium rc=0
+reverted g13-trigseat
+tree clean: 698 src files equal fd6dc77cc
+== done 2026-12-07 20:17:20

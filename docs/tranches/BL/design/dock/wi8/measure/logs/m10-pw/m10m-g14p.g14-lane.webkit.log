@@ -1,0 +1,588 @@
+== m10m-g14p [g14-lane] webkit m10-g14.config.ts webkit,webkit-touch release-11-0-2.spec.ts:1605  2026-12-08 00:36:00 load { 6.36 10.49 13.23 }
+plant up on 5594 (7 min)
+applied g14-lane - G-14 lane: no region is clipped to its lane while a travel runs
+
+Running 8 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 1440 (11.4s)
+  ✘  2 [webkit] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 390 (11.4s)
+  ✘  3 [webkit] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 1440 (11.4s)
+  ✘  4 [webkit] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 390 (11.4s)
+  ✘  5 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 1440 (11.4s)
+  ✘  6 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 390 (11.4s)
+  ✘  7 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 1440 (11.4s)
+  ✘  8 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 390 (11.4s)
+
+
+  1) [webkit] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 1440 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 56
+
+    - Array []
+    + Array [
+    +   "light expand frame 8: Volume 86.1 px outside at opacity 0.12",
+    +   "light expand frame 8: Inside 134.1 px outside at opacity 0.12",
+    +   "light expand frame 8: Settings 182.1 px outside at opacity 0.12",
+    +   "light expand frame 9: Volume 40.5 px outside at opacity 0.33",
+    +   "light expand frame 9: Inside 88.5 px outside at opacity 0.33",
+    +   "light expand frame 9: Settings 136.5 px outside at opacity 0.33",
+    +   "light expand frame 10: Volume 2.6 px outside at opacity 0.51",
+    +   "light expand frame 10: Inside 50.6 px outside at opacity 0.51",
+    +   "light expand frame 10: Settings 98.6 px outside at opacity 0.51",
+    +   "light expand frame 11: Inside 22.0 px outside at opacity 0.64",
+    +   "light expand frame 11: Settings 70.0 px outside at opacity 0.64",
+    +   "light expand frame 12: Settings 46.4 px outside at opacity 0.75",
+    +   "light expand frame 13: Settings 29.6 px outside at opacity 0.83",
+    +   "light expand frame 14: Settings 17.1 px outside at opacity 0.88",
+    +   "light expand frame 15: Settings 6.7 px outside at opacity 0.93",
+    +   "light expand frame 16: Settings 0.8 px outside at opacity 0.96",
+    +   "light collapse frame 3: Home 1.0 px outside at opacity 0.92",
+    +   "light collapse frame 3: Settings 1.0 px outside at opacity 0.92",
+    +   "light collapse frame 4: Home 23.3 px outside at opacity 0.71",
+    +   "light collapse frame 4: Settings 23.3 px outside at opacity 0.71",
+    +   "light collapse frame 5: Home 50.5 px outside at opacity 0.46",
+    +   "light collapse frame 5: Search 2.5 px outside at opacity 0.46",
+    +   "light collapse frame 5: Inside 2.5 px outside at opacity 0.46",
+    +   "light collapse frame 5: Settings 50.5 px outside at opacity 0.46",
+    +   "light collapse frame 6: Home 79.4 px outside at opacity 0.19",
+    +   "light collapse frame 6: Search 31.4 px outside at opacity 0.19",
+    +   "light collapse frame 6: Inside 31.4 px outside at opacity 0.19",
+    +   "light collapse frame 6: Settings 79.4 px outside at opacity 0.19",
+    +   "dark expand frame 7: Volume 69.2 px outside at opacity 0.20",
+    +   "dark expand frame 7: Inside 117.2 px outside at opacity 0.20",
+    +   "dark expand frame 7: Settings 165.2 px outside at opacity 0.20",
+    +   "dark expand frame 8: Volume 28.5 px outside at opacity 0.39",
+    +   "dark expand frame 8: Inside 76.5 px outside at opacity 0.39",
+    +   "dark expand frame 8: Settings 124.5 px outside at opacity 0.39",
+    +   "dark expand frame 9: Inside 41.0 px outside at opacity 0.55",
+    +   "dark expand frame 9: Settings 89.0 px outside at opacity 0.55",
+    +   "dark expand frame 10: Inside 11.5 px outside at opacity 0.69",
+    +   "dark expand frame 10: Settings 59.5 px outside at opacity 0.69",
+    +   "dark expand frame 11: Settings 40.6 px outside at opacity 0.77",
+    +   "dark expand frame 12: Settings 22.9 px outside at opacity 0.86",
+    +   "dark expand frame 13: Settings 12.8 px outside at opacity 0.90",
+    +   "dark expand frame 14: Settings 4.6 px outside at opacity 0.94",
+    +   "dark collapse frame 3: Home 4.3 px outside at opacity 0.89",
+    +   "dark collapse frame 3: Settings 4.3 px outside at opacity 0.89",
+    +   "dark collapse frame 4: Home 23.3 px outside at opacity 0.71",
+    +   "dark collapse frame 4: Settings 23.3 px outside at opacity 0.71",
+    +   "dark collapse frame 5: Home 50.5 px outside at opacity 0.46",
+    +   "dark collapse frame 5: Search 2.5 px outside at opacity 0.46",
+    +   "dark collapse frame 5: Inside 2.5 px outside at opacity 0.46",
+    +   "dark collapse frame 5: Settings 50.5 px outside at opacity 0.46",
+    +   "dark collapse frame 6: Home 79.4 px outside at opacity 0.19",
+    +   "dark collapse frame 6: Search 31.4 px outside at opacity 0.19",
+    +   "dark collapse frame 6: Inside 31.4 px outside at opacity 0.19",
+    +   "dark collapse frame 6: Settings 79.4 px outside at opacity 0.19",
+    + ]
+
+      1639 |             }
+      1640 |             info.annotations.push({ type: "fold", description: JSON.stringify({ worst, fails: fails.slice(0, 20), reloads: reloads.count }) });
+    > 1641 |             expect(fails).toEqual([]);
+           |                           ^
+      1642 |         });
+      1643 |     }
+      1644 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts:1641:27
+
+    Error Context: .pw-out/release-11-0-2-fold-·-a-ho-0d7ee-the-fold-and-unfold-at-1440-webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 390 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 48
+
+    - Array []
+    + Array [
+    +   "light expand frame 8: Volume 101.6 px outside at opacity 0.20",
+    +   "light expand frame 8: Inside 143.6 px outside at opacity 0.20",
+    +   "light expand frame 9: Volume 65.0 px outside at opacity 0.40",
+    +   "light expand frame 9: Inside 107.0 px outside at opacity 0.40",
+    +   "light expand frame 10: Volume 35.1 px outside at opacity 0.56",
+    +   "light expand frame 10: Inside 77.1 px outside at opacity 0.56",
+    +   "light expand frame 11: Volume 12.8 px outside at opacity 0.68",
+    +   "light expand frame 11: Inside 54.8 px outside at opacity 0.68",
+    +   "light expand frame 12: Inside 36.5 px outside at opacity 0.78",
+    +   "light expand frame 13: Inside 23.0 px outside at opacity 0.85",
+    +   "light expand frame 14: Inside 13.7 px outside at opacity 0.90",
+    +   "light expand frame 15: Inside 6.8 px outside at opacity 0.94",
+    +   "light expand frame 16: Inside 1.6 px outside at opacity 0.97",
+    +   "light collapse frame 3: Inside 1.3 px outside at opacity 0.94",
+    +   "light collapse frame 4: Home 13.6 px outside at opacity 0.76",
+    +   "light collapse frame 4: Inside 17.6 px outside at opacity 0.76",
+    +   "light collapse frame 5: Home 37.7 px outside at opacity 0.50",
+    +   "light collapse frame 5: Inside 41.7 px outside at opacity 0.50",
+    +   "light collapse frame 6: Home 59.8 px outside at opacity 0.26",
+    +   "light collapse frame 6: Search 11.8 px outside at opacity 0.26",
+    +   "light collapse frame 6: Volume 21.8 px outside at opacity 0.26",
+    +   "light collapse frame 6: Inside 63.8 px outside at opacity 0.26",
+    +   "dark expand frame 7: Volume 101.6 px outside at opacity 0.20",
+    +   "dark expand frame 7: Inside 143.6 px outside at opacity 0.20",
+    +   "dark expand frame 8: Volume 65.0 px outside at opacity 0.40",
+    +   "dark expand frame 8: Inside 107.0 px outside at opacity 0.40",
+    +   "dark expand frame 9: Volume 36.6 px outside at opacity 0.55",
+    +   "dark expand frame 9: Inside 78.6 px outside at opacity 0.55",
+    +   "dark expand frame 10: Volume 11.5 px outside at opacity 0.69",
+    +   "dark expand frame 10: Inside 53.5 px outside at opacity 0.69",
+    +   "dark expand frame 11: Inside 37.4 px outside at opacity 0.77",
+    +   "dark expand frame 12: Inside 23.0 px outside at opacity 0.85",
+    +   "dark expand frame 13: Inside 13.7 px outside at opacity 0.90",
+    +   "dark expand frame 14: Inside 6.8 px outside at opacity 0.94",
+    +   "dark expand frame 15: Inside 2.3 px outside at opacity 0.97",
+    +   "dark collapse frame 3: Home 1.5 px outside at opacity 0.90",
+    +   "dark collapse frame 3: Inside 5.5 px outside at opacity 0.90",
+    +   "dark collapse frame 4: Home 20.0 px outside at opacity 0.70",
+    +   "dark collapse frame 4: Inside 24.0 px outside at opacity 0.70",
+    +   "dark collapse frame 5: Home 43.3 px outside at opacity 0.44",
+    +   "dark collapse frame 5: Volume 5.3 px outside at opacity 0.44",
+    +   "dark collapse frame 5: Inside 47.3 px outside at opacity 0.44",
+    +   "dark collapse frame 6: Home 65.2 px outside at opacity 0.20",
+    +   "dark collapse frame 6: Search 17.2 px outside at opacity 0.20",
+    +   "dark collapse frame 6: Volume 27.2 px outside at opacity 0.20",
+    +   "dark collapse frame 6: Inside 69.2 px outside at opacity 0.20",
+    + ]
+
+      1639 |             }
+      1640 |             info.annotations.push({ type: "fold", description: JSON.stringify({ worst, fails: fails.slice(0, 20), reloads: reloads.count }) });
+    > 1641 |             expect(fails).toEqual([]);
+           |                           ^
+      1642 |         });
+      1643 |     }
+      1644 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts:1641:27
+
+    Error Context: .pw-out/release-11-0-2-fold-·-a-ho-7d265--the-fold-and-unfold-at-390-webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 1440 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 48
+
+    - Array []
+    + Array [
+    +   "light expand frame 8: Volume 65.2 px outside at opacity 0.20",
+    +   "light expand frame 8: Inside 113.2 px outside at opacity 0.20",
+    +   "light expand frame 8: Settings 161.2 px outside at opacity 0.20",
+    +   "light expand frame 9: Volume 22.2 px outside at opacity 0.40",
+    +   "light expand frame 9: Inside 70.2 px outside at opacity 0.40",
+    +   "light expand frame 9: Settings 118.2 px outside at opacity 0.40",
+    +   "light expand frame 10: Inside 33.3 px outside at opacity 0.57",
+    +   "light expand frame 10: Settings 81.3 px outside at opacity 0.57",
+    +   "light expand frame 11: Inside 9.0 px outside at opacity 0.68",
+    +   "light expand frame 11: Settings 57.0 px outside at opacity 0.68",
+    +   "light expand frame 12: Settings 37.8 px outside at opacity 0.77",
+    +   "light expand frame 13: Settings 19.7 px outside at opacity 0.85",
+    +   "light expand frame 14: Settings 8.8 px outside at opacity 0.90",
+    +   "light expand frame 15: Settings 1.0 px outside at opacity 0.94",
+    +   "light collapse frame 4: Home 22.4 px outside at opacity 0.68",
+    +   "light collapse frame 4: Settings 22.4 px outside at opacity 0.68",
+    +   "light collapse frame 5: Home 51.4 px outside at opacity 0.41",
+    +   "light collapse frame 5: Search 3.4 px outside at opacity 0.41",
+    +   "light collapse frame 5: Inside 3.4 px outside at opacity 0.41",
+    +   "light collapse frame 5: Settings 51.4 px outside at opacity 0.41",
+    +   "light collapse frame 6: Home 75.4 px outside at opacity 0.19",
+    +   "light collapse frame 6: Search 27.4 px outside at opacity 0.19",
+    +   "light collapse frame 6: Inside 27.4 px outside at opacity 0.19",
+    +   "light collapse frame 6: Settings 75.4 px outside at opacity 0.19",
+    +   "dark expand frame 7: Volume 73.5 px outside at opacity 0.16",
+    +   "dark expand frame 7: Inside 121.5 px outside at opacity 0.16",
+    +   "dark expand frame 7: Settings 169.5 px outside at opacity 0.16",
+    +   "dark expand frame 8: Volume 29.3 px outside at opacity 0.36",
+    +   "dark expand frame 8: Inside 77.3 px outside at opacity 0.36",
+    +   "dark expand frame 8: Settings 125.3 px outside at opacity 0.36",
+    +   "dark expand frame 9: Inside 42.7 px outside at opacity 0.52",
+    +   "dark expand frame 9: Settings 90.7 px outside at opacity 0.52",
+    +   "dark expand frame 10: Inside 16.5 px outside at opacity 0.65",
+    +   "dark expand frame 10: Settings 64.5 px outside at opacity 0.65",
+    +   "dark expand frame 11: Settings 38.9 px outside at opacity 0.76",
+    +   "dark expand frame 12: Settings 23.0 px outside at opacity 0.84",
+    +   "dark expand frame 13: Settings 10.6 px outside at opacity 0.90",
+    +   "dark expand frame 14: Settings 2.3 px outside at opacity 0.93",
+    +   "dark collapse frame 4: Home 19.3 px outside at opacity 0.71",
+    +   "dark collapse frame 4: Settings 19.3 px outside at opacity 0.71",
+    +   "dark collapse frame 5: Home 46.5 px outside at opacity 0.46",
+    +   "dark collapse frame 5: Settings 46.5 px outside at opacity 0.46",
+    +   "dark collapse frame 6: Home 72.3 px outside at opacity 0.22",
+    +   "dark collapse frame 6: Search 24.3 px outside at opacity 0.22",
+    +   "dark collapse frame 6: Inside 24.3 px outside at opacity 0.22",
+    +   "dark collapse frame 6: Settings 72.3 px outside at opacity 0.22",
+    + ]
+
+      1639 |             }
+      1640 |             info.annotations.push({ type: "fold", description: JSON.stringify({ worst, fails: fails.slice(0, 20), reloads: reloads.count }) });
+    > 1641 |             expect(fails).toEqual([]);
+           |                           ^
+      1642 |         });
+      1643 |     }
+      1644 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts:1641:27
+
+    Error Context: .pw-out/release-11-0-2-fold-·-a-ve-ac079-the-fold-and-unfold-at-1440-webkit/error-context.md
+
+  4) [webkit] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 390 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 49
+
+    - Array []
+    + Array [
+    +   "light expand frame 7: Volume 103.0 px outside at opacity 0.02",
+    +   "light expand frame 7: Inside 151.0 px outside at opacity 0.02",
+    +   "light expand frame 7: Settings 199.0 px outside at opacity 0.02",
+    +   "light expand frame 8: Volume 57.0 px outside at opacity 0.23",
+    +   "light expand frame 8: Inside 105.0 px outside at opacity 0.23",
+    +   "light expand frame 8: Settings 153.0 px outside at opacity 0.23",
+    +   "light expand frame 9: Volume 17.7 px outside at opacity 0.42",
+    +   "light expand frame 9: Inside 65.7 px outside at opacity 0.42",
+    +   "light expand frame 9: Settings 113.7 px outside at opacity 0.42",
+    +   "light expand frame 10: Inside 28.0 px outside at opacity 0.59",
+    +   "light expand frame 10: Settings 76.0 px outside at opacity 0.59",
+    +   "light expand frame 11: Inside 7.5 px outside at opacity 0.69",
+    +   "light expand frame 11: Settings 55.5 px outside at opacity 0.69",
+    +   "light expand frame 12: Settings 32.4 px outside at opacity 0.79",
+    +   "light expand frame 13: Settings 18.1 px outside at opacity 0.86",
+    +   "light expand frame 14: Settings 7.1 px outside at opacity 0.91",
+    +   "light collapse frame 4: Home 19.3 px outside at opacity 0.71",
+    +   "light collapse frame 4: Settings 19.3 px outside at opacity 0.71",
+    +   "light collapse frame 5: Home 44.9 px outside at opacity 0.47",
+    +   "light collapse frame 5: Settings 44.9 px outside at opacity 0.47",
+    +   "light collapse frame 6: Home 73.9 px outside at opacity 0.20",
+    +   "light collapse frame 6: Search 25.9 px outside at opacity 0.20",
+    +   "light collapse frame 6: Inside 25.9 px outside at opacity 0.20",
+    +   "light collapse frame 6: Settings 73.9 px outside at opacity 0.20",
+    +   "dark expand frame 7: Volume 82.1 px outside at opacity 0.12",
+    +   "dark expand frame 7: Inside 130.1 px outside at opacity 0.12",
+    +   "dark expand frame 7: Settings 178.1 px outside at opacity 0.12",
+    +   "dark expand frame 8: Volume 39.0 px outside at opacity 0.32",
+    +   "dark expand frame 8: Inside 87.0 px outside at opacity 0.32",
+    +   "dark expand frame 8: Settings 135.0 px outside at opacity 0.32",
+    +   "dark expand frame 9: Volume 0.7 px outside at opacity 0.50",
+    +   "dark expand frame 9: Inside 48.7 px outside at opacity 0.50",
+    +   "dark expand frame 9: Settings 96.7 px outside at opacity 0.50",
+    +   "dark expand frame 10: Inside 19.6 px outside at opacity 0.63",
+    +   "dark expand frame 10: Settings 67.6 px outside at opacity 0.63",
+    +   "dark expand frame 11: Settings 43.6 px outside at opacity 0.74",
+    +   "dark expand frame 12: Settings 25.6 px outside at opacity 0.83",
+    +   "dark expand frame 13: Settings 13.1 px outside at opacity 0.88",
+    +   "dark expand frame 14: Settings 3.6 px outside at opacity 0.93",
+    +   "dark collapse frame 4: Home 19.3 px outside at opacity 0.71",
+    +   "dark collapse frame 4: Settings 19.3 px outside at opacity 0.71",
+    +   "dark collapse frame 5: Home 46.5 px outside at opacity 0.46",
+    +   "dark collapse frame 5: Settings 46.5 px outside at opacity 0.46",
+    +   "dark collapse frame 6: Home 75.4 px outside at opacity 0.19",
+    +   "dark collapse frame 6: Search 27.4 px outside at opacity 0.19",
+    +   "dark collapse frame 6: Inside 27.4 px outside at opacity 0.19",
+    +   "dark collapse frame 6: Settings 75.4 px outside at opacity 0.19",
+    + ]
+
+      1639 |             }
+      1640 |             info.annotations.push({ type: "fold", description: JSON.stringify({ worst, fails: fails.slice(0, 20), reloads: reloads.count }) });
+    > 1641 |             expect(fails).toEqual([]);
+           |                           ^
+      1642 |         });
+      1643 |     }
+      1644 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts:1641:27
+
+    Error Context: .pw-out/release-11-0-2-fold-·-a-ve-9814d--the-fold-and-unfold-at-390-webkit/error-context.md
+
+  5) [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 1440 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 52
+
+    - Array []
+    + Array [
+    +   "light expand frame 7: Volume 107.3 px outside at opacity 0.02",
+    +   "light expand frame 7: Inside 155.3 px outside at opacity 0.02",
+    +   "light expand frame 7: Settings 207.3 px outside at opacity 0.02",
+    +   "light expand frame 8: Volume 60.4 px outside at opacity 0.23",
+    +   "light expand frame 8: Inside 108.4 px outside at opacity 0.23",
+    +   "light expand frame 8: Settings 160.4 px outside at opacity 0.23",
+    +   "light expand frame 9: Volume 18.0 px outside at opacity 0.43",
+    +   "light expand frame 9: Inside 66.0 px outside at opacity 0.43",
+    +   "light expand frame 9: Settings 118.0 px outside at opacity 0.43",
+    +   "light expand frame 10: Inside 31.6 px outside at opacity 0.58",
+    +   "light expand frame 10: Settings 83.6 px outside at opacity 0.58",
+    +   "light expand frame 11: Inside 4.7 px outside at opacity 0.71",
+    +   "light expand frame 11: Settings 56.7 px outside at opacity 0.71",
+    +   "light expand frame 12: Settings 37.3 px outside at opacity 0.79",
+    +   "light expand frame 13: Settings 22.0 px outside at opacity 0.86",
+    +   "light expand frame 14: Settings 11.5 px outside at opacity 0.91",
+    +   "light expand frame 15: Settings 3.7 px outside at opacity 0.95",
+    +   "light collapse frame 4: Home 25.5 px outside at opacity 0.70",
+    +   "light collapse frame 4: Settings 25.5 px outside at opacity 0.70",
+    +   "light collapse frame 5: Home 51.7 px outside at opacity 0.46",
+    +   "light collapse frame 5: Settings 51.7 px outside at opacity 0.46",
+    +   "light collapse frame 6: Home 79.6 px outside at opacity 0.20",
+    +   "light collapse frame 6: Search 27.6 px outside at opacity 0.20",
+    +   "light collapse frame 6: Inside 27.6 px outside at opacity 0.20",
+    +   "light collapse frame 6: Settings 79.6 px outside at opacity 0.20",
+    +   "dark expand frame 7: Volume 83.1 px outside at opacity 0.13",
+    +   "dark expand frame 7: Inside 131.1 px outside at opacity 0.13",
+    +   "dark expand frame 7: Settings 183.1 px outside at opacity 0.13",
+    +   "dark expand frame 8: Volume 39.4 px outside at opacity 0.33",
+    +   "dark expand frame 8: Inside 87.4 px outside at opacity 0.33",
+    +   "dark expand frame 8: Settings 139.4 px outside at opacity 0.33",
+    +   "dark expand frame 9: Inside 46.8 px outside at opacity 0.51",
+    +   "dark expand frame 9: Settings 98.8 px outside at opacity 0.51",
+    +   "dark expand frame 10: Inside 18.0 px outside at opacity 0.65",
+    +   "dark expand frame 10: Settings 70.0 px outside at opacity 0.65",
+    +   "dark expand frame 11: Settings 47.5 px outside at opacity 0.75",
+    +   "dark expand frame 12: Settings 29.5 px outside at opacity 0.83",
+    +   "dark expand frame 13: Settings 16.3 px outside at opacity 0.89",
+    +   "dark expand frame 14: Settings 7.0 px outside at opacity 0.93",
+    +   "dark expand frame 15: Settings 1.0 px outside at opacity 0.96",
+    +   "dark collapse frame 3: Home 1.2 px outside at opacity 0.92",
+    +   "dark collapse frame 3: Settings 1.2 px outside at opacity 0.92",
+    +   "dark collapse frame 4: Home 22.4 px outside at opacity 0.72",
+    +   "dark collapse frame 4: Settings 22.4 px outside at opacity 0.72",
+    +   "dark collapse frame 5: Home 50.0 px outside at opacity 0.47",
+    +   "dark collapse frame 5: Settings 50.0 px outside at opacity 0.47",
+    +   "dark collapse frame 6: Home 81.2 px outside at opacity 0.19",
+    +   "dark collapse frame 6: Search 29.2 px outside at opacity 0.19",
+    +   "dark collapse frame 6: Inside 29.2 px outside at opacity 0.19",
+    +   "dark collapse frame 6: Settings 81.2 px outside at opacity 0.19",
+    + ]
+
+      1639 |             }
+      1640 |             info.annotations.push({ type: "fold", description: JSON.stringify({ worst, fails: fails.slice(0, 20), reloads: reloads.count }) });
+    > 1641 |             expect(fails).toEqual([]);
+           |                           ^
+      1642 |         });
+      1643 |     }
+      1644 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts:1641:27
+
+    Error Context: .pw-out/release-11-0-2-fold-·-a-ho-0d7ee-the-fold-and-unfold-at-1440-webkit-touch/error-context.md
+
+  6) [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 390 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 54
+
+    - Array []
+    + Array [
+    +   "light expand frame 8: Volume 112.5 px outside at opacity 0.17",
+    +   "light expand frame 8: Inside 146.5 px outside at opacity 0.17",
+    +   "light expand frame 9: Volume 75.5 px outside at opacity 0.37",
+    +   "light expand frame 9: Inside 109.5 px outside at opacity 0.37",
+    +   "light expand frame 10: Volume 46.8 px outside at opacity 0.53",
+    +   "light expand frame 10: Inside 80.8 px outside at opacity 0.53",
+    +   "light expand frame 11: Volume 20.0 px outside at opacity 0.68",
+    +   "light expand frame 11: Inside 54.0 px outside at opacity 0.68",
+    +   "light expand frame 12: Volume 3.9 px outside at opacity 0.77",
+    +   "light expand frame 12: Inside 37.9 px outside at opacity 0.77",
+    +   "light expand frame 13: Inside 24.0 px outside at opacity 0.85",
+    +   "light expand frame 14: Inside 14.5 px outside at opacity 0.90",
+    +   "light expand frame 15: Inside 7.3 px outside at opacity 0.94",
+    +   "light expand frame 16: Inside 2.4 px outside at opacity 0.96",
+    +   "light collapse frame 3: Inside 4.5 px outside at opacity 0.91",
+    +   "light collapse frame 4: Home 19.6 px outside at opacity 0.70",
+    +   "light collapse frame 4: Inside 23.6 px outside at opacity 0.70",
+    +   "light collapse frame 5: Home 42.7 px outside at opacity 0.44",
+    +   "light collapse frame 5: Volume 12.7 px outside at opacity 0.44",
+    +   "light collapse frame 5: Inside 46.7 px outside at opacity 0.44",
+    +   "light collapse frame 6: Home 65.6 px outside at opacity 0.19",
+    +   "light collapse frame 6: Search 13.6 px outside at opacity 0.19",
+    +   "light collapse frame 6: Volume 35.6 px outside at opacity 0.19",
+    +   "light collapse frame 6: Inside 69.6 px outside at opacity 0.19",
+    +   "light collapse frame 7: Home 80.6 px outside at opacity 0.02",
+    +   "light collapse frame 7: Search 28.6 px outside at opacity 0.02",
+    +   "light collapse frame 7: Volume 50.6 px outside at opacity 0.02",
+    +   "light collapse frame 7: Inside 84.6 px outside at opacity 0.02",
+    +   "dark expand frame 7: Volume 105.5 px outside at opacity 0.21",
+    +   "dark expand frame 7: Inside 139.5 px outside at opacity 0.21",
+    +   "dark expand frame 8: Volume 69.7 px outside at opacity 0.41",
+    +   "dark expand frame 8: Inside 103.7 px outside at opacity 0.41",
+    +   "dark expand frame 9: Volume 42.1 px outside at opacity 0.56",
+    +   "dark expand frame 9: Inside 76.1 px outside at opacity 0.56",
+    +   "dark expand frame 10: Volume 18.8 px outside at opacity 0.69",
+    +   "dark expand frame 10: Inside 52.8 px outside at opacity 0.69",
+    +   "dark expand frame 11: Volume 2.0 px outside at opacity 0.78",
+    +   "dark expand frame 11: Inside 36.0 px outside at opacity 0.78",
+    +   "dark expand frame 12: Inside 22.7 px outside at opacity 0.85",
+    +   "dark expand frame 13: Inside 12.1 px outside at opacity 0.91",
+    +   "dark expand frame 14: Inside 6.3 px outside at opacity 0.94",
+    +   "dark expand frame 15: Inside 2.0 px outside at opacity 0.97",
+    +   "dark collapse frame 3: Inside 4.5 px outside at opacity 0.91",
+    +   "dark collapse frame 4: Home 18.3 px outside at opacity 0.71",
+    +   "dark collapse frame 4: Inside 22.3 px outside at opacity 0.71",
+    +   "dark collapse frame 5: Home 41.3 px outside at opacity 0.46",
+    +   "dark collapse frame 5: Volume 11.3 px outside at opacity 0.46",
+    +   "dark collapse frame 5: Inside 45.3 px outside at opacity 0.46",
+    +   "dark collapse frame 6: Home 64.3 px outside at opacity 0.20",
+    +   "dark collapse frame 6: Search 12.3 px outside at opacity 0.20",
+    +   "dark collapse frame 6: Volume 34.3 px outside at opacity 0.20",
+    +   "dark collapse frame 6: Inside 68.3 px outside at opacity 0.20",
+    + ]
+
+      1639 |             }
+      1640 |             info.annotations.push({ type: "fold", description: JSON.stringify({ worst, fails: fails.slice(0, 20), reloads: reloads.count }) });
+    > 1641 |             expect(fails).toEqual([]);
+           |                           ^
+      1642 |         });
+      1643 |     }
+      1644 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts:1641:27
+
+    Error Context: .pw-out/release-11-0-2-fold-·-a-ho-7d265--the-fold-and-unfold-at-390-webkit-touch/error-context.md
+
+  7) [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 1440 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 46
+
+    - Array []
+    + Array [
+    +   "light expand frame 8: Volume 64.7 px outside at opacity 0.20",
+    +   "light expand frame 8: Inside 112.7 px outside at opacity 0.20",
+    +   "light expand frame 8: Settings 164.7 px outside at opacity 0.20",
+    +   "light expand frame 9: Volume 20.9 px outside at opacity 0.40",
+    +   "light expand frame 9: Inside 68.9 px outside at opacity 0.40",
+    +   "light expand frame 9: Settings 120.9 px outside at opacity 0.40",
+    +   "light expand frame 10: Inside 33.1 px outside at opacity 0.56",
+    +   "light expand frame 10: Settings 85.1 px outside at opacity 0.56",
+    +   "light expand frame 11: Inside 6.4 px outside at opacity 0.68",
+    +   "light expand frame 11: Settings 58.4 px outside at opacity 0.68",
+    +   "light expand frame 12: Settings 36.5 px outside at opacity 0.78",
+    +   "light expand frame 13: Settings 20.3 px outside at opacity 0.85",
+    +   "light expand frame 14: Settings 9.2 px outside at opacity 0.90",
+    +   "light expand frame 15: Settings 0.9 px outside at opacity 0.94",
+    +   "light collapse frame 4: Home 18.4 px outside at opacity 0.72",
+    +   "light collapse frame 4: Settings 18.4 px outside at opacity 0.72",
+    +   "light collapse frame 5: Home 49.4 px outside at opacity 0.44",
+    +   "light collapse frame 5: Settings 49.4 px outside at opacity 0.44",
+    +   "light collapse frame 6: Home 74.1 px outside at opacity 0.22",
+    +   "light collapse frame 6: Search 22.1 px outside at opacity 0.22",
+    +   "light collapse frame 6: Inside 22.1 px outside at opacity 0.22",
+    +   "light collapse frame 6: Settings 74.1 px outside at opacity 0.22",
+    +   "dark expand frame 7: Volume 64.7 px outside at opacity 0.20",
+    +   "dark expand frame 7: Inside 112.7 px outside at opacity 0.20",
+    +   "dark expand frame 7: Settings 164.7 px outside at opacity 0.20",
+    +   "dark expand frame 8: Volume 23.3 px outside at opacity 0.39",
+    +   "dark expand frame 8: Inside 71.3 px outside at opacity 0.39",
+    +   "dark expand frame 8: Settings 123.3 px outside at opacity 0.39",
+    +   "dark expand frame 9: Inside 35.0 px outside at opacity 0.55",
+    +   "dark expand frame 9: Settings 87.0 px outside at opacity 0.55",
+    +   "dark expand frame 10: Inside 6.4 px outside at opacity 0.68",
+    +   "dark expand frame 10: Settings 58.4 px outside at opacity 0.68",
+    +   "dark expand frame 11: Settings 37.6 px outside at opacity 0.77",
+    +   "dark expand frame 12: Settings 21.1 px outside at opacity 0.85",
+    +   "dark expand frame 13: Settings 10.4 px outside at opacity 0.90",
+    +   "dark expand frame 14: Settings 1.3 px outside at opacity 0.94",
+    +   "dark collapse frame 4: Home 19.9 px outside at opacity 0.71",
+    +   "dark collapse frame 4: Settings 19.9 px outside at opacity 0.71",
+    +   "dark collapse frame 5: Home 49.4 px outside at opacity 0.44",
+    +   "dark collapse frame 5: Settings 49.4 px outside at opacity 0.44",
+    +   "dark collapse frame 6: Home 74.1 px outside at opacity 0.22",
+    +   "dark collapse frame 6: Search 22.1 px outside at opacity 0.22",
+    +   "dark collapse frame 6: Inside 22.1 px outside at opacity 0.22",
+    +   "dark collapse frame 6: Settings 74.1 px outside at opacity 0.22",
+    + ]
+
+      1639 |             }
+      1640 |             info.annotations.push({ type: "fold", description: JSON.stringify({ worst, fails: fails.slice(0, 20), reloads: reloads.count }) });
+    > 1641 |             expect(fails).toEqual([]);
+           |                           ^
+      1642 |         });
+      1643 |     }
+      1644 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts:1641:27
+
+    Error Context: .pw-out/release-11-0-2-fold-·-a-ve-ac079-the-fold-and-unfold-at-1440-webkit-touch/error-context.md
+
+  8) [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 390 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 47
+
+    - Array []
+    + Array [
+    +   "light expand frame 8: Volume 82.0 px outside at opacity 0.12",
+    +   "light expand frame 8: Inside 130.0 px outside at opacity 0.12",
+    +   "light expand frame 8: Settings 182.0 px outside at opacity 0.12",
+    +   "light expand frame 9: Volume 38.0 px outside at opacity 0.32",
+    +   "light expand frame 9: Inside 86.0 px outside at opacity 0.32",
+    +   "light expand frame 9: Settings 138.0 px outside at opacity 0.32",
+    +   "light expand frame 10: Volume 0.9 px outside at opacity 0.49",
+    +   "light expand frame 10: Inside 48.9 px outside at opacity 0.49",
+    +   "light expand frame 10: Settings 100.9 px outside at opacity 0.49",
+    +   "light expand frame 11: Inside 14.0 px outside at opacity 0.65",
+    +   "light expand frame 11: Settings 66.0 px outside at opacity 0.65",
+    +   "light expand frame 12: Settings 43.5 px outside at opacity 0.75",
+    +   "light expand frame 13: Settings 25.5 px outside at opacity 0.83",
+    +   "light expand frame 14: Settings 13.0 px outside at opacity 0.89",
+    +   "light expand frame 15: Settings 3.5 px outside at opacity 0.93",
+    +   "light collapse frame 4: Home 21.5 px outside at opacity 0.70",
+    +   "light collapse frame 4: Settings 21.5 px outside at opacity 0.70",
+    +   "light collapse frame 5: Home 46.0 px outside at opacity 0.47",
+    +   "light collapse frame 5: Settings 46.0 px outside at opacity 0.47",
+    +   "light collapse frame 6: Home 77.2 px outside at opacity 0.19",
+    +   "light collapse frame 6: Search 25.2 px outside at opacity 0.19",
+    +   "light collapse frame 6: Inside 25.2 px outside at opacity 0.19",
+    +   "light collapse frame 6: Settings 77.2 px outside at opacity 0.19",
+    +   "dark expand frame 7: Volume 61.9 px outside at opacity 0.21",
+    +   "dark expand frame 7: Inside 109.9 px outside at opacity 0.21",
+    +   "dark expand frame 7: Settings 161.9 px outside at opacity 0.21",
+    +   "dark expand frame 8: Volume 23.3 px outside at opacity 0.39",
+    +   "dark expand frame 8: Inside 71.3 px outside at opacity 0.39",
+    +   "dark expand frame 8: Settings 123.3 px outside at opacity 0.39",
+    +   "dark expand frame 9: Inside 35.0 px outside at opacity 0.55",
+    +   "dark expand frame 9: Settings 87.0 px outside at opacity 0.55",
+    +   "dark expand frame 10: Inside 6.4 px outside at opacity 0.68",
+    +   "dark expand frame 10: Settings 58.4 px outside at opacity 0.68",
+    +   "dark expand frame 11: Settings 37.6 px outside at opacity 0.77",
+    +   "dark expand frame 12: Settings 19.5 px outside at opacity 0.86",
+    +   "dark expand frame 13: Settings 9.2 px outside at opacity 0.90",
+    +   "dark expand frame 14: Settings 1.3 px outside at opacity 0.94",
+    +   "dark collapse frame 4: Home 19.9 px outside at opacity 0.71",
+    +   "dark collapse frame 4: Settings 19.9 px outside at opacity 0.71",
+    +   "dark collapse frame 5: Home 47.7 px outside at opacity 0.46",
+    +   "dark collapse frame 5: Settings 47.7 px outside at opacity 0.46",
+    +   "dark collapse frame 6: Home 74.1 px outside at opacity 0.22",
+    +   "dark collapse frame 6: Search 22.1 px outside at opacity 0.22",
+    +   "dark collapse frame 6: Inside 22.1 px outside at opacity 0.22",
+    +   "dark collapse frame 6: Settings 74.1 px outside at opacity 0.22",
+    + ]
+
+      1639 |             }
+      1640 |             info.annotations.push({ type: "fold", description: JSON.stringify({ worst, fails: fails.slice(0, 20), reloads: reloads.count }) });
+    > 1641 |             expect(fails).toEqual([]);
+           |                           ^
+      1642 |         });
+      1643 |     }
+      1644 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts:1641:27
+
+    Error Context: .pw-out/release-11-0-2-fold-·-a-ve-9814d--the-fold-and-unfold-at-390-webkit-touch/error-context.md
+
+  8 failed
+    [webkit] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 1440 
+    [webkit] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 390 
+    [webkit] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 1440 
+    [webkit] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 390 
+    [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 1440 
+    [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a horizontal dock's content stays inside the plate and fades by steps through the fold and unfold at 390 
+    [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 1440 
+    [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1605:9 › fold · a vertical dock's content stays inside the plate and fades by steps through the fold and unfold at 390 
+rc=1 2026-12-08 00:37:41 | m10m-g14p.g14-lane.webkit#1 start load 6 (guard 7c776f3f8e) counts
+reverted g14-lane
+tree clean: 698 src files equal fd6dc77cc

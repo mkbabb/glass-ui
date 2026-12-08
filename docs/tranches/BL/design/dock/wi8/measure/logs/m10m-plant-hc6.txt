@@ -1,0 +1,40 @@
+== hc6 [chromium] 2026-12-07 20:50:33 (load { 10.08 13.33 15.30 })
+plant up on 5594 (51 min)
+OK   hc6
+applied hc6 - RU-145 hard cell 6 plant: the close on the hiding edge removed (participation.ts's face watch; re-anchored)
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a dropdown opened from a seat closes on collapse() 44ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from a seat closes on collapse() 11ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > an expand opens nothing back, and an open overlay on an expanded dock stays open 13ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a select opened from a seat closes on collapse() 60ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a collapse with focus inside a seat's menu hands focus to the summary 52ms
+   → expected true to be false // Object.is equality
+ ✓ tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from #persistent stays open, and keeps focus, through a collapse 40ms
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from #collapsed closes on expand() 4ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a tooltip closes on the edge that hides its trigger: #collapsed on expand(), a seat on collapse() 5ms
+   → expected true to be false // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a dropdown opened from a seat closes on collapse()
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from a seat closes on collapse()
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > an expand opens nothing back, and an open overlay on an expanded dock stays open
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a select opened from a seat closes on collapse()
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a collapse with focus inside a seat's menu hands focus to the summary
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from #collapsed closes on expand()
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a tooltip closes on the edge that hides its trigger: #collapsed on expand(), a seat on collapse()
+AssertionError: expected true to be false // Object.is equality
+ Test Files  1 failed (1)
+      Tests  7 failed | 1 passed (8)
+unit rc=0
+reverted hc6
+tree clean: 698 src files equal fd6dc77cc
+== done 2026-12-07 20:50:43

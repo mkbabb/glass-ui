@@ -1,0 +1,31 @@
+== tip-g2-nocut [webkit] 2026-12-08 00:35:20 (load { 7.64 11.25 13.61 })
+plant up on 5594 (6 min)
+-- webkit 00:35:24 (load { 7.27 11.12 13.55 })
+{"cell":"1440-fine-light","rows":"p3-fold-outlet-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":124,"firstChange":236,"lastChange":1649,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":286,"firstChange":218,"lastChange":4348,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+-- judge8 chromium
+p3-fold-outlet-fine | wi8 | chromium | 1440-fine-light | load 7.17/7.17 | f33-f69 268ms | L 76px first 0.9% max 7.5% last 0.08px; R 76px first 0.9% max 7.5% last 0.08px | op60 0.26 | out 0px | FAIL: a region's clip is off its lane in 48 region-rows, up to 48.02 px (pend closed with a 48.0 px lane f38)
+p3-fold-outlet-fine | wi8 | chromium | 1440-fine-light | load 7.17/7.17 | f141-f176 267ms | L 76px first 0.6% max 7% last 0.09px; R 76px first 0.6% max 7% last 0.1px | op60 0.25 | out 0px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 7.17/6.91 | f31-f66 272ms | L 74px first 0.7% max 7.1% last 0.05px; R 74px first 0.7% max 7.1% last 0.04px | op60 0.25 | out 0px | FAIL: a region's clip is off its lane in 46 region-rows, up to 48.02 px (pend closed with a 48.0 px lane f41)
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 7.17/6.91 | f136-f172 267ms | L 25px first 0.9% max 6.8% last 0.03px; R 25px first 0.9% max 6.8% last 0.03px | op60 0 | out 0px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 7.17/6.91 | f228-f264 267ms | L 25px first 0.7% max 8.2% last 0.03px; R 25px first 0.7% max 8.3% last 0.03px | op60 0 | out 0px | FAIL: a region's clip is off its lane in 18 region-rows, up to 31.90 px (pend closed with a 31.9 px lane f236)
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 7.17/6.91 | f321-f357 268ms | L 74px first 0.8% max 6.5% last 0.08px; R 74px first 0.8% max 6.6% last 0.08px | op60 0.24 | out 0px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 7.17/6.91 | f441-f477 267ms | L 23px first 1.1% max 6.6% last 0.03px; R 23px first 1.1% max 6.6% last 0.03px | op60 0 | out 0px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 7.17/6.91 | f533-f567 264ms | L 23px first 1.2% max 7% last 0.03px; R 23px first 1.2% max 7% last 0.03px | op60 0 | out 0px | FAIL: a region's clip is off its lane in 26 region-rows, up to 34.29 px (pend closed with a 34.3 px lane f541)
+-- judge8 webkit
+p3-fold-outlet-fine | wi8 | webkit | 1440-fine-light | load 7.27/7.27 | f14-f31 279ms | L 76px first 3.2% max 15.7% last 0.03px; R 76px first 3.2% max 15.8% last 0.03px | op60 0.23 | out 0px | FAIL: a region's clip is off its lane in 22 region-rows, up to 48.02 px (pend closed with a 48.0 px lane f16)
+p3-fold-outlet-fine | wi8 | webkit | 1440-fine-light | load 7.27/7.27 | f76-f92 267ms | L 76px first 5.2% max 14% last 0.25px; R 76px first 5.2% max 13.9% last 0.25px | op60 0.25 | out 0px | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.57/7.28 | f13-f30 279ms | L 74px first 3.2% max 14.3% last 0.02px; R 74px first 3.2% max 14.3% last 0.01px | op60 0.26 | out 0px | FAIL: a region's clip is off its lane in 22 region-rows, up to 48.02 px (pend closed with a 48.0 px lane f17)
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.57/7.28 | f65-f81 266ms | L 25px first 5.2% max 14.8% last 0.08px; R 25px first 5.2% max 14.8% last 0.08px | op60 0 | out 0px | FAIL: leaving face full moves 1.29 px in the first row (plate 1.30 px)
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.57/7.28 | f108-f124 267ms | L 25px first 5.2% max 14% last 0.08px; R 25px first 5.2% max 14% last 0.08px | op60 0 | out 0px | FAIL: a region's clip is off its lane in 9 region-rows, up to 30.47 px (pend closed with a 30.5 px lane f111); leaving face full moves 1.29 px in the first row (plate 1.30 px)
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.57/7.28 | f149-f165 265ms | L 74px first 3.6% max 14.5% last 0.28px; R 74px first 3.6% max 14.5% last 0.28px | op60 0.24 | out 0px | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.57/7.28 | f203-f219 267ms | L 23px first 4.6% max 15.6% last 0.06px; R 23px first 4.6% max 15.6% last 0.07px | op60 0 | out 0px | FAIL: leaving face summary moves 1.06 px in the first row (plate 1.06 px)
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.57/7.28 | f245-f261 267ms | L 23px first 4.1% max 13.4% last 0.08px; R 23px first 4.2% max 13.5% last 0.08px | op60 0 | out 0px | FAIL: a region's clip is off its lane in 12 region-rows, up to 34.90 px (pend closed with a 34.9 px lane f249); leaving face summary moves 0.94 px in the first row (plate 0.96 px)
+-- the WebKit row clock (RU-150)
+p3-fold-outlet-fine.wi8.webkit.1440-fine-light.rows.json         webkit   rows  124  interval median 17 p90 18 max 20 ms  load 7.27,7.27  VOID (over 12 ms)
+p3-region-fine.wi8.webkit.1440-fine-light.rows.json              webkit   rows  286  interval median 17 p90 18 max 21 ms  load 7.57,7.28  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-08 00:35:40

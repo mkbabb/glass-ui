@@ -1,0 +1,16 @@
+== g2-touch [webkit] 2026-12-08 00:33:57 (load { 10.00 12.64 14.30 })
+plant up on 5594 (5 min)
+OK   g2-touch
+applied g2-touch - G-2 (no folded face under touch): the rule removed (re-anchored on restsOpen)
+-- webkit 00:34:01 (load { 9.52 12.49 14.24 })
+{"cell":"390-coarse-light","rows":"p3-fold-transport-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":368,"firstChange":null,"lastChange":null,"screencast":null,"consoleErrors":0}
+webkit rc=0
+reverted g2-touch
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p3-fold-transport-coarse | chromium | 390-coarse-light | curve 0 | held 0 | touch true | restsOpen false | FAIL: keyframes's transport is folded under touch (glass-dock horizontal shape-pill collapsed)
+p3-fold-transport-coarse | webkit | 390-coarse-light | curve 0 | held 0 | touch true | restsOpen false | FAIL: keyframes's transport is folded under touch (glass-dock horizontal shape-pill collapsed)
+-- the WebKit row clock (RU-150)
+p3-fold-transport-coarse.wi8.webkit.390-coarse-light.rows.json   webkit   rows  368  interval median 17 p90 18 max 20 ms  load 9.64,9.91  VOID (over 12 ms)
+clock10: 1 cells, 1 void
+== done 2026-12-08 00:34:13

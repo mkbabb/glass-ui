@@ -1,0 +1,24 @@
+== g4-snap2 [webkit] 2026-12-08 00:33:21 (load { 12.80 13.41 14.64 })
+plant up on 5594 (4 min)
+OK   g4-snap2
+applied g4-snap2 - G-4 (the open seat changes in a scrolling run): the rest 9 px off its snap position
+-- webkit 00:33:25 (load { 12.33 13.30 14.59 })
+{"cell":"390-coarse-light","rows":"p3-seat-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":190,"firstChange":80,"lastChange":2643,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":194,"firstChange":66,"lastChange":2696,"screencast":null,"consoleErrors":0}
+webkit rc=0
+reverted g4-snap2
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p3-seat-coarse chromium 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":5,"largestPx":8,"plateMovePx":0,"viol":[]}]
+p3-seat-coarse webkit 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":5,"largestPx":7.3,"plateMovePx":0,"viol":[]}]
+p3-seat-long-coarse chromium 390-coarse-light [{"mark":"neighbour","seatsMoved":10,"largestPx":9,"plateMovePx":0,"viol":["seat#0 step 100.0% > 7.4%","seat#0 last 8.99 px","seat#1 step 100.0% > 7.4%","seat#1 last 8.99 px","seat#2 step 100.0% > 7.4%","seat#2 last 8.99 px"]},{"mark":"far","seatsMoved":10,"largestPx":204,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":10,"largestPx":195,"plateMovePx":0,"viol":["seat#0 last 14.99 px","seat#1 last 14.99 px","seat#2 last 14.99 px","seat#3 last 14.99 px","seat#4 last 14.99 px","seat#5 last 14.99 px"]}]
+p3-seat-long-coarse webkit 390-coarse-light [{"mark":"neighbour","seatsMoved":10,"largestPx":9,"plateMovePx":0,"viol":["seat#0 step 100.0% > 16.3%","seat#0 last 8.97 px","seat#1 step 100.0% > 16.3%","seat#1 last 8.97 px","seat#2 step 100.0% > 16.3%","seat#2 last 8.97 px"]},{"mark":"far","seatsMoved":10,"largestPx":204,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":10,"largestPx":195,"plateMovePx":0,"viol":["seat#0 last 2.85 px","seat#1 last 2.85 px","seat#2 last 2.85 px","seat#3 last 2.85 px","seat#4 last 2.85 px","seat#5 last 2.85 px"]}]
+p3-seat-coarse | chromium | 390-coarse-light | curve 0 | held 0 | whole {"row":427,"fits":true,"whole":4,"of":5,"partial":[31],"absent":0,"ext":326,"over":17,"room":374,"offset":17,"focused":false} | touch true | openSeat 0 | FAIL: at open rest: row 306: a run that fits shows 4 of 5 seats whole (partial [31]) (+3 rests)
+p3-seat-coarse | webkit | 390-coarse-light | curve 0.01 | held 0 | whole {"row":189,"fits":true,"whole":4,"of":5,"partial":[31],"absent":0,"ext":326,"over":17,"room":374,"offset":17,"focused":false} | touch true | openSeat 0 | FAIL: at open rest: row 136: a run that fits shows 4 of 5 seats whole (partial [31]) (+3 rests)
+p3-seat-long-coarse | chromium | 390-coarse-light | curve 0 | held 0 | whole {"row":423,"fits":false,"whole":6,"of":10,"partial":[],"absent":4,"ext":326,"over":202,"room":374,"offset":104,"focused":false} | touch true | openSeat 0 | FAIL: at open rest: row 114: a run that does not fit rests 326.0 px wide in a room of 374 (+3 rests)
+p3-seat-long-coarse | webkit | 390-coarse-light | curve 0.01 | held 0 | whole {"row":193,"fits":false,"whole":6,"of":10,"partial":[],"absent":4,"ext":326,"over":202,"room":374,"offset":104,"focused":false} | touch true | openSeat 0 | FAIL: at open rest: row 52: a run that does not fit rests 326.0 px wide in a room of 374 (+3 rests)
+-- the WebKit row clock (RU-150)
+p3-seat-coarse.wi8.webkit.390-coarse-light.rows.json             webkit   rows  190  interval median 17 p90 18 max 21 ms  load 12.33,11.9  VOID (over 12 ms)
+p3-seat-long-coarse.wi8.webkit.390-coarse-light.rows.json        webkit   rows  194  interval median 17 p90 18 max 22 ms  load 11.9,11.51  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-08 00:33:42

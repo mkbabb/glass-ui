@@ -1,0 +1,19 @@
+== g14-rmclock [chromium] 2026-12-07 21:04:14 (load { 15.15 11.75 12.57 })
+plant up on 5594 (0 min)
+OK   g14-rmclock
+applied g14-rmclock - G-14: reduced motion's clocks 300 ms, not 100 (a restated unit witness)
+ ✓ tests/components/custom/dock/GlassDock.motion-parity.test.ts > GlassDock isTransitioning — spring-settle source > a stray transitionend is INERT — only the spring's own settle clears the flag 39ms
+ ✓ tests/components/custom/dock/GlassDock.motion-parity.test.ts > GlassDock isTransitioning — spring-settle source > rapid A→B→A never stale-clears: the flag stays true across the chain, false at settle 15ms
+ ✓ tests/components/custom/dock/GlassDock.motion-parity.test.ts > GlassDock isTransitioning — spring-settle source > an exact-origin reversal does not fabricate a busy window 10ms
+ ✓ tests/components/custom/dock/GlassDock.motion-parity.test.ts > GlassDock isTransitioning — spring-settle source > reverses from the live plate position without reseating its expandedness 12ms
+ × tests/components/custom/dock/GlassDock.motion-parity.test.ts > GlassDock isTransitioning — spring-settle source > settles an active morph immediately when reduced motion becomes preferred 10ms
+   → expected true to be false // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/custom/dock/GlassDock.motion-parity.test.ts > GlassDock isTransitioning — spring-settle source > settles an active morph immediately when reduced motion becomes preferred
+AssertionError: expected true to be false // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+unit rc=0
+reverted g14-rmclock
+tree clean: 698 src files equal fd6dc77cc
+== done 2026-12-07 21:04:23

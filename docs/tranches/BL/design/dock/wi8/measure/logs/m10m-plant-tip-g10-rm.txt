@@ -1,0 +1,20 @@
+== tip-g10-rm [chromium] 2026-12-07 20:11:08 (load { 20.64 21.81 20.32 })
+plant up on 5594 (11 min)
+-- chromium 20:11:12 (load { 20.64 21.81 20.32 })
+{"cell":"1440-fine-light-rm","rows":"p3-fold-pill-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":174,"firstChange":255.8,"lastChange":892.7,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-swap-xf-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":236,"firstChange":92.6,"lastChange":1295.4,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-swap-layers-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":260,"firstChange":238.3,"lastChange":1469.5,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+-- judge8 chromium
+p3-fold-pill-rm | wi8 | chromium | 1440-fine-light-rm | load 20.19/20.19 | f31-f32 10ms | L 72px first 100% max 100% last 72px; R 72px first 100% max 100% last 72px | op60 0.05 | out 0px | pass
+p3-fold-pill-rm | wi8 | chromium | 1440-fine-light-rm | load 20.19/20.19 | f103-f104 10ms | L 72px first 100% max 100% last 72px; R 72px first 100% max 100% last 72px | op60 0.05 | out 0px | pass
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 20.25/19.19 | f29-f30 7ms | L 99.5px first 100% max 100% last 99.53px; R 99.5px first 100% max 100% last 99.53px; T 26px first 100% max 100% last 26px; B 26px first 100% max 100% last 26px | op60 0.07 | out 0px | pass
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 20.25/19.19 | f98-f99 7ms | L 6.1px first 100% max 100% last 6.09px; R 6.1px first 100% max 100% last 6.08px | op60 0.07 | out 0px | pass
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 20.25/19.19 | f164-f179 112ms | L 5.4px first 5.4% max 5.4% last 5.4px; R 5.4px first 5.4% max 5.4% last 5.39px | op60 0.17 | out 0px | pass
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 20.19/20.25 | f6-f7 9ms | T 17.8px first 100% max 100% last 17.75px; B 17.8px first 100% max 100% last 17.75px | op60 0 | out 0px | pass
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 20.19/20.25 | f71-f72 7ms | L 6.6px first 100% max 100% last 6.64px; R 6.6px first 100% max 100% last 6.64px; T 26.6px first 100% max 100% last 26.62px; B 26.6px first 100% max 100% last 26.63px | op60 0.11 | out 0px | pass
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 20.19/20.25 | f138-f152 107ms | L 7.4px first 70.5% max 70.5% last 2.17px; R 7.4px first 70.5% max 70.5% last 2.17px; T 17.8px first 66.7% max 66.7% last 8.88px; B 17.8px first 66.7% max 66.7% last 8.87px | op60 0.16 | out 0px | pass
+-- judge8 webkit
+== done 2026-12-07 20:11:29

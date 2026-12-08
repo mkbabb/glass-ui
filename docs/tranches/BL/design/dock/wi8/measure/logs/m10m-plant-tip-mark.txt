@@ -1,0 +1,34 @@
+== tip-mark [chromium] 2026-12-07 20:46:47 (load { 13.28 13.62 15.74 })
+plant up on 5594 (47 min)
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is drawn while a seat is the run's destination, and only then 39ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > takes its first measure in the next frame, not in the mount task 8ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > leaves a destination inside its own scroller to paint itself 7ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is one plate on the run, under the seats, and the marked seat paints no plate of its own 1ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > a current item inside a seat that is not the run's destination draws no mark 10ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > still marks a declared seat that a site holds in a group of its own 7ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > still marks the current link inside a declared seat 5ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is no seat: not a roving stop, and the run stays a toolbar of its seats 7ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > mounts and marks without a ResizeObserver 6ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > re-measures when any seat resizes, not only the run and the destination 15ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > measures layout boxes, so a zoom or a transform above the run scales the plate once 8ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > glides on the dock spring preset, never a literal 0ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+unit rc=0
+-- chromium 20:46:57 (load { 14.15 13.80 15.78 })
+{"engine":"chromium","before":null,"firstPress":{"to":"w-std-library","markBefore":false,"after":[718.5,32],"seat":[714.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":118,"first":622.5,"last":718.5,"travel":96,"between":32,"largestStep":7.63,"stepShare":0.079,"onSeat":true,"glides":true},"secondPress":{"to":"w-std-marks","markBefore":true,"after":[766.5,32],"seat":[762.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":120,"first":718.5,"last":766.5,"travel":48,"between":30,"largestStep":3.6,"stepShare":0.075,"onSeat":true,"glides":true}}
+mark demo rail -> Substrates: travel 48 px over 42 frames, 10 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 13.98 px (29.1 %), leg 341 ms -> pass | hard cell 4: last step 0.437 against the median 1.844, 0 back step(s) -> pass
+file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m10/mark10.mjs:23
+    const pts = fr.filter((f) => f.c != null).map((f) => [f.t, f.c]);
+                   ^
+
+TypeError: Cannot read properties of undefined (reading 'filter')
+    at judge (file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m10/mark10.mjs:23:20)
+    at file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m10/mark10.mjs:65:27
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:472:9)
+
+Node.js v26.0.0
+chromium rc=1
+tree clean: 698 src files equal fd6dc77cc
+== done 2026-12-07 20:47:13

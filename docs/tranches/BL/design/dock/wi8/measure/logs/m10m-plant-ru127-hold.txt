@@ -1,0 +1,10 @@
+== ru127-hold [chromium] 2026-12-07 20:49:33 (load { 10.89 14.12 15.70 })
+plant up on 5594 (50 min)
+OK   ru127-hold
+applied ru127-hold - RU-127 plant (S5's crossing taken back): R-2's rest holds the imperative pair (expand() and collapse() pin under restsOpen)
+-- chromium 20:49:37 (load { 10.66 14.02 15.65 })
+rail w-arail (hover: none true): rest open 68.0x280.0 | collapse() open 68.0x280.0 | expand() open 68.0x280.0 | 6.5 s later open 68.0x280.0; want open, folded, open, open -> FAIL
+chromium rc=0
+reverted ru127-hold
+tree clean: 698 src files equal fd6dc77cc
+== done 2026-12-07 20:49:53
