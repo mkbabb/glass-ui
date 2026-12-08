@@ -208,8 +208,15 @@ export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMark
             return;
         }
         if (next === seat) {
-            if (!spring.live) paint(run, plate(run, next));
-            return;
+            if (spring.live) return;
+            // W-I.8 RU-210: the current seat's own box changed (its word did): the mark
+            // carries its width and place on its spring, in step with the neighbours the
+            // carrier glides, never written in one frame.
+            const at = plate(run, next);
+            if (!mark || (Math.abs(at.w - mark.w) <= 0.5 && Math.abs(at.x - mark.x) <= 0.5)) {
+                paint(run, at);
+                return;
+            }
         }
         const start = mark;
         seat = next;

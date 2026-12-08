@@ -244,6 +244,10 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     let scrollEase: { d0: number; clock: ExitClock; ms: number; last: number | null } | null = null;
     let scrollLand: (() => void) | null = null;
     let clockMissing = false;
+    /* W-I.8 RU-210: THE DIP. Under reduced motion every seat a seat-set change moves fades out
+       where it painted, lands while hidden and fades in, 100 ms each way (choice 8 A), so no
+       two inks cross in one frame. The seats, their held displacements and the time run. */
+    let dip: { seats: Map<HTMLElement, { x: Q; y: Q }>; ms: number } | null = null;
     /* W-I.8 RU-223: the capsule's plate, its length K and the gap G (read at a sync). */
     let capPlate: HTMLElement | null = null;
     let capK = 0;
@@ -931,11 +935,25 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             // One that arrives while a travel runs is a retarget and glides on (C2-17).
             const room = roomChange && !postureChanged && !pendingLeaves.length;
             const seated = ((resized || room) && raf === null && !travelling) || !shown;
+            const dipping = new Map<HTMLElement, { x: number; y: number }>();
+            if (reduce && !seated && seatsMoved) {
+                for (const [s, t] of seats) if (Math.abs(t.x.d) > 0.5 || Math.abs(t.y.d) > 0.5) dipping.set(s, { x: t.x.d, y: t.y.d });
+            }
             if (reduce || seated) {
                 eq.v = 0;
                 if (seated) eq.d = u = uv = 0;
                 for (const q of quantities()) q.d = q.v = 0;
                 scrollEase = null;
+            }
+            if (dipping.size) {
+                if (dip) for (const s of dip.seats.keys()) s.style.removeProperty("opacity");
+                dip = { seats: new Map(), ms: 0 };
+                for (const [s, at] of dipping) {
+                    const t = seats.get(s)!;
+                    t.x.d = at.x;
+                    t.y.d = at.y;
+                    dip.seats.set(s, { x: t.x, y: t.y });
+                }
             }
             if (postureChanged || changed) {
                 if (!travelling) {
@@ -1047,6 +1065,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     }
 
     function isLive(): boolean {
+        if (dip) return true;
         for (const q of quantities()) if (q.d !== 0) return true;
         if (eq.d !== 0) return true;
         // The exchange coordinate moves only a face that is not a posture face in a
@@ -1075,8 +1094,26 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                     scrollEase = null;
                 }
             }
+            const dipped = new Set<Q>();
+            if (dip) {
+                dip.ms += dt * 1000;
+                for (const [s, q] of dip.seats) {
+                    if (dip.ms < 100) {
+                        s.style.opacity = (1 - dip.ms / 100).toFixed(3);
+                        dipped.add(q.x).add(q.y);
+                    } else {
+                        q.x.d = q.y.d = 0;
+                        s.style.opacity = Math.min(1, (dip.ms - 100) / 100).toFixed(3);
+                    }
+                }
+                if (dip.ms >= 200) {
+                    for (const s of dip.seats.keys()) s.style.removeProperty("opacity");
+                    dip = null;
+                }
+            }
             for (const q of quantities()) {
                 if (q === scrollQ && scrollEase) continue;
+                if (dipped.has(q)) continue;
                 const d0 = q.d;
                 [q.d, q.v] = step(q.d, q.v, dt);
                 // RU-143: a quantity lands on the first frame its displacement reaches or crosses
@@ -1333,6 +1370,10 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             el.style.removeProperty("translate");
             el.style.removeProperty("clip-path");
             t.cw.d = t.cw.v = 0;
+        }
+        if (dip) {
+            for (const s of dip.seats.keys()) s.style.removeProperty("opacity");
+            dip = null;
         }
         const rr = runEl();
         if (rr && scrollRest !== null) writeScroll(rr, scrollRest);
