@@ -27,6 +27,7 @@ import { useMotionAxis } from "../_shared/useMotionAxis";
 import { surfaceClass } from "../_shared/surface/resolve";
 import { PLATE_FADE, scrimOpacity } from "../sheet/motion";
 import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
+import { deepActive } from "../_shared/focus";
 import {
     holdsFocus,
     keepTriggerPress,
@@ -189,6 +190,8 @@ const springMount = useSpringMount({
     preset: () =>
         !from.value ? "present" : rest.value && fillsRoom(rest.value) ? "bloom" : "panel",
     hold: () => from.value !== null && rest.value === null,
+    // The plate, or before it renders its opener: the tree the plate is drawn in.
+    within: () => resolveContentEl() ?? dialogRoot.triggerElement.value,
 });
 const reducedMotion = useReducedMotion();
 
@@ -271,7 +274,7 @@ watch(
     () => dialogRoot.open.value,
     (open) => {
         if (!live.value || open !== false) return;
-        const active = document.activeElement;
+        const active = deepActive();
         if (!active || active === document.body || holdsFocus(resolveContentEl()))
             dialogRoot.triggerElement.value?.focus({ preventScroll: true });
     },

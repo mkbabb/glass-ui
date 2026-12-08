@@ -155,6 +155,8 @@ export interface UseSheetDetentsReturn {
 export interface SheetSlide {
     parts: () => TravelParts | null;
     scrim: (t: number, floor: number) => number;
+    /** A node in the tree the sheet is drawn in, where the fade's clock is read. */
+    within?: () => Node | null;
 }
 
 /** The engine with the sheet's slide, and the scrim's floor: below it the scrim scales
@@ -275,7 +277,7 @@ export function useSheetSlide(
      *  `done`. False where motion is not reduced or no stylesheet resolves the clock. */
     function fade(to: 0 | 1, done: () => void): boolean {
         if (!readReducedMotion()) return false;
-        const clock = readExitClock(LEG_PRESET.travel, true);
+        const clock = readExitClock(LEG_PRESET.travel, true, 1, sheet?.within?.());
         if (!clock || typeof requestAnimationFrame !== "function") return false;
         stopFade();
         const from = opacity.value ?? 1 - to;

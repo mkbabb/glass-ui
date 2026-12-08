@@ -1,4 +1,5 @@
 import { computed, onBeforeUnmount, shallowRef, watch, type ComputedRef } from "vue";
+import { deepActive } from "../focus";
 import { keepTriggerPress } from "./outside";
 
 type Box = Pick<DOMRect, "x" | "y" | "width" | "height" | "top" | "right" | "bottom" | "left">;
@@ -42,13 +43,15 @@ export function useLeavingPopper(o: {
     let kept = false;
     let frame = 0;
     const content = (el = o.content()) => (el instanceof Element && el.isConnected ? el : null);
-    // The node in the content holding `el`: itself, or the row its sub-menu opened from.
+    // The node in the content holding `el`: itself, or the row its sub-menu opened from,
+    // found in the tree that holds the sub-menu.
     const own = (el: Element | null): Element | null => {
         const sub = el?.closest('[data-slot="menu-sub-content"]')?.getAttribute("aria-labelledby");
-        return !el || content()?.contains(el) ? el : own(sub ? document.getElementById(sub) : null);
+        const tree = el?.getRootNode() as Document | ShadowRoot | undefined;
+        return !el || content()?.contains(el) ? el : own(sub ? (tree?.getElementById(sub) ?? null) : null);
     };
     const trigger = () => o.trigger() ?? (opener instanceof HTMLElement ? opener : null);
-    const lost = (active = document.activeElement) => active === document.body || !!own(active);
+    const lost = (active = deepActive()) => active === document.body || !!own(active);
     const hand = (to: HTMLElement) =>
         to.focus({ preventScroll: true, focusVisible: o.quiet?.() ? false : undefined });
     // Each frame while mounted: closed, the box takes in a re-lay; open, it glides home.
@@ -69,7 +72,7 @@ export function useLeavingPopper(o: {
     watch(
         o.open,
         (open) => {
-            const active = document.activeElement;
+            const active = deepActive();
             if (open) {
                 if (content()) lifted.forEach((n) => n.setAttribute("aria-hidden", "true"));
                 else unlatch();
@@ -93,7 +96,7 @@ export function useLeavingPopper(o: {
         (open) => {
             const to = trigger();
             if (open) {
-                if (focused?.isConnected && document.activeElement === to)
+                if (focused?.isConnected && deepActive() === to)
                     focused.focus({ preventScroll: true });
                 focused = null;
             } else if (to && focused && lost()) {

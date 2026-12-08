@@ -23,6 +23,7 @@ import { frameStep } from "../../composables/motion/spring/exitClock";
 import { useOptionalDockContext } from "../dock/composables/dockContext";
 import { useDockHold } from "../dock/composables/useDockHold";
 import { resolveValueMarks } from "../_shared/field/valueDomain";
+import { deepActive } from "../_shared/focus";
 import { useHoldToken } from "../_shared/overlay";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import type { SliderProps, SliderSize, SliderVariant } from "./types";
@@ -589,7 +590,7 @@ function onKeyDownCapture(event: KeyboardEvent): void {
     const thumb = pressFocused;
     if (!thumb || KEYS_WITHOUT_RING.has(event.key)) return;
     pressFocused = null;
-    if (document.activeElement === thumb && !thumb.matches(":focus-visible")) {
+    if (deepActive() === thumb && !thumb.matches(":focus-visible")) {
         refocus(thumb, true);
     }
 }
@@ -603,7 +604,7 @@ function onKeyDownCapture(event: KeyboardEvent): void {
    `pointermove` at the press point: the offset is then the true grab, the value does
    not move, and every later move tracks the pointer 1:1 on the same frame. */
 function onPointerDown(event: PointerEvent): void {
-    quietPressFocus(document.activeElement);
+    quietPressFocus(deepActive());
     const thumb = (event.target as Element | null)?.closest?.<HTMLElement>(".slider-thumb");
     if (!thumb || !thumb.hasPointerCapture(event.pointerId)) return;
     thumb.dispatchEvent(

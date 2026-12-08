@@ -8,6 +8,7 @@ import {
     useForwardPropsEmits,
 } from "reka-ui";
 import { cn } from "../_shared/class-names";
+import { deepActive } from "../_shared/focus";
 import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
 import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import ModalOverlay from "../dialog/ModalOverlay.vue";
@@ -163,7 +164,10 @@ const slideOpen = computed(() => !detented.value && dialogRoot.open.value);
 // sheet's engine rides (`bloom`, `detents/use.ts`), which lands dead. `panel` rebounds
 // by design, and on a surface docked to an edge the rebound carried the sheet past its
 // rest (12 to 16 px on a short sheet) and a tall sheet's top edge off the screen.
-const springMount = useSpringMount({ open: slideOpen, preset: "bloom" });
+// The sheet, or before it renders its opener: the tree the sheet is drawn in.
+const drawnIn = (): Node | null =>
+    contentAnchorEl.value ?? dialogRoot.triggerElement.value ?? null;
+const springMount = useSpringMount({ open: slideOpen, preset: "bloom", within: drawnIn });
 const reducedMotion = useReducedMotion();
 
 // The rung model. Self-controlled so an unbound sheet still has one, mirrored from the
@@ -209,6 +213,7 @@ const sheetDetents = useSheetSlide(
             };
         },
         scrim: scrimDetentRamp,
+        within: drawnIn,
     },
 );
 
@@ -382,7 +387,7 @@ watch(
     () => dialogRoot.open.value,
     (open) => {
         if (!live.value || open !== false) return;
-        const active = document.activeElement;
+        const active = deepActive();
         if (!active || active === document.body || holdsFocus(resolveContentEl()))
             dialogRoot.triggerElement.value?.focus({ preventScroll: true });
     },

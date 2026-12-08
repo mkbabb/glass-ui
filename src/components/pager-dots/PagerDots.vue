@@ -3,6 +3,7 @@ import type { FunctionalComponent, HTMLAttributes } from "vue";
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
 import { TooltipProvider as RekaTooltipProvider } from "reka-ui";
 import { cn } from "../_shared/class-names";
+import { deepActive } from "../_shared/focus";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip";
 import { sequenceWindow, type SequenceWindowPolicy } from "../deck";
 import { usePagerWorm } from "./worm";
@@ -226,8 +227,8 @@ usePagerWorm({
 // the window (so its button unmounts), move focus to the active dot, never <body>.
 watch(shown, (next) => {
     const el = rootEl.value;
-    if (!el || !el.contains(document.activeElement)) return;
-    const focused = document.activeElement as HTMLElement;
+    const focused = deepActive() as HTMLElement | null;
+    if (!el || !focused || !el.contains(focused)) return;
     const stillShown = next.some((i) => dotEls.get(i) === focused);
     if (!stillShown) {
         void nextTick(() => dotEls.get(activeIndex.value)?.focus());
