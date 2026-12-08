@@ -202,6 +202,17 @@ export function useConstellation(
     let fieldNow = -1;
     let previousNow = -1;
 
+    // A new pin, or a new field under the pin, starts its drift afresh, as a load does: the
+    // next stepped frame anchors it where the pin then stands, and it rests before its first
+    // leg. The old pin's anchor and the leg it was running are never run on by the new one.
+    const repin = (index: number): void => {
+        field.pinnedIndex = index;
+        if (field.pinnedDrift) {
+            field.pinnedDrift.nextAt = -1;
+            field.pinnedDrift.legStart = -1;
+        }
+    };
+
     // A behaviour prop changes the running field in place, on a change of its value: a parent
     // that re-renders with equal objects changes nothing. The nodes keep their places, a pin's
     // drift keeps its anchor and its leg, and a well that leaves lets its pull ease off before
@@ -240,14 +251,7 @@ export function useConstellation(
                     live.jitter = nextDrift.jitter;
                 } else field.pinnedDrift = nextDrift;
             }
-            if (pinned !== wasPinned) {
-                // A new pin takes its drift's anchor where it stands.
-                field.pinnedIndex = next.field.pinnedIndex;
-                if (field.pinnedDrift) {
-                    field.pinnedDrift.nextAt = -1;
-                    field.pinnedDrift.legStart = -1;
-                }
-            }
+            if (pinned !== wasPinned) repin(next.field.pinnedIndex);
             field.warpAutoRelease = next.field.warpAutoRelease;
             field.wander = field.wander && next.field.wander ? field.wander : next.field.wander;
             if (next.field.well) {
@@ -505,7 +509,7 @@ export function useConstellation(
                         field.warp.y = h / 2;
                         field.warp.vx = 0;
                         field.warp.vy = 0;
-                        if (field.pinnedIndex >= field.nodes.length) field.pinnedIndex = -1;
+                        repin(field.pinnedIndex < field.nodes.length ? field.pinnedIndex : -1);
                         presence = 0;
                         presenceTarget = 1;
                     }
@@ -664,8 +668,7 @@ export function useConstellation(
         },
         warpSettled: () => fieldWarpSettled(field),
         pinNode(idx: number): void {
-            field.pinnedIndex = idx;
-            if (field.pinnedDrift) field.pinnedDrift.nextAt = -1;
+            repin(idx);
             handle?.wake();
         },
         pause(): void {

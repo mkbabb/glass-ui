@@ -2,9 +2,10 @@
 // running field: a pinned node's drift runs on with its anchor and its leg, and a pin set by
 // `pinNode` stays. A new leg length taken mid-leg runs the leg on from where it stands, and so
 // does a leg held by pause(), by a freeze or by a long frame. A site's stage that passes
-// `pinnedDrift` and `wander` as inline objects re-renders on every live control. And a seeded
-// field replaced by a live change of count is the field a load with that count shows. On the
-// real Canvas2D substrate and lifecycle.
+// `pinnedDrift` and `wander` as inline objects re-renders on every live control. A seeded field
+// replaced by a live change of count is the field a load with that count shows. A new pin, by
+// pinNode, or a new seed under a pinned drift, running or paused, starts the drift afresh where
+// the pin stands, as a load does. On the real Canvas2D substrate and lifecycle.
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import Constellation from "@glass/components/constellation/Constellation.vue";
@@ -263,5 +264,77 @@ it("a seeded field replaced by a live change of count is the field a load with t
     const loaded = at(fresh.vm as unknown as Vm);
     fresh.unmount();
     expect(replaced).toHaveLength(40);
+    expect(replaced).toEqual(loaded);
+});
+
+type Anchored = Vm & {
+    field: Field & { pinnedDrift: Drift & { nextAt: number; wanderFrac: number } };
+    pause(): void;
+    resume(): void;
+};
+
+it("pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg", async () => {
+    const { w, vm, steps } = await slowingLeg();
+    const avm = vm as unknown as Anchored;
+    const other = vm.field.pinnedIndex === 7 ? 8 : 7;
+    const node = () => ({ ...vm.field.nodes[other]! });
+    const pinnedAt = node();
+    vm.pinNode(other);
+    const after: number[] = [];
+    let at = pinnedAt;
+    for (let i = 0; i < 20; i++) {
+        frame();
+        after.push(Math.hypot(node().x - at.x, node().y - at.y));
+        at = node();
+    }
+    expect(Math.max(...after), `before ${steps.join(", ")}; after ${after.join(", ")}`).toBeLessThanOrEqual(
+        Math.max(...steps),
+    );
+    const drift = avm.field.pinnedDrift;
+    expect({ x: drift.anchorX, y: drift.anchorY }).toEqual({ x: pinnedAt.x, y: pinnedAt.y });
+    // Its own legs then run round where it was pinned.
+    for (let g = 0; !(drift.legStart >= 0) && g < 400; g++) frame();
+    for (let i = 0; i < 40; i++) frame();
+    const reach = Math.hypot(node().x - pinnedAt.x, node().y - pinnedAt.y);
+    expect(reach).toBeGreaterThan(0);
+    const { w: fw, h: fh } = vm.field as unknown as { w: number; h: number };
+    expect(reach).toBeLessThanOrEqual(Math.hypot(drift.wanderFrac * fw, drift.wanderFrac * fh));
+    w.unmount();
+});
+
+it("a pinned field paused mid-leg and given a new seed runs on from the new pin with no jump", async () => {
+    const { w, vm, pin, steps, last, stepsFrom } = await slowingLeg();
+    const avm = vm as unknown as Anchored;
+    vm.pause();
+    await w.setProps({ seed: "other" });
+    for (let i = 0; i < 160; i++) frame(); // out, replaced and in, all drawn while held
+    const shown = pin();
+    expect(Math.hypot(shown.x - last.x, shown.y - last.y), "the new field is drawn while held").toBeGreaterThan(1);
+    vm.resume();
+    const after = stepsFrom(shown, 20);
+    expect(Math.max(...after), `before ${steps.join(", ")}; after ${after.join(", ")}`).toBeLessThanOrEqual(
+        Math.max(...steps),
+    );
+    const drift = avm.field.pinnedDrift;
+    expect({ x: drift.anchorX, y: drift.anchorY }).toEqual({ x: shown.x, y: shown.y });
+    w.unmount();
+});
+
+it("a running pinned field given a new seed anchors its drift where a load with that seed does", async () => {
+    const props = { count: 24, pointerReactive: false, pinned: true, pinnedDrift: { ...DRIFT } };
+    const live = mount(Constellation, { props: { seed: "glass-ui", ...props }, attachTo: document.body });
+    const lvm = live.vm as unknown as Anchored;
+    for (let g = 0; !(lvm.field.pinnedDrift.legStart >= 0) && g < 400; g++) frame();
+    for (let i = 0; i < 40; i++) frame();
+    await live.setProps({ seed: "other" });
+    for (let i = 0; i < 160; i++) frame();
+    const replaced = { x: lvm.field.pinnedDrift.anchorX, y: lvm.field.pinnedDrift.anchorY };
+    live.unmount();
+    queue = [];
+    const fresh = mount(Constellation, { props: { seed: "other", ...props }, attachTo: document.body });
+    const fvm = fresh.vm as unknown as Anchored;
+    for (let g = 0; !(fvm.field.pinnedDrift.nextAt >= 0) && g < 400; g++) frame();
+    const loaded = { x: fvm.field.pinnedDrift.anchorX, y: fvm.field.pinnedDrift.anchorY };
+    fresh.unmount();
     expect(replaced).toEqual(loaded);
 });
