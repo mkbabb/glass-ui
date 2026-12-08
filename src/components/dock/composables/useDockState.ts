@@ -1,5 +1,6 @@
 import { computed, ref, watch, onUnmounted } from "vue";
 import type { ComputedRef, Ref } from "vue";
+import { deepActive } from "../../_shared/focus";
 import { isTeleportedTarget } from "../../_shared/overlay/isTeleportedTarget";
 import type { DockHoldKind } from "./dockContext";
 import {
@@ -132,13 +133,6 @@ function forgetPointer() {
 function hitOf(e: Event): Element | null {
     const t = e.composedPath()[0];
     return t instanceof Element ? t : null;
-}
-
-/** The focused element, through open shadow roots. */
-function deepActive(): Element | null {
-    let at = globalThis.document?.activeElement ?? null;
-    while (at?.shadowRoot?.activeElement) at = at.shadowRoot.activeElement;
-    return at;
 }
 
 /** The fold hands focus to the summary or the first persistent seat (`GlassDock`): the

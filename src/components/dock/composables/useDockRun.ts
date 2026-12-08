@@ -44,7 +44,7 @@ import { onMounted, onUnmounted, ref, watch, type ComputedRef, type Ref } from "
 
 import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
 import { readExitClock, runExitClock } from "../../../composables/motion/spring/exitClock";
-import { FOCUSABLE_SELECTOR } from "../../_shared/focus";
+import { FOCUSABLE_SELECTOR, deepActive } from "../../_shared/focus";
 import { DOCK_RUN_READING_ATTRS, DOCK_SEAT_ATTR, DOCK_SPRING, dockRunReadingOf } from "../constants";
 import { useDockSpring } from "./useDockSpring";
 import { isRunSeat } from "./useDockRunMark";
@@ -750,7 +750,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const openIdx = openIndexOf(seats);
         // A seat that already holds focus keeps the stop — re-seating it to the open
         // seat mid-interaction would fight the user's own arrow keys.
-        const focusedIdx = seats.findIndex((seat) => seat.contains(document.activeElement));
+        const focused = deepActive();
+        const focusedIdx = seats.findIndex((seat) => seat.contains(focused));
         const stop = focusedIdx >= 0 ? focusedIdx : openIdx >= 0 ? openIdx : 0;
         seats.forEach((seat, idx) => {
             writeStop(seat, idx === stop ? 0 : -1);

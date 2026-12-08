@@ -39,7 +39,7 @@ import {
 // directly (NOT via the glass barrel) — the composable is demo-private (path B): the
 // dock is the binary consumer #1, the public barrel seat awaits a 2nd binary consumer
 // (docs/consumer-evidence/use-glass-backdrop-luminance.md names the booked trigger).
-import { FOCUSABLE_SELECTOR } from "../_shared/focus";
+import { FOCUSABLE_SELECTOR, deepActive } from "../_shared/focus";
 import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import { useGlassBackdropLuminance } from "../../composables/glass/useGlassBackdropLuminance";
 import { HOVER_INTENT_MS, OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
@@ -597,10 +597,11 @@ function onFullKeydown(event: KeyboardEvent): void {
    seat takes it, never the capsule's and never the inert copy a reduced-motion fade
    holds beside it. Focus on a capsule seat, or in what one opened, is held the same
    way: the capsule is of the face and goes inert as the dock folds, so its focus moves
-   to the folded face before it would drop. */
+   to the folded face before it would drop. Where focus stood is read through shadow
+   roots, so a dock mounted in one hands it over too. */
 watch(visualExpanded, async (isExpanded, was) => {
     if (!was || isExpanded) return;
-    const active = document.activeElement;
+    const active = deepActive();
     const held =
         (!!active && (!!fullEl.value?.contains(active) || !!capsuleEl.value?.contains(active))) ||
         active?.closest("[data-glass-dock-face]")?.getAttribute("data-glass-dock-owner") ===
