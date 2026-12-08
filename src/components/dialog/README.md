@@ -8,7 +8,7 @@ sheet. Both are reka's dialog underneath, and share what this page describes.
 `ariaLabel` on `DialogContent` or `SheetContent` names the surface when it shows no
 `DialogTitle`: it renders a title only a screen reader reads, and the surface is labelled
 by it. Render one or the other, never both: given both, the surface has two titles under
-one id, and the dev build warns.
+one id, and a site's development build warns.
 
 ```vue
 <SheetContent side="right" aria-label="Layers">

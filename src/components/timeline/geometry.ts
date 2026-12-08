@@ -72,13 +72,19 @@ export function layout(segments: readonly TimelineSegment[]): TimelineSpan[] {
         return held;
     });
 
-    if (violated && import.meta.env.DEV) {
-        console.warn(
-            "[Timeline] non-monotone `at`: a segment's END boundary sits before " +
-                "its predecessor's. The boundaries are CLAMPED monotone (author " +
-                "order preserved, the offending span rendered zero-width) rather " +
-                "than sorted — sorting would silently reorder the phases.",
-        );
+    // Said in a site's development build only, gated as Button's warning is.
+    if (violated) {
+        try {
+            if (process.env.NODE_ENV !== "production")
+                console.warn(
+                    "[Timeline] non-monotone `at`: a segment's END boundary sits before " +
+                        "its predecessor's. The boundaries are CLAMPED monotone (author " +
+                        "order preserved, the offending span rendered zero-width) rather " +
+                        "than sorted — sorting would silently reorder the phases.",
+                );
+        } catch {
+            // No replacement: no warning.
+        }
     }
 
     // Pass 2 — omitted runs share the remainder between pinned anchors.

@@ -142,8 +142,16 @@ function restRect(el: HTMLElement): Box | null {
 }
 
 const contentAnchorEl = ref<HTMLElement | null>(null);
-// Render one title or the other: the dev build names a DialogTitle drawn beside `ariaLabel`.
-if (import.meta.env.DEV) warnTitleBeside("DialogContent", () => props.ariaLabel, contentAnchorEl);
+// Render one title or the other: a site's development build names a DialogTitle drawn beside
+// `ariaLabel`. The site's bundler replaces `process.env.NODE_ENV`, as it does for Vue's own
+// warnings, and drops this from its production build; glass's library build leaves it in
+// place. The try keeps a page built with no replacement from throwing.
+try {
+    if (process.env.NODE_ENV !== "production")
+        warnTitleBeside("DialogContent", () => props.ariaLabel, contentAnchorEl);
+} catch {
+    // No replacement: no warning.
+}
 const resolveContentEl = (): HTMLElement | null =>
     (contentAnchorEl.value?.closest(
         '[data-slot="dialog-content"]',

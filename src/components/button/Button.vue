@@ -139,22 +139,27 @@ const hostClass = computed(() =>
 // warning, no paint — so a consumer pinned two majors back reads `variant="glass"` as
 // working until the day it adopts. This is a cosmetic failure, so it is LOUD and
 // non-fatal (a throw would crash every consumer dev page on adopt) and it is stripped
-// from the production bundle with the branch.
-if (import.meta.env.DEV) {
-    watchEffect(() => {
-        const retired: string[] = [];
-        if ("variant" in attrs) retired.push(`variant="${String(attrs.variant)}"`);
-        const size: string = props.size;
-        if (size === "icon" || size === "default") retired.push(`size="${size}"`);
-        if (retired.length === 0) return;
-        console.error(
-            `[glass-ui] <Button> was given ${retired.join(" and ")}, which no longer ` +
-                `exists and paints nothing. \`variant\` split into \`emphasis\` ` +
-                `("primary" | "secondary" | "quiet" | "text") and \`tone\` ` +
-                `("neutral" | "destructive"); \`size="icon"\` is \`icon-only\`; ` +
-                `\`size="default"\` is \`size="md"\`.`,
-        );
-    });
+// from a site's production build with the branch: the site's bundler replaces
+// `process.env.NODE_ENV`, as it does for Vue's own warnings, and glass's library build
+// leaves it in place. The try keeps a page built with no replacement from throwing.
+try {
+    if (process.env.NODE_ENV !== "production")
+        watchEffect(() => {
+            const retired: string[] = [];
+            if ("variant" in attrs) retired.push(`variant="${String(attrs.variant)}"`);
+            const size: string = props.size;
+            if (size === "icon" || size === "default") retired.push(`size="${size}"`);
+            if (retired.length === 0) return;
+            console.error(
+                `[glass-ui] <Button> was given ${retired.join(" and ")}, which no longer ` +
+                    `exists and paints nothing. \`variant\` split into \`emphasis\` ` +
+                    `("primary" | "secondary" | "quiet" | "text") and \`tone\` ` +
+                    `("neutral" | "destructive"); \`size="icon"\` is \`icon-only\`; ` +
+                    `\`size="default"\` is \`size="md"\`.`,
+            );
+        });
+} catch {
+    // No replacement: no warning.
 }
 
 /**

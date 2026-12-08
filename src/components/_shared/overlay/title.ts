@@ -2,8 +2,8 @@ import { watch, type Ref } from "vue";
 
 /**
  * A surface given `ariaLabel` renders a title only a screen reader reads. A `DialogTitle`
- * drawn beside it is a second title under the same id, so the dev build says so, once
- * per surface. `anchor` is an element the content renders as its own child.
+ * drawn beside it is a second title under the same id, so a site's development build says
+ * so, once per surface. `anchor` is an element the content renders as its own child.
  */
 export function warnTitleBeside(
     surface: string,

@@ -808,11 +808,11 @@ function thumbLabelledBy(index: number): string | undefined {
 /* The never-nameless floor's DX signal. reka's SliderThumbImpl names the thumb
    `$attrs['aria-label'] || getLabel(index, count)`, and getLabel returns UNDEFINED for
    a single-thumb slider. So a bare single-thumb <Slider> with no `aria-label` yields a
-   role="slider" thumb that is nameless to a screen reader. Warn in DEV only — no
-   runtime name is invented, because that would be a lie. */
+   role="slider" thumb that is nameless to a screen reader. Warn in a site's development
+   build only, gated as Button's warning is — no runtime name is invented, because that
+   would be a lie. */
 const attrs = useAttrs();
-onMounted(() => {
-    if (!import.meta.env.DEV) return;
+const warnNameless = () => {
     const named = attrs["aria-label"] != null || attrs["aria-labelledby"] != null;
     const values = props.modelValue ?? props.defaultValue ?? [0];
     const singleThumb = values.length <= 1;
@@ -824,7 +824,12 @@ onMounted(() => {
                 "<LabeledField>, or pass an explicit `aria-label`.",
         );
     }
-});
+};
+try {
+    if (process.env.NODE_ENV !== "production") onMounted(warnNameless);
+} catch {
+    // No replacement: no warning.
+}
 </script>
 
 <template>

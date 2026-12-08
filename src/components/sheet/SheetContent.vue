@@ -365,8 +365,14 @@ function onGripKeydown(event: KeyboardEvent) {
 // trap still holds it and pulls a focus moved out straight back in. By then focus is
 // still in the sheet, or on `<body>` if the inert sheet has already dropped it.
 const contentAnchorEl = ref<HTMLElement | null>(null);
-// Render one title or the other: the dev build names a DialogTitle drawn beside `ariaLabel`.
-if (import.meta.env.DEV) warnTitleBeside("SheetContent", () => props.ariaLabel, contentAnchorEl);
+// Render one title or the other: a site's development build names a DialogTitle drawn beside
+// `ariaLabel`, gated as DialogContent's is.
+try {
+    if (process.env.NODE_ENV !== "production")
+        warnTitleBeside("SheetContent", () => props.ariaLabel, contentAnchorEl);
+} catch {
+    // No replacement: no warning.
+}
 const resolveContentEl = (): HTMLElement | null =>
     (contentAnchorEl.value?.closest(
         '[data-slot="sheet-content"]',
