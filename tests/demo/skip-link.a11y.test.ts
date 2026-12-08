@@ -71,7 +71,7 @@ describe("W1-F — no composition skips a heading level", () => {
     // discharged RT-18C by deleting the story it duplicated the dismissal grammar in);
     // a name kept here after its file is deleted reds this gate on an ENOENT, which
     // says nothing about heading outlines.
-    const COMPOSITIONS = ["auth-shell", "empty-states", "settings"];
+    const COMPOSITIONS = ["auth-shell", "depth", "empty-states", "settings"];
 
     /** A page and its stage, read as one outline: the stage holds the page's headings. */
     const readComposition = (name: string): string => {

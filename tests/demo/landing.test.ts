@@ -33,10 +33,7 @@ describe("demo landing semantics", () => {
             global: {
                 stubs: {
                     TooltipProvider: { template: "<div><slot /></div>" },
-                    StoryHero: {
-                        props: ["title"],
-                        template: "<div><h1>{{ title }}</h1><slot /></div>",
-                    },
+                    Blob: { template: "<div />" },
                     SectionPreviewCard: {
                         props: ["to", "title"],
                         template: '<a :href="to">{{ title }}</a>',
