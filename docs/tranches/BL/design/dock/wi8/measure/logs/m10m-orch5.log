@@ -1,0 +1,58 @@
+[guarded] waiting for the 'webkit' lock
+2026-12-07 17:05:51 hold10 m10m-tip base http://127.0.0.1:5591 reps 3 cells 1440:light,390:dark rows [baseline-nohold baseline noop-barshape-card] load { 9.04 8.67 9.17 }
+webkit 1440 light rep1 [baseline, no hold]: cards 11, removed 0, deferred 0, observers 40, RO loop errors 0 (window 0)
+webkit 390 dark rep1 [baseline, no hold]: cards 11, removed 0, deferred 0, observers 39, RO loop errors 0 (window 0)
+webkit 1440 light rep2 [baseline, no hold]: cards 11, removed 0, deferred 0, observers 40, RO loop errors 0 (window 0)
+webkit 390 dark rep2 [baseline, no hold]: cards 11, removed 0, deferred 0, observers 39, RO loop errors 0 (window 0)
+webkit 1440 light rep3 [baseline, no hold]: cards 11, removed 0, deferred 0, observers 40, RO loop errors 0 (window 0)
+webkit 390 dark rep3 [baseline, no hold]: cards 11, removed 0, deferred 0, observers 39, RO loop errors 1 (window 1) at frame(s) 10 t=197
+webkit 1440 light rep1 [baseline (hold PresetEditor:1500)]: cards 11, removed 0, deferred 0, observers 40, RO loop errors 1 (window 2) at frame(s) 11 t=274, 14 t=349
+webkit 390 dark rep1 [baseline (hold PresetEditor:1500)]: cards 11, removed 0, deferred 0, observers 39, RO loop errors 1 (window 1) at frame(s) 12 t=217
+webkit 1440 light rep2 [baseline (hold PresetEditor:1500)]: cards 11, removed 0, deferred 0, observers 40, RO loop errors 1 (window 2) at frame(s) 14 t=305, 16 t=323
+webkit 390 dark rep2 [baseline (hold PresetEditor:1500)]: cards 11, removed 0, deferred 0, observers 39, RO loop errors 1 (window 1) at frame(s) 14 t=282
+webkit 1440 light rep3 [baseline (hold PresetEditor:1500)]: cards 11, removed 0, deferred 0, observers 40, RO loop errors 1 (window 2) at frame(s) 13 t=311, 15 t=328
+webkit 390 dark rep3 [baseline (hold PresetEditor:1500)]: cards 11, removed 0, deferred 0, observers 39, RO loop errors 1 (window 2) at frame(s) 16 t=282, 17 t=297
+webkit 1440 light rep1 [useBarShape and the card fit observer = nothing (hold PresetEditor:1500)]: cards 11, removed 0, deferred 25, observers 40, RO loop errors 0 (window 0)
+webkit 390 dark rep1 [useBarShape and the card fit observer = nothing (hold PresetEditor:1500)]: cards 11, removed 0, deferred 25, observers 39, RO loop errors 0 (window 0)
+webkit 1440 light rep2 [useBarShape and the card fit observer = nothing (hold PresetEditor:1500)]: cards 11, removed 0, deferred 25, observers 40, RO loop errors 0 (window 0)
+webkit 390 dark rep2 [useBarShape and the card fit observer = nothing (hold PresetEditor:1500)]: cards 11, removed 0, deferred 25, observers 39, RO loop errors 0 (window 0)
+webkit 1440 light rep3 [useBarShape and the card fit observer = nothing (hold PresetEditor:1500)]: cards 11, removed 0, deferred 25, observers 40, RO loop errors 0 (window 0)
+webkit 390 dark rep3 [useBarShape and the card fit observer = nothing (hold PresetEditor:1500)]: cards 11, removed 0, deferred 25, observers 39, RO loop errors 0 (window 0)
+out: ../../../logs/m10-ro/hold-m10m-tip-20261207-170551
+applied noguard - RU-123 control: RU-38's guard removed (useDockBody.ts:1237, onResize's early return)
+reverted noguard
+tree clean: 698 src files equal fd6dc77cc
+pprev up on 5592
+[guarded] waiting for the 'webkit' lock
+2026-12-07 17:24:00 hold10 m10m-noguard base http://127.0.0.1:5592 reps 3 cells 1440:light,390:dark rows [baseline-nohold baseline noop-barshape-card] load { 9.49 8.65 8.99 }
+webkit 1440 light rep1 [baseline, no hold]: cards 11, removed 0, deferred 0, observers 40, RO loop errors 0 (window 0)
+webkit 390 dark rep1 [baseline, no hold]: cards 11, removed 0, deferred 0, observers 39, RO loop errors 1 (window 1) at frame(s) 13 t=253
+webkit 1440 light rep2 [baseline, no hold]: cards 11, removed 0, deferred 0, observers 40, RO loop errors 0 (window 0)
+webkit 390 dark rep2 [baseline, no hold]: cards 11, removed 0, deferred 0, observers 39, RO loop errors 0 (window 0)
+webkit 1440 light rep3 [baseline, no hold]: cards 11, removed 0, deferred 0, observers 40, RO loop errors 0 (window 0)
+webkit 390 dark rep3 [baseline, no hold]: cards 11, removed 0, deferred 0, observers 39, RO loop errors 1 (window 1) at frame(s) 10 t=208
+webkit 1440 light rep1 [baseline (hold PresetEditor:1500)]: cards 11, removed 0, deferred 0, observers 40, RO loop errors 1 (window 3) at frame(s) 12 t=268, 15 t=356, 18 t=389
+webkit 390 dark rep1 [baseline (hold PresetEditor:1500)]: cards 11, removed 0, deferred 0, observers 39, RO loop errors 1 (window 2) at frame(s) 17 t=293, 22 t=381
+webkit 1440 light rep2 [baseline (hold PresetEditor:1500)]: cards 11, removed 0, deferred 0, observers 40, RO loop errors 1 (window 3) at frame(s) 13 t=291, 14 t=328, 17 t=394
+webkit 390 dark rep2 [baseline (hold PresetEditor:1500)]: cards 11, removed 0, deferred 0, observers 39, RO loop errors 1 (window 2) at frame(s) 12 t=226, 15 t=304
+webkit 1440 light rep3 [baseline (hold PresetEditor:1500)]: cards 11, removed 0, deferred 0, observers 40, RO loop errors 1 (window 2) at frame(s) 15 t=304, 18 t=398
+webkit 390 dark rep3 [baseline (hold PresetEditor:1500)]: cards 11, removed 0, deferred 0, observers 39, RO loop errors 1 (window 1) at frame(s) 15 t=268
+webkit 1440 light rep1 [useBarShape and the card fit observer = nothing (hold PresetEditor:1500)]: cards 11, removed 0, deferred 25, observers 40, RO loop errors 0 (window 0)
+webkit 390 dark rep1 [useBarShape and the card fit observer = nothing (hold PresetEditor:1500)]: cards 11, removed 0, deferred 25, observers 39, RO loop errors 0 (window 0)
+webkit 1440 light rep2 [useBarShape and the card fit observer = nothing (hold PresetEditor:1500)]: cards 11, removed 0, deferred 25, observers 40, RO loop errors 0 (window 0)
+webkit 390 dark rep2 [useBarShape and the card fit observer = nothing (hold PresetEditor:1500)]: cards 11, removed 0, deferred 25, observers 39, RO loop errors 0 (window 0)
+webkit 1440 light rep3 [useBarShape and the card fit observer = nothing (hold PresetEditor:1500)]: cards 11, removed 0, deferred 25, observers 40, RO loop errors 0 (window 0)
+webkit 390 dark rep3 [useBarShape and the card fit observer = nothing (hold PresetEditor:1500)]: cards 11, removed 0, deferred 25, observers 39, RO loop errors 0 (window 0)
+out: ../../../logs/m10-ro/hold-m10m-noguard-20261207-172400
+webkit-touch unfold rep1: 0 loop error(s)
+webkit-touch unfold rep2: 0 loop error(s)
+webkit-touch unfold rep3: 0 loop error(s)
+applied noguard - RU-123 control: RU-38's guard removed (useDockBody.ts:1237, onResize's early return)
+webkit-touch unfold rep1: 1 loop error(s) | frame 428: forcer none >= 2 ms <- 
+   frame rows: #2 0ms src/components/dock/composables/useDockBody.ts:1286
+webkit-touch unfold rep2: 1 loop error(s) | frame 433: forcer none >= 2 ms <- 
+   frame rows: #2 0ms src/components/dock/composables/useDockBody.ts:1286
+webkit-touch unfold rep3: 1 loop error(s) | frame 432: forcer none >= 2 ms <- 
+   frame rows: #2 0ms src/components/dock/composables/useDockBody.ts:1286
+reverted noguard
+tree clean: 698 src files equal fd6dc77cc

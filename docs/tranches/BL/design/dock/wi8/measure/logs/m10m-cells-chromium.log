@@ -1,0 +1,523 @@
+conc w-seat folded: start 0 end 0 (cross 0/0), r 28, plate 102x56, w-seat-home .. face, padding block 8px inline 8px -> pass
+conc w-seat open: start 0 end 0 (cross 0/0), r 28, plate 319x56, w-seat-home .. w-seat-settings, padding block 8px inline 8px -> pass
+conc w-vert folded: start 0 end 0 (cross 0/0), r 32, plate 64x64, face .. face, padding block 12px inline 12px -> pass
+conc w-vert open: start 0 end 0 (cross 0/0), r 32, plate 64x160, Home .. Library, padding block 12px inline 12px -> pass
+conc w-cockpit folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 4px inline 4px -> pass
+conc w-cockpit open: start 0 end 0 (cross 0/0), r 26, plate 156x52, Table .. Chart, padding block 4px inline 4px -> pass
+conc w-blockpad folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 6px inline 6px -> pass
+conc w-blockpad open: start 0 end 0 (cross 0/0), r 26, plate 148x52, Home .. Library, padding block 6px inline 6px -> pass
+conc w-ctl folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 4px inline 4px -> pass
+conc w-ctl open: start 0 end 0 (cross 0/0), r 26, plate 208x52, Table .. Panel, padding block 4px inline 4px -> pass
+conc demo-rail open: start 0 end 0 (cross 0/0), r 32, plate 64x661, Foundations .. Open the configurator, padding block 12px inline 12px -> pass
+glyph w-seat: 6 icon seats, seat 40 (--dock-control-size 40), glyph 36 against .9 of it, 36; worst Home 0 px -> pass
+glyph w-slides: 3 icon seats, seat 36 (--dock-control-size 36), glyph 32.39 against .9 of it, 32.4; worst Previous -0.01 px -> pass
+glyph w-vert: 3 icon seats, seat 40 (--dock-control-size 40), glyph 36 against .9 of it, 36; worst Home 0 px -> pass
+glyph w-cockpit: 3 icon seats, seat 44 (--dock-control-size 44), glyph 39.59 against .9 of it, 39.6; worst Table -0.01 px -> pass
+glyph w-ctl: 4 icon seats, seat 44 (--dock-control-size 44), glyph 22 against .5 of it, 22; worst Table 0 px -> pass
+o427 w-seat: largest width change 0.00 px (none) over 5 choices -> pass
+o427 w-trigr: largest width change 0.00 px (none) over 6 choices; marks past their seat 0 of 3 -> pass
+o427 w-ha: largest width change 0.00 px (none) over 5 choices; marks past their seat 0 of 1 -> pass
+o427 w-ha&chev=ha: largest width change 24.60 px (w-ha-rooms after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+rail w-arail (hover: none true): rest open 68.0x280.0 | collapse() folded 68.0x118.0 | expand() open 68.0x280.0 | 6.5 s later open 68.0x280.0; want open, folded, open, open -> pass
+xfout: rest host 205 px, reserve 187px (faces 42, 187); to long: host 205..205 over 109 frames, reserve 187px | to short: host 205..205 over 109 frames, reserve 187px; largest change 0.00 px -> pass
+ringd open: 109 frames with a current seat (Reader), shadows rgb(194, 65, 12) 0px 0px 0px 1.5px; the seat itself cut on 6; the ring cut on a whole seat on 9 (first t 1.1 by dock-layer, 1.5 px; worst 1.5 px) -> FAIL
+ringd current changes: 109 frames with a current seat (Search), shadows rgba(0, 0, 0, 0) 0px 0px 0px 0px / rgba(194, 65, 12, 0.004) 0px 0px 0px 0.00363792px / rgba(194, 65, 12, 0.016) 0px 0px 0px 0.0260205px / rgba(194, 65, 12, 0.043) 0px 0px 0px 0.0621007px / rgba(194, 65, 12, 0.082) 0px 0px 0px 0.125497px / rgba(194, 65, 12, 0.133) 0px 0px 0px 0.202206px / rgba(194, 65, 12, 0.235) 0px 0px 0px 0.354899px / rgba(194, 65, 12, 0.34) 0px 0px 0px 0.510054px / rgba(194, 65, 12, 0.455) 0px 0px 0px 0.68064px / rgba(194, 65, 12, 0.557) 0px 0px 0px 0.834481px / rgba(194, 65, 12, 0.643) 0px 0px 0px 0.963231px / rgba(194, 65, 12, 0.71) 0px 0px 0px 1.0624px / rgba(194, 65, 12, 0.776) 0px 0px 0px 1.1624px / rgba(194, 65, 12, 0.82) 0px 0px 0px 1.23225px / rgba(194, 65, 12, 0.863) 0px 0px 0px 1.29183px / rgba(194, 65, 12, 0.894) 0px 0px 0px 1.34014px / rgba(194, 65, 12, 0.92) 0px 0px 0px 1.38017px / rgba(194, 65, 12, 0.94) 0px 0px 0px 1.41233px / rgba(194, 65, 12, 0.957) 0px 0px 0px 1.43822px / rgba(194, 65, 12, 0.973) 0px 0px 0px 1.45892px / rgba(194, 65, 12, 0.984) 0px 0px 0px 1.47461px / rgba(194, 65, 12, 0.992) 0px 0px 0px 1.48613px / rgba(194, 65, 12, 0.996) 0px 0px 0px 1.49396px / rgba(194, 65, 12, 1) 0px 0px 0px 1.49851px / rgba(194, 65, 12, 1) 0px 0px 0px 1.5px / rgb(194, 65, 12) 0px 0px 0px 1.5px; the seat itself cut on 0; the ring cut on a whole seat on 0 -> pass
+hc1 w-atlas-preset head row: open 145 frames, largest move 0 px | fold 145 frames, largest move 0 px -> pass; out-of-flow docks: cannot fail on this build
+hc1 w-atlas-preset head row (&reserve=live): open 145 frames, largest move 52 px (title at 401 ms) | fold 145 frames, largest move 0 px -> FAIL; out-of-flow docks: cannot fail on this build
+figure-tools 1440 [["Revenue tools","folded","glyph",40,40,36,36,[102,56],"listed: a persistent seat beside the face, a short bar by choice 37",null,7.67],["Headcount tools","folded","glyph",40,40,36,36,[102,56],"listed: a persistent seat beside the face, a short bar by choice 37",null,7.67],["Churn tools","folded","glyph",40,40,36,36,[102,56],"listed: a persistent seat beside the face, a short bar by choice 37",null,7.67]]
+pill 1440 [["Pill","folded","glyph",40,40,36,36,[56,56],"pass",null,12.75]]
+chrome 1440 [["App","folded","glyph",40,40,36,36,[56,56],"pass",null,12.75]]
+nav 1440 [["Site","open","empty",null,null,null,null,[482.44,56],null,null,null]]
+rail 1440 [["Sections","folded","empty",0,0,null,null,[68,179],null,null,null]]
+canvas-tools 1440 [["Canvas tools","folded","composed",40,40,null,null,[121,56],null,null,null]]
+transport 1440 [["Transport","folded","composed",96,40,null,null,[158,56],null,null,null]]
+pager 1440 [["Pages","open","empty",null,null,null,null,[264,56],null,null,null]]
+corner-controls 1440 [["Page controls","open","empty",null,null,null,null,[117.97,56],null,null,null]]
+action-row 1440 [["Stylesheet actions","open","empty",null,null,null,null,[248.05,56],null,null,null]]
+w-pill 1440 [["pill","folded","glyph",40,40,36,36,[56,56],"pass",null,12.02]]
+w-card 1440 [["card","folded","glyph",40,40,36,36,[56,56],"pass",null,12.02]]
+w-rounded 1440 [["rounded","folded","empty",40,40,null,null,[56,56],null,null,null]]
+w-vert 1440 [["vertical","folded","glyph",40,40,36,36,[64,64],"pass","FAIL: 64.0 by 64.0, RU-154 asks 56 by 56",12.01]]
+figure-tools 390 [["Revenue tools","folded","glyph",44,44,39.59,39.59,[110,60],"listed: a persistent seat beside the face, a short bar by choice 37",null,7.67],["Headcount tools","folded","glyph",44,44,39.59,39.59,[110,60],"listed: a persistent seat beside the face, a short bar by choice 37",null,7.65],["Churn tools","folded","glyph",44,44,39.59,39.59,[110,60],"listed: a persistent seat beside the face, a short bar by choice 37",null,7.65]]
+pill 390 [["Pill","folded","glyph",44,44,39.59,39.59,[60,60],"pass",null,12.73]]
+chrome 390 [["App","folded","glyph",44,44,39.59,39.59,[60,60],"pass",null,12.73]]
+nav 390 [["Site","open","empty",null,null,null,null,[236.97,60],null,null,null]]
+rail 390 [["Sections","open","empty",null,null,null,null,[68,453],null,null,null]]
+canvas-tools 390 [["Canvas tools","folded","composed",44,44,null,null,[129,60],null,null,null]]
+transport 390 [["Transport","folded","composed",88,44,null,null,[154,60],null,null,null]]
+pager 390 [["Pages","open","empty",null,null,null,null,[268,60],null,null,null]]
+corner-controls 390 [["Page controls","open","empty",null,null,null,null,[109.78,60],null,null,null]]
+action-row 390 [["Stylesheet actions","open","empty",null,null,null,null,[226.97,60],null,null,null]]
+w-pill 390 [["pill","folded","glyph",44,44,39.59,39.59,[60,60],"pass",null,12.03]]
+w-card 390 [["card","folded","glyph",44,44,39.59,39.59,[60,60],"pass",null,12.03]]
+w-rounded 390 [["rounded","open","empty",null,null,null,null,[164,60],null,null,null]]
+w-vert 390 [["vertical","folded","glyph",44,44,39.59,39.59,[68,68],"pass","FAIL: 68.0 by 68.0, RU-154 asks 60 by 60",12.02]]
+{"engine":"chromium","tag":"m10m","pass":true,"trig":{"1440 fine":{"trigger":[54.19,40],"seat":[40,40],"padInline":12,"tabPad":12,"pass":true,"padding":"printed, not judged (RU-154: RU-99 keeps 8): 12 against the tab's 12"},"390 coarse":{"trigger":[49.77,44],"seat":[44,44],"padInline":12,"tabPad":12,"pass":true,"padding":"printed, not judged (RU-154: RU-99 keeps 8): 12 against the tab's 12"}},"bad":[]}
+{"engine":"chromium","rows":[{"id":"light","want":"1","wantBlur":"saturate(1.2)","target":"dock root","plateFilter":"blur(16px) saturate(1.2)","ownFilter":"none","level":"1","blur":"blur(calc(16px * 1)) saturate(1.2)","docDark":false,"rt":false,"more":false,"ok":true},{"id":"dark","want":"0.7","wantBlur":"saturate(1.3) brightness(1.14)","target":"dock root","plateFilter":"blur(11.2px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0.7","blur":"blur(calc(16px * 0.7)) saturate(1.3) brightness(1.14)","docDark":true,"rt":false,"more":false,"ok":true},{"id":"rt-light","want":"0","wantBlur":null,"target":"dock root","plateFilter":"blur(0px) saturate(1.2)","ownFilter":"none","level":"0","blur":"blur(calc(16px * 0)) saturate(1.2)","docDark":false,"rt":true,"more":false,"ok":true},{"id":"rt-dark","want":"0","wantBlur":null,"target":"dock root","plateFilter":"blur(0px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0","blur":"blur(calc(16px * 0)) saturate(1.3) brightness(1.14)","docDark":true,"rt":true,"more":false,"ok":true},{"id":"contrast-more","want":"0.3","wantBlur":null,"target":"dock root","plateFilter":"blur(4.8px) saturate(1.2)","ownFilter":"none","level":"0.3","blur":"blur(calc(16px * 0.3)) saturate(1.2)","docDark":false,"rt":false,"more":true,"ok":true},{"id":"contrast-more-dark","want":"0.3","wantBlur":null,"target":"dock root","plateFilter":"blur(4.8px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0.3","blur":"blur(calc(16px * 0.3)) saturate(1.3) brightness(1.14)","docDark":true,"rt":false,"more":true,"ok":true},{"id":"static","want":"0","wantBlur":null,"target":"dock root","plateFilter":"none","ownFilter":"none","level":"0","blur":"blur(calc(16px * 0)) saturate(1.2)","docDark":false,"rt":false,"more":false,"ok":true},{"id":"static-more","want":"0","wantBlur":null,"target":"dock root","plateFilter":"none","ownFilter":"none","level":"0","blur":"blur(calc(16px * 0)) saturate(1.2)","docDark":false,"rt":false,"more":true,"ok":true},{"id":"static-more-dark","want":"0","wantBlur":null,"target":"dock root","plateFilter":"none","ownFilter":"none","level":"0","blur":"blur(calc(16px * 0)) saturate(1.3) brightness(1.14)","docDark":true,"rt":false,"more":true,"ok":true},{"id":"dock-dark-in-light","want":"0.7","wantBlur":"saturate(1.3) brightness(1.14)","target":"dock root","plateFilter":"blur(11.2px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0.7","blur":"blur(calc(16px * 0.7)) saturate(1.3) brightness(1.14)","docDark":false,"rt":false,"more":false,"ok":true},{"id":"dock-dark-in-light-rt","want":"0","wantBlur":null,"target":"dock root","plateFilter":"blur(0px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0","blur":"blur(calc(16px * 0)) saturate(1.3) brightness(1.14)","docDark":false,"rt":true,"more":false,"ok":true},{"id":"recipe-dark","want":"0.7","wantBlur":null,"target":"recipe plate","plateFilter":"blur(11.2px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0.7","blur":"blur(calc(16px * 1)) saturate(1.5)","docDark":true,"rt":false,"more":false,"ok":true},{"id":"recipe-dark-rt","want":"0","wantBlur":null,"target":"recipe plate","plateFilter":"blur(0px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0","blur":"blur(calc(16px * 0)) saturate(1.5)","docDark":true,"rt":true,"more":false,"ok":true},{"id":"recipe-dark-more","want":"0.3","wantBlur":null,"target":"recipe plate","plateFilter":"blur(4.8px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0.3","blur":"blur(calc(16px * 0.3)) saturate(1.5)","docDark":true,"rt":false,"more":true,"ok":true}],"summary":{"cells":14,"ok":14,"fail":[]}}
+mark demo rail -> Substrates: travel 48 px over 52 frames, 12 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 13.49 px (28.1 %), leg 281 ms -> pass | hard cell 4: last step 0.156 against the median 1.062, 0 back step(s) -> pass
+mark demo rail -> Forms: travel 96 px over 85 frames, 17 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 24.28 px (25.3 %), leg 238 ms -> pass | hard cell 4: last step 0.266 against the median 0.282, 0 back step(s) -> pass
+mark w-std -> w-std-library: travel 95.53 px over 107 frames, 28 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 13.57 px (14.2 %), leg 217 ms -> pass | hard cell 4: last step 0.062 against the median 0.203, 0 back step(s) -> pass
+mark w-std -> w-std-marks: travel 48 px over 111 frames, 27 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 6.67 px (13.9 %), leg 217 ms -> pass | hard cell 4: last step 0.047 against the median 0.094, 0 back step(s) -> pass
+w-tallrow [open] plate 332.94x64 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 32 | outline at the tip's 0, at the sentence's 0 | want 32 (a capsule of 64)
+w-tall [open] plate 255.06x108 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 54 | outline at the tip's 0, at the sentence's 0 | want the one-row corner
+w-xf:assets [open] plate 100.72x82.47 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 41.23 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-xf:layers [open] plate 99.28x117.97 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 58.98 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-xf:type [open] plate 86x64.72 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 32.36 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-xf:media [open] plate 96.38x100.22 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 50.11 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-cockpit [open] plate 156x52 | row 44 from capsule box button.dock-icon-button + 2 x 4 = cross 52 -> corner 26 px (used 26) | one row | tip 26px used 26, half its cross 26 | outline at the tip's 0, at the sentence's 0 | want the cockpit plate's one-row corner
+w-speedtest [open] plate 324.3x64.39 | row 24 from capsule box span.wi8-st-pill[w-speedtest-pill] + 2 x 8 = cross 40 -> corner 20 px (used 20) | taller than one row | tip 0px used 0, half its cross 32.2 | outline at the tip's 0, at the sentence's 0 | want the default row, a px corner (not 0)
+:336 input layer: ERROR Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5594/tests-visual/release-10-1-5/harness.html?scene=layers&layer=input
+Call log:
+[2m  - navigating to "http://127.0.0.1:5594/tests-vi
+:849 cockpit S8: ERROR Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5594/tests-visual/release-10-1-5/harness.html?scene=seats&maxw=360&kinds=tab%3AHome%2Cicon%2Cicon%2Cicon%2Cicon%2Cicon%2Cicon%2Ctab%3A
+ha glass chosen home: {"w-ha-home":96.39,"w-ha-rooms":103.34,"w-ha-energy":103.31,"w-ha-media":96.47}
+ha glass chosen rooms: {"w-ha-home":96.39,"w-ha-rooms":103.34,"w-ha-energy":103.31,"w-ha-media":96.47}
+ha glass chosen energy: {"w-ha-home":96.39,"w-ha-rooms":103.34,"w-ha-energy":103.31,"w-ha-media":96.47}
+ha glass chosen media: {"w-ha-home":96.39,"w-ha-rooms":103.34,"w-ha-energy":103.31,"w-ha-media":96.47}
+ha glass chosen home: {"w-ha-home":96.39,"w-ha-rooms":103.34,"w-ha-energy":103.31,"w-ha-media":96.47}
+ha glass w-ha-home: as a tab w 96.39 = pad 12+12, border 0, gap NaN x 1, glyph 24.59, word 47.8 [16.4px 400 normal] | as the current trigger w 96.39 = pad 12+12, border 0, gap 0 x 2, glyph 24.59, word 47.8 [16.4px 400 normal], chevron 12 | change 0 px
+ha glass w-ha-rooms: as a tab w 103.34 = pad 12+12, border 0, gap NaN x 1, glyph 24.59, word 54.75 [16.4px 400 normal] | as the current trigger w 103.34 = pad 12+12, border 0, gap 0 x 2, glyph 24.59, word 54.75 [16.4px 400 normal], chevron 12 | change 0 px
+ha glass w-ha-energy: as a tab w 103.31 = pad 12+12, border 0, gap NaN x 1, glyph 24.59, word 54.72 [16.4px 400 normal] | as the current trigger w 103.31 = pad 12+12, border 0, gap 0 x 2, glyph 24.59, word 54.72 [16.4px 400 normal], chevron 12 | change 0 px
+ha glass w-ha-media: as a tab w 96.47 = pad 12+12, border 0, gap NaN x 1, glyph 24.59, word 47.88 [16.4px 400 normal] | as the current trigger w 96.47 = pad 12+12, border 0, gap 0 x 2, glyph 24.59, word 47.88 [16.4px 400 normal], chevron 12 | change 0 px
+ha &chev=ha chosen home: {"w-ha-home":120.98,"w-ha-rooms":103.34,"w-ha-energy":103.31,"w-ha-media":96.47}
+ha &chev=ha chosen rooms: {"w-ha-home":96.39,"w-ha-rooms":127.94,"w-ha-energy":103.31,"w-ha-media":96.47}
+ha &chev=ha chosen energy: {"w-ha-home":96.39,"w-ha-rooms":103.34,"w-ha-energy":127.91,"w-ha-media":96.47}
+ha &chev=ha chosen media: {"w-ha-home":96.39,"w-ha-rooms":103.34,"w-ha-energy":103.31,"w-ha-media":121.06}
+ha &chev=ha chosen home: {"w-ha-home":120.98,"w-ha-rooms":103.34,"w-ha-energy":103.31,"w-ha-media":96.47}
+ha &chev=ha w-ha-home: as a tab w 96.39 = pad 12+12, border 0, gap NaN x 1, glyph 24.59, word 47.8 [16.4px 400 normal] | as the current trigger w 120.98 = pad 12+12, border 0, gap 0 x 3, glyph 24.59, word 47.8 [16.4px 400 normal], HA's chevron 24.59, chevron 12 | change 24.59 px
+ha &chev=ha w-ha-rooms: as a tab w 103.34 = pad 12+12, border 0, gap NaN x 1, glyph 24.59, word 54.75 [16.4px 400 normal] | as the current trigger w 127.94 = pad 12+12, border 0, gap 0 x 3, glyph 24.59, word 54.75 [16.4px 400 normal], HA's chevron 24.59, chevron 12 | change 24.6 px
+ha &chev=ha w-ha-energy: as a tab w 103.31 = pad 12+12, border 0, gap NaN x 1, glyph 24.59, word 54.72 [16.4px 400 normal] | as the current trigger w 127.91 = pad 12+12, border 0, gap 0 x 3, glyph 24.59, word 54.72 [16.4px 400 normal], HA's chevron 24.59, chevron 12 | change 24.6 px
+ha &chev=ha w-ha-media: as a tab w 96.47 = pad 12+12, border 0, gap NaN x 1, glyph 24.59, word 47.88 [16.4px 400 normal] | as the current trigger w 121.06 = pad 12+12, border 0, gap 0 x 3, glyph 24.59, word 47.88 [16.4px 400 normal], HA's chevron 24.59, chevron 12 | change 24.59 px
+atlas head row (PlateDock's seat) folded: containing block {"el":"div.wi8-plate-dock-seat","w":44,"padL":"0px","padR":"0px"} insets ["-24px","16px"] | root {"el":"div.controls-dock.glass-dock.horizontal","display":"flex","position":"absolute","w":52,"minW":0,"maxW":343,"width":52,"contain":"layout style","containerType":"normal","overflowX":"visible","flex":"0 1 auto","scrollW":52,"clientW":52,"inset":"16px 16px -24px -24px"} | parent {"el":"div.wi8-plate-dock","display":"flex","position":"static","w":44,"minW":44,"maxW":"none","width":44,"contain":"none","containerType":"normal","overflowX":"visible","flex":"0 1 auto","scrollW":44,"clientW":44,"inset":"auto auto auto auto"} | run {"el":"div.dock-layer.dock-layer--full.dock-run","display":"none","position":"absolute","w":0,"minW":0,"maxW":"none","width":"auto","contain":"none","containerType":"normal","overflowX":"clip","flex":"0 1 auto","scrollW":0,"clientW":0,"inset":"0px 0px 0px 0px"} | layers {"el":"div.dock-layers","display":"grid","position":"relative","w":44,"minW":0,"maxW":"none","width":44,"contain":"none","containerType":"normal","overflowX":"visible","flex":"1 1 auto","scrollW":44,"clientW":44,"inset":"0px 0px 0px 0px"} | seats [["Table",0,0],["Filters",0,0]] rootBox [274,326]
+atlas head row (PlateDock's seat) open: containing block {"el":"div.wi8-plate-dock-seat","w":44,"padL":"0px","padR":"0px"} insets ["-76px","16px"] | root {"el":"div.controls-dock.glass-dock.horizontal","display":"flex","position":"absolute","w":104,"minW":0,"maxW":343,"width":104,"contain":"layout style","containerType":"normal","overflowX":"visible","flex":"0 1 auto","scrollW":104,"clientW":104,"inset":"16px 16px -24px -76px"} | parent {"el":"div.wi8-plate-dock","display":"flex","position":"static","w":44,"minW":44,"maxW":"none","width":44,"contain":"none","containerType":"normal","overflowX":"visible","flex":"0 1 auto","scrollW":44,"clientW":44,"inset":"auto auto auto auto"} | run {"el":"div.dock-layer.dock-layer--full.dock-run","display":"flex","position":"relative","w":104,"minW":0,"maxW":"none","width":96,"contain":"none","containerType":"normal","overflowX":"clip","flex":"0 1 auto","scrollW":104,"clientW":104,"inset":"0px 0px 0px 0px"} | layers {"el":"div.dock-layers","display":"grid","position":"relative","w":96,"minW":0,"maxW":"none","width":96,"contain":"none","containerType":"normal","overflowX":"visible","flex":"1 1 auto","scrollW":100,"clientW":96,"inset":"0px 0px 0px 0px"} | seats [["Table",226,270],["Filters",278,322]] rootBox [222,326]
+atlas head row, glyph face folded: containing block {"el":"div.wi8-plate-dock-seat","w":44,"padL":"0px","padR":"0px"} insets ["-24px","16px"] | root {"el":"div.controls-dock.glass-dock.horizontal","display":"flex","position":"absolute","w":52,"minW":0,"maxW":343,"width":52,"contain":"layout style","containerType":"normal","overflowX":"visible","flex":"0 1 auto","scrollW":52,"clientW":52,"inset":"16px 16px -24px -24px"} | parent {"el":"div.wi8-plate-dock","display":"flex","position":"static","w":44,"minW":44,"maxW":"none","width":44,"contain":"none","containerType":"normal","overflowX":"visible","flex":"0 1 auto","scrollW":44,"clientW":44,"inset":"auto auto auto auto"} | run {"el":"div.dock-layer.dock-layer--full.dock-run","display":"none","position":"absolute","w":0,"minW":0,"maxW":"none","width":"auto","contain":"none","containerType":"normal","overflowX":"clip","flex":"0 1 auto","scrollW":0,"clientW":0,"inset":"0px 0px 0px 0px"} | layers {"el":"div.dock-layers","display":"grid","position":"relative","w":44,"minW":0,"maxW":"none","width":44,"contain":"none","containerType":"normal","overflowX":"visible","flex":"1 1 auto","scrollW":44,"clientW":44,"inset":"0px 0px 0px 0px"} | seats [["Table",0,0],["Filters",0,0]] rootBox [274,326]
+atlas head row, glyph face open: containing block {"el":"div.wi8-plate-dock-seat","w":44,"padL":"0px","padR":"0px"} insets ["-76px","16px"] | root {"el":"div.controls-dock.glass-dock.horizontal","display":"flex","position":"absolute","w":104,"minW":0,"maxW":343,"width":104,"contain":"layout style","containerType":"normal","overflowX":"visible","flex":"0 1 auto","scrollW":104,"clientW":104,"inset":"16px 16px -24px -76px"} | parent {"el":"div.wi8-plate-dock","display":"flex","position":"static","w":44,"minW":44,"maxW":"none","width":44,"contain":"none","containerType":"normal","overflowX":"visible","flex":"0 1 auto","scrollW":44,"clientW":44,"inset":"auto auto auto auto"} | run {"el":"div.dock-layer.dock-layer--full.dock-run","display":"flex","position":"relative","w":104,"minW":0,"maxW":"none","width":96,"contain":"none","containerType":"normal","overflowX":"clip","flex":"0 1 auto","scrollW":104,"clientW":104,"inset":"0px 0px 0px 0px"} | layers {"el":"div.dock-layers","display":"grid","position":"relative","w":96,"minW":0,"maxW":"none","width":96,"contain":"none","containerType":"normal","overflowX":"visible","flex":"1 1 auto","scrollW":100,"clientW":96,"inset":"0px 0px 0px 0px"} | seats [["Table",226,270],["Filters",278,322]] rootBox [222,326]
+ring grow: 109 frames, width 200.36 -> 200.36, clipped frames 33, of them cutting the ring 0; shadow none
+ring shrink: 109 frames, width 104.5 -> 104.5, clipped frames 0, of them cutting the ring 0; shadow none
+seg light folded: level 1 | selected {"color":"rgb(28, 25, 23)","bg":"rgba(0, 0, 0, 0)","bgImage":"none","filter":"none","wfilter":"(none read)","opacity":"1","shadow":"none"} | indicator {"color":"rgb(28, 25, 23)","bg":"oklab(0 0 0 / 0.1)","bgImage":"none","filter":"none","wfilter":"(none read)","opacity":"1","shadow":"none"} | track {"color":"rgb(28, 25, 23)","bg":"rgba(0, 0, 0, 0)","bgImage":"none","filter":"none","wfilter":"(none read)","opacity":"1","shadow":"none"} | plate {"color":"rgb(28, 25, 23)","bg":"color(srgb 0.20397 0.148263 0.0829736 / 0.14)","bgImage":"none","filter":"blur(16px) saturate(1.2)","wfilter":"(none read)","opacity":"1","shadow":"rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, color(srgb 0"}
+seg light folded: level 1 | selected {"color":"rgb(28, 25, 23)","bg":"rgba(0, 0, 0, 0)","bgImage":"none","filter":"none","wfilter":"(none read)","opacity":"1","shadow":"none"} | indicator {"color":"rgb(28, 25, 23)","bg":"oklab(0 0 0 / 0.1)","bgImage":"none","filter":"none","wfilter":"(none read)","opacity":"1","shadow":"none"} | track {"color":"rgb(28, 25, 23)","bg":"rgba(0, 0, 0, 0)","bgImage":"none","filter":"none","wfilter":"(none read)","opacity":"1","shadow":"none"} | plate {"color":"rgb(28, 25, 23)","bg":"color(srgb 0.20397 0.148263 0.0829736 / 0.14)","bgImage":"none","filter":"blur(16px) saturate(1.2)","wfilter":"(none read)","opacity":"1","shadow":"rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, color(srgb 0"} | press: held/hover 1.044 (hover 202,189.9,178.2 held 198,185.9,174.2; :hover false :active false; {"bg":"rgba(0, 0, 0, 0)","before":"none rgba(0, 0, 0, 0) 1","after":"none rgba(0, 0, 0, 0) 1"})
+seg dark folded: level 0.7 | selected {"color":"rgb(233, 230, 226)","bg":"rgba(0, 0, 0, 0)","bgImage":"none","filter":"none","wfilter":"(none read)","opacity":"1","shadow":"none"} | indicator {"color":"rgb(233, 230, 226)","bg":"oklab(0.999994 0.0000455678 0.0000200868 / 0.1)","bgImage":"none","filter":"none","wfilter":"(none read)","opacity":"1","shadow":"none"} | track {"color":"rgb(233, 230, 226)","bg":"rgba(0, 0, 0, 0)","bgImage":"none","filter":"none","wfilter":"(none read)","opacity":"1","shadow":"none"} | plate {"color":"rgb(233, 230, 226)","bg":"color(srgb 0.173803 0.130883 0.0964977 / 0.426)","bgImage":"none","filter":"blur(11.2px) saturate(1.3) brightness(1.14)","wfilter":"(none read)","opacity":"1","shadow":"rgba(255, 255, 255, 0.08) 0px 1px 0px 0px inset, color(srgb "}
+seg dark folded: level 0.7 | selected {"color":"rgb(233, 230, 226)","bg":"rgba(0, 0, 0, 0)","bgImage":"none","filter":"none","wfilter":"(none read)","opacity":"1","shadow":"none"} | indicator {"color":"rgb(233, 230, 226)","bg":"oklab(0.999994 0.0000455678 0.0000200868 / 0.1)","bgImage":"none","filter":"none","wfilter":"(none read)","opacity":"1","shadow":"none"} | track {"color":"rgb(233, 230, 226)","bg":"rgba(0, 0, 0, 0)","bgImage":"none","filter":"none","wfilter":"(none read)","opacity":"1","shadow":"none"} | plate {"color":"rgb(233, 230, 226)","bg":"color(srgb 0.173803 0.130883 0.0964977 / 0.426)","bgImage":"none","filter":"blur(11.2px) saturate(1.3) brightness(1.14)","wfilter":"(none read)","opacity":"1","shadow":"rgba(255, 255, 255, 0.08) 0px 1px 0px 0px inset, color(srgb "} | press: held/hover 1.069 (hover 69.8,58,50 held 73.4,62.6,54.6; :hover false :active false; {"bg":"rgba(0, 0, 0, 0)","before":"none rgba(0, 0, 0, 0) 1","after":"none rgba(0, 0, 0, 0) 1"})
+ring outside open: 108 frames, 90 with the seat painted; ring cut on 10 (cells10's count), of them painted 0, hidden 10 (t 1 to 128, painted opacity 0, run active false, expanded false, by dock-layer) -> pass
+ring outside current changes: 109 frames, 109 with the seat painted; ring cut on 0 (cells10's count), of them painted 0, hidden 0 -> pass
+ring inset open: 110 frames, 91 with the seat painted; ring cut on 0 (cells10's count), of them painted 0, hidden 0 -> pass
+ring inset current changes: 109 frames, 109 with the seat painted; ring cut on 0 (cells10's count), of them painted 0, hidden 0 -> pass
+pad w-std: transition-property root "none" / "none", plate "none" / "none"; padding values on the open 1 (8px 8px 8px 8px), on the fold 1 (8px 8px 8px 8px); opened true, folded true -> pass
+pad w-seat: transition-property root "none" / "none", plate "none" / "none"; padding values on the open 1 (8px 8px 8px 8px), on the fold 1 (8px 8px 8px 8px); opened true, folded true -> pass
+pad w-vert: transition-property root "box-shadow, transform" / "box-shadow, transform", plate "none" / "none"; padding values on the open 1 (12px 12px 12px 12px), on the fold 1 (12px 12px 12px 12px); opened true, folded true -> pass
+pad w-ctl: transition-property root "none" / "none", plate "none" / "none"; padding values on the open 1 (4px 4px 4px 4px), on the fold 1 (4px 4px 4px 4px); opened true, folded true -> pass
+fit w-fourier-app at 1440: run fits true (client 297, scroll 297), offset 0 before the theme press; largest change over 109 frames 0 px; theme now dark -> pass
+fit w-fourier-app at 390: run fits true (client 286, scroll 286), offset 0 before the theme press; largest change over 109 frames 0 px; theme now dark -> pass
+{"l":{"pinned":true,"open":true,"foldedIn15s":false,"at":null}}
+{"finger":{"how":"CDP touchStart/touchEnd","opened":true,"foldedWhileHeld":false,"lifted":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true},"foldAfterLiftMs":6016,"end":{"open":false,"pinned":false,"focus":"Expand dock","focusSummary":true,"fv":false,"held":false,"exp":false},"events":[[831,"pointerdown","touch"],[832,"pointerup","touch"],[832,"touchend",""],[832,"focusin",""],[832,"click","touch"],[1744,"pointerdown","touch"],[10746,"pointerup","touch"],[10746,"touchend",""],[10747,"focusin",""],[10748,"click","touch"],[16762,"focusin",""]],"tDown":1742,"tUp":10745}}
+{"tapseat":{"foldAfterSeatTapMs":6020,"end":{"open":false,"pinned":false,"focus":"Expand dock","focusSummary":true,"fv":false,"held":false,"exp":false}}}
+{"hcollapse":{"fine1440":{"opened":true,"foldAfterMs":2.1},"coarse390":{"opened":true,"foldAfterMs":2.2}}}
+{"inflow":{"1440-fine":{"open":true,"hover":{"dock":{"dx":-72,"dy":0,"dw":144,"dh":0},"beside":{"dx":72,"dy":0,"dw":0,"dh":0},"below":{"dx":0,"dy":0,"dw":0,"dh":0}},"focus":{"open":true,"dock":{"dx":0,"dy":0,"dw":0,"dh":0},"beside":{"dx":0,"dy":0,"dw":0,"dh":0},"below":{"dx":0,"dy":0,"dw":0,"dh":0}}},"390-touch":{"open":true,"tap":{"dock":{"dx":-78,"dy":0,"dw":156,"dh":0},"beside":{"dx":78,"dy":0,"dw":0,"dh":0},"below":{"dx":0,"dy":0,"dw":0,"dh":0}}}}}
+{"railp":{"restsOpen":true,"foldedIn8s":false,"pass":true}}
+{"c390":{"g":{"opened":true,"pinned":false,"foldAfterTapMs":6007},"hOutside":{"opened":true,"foldAfterTapOutsideMs":2.9}}}
+{"hoveresc":{"focusInside":{"openedByTab":true,"focusAfterTab":"w-g8-home","popoverOpened":true,"esc1":{"open":true,"pinned":false,"focus":"w-g8-home","focusSummary":false,"fv":true,"held":false,"overlay":false,"plateMoved":0},"esc2":{"open":false,"pinned":false,"focus":"Expand dock","focusSummary":true,"fv":true,"held":false}},"focusOnBody":{"popoverOpened":true,"esc1":{"open":true,"pinned":false,"focus":"BODY","focusSummary":false,"fv":false,"held":false,"overlay":false},"esc2":{"open":true,"pinned":false,"focus":"BODY","focusSummary":false,"fv":false,"held":false}}}}
+{"sheetout":{"opened":true,"pressOnSheet":false,"foldAfterPressMs":null,"after":{"open":true,"pinned":false,"focus":"w-g8-sheet","focusSummary":false,"fv":false,"held":false,"sheet":false},"after8s":{"open":false,"pinned":false,"focus":"Expand dock","focusSummary":true,"fv":false,"held":false}}}
+{"safearea":{"viewport-0":{"override":true,"env":0,"fromViewportBottom":16,"fromHostBottom":-648,"fromViewportRight":16,"safeVar":"0px"},"viewport-34":{"override":true,"env":34,"fromViewportBottom":50,"fromHostBottom":-614,"fromViewportRight":16,"safeVar":"34px"},"parent-0":{"override":true,"env":0,"fromViewportBottom":516,"fromHostBottom":16,"fromViewportRight":31.61,"safeVar":""},"parent-34":{"override":true,"env":34,"fromViewportBottom":516,"fromHostBottom":16,"fromViewportRight":31.61,"safeVar":""}}}
+{"k":{"seat":"search","opened":true,"openAtLeave":true,"foldAfterLeaveMs":6011.3,"pass":true}}
+{"k2":{"seat":"home","opened":true,"openAtLeave":true,"foldAfterLeaveMs":10.7,"pass":true}}
+{"finger":{"how":"CDP touchStart/touchEnd","restsFolded":true,"opened":true,"foldedWhileHeld":false,"heldFoldAtMs":null,"foldAfterLiftMs":3014,"pass":true}}
+{"menu":{"restsFolded":true,"opened":true,"menuOpened":true,"after72s":{"dockOpen":true,"menuOpen":true},"pass":true}}
+w-card {"frames":585,"byPhase":{"rest-folded":61,"unfold":183,"rest-open":60,"fold":221,"rest-folded-after":60},"morphingFrames":91,"scaled":0,"unequalPlate":0,"unequalRoot":0,"worstPlatePx":0,"worstRootPx":0,"folded":{"w":56,"h":56,"computed":"50%","x":28,"y":28,"sx":1,"sy":1},"open":{"w":200,"h":56,"computed":"24px","x":24,"y":24,"sx":1,"sy":1},"foldedAfter":{"w":56,"h":56,"computed":"50%","x":28,"y":28,"sx":1,"sy":1},"plateRadiusRange":[24,28]}
+w-rounded {"frames":584,"byPhase":{"rest-folded":60,"unfold":184,"rest-open":60,"fold":220,"rest-folded-after":60},"morphingFrames":92,"scaled":0,"unequalPlate":0,"unequalRoot":0,"worstPlatePx":0,"worstRootPx":0,"folded":{"w":56,"h":56,"computed":"50%","x":28,"y":28,"sx":1,"sy":1},"open":{"w":152,"h":56,"computed":"16px","x":16,"y":16,"sx":1,"sy":1},"foldedAfter":{"w":56,"h":56,"computed":"50%","x":28,"y":28,"sx":1,"sy":1},"plateRadiusRange":[16,28]}
+w-pill {"frames":585,"byPhase":{"rest-folded":60,"unfold":184,"rest-open":60,"fold":220,"rest-folded-after":61},"morphingFrames":91,"scaled":0,"unequalPlate":0,"unequalRoot":0,"worstPlatePx":0,"worstRootPx":0,"folded":{"w":56,"h":56,"computed":"28px","x":28,"y":28,"sx":1,"sy":1},"open":{"w":200,"h":56,"computed":"28px","x":28,"y":28,"sx":1,"sy":1},"foldedAfter":{"w":56,"h":56,"computed":"28px","x":28,"y":28,"sx":1,"sy":1},"plateRadiusRange":[28,28]}
+light {"folded":{"posture":"folded","root":{"position":"absolute","left":"-24px","right":"16px","width":"52px","inlineStyleLeft":null},"parentWidth":44,"run":{"min":0,"max":0,"fit":0,"now":0},"runOverflowX":"clip","seats":[0,0],"rules":2},"open":{"posture":"open","root":{"position":"absolute","left":"-76px","right":"16px","width":"104px","inlineStyleLeft":null},"parentWidth":44,"run":{"min":104,"max":104,"fit":104,"now":104},"runOverflowX":"clip","seats":[44,44],"rules":[{"on":["plate"],"sheet":"demo-CvTOynn7.css","selector":".dock-plate","set":{"left":"0px","inset":"0px"}}]}}
+dark {"folded":{"posture":"folded","root":{"position":"absolute","left":"-24px","right":"16px","width":"52px","inlineStyleLeft":null},"parentWidth":44,"run":{"min":0,"max":0,"fit":0,"now":0},"runOverflowX":"clip","seats":[0,0],"rules":2},"open":{"posture":"open","root":{"position":"absolute","left":"-76px","right":"16px","width":"104px","inlineStyleLeft":null},"parentWidth":44,"run":{"min":104,"max":104,"fit":104,"now":104},"runOverflowX":"clip","seats":[44,44],"rules":[{"on":["plate"],"sheet":"demo-CvTOynn7.css","selector":".dock-plate","set":{"left":"0px","inset":"0px"}}]}}
+seat-light-fine {"plateWidth":375,"folded":[[282,90,334,142],{"title":0,"titleText":0,"legend":62.3,"link":62.3}],"openRest":["open",[230,90,334,142],{"title":0,"titleText":0,"legend":847,"link":721.6},0,"seats past 0"],"openLinger":["open",{"title":0,"titleText":0,"legend":847,"link":721.6},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":145}}
+seat-light-coarse {"plateWidth":375,"folded":[[282,90,334,142],{"title":0,"titleText":0,"legend":62.3,"link":62.3}],"openRest":["open",[230,90,334,142],{"title":0,"titleText":0,"legend":847,"link":721.6},0,"seats past 0"],"openLinger":["open",{"title":0,"titleText":0,"legend":847,"link":721.6},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":145}}
+seat-dark-fine {"plateWidth":375,"folded":[[282,90,334,142],{"title":0,"titleText":0,"legend":62.3,"link":62.3}],"openRest":["open",[230,90,334,142],{"title":0,"titleText":0,"legend":847,"link":721.6},0,"seats past 0"],"openLinger":["open",{"title":0,"titleText":0,"legend":847,"link":721.6},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":144}}
+seat-dark-coarse {"plateWidth":375,"folded":[[282,90,334,142],{"title":0,"titleText":0,"legend":62.3,"link":62.3}],"openRest":["open",[230,90,334,142],{"title":0,"titleText":0,"legend":847,"link":721.6},0,"seats past 0"],"openLinger":["open",{"title":0,"titleText":0,"legend":847,"link":721.6},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":144}}
+plate-light-fine {"plateWidth":375,"folded":[[306,22.41,358,74.41],{"title":1100,"titleText":107.4,"legend":0,"link":0}],"openRest":["open",[254,22.41,358,74.41],{"title":2400,"titleText":1303.4,"legend":0,"link":0},0,"seats past 0"],"openLinger":["open",{"title":2400,"titleText":1303.4,"legend":0,"link":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":144}}
+plate-light-coarse {"plateWidth":375,"folded":[[306,22.41,358,74.41],{"title":1100,"titleText":107.4,"legend":0,"link":0}],"openRest":["open",[254,22.41,358,74.41],{"title":2400,"titleText":1303.4,"legend":0,"link":0},0,"seats past 0"],"openLinger":["open",{"title":2400,"titleText":1303.4,"legend":0,"link":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":144}}
+plate-dark-fine {"plateWidth":375,"folded":[[306,22.41,358,74.41],{"title":1100,"titleText":107.4,"legend":0,"link":0}],"openRest":["open",[254,22.41,358,74.41],{"title":2400,"titleText":1303.4,"legend":0,"link":0},0,"seats past 0"],"openLinger":["open",{"title":2400,"titleText":1303.4,"legend":0,"link":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":144}}
+plate-dark-coarse {"plateWidth":375,"folded":[[306,22.41,358,74.41],{"title":1100,"titleText":107.4,"legend":0,"link":0}],"openRest":["open",[254,22.41,358,74.41],{"title":2400,"titleText":1303.4,"legend":0,"link":0},0,"seats past 0"],"openLinger":["open",{"title":2400,"titleText":1303.4,"legend":0,"link":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":144}}
+w-seat-1440 {"folded":{"open":false,"hiddenFaces":["dock-layer--full"],"rects":0,"outside":0,"worstPx":0,"where":[],"seatsWithRects":0,"seats":5,"overflowX":0,"overflowY":0,"openAtLoad":false},"open":{"open":true,"hiddenFaces":["dock-layer--summary"],"rects":0,"outside":0,"worstPx":0,"where":[],"seatsWithRects":0,"seats":0,"overflowX":0,"overflowY":0},"pass":true}
+w-seat-390 {"folded":{"open":false,"hiddenFaces":["dock-layer--full"],"rects":0,"outside":0,"worstPx":0,"where":[],"seatsWithRects":0,"seats":5,"overflowX":0,"overflowY":0,"openAtLoad":false},"open":{"open":true,"hiddenFaces":["dock-layer--summary"],"rects":0,"outside":0,"worstPx":0,"where":[],"seatsWithRects":0,"seats":0,"overflowX":0,"overflowY":0},"pass":true}
+w-ctl-390 {"folded":{"open":false,"hiddenFaces":["dock-layer--full"],"rects":0,"outside":0,"worstPx":0,"where":[],"seatsWithRects":0,"seats":4,"overflowX":0,"overflowY":0,"openAtLoad":false},"open":{"open":true,"hiddenFaces":["dock-layer--summary"],"rects":0,"outside":0,"worstPx":0,"where":[],"seatsWithRects":0,"seats":0,"overflowX":0,"overflowY":0},"pass":true}
+daraksha-1440 {"folded":{"open":false,"hiddenFaces":["dock-layer--full"],"rects":0,"outside":0,"worstPx":0,"where":[],"seatsWithRects":0,"seats":5,"overflowX":0,"overflowY":0,"openAtLoad":true},"open":{"open":true,"hiddenFaces":["dock-layer--summary"],"rects":0,"outside":0,"worstPx":0,"where":[],"seatsWithRects":0,"seats":0,"overflowX":0,"overflowY":0},"pass":true}
+daraksha-390 {"folded":{"open":false,"hiddenFaces":["dock-layer--full"],"rects":0,"outside":0,"worstPx":0,"where":[],"seatsWithRects":0,"seats":5,"overflowX":0,"overflowY":0,"openAtLoad":true},"open":{"open":true,"hiddenFaces":["dock-layer--summary"],"rects":0,"outside":0,"worstPx":0,"where":[],"seatsWithRects":0,"seats":0,"overflowX":0,"overflowY":0},"pass":true}
+light null {"folded":{"posture":"folded","veilTier":"calc(.14 + ( .14 - .14 ) * 0.0000)","collapsedTier":".14","expandedTier":".14","veilDock":".14","background":"color(srgb 0.20397 0.148263 0.0829736 / 0.14)","backgroundImage":"none"},"open":{"posture":"open","veilTier":"calc(.14 + ( .14 - .14 ) * 1.0000)","collapsedTier":".14","expandedTier":".14","veilDock":".14","background":"color(srgb 0.20397 0.148263 0.0829736 / 0.14)","backgroundImage":"none"}}
+light 0.5 {"folded":{"posture":"folded","veilTier":"calc(0.5 + ( 0.5 - 0.5 ) * 0.0000)","collapsedTier":"0.5","expandedTier":"0.5","veilDock":"0.5","background":"color(srgb 0.20397 0.148263 0.0829736 / 0.5)","backgroundImage":"none"},"open":{"posture":"open","veilTier":"calc(0.5 + ( 0.5 - 0.5 ) * 1.0000)","collapsedTier":"0.5","expandedTier":"0.5","veilDock":"0.5","background":"color(srgb 0.20397 0.148263 0.0829736 / 0.5)","backgroundImage":"none"}}
+dark null {"folded":{"posture":"folded","veilTier":"calc(.18 + ( .18 - .18 ) * 0.0000)","collapsedTier":".18","expandedTier":".18","veilDock":".18","background":"color(srgb 0.173803 0.130883 0.0964977 / 0.426)","backgroundImage":"none"},"open":{"posture":"open","veilTier":"calc(.18 + ( .18 - .18 ) * 1.0000)","collapsedTier":".18","expandedTier":".18","veilDock":".18","background":"color(srgb 0.173803 0.130883 0.0964977 / 0.426)","backgroundImage":"none"}}
+dark 0.5 {"folded":{"posture":"folded","veilTier":"calc(0.5 + ( 0.5 - 0.5 ) * 0.0000)","collapsedTier":"0.5","expandedTier":"0.5","veilDock":"0.5","background":"color(srgb 0.145872 0.103131 0.0662735 / 0.65)","backgroundImage":"none"},"open":{"posture":"open","veilTier":"calc(0.5 + ( 0.5 - 0.5 ) * 1.0000)","collapsedTier":"0.5","expandedTier":"0.5","veilDock":"0.5","background":"color(srgb 0.145872 0.103131 0.0662735 / 0.65)","backgroundImage":"none"}}
+build [{"posture":"open","dockPlate":{"backdropFilter":"blur(11.2px) saturate(1.3) brightness(1.14)","webkitBackdropFilter":"","level":"0.7","background":"color(srgb 0.173803 0.130883 0.0964977 / 0.426)"},"card":{"backdropFilter":"blur(16px) saturate(1.5)","webkitBackdropFilter":"","level":"1","background":"color(srgb 0.0927547 0.0503523 0.00879371 / 0.18)"},"dark":true},{"posture":"open","dockPlate":{"backdropFilter":"blur(11.2px) saturate(1.3) brightness(1.14)","webkitBackdropFilter":"","level":"0.7","background":"color(srgb 0.173803 0.130883 0.0964977 / 0.426)"},"card":{"backdropFilter":"blur(16px) saturate(1.5)","webkitBackdropFilter":"","level":"1","background":"color(srgb 0.0927547 0.0503523 0.00879371 / 0.18)"},"dark":true}]
+dark 0.7 [{"posture":"open","dockPlate":{"backdropFilter":"blur(11.2px) saturate(1.3) brightness(1.14)","webkitBackdropFilter":"","level":"0.7","background":"color(srgb 0.173803 0.130883 0.0964977 / 0.426)"},"card":{"backdropFilter":"blur(16px) saturate(1.5)","webkitBackdropFilter":"","level":"1","background":"color(srgb 0.0927547 0.0503523 0.00879371 / 0.18)"},"dark":true},{"posture":"open","dockPlate":{"backdropFilter":"blur(11.2px) saturate(1.3) brightness(1.14)","webkitBackdropFilter":"","level":"0.7","background":"color(srgb 0.173803 0.130883 0.0964977 / 0.426)"},"card":{"backdropFilter":"blur(16px) saturate(1.5)","webkitBackdropFilter":"","level":"1","background":"color(srgb 0.0927547 0.0503523 0.00879371 / 0.18)"},"dark":true}]
+w-segpair light folded folded seat 44 grid null segs [44,44] strip rgba(0, 0, 0, 0) none none ind none none mark 1.253 hover undefined segOk true flat true
+w-segpair light open open seat 44 grid [44,44] segs [44,44] strip rgba(0, 0, 0, 0) none none ind none none mark 1.253 hover 1.153 segOk true flat true
+w-segpair dark folded folded seat 44 grid null segs [44,44] strip rgba(0, 0, 0, 0) none none ind none none mark 1.367 hover undefined segOk true flat true
+w-segpair dark open open seat 44 grid [44,44] segs [44,44] strip rgba(0, 0, 0, 0) none none ind none none mark 1.367 hover 1.164 segOk true flat true
+active seat light [{"label":"Grid","shadow":"none","layers":0,"filter":"none"},{"label":"Draw","shadow":"none","layers":0,"filter":"none"}]
+active seat dark [{"label":"Grid","shadow":"none","layers":0,"filter":"none"},{"label":"Draw","shadow":"none","layers":0,"filter":"none"}]
+catch-light light {"hovered":{"label":"Home","content":"none","bgImage":"none","opacity":"1","display":"block","hostBg":"oklab(0 0 0 / 0.065)"},"pressed":{"label":"People","content":"none","bgImage":"none","opacity":"1","display":"block","hostBg":"oklab(0 0 0 / 0.065)"}} toggle {"opacity":"1","chain":1,"box":[40,40]}
+catch-light dark {"hovered":{"label":"Home","content":"none","bgImage":"none","opacity":"1","display":"block","hostBg":"oklab(0.999994 0.0000455678 0.0000200868 / 0.05)"},"pressed":{"label":"People","content":"none","bgImage":"none","opacity":"1","display":"block","hostBg":"oklab(0.999994 0.0000455678 0.0000200868 / 0.05)"}} toggle {"opacity":"1","chain":1,"box":[40,40]}
+summary {"fail":[]}
+trigger 1440 [["w-trigr-h-start","persistent",66.23,40,40,true],["w-trigr-h-run","run",40,40,40,true],["w-trigr-h-end","persistent-end",63.02,40,40,true],["w-trigr-v-start","persistent",54.19,40,40,true],["w-trigr-v-run","run",54.19,40,40,true],["w-trigr-v-run2","run",54.19,40,40,true]]
+tab seat 1440 [["Home",40,40,true],["Image",40,40,true],["Picture",40,40,true]]
+controls glyph 1440 {"posture":"folded","lh":44,"glyph":[22,22]} {"posture":"open","lh":44,"seats":[["Table",22,22],["Filter",22,22],["Palette",22,22],["Panel",22,22]]} want 22 true true
+trigger 390 [["w-trigr-h-start","persistent",61.45,44,44,true],["w-trigr-h-run","run",44,44,44,true],["w-trigr-h-end","persistent-end",58.69,44,44,true],["w-trigr-v-start","persistent",49.77,44,44,true],["w-trigr-v-run","run",49.77,44,44,true],["w-trigr-v-run2","run",49.77,44,44,true]]
+tab seat 390 [["Home",44,44,true],["Image",44,44,true],["Picture",44,44,true]]
+controls glyph 390 {"posture":"folded","lh":44,"glyph":[22,22]} {"posture":"open","lh":44,"seats":[["Table",22,22],["Filter",22,22],["Palette",22,22],["Panel",22,22]]} want 22 true true
+summary {"trigger":{"reads":12,"fail":[]},"tab seat":{"reads":6,"fail":[]},"controls glyph":{"reads":2,"fail":[]}}
+{"engine":"chromium","rows":[{"id":"light","want":"1","wantBlur":"saturate(1.2)","target":"dock root","plateFilter":"blur(16px) saturate(1.2)","ownFilter":"none","level":"1","blur":"blur(calc(16px * 1)) saturate(1.2)","docDark":false,"rt":false,"more":false,"ok":true},{"id":"dark","want":"0.7","wantBlur":"saturate(1.3) brightness(1.14)","target":"dock root","plateFilter":"blur(11.2px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0.7","blur":"blur(calc(16px * 0.7)) saturate(1.3) brightness(1.14)","docDark":true,"rt":false,"more":false,"ok":true},{"id":"rt-light","want":"0","wantBlur":null,"target":"dock root","plateFilter":"blur(0px) saturate(1.2)","ownFilter":"none","level":"0","blur":"blur(calc(16px * 0)) saturate(1.2)","docDark":false,"rt":true,"more":false,"ok":true},{"id":"rt-dark","want":"0","wantBlur":null,"target":"dock root","plateFilter":"blur(0px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0","blur":"blur(calc(16px * 0)) saturate(1.3) brightness(1.14)","docDark":true,"rt":true,"more":false,"ok":true},{"id":"contrast-more","want":"0.3","wantBlur":null,"target":"dock root","plateFilter":"blur(4.8px) saturate(1.2)","ownFilter":"none","level":"0.3","blur":"blur(calc(16px * 0.3)) saturate(1.2)","docDark":false,"rt":false,"more":true,"ok":true},{"id":"contrast-more-dark","want":"0.3","wantBlur":null,"target":"dock root","plateFilter":"blur(4.8px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0.3","blur":"blur(calc(16px * 0.3)) saturate(1.3) brightness(1.14)","docDark":true,"rt":false,"more":true,"ok":true},{"id":"static","want":"0","wantBlur":null,"target":"dock root","plateFilter":"none","ownFilter":"none","level":"0","blur":"blur(calc(16px * 0)) saturate(1.2)","docDark":false,"rt":false,"more":false,"ok":true},{"id":"dock-dark-in-light","want":"0.7","wantBlur":"saturate(1.3) brightness(1.14)","target":"dock root","plateFilter":"blur(11.2px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0.7","blur":"blur(calc(16px * 0.7)) saturate(1.3) brightness(1.14)","docDark":false,"rt":false,"more":false,"ok":true},{"id":"dock-dark-in-light-rt","want":"0","wantBlur":null,"target":"dock root","plateFilter":"blur(0px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0","blur":"blur(calc(16px * 0)) saturate(1.3) brightness(1.14)","docDark":false,"rt":true,"more":false,"ok":true},{"id":"recipe-dark","want":"0.7","wantBlur":null,"target":"recipe plate","plateFilter":"blur(11.2px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0.7","blur":"blur(calc(16px * 1)) saturate(1.5)","docDark":true,"rt":false,"more":false,"ok":true},{"id":"recipe-dark-rt","want":"0","wantBlur":null,"target":"recipe plate","plateFilter":"blur(0px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0","blur":"blur(calc(16px * 0)) saturate(1.5)","docDark":true,"rt":true,"more":false,"ok":true},{"id":"recipe-dark-more","want":"0.3","wantBlur":null,"target":"recipe plate","plateFilter":"blur(4.8px) saturate(1.3) brightness(1.14)","ownFilter":"none","level":"0.3","blur":"blur(calc(16px * 0.3)) saturate(1.5)","docDark":true,"rt":false,"more":true,"ok":true}],"summary":{"cells":12,"ok":12,"fail":[]}}
+w-seat {"marks":{"dock:read":3,"dock:reread":1,"dock:write":2},"hold":"undefined","cls":"glass-dock horizontal shape-pill collapsed"}
+w-tallrow {"marks":{"dock:read":3,"dock:reread":1,"dock:write":2},"hold":"undefined","cls":"glass-dock horizontal shape-pill collapsed"}
+w-words {"marks":{"dock:read":1,"dock:write":1},"hold":"undefined","cls":"glass-dock horizontal shape-pill expanded pinned always-expanded"}
+summary {"names":["dock:read","dock:reread","dock:write"],"unexpected":[],"holdOnWindow":false}
+rail light Regions oklab(0 0 0 / 0.1) 1.248
+rail dark Regions oklab(0.999994 0.0000455678 0.0000200868 / 0.1) 1.321
+canvas-tools light Grid oklab(0 0 0 / 0.1) 1.236
+canvas-tools light Draw oklab(0 0 0 / 0.1) 1.237
+canvas-tools dark Grid oklab(0.999994 0.0000455678 0.0000200868 / 0.1) 1.321
+canvas-tools dark Draw oklab(0.999994 0.0000455678 0.0000200868 / 0.1) 1.321
+loose light Layers color(srgb 0.20397 0.148263 0.0829736 / 0.18) 1.418
+loose light Grid rgba(0, 0, 0, 0) 1
+loose dark Layers oklab(0.926146 0.00162765 0.00610709 / 0.14) 1.361
+loose dark Grid rgba(0, 0, 0, 0) 1
+rail light Regions color(srgb 0.20397 0.148263 0.0829736 / 0.18) 1.397
+rail dark Regions oklab(0.926146 0.00162765 0.00610709 / 0.14) 1.366
+canvas-tools light Grid color(srgb 0.20397 0.148263 0.0829736 / 0.18) 1.397
+canvas-tools light Draw color(srgb 0.20397 0.148263 0.0829736 / 0.18) 1.397
+canvas-tools dark Grid oklab(0.926146 0.00162765 0.00610709 / 0.14) 1.366
+canvas-tools dark Draw oklab(0.926146 0.00162765 0.00610709 / 0.14) 1.366
+loose light Layers color(srgb 0.20397 0.148263 0.0829736 / 0.18) 1.418
+loose light Grid rgba(0, 0, 0, 0) 1
+loose dark Layers oklab(0.926146 0.00162765 0.00610709 / 0.14) 1.361
+loose dark Grid rgba(0, 0, 0, 0) 1
+["a",{"openAfterMs":72.5}]
+["b",{"pointerOverDockAfterScroll":true,"openedUnderStillPointer":false,"at":null,"openAfterMoveMs":67}]
+["c",{"visitMs":1000,"foldAfterLeaveMs":6006}]
+["d",{"untouched":{"visitMs":12000,"foldAfterLeaveMs":6004},"max6s":{"visitMs":12000,"foldAfterLeaveMs":6006}}]
+["e",{"foldsBeforeReturn":0,"foldAfterSecondLeaveMs":6004}]
+["f",{"overlay":{"popOpen":true,"foldedWhileOpen":false,"foldAtMs":null,"popStillOpen":true},"focus":{"openByKey":true,"foldedWithFocusInside":false,"at":null}}]
+["g",{"opened":true,"foldAfterLiftMs":6008}]
+["h",{"outside":{"foldAfterMs":3.2},"escape":{"foldAfterMs":3.4}}]
+["i",{"foldAfterReleaseMs":6007,"folds":1,"popStillOpen":false}]
+["j",{"pinned":true,"foldedIn15s":false}]
+["k",{"foldAfterLeaveMs":6}]
+["m",{"pointerOverDockAfterScroll":true,"foldedUnderPointer":false,"at":null}]
+{"census-360":{"collapsedEqualsBack":true,"homeCensusSame":true,"midEqualsOpen":true,"collapsedAria":4,"openAria":15},"census-390":{"collapsedEqualsBack":true,"homeCensusSame":true,"midEqualsOpen":true,"collapsedAria":4,"openAria":15},"census-1440":{"collapsedEqualsBack":true,"homeCensusSame":true,"midEqualsOpen":true,"collapsedAria":4,"openAria":15},"hit-w-seat-390":{"seats":6,"under44":[],"glyphs":["Home 44x44 glyph 39.6","Reader 44x44 glyph 39.6","Search 44x44 glyph 39.6","Library 44x44 glyph 39.6","Bookmarks 44x44 glyph 39.6","Settings 44x44 glyph 39.6"]},"hit-w-ctl-390":{"seats":4,"under44":[],"glyphs":["Table 44x44 glyph 22","Filter 44x44 glyph 22","Palette 44x44 glyph 22","Panel 44x44 glyph 22"]},"roving-layers-1440":{"before":{"role":"toolbar","seats":3,"stops":1,"focusIdx":-1},"keys":{"0:ArrowRight":1,"1:End":2,"2:ArrowRight":2,"3:Home":0,"4:ArrowLeft":0},"afterSwap":{"role":"toolbar","seats":2,"stops":1,"focusIdx":-1}},"facebox-w-seat-390":{"folded":{"open":false,"seatsWithRects":0,"seats":5,"summaryRects":1,"overflowX":0,"overflowY":0},"open":{"open":true,"seatsWithRects":5,"seats":5,"summaryRects":0,"overflowX":0,"overflowY":0}},"facebox-w-seat-1440":{"folded":{"open":false,"seatsWithRects":0,"seats":5,"summaryRects":1,"overflowX":0,"overflowY":0},"open":{"open":true,"seatsWithRects":5,"seats":5,"summaryRects":0,"overflowX":0,"overflowY":0}},"facebox-w-ctl-390":{"folded":{"open":false,"seatsWithRects":0,"seats":4,"summaryRects":1,"overflowX":0,"overflowY":0},"open":{"open":true,"seatsWithRects":4,"seats":4,"summaryRects":0,"overflowX":0,"overflowY":0}},"two-360":{"siteA":false,"siteB":false,"aB":false,"names":["site","Page controls","Filters"]},"two-390":{"siteA":false,"siteB":false,"aB":false,"names":["site","Page controls","Filters"]},"two-1440":{"siteA":false,"siteB":false,"aB":false,"names":["site","Page controls","Filters"]},"controls-360":{"toolbarNamesFolded":["Page controls"],"toolbarNamesOpen":["Page controls"],"seatsClipped":0,"meetsSiteDock":false},"focus-fold-1440":{"focusBefore":"Reader","focusAfterIsSummary":true,"onInert":false},"forced-light":{"root":{"border":"solid 0px","outline":"none 3px"},"plate":{"border":"solid 1px","outline":"none 3px"}},"forced-dark":{"root":{"border":"solid 0px","outline":"none 3px"},"plate":{"border":"solid 1px","outline":"none 3px"}}}
+{"dock-first":{"atMount":{"dock":true,"runChildren":["w-g7-read","w-g7-search","w-g7-mark","w-g7-ctx","w-g7-options"],"markParentIsRun":true,"contextIsThisDock":true,"markRoved":true,"runIsToolbar":false,"play":true,"pendWidth":40},"routeB":{"dock":true,"runChildren":["w-g7-read","w-g7-search","w-g7-mark","w-g7-ctx","w-g7-options"],"markParentIsRun":true,"contextIsThisDock":true,"markRoved":true,"runIsToolbar":false,"play":false,"pendWidth":0},"routeA":{"dock":true,"runChildren":["w-g7-read","w-g7-search","w-g7-mark","w-g7-ctx","w-g7-options"],"markParentIsRun":true,"contextIsThisDock":true,"markRoved":true,"runIsToolbar":false,"play":true,"pendWidth":40},"unmounted":{"dock":false,"markInDom":false},"remounted":{"dock":true,"runChildren":["w-g7-read","w-g7-search","w-g7-mark","w-g7-ctx","w-g7-options"],"markParentIsRun":true,"contextIsThisDock":true,"markRoved":true,"runIsToolbar":false,"play":true,"pendWidth":40}},"outlet-first":{"atMount":{"dock":true,"runChildren":["w-g7-read","w-g7-search","w-g7-mark","w-g7-ctx","w-g7-options"],"markParentIsRun":true,"contextIsThisDock":true,"markRoved":true,"runIsToolbar":false,"play":true,"pendWidth":40},"routeB":{"dock":true,"runChildren":["w-g7-read","w-g7-search","w-g7-mark","w-g7-ctx","w-g7-options"],"markParentIsRun":true,"contextIsThisDock":true,"markRoved":true,"runIsToolbar":false,"play":false,"pendWidth":0},"routeA":{"dock":true,"runChildren":["w-g7-read","w-g7-search","w-g7-mark","w-g7-ctx","w-g7-options"],"markParentIsRun":true,"contextIsThisDock":true,"markRoved":true,"runIsToolbar":false,"play":true,"pendWidth":40},"unmounted":{"dock":false,"markInDom":false},"remounted":{"dock":true,"runChildren":["w-g7-read","w-g7-search","w-g7-mark","w-g7-ctx","w-g7-options"],"markParentIsRun":true,"contextIsThisDock":true,"markRoved":true,"runIsToolbar":false,"play":true,"pendWidth":40}},"into-controls":{"runChildren":["Theme","w-ctlout-grid","w-ctlout-gallery"],"toolbar":true,"name":"Page controls"},"lookup":""}
+{"menu-esc":{"opened":true,"linger":{"stillOpen":true,"overlayStillOpen":true},"esc1":{"open":true,"focus":"w-g8-menu","focusInert":false,"focusSummary":false,"overlay":false},"esc2":{"open":false,"focus":"Expand dock","focusInert":false,"focusSummary":true}},"menu-outside":{"opened":true,"foldMs":-1,"after":{"open":false,"focus":"BODY","focusInert":false,"focusSummary":false,"overlay":false}},"hover-esc":{"opened":true,"linger":null,"esc1":{"open":true,"focus":"BODY","focusInert":false,"focusSummary":false,"overlay":false},"esc2":{"open":true,"focus":"BODY","focusInert":false,"focusSummary":false}},"hover-outside":{"opened":true,"foldMs":-1.2,"after":{"open":false,"focus":"BODY","focusInert":false,"focusSummary":false,"overlay":false}},"dialog-esc":{"opened":true,"linger":{"stillOpen":true,"overlayStillOpen":true},"esc1":{"open":true,"focus":"w-g8-dialog","focusInert":false,"focusSummary":false,"overlay":false},"esc2":{"open":false,"focus":"Expand dock","focusInert":false,"focusSummary":true}},"dialog-outside":{"opened":true,"foldMs":null,"after":{"open":true,"focus":"w-g8-dialog","focusInert":false,"focusSummary":false,"overlay":false}},"sheet-esc":{"opened":true,"linger":{"stillOpen":true,"overlayStillOpen":true},"esc1":{"open":true,"focus":"w-g8-sheet","focusInert":false,"focusSummary":false,"overlay":false},"esc2":{"open":false,"focus":"Expand dock","focusInert":false,"focusSummary":true}},"sheet-outside":{"opened":true,"foldMs":null,"after":{"open":true,"focus":"w-g8-sheet-content","focusInert":false,"focusSummary":false,"overlay":true}},"dialog-press":{"openedDock":true,"whileOpen":{"open":true,"focus":"BUTTON","focusInert":false,"focusSummary":false,"overlay":true},"afterClose":{"open":true,"focus":"w-g8-dialog","focusInert":false,"focusSummary":false,"overlay":false}},"sheet-press":{"openedDock":true,"whileOpen":{"open":true,"focus":"BUTTON","focusInert":false,"focusSummary":false,"overlay":true},"afterClose":{"open":true,"focus":"w-g8-sheet","focusInert":false,"focusSummary":false,"overlay":false}}}
+rtl {"rest":{"dir":"rtl","open":true,"plate":[561,319],"persistent":[832,40],"layers":[569,253]},"unfold":{"rows":45,"emptyRows":0,"minVisible":94,"maxVisible":271},"fold":{"rows":46,"emptyRows":0,"minVisible":54,"maxVisible":271}}
+sci.fine {"open":false,"plate":[1339.7,16,84.3,52],"summary":[1343.7,20,76.3,44],"words":[1343.7,28,76.3,27.9],"wordsOverflowPx":0,"wordsInsidePlate":true,"capClearPx":4,"radius":"26px"}
+sci.coarse {"open":false,"plate":[300.3,16,73.7,52],"summary":[304.3,20,65.7,44],"words":[304.3,30,65.7,24],"wordsOverflowPx":0,"wordsInsidePlate":true,"capClearPx":4,"radius":"26px"}
+ctl1.fine {"open":true,"plate":[52,52],"seat":[44,44]}
+ctl1.coarse {"open":true,"plate":[52,52],"seat":[44,44]}
+ctlgaps.fine {"open":true,"plate":[208,52],"seat":[44,44],"gapEnd":4,"gapStart":4,"gapTop":4,"gapBottom":4}
+count.w-ctl-own {"open":true,"alwaysOpen":true,"children":1}
+count.w-ctl-mix {"open":true,"alwaysOpen":false,"children":2}
+count.w-ctl1 {"open":true,"alwaysOpen":true,"children":1}
+hold.menu {"openedByHover":true,"overlayOpen":true,"dockOpenAfterLinger":true,"overlayOpenAfterLinger":true,"esc1":{"dockOpen":true,"overlayOpen":false,"focus":"w-g8-menu"},"esc2":{"dockOpen":false,"focusOnFoldedFace":true}}
+hold.select {"openedByHover":true,"overlayOpen":true,"dockOpenAfterLinger":true,"overlayOpenAfterLinger":true,"esc1":{"dockOpen":true,"overlayOpen":false,"focus":"w-g8-select"},"esc2":{"dockOpen":false,"focusOnFoldedFace":true}}
+hold.pop {"openedByHover":true,"overlayOpen":true,"dockOpenAfterLinger":true,"overlayOpenAfterLinger":true,"esc1":{"dockOpen":true,"overlayOpen":false,"focus":"w-g8-pop"},"esc2":{"dockOpen":false,"focusOnFoldedFace":true}}
+dismiss {"openedByHover":true,"afterMoveMidFold":false,"pointerOverFoldedPlate":true,"afterMoveAtRest":false,"afterLeaveAndReturn":true}
+two {"startOpen":false,"opened":true,"foldMsAfterLeave":3045,"linger":"3s"}
+resize {"openW":200,"atResize":120.13,"final":56,"remaining":64.1,"maxStepAfterResizePx":8.1,"maxStepShareOfRemaining":0.13,"maxAt":117.3,"tResize":107.4,"widths":[[110.7,112.09],[117.3,104.02],[125.6,98.66],[135.9,92.53],[143.8,85.86],[152.3,81.39],[160.6,77.16],[168.9,73.64],[177.2,70.5],[185.6,67.81],[193.9,65.56],[200.6,63.67]]}
+park {"unfold":{"windowOpens":121.4,"within05px":362.5,"windowCloses":479.2,"tailMs":117},"fold":{"windowOpens":7.4,"within05px":265.4,"windowCloses":382,"tailMs":117}}
+{"engine":"chromium","tag":"m10m","pass":true,"bad":0,"first":[]}
+{"engine":"chromium","tag":"m10m","pass":true,"seats":39,"bad":0,"first":[]}
+{"engine":"chromium","tag":"m10m","sweep":{"flip":351,"pass":true,"bad":[],"dirBad":[]},"rest":{"cells":[{"w":350,"writes":0},{"w":351,"writes":0},{"w":352,"writes":0}],"pass":true},"pwords":{"natural":342,"crossed":8,"pass":true,"bad":[]}}
+{"engine":"chromium","tag":"m10m","pass":true,"cells":{"menu-mouse":true,"select-mouse":true,"popover-mouse":true,"sheet-mouse":true,"menu-touch":true,"select-touch":true,"popover-touch":true,"sheet-touch":true,"select-touch-item":true,"sheet-touch-scrim":true,"tapseat":"w-pill-search","fourier":{"face":"folds","theme":"folds","menu":"folds","about":"folds"}},"bad":[]}
+{"engine":"chromium","before":null,"firstPress":{"to":"w-std-library","markBefore":false,"after":[718.5,32],"seat":[714.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":108,"first":622.58,"last":718.5,"travel":95.92,"between":29,"largestStep":7.39,"stepShare":0.077,"onSeat":true,"glides":true},"secondPress":{"to":"w-std-marks","markBefore":true,"after":[766.5,32],"seat":[762.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":110,"first":718.5,"last":766.5,"travel":48,"between":27,"largestStep":3.33,"stepShare":0.069,"onSeat":true,"glides":true}}
+w-valuejs@1440-fine {"folded":56,"open":56,"differs":0,"postures":["open","folded"],"seats":[[40],[]],"note":""}
+w-valuejs@390-coarse {"folded":null,"open":60,"differs":null,"postures":["open","open"],"seats":[[44],[44]],"note":"one posture at this width (never folded)"}
+w-inflow@1440-fine {"folded":56,"open":56,"differs":0,"postures":["folded","open"],"seats":[[],[40]],"note":""}
+w-inflow@390-coarse {"folded":60,"open":60,"differs":0,"postures":["folded","open"],"seats":[[],[44]],"note":""}
+{"rows":20,"ok":20,"wrong":[]}
+fine {"rest":{"class":"rg-rail glass-dock vertical shape-pill collapsed","morphing":false,"hoverNone":false,"coarsePointer":false},"collapse":{"class":"rg-rail glass-dock vertical shape-pill collapsed","morphing":false,"hoverNone":false,"coarsePointer":false,"morphRecords":0},"expand":{"class":"rg-rail glass-dock vertical shape-pill expanded","morphing":false,"hoverNone":false,"coarsePointer":false,"morphRecords":1},"collapse2":{"class":"rg-rail glass-dock vertical shape-pill collapsed","morphing":false,"hoverNone":false,"coarsePointer":false,"morphRecords":1}}
+coarse {"rest":{"class":"rg-rail glass-dock vertical shape-pill expanded pinned","morphing":false,"hoverNone":true,"coarsePointer":true},"collapse":{"class":"rg-rail glass-dock vertical shape-pill collapsed","morphing":false,"hoverNone":true,"coarsePointer":true,"morphRecords":1},"expand":{"class":"rg-rail glass-dock vertical shape-pill expanded","morphing":false,"hoverNone":true,"coarsePointer":true,"morphRecords":1},"collapse2":{"class":"rg-rail glass-dock vertical shape-pill collapsed","morphing":false,"hoverNone":true,"coarsePointer":true,"morphRecords":1}}
+handle-375-light-fine {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":375,"folded":[[330,49,382,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[278,49,382,101],{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+handle-375-light-coarse {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":375,"folded":[[330,49,382,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[278,49,382,101],{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+handle-375-dark-fine {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":375,"folded":[[330,49,382,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[278,49,382,101],{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+handle-375-dark-coarse {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":375,"folded":[[330,49,382,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[278,49,382,101],{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+handle-390-light-fine {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":390,"folded":[[345,49,397,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[293,49,397,101],{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+handle-390-light-coarse {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":390,"folded":[[345,49,397,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[293,49,397,101],{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+handle-390-dark-fine {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":390,"folded":[[345,49,397,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[293,49,397,101],{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+handle-390-dark-coarse {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":390,"folded":[[345,49,397,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[293,49,397,101],{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+handle-1440-light-fine {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":2,"plateWidth":720,"folded":[[675,49,727,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[623,49,727,101],{"title":1936,"titleText":0,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":0,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+handle-1440-dark-fine {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":2,"plateWidth":720,"folded":[[675,49,727,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[623,49,727,101],{"title":1936,"titleText":0,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":0,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+glyph-375-light-fine {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":375,"folded":[[330,49,382,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[278,49,382,101],{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+glyph-375-light-coarse {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":375,"folded":[[330,49,382,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[278,49,382,101],{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+glyph-375-dark-fine {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":375,"folded":[[330,49,382,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[278,49,382,101],{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":147}}
+glyph-375-dark-coarse {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":375,"folded":[[330,49,382,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[278,49,382,101],{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1837.4,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+glyph-390-light-fine {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":390,"folded":[[345,49,397,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[293,49,397,101],{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+glyph-390-light-coarse {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":390,"folded":[[345,49,397,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[293,49,397,101],{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+glyph-390-dark-fine {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":390,"folded":[[345,49,397,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[293,49,397,101],{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+glyph-390-dark-coarse {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":4,"plateWidth":390,"folded":[[345,49,397,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[293,49,397,101],{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":1623.3,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+glyph-1440-light-fine {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":2,"plateWidth":720,"folded":[[675,49,727,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[623,49,727,101],{"title":1936,"titleText":0,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":0,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+glyph-1440-dark-fine {"geom":{"controlSize":44,"paddingInline":4,"cornerInset":16,"promised":52,"face":[44,44],"facePaddingInline":"0px","titleReserve":"52px"},"foldedBox":[52,52],"titleLines":2,"plateWidth":720,"folded":[[675,49,727,101],{"title":0,"titleText":0,"legend":0,"link":0,"body":0}],"openRest":["open",[623,49,727,101],{"title":1936,"titleText":0,"legend":0,"link":0,"body":0},0,"seats past 0"],"openLinger":["open",{"title":1936,"titleText":0,"legend":0,"link":0,"body":0},0],"whileOpening":{"max":{"title":0,"legend":0,"link":0,"body":0,"plate":0},"frames":146}}
+{"cells":48,"failing":2,"minText":4.24,"minIcon":5.03,"marks":16,"markFails":3,"minMark":1.238,"hoverReads":8,"hoverFails":3,"hoverNotes":8,"unsettledFails":0,"unsettledSteady":0,"notOpened":0,"minHover":1.001,"looseFails":0,"schemeMismatch":0}
+nav field dark rest (no dock folds): text Reports 4.24
+nav field dark open Site: text Reports 4.25
+nav field light open Site: mark Reports 1.238 < v11.0.2 1.369, hover Home against its ground 1.153 < v11.0.2 1.263
+nav flat dark open Site: mark Reports 1.32 < v11.0.2 1.365, hover Home against its ground 1.132 < v11.0.2 1.163
+nav flat light open Site: mark Reports 1.245 < v11.0.2 1.394, hover Home against its ground 1.153 < v11.0.2 1.303
+plate nav field dark rest (no dock folds): 
+plate nav field dark open Site: Site 1.44 (spread 0.007)
+plate nav field light rest (no dock folds): 
+plate nav field light open Site: Site 1.295 (spread 0.001)
+plate nav flat dark rest (no dock folds): 
+plate nav flat dark open Site: Site 1.085 (spread 0)
+plate nav flat light rest (no dock folds): 
+plate nav flat light open Site: Site 1.31 (spread 0)
+plate nav grid dark rest (no dock folds): 
+plate nav grid dark open Site: Site 1.36 (spread 0)
+plate nav grid light rest (no dock folds): 
+plate nav grid light open Site: Site 1.625 (spread 0)
+plate nav daraksha dark rest (no dock folds): 
+plate nav daraksha dark open Site: Site 1.089 (spread 0.001)
+plate nav daraksha light rest (no dock folds): 
+plate nav daraksha light open Site: Site 1.308 (spread 0.001)
+plate chrome field dark rest (no dock folds): 
+plate chrome field dark open App: App 1.356 (spread 0)
+plate chrome field light rest (no dock folds): 
+plate chrome field light open App: App 1.274 (spread 0)
+plate chrome flat dark rest (no dock folds): 
+plate chrome flat dark open App: App 1.085 (spread 0)
+plate chrome flat light rest (no dock folds): 
+plate chrome flat light open App: App 1.31 (spread 0)
+plate chrome grid dark rest (no dock folds): 
+plate chrome grid dark open App: App 1.127 (spread 0)
+plate chrome grid light rest (no dock folds): 
+plate chrome grid light open App: App 1.396 (spread 0)
+plate chrome daraksha dark rest (no dock folds): 
+plate chrome daraksha dark open App: App 1.085 (spread 0.002)
+plate chrome daraksha light rest (no dock folds): 
+plate chrome daraksha light open App: App 1.309 (spread 0.001)
+plate rail field dark folded: Sections 1.368 (spread 0.012)
+plate rail field dark open Sections: Sections 1.368 (spread 0.012)
+plate rail field light folded: Sections 1.283 (spread 0.009)
+plate rail field light open Sections: Sections 1.283 (spread 0.008)
+plate rail flat dark folded: Sections 1.085 (spread 0)
+plate rail flat dark open Sections: Sections 1.085 (spread 0)
+plate rail flat light folded: Sections 1.31 (spread 0)
+plate rail flat light open Sections: Sections 1.31 (spread 0)
+plate rail grid dark folded: Sections 1.137 (spread 0)
+plate rail grid dark open Sections: Sections 1.137 (spread 0)
+plate rail grid light folded: Sections 1.4 (spread 0)
+plate rail grid light open Sections: Sections 1.4 (spread 0)
+plate rail daraksha dark folded: Sections 1.085 (spread 0)
+plate rail daraksha dark open Sections: Sections 1.084 (spread 0)
+plate rail daraksha light folded: Sections 1.309 (spread 0)
+plate rail daraksha light open Sections: Sections 1.31 (spread 0)
+{"cells":64,"failing":2,"minText":4.37,"minIcon":5.14,"marks":32,"markFails":12,"minMark":1.228,"hoverReads":16,"hoverFails":4,"hoverNotes":16,"unsettledFails":0,"unsettledSteady":0,"notOpened":0,"minHover":1.073,"looseFails":0,"schemeMismatch":0}
+dials field dark rest (no dock folds): text Lin 4.37
+dials field dark open Fund balance filters: text Lin 4.39
+dials field light open Fund balance filters: mark 5Y 1.248 < v11.0.2 1.372, mark Lin 1.245 < v11.0.2 1.6
+dials flat light open Fund balance filters: mark 5Y 1.245 < v11.0.2 1.512, mark Lin 1.245 < v11.0.2 1.817, hover 1Y against its ground 1.156 < v11.0.2 1.199
+canvas-tools field dark open Canvas tools: mark Grid 1.282 < v11.0.2 1.329, mark Draw 1.31 < v11.0.2 1.335
+canvas-tools field light open Canvas tools: mark Grid 1.24 < v11.0.2 1.329, mark Draw 1.228 < v11.0.2 1.334, hover Layers against its ground 1.144 < v11.0.2 1.272
+canvas-tools flat dark open Canvas tools: mark Grid 1.319 < v11.0.2 1.373, mark Draw 1.319 < v11.0.2 1.372, hover Layers against its ground 1.134 < v11.0.2 1.162
+canvas-tools flat light open Canvas tools: mark Grid 1.243 < v11.0.2 1.41, mark Draw 1.242 < v11.0.2 1.408, hover Layers against its ground 1.139 < v11.0.2 1.304
+plate figure-tools field dark folded: Revenue tools 1.667 (spread 0.029); Headcount tools 1.738 (spread 0.017); Churn tools 1.757 (spread 0)
+plate figure-tools field dark open Revenue tools: Revenue tools 1.682 (spread 0.015)
+plate figure-tools field dark open Headcount tools: Headcount tools 1.739 (spread 0)
+plate figure-tools field dark open Churn tools: Churn tools 1.749 (spread 0.002)
+plate figure-tools field light folded: Revenue tools 1.573 (spread 0.012); Headcount tools 1.585 (spread 0.01); Churn tools 1.588 (spread 0.002)
+plate figure-tools field light open Revenue tools: Revenue tools 1.576 (spread 0.012)
+plate figure-tools field light open Headcount tools: Headcount tools 1.598 (spread 0.014)
+plate figure-tools field light open Churn tools: Churn tools 1.599 (spread 0)
+plate figure-tools flat dark folded: Revenue tools 1.086 (spread 0); Headcount tools 1.086 (spread 0); Churn tools 1.086 (spread 0)
+plate figure-tools flat dark open Revenue tools: Revenue tools 1.086 (spread 0)
+plate figure-tools flat dark open Headcount tools: Headcount tools 1.086 (spread 0)
+plate figure-tools flat dark open Churn tools: Churn tools 1.086 (spread 0)
+plate figure-tools flat light folded: Revenue tools 1.668 (spread 0); Headcount tools 1.668 (spread 0); Churn tools 1.668 (spread 0)
+plate figure-tools flat light open Revenue tools: Revenue tools 1.668 (spread 0)
+plate figure-tools flat light open Headcount tools: Headcount tools 1.668 (spread 0)
+plate figure-tools flat light open Churn tools: Churn tools 1.668 (spread 0)
+plate figure-tools grid dark folded: Revenue tools 1.079 (spread 0); Headcount tools 1.065 (spread 0); Churn tools 1.065 (spread 0)
+plate figure-tools grid dark open Revenue tools: Revenue tools 1.079 (spread 0)
+plate figure-tools grid dark open Headcount tools: Headcount tools 1.066 (spread 0)
+plate figure-tools grid dark open Churn tools: Churn tools 1.066 (spread 0)
+plate figure-tools grid light folded: Revenue tools 1.651 (spread 0); Headcount tools 1.644 (spread 0); Churn tools 1.644 (spread 0)
+plate figure-tools grid light open Revenue tools: Revenue tools 1.651 (spread 0)
+plate figure-tools grid light open Headcount tools: Headcount tools 1.655 (spread 0)
+plate figure-tools grid light open Churn tools: Churn tools 1.655 (spread 0)
+plate figure-tools daraksha dark folded: Revenue tools 1.063 (spread 0); Headcount tools 1.064 (spread 0.01); Churn tools 1.061 (spread 0)
+plate figure-tools daraksha dark open Revenue tools: Revenue tools 1.068 (spread 0)
+plate figure-tools daraksha dark open Headcount tools: Headcount tools 1.06 (spread 0)
+plate figure-tools daraksha dark open Churn tools: Churn tools 1.061 (spread 0)
+plate figure-tools daraksha light folded: Revenue tools 1.647 (spread 0.015); Headcount tools 1.651 (spread 0.007); Churn tools 1.658 (spread 0)
+plate figure-tools daraksha light open Revenue tools: Revenue tools 1.654 (spread 0)
+plate figure-tools daraksha light open Headcount tools: Headcount tools 1.653 (spread 0.004)
+plate figure-tools daraksha light open Churn tools: Churn tools 1.647 (spread 0.011)
+plate dials field dark rest (no dock folds): 
+plate dials field dark open Fund balance filters: Fund balance filters 1.386 (spread 0.013)
+plate dials field light rest (no dock folds): 
+plate dials field light open Fund balance filters: Fund balance filters 1.279 (spread 0.017)
+plate dials flat dark rest (no dock folds): 
+plate dials flat dark open Fund balance filters: Fund balance filters 1.085 (spread 0)
+plate dials flat light rest (no dock folds): 
+plate dials flat light open Fund balance filters: Fund balance filters 1.31 (spread 0)
+plate dials grid dark rest (no dock folds): 
+plate dials grid dark open Fund balance filters: Fund balance filters 1.137 (spread 0)
+plate dials grid light rest (no dock folds): 
+plate dials grid light open Fund balance filters: Fund balance filters 1.396 (spread 0)
+plate dials daraksha dark rest (no dock folds): 
+plate dials daraksha dark open Fund balance filters: Fund balance filters 1.083 (spread 0)
+plate dials daraksha light rest (no dock folds): 
+plate dials daraksha light open Fund balance filters: Fund balance filters 1.305 (spread 0.002)
+plate canvas-tools field dark folded: Canvas tools 1.385 (spread 0.026)
+plate canvas-tools field dark open Canvas tools: Canvas tools 1.386 (spread 0.014)
+plate canvas-tools field light folded: Canvas tools 1.291 (spread 0.001)
+plate canvas-tools field light open Canvas tools: Canvas tools 1.297 (spread 0.009)
+plate canvas-tools flat dark folded: Canvas tools 1.085 (spread 0)
+plate canvas-tools flat dark open Canvas tools: Canvas tools 1.085 (spread 0)
+plate canvas-tools flat light folded: Canvas tools 1.31 (spread 0)
+plate canvas-tools flat light open Canvas tools: Canvas tools 1.31 (spread 0)
+plate canvas-tools grid dark folded: Canvas tools 1.14 (spread 0)
+plate canvas-tools grid dark open Canvas tools: Canvas tools 1.14 (spread 0)
+plate canvas-tools grid light folded: Canvas tools 1.397 (spread 0)
+plate canvas-tools grid light open Canvas tools: Canvas tools 1.4 (spread 0)
+plate canvas-tools daraksha dark folded: Canvas tools 1.083 (spread 0)
+plate canvas-tools daraksha dark open Canvas tools: Canvas tools 1.083 (spread 0)
+plate canvas-tools daraksha light folded: Canvas tools 1.314 (spread 0.008)
+plate canvas-tools daraksha light open Canvas tools: Canvas tools 1.306 (spread 0.009)
+{"cells":48,"failing":0,"minText":5.46,"minIcon":5.03,"marks":0,"markFails":0,"minMark":null,"hoverReads":0,"hoverFails":0,"hoverNotes":0,"unsettledFails":0,"unsettledSteady":0,"notOpened":0,"minHover":null,"looseFails":0,"schemeMismatch":0}
+plate transport field dark folded: Transport 1.44 (spread 0)
+plate transport field dark open Transport: Transport 1.44 (spread 0)
+plate transport field light folded: Transport 1.299 (spread 0.008)
+plate transport field light open Transport: Transport 1.307 (spread 0)
+plate transport flat dark folded: Transport 1.085 (spread 0)
+plate transport flat dark open Transport: Transport 1.085 (spread 0)
+plate transport flat light folded: Transport 1.31 (spread 0)
+plate transport flat light open Transport: Transport 1.31 (spread 0)
+plate transport grid dark folded: Transport 1.276 (spread 0)
+plate transport grid dark open Transport: Transport 1.325 (spread 0)
+plate transport grid light folded: Transport 1.546 (spread 0)
+plate transport grid light open Transport: Transport 1.583 (spread 0)
+plate transport daraksha dark folded: Transport 1.085 (spread 0)
+plate transport daraksha dark open Transport: Transport 1.085 (spread 0)
+plate transport daraksha light folded: Transport 1.307 (spread 0)
+plate transport daraksha light open Transport: Transport 1.307 (spread 0)
+plate pager field dark rest (no dock folds): 
+plate pager field dark open Pages: Pages 1.44 (spread 0)
+plate pager field light rest (no dock folds): 
+plate pager field light open Pages: Pages 1.298 (spread 0.009)
+plate pager flat dark rest (no dock folds): 
+plate pager flat dark open Pages: Pages 1.085 (spread 0)
+plate pager flat light rest (no dock folds): 
+plate pager flat light open Pages: Pages 1.31 (spread 0)
+plate pager grid dark rest (no dock folds): 
+plate pager grid dark open Pages: Pages 1.244 (spread 0)
+plate pager grid light rest (no dock folds): 
+plate pager grid light open Pages: Pages 1.542 (spread 0)
+plate pager daraksha dark rest (no dock folds): 
+plate pager daraksha dark open Pages: Pages 1.085 (spread 0)
+plate pager daraksha light rest (no dock folds): 
+plate pager daraksha light open Pages: Pages 1.307 (spread 0)
+plate corner-controls field dark rest (no dock folds): 
+plate corner-controls field dark open Page controls: Page controls 1.44 (spread 0)
+plate corner-controls field light rest (no dock folds): 
+plate corner-controls field light open Page controls: Page controls 1.298 (spread 0.009)
+plate corner-controls flat dark rest (no dock folds): 
+plate corner-controls flat dark open Page controls: Page controls 1.085 (spread 0)
+plate corner-controls flat light rest (no dock folds): 
+plate corner-controls flat light open Page controls: Page controls 1.31 (spread 0)
+plate corner-controls grid dark rest (no dock folds): 
+plate corner-controls grid dark open Page controls: Page controls 1.248 (spread 0)
+plate corner-controls grid light rest (no dock folds): 
+plate corner-controls grid light open Page controls: Page controls 1.542 (spread 0)
+plate corner-controls daraksha dark rest (no dock folds): 
+plate corner-controls daraksha dark open Page controls: Page controls 1.085 (spread 0)
+plate corner-controls daraksha light rest (no dock folds): 
+plate corner-controls daraksha light open Page controls: Page controls 1.307 (spread 0)
+{"cells":16,"failing":0,"minText":4.67,"minIcon":null,"marks":8,"markFails":4,"minMark":1.202,"hoverReads":8,"hoverFails":4,"hoverNotes":8,"unsettledFails":0,"unsettledSteady":0,"notOpened":0,"minHover":1.042,"looseFails":1,"schemeMismatch":0}
+action-row field dark open Stylesheet actions: mark Format 1.347 < v11.0.2 1.391, hover Copy against its ground 1.153 < v11.0.2 1.219
+action-row field light open Stylesheet actions: mark Format 1.202 < v11.0.2 1.28, hover Copy against its ground 1.142 < v11.0.2 1.227
+action-row flat dark open Stylesheet actions: mark Format 1.318 < v11.0.2 1.365, hover Copy against its ground 1.136 < v11.0.2 1.163
+action-row flat light open Stylesheet actions: mark Format 1.229 < v11.0.2 1.333, hover Copy against its ground 1.151 < v11.0.2 1.267
+loose field dark: current fill 1.276 against v11.0.2 1.316
+plate action-row field dark rest (no dock folds): 
+plate action-row field dark open Stylesheet actions: Stylesheet actions 1.708 (spread 0.001)
+plate action-row field light rest (no dock folds): 
+plate action-row field light open Stylesheet actions: Stylesheet actions 1.579 (spread 0.015)
+plate action-row flat dark rest (no dock folds): 
+plate action-row flat dark open Stylesheet actions: Stylesheet actions 1.086 (spread 0)
+plate action-row flat light rest (no dock folds): 
+plate action-row flat light open Stylesheet actions: Stylesheet actions 1.668 (spread 0)
+plate action-row grid dark rest (no dock folds): 
+plate action-row grid dark open Stylesheet actions: Stylesheet actions 1.074 (spread 0)
+plate action-row grid light rest (no dock folds): 
+plate action-row grid light open Stylesheet actions: Stylesheet actions 1.639 (spread 0)
+plate action-row daraksha dark rest (no dock folds): 
+plate action-row daraksha dark open Stylesheet actions: Stylesheet actions 1.064 (spread 0.001)
+plate action-row daraksha light rest (no dock folds): 
+plate action-row daraksha light open Stylesheet actions: Stylesheet actions 1.662 (spread 0.002)
+{"cells":8,"failing":0,"minText":4.5,"minIcon":5.03,"marks":6,"markFails":0,"minMark":1.174,"hoverReads":4,"hoverFails":0,"hoverNotes":4,"unsettledFails":0,"unsettledSteady":0,"notOpened":0,"minHover":1.023,"looseFails":0,"schemeMismatch":0}
+plate nav field dark rest (no dock folds): 
+plate nav field dark open Site: Site 1.44 (spread 0.007)
+plate nav field light rest (no dock folds): 
+plate nav field light open Site: Site 1.295 (spread 0.001)
+plate dials field dark rest (no dock folds): 
+plate dials field dark open Fund balance filters: Fund balance filters 1.386 (spread 0)
+plate dials field light rest (no dock folds): 
+plate dials field light open Fund balance filters: Fund balance filters 1.28 (spread 0.009)
+{"cells":8,"failing":3,"minText":4.36,"minIcon":5.03,"marks":6,"markFails":0,"minMark":1.208,"hoverReads":4,"hoverFails":0,"hoverNotes":4,"unsettledFails":0,"unsettledSteady":0,"notOpened":0,"minHover":1.048,"looseFails":0,"schemeMismatch":0}
+nav field dark rest (no dock folds): text Reports 4.36
+nav field dark open Site: text Reports 4.38
+dials field dark rest (no dock folds): text Lin 4.48
+plate nav field dark rest (no dock folds): 
+plate nav field dark open Site: Site 1.44 (spread 0.008)
+plate nav field light rest (no dock folds): 
+plate nav field light open Site: Site 1.295 (spread 0.001)
+plate dials field dark rest (no dock folds): 
+plate dials field dark open Fund balance filters: Fund balance filters 1.386 (spread 0.013)
+plate dials field light rest (no dock folds): 
+plate dials field light open Fund balance filters: Fund balance filters 1.279 (spread 0.012)
+{"cells":16,"failing":0,"minText":4.67,"minIcon":null,"marks":8,"markFails":4,"minMark":1.203,"hoverReads":8,"hoverFails":4,"hoverNotes":8,"unsettledFails":0,"unsettledSteady":0,"notOpened":0,"minHover":1.039,"looseFails":0,"schemeMismatch":0}
+action-row field dark open Stylesheet actions: mark Format 1.347 < v11.0.2 1.391, hover Copy against its ground 1.154 < v11.0.2 1.219
+action-row field light open Stylesheet actions: mark Format 1.203 < v11.0.2 1.28, hover Copy against its ground 1.141 < v11.0.2 1.227
+action-row flat dark open Stylesheet actions: mark Format 1.318 < v11.0.2 1.365, hover Copy against its ground 1.136 < v11.0.2 1.163
+action-row flat light open Stylesheet actions: mark Format 1.229 < v11.0.2 1.333, hover Copy against its ground 1.151 < v11.0.2 1.267
+plate action-row field dark rest (no dock folds): 
+plate action-row field dark open Stylesheet actions: Stylesheet actions 1.709 (spread 0.001)
+plate action-row field light rest (no dock folds): 
+plate action-row field light open Stylesheet actions: Stylesheet actions 1.581 (spread 0.014)
+plate action-row flat dark rest (no dock folds): 
+plate action-row flat dark open Stylesheet actions: Stylesheet actions 1.086 (spread 0)
+plate action-row flat light rest (no dock folds): 
+plate action-row flat light open Stylesheet actions: Stylesheet actions 1.668 (spread 0)
+plate action-row grid dark rest (no dock folds): 
+plate action-row grid dark open Stylesheet actions: Stylesheet actions 1.074 (spread 0)
+plate action-row grid light rest (no dock folds): 
+plate action-row grid light open Stylesheet actions: Stylesheet actions 1.639 (spread 0)
+plate action-row daraksha dark rest (no dock folds): 
+plate action-row daraksha dark open Stylesheet actions: Stylesheet actions 1.064 (spread 0.001)
+plate action-row daraksha light rest (no dock folds): 
+plate action-row daraksha light open Stylesheet actions: Stylesheet actions 1.662 (spread 0.001)
+{"cells":16,"failing":0,"minText":4.67,"minIcon":null,"marks":8,"markFails":4,"minMark":1.202,"hoverReads":8,"hoverFails":4,"hoverNotes":8,"unsettledFails":0,"unsettledSteady":0,"notOpened":0,"minHover":1.043,"looseFails":0,"schemeMismatch":0}
+action-row field dark open Stylesheet actions: mark Format 1.347 < v11.0.2 1.391, hover Copy against its ground 1.157 < v11.0.2 1.219
+action-row field light open Stylesheet actions: mark Format 1.202 < v11.0.2 1.28, hover Copy against its ground 1.142 < v11.0.2 1.227
+action-row flat dark open Stylesheet actions: mark Format 1.318 < v11.0.2 1.365, hover Copy against its ground 1.136 < v11.0.2 1.163
+action-row flat light open Stylesheet actions: mark Format 1.229 < v11.0.2 1.333, hover Copy against its ground 1.151 < v11.0.2 1.267
+plate action-row field dark rest (no dock folds): 
+plate action-row field dark open Stylesheet actions: Stylesheet actions 1.708 (spread 0.001)
+plate action-row field light rest (no dock folds): 
+plate action-row field light open Stylesheet actions: Stylesheet actions 1.579 (spread 0.002)
+plate action-row flat dark rest (no dock folds): 
+plate action-row flat dark open Stylesheet actions: Stylesheet actions 1.086 (spread 0)
+plate action-row flat light rest (no dock folds): 
+plate action-row flat light open Stylesheet actions: Stylesheet actions 1.668 (spread 0)
+plate action-row grid dark rest (no dock folds): 
+plate action-row grid dark open Stylesheet actions: Stylesheet actions 1.074 (spread 0)
+plate action-row grid light rest (no dock folds): 
+plate action-row grid light open Stylesheet actions: Stylesheet actions 1.639 (spread 0)
+plate action-row daraksha dark rest (no dock folds): 
+plate action-row daraksha dark open Stylesheet actions: Stylesheet actions 1.064 (spread 0.001)
+plate action-row daraksha light rest (no dock folds): 
+plate action-row daraksha light open Stylesheet actions: Stylesheet actions 1.662 (spread 0.004)
+w-tallrow [open] plate 332.94x64 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 32 | outline at the tip's 0, at the sentence's 0 | want 32 (a capsule of 64)
+w-tall [open] plate 255.06x108 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 54 | outline at the tip's 0, at the sentence's 0 | want the one-row corner
+w-xf:assets [open] plate 100.72x82.47 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 41.23 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-xf:layers [open] plate 99.28x117.97 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 58.98 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-xf:type [open] plate 86x64.72 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 32.36 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-xf:media [open] plate 96.38x100.22 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 50.11 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-cockpit [open] plate 156x52 | row 44 from capsule box button.dock-icon-button + 2 x 4 = cross 52 -> corner 26 px (used 26) | one row | tip 26px used 26, half its cross 26 | outline at the tip's 0, at the sentence's 0 | want the cockpit plate's one-row corner
+w-speedtest [open] plate 324.3x64.39 | row 24 from capsule box span.wi8-st-pill[w-speedtest-pill] + 2 x 8 = cross 40 -> corner 20 px (used 20) | taller than one row | tip 0px used 0, half its cross 32.2 | outline at the tip's 0, at the sentence's 0 | want the default row, a px corner (not 0)
+:336 input layer [open] plate 298x70 | row 44 from capsule box button.dock-icon-button[Back] + 2 x 8 = cross 60 -> corner 30 px (used 30) | taller than one row | tip 30px used 30, half its cross 35 | outline at the tip's 0, at the sentence's 0 | want 35 (a capsule of 70)
+:849 cockpit S8 [open] plate 360x52 | row 44 from capsule box button.dock-tab-button[S1] + 2 x 4 = cross 52 -> corner 26 px (used 26) | one row | tip 26px used 26, half its cross 26 | outline at the tip's 0.33, at the sentence's 0.33 | want half one row's cross; :849's own cause is the run's clip (H2)

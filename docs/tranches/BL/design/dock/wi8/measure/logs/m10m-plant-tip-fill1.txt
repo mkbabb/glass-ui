@@ -1,0 +1,13 @@
+== tip-fill1 [chromium] 2026-12-07 19:32:37 (load { 24.45 19.17 16.54 })
+plant up on 5594 (59 min)
+-- chromium 19:32:41 (load { 23.69 19.10 16.53 })
+{"cell":"1440-fine-light","rows":"p10-curword-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":248,"firstChange":384.4,"lastChange":1439.4,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p6-words-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":250,"firstChange":385.2,"lastChange":1442.3,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p10-curword-fine.wi8.chromium.1440-fine-light | ink overlap 22.76 RED (seat#1 mark over seat#2 glyph, row 53) [1488 glyph readings] | carriage held 116.00 RED (changed seat's fill (mark) row 46 (changed: seat#1)) over 2 windows
+p6-words-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1483 glyph readings] | carriage held 0.33 GREEN over 2 windows
+p10-curword-fine | chromium | 1440-fine-light | curve 0 | held 116 | overlap 226.55 | whole {"row":247,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":340.3,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 116.00 px in the window's first row (seat#3 row 46); two seats overlap by 226.55 px (seat#1 over seat#3 row 79)
+p6-words-fine | chromium | 1440-fine-light | curve 0 | held 93.32 | whole {"row":249,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":343.6,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 93.32 px in the window's first row (seat#1 row 150)
+== done 2026-12-07 19:32:56

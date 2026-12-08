@@ -1,0 +1,13 @@
+== s6-words [chromium] 2026-12-07 19:32:22 (load { 20.91 18.25 16.17 })
+plant up on 5594 (59 min)
+OK   s6-words
+applied s6-words - RU-101 plant: the grown seat's width glide removed (no cut)
+-- chromium 19:32:26 (load { 22.76 18.68 16.34 })
+{"cell":"1440-fine-light","rows":"p6-words-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":248,"firstChange":392.5,"lastChange":1443.7,"screencast":null,"consoleErrors":0}
+chromium rc=0
+reverted s6-words
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p6-words-fine.wi8.chromium.1440-fine-light | ink overlap 21.88 RED (seat#1 glyph over seat#2 glyph, row 53) [1488 glyph readings] | carriage held 0.33 GREEN over 2 windows
+p6-words-fine | chromium | 1440-fine-light | curve 0 | held 93.33 | overlap 85 | whole {"row":247,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":343.6,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 93.33 px in the window's first row (seat#1 row 47); two seats overlap by 85.00 px (seat#1 over seat#2 row 47)
+== done 2026-12-07 19:32:37

@@ -1,0 +1,14 @@
+== fill1 [chromium] 2026-12-07 19:32:56 (load { 25.88 19.81 16.83 })
+plant up on 5594 (59 min)
+Traceback (most recent call last):
+  File "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m10/plant10.py", line 153, in <module>
+    staged, bad = m9.stage(tree, names)
+                  ~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m9/plant9.py", line 102, in stage
+    for f, old, new in reps_of(tree, names):
+                       ~~~~~~~^^^^^^^^^^^^^
+  File "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m9/plant9.py", line 96, in reps_of
+    desc, reps = pm.resolve(tree, n) if n in pm.P else P[n]
+                                                       ~^^^
+KeyError: 'fill1'
+plant site not on the tip

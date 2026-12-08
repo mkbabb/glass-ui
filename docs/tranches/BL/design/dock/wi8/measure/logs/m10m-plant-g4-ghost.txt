@@ -1,0 +1,16 @@
+== g4-ghost [chromium] 2026-12-07 19:31:46 (load { 20.33 17.86 15.95 })
+plant up on 5594 (58 min)
+OK   g4-ghost
+applied g4-ghost - G-4 (RU-81): a removed seat keeps painting at its own opacity through its exit and is cut at the landing
+-- chromium 19:31:50 (load { 19.82 17.79 15.94 })
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":453,"firstChange":236,"lastChange":3097,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seatset-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":308,"firstChange":86.6,"lastChange":2034.3,"screencast":null,"consoleErrors":0}
+chromium rc=0
+reverted g4-ghost
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p3-seatset-coarse.wi8.chromium.390-coarse-light | ink overlap 13.56 RED (seat#3 glyph over seat#4 glyph, row 255) [1281 glyph readings] | carriage held 0.00 GREEN over 3 windows
+p3-seatset-fine.wi8.chromium.1440-fine-light | ink overlap 14.93 RED (seat#5 glyph over seat#1 glyph, row 356) [1764 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-coarse | chromium | 390-coarse-light | curve 0.02 | held 0 | overlap 17.97 | ghost {"rows":33,"hidden":0} | join {"step":1,"cuts":1,"fades":"in 177ms out 8ms"} | whole {"row":307,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":216,"over":0,"room":374,"offset":0,"focused":false} | touch true | FAIL: two seats overlap by 17.97 px (seat#3 over seat#4 row 255); joining seat steps 1.00 in 16.7 ms; joining seat cut in 1 rows; joining seat fade out 8ms (bound 75 ms)
+p3-seatset-fine | chromium | 1440-fine-light | curve 0.02 | held 0 | overlap 26.72 | ghost {"rows":145,"hidden":0} | join {"step":1,"cuts":1,"fades":"in 187ms out 8ms"} | whole {"row":452,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 26.72 px (seat#5 over seat#1 row 347); joining seat steps 1.00 in 16.7 ms; joining seat cut in 1 rows; joining seat fade out 8ms (bound 75 ms)
+== done 2026-12-07 19:32:08

@@ -1,0 +1,22 @@
+== g1-presshold [chromium] 2026-12-07 19:03:02 (load { 36.94 18.85 14.33 })
+plant up on 5594 (29 min)
+OK   g1-presshold
+applied g1-presshold - G-1 (f) (RU-73): the press hold removed
+ × tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (the tap's FocusEvent on the seat) 24ms
+   → a held finger holds: expected 'collapsed' to be 'hover' // Object.is equality
+ × tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (no event) 4ms
+   → a held finger holds: expected 'collapsed' to be 'hover' // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (the tap's FocusEvent on the seat)
+ FAIL  tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (no event)
+AssertionError: a held finger holds: expected 'collapsed' to be 'hover' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 skipped (22)
+unit rc=0
+-- chromium 19:03:13 (load { 43.45 21.27 15.28 })
+[guarded] waiting for headroom (load 43 > 36)
+{"finger":{"how":"CDP touchStart/touchEnd","restsFolded":true,"opened":true,"foldedWhileHeld":true,"heldFoldAtMs":3008,"foldAfterLiftMs":null,"pass":false}}
+chromium rc=0
+reverted g1-presshold
+tree clean: 698 src files equal fd6dc77cc
+== done 2026-12-07 19:04:13

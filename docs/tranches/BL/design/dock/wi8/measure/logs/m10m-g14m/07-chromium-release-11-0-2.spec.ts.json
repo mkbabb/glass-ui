@@ -1,0 +1,287 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "tests-visual/playwright.config.ts",
+      "release-11-0-2.spec.ts",
+      "-g",
+      "edge\\ ·\\ a\\ host's\\ \\-\\-glass\\-border\\-floating\\ colours\\ the\\ folded\\ edge\\ and\\ a\\ held\\ or\\ static\\ dock's\\ edge",
+      "--project=chromium-headless-new",
+      "--project=coarse-touch",
+      "--workers=1",
+      "--retries=0",
+      "--reporter=list,json",
+      "--output=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/.pw-out"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/playwright.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5595",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/",
+      "url": "http://localhost:5595",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-0-2.spec.ts",
+      "file": "release-11-0-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "edge",
+                  "description": "{\"crashed\":false,\"library\":\"color(srgb 0.11 0.098 0.09 / 0.08)\",\"literal\":{\"live\":{\"collapsed\":\"color(srgb 0.784314 0 0 / 0.501961)\",\"half\":\"color(srgb 0.691618 0.0134717 0.012372 / 0.29098)\"},\"held\":{\"collapsed\":\"rgba(200, 0, 0, 0.5)\",\"expanded\":\"rgba(200, 0, 0, 0.5)\"},\"statik\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.08)\",\"expanded\":\"color(srgb 0.11 0.098 0.09 / 0.08)\"},\"ref\":\"rgba(200, 0, 0, 0.5)\"},\"mixed\":{\"live\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.55)\",\"half\":\"color(srgb 0.11 0.098 0.09 / 0.315)\"},\"held\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.55)\",\"expanded\":\"color(srgb 0.11 0.098 0.09 / 0.55)\"},\"statik\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.08)\",\"expanded\":\"color(srgb 0.11 0.098 0.09 / 0.08)\"},\"ref\":\"color(srgb 0.11 0.098 0.09 / 0.55)\"}}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1009,
+                  "error": {
+                    "message": "Error: literal, static dock, t = 0: 28.05,24.990000000000002,22.95,0.08 against 200,0,0,0.5\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1.5\u001b[39m\nReceived:   \u001b[31m171.95\u001b[39m",
+                    "stack": "Error: literal, static dock, t = 0: 28.05,24.990000000000002,22.95,0.08 against 200,0,0,0.5\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1.5\u001b[39m\nReceived:   \u001b[31m171.95\u001b[39m\n    at near (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/release-11-0-2.spec.ts:546:49)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/release-11-0-2.spec.ts:559:9",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/release-11-0-2.spec.ts",
+                      "column": 49,
+                      "line": 546
+                    },
+                    "snippet": "  544 |     const near = (a: number[], b: number[], what: string) => {\n  545 |         const d = Math.max(...a.slice(0, 3).map((v, i) => Math.abs(v - b[i]!)), Math.abs(a[3]! - b[3]!) * 255);\n> 546 |         expect(d, `${what}: ${a} against ${b}`).toBeLessThan(1.5);\n      |                                                 ^\n  547 |     };\n  548 |     // The even mix of two colours in srgb, interpolated premultiplied.\n  549 |     const half = (x: number[], y: number[]) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/release-11-0-2.spec.ts",
+                        "column": 49,
+                        "line": 546
+                      },
+                      "message": "Error: literal, static dock, t = 0: 28.05,24.990000000000002,22.95,0.08 against 200,0,0,0.5\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1.5\u001b[39m\nReceived:   \u001b[31m171.95\u001b[39m\n\n  544 |     const near = (a: number[], b: number[], what: string) => {\n  545 |         const d = Math.max(...a.slice(0, 3).map((v, i) => Math.abs(v - b[i]!)), Math.abs(a[3]! - b[3]!) * 255);\n> 546 |         expect(d, `${what}: ${a} against ${b}`).toBeLessThan(1.5);\n      |                                                 ^\n  547 |     };\n  548 |     // The even mix of two colours in srgb, interpolated premultiplied.\n  549 |     const half = (x: number[], y: number[]) => {\n    at near (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/release-11-0-2.spec.ts:546:49)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/release-11-0-2.spec.ts:559:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T00:00:22.552Z",
+                  "annotations": [
+                    {
+                      "type": "edge",
+                      "description": "{\"crashed\":false,\"library\":\"color(srgb 0.11 0.098 0.09 / 0.08)\",\"literal\":{\"live\":{\"collapsed\":\"color(srgb 0.784314 0 0 / 0.501961)\",\"half\":\"color(srgb 0.691618 0.0134717 0.012372 / 0.29098)\"},\"held\":{\"collapsed\":\"rgba(200, 0, 0, 0.5)\",\"expanded\":\"rgba(200, 0, 0, 0.5)\"},\"statik\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.08)\",\"expanded\":\"color(srgb 0.11 0.098 0.09 / 0.08)\"},\"ref\":\"rgba(200, 0, 0, 0.5)\"},\"mixed\":{\"live\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.55)\",\"half\":\"color(srgb 0.11 0.098 0.09 / 0.315)\"},\"held\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.55)\",\"expanded\":\"color(srgb 0.11 0.098 0.09 / 0.55)\"},\"statik\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.08)\",\"expanded\":\"color(srgb 0.11 0.098 0.09 / 0.08)\"},\"ref\":\"color(srgb 0.11 0.098 0.09 / 0.55)\"}}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/.pw-out/release-11-0-2-edge-·-a-ho-92859--held-or-static-dock-s-edge-chromium-headless-new/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/release-11-0-2.spec.ts",
+                    "column": 49,
+                    "line": 546
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-d0017b275b312d709c54",
+          "file": "release-11-0-2.spec.ts",
+          "line": 490,
+          "column": 1
+        },
+        {
+          "title": "edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "edge",
+                  "description": "{\"crashed\":false,\"library\":\"color(srgb 0.11 0.098 0.09 / 0.08)\",\"literal\":{\"live\":{\"collapsed\":\"color(srgb 0.784314 0 0 / 0.501961)\",\"half\":\"color(srgb 0.691618 0.0134717 0.012372 / 0.29098)\"},\"held\":{\"collapsed\":\"rgba(200, 0, 0, 0.5)\",\"expanded\":\"rgba(200, 0, 0, 0.5)\"},\"statik\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.08)\",\"expanded\":\"color(srgb 0.11 0.098 0.09 / 0.08)\"},\"ref\":\"rgba(200, 0, 0, 0.5)\"},\"mixed\":{\"live\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.55)\",\"half\":\"color(srgb 0.11 0.098 0.09 / 0.315)\"},\"held\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.55)\",\"expanded\":\"color(srgb 0.11 0.098 0.09 / 0.55)\"},\"statik\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.08)\",\"expanded\":\"color(srgb 0.11 0.098 0.09 / 0.08)\"},\"ref\":\"color(srgb 0.11 0.098 0.09 / 0.55)\"}}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 979,
+                  "error": {
+                    "message": "Error: literal, static dock, t = 0: 28.05,24.990000000000002,22.95,0.08 against 200,0,0,0.5\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1.5\u001b[39m\nReceived:   \u001b[31m171.95\u001b[39m",
+                    "stack": "Error: literal, static dock, t = 0: 28.05,24.990000000000002,22.95,0.08 against 200,0,0,0.5\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1.5\u001b[39m\nReceived:   \u001b[31m171.95\u001b[39m\n    at near (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/release-11-0-2.spec.ts:546:49)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/release-11-0-2.spec.ts:559:9",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/release-11-0-2.spec.ts",
+                      "column": 49,
+                      "line": 546
+                    },
+                    "snippet": "  544 |     const near = (a: number[], b: number[], what: string) => {\n  545 |         const d = Math.max(...a.slice(0, 3).map((v, i) => Math.abs(v - b[i]!)), Math.abs(a[3]! - b[3]!) * 255);\n> 546 |         expect(d, `${what}: ${a} against ${b}`).toBeLessThan(1.5);\n      |                                                 ^\n  547 |     };\n  548 |     // The even mix of two colours in srgb, interpolated premultiplied.\n  549 |     const half = (x: number[], y: number[]) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/release-11-0-2.spec.ts",
+                        "column": 49,
+                        "line": 546
+                      },
+                      "message": "Error: literal, static dock, t = 0: 28.05,24.990000000000002,22.95,0.08 against 200,0,0,0.5\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1.5\u001b[39m\nReceived:   \u001b[31m171.95\u001b[39m\n\n  544 |     const near = (a: number[], b: number[], what: string) => {\n  545 |         const d = Math.max(...a.slice(0, 3).map((v, i) => Math.abs(v - b[i]!)), Math.abs(a[3]! - b[3]!) * 255);\n> 546 |         expect(d, `${what}: ${a} against ${b}`).toBeLessThan(1.5);\n      |                                                 ^\n  547 |     };\n  548 |     // The even mix of two colours in srgb, interpolated premultiplied.\n  549 |     const half = (x: number[], y: number[]) => {\n    at near (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/release-11-0-2.spec.ts:546:49)\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/release-11-0-2.spec.ts:559:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T00:00:24.175Z",
+                  "annotations": [
+                    {
+                      "type": "edge",
+                      "description": "{\"crashed\":false,\"library\":\"color(srgb 0.11 0.098 0.09 / 0.08)\",\"literal\":{\"live\":{\"collapsed\":\"color(srgb 0.784314 0 0 / 0.501961)\",\"half\":\"color(srgb 0.691618 0.0134717 0.012372 / 0.29098)\"},\"held\":{\"collapsed\":\"rgba(200, 0, 0, 0.5)\",\"expanded\":\"rgba(200, 0, 0, 0.5)\"},\"statik\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.08)\",\"expanded\":\"color(srgb 0.11 0.098 0.09 / 0.08)\"},\"ref\":\"rgba(200, 0, 0, 0.5)\"},\"mixed\":{\"live\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.55)\",\"half\":\"color(srgb 0.11 0.098 0.09 / 0.315)\"},\"held\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.55)\",\"expanded\":\"color(srgb 0.11 0.098 0.09 / 0.55)\"},\"statik\":{\"collapsed\":\"color(srgb 0.11 0.098 0.09 / 0.08)\",\"expanded\":\"color(srgb 0.11 0.098 0.09 / 0.08)\"},\"ref\":\"color(srgb 0.11 0.098 0.09 / 0.55)\"}}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/.pw-out/release-11-0-2-edge-·-a-ho-92859--held-or-static-dock-s-edge-coarse-touch/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.2.0/tests-visual/release-11-0-2.spec.ts",
+                    "column": 49,
+                    "line": 546
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-d23144e1c5fe6b02db99",
+          "file": "release-11-0-2.spec.ts",
+          "line": 490,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T00:00:20.571Z",
+    "duration": 4772.057,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

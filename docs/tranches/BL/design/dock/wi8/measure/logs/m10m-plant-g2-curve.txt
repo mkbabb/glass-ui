@@ -1,0 +1,22 @@
+== g2-curve [chromium] 2026-12-07 19:08:03 (load { 9.44 15.25 14.37 })
+plant up on 5594 (34 min)
+OK   g2-curve
+applied g2-curve - RU-91 plant (S1's s1-stadium): `--radius-dock` back on the root
+-- chromium 19:08:07 (load { 9.44 15.25 14.37 })
+{"cell":"1440-fine-light","rows":"p9-tall-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":244,"firstChange":255.5,"lastChange":1422.6,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-dark","rows":"p9-tall-dark.wi8.chromium.1440-fine-dark.rows.json","strips":[],"frames":242,"firstChange":248.5,"lastChange":1392.4,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-swap-layers-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":350,"firstChange":233.2,"lastChange":2088.5,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-fold-flow-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":249,"firstChange":257.2,"lastChange":1432.6,"screencast":null,"consoleErrors":0}
+chromium rc=0
+reverted g2-curve
+tree clean: 698 src files equal fd6dc77cc
+-- judge
+p3-fold-flow-fine | chromium | 1440-fine-light | curve 11.05 | held 0 | FAIL: content 11.05 px outside the plate's curve (kid#0 row 82 (rest))
+p3-swap-layers-fine | chromium | 1440-fine-light | curve 11.05 | held 0 | FAIL: content 11.05 px outside the plate's curve (kid#0 row 82 (rest))
+p9-tall-dark | chromium | 1440-fine-dark | curve 11.05 | held 0 | FAIL: content 11.05 px outside the plate's curve (kid#0 row 82 (rest))
+p9-tall-fine | chromium | 1440-fine-light | curve 11.05 | held 0 | FAIL: content 11.05 px outside the plate's curve (kid#0 row 82 (rest))
+p3-fold-flow-fine chromium 1440-fine-light: folded {"w":56,"h":56,"computed":"stadium","used":28,"halfCross":28,"short":0} open {"w":137.72,"h":108,"computed":"stadium","used":54,"halfCross":54,"short":0} taller than one row: open corner 54 px, half its cross 54 px, half one row 28 px
+p3-swap-layers-fine chromium 1440-fine-light: folded {"w":56,"h":56,"computed":"stadium","used":28,"halfCross":28,"short":0} open {"w":267.23,"h":108,"computed":"stadium","used":54,"halfCross":54,"short":0} taller than one row: open corner 54 px, half its cross 54 px, half one row 28 px
+p9-tall-dark chromium 1440-fine-dark: folded {"w":56,"h":56,"computed":"stadium","used":28,"halfCross":28,"short":0} open {"w":255.06,"h":108,"computed":"stadium","used":54,"halfCross":54,"short":0} taller than one row: open corner 54 px, half its cross 54 px, half one row 28 px
+p9-tall-fine chromium 1440-fine-light: folded {"w":56,"h":56,"computed":"stadium","used":28,"halfCross":28,"short":0} open {"w":255.06,"h":108,"computed":"stadium","used":54,"halfCross":54,"short":0} taller than one row: open corner 54 px, half its cross 54 px, half one row 28 px
+== done 2026-12-07 19:08:25
