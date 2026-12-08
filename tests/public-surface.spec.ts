@@ -41,6 +41,9 @@ import * as ScrollProgressRimSurface from "@glass/components/scroll-progress-rim
 import * as SortableListSurface from "@glass/components/sortable-list";
 import * as StatusDotSurface from "@glass/components/status-dot";
 import * as DotRingSurface from "@glass/components/dot-ring";
+import * as AlertSurface from "@glass/components/alert";
+import * as SkeletonSurface from "@glass/components/skeleton";
+import * as AccordionSurface from "@glass/components/accordion";
 import * as SurfacePackage from "@glass/components/surface";
 import * as TabsSurface from "@glass/components/tabs";
 import * as TimelineSurface from "@glass/components/timeline";
@@ -324,6 +327,15 @@ const subpathRuntimeExports = [
     { subpath: "aurora", surface: Aurora, name: "useAurora" },
     { subpath: "status-dot", surface: StatusDotSurface, name: "StatusDot" },
     { subpath: "dot-ring", surface: DotRingSurface, name: "DotRing" },
+    { subpath: "alert", surface: AlertSurface, name: "Alert" },
+    { subpath: "alert", surface: AlertSurface, name: "AlertDescription" },
+    { subpath: "alert", surface: AlertSurface, name: "AlertTitle" },
+    { subpath: "alert", surface: AlertSurface, name: "alertVariants" },
+    { subpath: "skeleton", surface: SkeletonSurface, name: "Skeleton" },
+    { subpath: "accordion", surface: AccordionSurface, name: "Accordion" },
+    { subpath: "accordion", surface: AccordionSurface, name: "AccordionContent" },
+    { subpath: "accordion", surface: AccordionSurface, name: "AccordionItem" },
+    { subpath: "accordion", surface: AccordionSurface, name: "AccordionTrigger" },
     { subpath: "handmark", surface: HandMarkSurface, name: "HandMark" },
     // ToggleChip + SelectableChip FOLDED onto the ONE <Chip>
     // (shape × tone; clean break, no alias). Chip ships subpath-ONLY (/chip, OFF the
@@ -556,6 +568,10 @@ describe("public runtime surface", () => {
         expect(manifest.typesVersions["*"]).toHaveProperty("metric");
         expect(manifest.exports).toHaveProperty("./dot-ring");
         expect(manifest.typesVersions["*"]).toHaveProperty("dot-ring");
+        for (const door of ["alert", "skeleton", "accordion"]) {
+            expect(manifest.exports).toHaveProperty(`./${door}`);
+            expect(manifest.typesVersions["*"]).toHaveProperty(door);
+        }
         for (const retired of [
             // [2026-08-09 · BK #66 CLOSE · RT-65-C] the batched export cut's own falsifiers:
             // the two keys it RETIRED must be gone from both maps, or the "clean
