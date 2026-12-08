@@ -315,6 +315,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         region = "layers",
         place = true,
     ): void {
+        readStale();
         const g = regions.get(region);
         const host = root();
         if (host) readLayer(host, false);
@@ -730,6 +731,18 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     let lastSeats: { span: number; n: number } | null = null;
     let roomChange = false;
     function sync(reason: string): void {
+        // RU-194: a content record or an observer's delivery after a resize at rest reads the
+        // stale box with its change, at layout with no travel.
+        if (stale && reason !== "resize" && raf === null && !travelling) {
+            stale = false;
+            resized = true;
+            try {
+                sync(reason);
+            } finally {
+                resized = false;
+            }
+            return;
+        }
         const el = root();
         if (!el || !el.isConnected) return;
         Z = (el as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
@@ -1347,13 +1360,20 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     let resized = false;
     let shown = false;
     let resizeFrame: number | null = null;
+    /* W-I.8 RU-194 (11.1.3's toolbar-resize cure, in the carrier's form): at rest a window
+       resize reads nothing; it marks the box stale. A travel asked later reads the stale box
+       once, before the posture changes (`exchange`), so it starts from where the dock now
+       stands; through a travel a resize retargets as before (R-1, C2-17). A font that
+       loads reaches the carrier only as a change of box its observers see (RU-242). */
+    let stale = false;
     function onWindowResize(): void {
+        if (raf === null && !travelling) {
+            stale = true;
+            return;
+        }
         resized = true;
         if (resizeFrame !== null) cancelAnimationFrame(resizeFrame);
         resizeFrame = requestAnimationFrame(() => {
-            // R-1: the resize is read once, at layout, with no travel: a dock whose size
-            // did not change (so no ResizeObserver record) still moved, and a model left at
-            // the old place would start the next travel from it.
             sync("resize");
             resizeFrame = requestAnimationFrame(() => {
                 resized = false;
@@ -1361,11 +1381,16 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             });
         });
     }
+    /** The stale box, read once at layout with no travel, where a travel is asked. */
+    function readStale(): void {
+        if (!stale || raf !== null || travelling) return;
+        stale = false;
+        resized = true;
+        sync("resize");
+        resized = false;
+    }
     onMounted(() => {
         window.addEventListener("resize", onWindowResize);
-        // RU-148 (hard cell 3): a font that loads after the mount moves the root without
-        // resizing it (WebKit, 15.27 px), so the box is read again then, as a resize is.
-        document.fonts?.addEventListener("loadingdone", onWindowResize);
         // ORCH line 5 (RU-103): the mount's read is the first frame's, ahead of the `shown` frame.
         requestAnimationFrame(() => sync("mount"));
         requestAnimationFrame(() => {
@@ -1394,7 +1419,6 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     });
     onBeforeUnmount(() => {
         window.removeEventListener("resize", onWindowResize);
-        document.fonts?.removeEventListener("loadingdone", onWindowResize);
         if (resizeFrame !== null) cancelAnimationFrame(resizeFrame);
         ro?.disconnect();
         mo?.disconnect();
