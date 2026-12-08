@@ -87,7 +87,12 @@
        dropdown draws one there; outside a run it draws none, as before. */
     .glass-dock .dock-run .dock-trigger {
         position: relative;
-        gap: 0;
+        /* W-I.8 RU-198: one gap. A trigger in a run keeps 10.1.5's icon-to-label gap, the
+           tab's (tab-button.css), so choosing a seat still changes no width. */
+        gap: var(--icon-label-gap);
+        /* RU-198 (`:1386`): under the tab's padding the trigger's painted plate is a stadium
+           of its own box. */
+        border-radius: 9999px;
         padding: var(--dock-tab-padding-block, 0.375rem) var(--dock-tab-padding-inline, 0.75rem);
         font-size: var(--type-small);
         line-height: 1;

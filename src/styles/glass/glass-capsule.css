@@ -123,7 +123,9 @@
     .glass-dock .dock-icon-button[data-glass-dock-seat] {
         background-clip: content-box;
     }
+    /* W-I.8 RU-201: inside a dock an icon seat takes no safe inset: its fills take the whole
+       seat, past a nine-tenths glyph, unless a site sets its own `--dock-icon-padding`. */
     .glass-dock .dock-icon-button {
-        padding: var(--dock-icon-padding, var(--dock-control-safe-inset, 0));
+        padding: var(--dock-icon-padding, 0);
     }
 }

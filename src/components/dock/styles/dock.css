@@ -271,9 +271,18 @@
     .glass-dock :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tab):active:not(:disabled):not([aria-disabled="true"]),
     .glass-dock .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator:active {
         background-image: linear-gradient(
-            color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) 2%, transparent),
-            color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) 2%, transparent)
+            color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) var(--_dock-press-step, 2%), transparent),
+            color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) var(--_dock-press-step, 2%), transparent)
         );
+    }
+    /* W-I.8 RU-214: under reduced motion a press keeps its size, so its colour is all that
+       shows; the dock's press layer takes the weakest of 4, 6 and 8 % that stands 1.1 off the
+       hover step on the warm and dark grounds. Until that reading, 8 % (the ruling's form
+       where none of the three reaches 1.1), with `:443` the published check. */
+    @media (prefers-reduced-motion: reduce) {
+        .glass-dock {
+            --_dock-press-step: 8%;
+        }
     }
     .glass-dock :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tab):active:not(:disabled):not([aria-disabled="true"]):not(.is-active, .active, [aria-current="page"], [aria-pressed="true"], [aria-expanded="true"], [data-active]) {
         background-color: var(--dock-control-hover-bg);

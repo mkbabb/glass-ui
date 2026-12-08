@@ -92,8 +92,6 @@
             ),
             var(--dock-control-floor, 0px)
         );
-        /* See the compact rung. */
-        --dock-control-safe-inset: calc(var(--dock-control-size) * 0.1);
         --dock-layer-gap: calc(
             var(--dock-density-comfortable-gap, 0.375rem) * var(--dock-scale)
         );
@@ -157,9 +155,6 @@
         --dock-layer-gap: calc(
             var(--dock-density-compact-gap, 0.25rem) * var(--dock-scale)
         );
-        /* The control-plate clearance inset, in lockstep with
-           the rungs (the 10%-per-side painted-plate inset). */
-        --dock-control-safe-inset: calc(var(--dock-control-size) * 0.1);
         --dock-trigger-padding-block: calc(
             var(--dock-density-compact-trigger-padding-block, 0.1875rem) *
                 var(--dock-scale)
