@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# analyse10m.sh: MEASURE-10 part M, the probes' judges on rows/m10m in each engine (no browser). m9m/analysem.sh's set
+# (pm/analyse.sh: judge8, gates4, seat4, read2, read6, g6c, words7, the overlay, the load-void list; g6d on the press
+# cell; corner9 printed beside corner10's cells; op9 on the fold rows; the return run twenty times, by r30m), then the
+# tenth's: law10 on the ride, w-kf's edge (Play still), the seat-set glide (one widened to 184 px), the folds that read
+# hard cell 4, the reach (hard cell 5); ink10's overlap and held clauses; lane10's lane corner; edge10's fixed edge (hard
+# cell 3 and WebKit's edge jump); clock10's row clock on every WebKit rows file. WebKit cells whose rows came over 12 ms
+# apart were renamed `.rows-void-*` by m10/wkbatch10.py (RU-150): they are judged here too, printed apart, never counted.
+# Logs: logs/m10m-*-<engine>.txt.
+set -u
+H="$(cd "$(dirname "$0")/.." && pwd)"; R="$H/../rows/m10m"; L="$H/../logs"
+cd "$H"
+# rf <scenario-glob> <engine>: a cell's rows, its void WebKit rows included (printed apart in the file names)
+rf() { ls "$R"/$1.wi8.$2.*.rows.json* "$R"/$1.wi8.$2.*.rows-void-*.json* 2>/dev/null; }
+for E in chromium webkit; do
+  ls "$R"/*.wi8.$E.*.json* > /dev/null 2>&1 || { echo "no rows for $E"; continue; }
+  ls "$R"/*.wi8.$E.*.rows.json* > /dev/null 2>&1 && pm/analyse.sh "$E" m10m m10m > /dev/null 2>&1
+  {
+    echo "# MEASURE-10 part M judges, $E, rows/m10m, $(date '+%F %T'). A file named .rows-void-<ms>ms is a WebKit cell void by RU-150: printed, not counted."
+    if [ "$E" = webkit ]; then V=$(ls "$R"/p[3456]-*.wi8.webkit.*.rows-void-*.json* 2>/dev/null | grep -vE -- "/p[3456]-seat-|-overlay-|/p6-"); [ -n "$V" ] && { echo "== judge8 on the void cells"; node m8/judge8.mjs $V; echo "== read6 on the void cells"; node m6/read6.mjs $(ls "$R"/*.wi8.webkit.*.rows-void-*.json*); }; fi
+    F=$(rf p9-press-fine $E); [ -n "$F" ] && { echo "== hard cell 5, the press (g6d)"; node m9/g6d.mjs $F; }
+    F=$(rf p9-persist-fine $E); [ -n "$F" ] && { echo "== the ride: p9-persist-fine"; node m10/law10.mjs --q plate.l,plate.r,persistent.x,pend.x $F; }
+    F=$(rf p10-kfedge-fine $E); [ -n "$F" ] && { echo "== w-kf's edge: p10-kfedge-fine"; node m10/law10.mjs --q plate.l,plate.r --still play.x $F; }
+    for s in p3-seatset-fine p3-seatset-coarse p3-seatset-rm p10-seatset184-fine p10-seatset184-coarse; do
+      F=$(rf $s $E); [ -n "$F" ] && { echo "== the seat-set glide: $s"; node m10/law10.mjs --q plate.l,plate.r $F; node m10/ink10.mjs $F; }
+    done
+    for s in p3-fold-wide-coarse p3-fold-wide-dark p10-edge-fine p10-edge-390 p3-region-fine; do F=$(rf $s $E); [ -n "$F" ] && { echo "== hard cell 4 on the fold: $s"; node m10/law10.mjs --q plate.l,plate.r $F; }; done
+    for s in p10-edge-fine p10-edge-390; do F=$(rf $s $E); [ -n "$F" ] && { echo "== hard cell 3, the fixed edge: $s"; node m10/edge10.mjs $F; }; done
+    F=$(rf p3-seat-long-coarse $E); [ -n "$F" ] && { echo "== hard cell 5, the reach"; node m10/law10.mjs --q seat#0.x,seat#1.x,seat#2.x,seat#3.x,seat#4.x,seat#5.x,seat#6.x,seat#7.x $F; }
+    for s in p6-words-fine p10-curword-fine; do F=$(rf $s $E); [ -n "$F" ] && { echo "== ink overlap and the held carriage: $s"; node m10/ink10.mjs $F; }; done
+    F="$(rf p9-persist-fine $E) $(rf p3-region-fine $E)"; [ -n "${F// /}" ] && { echo "== the lane corner (lane10)"; node m10/lane10.mjs $F; }
+    F=$(for s in p9-tall-fine p9-tall-dark p3-swap-layers-fine p3-fold-flow-fine p3-swap-xf-fine p3-fold-vert-fine p3-fold-rail-fine p9-tallrow-fine p3-fold-pill-fine; do rf $s $E; done); [ -n "$F" ] && { echo "== corner9 (printed beside corner10's cells)"; node m9/corner9.mjs $F; }
+    F=$( { rf 'p3-fold-*' $E; rf 'p3-swap-*' $E; rf p9-tiers-fine $E; } | grep -v -- '-rm\.'); [ -n "$F" ] && { echo "== op9"; node m9/op9.mjs $F; }
+    [ "$E" = webkit ] && { echo "== the row clock (RU-150)"; node m10/clock10.mjs "$R"; }
+  } > "$L/m10m-tenth-$E.txt" 2>&1
+done
+node m9m/r30m.mjs ../rows/m10m-r30 > "$L/m10m-r30m-chromium.txt" 2>&1
+[ -d ../rows/m10-r30b-m10m ] && node m9m/r30m.mjs ../rows/m10-r30b-m10m > "$L/m10m-r30m-webkit.txt" 2>&1
+echo analysed

@@ -71,5 +71,6 @@ for (const [name, re, ...sites] of ROWS) {
     out.push("");
 }
 out.push(`# ${moved} cited line(s) not at their ref`);
-writeFileSync(new URL("../../logs/pm-appgrep.txt", import.meta.url), out.join("\n") + "\n");
+// MEASURE-10 part M: APPGREP_OUT=<path> writes the reading there instead.
+writeFileSync(process.env.APPGREP_OUT || new URL("../../logs/pm-appgrep.txt", import.meta.url), out.join("\n") + "\n");
 console.log(`appgrep8: ${ROWS.length} rows, ${moved} cited line(s) not at their ref`);

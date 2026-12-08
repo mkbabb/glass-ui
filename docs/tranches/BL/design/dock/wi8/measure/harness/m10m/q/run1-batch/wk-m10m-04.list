@@ -1,0 +1,7 @@
+# MEASURE-10 part M, WebKit 2287 batch (m10/wkbatch10.py)
+cell-trig9 prev webkit 12 ../logs/s9-trig-m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-trig9.webkit node s9/trig9.mjs 5591 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-level9 prev webkit 12 ../logs/s8-level-m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-level9.webkit node s9/level9.mjs 5591 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-marks9 prev webkit 12 ../logs/s9-marks-m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-marks9.webkit node s9/marks9.mjs 5591 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-nofill9 prev webkit 12 ../logs/m9-nofill.m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-nofill9.webkit node m9/nofill9.mjs 5591 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-nofill9-base base webkit 12 ../logs/m9-nofill.m10m-v11.0.2.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-nofill9-base.webkit node m9/nofill9.mjs 5593 m10m-v11.0.2 --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-clock2 prev webkit 12 ../logs/clock2.m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-clock2.webkit node clock2.mjs 5591 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1

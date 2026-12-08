@@ -105,6 +105,46 @@ add("fitmem-out", "RU-130 reading: RU-54's fit memory removed (fitKey, its hit, 
     [(B, "        const { ext, sibs } = roomOf(el);\n        if (fitKey && fitHeld && fitKey.run === run && fitKey.span === span && fitKey.n === n && fitKey.ext === ext && fitKey.sibs === sibs) {\n            return { run, fits: fitHeld.fits, whole: fitHeld.whole, room: fitHeld.room, span, n };\n        }\n", ""),
      (B, "        fitKey = { run, span, n, ext, sibs };\n        fitHeld = { fits, whole, room };\n", "")])
 
+# MEASURE-10 part M (the final tip, fd6dc77cc). The plants whose sites M0 and S1 to S8 moved, re-anchored on the tip with
+# the same change; and the plants of S's own cures, each the cure taken back (the tip is each one's cure state).
+GD = D + "GlassDock.vue"; ST = D + "composables/useDockState.ts"; MC = D + "styles/morph.css"; DC = D + "styles/dock.css"
+add("g2-touch", "G-2 (no folded face under touch): the rule removed (re-anchored on restsOpen)",
+    [(GD, "const restsOpen = computed(() => noHover.value && !slots.collapsed);", "const restsOpen = computed(() => false && noHover.value && !slots.collapsed);")])
+add("g14-touch", "G-14 touch: every dock rests open under (hover: none), with a folded face or not (re-anchored)",
+    [(GD, "const restsOpen = computed(() => noHover.value && !slots.collapsed);", "const restsOpen = computed(() => noHover.value);")])
+add("g8-hold", "G-8: the hold count consulted on a press outside (re-anchored)",
+    [(ST, "        if (isTeleportedTarget(e, dockId)) return;\n\n        collapse();", "        if (isTeleportedTarget(e, dockId)) return;\n        if (isHeld.value) return;\n\n        collapse();")])
+add("g8-exempt", "G-8 (RU-72): a press on the trigger of an open surface folds the dock (the trigger exemption removed; re-anchored on pressIsInside)",
+    [(ST, "        if (!rootEl.value || pressIsInside(e)) return;", "        if (!rootEl.value || (pressIsInside(e) && !(e.target as Element).closest?.(\"[aria-expanded='true'], [data-state='open']\"))) return;")])
+add("g10-rm", "G-10: reduced motion's seat removed (geometry glides on the spring; re-anchored on the three R-11 reads)",
+    [(B, "            if (reduce || seated) {", "            if (seated) {"),
+     (B, "                if (reduce || q.d * d0 <= 0) q.d = q.v = 0;", "                if (q.d * d0 <= 0) q.d = q.v = 0;"),
+     (B, "            if (reduce) {\n                // R-11: the coordinate runs as a linear clock, whole at 100 ms.", "            if (false) {\n                // R-11: the coordinate runs as a linear clock, whole at 100 ms.")])
+add("g6-overflow", "G-6 / RU-52: the cure removed (a fitting run a scroll port again, reach spending its reserve; re-anchored)",
+    [(D + "styles/run.css", "    .glass-dock[data-run-fits] :where(.dock-layers) > .dock-run {\n        overflow: visible;\n    }", ""),
+     (D + "composables/useDockRun.ts", "        if (run.closest(\".glass-dock\")?.hasAttribute(\"data-run-fits\")) {\n            stopGlide();\n            return;\n        }\n", "")])
+add("g14-press", "G-14 press: the run takes no pointer events while [data-morphing] is set (re-anchored before [data-reserve])",
+    [(DC, "    [data-reserve] {", "    .glass-dock[data-morphing] .dock-run {\n        pointer-events: none;\n    }\n    [data-reserve] {")])
+add("touchcure", "RU-72 (S6): the two touch cures removed (DockTrigger's close on a touch press, the scrim's tap answer; re-anchored)",
+    [("src/components/dialog/ModalScrim.vue", "        @click=\"answerTap\"\n", ""),
+     (D + "DockTrigger.vue", "        @pointerdown=\"onSelectPointerdown\"\n        @pointerup=\"onSelectPointerup\"\n", "")])
+add("s1-facepad", "RU-112 plant: the folded face's inline padding 0.5rem (re-anchored on S3's padding 0)",
+    [(MC, "        min-inline-size: var(--dock-layer-height, 2.5rem);\n        padding-inline: 0;", "        min-inline-size: var(--dock-layer-height, 2.5rem);\n        padding-inline: 0.5rem;")])
+add("s4-press2", "RU-92 plant: a press is 2 % over a bare seat (no hover step under a finger; re-anchored with .segmented-tab)",
+    [(DC, "    .glass-dock :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tab):active:not(:disabled):not([aria-disabled=\"true\"]):not(.is-active, .active, [aria-current=\"page\"], [aria-pressed=\"true\"], [aria-expanded=\"true\"], [data-active]) {\n        background-color: var(--dock-control-hover-bg);\n    }\n", "")])
+add("hc6", "RU-145 hard cell 6 plant: the close on the hiding edge removed (participation.ts's face watch; re-anchored)",
+    [("src/components/_shared/overlay/participation.ts", "            if (face === \"expanded\" ? was && !expanded : !was && expanded) close();", "            void face, void was, void expanded;")])
+add("xf-outguard", "RU-181 plant: RU-128's guard applied outside a dock too (the reserve 0; re-anchored on S4's guard)",
+    [(X, "function measurePeak(): void {\n    if (dockBody) return;\n    let max = 0;", "function measurePeak(): void {\n    if (dockBody || registry) return;\n    let max = 0;")])
+add("ru128-out", "RU-128 plant (S4's cure taken back): DockCrossfade measures and observes inside a dock again",
+    [(X, "function measurePeak(): void {\n    if (dockBody) return;\n    let max = 0;", "function measurePeak(): void {\n    let max = 0;"),
+     (X, "if (!dockBody) useResizeObserver(rootEl, () => measurePeak());", "useResizeObserver(rootEl, () => measurePeak());")])
+add("ru140-out", "RU-140 plant (S3's cure taken back): the folded face's computed inline padding (S1's form) in place of 0",
+    [(MC, "        min-inline-size: var(--dock-layer-height, 2.5rem);\n        padding-inline: 0;", "        min-inline-size: var(--dock-layer-height, 2.5rem);\n        padding-inline: calc((var(--dock-layer-height, 2.5rem) - var(--dock-control-glyph-size)) / 2);")])
+add("ru127-hold", "RU-127 plant (S5's crossing taken back): R-2's rest holds the imperative pair (expand() and collapse() pin under restsOpen)",
+    [(ST, "    function collapse() {\n        if (getAlwaysExpanded()) {", "    function collapse() {\n        if (isQuiet()) {"),
+     (ST, "    function expand() {\n        if (getAlwaysExpanded()) {", "    function expand() {\n        if (isQuiet()) {")])
+
 if __name__ == "__main__":
     tree, name, act = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "list")
     if act == "list" or name == "-":

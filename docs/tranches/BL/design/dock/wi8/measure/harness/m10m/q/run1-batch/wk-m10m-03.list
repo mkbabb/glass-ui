@@ -1,0 +1,7 @@
+# MEASURE-10 part M, WebKit 2287 batch (m10/wkbatch10.py)
+cell-atlas9 prev webkit 12 ../logs/m9-atlas.m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-atlas9.webkit node m9/atlas9.mjs 5591 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-atlas8 prev webkit 15 ../logs/m8-atlas-m10m.webkit.json ~/.claude/guard/guarded --timeout 15 -- ./m10/at10.sh m10m-atlas8.webkit node m8/atlas8.mjs 5591 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-g13b prev webkit 12 ../logs/m9-g13b.m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-g13b.webkit node m9/g13b.mjs 5591 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-veil9 prev webkit 12 ../logs/m9-veil.m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-veil9.webkit node m9/veil9.mjs 5591 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-blur9 prev webkit 12 ../logs/m9-blur.m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-blur9.webkit node m9/blur9.mjs 5591 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-seg9 prev webkit 12 ../logs/s9-seg-m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-seg9.webkit node s9/seg9.mjs 5591 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1

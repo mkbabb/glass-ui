@@ -1,0 +1,1 @@
+none raw 0 - python3 m10m/g14master10m.py list > ../logs/m10m-g14m-list.txt 2>&1; python3 m10m/g14master10m.py run > ../logs/m10m-g14m-run.out 2>&1; rc=$?; python3 m10m/g14master10m.py compare > ../logs/m10m-g14cmp.txt 2>&1; exit $rc

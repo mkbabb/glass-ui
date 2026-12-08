@@ -13,7 +13,8 @@ set -u
 H="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; L="$H/../logs"; R="$H/../rows"; T=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip; G=~/.claude/guard/guarded
 W=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8
 P="$1"; K="${P#tip-}"; S="$P"; case "$P" in tip-*) S=tip;; esac; ENGINES="${PLANT_ENGINES:-chromium webkit}"; PL="$H/m10/plant10.py"; export PYTHONDONTWRITEBYTECODE=1
-if [ "$ENGINES" = webkit ]; then log="$L/m10-plant-$P.webkit.txt"; else log="$L/m10-plant-$P.txt"; fi; tmp="$log.part"
+X="${PLANT_PFX:-m10}"  # part M: PLANT_PFX=m10m names its logs, rows and side tags apart from part H's
+if [ "$ENGINES" = webkit ]; then log="$L/$X-plant-$P.webkit.txt"; else log="$L/$X-plant-$P.txt"; fi; tmp="$log.part"
 has() { case " $ENGINES " in *" $1 "*) return 0;; esac; return 1; }
 probe_cells() { case "$1" in
   g2-clock|g2-held|g2-laneinset|g2-step) echo p3-fold-pill-fine;; g2-curve) echo "p9-tall-fine p9-tall-dark p3-swap-layers-fine p3-fold-flow-fine";;
@@ -65,15 +66,15 @@ unit_cmd() { case "$1" in
   hc6) echo "tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts";;
   g14-rmclock) echo "tests/components/custom/dock/GlassDock.motion-parity.test.ts";;
   *) echo "";; esac; }
-judge() { local F; F=$(ls "$R/m10-plant-$P"/*.rows.json 2>/dev/null); [ -z "$F" ] && return; case "$K" in
-  g2-clock|g3-hold|g10-rm|g2-laneinset|g2-nocut|g2-facehalf) for E in chromium webkit; do echo "-- judge8 $E"; node "$H/m8/judge8.mjs" $(ls "$R/m10-plant-$P"/*.$E.*.rows.json 2>/dev/null); done;;
-  g2-step|g9-scope|g9-three) for E in chromium webkit; do echo "-- op9 $E"; node "$H/m9/op9.mjs" $(ls "$R/m10-plant-$P"/*.$E.*.rows.json 2>/dev/null); done;;
+judge() { local F; F=$(ls "$R/$X-plant-$P"/*.rows.json 2>/dev/null); [ -z "$F" ] && return; case "$K" in
+  g2-clock|g3-hold|g10-rm|g2-laneinset|g2-nocut|g2-facehalf) for E in chromium webkit; do echo "-- judge8 $E"; node "$H/m8/judge8.mjs" $(ls "$R/$X-plant-$P"/*.$E.*.rows.json 2>/dev/null); done;;
+  g2-step|g9-scope|g9-three) for E in chromium webkit; do echo "-- op9 $E"; node "$H/m9/op9.mjs" $(ls "$R/$X-plant-$P"/*.$E.*.rows.json 2>/dev/null); done;;
   g4-snap2) node "$H/m3/seat4.mjs" $F; node "$H/m6/read6.mjs" $F;;
   g4-scroll) node "$H/m3/seat4.mjs" $F; node "$H/m6/read6.mjs" $F; node "$H/m10/law10.mjs" --q seat#0.x,seat#1.x,seat#2.x,seat#3.x,seat#4.x,seat#5.x,seat#6.x,seat#7.x $F;;
   g2-room) node "$H/m6/read6.mjs" $F; node "$H/m8/judge8.mjs" $F;;
   g4-ghost|s6-words|fill1) node "$H/m10/ink10.mjs" $F; node "$H/m6/read6.mjs" $F;;
   g6-flow) node "$H/m7/g6c.mjs" $F;;
-  g6-overflow) node "$H/m7/g6c.mjs" $(ls "$R/m10-plant-$P"/p4-*.rows.json); node "$H/m9/g6d.mjs" $(ls "$R/m10-plant-$P"/p9-press-*.rows.json);;
+  g6-overflow) node "$H/m7/g6c.mjs" $(ls "$R/$X-plant-$P"/p4-*.rows.json); node "$H/m9/g6d.mjs" $(ls "$R/$X-plant-$P"/p9-press-*.rows.json);;
   s6-nogate) node "$H/m9/g6d.mjs" $F;;
   g2-curve) node "$H/m6/read6.mjs" $F; node "$H/m9/corner9.mjs" $F;;
   g2-lane) node "$H/m10/lane10.mjs" $F;;
@@ -99,12 +100,12 @@ fi
 sleep 4
 u=""; has chromium && u=$(unit_cmd "$K")
 if [ -n "$u" ]; then (cd "$T" && $G --light --timeout 15 -- node_modules/.bin/vitest run $u --maxWorkers=2 --reporter=verbose 2>&1 | grep -E "✓|×|✗|FAIL|Tests |Test Files|AssertionError|expected" | head -60) >> "$tmp" 2>&1; echo "unit rc=$?" >> "$tmp"; fi
-cells="${PLANT_CELLS:-$(probe_cells "$K")}"; mkdir -p "$R/m10-plant-$P"
-for E in $ENGINES; do rm -f "$R/m10-plant-$P"/*.$E.*; done
+cells="${PLANT_CELLS:-$(probe_cells "$K")}"; mkdir -p "$R/$X-plant-$P"
+for E in $ENGINES; do rm -f "$R/$X-plant-$P"/*.$E.*; done
 for E in $ENGINES; do
   cmd=""
-  for c in $cells; do cmd="${cmd:+$cmd; }node probe.mjs $W dock-wi8 $(scen $c) --port 5594 --engine $E --out ../rows/m10-plant-$P --no-strip 2>&1 | cut -c1-200"; done
-  s=$(side_cmd "$K" "$E" | sed "s/m10-plant-$K /m10-plant-$P /g; s/m10-$K /m10-$P /g"); [ -n "$s" ] && cmd="${cmd:+$cmd; }$s"
+  for c in $cells; do cmd="${cmd:+$cmd; }node probe.mjs $W dock-wi8 $(scen $c) --port 5594 --engine $E --out ../rows/$X-plant-$P --no-strip 2>&1 | cut -c1-200"; done
+  s=$(side_cmd "$K" "$E" | sed "s/m10-plant-$K /@@-plant-$P /g; s/m10-$K /@@-$P /g; s/ m10-plant-/ @@-plant-/g; s/LOG_TAG=m10-/LOG_TAG=@@-/g; s/@@/$X/g"); [ -n "$s" ] && cmd="${cmd:+$cmd; }$s"
   [ -z "$cmd" ] && continue
   echo "-- $E $(date '+%T') (load $(sysctl -n vm.loadavg))" >> "$tmp"
   if [ "$E" = webkit ] && [ "${WK_HELD:-0}" = 1 ]; then (cd "$H" && $G --timeout 45 -- "$H/m10/at10.sh" "plant-$P.$E" sh -c "$cmd") >> "$tmp" 2>&1
@@ -116,7 +117,7 @@ done
 revert
 python3 "$H/pm/clean.py" "$T" >> "$tmp" 2>&1 || { echo "TREE NOT CLEAN after $P" >> "$tmp"; mv "$tmp" "$log"; exit 3; }
 [ -n "$cells" ] && { echo "-- judge" >> "$tmp"; (cd "$H" && judge) >> "$tmp" 2>&1; }
-has webkit && ls "$R/m10-plant-$P"/*.webkit.*.rows.json >/dev/null 2>&1 && { echo "-- the WebKit row clock (RU-150)" >> "$tmp"; node "$H/m10/clock10.mjs" $(ls "$R/m10-plant-$P"/*.webkit.*.rows.json) >> "$tmp" 2>&1; }
-has webkit && for f in "$R/m10-plant-$P"/*.rows.json; do [ -f "$f" ] && gzip -f "$f"; done
+has webkit && ls "$R/$X-plant-$P"/*.webkit.*.rows.json >/dev/null 2>&1 && { echo "-- the WebKit row clock (RU-150)" >> "$tmp"; node "$H/m10/clock10.mjs" $(ls "$R/$X-plant-$P"/*.webkit.*.rows.json) >> "$tmp" 2>&1; }
+has webkit && for f in "$R/$X-plant-$P"/*.rows.json; do [ -f "$f" ] && gzip -f "$f"; done
 echo "== done $(date '+%F %T')" >> "$tmp"
 mv "$tmp" "$log"

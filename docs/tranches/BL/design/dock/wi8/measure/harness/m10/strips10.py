@@ -13,7 +13,7 @@
 import sys, os, json, glob, re
 from PIL import Image, ImageDraw, ImageFont
 owner, shots, logs, out, sha = sys.argv[1:6]
-ENG = {"chromium": "Chromium", "webkit": "headless WebKit, which draws the glass without its blur"}
+ENG = {"chromium": "Chromium", "webkit": "headless WebKit without blur"}
 CHROMIUM_ONLY = {"q5", "q10", "q14", "q18", "q21", "q23", "q25"}
 TOGGLE = " The light toggle is today's; the release carries the coloured face." if os.environ.get("TOGGLE") == "today" else ""
 DARK = os.environ.get("DARK", "0.7")

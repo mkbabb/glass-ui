@@ -3,9 +3,10 @@
 # continues a comment) on the tip (a5a4fe546), each code line given the commit `git blame` names for it. Lines whose
 # commit v11.1.0 contains are the published release's; the rest are grouped per commit with its subject and its first
 # release tag ("this branch" when none). Per file: code at v11.1.0, code now, and the branch's groups, largest first.
-import re, subprocess, sys
+import os, re, subprocess, sys
 W = "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8"
 TIP, BASE, D = "a5a4fe546", "v11.1.0", "src/components/dock"
+TIP = os.environ.get("GROWTH_TIP", TIP)  # MEASURE-10 part M reads the final tip (fd6dc77cc)
 git = lambda *a: subprocess.run(["git", "-C", W, *a], capture_output=True, text=True).stdout
 
 def kinds(src):

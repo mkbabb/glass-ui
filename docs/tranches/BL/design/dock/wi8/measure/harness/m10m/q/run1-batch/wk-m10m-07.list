@@ -1,0 +1,4 @@
+# MEASURE-10 part M, WebKit 2287 batch (m10/wkbatch10.py)
+cell-atlashead plant webkit 12 ../logs/m9m-atlashead-m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-atlashead.webkit node m9m/atlashead.mjs 5594 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-ink-p1 prev webkit 25 ../logs/m9-ink-m10m-p1.webkit.json ~/.claude/guard/guarded --timeout 25 -- ./m10/at10.sh m10m-ink-p1.webkit node m9/ink9.mjs 5591 m10m-p1 --engine webkit --pages nav,chrome,rail --grounds field,flat --base ../logs/m8-ink-base.webkit.json >> ../logs/m10m-cells-webkit.log 2>&1
+cell-ink-p2 prev webkit 25 ../logs/m9-ink-m10m-p2.webkit.json ~/.claude/guard/guarded --timeout 25 -- ./m10/at10.sh m10m-ink-p2.webkit node m9/ink9.mjs 5591 m10m-p2 --engine webkit --pages figure-tools,dials,canvas-tools --grounds field,flat --base ../logs/m8-ink-base.webkit.json >> ../logs/m10m-cells-webkit.log 2>&1

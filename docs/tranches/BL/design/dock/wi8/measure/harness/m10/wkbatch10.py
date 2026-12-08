@@ -19,7 +19,7 @@
 import fcntl, glob, json, os, re, signal, subprocess, sys, time
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(H, "..", "logs", "m10-q.log")
-PORT = {"prev": 5591, "plant": 5594, "pprev": 5592}
+PORT = {"prev": 5591, "plant": 5594, "pprev": 5592, "base": 5593}  # base: part M, v11.0.2's page
 batch = sys.argv[1]; tag = os.path.basename(batch)
 def load(): return os.getloadavg()[0]
 def log(s):

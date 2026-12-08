@@ -6,12 +6,14 @@
 #   plant 5594  .m10-tip's vite dev server, VITE_DOCK_HOLD=1, reading src live: a plant or a candidate applied to the tree
 #               (m10/plant10.py) is read with no build; a plant is judged against the tip on this same server (RU-177)
 #   pprev 5592  vite preview of .m10-tip/dist-plant (a planted build, built and deleted by the item that needs it)
+#   base  5593  vite preview of .v11.0.2/dist-base (v11.0.2's page, the "today" rows; part M of the tenth)
 set -u
 T=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip; G=~/.claude/guard/guarded
 K="$1"; A="$2"; mkdir -p "$T/.pids"; P="$T/.pids/$K"
 case "$K" in
   prev) PORT=5591; CMD="exec node node_modules/vite/bin/vite.js preview --config demo/vite.demo-dist.config.ts --outDir dist-m10 --host 127.0.0.1 --port 5591 --strictPort";;
   pprev) PORT=5592; CMD="exec node node_modules/vite/bin/vite.js preview --config demo/vite.demo-dist.config.ts --outDir dist-plant --host 127.0.0.1 --port 5592 --strictPort";;
+  base) PORT=5593; CMD="exec node node_modules/vite/bin/vite.js preview --config demo/vite.demo-dist.config.ts --outDir dist-base --host 127.0.0.1 --port 5593 --strictPort";;
   plant) PORT=5594; CMD="VITE_DOCK_HOLD=1 BROWSER=none exec node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5594 --strictPort";;
   *) echo "kind?" >&2; exit 2;;
 esac
@@ -20,7 +22,8 @@ case "$A" in
   start)
     if up; then echo "$K up already"; exit 0; fi
     # the subshell waits on the guard (a guard whose parent is gone stops its run), and holds no pipe of the caller
-    (cd "$T" && nohup "$G" --light --timeout 88 -- bash -c "$CMD") > "$T/.pids/$K.log" 2>&1 < /dev/null &
+    TT="$T"; [ "$K" = base ] && TT=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.v11.0.2
+    (cd "$TT" && nohup "$G" --light --timeout 88 -- bash -c "$CMD") > "$T/.pids/$K.log" 2>&1 < /dev/null &
     echo $! > "$P"
     for _ in $(seq 1 120); do up && break; sleep 1; done
     if up; then

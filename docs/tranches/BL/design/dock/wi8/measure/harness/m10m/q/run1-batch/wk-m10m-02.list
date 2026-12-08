@@ -1,0 +1,7 @@
+# MEASURE-10 part M, WebKit 2287 batch (m10/wkbatch10.py)
+cell-corner10 plant webkit 12 ../logs/m10-corner-m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-corner10.webkit node m10/corner10.mjs 5591 5594 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-cause10 prev webkit 12 ../logs/m10-cause-m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-cause10.webkit node m10/cause10.mjs 5591 m10m --engine webkit --only ha,atlas,ring,seg >> ../logs/m10m-cells-webkit.log 2>&1
+cell-s1cells10 prev webkit 12 ../logs/s10-cells-m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-s1cells10.webkit node s10/s1cells10.mjs 5591 m10m --engine webkit --only ring,pad,fit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-cells610 prev webkit 12 ../logs/m4-cells.m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-cells610.webkit node m10/cells610.mjs 5591 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-h1 prev webkit 12 ../logs/m9-h1.m10m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m10m-h1.webkit node m9/h1.mjs 5591 m10m --engine webkit >> ../logs/m10m-cells-webkit.log 2>&1
+cell-corner8 prev webkit 15 ../logs/s8-corner-m10m.webkit.dark.json ~/.claude/guard/guarded --timeout 15 -- ./m10/at10.sh m10m-corner8.webkit node s8/corner8.mjs 5591 m10m --engine webkit --scheme light --cells w-card,w-rounded,w-pill; node s8/corner8.mjs 5591 m10m --engine webkit --scheme dark --cells w-card,w-rounded,w-pill >> ../logs/m10m-cells-webkit.log 2>&1
