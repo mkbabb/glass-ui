@@ -1,7 +1,7 @@
 // The page constellation-rerender.browser.test.ts drives: a pinned Constellation whose parent
 // passes `pinnedDrift` and `wander` as inline objects and reads a ceiling it can change, so a
 // change of the ceiling re-renders the parent and hands the field equal new objects, as a
-// site's stage with live controls does.
+// site's stage with live controls does. `hold` pauses or freezes the field and lets it go.
 
 import "./constellation-rerender.fixture.css";
 import { createApp, h, reactive, ref } from "vue";
@@ -9,9 +9,9 @@ import { Constellation } from "@glass/components/constellation";
 
 type Drift = { legStart: number; anchorX: number; anchorY: number };
 type Field = { nodes: { x: number; y: number }[]; pinnedIndex: number; pinnedDrift?: Drift };
-type Exposed = { field: Field; pinNode(index: number): void };
+type Exposed = { field: Field; pinNode(index: number): void; pause(): void; resume(): void };
 
-const state = reactive({ ceiling: 1 });
+const state = reactive({ ceiling: 1, freeze: false });
 const field = ref<Exposed | null>(null);
 
 export function mount(dark: boolean): void {
@@ -27,6 +27,7 @@ export function mount(dark: boolean): void {
                 count: 24,
                 pointerReactive: false,
                 opacityCeiling: state.ceiling,
+                freeze: state.freeze,
                 pinned: true,
                 pinnedDrift: { wanderFrac: 0.16, durMs: 2400, minIdle: 1200, jitter: 800 },
                 wander: { minIdle: 1400, jitter: 600 },
@@ -55,4 +56,11 @@ export function read() {
 
 export function pinNode(index: number): void {
     field.value?.pinNode(index);
+}
+
+/** Hold the field by `pause()` or by its `freeze` prop, or let it go. */
+export function hold(how: "pause" | "freeze", on: boolean): void {
+    if (how === "freeze") state.freeze = on;
+    else if (on) field.value?.pause();
+    else field.value?.resume();
 }

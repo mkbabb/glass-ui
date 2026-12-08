@@ -1,7 +1,9 @@
 // A pinned Constellation whose parent re-renders with equal behaviour objects
 // (constellation-rerender.fixture.ts). The pinned node's drift runs on through the re-render
-// with its anchor and its leg, and a pin set by `pinNode` stays. Light and dark, at 1440 and
-// 390, with and without Reduce Motion for the pin (under Reduce Motion nothing drifts).
+// with its anchor and its leg, and a pin set by `pinNode` stays. A pin held mid-leg by
+// `pause()`, by a freeze or by Reduce Motion turned on stays still, and runs its leg on from
+// where it stood when let go. Light and dark, at 1440 and 390, with and without Reduce Motion
+// for the pin (under Reduce Motion nothing drifts).
 //
 // A REAL ENGINE, so the field runs on the engine's own frames. `GLASS_BROWSER=webkit` runs it
 // in Playwright's WebKit. The page is built by Vite in memory with glass's sheet.
@@ -91,8 +93,30 @@ function frames(page: Page, ms: number, rerender: boolean): Promise<Read[]> {
     );
 }
 
-const travel = (reads: Read[]) =>
-    reads.slice(1).reduce((sum, r, i) => sum + Math.hypot(r.x - reads[i]!.x, r.y - reads[i]!.y), 0);
+const stepsOf = (reads: Read[]) => reads.slice(1).map((r, i) => Math.hypot(r.x - reads[i]!.x, r.y - reads[i]!.y));
+const travel = (reads: Read[]) => stepsOf(reads).reduce((sum, s) => sum + s, 0);
+
+type Recorder = { fixture: Fixture; reads: Read[]; stop: boolean };
+/** Read the pinned node on every frame from now until `stopRecording`. */
+function record(page: Page): Promise<void> {
+    return page.evaluate(() => {
+        const w = window as unknown as Recorder;
+        w.reads = [];
+        w.stop = false;
+        const step = () => {
+            w.reads.push(w.fixture.read());
+            if (!w.stop) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    });
+}
+const recorded = (page: Page) => page.evaluate(() => (window as unknown as Recorder).reads.length);
+const stopRecording = (page: Page) =>
+    page.evaluate(() => {
+        const w = window as unknown as Recorder;
+        w.stop = true;
+        return w.reads;
+    });
 
 describe.each([1440, 390])("at %i px", (width) => {
     describe.each([false, true])("dark %s", (dark) => {
@@ -116,6 +140,47 @@ describe.each([1440, 390])("at %i px", (width) => {
             const steps = after.slice(1, 6).map((r, i) => Math.hypot(r.x - after[i]!.x, r.y - after[i]!.y));
             expect(Math.max(...steps), "the node keeps moving in the frames after the re-render").toBeGreaterThan(0);
         }, 30_000);
+
+        it.each(["pause", "freeze", "reduce"] as const)(
+            "a pin held mid-leg by %s stays still and runs its leg on from where it stood",
+            async (how) => {
+                const reads = await open(width, dark, "no-preference", async (page) => {
+                    await page.waitForFunction(
+                        () => (window as unknown as { fixture: Fixture }).fixture.read().leg >= 0,
+                        null,
+                        { timeout: 8000 },
+                    );
+                    await record(page);
+                    await page.waitForTimeout(300);
+                    const set = async (on: boolean) => {
+                        const at = await recorded(page);
+                        if (how === "reduce")
+                            await page.emulateMedia({ reducedMotion: on ? "reduce" : "no-preference" });
+                        else
+                            await page.evaluate(
+                                ([h, o]) => (window as unknown as { fixture: Fixture }).fixture.hold(h, o),
+                                [how, on] as const,
+                            );
+                        return at;
+                    };
+                    const heldAt = await set(true);
+                    await page.waitForTimeout(1200);
+                    const releasedAt = await set(false);
+                    await page.waitForTimeout(400);
+                    return { all: await stopRecording(page), heldAt, releasedAt };
+                });
+                const before = reads.all.slice(0, reads.heldAt);
+                const held = reads.all.slice(reads.heldAt + 10, reads.releasedAt);
+                const after = reads.all.slice(reads.releasedAt - 1);
+                const largest = Math.max(...stepsOf(before));
+                const note = JSON.stringify({ before: stepsOf(before).slice(-4), after: stepsOf(after).slice(0, 8) });
+                expect(largest, "the pin moves on its leg before the hold").toBeGreaterThan(0);
+                expect(travel(held), "the pin holds still while held").toBe(0);
+                expect(Math.max(...stepsOf(after)), note).toBeLessThanOrEqual(3 * largest);
+                expect(travel(after), "the pin moves again once let go").toBeGreaterThan(0);
+            },
+            30_000,
+        );
 
         it.each(["no-preference", "reduce"] as const)(
             "a pin set by pinNode stays through a re-render with equal objects (motion %s)",
