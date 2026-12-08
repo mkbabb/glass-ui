@@ -153,6 +153,15 @@
             --_plate-muted var(--duration-normal) var(--ease-standard),
             --_plate-muted-strong var(--duration-normal) var(--ease-standard);
     }
+    /* The legs take the plate's clock on a scheme flip, as the dock's seats do
+       (dock/styles/index.css): in the frame glass marks a flip (`data-glass-scheme-flip`,
+       `useGlobalDark`) the plate's fill and its words change at once, so its level and its
+       muted inks take no time with them, inline list and reduced-motion carve included. Tweened,
+       a light glass sheet's muted line kept the dark scheme's light ink on the new light plate
+       for a third of a second. */
+    :root[data-glass-scheme-flip] :where([data-slot="dialog-content"], [data-slot="sheet-content"]) {
+        --_plate-fade: --glass-level 0s, --_plate-muted 0s, --_plate-muted-strong 0s;
+    }
     :is([data-slot="dialog-content"], [data-slot="sheet-content"]):is(
             [data-motion="off"],
             [data-detents]

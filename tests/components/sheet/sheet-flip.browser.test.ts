@@ -1,11 +1,16 @@
-// A scheme turned from dark to light under an open light glass Sheet (sheet-flip.fixture.ts).
+// A scheme turned from dark to light under an open light glass Sheet, through glass's own dark
+// mode (sheet-flip.fixture.ts).
 //
-// The Sheet's muted line keeps its ink through the turn: in no frame does it fall under the
-// alpha it rests at, and it arrives at the light ink. Its two muted inks ride registered
-// carriers that tween on the scrim's clock; given a value only in light, they rested at
-// their initial transparent in dark, so the turn tweened them up from transparent and the
-// muted lines blanked for a third of a second. With and without Reduce Motion, since the
-// plate's legs keep their clock under it.
+// The Sheet's muted line holds its contrast through the turn. Each frame reads the line's ink
+// and the ground under it (the page, the scrim and the plate's fill at their opacities,
+// composited): in no frame does the line read under what its resting light ink reads on that
+// frame's ground, so the ground may still turn but the ink never lags it. The two muted inks
+// ride registered carriers that
+// tween on the scrim's clock when the weight changes. On a scheme flip, which glass marks for
+// the frame it paints in, they take no time, so the line changes with the plate; tweened, it
+// kept the dark scheme's light ink on the new light plate, or rose from transparent, for a
+// third of a second. With and without Reduce Motion, since the plate's legs keep their clock
+// under it.
 //
 // A REAL ENGINE, because happy-dom resolves no registered property and runs no transition.
 // `GLASS_BROWSER=webkit` runs it in Playwright's WebKit. The page is built by Vite in memory
@@ -55,8 +60,9 @@ afterAll(async () => {
     await browser?.close();
 });
 
-/** The muted line's alpha at rest in dark, then its alpha and colour each frame for `frames`
- *  frames after the turn to light. */
+/** Each frame for `frames` frames after the turn to light: the muted line's contrast over its
+ *  ground (the page, the scrim and the plate's fill at their opacities, composited), and the
+ *  contrast its resting ink, the colour it holds in the last frame, has over the same ground. */
 async function turn(shape: Shape, motion: "no-preference" | "reduce", frames: number) {
     const context = await browser.newContext({ reducedMotion: motion, viewport: { width: 1440, height: 900 } });
     try {
@@ -67,26 +73,65 @@ async function turn(shape: Shape, motion: "no-preference" | "reduce", frames: nu
         await page.waitForTimeout(900);
         return await page.evaluate(
             (n) =>
-                new Promise<{ rest: number; restColour: string; alphas: number[]; colours: string[] }>((done) => {
-                    const line = document.querySelector('[data-testid="muted"]')!;
-                    const alpha = (c: string) => {
-                        if (c === "transparent") return 0;
-                        const slash = c.match(/\/\s*([\d.]+)(%?)\s*\)$/);
-                        if (slash) return slash[2] ? Number(slash[1]) / 100 : Number(slash[1]);
-                        const rgba = c.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/);
-                        return rgba ? Number(rgba[1]) : 1;
+                new Promise<{ line: number[]; resting: number[] }>((done) => {
+                    // One pixel of a canvas composites the layers, each at its opacity.
+                    const canvas = document.createElement("canvas");
+                    canvas.width = canvas.height = 1;
+                    const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+                    type Layer = [colour: string, alpha: number];
+                    const paint = (layers: Layer[]) => {
+                        ctx.globalAlpha = 1;
+                        ctx.fillStyle = "#fff";
+                        ctx.fillRect(0, 0, 1, 1);
+                        for (const [colour, alpha] of layers) {
+                            ctx.globalAlpha = alpha;
+                            ctx.fillStyle = "#000";
+                            ctx.fillStyle = colour;
+                            ctx.fillRect(0, 0, 1, 1);
+                        }
+                        const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+                        return [r!, g!, b!];
                     };
-                    const restColour = getComputedStyle(line).color;
-                    const rest = alpha(restColour);
-                    const alphas: number[] = [];
-                    const colours: string[] = [];
+                    const luminance = (rgb: number[]) => {
+                        const f = (v: number) => {
+                            const s = v / 255;
+                            return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+                        };
+                        return 0.2126 * f(rgb[0]!) + 0.7152 * f(rgb[1]!) + 0.0722 * f(rgb[2]!);
+                    };
+                    const ratio = (a: number[], b: number[]) => {
+                        const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+                        return (hi! + 0.05) / (lo! + 0.05);
+                    };
+                    const contrast = (ground: Layer[], ink: Layer) =>
+                        +ratio(paint([...ground, ink]), paint(ground)).toFixed(2);
+                    const line = document.querySelector('[data-testid="muted"]') as HTMLElement;
+                    const plate = document.querySelector('[data-slot="sheet-content"]') as HTMLElement;
+                    const scrim = document.querySelector('[data-slot="modal-scrim"]') as HTMLElement | null;
+                    const read = (): { ground: Layer[]; ink: Layer } => {
+                        const ground: Layer[] = [
+                            [getComputedStyle(document.documentElement).backgroundColor, 1],
+                            [getComputedStyle(document.body).backgroundColor, 1],
+                        ];
+                        if (scrim) {
+                            const s = getComputedStyle(scrim);
+                            ground.push([s.backgroundColor, Number(s.opacity)]);
+                        }
+                        const p = getComputedStyle(plate);
+                        ground.push([p.backgroundColor, Number(p.opacity)]);
+                        const l = getComputedStyle(line);
+                        return { ground, ink: [l.color, Number(l.opacity)] };
+                    };
+                    const reads: ReturnType<typeof read>[] = [];
                     (window as unknown as { fixture: Fixture }).fixture.toLight();
                     const step = () => {
-                        const c = getComputedStyle(line).color;
-                        colours.push(c);
-                        alphas.push(alpha(c));
-                        if (alphas.length < n) requestAnimationFrame(step);
-                        else done({ rest, restColour, alphas, colours });
+                        reads.push(read());
+                        if (reads.length < n) return void requestAnimationFrame(step);
+                        const rest = reads.at(-1)!.ink;
+                        done({
+                            line: reads.map((r) => contrast(r.ground, r.ink)),
+                            resting: reads.map((r) => contrast(r.ground, rest)),
+                        });
                     };
                     requestAnimationFrame(step);
                 }),
@@ -99,15 +144,13 @@ async function turn(shape: Shape, motion: "no-preference" | "reduce", frames: nu
 
 describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
     it.each(["right", "right-strong", "detented"] as const)(
-        "a %s light glass Sheet's muted line keeps its ink as the scheme turns to light",
+        "a %s light glass Sheet's muted line reads as its resting ink does as the scheme turns to light",
         async (shape) => {
-            const { rest, restColour, alphas, colours } = await turn(shape, motion, 45);
-            expect(rest).toBeGreaterThan(0.99);
-            const low = Math.min(...alphas);
-            expect(low, `lowest alpha ${low} at frame ${alphas.indexOf(low) + 1}: ${colours.join(" | ")}`).toBeGreaterThanOrEqual(rest - 0.01);
-            // It arrives at the light ink: the last frames read one colour, not the dark one.
-            expect(colours.at(-1)).toBe(colours.at(-2));
-            expect(colours.at(-1)).not.toBe(restColour);
+            const { line, resting } = await turn(shape, motion, 45);
+            const at = line.map((c, i) => `${i + 1}:${c}/${resting[i]}`).join(" ");
+            // In no frame does the line read under what its resting ink reads on that frame's
+            // ground.
+            expect(line.every((c, i) => c >= resting[i]! - 0.05), at).toBe(true);
         },
         30_000,
     );
