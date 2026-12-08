@@ -1,0 +1,29 @@
+cut 2026-12-07 19:03:53, rows3 c5fa84a, v1121 3fed899
+v11.2.1 is fd26daf23; master da174d016
+master equals v11.2.1 outside docs/
+v1121 against v11.2.1's tree outside docs/: 1709 archived files, 1709 in v1121
+the rows in order, over v11.2.1:
+  rows over v11.2.1: applies
+cure.patch over v11.2.1:
+  cure over v11.2.1: applies
+each row alone over v11.2.1:
+  01-G-RC1-4: applies
+  02-G-RC1-5: FAILS at 02-G-RC1-5.patch
+  03-M-18: applies
+  04-T-30: FAILS at 04-T-30.patch
+  05-M-20: FAILS at 05-M-20.patch
+  06-M-21: applies
+  07-M-23: applies
+  08-T-29: applies
+  09-M-17: FAILS at 09-M-17.patch
+  10-T-31: FAILS at 10-T-31.patch
+  11-T-33: FAILS at 11-T-33.patch
+  12-T-32: applies
+  13-O-336: applies
+  14-M-19: FAILS at 14-M-19.patch
+  15-Sweep-5: applies
+  16-G-CH-1: FAILS at 16-G-CH-1.patch
+  17-G-CH-2: FAILS at 17-G-CH-2.patch
+  18-CHANGELOG: applies
+  19-boot-graph: applies
+cure.patch: 78 files,  78 files changed, 3073 insertions(+), 287 deletions(-)

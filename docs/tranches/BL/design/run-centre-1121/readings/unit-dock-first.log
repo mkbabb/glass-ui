@@ -1,0 +1,1473 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/run-centre-1121/trees/c1
+
+(node:88619) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/custom/dock/g-dock-lattice.test.ts (34 tests | 3 failed) 194ms
+     × the horizontal run is a snapped, contained, single-owner scroller 6ms
+     × the vertical run is a snapped, contained, single-owner scroller 1ms
+     × the anchor and the occlusion read the seat's layout box, and the anchor clamps to the terminals 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/g-dock-lattice.test.ts > G-DOCK-RUN — the platform is the detent engine > the horizontal run is a snapped, contained, single-owner scroller
+ FAIL  tests/components/custom/dock/g-dock-lattice.test.ts > G-DOCK-RUN — the platform is the detent engine > the vertical run is a snapped, contained, single-owner scroller
+AssertionError: expected '\n\n@layer components {\n    \n    .g…' to match /\.dock-run > :not\(\.dock-run-mark\)\…/
+
+- Expected:
+/\.dock-run > :not\(\.dock-run-mark\)\s*\{[^{}]*scroll-snap-align:\s*start/
+
++ Received:
+"
+
+@layer components {
+    
+    .glass-dock {
+        --dock-seat: var(--dock-control-size);
+        
+        --dock-run-gap: 0.5rem;
+        --dock-pitch: calc(var(--dock-seat) + var(--dock-run-gap));
+        
+        --dock-open-pitches: 3;
+        --dock-open-seat: calc(
+            var(--dock-open-pitches) * var(--dock-pitch) - var(--dock-run-gap)
+        );
+        
+        --dock-run-reserve-inline: round(up, var(--dock-ring-reserve), 1px);
+        --dock-run-reserve-block: round(up, var(--dock-ring-reserve), 1px);
+    }
+
+    .glass-dock.vertical {
+        --dock-open-pitches: 2;
+    }
+
+    
+    .glass-dock > .dock-controls > .dock-layers {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        min-block-size: 0;
+    }
+
+    
+    .glass-dock:not(.vertical):not(.collapsed) > .dock-controls > .dock-layers {
+        margin-inline: max(
+            0px,
+            var(--dock-run-reserve-inline) - var(--dock-padding-inline, 0.5rem)
+        );
+    }
+
+    .glass-dock:not(.vertical) > .dock-controls > .dock-persistent + .dock-layers {
+        margin-inline-start: var(--dock-layer-gap, 0.375rem);
+    }
+
+    .glass-dock:not(.vertical):not(.collapsed) > .dock-controls > .dock-persistent + .dock-layers {
+        margin-inline-start: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-inline));
+    }
+
+    .glass-dock:not(.vertical) > .dock-controls > .dock-layers:has(+ .dock-persistent-end) {
+        margin-inline-end: var(--dock-layer-gap, 0.375rem);
+    }
+
+    .glass-dock:not(.vertical):not(.collapsed)
+        > .dock-controls
+        > .dock-layers:has(+ .dock-persistent-end) {
+        margin-inline-end: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-inline));
+    }
+
+    .glass-dock.vertical:not(.collapsed) > .dock-controls > .dock-layers {
+        
+        margin-block: max(
+            0px,
+            var(--dock-run-reserve-block) - var(--dock-padding-block, 0.375rem)
+        );
+    }
+
+    .glass-dock.vertical > .dock-controls > .dock-persistent + .dock-layers {
+        margin-block-start: var(--dock-layer-gap, 0.375rem);
+    }
+
+    .glass-dock.vertical:not(.collapsed) > .dock-controls > .dock-persistent + .dock-layers {
+        margin-block-start: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-block));
+    }
+
+    .glass-dock.vertical > .dock-controls > .dock-layers:has(+ .dock-persistent-end) {
+        margin-block-end: var(--dock-layer-gap, 0.375rem);
+    }
+
+    .glass-dock.vertical:not(.collapsed)
+        > .dock-controls
+        > .dock-layers:has(+ .dock-persistent-end) {
+        margin-block-end: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-block));
+    }
+
+    
+    .glass-dock > .dock-controls > .dock-persistent + .dock-layers {
+        --dock-run-edge-start: 0;
+    }
+
+    .glass-dock > .dock-controls > .dock-layers:has(+ .dock-persistent-end) {
+        --dock-run-edge-end: 0;
+    }
+
+    
+    .glass-dock > .dock-controls > .dock-persistent {
+        flex: 0 0 auto;
+    }
+
+    
+    .glass-dock :where(.dock-layers) > .dock-run {
+        
+        overflow-x: auto;
+        overflow-y: hidden;
+        
+        scroll-snap-type: x mandatory;
+        
+        scroll-padding-inline: calc(var(--dock-pitch) / 2 + var(--dock-run-reserve-inline));
+        
+        touch-action: pan-x;
+        overscroll-behavior-x: contain;
+        overscroll-behavior-y: auto;
+        scrollbar-width: none;
+        
+        min-inline-size: 0;
+        
+        
+        
+        box-sizing: content-box;
+        padding: var(--dock-run-reserve-block) var(--dock-run-reserve-inline);
+        margin: calc(-1 * var(--dock-run-reserve-block)) calc(-1 * var(--dock-run-reserve-inline));
+        
+        gap: var(--dock-run-gap);
+    }
+
+    .glass-dock :where(.dock-layers) > .dock-run::-webkit-scrollbar {
+        display: none;
+    }
+
+    
+    .glass-dock {
+        --dock-run-yield: 0;
+    }
+
+    .glass-dock[data-run-fits] {
+        --dock-run-yield: 1;
+    }
+
+    
+    .glass-dock[data-run-fits]:not(.vertical) :where(.dock-layers) > .dock-run {
+        overflow: visible;
+    }
+
+    
+    .glass-dock.vertical[data-run-fits] :where(.dock-layers) > .dock-run {
+        padding-block: min(var(--dock-run-reserve-block), var(--dock-run-room-block, 0px));
+    }
+
+    .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark))::before,
+    .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark))::after {
+        content: \"\";
+        flex: 0 var(--dock-run-yield) auto;
+        inline-size: var(--dock-run-reserve-inline);
+        min-inline-size: var(--dock-ring-reserve);
+    }
+
+    .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark))::before {
+        margin-inline: calc(-1 * var(--dock-run-reserve-inline)) calc(-1 * var(--dock-run-gap));
+    }
+
+    .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark))::after {
+        margin-inline: calc(-1 * var(--dock-run-gap)) calc(-1 * var(--dock-run-reserve-inline));
+    }
+
+    
+    .glass-dock:not(.vertical, [data-run-fits], [data-run=\"plain\"])
+        :where(.dock-layers)
+        > .dock-run:has(> :not(.dock-run-mark))::before,
+    .glass-dock:not(.vertical, [data-run-fits], [data-run=\"plain\"])
+        :where(.dock-layers)
+        > .dock-run:has(> :not(.dock-run-mark))::after {
+        inline-size: max(
+            var(--dock-run-reserve-inline),
+            calc(50% + var(--dock-run-reserve-inline) - var(--dock-seat) / 2)
+        );
+    }
+
+    .glass-dock.vertical:not([data-run-fits], [data-run=\"plain\"]) :where(.dock-layers) > .dock-run {
+        padding-block: max(var(--dock-run-reserve-block), var(--dock-run-room-block, 0px));
+    }
+
+    
+    .glass-dock :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
+        scroll-snap-align: center;
+        flex: 0 0 auto;
+    }
+
+    
+    .glass-dock :where(.dock-layers) > .dock-run > .dock-layer-group {
+        scroll-snap-align: none;
+    }
+
+    .glass-dock :where(.dock-layers) > .dock-run > .dock-layer-group .dock-face.is-active > .dock-face-content > * {
+        scroll-snap-align: center;
+    }
+
+    
+    .glass-dock.vertical :where(.dock-layers) > .dock-run {
+        overflow-x: hidden;
+        overflow-y: auto;
+        scroll-snap-type: y mandatory;
+        scroll-padding-block: calc(var(--dock-pitch) / 2 + var(--dock-run-reserve-block));
+        touch-action: pan-y;
+        
+        overscroll-behavior-x: auto;
+        overscroll-behavior-y: contain;
+        min-block-size: 0;
+        
+    }
+
+    
+    .glass-dock:is([data-run-fits], [data-run=\"plain\"]) :where(.dock-layers) > .dock-run {
+        touch-action: pan-x pan-y;
+    }
+
+    
+    .glass-dock[data-run=\"plain\"] :where(.dock-layers) > .dock-run {
+        overflow: clip;
+    }
+
+    
+    .glass-dock :where(.dock-layers) > .dock-run > [aria-current]:not([aria-current=\"false\"]),
+    .glass-dock :where(.dock-layers) > .dock-run > [data-glass-dock-seat]:has([aria-current]:not([aria-current=\"false\"])) {
+        inline-size: var(--dock-open-seat);
+        
+    }
+
+    
+    .glass-dock.vertical :where(.dock-layers) > .dock-run > [aria-current]:not([aria-current=\"false\"]),
+    .glass-dock.vertical :where(.dock-layers) > .dock-run > [data-glass-dock-seat]:has([aria-current]:not([aria-current=\"false\"])) {
+        inline-size: auto;
+        block-size: var(--dock-open-seat);
+    }
+
+    
+    :where(.glass-dock:not(.vertical) .dock-layers > .dock-run > :not(.dock-run-mark)) {
+        transition: inline-size var(--spring-dock-duration) var(--spring-dock);
+    }
+    :where(.glass-dock.vertical .dock-layers > .dock-run > :not(.dock-run-mark)) {
+        transition: block-size var(--spring-dock-duration) var(--spring-dock);
+    }
+
+    
+    .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark {
+        position: absolute;
+        inset-block-start: var(--dock-run-mark-y);
+        inset-inline-start: var(--dock-run-mark-x);
+        z-index: -1;
+        width: var(--dock-run-mark-w);
+        height: var(--dock-run-mark-h);
+        border-radius: var(--dock-run-mark-r);
+        background: var(--dock-control-active-bg);
+        pointer-events: none;
+    }
+
+    .glass-dock :where(.dock-layers) > .dock-run[data-marked] > [aria-current]:not([aria-current=\"false\"]),
+    .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat][aria-current]:not([aria-current=\"false\"]),
+    .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] [aria-current]:not([aria-current=\"false\"]) {
+        background-color: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+    }
+
+    
+    @media (prefers-reduced-motion: reduce) {
+        .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark {
+            display: none;
+        }
+
+        .glass-dock :where(.dock-layers) > .dock-run[data-marked] > [aria-current]:not([aria-current=\"false\"]),
+        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat][aria-current]:not([aria-current=\"false\"]),
+        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] [aria-current]:not([aria-current=\"false\"]) {
+            background-color: var(--dock-control-active-bg);
+        }
+    }
+
+    
+
+    
+    .glass-dock {
+        timeline-scope: --dock-run;
+        
+        --dock-cross: var(
+            --dock-plate-cross-px,
+            calc(var(--dock-layer-height) + 2 * var(--dock-padding-block))
+        );
+        
+        --dock-cap-rest: min(var(--radius-dock), calc(var(--dock-cross) / 2));
+        --dock-cap-cut: var(--radius-card);
+    }
+
+    
+    .glass-dock.vertical {
+        --dock-cross: var(
+            --dock-plate-cross-px,
+            calc(var(--dock-control-size) + 2 * var(--dock-padding-inline))
+        );
+    }
+
+    .glass-dock.shape-rounded {
+        --dock-cap-rest: var(--radius-card);
+        --dock-cap-cut: var(--radius-xs);
+    }
+
+    .glass-dock.shape-card {
+        --dock-cap-rest: var(--dock-card-radius, var(--radius-dock-card));
+        --dock-cap-cut: var(--radius-lg);
+    }
+
+    
+    .glass-dock :where(.dock-layers) > .dock-run:not(.is-active):not(.is-leaving) {
+        overflow: clip;
+    }
+
+    
+    .glass-dock {
+        --dock-run-edge-start: 1;
+        --dock-run-edge-end: 1;
+        --dock-run-inset: max(
+            0px,
+            var(--dock-padding-inline, 0.5rem) - var(--dock-run-reserve-inline)
+        );
+    }
+
+    .glass-dock.vertical {
+        --dock-run-inset: max(
+            0px,
+            var(--dock-vertical-padding, var(--dock-padding-inline, 0.5rem)) +
+                max(0px, var(--dock-run-reserve-block) - var(--dock-padding-block, 0.375rem)) -
+                var(--dock-run-reserve-block)
+        );
+    }
+
+    
+    .glass-dock {
+        --dock-run-cross-half: calc(
+            var(--dock-cross) / 2 + var(--dock-run-reserve-block) -
+                var(--dock-padding-block, 0.375rem)
+        );
+    }
+
+    .glass-dock.vertical {
+        --dock-run-cross-half: calc(
+            var(--dock-cross) / 2 + var(--dock-run-reserve-inline) -
+                var(--dock-vertical-padding, var(--dock-padding-inline, 0.5rem))
+        );
+    }
+
+    .glass-dock :where(.dock-layers) > .dock-run.is-active {
+        scroll-timeline: --dock-run inline;
+        --dock-run-corner-rest: max(0px, var(--dock-cap-rest) - var(--dock-run-inset));
+        --dock-run-corner-cut: max(0px, var(--dock-cap-cut) - var(--dock-run-inset));
+    }
+
+    .glass-dock.vertical :where(.dock-layers) > .dock-run.is-active {
+        scroll-timeline: --dock-run block;
+    }
+
+    
+    @supports (animation-timeline: --dock-run) {
+        .glass-dock :where(.dock-layers) > .dock-run.is-active {
+            animation:
+                gl-dock-clip-inline-start linear both,
+                gl-dock-clip-inline-end linear both;
+            animation-timeline: --dock-run, --dock-run;
+            animation-range:
+                0 var(--dock-pitch),
+                calc(100% - var(--dock-pitch)) 100%;
+            animation-direction: normal, reverse;
+        }
+
+        .glass-dock.vertical :where(.dock-layers) > .dock-run.is-active {
+            animation-name: gl-dock-clip-block-start, gl-dock-clip-block-end;
+        }
+    }
+
+    
+    .glass-dock.shape-pill {
+        border-radius: var(--dock-cap-rest);
+    }
+
+    
+    .glass-dock.shape-pill[data-morphing]:not(.vertical) {
+        border-radius: calc(var(--dock-cap-rest) / max(var(--dock-size-scale, 1), 0.06)) /
+            var(--dock-cap-rest);
+    }
+    .glass-dock.shape-pill[data-morphing].vertical {
+        border-radius: var(--dock-cap-rest) /
+            calc(var(--dock-cap-rest) / max(var(--dock-size-scale, 1), 0.06));
+    }
+
+    
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: --dock-run) {
+            .glass-dock .dock-plate {
+                animation:
+                    gl-dock-cap-inline-start linear both,
+                    gl-dock-cap-inline-end linear both;
+                animation-timeline: --dock-run, --dock-run;
+                animation-range:
+                    0 var(--dock-pitch),
+                    calc(100% - var(--dock-pitch)) 100%;
+                animation-direction: normal, reverse;
+            }
+
+            .glass-dock.vertical .dock-plate {
+                animation:
+                    gl-dock-cap-block-start linear both,
+                    gl-dock-cap-block-end linear both;
+                animation-timeline: --dock-run, --dock-run;
+                animation-range:
+                    0 var(--dock-pitch),
+                    calc(100% - var(--dock-pitch)) 100%;
+                animation-direction: normal, reverse;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .glass-dock:not([data-run-fits], [data-run=\"plain\"]) :where(.dock-layers) > .dock-run.is-active {
+            animation: none;
+            border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+        }
+
+        .glass-dock.vertical:not([data-run-fits], [data-run=\"plain\"]) :where(.dock-layers) > .dock-run.is-active {
+            border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+            border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+            border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+            border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+        }
+    }
+
+    
+    @supports not (animation-timeline: --dock-run) {
+        .glass-dock:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active {
+            border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+            border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+        }
+
+        .glass-dock.vertical:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active {
+            border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+            border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+            border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+            border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+        }
+    }
+
+    
+    .glass-dock:is([data-run-fits], [data-run=\"plain\"], .collapsed) .dock-plate,
+    .glass-dock:is([data-run-fits], [data-run=\"plain\"], .collapsed) :where(.dock-layers) > .dock-run {
+        animation: none;
+    }
+
+    
+    .glass-dock .dock-run-status {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+
+
+@keyframes gl-dock-cap-inline-start {
+    from {
+        border-start-start-radius: calc(
+                var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1)
+            )
+            var(--_dock-cap-lead, var(--dock-cap-rest));
+        border-end-start-radius: calc(
+                var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1)
+            )
+            var(--_dock-cap-lead, var(--dock-cap-rest));
+    }
+    to {
+        border-start-start-radius: calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1))
+            var(--dock-cap-cut);
+        border-end-start-radius: calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1))
+            var(--dock-cap-cut);
+    }
+}
+
+@keyframes gl-dock-cap-inline-end {
+    from {
+        border-start-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
+            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1));
+        border-end-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
+            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1));
+    }
+    to {
+        border-start-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
+            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1));
+        border-end-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
+            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1));
+    }
+}
+
+@keyframes gl-dock-cap-block-start {
+    from {
+        border-start-start-radius: var(--_dock-cap-lead, var(--dock-cap-rest))
+            calc(var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1));
+        border-start-end-radius: var(--_dock-cap-lead, var(--dock-cap-rest))
+            calc(var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1));
+    }
+    to {
+        border-start-start-radius: var(--dock-cap-cut)
+            calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1));
+        border-start-end-radius: var(--dock-cap-cut)
+            calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1));
+    }
+}
+
+@keyframes gl-dock-cap-block-end {
+    from {
+        border-end-start-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1))
+            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
+        border-end-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1))
+            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
+    }
+    to {
+        border-end-start-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1))
+            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
+        border-end-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1))
+            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
+    }
+}
+
+
+@keyframes gl-dock-clip-inline-start {
+    from {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+    }
+    1% {
+        border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+        border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+    }
+    to {
+        border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-cut)) var(--dock-run-cross-half);
+        border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-cut)) var(--dock-run-cross-half);
+    }
+}
+
+@keyframes gl-dock-clip-inline-end {
+    from {
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+    }
+    1% {
+        border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+        border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
+    }
+    to {
+        border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut)) var(--dock-run-cross-half);
+        border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut)) var(--dock-run-cross-half);
+    }
+}
+
+@keyframes gl-dock-clip-block-start {
+    from {
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+    }
+    1% {
+        border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+        border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
+    }
+    to {
+        border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-cut));
+        border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-cut));
+    }
+}
+
+@keyframes gl-dock-clip-block-end {
+    from {
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+    }
+    1% {
+        border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+        border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
+    }
+    to {
+        border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut));
+        border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut));
+    }
+}
+
+
+@layer reduced-motion {
+    @media (prefers-reduced-motion: reduce) {
+        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat] {
+            transition:
+                background-color var(--dock-fade-reduced) var(--exit-curve),
+                color var(--dock-fade-reduced) var(--exit-curve);
+        }
+        :where(.glass-dock .dock-layers > .dock-run) [data-glass-dock-seat] * {
+            transition: background-color var(--dock-fade-reduced) var(--exit-curve);
+        }
+
+        .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
+            transition:
+                inline-size var(--dock-fade-reduced) var(--exit-curve),
+                background-color var(--dock-fade-reduced) var(--exit-curve),
+                color var(--dock-fade-reduced) var(--exit-curve);
+        }
+
+        .glass-dock.vertical :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
+            transition:
+                block-size var(--dock-fade-reduced) var(--exit-curve),
+                background-color var(--dock-fade-reduced) var(--exit-curve),
+                color var(--dock-fade-reduced) var(--exit-curve);
+        }
+    }
+}
+"
+
+ ❯ tests/components/custom/dock/g-dock-lattice.test.ts:318:21
+    316|         expect(run).not.toMatch(/overscroll-behavior:\s*contain/);
+    317|         // Every child but the run's mark is a seat, and a snap target.
+    318|         expect(run).toMatch(/\.dock-run > :not\(\.dock-run-mark\)\s*\{…
+       |                     ^
+    319|     });
+    320|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/custom/dock/g-dock-lattice.test.ts > G-DOCK-REACH — the anchor is the seat's snap position, read from its layout box > the anchor and the occlusion read the seat's layout box, and the anchor clamps to the terminals
+AssertionError: expected '// The dock RUN — reach, roving tabin…' to match /style\.scrollPaddingInlineStart/
+
+- Expected:
+/style\.scrollPaddingInlineStart/
+
++ Received:
+"// The dock RUN — reach, roving tabindex, and the live-region announcement.
+//
+// [2026-08-24 · BK #47 W3 LATTICE + W6 REACH/KEYBOARD] One composable owns the three
+// behaviours that read the run's seats: where a seat rests, which seat holds the tab
+// stop, and what the user is told when the dock moves under them.
+//
+// WHAT IS *NOT* HERE, and why that is the point. No flick projector, no detent table,
+// no item census, no bias filter, no rubber band, no per-detent damping. The run is a
+// native snap scroller (`scroll-snap-type: mandatory` + `scroll-padding: P/2`,
+// run.css) so the platform owns momentum and rest, and a JS gesture owner cannot
+// coexist with it — `touchmove` is non-cancelable once native scroll begins, so
+// claiming the gesture means `touch-action: none`, which un-scrollers the run and
+// takes reach and `overscroll-behavior` with it. What remains for JS is exactly the
+// part the platform has no opinion about: WHICH seat to bring into view, and when.
+//
+// THE ANCHOR. A seat rests where the platform's own snap puts it: centred in the port
+// (run.css, `scroll-snap-align: center`). The offset is the seat's centre less the port's,
+// read from their boxes on the scroll axis and divided by whatever scales the run (a
+// morph, a host's zoom), clamped to the run's range, which runs to −max right to left. A
+// run that scrolls has room at each end (run.css, THE ROOM AT THE ENDS), so the first and
+// the last seat centre at its two terminals.
+//
+// WHICH SEAT, AND WHEN. The seat with `aria-current` comes to the centre when the dock
+// opens and whenever the attribute moves (a route change, the page's own carousel); a key
+// move brings the seat it focuses; a press or a focus brings a seat only when the port
+// cuts it. A swipe and a wheel rest where the platform's snap puts them. A run the dock
+// shows travels on the dock spring, and under reduced motion on the run's short reduced
+// clock, as its exchange does; a run that was not painted (folded, then opened) takes
+// its offset at once, before its first frame. A finger on the run owns it: no glide
+// starts while one is down, and one that lands stops a glide where it is.
+
+import { onMounted, onUnmounted, ref, watch, type ComputedRef, type Ref } from \"vue\";
+
+import { readExitClock, runExitClock } from \"../../../composables/motion/spring/exitClock\";
+import { FOCUSABLE_SELECTOR } from \"../../_shared/focus\";
+import { DOCK_SEAT_ATTR, DOCK_SPRING } from \"../constants\";
+import { useDockSpring } from \"./useDockSpring\";
+import { isRunSeat } from \"./useDockRunMark\";
+
+export interface UseDockRunOptions {
+    /** The scroll port — `.dock-run`, the element the seats are children of. */
+    runEl: Ref<HTMLElement | null>;
+    /** The `role=\"status\"` node reach announces through. */
+    statusEl: Ref<HTMLElement | null>;
+    /** Resolved layout axis; selects the scroll axis and the arrow-key pair. */
+    orientation: ComputedRef<\"horizontal\" | \"vertical\">;
+    /**
+     * The dock's capsule region, when `#capsule` is authored. Its declared seats follow
+     * the run's in one roving set, and the toolbar claim reads both containers.
+     */
+    capsuleEl?: Ref<HTMLElement | null>;
+}
+
+export interface UseDockRunReturn {
+    /**
+     * Bring `seat` to the centre of the port, on the DOCK spring, when the port cuts it.
+     * Exposed so a consumer driving selection programmatically reaches the same anchor
+     * the pointer and keyboard paths do — one reach, three callers.
+     */
+    reach: (seat: HTMLElement) => void;
+    /** Re-derive the tab stop. Called on mount, on focus moves, and on content change. */
+    syncRoving: () => void;
+    /**
+     * True while the run has a declared seat and every child is one, glass's
+     * `<DockSeparator>` and reka's form `<select>` aside: the run's `role=\"toolbar\"`.
+     * With a capsule, the capsule's children must hold to the same rule, and the claim is
+     * the dock root's.
+     */
+    toolbar: Readonly<Ref<boolean>>;
+}
+
+/**
+ * The run's SEATS — its direct element children, in document order. Direct children
+ * only: a seat is a lattice cell, and a focusable descendant *inside* one (a menu item
+ * in an open popover, an input in the search slot) is not a second seat. Taking
+ * `querySelectorAll` here would put the tab stop inside a seat that the snap never
+ * aligns. The run's mark is its one child that is not a seat (`isRunSeat`).
+ */
+function seatsOf(run: HTMLElement): HTMLElement[] {
+    return Array.from(run.children).filter(
+        (child): child is HTMLElement => child instanceof HTMLElement && isRunSeat(child),
+    );
+}
+
+/**
+ * The OPEN seat's index, or −1. The open seat is the selected destination, and the one
+ * thing every expression of \"selected\" in this tree agrees on is `aria-current` — which
+ * `RouterLink` sets natively and which GF-DOCK ratifies over `role=\"tab\"` for a dock
+ * whose seats are routes. Read as a NEGATION of the false poles so any truthy token
+ * (`\"page\"`, `\"true\"`, `\"step\"`) counts.
+ */
+function openIndexOf(seats: HTMLElement[]): number {
+    return seats.findIndex((seat) => {
+        const marked = seat.matches(\"[aria-current]\")
+            ? seat
+            : seat.querySelector(\"[aria-current]\");
+        const current = marked?.getAttribute(\"aria-current\");
+        return current != null && current !== \"false\";
+    });
+}
+
+/**
+ * THE SEAT RULE: a seat is DECLARED (atlas G-4, arm b-ii; INBOUND O-102d). The run roves
+ * a direct child only when it carries `DOCK_SEAT_ATTR`, which glass's seat primitives
+ * (`<DockControl>`, `<DockTrigger>`) set and a consumer's own seat sets by hand. Every
+ * other child is not the run's: it writes no `tabIndex` into it and claims no key pressed
+ * inside it, so a plain button, a trigger, a `[role=button][tabindex]` handle, an input
+ * pair or a composite (RadioGroup, ToggleGroup, a container holding one) keeps its
+ * natural tab stop and its own arrows.
+ *
+ * Nothing is inferred from focusability. Reading seats off the tabbable selector took
+ * atlas's filter trigger, gear, provenance handle, year range and dark toggle out of the
+ * Tab order (written to −1 as non-stop seats), and no predicate over focusability can
+ * tell a seat from a control that merely sits in the run.
+ */
+function isDeclaredSeat(child: HTMLElement): boolean {
+    return child.hasAttribute(DOCK_SEAT_ATTR);
+}
+
+/** The seats the run roves, in document order. */
+function declaredSeatsOf(run: HTMLElement): HTMLElement[] {
+    return seatsOf(run).filter(isDeclaredSeat);
+}
+
+/**
+ * Glass's own `<DockSeparator>`, by the class it renders: a decorative divider that is
+ * never a stop. Not any `role=\"separator\"`: a consumer's focusable splitter
+ * (`[role=separator][tabindex][aria-valuenow]`) is an undeclared child like any other.
+ */
+const DOCK_SEPARATOR = \".dock-separator\";
+
+/**
+ * reka's FORM `<select>`, by the exact shape it renders: reka's `<Select>` with a `name`
+ * inside a `<form>` puts a native `<select aria-hidden=\"true\" tabindex=\"-1\">` beside its
+ * trigger for form submission, so a `DockTrigger for=\"select\"` seated in a form puts it in
+ * the run. It is in neither the accessibility tree nor the Tab sequence and holds no
+ * control, so it is no toolbar member. Only this shape: an `aria-hidden` wrapper or
+ * control that still holds a Tab stop is undeclared, and focusability is not read.
+ */
+const FORM_SELECT = 'select[aria-hidden=\"true\"][tabindex=\"-1\"]';
+
+/** The run's destination, as the run's mark reads it (useDockRunMark.ts). */
+const CURRENT = '[aria-current]:not([aria-current=\"false\"])';
+
+function reducedMotion(): boolean {
+    return (
+        typeof window !== \"undefined\" &&
+        typeof window.matchMedia === \"function\" &&
+        window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches
+    );
+}
+
+/** The element's border box on one axis, in its own layout px, to the fraction. */
+function laidLength(el: HTMLElement, vertical: boolean): number {
+    const style = getComputedStyle(el);
+    const px = (value: string) => Number.parseFloat(value) || 0;
+    const size = px(vertical ? style.height : style.width);
+    if (style.boxSizing === \"border-box\") return size;
+    return vertical
+        ? size + px(style.paddingTop) + px(style.paddingBottom) + px(style.borderTopWidth) + px(style.borderBottomWidth)
+        : size + px(style.paddingLeft) + px(style.paddingRight) + px(style.borderLeftWidth) + px(style.borderRightWidth);
+}
+
+/**
+ * THE TOOLBAR CLAIM. `role=\"toolbar\"` promises one stop with arrows across the run, so
+ * the run makes it only when it has a declared seat and every child is one, glass's
+ * `<DockSeparator>` (a toolbar holds separators, APG) and reka's form `<select>`
+ * (`FORM_SELECT`) aside. A run with any other undeclared child claims no role: its declared seats still
+ * rove, and the rest keep their own stops.
+ */
+function isToolbar(run: HTMLElement): boolean {
+    const children = seatsOf(run).filter(
+        (child) => !child.matches(DOCK_SEPARATOR) && !child.matches(FORM_SELECT),
+    );
+    return children.length > 0 && children.every(isDeclaredSeat);
+}
+
+export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+    const { runEl, statusEl, orientation, capsuleEl } = options;
+
+    /*
+     * THE CAPSULE'S SEATS JOIN THE RUN'S. With `#capsule` authored, the roving set is the
+     * run's declared seats, then the capsule's, in document order: one Tab stop for the
+     * pair, and the arrows cross the gap between them. A folded dock's run and capsule
+     * are inert, so their seats leave the set. A capsule seat is in no scroll port, so
+     * nothing reaches for it.
+     */
+    function capsule(): HTMLElement | null {
+        return capsuleEl?.value ?? null;
+    }
+
+    function rovingSet(run: HTMLElement): HTMLElement[] {
+        const region = capsule();
+        if (!region) return declaredSeatsOf(run);
+        return [run, region].flatMap((el) => (el.hasAttribute(\"inert\") ? [] : declaredSeatsOf(el)));
+    }
+
+    // ONE spring for every glide. A second reach that arrives mid-glide RE-TARGETS this
+    // spring from its live (value, velocity) rather than racing a second episode — the
+    // interruptible-physics continuity, and the reason a fast tab-through reads as one
+    // continuous travel instead of a stutter of restarts.
+    const toolbar = ref(false);
+
+    const glide = useDockSpring({
+        response: DOCK_SPRING.response,
+        dampingFraction: DOCK_SPRING.dampingFraction,
+    });
+
+    function vertical(): boolean {
+        return orientation.value === \"vertical\";
+    }
+
+    function scrollPos(run: HTMLElement): number {
+        return vertical() ? run.scrollTop : run.scrollLeft;
+    }
+
+    function writeScroll(run: HTMLElement, value: number): void {
+        if (vertical()) run.scrollTop = value;
+        else run.scrollLeft = value;
+    }
+
+    function scrollMax(run: HTMLElement): number {
+        return vertical()
+            ? run.scrollHeight - run.clientHeight
+            : run.scrollWidth - run.clientWidth;
+    }
+
+    /**
+     * The seat's extent on the scroll axis, `[start, end]`, in the run's coordinates,
+     * from its layout box: the hover `scale` and the morph's `scale` never reach
+     * `offset*`, so an engaged seat measures where it rests. A seat inside a layer
+     * group has the group or its face as its offset parent, so the offsets (and each
+     * intermediate parent's border) are summed up the chain until the run.
+     */
+    function extentOf(run: HTMLElement, seat: HTMLElement): [number, number] {
+        let start = 0;
+        for (let el: HTMLElement | null = seat; el && el !== run; ) {
+            start += vertical() ? el.offsetTop : el.offsetLeft;
+            const parent = el.offsetParent as HTMLElement | null;
+            if (parent && parent !== run) start += vertical() ? parent.clientTop : parent.clientLeft;
+            el = parent;
+        }
+        return [start, start + (vertical() ? seat.offsetHeight : seat.offsetWidth)];
+    }
+
+    /** Whether the run clips and scrolls on its scroll axis (run.css). */
+    function isPort(run: HTMLElement): boolean {
+        const style = getComputedStyle(run);
+        return (vertical() ? style.overflowY : style.overflowX) !== \"visible\";
+    }
+
+    /** The run's reserve: its leading padding on the scroll axis (run.css `--dock-run-reserve-*`). */
+    function reserveOf(run: HTMLElement): number {
+        const style = getComputedStyle(run);
+        return Number.parseFloat(vertical() ? style.paddingBlockStart : style.paddingInlineStart) || 0;
+    }
+
+    /**
+     * The snap position of `seat`: the offset that puts its centre on the port's, clamped
+     * to the run's range. See the header. Read from the two boxes as they stand, so a
+     * seat whose width is still changing (the exchange) is read where it is this frame,
+     * and divided by the run's own scale, the box's length over its laid length.
+     */
+    function centreFor(run: HTMLElement, seat: HTMLElement): number {
+        const v = vertical();
+        const port = run.getBoundingClientRect();
+        const box = seat.getBoundingClientRect();
+        const laid = laidLength(run, v);
+        const k = laid > 0 ? (v ? port.height : port.width) / laid : 1;
+        const offset = v
+            ? box.top + box.height / 2 - (port.top + port.height / 2)
+            : box.left + box.width / 2 - (port.left + port.width / 2);
+        const max = scrollMax(run);
+        // Right to left, a horizontal run scrolls from 0 toward −max.
+        const rtl = !v && getComputedStyle(run).direction === \"rtl\";
+        const [lo, hi] = rtl ? [-max, 0] : [0, max];
+        return Math.min(Math.max(scrollPos(run) + offset / (k > 0 ? k : 1), lo), hi);
+    }
+
+    /**
+     * True when `seat` is not FULLY inside the port. Reach fires on partial visibility,
+     * not on absence: a seat cut by the peek is exactly the case the lattice creates on
+     * purpose at every interior rest, and it is exactly the case a user cannot click.
+     *
+     * FULLY INSIDE means the seat's layout box lies inside the port LESS THE RUN'S
+     * RESERVE on the scroll axis: the reserve is room for a seat's ink (its ring), never
+     * room for the seat. The layout box, never the transformed rect: a seat's own press
+     * scale is not reach.
+     *
+     * THE RESERVE COUNTS ONLY WHERE A RING PAINTS (`ring`). A seat pressed by pointer or
+     * touch draws no ring, so it is occluded only when its own box is cut. A press on
+     * fourier's theme seat, whole in the port but with its ring's room cut by the run's
+     * end, reached for the ring and moved every seat in the dock.
+     *
+     * `pos` is the scroll offset to read the seat against: now, or where a running
+     * glide lands.
+     */
+    function occluded(run: HTMLElement, seat: HTMLElement, ring = true, pos = scrollPos(run)): boolean {
+        // A run that is no scroll port cuts no seat: a horizontal run whose seats all
+        // show (run.css, A RUN WHOSE SEATS ALL SHOW IS NOT A SCROLL PORT).
+        if (!isPort(run)) return false;
+        const port = vertical() ? run.clientHeight : run.clientWidth;
+        const reserve = ring ? reserveOf(run) : 0;
+        const [start, end] = extentOf(run, seat);
+        // Sub-pixel tolerance: the scroll offset can be fractional while `offset*` rounds
+        // to whole pixels, and reaching for a seat that is flush within that would glide
+        // by ~0px on every focus — motion with no cause. Half a pixel, never a whole one:
+        // the reserve is the ring's own reach, so a seat a whole pixel into it has its
+        // ring cut by that pixel.
+        const slack = 0.5;
+        return start < pos + reserve - slack || end > pos + port - reserve + slack;
+    }
+
+    function announce(seat: HTMLElement): void {
+        const status = statusEl.value;
+        if (!status) return;
+        // The NAME is read, never written: an undeclared seat is named by its first
+        // control, because naming is not roving.
+        const target = isDeclaredSeat(seat)
+            ? seat
+            : (seat.querySelector<HTMLElement>(FOCUSABLE_SELECTOR) ?? seat);
+        const name =
+            target.getAttribute(\"aria-label\") ??
+            target.getAttribute(\"title\") ??
+            target.textContent?.trim();
+        // An empty announcement is worse than none: it re-fires the live region with no
+        // content, which some ATs read as a blank interruption.
+        if (name) status.textContent = name;
+    }
+
+    /**
+     * The glide owns the scroll offset while it runs. The run is a `mandatory` snap
+     * container, and the engine snaps every scroll offset written into one, so a glide
+     * written frame by frame landed as one jump to the next snap position, the frame it
+     * passed the midpoint (fourier's theme seat: 4 px at 1440, 12 to 14 px at 390, in one
+     * frame, both engines). Snapping is lifted for the glide and handed back where
+     * it ends, on the snap position `centreFor` read, so the hand-back moves nothing.
+     */
+    function holdSnap(run: HTMLElement | null, on: boolean): void {
+        if (!run) return;
+        if (on) run.style.setProperty(\"scroll-snap-type\", \"none\");
+        else run.style.removeProperty(\"scroll-snap-type\");
+    }
+
+    /** Where the running glide lands, or null when none runs. */
+    let glideTo: number | null = null;
+    /** The seat the running glide centres. */
+    let glideSeat: HTMLElement | null = null;
+    /** Stops the reduced clock, while one runs. */
+    let stopClock: (() => void) | null = null;
+
+    /** End the glide where it is. `hand` gives the snap back; a finger that stopped it
+     *  keeps the snap held until it lifts (`onTouchEnd`). */
+    function stopGlide(hand = true): void {
+        glide.dispose();
+        stopClock?.();
+        stopClock = null;
+        glideTo = null;
+        glideSeat = null;
+        if (hand) holdSnap(runEl.value, false);
+    }
+
+    /**
+     * Glide the run until `seat` is centred. Each frame reads the seat where it stands, so
+     * a seat that is still widening (the exchange, on the same spring) is followed to its
+     * rest: the frame writes `from + (centre(t) − from) · p(t)`, as the run's mark does.
+     */
+    function glideTowards(run: HTMLElement, seat: HTMLElement): void {
+        const from = scrollPos(run);
+        glideSeat = seat;
+        glideTo = centreFor(run, seat);
+        holdSnap(run, true);
+        const write = (k: number) => {
+            const el = runEl.value;
+            if (!el || !glideSeat) return;
+            glideTo = centreFor(el, glideSeat);
+            writeScroll(el, from + (glideTo - from) * k);
+        };
+        const land = () => {
+            stopClock = null;
+            glideTo = null;
+            glideSeat = null;
+            holdSnap(runEl.value, false);
+        };
+        stopClock?.();
+        stopClock = null;
+        // Under reduced motion the run travels as its exchange does there: a short ease
+        // (`--spring-dock-exit-duration` held to 150 ms, on `--exit-curve`), never one frame.
+        if (reducedMotion()) {
+            glide.dispose();
+            const clock = readExitClock(\"dock\", true);
+            if (!clock) {
+                write(1);
+                land();
+                return;
+            }
+            stopClock = runExitClock(clock, write, land);
+            return;
+        }
+        // The spring writes a 0→1 progress; the position is the lerp. A glide that
+        // arrives mid-glide re-bases it from its live velocity.
+        glide.playTo(0, 1, { onFrame: write, onSettle: land });
+    }
+
+    /** A centring asked while a finger was on the run: it runs when the finger lifts. */
+    let deferred: HTMLElement | null = null;
+    let touching = false;
+    let touchFrom = 0;
+
+    /**
+     * `ring`: a keyboard focus, whose ring needs the reserve in view. `always`: centre
+     * the seat even when the port shows it whole (a key move, the current seat). `quiet`:
+     * no announcement, for a move the user did not make in the dock.
+     */
+    function reach(seat: HTMLElement, ring = true, always = false, quiet = false): void {
+        const run = runEl.value;
+        if (!run) return;
+        if (!quiet) announce(seat);
+        if (touching) {
+            deferred = seat;
+            return;
+        }
+        if (glideSeat === seat) return;
+        // A press or a focus reaches only for a seat the port cuts. A glide still running
+        // keeps its course when it lands with this seat in view, so it ends on the snap
+        // position it set out for and hands the snap back there; with no glide, a seat in
+        // view needs no travel.
+        // [2026-11-23 · 11.1.2] ~~A seat in view stops a running glide~~: with the
+        // snap held for the glide, a glide stopped mid-way handed the snap back off a snap
+        // position, and the engine re-snapped in one frame.
+        if (
+            !always &&
+            (glideTo !== null ? !occluded(run, seat, ring, glideTo) : !occluded(run, seat, ring))
+        ) {
+            return;
+        }
+        if (!isPort(run)) return;
+        if (glideTo === null && Math.abs(centreFor(run, seat) - scrollPos(run)) < 0.5) return;
+        glideTowards(run, seat);
+    }
+
+    /** The seat that holds the run's destination, or null. */
+    function currentSeatOf(run: HTMLElement): HTMLElement | null {
+        for (const el of run.querySelectorAll<HTMLElement>(CURRENT)) {
+            if (el.getClientRects().length === 0) continue;
+            return seatHolding(run, el) ?? null;
+        }
+        return null;
+    }
+
+    /** The current seat last brought to the centre, and the run's posture at its last read. */
+    let current: HTMLElement | null = null;
+    let open = false;
+    let painted = false;
+
+    /**
+     * Centre the current seat. A run the dock shows glides; a run that was not painted
+     * (an open from folded, the first frame) takes the offset at once, before it paints.
+     */
+    function centreCurrent(glides: boolean): void {
+        const run = runEl.value;
+        if (!run) return;
+        const seat = currentSeatOf(run);
+        current = seat;
+        if (!seat || !isPort(run)) return;
+        if (glides) {
+            reach(seat, false, true, true);
+            return;
+        }
+        stopGlide();
+        writeScroll(run, centreFor(run, seat));
+    }
+
+    /** `aria-current` moved, or the seats changed: a new current seat comes to the centre. */
+    function followCurrent(): void {
+        const run = runEl.value;
+        if (!run || !open) return;
+        if (currentSeatOf(run) !== current) centreCurrent(true);
+    }
+
+    /**
+     * The run's posture, from its classes. On the open the current seat centres. On the
+     * fold a glide stops where it is and keeps the snap held, so the leaving run fades
+     * out where it shows; the next open hands the snap back. A REOPENED RUN CENTRES ITS
+     * CURRENT SEAT whatever the reader scrolled since, as the dock opens on where they
+     * are; with no current seat it opens where the fold left it.
+     */
+    function readPosture(): void {
+        const run = runEl.value;
+        if (!run) return;
+        const active = run.classList.contains(\"is-active\");
+        const shown = painted;
+        painted = active || run.classList.contains(\"is-leaving\");
+        if (active === open) return;
+        open = active;
+        if (!active) {
+            const held = glideSeat !== null;
+            stopGlide(!held);
+            return;
+        }
+        holdSnap(run, false);
+        centreCurrent(shown);
+    }
+
+    /** A finger on the run takes it over: a running glide stops where it is, with the
+     *  snap held, so the run neither fights the finger nor jumps to a snap under it. */
+    function onTouchStart(): void {
+        const run = runEl.value;
+        if (!run) return;
+        if (!touching) touchFrom = scrollPos(run);
+        touching = true;
+        if (glideSeat) stopGlide(false);
+    }
+
+    /** The last finger on the run lifts: the platform takes the run's rest, and a centring
+     *  asked meanwhile runs, unless the finger moved the run (its swipe owns the rest). */
+    function onTouchEnd(event: TouchEvent): void {
+        const run = runEl.value;
+        if (!run || !touching) return;
+        if ([...event.touches].some((touch) => run.contains(touch.target as Node))) return;
+        touching = false;
+        if (glideSeat === null) holdSnap(run, false);
+        const seat = deferred;
+        deferred = null;
+        if (seat && Math.abs(scrollPos(run) - touchFrom) < 1) reach(seat, false, true, true);
+    }
+
+    /**
+     * THE RUN'S WRITES, keyed by element, valued by the `tabindex` attribute the element
+     * carried before the run's first write (null when it had none). Every `tabIndex` the
+     * run sets goes through `writeStop`, so `release` can hand a child that stops being a
+     * declared seat exactly the tab stop it had before the run touched it.
+     */
+    const authored = new WeakMap<HTMLElement, string | null>();
+
+    function writeStop(seat: HTMLElement, value: 0 | -1): void {
+        if (!authored.has(seat)) authored.set(seat, seat.getAttribute(\"tabindex\"));
+        seat.tabIndex = value;
+    }
+
+    function release(child: HTMLElement): void {
+        if (!authored.has(child)) return;
+        const original = authored.get(child) ?? null;
+        authored.delete(child);
+        if (original === null) child.removeAttribute(\"tabindex\");
+        else child.setAttribute(\"tabindex\", original);
+    }
+
+    /**
+     * ROVING TABINDEX. Exactly one seat is in the tab order; the rest are reachable by
+     * arrow key. The RED this replaces was total — every focusable seat carried
+     * `tabIndex 0` across all five docks (13/13, 9/9, 7/7, 5/5, 15/15) and `keydown`
+     * was bound 0/0 — so tabbing through a route dock cost one stop per destination and
+     * arrow keys did nothing, which is neither the toolbar pattern nor any other one.
+     *
+     * The stop follows the OPEN seat when there is one (returning to a dock puts focus
+     * on where you are, not on where the list begins) and the first seat otherwise.
+     */
+    function syncRoving(): void {
+        const run = runEl.value;
+        if (!run) return;
+        const region = capsule();
+        toolbar.value = isToolbar(run) && (!region || isToolbar(region));
+        // A child the run wrote into and that has since dropped its declaration gets
+        // its authored `tabindex` back: the run writes nothing into an undeclared child,
+        // and that includes not leaving its own past write behind.
+        for (const child of region ? [...seatsOf(run), ...seatsOf(region)] : seatsOf(run)) {
+            if (!isDeclaredSeat(child)) release(child);
+        }
+        const seats = rovingSet(run);
+        if (seats.length === 0) return;
+        const openIdx = openIndexOf(seats);
+        // A seat that already holds focus keeps the stop — re-seating it to the open
+        // seat mid-interaction would fight the user's own arrow keys.
+        const focusedIdx = seats.findIndex((seat) => seat.contains(document.activeElement));
+        const stop = focusedIdx >= 0 ? focusedIdx : openIdx >= 0 ? openIdx : 0;
+        seats.forEach((seat, idx) => {
+            writeStop(seat, idx === stop ? 0 : -1);
+        });
+    }
+
+    function moveTo(seats: HTMLElement[], idx: number): void {
+        const seat = seats[idx];
+        if (!seat) return;
+        // Glide FIRST, focus second. `focus()` on an occluded child triggers the
+        // engine's own scroll-into-view, which lands at the engine's anchor rather than
+        // the lattice's and then fights the spring for the same scroll offset.
+        // `preventScroll` refuses that, and reach owns the travel.
+        if (!capsule()?.contains(seat)) reach(seat, true, true);
+        writeStop(seat, 0);
+        seat.focus({ preventScroll: true });
+        syncRoving();
+    }
+
+    function onKeydown(event: KeyboardEvent): void {
+        const run = runEl.value;
+        if (!run) return;
+        // A key pressed inside an undeclared child belongs to that child: `from` stays
+        // −1 for it and the handler returns before claiming the key.
+        const seats = rovingSet(run);
+        if (seats.length === 0) return;
+        const from = seats.findIndex((seat) => seat.contains(event.target as Node));
+        if (from < 0) return;
+
+        const [prev, next] = vertical()
+            ? ([\"ArrowUp\", \"ArrowDown\"] as const)
+            : ([\"ArrowLeft\", \"ArrowRight\"] as const);
+
+        let to: number;
+        switch (event.key) {
+            case prev:
+                to = from - 1;
+                break;
+            case next:
+                to = from + 1;
+                break;
+            case \"Home\":
+                to = 0;
+                break;
+            case \"End\":
+                to = seats.length - 1;
+                break;
+            default:
+                return;
+        }
+        // No wrap. A toolbar's ends are real: wrapping a route dock sends the user from
+        // the last destination to the first on one keypress with no cue that it
+        // happened, and the lattice's terminals are exactly where \"flush = completeness\"
+        // is being taught by the cap.
+        if (to < 0 || to >= seats.length) return;
+        event.preventDefault();
+        moveTo(seats, to);
+    }
+
+    /**
+     * The seat reach brings into view for an event on `target`: the nearest declared
+     * seat inside the run that holds it, so a seat inside a layer group is reached by
+     * its own box rather than by the group frame around it, and otherwise the run's
+     * direct child that holds it.
+     */
+    function seatHolding(run: HTMLElement, target: Node): HTMLElement | undefined {
+        const el = target instanceof Element ? target : target.parentElement;
+        const declared = el?.closest<HTMLElement>(`[${DOCK_SEAT_ATTR}]`);
+        if (declared && declared !== run && run.contains(declared)) return declared;
+        return seatsOf(run).find((s) => s.contains(target));
+    }
+
+    /**
+     * REACH ON ACTIVATION, in CAPTURE on the run's own subtree. Capture-phase on the
+     * run — not a `DockContext` widening and not a public `seat` member — is the whole
+     * mechanism: it is strictly fewer public bytes than the refused context member, it
+     * needs no cooperation from the seats, and it works for a seat a consumer authored
+     * five components deep.
+     */
+    function onActivate(event: Event): void {
+        const run = runEl.value;
+        if (!run) return;
+        const seat = seatHolding(run, event.target as Node);
+        // A ring paints only for a focus the engine marks visible (a key's); a click,
+        // a tap and a pointer's focus draw none.
+        const ring = event.type === \"focusin\" && (event.target as Element).matches?.(\":focus-visible\") === true;
+        if (seat) reach(seat, ring);
+    }
+
+    /**
+     * WHEEL CONTAINMENT AT THE ENDS [atlas U/B7, R-INTERACT §7]. The run's
+     * `overscroll-behavior-<axis>: contain` (run.css) keeps a wheel that reaches the
+     * run's end from scrolling the page in Chromium. Firefox honours it only inside one wheel transaction: once the run sits at
+     * its end and the transaction lapses (about 1.5 s), Firefox picks the next scroller
+     * that can move, and the page behind the dock scrolls (measured: 10 of 20 wheel steps
+     * scrolled the page 600 px at 1440 and 390). The platform cannot express \"contain
+     * across transactions\", so the run declines the wheel itself, on its own axis, only
+     * while it is a real scroller and only at the end the wheel pushes against. Mid-run
+     * wheels are untouched, so native momentum and the mandatory snap still own the glide.
+     */
+    function onWheel(event: WheelEvent): void {
+        const run = runEl.value;
+        if (!run || event.ctrlKey) return;
+        const vertical = orientation.value === \"vertical\";
+        const delta = vertical ? event.deltaY : event.deltaX;
+        if (delta === 0) return;
+        const pos = vertical ? run.scrollTop : run.scrollLeft;
+        const max = vertical
+            ? run.scrollHeight - run.clientHeight
+            : run.scrollWidth - run.clientWidth;
+        if (max <= 0) return;
+        // A wheel on the run's own axis takes it over from a glide: the glide stops and
+        // the platform owns the wheel's travel and its rest.
+        if (glideSeat) stopGlide();
+        if ((delta > 0 && pos >= max - 0.5) || (delta < 0 && pos <= 0.5)) event.preventDefault();
+    }
+
+    let mo: MutationObserver | null = null;
+    let posture: MutationObserver | null = null;
+    let firstFrame = 0;
+
+    function feedsRun(run: HTMLElement, record: MutationRecord): boolean {
+        if (record.type !== \"attributes\") return true;
+        if (record.attributeName === \"aria-current\" || record.attributeName === DOCK_SEAT_ATTR)
+            return true;
+        const target = record.target as HTMLElement;
+        return target.parentElement === run && !isDeclaredSeat(target);
+    }
+
+    let capsuleMo: MutationObserver | null = null;
+
+    /** The capsule region's keys and seat set: bound while it is rendered. */
+    function watchCapsule(region: HTMLElement | null, was: HTMLElement | null): void {
+        was?.removeEventListener(\"keydown\", onKeydown);
+        capsuleMo?.disconnect();
+        capsuleMo = null;
+        if (!region) return;
+        region.addEventListener(\"keydown\", onKeydown);
+        capsuleMo = new MutationObserver((records) => {
+            if (records.some((record) => feedsRun(region, record))) syncRoving();
+        });
+        capsuleMo.observe(region, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: [\"aria-current\", DOCK_SEAT_ATTR, \"aria-hidden\", \"tabindex\"],
+        });
+        syncRoving();
+    }
+
+    if (capsuleEl) watch(capsuleEl, watchCapsule, { flush: \"post\" });
+
+    onMounted(() => {
+        const run = runEl.value;
+        if (!run) return;
+        run.addEventListener(\"keydown\", onKeydown);
+        run.addEventListener(\"wheel\", onWheel, { passive: false });
+        run.addEventListener(\"click\", onActivate, { capture: true });
+        run.addEventListener(\"focusin\", onActivate, { capture: true });
+        run.addEventListener(\"touchstart\", onTouchStart, { passive: true });
+        run.addEventListener(\"touchend\", onTouchEnd, { passive: true });
+        run.addEventListener(\"touchcancel\", onTouchEnd, { passive: true });
+        syncRoving();
+        // The run's posture is its classes (GlassDock.vue): read after the patch that
+        // opens or folds the dock and its arm, before the frame paints.
+        posture = new MutationObserver(readPosture);
+        posture.observe(run, { attributes: true, attributeFilter: [\"class\"] });
+        // An open dock's first centring waits one frame, as the run's mark does, so the
+        // mount task forces no layout; the frame runs before the first paint.
+        firstFrame = requestAnimationFrame(() => {
+            firstFrame = 0;
+            readPosture();
+        });
+        // The seat set is consumer content: it changes when a route list changes, when a
+        // face swaps, when `aria-current` moves, when a child declares itself a seat, and
+        // when a direct child's `aria-hidden` or `tabindex` moves it into or out of the
+        // `FORM_SELECT` shape the toolbar claim waives. Re-derive the tab stop and the
+        // claim on those, and on nothing else: no scroll listener, no resize observer,
+        // because reach reads the seat's layout box when it fires and holds nothing
+        // between reaches. A `tabindex` record on a declared seat is the run's own write and
+        // one deeper in the tree is a seat's interior; neither feeds the claim, and
+        // reacting to the first would loop.
+        mo = new MutationObserver((records) => {
+            if (records.some((record) => feedsRun(run, record))) syncRoving();
+            if (records.some((record) => record.type === \"childList\" || record.attributeName === \"aria-current\")) {
+                followCurrent();
+            }
+        });
+        mo.observe(run, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: [\"aria-current\", DOCK_SEAT_ATTR, \"aria-hidden\", \"tabindex\"],
+        });
+    });
+
+    onUnmounted(() => {
+        const run = runEl.value;
+        run?.removeEventListener(\"keydown\", onKeydown);
+        run?.removeEventListener(\"wheel\", onWheel);
+        run?.removeEventListener(\"click\", onActivate, { capture: true });
+        run?.removeEventListener(\"focusin\", onActivate, { capture: true });
+        run?.removeEventListener(\"touchstart\", onTouchStart);
+        run?.removeEventListener(\"touchend\", onTouchEnd);
+        run?.removeEventListener(\"touchcancel\", onTouchEnd);
+        cancelAnimationFrame(firstFrame);
+        mo?.disconnect();
+        posture?.disconnect();
+        if (capsuleEl) watchCapsule(null, capsule());
+        stopGlide();
+    });
+
+    // A vertical dock and a horizontal one take different arrow pairs and different
+    // scroll axes; a dock that flips orientation re-derives its stop rather than keeping
+    // a tab order that now reads across the wrong axis.
+    watch(orientation, () => syncRoving());
+
+    return { reach, syncRoving, toolbar };
+}
+"
+
+ ❯ tests/components/custom/dock/g-dock-lattice.test.ts:442:20
+    440|         expect(js).toMatch(/el\.offsetLeft/);
+    441|         expect(js).toMatch(/seat\.offsetWidth/);
+    442|         expect(js).toMatch(/style\.scrollPaddingInlineStart/);
+       |                    ^
+    443|         expect(js).toMatch(/Math\.min\(Math\.max\(start - padding, 0\)…
+    444|         expect(js).not.toMatch(/getBoundingClientRect/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed | 43 passed (44)
+      Tests  3 failed | 445 passed | 1 expected fail | 1 skipped (450)
+   Start at  12:00:17
+   Duration  19.32s (transform 1.97s, setup 1.95s, import 10.14s, tests 10.46s, environment 9.00s)
+

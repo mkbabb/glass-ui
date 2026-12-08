@@ -1,0 +1,125 @@
+From 412fe623d283d32b04ed87388a85e136ac856d1b Mon Sep 17 00:00:00 2001
+From: menus <menus@local>
+Date: Sun, 6 Dec 2026 03:04:55 -0500
+Subject: [PATCH] G-RC1-4 (minor): CommandDialog re-emits and declares
+ leave-finished
+
+---
+ src/components/command/CommandDialog.vue      |  1 +
+ src/components/command/README.md              |  8 +++++
+ src/components/command/types.ts               |  2 ++
+ .../command.public-contracts.test-d.ts        |  2 ++
+ .../components/command/CommandDialog.test.ts  | 33 +++++++++++++++++++
+ 5 files changed, 46 insertions(+)
+ create mode 100644 src/components/command/README.md
+
+diff --git a/src/components/command/CommandDialog.vue b/src/components/command/CommandDialog.vue
+index 97d8592..25da26a 100644
+--- a/src/components/command/CommandDialog.vue
++++ b/src/components/command/CommandDialog.vue
+@@ -83,6 +83,7 @@ const commandProps = computed(() => ({
+             :surface="props.surface"
+             dismiss="deliberate"
+             class="command-dialog__content"
++            @leave-finished="emit('leaveFinished')"
+         >
+             <!-- No plate class here, and none inside `Command` either — DialogContent
+                  above IS the plate. The struck `command-dialog__command` hook never
+diff --git a/src/components/command/README.md b/src/components/command/README.md
+new file mode 100644
+index 0000000..a429c04
+--- /dev/null
++++ b/src/components/command/README.md
+@@ -0,0 +1,8 @@
++# Command
++
++`@mkbabb/glass-ui/command`: the palette. `Command` holds an input and a list of rows;
++`CommandDialog` puts it in a modal Dialog.
++
++## CommandDialog
++
++`leave-finished` fires once the dialog's exit has painted its last frame, once per close.
+diff --git a/src/components/command/types.ts b/src/components/command/types.ts
+index 038892e..9780a8a 100644
+--- a/src/components/command/types.ts
++++ b/src/components/command/types.ts
+@@ -29,6 +29,8 @@ export interface CommandDialogProps extends DialogProps {
+ export interface CommandDialogEmits {
+     "update:open": [value: boolean];
+     "update:modelValue": [value: ComboboxValue];
++    /** The dialog's exit has finished, once per close (the dialog's own `leave-finished`). */
++    leaveFinished: [];
+ }
+ 
+ export interface CommandListProps {
+diff --git a/tests/components/command.public-contracts.test-d.ts b/tests/components/command.public-contracts.test-d.ts
+index c71817f..b90b4b5 100644
+--- a/tests/components/command.public-contracts.test-d.ts
++++ b/tests/components/command.public-contracts.test-d.ts
+@@ -1,5 +1,6 @@
+ import type {
+     Command,
++    CommandDialogEmits,
+     CommandDialogProps,
+     CommandListProps,
+     CommandProps,
+@@ -23,6 +24,7 @@ const command = { modelValue: "open", open: true } satisfies CommandProps;
+ const multipleCommand = { multiple: true } satisfies CommandProps;
+ 
+ type CommandContracts = [
++    Assert<Equal<CommandDialogEmits["leaveFinished"], []>>,
+     Assert<Equal<CommandProps["modelValue"], ComboboxValue | undefined>>,
+     Assert<Has<"surface", CommandProps>>,
+     Assert<Lacks<"multiple", CommandProps>>,
+diff --git a/tests/components/command/CommandDialog.test.ts b/tests/components/command/CommandDialog.test.ts
+index a574155..db122e1 100644
+--- a/tests/components/command/CommandDialog.test.ts
++++ b/tests/components/command/CommandDialog.test.ts
+@@ -1,4 +1,5 @@
+ import { mount } from "@vue/test-utils";
++import { vi } from "vitest";
+ import { defineComponent, nextTick, ref, type ComponentPublicInstance } from "vue";
+ import { ComboboxRoot, DialogRoot } from "reka-ui";
+ import {
+@@ -99,6 +100,38 @@ describe("CommandDialog", () => {
+         wrapper.unmount();
+     });
+ 
++    it("says when its exit has finished, once per close", async () => {
++        const left = vi.fn();
++        const Host = defineComponent({
++            components: { CommandDialog, CommandInput, CommandItem, CommandList, DialogDescription, DialogTitle },
++            setup() {
++                return { open: ref(true), left };
++            },
++            template: `
++                <CommandDialog v-model:open="open" @leave-finished="left">
++                    <DialogTitle class="sr-only">Places</DialogTitle>
++                    <DialogDescription class="sr-only">Find a place.</DialogDescription>
++                    <CommandInput />
++                    <CommandList>
++                        <CommandItem value="wake">Wake County</CommandItem>
++                    </CommandList>
++                </CommandDialog>
++            `,
++        });
++        const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
++        // Unmounted however it ends, so a failure here does not fail the next test.
++        try {
++            await nextTick();
++            await new Promise((resolve) => setTimeout(resolve, 250));
++            (wrapper.vm as unknown as { open: boolean }).open = false;
++            await vi.waitFor(() => expect(left).toHaveBeenCalledTimes(1), { timeout: 3000 });
++            await new Promise((resolve) => setTimeout(resolve, 100));
++            expect(left).toHaveBeenCalledTimes(1);
++        } finally {
++            wrapper.unmount();
++        }
++    });
++
+     /* THE UNCONTROLLED ARM — the one the component always claimed to have and the
+      * one that could not open. `CommandDialogProps extends DialogProps`, so `open`
+      * / `modal` / `unmountOnHide` are bare optional booleans: Vue casts each
+-- 
+2.50.1 (Apple Git-155)
+

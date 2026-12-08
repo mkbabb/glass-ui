@@ -1,0 +1,1054 @@
+From 27a62069b63afd444d8575e13c4d31410e427219 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 09:09:21 -0500
+Subject: [PATCH] G-CH-1 (minor): Command filters and ranks its rows with the
+ library's matcher, ties in the host's order, matched letters marked
+
+---
+ .../stories/containers/_parts/CommandRows.vue |  50 +---
+ demo/stories/containers/command.stage.vue     |   4 +-
+ src/components/command/Command.vue            |   9 +-
+ src/components/command/CommandEmpty.vue       |  16 ++
+ src/components/command/CommandGroup.vue       |  10 +-
+ src/components/command/CommandInput.vue       |  11 +
+ src/components/command/CommandItem.vue        |  75 +++++-
+ src/components/command/README.md              |  40 +++
+ src/components/command/rank.ts                | 254 ++++++++++++++++++
+ src/components/command/styles.css             |   9 +
+ .../components/command/element-words.test.ts  |  83 ++++++
+ tests/components/command/ranked.test.ts       | 141 ++++++++++
+ .../components/command/shortcut-text.test.ts  |  85 ++++++
+ 13 files changed, 736 insertions(+), 51 deletions(-)
+ create mode 100644 src/components/command/rank.ts
+ create mode 100644 tests/components/command/element-words.test.ts
+ create mode 100644 tests/components/command/ranked.test.ts
+ create mode 100644 tests/components/command/shortcut-text.test.ts
+
+diff --git a/demo/stories/containers/_parts/CommandRows.vue b/demo/stories/containers/_parts/CommandRows.vue
+index cd3bc03..b34cafb 100644
+--- a/demo/stories/containers/_parts/CommandRows.vue
++++ b/demo/stories/containers/_parts/CommandRows.vue
+@@ -1,7 +1,7 @@
+ <script setup lang="ts">
+-// The palette's rows, ranked by where the query lands in each label (at its start, at
+-// a word's start, inside a word) and with the matched run marked.
+-import { computed, type Component } from "vue";
++// The palette's rows. Command ranks them by the query and marks the letters it matched;
++// the keys beside a label are not part of what the query finds.
++import type { Component } from "vue";
+ import {
+     FilePlus,
+     FolderOpen,
+@@ -15,7 +15,6 @@ import {
+ } from "@lucide/vue";
+ import { CommandEmpty, CommandItem, CommandShortcut } from "@glass/components/command";
+ 
+-const props = defineProps<{ query: string }>();
+ const emit = defineEmits<{ run: [id: string] }>();
+ 
+ interface Row {
+@@ -36,47 +35,13 @@ const ROWS: Row[] = [
+     { id: "general", label: "General settings", icon: Settings },
+     { id: "close", label: "Close tab", icon: X, keys: "⌘W" },
+ ];
+-
+-function rank(label: string, q: string): { score: number; at: number } | null {
+-    const at = label.toLowerCase().indexOf(q);
+-    if (at < 0) return null;
+-    const score = at === 0 ? 3 : label[at - 1] === " " ? 2 : 1;
+-    return { score, at };
+-}
+-
+-const shown = computed(() => {
+-    const q = props.query.trim().toLowerCase();
+-    if (!q) return ROWS.map((row) => ({ row, parts: [{ text: row.label, hit: false }] }));
+-    return ROWS.flatMap((row) => {
+-        const r = rank(row.label, q);
+-        if (!r) return [];
+-        const end = r.at + q.length;
+-        const parts = [
+-            { text: row.label.slice(0, r.at), hit: false },
+-            { text: row.label.slice(r.at, end), hit: true },
+-            { text: row.label.slice(end), hit: false },
+-        ].filter((p) => p.text);
+-        return [{ row, parts, score: r.score }];
+-    }).sort((a, b) => b.score - a.score || a.row.label.length - b.row.label.length);
+-});
+ </script>
+ 
+ <template>
+     <CommandEmpty>No commands match.</CommandEmpty>
+-    <CommandItem
+-        v-for="{ row, parts } in shown"
+-        :key="row.id"
+-        :value="row.id"
+-        :text-value="row.label"
+-        @select="emit('run', row.id)"
+-    >
++    <CommandItem v-for="row in ROWS" :key="row.id" :value="row.id" @select="emit('run', row.id)">
+         <component :is="row.icon" class="command-row-icon" aria-hidden="true" />
+-        <span>
+-            <template v-for="(p, i) in parts" :key="i">
+-                <mark v-if="p.hit" class="command-row-hit">{{ p.text }}</mark>
+-                <template v-else>{{ p.text }}</template>
+-            </template>
+-        </span>
++        <span>{{ row.label }}</span>
+         <CommandShortcut v-if="row.keys">{{ row.keys }}</CommandShortcut>
+     </CommandItem>
+ </template>
+@@ -87,9 +52,4 @@ const shown = computed(() => {
+     block-size: 1rem;
+     margin-inline-end: var(--sp-2);
+ }
+-.command-row-hit {
+-    color: inherit;
+-    background-color: color-mix(in srgb, var(--primary) 22%, transparent);
+-    border-radius: 0.2em;
+-}
+ </style>
+diff --git a/demo/stories/containers/command.stage.vue b/demo/stories/containers/command.stage.vue
+index cf13442..5b1b8e2 100644
+--- a/demo/stories/containers/command.stage.vue
++++ b/demo/stories/containers/command.stage.vue
+@@ -26,7 +26,7 @@ const dialogOpen = ref(false);
+                     aria-label="Search commands"
+                 />
+                 <CommandList class="command-stage-list">
+-                    <CommandRows :query="inlineQuery" />
++                    <CommandRows />
+                 </CommandList>
+             </Command>
+ 
+@@ -44,7 +44,7 @@ const dialogOpen = ref(false);
+                         aria-label="Search commands"
+                     />
+                     <CommandList>
+-                        <CommandRows :query="dialogQuery" @run="dialogOpen = false" />
++                        <CommandRows @run="dialogOpen = false" />
+                     </CommandList>
+                 </CommandDialog>
+             </div>
+diff --git a/src/components/command/Command.vue b/src/components/command/Command.vue
+index c6c44f4..606e89f 100644
+--- a/src/components/command/Command.vue
++++ b/src/components/command/Command.vue
+@@ -5,6 +5,7 @@ import { cn } from "../_shared/class-names";
+ import type { ComboboxValue } from "../_shared/selection";
+ import { isSelectionValue } from "../_shared/selection";
+ import type { CommandEmits, CommandProps } from "./types";
++import { CommandRankScope } from "./rank";
+ 
+ /* TWO REPAIRS, ONE SHAPE.
+  *
+@@ -40,6 +41,11 @@ const props = withDefaults(defineProps<CommandProps>(), {
+ const emit = defineEmits<CommandEmits>();
+ const attrs = useAttrs();
+ 
++/* A host that passes `ignore-filter` filters for itself; otherwise the palette filters
++ * and ranks with the library's matcher (`rank.ts`), and reka's own filter stays off. */
++const on = (value: unknown) => value !== undefined && value !== false && value !== "false";
++const hostFilters = computed(() => on(attrs["ignore-filter"]) || on(attrs.ignoreFilter));
++
+ /* `open` IS OMITTED WHEN UNSET, and it has to be omitted rather than bound to
+  * `undefined`. Reka declares `open` as a `Boolean` prop, and Vue's boolean-prop
+  * casting resolves an explicitly-bound `undefined` to `false` — so `:open="props
+@@ -58,6 +64,7 @@ const rootProps = computed(() => ({
+     resetSearchTermOnSelect: false,
+     resetSearchTermOnBlur: false,
+     ...attrs,
++    ignoreFilter: true,
+     modelValue: props.modelValue,
+     ...(props.open === undefined ? {} : { open: props.open }),
+     defaultOpen: props.defaultOpen,
+@@ -94,7 +101,7 @@ function updateModelValue(value: unknown): void {
+         @update:model-value="updateModelValue"
+         @update:open="emit('update:open', $event)"
+     >
+-        <slot />
++        <CommandRankScope :host-filters="hostFilters"><slot /></CommandRankScope>
+     </RekaComboboxRoot>
+ </template>
+ 
+diff --git a/src/components/command/CommandEmpty.vue b/src/components/command/CommandEmpty.vue
+index 4060c10..b170dae 100644
+--- a/src/components/command/CommandEmpty.vue
++++ b/src/components/command/CommandEmpty.vue
+@@ -4,16 +4,32 @@ import { ComboboxEmpty as RekaComboboxEmpty } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import { fixedHostAttrs } from "../_shared/primitive";
+ import type { ComboboxEmptyProps } from "../_shared/selection";
++import { useCommandRanker } from "./rank";
+ 
+ defineOptions({ name: "CommandEmpty", inheritAttrs: false });
+ 
+ const props = defineProps<ComboboxEmptyProps>();
+ const attrs = useAttrs();
+ const forwardedAttrs = computed(() => fixedHostAttrs(attrs));
++
++// Under the palette's own ranking every row stays registered with reka, so reka's count
++// cannot say "nothing matches"; the ranking says it.
++const ranker = useCommandRanker();
++const ranking = computed(() => !!ranker?.active.value);
+ </script>
+ 
+ <template>
++    <div
++        v-if="ranking"
++        v-show="ranker!.none.value"
++        v-bind="forwardedAttrs"
++        data-slot="command-empty"
++        :class="cn('command__empty', props.class)"
++    >
++        <slot />
++    </div>
+     <RekaComboboxEmpty
++        v-else
+         v-bind="forwardedAttrs"
+         data-slot="command-empty"
+         :class="cn('command__empty', props.class)"
+diff --git a/src/components/command/CommandGroup.vue b/src/components/command/CommandGroup.vue
+index 5716cba..1538a48 100644
+--- a/src/components/command/CommandGroup.vue
++++ b/src/components/command/CommandGroup.vue
+@@ -1,5 +1,5 @@
+ <script setup lang="ts">
+-import { computed, useAttrs } from "vue";
++import { computed, provide, useAttrs } from "vue";
+ import {
+     ComboboxGroup as RekaComboboxGroup,
+     ComboboxLabel as RekaComboboxLabel,
+@@ -7,16 +7,24 @@ import {
+ import { cn } from "../_shared/class-names";
+ import { fixedHostAttrs } from "../_shared/primitive";
+ import type { ComboboxGroupProps } from "../_shared/selection";
++import { COMMAND_GROUP, useCommandRanker } from "./rank";
+ 
+ defineOptions({ name: "CommandGroup", inheritAttrs: false });
+ 
+ const props = defineProps<ComboboxGroupProps>();
+ const attrs = useAttrs();
+ const forwardedAttrs = computed(() => fixedHostAttrs(attrs));
++
++// A group none of whose rows match the query is hidden with them.
++const ranker = useCommandRanker();
++const group = Symbol("command-group");
++provide(COMMAND_GROUP, group);
++const empty = computed(() => !!ranker?.query.value && ranker.matchedIn(group) === 0);
+ </script>
+ 
+ <template>
+     <RekaComboboxGroup
++        v-show="!empty"
+         v-bind="forwardedAttrs"
+         data-slot="command-group"
+         :class="cn('command__group', props.class)"
+diff --git a/src/components/command/CommandInput.vue b/src/components/command/CommandInput.vue
+index fbe645f..2cf6c97 100644
+--- a/src/components/command/CommandInput.vue
++++ b/src/components/command/CommandInput.vue
+@@ -9,6 +9,7 @@ import type {
+     ComboboxInputProps,
+ } from "../_shared/selection";
+ import { COMMAND_INPUT_REGISTER } from "./register";
++import { useCommandRanker } from "./rank";
+ 
+ defineOptions({ name: "CommandInput", inheritAttrs: false });
+ 
+@@ -29,6 +30,15 @@ const forwardedAttrs = computed(() => ({
+    it sits in has closed, those writes wait: the query clears when the exit has finished
+    and the input leaves with the plate, and a dialog reopened before then keeps the query
+    it had. */
++/* While the palette ranks a query its rows are drawn out of DOM order, so the arrow keys
++   walk them as drawn here, before reka's own walk of the DOM. */
++const ranker = useCommandRanker();
++function step(event: KeyboardEvent): void {
++    if (event.isComposing || !ranker?.step(event)) return;
++    event.preventDefault();
++    event.stopPropagation();
++}
++
+ const dialogRoot = injectDialogRootContext(null);
+ const leaving = computed(() => (dialogRoot ? !dialogRoot.open.value : false));
+ let held = false;
+@@ -48,6 +58,7 @@ onBeforeUnmount(() => {
+     <div
+         data-slot="command-input-wrapper"
+         :data-register="register"
++        @keydown.capture="step"
+         :class="
+             cn(
+                 'command__input-wrapper',
+diff --git a/src/components/command/CommandItem.vue b/src/components/command/CommandItem.vue
+index da05b9b..b89e634 100644
+--- a/src/components/command/CommandItem.vue
++++ b/src/components/command/CommandItem.vue
+@@ -1,9 +1,20 @@
+ <script setup lang="ts">
+-import { computed, useAttrs } from "vue";
++import {
++    type ComponentPublicInstance,
++    computed,
++    inject,
++    onBeforeUnmount,
++    onMounted,
++    onUpdated,
++    shallowRef,
++    useAttrs,
++    watch,
++} from "vue";
+ import { ComboboxItem as RekaComboboxItem } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import { rowClass } from "../_shared/menu/rowClass";
+ import { fixedHostAttrs } from "../_shared/primitive";
++import { COMMAND_GROUP, drawnText, markLetters, type RankedRow, useCommandRanker } from "./rank";
+ import type {
+     ComboboxItemEmits,
+     ComboboxItemProps,
+@@ -22,6 +33,64 @@ const emit = defineEmits<ComboboxItemEmits>();
+ const attrs = useAttrs();
+ const forwardedAttrs = computed(() => fixedHostAttrs(attrs));
+ 
++/* The row in the palette's ranking: matched against its `textValue`, or its drawn text
++ * (its text with any `CommandShortcut` left out). A row the query does not match is hidden
++ * and disabled (so reka's keys pass it), a match takes its place by score, and its matched
++ * letters are marked where they are drawn: wherever the matched text appears in the drawn
++ * text, so a `textValue` equal to the label marks as the label does. */
++const ranker = useCommandRanker();
++const itemRef = shallowRef<ComponentPublicInstance>();
++const row: RankedRow = {
++    el: shallowRef(),
++    text: shallowRef(props.textValue ?? ""),
++    group: inject(COMMAND_GROUP, null),
++};
++const drawn = shallowRef("");
++function read(): void {
++    const el = itemRef.value?.$el as HTMLElement | undefined;
++    row.el.value = el instanceof HTMLElement ? el : undefined;
++    drawn.value = row.el.value ? drawnText(row.el.value) : "";
++    row.text.value = props.textValue ?? drawn.value.trim();
++}
++const unregister = ranker?.register(row);
++onMounted(read);
++onUpdated(read);
++const match = computed(() => ranker?.match(row));
++const unmatched = computed(() => match.value === null);
++const rank = computed(() => ranker?.rank(row));
++
++/* Reka memoizes the row's vnode on its own filter state, which the palette's ranking does
++ * not touch, so the rank is written on the element, not passed as an attr. */
++watch(
++    [rank, row.el],
++    ([order, el]) => {
++        if (!el) return;
++        if (order) el.style.order = String(order);
++        else el.style.removeProperty("order");
++    },
++    { flush: "post" },
++);
++
++let unmark = () => {};
++watch(
++    [match, row.el, drawn],
++    ([m, el]) => {
++        unmark();
++        unmark = () => {};
++        // Marks land on the drawn text where the matched text sits in it; a `textValue`
++        // the row does not draw marks nothing.
++        if (!m || !el) return;
++        const at = drawn.value.indexOf(row.text.value);
++        if (at < 0) return;
++        unmark = markLetters(el, at === 0 ? m.matches : m.matches.map((i) => i + at));
++    },
++    { flush: "post" },
++);
++onBeforeUnmount(() => {
++    unmark();
++    unregister?.();
++});
++
+ type CommandSelectEvent = ComboboxItemEmits["select"][0];
+ 
+ function handleSelect(event: CommandSelectEvent) {
+@@ -38,10 +107,12 @@ function handleSelect(event: CommandSelectEvent) {
+ 
+ <template>
+     <RekaComboboxItem
++        v-show="!unmatched"
++        ref="itemRef"
+         v-bind="forwardedAttrs"
+         data-slot="command-item"
+         :value="props.value"
+-        :disabled="props.disabled"
++        :disabled="props.disabled || unmatched"
+         :text-value="props.textValue"
+         :class="cn('command__item', rowClass(), props.class)"
+         @select="handleSelect"
+diff --git a/src/components/command/README.md b/src/components/command/README.md
+index 3b685d1..5344789 100644
+--- a/src/components/command/README.md
++++ b/src/components/command/README.md
+@@ -3,6 +3,46 @@
+ `@mkbabb/glass-ui/command`: the palette. `Command` holds an input and a list of rows;
+ `CommandDialog` puts it in a modal Dialog.
+ 
++## Search
++
++Typing in `CommandInput` filters and ranks the rows with the library's fuzzy matcher:
++
++- A row matches when every word of the query is found in its text, letters in order,
++  ignoring case. A match must hold on to something: its first letter starts a word, or
++  its letters are one run. "wcpss" finds "Wake County Public School System"; letters
++  scattered from the middle of words find nothing.
++- From five letters on, one wrong letter is forgiven (a swapped pair, a wrong letter, one
++  too many), at half the score.
++- Matches are ordered by score, ties in the order you wrote the rows. A word typed from
++  its start outranks the same letters gathered from across the text, a whole word
++  outranks a word it begins ("wake" puts "Wake County" before "Wakefield"), and a shorter
++  text outranks a longer one.
++- A row that does not match is hidden and the arrow keys pass it; a `CommandGroup` with no
++  match hides; `CommandEmpty` shows when nothing matches.
++- The letters that matched are marked where they are drawn, with the CSS Custom Highlight
++  API (`::highlight(glass-command-match)`), so your row markup is never rewritten. An
++  engine without that API ranks and filters the same and marks nothing.
++
++A row is matched on its drawn text: its own text, with any `CommandShortcut` in it left
++out, so the keys beside a label are neither found nor marked. Where the text passes from
++one element into the next it reads a space, so a row drawn as a number and a name in two
++elements is two words and the name starts one (markup inside a word splits it the same
++way). Give it a `text-value` only
++where what it should be found by differs from what it draws. The marks land where the
++matched text appears in the drawn text, so a `text-value` that equals the label marks as
++the label does, and one the row does not draw marks nothing.
++
++Ranked rows take CSS `order` inside their group (or the list), so rows outside a group
++follow the groups while a query ranks them. The arrow keys, Home and End walk the rows
++as they are drawn.
++
++To filter for yourself (an async source, a server's ranking), pass `ignore-filter` to
++`Command`: every row you render shows as you wrote it. That is also the way to keep rows
++in your own order while a query filters them: filter them yourself.
++
++`fuzzyMatch(pattern, text)`, exported here and from the package root, is the matcher for
++one word against one text: `{ score, matches }` (the matched positions), or `null`.
++
+ ## CommandDialog
+ 
+ `scrim` sets how heavily the dialog dims the page (`"subtle"`, `"default"`,
+diff --git a/src/components/command/rank.ts b/src/components/command/rank.ts
+new file mode 100644
+index 0000000..21ceb98
+--- /dev/null
++++ b/src/components/command/rank.ts
+@@ -0,0 +1,254 @@
++import {
++    computed,
++    defineComponent,
++    inject,
++    nextTick,
++    provide,
++    shallowReactive,
++    watch,
++    type ComputedRef,
++    type InjectionKey,
++    type ShallowRef,
++} from "vue";
++import { injectComboboxRootContext, injectListboxRootContext } from "reka-ui";
++import { matchText } from "../../composables/search/match";
++
++/* THE PALETTE'S RANKING. Without a host filter, Command filters and ranks its own rows
++ * with the library's fuzzy matcher: a row that does not match the query is hidden and
++ * taken out of the keyboard's reach (hidden and disabled, so it stays registered with
++ * reka and keeps its place in the host's order); the rows that match are ordered by score
++ * with CSS `order`, ties in the host's order; and their matched letters are marked with
++ * the CSS Custom Highlight API, so the host's row markup is never rewritten. Reka's
++ * keyboard walks the DOM, so while a query ranks the rows the arrow keys walk them as
++ * they are drawn (`step`). A host that filters for itself (`ignore-filter`) gets none of
++ * this. */
++
++export interface RankedRow {
++    /** The row's element, once it has rendered. */
++    el: ShallowRef<HTMLElement | undefined>;
++    /** The text the query is matched against. */
++    text: ShallowRef<string>;
++    /** The group it sits in, or null outside a group. */
++    group: symbol | null;
++}
++
++export interface RowMatch {
++    score: number;
++    matches: number[];
++}
++
++export interface CommandRanker {
++    /** Whether Command ranks at all (no host filter). */
++    active: ComputedRef<boolean>;
++    /** The trimmed query while ranking, else "". */
++    query: ComputedRef<string>;
++    register(row: RankedRow): () => void;
++    /** The row's match, null when it does not match; undefined while no query ranks. */
++    match(row: RankedRow): RowMatch | null | undefined;
++    /** The row's place among the matches (1 is first); undefined while no query ranks. */
++    rank(row: RankedRow): number | undefined;
++    /** How many rows of a group match. */
++    matchedIn(group: symbol): number;
++    /** Whether nothing shows: no row matches the query, or there are no rows. */
++    none: ComputedRef<boolean>;
++    /** Moves the highlight one step through the rows as drawn; true when it handled the key. */
++    step(event: KeyboardEvent): boolean;
++}
++
++const COMMAND_RANKER: InjectionKey<CommandRanker> = Symbol("command-ranker");
++export const COMMAND_GROUP: InjectionKey<symbol> = Symbol("command-group");
++
++function hostOrder(a: RankedRow, b: RankedRow): number {
++    const x = a.el.value;
++    const y = b.el.value;
++    if (!x || !y || x === y) return 0;
++    return x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
++}
++
++/** The rows a key can reach, in the order they are drawn. */
++function drawn(rows: Iterable<RankedRow>): HTMLElement[] {
++    const out: { el: HTMLElement; top: number; left: number }[] = [];
++    for (const row of rows) {
++        const el = row.el.value;
++        if (!el || !el.isConnected || el.dataset.disabled === "") continue;
++        const box = el.getBoundingClientRect();
++        out.push({ el, top: box.top, left: box.left });
++    }
++    out.sort((a, b) => a.top - b.top || a.left - b.left);
++    return out.map((r) => r.el);
++}
++
++const STEPS = new Set(["ArrowDown", "ArrowUp", "Home", "End", "PageDown", "PageUp"]);
++
++function createRanker(hostFilters: () => boolean): CommandRanker {
++    const root = injectComboboxRootContext();
++    const listbox = injectListboxRootContext();
++    const rows = shallowReactive(new Set<RankedRow>());
++
++    const active = computed(() => !hostFilters());
++    const query = computed(() => (active.value ? root.filterSearch.value.trim() : ""));
++
++    const matches = computed(() => {
++        const out = new Map<RankedRow, RowMatch | null>();
++        const q = query.value;
++        if (!q) return out;
++        for (const row of rows) out.set(row, matchText(q, row.text.value));
++        return out;
++    });
++
++    const ranks = computed(() => {
++        const out = new Map<RankedRow, number>();
++        if (!query.value) return out;
++        const found = [...rows].filter((row) => matches.value.get(row));
++        found.sort(
++            (a, b) => matches.value.get(b)!.score - matches.value.get(a)!.score || hostOrder(a, b),
++        );
++        found.forEach((row, i) => out.set(row, i + 1));
++        return out;
++    });
++
++    const perGroup = computed(() => {
++        const out = new Map<symbol, number>();
++        for (const row of ranks.value.keys()) {
++            if (row.group) out.set(row.group, (out.get(row.group) ?? 0) + 1);
++        }
++        return out;
++    });
++
++    function step(event: KeyboardEvent): boolean {
++        if (!query.value || !root.open.value || !STEPS.has(event.key)) return false;
++        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return false;
++        const list = drawn(ranks.value.keys());
++        if (list.length === 0) return true;
++        const at = list.indexOf(listbox.highlightedElement.value as HTMLElement);
++        const last = list.length - 1;
++        const to =
++            event.key === "Home" || event.key === "PageUp"
++                ? 0
++                : event.key === "End" || event.key === "PageDown"
++                  ? last
++                  : event.key === "ArrowDown"
++                    ? at < 0
++                        ? 0
++                        : Math.min(at + 1, last)
++                    : at < 0
++                      ? last
++                      : Math.max(at - 1, 0);
++        listbox.changeHighlight(list[to]);
++        return true;
++    }
++
++    // A new query highlights the first row as drawn, as reka's own filter does.
++    watch(query, () => {
++        void nextTick(() => {
++            if (!root.open.value) return;
++            const first = drawn(query.value ? ranks.value.keys() : rows)[0];
++            if (first) listbox.changeHighlight(first);
++        });
++    });
++
++    return {
++        active,
++        query,
++        register(row) {
++            rows.add(row);
++            return () => rows.delete(row);
++        },
++        match: (row) => (query.value ? (matches.value.get(row) ?? null) : undefined),
++        rank: (row) => ranks.value.get(row),
++        matchedIn: (group) => perGroup.value.get(group) ?? 0,
++        none: computed(() => (query.value ? ranks.value.size === 0 : rows.size === 0)),
++        step,
++    };
++}
++
++/** Provides the ranking to everything inside the palette's root. */
++export const CommandRankScope = defineComponent({
++    name: "CommandRankScope",
++    props: { hostFilters: { type: Boolean, default: false } },
++    setup(props, { slots }) {
++        const ranker = createRanker(() => props.hostFilters);
++        provide(COMMAND_RANKER, ranker);
++        return () => slots.default?.();
++    },
++});
++
++export function useCommandRanker(): CommandRanker | null {
++    return inject(COMMAND_RANKER, null);
++}
++
++/* THE MARKS. One highlight for every palette on the page; a row adds its ranges and takes
++ * them back. Engines without the Highlight API rank and filter the same and mark nothing. */
++const MARK = "glass-command-match";
++let marks: Highlight | null = null;
++
++function markSet(): Highlight | null {
++    if (marks) return marks;
++    if (typeof CSS === "undefined" || !("highlights" in CSS) || typeof Highlight === "undefined") {
++        return null;
++    }
++    marks = new Highlight();
++    CSS.highlights.set(MARK, marks);
++    return marks;
++}
++
++/* A row's drawn text is its text with the shortcut left out: the keys beside a label are
++ * not part of what the query finds, nor of what it marks. Where the text passes from one
++ * element into another it reads a space, as a row drawn as a number and a name in two
++ * spans reads as two words, so the name still starts a word. */
++const SHORTCUT = '[data-slot="command-shortcut"]';
++
++/** Each text node of the row with its offset in the drawn text. */
++function* textRuns(el: HTMLElement): Generator<[Text, number]> {
++    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
++        acceptNode(node) {
++            const keys = node.parentElement?.closest(SHORTCUT);
++            return keys && el.contains(keys) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
++        },
++    });
++    let offset = 0;
++    let last: Text | null = null;
++    for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
++        if (
++            last &&
++            node.parentElement !== last.parentElement &&
++            /\S$/.test(last.data) &&
++            /^\S/.test(node.data)
++        ) {
++            offset += 1;
++        }
++        yield [node, offset];
++        offset += node.data.length;
++        if (node.data) last = node;
++    }
++}
++
++/** The row's drawn text, its shortcut left out and a space between its elements' text. */
++export function drawnText(el: HTMLElement): string {
++    let out = "";
++    for (const [node, at] of textRuns(el)) out += " ".repeat(at - out.length) + node.data;
++    return out;
++}
++
++/** Marks `indices` (positions in `drawnText(el)`) and returns a function that unmarks them. */
++export function markLetters(el: HTMLElement, indices: number[]): () => void {
++    const set = markSet();
++    if (!set || indices.length === 0) return () => {};
++    const ranges: Range[] = [];
++    const wanted = new Set(indices);
++    for (const [node, offset] of textRuns(el)) {
++        const text = node.data;
++        for (let i = 0; i < text.length; i++) {
++            if (!wanted.has(offset + i)) continue;
++            const range = new Range();
++            range.setStart(node, i);
++            range.setEnd(node, i + 1);
++            ranges.push(range);
++        }
++    }
++    for (const range of ranges) set.add(range);
++    return () => {
++        for (const range of ranges) set.delete(range);
++    };
++}
++
+diff --git a/src/components/command/styles.css b/src/components/command/styles.css
+index 0d0ee75..7114903 100644
+--- a/src/components/command/styles.css
++++ b/src/components/command/styles.css
+@@ -192,6 +192,9 @@
+         overflow: hidden;
+         padding: 0.25rem;
+         color: var(--foreground);
++        /* A column, so a ranked row's `order` places it among its group's rows. */
++        display: flex;
++        flex-direction: column;
+     }
+ 
+     .command__group-label {
+@@ -201,6 +204,12 @@
+         font-weight: 500;
+     }
+ 
++    /* The letters a query matched, marked where they are drawn (`rank.ts`). */
++    ::highlight(glass-command-match) {
++        color: var(--foreground);
++        background-color: color-mix(in oklab, var(--foreground) 16%, transparent);
++    }
++
+     /* `.command__item` carries NO geometry: the row register is `rowClass()`
+        (_shared/menu/rowClass.ts), the same one SelectItem reads. What survives here is
+        the dialog scale-up hook and the disabled arm's pointer treatment — and even the
+diff --git a/tests/components/command/element-words.test.ts b/tests/components/command/element-words.test.ts
+new file mode 100644
+index 0000000..81f9607
+--- /dev/null
++++ b/tests/components/command/element-words.test.ts
+@@ -0,0 +1,83 @@
++// Where a row's text passes from one element into another it reads a space: a row drawn
++// as a number and a name in two spans is matched as two words, so the name starts a word
++// and the number is a whole word, and the marks land on the letters as drawn.
++import { mount } from "@vue/test-utils";
++import { afterEach, beforeAll, describe, expect, it } from "vitest";
++import { defineComponent, nextTick, ref } from "vue";
++import { Command, CommandInput, CommandItem, CommandList } from "@glass/components/command";
++
++const highlights = new Map<string, Set<Range>>();
++beforeAll(() => {
++    (globalThis as { Highlight?: unknown }).Highlight = class extends Set<Range> {};
++    if (typeof CSS === "undefined") (globalThis as { CSS?: unknown }).CSS = {};
++    (CSS as unknown as { highlights: Map<string, Set<Range>> }).highlights = highlights;
++});
++
++const mounted: { unmount(): void }[] = [];
++afterEach(() => {
++    for (const wrapper of mounted.splice(0)) wrapper.unmount();
++    document.body.innerHTML = "";
++});
++
++const NAMES = ["Al-Faatiha", "Al-Baqara", "Aal-i-Imraan", "An-Nisaa", "Al-Maaida"];
++const MORE: [number, string][] = [[31, "Luqman"], [50, "Qaaf"], [52, "At-Tur"], [53, "An-Najm"]];
++
++const Rows = defineComponent({
++    components: { Command, CommandInput, CommandItem, CommandList },
++    setup: () => ({
++        query: ref(""),
++        rows: [...NAMES.map((name, i): [number, string] => [i + 1, name]), ...MORE],
++    }),
++    template: `
++        <Command>
++            <CommandInput v-model="query" />
++            <CommandList>
++                <CommandItem v-for="[n, name] in rows" :key="n" :value="n">
++                    <span>{{ n }}</span>
++                    <span>{{ name }}</span>
++                </CommandItem>
++            </CommandList>
++        </Command>`,
++});
++
++async function typed(text: string) {
++    const wrapper = mount(Rows, { attachTo: document.body });
++    mounted.push(wrapper);
++    await nextTick();
++    await wrapper.find("input").setValue(text);
++    await nextTick();
++    await nextTick();
++}
++
++/** The shown rows by rank, as "number name". */
++const ranked = () =>
++    [...document.querySelectorAll<HTMLElement>('[data-slot="command-item"]')]
++        .filter((el) => el.style.display !== "none")
++        .sort((a, b) => Number(a.style.order) - Number(b.style.order))
++        .map((el) => [...el.children].map((c) => c.textContent).join(" "));
++
++describe("a row drawn in several elements", () => {
++    it("matches a name after a number as a word's start", async () => {
++        await typed("an");
++        const order = ranked();
++        expect(order[0]).toBe("4 An-Nisaa");
++        expect(order.indexOf("4 An-Nisaa")).toBeLessThan(order.indexOf("31 Luqman"));
++    });
++
++    it("matches a number as a whole word", async () => {
++        await typed("5");
++        expect(ranked()[0]).toBe("5 Al-Maaida");
++    });
++
++    it("marks the letters where they are drawn", async () => {
++        await typed("an");
++        const row = [...document.querySelectorAll('[data-slot="command-item"]')].find((el) =>
++            el.textContent?.includes("An-Nisaa"),
++        )!;
++        const ranges = [...(highlights.get("glass-command-match") ?? [])].filter((r) =>
++            row.contains(r.startContainer),
++        );
++        expect(ranges.map((r) => r.toString()).join("")).toBe("An");
++        expect(ranges.every((r) => r.startContainer.textContent === "An-Nisaa")).toBe(true);
++    });
++});
+diff --git a/tests/components/command/ranked.test.ts b/tests/components/command/ranked.test.ts
+new file mode 100644
+index 0000000..990965c
+--- /dev/null
++++ b/tests/components/command/ranked.test.ts
+@@ -0,0 +1,141 @@
++// Command filters and ranks its own rows with the library's matcher: rows that do not
++// match are hidden and out of the keyboard's reach, matches take their place by score
++// (ties in the host's order), a group with no match hides, and the empty row says so.
++// A host that passes `ignore-filter` keeps every row as it wrote it.
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it } from "vitest";
++import { defineComponent, nextTick, ref } from "vue";
++import {
++    Command,
++    CommandEmpty,
++    CommandGroup,
++    CommandInput,
++    CommandItem,
++    CommandList,
++} from "@glass/components/command";
++
++afterEach(() => {
++    document.body.innerHTML = "";
++});
++
++const PLACES = [
++    "Durham Public Schools",
++    "Wake Forest Charter Academy",
++    "Wake County Public School System",
++    "Wakefield Elementary",
++];
++
++function host(rootAttrs = "") {
++    return defineComponent({
++        components: { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList },
++        setup: () => ({ query: ref(""), places: PLACES }),
++        template: `
++            <Command ${rootAttrs}>
++                <CommandInput v-model="query" />
++                <CommandList>
++                    <CommandEmpty>No match</CommandEmpty>
++                    <CommandGroup heading="Places">
++                        <CommandItem v-for="p in places" :key="p" :value="p">{{ p }}</CommandItem>
++                    </CommandGroup>
++                    <CommandGroup heading="Terms">
++                        <CommandItem value="ada">Average daily attendance</CommandItem>
++                    </CommandGroup>
++                </CommandList>
++            </Command>
++        `,
++    });
++}
++
++async function type(wrapper: ReturnType<typeof mount>, text: string) {
++    await wrapper.find("input").setValue(text);
++    await nextTick();
++    await nextTick();
++}
++
++const shown = () =>
++    [...document.querySelectorAll<HTMLElement>('[data-slot="command-item"]')].filter(
++        (el) => el.style.display !== "none",
++    );
++const order = (el: HTMLElement) => Number(el.style.order || 0);
++
++describe("Command's own ranking", () => {
++    it("hides what does not match and takes it out of the keyboard's reach", async () => {
++        const wrapper = mount(host(), { attachTo: document.body });
++        await nextTick();
++        await type(wrapper, "wake");
++        const names = shown().map((el) => el.textContent?.trim());
++        expect(names).not.toContain("Durham Public Schools");
++        const durham = [...document.querySelectorAll<HTMLElement>('[data-slot="command-item"]')].find(
++            (el) => el.textContent?.includes("Durham"),
++        )!;
++        expect(durham.style.display).toBe("none");
++        expect(durham.dataset.disabled).toBe("");
++        wrapper.unmount();
++    });
++
++    it("orders the matches by score, ties in the host's order", async () => {
++        const wrapper = mount(host(), { attachTo: document.body });
++        await nextTick();
++        await type(wrapper, "wcpss");
++        expect(shown().map((el) => el.textContent?.trim())).toEqual([
++            "Wake County Public School System",
++        ]);
++        await type(wrapper, "wake");
++        const ranked = shown().sort((a, b) => order(a) - order(b));
++        expect(ranked.every((el) => order(el) >= 1)).toBe(true);
++        expect(ranked).toHaveLength(3);
++        wrapper.unmount();
++    });
++
++    it("keeps the host's order between equal scores", async () => {
++        const Tied = defineComponent({
++            components: { Command, CommandInput, CommandItem, CommandList },
++            setup: () => ({ query: ref("") }),
++            template: `
++                <Command>
++                    <CommandInput v-model="query" />
++                    <CommandList>
++                        <CommandItem value="t">Alpha Two</CommandItem>
++                        <CommandItem value="o">Alpha One</CommandItem>
++                        <CommandItem value="b">Beta Alpha</CommandItem>
++                    </CommandList>
++                </Command>`,
++        });
++        const wrapper = mount(Tied, { attachTo: document.body });
++        await nextTick();
++        await type(wrapper, "alpha");
++        const ranked = shown().sort((a, b) => order(a) - order(b));
++        expect(ranked.map((el) => el.textContent?.trim())).toEqual([
++            "Alpha Two",
++            "Alpha One",
++            "Beta Alpha",
++        ]);
++        wrapper.unmount();
++    });
++
++    it("hides a group none of whose rows match, and says when nothing does", async () => {
++        const wrapper = mount(host(), { attachTo: document.body });
++        await nextTick();
++        await type(wrapper, "wake");
++        const groups = [...document.querySelectorAll<HTMLElement>('[data-slot="command-group"]')];
++        expect(groups[0]!.style.display).not.toBe("none");
++        expect(groups[1]!.style.display).toBe("none");
++        const empty = document.querySelector<HTMLElement>('[data-slot="command-empty"]')!;
++        expect(empty.style.display).toBe("none");
++        await type(wrapper, "zzzz");
++        expect(empty.style.display).not.toBe("none");
++        await type(wrapper, "");
++        expect(shown()).toHaveLength(5);
++        expect(shown().every((el) => !el.style.order)).toBe(true);
++        wrapper.unmount();
++    });
++
++    it("leaves every row to a host that filters for itself", async () => {
++        const wrapper = mount(host("ignore-filter"), { attachTo: document.body });
++        await nextTick();
++        await type(wrapper, "wake");
++        expect(shown()).toHaveLength(5);
++        expect(shown().every((el) => !el.style.order)).toBe(true);
++        wrapper.unmount();
++    });
++});
+diff --git a/tests/components/command/shortcut-text.test.ts b/tests/components/command/shortcut-text.test.ts
+new file mode 100644
+index 0000000..780e719
+--- /dev/null
++++ b/tests/components/command/shortcut-text.test.ts
+@@ -0,0 +1,85 @@
++// A row's shortcut is not part of what the query finds, nor of what it marks: the row is
++// matched and marked on its drawn text with the `CommandShortcut` left out, and a
++// `textValue` equal to the label marks as the label does.
++import { mount } from "@vue/test-utils";
++import { afterEach, beforeAll, describe, expect, it } from "vitest";
++import { defineComponent, nextTick, ref } from "vue";
++import {
++    Command,
++    CommandInput,
++    CommandItem,
++    CommandList,
++    CommandShortcut,
++} from "@glass/components/command";
++
++// The marks go through the CSS Custom Highlight API; the test window has none, so a set
++// of ranges stands in for it.
++const highlights = new Map<string, Set<Range>>();
++beforeAll(() => {
++    (globalThis as { Highlight?: unknown }).Highlight = class extends Set<Range> {};
++    if (typeof CSS === "undefined") (globalThis as { CSS?: unknown }).CSS = {};
++    (CSS as unknown as { highlights: Map<string, Set<Range>> }).highlights = highlights;
++});
++
++const mounted: { unmount(): void }[] = [];
++afterEach(() => {
++    for (const wrapper of mounted.splice(0)) wrapper.unmount();
++    document.body.innerHTML = "";
++});
++
++const Rows = defineComponent({
++    components: { Command, CommandInput, CommandItem, CommandList, CommandShortcut },
++    setup: () => ({ query: ref("") }),
++    template: `
++        <Command>
++            <CommandInput v-model="query" />
++            <CommandList>
++                <CommandItem value="search"><span>Search everywhere</span><CommandShortcut>⌘K</CommandShortcut></CommandItem>
++                <CommandItem value="account" text-value="Account settings"><span>Account settings</span><CommandShortcut>⌘,</CommandShortcut></CommandItem>
++                <CommandItem value="general">General settings</CommandItem>
++            </CommandList>
++        </Command>`,
++});
++
++async function open() {
++    const wrapper = mount(Rows, { attachTo: document.body });
++    mounted.push(wrapper);
++    await nextTick();
++    return wrapper;
++}
++
++async function type(wrapper: ReturnType<typeof mount>, text: string) {
++    await wrapper.find("input").setValue(text);
++    await nextTick();
++    await nextTick();
++}
++
++const row = (value: string) =>
++    [...document.querySelectorAll<HTMLElement>('[data-slot="command-item"]')].find((el) =>
++        el.textContent?.includes(value),
++    )!;
++const marked = () =>
++    [...(highlights.get("glass-command-match") ?? [])].map((range) => ({
++        row: range.startContainer.parentElement?.closest('[data-slot="command-item"]')
++            ?.textContent,
++        letter: range.toString(),
++    }));
++
++describe("a row's shortcut", () => {
++    it("is not part of the text the query finds", async () => {
++        const wrapper = await open();
++        await type(wrapper, "k");
++        expect(row("Search everywhere").style.display).toBe("none");
++    });
++
++    it("leaves the marks on the label, with or without a textValue", async () => {
++        const wrapper = await open();
++        await type(wrapper, "set");
++        const letters = marked();
++        const byRow = (name: string) =>
++            letters.filter((m) => m.row?.startsWith(name)).map((m) => m.letter).join("");
++        expect(byRow("Account settings")).toBe("set");
++        expect(byRow("General settings")).toBe("set");
++        expect(letters.some((m) => m.letter === "⌘" || m.letter === ",")).toBe(false);
++    });
++});
+-- 
+2.50.1 (Apple Git-155)
+

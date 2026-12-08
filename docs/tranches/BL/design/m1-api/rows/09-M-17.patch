@@ -1,0 +1,194 @@
+From 7ee9512f71560fa88a93eca4c9baabb447d4f08a Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 08:44:25 -0500
+Subject: [PATCH] M-17 (minor): Card's corner="room", the room's 24 px corner,
+ published on the radius relay
+
+---
+ DESIGN.md                                 |  2 +-
+ src/components/card/Card.vue              |  9 ++++++
+ src/components/card/README.md             | 15 ++++++++-
+ src/components/card/index.ts              |  2 +-
+ src/components/card/styles.css            |  9 ++++++
+ src/index.ts                              |  1 +
+ src/styles/theme/radius.css               |  2 ++
+ tests/components/card/card-corner.test.ts | 37 +++++++++++++++++++++++
+ 8 files changed, 74 insertions(+), 3 deletions(-)
+ create mode 100644 tests/components/card/card-corner.test.ts
+
+diff --git a/DESIGN.md b/DESIGN.md
+index 3ca0a20..7fefd27 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -370,7 +370,7 @@ this table must agree). Five classes: **primitive** (the numeric ladder), **sema
+ | `--radius-lg`   | var(--radius)   | 10 px      | Interactive alias of base     |
+ | `--radius-xl`   | 12px     | 12 px             | Panel rung                    |
+ | `--radius-2xl`  | 1rem     | 16 px             | Large-card rung               |
+-| `--radius-3xl`  | 1.5rem   | 24 px             | Big-dock/sheet rung           |
++| `--radius-3xl`  | 1.5rem   | 24 px             | The room: Dialog, Sheet, a Card with `corner="room"`, the big dock |
+ | `--radius-pill` | 1rem     | 16 px             | Pill rung: a stadium up to 32 px tall, a 16 px corner above (U/B7) |
+ | `--radius-circle` | 50%    | circle            | Icons, dots, thumbs, avatars (U/B7) |
+ | `--radius-stadium` | unbounded | stadium        | Round ends at any width, a circle on a square box |
+diff --git a/src/components/card/Card.vue b/src/components/card/Card.vue
+index 5c3d3ae..0368085 100644
+--- a/src/components/card/Card.vue
++++ b/src/components/card/Card.vue
+@@ -6,6 +6,8 @@ import Surface, { type SurfaceProps } from "../surface/Surface.vue";
+ defineOptions({ inheritAttrs: false });
+ 
+ export type CardSize = "sm" | "md";
++/** A Card's corner: the page card's 16 px, or the room's 24 px that a Dialog and a Sheet have. */
++export type CardCorner = "card" | "room";
+ 
+ /**
+  * A semantic content group. Material concerns are forwarded to Surface; the card
+@@ -35,6 +37,12 @@ export interface CardProps extends SurfaceProps {
+     shadow?: boolean;
+     /** Presence makes the card an option: role, tabindex, aria-selected, states. */
+     selected?: boolean;
++    /**
++     * `"room"` gives a card that floats over the page (a tray, a panel over a canvas) the
++     * room's corner, 24 px, as a Dialog and a Sheet have. Default `"card"`, 16 px. The
++     * corner only: the material stays `tier`'s.
++     */
++    corner?: CardCorner;
+ }
+ 
+ const props = withDefaults(defineProps<CardProps>(), {
+@@ -63,6 +71,7 @@ const selectable = computed(() => props.selected !== undefined);
+         :as="as"
+         :data-shadow="shadow || undefined"
+         :data-size="size"
++        :data-corner="corner === 'room' ? 'room' : undefined"
+         :data-selected="selected ? 'true' : undefined"
+         :role="selectable ? 'option' : undefined"
+         :tabindex="selectable ? 0 : undefined"
+diff --git a/src/components/card/README.md b/src/components/card/README.md
+index bf0cd52..af574ee 100644
+--- a/src/components/card/README.md
++++ b/src/components/card/README.md
+@@ -16,9 +16,22 @@ The default plate (`glass-resting`, like `glass-wash`, `glass-quiet` and `glass-
+ `contain: paint`. That clips the Card's children and pseudo-elements to its rounded padding
+ box, and leaves the Card's own border, `border-image` and shadow unclipped. So a frame drawn
+ by `border-image-outset` on the Card itself draws outward, and one drawn by a child is cut
+-at the Card's edge. The `floating` and `overlay` plates do not clip.
++at the Card's edge. The `tier="floating"` and `tier="overlay"` plates do not clip.
+ 
+ ## The title's size
+ 
+ `CardTitle` reads `--type-card-title`, √φ above the body (`calc(var(--type-body) * 1.272)`,
+ about 24 px at 1440). Set it on `:root` for every Card, or on one Card for its title alone.
++
++## The room's corner
++
++A Card that floats over the page, such as a tray at the screen's foot or a panel over a
++canvas, sets `corner="room"`. Its corner is then 24 px (`--radius-3xl`), the corner a Dialog
++and a Sheet have. The Card publishes it as `--radius-ctx`, with its padding as
++`--radius-inset`, so whatever reads that pair inside it follows. `corner` sets the corner
++only: the plate's material is still `tier`'s, so `tier="floating"` and `corner="room"` are
++two choices, and a Card may take either or both.
++
++```vue
++<Card corner="room" tier="floating" size="sm">…</Card>
++```
+diff --git a/src/components/card/index.ts b/src/components/card/index.ts
+index 242c27e..02a3037 100644
+--- a/src/components/card/index.ts
++++ b/src/components/card/index.ts
+@@ -1,4 +1,4 @@
+-export { default as Card, type CardProps, type CardSize } from "./Card.vue";
++export { default as Card, type CardCorner, type CardProps, type CardSize } from "./Card.vue";
+ export { default as CardHeader } from "./CardHeader.vue";
+ export { default as CardTitle } from "./CardTitle.vue";
+ export { default as CardDescription } from "./CardDescription.vue";
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index 51f1e76..fe32034 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -40,6 +40,15 @@
+         color: var(--card-foreground);
+     }
+ 
++    /* The room's corner, the rung Dialog and Sheet read (theme/radius.css). It is
++       published on the relay, as the Dialog publishes its own, so the plate's clip and a
++       nested surface that derives its corner from `--radius-ctx` follow it. */
++    .card[data-corner="room"] {
++        --radius-ctx: var(--radius-3xl); /* 24 */
++        --radius-inset: var(--card-pad);
++        border-radius: var(--radius-ctx);
++    }
++
+     .card[data-size="sm"] {
+         --card-pad: var(--space-atom); /* 8 */
+         --card-gap: var(--space-residue); /* 4 */
+diff --git a/src/index.ts b/src/index.ts
+index ac93d94..75240d0 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -121,6 +121,7 @@ export {
+     CardFooter,
+     CardHeader,
+     CardTitle,
++    type CardCorner,
+     type CardProps,
+     type CardSize,
+ } from "./components/card";
+diff --git a/src/styles/theme/radius.css b/src/styles/theme/radius.css
+index e4ef04b..8e9ab21 100644
+--- a/src/styles/theme/radius.css
++++ b/src/styles/theme/radius.css
+@@ -42,6 +42,8 @@
+                                                                           still binds card and its
+                                                                           re-point is the batched
+                                                                           roster cut's
++   ─ card corner="room"           --radius-3xl      24px     round       a card over the page is
++                                                                          a room, as a dialog is
+    ─ panel / configurator          --radius-panel    12px     squircle    group box, not a pill
+    ─ dock shape="rounded"          --radius-card     16px     round       a plate silhouette; a
+                                                                           ROLE bind, not a rung
+diff --git a/tests/components/card/card-corner.test.ts b/tests/components/card/card-corner.test.ts
+new file mode 100644
+index 0000000..411e923
+--- /dev/null
++++ b/tests/components/card/card-corner.test.ts
+@@ -0,0 +1,37 @@
++// `corner="room"`: a Card over the page takes the room's corner, 24 px, on the radius relay.
++import { mount } from "@vue/test-utils";
++import { readFileSync } from "node:fs";
++import { resolve } from "node:path";
++import postcss from "postcss";
++import { describe, expect, it } from "vitest";
++import { Card } from "@glass/components/card";
++
++const decls = (selector: string): Record<string, string> => {
++    const out: Record<string, string> = {};
++    postcss
++        .parse(readFileSync(resolve(__dirname, "../../../src/components/card/styles.css"), "utf8"))
++        .walkRules((rule) => {
++            if (rule.selector === selector) rule.walkDecls((d) => void (out[d.prop] = d.value));
++        });
++    return out;
++};
++
++describe("Card corner", () => {
++    it("stamps data-corner only for the room, and keeps its tier", () => {
++        expect(mount(Card).attributes("data-corner")).toBeUndefined();
++        expect(mount(Card, { props: { corner: "card" } }).attributes("data-corner")).toBeUndefined();
++        const room = mount(Card, { props: { corner: "room", tier: "floating" } });
++        expect(room.attributes("data-corner")).toBe("room");
++        expect(room.classes()).toEqual(expect.arrayContaining(["card", "glass-floating"]));
++        expect(mount(Card, { props: { corner: "room" } }).classes()).toContain("glass-resting");
++    });
++
++    it("publishes the room's corner on the relay and draws its own from it", () => {
++        expect(decls(".card")["border-radius"]).toBe("var(--radius-card)");
++        expect(decls('.card[data-corner="room"]')).toEqual({
++            "--radius-ctx": "var(--radius-3xl)",
++            "--radius-inset": "var(--card-pad)",
++            "border-radius": "var(--radius-ctx)",
++        });
++    });
++});
+-- 
+2.50.1 (Apple Git-155)
+

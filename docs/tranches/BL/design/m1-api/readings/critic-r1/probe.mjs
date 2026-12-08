@@ -1,0 +1,295 @@
+// probe.mjs <engine> <out.json> <scheme>: the round-1 critic's cells, over trees/c1's w-stack and w-rows.
+// The witness page is served by a route on a fake host; no server runs. One browser per run, a context per
+// cell, each page and context closed in finally, the browser closed in finally.
+import { createRequire } from "node:module";
+import { writeFileSync, readFileSync, existsSync } from "node:fs";
+import { join, dirname, extname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const TREE = join(HERE, "../../trees/c1");
+const [engine = "chromium", outPath, scheme = "light", only = ""] = process.argv.slice(2);
+const ONLY = only ? new Set(only.split(",")) : null;
+const req = createRequire("/Users/mkbabb/Programming/glass-ui/package.json");
+const pw = req("playwright");
+const TYPES = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const DESK = { viewport: { width: 1440, height: 900 } };
+const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
+const dark = scheme === "dark" ? "&scheme=dark" : "";
+const LABELS = (process.env.LABELS ?? "stack,rows").split(",");
+
+async function load(page, label, qs) {
+    await page.goto(`http://${label}.test/w/?${qs}${dark}`, { timeout: 15000 });
+    await page.waitForFunction(() => window.__ready === true || window.__error, null, { timeout: 15000 });
+    const err = await page.evaluate(() => window.__error);
+    if (err) throw new Error(err);
+}
+
+async function withPage(browser, label, opts, fn) {
+    const ctx = await browser.newContext({ colorScheme: scheme === "dark" ? "dark" : "light", reducedMotion: process.env.RM ? "reduce" : "no-preference", ...opts });
+    await ctx.route(`http://${label}.test/**`, (rt) => {
+        let p = new URL(rt.request().url()).pathname.replace(/^\/w\/?/, "");
+        if (!p || p.endsWith("/")) p += "index.html";
+        const f = join(TREE, `w-${label}`, p);
+        if (!existsSync(f)) return rt.fulfill({ status: 404, body: "" });
+        return rt.fulfill({ status: 200, body: readFileSync(f), headers: { "content-type": TYPES[extname(f)] ?? "application/octet-stream" } });
+    });
+    const page = await ctx.newPage();
+    try {
+        return await fn(page);
+    } catch (e) {
+        return { error: String(e).slice(0, 300) };
+    } finally {
+        await page.close();
+        await ctx.close();
+    }
+}
+
+/* Per-frame samples of `read()` for `frames` animation frames. */
+const FRAMES = `window.__frames = (read, frames) => new Promise((done) => { const out = []; const tick = () => { out.push(read()); if (out.length >= frames) done(out); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); });`;
+
+const CELLS = {
+    /* M-19: the chip against a header's title, on each surface, at a phone and a desk. */
+    async chip(browser, label) {
+        const out = {};
+        for (const [vpName, vp] of [["phone", PHONE], ["desk", DESK]]) {
+            for (const kind of ["dialog", "bottom", "top", "left", "right"]) {
+                out[`${vpName}-${kind}`] = await withPage(browser, label, vp, async (page) => {
+                    await load(page, label, `c=cdlg&kind=${kind}`);
+                    await sleep(1200);
+                    return page.evaluate(() => {
+                        const plate = document.querySelector("[data-w-plate]");
+                        const chip = document.querySelector('[data-slot="dialog-close"]');
+                        const title = plate?.querySelector('[data-slot="dialog-title"], h2');
+                        if (!plate || !chip || !title) return { plate: !!plate, chip: !!chip, title: !!title };
+                        const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+                        let node = walker.nextNode();
+                        while (node && !node.textContent.trim()) node = walker.nextNode();
+                        const at0 = node.textContent.search(/\S/);
+                        const first = document.createRange();
+                        first.setStart(node, at0);
+                        first.setEnd(node, at0 + 1);
+                        const g = first.getBoundingClientRect();
+                        const whole = document.createRange();
+                        whole.selectNodeContents(title);
+                        const t = whole.getBoundingClientRect();
+                        const c = chip.getBoundingClientRect();
+                        const p = plate.getBoundingClientRect();
+                        const cx = (c.left + c.right) / 2, cy = (c.top + c.bottom) / 2, r = c.width / 2;
+                        const nx = Math.max(g.left, Math.min(cx, g.right)), ny = Math.max(g.top, Math.min(cy, g.bottom));
+                        const discOnGlyph = Math.hypot(nx - cx, ny - cy) < r;
+                        const at = document.elementFromPoint((g.left + g.right) / 2, (g.top + g.bottom) / 2);
+                        const r1 = (v) => +v.toFixed(1);
+                        return {
+                            chip: [r1(c.left), r1(c.top), r1(c.width)],
+                            plate: [r1(p.left), r1(p.top), r1(p.right), r1(p.bottom)],
+                            glyph: [r1(g.left), r1(g.top), r1(g.right), r1(g.bottom)],
+                            titleLine: [r1(t.left), r1(t.top), r1(t.right), r1(t.bottom)],
+                            discOnFirstGlyph: discOnGlyph,
+                            pressOnFirstGlyphHitsClose: !!at && (at === chip || chip.contains(at)),
+                            chipOnScreen: c.left >= 0 && c.top >= 0 && c.right <= innerWidth && c.bottom <= innerHeight,
+                            coarse: matchMedia("(pointer: coarse)").matches,
+                        };
+                    });
+                });
+            }
+        }
+        return out;
+    },
+    /* O-336: 18 dots in a 200 px box, the rail allowed to shrink (max-inline-size 100%). */
+    async pagerShrink(browser, label) {
+        return withPage(browser, label, DESK, async (page) => {
+            await load(page, label, "c=cpager&mode=shrink");
+            await sleep(500);
+            return page.evaluate(() => {
+                const box = document.querySelector("[data-w-box]").getBoundingClientRect();
+                const rail = document.querySelector("[data-w-pager]").getBoundingClientRect();
+                const dots = [...document.querySelectorAll('[data-slot="pager-dot"]')].map((e) => e.getBoundingClientRect());
+                const pips = [...document.querySelectorAll(".goo-dot")].map((e) => e.getBoundingClientRect());
+                const last = dots[dots.length - 1], lastPip = pips[pips.length - 1];
+                return {
+                    box: [box.left, box.right], rail: [rail.left, rail.right],
+                    dotWidth: +dots[0].width.toFixed(2),
+                    lastDotRightPastBox: +(last.right - box.right).toFixed(1),
+                    lastDotRightPastRail: +(last.right - rail.right).toFixed(1),
+                    lastPipToDot: +((lastPip.left + lastPip.right) / 2 - (last.left + last.right) / 2).toFixed(2),
+                };
+            });
+        });
+    },
+    /* O-336: the rail's width across the step from 9/18 to 10/18, per frame. */
+    async pagerCount(browser, label) {
+        return withPage(browser, label, DESK, async (page) => {
+            await load(page, label, "c=cpager&mode=count&at=8");
+            await sleep(500);
+            await page.evaluate(FRAMES);
+            return page.evaluate(async () => {
+                const rail = document.querySelector("[data-w-pager]");
+                const count = document.querySelector('[data-slot="pager-count"]');
+                const before = { width: +rail.getBoundingClientRect().width.toFixed(2), text: count?.textContent };
+                window.__m.step();
+                const widths = await window.__frames(() => +rail.getBoundingClientRect().width.toFixed(2), 24);
+                return { before, after: count?.textContent, widths, distinct: [...new Set(widths)] };
+            });
+        });
+    },
+    /* G-CH-1/G-CH-2: one keystroke in a 400-row palette: the time to the next frame and the frames after. */
+    async listPerf(browser, label) {
+        const out = {};
+        for (const key of ["k", "w"]) {
+            out[key] = await withPage(browser, label, DESK, async (page) => {
+                await load(page, label, `c=clist&n=${process.env.ROWS ?? 400}`);
+                await sleep(400);
+                await page.evaluate(FRAMES);
+                await page.focus('[data-slot="command-input"], input');
+                return page.evaluate(async (k) => {
+                    const input = document.querySelector('[data-w-cmd] input');
+                    const t0 = performance.now();
+                    input.value = k;
+                    input.dispatchEvent(new Event("input", { bubbles: true }));
+                    await new Promise((r) => requestAnimationFrame(() => r()));
+                    const t1 = performance.now();
+                    let last = performance.now();
+                    const gaps = await window.__frames(() => { const n = performance.now(); const d = n - last; last = n; return +d.toFixed(1); }, 40);
+                    const shown = [...document.querySelectorAll('[data-slot="command-item"]')].filter((e) => getComputedStyle(e).display !== "none" && e.getAttribute("aria-hidden") !== "true").length;
+                    return { toNextFrameMs: +(t1 - t0).toFixed(1), maxFrameGapMs: Math.max(...gaps), framesOver50: gaps.filter((g) => g > 50).length, shown };
+                }, key);
+            });
+        }
+        return out;
+    },
+    /* G-CH-1: the highlight just after a query, and an arrow pressed mid-glide, against the rank. */
+    async highlight(browser, label) {
+        return withPage(browser, label, DESK, async (page) => {
+            await load(page, label, "c=cmd");
+            await sleep(400);
+            await page.focus("[data-w-cmd] input");
+            await page.keyboard.type("wake", { delay: 20 });
+            const r = await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => {
+                const rows = [...document.querySelectorAll('[data-slot="command-item"]')].filter((e) => getComputedStyle(e).display !== "none" && e.getAttribute("aria-hidden") !== "true");
+                const byRank = rows.slice().sort((a, b) => Number(a.style.order || 0) - Number(b.style.order || 0)).map((e) => e.textContent.trim());
+                const hl = document.querySelector('[data-slot="command-item"][data-highlighted]')?.textContent.trim();
+                done({ byRank, highlightedAfterOneFrame: hl });
+            })));
+            await page.keyboard.press("ArrowDown");
+            r.afterArrowMidGlide = await page.evaluate(() => document.querySelector('[data-slot="command-item"][data-highlighted]')?.textContent.trim());
+            await sleep(600);
+            r.settledHighlighted = await page.evaluate(() => document.querySelector('[data-slot="command-item"][data-highlighted]')?.textContent.trim());
+            return r;
+        });
+    },
+    /* G-CH-1/G-CH-2: settle on "wak", then "e" and End or ArrowUp at once, inside the glide; against the rank. */
+    async midGlide(browser, label) {
+        const out = {};
+        for (const key of ["End", "ArrowUp"]) {
+            out[key] = await withPage(browser, label, DESK, async (page) => {
+                await load(page, label, "c=cmd");
+                await sleep(400);
+                await page.focus("[data-w-cmd] input");
+                await page.keyboard.type("wak", { delay: 20 });
+                await sleep(700);
+                await page.keyboard.type("e");
+                await page.keyboard.press(key);
+                const pressed = await page.evaluate(() => document.querySelector('[data-slot="command-item"][data-highlighted]')?.textContent.trim());
+                await sleep(700);
+                return page.evaluate((pressed) => {
+                    const rows = [...document.querySelectorAll('[data-slot="command-item"]')].filter((e) => getComputedStyle(e).display !== "none" && e.getAttribute("aria-hidden") !== "true");
+                    const byRank = rows.slice().sort((a, b) => Number(a.style.order || 0) - Number(b.style.order || 0)).map((e) => e.textContent.trim());
+                    return { byRank, highlightedAfterKey: pressed, settled: document.querySelector('[data-slot="command-item"][data-highlighted]')?.textContent.trim() };
+                }, pressed);
+            });
+        }
+        return out;
+    },
+    /* G-CH-1 over the demo's own Command rows (which rank and mark for themselves): order and marks for "se". */
+    async demoRows(browser, label) {
+        return withPage(browser, label, DESK, async (page) => {
+            await load(page, label, "c=cdemo");
+            await sleep(400);
+            await page.focus("[data-w-cmd] input");
+            await page.keyboard.type("se", { delay: 20 });
+            await sleep(800);
+            return page.evaluate(() => {
+                const rows = [...document.querySelectorAll('[data-slot="command-item"]')].filter((e) => getComputedStyle(e).display !== "none" && e.getAttribute("aria-hidden") !== "true");
+                const dom = rows.map((e) => e.getAttribute("data-value") ?? e.textContent.trim());
+                const drawn = rows.slice().sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top).map((e) => e.querySelector("span")?.textContent.trim());
+                const hl = (typeof CSS !== "undefined" && CSS.highlights) ? CSS.highlights.get("glass-command-match") : null;
+                const marked = new Map();
+                if (hl) for (const r of hl) { const row = r.startContainer.parentElement?.closest('[data-slot="command-item"]'); const k = row?.querySelector("span")?.textContent.trim(); marked.set(k, (marked.get(k) ?? 0) + 1); }
+                return {
+                    hostOrder: rows.map((e) => e.querySelector("span")?.textContent.trim()),
+                    drawnOrder: drawn,
+                    rowsWithMarkElement: rows.filter((e) => e.querySelector("mark")).length,
+                    highlightRangesByRow: Object.fromEntries(marked),
+                };
+            });
+        });
+    },
+    /* G-CH-2: the empty row as a query that matched nothing is cleared, per frame. */
+    async emptyLeave(browser, label) {
+        return withPage(browser, label, DESK, async (page) => {
+            await load(page, label, "c=cmd");
+            await sleep(400);
+            await page.focus("[data-w-cmd] input");
+            await page.keyboard.type("zzzz", { delay: 20 });
+            await sleep(700);
+            await page.evaluate(FRAMES);
+            return page.evaluate(async () => {
+                const input = document.querySelector("[data-w-cmd] input");
+                const empty = document.querySelector('[data-slot="command-empty"]');
+                const read = () => { const s = getComputedStyle(empty); return s.display === "none" ? "none" : +(+s.opacity).toFixed(2); };
+                const before = read();
+                input.value = "";
+                input.dispatchEvent(new Event("input", { bubbles: true }));
+                const frames = await window.__frames(read, 12);
+                return { before, frames };
+            });
+        });
+    },
+    /* M-20: an open Dialog's scrim moved from subtle to strong, per frame. */
+    async scrimLive(browser, label) {
+        return withPage(browser, label, DESK, async (page) => {
+            await load(page, label, "c=cscrim");
+            await sleep(1000);
+            await page.evaluate(FRAMES);
+            return page.evaluate(async () => {
+                const scrim = document.querySelector('[data-slot="modal-scrim"]');
+                if (!scrim) return { scrim: false };
+                const alpha = () => { const c = getComputedStyle(scrim).backgroundColor; const m = c.match(/\/\s*([\d.]+)\)|rgba\([^)]*,\s*([\d.]+)\)/); return m ? +(m[1] ?? m[2]) : c; };
+                const before = alpha();
+                window.__m.strong();
+                const frames = await window.__frames(alpha, 16);
+                return { before, frames, distinct: [...new Set(frames)].length };
+            });
+        });
+    },
+    /* M-19: the chip's fill across a hover, per frame (fine pointer). */
+    async chipHover(browser, label) {
+        return withPage(browser, label, DESK, async (page) => {
+            await load(page, label, "c=dlg&kind=dialog");
+            await sleep(1200);
+            const box = await page.evaluate(() => { const r = document.querySelector('[data-slot="dialog-close"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+            await page.evaluate(FRAMES);
+            const p = page.evaluate(() => window.__frames(() => { const s = getComputedStyle(document.querySelector('[data-slot="dialog-close"]')); return `${s.backgroundColor}|${s.scale}`; }, 20));
+            await page.mouse.move(box[0], box[1]);
+            const frames = await p;
+            return { frames: [...new Set(frames)].length, first: frames[0], last: frames[frames.length - 1] };
+        });
+    },
+};
+
+const browser = await pw[engine].launch({ headless: true });
+const results = { engine, scheme, at: new Date().toISOString(), cells: {} };
+try {
+    for (const [name, cell] of Object.entries(CELLS)) {
+        if (ONLY && !ONLY.has(name)) continue;
+        results.cells[name] = {};
+        for (const label of LABELS) results.cells[name][label] = await cell(browser, label);
+        console.log(`${engine} ${scheme} ${name} done`);
+    }
+} finally {
+    await browser.close();
+}
+writeFileSync(outPath, JSON.stringify(results, null, 1));
+console.log(`wrote ${outPath}`);

@@ -1,0 +1,107 @@
+From 716c531c5e75d696bc668ca9c3d4eeb0a37556bc Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 08:43:37 -0500
+Subject: [PATCH] T-29 (minor): --type-card-title, the size CardTitle reads
+
+---
+ src/components/card/README.md                 |  5 +++
+ src/components/card/styles.css                |  2 +-
+ src/styles/tokens/manifest.ts                 |  2 +-
+ src/styles/typography/scale.css               |  2 ++
+ tests/components/card/card-title-type.test.ts | 32 +++++++++++++++++++
+ 5 files changed, 41 insertions(+), 2 deletions(-)
+ create mode 100644 tests/components/card/card-title-type.test.ts
+
+diff --git a/src/components/card/README.md b/src/components/card/README.md
+index 16be148..bf0cd52 100644
+--- a/src/components/card/README.md
++++ b/src/components/card/README.md
+@@ -17,3 +17,8 @@ The default plate (`glass-resting`, like `glass-wash`, `glass-quiet` and `glass-
+ box, and leaves the Card's own border, `border-image` and shadow unclipped. So a frame drawn
+ by `border-image-outset` on the Card itself draws outward, and one drawn by a child is cut
+ at the Card's edge. The `floating` and `overlay` plates do not clip.
++
++## The title's size
++
++`CardTitle` reads `--type-card-title`, √φ above the body (`calc(var(--type-body) * 1.272)`,
++about 24 px at 1440). Set it on `:root` for every Card, or on one Card for its title alone.
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index 21870d6..51f1e76 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -208,7 +208,7 @@
+        DIFFERENT ladder, one the card's own body text does not sit on. */
+     .card-title {
+         min-width: 0;
+-        font-size: calc(var(--type-body) * 1.272);
++        font-size: var(--type-card-title);
+         font-weight: var(--font-weight-semibold);
+         line-height: var(--type-leading-body);
+         letter-spacing: var(--tracking-tight);
+diff --git a/src/styles/tokens/manifest.ts b/src/styles/tokens/manifest.ts
+index 27cd788..c7d5de0 100644
+--- a/src/styles/tokens/manifest.ts
++++ b/src/styles/tokens/manifest.ts
+@@ -25,7 +25,7 @@ export const semanticTokens = {
+     type: [
+         "--font-stack-text", "--font-stack-display", "--font-stack-mono",
+         "--type-body", "--type-subheading", "--type-heading", "--type-title",
+-        "--type-display-1",
++        "--type-card-title", "--type-display-1",
+     ],
+     space: [
+         "--ui-scale", "--control-h-sm", "--control-h-md", "--control-h-lg",
+diff --git a/src/styles/typography/scale.css b/src/styles/typography/scale.css
+index f3aa463..887a938 100644
+--- a/src/styles/typography/scale.css
++++ b/src/styles/typography/scale.css
+@@ -119,6 +119,8 @@
+     --type-subheading: 1.272rem; /* 20.4px — √φ */
+     --type-heading: 1.618rem; /* 25.9px — φ */
+     --type-title: 2.058rem; /* 32.9px — φ^(3/2) */
++    /* A Card's title: √φ above the body, off the one fluid value (23.67px at 1440). */
++    --type-card-title: calc(var(--type-body) * 1.272);
+     --type-display-1: clamp(1.618rem, 1.2rem + 1.6vw, 2.618rem); /* φ^2 */
+     --type-display-2: clamp(2.058rem, 1.5rem + 2.2vw, 3.33rem); /* φ^(5/2) */
+     /* A paired editorial interval. The kicker is derived from the headline's
+diff --git a/tests/components/card/card-title-type.test.ts b/tests/components/card/card-title-type.test.ts
+new file mode 100644
+index 0000000..3f4a71b
+--- /dev/null
++++ b/tests/components/card/card-title-type.test.ts
+@@ -0,0 +1,32 @@
++// `--type-card-title`: the size a Card's title reads, published at its shipped value.
++import { readFileSync } from "node:fs";
++import { resolve } from "node:path";
++import postcss from "postcss";
++import { describe, expect, it } from "vitest";
++import { semanticTokens } from "../../../src/styles/tokens/manifest";
++
++const decl = (file: string, selector: string, prop: string): string | undefined => {
++    let value: string | undefined;
++    postcss.parse(readFileSync(resolve(__dirname, "../../../src", file), "utf8")).walkRules((rule) => {
++        if (rule.selector !== selector) return;
++        rule.walkDecls(prop, (d) => {
++            value = d.value;
++        });
++    });
++    return value;
++};
++
++describe("--type-card-title", () => {
++    it("is published at the title's size, √φ above the body", () => {
++        expect(decl("styles/typography/scale.css", ":root", "--type-card-title")).toBe(
++            "calc(var(--type-body) * 1.272)",
++        );
++        expect(semanticTokens.type).toContain("--type-card-title");
++    });
++
++    it("is the size CardTitle reads", () => {
++        expect(decl("components/card/styles.css", ".card-title", "font-size")).toBe(
++            "var(--type-card-title)",
++        );
++    });
++});
+-- 
+2.50.1 (Apple Git-155)
+

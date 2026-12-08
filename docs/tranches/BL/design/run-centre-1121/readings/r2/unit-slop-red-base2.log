@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/run-centre-1121/trees/c1
+
+ ❯ tests/styles/dock-compact-slop.test.ts (3 tests | 1 failed) 9ms
+     × is anchored on the axis its transform moves, so a right-to-left run gains no scroll width 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/dock-compact-slop.test.ts > compact dock icon button on a coarse pointer > is anchored on the axis its transform moves, so a right-to-left run gains no scroll width
+AssertionError: expected undefined to be '50%' // Object.is equality
+
+- Expected:
+"50%"
+
++ Received:
+undefined
+
+ ❯ tests/styles/dock-compact-slop.test.ts:65:28
+     63|         const decls: Record<string, string> = {};
+     64|         slops[0]!.walkDecls((d) => void (decls[d.prop] = d.value));
+     65|         expect(decls.left).toBe("50%");
+       |                            ^
+     66|         expect(decls.top).toBe("50%");
+     67|         expect(decls["inset-inline-start"]).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  15:16:53
+   Duration  454ms (transform 29ms, setup 63ms, import 19ms, tests 9ms, environment 195ms)
+

@@ -1,0 +1,251 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/run-centre-1121/trees/k2
+
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts (23 tests | 20 failed) 1040ms
+     × rests seat 0 centred 40ms
+     × rests seat 1 centred 26ms
+     × rests seat 2 centred 29ms
+     × rests seat 3 centred 30ms
+     × rests seat 4 centred 31ms
+     × rests seat 5 centred 28ms
+     × rests seat 6 centred 31ms
+     × snaps a rest off the open seat back to a centred seat 29ms
+     × in a 167 px port the open seat leaves its neighbours a peek 29ms
+     × in a 137 px port the open seat leaves its neighbours a peek 29ms
+     × rests seat 0 centred 30ms
+     × rests seat 1 centred 29ms
+     × rests seat 2 centred 30ms
+     × rests seat 3 centred 29ms
+     × rests seat 4 centred 32ms
+     × rests seat 5 centred 29ms
+     × rests seat 6 centred 29ms
+     × snaps a rest off the open seat back to a centred seat 33ms
+     × in a 167 px port the open seat leaves its neighbours a peek 29ms
+     × in a 137 px port the open seat leaves its neighbours a peek 30ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, ltr > rests seat 0 centred
+AssertionError: seat 0 at -67.5, pos 0: expected 67.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:106:87
+    104|         await lay(dir);
+    105|         const r = await restAt(i);
+    106|         expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]},…
+       |                                                                                       ^
+    107|     });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, ltr > rests seat 1 centred
+AssertionError: seat 1 at -35.5, pos 0: expected 35.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:106:87
+    104|         await lay(dir);
+    105|         const r = await restAt(i);
+    106|         expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]},…
+       |                                                                                       ^
+    107|     });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, ltr > rests seat 2 centred
+AssertionError: seat 2 at -3.5, pos 0: expected 3.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:106:87
+    104|         await lay(dir);
+    105|         const r = await restAt(i);
+    106|         expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]},…
+       |                                                                                       ^
+    107|     });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, ltr > rests seat 3 centred
+AssertionError: seat 3 at 20.5, pos 70: expected 20.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:106:87
+    104|         await lay(dir);
+    105|         const r = await restAt(i);
+    106|         expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]},…
+       |                                                                                       ^
+    107|     });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, ltr > rests seat 4 centred
+AssertionError: seat 4 at 3.5, pos 181: expected 3.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:106:87
+    104|         await lay(dir);
+    105|         const r = await restAt(i);
+    106|         expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]},…
+       |                                                                                       ^
+    107|     });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, ltr > rests seat 5 centred
+AssertionError: seat 5 at 35.5, pos 181: expected 35.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:106:87
+    104|         await lay(dir);
+    105|         const r = await restAt(i);
+    106|         expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]},…
+       |                                                                                       ^
+    107|     });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, ltr > rests seat 6 centred
+AssertionError: seat 6 at 67.5, pos 181: expected 67.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:106:87
+    104|         await lay(dir);
+    105|         const r = await restAt(i);
+    106|         expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]},…
+       |                                                                                       ^
+    107|     });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, ltr > snaps a rest off the open seat back to a centred seat
+AssertionError: offsets -137.5,-105.5,-73.5,20.5,114.5,146.5,178.5: expected 20.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:113:74
+    111|         const r = await restAt(OPEN, 30);
+    112|         const nearest = Math.min(...r.offsets.map((o) => Math.abs(o)));
+    113|         expect(nearest, `offsets ${r.offsets.map((o) => o.toFixed(1))}…
+       |                                                                          ^
+    114|     });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, ltr > in a 167 px port the open seat leaves its neighbours a peek
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, rtl > in a 167 px port the open seat leaves its neighbours a peek
+AssertionError: expected 148 to be close to 115, received difference is 33, but expected 0.5
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:121:24
+    119|         await lay(dir, port);
+    120|         const r = await restAt(OPEN);
+    121|         expect(r.open).toBeCloseTo(port - PITCH, 0);
+       |                        ^
+    122|         expect(Math.abs(r.offsets[OPEN]!)).toBeLessThanOrEqual(1);
+    123|         expect(r.shows[OPEN - 1]!).toBeGreaterThanOrEqual(PITCH / 2 - …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, ltr > in a 137 px port the open seat leaves its neighbours a peek
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, rtl > in a 137 px port the open seat leaves its neighbours a peek
+AssertionError: expected 148 to be close to 85, received difference is 63, but expected 0.5
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:121:24
+    119|         await lay(dir, port);
+    120|         const r = await restAt(OPEN);
+    121|         expect(r.open).toBeCloseTo(port - PITCH, 0);
+       |                        ^
+    122|         expect(Math.abs(r.offsets[OPEN]!)).toBeLessThanOrEqual(1);
+    123|         expect(r.shows[OPEN - 1]!).toBeGreaterThanOrEqual(PITCH / 2 - …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, rtl > rests seat 0 centred
+AssertionError: seat 0 at 67.5, pos 0: expected 67.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:106:87
+    104|         await lay(dir);
+    105|         const r = await restAt(i);
+    106|         expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]},…
+       |                                                                                       ^
+    107|     });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, rtl > rests seat 1 centred
+AssertionError: seat 1 at 35.5, pos 0: expected 35.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:106:87
+    104|         await lay(dir);
+    105|         const r = await restAt(i);
+    106|         expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]},…
+       |                                                                                       ^
+    107|     });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, rtl > rests seat 2 centred
+AssertionError: seat 2 at 3.5, pos 0: expected 3.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:106:87
+    104|         await lay(dir);
+    105|         const r = await restAt(i);
+    106|         expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]},…
+       |                                                                                       ^
+    107|     });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, rtl > rests seat 3 centred
+AssertionError: seat 3 at -20.5, pos -70: expected 20.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:106:87
+    104|         await lay(dir);
+    105|         const r = await restAt(i);
+    106|         expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]},…
+       |                                                                                       ^
+    107|     });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, rtl > rests seat 4 centred
+AssertionError: seat 4 at -3.5, pos -181: expected 3.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:106:87
+    104|         await lay(dir);
+    105|         const r = await restAt(i);
+    106|         expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]},…
+       |                                                                                       ^
+    107|     });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, rtl > rests seat 5 centred
+AssertionError: seat 5 at -35.5, pos -181: expected 35.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:106:87
+    104|         await lay(dir);
+    105|         const r = await restAt(i);
+    106|         expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]},…
+       |                                                                                       ^
+    107|     });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, rtl > rests seat 6 centred
+AssertionError: seat 6 at -67.5, pos -181: expected 67.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:106:87
+    104|         await lay(dir);
+    105|         const r = await restAt(i);
+    106|         expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]},…
+       |                                                                                       ^
+    107|     });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/20]⎯
+
+ FAIL  tests/components/custom/dock/run-centre.browser.test.ts > a run that scrolls, rtl > snaps a rest off the open seat back to a centred seat
+AssertionError: offsets 137.5,105.5,73.5,-20.5,-114.5,-146.5,-178.5: expected 20.5 to be less than or equal to 1
+ ❯ tests/components/custom/dock/run-centre.browser.test.ts:113:74
+    111|         const r = await restAt(OPEN, 30);
+    112|         const nearest = Math.min(...r.offsets.map((o) => Math.abs(o)));
+    113|         expect(nearest, `offsets ${r.offsets.map((o) => o.toFixed(1))}…
+       |                                                                          ^
+    114|     });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/20]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  20 failed | 3 passed (23)
+   Start at  17:51:51
+   Duration  1.40s (transform 17ms, setup 36ms, import 119ms, tests 1.04s, environment 110ms)
+

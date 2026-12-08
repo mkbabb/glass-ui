@@ -1,0 +1,36 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/run-centre-1121/trees/c1
+
+ ❯ tests/composables/motion/exit-clock.browser.test.ts (4 tests | 1 failed) 447ms
+     × a node in a shadow root reads the root's own sheet, held to 150 ms under reduced motion 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/exit-clock.browser.test.ts > readExitClock reads the clock in the tree that holds the surface > a node in a shadow root reads the root's own sheet, held to 150 ms under reduced motion
+AssertionError: expected null to deeply equal { ms: 200, half: 0.5 }
+
+- Expected:
+{
+  "half": 0.5,
+  "ms": 200,
+}
+
++ Received:
+null
+
+ ❯ tests/composables/motion/exit-clock.browser.test.ts:81:45
+     79| describe("readExitClock reads the clock in the tree that holds the sur…
+     80|     it("a node in a shadow root reads the root's own sheet, held to 15…
+     81|         expect(await read("shadow", false)).toEqual({ ms: 200, half: 0…
+       |                                             ^
+     82|         expect(await read("shadow", true)).toEqual({ ms: 150, half: 0.…
+     83|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  18:53:03
+   Duration  878ms (transform 23ms, setup 47ms, import 184ms, tests 447ms, environment 101ms)
+

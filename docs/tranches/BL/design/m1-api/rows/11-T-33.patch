@@ -1,0 +1,186 @@
+From 7c16352fa4da653a79a766b1ad6a18cf8c408200 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 08:47:06 -0500
+Subject: [PATCH] T-33 (minor): ./alert, ./skeleton and ./accordion subpaths
+
+---
+ package.json                       | 21 +++++++++++++++++++++
+ scripts/lib/subpath-policy.mjs     | 10 ++++++----
+ src/components/accordion/README.md | 12 ++++++++++++
+ src/components/alert/README.md     | 11 +++++++++++
+ src/components/skeleton/README.md  | 10 ++++++++++
+ tests/public-surface.spec.ts       | 16 ++++++++++++++++
+ 6 files changed, 76 insertions(+), 4 deletions(-)
+ create mode 100644 src/components/accordion/README.md
+ create mode 100644 src/components/alert/README.md
+ create mode 100644 src/components/skeleton/README.md
+
+diff --git a/package.json b/package.json
+index 8c23755..c26888e 100644
+--- a/package.json
++++ b/package.json
+@@ -61,6 +61,12 @@
+             "fourier-math": [
+                 "dist/fourier-math.d.ts"
+             ],
++            "accordion": [
++                "dist/accordion.d.ts"
++            ],
++            "alert": [
++                "dist/alert.d.ts"
++            ],
+             "aurora": [
+                 "dist/aurora.d.ts"
+             ],
+@@ -172,6 +178,9 @@
+             "sheet": [
+                 "dist/sheet.d.ts"
+             ],
++            "skeleton": [
++                "dist/skeleton.d.ts"
++            ],
+             "slider": [
+                 "dist/slider.d.ts"
+             ],
+@@ -279,6 +288,14 @@
+             "types": "./dist/fourier-math.d.ts",
+             "import": "./dist/fourier-math.js"
+         },
++        "./accordion": {
++            "types": "./dist/accordion.d.ts",
++            "import": "./dist/accordion.js"
++        },
++        "./alert": {
++            "types": "./dist/alert.d.ts",
++            "import": "./dist/alert.js"
++        },
+         "./aurora": {
+             "types": "./dist/aurora.d.ts",
+             "import": "./dist/aurora.js"
+@@ -427,6 +444,10 @@
+             "types": "./dist/sheet.d.ts",
+             "import": "./dist/sheet.js"
+         },
++        "./skeleton": {
++            "types": "./dist/skeleton.d.ts",
++            "import": "./dist/skeleton.js"
++        },
+         "./slider": {
+             "types": "./dist/slider.d.ts",
+             "import": "./dist/slider.js"
+diff --git a/scripts/lib/subpath-policy.mjs b/scripts/lib/subpath-policy.mjs
+index c2d86a8..1914e1c 100644
+--- a/scripts/lib/subpath-policy.mjs
++++ b/scripts/lib/subpath-policy.mjs
+@@ -84,10 +84,12 @@ export const COMPONENT_CLASS = {
+     // already had.
+     input: "PUBLISH", textarea: "PUBLISH",
+     checkbox: "PUBLISH", "radio-group": "PUBLISH",
+-    // INTERNAL (7) — reached via the root barrel / a curated subpath / substrate.
+-    _shared: "INTERNAL", accordion: "INTERNAL", alert: "INTERNAL", avatar: "INTERNAL",
+-    carousel: "INTERNAL",
+-    skeleton: "INTERNAL", table: "INTERNAL",
++    // INTERNAL (4) — reached via the root barrel / a curated subpath / substrate.
++    _shared: "INTERNAL", avatar: "INTERNAL",
++    carousel: "INTERNAL", table: "INTERNAL",
++    // Three components that were reachable only from the root take their own doors, as
++    // every other component has one. The root keeps them too.
++    accordion: "PUBLISH", alert: "PUBLISH", skeleton: "PUBLISH",
+     // [2026-08-09 · BK #66 CLOSE · RT-18A] `tags-input` DELETED with its directory —
+     // no key, no alias. It held no export key to lose (INTERNAL) and no consumer
+     // edge in the 19-root walk.
+diff --git a/src/components/accordion/README.md b/src/components/accordion/README.md
+new file mode 100644
+index 0000000..fe536b3
+--- /dev/null
++++ b/src/components/accordion/README.md
+@@ -0,0 +1,12 @@
++# Accordion
++
++`@mkbabb/glass-ui/accordion` (also on the package root): a stack of sections, each opened
++by its trigger.
++
++- `Accordion` takes `type`: `"single"` keeps one section open (`collapsible` lets it
++  close), `"multiple"` any number. `v-model` holds the open value, or the open values.
++- Each `AccordionItem` has a `value` and holds an `AccordionTrigger` and an
++  `AccordionContent`.
++- The types `AccordionProps`, `AccordionEmits`, `AccordionSlotProps`, `AccordionValue`,
++  `AccordionItemProps`, `AccordionTriggerProps` and `AccordionContentProps` come from the
++  same door.
+diff --git a/src/components/alert/README.md b/src/components/alert/README.md
+new file mode 100644
+index 0000000..e7a7ea9
+--- /dev/null
++++ b/src/components/alert/README.md
+@@ -0,0 +1,11 @@
++# Alert
++
++`@mkbabb/glass-ui/alert` (also on the package root): a message set in the page, on the
++same plate and corner as a Card.
++
++- `Alert` holds an optional icon, an `AlertTitle` and an `AlertDescription`.
++- `tone` is `"neutral"` (the default), `"destructive"`, `"success"`, `"warning"` or
++  `"info"`. The tone colours the icon and the ink; the plate stays the same for every tone.
++- `announce` is `"off"` (the default), `"polite"` (`role="status"`) or `"assertive"`
++  (`role="alert"`), for an alert that appears while the page is in use.
++- `alertVariants({ tone })` returns the classes, for an element that is not an `Alert`.
+diff --git a/src/components/skeleton/README.md b/src/components/skeleton/README.md
+new file mode 100644
+index 0000000..4d3e649
+--- /dev/null
++++ b/src/components/skeleton/README.md
+@@ -0,0 +1,10 @@
++# Skeleton
++
++`@mkbabb/glass-ui/skeleton` (also on the package root): one tile of the shape that content
++will fill while it loads. Size it with classes, as the content would be.
++
++`shimmer` sweeps a sheen across the tile in place of its breathe. It holds still under
++Reduce Motion and pauses while the tile is off-screen.
++
++A skeleton is decorative. Put `aria-busy` and the loading name on the region that owns the
++tiles, so a screen reader hears one announcement rather than one per tile.
+diff --git a/tests/public-surface.spec.ts b/tests/public-surface.spec.ts
+index 0ed39e8..8d0c3d1 100644
+--- a/tests/public-surface.spec.ts
++++ b/tests/public-surface.spec.ts
+@@ -41,6 +41,9 @@ import * as ScrollProgressRimSurface from "@glass/components/scroll-progress-rim
+ import * as SortableListSurface from "@glass/components/sortable-list";
+ import * as StatusDotSurface from "@glass/components/status-dot";
+ import * as DotRingSurface from "@glass/components/dot-ring";
++import * as AlertSurface from "@glass/components/alert";
++import * as SkeletonSurface from "@glass/components/skeleton";
++import * as AccordionSurface from "@glass/components/accordion";
+ import * as SurfacePackage from "@glass/components/surface";
+ import * as TabsSurface from "@glass/components/tabs";
+ import * as TimelineSurface from "@glass/components/timeline";
+@@ -324,6 +327,15 @@ const subpathRuntimeExports = [
+     { subpath: "aurora", surface: Aurora, name: "useAurora" },
+     { subpath: "status-dot", surface: StatusDotSurface, name: "StatusDot" },
+     { subpath: "dot-ring", surface: DotRingSurface, name: "DotRing" },
++    { subpath: "alert", surface: AlertSurface, name: "Alert" },
++    { subpath: "alert", surface: AlertSurface, name: "AlertDescription" },
++    { subpath: "alert", surface: AlertSurface, name: "AlertTitle" },
++    { subpath: "alert", surface: AlertSurface, name: "alertVariants" },
++    { subpath: "skeleton", surface: SkeletonSurface, name: "Skeleton" },
++    { subpath: "accordion", surface: AccordionSurface, name: "Accordion" },
++    { subpath: "accordion", surface: AccordionSurface, name: "AccordionContent" },
++    { subpath: "accordion", surface: AccordionSurface, name: "AccordionItem" },
++    { subpath: "accordion", surface: AccordionSurface, name: "AccordionTrigger" },
+     { subpath: "handmark", surface: HandMarkSurface, name: "HandMark" },
+     // ToggleChip + SelectableChip FOLDED onto the ONE <Chip>
+     // (shape × tone; clean break, no alias). Chip ships subpath-ONLY (/chip, OFF the
+@@ -556,6 +568,10 @@ describe("public runtime surface", () => {
+         expect(manifest.typesVersions["*"]).toHaveProperty("metric");
+         expect(manifest.exports).toHaveProperty("./dot-ring");
+         expect(manifest.typesVersions["*"]).toHaveProperty("dot-ring");
++        for (const door of ["alert", "skeleton", "accordion"]) {
++            expect(manifest.exports).toHaveProperty(`./${door}`);
++            expect(manifest.typesVersions["*"]).toHaveProperty(door);
++        }
+         for (const retired of [
+             // [2026-08-09 · BK #66 CLOSE · RT-65-C] the batched export cut's own falsifiers:
+             // the two keys it RETIRED must be gone from both maps, or the "clean
+-- 
+2.50.1 (Apple Git-155)
+

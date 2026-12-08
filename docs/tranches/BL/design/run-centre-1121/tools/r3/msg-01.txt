@@ -1,0 +1,47 @@
+fix(dock): a scrolling run rests its current seat in the middle
+
+Where a dock's run scrolls, the seat with aria-current now rests centred in
+the run, with the seats on either side showing: when the dock opens,
+whenever aria-current moves, and when the run's window or seats change size,
+unless the reader has scrolled the run away from it. A key move centres the
+seat it focuses, and a press or a focus on a seat the run cuts centres that
+seat. Every seat's snap position is its centre, so a swipe or a wheel stops
+with the nearest seat in the middle, and a separator is no rest.
+
+The dock's measure reads a scrolling run's shortest seat, its window, the
+seats beside its open seat, and where its end seats rest. From these the run
+takes room at each end, half its window less half its shortest seat, so the
+first and last seats rest centred too; on a horizontal run the room is a
+share of the run's own box, so a dock sized by its seats keeps its size and
+the measure's observer sees no second resize. The open seat is at most the
+window less one pitch, so half a pitch of each neighbour shows on a phone,
+unless less than a pitch of seats lies beside it. The cut caps' ranges start
+where the end seats rest, so a cap is cut only where a seat lies past the
+one in the middle. A run whose seats all fit, a plain run and a run the
+measure has not read yet (its first layout, a dock rendered on the server)
+take none of this and are unchanged. The room moves every seat along the run
+without resizing one, so the run's selected plate re-reads its seat whenever
+the measure's reading changes. The run's scroll padding is the focus ring's
+room at each end.
+
+A run with no current seat opens with its first seat centred, before it
+paints, or at its start where that seat is longer than the window. The run
+glides on the dock spring and turns mid-glide toward a new seat; under
+Reduce Motion it eases over 150 ms, on the clock read in the run's own
+tree, so a dock mounted in a shadow root whose sheet states the tokens on
+:host eases too (readExitClock takes the node to read within). Where no
+sheet there resolves the clock, the run moves in one frame and warns once.
+A finger on the run holds a glide until
+it lifts. A wheel or a swipe during a glide stops it and travels, and the
+run then settles on the nearest seat. A reopened run centres its current
+seat again. A vertical run centres on its block axis and a right-to-left run
+the same, and a wheel on a right-to-left run is now contained at that run's
+own ends. A coarse pointer's touch slop on a compact seat or a dock trigger
+is anchored on the axes its transform moves, so right to left it stands over
+its door and adds no scroll width past the run's last seat.
+
+The lattice tests pin the centred snap, the room, the open seat's limit and
+the caps' ranges, and a browser test reads every seat's rest, the
+neighbours' peek, a plain run and a run not yet read in the engine, in both
+directions; the slop test pins its anchor. A second browser test reads the
+exit clock in a shadow root and in the document.

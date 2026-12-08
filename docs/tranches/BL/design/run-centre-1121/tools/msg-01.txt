@@ -1,0 +1,26 @@
+fix(dock): a scrolling run rests its current seat in the middle
+
+Where a dock's run scrolls, the seat with aria-current now rests centred in
+the run, with the seats on either side showing: when the dock opens, and
+whenever aria-current moves. A key move centres the seat it focuses, and a
+press or a focus on a seat the run cuts centres that seat. Every seat's snap
+position is its centre, so a swipe or a wheel stops with the nearest seat in
+the middle, and a separator is no rest.
+
+The dock's measure writes the room at each end of a run that scrolls, half
+the run less half its shortest seat, so the first and last seats rest
+centred too. A run whose seats all fit takes no room and is unchanged. The
+run's scroll padding is the focus ring's room at each end: the half seat it
+also held only shrank the snap area, and an open seat wider than what was
+left let a swipe rest anywhere across it.
+
+The run glides on the dock spring and turns mid-glide toward a new seat;
+under Reduce Motion it eases over 150 ms. A finger on the run holds a glide
+until it lifts. A wheel or a swipe during a glide stops it and travels, and
+the run then settles on the nearest seat. A reopened run centres its current
+seat again. A vertical run centres on its block axis and a right-to-left run
+the same, and a wheel on a right-to-left run is now contained at that run's
+own ends.
+
+The lattice tests pin the centred snap, the room and the snap area, and a
+browser test reads every seat's rest in the engine, in both directions.

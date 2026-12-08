@@ -1,0 +1,116 @@
+From dd957d6adc2e8de9c10c98c9c9dcb15187a6ba2d Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 08:40:03 -0500
+Subject: [PATCH] T-30 (minor): TooltipContent takes a declared reference, as
+ PopoverContent does
+
+---
+ src/components/tooltip/README.md              | 14 +++++++++++
+ src/components/tooltip/TooltipContent.vue     |  9 ++++++++
+ .../floating.public-contracts.test-d.ts       |  1 +
+ tests/components/tooltip.contract.test.ts     | 23 +++++++++++++++++++
+ 4 files changed, 47 insertions(+)
+
+diff --git a/src/components/tooltip/README.md b/src/components/tooltip/README.md
+index 7d50d1b..c207bb9 100644
+--- a/src/components/tooltip/README.md
++++ b/src/components/tooltip/README.md
+@@ -8,3 +8,17 @@
+ in px: one number for every edge, or one per side (`{ top: 8 }`). The default, 16, is the
+ edge a menu, a select and a popover keep, so a hint over a control at the screen's end
+ stays whole.
++
++## A hint at a point
++
++`reference` on `TooltipContent` places the hint against an element, or a virtual element
++whose `getBoundingClientRect()` names a point or a box (a chart's datum, a place on a
++map), instead of its trigger. Side, align and the edge work as they do on a trigger. Open
++it with `v-model:open` on `Tooltip`; no `TooltipTrigger` is needed. To move it, pass a
++new object.
++
++```vue
++<Tooltip v-model:open="open">
++    <TooltipContent :reference="datum">{{ label }}</TooltipContent>
++</Tooltip>
++```
+diff --git a/src/components/tooltip/TooltipContent.vue b/src/components/tooltip/TooltipContent.vue
+index 93241f8..021dd5c 100644
+--- a/src/components/tooltip/TooltipContent.vue
++++ b/src/components/tooltip/TooltipContent.vue
+@@ -14,6 +14,7 @@ import {
+     type FloatingPlacementProps,
+     type FloatingSide,
+ } from "../_shared/overlay";
++import type { PopoverVirtualElement } from "../popover";
+ 
+ export interface TooltipContentProps extends FloatingPlacementProps {
+     class?: HTMLAttributes["class"];
+@@ -22,6 +23,13 @@ export interface TooltipContentProps extends FloatingPlacementProps {
+      * one per side. Default 16, the edge a menu, a select and a popover keep.
+      */
+     collisionPadding?: number | Partial<Record<FloatingSide, number>>;
++    /**
++     * Place the hint against this instead of its trigger: an element, or a virtual element
++     * whose `getBoundingClientRect()` gives the point or box it names (a chart's datum, a
++     * map's place). Side, align and the edge work as they do on a trigger. To move it, pass
++     * a new object. Open it with `v-model:open` on `<Tooltip>`; no `TooltipTrigger` is needed.
++     */
++    reference?: Element | PopoverVirtualElement;
+ }
+ 
+ export interface TooltipContentEmits {
+@@ -51,6 +59,7 @@ const placementProps = computed(() => ({
+     alignOffset: props.alignOffset,
+     avoidCollisions: true,
+     collisionPadding: props.collisionPadding,
++    reference: props.reference,
+ }));
+ 
+ /* THE HINT PARTICIPATES IN THE DOCK. It emitted no portal stamp at all, so a
+diff --git a/tests/components/floating.public-contracts.test-d.ts b/tests/components/floating.public-contracts.test-d.ts
+index e712891..ab498d8 100644
+--- a/tests/components/floating.public-contracts.test-d.ts
++++ b/tests/components/floating.public-contracts.test-d.ts
+@@ -100,6 +100,7 @@ type TooltipContentContract = [
+     Assert<Lacks<"forceMount", TooltipContentProps>>,
+     Assert<Lacks<"collisionBoundary", TooltipContentProps>>,
+     Assert<Has<"collisionPadding", TooltipContentProps>>,
++    Assert<Has<"reference", TooltipContentProps>>,
+     Assert<Has<"onEscapeKeyDown", InstanceType<typeof TooltipContent>["$props"]>>,
+     Assert<Has<"onPointerDownOutside", InstanceType<typeof TooltipContent>["$props"]>>,
+ ];
+diff --git a/tests/components/tooltip.contract.test.ts b/tests/components/tooltip.contract.test.ts
+index 13a3ceb..694b345 100644
+--- a/tests/components/tooltip.contract.test.ts
++++ b/tests/components/tooltip.contract.test.ts
+@@ -221,4 +221,27 @@ describe("Tooltip composition contract", () => {
+         expect(wrapper.getComponent(RekaTooltipContent).props("collisionPadding")).toEqual({ top: 24, bottom: 4 });
+         wrapper.unmount();
+     });
++    it("places against a declared reference with no trigger", async () => {
++        vi.useFakeTimers();
++        const point = {
++            getBoundingClientRect: () => ({ x: 300, y: 400, width: 0, height: 0, top: 400, right: 300, bottom: 400, left: 300 }),
++        };
++        const Host = defineComponent({
++            components: { Tooltip, TooltipContent, TooltipProvider },
++            setup: () => ({ point }),
++            template: `
++                <TooltipProvider :delay-duration="0">
++                    <Tooltip :open="true">
++                        <TooltipContent :reference="point">Wake County</TooltipContent>
++                    </Tooltip>
++                </TooltipProvider>
++            `,
++        });
++        const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
++        await vi.runAllTimersAsync();
++        await nextTick();
++        expect(wrapper.getComponent(TooltipContent).props("reference")).toBe(point);
++        expect(wrapper.getComponent({ name: "PopperContent" }).props("reference")).toBe(point);
++        wrapper.unmount();
++    });
+ });
+-- 
+2.50.1 (Apple Git-155)
+

@@ -358,3 +358,12 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - Two lines I wrote in the covering messages were wrong, and each got a correction. To gaggle I had said the views dock gains the capsule; it gains the dwell wait. To Home Assistant I had mentioned a range slider; the house has none.
   - **Owed when their sessions appear:** atlas, value.js, keyframes, fourier, daraksha, scaena and color, each from the three SITES.md files.
 - **17:40, the API lane resumed** (`wf_c8ad8a56-df0`, at m1api-critic-2) in the release's seat. Glass holds 3: the tenth pass, the centring lane and the API lane. The desk holds 3. T-17 stays paused.
+- **The centring lane's three rounds ended at about 19:31.**
+  - Round 2 held after fixes. It cured round 1's six items and a seventh fault the row itself had added (the selected plate stood off its seat in Chromium).
+  - Round 3 cured the shadow-root clock: a Home Assistant-style dock under Reduce Motion had moved its run in one frame.
+  - Round 3's critic did not hold, on two items. B1: a held mouse press on a cut seat no longer selects it, in both engines, since the reach starts on the mousedown's focusin and the seat leaves the pointer before the click. B2: the Home Assistant note says no test reads `reachOf()`, but `climate_r11_look.test.ts` on apx/ui-r17 does.
+  - **19:33, round 4, the last, added:** the bound goes to 4, with fixed resume text for build 4 and critic 4. The cure: a pointer's focus reaches for nothing, and the click reaches after the lift. Critic 4 blocks only on faults the row adds against v11.2.1, or on false claims. The row goes to 11.2.2, stacked on `fd26daf23`.
+- **The API lane's three rounds ended at about 19:31.** Round 3 cured round 2's seven items, but its critic did not hold, on two motion items. M-20: a scrim weight changed on an open light plate snaps the plate and the Sheet's muted ink. G-CH-2: under Reduce Motion the list's height snaps and cuts the rows a query drops.
+  - **19:33, round 4, the last, added:** the bound goes to 4, with the same kind of fixed, scoped text. Four small notes are taken, among them fuzzyMatch's 'İstanbul' bound. Whichever of this lane and the centring row lands second takes the boot-graph and ratchet rebinds.
+- The desk was told: 11.2.2 is one round away, and the bump adds about 1.8 KB gzipped against refine's JS cap, which the critic read with 0.11 KB left.
+- Glass holds 3: the tenth pass, centring round 4 and API round 4. The desk holds 3. T-17 stays paused.

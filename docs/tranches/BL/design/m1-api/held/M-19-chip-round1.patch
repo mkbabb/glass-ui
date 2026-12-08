@@ -1,0 +1,655 @@
+From 582bd372070c630c7402dd5d8799d0eed8c5013f Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 08:58:46 -0500
+Subject: [PATCH] M-19 (minor): ariaLabel, a title for screen readers only, on
+ Dialog and Sheet; the close becomes a chip perched on the corner
+
+---
+ src/components/dialog/DialogContent.vue       | 10 ++
+ src/components/dialog/README.md               | 43 ++++++++
+ src/components/dialog/styles.css              | 99 ++++++++++---------
+ src/components/sheet/SheetContent.vue         | 19 +++-
+ src/components/sheet/styles.css               | 57 ++++++-----
+ .../dialog-title.public-contracts.test-d.ts   | 19 ++++
+ .../dialog/dialog-close-contrast.test.ts      |  4 +-
+ tests/components/dialog/dialog-room.test.ts   | 59 +++++++----
+ tests/components/dialog/hidden-title.test.ts  | 50 ++++++++++
+ tests/components/sheet/sheet-reach.test.ts    | 34 +++++--
+ 10 files changed, 292 insertions(+), 102 deletions(-)
+ create mode 100644 tests/components/dialog-title.public-contracts.test-d.ts
+ create mode 100644 tests/components/dialog/hidden-title.test.ts
+
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index fa91fec..96a17bb 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -12,6 +12,7 @@ import {
+     DialogClose as RekaDialogClose,
+     DialogContent as RekaDialogContent,
+     DialogPortal as RekaDialogPortal,
++    DialogTitle as RekaDialogTitle,
+     useForwardPropsEmits,
+ } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+@@ -64,6 +65,11 @@ export interface DialogContentProps {
+     dismiss?: DialogDismiss;
+     /** How heavily the scrim dims the page behind a modal Dialog. */
+     scrim?: DialogScrim;
++    /**
++     * A title for screen readers only: the surface's accessible name when it shows no
++     * `DialogTitle` of its own. Render one or the other, never both.
++     */
++    ariaLabel?: string;
+ }
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -84,6 +90,7 @@ const delegatedProps = computed(() => {
+         scroll: _sl,
+         dismiss: _di,
+         scrim: _sc,
++        ariaLabel: _al,
+         // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
+         // spring's mount-hold survives reka's logical close — never forwarded, or the
+         // passthrough would clobber the hold.
+@@ -438,6 +445,9 @@ const contentClass = computed(() =>
+             <!-- Hidden anchor — the focus-handoff watch resolves the live content root
+                  via `closest`, never a Presence-transient `$el`. -->
+             <span ref="contentAnchorEl" hidden />
++            <RekaDialogTitle v-if="props.ariaLabel" class="sr-only">{{
++                props.ariaLabel
++            }}</RekaDialogTitle>
+             <!-- DOM-FIRST. The ✕ was reachable last by Tab while reading first visually;
+                  it is authored first so tab order, DOM order and visual order agree. -->
+             <!-- The glyph is inline, not an icon-package import. It is two strokes, it
+diff --git a/src/components/dialog/README.md b/src/components/dialog/README.md
+index dd3a58b..32af159 100644
+--- a/src/components/dialog/README.md
++++ b/src/components/dialog/README.md
+@@ -4,8 +4,51 @@
+ sheet. Both are reka's dialog underneath and share the scrim, the close control and the
+ title contract below.
+ 
++## The close chip
++
++The close control is a 24 px glass disc perched on the surface's corner, about half of it
++outside, as a notification's close sits on macOS. Its centre is on the corner's curve:
++0.2929 of the corner radius in from each edge (about 8 px from the plate's outer edge on
++the 24 px room corner). It
++has its own fill and hairline ring, a step off the plate in both themes, so it reads the
++same over the plate and over the scrim. Hover grows it and moves its fill toward the ink; a press
++shrinks it; both tween. A fine pointer presses the disc itself, and a coarse pointer gets
++44 px around it.
++
++Where it sits:
++
++| surface | corner |
++| --- | --- |
++| Dialog | top-start |
++| Dialog with `scroll` | inside its top-start padding corner, since a scrolling plate clips; the header leaves it room |
++| bottom sheet | the start of its top edge, brought in from the screen's edge until the disc is whole |
++| top sheet | the start of its bottom edge, the same way |
++| left sheet | top of its inner edge, brought down until the disc is whole |
++| right sheet | top of its inner edge, the same way |
++| detented sheet | inside, at the start of the grip's row, since the plate clips its paint; a header sharing that row leaves it room |
++
++It is first in the tab order, as it is first on screen. `dismiss="deliberate"` and
++`dismiss="locked"` render no close on a Dialog.
++
++## A title for screen readers only
++
++`ariaLabel` on `DialogContent` or `SheetContent` names the surface when it shows no
++`DialogTitle`: it renders a title only a screen reader reads, and the surface is labelled
++by it. Render one or the other, never both.
++
++```vue
++<SheetContent side="right" aria-label="Layers">
++    <LayerList />
++</SheetContent>
++```
++
+ ## The scrim's weight
+ 
+ `scrim` on `DialogContent`, `SheetContent` and `CommandDialog` sets how heavily a modal
+ dims the page: `"subtle"` (40 %), `"default"` (50 %) or `"strong"` (80 %). The type is
+ `DialogScrim`. A non-modal surface has no scrim.
++
++## When the exit has finished
++
++Each surface emits `leave-finished` once its exit has painted its last frame, once per
++close. `CommandDialog` passes its dialog's on.
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index f767e44..85593da 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -54,24 +54,11 @@
+         text-align: start;
+     }
+ 
+-    /* THE ✕ GUTTER. The close button is absolutely positioned at `inset-inline-end:
+-     * --space-family`, which is exactly the plate's own inline pad — so it occupies the last
+-     * `--touch-target` of the CONTENT box, on top of whatever the header flows there. At the
+-     * shipped 16px ✕ that was a 16px collision zone; the 44px target this wave owes A6
+-     * TRIPLES it, and a long title measurably ran under the glyph. The header therefore
+-     * RESERVES the target plus one atom of breathing room.
+-     *
+-     * The reservation is `:has()`-scoped to the plate that actually renders a ✕: `deliberate`
+-     * and `locked` drop the button entirely (`dismiss` axis), and a gutter reserved against
+-     * an absent button is 52px of dead inline space on two of the three rungs. The ✕ is a
+-     * SIBLING of the header — both are children of the content — so the `:has()` sits on the
+-     * plate, not on the header. */
+-    :where([data-slot="dialog-content"]:has([data-slot="dialog-close"]))
++    /* A plate that clips its overflow (`scroll`) seats the chip inside its padding
++     * corner, so its header leaves the chip's width and an atom at the start. */
++    :where([data-slot="dialog-content"][data-scroll]:has(> [data-slot="dialog-close"]))
+         :where([data-slot="dialog-header"]) {
+-        /* Touch-target-derived, series-EXEMPT (sizing.css §1.1's stated exception): the
+-         * gutter must clear the 44px ✕ at every viewport, and the space series
+-         * transposes below 44 at mobile — 48 here is geometry, not a rung. */
+-        padding-inline-end: calc(var(--touch-target) + var(--space-atom));
++        padding-inline-start: calc(var(--_close-chip) + var(--space-atom));
+     }
+ 
+     /* Type. The pair is DERIVED from ONE fluid value, the house's paired-interval idiom
+@@ -107,52 +94,73 @@
+         gap: var(--space-body);
+     }
+ 
+-    /* THE ✕. 44×44 hit box via the button's own padding, glyph 16, capsule on an inset
+-     * ::before. Rest ink is `--foreground` at ≥3:1 — the shipped `opacity-70` compounded
+-     * every state into the same wash. */
++    /* THE CLOSE CHIP. A 24px disc perched on the plate's top-start corner, about half of
++     * it outside: its centre sits on the corner's curve, whose apex for a round corner of
++     * radius R is R·(1 − 2^(−1/2)) = 0.2929·R in from each edge. It carries its
++     * own fill, a step off the plate in both themes, and its own hairline ring, so it reads
++     * the same over the plate and over the scrim; it casts no shadow. The glyph is 8px.
++     * A fine pointer presses the 24px disc (WCAG 2.5.8); a coarse pointer gets 44px
++     * around it (below). */
++    :where([data-slot="dialog-content"], [data-slot="sheet-content"]) {
++        --_close-chip: 1.5rem;
++    }
++
+     :where([data-slot="dialog-close"]) {
++        --_close-seat: calc(var(--radius-3xl) * 0.2929 - var(--_close-chip) / 2);
+         position: absolute;
+-        inset-block-start: var(--space-family);
+-        inset-inline-end: var(--space-family);
++        inset-block-start: var(--_close-seat);
++        inset-inline-start: var(--_close-seat);
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+-        inline-size: var(--touch-target);
+-        block-size: var(--touch-target);
++        inline-size: var(--_close-chip);
++        block-size: var(--_close-chip);
+         border-radius: var(--radius-circle);
++        background-color: light-dark(
++            var(--background),
++            color-mix(in oklab, var(--background) 82%, var(--foreground))
++        );
++        box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 18%, transparent);
+         color: var(--foreground);
+         cursor: pointer;
+-        isolation: isolate;
+-    }
+-
+-    :where([data-slot="dialog-close"])::before {
+-        content: "";
+-        position: absolute;
+-        inset: 0;
+-        z-index: -1;
+-        border-radius: inherit;
+-        background: transparent;
+         transition:
+             background-color var(--spring-press-duration) var(--spring-press),
+             scale var(--spring-press-duration) var(--spring-press);
+     }
+ 
+-    /* Hover and press are DISTINCT — they were byte-identical, and the press had no
+-     * material response at all. Hover is pointer-gated so a touch tap does not latch it. */
++    /* A plate that clips (`scroll`) would cut the perched chip: it sits inside there. */
++    :where([data-slot="dialog-content"][data-scroll]) > :where([data-slot="dialog-close"]) {
++        --_close-seat: var(--space-family);
++    }
++
++    @media (pointer: coarse) {
++        :where([data-slot="dialog-close"])::after {
++            content: "";
++            position: absolute;
++            inset: calc((var(--_close-chip) - var(--touch-target)) / 2);
++            border-radius: inherit;
++        }
++    }
++
++    /* Hover and press are distinct; hover is pointer-gated so a tap does not latch it. */
+     @media (hover: hover) {
+-        :where([data-slot="dialog-close"]):hover::before {
+-            background: color-mix(in oklab, var(--foreground) 5%, transparent);
++        :where([data-slot="dialog-close"]):hover {
++            background-color: light-dark(
++                color-mix(in oklab, var(--background) 90%, var(--foreground)),
++                color-mix(in oklab, var(--background) 72%, var(--foreground))
++            );
+             scale: var(--scale-hover);
+         }
+     }
+ 
+-    :where([data-slot="dialog-close"]):active::before {
+-        background: color-mix(in oklab, var(--foreground) 12%, transparent);
++    :where([data-slot="dialog-close"]):active {
++        background-color: light-dark(
++            color-mix(in oklab, var(--background) 82%, var(--foreground)),
++            color-mix(in oklab, var(--background) 64%, var(--foreground))
++        );
+         scale: var(--scale-press);
+     }
+ 
+-    /* A real focus indicator. The shipped `outline: 3px none` painted nothing and left a
+-     * keyboard-only shadow ring at α.30 (1.91:1) as the whole cue. */
+     :where([data-slot="dialog-close"]):focus-visible {
+         outline: 2px solid color-mix(in oklab, var(--foreground) 48%, transparent);
+         outline-offset: 2px;
+@@ -265,10 +273,9 @@
+             animation: glass-dialog-rebuff-flash calc(var(--duration-control) * var(--motion-tempo)) linear;
+         }
+ 
+-        /* The close button's plate keeps its size, where a scale would land at once, so its
+-           hover and its press show by the fill alone; a press from a hovered plate would
+-           otherwise shrink it from its hover scale. */
+-        :where([data-slot="dialog-close"]):is(:hover, :active)::before {
++        /* The chip keeps its size, where a scale would land at once, so its hover and its
++           press show by the fill alone. */
++        :where([data-slot="dialog-close"]):is(:hover, :active) {
+             scale: 1;
+         }
+     }
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index cb3693b..1576632 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -4,6 +4,7 @@ import {
+     DialogClose as RekaDialogClose,
+     DialogContent as RekaDialogContent,
+     DialogPortal as RekaDialogPortal,
++    DialogTitle as RekaDialogTitle,
+     useForwardPropsEmits,
+ } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+@@ -59,6 +60,11 @@ export interface SheetContentProps {
+     scroll?: boolean;
+     /** How heavily the scrim dims the page behind a modal sheet. */
+     scrim?: DialogScrim;
++    /**
++     * A title for screen readers only: the surface's accessible name when it shows no
++     * `DialogTitle` of its own. Render one or the other, never both.
++     */
++    ariaLabel?: string;
+ }
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -85,6 +91,7 @@ const delegatedProps = computed(() => {
+         detents: _dt,
+         detent: _dv,
+         scrim: _sc,
++        ariaLabel: _al,
+         // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
+         // spring's mount-hold survives reka's logical close — never forwarded, or the
+         // passthrough would clobber the hold.
+@@ -560,11 +567,13 @@ const contentStyle = computed<CSSProperties>(() => ({
+                 <!-- Hidden anchor — the focus-handoff watch resolves the live content root
+                      via `closest`, never a Presence-transient `$el`. -->
+                 <span ref="contentAnchorEl" hidden />
+-                <!-- THE ✕ — the fifth of the merge's five affordances, and it is the
+-                     SIBLING'S control, not a second one: the 44px target, the inset
+-                     capsule, the hover/press split and the focus ring are authored once in
+-                     `dialog/styles.css` on an UNSCOPED `[data-slot="dialog-close"]`, so the
+-                     sheet composes that rule and adds only its own gutter reservation.
++                <RekaDialogTitle v-if="props.ariaLabel" class="sr-only">{{
++                    props.ariaLabel
++                }}</RekaDialogTitle>
++                <!-- THE CLOSE CHIP — the plate's control, not a second one: the disc, its
++                     fill and ring, the hover/press split and the focus ring are authored
++                     once in `dialog/styles.css` on an UNSCOPED `[data-slot="dialog-close"]`,
++                     so the sheet composes that rule and adds only its seat per side.
+ 
+                      UNCONDITIONAL, on the same ground the plate's is conditional. The plate
+                      carries a `dismiss` axis and drops the ✕ on two of its three rungs; the
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index eb38c8c..c361388 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -307,24 +307,33 @@
+             oklch(from var(--glass-veil-ink) l c h / calc(var(--glass-veil-step) * 2));
+     }
+ 
+-    /* THE ✕ GUTTER — the same reservation the plate makes, on the surface that is not the
+-     * plate. The control's own recipe is shared (one unscoped `[data-slot="dialog-close"]`
+-     * rule in `dialog/styles.css`); the reservation cannot be, because it is `:has()`-scoped
+-     * to the host that renders the button and the sheet is a different host — and here the
+-     * header is a GRANDCHILD, since the region owns the flow.
+-     *
+-     * SCOPED OFF THE DETENTED ARM, by the plate's own law that a gutter reserved against a
+-     * button that is not there is dead inline space. On a detented sheet the ✕ shares its
+-     * row with the 44px grip handle above the region, so it never reaches the header at all;
+-     * reserving 52px there would be dead space on every rung. A bottom sheet's leading header
+-     * shares the ✕'s row, and reserves the same gutter there (THE SHARED ROW, below). */
+-    :where([data-slot="sheet-content"]:not([data-detents]):has([data-slot="dialog-close"]))
+-        :where([data-slot="dialog-header"]) {
+-        /* Touch-target-derived, series-EXEMPT (sizing.css §1.1's stated exception) — the
+-         * gutter must clear the 44px ✕ at every viewport, and the space series transposes
+-         * below 44 at mobile. The plate names the identical geometry for the identical
+-         * reason. */
+-        padding-inline-end: calc(var(--touch-target) + var(--space-atom));
++    /* THE CLOSE CHIP'S SEAT. The chip's own recipe is the plate's (one unscoped
++     * `[data-slot="dialog-close"]` rule in `dialog/styles.css`); a sheet seats it on its
++     * inner corner nearest the top and the start. A bottom sheet's inner corners are on
++     * its top edge and a top sheet's on its bottom edge; a side sheet's are on its inner
++     * edge. Each sheet spans the screen one way, so that corner touches the screen's edge,
++     * and the chip comes in along the edge until its disc is whole. A detented sheet clips
++     * its paint (`contain: paint`, above), so its chip sits inside, centred on the grip's
++     * row. */
++    :where([data-slot="sheet-content"][data-side="bottom"]) > [data-slot="dialog-close"] {
++        inset-inline-start: 0;
++    }
++    :where([data-slot="sheet-content"][data-side="top"]) > [data-slot="dialog-close"] {
++        inset-block-start: auto;
++        inset-block-end: var(--_close-seat);
++        inset-inline-start: 0;
++    }
++    :where([data-slot="sheet-content"][data-side="left"]) > [data-slot="dialog-close"] {
++        inset-block-start: 0;
++        inset-inline-start: auto;
++        inset-inline-end: var(--_close-seat);
++    }
++    :where([data-slot="sheet-content"][data-side="right"]) > [data-slot="dialog-close"] {
++        inset-block-start: 0;
++    }
++    :where([data-slot="sheet-content"][data-detents]) > [data-slot="dialog-close"] {
++        inset: calc(var(--space-family) + (var(--touch-target) - var(--_close-chip)) / 2) auto
++            auto var(--space-family);
+     }
+ 
+     /* THE ✕ ON ITS OWN RUNG. Where the ✕ shares the header's row (a sheet with no grip, a
+@@ -406,12 +415,12 @@
+ 
+     /* ── THE SHARED ROW ────────────────────────────────────────────────────────────────
+      *
+-     * A bottom sheet's header shares the ✕'s row: the title at the start, the ✕ at the end,
+-     * the grip over the middle. The grip's own 44px row above the region put the title
++     * A bottom sheet's header shares the close chip's row: the chip at the start, then the
++     * title, the grip over the middle. The grip's own 44px row above the region put the title
+      * 64px down the sheet (56 on a phone) before a line of it showed. Here the handle
+      * leaves the grid for the plate's top padding, the region starts at the content's top
+-     * where the ✕ does, and the header reserves the ✕'s gutter as a sheet with no grip
+-     * does. A title that leads the header sits centred on the ✕'s 44px row. The header
++     * where the chip's row does, and the header leaves the chip its room at the start. A
++     * title that leads the header sits centred on that 44px row. The header
+      * drags as the grip does, so the two are one drag surface from the edge down.
+      *
+      * Only for the header the region pins, its first child, only while it shows, and only
+@@ -459,7 +468,7 @@
+         block-size: var(--space-family);
+     }
+ 
+-    /* The ✕'s gutter, as above: touch-target-derived and series-exempt. */
++    /* The chip's room at the start of the shared row. */
+     :where(
+         [data-slot="sheet-content"][data-detents][data-side="bottom"]:not([data-scroll]):has(
+             > [data-slot="sheet-content-region"]
+@@ -473,7 +482,7 @@
+             > [data-slot="sheet-content-region"]
+             > [data-slot="dialog-header"]:first-child
+     ) {
+-        padding-inline-end: calc(var(--touch-target) + var(--space-atom));
++        padding-inline-start: calc(var(--_close-chip) + var(--space-atom));
+     }
+ 
+     /* `1lh` is the title's own line, so its middle meets the ✕'s at any type size. */
+diff --git a/tests/components/dialog-title.public-contracts.test-d.ts b/tests/components/dialog-title.public-contracts.test-d.ts
+new file mode 100644
+index 0000000..00830cf
+--- /dev/null
++++ b/tests/components/dialog-title.public-contracts.test-d.ts
+@@ -0,0 +1,19 @@
++import type { DialogContentProps, DialogScrim } from "@glass/components/dialog";
++import type { SheetContentProps } from "@glass/components/sheet";
++
++type Assert<Condition extends true> = Condition;
++type Equal<Left, Right> =
++    (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right
++        ? 1
++        : 2
++        ? true
++        : false;
++
++// The screen-reader-only title and the scrim weight, on both surfaces of the family.
++export type DialogFamilyContract = [
++    Assert<Equal<DialogContentProps["ariaLabel"], string | undefined>>,
++    Assert<Equal<SheetContentProps["ariaLabel"], string | undefined>>,
++    Assert<Equal<DialogContentProps["scrim"], DialogScrim | undefined>>,
++    Assert<Equal<SheetContentProps["scrim"], DialogScrim | undefined>>,
++    Assert<Equal<DialogScrim, "subtle" | "default" | "strong">>,
++];
+diff --git a/tests/components/dialog/dialog-close-contrast.test.ts b/tests/components/dialog/dialog-close-contrast.test.ts
+index 3c6aed6..e6a6896 100644
+--- a/tests/components/dialog/dialog-close-contrast.test.ts
++++ b/tests/components/dialog/dialog-close-contrast.test.ts
+@@ -81,10 +81,10 @@ describe("DialogContent — close-✕ ink (W3-B)", () => {
+         // Hover and press change the MATERIAL under the glyph, so neither state has to
+         // dim the ink to register.
+         expect(dialogCss()).toMatch(
+-            /:hover::before\s*\{[^}]*background:\s*color-mix\(in oklab, var\(--foreground\) 5%/,
++            /"dialog-close"\]\):hover\s*\{[^}]*background-color:\s*light-dark\(/,
+         );
+         expect(dialogCss()).toMatch(
+-            /:active::before\s*\{[^}]*background:\s*color-mix\(in oklab, var\(--foreground\) 12%/,
++            /"dialog-close"\]\):active\s*\{[^}]*background-color:\s*light-dark\(/,
+         );
+     });
+ });
+diff --git a/tests/components/dialog/dialog-room.test.ts b/tests/components/dialog/dialog-room.test.ts
+index 1cb0d6f..314d0c1 100644
+--- a/tests/components/dialog/dialog-room.test.ts
++++ b/tests/components/dialog/dialog-room.test.ts
+@@ -157,24 +157,45 @@ describe("G-DLG-ROOM · the type pair is one derived interval", () => {
+     });
+ });
+ 
+-describe("G-DLG-ROOM · the ✕ is a real target with real states", () => {
+-    it("carries the 44px touch floor and the circle", () => {
+-        expect(declOf(close(), "inline-size")).toBe("var(--touch-target)");
+-        expect(declOf(close(), "block-size")).toBe("var(--touch-target)");
++describe("G-DLG-ROOM · the close chip is a real target with real states", () => {
++    it("is a 24px disc, with 44px around it under a coarse pointer", () => {
++        expect(declOf(close(), "inline-size")).toBe("var(--_close-chip)");
++        expect(declOf(close(), "block-size")).toBe("var(--_close-chip)");
+         expect(declOf(close(), "border-radius")).toBe("var(--radius-circle)");
+         expect(declOf(close(), "cursor")).toBe("pointer");
++        const chip = blockOf(
++            dialogCss(),
++            /:where\(\[data-slot="dialog-content"\], \[data-slot="sheet-content"\]\)\s*\{([^}]*)\}/,
++        );
++        expect(declOf(chip, "--_close-chip")).toBe("1.5rem");
++        const coarse = blockOf(
++            dialogCss(),
++            /@media \(pointer: coarse\)\s*\{\s*:where\(\[data-slot="dialog-close"\]\)::after\s*\{([^}]*)\}/,
++        );
++        expect(declOf(coarse, "inset")).toBe("calc((var(--_close-chip) - var(--touch-target)) / 2)");
++    });
++
++    it("perches on the top-start corner's apex, R·(1 − 2^(−1/2)) in from each edge", () => {
++        expect(declOf(close(), "--_close-seat")).toBe(
++            "calc(var(--radius-3xl) * 0.2929 - var(--_close-chip) / 2)",
++        );
++        expect(1 - 2 ** -0.5).toBeCloseTo(0.2929, 4);
++        expect(declOf(close(), "inset-block-start")).toBe("var(--_close-seat)");
++        expect(declOf(close(), "inset-inline-start")).toBe("var(--_close-seat)");
++        expect(declOf(close(), "inset-inline-end")).toBeUndefined();
+     });
+ 
+     it("separates hover from press, and paints a real focus outline", () => {
+         const hover = blockOf(
+             dialogCss(),
+-            /:where\(\[data-slot="dialog-close"\]\):hover::before\s*\{([^}]*)\}/,
++            /:where\(\[data-slot="dialog-close"\]\):hover\s*\{([^}]*)\}/,
+         );
+         const press = blockOf(
+             dialogCss(),
+-            /:where\(\[data-slot="dialog-close"\]\):active::before\s*\{([^}]*)\}/,
++            /:where\(\[data-slot="dialog-close"\]\):active\s*\{([^}]*)\}/,
+         );
+-        expect(declOf(hover, "background")).not.toBe(declOf(press, "background"));
++        expect(declOf(hover, "background-color")).toBeDefined();
++        expect(declOf(hover, "background-color")).not.toBe(declOf(press, "background-color"));
+         expect(declOf(hover, "scale")).not.toBe(declOf(press, "scale"));
+ 
+         const focus = blockOf(
+@@ -186,21 +207,23 @@ describe("G-DLG-ROOM · the ✕ is a real target with real states", () => {
+         expect(declOf(focus, "outline-offset")).toBe("2px");
+     });
+ 
+-    it("reserves its own gutter on the header, and only where a ✕ renders", () => {
+-        // The ✕ sits at `inset-inline-end: --space-family` — the plate's own inline pad —
+-        // so it occupies the last `--touch-target` of the content box, over the header.
+-        // 16px of collision became 44px when the target grew to meet A6.
++    it("leaves the header whole where the chip perches, and room at the start where the plate clips", () => {
++        // A perched chip is outside the content box, so the header reserves nothing; a
++        // plate that scrolls clips, so its chip sits inside and the header leaves it room.
++        expect(declOf(header(), "padding-inline-end")).toBeUndefined();
++        expect(declOf(header(), "padding-inline-start")).toBeUndefined();
+         const gutter = blockOf(
+             dialogCss(),
+-            /:where\(\[data-slot="dialog-content"\]:has\(\[data-slot="dialog-close"\]\)\)\s*:where\(\[data-slot="dialog-header"\]\)\s*\{([^}]*)\}/,
++            /:where\(\[data-slot="dialog-content"\]\[data-scroll\]:has\(> \[data-slot="dialog-close"\]\)\)\s*:where\(\[data-slot="dialog-header"\]\)\s*\{([^}]*)\}/,
+         );
+-        expect(declOf(gutter, "padding-inline-end")).toBe(
+-            "calc(var(--touch-target) + var(--space-atom))",
++        expect(declOf(gutter, "padding-inline-start")).toBe(
++            "calc(var(--_close-chip) + var(--space-atom))",
+         );
+-        // `deliberate` and `locked` render no ✕, so the unconditional header rule must
+-        // not carry the reservation — that would be 52px of dead inline space on two of
+-        // the three dismiss rungs.
+-        expect(declOf(header(), "padding-inline-end")).toBeUndefined();
++        const inside = blockOf(
++            dialogCss(),
++            /:where\(\[data-slot="dialog-content"\]\[data-scroll\]\) > :where\(\[data-slot="dialog-close"\]\)\s*\{([^}]*)\}/,
++        );
++        expect(declOf(inside, "--_close-seat")).toBe("var(--space-family)");
+     });
+ 
+     it("is reachable FIRST by keyboard, matching the visual order", () => {
+diff --git a/tests/components/dialog/hidden-title.test.ts b/tests/components/dialog/hidden-title.test.ts
+new file mode 100644
+index 0000000..4e3f843
+--- /dev/null
++++ b/tests/components/dialog/hidden-title.test.ts
+@@ -0,0 +1,50 @@
++// `ariaLabel` on DialogContent and SheetContent: a title for screen readers only, which
++// names the surface when it shows no DialogTitle of its own.
++import { mount } from "@vue/test-utils";
++import { defineComponent, h, nextTick } from "vue";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { Dialog, DialogContent } from "@glass/components/dialog";
++import { SheetContent } from "@glass/components/sheet";
++
++afterEach(() => {
++    document.body.innerHTML = "";
++    vi.restoreAllMocks();
++});
++
++async function open(content: typeof DialogContent | typeof SheetContent, props: Record<string, unknown>) {
++    const Host = defineComponent({
++        setup: () => () => h(Dialog, { open: true }, () => [h(content, props, () => [h("p", "body")])]),
++    });
++    const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
++    await nextTick();
++    await nextTick();
++    return wrapper;
++}
++
++describe.each([
++    ["DialogContent", DialogContent, "dialog-content"],
++    ["SheetContent", SheetContent, "sheet-content"],
++] as const)("%s ariaLabel", (_name, content, slot) => {
++    it("names the surface with a title only a screen reader reads", async () => {
++        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
++        const wrapper = await open(content, { ariaLabel: "Choose a layer" });
++        const surface = document.querySelector(`[data-slot="${slot}"]`) as HTMLElement;
++        const titleId = surface.getAttribute("aria-labelledby");
++        expect(titleId).toBeTruthy();
++        const title = document.getElementById(titleId!)!;
++        expect(title.textContent).toBe("Choose a layer");
++        expect(title.classList.contains("sr-only")).toBe(true);
++        expect(surface.contains(title)).toBe(true);
++        // reka's dev check for a missing DialogTitle stays quiet.
++        expect(warn.mock.calls.flat().join(" ")).not.toMatch(/DialogTitle/);
++        wrapper.unmount();
++    });
++
++    it("renders no title of its own without it", async () => {
++        const wrapper = await open(content, {});
++        const surface = document.querySelector(`[data-slot="${slot}"]`) as HTMLElement;
++        const titleId = surface.getAttribute("aria-labelledby");
++        expect(titleId ? document.getElementById(titleId) : null).toBeNull();
++        wrapper.unmount();
++    });
++});
+diff --git a/tests/components/sheet/sheet-reach.test.ts b/tests/components/sheet/sheet-reach.test.ts
+index 99c686c..d4f40be 100644
+--- a/tests/components/sheet/sheet-reach.test.ts
++++ b/tests/components/sheet/sheet-reach.test.ts
+@@ -163,7 +163,7 @@ describe("gate:G-SHEET-REACH — a detent is a size, so the actions stay on the
+     // `[data-slot="dialog-close"]` recipe in `dialog/styles.css` — so what belongs to the
+     // sheet is that it renders one, and that the header it would otherwise run under
+     // reserves the gutter on the arm where the two share a row.
+-    it("renders the close affordance and reserves its gutter where the two collide", () => {
++    it("renders the close chip, seats it per side, and leaves it room in the shared row", () => {
+         const sfc = read("src/components/sheet/SheetContent.vue");
+         // The ELEMENT, not the prose: this file's own comments name the shared recipe by
+         // its selector, so a substring search would pass on a sheet that renders nothing.
+@@ -173,15 +173,35 @@ describe("gate:G-SHEET-REACH — a detent is a size, so the actions stay on the
+         ).toBe(true);
+ 
+         const css = read("src/components/sheet/styles.css");
+-        const gutter = rulesWhere(
++        // The shared row's header leads with the chip's room; no header reserves the end.
++        const shared = rulesWhere(
+             css,
+             (selector) =>
+-                selector.includes(':has([data-slot="dialog-close"])') &&
+-                selector.includes('[data-slot="dialog-header"]'),
++                selector.includes('[data-detents][data-side="bottom"]') &&
++                selector.includes('[data-slot="dialog-header"]:first-child') &&
++                !selector.includes("dialog-title"),
+         ).join("\n");
+-        expect(gutter, "the header must reserve the ✕'s target").toMatch(
+-            /padding-inline-end:\s*calc\(var\(--touch-target\)\s*\+\s*var\(--space-atom\)\)/,
+-        );
++        expect(shared).toMatch(/padding-inline-start:\s*calc\(var\(--_close-chip\)\s*\+\s*var\(--space-atom\)\)/);
++        expect(css).not.toMatch(/padding-inline-end:\s*calc\(var\(--touch-target\)/);
++        // Each side's seat: a bottom sheet's chip on its top edge and a top sheet's below,
++        // each brought in from the screen's edge; a side sheet's on its inner edge, brought
++        // down; a detented sheet's inside (its plate clips its paint).
++        const seat = (side: string) =>
++            rulesWhere(css, (selector) =>
++                selector.includes(`[data-slot="sheet-content"][data-side="${side}"]`) &&
++                selector.includes('> [data-slot="dialog-close"]'),
++            ).join("\n");
++        expect(seat("bottom")).toMatch(/inset-inline-start:\s*0/);
++        expect(seat("top")).toMatch(/inset-block-end:\s*var\(--_close-seat\)/);
++        expect(seat("top")).toMatch(/inset-inline-start:\s*0/);
++        expect(seat("left")).toMatch(/inset-inline-end:\s*var\(--_close-seat\)/);
++        expect(seat("right")).toMatch(/inset-block-start:\s*0/);
++        expect(
++            rulesWhere(css, (selector) =>
++                selector.includes('[data-slot="sheet-content"][data-detents]') &&
++                selector.includes('> [data-slot="dialog-close"]'),
++            ).join("\n"),
++        ).toMatch(/inset:\s*calc\(var\(--space-family\)/);
+     });
+ 
+     // THE ROOT IS TWO ROWS, and that is the whole of P1's cause. The region used to take
+-- 
+2.50.1 (Apple Git-155)
+

@@ -1,0 +1,501 @@
+From 07139bf2eaa080b6b5115618d02a6a7213a15e95 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 08:41:13 -0500
+Subject: [PATCH] M-20 (minor): the dialog family takes a scrim weight (subtle,
+ default, strong)
+
+---
+ src/components/command/CommandDialog.vue     |  3 +
+ src/components/command/README.md             |  9 +-
+ src/components/command/types.ts              |  3 +
+ src/components/dialog/DialogContent.vue      |  9 ++
+ src/components/dialog/ModalOverlay.vue       | 14 ++-
+ src/components/dialog/README.md              | 20 +++++
+ src/components/dialog/index.ts               |  1 +
+ src/components/dialog/styles.css             | 20 +++++
+ src/components/sheet/SheetContent.vue        |  7 ++
+ src/components/sheet/styles.css              | 14 +++
+ src/index.ts                                 |  1 +
+ src/styles/glass/surface-axis.css            |  9 +-
+ tests/components/dialog/ModalOverlay.test.ts | 93 ++++++++++++++++++--
+ 13 files changed, 191 insertions(+), 12 deletions(-)
+ create mode 100644 src/components/dialog/README.md
+
+diff --git a/src/components/command/CommandDialog.vue b/src/components/command/CommandDialog.vue
+index 25da26a..77a10d3 100644
+--- a/src/components/command/CommandDialog.vue
++++ b/src/components/command/CommandDialog.vue
+@@ -27,6 +27,7 @@ defineOptions({ name: "CommandDialog", inheritAttrs: false });
+  * false one. */
+ const props = withDefaults(defineProps<CommandDialogProps>(), {
+     surface: "glass",
++    scrim: "default",
+     open: undefined,
+     defaultOpen: undefined,
+     modal: undefined,
+@@ -46,6 +47,7 @@ provide(COMMAND_INPUT_REGISTER, "palette");
+ const dialogProps = computed(() => {
+     const {
+         surface: _,
++        scrim: _sc,
+         modelValue: __,
+         open,
+         defaultOpen,
+@@ -81,6 +83,7 @@ const commandProps = computed(() => ({
+              still dismiss. -->
+         <DialogContent
+             :surface="props.surface"
++            :scrim="props.scrim"
+             dismiss="deliberate"
+             class="command-dialog__content"
+             @leave-finished="emit('leaveFinished')"
+diff --git a/src/components/command/README.md b/src/components/command/README.md
+index a22c391..3b685d1 100644
+--- a/src/components/command/README.md
++++ b/src/components/command/README.md
+@@ -5,7 +5,8 @@
+ 
+ ## CommandDialog
+ 
+-`leave-finished` fires once the dialog's exit has painted its last frame, once per close.
+-Every overlay also dispatches a DOM `leave-finished` event; its detail's type,
+-`LeaveFinishedDetail`, and the kinds of surface it names, `LeaveKind`, are exported from
+-the package root.
++`scrim` sets how heavily the dialog dims the page (`"subtle"`, `"default"`,
++`"strong"`). `leave-finished` fires once the dialog's exit has painted its last frame,
++once per close. Every overlay also dispatches a DOM `leave-finished` event; its detail's
++type, `LeaveFinishedDetail`, and the kinds of surface it names, `LeaveKind`, are exported
++from the package root.
+diff --git a/src/components/command/types.ts b/src/components/command/types.ts
+index 9780a8a..d7c6ddd 100644
+--- a/src/components/command/types.ts
++++ b/src/components/command/types.ts
+@@ -1,6 +1,7 @@
+ import type { HTMLAttributes } from "vue";
+ import type { Surface } from "../_shared/axes";
+ import type { DialogProps } from "../dialog/Dialog.vue";
++import type { DialogScrim } from "../dialog/DialogContent.vue";
+ import type { ComboboxValue } from "../_shared/selection";
+ 
+ export interface CommandProps {
+@@ -23,6 +24,8 @@ export interface CommandEmits {
+ 
+ export interface CommandDialogProps extends DialogProps {
+     surface?: Surface;
++    /** How heavily the scrim dims the page behind the palette. */
++    scrim?: DialogScrim;
+     modelValue?: ComboboxValue;
+ }
+ 
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index fd3b4e7..9d805a2 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -51,6 +51,9 @@ import type { DismissableContentEmits } from "../_shared/interaction";
+  */
+ export type DialogDismiss = "free" | "deliberate" | "locked";
+ 
++/** How heavily a modal's scrim dims the page: 40, 50 (the default) or 80 percent. */
++export type DialogScrim = "subtle" | "default" | "strong";
++
+ export interface DialogContentProps {
+     forceMount?: boolean;
+     disableOutsidePointerEvents?: boolean;
+@@ -59,6 +62,8 @@ export interface DialogContentProps {
+     motion?: Motion;
+     scroll?: boolean;
+     dismiss?: DialogDismiss;
++    /** How heavily the scrim dims the page behind a modal Dialog. */
++    scrim?: DialogScrim;
+ }
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -67,6 +72,7 @@ const props = withDefaults(defineProps<DialogContentProps>(), {
+     surface: "glass",
+     scroll: false,
+     dismiss: "free",
++    scrim: "default",
+ });
+ const emits = defineEmits<DismissableContentEmits & { leaveFinished: [] }>();
+ 
+@@ -77,6 +83,7 @@ const delegatedProps = computed(() => {
+         motion: _mo,
+         scroll: _sl,
+         dismiss: _di,
++        scrim: _sc,
+         // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
+         // spring's mount-hold survives reka's logical close — never forwarded, or the
+         // passthrough would clobber the hold.
+@@ -399,6 +406,7 @@ const contentClass = computed(() =>
+              for. `sheet/SheetContent.vue` composes the same scrim and passes none. -->
+         <ModalOverlay
+             veil
++            :weight="props.scrim"
+             :opacity="scrimAlpha"
+             :force-mount="scrimForceMount"
+             :layer="layer.index.value"
+@@ -416,6 +424,7 @@ const contentClass = computed(() =>
+             :class="contentClass"
+             :style="contentStyle"
+             :data-surface="props.surface"
++            :data-scrim="props.scrim"
+             data-slot="dialog-content"
+             @close-auto-focus="onCloseAutoFocus"
+             :data-dismiss="props.dismiss"
+diff --git a/src/components/dialog/ModalOverlay.vue b/src/components/dialog/ModalOverlay.vue
+index f1b3611..1d0060b 100644
+--- a/src/components/dialog/ModalOverlay.vue
++++ b/src/components/dialog/ModalOverlay.vue
+@@ -5,6 +5,7 @@ import { cn } from "../_shared/class-names";
+ import { scrimZ } from "../_shared/overlay/modal-layers";
+ import ModalScrim from "./ModalScrim.vue";
+ import { useDialogRoot } from "../_shared/overlay/shadow-modal";
++import type { DialogScrim } from "./DialogContent.vue";
+ 
+ /**
+  * The modal scrim — DIM ONLY.
+@@ -59,14 +60,24 @@ interface ModalOverlayProps {
+      * layer the scrim rises with it, so it dims every plate that opened before it.
+      */
+     layer?: number;
++    /** The dim's weight, one of the three scrim tokens (`--overlay-scrim-subtle`,
++     *  `--overlay-scrim`, `--overlay-scrim-strong`). */
++    weight?: DialogScrim;
+ }
+ 
+ const props = withDefaults(defineProps<ModalOverlayProps>(), {
+     opacity: null,
+     veil: false,
+     layer: 0,
++    weight: "default",
+ });
+ 
++const SCRIM_FILL: Record<DialogScrim, string> = {
++    subtle: "bg-overlay-scrim-subtle",
++    default: "bg-overlay-scrim",
++    strong: "bg-overlay-scrim-strong",
++};
++
+ const scrimStyle = computed(() =>
+     props.opacity == null && props.layer === 0
+         ? undefined
+@@ -94,7 +105,8 @@ const root = useDialogRoot();
+             :present="root.unmountOnHide.value || present"
+             :class="
+                 cn(
+-                    'fixed inset-0 z-overlay bg-overlay-scrim',
++                    'fixed inset-0 z-overlay',
++                    SCRIM_FILL[props.weight],
+                     props.class,
+                 )
+             "
+diff --git a/src/components/dialog/README.md b/src/components/dialog/README.md
+new file mode 100644
+index 0000000..3cd67ae
+--- /dev/null
++++ b/src/components/dialog/README.md
+@@ -0,0 +1,20 @@
++# Dialog and Sheet
++
++`@mkbabb/glass-ui/dialog` and `@mkbabb/glass-ui/sheet`: the modal plate and the edge
++sheet. Both are reka's dialog underneath, and share what this page describes.
++
++## The scrim's weight
++
++`scrim` on `DialogContent`, `SheetContent` and `CommandDialog` sets how heavily a modal
++dims the page: `"subtle"` (40 %), `"default"` (50 %) or `"strong"` (80 %). The type is
++`DialogScrim`. A non-modal surface has no scrim. A weight changed while the modal is open
++cross-fades to the new dim, under Reduce Motion too, since the fade moves nothing.
++
++The content carries its weight as `data-scrim`. In light, `"strong"` firms a glass
++Dialog's or Sheet's plate, as a request for more contrast does, so its words and muted
++lines keep the text contrast floor over the darker page.
++
++## When the exit has finished
++
++Each surface emits `leave-finished` once its exit has painted its last frame, once per
++close. `CommandDialog` passes its dialog's on.
+diff --git a/src/components/dialog/index.ts b/src/components/dialog/index.ts
+index 43f99c7..83bb3be 100644
+--- a/src/components/dialog/index.ts
++++ b/src/components/dialog/index.ts
+@@ -4,6 +4,7 @@ export {
+     default as DialogContent,
+     type DialogContentProps,
+     type DialogDismiss,
++    type DialogScrim,
+ } from "./DialogContent.vue";
+ export { default as DialogHeader } from "./DialogHeader.vue";
+ export { default as DialogTitle, type DialogTitleProps } from "./DialogTitle.vue";
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 524b644..4423173 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -105,6 +105,12 @@
+     :where([data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
+         --glass-level: 0.5;
+     }
++    /* Under the strong scrim (80 %) the page behind is darker, and a plate frosted halfway
++     * reads darker with it: its muted line read 4.06:1. A strong scrim firms the plate as a
++     * request for more contrast does. */
++    :where([data-slot="dialog-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
++        --glass-level: 0.3;
++    }
+     @media (prefers-contrast: more) {
+         :where([data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
+             --glass-level: 0.3;
+@@ -126,6 +132,14 @@
+         gap: var(--space-body);
+     }
+ 
++    /* The scrim's weight (`scrim`) changes in a fade: a host that moves it on an open modal
++     * cross-fades the fill on the normal clock. The scrim's opacity is its surface's,
++     * written per frame, and is not transitioned here. Reduce Motion keeps the fade (the
++     * carve below), since it moves nothing. */
++    :where([data-slot="modal-scrim"]) {
++        transition: background-color var(--duration-normal) var(--ease-standard);
++    }
++
+     /* THE ✕. 44×44 hit box via the button's own padding, glyph 16, capsule on an inset
+      * ::before. Rest ink is `--foreground` at ≥3:1 — the shipped `opacity-70` compounded
+      * every state into the same wash. */
+@@ -294,5 +308,11 @@
+         :where([data-slot="dialog-close"]):is(:hover, :active)::before {
+             scale: 1;
+         }
++
++        /* The scrim's cross-fade survives the reduced-motion layer's zero clock: a carve,
++           as the reveal's and the Toast's fades are. */
++        :where([data-slot="modal-scrim"]) {
++            transition-duration: var(--duration-normal) !important;
++        }
+     }
+ }
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index 07d3d9c..74cbe6a 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -10,6 +10,7 @@ import { cn } from "../_shared/class-names";
+ import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
+ import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
+ import ModalOverlay from "../dialog/ModalOverlay.vue";
++import type { DialogScrim } from "../dialog/DialogContent.vue";
+ import type { Motion, Surface } from "../_shared/axes";
+ import { useMotionAxis } from "../_shared/useMotionAxis";
+ import { surfaceClass } from "../_shared/surface/resolve";
+@@ -56,6 +57,8 @@ export interface SheetContentProps {
+     detent?: number | null;
+     motion?: Motion;
+     scroll?: boolean;
++    /** How heavily the scrim dims the page behind a modal sheet. */
++    scrim?: DialogScrim;
+ }
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -66,6 +69,7 @@ const props = withDefaults(defineProps<SheetContentProps>(), {
+     scroll: false,
+     detents: undefined,
+     detent: undefined,
++    scrim: "default",
+ });
+ const emits = defineEmits<
+     DismissableContentEmits & { "update:detent": [value: number | null]; leaveFinished: [] }
+@@ -80,6 +84,7 @@ const delegatedProps = computed(() => {
+         scroll: _sl,
+         detents: _dt,
+         detent: _dv,
++        scrim: _sc,
+         // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
+         // spring's mount-hold survives reka's logical close — never forwarded, or the
+         // passthrough would clobber the hold.
+@@ -516,6 +521,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+              the viewport centre, and a sheet is anchored at an edge: the pool would
+              frost the middle of the page with nothing engaged inside it. -->
+         <ModalOverlay
++            :weight="props.scrim"
+             :opacity="scrimAlpha"
+             :force-mount="scrimForceMount"
+             :layer="layer.index.value"
+@@ -537,6 +543,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+                 :class="contentClass"
+                 :style="contentStyle"
+                 :data-surface="props.surface"
++                :data-scrim="props.scrim"
+                 data-slot="sheet-content"
+                 @close-auto-focus="onCloseAutoFocus"
+                 @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event)"
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index eb38c8c..3a1efd7 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -536,6 +536,20 @@
+         backdrop-filter: none;
+     }
+ 
++    /* A light glass sheet shows the scrim through it, so under the strong scrim (80 %) its
++     * words read 1.7:1 over a blank page. A strong scrim firms its plate as a request for
++     * more contrast firms a plate, and seats the light glass Dialog's muted ink
++     * (glass/surface-axis.css): the words then read 9.5:1. Reduced transparency still
++     * lays it down solid. */
++    :where([data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
++        --glass-level: 0.3;
++    }
++    @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
++        :where([data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
++            --glass-level: 0;
++        }
++    }
++
+     :where([data-slot="glass-graded-halo"]) {
+         position: fixed;
+         position-anchor: --glass-sheet-edge;
+diff --git a/src/index.ts b/src/index.ts
+index f30a523..ac93d94 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -185,6 +185,7 @@ export {
+     type DialogDescriptionProps,
+     type DialogDismiss,
+     type DialogProps,
++    type DialogScrim,
+     type DialogTitleProps,
+ } from "./components/dialog";
+ export {
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index e44004f..6b8556b 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -119,8 +119,13 @@
+         --glass-level: 0.25;
+         backdrop-filter: var(--glass-blur-overlay);
+     }
+-    /* The light glass Dialog seats the same ink (dialog/styles.css). */
+-    :where([data-plate="firm"], [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
++    /* The light glass Dialog seats the same ink (dialog/styles.css), and so does a light glass
++       sheet under the strong scrim (sheet/styles.css). */
++    :where(
++        [data-plate="firm"],
++        [data-slot="dialog-content"][data-surface="glass"]:not(.dark *),
++        [data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)
++    ) {
+         --muted-foreground: hsl(28 25% 22%);
+         --muted-foreground-strong: var(--muted-foreground);
+     }
+diff --git a/tests/components/dialog/ModalOverlay.test.ts b/tests/components/dialog/ModalOverlay.test.ts
+index a27a755..724c605 100644
+--- a/tests/components/dialog/ModalOverlay.test.ts
++++ b/tests/components/dialog/ModalOverlay.test.ts
+@@ -1,5 +1,7 @@
++import { readFileSync } from "node:fs";
++import { resolve } from "node:path";
+ import { mount } from "@vue/test-utils";
+-import { describe, expect, it } from "vitest";
++import { afterEach, describe, expect, it } from "vitest";
+ import { defineComponent, h, nextTick, ref, type PropType } from "vue";
+ import { DialogRoot } from "reka-ui";
+ import ModalOverlay from "@glass/components/dialog/ModalOverlay.vue";
+@@ -26,11 +28,18 @@ const AlphaHost = defineComponent({
+     },
+ });
+ 
++// A mount a failing expectation leaves behind is unmounted here, so the next test starts
++// on an empty page.
++const mounted: { unmount(): void }[] = [];
++afterEach(() => {
++    for (const wrapper of mounted.splice(0)) wrapper.unmount();
++    document.body.innerHTML = "";
++});
++
+ describe("ModalOverlay", () => {
+-    // AMENDED by W-DIALOG: the `scrim` intensity AXIS is deleted. It had zero passers in
+-    // src and demo alike — this test file was its sole exerciser, which is the definition
+-    // of a knob that exists for its own gate. ONE scrim material remains.
+-    it("paints ONE scrim material, dim only", () => {
++    // The weight is the host's, through the dialog family's `scrim` (below); unset, the
++    // scrim paints the one default material.
++    it("paints the default scrim material, dim only", () => {
+         const wrapper = mount(DialogHost, { attachTo: document.body });
+         const overlay = document.querySelector("[data-state]") as HTMLElement;
+         expect(overlay.classList.contains("bg-overlay-scrim")).toBe(true);
+@@ -136,4 +145,78 @@ describe("ModalOverlay", () => {
+         expect(scrim()).toBeNull();
+         wrapper.unmount();
+     });
++    it.each([
++        ["subtle", "bg-overlay-scrim-subtle"],
++        ["default", "bg-overlay-scrim"],
++        ["strong", "bg-overlay-scrim-strong"],
++    ])("takes the %s weight from a Dialog, a sheet and a palette", async (weight, fill) => {
++        const { CommandDialog } = await import("@glass/components/command");
++        for (const inner of [
++            `<Dialog :open="true"><DialogContent scrim="${weight}"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></DialogContent></Dialog>`,
++            `<Dialog :open="true"><SheetContent side="right" scrim="${weight}"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></SheetContent></Dialog>`,
++            `<CommandDialog :open="true" scrim="${weight}"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></CommandDialog>`,
++        ]) {
++            const Host = defineComponent({
++                components: { CommandDialog, Dialog, DialogContent, DialogDescription, DialogTitle, SheetContent },
++                template: inner,
++            });
++            const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
++            mounted.push(wrapper);
++            await nextTick();
++            const scrim = document.querySelector<HTMLElement>('[data-slot="modal-scrim"]')!;
++            expect(scrim.classList.contains(fill)).toBe(true);
++            expect([...scrim.classList].filter((c) => c.startsWith("bg-overlay-scrim"))).toEqual([fill]);
++            const plate = document.querySelector<HTMLElement>(
++                '[data-slot="dialog-content"], [data-slot="sheet-content"]',
++            )!;
++            expect(plate.dataset.scrim).toBe(weight);
++            mounted.pop()!.unmount();
++        }
++    });
++
++    it("firms a light Dialog's plate under the strong scrim, short of the reduced-transparency plate", () => {
++        const css = readFileSync(
++            resolve(__dirname, "../../../src/components/dialog/styles.css"),
++            "utf8",
++        ).replace(/\/\*[\s\S]*?\*\//g, "");
++        const strong = css.indexOf('[data-scrim="strong"]:not(.dark *))');
++        const half = css.indexOf('[data-surface="glass"]:not(.dark *)) {\n        --glass-level: 0.5;');
++        const clear = css.indexOf("@media (prefers-reduced-transparency: reduce)");
++        expect(css.slice(strong).match(/--glass-level:\s*([\d.]+)/)?.[1]).toBe("0.3");
++        // After the half plate, so it wins over it; before the reduced-transparency plate,
++        // which still wins over it.
++        expect(half).toBeGreaterThan(-1);
++        expect(strong).toBeGreaterThan(half);
++        expect(clear).toBeGreaterThan(strong);
++    });
++
++    it("firms a light glass sheet's plate and seats its muted ink under the strong scrim", () => {
++        const read = (path: string) =>
++            readFileSync(resolve(__dirname, "../../../src", path), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++        const sheet = read("components/sheet/styles.css");
++        const strong = '[data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)';
++        const at = sheet.indexOf(strong);
++        expect(sheet.slice(at).match(/--glass-level:\s*([\d.]+)/)?.[1]).toBe("0.3");
++        // Reduced transparency still lays it down solid.
++        const clear = sheet.indexOf("@media (prefers-reduced-transparency: reduce)", at);
++        expect(sheet.slice(clear).match(/--glass-level:\s*([\d.]+)/)?.[1]).toBe("0");
++        expect(sheet.slice(clear).indexOf(strong)).toBeGreaterThan(-1);
++        const ink = read("styles/glass/surface-axis.css");
++        const seat = ink.slice(ink.indexOf(strong));
++        expect(seat.slice(seat.indexOf("{"), seat.indexOf("}"))).toMatch(/--muted-foreground:\s*hsl\(28 25% 22%\)/);
++    });
++
++    it("cross-fades the fill when the weight changes on an open modal", () => {
++        const css = readFileSync(
++            resolve(__dirname, "../../../src/components/dialog/styles.css"),
++            "utf8",
++        ).replace(/\/\*[\s\S]*?\*\//g, "");
++        const rule = css.match(/:where\(\[data-slot="modal-scrim"\]\)\s*\{([^}]*)\}/)?.[1] ?? "";
++        expect(rule).toMatch(
++            /transition:\s*background-color var\(--duration-normal\) var\(--ease-standard\)/,
++        );
++        // Reduce Motion keeps it: a carve past the reduced-motion layer's zero clock.
++        const reduced = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*?:where\(\[data-slot="modal-scrim"\]\)\s*\{([^}]*)\}/)?.[1] ?? "";
++        expect(reduced).toMatch(/transition-duration:\s*var\(--duration-normal\) !important/);
++    });
+ });
+-- 
+2.50.1 (Apple Git-155)
+

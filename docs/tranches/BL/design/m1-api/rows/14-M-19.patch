@@ -1,0 +1,209 @@
+From dce57b92cc769358ad16f508966e2c6fcdaae779 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Mon, 7 Dec 2026 10:05:35 -0500
+Subject: [PATCH] M-19 (minor): ariaLabel, a title for screen readers only, on
+ Dialog and Sheet
+
+---
+ src/components/dialog/DialogContent.vue       | 10 ++++
+ src/components/dialog/README.md               | 12 +++++
+ src/components/sheet/SheetContent.vue         | 10 ++++
+ .../dialog-title.public-contracts.test-d.ts   | 19 +++++++
+ tests/components/dialog/hidden-title.test.ts  | 52 +++++++++++++++++++
+ 5 files changed, 103 insertions(+)
+ create mode 100644 tests/components/dialog-title.public-contracts.test-d.ts
+ create mode 100644 tests/components/dialog/hidden-title.test.ts
+
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index 9d805a2..af3cf50 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -12,6 +12,7 @@ import {
+     DialogClose as RekaDialogClose,
+     DialogContent as RekaDialogContent,
+     DialogPortal as RekaDialogPortal,
++    DialogTitle as RekaDialogTitle,
+     useForwardPropsEmits,
+ } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+@@ -64,6 +65,11 @@ export interface DialogContentProps {
+     dismiss?: DialogDismiss;
+     /** How heavily the scrim dims the page behind a modal Dialog. */
+     scrim?: DialogScrim;
++    /**
++     * A title for screen readers only: the surface's accessible name when it shows no
++     * `DialogTitle` of its own. Render one or the other, never both.
++     */
++    ariaLabel?: string;
+ }
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -84,6 +90,7 @@ const delegatedProps = computed(() => {
+         scroll: _sl,
+         dismiss: _di,
+         scrim: _sc,
++        ariaLabel: _al,
+         // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
+         // spring's mount-hold survives reka's logical close — never forwarded, or the
+         // passthrough would clobber the hold.
+@@ -439,6 +446,9 @@ const contentClass = computed(() =>
+             <!-- Hidden anchor — the focus-handoff watch resolves the live content root
+                  via `closest`, never a Presence-transient `$el`. -->
+             <span ref="contentAnchorEl" hidden />
++            <RekaDialogTitle v-if="props.ariaLabel" class="sr-only">{{
++                props.ariaLabel
++            }}</RekaDialogTitle>
+             <!-- DOM-FIRST. The ✕ was reachable last by Tab while reading first visually;
+                  it is authored first so tab order, DOM order and visual order agree. -->
+             <!-- The glyph is inline, not an icon-package import. It is two strokes, it
+diff --git a/src/components/dialog/README.md b/src/components/dialog/README.md
+index 3cd67ae..0b8cabe 100644
+--- a/src/components/dialog/README.md
++++ b/src/components/dialog/README.md
+@@ -3,6 +3,18 @@
+ `@mkbabb/glass-ui/dialog` and `@mkbabb/glass-ui/sheet`: the modal plate and the edge
+ sheet. Both are reka's dialog underneath, and share what this page describes.
+ 
++## A title for screen readers only
++
++`ariaLabel` on `DialogContent` or `SheetContent` names the surface when it shows no
++`DialogTitle`: it renders a title only a screen reader reads, and the surface is labelled
++by it. Render one or the other, never both.
++
++```vue
++<SheetContent side="right" aria-label="Layers">
++    <LayerList />
++</SheetContent>
++```
++
+ ## The scrim's weight
+ 
+ `scrim` on `DialogContent`, `SheetContent` and `CommandDialog` sets how heavily a modal
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index 74cbe6a..693cb57 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -4,6 +4,7 @@ import {
+     DialogClose as RekaDialogClose,
+     DialogContent as RekaDialogContent,
+     DialogPortal as RekaDialogPortal,
++    DialogTitle as RekaDialogTitle,
+     useForwardPropsEmits,
+ } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+@@ -59,6 +60,11 @@ export interface SheetContentProps {
+     scroll?: boolean;
+     /** How heavily the scrim dims the page behind a modal sheet. */
+     scrim?: DialogScrim;
++    /**
++     * A title for screen readers only: the surface's accessible name when it shows no
++     * `DialogTitle` of its own. Render one or the other, never both.
++     */
++    ariaLabel?: string;
+ }
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -85,6 +91,7 @@ const delegatedProps = computed(() => {
+         detents: _dt,
+         detent: _dv,
+         scrim: _sc,
++        ariaLabel: _al,
+         // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
+         // spring's mount-hold survives reka's logical close — never forwarded, or the
+         // passthrough would clobber the hold.
+@@ -561,6 +568,9 @@ const contentStyle = computed<CSSProperties>(() => ({
+                 <!-- Hidden anchor — the focus-handoff watch resolves the live content root
+                      via `closest`, never a Presence-transient `$el`. -->
+                 <span ref="contentAnchorEl" hidden />
++                <RekaDialogTitle v-if="props.ariaLabel" class="sr-only">{{
++                    props.ariaLabel
++                }}</RekaDialogTitle>
+                 <!-- THE ✕ — the fifth of the merge's five affordances, and it is the
+                      SIBLING'S control, not a second one: the 44px target, the inset
+                      capsule, the hover/press split and the focus ring are authored once in
+diff --git a/tests/components/dialog-title.public-contracts.test-d.ts b/tests/components/dialog-title.public-contracts.test-d.ts
+new file mode 100644
+index 0000000..00830cf
+--- /dev/null
++++ b/tests/components/dialog-title.public-contracts.test-d.ts
+@@ -0,0 +1,19 @@
++import type { DialogContentProps, DialogScrim } from "@glass/components/dialog";
++import type { SheetContentProps } from "@glass/components/sheet";
++
++type Assert<Condition extends true> = Condition;
++type Equal<Left, Right> =
++    (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right
++        ? 1
++        : 2
++        ? true
++        : false;
++
++// The screen-reader-only title and the scrim weight, on both surfaces of the family.
++export type DialogFamilyContract = [
++    Assert<Equal<DialogContentProps["ariaLabel"], string | undefined>>,
++    Assert<Equal<SheetContentProps["ariaLabel"], string | undefined>>,
++    Assert<Equal<DialogContentProps["scrim"], DialogScrim | undefined>>,
++    Assert<Equal<SheetContentProps["scrim"], DialogScrim | undefined>>,
++    Assert<Equal<DialogScrim, "subtle" | "default" | "strong">>,
++];
+diff --git a/tests/components/dialog/hidden-title.test.ts b/tests/components/dialog/hidden-title.test.ts
+new file mode 100644
+index 0000000..65d1fcb
+--- /dev/null
++++ b/tests/components/dialog/hidden-title.test.ts
+@@ -0,0 +1,52 @@
++// `ariaLabel` on DialogContent and SheetContent: a title for screen readers only, which
++// names the surface when it shows no DialogTitle of its own.
++import { mount } from "@vue/test-utils";
++import { defineComponent, h, nextTick } from "vue";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { Dialog, DialogContent } from "@glass/components/dialog";
++import { SheetContent } from "@glass/components/sheet";
++
++// Each mount is unmounted here, so a failed assertion leaves no live tree for the next test.
++const mounted: { unmount(): void }[] = [];
++afterEach(() => {
++    for (const wrapper of mounted.splice(0)) wrapper.unmount();
++    document.body.innerHTML = "";
++    vi.restoreAllMocks();
++});
++
++async function open(content: typeof DialogContent | typeof SheetContent, props: Record<string, unknown>) {
++    const Host = defineComponent({
++        setup: () => () => h(Dialog, { open: true }, () => [h(content, props, () => [h("p", "body")])]),
++    });
++    const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
++    mounted.push(wrapper);
++    await nextTick();
++    await nextTick();
++    return wrapper;
++}
++
++describe.each([
++    ["DialogContent", DialogContent, "dialog-content"],
++    ["SheetContent", SheetContent, "sheet-content"],
++] as const)("%s ariaLabel", (_name, content, slot) => {
++    it("names the surface with a title only a screen reader reads", async () => {
++        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
++        await open(content, { ariaLabel: "Choose a layer" });
++        const surface = document.querySelector(`[data-slot="${slot}"]`) as HTMLElement;
++        const titleId = surface.getAttribute("aria-labelledby");
++        expect(titleId).toBeTruthy();
++        const title = document.getElementById(titleId!)!;
++        expect(title.textContent).toBe("Choose a layer");
++        expect(title.classList.contains("sr-only")).toBe(true);
++        expect(surface.contains(title)).toBe(true);
++        // reka's dev check for a missing DialogTitle stays quiet.
++        expect(warn.mock.calls.flat().join(" ")).not.toMatch(/DialogTitle/);
++    });
++
++    it("renders no title of its own without it", async () => {
++        await open(content, {});
++        const surface = document.querySelector(`[data-slot="${slot}"]`) as HTMLElement;
++        const titleId = surface.getAttribute("aria-labelledby");
++        expect(titleId ? document.getElementById(titleId) : null).toBeNull();
++    });
++});
+-- 
+2.50.1 (Apple Git-155)
+

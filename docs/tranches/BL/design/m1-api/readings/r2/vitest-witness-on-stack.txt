@@ -1,0 +1,898 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/m1-api/trees/r1
+
+ ❯ tests/components/dialog/ModalOverlay.test.ts (13 tests | 4 failed) 222ms
+     × takes the subtle weight from a Dialog, a sheet and a palette 79ms
+     × takes the default weight from a Dialog, a sheet and a palette 24ms
+     × takes the strong weight from a Dialog, a sheet and a palette 7ms
+     × cross-fades the fill when the weight changes on an open modal 1ms
+ ❯ tests/styles/feedback-motion.test.ts (22 tests | 1 failed) 338ms
+     × silences the LEAVE arms under reduced motion — a media query carries no specificity 3ms
+ ❯ tests/components/command/ranked.test.ts (5 tests | 3 failed) 120ms
+     × hides what does not match and takes it out of the keyboard's reach 59ms
+     × orders the matches by score, ties in the host's order 19ms
+     × hides a group none of whose rows match, and says when nothing does 15ms
+(node:95466) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/command/CommandDialog.test.ts (4 tests | 2 failed) 3372ms
+     × says when its exit has finished, once per close 3269ms
+     × opens uncontrolled and hands reka no `open: false` 14ms
+ ❯ tests/components/tooltip.contract.test.ts (10 tests | 2 failed) 108ms
+     × keeps 16px from the screen's edges, or the edge a host gives it 13ms
+     × places against a declared reference with no trigger 10ms
+ ❯ tests/components/command/walk-and-empty.test.ts (3 tests | 3 failed) 99ms
+     × walk by rank within each group, the groups in the host's order 58ms
+     × stays drawn, hidden from assistive tech, until its fade out ends 20ms
+     × bounds the motion: a dropped row it does not show is hidden at once, unfaded 20ms
+ ❯ tests/components/dialog/hidden-title.test.ts (4 tests | 2 failed) 77ms
+     × names the surface with a title only a screen reader reads 43ms
+     × names the surface with a title only a screen reader reads 12ms
+ ❯ tests/components/fourier-field/unpainted.test.ts (1 test | 1 failed) 3025ms
+     × marks its host and sends `unpainted` once, with the renderer's status 3024ms
+ ❯ tests/components/command/shortcut-text.test.ts (2 tests | 2 failed) 83ms
+     × is not part of the text the query finds 65ms
+     × leaves the marks on the label, with or without a textValue 16ms
+ ❯ tests/components/pager-dots/count.test.ts (6 tests | 5 failed) 47ms
+     × reads the rail's own position, inside the rail, after the dots 29ms
+     × steps with the dots 8ms
+     × holds the room of its last step from the first, unseen, so a new digit moves nothing 5ms
+     × lets the track shrink with its cells, as the rail did before it had one 1ms
+     × inks the number with --pager-text-ink, set apart from the resting pip ink 1ms
+ ❯ tests/components/command/motion.test.ts (1 test | 1 failed) 55ms
+     × keeps a dropped row drawn and hidden from assistive tech until its fade ends 54ms
+ ❯ tests/composables/search/engine.test.ts (12 tests | 11 failed) 22ms
+     × drops letters scattered from the middle of words 5ms
+     × keeps a match that starts a word, or that is one run 1ms
+     × checks the floor on each alignment, so one that holds matches past a better one that does not 3ms
+     × carries no miss through the prefix cache to a longer query 1ms
+     × ranks a word typed above the same letters gathered across words 1ms
+     × puts the district first for its name and lists it for its initials 1ms
+     × finds a place by its name and its town together 1ms
+     × reports where a match landed in the text and the type 0ms
+     × forgives a swapped pair or a wrong letter from five letters, at a cost 0ms
+     × forgives nothing in a short word 0ms
+     × completes the word the query begins 7ms
+ ❯ tests/components/card/card-corner.test.ts (2 tests | 2 failed) 26ms
+     × stamps data-corner only for the room, and keeps its tier 19ms
+     × publishes the room's corner on the relay and draws its own from it 6ms
+ ❯ tests/components/dock/dock-reserve.test.ts (3 tests | 2 failed) 20ms
+     × passes presses through the wrapper and keeps them on the dock 14ms
+     × stands in a rule of its own, apart from the older name's :has() rule 2ms
+ ❯ tests/components/feedback/dot-ring-leave.test.ts (0 test)
+ ❯ tests/components/card/card-title-type.test.ts (2 tests | 2 failed) 10ms
+     × is published at the title's size, √φ above the body 5ms
+     × is the size CardTitle reads 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/feedback/dot-ring-leave.test.ts [ tests/components/feedback/dot-ring-leave.test.ts ]
+Error: Failed to resolve import "@glass/components/dot-ring" from "tests/components/feedback/dot-ring-leave.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/m1-api/trees/r1/tests/components/feedback/dot-ring-leave.test.ts:7:24
+  5  |  import postcss from "postcss";
+  6  |  import { afterEach, describe, expect, it } from "vitest";
+  7  |  import { DotRing } from "@glass/components/dot-ring";
+     |                           ^
+  8  |  import { DotRing as RootDotRing } from "@glass/index";
+  9  |  // The register's leave rules, lifted out of their cascade layer and the reduced-motion arm
+ ❯ TransformPluginContext._formatLog ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30416:39
+ ❯ TransformPluginContext.error ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30413:14
+ ❯ normalizeUrl ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27438:18
+ ❯ ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27506:30
+ ❯ TransformPluginContext.transform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:27474:4
+ ❯ EnvironmentPluginContainer.transform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:30201:14
+ ❯ loadAndTransform ../../../../../../../node_modules/vite/dist/node/chunks/node.js:20124:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/50]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 43 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/tooltip.contract.test.ts > Tooltip composition contract > keeps 16px from the screen's edges, or the edge a host gives it
+AssertionError: expected undefined to be 16 // Object.is equality
+
+- Expected:
+16
+
++ Received:
+undefined
+
+ ❯ tests/components/tooltip.contract.test.ts:217:84
+    215|         await vi.runAllTimersAsync();
+    216|         await nextTick();
+    217|         expect(wrapper.getComponent(RekaTooltipContent).props("collisi…
+       |                                                                                    ^
+    218|         await wrapper.setProps({ pad: 8 });
+    219|         expect(wrapper.getComponent(RekaTooltipContent).props("collisi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/50]⎯
+
+ FAIL  tests/components/tooltip.contract.test.ts > Tooltip composition contract > keeps 16px from the screen's edges, or the edge a host gives it
+ FAIL  tests/components/tooltip.contract.test.ts > Tooltip composition contract > places against a declared reference with no trigger
+ FAIL  tests/components/command/CommandDialog.test.ts > CommandDialog > says when its exit has finished, once per close
+ FAIL  tests/components/command/CommandDialog.test.ts > CommandDialog > opens uncontrolled and hands reka no `open: false`
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > takes the subtle weight from a Dialog, a sheet and a palette
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > takes the default weight from a Dialog, a sheet and a palette
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > takes the strong weight from a Dialog, a sheet and a palette
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > cross-fades the fill when the weight changes on an open modal
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/50]⎯
+
+ FAIL  tests/components/tooltip.contract.test.ts > Tooltip composition contract > places against a declared reference with no trigger
+AssertionError: expected undefined to be { Object (getBoundingClientRect) } // Object.is equality
+
+- Expected:
+{
+  "getBoundingClientRect": [Function getBoundingClientRect],
+}
+
++ Received:
+undefined
+
+ ❯ tests/components/tooltip.contract.test.ts:243:73
+    241|         await vi.runAllTimersAsync();
+    242|         await nextTick();
+    243|         expect(wrapper.getComponent(TooltipContent).props("reference")…
+       |                                                                         ^
+    244|         expect(wrapper.getComponent({ name: "PopperContent" }).props("…
+    245|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/50]⎯
+
+ FAIL  tests/styles/feedback-motion.test.ts > dot-ring — the fences it was built inside > silences the LEAVE arms under reduced motion — a media query carries no specificity
+AssertionError: expected '\n        .glass-dot-ring {\n        …' to match /\.glass-dot-ring-leave-active,\s*\.gl…/
+
+- Expected:
+/\.glass-dot-ring-leave-active,\s*\.glass-dot-ring-leave-active \.glass-dot-ring,\s*\.glass-dot-ring\.glass-dot-ring-leave-active\s*\{\s*transition: none;/
+
++ Received:
+"
+        .glass-dot-ring {
+            animation: none;
+            transition: none;
+        }
+
+        
+        .glass-dot-ring-leave-active,
+        .glass-dot-ring-leave-active .glass-dot-ring {
+            transition: none;
+        }"
+
+ ❯ tests/styles/feedback-motion.test.ts:298:21
+    296|         // The direct wrap's arm (the ring carrying the leave class it…
+    297|         // and is silenced in the same rule.
+    298|         expect(prm).toMatch(
+       |                     ^
+    299|             /\.glass-dot-ring-leave-active,\s*\.glass-dot-ring-leave-a…
+    300|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/50]⎯
+
+ FAIL  tests/components/card/card-corner.test.ts > Card corner > stamps data-corner only for the room, and keeps its tier
+AssertionError: expected undefined to be 'room' // Object.is equality
+
+- Expected:
+"room"
+
++ Received:
+undefined
+
+ ❯ tests/components/card/card-corner.test.ts:24:48
+     22|         expect(mount(Card, { props: { corner: "card" } }).attributes("…
+     23|         const room = mount(Card, { props: { corner: "room", tier: "flo…
+     24|         expect(room.attributes("data-corner")).toBe("room");
+       |                                                ^
+     25|         expect(room.classes()).toEqual(expect.arrayContaining(["card",…
+     26|         expect(mount(Card, { props: { corner: "room" } }).classes()).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/50]⎯
+
+ FAIL  tests/components/card/card-corner.test.ts > Card corner > publishes the room's corner on the relay and draws its own from it
+AssertionError: expected {} to deeply equal { …(3) }
+
+- Expected
++ Received
+
+- {
+-   "--radius-ctx": "var(--radius-3xl)",
+-   "--radius-inset": "var(--card-pad)",
+-   "border-radius": "var(--radius-ctx)",
+- }
++ {}
+
+ ❯ tests/components/card/card-corner.test.ts:31:52
+     29|     it("publishes the room's corner on the relay and draws its own fro…
+     30|         expect(decls(".card")["border-radius"]).toBe("var(--radius-car…
+     31|         expect(decls('.card[data-corner="room"]')).toEqual({
+       |                                                    ^
+     32|             "--radius-ctx": "var(--radius-3xl)",
+     33|             "--radius-inset": "var(--card-pad)",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/50]⎯
+
+ FAIL  tests/components/card/card-title-type.test.ts > --type-card-title > is published at the title's size, √φ above the body
+AssertionError: expected undefined to be 'calc(var(--type-body) * 1.272)' // Object.is equality
+
+- Expected:
+"calc(var(--type-body) * 1.272)"
+
++ Received:
+undefined
+
+ ❯ tests/components/card/card-title-type.test.ts:21:83
+     19| describe("--type-card-title", () => {
+     20|     it("is published at the title's size, √φ above the body", () => {
+     21|         expect(decl("styles/typography/scale.css", ":root", "--type-ca…
+       |                                                                                   ^
+     22|             "calc(var(--type-body) * 1.272)",
+     23|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/50]⎯
+
+ FAIL  tests/components/card/card-title-type.test.ts > --type-card-title > is the size CardTitle reads
+AssertionError: expected 'calc(var(--type-body) * 1.272)' to be 'var(--type-card-title)' // Object.is equality
+
+Expected: "var(--type-card-title)"
+Received: "calc(var(--type-body) * 1.272)"
+
+ ❯ tests/components/card/card-title-type.test.ts:28:80
+     26|
+     27|     it("is the size CardTitle reads", () => {
+     28|         expect(decl("components/card/styles.css", ".card-title", "font…
+       |                                                                                ^
+     29|             "var(--type-card-title)",
+     30|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/50]⎯
+
+ FAIL  tests/components/command/CommandDialog.test.ts > CommandDialog > says when its exit has finished, once per close
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ vi.waitFor.timeout tests/components/command/CommandDialog.test.ts:125:45
+    123|         await new Promise((resolve) => setTimeout(resolve, 250));
+    124|         (wrapper.vm as unknown as { open: boolean }).open = false;
+    125|         await vi.waitFor(() => expect(left).toHaveBeenCalledTimes(1), …
+       |                                             ^
+    126|         await new Promise((resolve) => setTimeout(resolve, 100));
+    127|         expect(left).toHaveBeenCalledTimes(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/50]⎯
+
+ FAIL  tests/components/command/motion.test.ts > the ranked rows' motion > keeps a dropped row drawn and hidden from assistive tech until its fade ends
+TypeError: Cannot read properties of undefined (reading 'style')
+ ❯ tests/components/command/motion.test.ts:43:23
+     41|             (el) => el.textContent?.includes("Apples"),
+     42|         )!;
+     43|         expect(apples.style.display).not.toBe("none");
+       |                       ^
+     44|         expect(apples.getAttribute("aria-hidden")).toBe("true");
+     45|         expect(apples.dataset.disabled).toBe("");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/50]⎯
+
+ FAIL  tests/components/command/ranked.test.ts > Command's own ranking > hides what does not match and takes it out of the keyboard's reach
+TypeError: Cannot read properties of undefined (reading 'style')
+ ❯ tests/components/command/ranked.test.ts:71:23
+     69|             (el) => el.textContent?.includes("Durham"),
+     70|         )!;
+     71|         expect(durham.style.display).toBe("none");
+       |                       ^
+     72|         expect(durham.dataset.disabled).toBe("");
+     73|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/50]⎯
+
+ FAIL  tests/components/command/ranked.test.ts > Command's own ranking > orders the matches by score, ties in the host's order
+AssertionError: expected [] to deeply equal [ 'Wake County Public School System' ]
+
+- Expected
++ Received
+
+- [
+-   "Wake County Public School System",
+- ]
++ []
+
+ ❯ tests/components/command/ranked.test.ts:80:61
+     78|         await nextTick();
+     79|         await type(wrapper, "wcpss");
+     80|         expect(shown().map((el) => el.textContent?.trim())).toEqual([
+       |                                                             ^
+     81|             "Wake County Public School System",
+     82|         ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/50]⎯
+
+ FAIL  tests/components/command/ranked.test.ts > Command's own ranking > hides a group none of whose rows match, and says when nothing does
+AssertionError: expected '' to be 'none' // Object.is equality
+
+- Expected
++ Received
+
+- none
+
+ ❯ tests/components/command/ranked.test.ts:122:42
+    120|         const groups = [...document.querySelectorAll<HTMLElement>('[da…
+    121|         expect(groups[0]!.style.display).not.toBe("none");
+    122|         expect(groups[1]!.style.display).toBe("none");
+       |                                          ^
+    123|         const empty = document.querySelector<HTMLElement>('[data-slot=…
+    124|         expect(empty.style.display).toBe("none");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/50]⎯
+
+ FAIL  tests/components/command/shortcut-text.test.ts > a row's shortcut > is not part of the text the query finds
+AssertionError: expected '' to be 'none' // Object.is equality
+
+- Expected
++ Received
+
+- none
+
+ ❯ tests/components/command/shortcut-text.test.ts:72:56
+     70|         const wrapper = await open();
+     71|         await type(wrapper, "k");
+     72|         expect(row("Search everywhere").style.display).toBe("none");
+       |                                                        ^
+     73|     });
+     74|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/50]⎯
+
+ FAIL  tests/components/command/shortcut-text.test.ts > a row's shortcut > leaves the marks on the label, with or without a textValue
+AssertionError: expected '' to be 'set' // Object.is equality
+
+- Expected
++ Received
+
+- set
+
+ ❯ tests/components/command/shortcut-text.test.ts:81:43
+     79|         const byRow = (name: string) =>
+     80|             letters.filter((m) => m.row?.startsWith(name)).map((m) => …
+     81|         expect(byRow("Account settings")).toBe("set");
+       |                                           ^
+     82|         expect(byRow("General settings")).toBe("set");
+     83|         expect(letters.some((m) => m.letter === "⌘" || m.letter === ",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/50]⎯
+
+ FAIL  tests/components/command/walk-and-empty.test.ts > the keys over ranked rows > walk by rank within each group, the groups in the host's order
+AssertionError: expected 'Bwake' to be 'Wake' // Object.is equality
+
+Expected: "Wake"
+Received: "Bwake"
+
+ ❯ tests/components/command/walk-and-empty.test.ts:61:31
+     59|         };
+     60|         // "Wake" ranks above "Bwake" in the first group, "Wake up" ab…
+     61|         expect(highlighted()).toBe("Wake");
+       |                               ^
+     62|         await key("End");
+     63|         expect(highlighted()).toBe("Awake time");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/50]⎯
+
+ FAIL  tests/components/command/walk-and-empty.test.ts > the empty row > stays drawn, hidden from assistive tech, until its fade out ends
+AssertionError: expected null to be 'true' // Object.is equality
+
+- Expected:
+"true"
+
++ Received:
+null
+
+ ❯ tests/components/command/walk-and-empty.test.ts:100:51
+     98|         await type(wrapper, "ban");
+     99|         expect(empty.style.display).not.toBe("none");
+    100|         expect(empty.getAttribute("aria-hidden")).toBe("true");
+       |                                                   ^
+    101|         expect(empty.style.position).toBe("absolute");
+    102|         expect(finish).toBeTypeOf("function");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/50]⎯
+
+ FAIL  tests/components/command/walk-and-empty.test.ts > the list's view > bounds the motion: a dropped row it does not show is hidden at once, unfaded
+AssertionError: expected [] to deeply equal [ 'Apple' ]
+
+- Expected
++ Received
+
+- [
+-   "Apple",
+- ]
++ []
+
+ ❯ tests/components/command/walk-and-empty.test.ts:148:23
+    146|             )!;
+    147|         // The row in view fades out where it stood; the two below the…
+    148|         expect(faded).toEqual(["Apple"]);
+       |                       ^
+    149|         expect(row("Apple").style.position).toBe("absolute");
+    150|         expect(row("Apple").getAttribute("aria-hidden")).toBe("true");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/50]⎯
+
+ FAIL  tests/components/dock/dock-reserve.test.ts > data-dock-reserve > passes presses through the wrapper and keeps them on the dock
+AssertionError: expected '' to be 'none' // Object.is equality
+
+- Expected
++ Received
+
+- none
+
+ ❯ tests/components/dock/dock-reserve.test.ts:41:52
+     39|             `<div data-dock-reserve id="w"><nav class="glass-dock" id=…
+     40|         );
+     41|         expect(pointer(host.querySelector("#w")!)).toBe("none");
+       |                                                    ^
+     42|         expect(pointer(host.querySelector("#d")!)).toBe("auto");
+     43|         expect(pointer(host.querySelector("#p")!)).toBe("auto");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/50]⎯
+
+ FAIL  tests/components/dock/dock-reserve.test.ts > data-dock-reserve > stands in a rule of its own, apart from the older name's :has() rule
+AssertionError: expected [] to deeply equal [ '[data-dock-reserve]' ]
+
+- Expected
++ Received
+
+- [
+-   "[data-dock-reserve]",
+- ]
++ []
+
+ ❯ tests/components/dock/dock-reserve.test.ts:52:21
+     50|             if (rule.selectors.includes("[data-dock-reserve]")) own.pu…
+     51|         });
+     52|         expect(own).toEqual(["[data-dock-reserve]"]);
+       |                     ^
+     53|     });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/50]⎯
+
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > takes the subtle weight from a Dialog, a sheet and a palette
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > takes the strong weight from a Dialog, a sheet and a palette
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/dialog/ModalOverlay.test.ts:158:52
+    156|             await nextTick();
+    157|             const scrim = document.querySelector<HTMLElement>('[data-s…
+    158|             expect(scrim.classList.contains(fill)).toBe(true);
+       |                                                    ^
+    159|             expect([...scrim.classList].filter((c) => c.startsWith("bg…
+    160|             wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/50]⎯
+
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > cross-fades the fill when the weight changes on an open modal
+AssertionError: expected '' to match /transition:\s*background-color var\(-…/
+
+- Expected:
+/transition:\s*background-color var\(--duration-normal\) var\(--ease-standard\)/
+
++ Received:
+""
+
+ ❯ tests/components/dialog/ModalOverlay.test.ts:170:22
+    168|         ).replace(/\/\*[\s\S]*?\*\//g, "");
+    169|         const rule = css.match(/:where\(\[data-slot="modal-scrim"\]\)\…
+    170|         expect(rule).toMatch(
+       |                      ^
+    171|             /transition:\s*background-color var\(--duration-normal\) v…
+    172|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/50]⎯
+
+ FAIL  tests/components/dialog/hidden-title.test.ts > DialogContent ariaLabel > names the surface with a title only a screen reader reads
+ FAIL  tests/components/dialog/hidden-title.test.ts > SheetContent ariaLabel > names the surface with a title only a screen reader reads
+TypeError: Cannot read properties of null (reading 'textContent')
+ ❯ tests/components/dialog/hidden-title.test.ts:39:22
+     37|         expect(titleId).toBeTruthy();
+     38|         const title = document.getElementById(titleId!)!;
+     39|         expect(title.textContent).toBe("Choose a layer");
+       |                      ^
+     40|         expect(title.classList.contains("sr-only")).toBe(true);
+     41|         expect(surface.contains(title)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/50]⎯
+
+ FAIL  tests/components/fourier-field/unpainted.test.ts > FourierField without WebGPU > marks its host and sends `unpainted` once, with the renderer's status
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ vi.waitFor.timeout tests/components/fourier-field/unpainted.test.ts:15:50
+     13|             props: { interactive: false, onUnpainted: unpainted },
+     14|         });
+     15|         await vi.waitFor(() => expect(unpainted).toHaveBeenCalledTimes…
+       |                                                  ^
+     16|         await nextTick();
+     17|         const host = wrapper.get(".fourier-field").element;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/50]⎯
+
+ FAIL  tests/components/pager-dots/count.test.ts > PagerDots #count > reads the rail's own position, inside the rail, after the dots
+Error: Unable to get [data-slot="pager-count"] within: <div data-v-0fa40e64="" data-slot="pager-dots" role="group" aria-label="Pager" data-orientation="horizontal" class="pager-dots inline-flex items-center justify-center glass-pager-ring">
+  <!-- THE BED LAYER — N crisp pips, never filtered. It mirrors the button
+             grid off the SAME gap token, so a bed pip centre IS a dot centre. -->
+  <div data-v-0fa40e64="" class="pager-bed-layer" aria-hidden="true"><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 6;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 5;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 4;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 3;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 2;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 1;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 0;" data-active=""></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 1;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 2;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 3;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 4;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 5;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 6;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 7;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 8;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 9;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 10;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 11;"></span></div><!-- THE WORM LAYER — the three masses, the ink once, no filter. -->
+  <div data-v-0fa40e64="" class="pager-worm-layer" aria-hidden="true"><span data-v-0fa40e64="" class="goo-body"></span><span data-v-0fa40e64="" class="goo-neck"></span><span data-v-0fa40e64="" class="goo-body"></span></div><!-- THE INTERACTION LAYER — the transparent hit-targets. -->
+  <!-- With `slideLabel` each dot names its slide in a Tooltip: on hover, on a focus the
+             keyboard gave it, and on a touch or pen press held half a second. Without it the
+             wrappers render nothing of their own. --><button data-v-0fa40e64="" type="button" aria-label="Go to slide 1" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 2" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 3" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 4" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 5" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 6" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-current="true" aria-label="Go to slide 7" tabindex="0" data-active="" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 8" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 9" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 10" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 11" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 12" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 13" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 14" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 15" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 16" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 17" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 18" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if-->
+  <!-- The step announcement's owned region. --><span data-v-0fa40e64="" class="sr-only" role="status" aria-live="polite" aria-atomic="true">Slide 7 of 18</span>
+</div>
+ ❯ VueWrapper.get ../../../../../../../node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7182:15
+ ❯ tests/components/pager-dots/count.test.ts:21:32
+     19|     it("reads the rail's own position, inside the rail, after the dots…
+     20|         const wrapper = mount(Counted);
+     21|         const number = wrapper.get('[data-slot="pager-count"]');
+       |                                ^
+     22|         expect(number.get(".pager-count-now").text()).toBe("7/18");
+     23|         expect(number.attributes("aria-hidden")).toBe("true");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/50]⎯
+
+ FAIL  tests/components/pager-dots/count.test.ts > PagerDots #count > steps with the dots
+Error: Unable to get .pager-count-now within: <div data-v-0fa40e64="" data-slot="pager-dots" role="group" aria-label="Pager" data-orientation="horizontal" class="pager-dots inline-flex items-center justify-center glass-pager-ring">
+  <!-- THE BED LAYER — N crisp pips, never filtered. It mirrors the button
+             grid off the SAME gap token, so a bed pip centre IS a dot centre. -->
+  <div data-v-0fa40e64="" class="pager-bed-layer" aria-hidden="true"><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 7;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 6;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 5;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 4;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 3;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 2;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 1;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 0;" data-active=""></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 1;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 2;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 3;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 4;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 5;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 6;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 7;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 8;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 9;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 10;"></span></div><!-- THE WORM LAYER — the three masses, the ink once, no filter. -->
+  <div data-v-0fa40e64="" class="pager-worm-layer" aria-hidden="true" style="--stretch: 1.0000;"><span data-v-0fa40e64="" class="goo-body"></span><span data-v-0fa40e64="" class="goo-neck" style="opacity: 0;"></span><span data-v-0fa40e64="" class="goo-body"></span></div><!-- THE INTERACTION LAYER — the transparent hit-targets. -->
+  <!-- With `slideLabel` each dot names its slide in a Tooltip: on hover, on a focus the
+             keyboard gave it, and on a touch or pen press held half a second. Without it the
+             wrappers render nothing of their own. --><button data-v-0fa40e64="" type="button" aria-label="Go to slide 1" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 2" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 3" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 4" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 5" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 6" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 7" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 8" tabindex="0" data-slot="pager-dot" class="pager-dot focus-ring" aria-current="true" data-active=""></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 9" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 10" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 11" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 12" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 13" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 14" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 15" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 16" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 17" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 18" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if-->
+  <!-- The step announcement's owned region. --><span data-v-0fa40e64="" class="sr-only" role="status" aria-live="polite" aria-atomic="true">Slide 8 of 18</span>
+</div>
+ ❯ VueWrapper.get ../../../../../../../node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7182:15
+ ❯ tests/components/pager-dots/count.test.ts:31:24
+     29|         const wrapper = mount(Counted);
+     30|         await wrapper.get('[tabindex="0"]').trigger("keydown", { key: …
+     31|         expect(wrapper.get(".pager-count-now").text()).toBe("8/18");
+       |                        ^
+     32|         await wrapper.get('[tabindex="0"]').trigger("keydown", { key: …
+     33|         expect(wrapper.get(".pager-count-now").text()).toBe("18/18");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/50]⎯
+
+ FAIL  tests/components/pager-dots/count.test.ts > PagerDots #count > holds the room of its last step from the first, unseen, so a new digit moves nothing
+Error: Unable to get .pager-count-room within: <div data-v-0fa40e64="" data-slot="pager-dots" role="group" aria-label="Pager" data-orientation="horizontal" class="pager-dots inline-flex items-center justify-center glass-pager-ring">
+  <!-- THE BED LAYER — N crisp pips, never filtered. It mirrors the button
+             grid off the SAME gap token, so a bed pip centre IS a dot centre. -->
+  <div data-v-0fa40e64="" class="pager-bed-layer" aria-hidden="true"><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 6;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 5;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 4;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 3;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 2;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 1;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 0;" data-active=""></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 1;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 2;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 3;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 4;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 5;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 6;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 7;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 8;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 9;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 10;"></span><span data-v-0fa40e64="" class="goo-dot" style="--pip-rank: 11;"></span></div><!-- THE WORM LAYER — the three masses, the ink once, no filter. -->
+  <div data-v-0fa40e64="" class="pager-worm-layer" aria-hidden="true"><span data-v-0fa40e64="" class="goo-body"></span><span data-v-0fa40e64="" class="goo-neck"></span><span data-v-0fa40e64="" class="goo-body"></span></div><!-- THE INTERACTION LAYER — the transparent hit-targets. -->
+  <!-- With `slideLabel` each dot names its slide in a Tooltip: on hover, on a focus the
+             keyboard gave it, and on a touch or pen press held half a second. Without it the
+             wrappers render nothing of their own. --><button data-v-0fa40e64="" type="button" aria-label="Go to slide 1" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 2" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 3" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 4" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 5" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 6" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-current="true" aria-label="Go to slide 7" tabindex="0" data-active="" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 8" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 9" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 10" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 11" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 12" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 13" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 14" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 15" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 16" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 17" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if--><button data-v-0fa40e64="" type="button" aria-label="Go to slide 18" tabindex="-1" data-slot="pager-dot" class="pager-dot focus-ring"></button>
+  <!--v-if-->
+  <!-- The step announcement's owned region. --><span data-v-0fa40e64="" class="sr-only" role="status" aria-live="polite" aria-atomic="true">Slide 7 of 18</span>
+</div>
+ ❯ VueWrapper.get ../../../../../../../node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7182:15
+ ❯ tests/components/pager-dots/count.test.ts:38:30
+     36|     it("holds the room of its last step from the first, unseen, so a n…
+     37|         const wrapper = mount(Counted);
+     38|         const room = wrapper.get(".pager-count-room");
+       |                              ^
+     39|         expect(room.text()).toBe("18/18");
+     40|         await wrapper.get('[tabindex="0"]').trigger("keydown", { key: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/50]⎯
+
+ FAIL  tests/components/pager-dots/count.test.ts > PagerDots #count > lets the track shrink with its cells, as the rail did before it had one
+AssertionError: expected '' to match /min-inline-size:\s*0;/
+
+- Expected:
+/min-inline-size:\s*0;/
+
++ Received:
+""
+
+ ❯ tests/components/pager-dots/count.test.ts:57:23
+     55|         ).replace(/\/\*[\s\S]*?\*\//g, "");
+     56|         const track = sfc.match(/\.pager-track\s*\{([^}]*)\}/)?.[1] ??…
+     57|         expect(track).toMatch(/min-inline-size:\s*0;/);
+       |                       ^
+     58|         expect(track).toMatch(/min-block-size:\s*0;/);
+     59|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/50]⎯
+
+ FAIL  tests/components/pager-dots/count.test.ts > PagerDots #count > inks the number with --pager-text-ink, set apart from the resting pip ink
+AssertionError: expected undefined to be 'color-mix(in srgb, var(--foreground) …' // Object.is equality
+
+- Expected:
+"color-mix(in srgb, var(--foreground) 72%, transparent)"
+
++ Received:
+undefined
+
+ ❯ tests/components/pager-dots/count.test.ts:73:21
+     71|         const ink = sfc.match(/--pager-text-ink:\s*([^;]+);/)?.[1];
+     72|         const resting = sfc.match(/--pager-dot-inactive:\s*([^;]+);/)?…
+     73|         expect(ink).toBe("color-mix(in srgb, var(--foreground) 72%, tr…
+       |                     ^
+     74|         expect(ink).not.toBe(resting);
+     75|         expect(sfc).toMatch(/\.pager-count\s*\{[^}]*color:\s*var\(--pa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/50]⎯
+
+ FAIL  tests/composables/search/engine.test.ts > the floor > drops letters scattered from the middle of words
+AssertionError: expected { Object (score, matches) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "matches": [
+    5,
+    6,
+    7,
+    9,
+  ],
+  "score": 13.3,
+}
+
+ ❯ tests/composables/search/engine.test.ts:31:51
+     29|     it("drops letters scattered from the middle of words", () => {
+     30|         expect(fuzzyMatch("1413", "Landon Estate, 12 Oak Lane, 4 bedro…
+     31|         expect(fuzzyMatch("ngrs", "The Ingress")).toBeNull();
+       |                                                   ^
+     32|     });
+     33|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/50]⎯
+
+ FAIL  tests/composables/search/engine.test.ts > the floor > keeps a match that starts a word, or that is one run
+AssertionError: expected null not to be null
+ ❯ tests/composables/search/engine.test.ts:35:77
+     33|
+     34|     it("keeps a match that starts a word, or that is one run", () => {
+     35|         expect(fuzzyMatch("wcpss", "Wake County Public School System")…
+       |                                                                             ^
+     36|         expect(fuzzyMatch("gress", "The Ingress")).not.toBeNull();
+     37|         expect(fuzzyMatch("1,413", "Invoice $1,413 paid")).not.toBeNul…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/50]⎯
+
+ FAIL  tests/composables/search/engine.test.ts > the floor > checks the floor on each alignment, so one that holds matches past a better one that does not
+AssertionError: expected [ 1, 3 ] to deeply equal [ 5, 7 ]
+
+- Expected
++ Received
+
+  [
+-   5,
+-   7,
++   1,
++   3,
+  ]
+
+ ❯ tests/composables/search/engine.test.ts:42:55
+     40|     it("checks the floor on each alignment, so one that holds matches …
+     41|         expect(fuzzyMatch("ab", "azb")).not.toBeNull();
+     42|         expect(fuzzyMatch("ab", "xa-b azb")?.matches).toEqual([5, 7]);
+       |                                                       ^
+     43|         expect(fuzzyMatch("abcd", "xa-b-c-d azzbzzczzd")?.matches).toE…
+     44|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/50]⎯
+
+ FAIL  tests/composables/search/engine.test.ts > the floor > carries no miss through the prefix cache to a longer query
+AssertionError: expected [ 'a' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "a",
++ ]
+
+ ❯ tests/composables/search/engine.test.ts:50:65
+     48|         expect(searchIndex(index, "a").map((r) => r.item.id)).toContai…
+     49|         expect(searchIndex(index, "ab").map((r) => r.item.id)).toEqual…
+     50|         expect(searchIndex(index, "abz").map((r) => r.item.id)).toEqua…
+       |                                                                 ^
+     51|         clearSearchCache();
+     52|         const deep = buildIndex([item("a", "xa-b-c-d azzbzzczzd")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/50]⎯
+
+ FAIL  tests/composables/search/engine.test.ts > a word's start before scattered letters > ranks a word typed above the same letters gathered across words
+TypeError: Cannot read properties of null (reading 'score')
+ ❯ tests/composables/search/engine.test.ts:59:60
+     57| describe("a word's start before scattered letters", () => {
+     58|     it("ranks a word typed above the same letters gathered across word…
+     59|         const knot = fuzzyMatch("knot", "The Knot planner")!.score;
+       |                                                            ^
+     60|         const scattered = fuzzyMatch("knot", "Know the cleanup rules")…
+     61|         expect(knot).toBeGreaterThan(scattered);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/50]⎯
+
+ FAIL  tests/composables/search/engine.test.ts > a word's start before scattered letters > puts the district first for its name and lists it for its initials
+AssertionError: expected [ '1', '2' ] to deeply equal [ '1', '3' ]
+
+- Expected
++ Received
+
+  [
+    "1",
+-   "3",
++   "2",
+  ]
+
+ ❯ tests/composables/search/engine.test.ts:85:41
+     83|         expect(wake.slice(0, 3).sort()).toEqual(["1", "2", "3"]);
+     84|         // The two rows where "wake" is a whole word come before the o…
+     85|         expect(wake.slice(0, 2).sort()).toEqual(["1", "3"]);
+       |                                         ^
+     86|     });
+     87| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/50]⎯
+
+ FAIL  tests/composables/search/engine.test.ts > a query across the fields > finds a place by its name and its town together
+AssertionError: expected [] to deeply equal [ 'ingress' ]
+
+- Expected
++ Received
+
+- [
+-   "ingress",
+- ]
++ []
+
+ ❯ tests/composables/search/engine.test.ts:96:45
+     94|         ]);
+     95|         const found = searchIndex(idx, "ingres raleigh");
+     96|         expect(found.map((r) => r.item.id)).toEqual(["ingress"]);
+       |                                             ^
+     97|         expect(found[0]!.matchIndices.length).toBeGreaterThan(0);
+     98|         expect(found[0]!.textIndices.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/50]⎯
+
+ FAIL  tests/composables/search/engine.test.ts > a query across the fields > reports where a match landed in the text and the type
+AssertionError: expected undefined to deeply equal [ +0, 1, 2, 3, 4, 5 ]
+
+- Expected:
+[
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+]
+
++ Received:
+undefined
+
+ ❯ tests/composables/search/engine.test.ts:104:34
+    102|         const idx = buildIndex([item("1", "Asali", "Desserts and cakes…
+    103|         const [hit] = searchIndex(idx, "bakery");
+    104|         expect(hit!.typeIndices).toEqual([0, 1, 2, 3, 4, 5]);
+       |                                  ^
+    105|         expect(hit!.matchIndices).toEqual([]);
+    106|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/50]⎯
+
+ FAIL  tests/composables/search/engine.test.ts > one wrong letter in a long word > forgives a swapped pair or a wrong letter from five letters, at a cost
+TypeError: matchText is not a function
+ ❯ tests/composables/search/engine.test.ts:111:16
+    109| describe("one wrong letter in a long word", () => {
+    110|     it("forgives a swapped pair or a wrong letter from five letters, a…
+    111|         expect(matchText("ingerss", "The Ingress")).not.toBeNull();
+       |                ^
+    112|         expect(matchText("kanafa", "Kunafa bar")).not.toBeNull();
+    113|         expect(matchText("igress", "The Ingress")).not.toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/50]⎯
+
+ FAIL  tests/composables/search/engine.test.ts > one wrong letter in a long word > forgives nothing in a short word
+TypeError: matchText is not a function
+ ❯ tests/composables/search/engine.test.ts:119:16
+    117|
+    118|     it("forgives nothing in a short word", () => {
+    119|         expect(matchText("caek", "cake")).toBeNull();
+       |                ^
+    120|     });
+    121| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/50]⎯
+
+ FAIL  tests/composables/search/engine.test.ts > the ghost text > completes the word the query begins
+AssertionError: expected '' to be 'ress' // Object.is equality
+
+- Expected
++ Received
+
+- ress
+
+ ❯ tests/composables/search/engine.test.ts:132:47
+    130|         await nextTick();
+    131|         await nextTick();
+    132|         expect(result.autocompleteText.value).toBe("ress");
+       |                                               ^
+    133|         result.fuzzy.query.value = "the in";
+    134|         await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/50]⎯
+
+
+ Test Files  16 failed | 1 passed (17)
+      Tests  43 failed | 55 passed (98)
+   Start at  10:57:38
+   Duration  9.11s (transform 1.03s, setup 688ms, import 4.02s, tests 7.95s, environment 2.95s)
+

@@ -1,0 +1,1015 @@
+From 1807d76cb24636fad58065d791128506d77504e0 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 09:15:52 -0500
+Subject: [PATCH] G-CH-2 (minor): CommandList's rows glide to their new rank,
+ arrive and leave by fading, and the list's height eases
+
+---
+ src/components/command/CommandEmpty.vue       |   7 +-
+ src/components/command/CommandInput.vue       |   4 +-
+ src/components/command/CommandItem.vue        |  11 +-
+ src/components/command/README.md              |  16 +-
+ src/components/command/motion.ts              | 344 ++++++++++++++++++
+ src/components/command/rank.ts                |  80 +++-
+ tests/components/command.contract.test.ts     |   8 +-
+ tests/components/command/motion.test.ts       | 180 +++++++++
+ .../components/command/walk-and-empty.test.ts | 158 ++++++++
+ 9 files changed, 781 insertions(+), 27 deletions(-)
+ create mode 100644 src/components/command/motion.ts
+ create mode 100644 tests/components/command/motion.test.ts
+ create mode 100644 tests/components/command/walk-and-empty.test.ts
+
+diff --git a/src/components/command/CommandEmpty.vue b/src/components/command/CommandEmpty.vue
+index b170dae..be925fb 100644
+--- a/src/components/command/CommandEmpty.vue
++++ b/src/components/command/CommandEmpty.vue
+@@ -13,16 +13,19 @@ const attrs = useAttrs();
+ const forwardedAttrs = computed(() => fixedHostAttrs(attrs));
+ 
+ // Under the palette's own ranking every row stays registered with reka, so reka's count
+-// cannot say "nothing matches"; the ranking says it.
++// cannot say "nothing matches"; the ranking says it. After a query that matches, the row
++// stays drawn, hidden from assistive tech, until its fade out has finished.
+ const ranker = useCommandRanker();
+ const ranking = computed(() => !!ranker?.active.value);
++const leaving = computed(() => !!ranker?.emptyLeave.value && !ranker.none.value);
+ </script>
+ 
+ <template>
+     <div
+         v-if="ranking"
+-        v-show="ranker!.none.value"
++        v-show="ranker!.none.value || leaving"
+         v-bind="forwardedAttrs"
++        :aria-hidden="leaving ? 'true' : undefined"
+         data-slot="command-empty"
+         :class="cn('command__empty', props.class)"
+     >
+diff --git a/src/components/command/CommandInput.vue b/src/components/command/CommandInput.vue
+index 2cf6c97..317b8b0 100644
+--- a/src/components/command/CommandInput.vue
++++ b/src/components/command/CommandInput.vue
+@@ -30,8 +30,8 @@ const forwardedAttrs = computed(() => ({
+    it sits in has closed, those writes wait: the query clears when the exit has finished
+    and the input leaves with the plate, and a dialog reopened before then keeps the query
+    it had. */
+-/* While the palette ranks a query its rows are drawn out of DOM order, so the arrow keys
+-   walk them as drawn here, before reka's own walk of the DOM. */
++/* While the palette ranks a query its rows are laid out by rank, out of DOM order, so the
++   arrow keys walk them by rank here, before reka's own walk of the DOM. */
+ const ranker = useCommandRanker();
+ function step(event: KeyboardEvent): void {
+     if (event.isComposing || !ranker?.step(event)) return;
+diff --git a/src/components/command/CommandItem.vue b/src/components/command/CommandItem.vue
+index b89e634..5324f7d 100644
+--- a/src/components/command/CommandItem.vue
++++ b/src/components/command/CommandItem.vue
+@@ -44,6 +44,7 @@ const row: RankedRow = {
+     el: shallowRef(),
+     text: shallowRef(props.textValue ?? ""),
+     group: inject(COMMAND_GROUP, null),
++    leave: shallowRef(false),
+ };
+ const drawn = shallowRef("");
+ function read(): void {
+@@ -60,13 +61,15 @@ const unmatched = computed(() => match.value === null);
+ const rank = computed(() => ranker?.rank(row));
+ 
+ /* Reka memoizes the row's vnode on its own filter state, which the palette's ranking does
+- * not touch, so the rank is written on the element, not passed as an attr. */
++ * not touch, so the rank and the leave are written on the element, not passed as attrs. */
+ watch(
+-    [rank, row.el],
+-    ([order, el]) => {
++    [rank, () => row.leave.value, row.el],
++    ([order, leaving, el]) => {
+         if (!el) return;
+         if (order) el.style.order = String(order);
+         else el.style.removeProperty("order");
++        if (leaving) el.setAttribute("aria-hidden", "true");
++        else el.removeAttribute("aria-hidden");
+     },
+     { flush: "post" },
+ );
+@@ -107,7 +110,7 @@ function handleSelect(event: CommandSelectEvent) {
+ 
+ <template>
+     <RekaComboboxItem
+-        v-show="!unmatched"
++        v-show="!unmatched || row.leave.value"
+         ref="itemRef"
+         v-bind="forwardedAttrs"
+         data-slot="command-item"
+diff --git a/src/components/command/README.md b/src/components/command/README.md
+index 5344789..e2de907 100644
+--- a/src/components/command/README.md
++++ b/src/components/command/README.md
+@@ -33,8 +33,20 @@ matched text appears in the drawn text, so a `text-value` that equals the label
+ the label does, and one the row does not draw marks nothing.
+ 
+ Ranked rows take CSS `order` inside their group (or the list), so rows outside a group
+-follow the groups while a query ranks them. The arrow keys, Home and End walk the rows
+-as they are drawn.
++follow the groups while a query ranks them. The arrow keys, Home and End walk the rows in
++that order: by rank within each group, the groups in the order you wrote them, also while
++the rows are still gliding to their places.
++
++When a query changes the rows, they move on the press clock: a row that stays glides from
++where it was drawn to its new place, a row that arrives fades in, a row that leaves fades
++out where it stood while the rows that stay close up under it, a group whose last row
++leaves fades out whole the same way, the empty row fades in and out the same way, and the
++list's height eases between the two. A query typed mid-glide carries on from where the
++rows are. Under Reduce Motion nothing travels: a row whose place changes fades out where
++it was and in where it lands, and a row that arrives or leaves fades. Only what the list
++shows moves: a row scrolled out of view before and after the change takes its new state at
++once, so a long list costs what its view holds. A row or empty row fading out is hidden
++from assistive tech, and a row fading out from the keys.
+ 
+ To filter for yourself (an async source, a server's ranking), pass `ignore-filter` to
+ `Command`: every row you render shows as you wrote it. That is also the way to keep rows
+diff --git a/src/components/command/motion.ts b/src/components/command/motion.ts
+new file mode 100644
+index 0000000..90d25ae
+--- /dev/null
++++ b/src/components/command/motion.ts
+@@ -0,0 +1,344 @@
++import { nextTick, watch, type Ref, type ShallowRef } from "vue";
++import type { RankedRow } from "./rank";
++
++/* THE RANKED ROWS' MOTION. A query that changes the rows moves them on the press clock: a
++ * kept row glides from where it was drawn to its new place, a row that arrives fades in,
++ * a row that leaves fades out where it stood (taken out of the flow, so the rows that stay
++ * close up under it), a group whose last row leaves fades out whole the same way, the
++ * empty row fades in and out the same way, and the list's block size eases between the
++ * two heights. Each change starts from what is on screen, so a query typed mid-glide
++ * carries on from there. Under Reduce Motion nothing travels: a kept row whose place
++ * changes fades out where it was and in where it lands.
++ * Only what the list shows moves: a row out of its view before and after leaves, arrives
++ * or takes its new place at once, so a long list costs what its view holds.
++ *
++ * Every pass reads the page in one go and then writes it in one go (and once more for the
++ * boxes after the rows that leave are out of the flow): a read after a write lays the
++ * page out again, and one such read per row costs a long list a layout per row. */
++
++function ms(value: string, fallback: number): number {
++    const v = value.trim();
++    if (!v) return fallback;
++    const n = parseFloat(v);
++    if (!Number.isFinite(n)) return fallback;
++    return v.endsWith("ms") ? n : n * 1000;
++}
++
++const drawnEl = (el: Element | null | undefined): el is HTMLElement =>
++    !!el && el.isConnected && getComputedStyle(el).display !== "none";
++
++const groupOf = (el: HTMLElement) => el.closest<HTMLElement>('[data-slot="command-group"]');
++
++const OUT_OF_FLOW = ["position", "margin", "inline-size", "pointer-events", "inset-block-start", "inset-inline-start"];
++
++/** Where an element that leaves is set, out of the flow, so it stays where it was drawn. */
++interface Lift {
++    el: HTMLElement;
++    width: number;
++    top: number;
++    left: number;
++}
++
++/** Reads where `el`, drawn at `box`, sits in its containing block. A read: no writes. */
++function placeOf(el: HTMLElement, box: DOMRect): Lift {
++    const cb = (el.offsetParent as HTMLElement | null) ?? document.body;
++    const at = cb.getBoundingClientRect();
++    return {
++        el,
++        width: box.width,
++        top: box.top - at.top - cb.clientTop + cb.scrollTop,
++        left: box.left - at.left - cb.clientLeft + cb.scrollLeft,
++    };
++}
++
++/** Whether `box` meets the list's view, `view` with its block size set to `extent`. A list
++ * not laid out (no width) bounds nothing. */
++function inView(box: DOMRect | undefined, view: DOMRect | null, extent: number): boolean {
++    if (!box || !view || view.width === 0) return true;
++    return box.bottom > view.top && box.top < view.top + extent && box.right > view.left && box.left < view.right;
++}
++
++/** Takes an element out of the flow at a place read before. A write: no reads. */
++function lift({ el, width, top, left }: Lift): void {
++    el.style.position = "absolute";
++    el.style.margin = "0";
++    el.style.inlineSize = `${width}px`;
++    el.style.pointerEvents = "none";
++    el.style.insetBlockStart = `${top}px`;
++    el.style.insetInlineStart = `${left}px`;
++}
++
++function settle(el: HTMLElement): void {
++    for (const p of OUT_OF_FLOW) el.style.removeProperty(p);
++}
++
++/* The fade each element is in. A fade's end acts only while it is still the element's
++ * latest, so a fade a newer query cut short leaves the rows to that query. */
++const fades = new WeakMap<HTMLElement, Animation>();
++
++/* The animations this motion started. A new query stops only these: a row's own CSS
++ * transitions (its highlight's fill) run on. */
++const own = new WeakSet<Animation>();
++
++function play(el: HTMLElement, frames: Keyframe[], timing: KeyframeAnimationOptions): Animation {
++    const anim = el.animate(frames, timing);
++    own.add(anim);
++    return anim;
++}
++
++/** The empty row's part in the motion: whether it is fading out, and whether it should. */
++export interface EmptyMotion {
++    leave: ShallowRef<boolean>;
++    /** True when the query now being typed has matches, so a drawn empty row leaves. */
++    leaving: () => boolean;
++}
++
++export function useRowMotion(
++    rows: Set<RankedRow>,
++    query: Ref<string>,
++    leaving: (row: RankedRow) => boolean,
++    empty: EmptyMotion,
++): void {
++    let rowBoxes = new Map<HTMLElement, DOMRect>();
++    let groupBoxes = new Map<HTMLElement, DOMRect>();
++    let list: HTMLElement | null = null;
++    let listBox: DOMRect | null = null;
++    let emptyBox: DOMRect | null = null;
++    let listEase: Animation | null = null;
++    // A document without Web Animations (a test DOM) changes the rows at once.
++    const moves = () => typeof HTMLElement.prototype.animate === "function";
++    const emptyEl = () => list?.querySelector<HTMLElement>('[data-slot="command-empty"]') ?? null;
++
++    // Before the rows change: where everything is drawn now, transforms included. Reads
++    // only; the leave flags are Vue state, not the page.
++    watch(
++        query,
++        () => {
++            if (!moves()) return;
++            rowBoxes = new Map();
++            groupBoxes = new Map();
++            const first = [...rows].find((row) => row.el.value?.isConnected)?.el.value;
++            list = first?.closest<HTMLElement>('[data-slot="command-list"]') ?? null;
++            listBox = list?.getBoundingClientRect() ?? null;
++            const extent = listBox?.height ?? 0;
++            const drops: [RankedRow, DOMRect, HTMLElement | null][] = [];
++            const kept = new Set<HTMLElement>();
++            for (const row of rows) {
++                const el = row.el.value;
++                const dropped = !!el && leaving(row);
++                const group = el ? groupOf(el) : null;
++                if (group && el && !dropped) kept.add(group);
++                if (!el || !drawnEl(el)) {
++                    row.leave.value = false;
++                    continue;
++                }
++                const box = el.getBoundingClientRect();
++                rowBoxes.set(el, box);
++                if (group && !groupBoxes.has(group) && drawnEl(group)) {
++                    groupBoxes.set(group, group.getBoundingClientRect());
++                }
++                if (dropped) drops.push([row, box, group]);
++                else row.leave.value = false;
++            }
++            // A drawn row the new query drops stays drawn while it fades out, where the list
++            // shows it or the group it takes with it; out of view it goes with the render.
++            for (const [row, box, group] of drops) {
++                const whole = !!group && groupBoxes.has(group) && !kept.has(group);
++                row.leave.value =
++                    inView(box, listBox, extent) || (whole && inView(groupBoxes.get(group!), listBox, extent));
++            }
++            const shown = emptyEl();
++            emptyBox = drawnEl(shown) ? shown.getBoundingClientRect() : null;
++            // A drawn empty row stays drawn while it fades out, as a dropped row does.
++            empty.leave.value = !!emptyBox && empty.leaving();
++        },
++        { flush: "pre" },
++    );
++
++    // After: what leaves steps out of the flow where it stood, then everything moves from
++    // where it was to where it now is.
++    watch(
++        query,
++        () => {
++            const rowsBefore = rowBoxes;
++            const groupsBefore = groupBoxes;
++            const view = listBox;
++            const was = view?.height ?? 0;
++            const host = list;
++            const emptyBefore = emptyBox;
++            void nextTick(() => {
++                if (!moves()) return;
++                const emptyNow = emptyEl();
++                const els: HTMLElement[] = [];
++                for (const row of rows) if (row.el.value) els.push(row.el.value);
++                els.push(...groupsBefore.keys());
++                if (emptyNow) els.push(emptyNow);
++
++                // READ: the clock, and the opacity of whatever this motion has mid-fade.
++                const style = host ? getComputedStyle(host) : null;
++                const duration = ms(style?.getPropertyValue("--spring-press-duration") ?? "", 280);
++                const easing = style?.getPropertyValue("--spring-press").trim() || "ease-out";
++                const travel = !matchMedia("(prefers-reduced-motion: reduce)").matches;
++                const glide = { duration, easing };
++                const fade = { duration, easing: "linear" };
++                const seen = new Map<HTMLElement, number>();
++                const running = new Map<HTMLElement, Animation[]>();
++                for (const el of els) {
++                    const now = el.getAnimations().filter((a) => own.has(a));
++                    if (!now.length) continue;
++                    running.set(el, now);
++                    seen.set(el, Number(getComputedStyle(el).opacity));
++                }
++
++                // WRITE: this motion's running animations stop, and every lifted element
++                // rejoins the flow.
++                listEase?.cancel();
++                listEase = null;
++                for (const anims of running.values()) for (const a of anims) a.cancel();
++                for (const el of els) settle(el);
++
++                // Which rows leave: Vue state only.
++                const leavers: RankedRow[] = [];
++                for (const row of rows) {
++                    const el = row.el.value;
++                    if (!el || !row.leave.value) continue;
++                    if (rowsBefore.has(el)) leavers.push(row);
++                    else row.leave.value = false;
++                }
++                const emptyLeaves = !!emptyNow && !!emptyBefore && empty.leave.value;
++                if (empty.leave.value && !emptyLeaves) empty.leave.value = false;
++
++                // READ: the groups that keep a row, and where each leaving thing sits.
++                const staying = new Set<HTMLElement>();
++                const drawnAfter = new Map<RankedRow, boolean>();
++                for (const row of rows) {
++                    const el = row.el.value;
++                    if (!el || row.leave.value) continue;
++                    const shown = drawnEl(el);
++                    drawnAfter.set(row, shown);
++                    const group = groupOf(el);
++                    if (group && shown) staying.add(group);
++                }
++                const goneGroups = new Map<HTMLElement, RankedRow[]>();
++                const goneRows: RankedRow[] = [];
++                for (const row of leavers) {
++                    const group = groupOf(row.el.value!);
++                    if (group && groupsBefore.has(group) && !staying.has(group)) {
++                        const inside = goneGroups.get(group);
++                        if (inside) inside.push(row);
++                        else goneGroups.set(group, [row]);
++                    } else {
++                        goneRows.push(row);
++                    }
++                }
++                const lifts: Lift[] = [];
++                for (const row of goneRows) lifts.push(placeOf(row.el.value!, rowsBefore.get(row.el.value!)!));
++                for (const [group] of goneGroups) lifts.push(placeOf(group, groupsBefore.get(group)!));
++                if (emptyLeaves) lifts.push(placeOf(emptyNow!, emptyBefore!));
++
++                // WRITE: what leaves steps out of the flow.
++                for (const place of lifts) lift(place);
++
++                // READ: where everything that stays or arrives is drawn now, and the view.
++                const after = new Map<HTMLElement, DOMRect>();
++                for (const [row, shown] of drawnAfter) {
++                    if (shown) after.set(row.el.value!, row.el.value!.getBoundingClientRect());
++                }
++                const arrivingGroups = new Map<HTMLElement, DOMRect>();
++                for (const group of staying) {
++                    if (!groupsBefore.has(group)) arrivingGroups.set(group, group.getBoundingClientRect());
++                }
++                const emptyArrives = !emptyLeaves && drawnEl(emptyNow);
++                const viewNow = host ? host.getBoundingClientRect() : null;
++                const height = viewNow && travel && was > 0 ? viewNow.height : was;
++                const shows = (box: DOMRect | undefined) => inView(box, viewNow, viewNow?.height ?? 0);
++
++                // WRITE: the motion.
++                for (const [row, shown] of drawnAfter) {
++                    if (!shown) continue;
++                    const el = row.el.value!;
++                    const before = rowsBefore.get(el);
++                    const now = after.get(el)!;
++                    if (!before) {
++                        if (shows(now)) play(el, [{ opacity: 0 }, { opacity: 1 }], fade);
++                        continue;
++                    }
++                    if (!inView(before, view, was) && !shows(now)) continue;
++                    const from = seen.get(el) ?? 1;
++                    const dx = before.left - now.left;
++                    const dy = before.top - now.top;
++                    const moved = Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5;
++                    if (moved && !travel) {
++                        // Out where it was, then in where it lands: the step between the two
++                        // places falls at the fade's floor, where nothing is drawn.
++                        const there = `${dx}px ${dy}px`;
++                        play(
++                            el,
++                            [
++                                { opacity: from, translate: there },
++                                { opacity: 0, translate: there, offset: 0.5 },
++                                { opacity: 0, translate: "0 0", offset: 0.5 },
++                                { opacity: 1, translate: "0 0" },
++                            ],
++                            fade,
++                        );
++                        continue;
++                    }
++                    if (from < 1) {
++                        play(el, [{ opacity: from }, { opacity: 1 }], { ...fade, duration: duration * (1 - from) });
++                    }
++                    if (moved) play(el, [{ translate: `${dx}px ${dy}px` }, { translate: "0 0" }], glide);
++                }
++                for (const [group, box] of arrivingGroups) {
++                    if (!shows(box)) continue;
++                    const label = group.querySelector<HTMLElement>(":scope > .command__group-label");
++                    if (label) play(label, [{ opacity: 0 }, { opacity: 1 }], fade);
++                }
++                if (emptyArrives) {
++                    const from = emptyBefore ? (seen.get(emptyNow) ?? 1) : 0;
++                    if (from < 1) {
++                        play(emptyNow, [{ opacity: from }, { opacity: 1 }], { ...fade, duration: duration * (1 - from) });
++                    }
++                }
++
++                // What leaves fades where it stood, then rejoins the flow hidden.
++                const out = (el: HTMLElement, done: () => void) => {
++                    const from = seen.get(el) ?? 1;
++                    const anim = play(el, [{ opacity: from }, { opacity: 0 }], { ...fade, duration: duration * from });
++                    fades.set(el, anim);
++                    const end = () => {
++                        if (fades.get(el) !== anim) return;
++                        fades.delete(el);
++                        done();
++                    };
++                    // `finished` rejects when a newer query cancels the fade.
++                    anim.finished.then(end, end);
++                };
++                for (const row of goneRows) {
++                    const el = row.el.value!;
++                    out(el, () => {
++                        settle(el);
++                        row.leave.value = false;
++                    });
++                }
++                for (const [group, inside] of goneGroups) {
++                    out(group, () => {
++                        settle(group);
++                        for (const row of inside) row.leave.value = false;
++                    });
++                }
++                if (emptyLeaves) {
++                    out(emptyNow!, () => {
++                        settle(emptyNow!);
++                        empty.leave.value = false;
++                    });
++                }
++
++                if (host && travel && was > 0 && Math.abs(height - was) > 0.5) {
++                    listEase = play(host, [{ blockSize: `${was}px` }, { blockSize: `${height}px` }], glide);
++                }
++            });
++        },
++        { flush: "post" },
++    );
++}
+diff --git a/src/components/command/rank.ts b/src/components/command/rank.ts
+index 21ceb98..1b82742 100644
+--- a/src/components/command/rank.ts
++++ b/src/components/command/rank.ts
+@@ -5,6 +5,7 @@ import {
+     nextTick,
+     provide,
+     shallowReactive,
++    shallowRef,
+     watch,
+     type ComputedRef,
+     type InjectionKey,
+@@ -12,6 +13,7 @@ import {
+ } from "vue";
+ import { injectComboboxRootContext, injectListboxRootContext } from "reka-ui";
+ import { matchText } from "../../composables/search/match";
++import { useRowMotion } from "./motion";
+ 
+ /* THE PALETTE'S RANKING. Without a host filter, Command filters and ranks its own rows
+  * with the library's fuzzy matcher: a row that does not match the query is hidden and
+@@ -19,9 +21,10 @@ import { matchText } from "../../composables/search/match";
+  * reka and keeps its place in the host's order); the rows that match are ordered by score
+  * with CSS `order`, ties in the host's order; and their matched letters are marked with
+  * the CSS Custom Highlight API, so the host's row markup is never rewritten. Reka's
+- * keyboard walks the DOM, so while a query ranks the rows the arrow keys walk them as
+- * they are drawn (`step`). A host that filters for itself (`ignore-filter`) gets none of
+- * this. */
++ * keyboard walks the DOM, so while a query ranks the rows the arrow keys walk them in the
++ * order they are laid out (`step`): by rank within each group, the groups in the host's
++ * order. The walk reads ranks and the DOM, never a box, so a row mid-glide is where its
++ * rank puts it. A host that filters for itself (`ignore-filter`) gets none of this. */
+ 
+ export interface RankedRow {
+     /** The row's element, once it has rendered. */
+@@ -30,6 +33,8 @@ export interface RankedRow {
+     text: ShallowRef<string>;
+     /** The group it sits in, or null outside a group. */
+     group: symbol | null;
++    /** True while a row the query dropped fades out where it stood (`motion.ts`). */
++    leave: ShallowRef<boolean>;
+ }
+ 
+ export interface RowMatch {
+@@ -47,10 +52,12 @@ export interface CommandRanker {
+     match(row: RankedRow): RowMatch | null | undefined;
+     /** The row's place among the matches (1 is first); undefined while no query ranks. */
+     rank(row: RankedRow): number | undefined;
+-    /** How many rows of a group match. */
++    /** How many rows of a group match, or are still fading out. */
+     matchedIn(group: symbol): number;
+     /** Whether nothing shows: no row matches the query, or there are no rows. */
+     none: ComputedRef<boolean>;
++    /** True while the empty row fades out after a query that matches (`motion.ts`). */
++    emptyLeave: ShallowRef<boolean>;
+     /** Moves the highlight one step through the rows as drawn; true when it handled the key. */
+     step(event: KeyboardEvent): boolean;
+ }
+@@ -65,16 +72,47 @@ function hostOrder(a: RankedRow, b: RankedRow): number {
+     return x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+ }
+ 
+-/** The rows a key can reach, in the order they are drawn. */
+-function drawn(rows: Iterable<RankedRow>): HTMLElement[] {
+-    const out: { el: HTMLElement; top: number; left: number }[] = [];
++/* The layout order, read from ranks and the DOM. The list and each group are flex columns
++ * and a ranked row's CSS `order` is its rank, so at each level from the list down an
++ * element sits by its `order` (a row's rank, 0 for anything else), then by its place among
++ * its siblings. A row's path is that pair at each level; paths compare level by level. */
++function layoutPath(el: HTMLElement, rank: number, places: Map<Element, Map<Element, number>>): number[] {
++    const path: number[] = [];
++    let node: HTMLElement | null = el;
++    let order = rank;
++    while (node && node.dataset.slot !== "command-list") {
++        const parent: HTMLElement | null = node.parentElement;
++        if (!parent) break;
++        // Each parent's children are indexed once per walk, so a long list costs one pass.
++        let place = places.get(parent);
++        if (!place) {
++            place = new Map();
++            let i = 0;
++            for (let child = parent.firstElementChild; child; child = child.nextElementSibling) place.set(child, i++);
++            places.set(parent, place);
++        }
++        path.unshift(order, place.get(node) ?? 0);
++        node = parent;
++        order = 0;
++    }
++    return path;
++}
++
++function byPath(a: number[], b: number[]): number {
++    for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return a[i]! - b[i]!;
++    return a.length - b.length;
++}
++
++/** The rows a key can reach, in the order they are laid out. */
++function laidOut(rows: Iterable<RankedRow>, rankOf: (row: RankedRow) => number): HTMLElement[] {
++    const out: { el: HTMLElement; path: number[] }[] = [];
++    const places = new Map<Element, Map<Element, number>>();
+     for (const row of rows) {
+         const el = row.el.value;
+         if (!el || !el.isConnected || el.dataset.disabled === "") continue;
+-        const box = el.getBoundingClientRect();
+-        out.push({ el, top: box.top, left: box.left });
++        out.push({ el, path: layoutPath(el, rankOf(row), places) });
+     }
+-    out.sort((a, b) => a.top - b.top || a.left - b.left);
++    out.sort((a, b) => byPath(a.path, b.path));
+     return out.map((r) => r.el);
+ }
+ 
+@@ -109,8 +147,10 @@ function createRanker(hostFilters: () => boolean): CommandRanker {
+ 
+     const perGroup = computed(() => {
+         const out = new Map<symbol, number>();
+-        for (const row of ranks.value.keys()) {
+-            if (row.group) out.set(row.group, (out.get(row.group) ?? 0) + 1);
++        for (const row of rows) {
++            if (row.group && (ranks.value.has(row) || row.leave.value)) {
++                out.set(row.group, (out.get(row.group) ?? 0) + 1);
++            }
+         }
+         return out;
+     });
+@@ -118,7 +158,7 @@ function createRanker(hostFilters: () => boolean): CommandRanker {
+     function step(event: KeyboardEvent): boolean {
+         if (!query.value || !root.open.value || !STEPS.has(event.key)) return false;
+         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return false;
+-        const list = drawn(ranks.value.keys());
++        const list = laidOut(ranks.value.keys(), (row) => ranks.value.get(row) ?? 0);
+         if (list.length === 0) return true;
+         const at = list.indexOf(listbox.highlightedElement.value as HTMLElement);
+         const last = list.length - 1;
+@@ -138,11 +178,18 @@ function createRanker(hostFilters: () => boolean): CommandRanker {
+         return true;
+     }
+ 
+-    // A new query highlights the first row as drawn, as reka's own filter does.
++    const none = computed(() => (query.value ? ranks.value.size === 0 : rows.size === 0));
++    const emptyLeave = shallowRef(false);
++    useRowMotion(rows, query, (row) => matches.value.get(row) === null, {
++        leave: emptyLeave,
++        leaving: () => !none.value,
++    });
++
++    // A new query highlights the first row as laid out, as reka's own filter does.
+     watch(query, () => {
+         void nextTick(() => {
+             if (!root.open.value) return;
+-            const first = drawn(query.value ? ranks.value.keys() : rows)[0];
++            const first = laidOut(query.value ? ranks.value.keys() : rows, (row) => ranks.value.get(row) ?? 0)[0];
+             if (first) listbox.changeHighlight(first);
+         });
+     });
+@@ -157,7 +204,8 @@ function createRanker(hostFilters: () => boolean): CommandRanker {
+         match: (row) => (query.value ? (matches.value.get(row) ?? null) : undefined),
+         rank: (row) => ranks.value.get(row),
+         matchedIn: (group) => perGroup.value.get(group) ?? 0,
+-        none: computed(() => (query.value ? ranks.value.size === 0 : rows.size === 0)),
++        none,
++        emptyLeave,
+         step,
+     };
+ }
+diff --git a/tests/components/command.contract.test.ts b/tests/components/command.contract.test.ts
+index 2b61a5c..0375a54 100644
+--- a/tests/components/command.contract.test.ts
++++ b/tests/components/command.contract.test.ts
+@@ -247,7 +247,13 @@ describe("Command contract", () => {
+ 
+         const visibleOptions = Array.from(
+             dialog.querySelectorAll<HTMLElement>('[role="option"]'),
+-        ).filter((option) => !option.hidden && option.style.display !== "none");
++        ).filter(
++            // A row the query dropped fades out hidden from assistive tech, then goes.
++            (option) =>
++                !option.hidden &&
++                option.style.display !== "none" &&
++                option.getAttribute("aria-hidden") !== "true",
++        );
+         expect(visibleOptions).toHaveLength(1);
+         expect(visibleOptions[0]!.textContent).toContain("Second command");
+     });
+diff --git a/tests/components/command/motion.test.ts b/tests/components/command/motion.test.ts
+new file mode 100644
+index 0000000..3d598a9
+--- /dev/null
++++ b/tests/components/command/motion.test.ts
+@@ -0,0 +1,180 @@
++// A row the query drops fades out where it stood: it stays drawn, hidden from assistive
++// tech and out of the keys' reach, until its fade has finished; a row that stays glides,
++// or under Reduce Motion fades out where it was and in where it lands; and a new query
++// stops only the animations the motion started.
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, nextTick, ref } from "vue";
++import { Command, CommandInput, CommandItem, CommandList } from "@glass/components/command";
++
++const realAnimate = HTMLElement.prototype.animate;
++const realAnimations = HTMLElement.prototype.getAnimations;
++const realBox = HTMLElement.prototype.getBoundingClientRect;
++const realMedia = window.matchMedia;
++const mounted: { unmount(): void }[] = [];
++afterEach(() => {
++    for (const wrapper of mounted.splice(0)) wrapper.unmount();
++    HTMLElement.prototype.animate = realAnimate;
++    HTMLElement.prototype.getAnimations = realAnimations;
++    HTMLElement.prototype.getBoundingClientRect = realBox;
++    window.matchMedia = realMedia;
++    document.body.innerHTML = "";
++});
++
++/** A made animation: its element, its keyframes and a cancel to count. */
++interface Made {
++    el: HTMLElement;
++    keyframes: Keyframe[];
++    cancel: ReturnType<typeof vi.fn>;
++    finished: Promise<void>;
++}
++
++/** Records every animation the motion starts; each finishes at once. */
++function recordAnimations(): Made[] {
++    const made: Made[] = [];
++    HTMLElement.prototype.animate = vi.fn(function (this: HTMLElement, keyframes: Keyframe[]) {
++        const anim = { el: this, keyframes, cancel: vi.fn(), finished: Promise.resolve() };
++        made.push(anim);
++        return anim as unknown as Animation;
++    }) as unknown as typeof HTMLElement.prototype.animate;
++    return made;
++}
++
++/** Rows 30 px tall, laid out by their rank once ranked, else by their place. */
++function layOutRows(): void {
++    HTMLElement.prototype.getBoundingClientRect = function (this: HTMLElement) {
++        if (this.dataset.slot !== "command-item") return new DOMRect(0, 0, 0, 0);
++        const place = this.style.order
++            ? Number(this.style.order) - 1
++            : [...this.parentElement!.children].indexOf(this);
++        return new DOMRect(0, place * 30, 200, 30);
++    };
++}
++
++const TwoRows = defineComponent({
++    components: { Command, CommandInput, CommandItem, CommandList },
++    setup: () => ({ q: ref("") }),
++    template: `<Command><CommandInput v-model="q" /><CommandList>
++        <CommandItem value="a">Bwake</CommandItem>
++        <CommandItem value="b">Wake</CommandItem>
++    </CommandList></Command>`,
++});
++
++async function typed(text: string) {
++    const wrapper = mount(TwoRows, { attachTo: document.body });
++    mounted.push(wrapper);
++    await nextTick();
++    await wrapper.find("input").setValue(text);
++    await nextTick();
++    await nextTick();
++    return wrapper;
++}
++
++const rowOf = (text: string) =>
++    [...document.querySelectorAll<HTMLElement>('[data-slot="command-item"]')].find(
++        (el) => el.textContent?.trim() === text,
++    )!;
++
++describe("the ranked rows' motion", () => {
++    it("keeps a dropped row drawn and hidden from assistive tech until its fade ends", async () => {
++        let finish!: () => void;
++        const calls: Keyframe[][] = [];
++        HTMLElement.prototype.animate = vi.fn(function (keyframes: Keyframe[]) {
++            calls.push(keyframes);
++            const finished = new Promise<void>((resolve) => {
++                if (keyframes[0]?.opacity === 1 && keyframes[1]?.opacity === 0) finish = resolve;
++                else resolve();
++            });
++            return { cancel: vi.fn(), finished } as unknown as Animation;
++        }) as unknown as typeof HTMLElement.prototype.animate;
++
++        const Host = defineComponent({
++            components: { Command, CommandInput, CommandItem, CommandList },
++            setup: () => ({ q: ref("") }),
++            template: `<Command><CommandInput v-model="q" /><CommandList>
++                <CommandItem value="a">Apples</CommandItem>
++                <CommandItem value="b">Bananas</CommandItem>
++            </CommandList></Command>`,
++        });
++        const wrapper = mount(Host, { attachTo: document.body });
++        await nextTick();
++        await wrapper.find("input").setValue("ban");
++        await nextTick();
++        await nextTick();
++        const apples = [...document.querySelectorAll<HTMLElement>('[data-slot="command-item"]')].find(
++            (el) => el.textContent?.includes("Apples"),
++        )!;
++        expect(apples.style.display).not.toBe("none");
++        expect(apples.getAttribute("aria-hidden")).toBe("true");
++        expect(apples.dataset.disabled).toBe("");
++        expect(apples.style.position).toBe("absolute");
++        expect(calls.some((k) => k[0]?.opacity === 1 && k[1]?.opacity === 0)).toBe(true);
++
++        finish();
++        await new Promise((r) => setTimeout(r, 0));
++        await nextTick();
++        expect(apples.style.display).toBe("none");
++        expect(apples.style.position).toBe("");
++        wrapper.unmount();
++    });
++
++    it("under Reduce Motion fades a moved row out where it was and in where it lands", async () => {
++        const made = recordAnimations();
++        layOutRows();
++        window.matchMedia = ((query: string) => ({
++            matches: query.includes("reduce"),
++            media: query,
++            addEventListener() {},
++            removeEventListener() {},
++            addListener() {},
++            removeListener() {},
++        })) as unknown as typeof window.matchMedia;
++        await typed("wake");
++        // "Wake" (second, 30 px down) ranks first and lands at the top.
++        const wake = made.filter((m) => m.el === rowOf("Wake"));
++        expect(wake.map((m) => m.keyframes)).toEqual([
++            [
++                { opacity: 1, translate: "0px 30px" },
++                { opacity: 0, translate: "0px 30px", offset: 0.5 },
++                { opacity: 0, translate: "0 0", offset: 0.5 },
++                { opacity: 1, translate: "0 0" },
++            ],
++        ]);
++        // Nothing travels while it is drawn: a row's place changes only between two
++        // keyframes where it is not drawn.
++        for (const { keyframes } of made) {
++            keyframes.forEach((k, i) => {
++                const next = keyframes[i + 1];
++                if (!next || (k.translate ?? "0 0") === (next.translate ?? "0 0")) return;
++                expect([k.opacity, next.opacity]).toEqual([0, 0]);
++            });
++        }
++    });
++
++    it("glides a moved row with full motion", async () => {
++        const made = recordAnimations();
++        layOutRows();
++        await typed("wake");
++        const wake = made.filter((m) => m.el === rowOf("Wake")).map((m) => m.keyframes);
++        expect(wake).toContainEqual([{ translate: "0px 30px" }, { translate: "0 0" }]);
++    });
++
++    it("stops only the animations it started when a new query comes", async () => {
++        const made = recordAnimations();
++        layOutRows();
++        // A row's own transition (its highlight's fill), running when the query comes.
++        const transition = { cancel: vi.fn() };
++        HTMLElement.prototype.getAnimations = function (this: HTMLElement) {
++            const mine = made.filter((m) => m.el === this);
++            return (this.dataset.slot === "command-item" ? [transition, ...mine] : mine) as unknown as Animation[];
++        };
++        const wrapper = await typed("w");
++        const first = made.length;
++        expect(first).toBeGreaterThan(0);
++        await wrapper.find("input").setValue("wa");
++        await nextTick();
++        await nextTick();
++        expect(transition.cancel).not.toHaveBeenCalled();
++        expect(made.slice(0, first).some((m) => m.cancel.mock.calls.length > 0)).toBe(true);
++    });
++});
+diff --git a/tests/components/command/walk-and-empty.test.ts b/tests/components/command/walk-and-empty.test.ts
+new file mode 100644
+index 0000000..fe2f54c
+--- /dev/null
++++ b/tests/components/command/walk-and-empty.test.ts
+@@ -0,0 +1,158 @@
++// The keys walk ranked rows by rank, within groups in the host's order, never by where a
++// row is drawn mid-glide; the empty row leaves as a dropped row does, fading out where it
++// stood before it is hidden; and a row the list's view does not show leaves at once.
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, nextTick, ref } from "vue";
++import {
++    Command,
++    CommandEmpty,
++    CommandGroup,
++    CommandInput,
++    CommandItem,
++    CommandList,
++} from "@glass/components/command";
++
++const realAnimate = HTMLElement.prototype.animate;
++const mounted: { unmount(): void }[] = [];
++afterEach(() => {
++    for (const wrapper of mounted.splice(0)) wrapper.unmount();
++    HTMLElement.prototype.animate = realAnimate;
++    vi.restoreAllMocks();
++    document.body.innerHTML = "";
++});
++
++const parts = { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList };
++
++async function type(wrapper: ReturnType<typeof mount>, text: string) {
++    await wrapper.find("input").setValue(text);
++    await nextTick();
++    await nextTick();
++}
++
++const highlighted = () =>
++    document.querySelector<HTMLElement>('[data-slot="command-item"][data-highlighted]')?.textContent?.trim();
++
++describe("the keys over ranked rows", () => {
++    it("walk by rank within each group, the groups in the host's order", async () => {
++        const Host = defineComponent({
++            components: parts,
++            setup: () => ({ q: ref("") }),
++            template: `<Command><CommandInput v-model="q" /><CommandList>
++                <CommandGroup heading="One">
++                    <CommandItem value="a">Bwake</CommandItem>
++                    <CommandItem value="b">Wake</CommandItem>
++                </CommandGroup>
++                <CommandGroup heading="Two">
++                    <CommandItem value="c">Awake time</CommandItem>
++                    <CommandItem value="d">Wake up</CommandItem>
++                </CommandGroup>
++            </CommandList></Command>`,
++        });
++        const wrapper = mount(Host, { attachTo: document.body });
++        mounted.push(wrapper);
++        await nextTick();
++        await type(wrapper, "wake");
++        const key = async (k: string) => {
++            await wrapper.find("input").trigger("keydown", { key: k });
++            await nextTick();
++        };
++        // "Wake" ranks above "Bwake" in the first group, "Wake up" above "Awake time" in the second.
++        expect(highlighted()).toBe("Wake");
++        await key("End");
++        expect(highlighted()).toBe("Awake time");
++        await key("ArrowUp");
++        expect(highlighted()).toBe("Wake up");
++        await key("ArrowUp");
++        expect(highlighted()).toBe("Bwake");
++        await key("Home");
++        expect(highlighted()).toBe("Wake");
++    });
++});
++
++describe("the empty row", () => {
++    it("stays drawn, hidden from assistive tech, until its fade out ends", async () => {
++        let finish: (() => void) | undefined;
++        HTMLElement.prototype.animate = vi.fn(function (this: HTMLElement, keyframes: Keyframe[]) {
++            const finished = new Promise<void>((resolve) => {
++                if (this.dataset.slot === "command-empty" && keyframes[1]?.opacity === 0) finish = resolve;
++                else resolve();
++            });
++            return { cancel: vi.fn(), finished } as unknown as Animation;
++        }) as unknown as typeof HTMLElement.prototype.animate;
++        const Host = defineComponent({
++            components: parts,
++            setup: () => ({ q: ref("") }),
++            template: `<Command><CommandInput v-model="q" /><CommandList>
++                <CommandEmpty>No match</CommandEmpty>
++                <CommandItem value="a">Apples</CommandItem>
++                <CommandItem value="b">Bananas</CommandItem>
++            </CommandList></Command>`,
++        });
++        const wrapper = mount(Host, { attachTo: document.body });
++        mounted.push(wrapper);
++        await nextTick();
++        await type(wrapper, "zzzz");
++        const empty = document.querySelector<HTMLElement>('[data-slot="command-empty"]')!;
++        expect(empty.style.display).not.toBe("none");
++        await type(wrapper, "ban");
++        expect(empty.style.display).not.toBe("none");
++        expect(empty.getAttribute("aria-hidden")).toBe("true");
++        expect(empty.style.position).toBe("absolute");
++        expect(finish).toBeTypeOf("function");
++        finish!();
++        await new Promise((r) => setTimeout(r, 0));
++        await nextTick();
++        expect(empty.style.display).toBe("none");
++        expect(empty.style.position).toBe("");
++        expect(empty.hasAttribute("aria-hidden")).toBe(false);
++    });
++});
++
++describe("the list's view", () => {
++    it("bounds the motion: a dropped row it does not show is hidden at once, unfaded", async () => {
++        const faded: string[] = [];
++        HTMLElement.prototype.animate = vi.fn(function (this: HTMLElement, keyframes: Keyframe[]) {
++            if (keyframes[1]?.opacity === 0) faded.push(this.textContent?.trim() ?? "");
++            return { cancel: vi.fn(), finished: new Promise<void>(() => {}) } as unknown as Animation;
++        }) as unknown as typeof HTMLElement.prototype.animate;
++        // The list shows two 40 px rows; the third and fourth sit below its view.
++        const rect = (top: number, height: number) =>
++            ({ top, left: 0, width: 300, height, bottom: top + height, right: 300, x: 0, y: top }) as DOMRect;
++        vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
++            const el = this as HTMLElement;
++            if (el.dataset.slot === "command-list") return rect(0, 80);
++            const items = [...document.querySelectorAll('[data-slot="command-item"]')];
++            const at = items.indexOf(el);
++            return at < 0 ? rect(0, 0) : rect(at * 40, 40);
++        });
++        const Host = defineComponent({
++            components: parts,
++            setup: () => ({ q: ref("") }),
++            template: `<Command><CommandInput v-model="q" /><CommandList>
++                <CommandItem value="a">Apple</CommandItem>
++                <CommandItem value="b">Avocado</CommandItem>
++                <CommandItem value="c">Banana</CommandItem>
++                <CommandItem value="d">Blueberry</CommandItem>
++            </CommandList></Command>`,
++        });
++        const wrapper = mount(Host, { attachTo: document.body });
++        mounted.push(wrapper);
++        await nextTick();
++        await type(wrapper, "avo");
++        const row = (text: string) =>
++            [...document.querySelectorAll<HTMLElement>('[data-slot="command-item"]')].find(
++                (el) => el.textContent?.trim() === text,
++            )!;
++        // The row in view fades out where it stood; the two below the view do not fade.
++        expect(faded).toEqual(["Apple"]);
++        expect(row("Apple").style.position).toBe("absolute");
++        expect(row("Apple").getAttribute("aria-hidden")).toBe("true");
++        for (const text of ["Banana", "Blueberry"]) {
++            expect(row(text).style.display).toBe("none");
++            expect(row(text).style.position).toBe("");
++            expect(row(text).hasAttribute("aria-hidden")).toBe(false);
++        }
++        expect(row("Avocado").style.display).not.toBe("none");
++    });
++});
+-- 
+2.50.1 (Apple Git-155)
+

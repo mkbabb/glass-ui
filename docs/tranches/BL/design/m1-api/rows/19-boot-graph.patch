@@ -1,0 +1,43 @@
+From c5fa84a4a4df04e30c35bdaa7f138379a59abca0 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Mon, 7 Dec 2026 18:50:38 -0500
+Subject: [PATCH] boot-graph: the eager byte ceiling follows the 11.3.0 rows,
+ 496 to 497 KiB, measured
+
+---
+ tests/gates/boot-graph.test.ts | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/tests/gates/boot-graph.test.ts b/tests/gates/boot-graph.test.ts
+index 0652b1e..0dd7ded 100644
+--- a/tests/gates/boot-graph.test.ts
++++ b/tests/gates/boot-graph.test.ts
+@@ -172,8 +172,24 @@ const EAGER_SHELL_MODULES = [
+ //
+ //    SO: the byte ceiling is rebound to 496 KiB = 507,904 B, 198 B over the measured
+ //    graph; the count is unchanged.
++//
++// ── [2026-12-07 · 11.3.0, the API lane] 496 -> 497 KiB.
++//
++//    MEASURED on a fresh `dist-demo/` of v11.2.1 with the lane's rows: 57 + 1 = 58 files /
++//    508,372 B, 468 B past 496 KiB. Built after each row in turn, the 666 B come from:
++//    TooltipContent's `collisionPadding` +46 and `reference` +35, the scrim's weight on
++//    Dialog, Sheet and the scrim itself, with the strong scrim's firmer light plate, +303,
++//    and the screen-reader title on Dialog and Sheet +282. The other rows add 0 (the search
++//    engine, Command's ranking and motion, Card, PagerDots and the rest sit in chunks the
++//    demo does not load at boot, or in stylesheets). Each is a declared prop or attribute
++//    on an overlay in the boot chunks, not a new eager module. One trim was measured and
++//    not kept: the screen-reader title as a plain heading on reka's title id came to 41 B
++//    more than reka's own DialogTitle.
++//
++//    SO: the byte ceiling is rebound to 497 KiB = 508,928 B, 556 B over the measured
++//    graph; the count is unchanged.
+ const MAX_MODULEPRELOADS = 68;
+-const MAX_EAGER_JS_BYTES = 496 * 1024;
++const MAX_EAGER_JS_BYTES = 497 * 1024;
+ 
+ export interface BootGraphViolation {
+     file: string;
+-- 
+2.50.1 (Apple Git-155)
+

@@ -1,0 +1,274 @@
+From a57aeb8197750ea0a5cde48ef934e027f649a7df Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 08:46:25 -0500
+Subject: [PATCH] T-31 (minor): DotRing on ./dot-ring and the root, and a ring
+ wrapped directly draws home as it leaves
+
+---
+ package.json                                  |  7 +++
+ scripts/lib/subpath-policy.mjs                |  2 +
+ src/components/_shared/feedback/DotRing.vue   |  7 +--
+ src/components/_shared/feedback/README.md     | 10 ++--
+ src/components/_shared/feedback/dot-ring.css  | 18 +++++-
+ src/components/dot-ring/index.ts              |  1 +
+ src/index.ts                                  |  2 +
+ .../feedback/dot-ring-leave.test.ts           | 57 +++++++++++++++++++
+ tests/public-surface.spec.ts                  |  5 ++
+ tests/styles/feedback-motion.test.ts          |  4 +-
+ 10 files changed, 103 insertions(+), 10 deletions(-)
+ create mode 100644 src/components/dot-ring/index.ts
+ create mode 100644 tests/components/feedback/dot-ring-leave.test.ts
+
+diff --git a/package.json b/package.json
+index 5cd5c9a..8c23755 100644
+--- a/package.json
++++ b/package.json
+@@ -109,6 +109,9 @@
+             "dock": [
+                 "dist/dock.d.ts"
+             ],
++            "dot-ring": [
++                "dist/dot-ring.d.ts"
++            ],
+             "easing": [
+                 "dist/easing.d.ts"
+             ],
+@@ -340,6 +343,10 @@
+             "types": "./dist/dock.d.ts",
+             "import": "./dist/dock.js"
+         },
++        "./dot-ring": {
++            "types": "./dist/dot-ring.d.ts",
++            "import": "./dist/dot-ring.js"
++        },
+         "./easing": {
+             "types": "./dist/easing.d.ts",
+             "import": "./dist/easing.js"
+diff --git a/scripts/lib/subpath-policy.mjs b/scripts/lib/subpath-policy.mjs
+index 23c7b2c..c2d86a8 100644
+--- a/scripts/lib/subpath-policy.mjs
++++ b/scripts/lib/subpath-policy.mjs
+@@ -100,6 +100,8 @@ export const COMPONENT_CLASS = {
+     // BI.W-DIALOG-PLACEMENT demoted confirm-dialog to a consumer Dialog preset.
+     configurator: "PUBLISH", constellation: "PUBLISH",
+     "dark-mode-toggle": "PUBLISH", deck: "PUBLISH", dock: "PUBLISH",
++    // The work-in-flight mark, on its own door (its source stays in `_shared/feedback`).
++    "dot-ring": "PUBLISH",
+     easing: "PUBLISH", "expandable-container": "PUBLISH",
+     // BI.W-GLASS-DEDUP retired glass-panel (FAM-10; the Surface/Card axis is the one plate).
+     "fading-scroll": "PUBLISH", "fourier-field": "PUBLISH",
+diff --git a/src/components/_shared/feedback/DotRing.vue b/src/components/_shared/feedback/DotRing.vue
+index 990b7a8..c6e52d8 100644
+--- a/src/components/_shared/feedback/DotRing.vue
++++ b/src/components/_shared/feedback/DotRing.vue
+@@ -23,10 +23,9 @@
+ // so the rule is stated once, here, rather than left to a prop each caller must
+ // remember to suppress.
+ //
+-// AN INTERNAL SHARED RECIPE, DELIBERATELY. Not exported, no seat in the public barrel:
+-// both consumers are library-internal, and both already expose a `loading` slot or an
+-// explicit trigger for a caller who wants their own mark. Growing the public surface
+-// for an indicator nobody asked for is the overfit class #19 spent a row cutting.
++// PUBLIC, on `./dot-ring` and the root. A host shows it where its own work is in flight
++// and says the state in text itself. It leaves under `<Transition name="glass-dot-ring">`
++// either way: wrapping the row that holds it, or wrapping the ring directly.
+ 
+ const BEAD_SEATS = [0, 1, 2, 3, 4, 5, 6] as const;
+ </script>
+diff --git a/src/components/_shared/feedback/README.md b/src/components/_shared/feedback/README.md
+index 8879010..8a64cc4 100644
+--- a/src/components/_shared/feedback/README.md
++++ b/src/components/_shared/feedback/README.md
+@@ -33,11 +33,13 @@ does. Showing it again is the fission.
+    (`--success` / `--warning` / `--info` / `--destructive`, the `--glass-plate-*` ladder,
+    the spring and duration families). Presets live in consumers; this surface has none.
+ 
+-## Why there is no barrel
++## Why there is no barrel here
+ 
+-`DotRing.vue` has three importers, each reaching it by relative path, and a barrel would
+-add a module and an edge to the graph this row exists to shrink — an indirection whose
+-only product is a shorter specifier. The two stylesheets are reached by `@import` from
++`DotRing.vue` has three importers inside the library, each reaching it by relative path.
++Hosts reach it from `@mkbabb/glass-ui/dot-ring` or the root, through
++`components/dot-ring/index.ts`, which re-exports this file and adds nothing. It leaves
++under `<Transition name="glass-dot-ring">`, wrapping either the row that holds it or the
++ring itself; both draw the mass home as it fades. The two stylesheets are reached by `@import` from
+ `src/styles/index.css` (7a, 7b), which is the cascade's own ordering seam and cannot be
+ delegated to a barrel without losing the load-order guarantee that entry documents.
+ **The charter is the consolidation.** When a fourth member arrives the rules above decide
+diff --git a/src/components/_shared/feedback/dot-ring.css b/src/components/_shared/feedback/dot-ring.css
+index e425b3e..aaa672e 100644
+--- a/src/components/_shared/feedback/dot-ring.css
++++ b/src/components/_shared/feedback/dot-ring.css
+@@ -157,6 +157,21 @@
+         --dot-ring-extent: 0;
+     }
+ 
++    /* THE DIRECT WRAP. A ring that is itself the transitioned element
++       (`<Transition name="glass-dot-ring"><DotRing v-if="busy" /></Transition>`) carries
++       both legs on one clock, which Vue measures on it, and draws its mass home as it
++       fades. Without these the ring's own extent transition lost to the wrapper arm's
++       fade on source order, and the ring faded at full extent. */
++    .glass-dot-ring.glass-dot-ring-leave-active {
++        transition:
++            opacity var(--spring-dock-exit-duration) var(--exit-curve),
++            --dot-ring-extent var(--spring-dock-exit-duration) var(--exit-curve);
++    }
++
++    .glass-dot-ring.glass-dot-ring-leave-to {
++        --dot-ring-extent: 0;
++    }
++
+     /* THE SPOKE. It exists for one reason and it is a hard one: the individual
+        transform properties compose in the FIXED order translate → rotate → scale, so a
+        bead carrying both `rotate` and `translate` is translated in the UNROTATED frame
+@@ -249,7 +264,8 @@
+            leave instant here: with nothing to measure Vue resolves on the spot, and the
+            ring goes when the work goes rather than travelling home. */
+         .glass-dot-ring-leave-active,
+-        .glass-dot-ring-leave-active .glass-dot-ring {
++        .glass-dot-ring-leave-active .glass-dot-ring,
++        .glass-dot-ring.glass-dot-ring-leave-active {
+             transition: none;
+         }
+     }
+diff --git a/src/components/dot-ring/index.ts b/src/components/dot-ring/index.ts
+new file mode 100644
+index 0000000..4ac5d1e
+--- /dev/null
++++ b/src/components/dot-ring/index.ts
+@@ -0,0 +1 @@
++export { default as DotRing } from "../_shared/feedback/DotRing.vue";
+diff --git a/src/index.ts b/src/index.ts
+index 75240d0..0e43c40 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -189,6 +189,8 @@ export {
+     type DialogScrim,
+     type DialogTitleProps,
+ } from "./components/dialog";
++// The work-in-flight mark (no props; a host says the state in text).
++export { DotRing } from "./components/dot-ring";
+ export {
+     DropdownMenu,
+     DropdownMenuCheckboxItem,
+diff --git a/tests/components/feedback/dot-ring-leave.test.ts b/tests/components/feedback/dot-ring-leave.test.ts
+new file mode 100644
+index 0000000..135e430
+--- /dev/null
++++ b/tests/components/feedback/dot-ring-leave.test.ts
+@@ -0,0 +1,57 @@
++// DotRing on its own door, and its leave: a ring wrapped directly draws its mass home as it
++// fades, as a ring inside a wrapped row does.
++import { readFileSync } from "node:fs";
++import { resolve } from "node:path";
++import postcss from "postcss";
++import { afterEach, describe, expect, it } from "vitest";
++import { DotRing } from "@glass/components/dot-ring";
++import { DotRing as RootDotRing } from "@glass/index";
++
++// The register's leave rules, lifted out of their cascade layer and the reduced-motion arm
++// so the test window's cascade reads them as written.
++const sheet = postcss.parse(
++    readFileSync(resolve(__dirname, "../../../src/components/_shared/feedback/dot-ring.css"), "utf8"),
++);
++const rules: string[] = [];
++sheet.walkRules((rule) => {
++    if (rule.parent?.type === "atrule" && (rule.parent as postcss.AtRule).name === "media") return;
++    if (!rule.selector.includes("leave")) return;
++    rules.push(rule.toString());
++});
++
++function extentAtLeaveTo(html: string, selector: string): string {
++    const style = document.createElement("style");
++    style.textContent = `.glass-dot-ring { --dot-ring-extent: 1; }\n${rules.join("\n")}`;
++    document.head.append(style);
++    document.body.innerHTML = html;
++    return getComputedStyle(document.querySelector(selector)!).getPropertyValue("--dot-ring-extent").trim();
++}
++
++afterEach(() => {
++    document.head.innerHTML = "";
++    document.body.innerHTML = "";
++});
++
++describe("DotRing", () => {
++    it("is one component on ./dot-ring and the root", () => {
++        expect(DotRing).toBe(RootDotRing);
++    });
++
++    it("draws home in a wrapped row", () => {
++        expect(
++            extentAtLeaveTo(
++                `<div class="glass-dot-ring-leave-active glass-dot-ring-leave-to"><span class="glass-dot-ring" id="r"></span></div>`,
++                "#r",
++            ),
++        ).toBe("0");
++    });
++
++    it("draws home when it is the wrapped element itself", () => {
++        expect(
++            extentAtLeaveTo(
++                `<span class="glass-dot-ring glass-dot-ring-leave-active glass-dot-ring-leave-to" id="r"></span>`,
++                "#r",
++            ),
++        ).toBe("0");
++    });
++});
+diff --git a/tests/public-surface.spec.ts b/tests/public-surface.spec.ts
+index 1a8ce8f..0ed39e8 100644
+--- a/tests/public-surface.spec.ts
++++ b/tests/public-surface.spec.ts
+@@ -40,6 +40,7 @@ import * as Sidebar from "@glass/composables/sidebar";
+ import * as ScrollProgressRimSurface from "@glass/components/scroll-progress-rim";
+ import * as SortableListSurface from "@glass/components/sortable-list";
+ import * as StatusDotSurface from "@glass/components/status-dot";
++import * as DotRingSurface from "@glass/components/dot-ring";
+ import * as SurfacePackage from "@glass/components/surface";
+ import * as TabsSurface from "@glass/components/tabs";
+ import * as TimelineSurface from "@glass/components/timeline";
+@@ -80,6 +81,7 @@ const uiRuntimeExports = [
+     "Command",
+     "DataTable",
+     "Dialog",
++    "DotRing",
+     "ContextMenu",
+     "DropdownMenu",
+     // HoverCard folded onto <Popover trigger="hover"> (clean break).
+@@ -321,6 +323,7 @@ const subpathRuntimeExports = [
+     { subpath: "aurora", surface: Aurora, name: "Aurora" },
+     { subpath: "aurora", surface: Aurora, name: "useAurora" },
+     { subpath: "status-dot", surface: StatusDotSurface, name: "StatusDot" },
++    { subpath: "dot-ring", surface: DotRingSurface, name: "DotRing" },
+     { subpath: "handmark", surface: HandMarkSurface, name: "HandMark" },
+     // ToggleChip + SelectableChip FOLDED onto the ONE <Chip>
+     // (shape × tone; clean break, no alias). Chip ships subpath-ONLY (/chip, OFF the
+@@ -551,6 +554,8 @@ describe("public runtime surface", () => {
+         const manifest = JSON.parse(readFileSync("package.json", "utf8"));
+         expect(manifest.exports).toHaveProperty("./metric");
+         expect(manifest.typesVersions["*"]).toHaveProperty("metric");
++        expect(manifest.exports).toHaveProperty("./dot-ring");
++        expect(manifest.typesVersions["*"]).toHaveProperty("dot-ring");
+         for (const retired of [
+             // [2026-08-09 · BK #66 CLOSE · RT-65-C] the batched export cut's own falsifiers:
+             // the two keys it RETIRED must be gone from both maps, or the "clean
+diff --git a/tests/styles/feedback-motion.test.ts b/tests/styles/feedback-motion.test.ts
+index 239bfe6..3e35c78 100644
+--- a/tests/styles/feedback-motion.test.ts
++++ b/tests/styles/feedback-motion.test.ts
+@@ -293,8 +293,10 @@ describe("dot-ring — the fences it was built inside", () => {
+             /@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n {4}\}/.exec(
+                 REGISTER_RULES,
+             )?.[1] ?? "";
++        // The direct wrap's arm (the ring carrying the leave class itself) ties at (0,2,0)
++        // and is silenced in the same rule.
+         expect(prm).toMatch(
+-            /\.glass-dot-ring-leave-active,\s*\.glass-dot-ring-leave-active \.glass-dot-ring\s*\{\s*transition: none;/,
++            /\.glass-dot-ring-leave-active,\s*\.glass-dot-ring-leave-active \.glass-dot-ring,\s*\.glass-dot-ring\.glass-dot-ring-leave-active\s*\{\s*transition: none;/,
+         );
+         expect(prmAt).toBeGreaterThan(
+             REGISTER_RULES.indexOf(".glass-dot-ring-leave-active .glass-dot-ring"),
+-- 
+2.50.1 (Apple Git-155)
+

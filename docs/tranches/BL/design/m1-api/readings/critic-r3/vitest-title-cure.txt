@@ -1,0 +1,69 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/m1-api/trees/c3
+
+stderr | tests/critic3/title.test.ts > titles > lists the title elements (aria-label="Layers")
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+stderr | tests/critic3/title.test.ts > titles > lists the title elements (no aria-label)
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+ ❯ tests/critic3/title.test.ts (2 tests | 2 failed) 36ms
+     × lists the title elements (aria-label="Layers") 30ms
+     × lists the title elements (no aria-label) 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic3/title.test.ts > titles > lists the title elements (aria-label="Layers")
+AssertionError: expected '{"attrs":"aria-label=\"Layers\"","lab…' to be 'SHOW' // Object.is equality
+
+Expected: "SHOW"
+Received: "{"attrs":"aria-label=\"Layers\"","label":null,"els":["H2.sr-only|Layers","H2.|Layers"],"contents":1}"
+
+ ❯ tests/critic3/title.test.ts:19:171
+     17|             const id = surface.getAttribute("aria-labelledby")!;
+     18|             const els = [...document.querySelectorAll(`[id="${id}"]`)]…
+     19|             expect(JSON.stringify({ attrs, label: surface.getAttribute…
+       |                                                                                                                                                                           ^
+     20|             expect(els.length).toBeGreaterThan(0);
+     21|             wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/critic3/title.test.ts > titles > lists the title elements (aria-label="Layers")
+ FAIL  tests/critic3/title.test.ts > titles > lists the title elements (no aria-label)
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/critic3/title.test.ts > titles > lists the title elements (no aria-label)
+AssertionError: expected '{"attrs":"","label":null,"els":["H2.|…' to be 'SHOW' // Object.is equality
+
+Expected: "SHOW"
+Received: "{"attrs":"","label":null,"els":["H2.|Layers"],"contents":1}"
+
+ ❯ tests/critic3/title.test.ts:19:171
+     17|             const id = surface.getAttribute("aria-labelledby")!;
+     18|             const els = [...document.querySelectorAll(`[id="${id}"]`)]…
+     19|             expect(JSON.stringify({ attrs, label: surface.getAttribute…
+       |                                                                                                                                                                           ^
+     20|             expect(els.length).toBeGreaterThan(0);
+     21|             wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  19:12:49
+   Duration  769ms (transform 295ms, setup 41ms, import 433ms, tests 36ms, environment 148ms)
+

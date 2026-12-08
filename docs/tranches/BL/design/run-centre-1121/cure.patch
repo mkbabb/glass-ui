@@ -1,0 +1,1817 @@
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index f18dcaf..b4c5581 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -933,7 +933,7 @@ defineExpose({
+         <!--
+             THE LIVE REGION. Reach announces the seat it glided to
+             ([2026-08-24 · BK #47 W6]). It sits OUTSIDE `.dock-run` on purpose: every
+-            direct child of the run is a lattice seat (`scroll-snap-align: start`,
++            direct child of the run is a lattice seat (`scroll-snap-align: center`,
+             `flex: 0 0 auto`, run.css), and a zero-width announcement node inside it
+             would be a snap target the user could scroll to and land on. Visually hidden
+             by the one-pixel clip rather than `display: none`, which would take it out of
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index 5c9f97c..0fe7e8c 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -102,15 +102,26 @@ the end of a row, say). `collapsedLabel` names the collapsed summary, e.g. "Tool
+ Fund balance by year". A dock whose collapsed face is its persistent seats (below) has
+ no summary to name.
+ 
+-A run that exceeds its size cap scrolls natively, and the plate's end caps show which
+-way more seats lie. `run="plain"` lays the run out as a plain row instead: it clips on both
+-axes and scrolls nothing, so no layer of the dock is a scroll container in any posture,
+-the plate keeps its resting corner, and a swipe that starts on the dock moves the page.
+-Use it for a dock that changes form instead of scrolling. Seats wider than the dock are
+-cut at its edge, and nothing scrolls a cut seat into view when it takes focus, so give
+-such a dock seats that fit. `backdropMode="static"` paints an opaque plate from the dock's
+-veil ink with no backdrop sampling or filtering (a `"live"` dock samples the painted
+-backdrop by default).
++A run that exceeds its size cap scrolls natively, and the plate's end caps show which way
++more seats lie. It rests the seat with `aria-current` in its middle, with the seats on
++either side showing, when the dock opens, when `aria-current` moves (a route change, a
++carousel on the page) and when the dock changes size, unless the reader has scrolled away
++from it. A key brings the seat it focuses to the middle, as does a press on a seat the
++run cuts, and a swipe or a wheel stops on the seat nearest the middle. A run that scrolls
++has room at each end, so its first and last seats rest in the middle too, and its open
++seat is at most the run's window less one pitch, so its neighbours show. With no current
++seat it opens with its first seat in the middle, or at its start where that seat is
++longer than the run's window. A run whose seats sit in one `DockLayerGroup` takes no room
++at its ends and no limit on its open seat: the group is one child with no rest of its
++own. The run glides on the dock spring and waits while a finger is on it. A run whose
++seats all fit is unchanged. `run="plain"` lays the run out as a plain row instead: it
++clips on both axes and scrolls nothing, so no layer of the dock is a scroll container in
++any posture, the plate keeps its resting corner, and a swipe that starts on the dock
++moves the page. Use it for a dock that changes form instead of scrolling. Seats wider
++than the dock are cut at its edge, and nothing scrolls a cut seat into view when it takes
++focus, so give such a dock seats that fit. `backdropMode="static"` paints an opaque plate
++from the dock's veil ink with no backdrop sampling or filtering (a `"live"` dock samples
++the painted backdrop by default).
+ 
+ ## Slots
+ 
+@@ -209,7 +220,8 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
+   regions and anything placed in the dock's box (a border rim) fade out where they were
+   and in where they are, the run's selected plate fades from the seat it leaves to the
+   seat it reaches, and the open seat's width eases on the same clock, as does a run that
+-  gains its first current seat or loses it. The fade leaves the opacity of the plate and
++  gains its first current seat or loses it, and a run bringing its current seat to the
++  middle. The fade leaves the opacity of the plate and
+   of each seat to the host: its own strength is an `opacity()` filter after the element's
+   own, so a host's fade of the dock (a veil), running at the change or begun during it,
+   goes on under the fade, which ends on the host's value. Where a persistent region now
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index 58150be..a6f04c2 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -257,6 +257,17 @@ const CAPSULE_CLIP = "--dock-capsule-clip";
+    fold takes it down the neck from there (capsule.css). Written over the rule's own value
+    on the root for the fold's length, so it is the dock's alone. */
+ const CAPSULE_CORNER = "--_dock-capsule-corner";
++/* A scrolling run's reading (run.css, THE ROOM AT THE ENDS, THE OPEN SEAT GIVES WAY, THE
++   CUT CAP): its shortest seat, its port, the seats beside its open seat, and how far its
++   first and last seats rest from the run's two terminals. */
++const RUN_SEAT = "--_dock-run-seat";
++const RUN_PORT = "--_dock-run-port";
++const RUN_BESIDE = "--_dock-run-beside";
++const RUN_LEAD = "--_dock-run-lead";
++const RUN_TRAIL = "--_dock-run-trail";
++/* The open seat, as run.css and `useDockRun` read it. */
++const OPEN_SEAT =
++    '[aria-current]:not([aria-current="false"]), [data-glass-dock-seat]:has([aria-current]:not([aria-current="false"]))';
+ 
+ /** The capsule region (`#capsule`), when authored: the live one, never a fade's copy. */
+ function capsuleOf(root: HTMLElement): HTMLElement | null {
+@@ -426,8 +437,9 @@ export function useDockExpandedSize(
+     let lastPostureExpanded = false;
+     let disposed = false;
+ 
+-    /** `arming`: the posture morph's own read as it arms (`measure`). */
+-    function capture(arming = false): void {
++    /** `arming`: the posture morph's own read as it arms (`measure`). `delivered`: read in
++     *  the observer's delivery at rest. */
++    function capture(arming = false, delivered = false): void {
+         const root = rootEl.value;
+         const layers = contentEl.value;
+         const full = expandedEl.value;
+@@ -504,6 +516,7 @@ export function useDockExpandedSize(
+             morphing && expandedPx !== restEndpoint && expandedChrome !== null && runEdge !== null
+                 ? expandedPx - expandedChrome - runEdge
+                 : undefined,
++            delivered,
+         );
+         if (!expanded) {
+             collapsedPx = !morphing
+@@ -530,7 +543,12 @@ export function useDockExpandedSize(
+      * horizontal run it sets `--dock-run-yield` to 1 (THE RESERVE YIELDS), so the two
+      * reserve boxes shrink into the room the seats leave, down to the ring's reach. On a
+      * vertical run whose seats fit it also writes `--dock-run-room-block`, half the room
+-     * they leave, which the run's block padding yields to. On either axis it takes the cut
++     * they leave, which the run's block padding yields to. Where the seats scroll, on either
++     * axis, it writes the run's shortest seat, the run's room at each end being half the port
++     * less half of it (run.css, THE ROOM AT THE ENDS), and how far the first and the last
++     * seat rest from the terminals, where the cut cap's ranges start. On either axis it
++     * writes the port and the length of the seats beside the open seat, which bound the open
++     * seat (THE OPEN SEAT GIVES WAY). On either axis it takes the cut
+      * cap's scroll-driven animations off the plate and the run (THE CAP RUNS ONLY ON A
+      * RUN THAT HIDES SOMETHING), so a run whose seats all show rests round, and a run
+      * whose overflow vanished while it was scrolled does not hold the keyframe its
+@@ -556,33 +574,90 @@ export function useDockExpandedSize(
+     let yieldPublished = "";
+     let runEdge: number | null = null;
+ 
+-    function publishYield(root: HTMLElement, run: HTMLElement, restPort?: number): void {
++    function publishYield(root: HTMLElement, run: HTMLElement, restPort?: number, delivered = false): void {
+         if (!run.classList.contains("is-active")) return;
+         const morphing = root.hasAttribute("data-morphing");
+         if (morphing && restPort === undefined) return;
+         const horizontal = axis.value === "horizontal";
+         let start = Infinity;
+         let end = -Infinity;
++        // The seats the run rests on: the shortest, the first and the last (a separator is
++        // no rest), and the open seat's length.
++        let shortest = Infinity;
++        let first: number | null = null;
++        let last = 0;
++        let open = -1;
+         for (const seat of run.children) {
+             if (!(seat instanceof HTMLElement) || !isRunSeat(seat) || seat.offsetParent !== run) continue;
+             const offset = horizontal ? seat.offsetLeft : seat.offsetTop;
++            const length = horizontal ? seat.offsetWidth : seat.offsetHeight;
+             start = Math.min(start, offset);
+-            end = Math.max(end, offset + (horizontal ? seat.offsetWidth : seat.offsetHeight));
++            end = Math.max(end, offset + length);
++            if (seat.matches(".dock-separator")) continue;
++            // A layer group rests on its face's seats, whose ends the run does not read.
++            const rest = seat.matches(".dock-layer-group") ? 0 : length;
++            first ??= rest;
++            last = rest;
++            if (rest) shortest = Math.min(shortest, rest);
++            if (open < 0 && seat.matches(OPEN_SEAT)) open = length;
+         }
+         const client = horizontal ? run.clientWidth : run.clientHeight;
+         const layers = contentEl.value;
+         if (!morphing && layers) runEdge = getSize(layers, axis.value) - client;
+         const port = restPort ?? client;
+         const fits = end > start && end - start <= port;
++        const px = (n: number) => `${Math.floor(n * 100) / 100}px`;
+         // The vertical reserve yields as padding (run.css THE VERTICAL RESERVE YIELDS AS
+         // PADDING): half the room the seats leave in the port. The port is the run's
+         // padding box, which its margins fix, so the padding this writes does not move it.
+-        const room = !horizontal && fits ? `${Math.floor(((port - (end - start)) / 2) * 100) / 100}px` : "";
+-        const value = `${fits ? "1" : "0"} ${room}`;
++        const room = !horizontal && fits ? px((port - (end - start)) / 2) : "";
++        // A run that scrolls: its shortest seat, which sets the room at each end, and how far
++        // its end seats rest from the terminals (to the whole pixel above, so an end seat at
++        // rest is never past a cap's range start by a rounding).
++        const scrolls = end > start && !fits && shortest < Infinity;
++        const seat = scrolls ? px(shortest) : "";
++        let lead = "";
++        let trail = "";
++        if (scrolls) {
++            // The run hands its reserve back by an equal negative margin (run.css), and the
++            // room is never less than the reserve.
++            const style = getComputedStyle(run);
++            const reserve = -Number.parseFloat(horizontal ? style.marginLeft : style.marginTop) || 0;
++            const ends = Math.max(reserve, (port - shortest) / 2);
++            // A seat longer than the port has no centred rest: the run rests anywhere along
++            // it, so the cap's range starts at the terminal.
++            const restOf = (length: number) =>
++                length && length <= port ? Math.max(0, Math.ceil(ends + length / 2 - port / 2 - 0.01)) : 0;
++            lead = `${restOf(first ?? 0)}px`;
++            trail = `${restOf(last)}px`;
++        }
++        // The open seat's bound reads the port and the seats beside it, at rest, in either
++        // state: the bound never meets a run whose seats fit, so writing it there moves nothing.
++        // The bound asks only whether the seats beside reach a pitch, so they are read no
++        // longer than the port, and a long run's exchange does not write them every frame.
++        const portPx = end > start ? px(port) : "";
++        const beside = end > start && open >= 0 ? px(Math.min(port, end - start - open)) : "";
++        const value = `${fits ? "1" : "0"} ${room} ${seat} ${lead} ${trail} ${portPx} ${beside}`;
+         if (value === yieldPublished) return;
++        // A vertical run's room is its block padding, which a dock sized by its seats grows
++        // by, so the run that stops scrolling with its room in place shrinks the dock. Inside
++        // the observer's delivery that shrink is left undelivered (the ResizeObserver loop
++        // error), so the reading is owed to the next frame, before its layout.
++        if (delivered && !horizontal && fits && root.style.getPropertyValue(RUN_SEAT)) {
++            owe();
++            return;
++        }
+         yieldPublished = value;
+-        if (room) root.style.setProperty("--dock-run-room-block", room);
+-        else root.style.removeProperty("--dock-run-room-block");
++        const write = (name: string, v: string) => {
++            if (v) root.style.setProperty(name, v);
++            else root.style.removeProperty(name);
++        };
++        write("--dock-run-room-block", room);
++        write(RUN_SEAT, seat);
++        write(RUN_LEAD, lead);
++        write(RUN_TRAIL, trail);
++        write(RUN_PORT, portPx);
++        write(RUN_BESIDE, beside);
+         root.toggleAttribute("data-run-fits", fits);
+     }
+ 
+@@ -700,7 +775,7 @@ export function useDockExpandedSize(
+             // skipping it keeps the capture's measuring layouts out of every morph frame.
+             observer = new ResizeObserver((entries) => {
+                 if (!rootEl.value?.hasAttribute("data-morphing")) {
+-                    capture();
++                    capture(false, true);
+                     return;
+                 }
+                 const own = [rootEl.value, contentEl.value, expandedEl.value, collapsedEl.value];
+diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
+index 0c80b64..90e26e5 100644
+--- a/src/components/dock/composables/useDockRun.ts
++++ b/src/components/dock/composables/useDockRun.ts
+@@ -6,26 +6,44 @@
+ //
+ // WHAT IS *NOT* HERE, and why that is the point. No flick projector, no detent table,
+ // no item census, no bias filter, no rubber band, no per-detent damping. The run is a
+-// native snap scroller (`scroll-snap-type: mandatory` + `scroll-padding: P/2`,
++// native snap scroller (`scroll-snap-type: mandatory` + `scroll-snap-align: center`,
+ // run.css) so the platform owns momentum and rest, and a JS gesture owner cannot
+ // coexist with it — `touchmove` is non-cancelable once native scroll begins, so
+ // claiming the gesture means `touch-action: none`, which un-scrollers the run and
+ // takes reach and `overscroll-behavior` with it. What remains for JS is exactly the
+ // part the platform has no opinion about: WHICH seat to bring into view, and when.
+ //
+-// THE ANCHOR. A seat rests where the platform's own snap puts it: its start on the
+-// scroll axis, measured from the seat's LAYOUT box (`offsetLeft`/`offsetTop`, summed up
+-// the offset-parent chain to the run, which is positioned, so the offset is in the
+-// run's scroll coordinates), less the run's `scroll-padding` start (`P/2` plus the
+-// run's reserve, run.css), clamped to [0, scrollMax]. A label-wide tab or the open seat is
+-// wider than one pitch, so the seat's measured start, not `i·P`, is the start the snap
+-// reads. The clamp makes the terminals flush (0 and scrollMax): completeness at the
+-// ends, peek in the middle.
++// THE ANCHOR. A seat rests where the platform's own snap puts it: centred in the port
++// (run.css, `scroll-snap-align: center`). The offset is the seat's centre less the port's,
++// read from their boxes on the scroll axis and divided by whatever scales the run (a
++// morph, a host's zoom), clamped to the run's range, which runs to −max right to left. A
++// run that scrolls has room at each end (run.css, THE ROOM AT THE ENDS), so the first and
++// the last seat centre at its two terminals.
++//
++// WHICH SEAT, AND WHEN. The seat with `aria-current` comes to the centre when the dock
++// opens and whenever the attribute moves (a route change, the page's own carousel); a key
++// move brings the seat it focuses; a press or a focus brings a seat only when the port
++// cuts it. A run with no current seat opens on its first seat. A swipe and a wheel rest
++// where the platform's snap puts them. A run the dock shows travels on the dock spring,
++// and under reduced motion on the run's short reduced clock, as its exchange does; a run
++// that was not painted (folded, then opened) takes its offset at once, before its first
++// frame. A finger on the run owns it: no glide starts while one is down, and one that
++// lands stops a glide where it is. A wheel stops one too. Either gesture travels as it
++// would, and once it is still the run settles on the seat nearest its centre.
++//
++// THE CURRENT SEAT HOLDS THE CENTRE while the run's geometry changes under it: a resize or
++// a rotation, the run starting to scroll, seats added or taken away, the open seat's
++// length easing. Each is read where the measure writes the run's reading
++// (dockMorphMeasure.ts) or where the current seat's box changes, and the offset is written
++// at once, before the frame paints: the seat stays where the eye is, and nothing travels.
++// A run the reader has swiped or wheeled away from its current seat keeps its offset.
+ 
+ import { onMounted, onUnmounted, ref, watch, type ComputedRef, type Ref } from "vue";
+ 
++import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
++import { readExitClock, runExitClock } from "../../../composables/motion/spring/exitClock";
+ import { FOCUSABLE_SELECTOR } from "../../_shared/focus";
+-import { DOCK_SEAT_ATTR, DOCK_SPRING } from "../constants";
++import { DOCK_RUN_READING_ATTRS, DOCK_SEAT_ATTR, DOCK_SPRING, dockRunReadingOf } from "../constants";
+ import { useDockSpring } from "./useDockSpring";
+ import { isRunSeat } from "./useDockRunMark";
+ 
+@@ -45,9 +63,9 @@ export interface UseDockRunOptions {
+ 
+ export interface UseDockRunReturn {
+     /**
+-     * Bring `seat` fully into view at its lattice anchor, on the DOCK spring. Exposed
+-     * so a consumer driving selection programmatically reaches the same anchor the
+-     * pointer and keyboard paths do — one reach, three callers.
++     * Bring `seat` to the centre of the port, on the DOCK spring, when the port cuts it.
++     * Exposed so a consumer driving selection programmatically reaches the same anchor
++     * the pointer and keyboard paths do — one reach, three callers.
+      */
+     reach: (seat: HTMLElement) => void;
+     /** Re-derive the tab stop. Called on mount, on focus moves, and on content change. */
+@@ -131,6 +149,20 @@ const DOCK_SEPARATOR = ".dock-separator";
+  */
+ const FORM_SELECT = 'select[aria-hidden="true"][tabindex="-1"]';
+ 
++/** The run's destination, as the run's mark reads it (useDockRunMark.ts). */
++const CURRENT = '[aria-current]:not([aria-current="false"])';
++
++/** The element's border box on one axis, in its own layout px, to the fraction. */
++function laidLength(el: HTMLElement, vertical: boolean): number {
++    const style = getComputedStyle(el);
++    const px = (value: string) => Number.parseFloat(value) || 0;
++    const size = px(vertical ? style.height : style.width);
++    if (style.boxSizing === "border-box") return size;
++    return vertical
++        ? size + px(style.paddingTop) + px(style.paddingBottom) + px(style.borderTopWidth) + px(style.borderBottomWidth)
++        : size + px(style.paddingLeft) + px(style.paddingRight) + px(style.borderLeftWidth) + px(style.borderRightWidth);
++}
++
+ /**
+  * THE TOOLBAR CLAIM. `role="toolbar"` promises one stop with arrows across the run, so
+  * the run makes it only when it has a declared seat and every child is one, glass's
+@@ -213,10 +245,12 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         return [start, start + (vertical() ? seat.offsetHeight : seat.offsetWidth)];
+     }
+ 
+-    /** Whether the run clips and scrolls on its scroll axis (run.css). */
++    /** Whether the run scrolls on its scroll axis (run.css). A run that clips without
++     *  scrolling (`run="plain"`, a folded run) is no port: no offset can be written into it. */
+     function isPort(run: HTMLElement): boolean {
+         const style = getComputedStyle(run);
+-        return (vertical() ? style.overflowY : style.overflowX) !== "visible";
++        const overflow = vertical() ? style.overflowY : style.overflowX;
++        return overflow !== "visible" && overflow !== "clip";
+     }
+ 
+     /** The run's reserve: its leading padding on the scroll axis (run.css `--dock-run-reserve-*`). */
+@@ -225,13 +259,26 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         return Number.parseFloat(vertical() ? style.paddingBlockStart : style.paddingInlineStart) || 0;
+     }
+ 
+-    /** The snap position of `seat`, clamped to the run's terminals. See the header. */
+-    function anchorFor(run: HTMLElement, seat: HTMLElement): number {
+-        const style = getComputedStyle(run);
+-        const padding =
+-            Number.parseFloat(vertical() ? style.scrollPaddingBlockStart : style.scrollPaddingInlineStart) || 0;
+-        const [start] = extentOf(run, seat);
+-        return Math.min(Math.max(start - padding, 0), scrollMax(run));
++    /**
++     * The snap position of `seat`: the offset that puts its centre on the port's, clamped
++     * to the run's range. See the header. Read from the two boxes as they stand, so a
++     * seat whose width is still changing (the exchange) is read where it is this frame,
++     * and divided by the run's own scale, the box's length over its laid length.
++     */
++    function centreFor(run: HTMLElement, seat: HTMLElement): number {
++        const v = vertical();
++        const port = run.getBoundingClientRect();
++        const box = seat.getBoundingClientRect();
++        const laid = laidLength(run, v);
++        const k = laid > 0 ? (v ? port.height : port.width) / laid : 1;
++        const offset = v
++            ? box.top + box.height / 2 - (port.top + port.height / 2)
++            : box.left + box.width / 2 - (port.left + port.width / 2);
++        const max = scrollMax(run);
++        // Right to left, a horizontal run scrolls from 0 toward −max.
++        const rtl = !v && getComputedStyle(run).direction === "rtl";
++        const [lo, hi] = rtl ? [-max, 0] : [0, max];
++        return Math.min(Math.max(scrollPos(run) + offset / (k > 0 ? k : 1), lo), hi);
+     }
+ 
+     /**
+@@ -291,7 +338,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+      * written frame by frame landed as one jump to the next snap position, the frame it
+      * passed the midpoint (fourier's theme seat: 4 px at 1440, 12 to 14 px at 390, in one
+      * frame, both engines). Snapping is lifted for the glide and handed back where
+-     * it ends, on the snap position `anchorFor` read, so the hand-back moves nothing.
++     * it ends, on the snap position `centreFor` read, so the hand-back moves nothing.
+      */
+     function holdSnap(run: HTMLElement | null, on: boolean): void {
+         if (!run) return;
+@@ -301,50 +348,316 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+ 
+     /** Where the running glide lands, or null when none runs. */
+     let glideTo: number | null = null;
+-
+-    function stopGlide(): void {
++    /** The seat the running glide centres. */
++    let glideSeat: HTMLElement | null = null;
++    /** Stops the reduced clock, while one runs. */
++    let stopClock: (() => void) | null = null;
++    /** The run has said that its reduced clock does not resolve. */
++    let clockMissing = false;
++
++    /** End the glide where it is. `hand` gives the snap back; a finger or a wheel that
++     *  stopped it keeps the snap held until the run settles (`settle`). */
++    function stopGlide(hand = true): void {
+         glide.dispose();
++        stopClock?.();
++        stopClock = null;
+         glideTo = null;
+-        holdSnap(runEl.value, false);
++        glideSeat = null;
++        if (hand) holdSnap(runEl.value, false);
++    }
++
++    /**
++     * Glide the run until `seat` is centred. Each frame reads the seat where it stands, so
++     * a seat that is still widening (the exchange, on the same spring) is followed to its
++     * rest: the frame writes `from + (centre(t) − from) · p(t)`, as the run's mark does.
++     */
++    function glideTowards(run: HTMLElement, seat: HTMLElement): void {
++        const from = scrollPos(run);
++        // A glide to a seat other than the current one (a key's, a press's, the settle's)
++        // leaves the run away from its current seat.
++        strayed = seat !== currentSeatOf(run);
++        settling = false;
++        window.clearTimeout(settleTimer);
++        glideSeat = seat;
++        glideTo = centreFor(run, seat);
++        holdSnap(run, true);
++        const write = (k: number) => {
++            const el = runEl.value;
++            if (!el || !glideSeat) return;
++            glideTo = centreFor(el, glideSeat);
++            writeScroll(el, from + (glideTo - from) * k);
++        };
++        const land = () => {
++            stopClock = null;
++            glideTo = null;
++            glideSeat = null;
++            holdSnap(runEl.value, false);
++        };
++        stopClock?.();
++        stopClock = null;
++        // Under reduced motion the run travels as its exchange does there: a short ease
++        // (`--spring-dock-exit-duration` held to 150 ms, on `--exit-curve`), never one frame.
++        // The clock is read in the run's own tree, as its exchange's is: a dock mounted in a
++        // shadow root resolves the dock's tokens there and nowhere else.
++        if (readReducedMotion()) {
++            glide.dispose();
++            const clock = readExitClock("dock", true, 1, run);
++            if (!clock) {
++                // No stylesheet in the run's tree resolves the clock. The seat still comes
++                // into view, in one frame, and the dock says why, once.
++                if (!clockMissing) {
++                    clockMissing = true;
++                    console.warn(
++                        "[GlassDock] Reduce Motion: `--spring-dock-exit-duration` and `--exit-curve` " +
++                            "do not resolve where the dock is mounted, so its run moves in one frame. " +
++                            "Load glass-ui's stylesheet in the dock's document or shadow root.",
++                    );
++                }
++                write(1);
++                land();
++                return;
++            }
++            stopClock = runExitClock(clock, write, land);
++            return;
++        }
++        // The spring writes a 0→1 progress; the position is the lerp. A glide that
++        // arrives mid-glide re-bases it from its live velocity.
++        glide.playTo(0, 1, { onFrame: write, onSettle: land });
++    }
++
++    /** A centring asked while a finger was on the run: it runs when the finger lifts. */
++    let deferred: HTMLElement | null = null;
++    let touching = false;
++    let touchFrom = 0;
++    /** The reader moved the run away from its current seat (a swipe, a wheel, a key). */
++    let strayed = false;
++
++    /**
++     * A wheel or a finger that stopped a glide leaves the run between rests with the snap
++     * held, and the engine hands a held snap back off a rest by jumping to one. So once the
++     * gesture's own travel is still for a beat, the run glides to the seat nearest its
++     * centre and hands the snap back there.
++     */
++    let settling = false;
++    let settleTimer = 0;
++    const SNAP_TARGETS =
++        ":scope > *, :scope > .dock-layer-group .dock-face.is-active > .dock-face-content > *";
++
++    function nearestSeat(run: HTMLElement): HTMLElement | null {
++        const pos = scrollPos(run);
++        let best: HTMLElement | null = null;
++        let gap = Infinity;
++        for (const el of run.querySelectorAll<HTMLElement>(SNAP_TARGETS)) {
++            if (el.getClientRects().length === 0 || getComputedStyle(el).scrollSnapAlign === "none") continue;
++            const d = Math.abs(centreFor(run, el) - pos);
++            if (d < gap) {
++                gap = d;
++                best = el;
++            }
++        }
++        return best;
+     }
+ 
+-    function reach(seat: HTMLElement, ring = true): void {
++    function settle(): void {
++        const run = runEl.value;
++        if (!run || !settling || touching || !open) return;
++        settling = false;
++        const seat = nearestSeat(run);
++        if (seat && Math.abs(centreFor(run, seat) - scrollPos(run)) >= 0.5) glideTowards(run, seat);
++        else holdSnap(run, false);
++    }
++
++    function settleSoon(): void {
++        settling = true;
++        window.clearTimeout(settleTimer);
++        settleTimer = window.setTimeout(settle, 120);
++    }
++
++    function onScroll(): void {
++        if (settling && !touching) settleSoon();
++    }
++
++    /**
++     * `ring`: a keyboard focus, whose ring needs the reserve in view. `always`: centre
++     * the seat even when the port shows it whole (a key move, the current seat). `quiet`:
++     * no announcement, for a move the user did not make in the dock.
++     */
++    function reach(seat: HTMLElement, ring = true, always = false, quiet = false): void {
+         const run = runEl.value;
+         if (!run) return;
+-        announce(seat);
+-        // The latest reach owns the travel, and a reach that needs none leaves it alone. A
+-        // glide still running keeps its course when it lands with this seat in view, so it
+-        // ends on the snap position it set out for and hands the snap back there; with no
+-        // glide, a seat in view needs no travel. A glide that would leave this seat out of
+-        // view (the engine's own focus scroll can bring it into view before `focusin`) is
+-        // taken over by this reach.
++        if (!quiet) announce(seat);
++        if (touching) {
++            deferred = seat;
++            return;
++        }
++        if (glideSeat === seat) return;
++        // A press or a focus reaches only for a seat the port cuts. A glide still running
++        // keeps its course when it lands with this seat in view, so it ends on the snap
++        // position it set out for and hands the snap back there; with no glide, a seat in
++        // view needs no travel.
+         // [2026-11-23 · 11.1.2] ~~A seat in view stops a running glide~~: with the
+         // snap held for the glide, a glide stopped mid-way handed the snap back off a snap
+         // position, and the engine re-snapped in one frame.
+-        if (glideTo !== null ? !occluded(run, seat, ring, glideTo) : !occluded(run, seat, ring)) {
++        if (
++            !always &&
++            (glideTo !== null ? !occluded(run, seat, ring, glideTo) : !occluded(run, seat, ring))
++        ) {
+             return;
+         }
+-        const from = scrollPos(run);
+-        const to = anchorFor(run, seat);
+-        if (Math.abs(to - from) < 1) {
+-            stopGlide();
++        if (!isPort(run)) return;
++        if (glideTo === null && Math.abs(centreFor(run, seat) - scrollPos(run)) < 0.5) return;
++        glideTowards(run, seat);
++    }
++
++    /** The seat that holds the run's destination, or null. */
++    function currentSeatOf(run: HTMLElement): HTMLElement | null {
++        for (const el of run.querySelectorAll<HTMLElement>(CURRENT)) {
++            if (el.getClientRects().length === 0) continue;
++            return seatHolding(run, el) ?? null;
++        }
++        return null;
++    }
++
++    /** The current seat last brought to the centre, and the run's posture at its last read. */
++    let current: HTMLElement | null = null;
++    let open = false;
++    let painted = false;
++
++    /** The run's first seat it rests on, in document order. */
++    function firstSeatOf(run: HTMLElement): HTMLElement | null {
++        for (const el of run.querySelectorAll<HTMLElement>(SNAP_TARGETS)) {
++            if (el.getClientRects().length === 0 || getComputedStyle(el).scrollSnapAlign === "none") continue;
++            return el;
++        }
++        return null;
++    }
++
++    /**
++     * Centre the current seat. A run the dock shows glides; a run that was not painted
++     * (an open from folded, the first frame) takes the offset at once, before it paints.
++     * `opening`: the dock opens, and a run with no current seat opens on its first seat,
++     * where the engine's own first snap would rest on whichever seat it met first. A
++     * first seat longer than the port (one box holding a toolbar's controls) has no
++     * centred rest: a run that was not painted opens at its start, and one shown stays.
++     */
++    function centreCurrent(glides: boolean, opening = false): void {
++        const run = runEl.value;
++        if (!run) return;
++        const seat = currentSeatOf(run);
++        current = seat;
++        strayed = false;
++        if (!isPort(run)) return;
++        let target = seat;
++        if (!target && opening) {
++            target = firstSeatOf(run);
++            if (!target) return;
++            const [start, end] = extentOf(run, target);
++            if (end - start > (vertical() ? run.clientHeight : run.clientWidth)) {
++                if (!glides) {
++                    stopGlide();
++                    writeScroll(run, 0);
++                }
++                return;
++            }
++        }
++        if (!target) return;
++        if (glides) {
++            reach(target, false, true, true);
+             return;
+         }
+-        glideTo = to;
++        stopGlide();
++        writeScroll(run, centreFor(run, target));
++    }
++
++    /**
++     * THE HOLD. The run's geometry changed under a resting run: the current seat comes back
++     * to the centre at once. Not while a glide, a finger or a settle owns the run, not for a
++     * run the reader moved away from its current seat, and not for a run with no current
++     * seat, whose offset the platform keeps.
++     */
++    function hold(): void {
++        const run = runEl.value;
++        if (!run || !open || touching || settling || glideSeat || strayed) return;
++        if (!isPort(run)) return;
++        const seat = currentSeatOf(run);
++        if (!seat) return;
++        const to = centreFor(run, seat);
++        if (Math.abs(to - scrollPos(run)) >= 0.5) writeScroll(run, to);
++    }
++
++    /**
++     * `aria-current` moved, or the seats changed: a new current seat comes to the centre.
++     * The snap is held before the new layout is read: the engine re-snaps a `mandatory`
++     * port on the layout a read forces, so a seat that changes width at once (an
++     * auto-sized seat's exchange) would move the run in that frame. With no glide to run,
++     * the snap goes back to the engine.
++     */
++    function followCurrent(): void {
++        const run = runEl.value;
++        if (!run || !open) return;
++        const held = run.style.getPropertyValue("scroll-snap-type") !== "";
+         holdSnap(run, true);
+-        // The spring writes a 0→1 progress; the position is the lerp. `useDockSpring` is
+-        // armed `respectReducedMotion: true`, so under `reduce` this JUMPS in one frame
+-        // — the destination is identical, only the travel is removed.
+-        glide.playTo(0, 1, {
+-            onFrame: (t) => {
+-                const el = runEl.value;
+-                if (el) writeScroll(el, from + (to - from) * t);
+-            },
+-            onSettle: () => {
+-                glideTo = null;
+-                holdSnap(runEl.value, false);
+-            },
+-        });
++        if (currentSeatOf(run) !== current) centreCurrent(true);
++        if (!held && glideSeat === null && !touching) holdSnap(run, false);
++    }
++
++    /**
++     * The run's posture, from its classes. On the open the current seat centres. On the
++     * fold a glide stops where it is and keeps the snap held, so the leaving run fades
++     * out where it shows; the next open hands the snap back. A REOPENED RUN CENTRES ITS
++     * CURRENT SEAT whatever the reader scrolled since, as the dock opens on where they
++     * are; with no current seat it opens where the fold left it.
++     */
++    function readPosture(): void {
++        const run = runEl.value;
++        if (!run) return;
++        const active = run.classList.contains("is-active");
++        const shown = painted;
++        painted = active || run.classList.contains("is-leaving");
++        if (active === open) return;
++        open = active;
++        if (!active) {
++            const held = glideSeat !== null || settling;
++            settling = false;
++            window.clearTimeout(settleTimer);
++            stopGlide(!held);
++            return;
++        }
++        holdSnap(run, false);
++        centreCurrent(shown, true);
++    }
++
++    /** A finger on the run takes it over: a running glide stops where it is, with the
++     *  snap held, so the run neither fights the finger nor jumps to a snap under it. */
++    function onTouchStart(): void {
++        const run = runEl.value;
++        if (!run) return;
++        if (!touching) touchFrom = scrollPos(run);
++        touching = true;
++        if (glideSeat) {
++            stopGlide(false);
++            settling = true;
++        }
++    }
++
++    /** The last finger on the run lifts: the platform takes the run's rest, and a centring
++     *  asked meanwhile runs, unless the finger moved the run (its swipe owns the rest). A
++     *  finger that stopped a glide settles the run once its travel is still. */
++    function onTouchEnd(event: TouchEvent): void {
++        const run = runEl.value;
++        if (!run || !touching) return;
++        if ([...event.touches].some((touch) => run.contains(touch.target as Node))) return;
++        touching = false;
++        const seat = deferred;
++        deferred = null;
++        const moved = Math.abs(scrollPos(run) - touchFrom) >= 1;
++        if (moved) strayed = true;
++        if (seat && !moved) {
++            settling = false;
++            reach(seat, false, true, true);
++        }
++        if (settling) settleSoon();
++        else if (glideSeat === null) holdSnap(run, false);
+     }
+ 
+     /**
+@@ -408,7 +721,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         // engine's own scroll-into-view, which lands at the engine's anchor rather than
+         // the lattice's and then fights the spring for the same scroll offset.
+         // `preventScroll` refuses that, and reach owns the travel.
+-        if (!capsule()?.contains(seat)) reach(seat);
++        if (!capsule()?.contains(seat)) reach(seat, true, true);
+         writeStop(seat, 0);
+         seat.focus({ preventScroll: true });
+         syncRoving();
+@@ -506,10 +819,48 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+             ? run.scrollHeight - run.clientHeight
+             : run.scrollWidth - run.clientWidth;
+         if (max <= 0) return;
+-        if ((delta > 0 && pos >= max - 0.5) || (delta < 0 && pos <= 0.5)) event.preventDefault();
++        strayed = true;
++        // A wheel on the run's own axis takes it over from a glide: the glide stops where it
++        // is, the wheel travels, and the run settles on a seat once it is still.
++        if (glideSeat) {
++            stopGlide(false);
++            settleSoon();
++        }
++        // Right to left the run's offset runs from −max to 0, and a wheel's positive delta
++        // still moves it toward the larger offset.
++        const rtl = !vertical && getComputedStyle(run).direction === "rtl";
++        const [lo, hi] = rtl ? [-max, 0] : [0, max];
++        if ((delta > 0 && pos >= hi - 0.5) || (delta < 0 && pos <= lo + 0.5)) event.preventDefault();
+     }
+ 
+     let mo: MutationObserver | null = null;
++    let posture: MutationObserver | null = null;
++    let firstFrame = 0;
++    let sizes: ResizeObserver | null = null;
++    let sized = false;
++    /** The seat `sizes` observes besides the run: the current seat, whose length eases. */
++    let watched: HTMLElement | null = null;
++    let geometry: MutationObserver | null = null;
++    /** The run's reading the measure last wrote on the root, and its fit flag. */
++    let reading = "";
++
++    function watchCurrent(run: HTMLElement): void {
++        const seat = currentSeatOf(run);
++        if (!sizes || seat === watched) return;
++        if (watched) sizes.unobserve(watched);
++        watched = seat;
++        if (seat) sizes.observe(seat);
++    }
++
++    /** The measure wrote the run's reading or flipped its fit flag: hold the current seat. */
++    function onGeometry(): void {
++        const root = runEl.value?.closest<HTMLElement>(".glass-dock");
++        if (!root) return;
++        const now = dockRunReadingOf(root);
++        if (now === reading) return;
++        reading = now;
++        hold();
++    }
+ 
+     function feedsRun(run: HTMLElement, record: MutationRecord): boolean {
+         if (record.type !== "attributes") return true;
+@@ -549,18 +900,60 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         run.addEventListener("wheel", onWheel, { passive: false });
+         run.addEventListener("click", onActivate, { capture: true });
+         run.addEventListener("focusin", onActivate, { capture: true });
++        run.addEventListener("touchstart", onTouchStart, { passive: true });
++        run.addEventListener("scroll", onScroll, { passive: true });
++        run.addEventListener("touchend", onTouchEnd, { passive: true });
++        run.addEventListener("touchcancel", onTouchEnd, { passive: true });
+         syncRoving();
++        // The run's posture is its classes (GlassDock.vue): read after the patch that
++        // opens or folds the dock and its arm, before the frame paints.
++        posture = new MutationObserver(readPosture);
++        posture.observe(run, { attributes: true, attributeFilter: ["class"] });
++        // An open dock's first centring waits for the first frame's layout, so the mount
++        // task forces none: an observer made in the first frame is told after the
++        // measure's (made at mount), which writes the run's reading, and before the
++        // first paint. Its later deliveries are the run's port and the current seat
++        // changing length: the hold.
++        firstFrame = requestAnimationFrame(() => {
++            firstFrame = 0;
++            if (typeof ResizeObserver === "undefined") {
++                readPosture();
++                return;
++            }
++            sizes = new ResizeObserver(() => {
++                if (sized) {
++                    hold();
++                    return;
++                }
++                sized = true;
++                readPosture();
++            });
++            sizes.observe(run);
++            watchCurrent(run);
++        });
++        // The measure writes the run's reading on the dock's root (dockMorphMeasure.ts,
++        // `publishYield`) inside its own observer's delivery, after this frame's layout; a
++        // record of it is read in that delivery's microtask, before the paint.
++        const root = run.closest<HTMLElement>(".glass-dock");
++        if (root && typeof MutationObserver !== "undefined") {
++            geometry = new MutationObserver(onGeometry);
++            geometry.observe(root, { attributes: true, attributeFilter: DOCK_RUN_READING_ATTRS });
++        }
+         // The seat set is consumer content: it changes when a route list changes, when a
+         // face swaps, when `aria-current` moves, when a child declares itself a seat, and
+         // when a direct child's `aria-hidden` or `tabindex` moves it into or out of the
+         // `FORM_SELECT` shape the toolbar claim waives. Re-derive the tab stop and the
+-        // claim on those, and on nothing else: no scroll listener, no resize observer,
+-        // because reach reads the seat's layout box when it fires and holds nothing
+-        // between reaches. A `tabindex` record on a declared seat is the run's own write and
+-        // one deeper in the tree is a seat's interior; neither feeds the claim, and
+-        // reacting to the first would loop.
++        // claim on those, and on nothing else: a scroll or a resize changes neither. A
++        // `tabindex` record on a declared seat is the run's own write and one deeper in the
++        // tree is a seat's interior; neither feeds the claim, and reacting to the first
++        // would loop. A record that moves `aria-current` or the seats brings the new
++        // current seat to the centre (`followCurrent`).
+         mo = new MutationObserver((records) => {
+             if (records.some((record) => feedsRun(run, record))) syncRoving();
++            if (records.some((record) => record.type === "childList" || record.attributeName === "aria-current")) {
++                followCurrent();
++                watchCurrent(run);
++            }
+         });
+         mo.observe(run, {
+             childList: true,
+@@ -576,7 +969,16 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         run?.removeEventListener("wheel", onWheel);
+         run?.removeEventListener("click", onActivate, { capture: true });
+         run?.removeEventListener("focusin", onActivate, { capture: true });
++        run?.removeEventListener("touchstart", onTouchStart);
++        run?.removeEventListener("scroll", onScroll);
++        window.clearTimeout(settleTimer);
++        run?.removeEventListener("touchend", onTouchEnd);
++        run?.removeEventListener("touchcancel", onTouchEnd);
++        cancelAnimationFrame(firstFrame);
++        sizes?.disconnect();
++        geometry?.disconnect();
+         mo?.disconnect();
++        posture?.disconnect();
+         if (capsuleEl) watchCapsule(null, capsule());
+         stopGlide();
+     });
+diff --git a/src/components/dock/composables/useDockRunMark.ts b/src/components/dock/composables/useDockRunMark.ts
+index 023a1af..665af98 100644
+--- a/src/components/dock/composables/useDockRunMark.ts
++++ b/src/components/dock/composables/useDockRunMark.ts
+@@ -12,7 +12,9 @@
+ //
+ // THE MARK RIDES THE RUN'S OWN COORDINATES. Its box is the run's scrolled content box, so
+ // a run that scrolls carries the mark with it natively: no scroll listener, no per-scroll
+-// write. Script writes only when the destination changes or a seat resizes.
++// write. Script writes only when the destination changes, a seat resizes, or the run's
++// reading on the root changes: the room at the run's ends (run.css, THE ROOM AT THE ENDS)
++// moves every seat along the run and resizes none.
+ //
+ // THE MARK READS LAYOUT BOXES, NEVER RECTS. Its lengths are laid out in the run's own
+ // coordinates and then carried by every transform and zoom above the run, so they are
+@@ -42,7 +44,7 @@
+ 
+ import { onMounted, onUnmounted, readonly, ref, type Ref } from "vue";
+ 
+-import { DOCK_SEAT_ATTR, DOCK_SPRING } from "../constants";
++import { DOCK_RUN_READING_ATTRS, DOCK_SEAT_ATTR, DOCK_SPRING, dockRunReadingOf } from "../constants";
+ import { useDockSpring } from "./useDockSpring";
+ 
+ export interface UseDockRunMarkOptions {
+@@ -229,6 +231,7 @@ export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMark
+     }
+ 
+     let mutations: MutationObserver | null = null;
++    let geometry: MutationObserver | null = null;
+     let resizes: ResizeObserver | null = null;
+     let firstFrame = 0;
+ 
+@@ -263,6 +266,19 @@ export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMark
+             attributes: true,
+             attributeFilter: ["aria-current"],
+         });
++        // The measure writes the run's reading on the dock's root inside its own observer's
++        // delivery; a change of it is read in that delivery's microtask, before the paint.
++        const root = run.closest<HTMLElement>(".glass-dock");
++        if (root) {
++            let reading = dockRunReadingOf(root);
++            geometry = new MutationObserver(() => {
++                const now = dockRunReadingOf(root);
++                if (now === reading) return;
++                reading = now;
++                if (!spring.live) sync();
++            });
++            geometry.observe(root, { attributes: true, attributeFilter: DOCK_RUN_READING_ATTRS });
++        }
+         // Without a ResizeObserver (an embedded or older host) the mark still lands on
+         // each destination change; only a seat's own resize goes unread, as the dock's
+         // endpoints do there (dockMorphMeasure.ts).
+@@ -280,6 +296,7 @@ export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMark
+     onUnmounted(() => {
+         cancelAnimationFrame(firstFrame);
+         mutations?.disconnect();
++        geometry?.disconnect();
+         resizes?.disconnect();
+         spring.dispose();
+     });
+diff --git a/src/components/dock/constants.ts b/src/components/dock/constants.ts
+index 7eca031..588cfa8 100644
+--- a/src/components/dock/constants.ts
++++ b/src/components/dock/constants.ts
+@@ -92,3 +92,23 @@ export const MORPH_SETTLE_MS = 840;
+  * undeclared child keeps its natural tab stop and its own keys.
+  */
+ export const DOCK_SEAT_ATTR = "data-glass-dock-seat";
++
++/**
++ * THE RUN'S READING, as the measure last wrote it on the dock's root (dockMorphMeasure.ts,
++ * `publishYield`): the fit flag, the plain flag and the lengths that set the room at the
++ * run's ends and the open seat's bound, as one string. A change in it can move every seat
++ * along the run without resizing one, so the run's hold (useDockRun.ts) and its mark
++ * (useDockRunMark.ts) re-read the run when it changes, observing these attributes.
++ */
++export const DOCK_RUN_READING_ATTRS = ["style", "data-run-fits", "data-run"];
++
++export function dockRunReadingOf(root: HTMLElement): string {
++    const style = root.style;
++    return [
++        root.hasAttribute("data-run-fits"),
++        root.getAttribute("data-run"),
++        ...["--dock-run-room-block", "--_dock-run-seat", "--_dock-run-port", "--_dock-run-beside"].map(
++            (name) => style.getPropertyValue(name),
++        ),
++    ].join(" ");
++}
+diff --git a/src/components/dock/styles/controls/touch-floor.css b/src/components/dock/styles/controls/touch-floor.css
+index 30c1528..6f3d8a6 100644
+--- a/src/components/dock/styles/controls/touch-floor.css
++++ b/src/components/dock/styles/controls/touch-floor.css
+@@ -56,8 +56,14 @@
+             )::after {
+             content: "";
+             position: absolute;
+-            inset-block-start: 50%;
+-            inset-inline-start: 50%;
++            /* Anchored on the physical axis the transform moves, so the slop stands over
++               its door in a right-to-left dock too. [2026-12-07 · 11.2.2]
++               ~~`inset-inline-start: 50%`~~: right to left it anchored on the right while
++               the transform moved it left, so the slop stood its own length past the door,
++               and past the run's last seat it was scroll width (a phone's run scrolled
++               115 px past its last seat). */
++            top: 50%;
++            left: 50%;
+             inline-size: max(100%, var(--dock-touch-target, 2.75rem));
+             block-size: max(100%, var(--dock-touch-target, 2.75rem));
+             transform: translate(-50%, -50%);
+diff --git a/src/components/dock/styles/run.css b/src/components/dock/styles/run.css
+index 9083f6f..446a2f9 100644
+--- a/src/components/dock/styles/run.css
++++ b/src/components/dock/styles/run.css
+@@ -28,27 +28,28 @@
+  * table, the bias filter, the flick projector and the rubber band all go unwritten.
+  *
+  * THE DETENT ENGINE IS THE PLATFORM. `scroll-snap-type: <axis> mandatory` +
+- * `scroll-snap-align: start` + `scroll-padding: P/2` + `touch-action: pan-<axis>` +
++ * `scroll-snap-align: center` + `scroll-padding` + `touch-action: pan-<axis>` +
+  * `overscroll-behavior-<axis>: contain`. All five measured supported in Chromium 149 AND real
+  * Safari 26.4. A JS flick projector cannot coexist with them — `touchmove` is
+  * non-cancelable once native scroll begins, so owning the gesture means
+  * `touch-action: none`, which un-scrollers the run and takes reach and
+  * overscroll-behavior with it.
+  *
+- * THE MODULAR CORRECTION (GF-DOCK R-B′) — the clause every prior draft got backwards.
+- * With `scroll-padding: P/2` and `snap-align: start`, an interior seat rests at
+- * `(i−1)·P − P/2`, i.e. **≡ P/2 (mod P)**, NOT ≡ 0. Terminals are 0 and max (flush =
+- * completeness). A gate asserting ≡ 0 REDs the design it protects; the reach anchor
+- * carries the same −P/2 term for the same reason (useDockRun.ts).
++ * A SEAT RESTS CENTRED. Every seat's snap position puts its centre on the port's, so a
++ * swipe or a wheel rests on the seat nearest the middle, with the seats either side of it
++ * peeking, and the seat with `aria-current` is brought there when the dock opens and when
++ * it moves (useDockRun.ts). A run that scrolls has room at each end, half the port less
++ * half its shortest seat (THE ROOM AT THE ENDS, below), so its first and its last seat rest
++ * centred too, and its open seat leaves a pitch of the port to the seats either side (THE
++ * OPEN SEAT GIVES WAY, below). The scroll padding is the reserve on both sides, so it moves
++ * no centre and every seat that leaves the seats beside it room snaps centred.
+  *
+- * THE RESIDUE CLAUSE (R-B″) — why the peek is honest on one edge and generic on the
+- * other. At an interior rest the LEADING edge shows exactly `P/2 − gap` of the
+- * neighbouring seat: exact, guaranteed, independent of the port width. The TRAILING
+- * edge shows a partial seat only generically — it is cut at `(V − P/2) mod P`, and on
+- * the gap-width residue of port widths (~gap/P of all V) that cut lands inside a gap
+- * and shows nothing despite hidden content. That residue is precisely why the plate's
+- * cut cap (W5) is neither redundant nor decorative: it is the V-INDEPENDENT cue, on
+- * both edges, where the content-level peek is only conditionally available.
++ * THE PEEK IS GENERIC ON BOTH EDGES. Around a centred seat of width s each edge is cut at
++ * `(V/2 − s/2) mod P` from the next seat out, and on the gap-width residue of port widths
++ * (~gap/P of all V) that cut lands inside a gap and shows nothing despite hidden content.
++ * That residue is why the plate's cut cap (THE CUT CAP, below) is neither redundant nor
++ * decorative: it is the V-INDEPENDENT cue, on both edges, where the content-level peek is
++ * only conditionally available.
+  *
+  * THE BUDGET LAW. The run is the SOLE `flex: 1 1 auto` member of the dock; every other
+  * member is counted (`flex: 0 0 auto`) and at most one leading aperture sits outside
+@@ -260,13 +261,13 @@
+            is a snap position. `proximity` lets a rest land off-pitch, which voids the
+            peek, the reach anchor and the modular gate in one. */
+         scroll-snap-type: x mandatory;
+-        /* THE MODULAR CORRECTION, in one declaration. With `snap-align: start` on the
+-           seats, this half-pitch of scroll padding is what puts interior rests at
+-           ≡ P/2 (mod P) and guarantees the leading peek of `P/2 − gap` at EVERY interior
+-           rest, for every port width a `flex: 1` run can take. The rejected alternative
+-           sized the port itself (`V = (k−1)·P + gap + seat/2`) — unbuildable under the
+-           budget law directly above, where V is an OUTPUT of layout, not an input. */
+-        scroll-padding-inline: calc(var(--dock-pitch) / 2 + var(--dock-run-reserve-inline));
++        /* The snapport is the port less the ring's room. The same on both sides, so it
++           moves no centred rest. [2026-12-07 · 11.2.2] ~~`calc(P/2 + reserve)`~~: the half
++           pitch put a seat at a pitch from the edge when seats rested at the start, and
++           under the centre it only shrank the snapport, so an open seat wider than what
++           was left (148px of a 167px phone port) counted as oversized and a swipe could
++           rest anywhere across it. */
++        scroll-padding-inline: var(--dock-run-reserve-inline);
+         /* The gesture has ONE owner. `pan-x` hands the inline gesture to the scroller,
+            which is what makes the deleted `useDockTouchGate` a second owner rather than
+            a collaborator, and `contain` keeps a bottomed-out flick from chaining into
+@@ -351,9 +352,8 @@
+            be cut at the run's edge. The inline padding is the same content-box reserve
+            the block axis takes, handed back by the same negative margin, so the run's
+            outer box and every seat's position are unchanged and the ring ends inside the
+-           padding box. The scroll axis carries it too: `scroll-padding` above adds the
+-           reserve back, so every snap rest, and the reach that lands on one
+-           (`useDockRun`), keeps its scroll offset. */
++           padding box. The scroll axis carries it too: the `scroll-padding` above is the
++           reserve, so the engine's own scroll to a focused seat keeps its ring inside. */
+         box-sizing: content-box;
+         padding: var(--dock-run-reserve-block) var(--dock-run-reserve-inline);
+         margin: calc(-1 * var(--dock-run-reserve-block)) calc(-1 * var(--dock-run-reserve-inline));
+@@ -453,29 +453,78 @@
+         margin-inline: calc(-1 * var(--dock-run-gap)) calc(-1 * var(--dock-run-reserve-inline));
+     }
+ 
++    /* THE ROOM AT THE ENDS. A run that scrolls rests a seat centred, its first and its
++       last included, so each end has room for its seat to reach the port's middle: half
++       the port less half the run's shortest seat (`--_dock-run-seat`, which the measure
++       reads with the flag, dockMorphMeasure.ts), and never less than the reserve. A wider
++       end seat (an open one) rests that much further in, and the cut cap's range starts at
++       its rest (THE CUT CAP, below). Only a run the measure has read as scrolling takes
++       it: a run whose seats fit (`data-run-fits`), a plain run, and a run not yet read (the
++       first layout, a dock rendered on the server, a host with no ResizeObserver) keep
++       their reserves as they were. The room moves every seat along the run and resizes
++       none, so the run's mark re-reads its seat when the reading changes
++       (useDockRunMark.ts).
++
++       On a horizontal run the reserve boxes are that long, as a share of the run's own
++       box: half its content box and the reserve is half the port. A share of the run is
++       resolved where the run is laid out, so the room follows the port in the same
++       layout, and it adds nothing to the run's content size, so a dock sized by its seats
++       (`fit-content`) is the same size with the room as without it. A length here would
++       size such a dock: the frame its run stopped scrolling, the dock would shrink inside
++       the measure's observer, which throws the ResizeObserver loop error. Until the
++       measure writes the shortest seat, the seat taken is the whole run (`100%`), and
++       the share is the reserve alone.
++
++       On a vertical run the block padding is that long. A share of a padding is a share
++       of the run's inline size, so the vertical room is the measure's length,
++       `--_dock-run-port` less the seat, halved. */
++    .glass-dock:not(.vertical, [data-run-fits], [data-run="plain"])
++        :where(.dock-layers)
++        > .dock-run:has(> :not(.dock-run-mark))::before,
++    .glass-dock:not(.vertical, [data-run-fits], [data-run="plain"])
++        :where(.dock-layers)
++        > .dock-run:has(> :not(.dock-run-mark))::after {
++        inline-size: calc(50% + var(--dock-run-reserve-inline) - var(--_dock-run-seat, 100%) / 2);
++        min-inline-size: var(--dock-run-reserve-inline);
++    }
++
++    .glass-dock.vertical:not([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run {
++        padding-block: max(
++            var(--dock-run-reserve-block),
++            (var(--_dock-run-port, 0px) - var(--_dock-run-seat, var(--dock-seat))) / 2
++        );
++    }
++
+     /* THE SEATS. Every direct child of the run is a snap target and none of them flex —
+        a seat that grows is a seat that is no longer an integer number of pitches, and
+-       the lattice dies quietly the moment one does. `start` alignment is what the
+-       `scroll-padding` above is measured against. The run's mark (THE ACTIVE MARK,
+-       below) is its one child that is not a seat, and every seat rule says so with
+-       `:not(.dock-run-mark)`; script says it once, `isRunSeat` (useDockRunMark.ts). */
++       the lattice dies quietly the moment one does. Each rests centred in the port. The
++       run's mark (THE ACTIVE MARK, below) is its one child that is not a seat, and every
++       seat rule says so with `:not(.dock-run-mark)`; script says it once, `isRunSeat`
++       (useDockRunMark.ts).
++       [2026-12-07 · 11.2.2] ~~`scroll-snap-align: start`~~: a seat rested at the port's
++       start with half a seat of its neighbour peeking, so the current page sat at the
++       strip's edge. */
+     .glass-dock :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
+-        scroll-snap-align: start;
++        scroll-snap-align: center;
+         flex: 0 0 auto;
+     }
+ 
+     /* A LAYER GROUP IN THE RUN IS A FRAME, NOT A SEAT. Its active face's seats are the
+-       snap targets, so the run rests where the lattice says: the first seat's start less
+-       the scroll padding, clamped to 0, with the leading reserve whole. As one snap area
+-       wider than the port, the group let Chromium rest the run on an arbitrary covering
+-       offset (8 px at a 260 px cap), which cut the leading corner and the first seat's
+-       ring. */
++       snap targets, so the run rests with one of them centred. As one snap area wider
++       than the port, the group let Chromium rest the run on an arbitrary covering offset
++       (8 px at a 260 px cap), which cut the leading corner and the first seat's ring. */
+     .glass-dock :where(.dock-layers) > .dock-run > .dock-layer-group {
+         scroll-snap-align: none;
+     }
+ 
+     .glass-dock :where(.dock-layers) > .dock-run > .dock-layer-group .dock-face.is-active > .dock-face-content > * {
+-        scroll-snap-align: start;
++        scroll-snap-align: center;
++    }
++
++    /* A SEPARATOR IS NO REST. Glass's `<DockSeparator>` divides the run's seats and is
++       none of them, so the run never rests with it in the middle. */
++    .glass-dock :where(.dock-layers) > .dock-run > .dock-separator {
++        scroll-snap-align: none;
+     }
+ 
+     /* ── THE VERTICAL DOCK — the same lattice, rotated ───────────────────────────
+@@ -494,14 +543,15 @@
+         overflow-x: hidden;
+         overflow-y: auto;
+         scroll-snap-type: y mandatory;
+-        scroll-padding-block: calc(var(--dock-pitch) / 2 + var(--dock-run-reserve-block));
++        scroll-padding-block: var(--dock-run-reserve-block);
+         touch-action: pan-y;
+         /* The base rule's axis split, rotated. */
+         overscroll-behavior-x: auto;
+         overscroll-behavior-y: contain;
+         min-block-size: 0;
+         /* The reserve is on both axes in the base rule, and this axis's
+-           `scroll-padding-block` adds it back, so it shifts no snap position.
++           `scroll-padding-block` is that reserve, the same at both ends, so it shifts no
++           centred rest.
+ 
+            [2026-08-29 · BK π-RERUN-R2] The `box-sizing: content-box` this rotation needs
+            is NOT restated here. It is one fact about the run and the base rule declares
+@@ -579,7 +629,8 @@
+        mid-exchange is a lattice that stops being one for the duration of the motion. */
+     .glass-dock :where(.dock-layers) > .dock-run > [aria-current]:not([aria-current="false"]),
+     .glass-dock :where(.dock-layers) > .dock-run > [data-glass-dock-seat]:has([aria-current]:not([aria-current="false"])) {
+-        inline-size: var(--dock-open-seat);
++        inline-size: min(var(--dock-open-seat), var(--_dock-run-open, var(--dock-open-seat)));
++        max-inline-size: var(--_dock-run-open, none);
+         /* The cross axis is untouched: the open seat is WIDER, never taller. */
+     }
+ 
+@@ -589,7 +640,34 @@
+     .glass-dock.vertical :where(.dock-layers) > .dock-run > [aria-current]:not([aria-current="false"]),
+     .glass-dock.vertical :where(.dock-layers) > .dock-run > [data-glass-dock-seat]:has([aria-current]:not([aria-current="false"])) {
+         inline-size: auto;
+-        block-size: var(--dock-open-seat);
++        max-inline-size: none;
++        block-size: min(var(--dock-open-seat), var(--_dock-run-open, var(--dock-open-seat)));
++        max-block-size: var(--_dock-run-open, none);
++    }
++
++    /* THE OPEN SEAT GIVES WAY. A centred open seat shows the seats either side of it only
++       when the port is longer than the seat: on a 390 px phone the run's port is 167 px
++       and three pitches are 148, so each neighbour showed 1.5 px, and under 375 px the
++       seat was longer than the snapport and a swipe rested anywhere across it. So the
++       open seat is at most the port less a pitch (`--_dock-run-port`, the measure's
++       reading): centred, it leaves half a pitch at each side, and each neighbour shows
++       half a pitch less the gap, never under `--dock-seat`.
++
++       A run with less than a pitch of seats beside its open seat (`--_dock-run-beside`)
++       leaves the seat whole: there, holding it to the port less a pitch would let the run
++       fit, and fitting would give the seat back its length. Where the seats beside it make
++       up a pitch or more, the cut seat still overflows, so the run's fitting or scrolling
++       never turns on the bound, and a run whose seats fit never meets it: its open seat
++       and the seats beside it are no longer than the port.
++
++       `max-*-size` holds the seat at once; the extent itself eases on the exchange's clock
++       toward the same bound, so a seat that leaves the open state shrinks from the length
++       it showed. A plain run scrolls nothing, so its open seat keeps its length. */
++    .glass-dock:not([data-run="plain"]) {
++        --_dock-run-open: max(
++            var(--dock-seat),
++            var(--_dock-run-port) - var(--dock-pitch) + 1000 * max(0px, var(--dock-pitch) - var(--_dock-run-beside))
++        );
+     }
+ 
+     /* THE EXCHANGE'S CLOCK IS EVERY SEAT'S DEFAULT, NOT AN OVERRIDE. Every seat, open or
+@@ -707,15 +785,14 @@
+        either axis, which is exactly the half-state `shell.css`'s own strike forbids.
+        This closes it.
+ 
+-       WHY A CAP AND NOT A BETTER FADE. The leading peek is EXACT at every interior rest
+-       — `P/2 − gap` of the neighbouring seat, guaranteed by the `scroll-padding` above
+-       for every port width a `flex: 1` run can take. The trailing peek is only GENERIC:
+-       it is cut at `(V − P/2) mod P`, and on the gap-width residue of port widths
+-       (~gap/P ≈ 15% of all V) that cut lands inside a gap and shows nothing at all
+-       despite hidden content. So the content-level peek is available on one edge
+-       unconditionally and on the other conditionally — and the cap is the
+-       V-INDEPENDENT cue that covers both. It is neither a redundant third channel nor
+-       the sole leading cue; it is the silhouette-level half of a two-scale report.
++       WHY A CAP AND NOT A BETTER FADE. A seat rests centred, so each edge's peek is
++       GENERIC: it is cut at `(V/2 − s/2) mod P` from the next seat out, and on the
++       gap-width residue of port widths (~gap/P ≈ 15% of all V) that cut lands inside a
++       gap and shows nothing at all despite hidden content. So the content-level peek is
++       available on either edge only conditionally, and the cap is the V-INDEPENDENT cue
++       that covers both. It is neither a redundant third channel nor the sole cue; it is
++       the silhouette-level half of a two-scale report. [2026-12-07 · 11.2.2] ~~The
++       leading peek is EXACT~~: it was, at `P/2 − gap`, while a seat rested at the start.
+ 
+        THE MECHANISM — a NAMED, SCOPED timeline, and the name is load-bearing.
+        `timeline-scope: --dock-run` on `.glass-dock` (already the common ancestor of
+@@ -885,8 +962,8 @@
+                 gl-dock-clip-inline-end linear both;
+             animation-timeline: --dock-run, --dock-run;
+             animation-range:
+-                0 var(--dock-pitch),
+-                calc(100% - var(--dock-pitch)) 100%;
++                var(--_dock-run-lead, 0px) calc(var(--_dock-run-lead, 0px) + var(--dock-pitch)),
++                calc(100% - var(--dock-pitch) - var(--_dock-run-trail, 0px)) calc(100% - var(--_dock-run-trail, 0px));
+             animation-direction: normal, reverse;
+         }
+ 
+@@ -926,6 +1003,14 @@
+        the lattice moves in, rather than easing across the entire scroll length where it
+        would read as a slow deformation instead of a state.
+ 
++       THE RANGE STARTS AT THE END SEAT'S REST. In a run that scrolls an end seat rests
++       centred, and one longer than the run's shortest seat (an open one) rests that far
++       from the terminal (THE ROOM AT THE ENDS). `--_dock-run-lead` and `--_dock-run-trail`
++       are those distances, the measure's reading to the whole pixel above, so a run
++       resting on its first or last seat holds that end round, and the cap cuts over the
++       pitch past it: no seat lies past an end seat at rest. Where the end seat is the
++       shortest, or nothing is read, the range starts at the terminal, as before.
++
+        The TRAILING arm runs the same keyframes in REVERSE over the last pitch: at
+        `100%` (flush against the end) it holds the `from` rest corner, and anywhere
+        before it holds the cut. That is the whole "flush = completeness" grammar in one
+@@ -948,8 +1033,8 @@
+                     gl-dock-cap-inline-end linear both;
+                 animation-timeline: --dock-run, --dock-run;
+                 animation-range:
+-                    0 var(--dock-pitch),
+-                    calc(100% - var(--dock-pitch)) 100%;
++                    var(--_dock-run-lead, 0px) calc(var(--_dock-run-lead, 0px) + var(--dock-pitch)),
++                    calc(100% - var(--dock-pitch) - var(--_dock-run-trail, 0px)) calc(100% - var(--_dock-run-trail, 0px));
+                 animation-direction: normal, reverse;
+             }
+ 
+@@ -959,8 +1044,8 @@
+                     gl-dock-cap-block-end linear both;
+                 animation-timeline: --dock-run, --dock-run;
+                 animation-range:
+-                    0 var(--dock-pitch),
+-                    calc(100% - var(--dock-pitch)) 100%;
++                    var(--_dock-run-lead, 0px) calc(var(--_dock-run-lead, 0px) + var(--dock-pitch)),
++                    calc(100% - var(--dock-pitch) - var(--_dock-run-trail, 0px)) calc(100% - var(--_dock-run-trail, 0px));
+                 animation-direction: normal, reverse;
+             }
+         }
+diff --git a/src/components/dock/styles/shell.css b/src/components/dock/styles/shell.css
+index 35c54e5..7a747a4 100644
+--- a/src/components/dock/styles/shell.css
++++ b/src/components/dock/styles/shell.css
+@@ -353,7 +353,7 @@
+        the F27 complaint (291px hidden at 1440×420, 6 of 13 items entirely below the
+        plate), not the cure for it. Under the lattice the port is the RUN
+        (`.dock-run`, run.css) — `overflow-y: auto` + `scroll-snap-type: y mandatory` +
+-       `scroll-padding-block: P/2` + `touch-action: pan-y` + `overscroll-behavior:
++       `scroll-snap-align: center` + `touch-action: pan-y` + `overscroll-behavior:
+        contain` — so the counted chrome stays pinned and only the seats travel.
+        `--dock-max-block-size` still caps the column here; the run is the sole
+        `flex: 1 1 auto` member under that cap (the budget law), which is what hands it
+diff --git a/src/composables/motion/spring/exitClock.ts b/src/composables/motion/spring/exitClock.ts
+index 96e43ed..a31cf2e 100644
+--- a/src/composables/motion/spring/exitClock.ts
++++ b/src/composables/motion/spring/exitClock.ts
+@@ -73,16 +73,23 @@ export function readReducedClock(host?: Element | null): ExitClock | null {
+ 
+ /** The row's exit clock, `stretch` times its duration, and the exit curve, read from the
+  *  stylesheet. Under reduced motion the clock is held to at most 150 ms. Null
+- *  where no stylesheet resolves them. */
++ *  where no stylesheet resolves them. With `within`, the probe is read in that node's
++ *  tree: in the shadow root that holds it, where a host that adopts glass's sheet in its
++ *  shadow roots (its `:root` rules also naming `:host`) resolves the tokens and its
++ *  document does not; otherwise in the document's body. */
+ export function readExitClock(
+     row: SpringPresetName,
+     reduced: boolean,
+     stretch = 1,
++    within?: Node | null,
+ ): ExitClock | null {
+-    if (typeof document === "undefined" || !document.body) return null;
++    if (typeof document === "undefined") return null;
++    const root = within?.getRootNode();
++    const parent = typeof ShadowRoot !== "undefined" && root instanceof ShadowRoot ? root : document.body;
++    if (!parent) return null;
+     const probe = document.createElement("div");
+     probe.style.cssText = `position:absolute;visibility:hidden;transition-duration:var(--spring-${row}-exit-duration);transition-timing-function:var(--exit-curve)`;
+-    document.body.appendChild(probe);
++    parent.appendChild(probe);
+     const cs = getComputedStyle(probe);
+     const exitMs = msOf(cs.transitionDuration.trim()) * stretch;
+     const ms = reduced ? Math.min(exitMs, REDUCED_FADE_MS) : exitMs;
+diff --git a/tests/components/custom/dock/GlassDock.scroll-overflow.test.ts b/tests/components/custom/dock/GlassDock.scroll-overflow.test.ts
+index 4c0ac2b..8e2d1ad 100644
+--- a/tests/components/custom/dock/GlassDock.scroll-overflow.test.ts
++++ b/tests/components/custom/dock/GlassDock.scroll-overflow.test.ts
+@@ -79,7 +79,7 @@ describe("GlassDock lattice port — one run, both axes", () => {
+         const status = wrapper.get(".dock-run-status");
+         expect(status.attributes("role")).toBe("status");
+         expect(status.attributes("aria-live")).toBe("polite");
+-        // Every direct child of the run is a snap target (`scroll-snap-align: start`,
++        // Every direct child of the run is a snap target (`scroll-snap-align: center`,
+         // run.css). A zero-width announcement node inside it would be a snap point the
+         // user can scroll to and land on, so it sits outside — asserted, not assumed.
+         expect(wrapper.get(".dock-run").element.contains(status.element)).toBe(false);
+diff --git a/tests/components/custom/dock/g-dock-lattice.test.ts b/tests/components/custom/dock/g-dock-lattice.test.ts
+index 70cfcc8..6333ef1 100644
+--- a/tests/components/custom/dock/g-dock-lattice.test.ts
++++ b/tests/components/custom/dock/g-dock-lattice.test.ts
+@@ -301,21 +301,23 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
+     ] as const)("the %s run is a snapped, contained, single-owner scroller", (_o, axis, pad, pan, side) => {
+         const run = declarations(`${STYLES}/run.css`);
+         expect(run).toContain(`scroll-snap-type: ${axis} mandatory`);
+-        // The half pitch, plus the run's reserve, which the padding box adds before the
+-        // first seat (O-129 r1): every rest keeps its scroll offset.
+-        expect(run).toMatch(
+-            new RegExp(
+-                `${pad}:\\s*calc\\(var\\(--dock-pitch\\) / 2 \\+ var\\(--dock-run-reserve-${side}\\)\\)`,
+-            ),
+-        );
++        // The run's reserve, the same at both ends, so it moves no centred rest. The half
++        // pitch it once added held a seat off the edge while seats rested at the start;
++        // under the centre it only shrank the snapport, and an open seat wider than the
++        // rest of it counted as oversized, so a swipe could stop anywhere across it.
++        expect(run).toMatch(new RegExp(`${pad}:\\s*var\\(--dock-run-reserve-${side}\\);`));
++        expect(run).not.toMatch(new RegExp(`${pad}:\\s*calc\\(var\\(--dock-pitch\\)`));
+         expect(run).toContain(`touch-action: ${pan}`);
+         // Contained on the scroll axis only; the cross axis chains to the page, or a
+         // wheel on that axis over the dock moves the page 0 px.
+         expect(run).toContain(`overscroll-behavior-${axis}: contain`);
+         expect(run).toContain(`overscroll-behavior-${axis === "x" ? "y" : "x"}: auto`);
+         expect(run).not.toMatch(/overscroll-behavior:\s*contain/);
+-        // Every child but the run's mark is a seat, and a snap target.
+-        expect(run).toMatch(/\.dock-run > :not\(\.dock-run-mark\)\s*\{[^{}]*scroll-snap-align:\s*start/);
++        // Every child but the run's mark is a seat, and a snap target that rests centred:
++        // the current page sits in the middle of the strip with a seat peeking either side,
++        // where `start` put it at the strip's edge (the owner, 2026-12-07).
++        expect(run).toMatch(/\.dock-run > :not\(\.dock-run-mark\)\s*\{[^{}]*scroll-snap-align:\s*center/);
++        expect(run).not.toMatch(/scroll-snap-align:\s*start/);
+     });
+ 
+     /** `proximity` anywhere in the band is the de-quantisation mutation, spelled out. */
+@@ -415,33 +417,107 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
+ // G-DOCK-REACH
+ // ═════════════════════════════════════════════════════════════════════════════
+ 
+-describe("G-DOCK-REACH — the anchor is the seat's snap position, read from its layout box", () => {
++describe("G-DOCK-REACH — the anchor is the seat's centred snap position", () => {
+     /**
+      * The open seat is `m·P − gap` wide by declaration, so every seat after it sits
+      * `(m−1)·P` further along the run.
+      */
+     it("the open seat's width is authored from the pitch", () => {
+         const css = declarations(`${STYLES}/run.css`);
+-        expect(css).toMatch(/inline-size:\s*var\(--dock-open-seat\)/);
++        expect(css).toMatch(/inline-size:\s*min\(var\(--dock-open-seat\), var\(--_dock-run-open, var\(--dock-open-seat\)\)\)/);
+         expect(css).toMatch(
+             /--dock-open-seat:\s*calc\(\s*var\(--dock-open-pitches\) \* var\(--dock-pitch\) - var\(--dock-run-gap\)\s*\)/,
+         );
+     });
+ 
+     /**
+-     * The anchor is where the platform's snap puts the seat: its start from its layout
+-     * box, less the run's `scroll-padding` start, clamped to the real terminals. A
+-     * label-wide tab is wider than one pitch, so `i·P` lands a narrow run's end seat
+-     * short of flush (critique-5 K1). Occlusion reads the same layout box, never the
+-     * transformed rect: a seat's hover scale is not reach.
++     * THE OPEN SEAT GIVES WAY. A centred open seat shows its neighbours only where the port
++     * is longer than it: at 390 px the port is 167 px and three pitches are 148, so each
++     * neighbour showed 1.5 px, and under 375 px the seat outgrew the snapport. The open
++     * seat is at most the port less a pitch, held at once (`max-*-size`) and eased toward
++     * on the exchange's clock, never under a closed seat. A run with less than a pitch of
++     * seats beside it keeps the seat whole, so the run's fitting never turns on the bound.
++     * The measure writes the port and the seats beside the open seat.
+      */
+-    it("the anchor and the occlusion read the seat's layout box, and the anchor clamps to the terminals", () => {
++    it("the open seat gives way to a pitch of its neighbours", () => {
++        const css = declarations(`${STYLES}/run.css`);
++        expect(css).toMatch(
++            /--_dock-run-open:\s*max\(\s*var\(--dock-seat\),\s*var\(--_dock-run-port\) - var\(--dock-pitch\) \+ 1000 \* max\(0px, var\(--dock-pitch\) - var\(--_dock-run-beside\)\)\s*\)/,
++        );
++        expect(css).toMatch(/max-inline-size:\s*var\(--_dock-run-open, none\)/);
++        expect(css).toMatch(/max-block-size:\s*var\(--_dock-run-open, none\)/);
++        const measure = read(`${DOCK}/composables/dockMorphMeasure.ts`);
++        expect(measure).toMatch(/const RUN_PORT = "--_dock-run-port"/);
++        expect(measure).toMatch(/const RUN_BESIDE = "--_dock-run-beside"/);
++        expect(measure).toMatch(/end - start - open/);
++    });
++
++    /**
++     * The anchor is where the platform's snap puts the seat: centred in the port. It was
++     * the seat's start less the run's `scroll-padding` start, which rested the current
++     * page at the strip's edge; the owner asked for it in the middle (2026-12-07). The
++     * centre is read from the seat's and the port's boxes on the scroll axis, divided by
++     * the run's own scale (a morph, a host's zoom), so a seat still widening in the
++     * exchange is read where it stands and a press's scale about the seat's centre moves
++     * nothing. It clamps to the run's range, which runs to −max right to left. Occlusion
++     * still reads the layout box: a seat's hover scale is not reach.
++     */
++    it("the anchor centres the seat in the port, and the occlusion reads its layout box", () => {
+         const js = read(`${DOCK}/composables/useDockRun.ts`);
++        const centre = /function centreFor[\s\S]*?\n {4}\}/.exec(js)?.[0] ?? "";
++        expect(centre).toMatch(/box\.left \+ box\.width \/ 2 - \(port\.left \+ port\.width \/ 2\)/);
++        expect(centre).toMatch(/box\.top \+ box\.height \/ 2 - \(port\.top \+ port\.height \/ 2\)/);
++        expect(centre).toMatch(/rtl \? \[-max, 0\] : \[0, max\]/);
++        expect(js).not.toMatch(/scrollPaddingInlineStart/);
++        const occluded = /function occluded[\s\S]*?\n {4}\}/.exec(js)?.[0] ?? "";
++        expect(occluded).toMatch(/extentOf\(run, seat\)/);
++        expect(occluded).not.toMatch(/getBoundingClientRect/);
+         expect(js).toMatch(/el\.offsetLeft/);
+         expect(js).toMatch(/seat\.offsetWidth/);
+-        expect(js).toMatch(/style\.scrollPaddingInlineStart/);
+-        expect(js).toMatch(/Math\.min\(Math\.max\(start - padding, 0\), scrollMax\(run\)\)/);
+-        expect(js).not.toMatch(/getBoundingClientRect/);
++    });
++
++    /**
++     * THE ROOM AT THE ENDS. Every seat, the first and the last included, can rest centred,
++     * so a run that scrolls has room at each end: half the port less half its shortest
++     * seat, which the measure reads with `data-run-fits` and writes as the private
++     * `--_dock-run-seat`. On a horizontal run the room is a share of the run's own box, so
++     * it adds nothing to the run's content size and a `fit-content` dock does not resize
++     * inside the measure's observer when its run starts or stops scrolling (the
++     * ResizeObserver loop error a length threw there). Only a run the measure has read
++     * as scrolling takes it: until the shortest seat is written the seat taken is the
++     * whole run, so a run not yet read (a first layout, a dock rendered on the server) keeps
++     * its reserves, as a run whose seats fit and a plain run do.
++     */
++    it("a scrolling run has room at each end for its end seats to centre", () => {
++        const run = declarations(`${STYLES}/run.css`);
++        expect(run).toMatch(
++            /\.glass-dock:not\(\.vertical, \[data-run-fits\], \[data-run="plain"\]\)[\s\S]*?::after\s*\{\s*inline-size:\s*calc\(50% \+ var\(--dock-run-reserve-inline\) - var\(--_dock-run-seat, 100%\) \/ 2\);\s*min-inline-size:\s*var\(--dock-run-reserve-inline\)/,
++        );
++        expect(run).toMatch(
++            /\.glass-dock\.vertical:not\(\[data-run-fits\], \[data-run="plain"\]\)[^{]*\{\s*padding-block:\s*max\(\s*var\(--dock-run-reserve-block\),\s*\(var\(--_dock-run-port, 0px\) - var\(--_dock-run-seat, var\(--dock-seat\)\)\) \/ 2\s*\)/,
++        );
++        const measure = read(`${DOCK}/composables/dockMorphMeasure.ts`);
++        expect(measure).toMatch(/const RUN_SEAT = "--_dock-run-seat"/);
++        expect(measure).toMatch(/\(port - shortest\) \/ 2/);
++    });
++
++    /**
++     * THE CUT CAP AT A CURRENT END SEAT. An end seat longer than the shortest (an open one)
++     * rests that far from its terminal, so each cap's range starts at its end seat's rest
++     * (`--_dock-run-lead`, `--_dock-run-trail`, the measure's reading): at rest on an end
++     * seat the cap is round, as no seat lies past it. Both ranges, on the plate and on the
++     * run's clip.
++     */
++    it("the cut caps start at the end seats' rests", () => {
++        const run = declarations(`${STYLES}/run.css`);
++        const ranges = run.match(
++            /animation-range:\s*var\(--_dock-run-lead, 0px\) calc\(var\(--_dock-run-lead, 0px\) \+ var\(--dock-pitch\)\),\s*calc\(100% - var\(--dock-pitch\) - var\(--_dock-run-trail, 0px\)\) calc\(100% - var\(--_dock-run-trail, 0px\)\)/g,
++        );
++        expect(ranges?.length).toBe(3);
++        expect(run).not.toMatch(/animation-range:\s*0 var\(--dock-pitch\)/);
++        const measure = read(`${DOCK}/composables/dockMorphMeasure.ts`);
++        expect(measure).toMatch(/const RUN_LEAD = "--_dock-run-lead"/);
++        expect(measure).toMatch(/const RUN_TRAIL = "--_dock-run-trail"/);
+     });
+ 
+     /** `touch-action: auto` on the run gives the gesture back to the document. */
+@@ -927,7 +1003,7 @@ describe("G-DOCK-STATE — one selected seat, carried on at least two channels",
+         // …and the rail's m is SMALLER, deliberately: at m=3 a block-axis open seat is
+         // 148px tall around a 24px glyph and an 11.5px label.
+         expect(block).toBeLessThan(inline);
+-        expect(css).toMatch(/block-size:\s*var\(--dock-open-seat\)/);
++        expect(css).toMatch(/block-size:\s*min\(var\(--dock-open-seat\), var\(--_dock-run-open, var\(--dock-open-seat\)\)\)/);
+     });
+ 
+     /**
+diff --git a/tests/components/custom/dock/run-centre.browser.test.ts b/tests/components/custom/dock/run-centre.browser.test.ts
+new file mode 100644
+index 0000000..432076b
+--- /dev/null
++++ b/tests/components/custom/dock/run-centre.browser.test.ts
+@@ -0,0 +1,172 @@
++// A scrolling run rests every seat centred, its first and its last included, and its open
++// seat leaves its neighbours a peek.
++//
++// The run is the engine's snap scroller (run.css), so where a seat can rest is the
++// engine's reading of the stylesheet: each seat's snap position puts its centre on the
++// port's, the room at each end lets the end seats reach it, and the open seat gives way to
++// a pitch of its neighbours. A run that fits takes no room. A REAL ENGINE, because
++// happy-dom lays nothing out. The page is run.css's source bytes on a bare open run
++// (`is-active`; a folded one clips) with the readings the dock's measure writes: the
++// shortest seat (`--_dock-run-seat`), the port (`--_dock-run-port`) and the seats beside
++// the open one (`--_dock-run-beside`).
++
++import { readFileSync } from "node:fs";
++import { chromium, webkit, type Browser, type Page } from "playwright";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++
++const engine = process.env.GLASS_BROWSER === "webkit" ? webkit : chromium;
++const RUN = readFileSync("src/components/dock/styles/run.css", "utf8");
++const SEAT = 24;
++const PITCH = 52;
++const GAP = 8;
++/** Seven seats, the fourth open (`aria-current`): three pitches, 148 px, by the stylesheet. */
++const SEATS = 7;
++const OPEN = 3;
++
++let browser: Browser;
++let page: Page;
++
++beforeAll(async () => {
++    browser = await engine.launch();
++    page = await browser.newPage();
++    const seats = Array.from({ length: SEATS }, (_, i) =>
++        i === OPEN ? `<button aria-current="true"></button>` : `<button style="inline-size: ${SEAT}px"></button>`,
++    ).join("");
++    await page.setContent(
++        `<style>${RUN}</style>` +
++            `<style>.glass-dock { --dock-control-size: 44px; --dock-ring-reserve: 4px; }` +
++            `.dock-layers { display: flex; }` +
++            `.dock-run { display: flex; flex: 1 1 auto; }` +
++            `.dock-run > button { flex: 0 0 auto; block-size: 44px; padding: 0; border: 0; }</style>` +
++            `<div class="glass-dock"><div class="dock-layers"><div class="dock-run is-active">${seats}</div></div></div>`,
++    );
++}, 60_000);
++
++afterAll(async () => {
++    await browser?.close();
++});
++
++/** Lays the run out in `dir` in a `port`-px phone port with the measure's readings, or as
++ *  a run that fits. */
++async function lay(dir: "ltr" | "rtl", port = 167, fits = false) {
++    await page.evaluate(
++        ({ dir, port, fits, seat, open }) => {
++            const dock = document.querySelector<HTMLElement>(".glass-dock")!;
++            const layers = dock.querySelector<HTMLElement>(".dock-layers")!;
++            const run = dock.querySelector<HTMLElement>(".dock-run")!;
++            dock.dir = dir;
++            // The run hands its 4 px reserve back past its slot at each end (run.css), so its
++            // port is the slot and the two reserves.
++            layers.style.inlineSize = `${port - 8}px`;
++            dock.toggleAttribute("data-run-fits", fits);
++            for (const name of ["--_dock-run-seat", "--_dock-run-port", "--_dock-run-beside"]) {
++                dock.style.removeProperty(name);
++            }
++            const seats = [...run.children] as HTMLElement[];
++            const span =
++                Math.max(...seats.map((s) => s.offsetLeft + s.offsetWidth)) - Math.min(...seats.map((s) => s.offsetLeft));
++            const beside = span - seats[open]!.offsetWidth;
++            dock.style.setProperty("--_dock-run-seat", `${seat}px`);
++            dock.style.setProperty("--_dock-run-port", `${run.clientWidth}px`);
++            dock.style.setProperty("--_dock-run-beside", `${Math.min(run.clientWidth, beside)}px`);
++        },
++        { dir, port, fits, seat: SEAT, open: OPEN },
++    );
++}
++
++/** Writes seat `i`'s centred offset, plus `off`, to the run and reads, once the engine has
++ *  snapped, where each seat's centre stands from the port's, and how much of each seat the
++ *  port shows. */
++async function restAt(i: number, off = 0) {
++    return page.evaluate(async ({ i, off }) => {
++        const run = document.querySelector<HTMLElement>(".dock-run")!;
++        const port = run.getBoundingClientRect();
++        const seats = [...run.children] as HTMLElement[];
++        const centres = () =>
++            seats.map((s) => {
++                const b = s.getBoundingClientRect();
++                return b.left + b.width / 2 - (port.left + port.width / 2);
++            });
++        // Where each seat would rest, from the offsets now.
++        const at = centres().map((c) => run.scrollLeft + c);
++        run.scrollLeft = at[i]! + off;
++        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
++        const shows = seats.map((s) => {
++            const b = s.getBoundingClientRect();
++            return Math.max(0, Math.min(b.right, port.right) - Math.max(b.left, port.left));
++        });
++        return { offsets: centres(), shows, open: seats[3]!.getBoundingClientRect().width, pos: run.scrollLeft };
++    }, { i, off });
++}
++
++describe.each(["ltr", "rtl"] as const)("a run that scrolls, %s", (dir) => {
++    it.each(Array.from({ length: SEATS }, (_, i) => i))("rests seat %i centred", async (i) => {
++        await lay(dir);
++        const r = await restAt(i);
++        expect(Math.abs(r.offsets[i]!), `seat ${i} at ${r.offsets[i]}, pos ${r.pos}`).toBeLessThanOrEqual(1);
++    });
++
++    it("snaps a rest off the open seat back to a centred seat", async () => {
++        await lay(dir);
++        const r = await restAt(OPEN, 30);
++        const nearest = Math.min(...r.offsets.map((o) => Math.abs(o)));
++        expect(nearest, `offsets ${r.offsets.map((o) => o.toFixed(1))}`).toBeLessThanOrEqual(1);
++    });
++
++    // The open seat is the port less a pitch, so a centred open seat shows half a pitch
++    // less the gap of each neighbour, on a 390 px phone's port and a 360 px one's.
++    it.each([167, 137])("in a %i px port the open seat leaves its neighbours a peek", async (port) => {
++        await lay(dir, port);
++        const r = await restAt(OPEN);
++        expect(r.open).toBeCloseTo(port - PITCH, 0);
++        expect(Math.abs(r.offsets[OPEN]!)).toBeLessThanOrEqual(1);
++        expect(r.shows[OPEN - 1]!).toBeGreaterThanOrEqual(PITCH / 2 - GAP - 1);
++        expect(r.shows[OPEN + 1]!).toBeGreaterThanOrEqual(PITCH / 2 - GAP - 1);
++    });
++});
++
++it("a run that fits takes no room at its ends", async () => {
++    await lay("ltr", 600, true);
++    const after = await page.evaluate(
++        () => getComputedStyle(document.querySelector(".dock-run")!, "::after").inlineSize,
++    );
++    expect(after).toBe("4px");
++});
++
++// A run the measure has not read (its first layout, a dock rendered on the server) takes no
++// room, whether or not its seats would scroll.
++it("a run not yet read takes no room at its ends", async () => {
++    await lay("ltr");
++    const after = await page.evaluate(() => {
++        const dock = document.querySelector<HTMLElement>(".glass-dock")!;
++        const seat = dock.style.getPropertyValue("--_dock-run-seat");
++        dock.style.removeProperty("--_dock-run-seat");
++        try {
++            return getComputedStyle(dock.querySelector(".dock-run")!, "::after").inlineSize;
++        } finally {
++            dock.style.setProperty("--_dock-run-seat", seat);
++        }
++    });
++    expect(after).toBe("4px");
++});
++
++// A plain run (`run="plain"`) scrolls nothing: whatever the measure wrote, it takes no room
++// and its open seat keeps its three pitches.
++it("a plain run takes no room and keeps its open seat whole", async () => {
++    await lay("ltr");
++    const r = await page.evaluate(() => {
++        const dock = document.querySelector<HTMLElement>(".glass-dock")!;
++        const run = dock.querySelector<HTMLElement>(".dock-run")!;
++        dock.dataset.run = "plain";
++        try {
++            return {
++                after: getComputedStyle(run, "::after").inlineSize,
++                open: run.children[3]!.getBoundingClientRect().width,
++            };
++        } finally {
++            delete dock.dataset.run;
++        }
++    });
++    expect(r.after).toBe("4px");
++    expect(r.open).toBeCloseTo(3 * PITCH - GAP, 0);
++});
+diff --git a/tests/composables/motion/exit-clock.browser.test.ts b/tests/composables/motion/exit-clock.browser.test.ts
+new file mode 100644
+index 0000000..2865823
+--- /dev/null
++++ b/tests/composables/motion/exit-clock.browser.test.ts
+@@ -0,0 +1,101 @@
++// The exit clock is read where the surface is styled: in the shadow root that holds it, or
++// the document's body.
++//
++// A host that adopts glass's sheet only in its shadow roots, with every bare `:root` also
++// naming `:host`, resolves the motion tokens on the shadow host and nowhere in its
++// document. A probe in the document's body read no clock there, and the dock's run, under
++// reduced motion, moved in one frame. A real engine, because happy-dom resolves no `var()`
++// in a transition. `GLASS_BROWSER=webkit` runs it in Playwright's WebKit.
++
++import { fileURLToPath } from "node:url";
++import { chromium, webkit, type Browser, type Page } from "playwright";
++import { build } from "vite";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++
++const engine = process.env.GLASS_BROWSER === "webkit" ? webkit : chromium;
++const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
++
++/** The dock row's tokens as glass's sheet states them, on `:root` and on `:host`. */
++const TOKENS =
++    "--spring-dock-exit-duration: 0.2s; --exit-curve: cubic-bezier(0.3, 0.2, 0.7, 0.8);";
++
++let browser: Browser;
++let page: Page;
++
++beforeAll(async () => {
++    const out = await build({
++        configFile: false,
++        logLevel: "silent",
++        build: {
++            write: false,
++            minify: false,
++            lib: { entry: at("../../../src/composables/motion/spring/exitClock.ts"), formats: ["iife"], name: "clock" },
++        },
++    });
++    let bundle = "";
++    for (const output of [out].flat())
++        if ("output" in output) for (const file of output.output) if (file.type === "chunk") bundle += file.code;
++    browser = await engine.launch();
++    page = await browser.newPage();
++    await page.setContent(`<div id="host"></div><div id="plain"></div>`);
++    await page.addScriptTag({ content: bundle });
++    await page.evaluate((tokens) => {
++        const host = document.getElementById("host")!;
++        const shadow = host.attachShadow({ mode: "open" });
++        const sheet = new CSSStyleSheet();
++        sheet.replaceSync(`:root,:host { ${tokens} }`);
++        shadow.adoptedStyleSheets = [sheet];
++        const inner = document.createElement("div");
++        inner.id = "inner";
++        shadow.appendChild(inner);
++    }, TOKENS);
++}, 120_000);
++
++afterAll(async () => {
++    await browser?.close();
++});
++
++type Reading = { ms: number; half: number } | null;
++
++/** The dock row's clock read within `where` (`shadow`: a node in the shadow root; `plain`:
++ *  a node in the document; `none`: no node), its length and its curve at half way. */
++function read(where: "shadow" | "plain" | "none", reduced: boolean): Promise<Reading> {
++    return page.evaluate(
++        ([where, reduced]) => {
++            const { readExitClock } = (window as unknown as { clock: typeof import("@glass/composables/motion/spring/exitClock") }).clock;
++            const node =
++                where === "shadow"
++                    ? document.getElementById("host")!.shadowRoot!.getElementById("inner")
++                    : where === "plain"
++                      ? document.getElementById("plain")
++                      : undefined;
++            const clock = readExitClock("dock", reduced, 1, node);
++            return clock ? { ms: clock.ms, half: +clock.ease(0.5).toFixed(3) } : null;
++        },
++        [where, reduced] as const,
++    );
++}
++
++describe("readExitClock reads the clock in the tree that holds the surface", () => {
++    it("a node in a shadow root reads the root's own sheet, held to 150 ms under reduced motion", async () => {
++        expect(await read("shadow", false)).toEqual({ ms: 200, half: 0.5 });
++        expect(await read("shadow", true)).toEqual({ ms: 150, half: 0.5 });
++    });
++
++    it("a node in the document, and no node, read the document's body, which has no tokens here", async () => {
++        expect(await read("plain", true)).toBeNull();
++        expect(await read("none", true)).toBeNull();
++    });
++
++    it("the document's own tokens are read in its body", async () => {
++        await page.addStyleTag({ content: `:root { ${TOKENS} }` });
++        expect(await read("plain", true)).toEqual({ ms: 150, half: 0.5 });
++        expect(await read("none", false)).toEqual({ ms: 200, half: 0.5 });
++    });
++
++    it("the probe leaves the shadow root as it found it", async () => {
++        const children = await page.evaluate(() => document.getElementById("host")!.shadowRoot!.childNodes.length);
++        await read("shadow", true);
++        expect(await page.evaluate(() => document.getElementById("host")!.shadowRoot!.childNodes.length)).toBe(children);
++    });
++});
+diff --git a/tests/styles/dock-compact-slop.test.ts b/tests/styles/dock-compact-slop.test.ts
+index e99fa74..a8d3ea0 100644
+--- a/tests/styles/dock-compact-slop.test.ts
++++ b/tests/styles/dock-compact-slop.test.ts
+@@ -46,4 +46,25 @@ describe("compact dock icon button on a coarse pointer", () => {
+         );
+         expect(own[0]!.toString()).not.toMatch(/block-size/);
+     });
++
++    // The transform moves the slop left and up by half its size, so its anchor is the
++    // physical left and top: a logical inline start is the right in a right-to-left dock,
++    // where the slop stood its own length past the door and past the run's last seat.
++    it("is anchored on the axis its transform moves, so a right-to-left run gains no scroll width", () => {
++        const slops: postcss.Rule[] = [];
++        sheet.walkAtRules("media", (m) => {
++            if (!/pointer:\s*coarse/.test(m.params)) return;
++            m.walkRules((r) => {
++                const moved = r.some((n) => n.type === "decl" && n.value === "translate(-50%, -50%)");
++                if (r.selector.trim().endsWith("::after") && moved) slops.push(r);
++            });
++        });
++        expect(slops).toHaveLength(1);
++        const decls: Record<string, string> = {};
++        slops[0]!.walkDecls((d) => void (decls[d.prop] = d.value));
++        expect(decls.left).toBe("50%");
++        expect(decls.top).toBe("50%");
++        expect(decls["inset-inline-start"]).toBeUndefined();
++        expect(decls["inset-block-start"]).toBeUndefined();
++    });
+ });

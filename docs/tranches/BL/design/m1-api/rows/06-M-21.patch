@@ -1,0 +1,112 @@
+From e806e48aca9ab0e4c3c60dc78d69056baa8ebb88 Mon Sep 17 00:00:00 2001
+From: lane <lane@local>
+Date: Sun, 6 Dec 2026 08:41:43 -0500
+Subject: [PATCH] M-21 (minor): FourierField marks data-unpainted and sends
+ unpainted when it cannot paint
+
+---
+ src/components/fourier-field/FourierField.vue | 14 +++++++++-
+ src/components/fourier-field/README.md        | 14 ++++++++++
+ .../fourier-field/unpainted.test.ts           | 26 +++++++++++++++++++
+ 3 files changed, 53 insertions(+), 1 deletion(-)
+ create mode 100644 tests/components/fourier-field/unpainted.test.ts
+
+diff --git a/src/components/fourier-field/FourierField.vue b/src/components/fourier-field/FourierField.vue
+index 22aa643..7362a8f 100644
+--- a/src/components/fourier-field/FourierField.vue
++++ b/src/components/fourier-field/FourierField.vue
+@@ -21,7 +21,11 @@ import {
+ import { useFourierField } from "./useFourierField";
+ import type { RendererStatus } from "../../composables/glass/webgpu/rendererStatus";
+ 
+-const emit = defineEmits<{ rendererStatus: [status: RendererStatus] }>();
++const emit = defineEmits<{
++    rendererStatus: [status: RendererStatus];
++    /** The field cannot paint (no WebGPU, or its renderer failed): its stage stays blank. */
++    unpainted: [status: RendererStatus];
++}>();
+ 
+ /**
+  * FourierField — the drawing machine.
+@@ -157,6 +161,13 @@ watch(renderer.rendererStatus, (status) => emit("rendererStatus", status), {
+     immediate: true,
+     flush: "sync",
+ });
++// A field that cannot paint says so: the host carries `data-unpainted`, so a page can show
++// a word over the blank stage, and `unpainted` is sent each time the renderer fails.
++const unpainted = computed(() => renderer.rendererStatus.value.phase === "error");
++watch(unpainted, (failed) => failed && emit("unpainted", renderer.rendererStatus.value), {
++    immediate: true,
++    flush: "sync",
++});
+ watch(() => props.config, () => renderer.wake(), { deep: true });
+ watch([() => props.color, () => props.getPalette, isDark], refreshPalette, {
+     immediate: true,
+@@ -230,6 +241,7 @@ defineExpose({
+         ref="hostRef"
+         class="fourier-field"
+         :class="{ 'fourier-field--interactive': props.interactive }"
++        :data-unpainted="unpainted ? '' : undefined"
+         :role="props.interactive ? 'slider' : undefined"
+         :tabindex="props.interactive ? 0 : undefined"
+         :aria-label="props.interactive ? 'Fourier reconstruction parameter' : undefined"
+diff --git a/src/components/fourier-field/README.md b/src/components/fourier-field/README.md
+index 4336df1..6ce46da 100644
+--- a/src/components/fourier-field/README.md
++++ b/src/components/fourier-field/README.md
+@@ -39,6 +39,20 @@ There is one renderer. Where WebGPU is absent the field reports the failure thro
+ `rendererStatus` and paints nothing — a blank stage you can ask about, never a lookalike
+ drawn by a different machine.
+ 
++A field that cannot paint says so twice: its host carries `data-unpainted`, and it sends
++`unpainted` with the renderer's status (its `error` names the cause). A page can put a word
++over the blank stage with either:
++
++```vue
++<FourierField @unpainted="needsWebGPU = true" />
++```
++
++```css
++.stage:has(.fourier-field[data-unpainted])::after {
++    content: "This drawing needs WebGPU.";
++}
++```
++
+ ## Accessibility
+ 
+ Interactive, the host is the transport: `role="slider"` over the loop parameter, with
+diff --git a/tests/components/fourier-field/unpainted.test.ts b/tests/components/fourier-field/unpainted.test.ts
+new file mode 100644
+index 0000000..1b4dfd7
+--- /dev/null
++++ b/tests/components/fourier-field/unpainted.test.ts
+@@ -0,0 +1,26 @@
++import { mount } from "@vue/test-utils";
++import { describe, expect, it, vi } from "vitest";
++import { nextTick } from "vue";
++import { FourierField } from "@glass/components/fourier-field";
++
++// The test window has no WebGPU (and no WebGL2 context), which is the case the row names.
++describe("FourierField without WebGPU", () => {
++    it("marks its host and sends `unpainted` once, with the renderer's status", async () => {
++        expect("gpu" in navigator && (navigator as { gpu?: unknown }).gpu).toBeFalsy();
++        const unpainted = vi.fn();
++        const wrapper = mount(FourierField, {
++            attachTo: document.body,
++            props: { interactive: false, onUnpainted: unpainted },
++        });
++        await vi.waitFor(() => expect(unpainted).toHaveBeenCalledTimes(1), { timeout: 3000 });
++        await nextTick();
++        const host = wrapper.get(".fourier-field").element;
++        expect(host.hasAttribute("data-unpainted")).toBe(true);
++        const [status] = unpainted.mock.calls[0]!;
++        expect(status).toMatchObject({ phase: "error", engine: "webgpu", adapter: "WebGPU unavailable" });
++        expect(String(status.error)).toMatch(/WebGPU/);
++        await new Promise((resolve) => setTimeout(resolve, 50));
++        expect(unpainted).toHaveBeenCalledTimes(1);
++        wrapper.unmount();
++    });
++});
+-- 
+2.50.1 (Apple Git-155)
+

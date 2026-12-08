@@ -1,0 +1,120 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/m1-api/trees/c3
+
+stderr | tests/critic3/adversarial.test.ts > a DialogContent given aria-label beside its own DialogTitle > keeps one title element per id
+Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+
+ ❯ tests/critic3/adversarial.test.ts (4 tests | 4 failed) 52ms
+     × is matched on the label it now draws 33ms
+     × is matched on the label it now draws (text directly in the row) 8ms
+     × keeps one title element per id 9ms
+     × are positions in the text it was given, for a letter whose lower case is longer 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic3/adversarial.test.ts > a row whose label changes in place > is matched on the label it now draws
+AssertionError: expected [] to deeply equal [ 'Zeta' ]
+
+- Expected
++ Received
+
+- [
+-   "Zeta",
+- ]
++ []
+
+ ❯ tests/critic3/adversarial.test.ts:42:25
+     40|         await nextTick();
+     41|         await nextTick();
+     42|         expect(shown()).toEqual(["Zeta"]);
+       |                         ^
+     43|         wrapper.unmount();
+     44|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/critic3/adversarial.test.ts > a row whose label changes in place > is matched on the label it now draws (text directly in the row)
+AssertionError: expected [] to deeply equal [ 'Zeta' ]
+
+- Expected
++ Received
+
+- [
+-   "Zeta",
+- ]
++ []
+
+ ❯ tests/critic3/adversarial.test.ts:62:25
+     60|         await nextTick();
+     61|         await nextTick();
+     62|         expect(shown()).toEqual(["Zeta"]);
+       |                         ^
+     63|         wrapper.unmount();
+     64|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/critic3/adversarial.test.ts > a DialogContent given aria-label beside its own DialogTitle > keeps one title element per id
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/critic3/adversarial.test.ts:78:66
+     76|         const surface = document.querySelector<HTMLElement>('[data-slo…
+     77|         const id = surface.getAttribute("aria-labelledby")!;
+     78|         expect(document.querySelectorAll(`[id="${id}"]`).length).toBe(…
+       |                                                                  ^
+     79|         wrapper.unmount();
+     80|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/critic3/adversarial.test.ts > a DialogContent given aria-label beside its own DialogTitle > keeps one title element per id
+ FAIL  tests/critic3/adversarial.test.ts > fuzzyMatch's positions > are positions in the text it was given, for a letter whose lower case is longer
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/critic3/adversarial.test.ts > fuzzyMatch's positions > are positions in the text it was given, for a letter whose lower case is longer
+AssertionError: expected undefined to deeply equal [ 5, 6, 7 ]
+
+- Expected:
+[
+  5,
+  6,
+  7,
+]
+
++ Received:
+undefined
+
+ ❯ tests/critic3/adversarial.test.ts:86:28
+     84|     it("are positions in the text it was given, for a letter whose low…
+     85|         const m = fuzzyMatch("bul", "İstanbul");
+     86|         expect(m?.matches).toEqual([5, 6, 7]);
+       |                            ^
+     87|     });
+     88| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  19:11:49
+   Duration  822ms (transform 334ms, setup 36ms, import 536ms, tests 52ms, environment 98ms)
+
