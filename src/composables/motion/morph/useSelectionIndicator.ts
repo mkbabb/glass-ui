@@ -203,13 +203,19 @@ export function useSelectionIndicator<O extends SelectionOption>(
             placed = inView;
             landing = true;
             singleSliderStyle.value = { ...next, transition: "none" };
-            nextTick(() => {
+            // W-I.8 RU-207: the un-transitioned frame commits with no synchronous flush. The
+            // landing is written now and painted on the next frame; the transition returns on
+            // the frame after, once that style has been computed (a frame's callbacks run
+            // before its style is), so the landing reads no layout it did not cause.
+            const restore = () => {
                 if (!landing) return;
                 landing = false;
-                void indicatorRef.value?.offsetWidth; // commit the un-transitioned frame
                 const { transition: _landed, ...rest } = singleSliderStyle.value;
                 singleSliderStyle.value = rest;
-            });
+            };
+            if (typeof requestAnimationFrame === "function")
+                requestAnimationFrame(() => requestAnimationFrame(restore));
+            else nextTick(restore);
         } else {
             singleSliderStyle.value = next;
         }

@@ -291,7 +291,7 @@
     /* W-I.8 RU-227 (R70-4): inside a dock a Select's trigger and a SegmentedTabs take a seat's
        stadium, half their block size, as every dock seat does. */
     .glass-dock :is(button[role="combobox"].control-surface, .segmented-tabs:not(.segmented-tabs--underline) :is(.segmented-tab, .segmented-indicator), .glass-capsule-track) {
-        border-radius: 9999px;
+        border-radius: var(--radius-stadium);
     }
 
     /* RU-95: inside a dock a segmented control has no channel of its own: the plate is its track

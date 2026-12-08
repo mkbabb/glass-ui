@@ -21,8 +21,14 @@ const rect = (left: number, width: number): DOMRect =>
         toJSON: () => ({}),
     }) as DOMRect;
 
+// W-I.8 RU-207: the landing commits with no synchronous flush, and its transition returns
+// two animation frames later, so a settle waits out two frames as well as the ticks.
+const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 const settle = async () => {
     for (let i = 0; i < 4; i += 1) await nextTick();
+    await frame();
+    await frame();
+    for (let i = 0; i < 2; i += 1) await nextTick();
 };
 
 function harness(widths: number[]) {

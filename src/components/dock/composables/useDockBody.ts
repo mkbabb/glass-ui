@@ -563,28 +563,9 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     /** The open run's fit (RU-26, RU-27, RU-28, RU-39, RU-54): the seats' span in layout boxes
      *  against the run's uncapped client box, in the integers layout reports, then the
      *  whole-seat flag. Every seat is one seat wide, the current one included, and nothing in
-     *  the run is sized by script. RU-54: the fit is decided once per room and remembered. The
-     *  room is three numbers read in the trigger frame's first layout: the seats' span, their
-     *  count, and the root's extent on the dock's axis with the extents of its other regions
-     *  (a `#persistent` seat that widens takes room from the run in a root at its cap). While
-     *  they hold, the flag and the whole-seat cap stand and nothing more is read. When one
-     *  changes, the cap is lifted and the client box is read once. */
-    let fitKey: { run: HTMLElement; span: number; n: number; ext: number; sibs: string } | null = null;
-    /** The decision the key holds: the plan's flags. */
-    let fitHeld: { fits: boolean; whole: boolean; room: string; window: string } | null = null;
-    /** Set on a deciding frame, so the key's extents are taken again from the layout the decision left. */
-    let fitFresh = false;
-    function roomOf(el: HTMLElement): { ext: number; sibs: string } {
-        const v = o.vertical();
-        let sibs = "";
-        for (const { key, el: r } of o.regions()) if (key !== "layers" && r && r.isConnected) sibs += `${key}:${v ? r.offsetHeight : r.offsetWidth} `;
-        // RU-224: a run that sheds its leftover leaves the root as long as what it shows, so
-        // the host's room is read beside it (its parent, the window).
-        const host = el.parentElement;
-        if (host) sibs += `host:${v ? host.clientHeight : host.clientWidth} `;
-        if (typeof innerWidth === "number") sibs += `vw:${innerWidth} `;
-        return { ext: v ? el.offsetHeight : el.offsetWidth, sibs };
-    }
+     *  the run is sized by script. W-I.8 RU-191: decided on each trigger frame that reads the
+     *  open run; RU-54's fit memory (`d5d3f09b0`) goes, since the many-dock first frame holds
+     *  one layout without it (MEASURE-11 H5). */
     function fitRun(el: HTMLElement, run: HTMLElement, open: boolean): FitPlan | null {
         // The fit is the open run's. A face with no box (RU-17), or a run leaving on a fold (its
         // region already laid out at the folded size), keeps the reading it had when it was
@@ -611,10 +592,6 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             n++;
         }
         const span = last > first ? last - first : 0;
-        const { ext, sibs } = roomOf(el);
-        if (fitKey && fitHeld && fitKey.run === run && fitKey.span === span && fitKey.n === n && fitKey.ext === ext && fitKey.sibs === sibs) {
-            return { run, fits: fitHeld.fits, whole: fitHeld.whole, room: fitHeld.room, span, n, window: fitHeld.window };
-        }
         // The deciding frame. The port is the shipped one, the run's client box, uncapped.
         run.removeAttribute("data-run-whole");
         delete run.dataset.runWindow;
@@ -628,9 +605,6 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             : null;
         const whole = window !== null;
         const room = v && fits ? `${Math.floor(((port - span) / 2) * 100) / 100}px` : "";
-        fitKey = { run, span, n, ext, sibs };
-        fitHeld = { fits, whole, room, window: window ?? "" };
-        fitFresh = true;
         return { run, fits, whole, room, span, n, window: window ?? "" };
     }
 
@@ -802,16 +776,9 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             const fitMoved = plan ? writeFit(plan) : false;
             // RU-74: the named flag frame (RU-53's bound of four) is a frame whose flag moved; a deciding frame
             // that changed nothing is a plain trigger frame.
-            if (MARKS && fitMoved) performance.mark("dock:reread", { detail: { decided: fitFresh, fits: plan?.fits ?? null, whole: plan?.whole ?? null } });
+            if (MARKS && fitMoved) performance.mark("dock:reread", { detail: { fits: plan?.fits ?? null, whole: plan?.whole ?? null } });
         }
         const next = rectOf(el);
-        // RU-54: the key's extents as the decision left them, read in the layout rectOf just took.
-        if (fitFresh && fitKey) {
-            const r = roomOf(el);
-            fitKey.ext = r.ext;
-            fitKey.sibs = r.sibs;
-            fitFresh = false;
-        }
         if (layout) {
             const keep = (a0: number, a1: number, b0: number, b1: number) => {
                 const s0 = Math.abs(a0 - b0) <= 0.5, s1 = Math.abs(a1 - b1) <= 0.5;
