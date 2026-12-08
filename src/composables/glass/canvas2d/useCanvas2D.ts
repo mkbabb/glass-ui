@@ -64,6 +64,11 @@ export interface Canvas2DFrame {
      * consumer steps + clears + paints — the substrate clears nothing.
      */
     render: (ctx: CanvasRenderingContext2D, now: number) => void;
+    /**
+     * A change the field is still easing in. While it returns `true` the loop keeps
+     * drawing, under reduced motion and while paused as well, and parks once it lands.
+     */
+    settling?: () => boolean;
     /** Release per-instance resources. Runs on dispose. */
     teardown?: () => void;
 }
@@ -184,6 +189,7 @@ export function useCanvas2D(options: Canvas2DOptions): Canvas2DHandle {
             // it. So the loop runs until something suspends it (the core's reduced-
             // motion gate parks it after one frame independently of this).
             shouldContinue: () => true,
+            settling: () => hooks?.settling?.() ?? false,
             teardown: () => {
                 hooks?.teardown?.();
                 ctx = null;

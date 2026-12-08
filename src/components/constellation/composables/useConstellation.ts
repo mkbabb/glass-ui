@@ -1,11 +1,11 @@
 import {
     computed,
-    getCurrentInstance,
     onMounted,
     onUnmounted,
     readonly,
     ref,
     shallowRef,
+    watch,
     type Ref,
 } from "vue";
 import { useCanvas2D } from "../../../composables/glass/canvas2d";
@@ -49,6 +49,7 @@ import {
     MAX_NODES,
 } from "../constants";
 import { createConstellationField } from "./createConstellationField";
+import { frameStep } from "../../../composables/motion/spring/exitClock";
 import {
     canvas2DRenderer,
     pendingRenderer,
@@ -84,7 +85,29 @@ export interface ConstellationExpose {
     releaseWell(): void;
     warpSettled(): boolean;
     pinNode(idx: number): void;
+    /** Hold the field still where it is; it repaints a change of colour or size. */
+    pause(): void;
+    /** Run the field again from where it was held. */
+    resume(): void;
     rendererStatus: Readonly<Ref<RendererStatus>>;
+}
+
+/**
+ * A change of `count` or `seed` replaces the field. It fades out, is replaced, and fades in.
+ * A new `link` or `opacityCeiling` eases to its value the same way. Each frame closes
+ * 1 - exp(-dt / EASE_MS) of the gap to its target on the wall clock, so a held or paused
+ * field still finishes the change. Under reduced motion the ease is kept and shortened:
+ * each way settles in about 150 ms.
+ */
+const EASE_MS = 120;
+const EASE_REDUCED_MS = 30;
+const PRESENCE_EPSILON = 0.01;
+const LINK_EPSILON = 0.5;
+
+/** One frame's step toward a target, landing on it once within `epsilon`. */
+function approach(from: number, to: number, share: number, epsilon: number): number {
+    const next = from + (to - from) * share;
+    return Math.abs(to - next) <= epsilon ? to : next;
 }
 
 export function useConstellation(
@@ -94,44 +117,45 @@ export function useConstellation(
     options: UseConstellationOptions = {},
 ): ConstellationExpose {
     const routePointer = options.routePointer;
-    const count = Math.min(props.count ?? 64, MAX_NODES);
-    const link = props.link ?? 132;
+    // Every prop is read where it is used, so a change reaches the running field.
+    const count = (): number => Math.min(props.count ?? 64, MAX_NODES);
+    const link = (): number => props.link ?? 132;
+    const ceiling = (): number => props.opacityCeiling ?? 1;
     // `speed`/`parallax` retired as public props (zero setters) → the opinionated
     // defaults resolve here (parallax off; the flat-lattice drift at 0.16).
     const speed = 0.16;
     const parallax = DEFAULT_PARALLAX;
-    const seed = props.seed;
-    const warpOnClick = props.warpOnClick ?? false;
-    const wander = props.wander ?? false;
-    const gravityWell =
+    const warpOnClick = (): boolean => props.warpOnClick ?? false;
+    const gravityWell = () =>
         props.gravityWell || (routePointer ? { ...ROUTE_WELL_OVERRIDE } : false);
-    const pinned = props.pinned ?? false;
-    const pinnedDrift = props.pinnedDrift ?? false;
-    const warpAutoRelease = props.warpAutoRelease ?? false;
 
     const rng = computed<() => number>(() => {
+        const seed = props.seed;
         if (seed === undefined) return Math.random;
         return mulberry32(typeof seed === "string" ? hashString(seed) : seed);
     });
 
-    const rawFreeze = getCurrentInstance()?.vnode.props?.freeze as
-        | boolean
-        | ""
-        | undefined;
     const urlFreeze = (): boolean =>
         typeof window !== "undefined" &&
         /[?&](export|print|freeze)\b/.test(window.location.search);
+    // `freeze` is declared with an `undefined` default, so an omitted prop stays
+    // omitted (the capture URL decides) and an explicit `false` forces live.
     const isFrozen = computed(() =>
-        rawFreeze === undefined ? urlFreeze() : rawFreeze === true || rawFreeze === "",
+        props.freeze === undefined ? urlFreeze() : props.freeze === true,
     );
+    const paused = ref(false);
 
-    const { field, wanderOverride, wellOverride } = createConstellationField(
-        wander,
-        gravityWell,
-        pinned,
-        pinnedDrift,
-        warpAutoRelease,
-    );
+    const behaviour = () =>
+        createConstellationField(
+            props.wander ?? false,
+            gravityWell(),
+            props.pinned ?? false,
+            props.pinnedDrift ?? false,
+            props.warpAutoRelease ?? false,
+        );
+    const state = behaviour();
+    const { field } = state;
+    let { wanderOverride, wellOverride } = state;
     const pointer: ConstellationPointer = { x: -1, y: -1 };
     const ripples: ConstellationRipple[] = [];
     const toLocalRef = ref<
@@ -154,13 +178,78 @@ export function useConstellation(
     let cleanup = (): void => pointerField.dispose();
     onUnmounted(() => cleanup());
 
+    // The token read the first sized frame takes; a behaviour change re-layers it.
+    let interaction: ReturnType<typeof readInteractionConfig> | null = null;
+    function layerInteraction(): void {
+        if (!interaction) return;
+        field.warpCfg = interaction.warp;
+        if (field.well) field.well.cfg = { ...interaction.well, ...wellOverride };
+        if (field.wander) {
+            field.wander.minIdle = wanderOverride.minIdle ?? interaction.wander.minIdle;
+            field.wander.jitter = wanderOverride.jitter ?? interaction.wander.jitter;
+        }
+    }
+
+    // A behaviour prop changes the running field in place. The nodes keep their places;
+    // a well that leaves lets its pull ease off before it goes.
+    let wellLeaving = false;
+    watch(
+        () => [props.wander, props.gravityWell, props.pinned, props.pinnedDrift, props.warpAutoRelease],
+        () => {
+            const next = behaviour();
+            wanderOverride = next.wanderOverride;
+            wellOverride = next.wellOverride;
+            field.pinnedIndex = next.field.pinnedIndex;
+            field.pinnedDrift = next.field.pinnedDrift;
+            field.warpAutoRelease = next.field.warpAutoRelease;
+            field.wander = field.wander && next.field.wander ? field.wander : next.field.wander;
+            if (next.field.well) {
+                // A well turned back on while its pull eases away stays.
+                field.well = field.well ?? next.field.well;
+                field.well.cfg = next.field.well.cfg;
+                wellLeaving = false;
+            } else if (field.well) {
+                field.well.target = 0;
+                wellLeaving = true;
+            }
+            layerInteraction();
+            handle?.wake();
+        },
+        { deep: true },
+    );
+
+    // A frozen field paints one still frame and parks; thawed, it runs on unless paused.
+    watch(isFrozen, (frozen) => {
+        if (frozen) handle?.wake();
+        else if (!paused.value) handle?.resume("manual");
+    });
+
+    // A change of count or seed replaces the field, through a fade; a new link or
+    // opacity ceiling eases to its value. The drawn values trail the props until each lands.
+    let presence = 1;
+    let presenceTarget = 1;
+    let replaceQueued = false;
+    let linkDrawn = link();
+    let ceilingDrawn = ceiling();
+    let lastEaseMs = -1;
+    const settling = (): boolean =>
+        replaceQueued ||
+        presence !== presenceTarget ||
+        linkDrawn !== link() ||
+        ceilingDrawn !== ceiling();
+    watch([count, () => props.seed], () => {
+        replaceQueued = true;
+        presenceTarget = 0;
+        handle?.wake();
+    });
+    watch([link, ceiling], () => handle?.wake());
+
     onMounted(() => {
         const canvas = canvasRef.value;
         if (!canvas) return;
 
         let palette: ConstellationPalette = { ...DEFAULT_PALETTE };
         let paletteDirty = true;
-        let interactionRead = false;
         let previousNow = -1;
         let freezeParkQueued = false;
         let holdTimer: ReturnType<typeof setTimeout> | undefined;
@@ -198,13 +287,17 @@ export function useConstellation(
             listeners.push([type, listener]);
         };
 
-        if (!routePointer && !isFrozen.value) {
+        // Listeners attach once and read the live props, so a change of `freeze`,
+        // `warpOnClick` or `gravityWell` needs no remount.
+        const still = (): boolean => isFrozen.value || paused.value;
+        if (!routePointer) {
             listen("pointerenter", (() => {
+                if (still()) return;
                 pointerField.onPointerEnter();
                 handle?.wake();
             }) as EventListener);
             listen("pointermove", ((event: PointerEvent) => {
-                if (reducedMotionNow()) return;
+                if (reducedMotionNow() || still()) return;
                 pointerField.onPointerMove(event);
                 const local = toLocal(event);
                 if (props.pointerReactive !== false && local) {
@@ -227,12 +320,12 @@ export function useConstellation(
                 releaseWell();
             }) as EventListener);
             listen("pointerdown", ((event: PointerEvent) => {
-                if (reducedMotionNow()) return;
+                if (reducedMotionNow() || still()) return;
                 const local = toLocal(event);
                 if (!local) return;
                 if (props.pointerReactive !== false)
                     ripples.push({ ...local, start: -1 });
-                if (warpOnClick) warpFieldTo(field, local.x, local.y);
+                if (warpOnClick()) warpFieldTo(field, local.x, local.y);
                 if (props.gravityWell && field.well) {
                     field.well.x = local.x;
                     field.well.y = local.y;
@@ -246,18 +339,20 @@ export function useConstellation(
             listen("pointerup", releaseWell as EventListener);
             listen("pointercancel", releaseWell as EventListener);
 
-            if (warpOnClick || props.gravityWell) {
+            {
                 listen("keydown", ((event: KeyboardEvent) => {
                     if (
                         event.repeat ||
                         (event.key !== "Enter" && event.key !== " ") ||
-                        reducedMotionNow()
+                        !(warpOnClick() || props.gravityWell) ||
+                        reducedMotionNow() ||
+                        still()
                     )
                         return;
                     event.preventDefault();
                     const x = field.w / 2;
                     const y = field.h / 2;
-                    if (warpOnClick) warpFieldTo(field, x, y);
+                    if (warpOnClick()) warpFieldTo(field, x, y);
                     if (props.gravityWell && field.well) {
                         field.well.x = x;
                         field.well.y = y;
@@ -266,6 +361,7 @@ export function useConstellation(
                     handle?.wake();
                 }) as EventListener);
                 listen("keyup", ((event: KeyboardEvent) => {
+                    if (!(warpOnClick() || props.gravityWell)) return;
                     if (event.key === "Enter" || event.key === " ") releaseWell();
                 }) as EventListener);
             }
@@ -276,7 +372,7 @@ export function useConstellation(
                 ? null
                 : new MutationObserver(() => {
                       paletteDirty = true;
-                      if (isFrozen.value) handle?.resume("manual");
+                      if (isFrozen.value && !paused.value) handle?.resume("manual");
                       else handle?.wake();
                   });
         paletteObserver?.observe(document.documentElement, {
@@ -288,6 +384,7 @@ export function useConstellation(
             canvas: canvasRef,
             respectReducedMotion: true,
             setup: () => ({
+                settling,
                 render(ctx, now) {
                     const dpr = Math.min(window.devicePixelRatio || 1, 2);
                     const w = canvas.width ? canvas.width / dpr : BASE_WIDTH;
@@ -311,22 +408,13 @@ export function useConstellation(
                         if (field.nodes.length) {
                             refitField(field, previousWidth, previousHeight);
                         } else {
-                            field.nodes = seedField(rng.value, count, w, h, speed);
+                            field.nodes = seedField(rng.value, count(), w, h, speed);
                             field.warp.x = w / 2;
                             field.warp.y = h / 2;
                         }
-                        if (!interactionRead) {
-                            interactionRead = true;
-                            const config = readInteractionConfig(canvas);
-                            field.warpCfg = config.warp;
-                            if (field.well)
-                                field.well.cfg = { ...config.well, ...wellOverride };
-                            if (field.wander) {
-                                field.wander.minIdle =
-                                    wanderOverride.minIdle ?? config.wander.minIdle;
-                                field.wander.jitter =
-                                    wanderOverride.jitter ?? config.wander.jitter;
-                            }
+                        if (!interaction) {
+                            interaction = readInteractionConfig(canvas);
+                            layerInteraction();
                         }
                     }
                     field.k = k;
@@ -335,10 +423,44 @@ export function useConstellation(
                         paletteDirty = false;
                     }
 
-                    const staticFrame = isFrozen.value || reducedMotionNow();
-                    const deltaMs = previousNow < 0 ? 0 : now - previousNow;
+                    const staticFrame =
+                        isFrozen.value || paused.value || reducedMotionNow();
+                    // A held field resumes from where it was: the first frame after a
+                    // pause or a freeze steps nothing.
+                    const deltaMs = previousNow < 0 || staticFrame ? 0 : now - previousNow;
                     const dt = deltaMs / 1000;
-                    previousNow = now;
+                    previousNow = staticFrame ? -1 : now;
+
+                    // The fade that carries a new count or seed in, and the ease of a
+                    // new link or opacity ceiling. They run on the wall clock, so a still
+                    // field finishes them over held frames.
+                    const wallMs = performance.now();
+                    const stepMs = lastEaseMs < 0 ? 0 : frameStep(wallMs, lastEaseMs);
+                    const share =
+                        1 -
+                        Math.exp(-stepMs / (reducedMotionNow() ? EASE_REDUCED_MS : EASE_MS));
+                    presence = approach(presence, presenceTarget, share, PRESENCE_EPSILON);
+                    linkDrawn = approach(linkDrawn, link(), share, LINK_EPSILON);
+                    ceilingDrawn = approach(ceilingDrawn, ceiling(), share, PRESENCE_EPSILON);
+                    if (replaceQueued && presence <= PRESENCE_EPSILON) {
+                        replaceQueued = false;
+                        field.nodes = seedField(rng.value, count(), w, h, speed);
+                        field.focalIndex = -1;
+                        field.warp.targetIdx = -1;
+                        field.warp.x = w / 2;
+                        field.warp.y = h / 2;
+                        field.warp.vx = 0;
+                        field.warp.vy = 0;
+                        if (field.pinnedIndex >= field.nodes.length) field.pinnedIndex = -1;
+                        presence = 0;
+                        presenceTarget = 1;
+                    }
+                    lastEaseMs = settling() ? wallMs : -1;
+
+                    if (wellLeaving && field.well && field.well.strength <= PRESENCE_EPSILON) {
+                        field.well = undefined;
+                        wellLeaving = false;
+                    }
 
                     if (staticFrame && field.well) {
                         field.well.strength = 0;
@@ -403,11 +525,11 @@ export function useConstellation(
                             ? field.pinnedIndex
                             : field.focalIndex
                         : -1;
-                    const edges = buildEdges(field, link, accentIndex, E_MAX);
+                    const edges = buildEdges(field, linkDrawn, accentIndex, E_MAX);
                     if (pointerReactive && !staticFrame)
-                        appendPointerWeb(edges, field, link, pointer, E_MAX);
+                        appendPointerWeb(edges, field, linkDrawn, pointer, E_MAX);
 
-                    const opacity = props.opacityCeiling ?? 1;
+                    const opacity = ceilingDrawn * presence;
                     ctx.clearRect(0, 0, w, h);
                     drawEdges(ctx, field, edges, palette, opacity);
                     drawNodes(
@@ -436,7 +558,7 @@ export function useConstellation(
                         }
                     }
 
-                    if (isFrozen.value && handle && !freezeParkQueued) {
+                    if ((isFrozen.value || paused.value) && handle && !freezeParkQueued) {
                         freezeParkQueued = true;
                         queueMicrotask(() => {
                             freezeParkQueued = false;
@@ -491,6 +613,16 @@ export function useConstellation(
             field.pinnedIndex = idx;
             if (field.pinnedDrift) field.pinnedDrift.nextAt = -1;
             handle?.wake();
+        },
+        pause(): void {
+            if (paused.value) return;
+            paused.value = true;
+            handle?.suspend("manual");
+        },
+        resume(): void {
+            if (!paused.value) return;
+            paused.value = false;
+            if (!isFrozen.value) handle?.resume("manual");
         },
         rendererStatus: readonly(rendererStatus),
     };

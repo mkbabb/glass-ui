@@ -154,6 +154,14 @@ function drawFocal(ctx: CanvasRenderingContext2D, field: ConstellationField, now
 | `drawOverlay` | `(ctx, field, now) => void` | — | the consumer skin pass; runs LAST, after the four neutral passes, with the live `ConstellationField`. Read `field.warp.{x,y}` for the spring-eased focal position. Under `freeze` it receives a FROZEN `now` |
 | `class` | `string` | — | forwarded to the host (pin/position/z-index live here) |
 
+Every prop is live: a change reaches the running field with no remount. A behaviour prop
+(`warpOnClick`, `wander`, `gravityWell`, `pinned`, `pinnedDrift`, `warpAutoRelease`) changes
+the field in place, the nodes keeping their places; a well that is turned off lets its pull
+ease away. A new `link` or `opacityCeiling` eases to its value, 95% there in about a third of
+a second. A new `count` or `seed` replaces the field: it fades out, is replaced and fades in,
+about a second in all. Under reduced motion each of these is kept and shortened, each way
+about 150 ms. A paused or frozen field draws such a change until it lands, then holds again.
+
 ### Exposed methods (`defineExpose`)
 
 | Method | Signature | Notes |
@@ -164,6 +172,7 @@ function drawFocal(ctx: CanvasRenderingContext2D, field: ConstellationField, now
 | `warpSettled` | `warpSettled(): boolean` | `true` when the warp spring has arrived on its target, or when no warp is active. A consumer can poll it to drive a “warping…” indicator. |
 | `pinNode` | `pinNode(idx: number): void` | imperatively re-point the pinned node (G1) — `idx` is HELD by every step pass; `idx < 0` clears the pin. Re-anchors the `pinnedDrift` on its next leg |
 | `holdWellAt` / `releaseWell` | `(x, y) => boolean` / `() => void` | imperatively arm/release the gravity-well at a canvas-local point (the test/debug seam; no-op when `gravityWell` is off) |
+| `pause` / `resume` | `() => void` | hold the field still where it is, and run it on from there. A held field still repaints a change of colour or size, and finishes a change of `count`, `seed`, `link` or `opacityCeiling` it was easing in. `resume` does not thaw a `freeze` |
 
 ### `ConstellationField`
 
