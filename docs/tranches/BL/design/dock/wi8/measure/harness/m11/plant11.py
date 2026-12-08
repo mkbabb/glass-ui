@@ -83,6 +83,12 @@ add("hc3-font", "RU-218 plant (hard cell 3): the stale-box read removed; on the 
 add("ru195-contains", "RU-195 plant: pressIsInside by contains(target) again, in place of the composed path",
     [(D + "composables/useDockState.ts", "        return !!root && e.composedPath().includes(root);", "        return !!root && e.target instanceof Node && root.contains(e.target);")])
 
+# H5 (RU-207's cause read): which condition sends w-flow's indicator down the landing path, written to a page array
+# (window.__indic: each landing's three flags and its time). A diagnostic: no behaviour changes.
+add("diag-indic", "H5 diagnostic: the indicator's landing conditions (!placed, !inView, landing) recorded on window.__indic",
+    [("src/composables/motion/morph/useSelectionIndicator.ts", "        if (!placed || !inView || landing) {\n",
+      "        if (!placed || !inView || landing) {\n            ((globalThis as unknown as { __indic?: unknown[] }).__indic ??= []).push({ t: performance.now(), notPlaced: !placed, notInView: !inView, landing });\n")])
+
 if __name__ == "__main__":
     tree, name, act = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "list")
     if act == "list" or name == "-":

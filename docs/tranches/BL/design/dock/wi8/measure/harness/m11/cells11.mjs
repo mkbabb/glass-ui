@@ -19,6 +19,10 @@
 //          trace of the run (devtools.timeline): every Layout event with a stack (a layout script forced), counted with
 //          its top frame's script and position, and those in the dock's own code (a chunk whose name holds "dock" or
 //          "Dock") counted apart. The tip carries the at-rest resize sync, RU-194's plant state.
+//   writes RU-241 item 90: w-pill opened by a hover, then folded by a press outside: every style write the page makes
+//          (CSSStyleDeclaration's setProperty and the property setters the carrier uses, wrapped by an init script)
+//          counted from the press to 1 s after, and those whose value equals the value already there counted apart,
+//          by property; and the same for 600 ms at rest after (a parked loop writes nothing).
 //   vpane  RU-228: w-vpane (a vertical dock whose open face holds an 80 px pane centred on its cross axis), opened by a
 //          hover and folded by a press outside, at 1440: per frame the pane's cross start (its left) and its block
 //          start while it shows (opacity over 0.1); its move in the fold's first frame (bound 0.5 px; a position clause).
@@ -58,7 +62,7 @@ const pw = require("playwright");
 const a = process.argv.slice(2);
 const [port, tag] = a;
 const engine = a.includes("--engine") ? a[a.indexOf("--engine") + 1] : "chromium";
-const only = a.includes("--only") ? a[a.indexOf("--only") + 1].split(",") : ["conc", "glyph", "o427", "rail", "xfout", "ringd", "hc1", "hasym", "indic", "gregg", "toolbar", "vpane"];
+const only = a.includes("--only") ? a[a.indexOf("--only") + 1].split(",") : ["conc", "glyph", "o427", "rail", "xfout", "ringd", "hc1", "hasym", "indic", "gregg", "toolbar", "vpane", "writes"];
 const extra = a.includes("--q") ? a[a.indexOf("--q") + 1] : "";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const U = (c, x = "") => `http://127.0.0.1:${port}/?c=dock-wi8&cell=${c}${x}${extra}`;
@@ -437,6 +441,33 @@ try {
             const ok = first !== null && first <= 0.5;
             out.vpane = { frames: fr.length, morphAt: i0, firstMove: first, crossDriftWhileShown: drift, ok };
             log(`vpane w-vpane fold: the pane's cross start moves ${first} px in the fold's first frame (bound 0.5); across the frames it shows it spans ${drift} px -> ${ok ? "pass" : "FAIL"}`);
+        } finally { await c.close(); }
+    }
+    if (only.includes("writes")) {
+        const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "light" });
+        await c.addInitScript(() => {
+            const W = (window.__w = { on: false, all: 0, same: 0, by: {} });
+            const note = (decl, n, v) => { if (!W.on) return; W.all++; let old = ""; try { old = decl.getPropertyValue(n); } catch {} if (String(old).trim() === String(v ?? "").trim()) { W.same++; W.by[n] = (W.by[n] || 0) + 1; } };
+            const P = CSSStyleDeclaration.prototype;
+            const sp = P.setProperty;
+            P.setProperty = function (n, v, pr) { note(this, n, v); return sp.call(this, n, v, pr); };
+            const kebab = (k) => k.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
+            for (const k of ["translate", "opacity", "clipPath", "inset", "insetInlineStart", "left", "top", "width", "height", "scale", "transform", "borderRadius", "marginBlockEnd", "visibility"]) {
+                let o = P, d = null; while (o && !(d = Object.getOwnPropertyDescriptor(o, k))) o = Object.getPrototypeOf(o);
+                if (!d || !d.set) continue;
+                Object.defineProperty(o, k, { configurable: true, enumerable: d.enumerable, get: d.get, set(v) { note(this, kebab(k), v); d.set.call(this, v); } });
+            }
+        });
+        const p = await c.newPage();
+        try {
+            const sel = "[data-testid=w-pill]";
+            await load(p, U("w-pill"), sel);
+            await openByHover(p, sel);
+            const run = async (fn, ms) => { await p.evaluate(() => { Object.assign(window.__w, { on: true, all: 0, same: 0, by: {} }); }); await fn(); await sleep(ms); return p.evaluate(() => { window.__w.on = false; return { all: window.__w.all, same: window.__w.same, by: window.__w.by }; }); };
+            const fold = await run(() => p.mouse.click(4, 890), 1000);
+            const rest = await run(async () => {}, 600);
+            out.writes = { fold, rest };
+            log(`writes w-pill fold: ${fold.all} style writes in the fold's first second, ${fold.same} of them the value already there (${JSON.stringify(fold.by)}); at rest after it ${rest.all} writes, ${rest.same} unchanged`);
         } finally { await c.close(); }
     }
 } finally {
