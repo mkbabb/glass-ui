@@ -25,7 +25,7 @@ export const semanticTokens = {
     type: [
         "--font-stack-text", "--font-stack-display", "--font-stack-mono",
         "--type-body", "--type-subheading", "--type-heading", "--type-title",
-        "--type-display-1",
+        "--type-card-title", "--type-display-1",
     ],
     space: [
         "--ui-scale", "--control-h-sm", "--control-h-md", "--control-h-lg",

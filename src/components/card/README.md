@@ -17,3 +17,8 @@ The default plate (`glass-resting`, like `glass-wash`, `glass-quiet` and `glass-
 box, and leaves the Card's own border, `border-image` and shadow unclipped. So a frame drawn
 by `border-image-outset` on the Card itself draws outward, and one drawn by a child is cut
 at the Card's edge. The `floating` and `overlay` plates do not clip.
+
+## The title's size
+
+`CardTitle` reads `--type-card-title`, √φ above the body (`calc(var(--type-body) * 1.272)`,
+about 24 px at 1440). Set it on `:root` for every Card, or on one Card for its title alone.
