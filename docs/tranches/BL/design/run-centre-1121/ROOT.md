@@ -1,10 +1,229 @@
 # ROOT: the dock run's centring for 11.2.x, build seat
 
 Seat `claude-opus-5-5` (Opus), 2026-12-07, by this Mac's clock: round 1 from the lane's launch at
-11:45 to 13:14, round 2 from 14:05 to 17:29, round 3 from 18:26 to 18:54. Nothing was
-committed, staged or changed on any branch of the repository or of a release worktree. Everything
-written is under `docs/tranches/BL/design/run-centre-1121/`, except one line per deleted build in
-`~/.dev-logs/disk-reclaim/DELETED.tsv`.
+11:45 to 13:14, round 2 from 14:05 to 17:29, round 3 from 18:26 to 18:54, round 4 from 19:32 to
+20:09. Nothing was committed, staged or changed on any branch of the repository or of a release
+worktree. Everything written is under `docs/tranches/BL/design/run-centre-1121/`, except one line
+per deleted build in `~/.dev-logs/disk-reclaim/DELETED.tsv`.
+
+## Round 4
+
+The critique's third round (`critique.md`, Round 3) blocked on two items: the first is cured in
+the row, the second in `SITES.md` and in this file. glass-ui 11.2.1 is published (tag `v11.2.1` on
+`fd26daf23`), so the row goes to 11.2.2, stacked on `fd26daf23`. It is cut again (below).
+
+1. **A mouse press held on a seat the run cuts chose nothing.**
+   - Root, as the critic read it: the engine focuses a pressed seat at `mousedown`, and
+     `onActivate` reached on that `focusin`, so the glide started while the button was down.
+     Within 80 to 120 ms the seat had left the pointer, and the `click` went to the run.
+   - Cure (`r4-1`, `useDockRun.ts`): `onActivate` returns on a `focusin` whose target the engine
+     does not mark `:focus-visible`. A pointer's focus reaches for nothing. The press's own
+     `click`, which the same capture listener already hears once the button lifts, does the
+     reach, as a tap's click does. A key's focus is visible and reaches as before, with its
+     ring. The click's reach and the `aria-current` move that follows it target the same seat,
+     and `reach` returns at `glideSeat === seat`, as before. The file's header and
+     `onActivate`'s comment say so, with no id.
+   - What else the guard changes:
+     - A script's `focus()` that the engine does not mark visible (after a mouse press, by both
+       engines' rules) no longer brings a cut seat into view. One that follows a key does.
+     - `moveTo` reaches before it focuses, so a key move is unchanged.
+     - A press announced its seat twice (on the focus and on the click); it now announces it
+       once.
+   - Browser test (new): `tests/components/custom/dock/run-press.browser.test.ts`, with
+     `run-press.fixture.ts`.
+     - The page: run.css's source bytes on a bare open run of seven link seats in a 167 px
+       port (a 390 px phone's), `aria-current` on the fourth, with the measure's readings.
+       `useDockRun` is mounted on it from a Vite build in memory, as
+       `trigger-press.browser.test.ts` builds its fixture.
+     - The press case, under full motion and under Reduce Motion (the dock row's tokens on
+       `:root`): the mouse goes down on the visible part of the first seat the port cuts at
+       its far end, waits 120 ms, and goes up. The run must hold still while the button is
+       down, the click must land on that seat (the page's handler moves `aria-current` to
+       it), and the seat must end within 1 px of the port's centre.
+     - The key case: the run is scrolled to rest its first seat in the middle, so the open
+       seat (the Tab stop) is out of the port, and Tab is pressed from a button before the
+       run. The open seat takes focus and must end within 1 px of the centre.
+   - Cells, in `tools/r4/`:
+     - `probe4.mjs` is the critic's `critic3.mjs` on the critic's page
+       (`tools/critic-r3/page`), built over `base3` (11.2.1), `row-r3` (round 3's row) and
+       `r4-1` in this tree (`build.sh`, into `trees/c1/c4page-dist-<ref>`). Its `hold` scene
+       runs for 80 and 120 ms in turn, timed from the down to the run's first move, and
+       `press` (a `mouse.click`) runs beside it. Each runs in the document and in a shadow
+       root.
+     - `runs.sh` runs one engine's batch in one guarded call: the cells on the three refs at
+       `light-390-fine-full`, `light-390-fine-reduce`, `dark-1440-fine-full` and
+       `dark-1440-fine-reduce`; the three browser tests on `r4-1`; and `run-press` with
+       `useDockRun.ts` taken back to round 3's row, for its red.
+     - `sum4.py` gives the verdicts. A hold cell is GREEN when the pressed seat becomes current
+       and the run did not move before the up; on a row with the centring the pressed seat
+       must also end within 1 px of the centre, and under Reduce Motion no frame may carry
+       more than half the travel.
+   - **Red on round 3's row, green on the cure, in both engines.** Each `hold` cell below is four
+     cells: held 80 and 120 ms, in the document and in a shadow root. "Moved by the up" is how far
+     the run travelled before the button lifted.
+
+     | engine, width, motion | 11.2.1 (`base3`) | round 3's row | the cure (`r4-1`) |
+     | --- | --- | --- | --- |
+     | Chromium 390, full and Reduce Motion | no cut seat to press (a neighbour shows 1.5 px) | 8 of 8 RED: moved 43 to 80 px by the up, the click on the run, page 1 stays current | 8 of 8 GREEN: moved 0 px by the up, the first move 23 to 36 ms after it, the pressed seat current and ends within 0.36 px |
+     | Chromium 1440, full motion | 4 of 4 selected; the run moved 28 to 68 px by the up | 4 of 4 RED: moved 325 to 484 px, click on the run | 4 of 4 GREEN: 0 px by the up, first move 20 to 39 ms after, ends within 0.45 px |
+     | Chromium 1440, Reduce Motion | 4 of 4 selected; moved 56 to 89 px | 4 of 4 RED: moved 390 to 630 px | 4 of 4 GREEN: 0 px, first move 28 to 37 ms after, ends within 0.45 px, largest frame 20 % of the travel |
+     | WebKit 390, full and Reduce Motion | no cut seat to press | 8 of 8 RED: moved 40 to 81 px | 8 of 8 GREEN: 0 px, first move 27 to 39 ms after, ends within 0.36 px |
+     | WebKit 1440, full motion | 4 of 4 selected; moved 46 to 70 px | 4 of 4 RED: moved 360 to 506 px | 4 of 4 GREEN: 0 px, first move 16 to 35 ms after, ends at 0 px |
+     | WebKit 1440, Reduce Motion | 4 of 4 selected; moved 91 px in one frame | 4 of 4 RED: moved 433 to 638 px | 4 of 4 GREEN: 0 px, first move 34 to 46 ms after, ends at 0 px, largest frame 18 % |
+
+     - On 11.2.1 the press also reaches on its focus, so the run moves before the up there too;
+       the seat it cut was the run's last, whose rest was a short way off, so it stayed under
+       the pointer. The cure moves nothing until the up.
+     - The `press` cells (a `mouse.click`, down and up in one task): the pressed seat current and
+       centred within 0.45 px on round 3's row and on the cure, 8 of 8 each in each engine; on
+       11.2.1 current and at the run's end (no centring), 4 of 4 at 1440, none cut at 390.
+     - Under Reduce Motion the cure's glide runs 111 to 134 ms in Chromium and 146 to 160 ms in
+       WebKit, from the frame before the first move to the last; the largest frame is 20 % of the
+       travel or less.
+     - No page error in any cell. Readings: `readings/r4/{chromium,webkit}-probe4.json`, verdicts
+       in `*-probe4-summary.txt`, batch logs `runs-{chromium,webkit}.log`.
+2. **The Home Assistant note was wrong about `reachOf()` and about the arrows.**
+   - The house's `tests/frontend/unit/tiles/climate_r11_look.test.ts` imports `reachOf` (line
+     12), and its block "the dock's run on a phone (O23)" (lines 95 to 110) holds three cases.
+     Read again at `apx/ui-r17`'s head, `573d3bef9` (19:16, a render witness and a release
+     build over `5fffc69bb`, with no change under `frontend/src` or `tests`). No other file
+     imports it; the witness app `tests/frontend/e2e/witness/r11/u7/dock_app.ts` has a
+     `reach()` of its own.
+   - SITES's step 2 now deletes that block, its import and the header's words about the dock's
+     run with the function, and says why. What a missing import does there was read on the
+     house's own vitest (5.0.5, its installed binary run on two scratch files in this seat's
+     scratchpad, nothing written in the house): a case that calls the missing function fails on
+     "is not a function", and a case in the same file that does not call it passes. So the three
+     `reachOf` cases fail and fail the file; the climate cases do not, where the critique says
+     every case fails. The house's `typecheck` covers `frontend/src` and not `tests`, so it
+     would not catch the import. The note's description of the house drops "No test reads
+     `reachOf()`".
+   - The keys line: the house's arrows are glass's own roving, and `holdStop` in
+     `dock_keys.ts` only moves the Tab stop after glass's move. So each arrow onto a page seat
+     is a key move, and where the run scrolls it brings that seat to the middle, in view or
+     not; an arrow onto a face or the gear moves nothing in the run.
+   - Round 3's line below ("`reachOf()` has no test to delete") is corrected in place.
+
+The critique's notes, taken:
+- **The reduced clock.** The run eases on `--spring-dock-exit-duration`, held to at most
+  150 ms: `clamp(0.12s, settle × 0.293, 0.25s)`, about 126 ms in glass's sheet, and 120 ms in
+  Home Assistant, whose motion bridge sets `--spring-dock-settle: 0s` under Reduce Motion
+  (`frontend/src/styles/motion/tokens.css`, line 71). The row's message, LANDING (the
+  CHANGELOG lines, the `useDockRun.ts` bullet, the 11.3.0 item), SITES's list and the atlas and
+  Home Assistant notes now say "about 125 ms, at most 150 ms" or the house's 120 ms.
+- **The invitation** was read again at `refine` `b493901` (18:59). `d933f15` (18:54) moved day
+  and night and the song into glass's `#capsule` and took the second separator out; Home and its
+  separator are still the run's first two children. The dock is still `run="plain"` with its
+  reel, `centre()` at line 204 and `draw()` at 212, so the note's main line holds; its
+  description and step 4 now match. Its all-JS cap is 212.4 KB gzipped with 212.29 KB used, so
+  the note says that the bump needs the cap raised by about 1.8 KB, or a cut that size.
+- **LANDING's CHANGELOG** now lays the lines out under a new `## 11.2.2 — 2026-12-07` section
+  above 11.2.1's, in 11.2.1's own layout.
+- **Stacking with 11.3.0.** LANDING says that the boot-graph and ratchet rebinds are taken by
+  whichever of this row and the 11.3.0 API lane lands second, measured again then, and that the
+  API lane's dock README hunk applies with an offset.
+- **WebKit's 1 px flicker at a morph's end** is booked for 11.3.0 (LANDING). The one-line
+  candidate, the hold's threshold from `>= 0.5` to `>= 1`, was read in WebKit (below): the dip
+  comes back on the variant as on the cure, so the threshold is not its cure, and the row keeps
+  `>= 0.5`.
+- **The finger that moved the run while `aria-current` moved** keeps its rest, as ruled in
+  round 2.
+
+### The base and the tree, round 4
+
+- **Base:** `release/11.2.1` in `/Users/mkbabb/Programming/.glass-release-1121` read `fd26daf23`
+  (`v11.2.1`) at 19:33, local and on the remote; no `release/11.2.2` or `v11.2.2` exists on the
+  remote, and npm's `latest` read 11.2.1 at 19:45.
+- **Branch `r4`** in `trees/c1`, from `r3-2`: `r4-1` (`93d8ef8`), the `onActivate` guard, the
+  header's line and the new browser test and fixture; `r4-2` (`3607975`), the test's wait for the
+  glide to settle, 1.3 s where it was 1 s, as the critic's cells wait; `r4-3` (`f18333c`), the
+  header's paragraph rewrapped to the file's width. `r4-2` and `r4-3` change no code (`r4-3`'s
+  `src` differs from `r4-1`'s in comment lines alone), so the page built over `r4-1` and the
+  units read on it stand for `r4-3`.
+- **The row:** `row-r4` (`c01e94e`) on branch `rows4` from `base3`, one commit holding `r4-3`'s
+  `src` and `tests`, message `tools/r4/msg-01.txt`, cut by `tools/r4/cut4.sh` into
+  `rows/01-run-centre.patch` (sha256
+  `92ed1bcf9e7fa1b3b34cc989ee3d7bdaa85bed7e1bd0afb67a5d5d3319d35aba`); `cure.patch` is
+  `git diff base3 r4-3 -- src tests` (sha256
+  `1e56b51017c6ff0a8e159d775b8749b56419779f1739af0014bd19588e291bf1`). 17 files, 1,363 lines
+  added and 168 removed. `base3`'s `src` and `tests` trees are `fd26daf23`'s (`0ccc47fb0` and
+  `30c0f92ee` in both repositories), and both patches apply on `base3` on a scratch index in
+  the lane tree, each giving tree `4f7eab5b6`, `row-r4`'s. This round wrote nothing in the
+  release worktree's repository.
+
+### Readings, round 4
+
+- **Units** (`readings/r4/unit-r4-1.log`, guarded light vitest, `--maxWorkers=2`): the dock
+  suite and the dock style tests, 47 files, 462 passed, 1 expected fail, 1 skipped, so no unit
+  test leans on a pointer's focus reaching.
+- **Types:** `vue-tsc --noEmit -p tsconfig.src.json` clean on `r4-1`
+  (`readings/r4/typecheck-r4-1.log`). `-p tsconfig.test.json`, which takes the new test and
+  fixture, reports two errors, both in `FourierField.smoke.test.ts`: the package's own
+  `@mkbabb/glass-ui/fourier-math` export resolves to a `dist/` this tree has not built. None is
+  in the row's files.
+- **The disk flag.** At 19:34 the guard refused this round's first browser run: free space had
+  fallen to 31 GB and `~/.claude/guard/DISK-LOW` was set (it clears above 60 GB). The run was not
+  retried. The units, the types, the row's cut and the records went on under light runs, and one
+  wait for the flag (at most 25 minutes, no run attempted inside it) ended at 19:54:37, when the
+  flag cleared at 73 GB free. The batches then ran once each.
+- **Browser tests** (`readings/r4/browser-*.log`), each in Chromium 149.0.7827.55 and Playwright
+  WebKit 26.5 (WebKit under `guarded --exclusive webkit`, 19:54:58 to 19:58:57; Chromium 19:59:15
+  to 20:02:48):
+  - `run-press.browser.test.ts` on the cure: 4 of 4 in each engine. With `useDockRun.ts` taken
+    back to round 3's row: 2 of 4 fail in each engine, both press cases ("the run holds still
+    while the button is down: expected 56 (WebKit) and 62 (Chromium) to be less than or equal to
+    0.5", and 75 and 76 under Reduce Motion); the two key cases pass, as a key's focus reached
+    there too.
+  - `run-centre.browser.test.ts` 23 of 23 and `exit-clock.browser.test.ts` 4 of 4 on the cure,
+    in each engine.
+- **The morph's end in WebKit** (`tools/r4/open4.mjs`, `readings/r4/webkit-open4.json`, dips by
+  `tools/r4/dips.py` in `webkit-open4-dips.txt`, 20:04 to 20:05): the dock mounted folded with
+  page 1, the middle page, page 5 or the last current, opened, each twice, at
+  `dark-390-coarse-full`, `light-390-fine-full` and `dark-1440-fine-full`, on the cure and on
+  `r4f-1` (the cure with the hold's threshold `>= 1`). The 1 px dip comes back in one cell only,
+  `dark-390-coarse-full` `open-5`, where the seat's centre sits half a pixel off: on the cure in
+  2 of 2 runs (166, 165, 165, 166 from frame 16; from frame 18), and on the variant in 2 of 2
+  (one frame from frame 19; two from frame 16). The hold's threshold is not its cure, so it goes
+  to 11.3.0 with this reading (LANDING). Every other cell rests without a dip, the seat within
+  0.5 px.
+- **Bytes** (`tools/r4/bytes4.sh r4-3`, round 3's script writing to `readings/r4/bytes/`, run
+  once the disk flag cleared, 20:06 to 20:07; the builds deleted after):
+
+  | reading | 11.2.1 (`base2`, round 2) | round 3's row (`r3-2`) | round 4's row (`r4-3`) |
+  | --- | --- | --- | --- |
+  | `dist/dock.js` minified | 75,537 B | 80,785 B | 80,822 B (+5,285 over 11.2.1) |
+  | the same, gzipped | 25,296 B | 27,143 B | 27,150 B (+1,854) |
+  | the dock's CSS, gzipped | 9,255 B | 9,422 B | 9,422 B (+167) |
+  | `npm pack` unpacked | 3,274,331 B | 3,283,862 B | 3,283,910 B (+9,579) |
+  | the demo's eager graph | 507,706 B (part three's reading) | 513,264 B | 513,301 B |
+
+  - Round 4 adds 37 B minified and 7 B gzipped to the dock's script, the `onActivate` guard.
+    The same 37 B read in the module alone (`tools/r4/module-bytes.mjs`, rolldown's oxc in
+    memory, `readings/r4/module-bytes.tsv`), taken while the flag refused the build.
+  - On the row the package check refuses the ratchet (3,283,910 over 3,274,331) and the boot
+    graph fails its 496 KiB ceiling (513,301 B over 507,904), as on round 3's row: both are the
+    landing's rebinds (LANDING). 502 KiB (514,048 B) holds the graph with 747 B to spare.
+  - The public-surface spec holds, 100 of 100: no export, type or entry changes.
+
+### What remains on disk, round 4
+
+Read at 20:09. `rm -rf` on a lane tree is refused here (tried once this round on `trees/k2`, at
+the orchestrator's ask; the permission check refused it), so the trees stay for the orchestrator's
+sweep:
+- **`trees/c1`** (31 MB, of it `.git` about 13 MB): the lane tree, on branch `r4` at `r4-3`, with
+  tags `r4-1` to `r4-3`, `row-r4` and `r4f-1` beside the earlier ones, and branches `rows4` and
+  `r4f` added. Its `node_modules` is a symlink to the main checkout's: unlink it before deleting
+  the tree. No build output is left in it.
+- **`trees/k2`** (29 MB): the round-3 critic's tree (an archive of `fd26daf23` without `docs/`,
+  its own `.git`, no `node_modules` link and no build output). Its critique says it can go whole.
+- **`tools/r4/`**: `build.sh`, `probe4.mjs`, `sum4.py`, `runs.sh`, `open4.mjs`, `dips.py`,
+  `cut4.sh`, `bytes4.sh`, `module-bytes.mjs` and `msg-01.txt`.
+- **`readings/r4/`** (about 0.3 MB): every log, cell, summary and byte reading cited above.
+- **Deleted this round**, each a line in `~/.dev-logs/disk-reclaim/DELETED.tsv`, each removed
+  with `git -C trees/c1 clean -fdxq` scoped to its path: the round-4 page built over `base3`,
+  `row-r3`, `r4-1` and `r4f-1`, its copied sources, and the library and demo builds of `r4-3`,
+  about 11 MB in all.
+- No probe, server or browser of this seat is left running.
 
 ## Round 3
 
@@ -79,7 +298,10 @@ The critique's notes, taken:
   18:26), which pins glass-ui 11.2.1 and moved the faces and the gear into `#capsule`: the bump is
   from 11.2.1; the house's own measure says its run scrolls only from 600 px with more than three
   residents; its seats are one pitch under 1104 px (`--dock-open-pitches: 1`) and as long as their
-  words from there, so the open-seat limit never reaches them; `reachOf()` has no test to delete.
+  words from there, so the open-seat limit never reaches them. ~~`reachOf()` has no test to
+  delete~~: corrected in round 4. `tests/frontend/unit/tiles/climate_r11_look.test.ts` imports it
+  (line 12) and reads it in three cases (lines 95 to 110), and the note's step 2 now deletes that
+  block and the import with the function.
   The note says the run's Reduce Motion clock is read in the dock's shadow root, which the house's
   `:root,:host` pairing already serves.
 - **A finger that moved the run while `aria-current` moved** keeps its rest and the centring is
@@ -525,7 +747,8 @@ Round 3 adds 247 B to the minified dock script (162 gzipped), 658 B to the packa
 ## Rulings
 
 - **Reduce Motion.** The run eases to the centre over the run's reduced clock
-  (`--spring-dock-exit-duration` held to 150 ms, on `--exit-curve`), as its exchange does under
+  (`--spring-dock-exit-duration`, about 126 ms in glass's sheet and held to at most 150 ms, on
+  `--exit-curve`), as its exchange does under
   Reduce Motion: no frame carries the whole move. The clock is read in the run's own tree (round
   3): the shadow root that holds the run, or the document's body. Where it does not resolve
   there, the move lands in one frame and the dock warns once in the console. A run that was

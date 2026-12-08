@@ -384,3 +384,172 @@ Critic: `claude-opus-5-5` (Opus), independent of the build seat. Written 2026-12
   - `tools/critic-r3/`: the page, `build.sh`, `critic3.mjs`, `runs.sh` and `sum.py`.
   - `readings/critic-r3/`: every log, cell and summary cited above.
 - **Left untouched:** `trees/c1`, the build seat's tree. No probe, server or browser of mine is left running.
+
+
+## Round 4
+
+Critic: `claude-opus-5-5` (Opus), independent of the build seat. Written 2026-12-07 from 20:09 to 20:55 EST by this Mac's clock. I read:
+- ROOT.md: round 4 in full, and the lines it corrects in round 3.
+- LANDING.md and SITES.md in full.
+- `rows/01-run-centre.patch`'s message, and `cure.patch` in full: round 4's one `src` change and its two new test files line by line, the rest against round 3's critique, which read them whole.
+- The cured `useDockRun.ts` whole.
+
+Consumers were read with `git show`, `git grep` and `git log` only. Nothing was committed, staged or changed on any branch, in a release worktree or in a consumer. Everything I wrote is under this folder (`tools/critic-r4/`, `readings/critic-r4/` and this section), plus six lines in `~/.dev-logs/disk-reclaim/DELETED.tsv`.
+
+**Verdict: holds after fixes.** Round 3's two items are cured:
+- A mouse press held 80 or 120 ms on a seat the run cuts now chooses that seat, and the run holds still until the button lifts. This holds in 32 of 32 cells, where round 3's row failed all 32.
+- The Home Assistant note now deletes the test block too.
+
+The cure's own edges hold but one. Two items block:
+- **Behaviour.** A mouse press held on a seat while the run is still gliding misses the seat, in Chromium and in Playwright WebKit. The glide can come from a press on a far seat or from the page's own `aria-current` move. At 150 and 200 ms into the glide it misses in 8 of 8 cells; 11.2.1 chooses the seat in 32 of 32 in the same scene.
+- **Record.** ROOT and LANDING say the `run-press` key case reads a key's focus reaching. It passes with every focusin's reach taken out, in both engines.
+
+### Base and tree
+
+- **Base.** `release/11.2.1` in `~/Programming/.glass-release-1121` read `fd26daf23` (`v11.2.1`, tagged 17:20) at 20:10, local and on the remote. No `release/11.2.2` or `v11.2.2` is on the remote, and npm's `latest` read 11.2.1 by 20:19.
+- **Tree.** I reused `trees/k2`, the critic tree of rounds 2 and 3.
+  - `base-br`'s `src`, `tests`, `demo`, `scripts` and `package.json` hash the same as `fd26daf23`'s.
+  - Branch `r4` from `base-br` holds `git am` of the round-4 row, tagged `row4`. It applies cleanly.
+  - Its `src` and `tests` trees (`2dcf2d4c6`, `8bba95088`) are the build seat's `row-r4`'s. `git diff base-br row4 -- src tests` equals `cure.patch`, `index` lines aside, and both patches' sha256 match ROOT's.
+- **What round 4 changes.** Against round 3's row (branch `r3`), round 4 changes one `src` file, `useDockRun.ts`: the `onActivate` guard and two comments. It adds `run-press.browser.test.ts` and its fixture. Round 3's readings stand for every other line.
+- **Witness page.** Round 3's (`tools/critic-r3/page`), built over `base-br` (11.2.1), `r3` (round 3's row) and `row4` by `tools/critic-r3/build.sh`.
+  - `tools/critic-r4/critic4.mjs` holds the edge cells. `runs.sh` and `pressglide.sh` run one engine's batch inside one guarded call. `sumhold.py` and `sumedges.py` give the lines quoted here.
+- **Engines.**
+  - Chromium 149.0.7827.55 (Playwright's headless shell): 20:27 to 20:34, then 20:35 to 20:52.
+  - Playwright WebKit 26.5, under `guarded --exclusive webkit`: 20:19 to 20:27, then 20:46 to 20:49, after a ten-minute wait for the lock.
+
+### Round 3's items
+
+1. **A held mouse press on a cut seat: cured.** The `hold` scene (round 3's `critic3.mjs`, unchanged, `HOLD_MS` 80 and 120) ran at 390 and 1440, full motion and Reduce Motion, in the document and in a shadow root (`{chromium,webkit}-hold{80,120}.json`). Each row below is 8 cells. "Moved by the up" is how far the run travelled before the button lifted.
+
+   | engine, width | 11.2.1 | round 3's row | round 4's row |
+   | --- | --- | --- | --- |
+   | Chromium 390 | no cut seat to press | 8 of 8 RED: moved 42 to 80 px, the click on the run | 8 of 8 GREEN: moved 0 px, the pressed seat current, ends within 0.36 px |
+   | Chromium 1440 | 8 of 8 select the seat (moved 31 to 89 px) | 8 of 8 RED: moved 321 to 618 px | 8 of 8 GREEN: moved 0 px, ends within 0.45 px |
+   | WebKit 390 | no cut seat to press | 8 of 8 RED: moved 46 to 81 px | 8 of 8 GREEN: moved 0 px, ends within 0.36 px |
+   | WebKit 1440 | 8 of 8 select the seat (moved 42 to 91 px) | 8 of 8 RED: moved 308 to 619 px | 8 of 8 GREEN: moved 0 px, ends at 0 px |
+
+   - `run-press` on the row: 4 of 4 in each engine.
+   - With round 3's `useDockRun.ts`, its two press cases fail in each engine. The run moved 61 and 76 px before the up in Chromium, and 56 and 70 px in WebKit.
+2. **The Home Assistant note: cured.**
+   - SITES's step 2 now deletes the `reachOf` import (line 12) and the block "the dock's run on a phone (O23)" (lines 95 to 110).
+   - The keys line says that each arrow onto a page seat is a key move, which brings the seat to the middle.
+   - ROOT's round-3 line is struck in place.
+   - Read again at `apx/ui-r17`'s head, now `dc43d1ccc` (20:17). The two commits since `573d3bef9` change nothing under `frontend/src` or `tests`, and the lines stand where SITES puts them.
+
+### What holds
+
+- **Units.** Guarded light vitest, `--maxWorkers=2`, on `row4`, with the dock suite and the dock style tests (`unit-row4.log`): 47 files, 462 passed, 1 expected fail, 1 skipped, as LANDING says. No `[GlassDock]` warning appears.
+- **Types.** `vue-tsc --noEmit -p tsconfig.src.json` is clean on `row4`.
+- **Browser tests** on `row4`, in each engine: `run-centre` 23 of 23, `exit-clock` 4 of 4.
+- **Bytes.** The library build of `row4` (`bytes-row4.tsv`) reads each figure ROOT gives for round 4:
+  - `dist/dock.js`: 80,822 B minified, 27,150 B gzipped.
+  - The dock's CSS: 9,422 B gzipped.
+  - `npm pack`: 3,283,910 B unpacked.
+- **Stacking.** The 11.3.0 API lane's `cure.patch` (sha256 `0afc01cf8bb3d1b5…`, 19:50) applies on `row4` on a scratch index with one offset: the dock README hunk, 12 lines down, as LANDING says.
+- **The version and the CHANGELOG.** The four struck comments carry `[2026-12-07 · 11.2.2]` (three in `run.css`, one in `touch-floor.css`). The new section's layout matches 11.2.1's.
+- **The register lint** finds nothing in LANDING, SITES, ROOT or the row's added `src` lines.
+- **The cure's edges.** Each was read on 11.2.1 and the row, in both engines, at 390 and 1440, unless the line says otherwise (`{chromium,webkit}-edges-{full,reduce}.json`, `*-pressglide*.json`, `webkit-wiggle.json`):
+  - **A key's focus still reaches.**
+    - The scenes: Tab from Home onto the current seat, which the run cuts after the reader wheeled the run to its start; and Shift+Tab from the song. Both ran in the document and in a shadow root.
+    - The engine marks the focusin visible in both engines, so the guard lets it through.
+    - The row ends with the seat centred within 0.5 px in every cell. In WebKit the run's own glide carries it there; how Chromium gets there is in Notes.
+    - A script's focus that the engine marks visible (no interaction before it) glides the seat to the middle in both engines: 83 px at 390, 643 to 646 px at 1440.
+  - **A press that drags.**
+    - With a 40 px drag, a link drag starts and nothing is chosen, on both refs in both engines. The row moves nothing while the button is down; 11.2.1 moved the run 70 px.
+    - With a 3 px wiggle, Chromium starts a link drag on both refs. In WebKit, a wiggle toward the seat's middle chooses the seat on both refs, and the row then centres it.
+    - No press left a text selection.
+  - **A finger's long press** (Chromium only, a CDP touch held 700 ms, beside a 60 ms tap, 390 coarse).
+    - On both refs the run holds still while the finger is down, and the lift's click chooses the seat.
+    - The row then centres it: 29 px in 214 to 225 ms.
+    - Playwright gives WebKit no trusted touch held longer than a tap, so the WebKit long press is unread.
+  - **A press on a seat already centred.**
+    - Held 120 ms on the current seat, the run moves 0 px on the row and the click lands, in full motion and under Reduce Motion.
+    - Held on a whole neighbour at 1440, the run holds still and the click chooses the seat. The run then glides 106 px to centre it: 266 ms in WebKit and 444 ms in Chromium, 120 to 145 ms under Reduce Motion.
+  - **The capsule.**
+    - The boxes of Home, day and night, the song, the capsule and the dock are equal to 11.2.1's at 390 and 1440, in both engines.
+    - Presses held 120 ms on the song and on day and night move the run 0 px on both refs.
+    - ArrowRight from the last page into the capsule moves nothing.
+    - ArrowLeft from the capsule onto a page the run cuts glides: 303 to 305 px at 390 and 1,151 to 1,152 px at 1440. Its largest frame is 7 to 13 % of the travel.
+
+### Blocking
+
+1. **A press held while the run glides misses its seat.**
+   - **The scene** (`pressglide` in `critic4.mjs`, 1440, page 6 current, in the document). A glide begins, from one of two starts:
+     - a click on page 11, five seats along;
+     - the page's own `aria-current` move to page 11 (`window.__setCur`, the brief's carousel path).
+
+     150, 200, 250 or 300 ms later the mouse goes down on page 5. It aims at the middle of the part of page 5 that shows at that moment, is held 120 ms, and lifts.
+   - **The readings**, the same for both starts and in both engines (`{chromium,webkit}-pressglide-{click,cur}.json`):
+
+     | press after | 11.2.1 | the row, full motion | the row, Reduce Motion |
+     | --- | --- | --- | --- |
+     | 150 ms | page 5 chosen | the run moves 63 to 73 px during the hold, the button lifts over page 6, the click goes to the run, page 11 stays current | page 5 chosen: the reduced ease has ended |
+     | 200 ms | page 5 chosen | the run moves 16 to 21 px, the button lifts between seats, the click goes to the run, page 11 stays current | page 5 chosen |
+     | 250 or 300 ms | page 5 chosen | moves 3 px or less, page 5 chosen | page 5 chosen |
+
+     - The row misses 8 of 16 full-motion cells. 11.2.1 chooses page 5 in 32 of 32 cells.
+     - With page 8 as the glide's target (two seats along), the run moved 24 px during the hold, and the 93 px seat was still chosen (Chromium, `chromium-pressglide.json`).
+   - **Root.**
+     - A finger on the run stops a glide where it is (`onTouchStart`) and holds any centring until it lifts. A mouse or pen button does neither.
+     - Round 4's guard keeps the press from starting a glide. A glide already running still carries the held seat away: it may have started from a press on another seat, a key move, the page's carousel or a route change.
+     - 11.2.1 glides only toward a cut seat, to the start anchor, and never when `aria-current` moves, so the scene holds there.
+     - This is round 3's first item with the glide begun elsewhere.
+   - **The claims it contradicts.** Each holds once the cure lands:
+     - the CHANGELOG lines: "so a press held for a moment still chooses the seat under it";
+     - SITES: "so a press held as a hand holds one still chooses the seat under it";
+     - ROOT: "The cure moves nothing until the up".
+   - **The cure, at the root.** A primary button that goes down in the run holds the run as a finger does: a running glide stops where it is, with the snap held, and any centring waits for the lift. The click then reaches as it does now. A press that lifts with no click (a drag off the seat) leaves the run to settle on the nearest seat, as a finger that stopped a glide does.
+   - **The cells.** `pressglide`, both starts, in both engines, full motion: red on the row and green on the cure. `hold` and `run-press` stay green.
+2. **The `run-press` key case does not read a key's focus reaching.**
+   - **What the records say.**
+     - ROOT, round 4: "the two key cases pass, as a key's focus reached there too".
+     - LANDING's 11.3.0 list: "the run's reach on a press and a key's focus (`run-press`, …)".
+   - **The reading.** With `onActivate` returning on every `focusin`, so that no focus reaches at all, `run-press` passes 4 of 4 in each engine (`browser-run-press-{chromium,webkit}-nofocusreach.log`). The open seat is wholly out of the port before the Tab. The engine's own focus scroll and the run's centred snap put it in the middle with or without the run's reach.
+   - **The behaviour holds.** My Tab cells show the row still reaching on a key's focus in WebKit (the glide after the engine's frame, Notes), and on a visible script focus in both engines.
+   - **The fix.** Either way, the line in ROOT and LANDING is corrected:
+     - say what the case reads: a Tab onto a seat the port hides ends in the middle;
+     - or make the case bite: Tab onto a stop seat the port cuts by a few pixels, which no engine scroll moves (my `prog` cells: a seat cut by 2.7 px stays where it was after a focus in both engines), so that only the run's reach can bring it to the middle.
+
+### Notes, not blocking
+
+- **A Tab onto a seat the port hides moves the run in one frame. This is on 11.2.1 too, so it goes to 11.3.0.**
+  - **Chromium.** The run moves in one frame on 11.2.1 (208 to 213 px at 390), on round 3's row and on the row (298 to 1,151 px), with full motion and under Reduce Motion. The engine's focus scroll lands before the run reads the seat, so reach finds it in view.
+  - **WebKit.** The run shows its destination for one frame, returns to where it was, then glides. On 11.2.1 this is 215 px at 390. On the row it is 305 px at 390 and 1,152 px at 1440; 11.2.1's seat there was partly shown, and it glided 65 px.
+  - **The cause.** The engine's scroll lands between the run's reading of where the glide starts and the glide's first frame.
+  - LANDING's 11.3.0 list can carry it, with these cells (`tab`, `tabback`).
+- **A script's focus after a pointer press no longer reaches.** LANDING says so. The readings at 1440:
+  - **Chromium**, `focus()` without `preventScroll`. 11.2.1 glides 89 px. The row leaves seat 7 with 9.1 of 91.7 px showing (23.7 of 88.4 in a shadow root).
+  - **WebKit**, the same call. 11.2.1 shows the destination for a frame, then glides 91 px. On the row the engine's own scroll moves the run 137 px in one frame, and the seat rests whole at the port's edge.
+  - **With `preventScroll`.** 11.2.1 glides in both engines. The row leaves 6.6 to 9.1 px of the seat showing.
+  - **Who focuses a seat from script.**
+    - reka's focus return uses `preventScroll`.
+    - atlas has its `restoreFocus` (`Dock.vue`, line 441) and its glossary and search seats' click handlers.
+    - keyframes.js has `ChromeDock` and `MbabbMenu`.
+    - By SITES's reading none of these docks' runs scrolls, except atlas's rail. atlas's `restoreFocus` returns focus to whatever held it when a menu opened.
+  - The cure in item 1 would let a press wait for its lift without the `:focus-visible` guard, so a script's focus could reach again. Whether it should is 11.3.0's call.
+- **A sliver at the far end.** At 1440 with page 1 current, the first seat the port cuts shows 6.5 px on the row (38 px on 11.2.1). In WebKit a 3 px move toward the port's middle took the pointer off it, and the click went to the run. The same move toward the seat's middle chose it. The peek's width is generic on both versions (run.css, THE PEEK IS GENERIC ON BOTH EDGES).
+- **Consumers read again.**
+  - The invitation's `refine` is now `f310618`, a copy change. `src/parts/SiteDock.vue` and `scripts/check-public.mjs` are unchanged, and the lines SITES cites (204, 212, 386) stand.
+  - Home Assistant: as above.
+  - atlas's `u/o45-atlas` is still `2b08f35`.
+  - The notes hold.
+- **Not re-read this round:** the 1 px WebKit flicker at a morph's end, and the demo's boot graph. The row's `src` is round 3's but for `onActivate`, and the library bytes agree to the byte.
+
+### For the landing
+
+- Item 1's cure and its `pressglide` cells. The CHANGELOG, SITES and ROOT lines then hold as written.
+- Item 2's line in ROOT and LANDING, or a key case that bites.
+
+### What remains on disk
+
+- **Deleted**, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv` and each removed with `git -C trees/k2 clean -fdxq` scoped to its path:
+  - `trees/k2/dist`, 5.3 MB;
+  - the three page builds `k3page-dist-{base-br,r3,row4}`, 1.7 MB;
+  - the copied page sources `k3page`;
+  - the `node_modules` link I made, the link alone.
+- **Remains: `trees/k2`, 30 MB.** It is round 2's tree with branches `r3` and `r4` added (tags `row3` and `row4`), and it holds no build output. Its tracked `node_modules` link is absent from the working tree, as round 3 left it. Nothing outside it points to it, and it can go whole.
+- **Kept:**
+  - `tools/critic-r4/`: `critic4.mjs`, `runs.sh`, `pressglide.sh`, `sumhold.py` and `sumedges.py`.
+  - `readings/critic-r4/`: every log, cell and byte reading cited above.
+- **Left untouched:** `trees/c1`, the build seat's tree. No probe, server or browser of mine is left running.
