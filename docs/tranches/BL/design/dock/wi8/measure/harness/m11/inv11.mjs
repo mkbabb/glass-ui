@@ -127,13 +127,15 @@ async function cellTab(b, label, dist) {
         try {
             const p = await open(c, `n=${o.n}&mount=open&compact=0&cur=1${o.q}`);
             await p.evaluate(() => window.__dock?.keepOpen()); await sleep(400);
-            for (const [k, keys] of [["Tab", ["Tab"]], ["Shift+Tab", ["Shift+Tab"]]]) {
-                if (k === "Tab") {
+            // WebKit moves focus to links only with Option held (macOS's "Press Tab to highlight each item" is off), and the
+            // page's seats are links, so WebKit's keys carry Alt
+            for (const [k, keys] of (engineName === "webkit" ? [["Alt+Tab", ["Alt+Tab"]], ["Alt+Shift+Tab", ["Alt+Shift+Tab"]]] : [["Tab", ["Tab"]], ["Shift+Tab", ["Shift+Tab"]]])) {
+                if (k === "Tab" || k === "Alt+Tab") {
                     await p.evaluate(() => { const r = window.__root.querySelector(".glass-dock .dock-run"); r.scrollLeft = r.scrollWidth; });
                     await sleep(900);
                     await p.evaluate(() => window.__root.querySelector("[data-testid=before]")?.focus());
                     // Tab until focus is in the run; the step into it is the one read
-                    for (let i = 0; i < 4; i++) { const inRun = await p.evaluate(() => { const a = (window.__root.activeElement ?? document.activeElement); return !!a?.closest?.(".dock-run"); }); if (inRun) break; const nextIn = await p.evaluate(() => { const a = (window.__root.activeElement ?? document.activeElement); const all = [...window.__root.querySelectorAll("a,button")].filter((e) => e.tabIndex >= 0); const j = all.indexOf(a); return !!all[j + 1]?.closest?.(".dock-run"); }); if (nextIn) break; await p.keyboard.press("Tab"); await sleep(150); }
+                    for (let i = 0; i < 4; i++) { const inRun = await p.evaluate(() => { const a = (window.__root.activeElement ?? document.activeElement); return !!a?.closest?.(".dock-run"); }); if (inRun) break; const nextIn = await p.evaluate(() => { const a = (window.__root.activeElement ?? document.activeElement); const all = [...window.__root.querySelectorAll("a,button")].filter((e) => e.tabIndex >= 0); const j = all.indexOf(a); return !!all[j + 1]?.closest?.(".dock-run"); }); if (nextIn) break; await p.keyboard.press(engineName === "webkit" ? "Alt+Tab" : "Tab"); await sleep(150); }
                 } else {
                     // Shift+Tab into the run from the seat after it (the capsule's toggle), the run scrolled to its start
                     await p.evaluate(() => { const r = window.__root.querySelector(".glass-dock .dock-run"); r.scrollLeft = 0; window.__root.querySelector("[data-testid=theme]")?.focus(); });

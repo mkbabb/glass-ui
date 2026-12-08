@@ -1,0 +1,23 @@
+== WebKit batch c 2026-12-08 11:24:55
+[guarded] waiting for the 'webkit' lock
+-- tip webkit d1-545
+Error: Project(s) "webkit-touch" not found. Available projects: "chromium-headless-new", "coarse-touch", "webkit"
+-- tip webkit k3-1228
+Error: Project(s) "webkit-touch" not found. Available projects: "chromium-headless-new", "coarse-touch", "webkit"
+-- tip webkit edge-493
+  ✘  1 [webkit] › tests-visual/release-11-0-2.spec.ts:493:1 › edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge (1.5s)
+  ✘  2 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:493:1 › edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge (1.3s)
+    Error: literal, static dock, t = 0: 28.00002,24.999945,22.99998,0.08 against 200,0,0,0.5
+    expect(received).toBeLessThan(expected)
+    Received:   171.99998
+    Error: literal, static dock, t = 0: 28.00002,24.999945,22.99998,0.08 against 200,0,0,0.5
+    expect(received).toBeLessThan(expected)
+    Received:   171.99998
+  2 failed
+-- v1122 webkit d1-545
+Error: Project(s) "webkit-touch" not found. Available projects: "chromium-headless-new", "coarse-touch", "webkit"
+-- v1122 webkit k3-1228
+Error: Project(s) "webkit-touch" not found. Available projects: "chromium-headless-new", "coarse-touch", "webkit"
+-- v1122 webkit edge-493
+Error: Project(s) "webkit-touch" not found. Available projects: "chromium-headless-new", "coarse-touch", "webkit", "webkit-2311"
+webkit rc=0 2026-12-08 11:34:58

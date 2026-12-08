@@ -1,0 +1,52 @@
+== WebKit batch e 2026-12-08 11:43:40
+[guarded] waiting for the 'webkit' lock
+-- tip webkit d1-545
+  2 skipped
+-- tip webkit k3-1228
+  ✓  1 [webkit] › tests-visual/release-10-1-5.spec.ts:1228:5 › critique 5, coarse phone › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (2.3s)
+  ✓  2 [webkit] › tests-visual/release-10-1-5.spec.ts:1228:5 › critique 5, coarse phone › k3 at 306, unsized tab glyphs: a capped dock whose seats all show holds the fit law and rests round (2.1s)
+  ✘  3 [webkit] › tests-visual/release-10-1-5.spec.ts:1228:5 › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (1.2s)
+  ✓  4 [webkit] › tests-visual/release-10-1-5.spec.ts:1228:5 › k3 at 306, unsized tab glyphs: a capped dock whose seats all show holds the fit law and rests round (2.3s)
+    Error: the dock is capped by the viewport
+    expect(received).toBeGreaterThanOrEqual(expected)
+    Received:    308.328125
+  1 failed
+  3 passed (9.1s)
+-- tip webkit edge-493
+  ✘  1 [webkit] › tests-visual/release-11-0-2.spec.ts:493:1 › edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge (1.6s)
+  ✘  2 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:493:1 › edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge (1.3s)
+    Error: literal, static dock, t = 0: 28.00002,24.999945,22.99998,0.08 against 200,0,0,0.5
+    expect(received).toBeLessThan(expected)
+    Received:   171.99998
+    Error: literal, static dock, t = 0: 28.00002,24.999945,22.99998,0.08 against 200,0,0,0.5
+    expect(received).toBeLessThan(expected)
+    Received:   171.99998
+  2 failed
+-- v1122 webkit d1-545
+  2 skipped
+-- v1122 webkit k3-1228
+  ✓  1 [webkit] › tests-visual/release-10-1-5.spec.ts:1187:5 › critique 5, coarse phone › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (1.9s)
+  ✘  2 [webkit] › tests-visual/release-10-1-5.spec.ts:1187:5 › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (2.2s)
+    Error: 320 focus S4 ({"focusVisible":true,"outline":"solid","ink":4,"past":{"l":-195.22,"r":4.33,"t":-1,"b":-1},"seat":[207.22,312.33,25,63]}): ring inside the run (r)
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    4.33
+  1 failed
+  1 passed (4.7s)
+-- v1122 webkit edge-493
+  ✘  1 [webkit] › tests-visual/release-11-0-2.spec.ts:490:1 › edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge (1.3s)
+    Error: literal, static dock, t = 0: 28.00002,24.999945,22.99998,0.08 against 200,0,0,0.5
+    expect(received).toBeLessThan(expected)
+    Received:   171.99998
+  1 failed
+== the Tab cell with Option, and the keyboard reaches 11:45:35
+tab tip 390 Alt+Tab: focus home -> 1; the first seat -136 -> 4 px over 16 frame(s) (gaps 17/18); the first frame with the new focus at 4 px -> glides
+tab tip 390 Alt+Shift+Tab: focus theme -> 1; the first seat 4 -> 4 px over 0 frame(s) (gaps 16/18); the first frame with the new focus at 4 px -> no move
+tab tip 1440 Alt+Tab: focus home -> 1; the first seat -762 -> 4 px over 18 frame(s) (gaps 17/18); the first frame with the new focus at 4 px -> glides
+tab tip 1440 Alt+Shift+Tab: focus theme -> 1; the first seat 4 -> 4 px over 0 frame(s) (gaps 17/18); the first frame with the new focus at 4 px -> no move
+tab v1122 390 Alt+Tab: focus home -> 1; the first seat -196 -> 4 px over 17 frame(s) (gaps 17/19); the first frame with the new focus at 4 px -> glides
+tab v1122 390 Alt+Shift+Tab: focus theme -> 1; the first seat 4 -> 4 px over 0 frame(s) (gaps 17/18); the first frame with the new focus at 4 px -> no move
+tab v1122 1440 Alt+Tab: focus home -> 1; the first seat -855 -> 4 px over 17 frame(s) (gaps 17/23); the first frame with the new focus at 4 px -> glides
+tab v1122 1440 Alt+Shift+Tab: focus theme -> 1; the first seat 4 -> 4 px over 0 frame(s) (gaps 17/18); the first frame with the new focus at 4 px -> no move
+{"cell":"390-coarse-light","rows":"p11-seat-long-key.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":200,"firstChange":86,"lastChange":2896,"screencast":null,"consoleErrors":0}
+== done 11:46:01
+webkit rc=0 2026-12-08 11:46:05

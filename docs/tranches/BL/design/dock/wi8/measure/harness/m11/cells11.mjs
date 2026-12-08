@@ -28,6 +28,10 @@
 //          press outside and, opened again, by Escape. Every frame for 1300 ms from each open and each close: the key's
 //          and the figure's boxes against their rest, and the dock's seat in the row (the tools box) against its rest
 //          width. GREEN when nothing beside the dock moves (0.5 px) and the seat keeps its rest width in every frame.
+//   selexit RU-241 item 99: w-trigr-h at 1440, the start Select opened by a click and an item picked: every frame for 500 ms
+//          from the pick, the listbox's box; its move in the first exit frame against its last open one (bound 0.5 px).
+//   popnb  RU-241 item 198: w-trigr-h at 1440 and 390, the run's menu and then the start Select opened by a click: every
+//          other seat of the dock per frame for 700 ms from the click, against its box before (bound 0.5 px).
 //   vpane  RU-228: w-vpane (a vertical dock whose open face holds an 80 px pane centred on its cross axis), opened by a
 //          hover and folded by a press outside, at 1440: per frame the pane's cross start (its left) and its block
 //          start while it shows (opacity over 0.1); its move in the fold's first frame (bound 0.5 px; a position clause).
@@ -67,7 +71,7 @@ const pw = require("playwright");
 const a = process.argv.slice(2);
 const [port, tag] = a;
 const engine = a.includes("--engine") ? a[a.indexOf("--engine") + 1] : "chromium";
-const only = a.includes("--only") ? a[a.indexOf("--only") + 1].split(",") : ["conc", "glyph", "o427", "rail", "xfout", "ringd", "hc1", "hasym", "indic", "gregg", "toolbar", "vpane", "writes", "films"];
+const only = a.includes("--only") ? a[a.indexOf("--only") + 1].split(",") : ["conc", "glyph", "o427", "rail", "xfout", "ringd", "hc1", "hasym", "indic", "gregg", "toolbar", "vpane", "writes", "films", "selexit", "popnb"];
 const extra = a.includes("--q") ? a[a.indexOf("--q") + 1] : "";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const U = (c, x = "") => `http://127.0.0.1:${port}/?c=dock-wi8&cell=${c}${x}${extra}`;
@@ -496,6 +500,39 @@ try {
                 out.films.push({ w, phases, ok });
                 log(`films ${w}${extra ? ` (${extra})` : ""}: ${phases.map((r) => `${r.phase} ${r.frames} frames, beside the dock ${r.move} px${r.what ? ` (${r.what})` : ""}, the seat ${r.seat} px off its rest width, lifted on ${r.liftedFrames}`).join(" | ")} -> ${ok ? "pass" : "FAIL"}`);
             } finally { await c.close(); }
+        }
+    }
+    if (only.includes("selexit")) {
+        const [c, p] = await ctx();
+        try {
+            const sel = "[data-testid=w-trigr-h]"; await load(p, U("w-trigr"), sel);
+            await p.click("[data-testid=w-trigr-h-start]"); await sleep(600);
+            const lb = await p.evaluate(() => { const l = document.querySelector("[role=listbox]"); if (!l) return null; const r = l.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
+            const FR = () => new Promise((res) => { const rows = [], t0 = performance.now(); const tick = () => { const l = document.querySelector("[role=listbox]"); const r = l?.getBoundingClientRect(); rows.push({ t: +(performance.now() - t0).toFixed(1), box: r ? [r.left, r.top, r.width, r.height].map((v) => +v.toFixed(2)) : null, op: l ? +getComputedStyle(l).opacity : null }); if (performance.now() - t0 < 500) requestAnimationFrame(tick); else res(rows); }; requestAnimationFrame(tick); });
+            const items = await p.locator("[role=option]").all();
+            const fP = p.evaluate(FR); await (items[1] ?? items[0]).click(); const fr = await fP;
+            const shown = fr.filter((f) => f.box);
+            const first = shown[0];
+            const hop = lb && first ? +Math.max(...first.box.map((v, i) => Math.abs(v - lb[i]))).toFixed(2) : null;
+            const worst = lb ? +Math.max(0, ...shown.map((f) => Math.max(...f.box.map((v, i) => Math.abs(v - lb[i]))))).toFixed(2) : null;
+            out.selexit = { open: lb, frames: fr.length, exitFrames: shown.length, firstExitHop: hop, worst, ok: hop !== null && hop <= 0.5 };
+            log(`selexit w-trigr-h start Select: the list's box in its first exit frame ${hop} px off its open box, at most ${worst} px over ${shown.length} exit frames -> ${out.selexit.ok ? "pass" : "FAIL"}`);
+        } finally { await c.close(); }
+    }
+
+    if (only.includes("popnb")) {
+        out.popnb = [];
+        for (const w of [1440, 390]) for (const opener of ["w-trigr-h-run", "w-trigr-h-start"]) {
+            const [c, p] = await ctx({ viewport: { width: w, height: 900 } });
+            try {
+                const sel = "[data-testid=w-trigr-h]"; await load(p, U("w-trigr"), sel);
+                const before = await p.evaluate((o) => [...document.querySelectorAll("[data-testid=w-trigr-h] [data-glass-dock-seat]")].filter((e) => e.getAttribute("data-testid") !== o).map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width]; }), opener);
+                const FR = (o) => new Promise((res) => { const rows = [], t0 = performance.now(); const tick = () => { rows.push([...document.querySelectorAll("[data-testid=w-trigr-h] [data-glass-dock-seat]")].filter((e) => e.getAttribute("data-testid") !== o).map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width]; })); if (performance.now() - t0 < 700) requestAnimationFrame(tick); else res(rows); }; requestAnimationFrame(tick); });
+                const fP = p.evaluate(FR, opener); await p.click(`[data-testid=${opener}]`); const fr = await fP;
+                let mv = 0; for (const row of fr) row.forEach((b, i) => { if (before[i]) mv = Math.max(mv, ...b.map((v, k) => Math.abs(v - before[i][k]))); });
+                out.popnb.push({ w, opener, seats: before.length, move: +mv.toFixed(2), ok: mv <= 0.5 });
+                log(`popnb ${w} ${opener}: the dock's ${before.length} other seats move at most ${mv.toFixed(2)} px over ${fr.length} frames -> ${mv <= 0.5 ? "pass" : "FAIL"}`);
+            } catch (err) { out.popnb.push({ w, opener, error: String(err).slice(0, 200) }); log(`popnb ${w} ${opener}: not read (${String(err).slice(0, 160)})`); } finally { await c.close(); }
         }
     }
 } finally {
