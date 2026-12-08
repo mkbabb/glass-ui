@@ -388,3 +388,91 @@ Both cures make the README, CHANGELOG and SITES lines true as written. If the la
 - No run was refused. Zone about 518,000 elements; free disk 53 GB at the start, 42 GB at 19:29.
 - WebKit: queued at 19:17:05; I stopped that wait at 19:23:13, still waiting for the lock, so it would not overlap the gates (one heavy run at a time); requeued at 19:26:19; lock taken at 19:29:15; exit 0 at 19:30:21 (`webkit.log`).
 - My tree `trees/c3` (42 MB: the archive, its builds and the two witness pages) is deleted, logged in DELETED.tsv. `setup.sh` and `build.sh` rebuild it.
+
+## Round 4 (2026-12-07 20:59, critic seat, claude-opus-5-5)
+
+**Verdict: does not hold.** Round 3's two items are cured, in both engines, light and dark, with and without Reduce Motion, and the gates pass. Two items this round's cures add block:
+- a scheme flipped from dark to light under an open light glass Sheet takes the Sheet's muted lines to fully transparent in the first frame, and they fade back in over 9 to 24 frames; v11.2.1 switches them to the light ink in the first frame;
+- the Dialog README, the CHANGELOG and value.js's note say a dev build warns when `aria-label` sits beside a `DialogTitle`, but the library build every site installs drops the warning, so no site's dev build can show it.
+
+### The base and the tree
+
+- v11.2.1 is `fd26daf23`; master and release/11.2.1 equal it outside docs/. No 11.3.0 branch exists, so the base is v11.2.1, as LANDING says.
+- My tree was `trees/c4`: a git archive of v11.2.1 with docs/ left out (1,709 files), tagged `v1121`; branch `c4-rows`, the 19 row patches applied with plain `git am`; branch `c3-rows`, round 3's 19 rows read from the record at `76f8d099e`, for the round's delta. Script: `readings/critic-r4/setup.sh`.
+- All 19 rows apply in order. `git diff v1121 c4-rows` equals `cure.patch` byte for byte. Every sum in `rows/SHA256SUMS` and LANDING matches its file.
+- The rows whose content changed since round 3 are 05, 14, 15, 17 and 18, as LANDING says.
+- On a scratch index over v11.2.1: the ten rows LANDING calls alone apply alone; 05 on 01 and 02, 14 on 01, 02 and 05, 17 on 01, 02, 05 and 16, and 11 on its stack all apply. run-centre-1121's patch applies over v11.2.1 and over the cure.
+
+### What I ran
+
+Unit (vitest `--maxWorkers=2`, each a guarded light run; `readings/critic-r4/witness.sh`):
+- The four test files this round changes, with src/ and demo/ at round 3's rows: 8 of 42 tests fail, the eight LANDING names. On the cure: 42 of 42 pass.
+- `unit/fold.test.ts`, my reads of case folding, on v11.2.1 and the cure (`fold-base.txt`, `fold-cure.txt`).
+
+Browser (`readings/critic-r4/probe.mjs`; my mounts in `readings/critic-r4/mounts/`; pages built by `readings/critic-r4/build.sh` from the lane's `tools/w` over v11.2.1 (`w-base`), round 3's rows (`w-r3`) and the cure (`w-cure`)):
+- Served by a Playwright route, no server. One browser per run, a context per cell, each closed in `finally`.
+- Chromium 149 headless shell: the four modes (light, dark, each with and without Reduce Motion) in one guarded run, then one guarded run for the plate's series and the flip cell. Playwright WebKit: the four modes in one guarded run under `guarded --exclusive webkit` (`runs.sh`). 60 frames a case, 75 for the typed runs, 40 for the flip.
+- Cells:
+  - `plate`: an open light glass plate moved between `default` and `strong`, both ways, per frame: `--glass-level`, the fill, the muted line's ink and the scrim's fill. Five plates: the round-3 critic's live Dialog and right Sheet (`ylive`), the lane's motion-off pair (`zlive`), and a detented bottom Sheet (`qdet`), which LANDING lists as not run in a browser.
+  - `shrink`: eight rows, "durham" leaves one. `fast`: "w", then "wakef" 120 ms later, a second narrowing key inside the hold. `back`: "durham", then the query cleared 120 ms later. Per frame: each row's opacity and the share of it inside the list, and the list's height; a row is cut when it goes from seen to unseen in one frame, and clipped in a frame where it is drawn with less of it inside the list than before the first key.
+  - `flip`: the scheme flipped under an open plate (the `dark` class and `color-scheme`, as glass's `toggleDark` does by default, with no `no-transition` class), per frame: the muted line's ink, the fill and the level. Light glass right Sheet at `default` and `strong`, dark to light and light to dark; light glass Dialog, dark to light; the detented `qdet`; and `qnon`, a non-modal detented bottom Sheet, the shape of keyframes.js's phone controls pane.
+
+Gates (`readings/critic-r4/gates.sh`, one guarded heavy run at a time): the library build and a read of the dev warning in it, the demo build and its eager graph, the full suite with the eight docs files CI checks out, `vue-tsc` on tests, then `regen-exports` read-only.
+
+### Round 3's items
+
+1. **M-20, the plate under a live weight: cured.**
+   - On the cure, in all 40 light cases (five plates, both ways, Chromium and WebKit, with and without Reduce Motion) no leg lands in frame 1, and the level's largest one-frame step falls in the scrim's frame at the same share of its change. On round 3, all 40 cases land a leg in frame 1.
+   - Chromium, the cure, at full motion: the Dialog's level runs f2 or f3 to f13 or f14; the right Sheet's level f2 to f23 or f25, its muted ink f4 to f20 or f22; the detented Sheet's level f2 to f9, its muted ink f3 to f8 or f9; the scrim over the same frames. Under Reduce Motion the same within a frame or two.
+   - WebKit, the cure: every plate's level and fill over f1 or f2 to f20 to f22, the Sheet's muted ink f3 to f17 to f19, the scrim over the same frames, with and without Reduce Motion.
+   - Dark, both engines, with and without Reduce Motion: the plate holds still at every weight (its rules are light only) and the scrim cross-fades over 11 to 26 frames.
+   - The plate's `transition-property` reads as LANDING says: the plate's three legs while a spring drives it; the floating rung's three and the plate's three with motion off and on a detented Sheet; under Reduce Motion the plate's three on every path.
+   - The motion-off Dialog's fill shows a large one-frame step in my summary at its last frame on round 3 and the cure alike. The raw series show the computed colour switching from `oklab()` while it moves to `color(srgb)` at rest; the values tween with the level and land with the scrim.
+
+2. **G-CH-2, the list's size while rows leave: cured.**
+   - `shrink`, the cure: Chromium holds 384 px until it first moves at f39 (light) or f40 (dark) and glides on, or takes 106 px at f39 under Reduce Motion; WebKit first moves at f20 (light) or f19 (dark) and is at rest by f39 or f38, or takes 106 px at f20 or f19 under Reduce Motion. No row is cut and no frame is clipped, in any of the eight engine and mode pairs.
+   - Round 3, the same cell in my count (a clipped frame per row per frame): 211 to 259 clipped frames in Chromium and 105 to 133 in WebKit, and 6 cut rows in each engine under Reduce Motion. v11.2.1: 106 px in frame 1 and 7 cut rows in every mode.
+   - `fast`, the cure: the second key's leaves extend the hold (Chromium first moves at f40 to f42, WebKit at f20 or f21), then the list goes to 194 px. No row is cut and no frame is clipped in any pair; at full motion no one-frame step is larger than the glide's own (23 to 39 px), and under Reduce Motion the list takes its size in one step at the hold's end. Round 3: up to 4 cut rows and 21 to 93 clipped frames.
+   - `back`, the cure: the list holds 384 px and never moves, and no row is cut or clipped. Round 3: 3 to 6 cut rows and 49 to 123 clipped frames. So a query typed inside the hold reads the held size, as LANDING says.
+
+### Blocking
+
+1. **M-20's ink carriers: a scheme flipped to light under an open light glass Sheet blanks its muted lines.**
+   - Cell `flip`. Chromium, the cure, dark to light: the right Sheet's muted line goes from `rgb(195, 185, 172)` to `rgba(0, 0, 0, 0)` in frame 1, is under half its alpha for 9 or 10 frames and settles at f23 or f24 (`chromium-light-2.json`, `chromium-flip-rm-2.json`). The detented Sheet and the non-modal detented Sheet: alpha 0 in frame 1, under half for 5 frames, settled at f9 or f10. The same at `strong`, and under Reduce Motion.
+   - Playwright WebKit, the cure: alpha 0 in frame 1, under half for 7 or 8 frames, settled at f19 to f21, on all four Sheets, with and without Reduce Motion (`webkit-light.json`, `webkit-light-rm.json`).
+   - v11.2.1 and round 3, the same scene in both engines: the muted line takes `rgb(112, 89, 66)` in frame 1, and its alpha never leaves 1. Light to dark reads the same on all three builds (the dark ink in frame 1), and so does the Dialog, whose muted ink is not carried.
+   - Cause: `--_plate-muted` and `--_plate-muted-strong` are registered `<color>` with `initial-value: transparent`, and the only rules that give them a value are scoped `:not(.dark *)`. In dark they rest at `transparent`. On the flip they become the light inks, and the plate's transition list (inline `PLATE_FADE`, the detented and motion-off rule, the Reduce Motion carve) tweens them from `transparent`, so the muted lines vanish and fade back.
+   - The scene is on a site today: keyframes.js's phone controls pane is a non-modal, detented, glass `SheetContent`, and its dock's `DarkModeToggle` stays live beside it. `toggleDark` adds no `no-transition` class unless a site asks for it.
+   - Cure: give the carriers a value in every scheme, for example by setting `--_plate-muted` and `--_plate-muted-strong` to the on-glass inks on `:where([data-slot="sheet-content"][data-surface="glass"])` with no scheme scope, and keeping the light-only rules that point `--muted-foreground` at them and that seat `strong`. A flip to light then tweens from the dark ink to the light one. Witness: the `flip` cell in both engines, with and without Reduce Motion, with no frame where the muted line's alpha falls under its resting alpha; and a unit witness that the carriers' declaration is not scoped to light.
+
+2. **M-19's dev warning never reaches a site.**
+   - `warnTitleBeside` runs inside `if (import.meta.env.DEV)`. A Vite library build replaces `import.meta.env.*` statically, so glass-ui's own `vite build` drops the branch.
+   - My library build of the cure: the warning's text is in `src/components/_shared/overlay/title.ts` and in no file of `dist/` (`dist-warning.txt`). The lane's own build (`trees/r1/dist`) reads the same.
+   - Every site installs that `dist/`: the package's exports name `./dist/*.js` only, with no `development` condition, and value.js's `vite.config.ts` says it resolves glass-ui from its published `dist/` in every mode.
+   - So these claims do not hold for any site: the Dialog README ("given both, the surface has two titles under one id, and the dev build warns"), the CHANGELOG ("Given beside a `DialogTitle`, the dev build warns"), and value.js's note in SITES ("a dev build says so in the console"). The unit witness passes because vitest runs the source with `DEV` true.
+   - Cure: either a gate that survives the library build, so a site's own bundler decides (for example `process.env.NODE_ENV !== "production"`, which Vite's library mode leaves in place), read in `dist/` after the build; or no claim of a warning in the README, the CHANGELOG, value.js's note and LANDING.
+
+### Held
+
+- The unit witnesses: 8 of 42 fail on round 3's code, the 8 LANDING names, and all 42 pass on the cure.
+- `foldCase`: "İstanbul İzmir" queried "izmir" marks 9 to 13 on the cure, the letters of "İzmir"; v11.2.1 marks 12 to 15 and 0, one place off. "istanbul" marks 0 to 7 on the cure, 0 and 2 to 8 on v11.2.1.
+- `PLATE_FADE` is on no public door (`sheet/index.ts` names the four motion exports it named before), and `regen-exports` reproduces exactly (`regen-exports.txt`). This round adds no public name.
+- The non-modal content carries no `data-scrim`, so `strong` does not firm a plate with no scrim behind it, as the README and CHANGELOG now say.
+- The hidden title is reka's own `DialogTitle` with no `data-slot`, so `ariaLabel` alone draws no warning, as the witness reads.
+- The gates on the cure: the library build emits `dot-ring.js`, `alert.js`, `skeleton.js` and `accordion.js`; a fresh `dist-demo/` measures 58 eager files and 508,444 B, as LANDING says (`boot-cure.txt`); the full suite with the eight docs files CI checks out passes 375 files, 3,243 tests, 5 expected fail, 1 skipped (`vitest-full-cure.txt`); `vue-tsc` on tests exits 0 (`typecheck-cure.txt`).
+- The register lint finds nothing in this round's SITES, LANDING, ROOT and `CHANGELOG-11.3.0.md`, and no row id appears in any line `cure.patch` adds.
+
+### Notes
+
+- **The list's comment under Reduce Motion.** `motion.ts` says of the list's size "One that grows eases at once". Under Reduce Motion a list that grows takes its new size at once, as the README says. A word for the cure that follows.
+- **Under Reduce Motion a shrinking list's last step is one frame**, after the hold, where nothing is drawn; a CommandDialog's plate follows it. v11.2.1 takes the whole change in frame 1, so this is a note for 11.3.0's cut.
+- **v11.2.1's Button warning has the same gate.** `<Button> was given ...` sits in `if (import.meta.env.DEV)` and is in no file of the published `dist/` (value.js's installed 10.1.3 and this build). Its comment calls it loud for a site pinned two majors back. A note for 11.3.0's cut, with the cure above if the lane takes the first form.
+- **Final sigma beside a dotted capital I.** `foldCase` lowers such a text one character at a time, so "ΟΔΟΣ" in "İ ΟΔΟΣ" folds to "οδοσ" and the query "οδος" does not find it. v11.2.1's matcher finds neither "İ ΟΔΟΣ" nor "ΟΔΟΣ", and the cure finds "ΟΔΟΣ", so it is not a regression.
+
+### Machine events
+
+- No run was refused. The zone stood near 519,000 elements; free disk 78 GB at the start, 83 GB at 20:42.
+- Chromium: the first try at 20:26:33 did not start (an empty array under `set -u` in bash 3.2); the script was fixed and the four modes ran 20:26:37 to 20:30:39. Its exit line was lost to `grep -v`'s status under `pipefail`; fixed. The flip run 20:33:38 to 20:34:36 and the plate and flip run 20:36:14 to 20:38:28, each exit 0.
+- WebKit: queued at 20:30:53; I stopped that wait at 20:33:03, still waiting for the lock, to add cells and keep one heavy run at a time; requeued at 20:38:48; lock taken at 20:48:42; exit 0 at 20:55:19 (`runs.log`).
+- The gates ran 20:55:29 to 20:58:17, exit 0.
+- My tree `trees/c4` (44 MB: the archive, its builds and the three witness pages) is deleted, logged in DELETED.tsv. `setup.sh` and `build.sh` rebuild it. No process from this seat remains.

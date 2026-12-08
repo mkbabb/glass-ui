@@ -1,4 +1,4 @@
-From 8e79f67144700d0348658354cf79f79b02647a52 Mon Sep 17 00:00:00 2001
+From c2ca6687af056391b7bd662cc711985606cdfc82 Mon Sep 17 00:00:00 2001
 From: lane <lane@local>
 Date: Sun, 6 Dec 2026 09:09:11 -0500
 Subject: [PATCH] Sweep 5 (minor): the search engine's floor, word starts
@@ -9,12 +9,12 @@ Subject: [PATCH] Sweep 5 (minor): the search engine's floor, word starts
  src/components/command/index.ts               |   2 +
  .../dock/composables/useDockSearch.ts         |  21 +-
  src/composables/search/index.ts               |   7 +-
- src/composables/search/match.ts               | 268 ++++++++++--------
+ src/composables/search/match.ts               | 298 +++++++++++-------
  src/composables/search/types.ts               |   4 +
  src/index.ts                                  |   1 +
- tests/composables/search/engine.test.ts       | 148 ++++++++++
+ tests/composables/search/engine.test.ts       | 159 ++++++++++
  tests/public-surface.spec.ts                  |   2 +
- 8 files changed, 329 insertions(+), 124 deletions(-)
+ 8 files changed, 363 insertions(+), 131 deletions(-)
  create mode 100644 tests/composables/search/engine.test.ts
 
 diff --git a/src/components/command/index.ts b/src/components/command/index.ts
@@ -89,14 +89,43 @@ index 850ae56..fff6f97 100644
  // It reached here from `src/components/search/composables/` in the same act that
  // DELETED `SearchBar` with its relay: the engine was never the component's, it was
 diff --git a/src/composables/search/match.ts b/src/composables/search/match.ts
-index df36043..2a05201 100644
+index df36043..07b8d3e 100644
 --- a/src/composables/search/match.ts
 +++ b/src/composables/search/match.ts
-@@ -27,19 +27,68 @@ export type SearchIndex<T extends SearchableItem = SearchableItem> = IndexEntry<
+@@ -27,151 +27,199 @@ export type SearchIndex<T extends SearchableItem = SearchableItem> = IndexEntry<
  
  // ── Fuzzy matching (VSCode-style subsequence scorer) ─────────
  
 +const SEPARATORS = " \t\n\r-_./\\:()[]{},;'\"!?&+#@$%*|<>=~`";
++
+ /**
+- * Scores a fuzzy subsequence match of `pattern` against `text`.
+- * Every character in `pattern` must appear in `text` in order.
+- * Returns null if no match, otherwise { score, matches }.
+- *
+- * Scoring bonuses:
+- *   +8  match at index 0 (start of string)
+- *   +7  match after a word separator (space, -, _, ., /, \, :)
+- *   +6  camelCase boundary (lowercase -> uppercase)
+- *   +5  consecutive characters in a run
+- *   +3  pattern index === text index (prefix alignment)
+- *   +1  base per-character match
+- *  -0.1 per excess character in text (prefer tighter matches)
++ * The text in lower case at its own length, so a place in one is the same place in the
++ * other: a letter whose lower case is longer ("İ" lowers to "i" and a combining dot) keeps
++ * that case's first unit.
+  */
+-export function fuzzyMatch(
++function foldCase(text: string): string {
++    const lower = text.toLowerCase();
++    if (lower.length === text.length) return lower;
++    let out = "";
++    for (const ch of text) {
++        const l = ch.toLowerCase();
++        out += l.length === ch.length ? l : l.slice(0, ch.length);
++    }
++    return out;
++}
 +
 +/** A word starts at the text's start, after a separator, or at a lower→upper step. */
 +function startsWord(text: string, i: number): boolean {
@@ -109,83 +138,30 @@ index df36043..2a05201 100644
 +
 +/** One alignment: the pattern's first letter at `from`, the rest taken greedily after it. */
 +function align(
-+    pattern: string,
-+    lower: string,
-+    text: string,
-+    from: number,
-+): { score: number; matches: number[] } | null {
-+    const matches: number[] = [];
-+    let score = 0;
-+    let prev = -2;
-+    let pi = 0;
-+    for (let ti = from; ti < lower.length && pi < pattern.length; ti++) {
-+        if (pattern[pi] !== lower[ti]) continue;
-+        let cs = 1;
-+        if (prev === ti - 1) cs += 5;
-+        else if (prev >= 0) cs -= 3;
-+        if (ti === 0) cs += 8;
-+        else if (SEPARATORS.includes(text[ti - 1])) cs += 7;
-+        else if (startsWord(text, ti)) cs += 6;
-+        score += cs;
-+        matches.push(ti);
-+        prev = ti;
-+        pi++;
-+    }
-+    if (pi < pattern.length) return null;
-+    // The whole pattern as one run from a word's start: a word typed outranks the same
-+    // letters gathered from across the text, and a whole word outranks a word it begins.
-+    const last = matches[matches.length - 1];
-+    const run = last - matches[0] === matches.length - 1;
-+    if (run && startsWord(text, matches[0])) {
-+        score += 2 * matches.length;
-+        const next = text[last + 1];
-+        if (next === undefined || SEPARATORS.includes(next) || startsWord(text, last + 1)) score += 4;
-+    }
-+    return { score, matches };
-+}
-+
- /**
-- * Scores a fuzzy subsequence match of `pattern` against `text`.
-- * Every character in `pattern` must appear in `text` in order.
-- * Returns null if no match, otherwise { score, matches }.
-+ * Scores a fuzzy subsequence match of `pattern` against `text`, ignoring case.
-+ * Every letter of the pattern must appear in the text in order, and the match must hold
-+ * on to something: its first letter starts a word, or its letters are one run. Letters
-+ * scattered from the middle of words are no match. Returns null for no match, otherwise
-+ * the score and the matched positions in `text`.
-  *
-- * Scoring bonuses:
-- *   +8  match at index 0 (start of string)
-- *   +7  match after a word separator (space, -, _, ., /, \, :)
-- *   +6  camelCase boundary (lowercase -> uppercase)
-- *   +5  consecutive characters in a run
-- *   +3  pattern index === text index (prefix alignment)
-- *   +1  base per-character match
-- *  -0.1 per excess character in text (prefer tighter matches)
-+ * Each letter scores 1, plus 5 when it follows the last matched letter, plus 8 at the
-+ * text's start, 7 after a separator or 6 at a lower→upper step; each gap between
-+ * matched letters costs 3; the whole pattern as one run from a word's start adds 2 a
-+ * letter, and 4 more when the run is the whole word; each character of the text past the
-+ * pattern's length costs 0.1. The first
-+ * letter is tried at every word start it can take and at its first place, and the best
-+ * alignment that holds counts.
-  */
- export function fuzzyMatch(
      pattern: string,
-@@ -50,128 +99,111 @@ export function fuzzyMatch(
-     if (pLen === 0) return { score: 0, matches: [] };
-     if (pLen > tLen) return null;
- 
--    const matches: number[] = [];
++    lower: string,
+     text: string,
++    from: number,
+ ): { score: number; matches: number[] } | null {
+-    const pLen = pattern.length;
+-    const tLen = text.length;
+-    if (pLen === 0) return { score: 0, matches: [] };
+-    if (pLen > tLen) return null;
+-
+     const matches: number[] = [];
 -    let pi = 0;
--    let score = 0;
+     let score = 0;
 -    let prevIdx = -2;
 -
 -    for (let ti = 0; ti < tLen && pi < pLen; ti++) {
 -        if (pattern[pi] !== text[ti]) continue;
 -
 -        matches.push(ti);
--        let cs = 1;
++    let prev = -2;
++    let pi = 0;
++    for (let ti = from; ti < lower.length && pi < pattern.length; ti++) {
++        if (pattern[pi] !== lower[ti]) continue;
+         let cs = 1;
 -
 -        if (prevIdx === ti - 1) cs += 5;
 -
@@ -207,11 +183,58 @@ index df36043..2a05201 100644
 -
 -        if (pi === ti) cs += 3;
 -
--        score += cs;
++        if (prev === ti - 1) cs += 5;
++        else if (prev >= 0) cs -= 3;
++        if (ti === 0) cs += 8;
++        else if (SEPARATORS.includes(text[ti - 1])) cs += 7;
++        else if (startsWord(text, ti)) cs += 6;
+         score += cs;
 -        prevIdx = ti;
--        pi++;
-+    const p = pattern.toLowerCase();
-+    const lower = text.toLowerCase();
++        matches.push(ti);
++        prev = ti;
+         pi++;
+     }
++    if (pi < pattern.length) return null;
++    // The whole pattern as one run from a word's start: a word typed outranks the same
++    // letters gathered from across the text, and a whole word outranks a word it begins.
++    const last = matches[matches.length - 1];
++    const run = last - matches[0] === matches.length - 1;
++    if (run && startsWord(text, matches[0])) {
++        score += 2 * matches.length;
++        const next = text[last + 1];
++        if (next === undefined || SEPARATORS.includes(next) || startsWord(text, last + 1)) score += 4;
++    }
++    return { score, matches };
++}
+ 
+-    if (pi < pLen) return null;
++/**
++ * Scores a fuzzy subsequence match of `pattern` against `text`, ignoring case.
++ * Every letter of the pattern must appear in the text in order, and the match must hold
++ * on to something: its first letter starts a word, or its letters are one run. Letters
++ * scattered from the middle of words are no match. Returns null for no match, otherwise
++ * the score and the matched positions in `text`.
++ *
++ * Each letter scores 1, plus 5 when it follows the last matched letter, plus 8 at the
++ * text's start, 7 after a separator or 6 at a lower→upper step; each gap between
++ * matched letters costs 3; the whole pattern as one run from a word's start adds 2 a
++ * letter, and 4 more when the run is the whole word; each character of the text past the
++ * pattern's length costs 0.1. The first
++ * letter is tried at every word start it can take and at its first place, and the best
++ * alignment that holds counts.
++ */
++export function fuzzyMatch(
++    pattern: string,
++    text: string,
++): { score: number; matches: number[] } | null {
++    const pLen = pattern.length;
++    const tLen = text.length;
++    if (pLen === 0) return { score: 0, matches: [] };
++    if (pLen > tLen) return null;
+ 
+-    score -= Math.max(0, (tLen - pLen) * 0.1);
++    const p = foldCase(pattern);
++    const lower = foldCase(text);
 +    let best: { score: number; matches: number[] } | null = null;
 +    const first = lower.indexOf(p[0]);
 +    if (first < 0) return null;
@@ -226,13 +249,9 @@ index df36043..2a05201 100644
 +            startsWord(text, m.matches[0]) || m.matches[pLen - 1] - m.matches[0] === pLen - 1;
 +        if (!held) continue;
 +        if (!best || m.score > best.score) best = m;
-     }
++    }
 +    if (!best) return null;
  
--    if (pi < pLen) return null;
--
--    score -= Math.max(0, (tLen - pLen) * 0.1);
--
 -    return { score, matches };
 +    best.score -= Math.max(0, (tLen - pLen) * 0.1);
 +    return best;
@@ -384,7 +403,29 @@ index df36043..2a05201 100644
  }
  
  // ── Index construction ───────────────────────────────────────
-@@ -228,9 +260,11 @@ export function searchIndex<T extends SearchableItem>(
+@@ -181,9 +229,9 @@ export function buildIndex<T extends SearchableItem>(items: T[]): SearchIndex<T>
+     return items.map((item) => ({
+         item,
+         _lc: {
+-            label: item.label.toLowerCase(),
+-            text: item.text.toLowerCase(),
+-            type: item.type?.toLowerCase() ?? "",
++            label: foldCase(item.label),
++            text: foldCase(item.text),
++            type: foldCase(item.type ?? ""),
+         },
+     }));
+ }
+@@ -214,7 +262,7 @@ export function searchIndex<T extends SearchableItem>(
+     query: string,
+     maxResults = 30,
+ ): SearchResult<T>[] {
+-    const q = query.toLowerCase().trim();
++    const q = foldCase(query).trim();
+     if (!q) {
+         return [];
+     }
+@@ -228,9 +276,11 @@ export function searchIndex<T extends SearchableItem>(
      const tokens = q.split(/\s+/).filter(Boolean);
      if (tokens.length === 0) return [];
  
@@ -398,7 +439,20 @@ index df36043..2a05201 100644
          const prefix = q.slice(0, -1);
          const prefixResults = cache.get(prefix);
          if (prefixResults) {
-@@ -250,7 +284,13 @@ export function searchIndex<T extends SearchableItem>(
+@@ -238,9 +288,9 @@ export function searchIndex<T extends SearchableItem>(
+             candidates = prefixResults.map((r: SearchResult<T>) => ({
+                 item: r.item,
+                 _lc: {
+-                    label: r.item.label.toLowerCase(),
+-                    text: r.item.text.toLowerCase(),
+-                    type: r.item.type?.toLowerCase() ?? "",
++                    label: foldCase(r.item.label),
++                    text: foldCase(r.item.text),
++                    type: foldCase(r.item.type ?? ""),
+                 },
+             }));
+         }
+@@ -250,7 +300,13 @@ export function searchIndex<T extends SearchableItem>(
      for (const entry of candidates) {
          const m = scoreEntry(tokens, entry);
          if (m) {
@@ -442,10 +496,10 @@ index 0e43c40..9ee2b82 100644
      type ComboboxInputEmits,
 diff --git a/tests/composables/search/engine.test.ts b/tests/composables/search/engine.test.ts
 new file mode 100644
-index 0000000..c3190a0
+index 0000000..67a02ca
 --- /dev/null
 +++ b/tests/composables/search/engine.test.ts
-@@ -0,0 +1,148 @@
+@@ -0,0 +1,159 @@
 +// The search engine's matching, as a site with a few hundred things to find reads it:
 +// a floor, a word's start before scattered letters, a query across the fields, one
 +// wrong letter forgiven in a long word, positions in every field, and the ghost text
@@ -499,6 +553,17 @@ index 0000000..c3190a0
 +        clearSearchCache();
 +        const deep = buildIndex([item("a", "xa-b-c-d azzbzzczzd")]);
 +        for (const q of ["a", "ab", "abc", "abcd"]) expect(searchIndex(deep, q).map((r) => r.item.id)).toEqual(["a"]);
++    });
++
++    it("reads past a letter whose lower case is longer, at the text's own places", () => {
++        // "İ" lowers to two units; the match and its places stay the text's.
++        expect(fuzzyMatch("bul", "İstanbul")?.matches).toEqual([5, 6, 7]);
++        expect(fuzzyMatch("ist", "İstanbul")?.matches).toEqual([0, 1, 2]);
++        expect(fuzzyMatch("İst", "İstanbul")?.matches).toEqual([0, 1, 2]);
++        const index = buildIndex([item("a", "İstanbul"), item("b", "Other")]);
++        const [hit] = searchIndex(index, "bul");
++        expect(hit?.item.id).toBe("a");
++        expect(hit?.matchIndices).toEqual([5, 6, 7]);
 +    });
 +});
 +

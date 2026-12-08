@@ -1,0 +1,150 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/m1-api/trees/c4
+
+ ❯ tests/components/command/motion.test.ts (6 tests | 2 failed) 157ms
+     × keeps a shrinking list's size until what leaves has faded, under Reduce Motion 24ms
+     × keeps a shrinking list's size until what leaves has faded, with full motion 16ms
+ ❯ tests/components/dialog/ModalOverlay.test.ts (17 tests | 3 failed) 288ms
+     × firms a light glass sheet's plate and seats its muted ink under the strong scrim 5ms
+     × tweens the plate's level and the sheet's muted inks on the scrim's clock 3ms
+     × writes the plate's weight legs, not none, while its spring drives it; a non-modal plate carries no weight 10ms
+ ❯ tests/composables/search/engine.test.ts (13 tests | 1 failed) 19ms
+     × reads past a letter whose lower case is longer, at the text's own places 4ms
+ ❯ tests/components/dialog/hidden-title.test.ts (6 tests | 2 failed) 99ms
+     × says so in the dev build when a DialogTitle is drawn beside it 15ms
+     × says so in the dev build when a DialogTitle is drawn beside it 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > firms a light glass sheet's plate and seats its muted ink under the strong scrim
+AssertionError: [data-slot="sheet-content"][data-surface="glass"]:not(.dark *): expected -1 to be greater than -1
+ ❯ body tests/components/dialog/ModalOverlay.test.ts:209:34
+    207|         const body = (selector: string) => {
+    208|             const at = ink.indexOf(`:where(${selector})`);
+    209|             expect(at, selector).toBeGreaterThan(-1);
+       |                                  ^
+    210|             return ink.slice(ink.indexOf("{", at), ink.indexOf("}", at…
+    211|         };
+ ❯ tests/components/dialog/ModalOverlay.test.ts:212:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > tweens the plate's level and the sheet's muted inks on the scrim's clock
+AssertionError: expected [ '' ] to deeply equal [ '--glass-level', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "--glass-level",
+-   "--_plate-muted",
+-   "--_plate-muted-strong",
++   "",
+  ]
+
+ ❯ tests/components/dialog/ModalOverlay.test.ts:231:53
+    229|         const legs = css.match(/--_plate-fade:([^;]*);/)?.[1] ?? "";
+    230|         const named = legs.split(",").map((leg) => leg.trim().split(/\…
+    231|         expect(named.map(([property]) => property)).toEqual([
+       |                                                     ^
+    232|             "--glass-level",
+    233|             "--_plate-muted",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > writes the plate's weight legs, not none, while its spring drives it; a non-modal plate carries no weight
+AssertionError: <Dialog :open="true"><DialogContent scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></DialogContent></Dialog>: expected 'none' to be 'var(--_plate-fade)' // Object.is equality
+
+Expected: "var(--_plate-fade)"
+Received: "none"
+
+ ❯ tests/components/dialog/ModalOverlay.test.ts:269:51
+    267|             await nextTick();
+    268|             const plate = document.querySelector<HTMLElement>(`[data-s…
+    269|             expect(plate.style.transition, inner).toBe("var(--_plate-f…
+       |                                                   ^
+    270|             mounted.pop()!.unmount();
+    271|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/components/dialog/hidden-title.test.ts > DialogContent ariaLabel > says so in the dev build when a DialogTitle is drawn beside it
+ FAIL  tests/components/dialog/hidden-title.test.ts > SheetContent ariaLabel > says so in the dev build when a DialogTitle is drawn beside it
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/components/dialog/hidden-title.test.ts:57:22
+     55|         await open(content, { ariaLabel: "Choose a layer" }, true);
+     56|         const said = warn.mock.calls.map((call) => String(call[0])).fi…
+     57|         expect(said).toHaveLength(1);
+       |                      ^
+     58|         expect(said[0]).toContain(`<${_name}> was given aria-label "Ch…
+     59|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/components/command/motion.test.ts > the ranked rows' motion > keeps a shrinking list's size until what leaves has faded, under Reduce Motion
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/components/command/motion.test.ts:214:23
+    212|         const fadeEnds = Number(leave!.timing.duration);
+    213|         const sizes = made.filter((m) => m.el.dataset.slot === "comman…
+    214|         expect(sizes).toHaveLength(1);
+       |                       ^
+    215|         const { keyframes, timing } = sizes[0];
+    216|         expect(keyframes[0].blockSize).toBe("60px");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/components/command/motion.test.ts > the ranked rows' motion > keeps a shrinking list's size until what leaves has faded, with full motion
+AssertionError: expected 0 to be greater than or equal to 280
+ ❯ tests/components/command/motion.test.ts:220:58
+    218|         const lastHeld = keyframes.map((k) => k.blockSize).lastIndexOf…
+    219|         const offset = keyframes[lastHeld].offset ?? (lastHeld === key…
+    220|         expect(Number(offset) * Number(timing.duration)).toBeGreaterTh…
+       |                                                          ^
+    221|         expect(keyframes.at(-1)!.blockSize).toBe(reduced ? "60px" : "3…
+    222|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/composables/search/engine.test.ts > the floor > reads past a letter whose lower case is longer, at the text's own places
+AssertionError: expected undefined to deeply equal [ 5, 6, 7 ]
+
+- Expected:
+[
+  5,
+  6,
+  7,
+]
+
++ Received:
+undefined
+
+ ❯ tests/composables/search/engine.test.ts:58:56
+     56|     it("reads past a letter whose lower case is longer, at the text's …
+     57|         // "İ" lowers to two units; the match and its places stay the …
+     58|         expect(fuzzyMatch("bul", "İstanbul")?.matches).toEqual([5, 6, …
+       |                                                        ^
+     59|         expect(fuzzyMatch("ist", "İstanbul")?.matches).toEqual([0, 1, …
+     60|         expect(fuzzyMatch("İst", "İstanbul")?.matches).toEqual([0, 1, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  8 failed | 34 passed (42)
+   Start at  20:31:45
+   Duration  2.97s (transform 1.35s, setup 265ms, import 2.98s, tests 563ms, environment 1.18s)
+

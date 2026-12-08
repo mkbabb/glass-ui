@@ -1,8 +1,8 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 9f6262a..075590e 100644
+index 9f6262a..71ce891 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -1,5 +1,92 @@
+@@ -1,5 +1,96 @@
  # Changelog
  
 +## 11.3.0 — unreleased
@@ -34,9 +34,11 @@ index 9f6262a..075590e 100644
 +  Home and End walk the matches by rank within each group. The matched letters are marked
 +  where they are drawn, through the CSS Custom Highlight API
 +  (`::highlight(glass-command-match)`), so a row's markup is never rewritten. When the
-+  query changes, a row that stays glides to its new place, a row or the empty row that
-+  arrives or leaves fades, and the list's height eases between the two. Under Reduce Motion
-+  nothing travels: a row whose place changes fades out where it was and in where it lands.
++  query changes, a row that stays glides to its new place, and a row or the empty row that
++  arrives or leaves fades. A list that shrinks keeps its height until what leaves has
++  faded, then eases to the new one, so no fade is cut by its edge. Under Reduce Motion
++  nothing travels: a row whose place changes fades out where it was and in where it lands,
++  and a list takes its new height once what leaves has faded.
 +  A palette that left filtering to `Command` kept its rows in the order it wrote them; its
 +  matches now rank. A host that wants its own order, or filters for itself, passes
 +  `ignore-filter` to `Command`, keeps every row as it wrote it and filters them itself.
@@ -47,20 +49,22 @@ index 9f6262a..075590e 100644
 +
 +- **A modal's scrim takes a weight.** `scrim` on `DialogContent`, `SheetContent` and
 +  `CommandDialog` is `"subtle"` (40 %), `"default"` (50 %, as before) or `"strong"`
-+  (80 %). A weight changed on an open modal cross-fades, under Reduce Motion too. In
-+  light, the strong scrim firms a glass Dialog's or Sheet's plate, as a request for more
-+  contrast does, so its words and muted lines keep the text contrast floor. The content
-+  carries its weight as `data-scrim`. Its type, `DialogScrim`, is on `/dialog` and the
-+  package root.
++  (80 %). In light, the strong scrim firms a glass Dialog's or Sheet's plate, as a request
++  for more contrast does, so its words and muted lines keep the text contrast floor. A
++  weight changed on an open modal cross-fades the scrim, and the plate fades to its new
++  level and ink on the same clock, under Reduce Motion too. A modal's content carries its
++  weight as `data-scrim`; a non-modal surface has no scrim, and `scrim` changes nothing on
++  it. Its type, `DialogScrim`, is on `/dialog` and the package root.
 +
 +- **A title for screen readers only.** `ariaLabel` on `DialogContent` and `SheetContent`
 +  renders a title only a screen reader reads, and labels the surface by it, for a surface
-+  that shows no `DialogTitle`.
++  that shows no `DialogTitle`. Given beside a `DialogTitle`, the dev build warns.
 +
 +- **`TooltipContent` takes `collisionPadding`** (default 16, the edge a menu, a select
-+  and a popover keep), one number or one per side, and **`reference`**: an element or a
-+  virtual element to place the hint against instead of a trigger, as `PopoverContent`
-+  does.
++  and a popover keep), one number or one per side. It also declares **`reference`**, an
++  element or a virtual element to place the hint against instead of a trigger, as
++  `PopoverContent` does. A `reference` passed before already reached the placement and
++  placed the hint the same way; the prop's type and its README line are what is new.
 +
 +- **`FourierField` says when it cannot paint.** Without WebGPU, or when its renderer
 +  fails, its host carries `data-unpainted` and it sends `unpainted` with the renderer's
@@ -436,6 +440,40 @@ index e425b3e..aaa672e 100644
              transition: none;
          }
      }
+diff --git a/src/components/_shared/overlay/title.ts b/src/components/_shared/overlay/title.ts
+new file mode 100644
+index 0000000..91bd6c3
+--- /dev/null
++++ b/src/components/_shared/overlay/title.ts
+@@ -0,0 +1,28 @@
++import { watch, type Ref } from "vue";
++
++/**
++ * A surface given `ariaLabel` renders a title only a screen reader reads. A `DialogTitle`
++ * drawn beside it is a second title under the same id, so the dev build says so, once
++ * per surface. `anchor` is an element the content renders as its own child.
++ */
++export function warnTitleBeside(
++    surface: string,
++    label: () => string | undefined,
++    anchor: Ref<HTMLElement | null>,
++): void {
++    let said = false;
++    watch(
++        [label, anchor],
++        ([text, el]) => {
++            if (said || !text || !el?.parentElement?.querySelector('[data-slot="dialog-title"]'))
++                return;
++            said = true;
++            console.warn(
++                `[glass-ui] <${surface}> was given aria-label "${text}" beside a <DialogTitle>. ` +
++                    "Each renders a title, so the surface has two under one id. Pass aria-label " +
++                    "only to a surface that draws no DialogTitle.",
++            );
++        },
++        { flush: "post" },
++    );
++}
 diff --git a/src/components/accordion/README.md b/src/components/accordion/README.md
 new file mode 100644
 index 0000000..fe536b3
@@ -866,10 +904,10 @@ index da05b9b..5324f7d 100644
          @select="handleSelect"
 diff --git a/src/components/command/README.md b/src/components/command/README.md
 new file mode 100644
-index 0000000..e2de907
+index 0000000..52aeb02
 --- /dev/null
 +++ b/src/components/command/README.md
-@@ -0,0 +1,64 @@
+@@ -0,0 +1,67 @@
 +# Command
 +
 +`@mkbabb/glass-ui/command`: the palette. `Command` holds an input and a list of rows;
@@ -912,10 +950,13 @@ index 0000000..e2de907
 +When a query changes the rows, they move on the press clock: a row that stays glides from
 +where it was drawn to its new place, a row that arrives fades in, a row that leaves fades
 +out where it stood while the rows that stay close up under it, a group whose last row
-+leaves fades out whole the same way, the empty row fades in and out the same way, and the
-+list's height eases between the two. A query typed mid-glide carries on from where the
-+rows are. Under Reduce Motion nothing travels: a row whose place changes fades out where
-+it was and in where it lands, and a row that arrives or leaves fades. Only what the list
++leaves fades out whole the same way, and the empty row fades in and out the same way. A
++list that grows eases to its new height. A list that shrinks keeps its height until what
++leaves has faded, so each fade is seen through to its end, then eases to the new one. A
++query typed mid-glide carries on from where the rows are. Under Reduce Motion nothing
++travels: a row whose place changes fades out where it was and in where it lands, a row
++that arrives or leaves fades, and a list takes its new height at once, or, when it
++shrinks, once what leaves has faded. Only what the list
 +shows moves: a row scrolled out of view before and after the change takes its new state at
 +once, so a long list costs what its view holds. A row or empty row fading out is hidden
 +from assistive tech, and a row fading out from the keys.
@@ -949,21 +990,23 @@ index 32d24e8..c313bc9 100644
      CommandDialogProps,
 diff --git a/src/components/command/motion.ts b/src/components/command/motion.ts
 new file mode 100644
-index 0000000..90d25ae
+index 0000000..ff9e954
 --- /dev/null
 +++ b/src/components/command/motion.ts
-@@ -0,0 +1,344 @@
+@@ -0,0 +1,370 @@
 +import { nextTick, watch, type Ref, type ShallowRef } from "vue";
 +import type { RankedRow } from "./rank";
 +
 +/* THE RANKED ROWS' MOTION. A query that changes the rows moves them on the press clock: a
 + * kept row glides from where it was drawn to its new place, a row that arrives fades in,
 + * a row that leaves fades out where it stood (taken out of the flow, so the rows that stay
-+ * close up under it), a group whose last row leaves fades out whole the same way, the
-+ * empty row fades in and out the same way, and the list's block size eases between the
-+ * two heights. Each change starts from what is on screen, so a query typed mid-glide
-+ * carries on from there. Under Reduce Motion nothing travels: a kept row whose place
-+ * changes fades out where it was and in where it lands.
++ * close up under it), a group whose last row leaves fades out whole the same way, and the
++ * empty row fades in and out the same way. The list is the clip every fade is seen through,
++ * so while what leaves fades it keeps the block size it had, then eases to the new one,
++ * and a fade never runs where the list no longer shows it. Each change starts from what is
++ * on screen, so a query typed mid-glide carries on from there. Under Reduce Motion nothing
++ * travels: a kept row whose place changes fades out where it was and in where it lands,
++ * and the list takes its new size once what leaves has faded.
 + * Only what the list shows moves: a row out of its view before and after leaves, arrives
 + * or takes its new place at once, so a long list costs what its view holds.
 + *
@@ -1205,7 +1248,7 @@ index 0000000..90d25ae
 +                }
 +                const emptyArrives = !emptyLeaves && drawnEl(emptyNow);
 +                const viewNow = host ? host.getBoundingClientRect() : null;
-+                const height = viewNow && travel && was > 0 ? viewNow.height : was;
++                const height = viewNow ? viewNow.height : was;
 +                const shows = (box: DOMRect | undefined) => inView(box, viewNow, viewNow?.height ?? 0);
 +
 +                // WRITE: the motion.
@@ -1256,9 +1299,12 @@ index 0000000..90d25ae
 +                    }
 +                }
 +
-+                // What leaves fades where it stood, then rejoins the flow hidden.
++                // What leaves fades where it stood, then rejoins the flow hidden. The list
++                // holds its size for the longest of these fades.
++                let hold = 0;
 +                const out = (el: HTMLElement, done: () => void) => {
 +                    const from = seen.get(el) ?? 1;
++                    hold = Math.max(hold, duration * from);
 +                    const anim = play(el, [{ opacity: from }, { opacity: 0 }], { ...fade, duration: duration * from });
 +                    fades.set(el, anim);
 +                    const end = () => {
@@ -1289,8 +1335,29 @@ index 0000000..90d25ae
 +                    });
 +                }
 +
-+                if (host && travel && was > 0 && Math.abs(height - was) > 0.5) {
-+                    listEase = play(host, [{ blockSize: `${was}px` }, { blockSize: `${height}px` }], glide);
++                // The list's block size. A list that shrinks keeps the size it had while what
++                // leaves fades inside it; then it eases to the new size, or under Reduce Motion
++                // takes it, where nothing is drawn any more. One that grows eases at once.
++                if (host && was > 0 && Math.abs(height - was) > 0.5) {
++                    const held = height < was ? hold : 0;
++                    const from = `${was}px`;
++                    const to = `${height}px`;
++                    if (travel && held > 0) {
++                        const total = held + duration;
++                        listEase = play(
++                            host,
++                            [
++                                { blockSize: from, easing: "linear" },
++                                { blockSize: from, offset: held / total, easing },
++                                { blockSize: to },
++                            ],
++                            { duration: total, easing: "linear" },
++                        );
++                    } else if (travel) {
++                        listEase = play(host, [{ blockSize: from }, { blockSize: to }], glide);
++                    } else if (held > 0) {
++                        listEase = play(host, [{ blockSize: from }, { blockSize: from }], { duration: held });
++                    }
 +                }
 +            });
 +        },
@@ -1662,7 +1729,7 @@ index 038892e..d7c6ddd 100644
  
  export interface CommandListProps {
 diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
-index fd3b4e7..af3cf50 100644
+index fd3b4e7..e6e44bc 100644
 --- a/src/components/dialog/DialogContent.vue
 +++ b/src/components/dialog/DialogContent.vue
 @@ -12,6 +12,7 @@ import {
@@ -1673,7 +1740,24 @@ index fd3b4e7..af3cf50 100644
      useForwardPropsEmits,
  } from "reka-ui";
  import { cn } from "../_shared/class-names";
-@@ -51,6 +52,9 @@ import type { DismissableContentEmits } from "../_shared/interaction";
+@@ -24,7 +25,7 @@ import { useResizeObserver } from "../../composables/dom";
+ import type { Motion, Surface } from "../_shared/axes";
+ import { useMotionAxis } from "../_shared/useMotionAxis";
+ import { surfaceClass } from "../_shared/surface/resolve";
+-import { scrimOpacity } from "../sheet/motion";
++import { PLATE_FADE, scrimOpacity } from "../sheet/motion";
+ import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
+ import {
+     holdsFocus,
+@@ -35,6 +36,7 @@ import {
+     useOverlayOutside,
+ } from "../_shared/overlay";
+ import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
++import { warnTitleBeside } from "../_shared/overlay/title";
+ import { useDialogRoot, useShadowModal } from "../_shared/overlay/shadow-modal";
+ import type { DismissableContentEmits } from "../_shared/interaction";
+ 
+@@ -51,6 +53,9 @@ import type { DismissableContentEmits } from "../_shared/interaction";
   */
  export type DialogDismiss = "free" | "deliberate" | "locked";
  
@@ -1683,7 +1767,7 @@ index fd3b4e7..af3cf50 100644
  export interface DialogContentProps {
      forceMount?: boolean;
      disableOutsidePointerEvents?: boolean;
-@@ -59,6 +63,13 @@ export interface DialogContentProps {
+@@ -59,6 +64,13 @@ export interface DialogContentProps {
      motion?: Motion;
      scroll?: boolean;
      dismiss?: DialogDismiss;
@@ -1697,7 +1781,7 @@ index fd3b4e7..af3cf50 100644
  }
  
  defineOptions({ inheritAttrs: false });
-@@ -67,6 +78,7 @@ const props = withDefaults(defineProps<DialogContentProps>(), {
+@@ -67,6 +79,7 @@ const props = withDefaults(defineProps<DialogContentProps>(), {
      surface: "glass",
      scroll: false,
      dismiss: "free",
@@ -1705,7 +1789,7 @@ index fd3b4e7..af3cf50 100644
  });
  const emits = defineEmits<DismissableContentEmits & { leaveFinished: [] }>();
  
-@@ -77,6 +89,8 @@ const delegatedProps = computed(() => {
+@@ -77,6 +90,8 @@ const delegatedProps = computed(() => {
          motion: _mo,
          scroll: _sl,
          dismiss: _di,
@@ -1714,7 +1798,56 @@ index fd3b4e7..af3cf50 100644
          // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
          // spring's mount-hold survives reka's logical close — never forwarded, or the
          // passthrough would clobber the hold.
-@@ -399,6 +413,7 @@ const contentClass = computed(() =>
+@@ -127,6 +142,8 @@ function restRect(el: HTMLElement): Box | null {
+ }
+ 
+ const contentAnchorEl = ref<HTMLElement | null>(null);
++// Render one title or the other: the dev build names a DialogTitle drawn beside `ariaLabel`.
++if (import.meta.env.DEV) warnTitleBeside("DialogContent", () => props.ariaLabel, contentAnchorEl);
+ const resolveContentEl = (): HTMLElement | null =>
+     (contentAnchorEl.value?.closest(
+         '[data-slot="dialog-content"]',
+@@ -174,6 +191,10 @@ const reducedMotion = useReducedMotion();
+ // is a `transform` laid over that centring, centre-origin like every FLIP the library
+ // writes: its translate moves the plate's centre and its scale sizes the box about it.
+ //
++// The transition lists only the plate's legs of a scrim weight's change (`PLATE_FADE`), so
++// the spring's values are the sole source of the motion and a weight changed while open
++// still tweens the plate on the scrim's clock.
++//
+ // No `animation: none` leg: the plate composes no `animate-in`/`animate-out` utility
+ // and no `.glass-reveal`, so there is no keyframe to defeat — and writing one here
+ // would silence the rebuff, which needs this element's animation channel.
+@@ -183,24 +204,24 @@ const springStyle = computed<CSSProperties | undefined>(() => {
+     // Under reduced motion the position is a fade's clock: the plate keeps its size and
+     // its place, origin or not.
+     if (reducedMotion.value)
+-        return { transform: "none", scale: "1", opacity: String(1 - p), transition: "none" };
++        return { transform: "none", scale: "1", opacity: String(1 - p), transition: PLATE_FADE };
+     if (from.value) {
+         // Until the plate is laid out its resting box is unknown, and it paints nothing.
+         if (!rest.value)
+-            return { transform: "none", scale: "1", opacity: "0", transition: "none" };
++            return { transform: "none", scale: "1", opacity: "0", transition: PLATE_FADE };
+         return {
+             transform: originFrame(from.value, rest.value, p),
+             transformOrigin: "50% 50%",
+             scale: "1",
+             opacity: String(1 - p),
+-            transition: "none",
++            transition: PLATE_FADE,
+         };
+     }
+     return {
+         transform: "none",
+         scale: String(1 - 0.05 * p),
+         opacity: String(1 - p),
+-        transition: "none",
++        transition: PLATE_FADE,
+     };
+ });
+ 
+@@ -399,6 +420,7 @@ const contentClass = computed(() =>
               for. `sheet/SheetContent.vue` composes the same scrim and passes none. -->
          <ModalOverlay
              veil
@@ -1722,15 +1855,15 @@ index fd3b4e7..af3cf50 100644
              :opacity="scrimAlpha"
              :force-mount="scrimForceMount"
              :layer="layer.index.value"
-@@ -416,6 +431,7 @@ const contentClass = computed(() =>
+@@ -416,6 +438,7 @@ const contentClass = computed(() =>
              :class="contentClass"
              :style="contentStyle"
              :data-surface="props.surface"
-+            :data-scrim="props.scrim"
++            :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
              data-slot="dialog-content"
              @close-auto-focus="onCloseAutoFocus"
              :data-dismiss="props.dismiss"
-@@ -430,6 +446,9 @@ const contentClass = computed(() =>
+@@ -430,6 +453,9 @@ const contentClass = computed(() =>
              <!-- Hidden anchor — the focus-handoff watch resolves the live content root
                   via `closest`, never a Presence-transient `$el`. -->
              <span ref="contentAnchorEl" hidden />
@@ -1789,10 +1922,10 @@ index f1b3611..1d0060b 100644
              "
 diff --git a/src/components/dialog/README.md b/src/components/dialog/README.md
 new file mode 100644
-index 0000000..0b8cabe
+index 0000000..209af66
 --- /dev/null
 +++ b/src/components/dialog/README.md
-@@ -0,0 +1,32 @@
+@@ -0,0 +1,36 @@
 +# Dialog and Sheet
 +
 +`@mkbabb/glass-ui/dialog` and `@mkbabb/glass-ui/sheet`: the modal plate and the edge
@@ -1802,7 +1935,8 @@ index 0000000..0b8cabe
 +
 +`ariaLabel` on `DialogContent` or `SheetContent` names the surface when it shows no
 +`DialogTitle`: it renders a title only a screen reader reads, and the surface is labelled
-+by it. Render one or the other, never both.
++by it. Render one or the other, never both: given both, the surface has two titles under
++one id, and the dev build warns.
 +
 +```vue
 +<SheetContent side="right" aria-label="Layers">
@@ -1814,12 +1948,15 @@ index 0000000..0b8cabe
 +
 +`scrim` on `DialogContent`, `SheetContent` and `CommandDialog` sets how heavily a modal
 +dims the page: `"subtle"` (40 %), `"default"` (50 %) or `"strong"` (80 %). The type is
-+`DialogScrim`. A non-modal surface has no scrim. A weight changed while the modal is open
-+cross-fades to the new dim, under Reduce Motion too, since the fade moves nothing.
++`DialogScrim`. A non-modal surface has no scrim, so `scrim` changes nothing on it.
 +
-+The content carries its weight as `data-scrim`. In light, `"strong"` firms a glass
++A modal's content carries its weight as `data-scrim`. In light, `"strong"` firms a glass
 +Dialog's or Sheet's plate, as a request for more contrast does, so its words and muted
 +lines keep the text contrast floor over the darker page.
++
++A weight changed while the modal is open cross-fades to the new dim, and a plate it firms
++fades to its new level and ink on the same clock, under Reduce Motion too, since the fade
++moves nothing.
 +
 +## When the exit has finished
 +
@@ -1838,7 +1975,7 @@ index 43f99c7..83bb3be 100644
  export { default as DialogHeader } from "./DialogHeader.vue";
  export { default as DialogTitle, type DialogTitleProps } from "./DialogTitle.vue";
 diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
-index 524b644..4423173 100644
+index 524b644..df7e279 100644
 --- a/src/components/dialog/styles.css
 +++ b/src/components/dialog/styles.css
 @@ -105,6 +105,12 @@
@@ -1854,7 +1991,7 @@ index 524b644..4423173 100644
      @media (prefers-contrast: more) {
          :where([data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
              --glass-level: 0.3;
-@@ -126,6 +132,14 @@
+@@ -126,6 +132,38 @@
          gap: var(--space-body);
      }
  
@@ -1866,10 +2003,34 @@ index 524b644..4423173 100644
 +        transition: background-color var(--duration-normal) var(--ease-standard);
 +    }
 +
++    /* The plate moves with the weight on the scrim's clock. In light, `strong` firms a glass
++     * plate's level and seats a glass sheet's muted inks (glass/surface-axis.css), so those
++     * legs tween as the fill cross-fades: `--glass-level` and the two registered ink carriers,
++     * listed once here. Where its spring drives the plate, the content writes this list inline
++     * in place of `none`, and an inline list keeps its clock under the reduced-motion layer. A
++     * detented sheet, whose spring writes no list, and a plate with motion off add it after
++     * the floating rung's own legs. */
++    :where([data-slot="dialog-content"], [data-slot="sheet-content"]) {
++        --_plate-fade:
++            --glass-level var(--duration-normal) var(--ease-standard),
++            --_plate-muted var(--duration-normal) var(--ease-standard),
++            --_plate-muted-strong var(--duration-normal) var(--ease-standard);
++    }
++    :is([data-slot="dialog-content"], [data-slot="sheet-content"]):is(
++            [data-motion="off"],
++            [data-detents]
++        ) {
++        transition:
++            background-color var(--spring-press-duration) var(--spring-press),
++            box-shadow var(--spring-press-duration) var(--spring-press),
++            outline-color var(--duration-instant) var(--ease-standard),
++            var(--_plate-fade);
++    }
++
      /* THE ✕. 44×44 hit box via the button's own padding, glyph 16, capsule on an inset
       * ::before. Rest ink is `--foreground` at ≥3:1 — the shipped `opacity-70` compounded
       * every state into the same wash. */
-@@ -294,5 +308,11 @@
+@@ -294,5 +332,17 @@
          :where([data-slot="dialog-close"]):is(:hover, :active)::before {
              scale: 1;
          }
@@ -1878,6 +2039,12 @@ index 524b644..4423173 100644
 +           as the reveal's and the Toast's fades are. */
 +        :where([data-slot="modal-scrim"]) {
 +            transition-duration: var(--duration-normal) !important;
++        }
++
++        /* The plate's legs keep the scrim's clock with it, whoever writes the list; the
++           floating rung's own legs take the zero clock, as they would. */
++        :where([data-slot="dialog-content"], [data-slot="sheet-content"]) {
++            transition: var(--_plate-fade) !important;
 +        }
      }
  }
@@ -2332,7 +2499,7 @@ index 90616e1..352de59 100644
 +
 +Slot: `#count` (`{ active, count }`).
 diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
-index 07d3d9c..693cb57 100644
+index 07d3d9c..67e88d5 100644
 --- a/src/components/sheet/SheetContent.vue
 +++ b/src/components/sheet/SheetContent.vue
 @@ -4,12 +4,14 @@ import {
@@ -2350,7 +2517,18 @@ index 07d3d9c..693cb57 100644
  import type { Motion, Surface } from "../_shared/axes";
  import { useMotionAxis } from "../_shared/useMotionAxis";
  import { surfaceClass } from "../_shared/surface/resolve";
-@@ -56,6 +58,13 @@ export interface SheetContentProps {
+@@ -22,8 +24,10 @@ import {
+     useOverlayOutside,
+ } from "../_shared/overlay";
+ import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
++import { warnTitleBeside } from "../_shared/overlay/title";
+ import { useDialogRoot, useShadowModal } from "../_shared/overlay/shadow-modal";
+ import {
++    PLATE_FADE,
+     scrimDetentRamp,
+     scrimOpacity,
+     sheetEdgeGap,
+@@ -56,6 +60,13 @@ export interface SheetContentProps {
      detent?: number | null;
      motion?: Motion;
      scroll?: boolean;
@@ -2364,7 +2542,7 @@ index 07d3d9c..693cb57 100644
  }
  
  defineOptions({ inheritAttrs: false });
-@@ -66,6 +75,7 @@ const props = withDefaults(defineProps<SheetContentProps>(), {
+@@ -66,6 +77,7 @@ const props = withDefaults(defineProps<SheetContentProps>(), {
      scroll: false,
      detents: undefined,
      detent: undefined,
@@ -2372,7 +2550,7 @@ index 07d3d9c..693cb57 100644
  });
  const emits = defineEmits<
      DismissableContentEmits & { "update:detent": [value: number | null]; leaveFinished: [] }
-@@ -80,6 +90,8 @@ const delegatedProps = computed(() => {
+@@ -80,6 +92,8 @@ const delegatedProps = computed(() => {
          scroll: _sl,
          detents: _dt,
          detent: _dv,
@@ -2381,7 +2559,35 @@ index 07d3d9c..693cb57 100644
          // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
          // spring's mount-hold survives reka's logical close — never forwarded, or the
          // passthrough would clobber the hold.
-@@ -516,6 +528,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+@@ -228,7 +242,8 @@ const springStyle = computed<CSSProperties | undefined>(() => {
+     // The slide rides the `translate` LONGHAND: the position drives a
+     // side-keyed off-edge offset. The offset is the box and its gap to the edge it leaves
+     // by (`edgeGap`), so a sheet a site sets in from its edge is wholly past it at 1.
+-    // `animation/transition: none` make the inline values the sole source. `transform`
++    // `animation: none` and a transition of the plate's weight legs alone (`PLATE_FADE`)
++    // make the inline values the sole source of the motion. `transform`
+     // carries the entry shear on the same scalar (0 unless `--sheet-enter-skew` is
+     // set); a reduced register (the OS setting or `motion="reduced"`) draws none.
+     // Held at its rest: a sheet docks to an edge and never travels past it, whatever room
+@@ -239,7 +254,7 @@ const springStyle = computed<CSSProperties | undefined>(() => {
+         opacity,
+         transform: motionAxis.resolved.value === "full" ? sheetEntryShear(props.side, p) : "none",
+         animation: "none",
+-        transition: "none",
++        transition: PLATE_FADE,
+     };
+ });
+ 
+@@ -350,6 +365,8 @@ function onGripKeydown(event: KeyboardEvent) {
+ // trap still holds it and pulls a focus moved out straight back in. By then focus is
+ // still in the sheet, or on `<body>` if the inert sheet has already dropped it.
+ const contentAnchorEl = ref<HTMLElement | null>(null);
++// Render one title or the other: the dev build names a DialogTitle drawn beside `ariaLabel`.
++if (import.meta.env.DEV) warnTitleBeside("SheetContent", () => props.ariaLabel, contentAnchorEl);
+ const resolveContentEl = (): HTMLElement | null =>
+     (contentAnchorEl.value?.closest(
+         '[data-slot="sheet-content"]',
+@@ -516,6 +533,7 @@ const contentStyle = computed<CSSProperties>(() => ({
               the viewport centre, and a sheet is anchored at an edge: the pool would
               frost the middle of the page with nothing engaged inside it. -->
          <ModalOverlay
@@ -2389,15 +2595,15 @@ index 07d3d9c..693cb57 100644
              :opacity="scrimAlpha"
              :force-mount="scrimForceMount"
              :layer="layer.index.value"
-@@ -537,6 +550,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+@@ -537,6 +555,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                  :class="contentClass"
                  :style="contentStyle"
                  :data-surface="props.surface"
-+                :data-scrim="props.scrim"
++                :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
                  data-slot="sheet-content"
                  @close-auto-focus="onCloseAutoFocus"
                  @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event)"
-@@ -554,6 +568,9 @@ const contentStyle = computed<CSSProperties>(() => ({
+@@ -554,6 +573,9 @@ const contentStyle = computed<CSSProperties>(() => ({
                  <!-- Hidden anchor — the focus-handoff watch resolves the live content root
                       via `closest`, never a Presence-transient `$el`. -->
                  <span ref="contentAnchorEl" hidden />
@@ -2407,6 +2613,24 @@ index 07d3d9c..693cb57 100644
                  <!-- THE ✕ — the fifth of the merge's five affordances, and it is the
                       SIBLING'S control, not a second one: the 44px target, the inset
                       capsule, the hover/press split and the focus ring are authored once in
+diff --git a/src/components/sheet/motion.ts b/src/components/sheet/motion.ts
+index 70bd53e..40b56de 100644
+--- a/src/components/sheet/motion.ts
++++ b/src/components/sheet/motion.ts
+@@ -68,6 +68,13 @@ export function sheetEntryShear(placement: SidePlacement, p: number): string {
+     return `${axis}(calc(var(--sheet-enter-skew) * ${sign * Math.max(0, p)}))`;
+ }
+ 
++/**
++ * The plate's transition while its spring drives it: the legs a change of the scrim's
++ * weight moves on the plate, on the scrim's clock (`--_plate-fade`, dialog/styles.css), and
++ * nothing else, so the spring's inline values stay the sole source of the motion.
++ */
++export const PLATE_FADE = "var(--_plate-fade)";
++
+ /**
+  * Scrim opacity synced to the surface position: 1 at open (p=0), 0 at dismissed
+  * (p=1). Clamped so the spring overshoot (p<0 or p>1) never pushes opacity out of
 diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
 index eb38c8c..3a1efd7 100644
 --- a/src/components/sheet/styles.css
@@ -2546,14 +2770,43 @@ index 850ae56..fff6f97 100644
  // It reached here from `src/components/search/composables/` in the same act that
  // DELETED `SearchBar` with its relay: the engine was never the component's, it was
 diff --git a/src/composables/search/match.ts b/src/composables/search/match.ts
-index df36043..2a05201 100644
+index df36043..07b8d3e 100644
 --- a/src/composables/search/match.ts
 +++ b/src/composables/search/match.ts
-@@ -27,19 +27,68 @@ export type SearchIndex<T extends SearchableItem = SearchableItem> = IndexEntry<
+@@ -27,151 +27,199 @@ export type SearchIndex<T extends SearchableItem = SearchableItem> = IndexEntry<
  
  // ── Fuzzy matching (VSCode-style subsequence scorer) ─────────
  
 +const SEPARATORS = " \t\n\r-_./\\:()[]{},;'\"!?&+#@$%*|<>=~`";
++
+ /**
+- * Scores a fuzzy subsequence match of `pattern` against `text`.
+- * Every character in `pattern` must appear in `text` in order.
+- * Returns null if no match, otherwise { score, matches }.
+- *
+- * Scoring bonuses:
+- *   +8  match at index 0 (start of string)
+- *   +7  match after a word separator (space, -, _, ., /, \, :)
+- *   +6  camelCase boundary (lowercase -> uppercase)
+- *   +5  consecutive characters in a run
+- *   +3  pattern index === text index (prefix alignment)
+- *   +1  base per-character match
+- *  -0.1 per excess character in text (prefer tighter matches)
++ * The text in lower case at its own length, so a place in one is the same place in the
++ * other: a letter whose lower case is longer ("İ" lowers to "i" and a combining dot) keeps
++ * that case's first unit.
+  */
+-export function fuzzyMatch(
++function foldCase(text: string): string {
++    const lower = text.toLowerCase();
++    if (lower.length === text.length) return lower;
++    let out = "";
++    for (const ch of text) {
++        const l = ch.toLowerCase();
++        out += l.length === ch.length ? l : l.slice(0, ch.length);
++    }
++    return out;
++}
 +
 +/** A word starts at the text's start, after a separator, or at a lower→upper step. */
 +function startsWord(text: string, i: number): boolean {
@@ -2566,83 +2819,30 @@ index df36043..2a05201 100644
 +
 +/** One alignment: the pattern's first letter at `from`, the rest taken greedily after it. */
 +function align(
-+    pattern: string,
-+    lower: string,
-+    text: string,
-+    from: number,
-+): { score: number; matches: number[] } | null {
-+    const matches: number[] = [];
-+    let score = 0;
-+    let prev = -2;
-+    let pi = 0;
-+    for (let ti = from; ti < lower.length && pi < pattern.length; ti++) {
-+        if (pattern[pi] !== lower[ti]) continue;
-+        let cs = 1;
-+        if (prev === ti - 1) cs += 5;
-+        else if (prev >= 0) cs -= 3;
-+        if (ti === 0) cs += 8;
-+        else if (SEPARATORS.includes(text[ti - 1])) cs += 7;
-+        else if (startsWord(text, ti)) cs += 6;
-+        score += cs;
-+        matches.push(ti);
-+        prev = ti;
-+        pi++;
-+    }
-+    if (pi < pattern.length) return null;
-+    // The whole pattern as one run from a word's start: a word typed outranks the same
-+    // letters gathered from across the text, and a whole word outranks a word it begins.
-+    const last = matches[matches.length - 1];
-+    const run = last - matches[0] === matches.length - 1;
-+    if (run && startsWord(text, matches[0])) {
-+        score += 2 * matches.length;
-+        const next = text[last + 1];
-+        if (next === undefined || SEPARATORS.includes(next) || startsWord(text, last + 1)) score += 4;
-+    }
-+    return { score, matches };
-+}
-+
- /**
-- * Scores a fuzzy subsequence match of `pattern` against `text`.
-- * Every character in `pattern` must appear in `text` in order.
-- * Returns null if no match, otherwise { score, matches }.
-+ * Scores a fuzzy subsequence match of `pattern` against `text`, ignoring case.
-+ * Every letter of the pattern must appear in the text in order, and the match must hold
-+ * on to something: its first letter starts a word, or its letters are one run. Letters
-+ * scattered from the middle of words are no match. Returns null for no match, otherwise
-+ * the score and the matched positions in `text`.
-  *
-- * Scoring bonuses:
-- *   +8  match at index 0 (start of string)
-- *   +7  match after a word separator (space, -, _, ., /, \, :)
-- *   +6  camelCase boundary (lowercase -> uppercase)
-- *   +5  consecutive characters in a run
-- *   +3  pattern index === text index (prefix alignment)
-- *   +1  base per-character match
-- *  -0.1 per excess character in text (prefer tighter matches)
-+ * Each letter scores 1, plus 5 when it follows the last matched letter, plus 8 at the
-+ * text's start, 7 after a separator or 6 at a lower→upper step; each gap between
-+ * matched letters costs 3; the whole pattern as one run from a word's start adds 2 a
-+ * letter, and 4 more when the run is the whole word; each character of the text past the
-+ * pattern's length costs 0.1. The first
-+ * letter is tried at every word start it can take and at its first place, and the best
-+ * alignment that holds counts.
-  */
- export function fuzzyMatch(
      pattern: string,
-@@ -50,128 +99,111 @@ export function fuzzyMatch(
-     if (pLen === 0) return { score: 0, matches: [] };
-     if (pLen > tLen) return null;
- 
--    const matches: number[] = [];
++    lower: string,
+     text: string,
++    from: number,
+ ): { score: number; matches: number[] } | null {
+-    const pLen = pattern.length;
+-    const tLen = text.length;
+-    if (pLen === 0) return { score: 0, matches: [] };
+-    if (pLen > tLen) return null;
+-
+     const matches: number[] = [];
 -    let pi = 0;
--    let score = 0;
+     let score = 0;
 -    let prevIdx = -2;
 -
 -    for (let ti = 0; ti < tLen && pi < pLen; ti++) {
 -        if (pattern[pi] !== text[ti]) continue;
 -
 -        matches.push(ti);
--        let cs = 1;
++    let prev = -2;
++    let pi = 0;
++    for (let ti = from; ti < lower.length && pi < pattern.length; ti++) {
++        if (pattern[pi] !== lower[ti]) continue;
+         let cs = 1;
 -
 -        if (prevIdx === ti - 1) cs += 5;
 -
@@ -2664,11 +2864,58 @@ index df36043..2a05201 100644
 -
 -        if (pi === ti) cs += 3;
 -
--        score += cs;
++        if (prev === ti - 1) cs += 5;
++        else if (prev >= 0) cs -= 3;
++        if (ti === 0) cs += 8;
++        else if (SEPARATORS.includes(text[ti - 1])) cs += 7;
++        else if (startsWord(text, ti)) cs += 6;
+         score += cs;
 -        prevIdx = ti;
--        pi++;
-+    const p = pattern.toLowerCase();
-+    const lower = text.toLowerCase();
++        matches.push(ti);
++        prev = ti;
+         pi++;
+     }
++    if (pi < pattern.length) return null;
++    // The whole pattern as one run from a word's start: a word typed outranks the same
++    // letters gathered from across the text, and a whole word outranks a word it begins.
++    const last = matches[matches.length - 1];
++    const run = last - matches[0] === matches.length - 1;
++    if (run && startsWord(text, matches[0])) {
++        score += 2 * matches.length;
++        const next = text[last + 1];
++        if (next === undefined || SEPARATORS.includes(next) || startsWord(text, last + 1)) score += 4;
++    }
++    return { score, matches };
++}
+ 
+-    if (pi < pLen) return null;
++/**
++ * Scores a fuzzy subsequence match of `pattern` against `text`, ignoring case.
++ * Every letter of the pattern must appear in the text in order, and the match must hold
++ * on to something: its first letter starts a word, or its letters are one run. Letters
++ * scattered from the middle of words are no match. Returns null for no match, otherwise
++ * the score and the matched positions in `text`.
++ *
++ * Each letter scores 1, plus 5 when it follows the last matched letter, plus 8 at the
++ * text's start, 7 after a separator or 6 at a lower→upper step; each gap between
++ * matched letters costs 3; the whole pattern as one run from a word's start adds 2 a
++ * letter, and 4 more when the run is the whole word; each character of the text past the
++ * pattern's length costs 0.1. The first
++ * letter is tried at every word start it can take and at its first place, and the best
++ * alignment that holds counts.
++ */
++export function fuzzyMatch(
++    pattern: string,
++    text: string,
++): { score: number; matches: number[] } | null {
++    const pLen = pattern.length;
++    const tLen = text.length;
++    if (pLen === 0) return { score: 0, matches: [] };
++    if (pLen > tLen) return null;
+ 
+-    score -= Math.max(0, (tLen - pLen) * 0.1);
++    const p = foldCase(pattern);
++    const lower = foldCase(text);
 +    let best: { score: number; matches: number[] } | null = null;
 +    const first = lower.indexOf(p[0]);
 +    if (first < 0) return null;
@@ -2683,13 +2930,9 @@ index df36043..2a05201 100644
 +            startsWord(text, m.matches[0]) || m.matches[pLen - 1] - m.matches[0] === pLen - 1;
 +        if (!held) continue;
 +        if (!best || m.score > best.score) best = m;
-     }
++    }
 +    if (!best) return null;
  
--    if (pi < pLen) return null;
--
--    score -= Math.max(0, (tLen - pLen) * 0.1);
--
 -    return { score, matches };
 +    best.score -= Math.max(0, (tLen - pLen) * 0.1);
 +    return best;
@@ -2841,7 +3084,29 @@ index df36043..2a05201 100644
  }
  
  // ── Index construction ───────────────────────────────────────
-@@ -228,9 +260,11 @@ export function searchIndex<T extends SearchableItem>(
+@@ -181,9 +229,9 @@ export function buildIndex<T extends SearchableItem>(items: T[]): SearchIndex<T>
+     return items.map((item) => ({
+         item,
+         _lc: {
+-            label: item.label.toLowerCase(),
+-            text: item.text.toLowerCase(),
+-            type: item.type?.toLowerCase() ?? "",
++            label: foldCase(item.label),
++            text: foldCase(item.text),
++            type: foldCase(item.type ?? ""),
+         },
+     }));
+ }
+@@ -214,7 +262,7 @@ export function searchIndex<T extends SearchableItem>(
+     query: string,
+     maxResults = 30,
+ ): SearchResult<T>[] {
+-    const q = query.toLowerCase().trim();
++    const q = foldCase(query).trim();
+     if (!q) {
+         return [];
+     }
+@@ -228,9 +276,11 @@ export function searchIndex<T extends SearchableItem>(
      const tokens = q.split(/\s+/).filter(Boolean);
      if (tokens.length === 0) return [];
  
@@ -2855,7 +3120,20 @@ index df36043..2a05201 100644
          const prefix = q.slice(0, -1);
          const prefixResults = cache.get(prefix);
          if (prefixResults) {
-@@ -250,7 +284,13 @@ export function searchIndex<T extends SearchableItem>(
+@@ -238,9 +288,9 @@ export function searchIndex<T extends SearchableItem>(
+             candidates = prefixResults.map((r: SearchResult<T>) => ({
+                 item: r.item,
+                 _lc: {
+-                    label: r.item.label.toLowerCase(),
+-                    text: r.item.text.toLowerCase(),
+-                    type: r.item.type?.toLowerCase() ?? "",
++                    label: foldCase(r.item.label),
++                    text: foldCase(r.item.text),
++                    type: foldCase(r.item.type ?? ""),
+                 },
+             }));
+         }
+@@ -250,7 +300,13 @@ export function searchIndex<T extends SearchableItem>(
      for (const entry of candidates) {
          const m = scoreEntry(tokens, entry);
          if (m) {
@@ -2929,24 +3207,50 @@ index 16ec8fa..9ee2b82 100644
  export { cn } from "./components/_shared/class-names";
  export {
 diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
-index e44004f..6b8556b 100644
+index e44004f..5bd5cdd 100644
 --- a/src/styles/glass/surface-axis.css
 +++ b/src/styles/glass/surface-axis.css
-@@ -119,8 +119,13 @@
-         --glass-level: 0.25;
-         backdrop-filter: var(--glass-blur-overlay);
-     }
--    /* The light glass Dialog seats the same ink (dialog/styles.css). */
--    :where([data-plate="firm"], [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
-+    /* The light glass Dialog seats the same ink (dialog/styles.css), and so does a light glass
-+       sheet under the strong scrim (sheet/styles.css). */
-+    :where(
-+        [data-plate="firm"],
-+        [data-slot="dialog-content"][data-surface="glass"]:not(.dark *),
-+        [data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)
-+    ) {
+@@ -28,6 +28,20 @@
+    Cascade: `@layer components`, @import-ed AFTER ladder.css so the attr rules
+    (specificity 0-1-0, equal to the `.glass-*` classes) win by source order over
+    the base rung's border/box-shadow. */
++
++/* The light glass sheet's muted inks (below), registered so a change of the scrim's weight
++   interpolates them instead of swapping them. Each is the sheet's own, so neither inherits. */
++@property --_plate-muted {
++    syntax: "<color>";
++    inherits: false;
++    initial-value: transparent;
++}
++@property --_plate-muted-strong {
++    syntax: "<color>";
++    inherits: false;
++    initial-value: transparent;
++}
++
+ @layer components {
+     /* (the unscoped `[data-grain="false"]::after` kill is RETIRED with the grain
+        register it disabled — K1. It was an ATTRIBUTE-VALUE selector on a string
+@@ -124,6 +138,20 @@
          --muted-foreground: hsl(28 25% 22%);
          --muted-foreground-strong: var(--muted-foreground);
+     }
++    /* So does a light glass sheet under the strong scrim (sheet/styles.css). The weight can
++       change on an open sheet, so its two muted inks ride registered carriers, which the
++       content tweens on the scrim's clock (dialog/styles.css): the on-glass inks the floating
++       rung gives at any other weight, the seat under `strong`. */
++    :where([data-slot="sheet-content"][data-surface="glass"]:not(.dark *)) {
++        --_plate-muted: var(--on-glass-muted);
++        --_plate-muted-strong: var(--on-glass-muted-strong);
++        --muted-foreground: var(--_plate-muted);
++        --muted-foreground-strong: var(--_plate-muted-strong);
++    }
++    :where([data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
++        --_plate-muted: hsl(28 25% 22%);
++        --_plate-muted-strong: hsl(28 25% 22%);
++    }
+     :where(.dark [data-plate="firm"]) {
+         --muted-foreground: var(--on-glass-muted-strong);
      }
 diff --git a/src/styles/theme/radius.css b/src/styles/theme/radius.css
 index e4ef04b..8e9ab21 100644
@@ -3246,14 +3550,15 @@ index 0000000..81f9607
 +});
 diff --git a/tests/components/command/motion.test.ts b/tests/components/command/motion.test.ts
 new file mode 100644
-index 0000000..3d598a9
+index 0000000..1601682
 --- /dev/null
 +++ b/tests/components/command/motion.test.ts
-@@ -0,0 +1,180 @@
+@@ -0,0 +1,250 @@
 +// A row the query drops fades out where it stood: it stays drawn, hidden from assistive
 +// tech and out of the keys' reach, until its fade has finished; a row that stays glides,
-+// or under Reduce Motion fades out where it was and in where it lands; and a new query
-+// stops only the animations the motion started.
++// or under Reduce Motion fades out where it was and in where it lands; a list that
++// shrinks keeps its size until what leaves has faded; and a new query stops only the
++// animations the motion started.
 +import { mount } from "@vue/test-utils";
 +import { afterEach, describe, expect, it, vi } from "vitest";
 +import { defineComponent, nextTick, ref } from "vue";
@@ -3273,10 +3578,11 @@ index 0000000..3d598a9
 +    document.body.innerHTML = "";
 +});
 +
-+/** A made animation: its element, its keyframes and a cancel to count. */
++/** A made animation: its element, its keyframes, its timing and a cancel to count. */
 +interface Made {
 +    el: HTMLElement;
 +    keyframes: Keyframe[];
++    timing: KeyframeAnimationOptions;
 +    cancel: ReturnType<typeof vi.fn>;
 +    finished: Promise<void>;
 +}
@@ -3284,8 +3590,12 @@ index 0000000..3d598a9
 +/** Records every animation the motion starts; each finishes at once. */
 +function recordAnimations(): Made[] {
 +    const made: Made[] = [];
-+    HTMLElement.prototype.animate = vi.fn(function (this: HTMLElement, keyframes: Keyframe[]) {
-+        const anim = { el: this, keyframes, cancel: vi.fn(), finished: Promise.resolve() };
++    HTMLElement.prototype.animate = vi.fn(function (
++        this: HTMLElement,
++        keyframes: Keyframe[],
++        timing: KeyframeAnimationOptions,
++    ) {
++        const anim = { el: this, keyframes, timing, cancel: vi.fn(), finished: Promise.resolve() };
 +        made.push(anim);
 +        return anim as unknown as Animation;
 +    }) as unknown as typeof HTMLElement.prototype.animate;
@@ -3302,6 +3612,30 @@ index 0000000..3d598a9
 +        return new DOMRect(0, place * 30, 200, 30);
 +    };
 +}
++
++/** Rows laid out as `layOutRows` does, and a list as tall as the rows left in its flow. */
++function layOutList(): void {
++    layOutRows();
++    const rowBox = HTMLElement.prototype.getBoundingClientRect;
++    HTMLElement.prototype.getBoundingClientRect = function (this: HTMLElement) {
++        if (this.dataset.slot !== "command-list") return rowBox.call(this);
++        const inFlow = [...this.querySelectorAll<HTMLElement>('[data-slot="command-item"]')].filter(
++            (el) => el.style.display !== "none" && el.style.position !== "absolute",
++        );
++        return new DOMRect(0, 0, 200, inFlow.length * 30);
++    };
++}
++
++const reduceMotion = () => {
++    window.matchMedia = ((query: string) => ({
++        matches: query.includes("reduce"),
++        media: query,
++        addEventListener() {},
++        removeEventListener() {},
++        addListener() {},
++        removeListener() {},
++    })) as unknown as typeof window.matchMedia;
++};
 +
 +const TwoRows = defineComponent({
 +    components: { Command, CommandInput, CommandItem, CommandList },
@@ -3401,6 +3735,46 @@ index 0000000..3d598a9
 +                expect([k.opacity, next.opacity]).toEqual([0, 0]);
 +            });
 +        }
++    });
++
++    // "ban" drops Apples: the list goes from two rows (60 px) to one (30 px). Its size may
++    // leave 60 px only once Apples' fade has ended, so the fade is never cut by the list's
++    // edge; under Reduce Motion it then takes 30 px at once.
++    it.each([
++        ["under Reduce Motion", true],
++        ["with full motion", false],
++    ])("keeps a shrinking list's size until what leaves has faded, %s", async (_mode, reduced) => {
++        const made = recordAnimations();
++        layOutList();
++        if (reduced) reduceMotion();
++        const Host = defineComponent({
++            components: { Command, CommandInput, CommandItem, CommandList },
++            setup: () => ({ q: ref("") }),
++            template: `<Command><CommandInput v-model="q" /><CommandList>
++                <CommandItem value="a">Apples</CommandItem>
++                <CommandItem value="b">Bananas</CommandItem>
++            </CommandList></Command>`,
++        });
++        const wrapper = mount(Host, { attachTo: document.body });
++        mounted.push(wrapper);
++        await nextTick();
++        await wrapper.find("input").setValue("ban");
++        await nextTick();
++        await nextTick();
++        const leave = made.find(
++            (m) => m.el === rowOf("Apples") && m.keyframes[0]?.opacity === 1 && m.keyframes[1]?.opacity === 0,
++        );
++        expect(leave).toBeTruthy();
++        const fadeEnds = Number(leave!.timing.duration);
++        const sizes = made.filter((m) => m.el.dataset.slot === "command-list");
++        expect(sizes).toHaveLength(1);
++        const { keyframes, timing } = sizes[0];
++        expect(keyframes[0].blockSize).toBe("60px");
++        // How long the list holds 60 px: up to the last keyframe still at 60 px.
++        const lastHeld = keyframes.map((k) => k.blockSize).lastIndexOf("60px");
++        const offset = keyframes[lastHeld].offset ?? (lastHeld === keyframes.length - 1 ? 1 : 0);
++        expect(Number(offset) * Number(timing.duration)).toBeGreaterThanOrEqual(fadeEnds);
++        expect(keyframes.at(-1)!.blockSize).toBe(reduced ? "60px" : "30px");
 +    });
 +
 +    it("glides a moved row with full motion", async () => {
@@ -3858,7 +4232,7 @@ index 0000000..00830cf
 +    Assert<Equal<DialogScrim, "subtle" | "default" | "strong">>,
 +];
 diff --git a/tests/components/dialog/ModalOverlay.test.ts b/tests/components/dialog/ModalOverlay.test.ts
-index a27a755..724c605 100644
+index a27a755..6c3ad97 100644
 --- a/tests/components/dialog/ModalOverlay.test.ts
 +++ b/tests/components/dialog/ModalOverlay.test.ts
 @@ -1,5 +1,7 @@
@@ -3893,7 +4267,7 @@ index a27a755..724c605 100644
          const wrapper = mount(DialogHost, { attachTo: document.body });
          const overlay = document.querySelector("[data-state]") as HTMLElement;
          expect(overlay.classList.contains("bg-overlay-scrim")).toBe(true);
-@@ -136,4 +145,78 @@ describe("ModalOverlay", () => {
+@@ -136,4 +145,160 @@ describe("ModalOverlay", () => {
          expect(scrim()).toBeNull();
          wrapper.unmount();
      });
@@ -3953,9 +4327,91 @@ index a27a755..724c605 100644
 +        const clear = sheet.indexOf("@media (prefers-reduced-transparency: reduce)", at);
 +        expect(sheet.slice(clear).match(/--glass-level:\s*([\d.]+)/)?.[1]).toBe("0");
 +        expect(sheet.slice(clear).indexOf(strong)).toBeGreaterThan(-1);
++        // Its muted inks ride the carriers: the on-glass inks at any other weight, the seat
++        // under the strong scrim.
 +        const ink = read("styles/glass/surface-axis.css");
-+        const seat = ink.slice(ink.indexOf(strong));
-+        expect(seat.slice(seat.indexOf("{"), seat.indexOf("}"))).toMatch(/--muted-foreground:\s*hsl\(28 25% 22%\)/);
++        const body = (selector: string) => {
++            const at = ink.indexOf(`:where(${selector})`);
++            expect(at, selector).toBeGreaterThan(-1);
++            return ink.slice(ink.indexOf("{", at), ink.indexOf("}", at));
++        };
++        const sheetSeat = body('[data-slot="sheet-content"][data-surface="glass"]:not(.dark *)');
++        expect(sheetSeat).toMatch(/--_plate-muted:\s*var\(--on-glass-muted\);/);
++        expect(sheetSeat).toMatch(/--_plate-muted-strong:\s*var\(--on-glass-muted-strong\);/);
++        expect(sheetSeat).toMatch(/--muted-foreground:\s*var\(--_plate-muted\);/);
++        expect(sheetSeat).toMatch(/--muted-foreground-strong:\s*var\(--_plate-muted-strong\);/);
++        const strongSeat = body(strong);
++        expect(strongSeat).toMatch(/--_plate-muted:\s*hsl\(28 25% 22%\);/);
++        expect(strongSeat).toMatch(/--_plate-muted-strong:\s*hsl\(28 25% 22%\);/);
++    });
++
++    it("tweens the plate's level and the sheet's muted inks on the scrim's clock", () => {
++        const read = (path: string) =>
++            readFileSync(resolve(__dirname, "../../../src", path), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++        const css = read("components/dialog/styles.css");
++        const scrimClock = css
++            .match(/:where\(\[data-slot="modal-scrim"\]\)\s*\{\s*transition:\s*background-color ([^;]*);/)?.[1];
++        expect(scrimClock).toBe("var(--duration-normal) var(--ease-standard)");
++        const legs = css.match(/--_plate-fade:([^;]*);/)?.[1] ?? "";
++        const named = legs.split(",").map((leg) => leg.trim().split(/\s+/));
++        expect(named.map(([property]) => property)).toEqual([
++            "--glass-level",
++            "--_plate-muted",
++            "--_plate-muted-strong",
++        ]);
++        for (const [, ...clock] of named) expect(clock.join(" ")).toBe(scrimClock);
++        // The carriers interpolate: registered colours, each the sheet's own.
++        const axis = read("styles/glass/surface-axis.css");
++        for (const carrier of ["--_plate-muted", "--_plate-muted-strong"]) {
++            const reg = axis.match(new RegExp(`@property ${carrier}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
++            expect(reg, carrier).toMatch(/syntax:\s*"<color>"/);
++            expect(reg, carrier).toMatch(/inherits:\s*false/);
++        }
++        // Where no spring writes the list (a detented sheet, motion off) the stylesheet adds
++        // it to the floating rung's legs; under Reduce Motion it keeps its clock, a carve
++        // past the zero clock as the scrim's fill is.
++        expect(css).toMatch(/\[data-detents\][\s\S]*?\{[^}]*outline-color[^;]*,\s*var\(--_plate-fade\);/);
++        const reduced = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
++        expect(reduced).toMatch(
++            /:where\(\[data-slot="dialog-content"\], \[data-slot="sheet-content"\]\)\s*\{\s*transition:\s*var\(--_plate-fade\) !important;/,
++        );
++    });
++
++    it("writes the plate's weight legs, not none, while its spring drives it; a non-modal plate carries no weight", async () => {
++        const { CommandDialog } = await import("@glass/components/command");
++        for (const [inner, slot] of [
++            [`<Dialog :open="true"><DialogContent scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></DialogContent></Dialog>`, "dialog-content"],
++            [`<Dialog :open="true"><SheetContent side="right" scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></SheetContent></Dialog>`, "sheet-content"],
++            [`<CommandDialog :open="true" scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></CommandDialog>`, "dialog-content"],
++        ]) {
++            const Host = defineComponent({
++                components: { CommandDialog, Dialog, DialogContent, DialogDescription, DialogTitle, SheetContent },
++                template: inner,
++            });
++            const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
++            mounted.push(wrapper);
++            await nextTick();
++            const plate = document.querySelector<HTMLElement>(`[data-slot="${slot}"]`)!;
++            expect(plate.style.transition, inner).toBe("var(--_plate-fade)");
++            mounted.pop()!.unmount();
++        }
++        for (const inner of [
++            `<Dialog :open="true" :modal="false"><DialogContent scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></DialogContent></Dialog>`,
++            `<Dialog :open="true" :modal="false"><SheetContent side="right" scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></SheetContent></Dialog>`,
++        ]) {
++            const Host = defineComponent({
++                components: { Dialog, DialogContent, DialogDescription, DialogTitle, SheetContent },
++                template: inner,
++            });
++            const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
++            mounted.push(wrapper);
++            await nextTick();
++            const plate = document.querySelector<HTMLElement>(
++                '[data-slot="dialog-content"], [data-slot="sheet-content"]',
++            )!;
++            expect(plate.hasAttribute("data-scrim"), inner).toBe(false);
++            mounted.pop()!.unmount();
++        }
 +    });
 +
 +    it("cross-fades the fill when the weight changes on an open modal", () => {
@@ -3974,16 +4430,16 @@ index a27a755..724c605 100644
  });
 diff --git a/tests/components/dialog/hidden-title.test.ts b/tests/components/dialog/hidden-title.test.ts
 new file mode 100644
-index 0000000..65d1fcb
+index 0000000..a29d3e9
 --- /dev/null
 +++ b/tests/components/dialog/hidden-title.test.ts
-@@ -0,0 +1,52 @@
+@@ -0,0 +1,67 @@
 +// `ariaLabel` on DialogContent and SheetContent: a title for screen readers only, which
 +// names the surface when it shows no DialogTitle of its own.
 +import { mount } from "@vue/test-utils";
 +import { defineComponent, h, nextTick } from "vue";
 +import { afterEach, describe, expect, it, vi } from "vitest";
-+import { Dialog, DialogContent } from "@glass/components/dialog";
++import { Dialog, DialogContent, DialogTitle } from "@glass/components/dialog";
 +import { SheetContent } from "@glass/components/sheet";
 +
 +// Each mount is unmounted here, so a failed assertion leaves no live tree for the next test.
@@ -3994,9 +4450,16 @@ index 0000000..65d1fcb
 +    vi.restoreAllMocks();
 +});
 +
-+async function open(content: typeof DialogContent | typeof SheetContent, props: Record<string, unknown>) {
++async function open(
++    content: typeof DialogContent | typeof SheetContent,
++    props: Record<string, unknown>,
++    title = false,
++) {
 +    const Host = defineComponent({
-+        setup: () => () => h(Dialog, { open: true }, () => [h(content, props, () => [h("p", "body")])]),
++        setup: () => () =>
++            h(Dialog, { open: true }, () => [
++                h(content, props, () => [title ? h(DialogTitle, () => "Layers") : null, h("p", "body")]),
++            ]),
 +    });
 +    const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
 +    mounted.push(wrapper);
@@ -4021,6 +4484,14 @@ index 0000000..65d1fcb
 +        expect(surface.contains(title)).toBe(true);
 +        // reka's dev check for a missing DialogTitle stays quiet.
 +        expect(warn.mock.calls.flat().join(" ")).not.toMatch(/DialogTitle/);
++    });
++
++    it("says so in the dev build when a DialogTitle is drawn beside it", async () => {
++        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
++        await open(content, { ariaLabel: "Choose a layer" }, true);
++        const said = warn.mock.calls.map((call) => String(call[0])).filter((m) => m.startsWith("[glass-ui]"));
++        expect(said).toHaveLength(1);
++        expect(said[0]).toContain(`<${_name}> was given aria-label "Choose a layer" beside a <DialogTitle>`);
 +    });
 +
 +    it("renders no title of its own without it", async () => {
@@ -4371,10 +4842,10 @@ index 67afa2f..694b345 100644
  });
 diff --git a/tests/composables/search/engine.test.ts b/tests/composables/search/engine.test.ts
 new file mode 100644
-index 0000000..c3190a0
+index 0000000..67a02ca
 --- /dev/null
 +++ b/tests/composables/search/engine.test.ts
-@@ -0,0 +1,148 @@
+@@ -0,0 +1,159 @@
 +// The search engine's matching, as a site with a few hundred things to find reads it:
 +// a floor, a word's start before scattered letters, a query across the fields, one
 +// wrong letter forgiven in a long word, positions in every field, and the ghost text
@@ -4428,6 +4899,17 @@ index 0000000..c3190a0
 +        clearSearchCache();
 +        const deep = buildIndex([item("a", "xa-b-c-d azzbzzczzd")]);
 +        for (const q of ["a", "ab", "abc", "abcd"]) expect(searchIndex(deep, q).map((r) => r.item.id)).toEqual(["a"]);
++    });
++
++    it("reads past a letter whose lower case is longer, at the text's own places", () => {
++        // "İ" lowers to two units; the match and its places stay the text's.
++        expect(fuzzyMatch("bul", "İstanbul")?.matches).toEqual([5, 6, 7]);
++        expect(fuzzyMatch("ist", "İstanbul")?.matches).toEqual([0, 1, 2]);
++        expect(fuzzyMatch("İst", "İstanbul")?.matches).toEqual([0, 1, 2]);
++        const index = buildIndex([item("a", "İstanbul"), item("b", "Other")]);
++        const [hit] = searchIndex(index, "bul");
++        expect(hit?.item.id).toBe("a");
++        expect(hit?.matchIndices).toEqual([5, 6, 7]);
 +    });
 +});
 +

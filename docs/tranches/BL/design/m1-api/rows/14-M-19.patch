@@ -1,21 +1,57 @@
-From dce57b92cc769358ad16f508966e2c6fcdaae779 Mon Sep 17 00:00:00 2001
+From 28d972c7d96f6f5d83b636a6d460e88933c43d03 Mon Sep 17 00:00:00 2001
 From: lane <lane@local>
 Date: Mon, 7 Dec 2026 10:05:35 -0500
 Subject: [PATCH] M-19 (minor): ariaLabel, a title for screen readers only, on
  Dialog and Sheet
 
 ---
- src/components/dialog/DialogContent.vue       | 10 ++++
- src/components/dialog/README.md               | 12 +++++
- src/components/sheet/SheetContent.vue         | 10 ++++
- .../dialog-title.public-contracts.test-d.ts   | 19 +++++++
- tests/components/dialog/hidden-title.test.ts  | 52 +++++++++++++++++++
- 5 files changed, 103 insertions(+)
+ src/components/_shared/overlay/title.ts       | 28 ++++++++
+ src/components/dialog/DialogContent.vue       | 13 ++++
+ src/components/dialog/README.md               | 13 ++++
+ src/components/sheet/SheetContent.vue         | 13 ++++
+ .../dialog-title.public-contracts.test-d.ts   | 19 ++++++
+ tests/components/dialog/hidden-title.test.ts  | 67 +++++++++++++++++++
+ 6 files changed, 153 insertions(+)
+ create mode 100644 src/components/_shared/overlay/title.ts
  create mode 100644 tests/components/dialog-title.public-contracts.test-d.ts
  create mode 100644 tests/components/dialog/hidden-title.test.ts
 
+diff --git a/src/components/_shared/overlay/title.ts b/src/components/_shared/overlay/title.ts
+new file mode 100644
+index 0000000..91bd6c3
+--- /dev/null
++++ b/src/components/_shared/overlay/title.ts
+@@ -0,0 +1,28 @@
++import { watch, type Ref } from "vue";
++
++/**
++ * A surface given `ariaLabel` renders a title only a screen reader reads. A `DialogTitle`
++ * drawn beside it is a second title under the same id, so the dev build says so, once
++ * per surface. `anchor` is an element the content renders as its own child.
++ */
++export function warnTitleBeside(
++    surface: string,
++    label: () => string | undefined,
++    anchor: Ref<HTMLElement | null>,
++): void {
++    let said = false;
++    watch(
++        [label, anchor],
++        ([text, el]) => {
++            if (said || !text || !el?.parentElement?.querySelector('[data-slot="dialog-title"]'))
++                return;
++            said = true;
++            console.warn(
++                `[glass-ui] <${surface}> was given aria-label "${text}" beside a <DialogTitle>. ` +
++                    "Each renders a title, so the surface has two under one id. Pass aria-label " +
++                    "only to a surface that draws no DialogTitle.",
++            );
++        },
++        { flush: "post" },
++    );
++}
 diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
-index 9d805a2..af3cf50 100644
+index 297fcfa..e6e44bc 100644
 --- a/src/components/dialog/DialogContent.vue
 +++ b/src/components/dialog/DialogContent.vue
 @@ -12,6 +12,7 @@ import {
@@ -26,7 +62,15 @@ index 9d805a2..af3cf50 100644
      useForwardPropsEmits,
  } from "reka-ui";
  import { cn } from "../_shared/class-names";
-@@ -64,6 +65,11 @@ export interface DialogContentProps {
+@@ -35,6 +36,7 @@ import {
+     useOverlayOutside,
+ } from "../_shared/overlay";
+ import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
++import { warnTitleBeside } from "../_shared/overlay/title";
+ import { useDialogRoot, useShadowModal } from "../_shared/overlay/shadow-modal";
+ import type { DismissableContentEmits } from "../_shared/interaction";
+ 
+@@ -64,6 +66,11 @@ export interface DialogContentProps {
      dismiss?: DialogDismiss;
      /** How heavily the scrim dims the page behind a modal Dialog. */
      scrim?: DialogScrim;
@@ -38,7 +82,7 @@ index 9d805a2..af3cf50 100644
  }
  
  defineOptions({ inheritAttrs: false });
-@@ -84,6 +90,7 @@ const delegatedProps = computed(() => {
+@@ -84,6 +91,7 @@ const delegatedProps = computed(() => {
          scroll: _sl,
          dismiss: _di,
          scrim: _sc,
@@ -46,7 +90,16 @@ index 9d805a2..af3cf50 100644
          // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
          // spring's mount-hold survives reka's logical close — never forwarded, or the
          // passthrough would clobber the hold.
-@@ -439,6 +446,9 @@ const contentClass = computed(() =>
+@@ -134,6 +142,8 @@ function restRect(el: HTMLElement): Box | null {
+ }
+ 
+ const contentAnchorEl = ref<HTMLElement | null>(null);
++// Render one title or the other: the dev build names a DialogTitle drawn beside `ariaLabel`.
++if (import.meta.env.DEV) warnTitleBeside("DialogContent", () => props.ariaLabel, contentAnchorEl);
+ const resolveContentEl = (): HTMLElement | null =>
+     (contentAnchorEl.value?.closest(
+         '[data-slot="dialog-content"]',
+@@ -443,6 +453,9 @@ const contentClass = computed(() =>
              <!-- Hidden anchor — the focus-handoff watch resolves the live content root
                   via `closest`, never a Presence-transient `$el`. -->
              <span ref="contentAnchorEl" hidden />
@@ -57,10 +110,10 @@ index 9d805a2..af3cf50 100644
                   it is authored first so tab order, DOM order and visual order agree. -->
              <!-- The glyph is inline, not an icon-package import. It is two strokes, it
 diff --git a/src/components/dialog/README.md b/src/components/dialog/README.md
-index 3cd67ae..0b8cabe 100644
+index f986562..209af66 100644
 --- a/src/components/dialog/README.md
 +++ b/src/components/dialog/README.md
-@@ -3,6 +3,18 @@
+@@ -3,6 +3,19 @@
  `@mkbabb/glass-ui/dialog` and `@mkbabb/glass-ui/sheet`: the modal plate and the edge
  sheet. Both are reka's dialog underneath, and share what this page describes.
  
@@ -68,7 +121,8 @@ index 3cd67ae..0b8cabe 100644
 +
 +`ariaLabel` on `DialogContent` or `SheetContent` names the surface when it shows no
 +`DialogTitle`: it renders a title only a screen reader reads, and the surface is labelled
-+by it. Render one or the other, never both.
++by it. Render one or the other, never both: given both, the surface has two titles under
++one id, and the dev build warns.
 +
 +```vue
 +<SheetContent side="right" aria-label="Layers">
@@ -80,7 +134,7 @@ index 3cd67ae..0b8cabe 100644
  
  `scrim` on `DialogContent`, `SheetContent` and `CommandDialog` sets how heavily a modal
 diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
-index 74cbe6a..693cb57 100644
+index b236f56..67e88d5 100644
 --- a/src/components/sheet/SheetContent.vue
 +++ b/src/components/sheet/SheetContent.vue
 @@ -4,6 +4,7 @@ import {
@@ -91,7 +145,15 @@ index 74cbe6a..693cb57 100644
      useForwardPropsEmits,
  } from "reka-ui";
  import { cn } from "../_shared/class-names";
-@@ -59,6 +60,11 @@ export interface SheetContentProps {
+@@ -23,6 +24,7 @@ import {
+     useOverlayOutside,
+ } from "../_shared/overlay";
+ import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
++import { warnTitleBeside } from "../_shared/overlay/title";
+ import { useDialogRoot, useShadowModal } from "../_shared/overlay/shadow-modal";
+ import {
+     PLATE_FADE,
+@@ -60,6 +62,11 @@ export interface SheetContentProps {
      scroll?: boolean;
      /** How heavily the scrim dims the page behind a modal sheet. */
      scrim?: DialogScrim;
@@ -103,7 +165,7 @@ index 74cbe6a..693cb57 100644
  }
  
  defineOptions({ inheritAttrs: false });
-@@ -85,6 +91,7 @@ const delegatedProps = computed(() => {
+@@ -86,6 +93,7 @@ const delegatedProps = computed(() => {
          detents: _dt,
          detent: _dv,
          scrim: _sc,
@@ -111,7 +173,16 @@ index 74cbe6a..693cb57 100644
          // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
          // spring's mount-hold survives reka's logical close — never forwarded, or the
          // passthrough would clobber the hold.
-@@ -561,6 +568,9 @@ const contentStyle = computed<CSSProperties>(() => ({
+@@ -357,6 +365,8 @@ function onGripKeydown(event: KeyboardEvent) {
+ // trap still holds it and pulls a focus moved out straight back in. By then focus is
+ // still in the sheet, or on `<body>` if the inert sheet has already dropped it.
+ const contentAnchorEl = ref<HTMLElement | null>(null);
++// Render one title or the other: the dev build names a DialogTitle drawn beside `ariaLabel`.
++if (import.meta.env.DEV) warnTitleBeside("SheetContent", () => props.ariaLabel, contentAnchorEl);
+ const resolveContentEl = (): HTMLElement | null =>
+     (contentAnchorEl.value?.closest(
+         '[data-slot="sheet-content"]',
+@@ -563,6 +573,9 @@ const contentStyle = computed<CSSProperties>(() => ({
                  <!-- Hidden anchor — the focus-handoff watch resolves the live content root
                       via `closest`, never a Presence-transient `$el`. -->
                  <span ref="contentAnchorEl" hidden />
@@ -148,16 +219,16 @@ index 0000000..00830cf
 +];
 diff --git a/tests/components/dialog/hidden-title.test.ts b/tests/components/dialog/hidden-title.test.ts
 new file mode 100644
-index 0000000..65d1fcb
+index 0000000..a29d3e9
 --- /dev/null
 +++ b/tests/components/dialog/hidden-title.test.ts
-@@ -0,0 +1,52 @@
+@@ -0,0 +1,67 @@
 +// `ariaLabel` on DialogContent and SheetContent: a title for screen readers only, which
 +// names the surface when it shows no DialogTitle of its own.
 +import { mount } from "@vue/test-utils";
 +import { defineComponent, h, nextTick } from "vue";
 +import { afterEach, describe, expect, it, vi } from "vitest";
-+import { Dialog, DialogContent } from "@glass/components/dialog";
++import { Dialog, DialogContent, DialogTitle } from "@glass/components/dialog";
 +import { SheetContent } from "@glass/components/sheet";
 +
 +// Each mount is unmounted here, so a failed assertion leaves no live tree for the next test.
@@ -168,9 +239,16 @@ index 0000000..65d1fcb
 +    vi.restoreAllMocks();
 +});
 +
-+async function open(content: typeof DialogContent | typeof SheetContent, props: Record<string, unknown>) {
++async function open(
++    content: typeof DialogContent | typeof SheetContent,
++    props: Record<string, unknown>,
++    title = false,
++) {
 +    const Host = defineComponent({
-+        setup: () => () => h(Dialog, { open: true }, () => [h(content, props, () => [h("p", "body")])]),
++        setup: () => () =>
++            h(Dialog, { open: true }, () => [
++                h(content, props, () => [title ? h(DialogTitle, () => "Layers") : null, h("p", "body")]),
++            ]),
 +    });
 +    const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
 +    mounted.push(wrapper);
@@ -195,6 +273,14 @@ index 0000000..65d1fcb
 +        expect(surface.contains(title)).toBe(true);
 +        // reka's dev check for a missing DialogTitle stays quiet.
 +        expect(warn.mock.calls.flat().join(" ")).not.toMatch(/DialogTitle/);
++    });
++
++    it("says so in the dev build when a DialogTitle is drawn beside it", async () => {
++        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
++        await open(content, { ariaLabel: "Choose a layer" }, true);
++        const said = warn.mock.calls.map((call) => String(call[0])).filter((m) => m.startsWith("[glass-ui]"));
++        expect(said).toHaveLength(1);
++        expect(said[0]).toContain(`<${_name}> was given aria-label "Choose a layer" beside a <DialogTitle>`);
 +    });
 +
 +    it("renders no title of its own without it", async () => {

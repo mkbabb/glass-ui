@@ -27,9 +27,11 @@ ranking. Nothing is removed. `data-reserve` is deprecated and stays until 12.0.0
   Home and End walk the matches by rank within each group. The matched letters are marked
   where they are drawn, through the CSS Custom Highlight API
   (`::highlight(glass-command-match)`), so a row's markup is never rewritten. When the
-  query changes, a row that stays glides to its new place, a row or the empty row that
-  arrives or leaves fades, and the list's height eases between the two. Under Reduce Motion
-  nothing travels: a row whose place changes fades out where it was and in where it lands.
+  query changes, a row that stays glides to its new place, and a row or the empty row that
+  arrives or leaves fades. A list that shrinks keeps its height until what leaves has
+  faded, then eases to the new one, so no fade is cut by its edge. Under Reduce Motion
+  nothing travels: a row whose place changes fades out where it was and in where it lands,
+  and a list takes its new height once what leaves has faded.
   A palette that left filtering to `Command` kept its rows in the order it wrote them; its
   matches now rank. A host that wants its own order, or filters for itself, passes
   `ignore-filter` to `Command`, keeps every row as it wrote it and filters them itself.
@@ -40,20 +42,22 @@ ranking. Nothing is removed. `data-reserve` is deprecated and stays until 12.0.0
 
 - **A modal's scrim takes a weight.** `scrim` on `DialogContent`, `SheetContent` and
   `CommandDialog` is `"subtle"` (40 %), `"default"` (50 %, as before) or `"strong"`
-  (80 %). A weight changed on an open modal cross-fades, under Reduce Motion too. In
-  light, the strong scrim firms a glass Dialog's or Sheet's plate, as a request for more
-  contrast does, so its words and muted lines keep the text contrast floor. The content
-  carries its weight as `data-scrim`. Its type, `DialogScrim`, is on `/dialog` and the
-  package root.
+  (80 %). In light, the strong scrim firms a glass Dialog's or Sheet's plate, as a request
+  for more contrast does, so its words and muted lines keep the text contrast floor. A
+  weight changed on an open modal cross-fades the scrim, and the plate fades to its new
+  level and ink on the same clock, under Reduce Motion too. A modal's content carries its
+  weight as `data-scrim`; a non-modal surface has no scrim, and `scrim` changes nothing on
+  it. Its type, `DialogScrim`, is on `/dialog` and the package root.
 
 - **A title for screen readers only.** `ariaLabel` on `DialogContent` and `SheetContent`
   renders a title only a screen reader reads, and labels the surface by it, for a surface
-  that shows no `DialogTitle`.
+  that shows no `DialogTitle`. Given beside a `DialogTitle`, the dev build warns.
 
 - **`TooltipContent` takes `collisionPadding`** (default 16, the edge a menu, a select
-  and a popover keep), one number or one per side, and **`reference`**: an element or a
-  virtual element to place the hint against instead of a trigger, as `PopoverContent`
-  does.
+  and a popover keep), one number or one per side. It also declares **`reference`**, an
+  element or a virtual element to place the hint against instead of a trigger, as
+  `PopoverContent` does. A `reference` passed before already reached the placement and
+  placed the hint the same way; the prop's type and its README line are what is new.
 
 - **`FourierField` says when it cannot paint.** Without WebGPU, or when its renderer
   fails, its host carries `data-unpainted` and it sends `unpainted` with the renderer's

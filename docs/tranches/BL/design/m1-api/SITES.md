@@ -12,13 +12,13 @@ Command now does its own search. As you type, it ranks the rows with glass's fuz
 
 A row is matched on the text it draws, with its CommandShortcut left out, so "⌘K" beside a label is never found or marked. Where a row's text runs from one element into the next, it reads as a space, so a number and a name in two spans are two words and the name still counts as a word's start. The letters that matched are marked where they are drawn, without any change to your row markup. You only need `text-value` where a row should be found by words it does not show.
 
-When the query changes, a row that stays glides to its new place, rows that arrive or leave fade where they stand (the "nothing matches" row too), and the list's height eases to its new size. The arrow keys, Home and End follow the ranking within each group, even while the rows are still moving. Under Reduce Motion nothing slides: a row whose place changes fades out where it was and back in where it lands. Only the rows in view move; rows scrolled out of sight change at once. If one of your palettes ranks its own results, put `ignore-filter` on its Command and it will show your rows exactly as you send them.
+When the query changes, a row that stays glides to its new place, and rows that arrive or leave fade where they stand (the "nothing matches" row too). When the list gets shorter, it keeps its height until the leaving rows have faded and then eases to its new size, so no fade is cut off at its edge. The arrow keys, Home and End follow the ranking within each group, even while the rows are still moving. Under Reduce Motion nothing slides: a row whose place changes fades out where it was and back in where it lands, and a shorter list takes its new size once the leaving rows have faded. Only the rows in view move; rows scrolled out of sight change at once. If one of your palettes ranks its own results, put `ignore-filter` on its Command and it will show your rows exactly as you send them.
 
 CommandDialog now sends `leave-finished` once its exit has painted its last frame, once per close. The types of the DOM event every overlay sends, `LeaveFinishedDetail` and `LeaveKind`, are exported from the package root.
 
 The Tooltip's distance from the screen's edge is now a declared prop, `collisionPadding`, with a default of 16. You can pass one number or one per side.
 
-A modal's scrim takes a weight now: `scrim="subtle"`, `"default"` or `"strong"`. If you change it while the dialog is open, the dim cross-fades to the new weight. In light, `strong` also firms a glass dialog's or sheet's plate, so its text and muted lines stay readable over the darker page.
+A modal's scrim takes a weight now: `scrim="subtle"`, `"default"` or `"strong"`. In light, `strong` also firms a glass dialog's or sheet's plate, so its text and muted lines stay readable over the darker page. If you change the weight while the dialog is open, the dim cross-fades to it and the plate eases to its new glass on the same clock, with Reduce Motion on too. A non-modal dialog has no scrim, so the weight does nothing there.
 
 The close button you asked about is not in this release. The perched corner chip I tried put the button over a title's first letter on a phone, so it goes back for a proper design pass, and you'll see it before it ships. Your headers keep the space they have today.
 
@@ -61,7 +61,7 @@ Hi,
 
 You asked twice for the DotRing. In 11.3.0 it is public, on `@mkbabb/glass-ui/dot-ring` and the package root. Wrap it in `<Transition name="glass-dot-ring">`, either around the row that holds it or around the ring itself. Either way, the beads now draw home as the ring fades. Before, a ring wrapped directly faded at full size.
 
-The Tooltip now takes a declared `reference`, as the Popover does: an element, or a virtual element whose `getBoundingClientRect()` names a point or a box. That is the piece the Σ series panel needed to anchor a hint to Σ itself. Open it with `v-model:open`; it needs no trigger. Pass a new object to move it.
+TooltipContent now declares `reference`, as the Popover does: an element, or a virtual element whose `getBoundingClientRect()` names a point or a box. That is the piece the Σ series panel needed to anchor a hint to Σ itself. A `reference` passed in 11.2 already reached the placement as a plain attribute, so this mostly gives it a type and a line in the Tooltip's README. Open it with `v-model:open`; it needs no trigger. Pass a new object to move it.
 
 FourierField now says when it cannot paint. Without WebGPU, or when its renderer fails, its host carries `data-unpainted` and it sends `unpainted` with the renderer's status, so a page can put a line of text over the blank stage.
 
@@ -74,7 +74,7 @@ Mike
 
 Hi,
 
-Two of keyframes' asks are in 11.3.0. TooltipContent takes a declared `reference`, the same shape PopoverContent and your menus already use, so a hint can be anchored to any element or point. Alert, Skeleton and Accordion also have their own imports now, `@mkbabb/glass-ui/alert`, `/skeleton` and `/accordion`, so you no longer need the package root for them.
+Two of keyframes' asks are in 11.3.0. TooltipContent declares `reference`, the same shape PopoverContent and your menus already use, so a hint can be anchored to any element or point. It already worked as a plain attribute; now it is typed and documented. Alert, Skeleton and Accordion also have their own imports now, `@mkbabb/glass-ui/alert`, `/skeleton` and `/accordion`, so you no longer need the package root for them.
 
 Thanks,
 Mike
@@ -85,7 +85,7 @@ Hi,
 
 One of the Sheet and Dialog notes from your review of the owner's frames lands in 11.3.0.
 
-`ariaLabel` on DialogContent and SheetContent names a surface that shows no visible title. It renders a title only a screen reader reads, and the surface is labelled by it. Before, an `aria-label` attribute did the naming but left the dialog pointing at a title that did not exist, and glass warned about it.
+`ariaLabel` on DialogContent and SheetContent names a surface that shows no visible title. It renders a title only a screen reader reads, and the surface is labelled by it. Before, an `aria-label` attribute did the naming but left the dialog pointing at a title that did not exist, and glass warned about it. Use it or a DialogTitle, not both: with both, the surface ends up with two titles, and a dev build says so in the console.
 
 The new close button isn't in this one. The corner chip I tried covered the first letter of a drawn title on a phone, your version history drawer's included, and a tap on that letter closed the sheet. It goes back for a design pass and I'll show it before it ships, so the close stays where it is today.
 
