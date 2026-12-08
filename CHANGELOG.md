@@ -27,10 +27,13 @@ has its own entry below:
   own code, and when the dock changes size, unless the reader has scrolled the run away
   from it. A key move brings the seat it focuses to the middle, and so does any focus on a
   seat the run cuts, a key's or a script's. A finger on the run, or a mouse or pen button
-  held down in it, stops a glide where it is, and the run waits for the lift: a press
-  chooses the seat it was made on, during a glide too, and a press on a cut seat brings it
-  to the middle once the button lifts. A swipe or a wheel stops with the nearest seat in
-  the middle, or flush at an end, and a `DockSeparator` is never a rest. The run takes no
+  held down in it, stops a glide where it is, and the run waits for the lift, so a glide
+  no longer carries the pressed seat from under the pointer, and a press on a cut seat
+  brings it to the middle once the button lifts. As `aria-current` moves, the seat
+  leaving it and the seat taking it still exchange lengths, so the seats between them
+  slide as on 11.2.1, and a press on one of those while they slide can still choose
+  nothing. A swipe or a wheel stops with the nearest seat in the middle, or flush at an
+  end, and a `DockSeparator` is never a rest. The run takes no
   room at its ends: near either end it rests flush on its end seat, whole, with no empty
   plate beside it, as on 11.2.1, and the plate's cut cap at that end is off; a cap is cut
   only where more seats lie beyond. The open seat is at most the run's window less one

@@ -117,16 +117,19 @@ brings the seat it focuses to the middle, as does a press on a seat the run cuts
 swipe or a wheel stops on the seat nearest the middle, or flush at an end. Its open seat
 is at most the run's window less one pitch, so its neighbours show. With no current seat
 it opens at its start. A run whose seats sit in one `DockLayerGroup` takes no limit on
-its open seat: the group is one child with no rest of its own. The run glides on the dock spring. A finger on it, or a mouse or pen button held
-down in it, stops a glide where it is, and the run waits for the lift, so a press chooses
-the seat it was made on. A run whose seats all fit is unchanged. `run="plain"` lays the run out as a plain row instead: it
-clips on both axes and scrolls nothing, so no layer of the dock is a scroll container in
-any posture, the plate keeps its resting corner, and a swipe that starts on the dock
-moves the page. Use it for a dock that changes form instead of scrolling. Seats wider
-than the dock are cut at its edge, and nothing scrolls a cut seat into view when it takes
-focus, so give such a dock seats that fit. `backdropMode="static"` paints an opaque plate
-from the dock's veil ink with no backdrop sampling or filtering (a `"live"` dock samples
-the painted backdrop by default).
+its open seat: the group is one child with no rest of its own. The run glides on the dock
+spring. A finger on it, or a mouse or pen button held down in it, stops a glide where it
+is, and the run waits for the lift, so the glide does not carry a pressed seat away. As
+`aria-current` moves, the seat leaving it and the seat taking it exchange lengths, and
+the seats between them slide as they do, so a press on one of those while they slide can
+choose nothing. A run whose seats all fit is unchanged. `run="plain"` lays the run out as
+a plain row instead: it clips on both axes and scrolls nothing, so no layer of the dock
+is a scroll container in any posture, the plate keeps its resting corner, and a swipe
+that starts on the dock moves the page. Use it for a dock that changes form instead of
+scrolling. Seats wider than the dock are cut at its edge, and nothing scrolls a cut seat
+into view when it takes focus, so give such a dock seats that fit.
+`backdropMode="static"` paints an opaque plate from the dock's veil ink with no backdrop
+sampling or filtering (a `"live"` dock samples the painted backdrop by default).
 
 ## Slots
 
