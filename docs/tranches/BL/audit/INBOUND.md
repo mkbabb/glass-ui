@@ -615,3 +615,11 @@ The house's apx/ui-r17 is at `da966160b`, in review and not live. It pins 11.2.1
 - **Gap 1, to 11.2.2.** When the dock folds, focus on a capsule seat drops to the body. The fold's focus handover (`GlassDock.vue` ~603, the `visualExpanded` watcher) reads `document.activeElement`, which in a shadow root is the host. `useDockState.ts`'s `deepActive()` exists and isn't used there. The same shallow read is in `useDockRun.ts` ~397 (roving's focused seat) and `DockCrossfade.vue` ~158.
 - **Gap 2, to 11.2.2.** Under Reduce Motion the capsule appears in one frame. This is the same family as the centring lane's round-3 cure: a dock in a shadow root read its Reduce Motion clock from `document.body`. A capsule fade carried on registered custom properties would also cut, because a sheet adopted only into shadow roots doesn't register them. The build reads which cause it is.
 - The house records both as its R17-D66. Neither can be fixed on its side. Each needs a shadow-root witness in both engines.
+
+## 2026-12-07 21:00: the invitation's desk on 11.2.1, the theme toggle folds an open dock (glass-ui-cb)
+
+- **Regression in 11.2.1.** With a mouse, a press on the capsule's DarkModeToggle within about 1.5 s of the dock opening folds the dock 0.5 to 0.9 s later. The box moves by up to 722 px at 1440, and a second press is dropped. It reads in Chromium (6 of 6) and in WebKit. On 11.2.0, with the toggle in the run, the dock stayed open (0 of 4).
+- **The site's form:** `#capsule` with DarkModeToggle `size="dock"`, `collapse="open"`, `expand-on` hover on a fine pointer, and `onDockClick` on the nav.
+- **The desk's guess, unverified:** the view transition's snapshot lays over the page, the dock hears the pointer leave, and 11.2.1's leave-wait (half the time inside, at least 0.4 s) folds it. Its site holds the dock open through the theme crossing until a fix lands.
+- **Routed:** to 11.2.2, a fourth row of its landing, added at 21:03. The row reads the cause first. A leave the pointer did not make does not start the fold, and a press inside counts as presence.
+- **Smaller notes:** by touch, the first tap outside after the song's links popover closes only the popover, and a second tap folds; the landing rules whether that is the layer order or a fault. The 11.2.1 bump's CSS measured +1.2 KB where the letter estimated +0.3 KB.
