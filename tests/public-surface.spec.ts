@@ -259,6 +259,7 @@ const rootRuntimeExports = [
     "constellationWellMapping",
     "createSpecularWriter",
     "createTokenColorCache",
+    "fuzzyMatch",
     "provideConfiguratorSize",
     "resolveCanvasColor",
     "resolveTokenColor",
@@ -484,6 +485,7 @@ const exactSubpathRuntimeSurfaces = [
             "CommandList",
             "CommandSeparator",
             "CommandShortcut",
+            "fuzzyMatch",
         ],
     },
     {

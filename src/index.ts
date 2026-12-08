@@ -145,6 +145,7 @@ export {
     CommandList,
     CommandSeparator,
     CommandShortcut,
+    fuzzyMatch,
     type ComboboxEmptyProps,
     type ComboboxGroupProps,
     type ComboboxInputEmits,

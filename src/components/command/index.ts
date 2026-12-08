@@ -7,6 +7,8 @@ export { default as CommandItem } from "./CommandItem.vue";
 export { default as CommandList } from "./CommandList.vue";
 export { default as CommandSeparator } from "./CommandSeparator.vue";
 export { default as CommandShortcut } from "./CommandShortcut.vue";
+/** The palette's matcher: one query token against one text, ignoring case. */
+export { fuzzyMatch } from "../../composables/search/match";
 export type {
     CommandDialogEmits,
     CommandDialogProps,
