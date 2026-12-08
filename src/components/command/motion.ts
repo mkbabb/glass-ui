@@ -341,7 +341,7 @@ export function useRowMotion(
 
                 // The list's block size. A list that shrinks keeps the size it had while what
                 // leaves fades inside it; then it eases to the new size, or under Reduce Motion
-                // takes it, where nothing is drawn any more. One that grows eases at once.
+                // takes it, where nothing is drawn any more. One that grows moves at once.
                 if (host && was > 0 && Math.abs(height - was) > 0.5) {
                     const held = height < was ? hold : 0;
                     const from = `${was}px`;
