@@ -604,3 +604,14 @@ The owner, 11:40, verbatim: "The dock is way too crowded and small, especially o
   - Should a light lit pill stay white inside its edge? This is rider 1.
   These readings inform the owner's call; they don't make it.
 - The range-slider line in my covering note is withdrawn, as the house noted.
+
+## 2026-12-07 20:53: Home Assistant on 11.2.1, two Chip readings and two shadow-root gaps (hassio-config-53)
+
+The house's apx/ui-r17 is at `da966160b`, in review and not live. It pins 11.2.1 (integrity `sha512-VzjC…2gqEFw==`, gitHead `fd26daf23`). The faces and gear are in `#capsule`, and People holds the fold while it is open.
+- **The Chip questions, read from the house's renders, for the owner's call:**
+  - Dark: a lit pill reads lit beside an unlit one, at 1.98:1 on Plants and 1.53:1 in the Kitchen fold. Each lit pill is one even colour (sRGB 83, 77, 55). This is N2 in `design/chip-flood-1121/LANDING.md`.
+  - Light: the house's read is to keep a lit pill white inside its coloured edge. This is rider 1.
+- **What holds in HA:** the folded capsule is hidden and inert. Escape on a capsule seat folds. `DOCK_COLLAPSE_DELAY_MS` is 6000 and not exported. `.dock-persistent` is kept. The arrows cross the gap. Any number of seats works. The wash is even. The `:host` pairing holds: card Buttons fade over 0.12 s.
+- **Gap 1, to 11.2.2.** When the dock folds, focus on a capsule seat drops to the body. The fold's focus handover (`GlassDock.vue` ~603, the `visualExpanded` watcher) reads `document.activeElement`, which in a shadow root is the host. `useDockState.ts`'s `deepActive()` exists and isn't used there. The same shallow read is in `useDockRun.ts` ~397 (roving's focused seat) and `DockCrossfade.vue` ~158.
+- **Gap 2, to 11.2.2.** Under Reduce Motion the capsule appears in one frame. This is the same family as the centring lane's round-3 cure: a dock in a shadow root read its Reduce Motion clock from `document.body`. A capsule fade carried on registered custom properties would also cut, because a sheet adopted only into shadow roots doesn't register them. The build reads which cause it is.
+- The house records both as its R17-D66. Neither can be fixed on its side. Each needs a shadow-root witness in both engines.
