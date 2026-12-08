@@ -1,12 +1,15 @@
 // A press held on a seat the run cuts still chooses that seat, and the run brings it to the
-// middle once the button lifts; a key's focus on a cut seat still brings it there.
+// middle once the button lifts; a press held while the run glides chooses the seat it was
+// made on; a key's focus on a seat the run cuts by a few pixels brings it to the middle.
 //
 // The engine focuses a pressed seat on the button's down. The run used to reach on that
 // focus, so it glided while the button was held, the seat left the pointer, and the click
-// landed on the run: the press chose nothing. A click sent as one down and up in the same
-// task never shows it, so the press here is held as a hand holds one: down, a wait, up. A
-// REAL ENGINE, because happy-dom lays nothing out and focuses nothing on a press.
-// `GLASS_BROWSER=webkit` runs it in Playwright's WebKit.
+// landed on the run: the press chose nothing. A glide begun before the press (the page
+// moving `aria-current`) did the same. A click sent as one down and up in the same task
+// never shows it, so the press here is held as a hand holds one: down, a wait, up. A seat
+// cut by a few pixels is one no engine's own focus scroll moves, so only the run's reach
+// brings it to the middle. A REAL ENGINE, because happy-dom lays nothing out and focuses
+// nothing on a press. `GLASS_BROWSER=webkit` runs it in Playwright's WebKit.
 //
 // The page is run.css's source bytes on a bare open run (`is-active`) of link seats, the
 // tab stops the run writes, with the readings the dock's measure writes, and the run's
@@ -58,8 +61,14 @@ afterAll(async () => {
 });
 
 /** A fresh page holding the run in a 167 px port (a 390 px phone's), its open seat in the
- *  middle, under `motion`; `body` runs on it and the page's context closes after. */
-async function onRun(motion: "reduce" | "no-preference", body: (page: Page) => Promise<void>) {
+ *  middle, under `motion`; `body` runs on it and the page's context closes after. `layers`
+ *  sets the layers' box (the port is 8 px more) and `pitches` the open seat's length in
+ *  pitches. */
+async function onRun(
+    motion: "reduce" | "no-preference",
+    body: (page: Page) => Promise<void>,
+    { layers = 159, pitches }: { layers?: number; pitches?: number } = {},
+) {
     const context = await browser.newContext({ reducedMotion: motion, viewport: { width: 390, height: 600 } });
     try {
         const page = await context.newPage();
@@ -69,8 +78,8 @@ async function onRun(motion: "reduce" | "no-preference", body: (page: Page) => P
         ).join("");
         await page.setContent(
             `<style>${RUN}</style><style>${TOKENS}</style>` +
-                `<style>.glass-dock { --dock-control-size: 44px; --dock-ring-reserve: 4px; }` +
-                `.dock-layers { display: flex; inline-size: 159px; }` +
+                `<style>.glass-dock { --dock-control-size: 44px; --dock-ring-reserve: 4px; ${pitches ? `--dock-open-pitches: ${pitches};` : ""} }` +
+                `.dock-layers { display: flex; inline-size: ${layers}px; }` +
                 `.dock-run { display: flex; flex: 1 1 auto; }` +
                 `@layer components { .dock-run > a { flex: 0 0 auto; display: block; block-size: 44px; inline-size: ${SEAT}px; } }</style>` +
                 `<button id="before">before</button>` +
@@ -125,6 +134,15 @@ function read(page: Page) {
     });
 }
 
+/** The page's own code makes seat `to` the current one, as a carousel does. */
+function setCurrent(page: Page, to: number) {
+    return page.evaluate((k) => {
+        const links = [...document.querySelectorAll<HTMLElement>(".dock-run a")];
+        for (const s of links) s.toggleAttribute("aria-current", s === links[k]);
+        links[k]!.setAttribute("aria-current", "true");
+    }, to);
+}
+
 describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
     it(`a press held ${HOLD_MS} ms on a seat the run cuts chooses it, and the run brings it to the middle after`, async () => {
         await onRun(motion, async (page) => {
@@ -150,19 +168,60 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
         });
     });
 
-    it("a key's focus on a seat the run cuts brings it to the middle", async () => {
+    it(`a press held ${HOLD_MS} ms while the run glides chooses the seat it was made on`, async () => {
         await onRun(motion, async (page) => {
-            // The run rests its first seat in the middle, so the open seat, the tab stop,
-            // is out of the port; Tab from the button before the dock focuses it.
-            await page.evaluate(() => {
+            // The page moves `aria-current` three seats on, and the run glides there; 60 ms
+            // in, the seat past the old one is pressed where it shows, and held. The seat
+            // pressed is the one under the pointer as the button goes down.
+            await setCurrent(page, OPEN + 3);
+            await page.waitForTimeout(60);
+            const r0 = await read(page);
+            const [l, r] = r0.boxes[OPEN + 1]!;
+            const x = (Math.max(l, r0.port.left) + Math.min(r, r0.port.right)) / 2;
+            await page.mouse.move(x, r0.port.mid);
+            await page.mouse.down();
+            const down = await read(page);
+            const k = down.boxes.findIndex(([left, right]) => left <= x && x <= right);
+            await page.waitForTimeout(HOLD_MS);
+            const held = await read(page);
+            await page.mouse.up();
+            await page.waitForTimeout(1300);
+            const after = await read(page);
+            const clicks = await page.evaluate(() => (window as unknown as { clicks: number[] }).clicks);
+            expect(k, "a seat under the pointer at the down").toBeGreaterThanOrEqual(0);
+            expect(Math.abs(held.pos - down.pos), "the run holds still while the button is down").toBeLessThanOrEqual(0.5);
+            expect(clicks, "the click lands on the pressed seat").toEqual([k]);
+            expect(after.current).toBe(k);
+            expect(Math.abs(after.centres[k]!), `seat ${k} at ${after.centres[k]}`).toBeLessThanOrEqual(1);
+        });
+    });
+
+    it("a key's focus on a seat the run cuts by a few pixels brings it to the middle", async () => {
+        await onRun(motion, async (page) => {
+            // With the open seat one pitch long, in a 120 px port, the run rests on the
+            // seat before the open seat, the tab stop, which that rest cuts by 4 px at the
+            // port's far end: an engine's focus scroll of that much lands back on the same
+            // rest, so only the run's reach brings the seat to the middle. Tab from the
+            // button before the dock focuses it.
+            const { cut, tried } = await page.evaluate((open) => {
                 const run = document.querySelector<HTMLElement>(".dock-run")!;
-                const port = run.getBoundingClientRect();
-                const first = run.querySelector("a")!.getBoundingClientRect();
-                run.scrollLeft += first.left + first.width / 2 - (port.left + port.width / 2);
-            });
+                const links = [...run.querySelectorAll<HTMLElement>("a")];
+                const tried: unknown[] = [];
+                for (let j = 0; j < open; j++) {
+                    const port = run.getBoundingClientRect();
+                    const seat = links[j]!.getBoundingClientRect();
+                    run.scrollLeft += seat.left + seat.width / 2 - (port.left + port.width / 2);
+                    const box = links[open]!.getBoundingClientRect();
+                    const by = box.right - run.getBoundingClientRect().right;
+                    tried.push({ j, pos: run.scrollLeft, port: [port.left, port.right], open: [box.left, box.right], by });
+                    if (by > 0.5 && by < 8) return { cut: by, tried };
+                }
+                return { cut: null, tried };
+            }, OPEN);
+            expect(cut, `a rest that cuts the open seat by a few pixels: ${JSON.stringify(tried)}`).not.toBeNull();
             await page.waitForTimeout(300);
             const r0 = await read(page);
-            expect(r0.boxes[OPEN]![0], "the open seat starts past the port").toBeGreaterThan(r0.port.right - 4);
+            expect(r0.boxes[OPEN]![1] - r0.port.right, "the open seat is cut at the far end").toBeGreaterThan(0.5);
             await page.focus("#before");
             await page.keyboard.press("Tab");
             await page.waitForTimeout(1300);
@@ -172,6 +231,6 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
             );
             expect(focused).toBe(OPEN);
             expect(Math.abs(r.centres[OPEN]!), `seat ${OPEN} at ${r.centres[OPEN]}`).toBeLessThanOrEqual(1);
-        });
+        }, { layers: 112, pitches: 1 });
     });
 });

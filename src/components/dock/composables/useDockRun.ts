@@ -27,9 +27,11 @@
 // swipe and a wheel rest where the platform's snap puts them. A run the dock shows travels
 // on the dock spring, and under reduced motion on the run's short reduced clock, as its
 // exchange does; a run that was not painted (folded, then opened) takes its offset at once,
-// before its first frame. A finger on the run owns it: no glide starts while one is down,
-// and one that lands stops a glide where it is. A wheel stops one too. Either gesture
-// travels as it would, and once it is still the run settles on the seat nearest its centre.
+// before its first frame. A finger on the run owns it, and so does a mouse or pen button
+// held down in it: no glide starts while one is down, one that lands stops a glide where it
+// is, and what was asked meanwhile runs once it lifts. A wheel stops a glide too. A swipe or
+// a wheel travels as it would, and once it is still the run settles on the seat nearest its
+// centre.
 //
 // THE CURRENT SEAT HOLDS THE CENTRE while the run's geometry changes under it: a resize or
 // a rotation, the run starting to scroll, seats added or taken away, the open seat's
@@ -148,6 +150,10 @@ const DOCK_SEPARATOR = ".dock-separator";
  * control that still holds a Tab stop is undeclared, and focusability is not read.
  */
 const FORM_SELECT = 'select[aria-hidden="true"][tabindex="-1"]';
+
+/** What ends a mouse or pen press on the run: its lift, or the engine ending it with no lift
+ *  (a cancel; a drag, which WebKit starts on a link with neither). */
+const PRESS_ENDS = ["pointerup", "pointercancel", "dragstart"] as const;
 
 /** The run's destination, as the run's mark reads it (useDockRunMark.ts). */
 const CURRENT = '[aria-current]:not([aria-current="false"])';
@@ -425,9 +431,13 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         glide.playTo(0, 1, { onFrame: write, onSettle: land });
     }
 
-    /** A centring asked while a finger was on the run: it runs when the finger lifts. */
-    let deferred: HTMLElement | null = null;
+    /** A reach asked while a finger or a button held the run, with its own terms: it runs
+     *  when the hand lifts. */
+    let deferred: { seat: HTMLElement; ring: boolean; always: boolean } | null = null;
+    /** A finger on the run, and a mouse or pen button held down in it. */
     let touching = false;
+    let pressing = false;
+    const holding = (): boolean => touching || pressing;
     let touchFrom = 0;
     /** The reader moved the run away from its current seat (a swipe, a wheel, a key). */
     let strayed = false;
@@ -460,7 +470,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
 
     function settle(): void {
         const run = runEl.value;
-        if (!run || !settling || touching || !open) return;
+        if (!run || !settling || holding() || !open) return;
         settling = false;
         const seat = nearestSeat(run);
         if (seat && Math.abs(centreFor(run, seat) - scrollPos(run)) >= 0.5) glideTowards(run, seat);
@@ -474,7 +484,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     }
 
     function onScroll(): void {
-        if (settling && !touching) settleSoon();
+        if (settling && !holding()) settleSoon();
     }
 
     /**
@@ -486,8 +496,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const run = runEl.value;
         if (!run) return;
         if (!quiet) announce(seat);
-        if (touching) {
-            deferred = seat;
+        if (holding()) {
+            deferred = { seat, ring, always };
             return;
         }
         if (glideSeat === seat) return;
@@ -577,7 +587,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      */
     function hold(): void {
         const run = runEl.value;
-        if (!run || !open || touching || settling || glideSeat || strayed) return;
+        if (!run || !open || holding() || settling || glideSeat || strayed) return;
         if (!isPort(run)) return;
         const seat = currentSeatOf(run);
         if (!seat) return;
@@ -598,7 +608,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const held = run.style.getPropertyValue("scroll-snap-type") !== "";
         holdSnap(run, true);
         if (currentSeatOf(run) !== current) centreCurrent(true);
-        if (!held && glideSeat === null && !touching) holdSnap(run, false);
+        if (!held && glideSeat === null && !holding()) holdSnap(run, false);
     }
 
     /**
@@ -627,37 +637,70 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         centreCurrent(shown, true);
     }
 
-    /** A finger on the run takes it over: a running glide stops where it is, with the
-     *  snap held, so the run neither fights the finger nor jumps to a snap under it. */
-    function onTouchStart(): void {
-        const run = runEl.value;
-        if (!run) return;
-        if (!touching) touchFrom = scrollPos(run);
-        touching = true;
+    /** A hand on the run takes it over: a running glide stops where it is, with the snap
+     *  held, so the run neither fights the hand nor jumps to a snap under it, and a held
+     *  press is never carried out from under its pointer. */
+    function grip(run: HTMLElement): void {
+        if (!holding()) touchFrom = scrollPos(run);
         if (glideSeat) {
             stopGlide(false);
             settling = true;
         }
     }
 
-    /** The last finger on the run lifts: the platform takes the run's rest, and a centring
-     *  asked meanwhile runs, unless the finger moved the run (its swipe owns the rest). A
-     *  finger that stopped a glide settles the run once its travel is still. */
+    /** The hand lifts: the platform takes the run's rest, and a reach asked meanwhile runs,
+     *  unless the hand moved the run (its swipe owns the rest). A hand that stopped a glide
+     *  settles the run once its travel is still. */
+    function lift(run: HTMLElement): void {
+        const asked = deferred;
+        deferred = null;
+        const moved = Math.abs(scrollPos(run) - touchFrom) >= 1;
+        if (moved) strayed = true;
+        if (asked && !moved) {
+            if (asked.always) settling = false;
+            reach(asked.seat, asked.ring, asked.always, true);
+        }
+        if (settling && !glideSeat) settleSoon();
+        else if (glideSeat === null) holdSnap(run, false);
+    }
+
+    function onTouchStart(): void {
+        const run = runEl.value;
+        if (!run) return;
+        grip(run);
+        touching = true;
+    }
+
+    /** The last finger on the run lifts. */
     function onTouchEnd(event: TouchEvent): void {
         const run = runEl.value;
         if (!run || !touching) return;
         if ([...event.touches].some((touch) => run.contains(touch.target as Node))) return;
         touching = false;
-        const seat = deferred;
-        deferred = null;
-        const moved = Math.abs(scrollPos(run) - touchFrom) >= 1;
-        if (moved) strayed = true;
-        if (seat && !moved) {
-            settling = false;
-            reach(seat, false, true, true);
-        }
-        if (settling) settleSoon();
-        else if (glideSeat === null) holdSnap(run, false);
+        if (!pressing) lift(run);
+    }
+
+    /**
+     * A MOUSE OR PEN BUTTON HELD DOWN IN THE RUN holds it as a finger does, from the press
+     * until the button lifts, or until the engine ends the press with no lift (a drag). A
+     * glide begun elsewhere (a press on another seat, a key, the page's own `aria-current`)
+     * no longer carries the pressed seat away before the click; the click reaches once the
+     * button is up, after the release has been hit-tested, as a finger's tap does.
+     */
+    function onPointerDown(event: PointerEvent): void {
+        const run = runEl.value;
+        if (!run || event.pointerType === "touch" || event.button !== 0 || pressing) return;
+        grip(run);
+        pressing = true;
+        for (const type of PRESS_ENDS) window.addEventListener(type, onPressEnd, true);
+    }
+
+    function onPressEnd(): void {
+        for (const type of PRESS_ENDS) window.removeEventListener(type, onPressEnd, true);
+        if (!pressing) return;
+        pressing = false;
+        const run = runEl.value;
+        if (run && !touching) lift(run);
     }
 
     /**
@@ -787,18 +830,16 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      * needs no cooperation from the seats, and it works for a seat a consumer authored
      * five components deep.
      *
-     * A FOCUS REACHES ONLY WHEN THE ENGINE MARKS IT VISIBLE (a key's), and then with its
-     * ring. A pointer's focus lands on the press's down, while the button is still held: a
-     * glide begun there carried the pressed seat out from under the pointer before the
-     * button lifted, and the click landed on its neighbour or on the run, so the press
-     * chose nothing. The press's own click reaches instead, once the button is up, as a
-     * finger's tap does.
+     * A focus the engine marks visible (a key's) reaches with its ring's room. A pointer's
+     * focus lands on the press's down, while the button holds the run (`onPointerDown`), so
+     * it waits for the lift, and the click lands on the seat that was pressed.
+     * [2026-12-07 · 11.2.2] ~~A focus reaches only when the engine marks it visible~~: a
+     * script's focus after a press reached nothing; the held run now keeps the press.
      */
     function onActivate(event: Event): void {
         const run = runEl.value;
         if (!run) return;
         const ring = event.type === "focusin" && (event.target as Element).matches?.(":focus-visible") === true;
-        if (event.type === "focusin" && !ring) return;
         const seat = seatHolding(run, event.target as Node);
         if (seat) reach(seat, ring);
     }
@@ -907,6 +948,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         run.addEventListener("click", onActivate, { capture: true });
         run.addEventListener("focusin", onActivate, { capture: true });
         run.addEventListener("touchstart", onTouchStart, { passive: true });
+        run.addEventListener("pointerdown", onPointerDown, { passive: true });
         run.addEventListener("scroll", onScroll, { passive: true });
         run.addEventListener("touchend", onTouchEnd, { passive: true });
         run.addEventListener("touchcancel", onTouchEnd, { passive: true });
@@ -976,6 +1018,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         run?.removeEventListener("click", onActivate, { capture: true });
         run?.removeEventListener("focusin", onActivate, { capture: true });
         run?.removeEventListener("touchstart", onTouchStart);
+        run?.removeEventListener("pointerdown", onPointerDown);
+        for (const type of PRESS_ENDS) window.removeEventListener(type, onPressEnd, true);
         run?.removeEventListener("scroll", onScroll);
         window.clearTimeout(settleTimer);
         run?.removeEventListener("touchend", onTouchEnd);
