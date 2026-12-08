@@ -1,0 +1,80 @@
+-- tip chromium d1-545
+  ✘  1 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:545:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (2.4s)
+  ✘  2 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:545:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (2.4s)
+  ✘  3 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:545:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (2.4s)
+  ✘  4 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:545:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (2.4s)
+    Error: the swipe dispatched a press with no click
+    expect(received).toEqual(expected) // deep equality
+    + Received  + 0
+    Error: the swipe dispatched a press with no click
+    expect(received).toEqual(expected) // deep equality
+    + Received  + 0
+    Error: the swipe dispatched a press with no click
+    expect(received).toEqual(expected) // deep equality
+    + Received  + 0
+    Error: the swipe dispatched a press with no click
+    expect(received).toEqual(expected) // deep equality
+    + Received  + 0
+  4 failed
+-- tip chromium k3-1228
+  ✓  1 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1228:5 › critique 5, coarse phone › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (1.9s)
+  ✓  2 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1228:5 › critique 5, coarse phone › k3 at 306, unsized tab glyphs: a capped dock whose seats all show holds the fit law and rests round (1.9s)
+  ✘  3 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1228:5 › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (1.0s)
+  ✓  4 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1228:5 › k3 at 306, unsized tab glyphs: a capped dock whose seats all show holds the fit law and rests round (1.9s)
+  ✓  5 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1228:5 › critique 5, coarse phone › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (2.0s)
+  ✓  6 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1228:5 › critique 5, coarse phone › k3 at 306, unsized tab glyphs: a capped dock whose seats all show holds the fit law and rests round (1.9s)
+  ✓  7 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1228:5 › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (1.9s)
+  ✓  8 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1228:5 › k3 at 306, unsized tab glyphs: a capped dock whose seats all show holds the fit law and rests round (1.9s)
+    Error: the dock is capped by the viewport
+    expect(received).toBeGreaterThanOrEqual(expected)
+    Received:    308.28125
+  1 failed
+  7 passed (15.6s)
+-- tip chromium edge-493
+  ✘  1 [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:493:1 › edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge (815ms)
+  ✘  2 [coarse-touch] › tests-visual/release-11-0-2.spec.ts:493:1 › edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge (823ms)
+    Error: literal, static dock, t = 0: 28.00002,24.999996000000003,23.0000055,0.08 against 200,0,0,0.5
+    expect(received).toBeLessThan(expected)
+    Received:   171.99998
+    Error: literal, static dock, t = 0: 28.00002,24.999996000000003,23.0000055,0.08 against 200,0,0,0.5
+    expect(received).toBeLessThan(expected)
+    Received:   171.99998
+  2 failed
+-- v1122 chromium d1-545
+  ✘  1 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:532:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (2.4s)
+  ✘  2 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:532:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (2.4s)
+  ✘  3 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:532:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (2.4s)
+  ✘  4 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:532:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (2.4s)
+    Error: the swipe dispatched a press with no click
+    expect(received).toEqual(expected) // deep equality
+    + Received  + 0
+    Error: the swipe dispatched a press with no click
+    expect(received).toEqual(expected) // deep equality
+    + Received  + 0
+    Error: the swipe dispatched a press with no click
+    expect(received).toEqual(expected) // deep equality
+    + Received  + 0
+    Error: the swipe dispatched a press with no click
+    expect(received).toEqual(expected) // deep equality
+    + Received  + 0
+  4 failed
+-- v1122 chromium k3-1228
+  ✓  1 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1187:5 › critique 5, coarse phone › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (1.5s)
+  ✘  2 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1187:5 › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (1.9s)
+  ✓  3 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1187:5 › critique 5, coarse phone › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (1.5s)
+  ✓  4 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1187:5 › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (1.5s)
+    Error: 320 focus S4 ({"focusVisible":true,"outline":"solid","ink":4,"past":{"l":-195.19,"r":4.28,"t":-1,"b":-1},"seat":[207.19,312.28,25,63]}): ring inside the run (r)
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    4.28
+  1 failed
+  3 passed (7.4s)
+-- v1122 chromium edge-493
+  ✘  1 [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:490:1 › edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge (838ms)
+  ✘  2 [coarse-touch] › tests-visual/release-11-0-2.spec.ts:490:1 › edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge (833ms)
+    Error: literal, static dock, t = 0: 28.00002,24.999996000000003,23.0000055,0.08 against 200,0,0,0.5
+    expect(received).toBeLessThan(expected)
+    Received:   171.99998
+    Error: literal, static dock, t = 0: 28.00002,24.999996000000003,23.0000055,0.08 against 200,0,0,0.5
+    expect(received).toBeLessThan(expected)
+    Received:   171.99998
+  2 failed
