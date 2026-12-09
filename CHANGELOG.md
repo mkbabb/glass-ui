@@ -1,6 +1,6 @@
 # Changelog
 
-## 11.3.0 — 2026-12-08
+## 11.3.0 — 2026-12-09
 
 A minor on 11.2.2: TextMark and the depth sheet, new props, slots, events, tokens,
 attributes and subpaths, the search engine's ranking, and surfaces that take a change over
