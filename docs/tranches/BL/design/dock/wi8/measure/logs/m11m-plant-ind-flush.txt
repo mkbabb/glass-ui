@@ -1,0 +1,28 @@
+== ind-flush [chromium] page demo 2026-12-09 00:40:45 (load { 16.99 14.98 14.22 })
+OK   ind-flush
+applied ind-flush - RU-207 plant (11.2.0's first placement): the landing's un-transitioned frame removed (S7's form), so the pill glides from its seed
+build rc=0
+reverted ind-flush
+tree clean: 699 src files equal 51be9b238
+-- chromium 00:40:53 (load { 16.77 15.00 14.23 })
+indic w-flow unfold: 108 frames, the indicator shows on 89; first shown x 678.15 w 28, rest x 661.13 w 28; 5 shown frames off the rest (first t 172.2: x 678.15 w 28) -> FAIL; the drawer and scaled-parent forms: not built
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid=w-indscale]') to be visible[22m
+
+    at load (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m11/cells11.mjs:141:70)
+    at async file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m11/cells11.mjs:560:13 {
+  log: [
+    "  - waiting for locator('[data-testid=w-indscale]') to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.0.0
+chromium rc=1
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-09 00:41:33

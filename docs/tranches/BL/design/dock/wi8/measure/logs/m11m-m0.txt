@@ -1,0 +1,11 @@
+2026-12-08 15:31:34
+git ls-remote --tags origin 'v11.3*':
+(none above means no v11.3.0 tag)
+v11.2.2: 3dcbcec546ba9d1ca453881c4586bf1013a3f2fa
+bl/dock/wi8 HEAD: 51be9b238dc57b8bc40aa8f49f172aeb9cac386c, src last: 
+merge-base with v11.2.2 is v11.2.2: yes
+origin/master: 468f382cfed8a6158d948756d7c457b0b9f8dbc1 ancestor of HEAD: no
+src last commit: 51be9b238dc57b8bc40aa8f49f172aeb9cac386c docs(dock): S9, the README's many-pages recipe, the phone carousel and the runs
+origin/master 468f382cf (2026-12-01) is not an ancestor of the branch. merge-base(origin/master, v11.2.2) = 82d8691c822ccf5b167bfa1af17067dde33e41a1.
+files master changed since that merge-base, outside docs/: 0
+so every src/, tests/ and tests-visual/ line master has is in v11.2.2 and in this build; master's 89 later commits are records (docs/) only.
