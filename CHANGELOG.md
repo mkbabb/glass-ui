@@ -225,26 +225,28 @@ has its own entry below:
   of a field replaced by a new `count` or `seed`, start the drift afresh where the pin
   stands, as a load does: anchored there, resting before the first leg. The node already
   pinned, named again by `pinNode` or by `pinned` (`true` and `0` name the same node), is
-  not a new pin, and its leg runs on. A field whose `count` falls below the pinned index
-  pins no node, as a load with that count does, and pins the node again once the count
-  grows past it. On 11.2.2, `pinNode` during a leg threw the new pin onto the old pin's
-  leg in one frame. A gravity well turned off eases its pull away, and one turned back on
-  during that ease stays. A new `link` or `opacityCeiling` eases to its value, 95% there
-  in about a third of a second. A new `count` or `seed` replaces the field through a
-  fade: out, replaced, in, about a second in all, and a seeded field replaced this way is
-  the one a load with those props shows. Under reduced motion each of these is kept and
-  shortened, each way about 150 ms. The exposed `pause()` holds the field where it is and
-  `resume()` runs it on from there with no jump. A pinned node's drift and the wander's
-  waits run on the field's own time, which stands still while the field is held and moves
-  at most one 30 Hz frame a frame, so a pinned node also runs its leg on from where it
-  stood after a `freeze` thaws, Reduce Motion turns off or a hidden tab comes back, where
-  it jumped along its leg. Below 30 frames a second the drift and the waits run slow, as
-  the nodes' own drift does. A held field still repaints a change of colour or size, and
-  draws a change of these props until it lands, whether the change came before the pause
-  or during it; `resume()` does not thaw a `freeze`. Before, these props were read once
-  at mount, so a change needed a remount, and the field had no pause. `useCanvas2D`'s
-  `setup` may return `settling`: while it returns `true` the loop draws on, under reduced
-  motion and while paused, and parks once the change lands.
+  not a new pin, and its leg runs on. A field whose `count` falls to or below the pinned
+  index pins no node, as a load with that count does, and pins the node again once the
+  count grows past it. On 11.2.2, `pinNode` during a leg threw the new pin onto the old
+  pin's leg in one frame, and `pinNode` to the node already pinned moved the drift's
+  anchor to where the pin stood and started its rest over. A gravity well turned off
+  eases its pull away, and one turned back on during that ease stays. A new `link` or
+  `opacityCeiling` eases to its value, 95% there in about a third of a second. A new
+  `count` or `seed` replaces the field through a fade: out, replaced, in, about a second
+  in all, and a seeded field replaced this way is the one a load with those props shows.
+  Under reduced motion each of these is kept and shortened, each way about 150 ms. The
+  exposed `pause()` holds the field where it is and `resume()` runs it on from there with
+  no jump. A pinned node's drift and the wander's waits run on the field's own time,
+  which stands still while the field is held and moves at most one 30 Hz frame a frame,
+  so a pinned node also runs its leg on from where it stood after a `freeze` thaws,
+  Reduce Motion turns off or a hidden tab comes back, where it jumped along its leg.
+  Below 30 frames a second the drift and the waits run slow, as the nodes' own drift
+  does. A held field still repaints a change of colour or size, and draws a change of
+  these props until it lands, whether the change came before the pause or during it;
+  `resume()` does not thaw a `freeze`. Before, these props were read once at mount, so a
+  change needed a remount, and the field had no pause. `useCanvas2D`'s `setup` may return
+  `settling`: while it returns `true` the loop draws on, under reduced motion and while
+  paused, and parks once the change lands.
 
 ### Documentation
 

@@ -205,7 +205,6 @@ export function useConstellation(
     // A new pin, or a new field under the pin, starts its drift afresh, as a load does: the
     // next stepped frame anchors it where the pin then stands, and it rests before its first
     // leg. The old pin's anchor and the leg it was running are never run on by the new one.
-    // The node already pinned, named again, is not a new pin: its leg runs on.
     const repin = (index: number): void => {
         field.pinnedIndex = index;
         if (field.pinnedDrift) {
@@ -252,6 +251,7 @@ export function useConstellation(
                     live.jitter = nextDrift.jitter;
                 } else field.pinnedDrift = nextDrift;
             }
+            // The node already pinned, named again, is not a new pin: its leg runs on.
             if (pinned !== wasPinned && next.field.pinnedIndex !== field.pinnedIndex)
                 repin(next.field.pinnedIndex);
             field.warpAutoRelease = next.field.warpAutoRelease;
@@ -672,6 +672,7 @@ export function useConstellation(
         },
         warpSettled: () => fieldWarpSettled(field),
         pinNode(idx: number): void {
+            // The node already pinned, named again, is not a new pin: its leg runs on.
             if (idx !== field.pinnedIndex) repin(idx);
             handle?.wake();
         },
