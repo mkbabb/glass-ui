@@ -458,3 +458,4 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - **01:10, both runs started under the flag,** each told a disk refusal is a wait, not a stop. The seats do their light steps and wait in the foreground for DISK-LOW to clear before each heavy run.
   - The 11.3.0 release: `glass-11.3.0-final.js`, `wf_fdd810c0-9f8`, task `wi2175wt6`.
   - The eleventh measure: `wk7zdp6se`, with a measure-11 resume line, the harness and source from cache.
+- **01:30:00, DISK-LOW cleared** at 61 GB free. Both seats were waiting on it in the foreground (the release seat's last write was at 01:26:55, the measure's at 01:22:48), and they go on from here.
