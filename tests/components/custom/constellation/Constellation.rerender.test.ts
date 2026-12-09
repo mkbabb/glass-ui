@@ -5,7 +5,9 @@
 // `pinnedDrift` and `wander` as inline objects re-renders on every live control. A seeded field
 // replaced by a live change of count is the field a load with that count shows. A new pin, by
 // pinNode, or a new seed under a pinned drift, running or paused, starts the drift afresh where
-// the pin stands, as a load does. On the real Canvas2D substrate and lifecycle.
+// the pin stands, as a load does. A count that drops below the pin and comes back pins the node
+// a load pins, and the node already pinned, named again by pinNode or pinned, is not a new pin:
+// its leg runs on. On the real Canvas2D substrate and lifecycle.
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import Constellation from "@glass/components/constellation/Constellation.vue";
@@ -337,4 +339,64 @@ it("a running pinned field given a new seed anchors its drift where a load with 
     const loaded = { x: fvm.field.pinnedDrift.anchorX, y: fvm.field.pinnedDrift.anchorY };
     fresh.unmount();
     expect(replaced).toEqual(loaded);
+});
+
+it.each([
+    ["pinned 5, count 10 -> 3 -> 10", { pinned: 5, count: 10 }, 3],
+    ["pinned true, count 24 -> 0 -> 24", { pinned: true, count: 24 }, 0],
+])("a count that drops below the pin and comes back pins the node a load pins (%s)", async (_, props, low) => {
+    const base = { seed: "glass-ui", pointerReactive: false, pinnedDrift: { ...DRIFT } };
+    const read = (vm: Anchored) => ({
+        index: vm.field.pinnedIndex,
+        nodes: vm.field.nodes.length,
+        armed: vm.field.pinnedDrift.nextAt >= 0,
+        anchor: { x: vm.field.pinnedDrift.anchorX, y: vm.field.pinnedDrift.anchorY },
+    });
+    const live = mount(Constellation, { props: { ...base, ...props }, attachTo: document.body });
+    const lvm = live.vm as unknown as Anchored;
+    for (let i = 0; i < 120; i++) frame();
+    await live.setProps({ count: low });
+    for (let i = 0; i < 160; i++) frame();
+    expect(lvm.field.nodes).toHaveLength(low);
+    await live.setProps({ count: props.count });
+    for (let i = 0; i < 160; i++) frame();
+    const replaced = read(lvm);
+    live.unmount();
+    queue = [];
+    const fresh = mount(Constellation, { props: { ...base, ...props }, attachTo: document.body });
+    const fvm = fresh.vm as unknown as Anchored;
+    for (let g = 0; !(fvm.field.pinnedDrift.nextAt >= 0) && g < 400; g++) frame();
+    const loaded = read(fvm);
+    fresh.unmount();
+    expect(loaded.armed).toBe(true);
+    expect(replaced).toEqual(loaded);
+});
+
+it.each([
+    ["pinNode, mid-leg, with the node already pinned", "pinNode", false],
+    ["pinned, mid-leg, naming the same node (true, then 0)", "pinned", false],
+    ["pinNode, paused mid-leg, with the node already pinned", "pinNode", true],
+    ["pinned, paused mid-leg, naming the same node", "pinned", true],
+] as const)("%s is not a new pin: its leg runs on", async (_, how, held) => {
+    const { w, vm, steps, last, stepsFrom } = await slowingLeg();
+    const avm = vm as unknown as Anchored;
+    const drift = avm.field.pinnedDrift;
+    const leg = drift.legStart;
+    const anchor = { x: drift.anchorX, y: drift.anchorY };
+    if (held) avm.pause();
+    if (how === "pinNode") vm.pinNode(vm.field.pinnedIndex);
+    else await w.setProps({ pinned: 0 });
+    if (held) {
+        for (let i = 0; i < 30; i++) frame();
+        avm.resume();
+    }
+    const after = stepsFrom(last, 12);
+    const note = `before ${steps.join(", ")}; after ${after.join(", ")}`;
+    expect(vm.field.pinnedIndex).toBe(0);
+    // A resume's first frame steps nothing; every frame after it moves the pin on its leg.
+    expect(after.slice(held ? 1 : 0).filter((s) => s === 0), note).toHaveLength(0);
+    expect(Math.max(...after), note).toBeLessThanOrEqual(Math.max(...steps));
+    expect(drift.legStart).toBe(leg);
+    expect({ x: drift.anchorX, y: drift.anchorY }).toEqual(anchor);
+    w.unmount();
 });

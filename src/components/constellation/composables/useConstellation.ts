@@ -205,6 +205,7 @@ export function useConstellation(
     // A new pin, or a new field under the pin, starts its drift afresh, as a load does: the
     // next stepped frame anchors it where the pin then stands, and it rests before its first
     // leg. The old pin's anchor and the leg it was running are never run on by the new one.
+    // The node already pinned, named again, is not a new pin: its leg runs on.
     const repin = (index: number): void => {
         field.pinnedIndex = index;
         if (field.pinnedDrift) {
@@ -215,8 +216,8 @@ export function useConstellation(
 
     // A behaviour prop changes the running field in place, on a change of its value: a parent
     // that re-renders with equal objects changes nothing. The nodes keep their places, a pin's
-    // drift keeps its anchor and its leg, and a well that leaves lets its pull ease off before
-    // it goes.
+    // drift keeps its anchor and its leg unless the pin moves to another node, and a well that
+    // leaves lets its pull ease off before it goes.
     let wellLeaving = false;
     const valueOf = (value: unknown): string => JSON.stringify(value ?? false);
     watch(
@@ -251,7 +252,8 @@ export function useConstellation(
                     live.jitter = nextDrift.jitter;
                 } else field.pinnedDrift = nextDrift;
             }
-            if (pinned !== wasPinned) repin(next.field.pinnedIndex);
+            if (pinned !== wasPinned && next.field.pinnedIndex !== field.pinnedIndex)
+                repin(next.field.pinnedIndex);
             field.warpAutoRelease = next.field.warpAutoRelease;
             field.wander = field.wander && next.field.wander ? field.wander : next.field.wander;
             if (next.field.well) {
@@ -509,7 +511,9 @@ export function useConstellation(
                         field.warp.y = h / 2;
                         field.warp.vx = 0;
                         field.warp.vy = 0;
-                        repin(field.pinnedIndex < field.nodes.length ? field.pinnedIndex : -1);
+                        // The index is kept: a field smaller than its pin pins no node, as a
+                        // load does, and pins it again once the count grows past it.
+                        repin(field.pinnedIndex);
                         presence = 0;
                         presenceTarget = 1;
                     }
@@ -668,7 +672,7 @@ export function useConstellation(
         },
         warpSettled: () => fieldWarpSettled(field),
         pinNode(idx: number): void {
-            repin(idx);
+            if (idx !== field.pinnedIndex) repin(idx);
             handle?.wake();
         },
         pause(): void {
