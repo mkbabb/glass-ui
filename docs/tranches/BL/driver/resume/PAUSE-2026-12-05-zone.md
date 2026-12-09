@@ -451,3 +451,7 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - **The 11.3.0 landing's build 5 is done** and its critic 5 is reading. Its browser runs will meet the same refusal until the flag clears.
 - **The 11.3.0 landing closed** (`wf_b3ed6ec5-133`, 2026-12-09 at about 01:07) after five rounds. Round 5 held after fixes, with no blocking item, and release/11.3.0 is at `14698ffe7`, 54 commits over v11.2.2. The close ruling (01:07) gives the release seat four steps before its battery: the edge row by `git am --3way` with its CHANGELOG entry, round 5's three wording notes, a date commit, and precepts' `af883ee54` pushed first.
 - **The 11.3.0 release driver** (`glass-11.3.0-final.js`) is written and dry-run clean. It launches with the eleventh measure's resume once DISK-LOW clears. Its brief says a disk refusal mid-battery is a wait, not a stop.
+- **01:09, glass's reclaim under the 00:54 flag**, each item logged in DELETED.tsv:
+  - sixteen closed lanes' scratch trees (`*/trees`, 1.6 GB, each last written 2 h or more ago and none open);
+  - the published `.glass-release-1122` worktree (0.5 GB, clean, pushed, merged).
+  Free space read 55 GB after, still under the 60 GB line. The rest of the use is not glass's: another session's scratchpad `s/150744176124` holds 4.1 GB. The background wait resumes the measure and launches the 11.3.0 release when the flag clears.
