@@ -466,3 +466,8 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - Merged into local master at `3afd38c5b`, not pushed. The publish check is clean.
 - **02:29, the 11.3.0 letters** went to Home Assistant (with the two sheet.css fixes), sci-report-fb (R70-5 is `--slider-range-bg`), gaggle and the desk (the tracker's search), in `~/.dev-logs/glass-1130/letters-1130/`. Atlas, value.js, keyframes, fourier and daraksha are owed. The published `.glass-release-1130` worktree was removed and logged.
 - Glass holds 1: the eleventh pass's measure.
+- **About 11:26 on 2026-12-09, the owner: "Continue. Re-deploy all workflows."** The eleventh measure (`wf_38265e7d-d68`) was live, writing at 11:21, and every other lane and release had closed.
+  - **The totality plan's 11.4.0 runs whose waits are met:** b23 (BM-3, the spring steps; BM-0 landed, keyframes.js 6.6.1 on npm), bm5 (BM-5, the Slider: the owner's "grows on use" and O-439), bm6 (the presentations) and the carousel rows (f-rows-1140). Those not yet due: BM-1/2 and BM-4/7 wait on the dock redesign.
+  - **11:28, two launched** within the ceiling: `bm-3-steps.js` (`wf_00e3b232-435`, folder `BM/build/bm-3/`) and `bm-5-slider.js` (`wf_046fc070-422`, folder `BM/build/bm-5/`). Each is build and critic, up to 3 rounds, Opus, on a v11.3.0 base. Their law has a stale base sentence replaced (release/11.2.0 and `.glass-release-1112/1120`), and a disk refusal is a wait.
+  - bm6 and the carousel rows take the next free seats.
+- Glass holds 3: the eleventh measure, BM-3 and BM-5. The desk holds about 3.
