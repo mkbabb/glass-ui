@@ -459,3 +459,10 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - The 11.3.0 release: `glass-11.3.0-final.js`, `wf_fdd810c0-9f8`, task `wi2175wt6`.
   - The eleventh measure: `wk7zdp6se`, with a measure-11 resume line, the harness and source from cache.
 - **01:30:00, DISK-LOW cleared** at 61 GB free. Both seats were waiting on it in the foreground (the release seat's last write was at 01:26:55, the measure's at 01:22:48), and they go on from here.
+- **glass-ui 11.3.0 is published** (2026-12-09 about 02:14, `wf_fdd810c0-9f8`).
+  - **Before the battery** the seat added four commits on `14698ffe7`: the edge row `ca49dbfc8`, its CHANGELOG entry, the wording notes and a date.
+  - **The battery** was all green, with every exits part equal to 11.2.2's. Its first three runs waited on DISK-LOW and ran when it cleared at 01:30.
+  - **The publish:** precepts `af883ee` pushed first; CI 48249750019; tag v11.3.0 (`831c5228c`) on `f4f316d1d`; release.yml 48250223116 as latest with provenance; deploy 48250751124 on its first attempt.
+  - Merged into local master at `3afd38c5b`, not pushed. The publish check is clean.
+- **02:29, the 11.3.0 letters** went to Home Assistant (with the two sheet.css fixes), sci-report-fb (R70-5 is `--slider-range-bg`), gaggle and the desk (the tracker's search), in `~/.dev-logs/glass-1130/letters-1130/`. Atlas, value.js, keyframes, fourier and daraksha are owed. The published `.glass-release-1130` worktree was removed and logged.
+- Glass holds 1: the eleventh pass's measure.
