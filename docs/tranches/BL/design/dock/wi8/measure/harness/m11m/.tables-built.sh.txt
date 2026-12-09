@@ -1,0 +1,89 @@
+probe_cells() { case "$1" in
+  g2-clock|g2-held|g2-laneinset|g2-step) echo p3-fold-pill-fine;; g2-curve) echo "p9-tall-fine p9-tall-dark p3-swap-layers-fine p3-fold-flow-fine";;
+  g2-touch) echo p3-fold-transport-coarse;; g2-rim) echo p3-fold-rim-fine;; g3-hold) echo "p3-rev-fold-25-ptr p3-rev-fold-50-ptr p3-rev-unfold-50-out";;
+  g4-join) echo p3-seatset-fine;; g2-lane) echo "p9-persist-fine p3-region-fine";;
+  g4-ghost) echo "p3-seatset-fine p3-seatset-coarse";; g4-snap2) echo "p3-seat-coarse p3-seat-long-coarse";; g4-scroll) echo p3-seat-long-coarse;;
+  g6-flow) echo "p3-hover-fine p4-hover-390 p4-hover-key";; g6-overflow) echo "p4-hover-key p9-press-fine";;
+  g9-scope|g9-three) echo "p3-fold-pill-fine p9-tiers-fine";;
+  g10-rm) echo "p3-fold-pill-rm p3-swap-xf-rm p3-swap-layers-rm";; g2-fitwhole) echo "p3-fold-pill-fine p3-fold-ctl6-c360 p3-fold-transport-rm";;
+  g2-whole-never) echo "p3-fold-many-coarse p3-fold-many-c360";; g2-whole-length|g2-room) echo p5-many-lift-fine;; g4-openseat) echo p3-seat-fine;;
+  g2-nocut) echo "p3-fold-outlet-fine p3-region-fine";; g2-facehalf) echo "p3-fold-pill-fine p3-fold-rim-coarse p3-fold-ctl-te-parent-coarse";;
+  s6-words) echo p6-words-fine;; fill1) echo "p10-curword-fine p6-words-fine";; s6-nogate) echo p9-press-fine;;
+  hc3) echo "p10-edge-fine p10-edge-390";; cand-ru143) echo "p10-edge-fine p9-persist-fine";;
+  ru211-floor) echo "p3-seat-long-coarse p11-seat-long-key";; ru210-nodip) echo "p3-seatset-rm p3-seatset-fine";;
+  ru190-snap) echo "p3-fold-wide-coarse p10-edge-fine";; ru209-nohold) echo "p3-swap-color-fine p3-swap-return-15 p3-seatset-fine p3-region-fine";;
+  ru208-nofresh) echo "p3-region-fine p3-fold-outlet-fine";;
+  *) echo "";; esac; }
+side_cmd() { local E="$2"; case "$1" in
+  g1-linger) echo "node m9/h1.mjs 5594 m10-plant-g1-linger --engine $E --only k";;
+  g1-afterseat) echo "node m9/h1.mjs 5594 m10-plant-g1-afterseat --engine $E --only k2";;
+  g1-presshold) echo "node m9/h1.mjs 5594 m10-plant-g1-presshold --engine $E --only finger";;
+  g8-nohold) echo "node m9/h1.mjs 5594 m10-plant-g8-nohold --engine $E --only menu";;
+  g1-lift) echo "node m6/cells6.mjs 5594 m10-g1-lift --engine $E --only finger,tapseat,c390";;
+  g7-provide) echo "env LOG_TAG=m10-g7-provide node g7.mjs 5594 --engine $E";;
+  g8-hold) echo "env LOG_TAG=m10-g8-hold node g8.mjs 5594 --engine $E; node m6/cells6.mjs 5594 m10-g8-hold --engine $E --only hoveresc,sheetout";;
+  g8-exempt|g8-trigger) echo "node m8/trig8.mjs 5594 m10-$1 --engine $E";;
+  g2-lane) echo "node m9/frames9.mjs 5594 m10-plant-g2-lane --engine $E --cell w-persist --scheme light";;
+  touchcure) echo "node m8/trig8.mjs 5594 m10-touchcure --engine $E --only select-touch,sheet-touch,sheet-touch-scrim";;
+  g13-safe) [ "$E" = chromium ] && echo "node m6/cells6.mjs 5594 m10-g13-safe --engine $E --only safearea";;
+  g13-shown) echo "node m9/g13b.mjs 5594 m10-plant-g13-shown --engine $E";;
+  g11-rest) [ "$E" = chromium ] && echo "node s9/cost9.mjs 5594 m10-g11-rest --reps 1" || echo "node s9/cost9.mjs 5594 m10-g11-rest --engine webkit";;
+  s7-nogate) [ "$E" = chromium ] && echo "node s9/cost9.mjs 5594 m10-s7-nogate --reps 1 --cells w-pill,w-flow";;
+  g14-fitmemory|g14-fitsibs) echo "node m7/fit7.mjs 5594 m10-$1 --engine $E";;
+  g15-baked|g15-onestep) echo "node m9/ink9.mjs 5594 m10-plant-$1 --engine $E --pages nav,action-row,canvas-tools,dials --grounds field,flat --base ../logs/m8-ink-base.$E.json";;
+  s4-cureqhover) echo "node m9/ink9.mjs 5594 m10-plant-s4-cureqhover --engine $E --pages nav --grounds flat";;
+  g13-tabsvg|iconword) echo "node m8/census8.mjs 5594 m10-$1 --engine $E";;
+  s1-facepad) echo "node m9/face9.mjs 5594 m10-plant-$1 --engine $E";;
+  cand-ru140) echo "node m9/face9.mjs 5594 m10-plant-$1 --engine $E; node m9m/atlashead.mjs 5594 m10-plant-$1 --engine $E";;
+  ru140-out) [ "$E" = webkit ] && echo "node m9m/atlashead.mjs 5594 m10-plant-$1 --engine $E" || echo "node m9/face9.mjs 5594 m10-plant-$1 --engine $E; node m9m/atlashead.mjs 5594 m10-plant-$1 --engine $E";;
+  g13-trigseat|g4-groupframe) echo "node m7/adds7.mjs 5594 m10-$1 --engine $E";;
+  s5-tab38|s5-trigrun|s5-ctlglyph) echo "node s9/trig9.mjs 5594 m10-plant-$1 --engine $E";;
+  s4-channel|s4-toggle08) echo "node s9/seg9.mjs 5594 m10-plant-$1 --engine $E";;
+  dark|s3-nodark) echo "node s9/level9.mjs 5594 m10-plant-$1 --engine $E";;
+  s3-moresel) echo "node m10/level10.mjs 5594 m10-plant-$1 --engine $E | node -e 'let s=\"\";process.stdin.on(\"data\",d=>s+=d).on(\"end\",()=>{const o=JSON.parse(s);for(const r of o.rows)console.log(r.id,\"want\",r.want,\"level\",r.level,r.ok?\"ok\":\"FAIL\");console.log(\"level10:\",JSON.stringify(o.summary))})'";;
+  fold) echo "node s8/fold8b.mjs 5594 m10-fold --engine $E";;
+  mark) echo "node s8/mark8.mjs 5594 m10-mark --engine $E; node m10/mark10.mjs 5594 m10-plant-mark --engine $E";;
+  g4-openseat) echo "node m10/cells10.mjs 5594 m10-plant-g4-openseat --engine $E --only o427";;
+  xf-outguard) echo "node m10/cells10.mjs 5594 m10-plant-xf-outguard --engine $E --only xfout";;
+  ru127-hold) echo "node m10/cells10.mjs 5594 m10-plant-ru127-hold --engine $E --only rail";;
+  ru190-ends12) echo "node m11/cells11.mjs 5594 m10-plant-ru190-ends12 --engine $E --only conc";;
+  ru237-ignore) echo "node m11/cells11.mjs 5594 m10-plant-ru237-ignore --engine $E --only gregg,conc";;
+  ind-flush) echo "node m11/cells11.mjs 5594 m10-plant-ind-flush --engine $E --only indic,indscale,drawer";;
+  hc3) echo "node m11/cells11.mjs 5594 m10-plant-hc3 --engine $E --only toolbar";;
+  ru194-atrest) echo "node m11/cells11.mjs 5594 m10-plant-ru194-atrest --engine $E --only toolbar";;
+  ru213-cross) echo "node m10/corner10.mjs 5594 5594 m10-plant-ru213-cross --engine $E";;
+  ru198-tab0|ru190-o427) echo "node m10/cells10.mjs 5594 m10-plant-$1 --engine $E --only o427";;
+  ru201-inset) [ "$E" = chromium ] && echo "node m11/band11.mjs 5594 m10-plant-ru201-inset";;
+  ru190-segpress) echo "node m9/ink9.mjs 5594 m10-plant-ru190-segpress --engine $E --pages nav,dials --grounds field --base ../logs/m8-ink-base.$E.json";;
+  ru190-platedock) echo "node m10/cause10.mjs 5594 m10-plant-ru190-platedock --engine $E --only atlas";;
+  dwell-half) echo "node m9/h1.mjs 5594 m10-plant-dwell-half --engine $E --only k";;
+  ha3pitch) echo "node m11/cells11.mjs 5594 m10-plant-ha3pitch --engine $E --only hasym";;
+  facerule) echo "node m11/face11.mjs 5594 m10-plant-facerule --engine $E";;
+  films-held) echo "node m11/cells11.mjs 5594 m10-plant-films-held-exp --engine $E --only films --q '&lift=expanded'; node m11/cells11.mjs 5594 m10-plant-films-held --engine $E --only films";;
+  ru195-hasempty) [ "$E" = chromium ] && echo "node m11/cells11.mjs 5594 m10-plant-ru195-hasempty --engine $E --only insert";;
+  *) echo "";; esac; }
+unit_cmd() { case "$1" in
+  g1-lift|g1-presshold|g1-frompress) echo "tests/components/custom/dock/GlassDock.posture.test.ts -t G-1";;
+  mark) echo "tests/components/custom/dock/GlassDock.run-mark.test.ts";;
+  hc6) echo "tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts";;
+  g14-rmclock) echo "tests/components/custom/dock/GlassDock.motion-parity.test.ts";;
+  *) echo "";; esac; }
+judge() { local F; F=$(ls "$R/$X-plant-$P"/*.rows.json 2>/dev/null); [ -z "$F" ] && return; case "$K" in
+  g2-clock|g3-hold|g10-rm|g2-laneinset|g2-nocut|g2-facehalf) for E in chromium webkit; do echo "-- judge8 $E"; node "$H/m11/judge11.mjs" $(ls "$R/$X-plant-$P"/*.$E.*.rows.json 2>/dev/null); done;;
+  g2-step|g9-scope|g9-three) for E in chromium webkit; do echo "-- op9 $E"; node "$H/m9/op9.mjs" $(ls "$R/$X-plant-$P"/*.$E.*.rows.json 2>/dev/null); done;;
+  g4-snap2) node "$H/m3/seat4.mjs" $F; node "$H/m6/read6.mjs" $F;;
+  g4-scroll) node "$H/m3/seat4.mjs" $F; node "$H/m6/read6.mjs" $F; node "$H/m10/law10.mjs" --q seat#0.x,seat#1.x,seat#2.x,seat#3.x,seat#4.x,seat#5.x,seat#6.x,seat#7.x $F;;
+  g2-room) node "$H/m6/read6.mjs" $F; node "$H/m11/judge11.mjs" $F;;
+  g4-ghost|s6-words|fill1|ru210-nodip) node "$H/m10/ink10.mjs" $F; node "$H/m6/read6.mjs" $F;;
+  ru211-floor) node "$H/m10/law10.mjs" --q seat#0.x,seat#1.x,seat#2.x,seat#3.x,seat#4.x,seat#5.x,seat#6.x,seat#7.x $F;;
+  ru190-snap) node "$H/m10/law10.mjs" --q plate.l,plate.r $F;;
+  ru208-nofresh|ru209-nohold) node "$H/m11/judge11.mjs" $F; node "$H/m10/ink10.mjs" $F;;
+  g6-flow) node "$H/m7/g6c.mjs" $F;;
+  g6-overflow) node "$H/m7/g6c.mjs" $(ls "$R/$X-plant-$P"/p4-*.rows.json); node "$H/m9/g6d.mjs" $(ls "$R/$X-plant-$P"/p9-press-*.rows.json);;
+  s6-nogate) node "$H/m9/g6d.mjs" $F;;
+  g2-curve) node "$H/m6/read6.mjs" $F; node "$H/m9/corner9.mjs" $F;;
+  g2-lane) node "$H/m10/lane10.mjs" $F;;
+  hc3) node "$H/m10/edge10.mjs" $F;;
+  cand-ru143) node "$H/m10/law10.mjs" --q plate.l,plate.r,persistent.x,pend.x $F;;
+  *) node "$H/m6/read6.mjs" $F;;
+  esac; }

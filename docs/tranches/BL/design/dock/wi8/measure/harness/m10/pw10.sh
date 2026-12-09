@@ -17,13 +17,13 @@ LAB="$1"; ST="$2"; EN="$3"; CFG="$4"; PR="$5"; shift 5
 SITES=(); GREP=""
 while [ $# -gt 0 ]; do case "$1" in -g) GREP="$2"; shift 2;; *) SITES+=("$1"); shift;; esac; done
 mkdir -p "$L/m10-pw"; out="$L/m10-pw/$LAB.$ST.$EN"
-revert() { [ "$ST" != tip ] && [ -d "$T/.s9-orig/$ST" ] && python3 "$H/m10/plant10.py" "$T" "$ST" revert >> "$out.log" 2>&1; return 0; }
+revert() { [ "$ST" != tip ] && [ -d "$T/.s9-orig/$ST" ] && python3 "${PLANT_PY:-$H/m10/plant10.py}" "$T" "$ST" revert >> "$out.log" 2>&1; return 0; }
 trap revert EXIT INT TERM
 ld="$(sysctl -n vm.loadavg)"
 echo "== $LAB [$ST] $EN $CFG $PR ${SITES[*]-} ${GREP:+-g \"$GREP\"} $(date '+%F %T') load $ld" > "$out.log"
 echo "$(date '+%F %T') pw10 $LAB $ST $EN start load $ld" >> "$L/m10-q.log"
 "$H/m10/serve10.sh" plant fresh >> "$out.log" 2>&1
-if [ "$ST" != tip ]; then python3 "$H/m10/plant10.py" "$T" "$ST" apply >> "$out.log" 2>&1 || { echo "apply failed" >> "$out.log"; exit 2; }; fi
+if [ "$ST" != tip ]; then python3 "${PLANT_PY:-$H/m10/plant10.py}" "$T" "$ST" apply >> "$out.log" 2>&1 || { echo "apply failed" >> "$out.log"; exit 2; }; fi
 P=(); IFS=, read -ra PS <<< "$PR"; for p in "${PS[@]}"; do P+=("--project=$p"); done
 FL=(); [ "$EN" = webkit ] && [ "${WK_HELD:-0}" != 1 ] && FL=(--exclusive webkit)
 # one counted Playwright run: <json-out> <log> <timeout-flag or ""> <sites...>

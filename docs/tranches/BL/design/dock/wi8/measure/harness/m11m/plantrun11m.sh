@@ -1,0 +1,180 @@
+#!/usr/bin/env bash
+# plantrun11m.sh <plant>|tip-<plant>: MEASURE-11 part M, one counter-test ON A BUILD (RULINGS-10's order: a plant whose
+# clause depends on ground, timing or touch is read on a build; every plant is read so here). m10/plantrun10.sh's
+# tables (with the eleventh's plants added, judge11 in place of judge8) on .m10-tip at the merged tip 51be9b238 and
+# m11m/plant11m.py's table. A plant is applied, its page built (the demo to .m10-tip/dist-plant-<plant>, or the
+# invitation-form page to .m10-tip/wdist-plant-<plant> for the run's and the press's plants), reverted, the tree checked
+# clean, and the build kept until its last engine's leg (PLANT_ENGINES; the WebKit leg deletes it, or the Chromium leg
+# where the plant has no WebKit leg). `tip-<plant>` reads the same cells on the one build (dist-m10, wdist-m11m). Each
+# engine's cells run in one guarded run that serves the build on 5592 (m11/serve11.sh), Chromium with --cpu-cores 0;
+# WebKit under `--exclusive webkit`, or plain guarded inside a wkbatch11m.py lock (WK_HELD=1). Unit plants run their
+# vitest file on the tree with the plant applied. Log: logs/m11m-plant-<plant>[.webkit].txt; rows rows/m11m-plant-<plant>/.
+set -u
+H="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; L="$H/../logs"; R="$H/../rows"; T=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip; G=~/.claude/guard/guarded
+W=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8
+P="$1"; K="${P#tip-}"; S="$P"; case "$P" in tip-*) S=tip;; esac; ENGINES="${PLANT_ENGINES:-chromium webkit}"; PL="$H/m11m/plant11m.py"; export PYTHONDONTWRITEBYTECODE=1
+X=m11m
+if [ "$ENGINES" = webkit ]; then log="$L/$X-plant-$P.webkit.txt"; else log="$L/$X-plant-$P.txt"; fi; tmp="$log.part"
+has() { case " $ENGINES " in *" $1 "*) return 0;; esac; return 1; }
+kind() { case "$1" in ru224-keep|ru224-even|ru238-onefr|ru239-stand|ru239-settle|ru222-nohold|ru195-contains) echo wpage;; *) echo demo;; esac; }
+wcells() { case "$1" in
+  ru224-keep|ru224-even) echo "ends";; ru238-onefr) echo "rmrun";; ru239-stand) echo "tab";; ru239-settle) echo "pressmenu";;
+  ru222-nohold) echo "pressglide,press";; ru195-contains) echo "shadowpress";; esac; }
+lastleg() { case "$1" in g12-scale|g13-safe|s7-nogate|ru201-inset|ru195-hasempty|g11-rest) echo chromium;; *) echo webkit;; esac; }
+probe_cells() { case "$1" in
+  g2-clock|g2-held|g2-laneinset|g2-step) echo p3-fold-pill-fine;; g2-curve) echo "p9-tall-fine p9-tall-dark p3-swap-layers-fine p3-fold-flow-fine";;
+  g2-touch) echo p3-fold-transport-coarse;; g2-rim) echo p3-fold-rim-fine;; g3-hold) echo "p3-rev-fold-25-ptr p3-rev-fold-50-ptr p3-rev-unfold-50-out";;
+  g4-join) echo p3-seatset-fine;; g2-lane) echo "p9-persist-fine p3-region-fine";;
+  g4-ghost) echo "p3-seatset-fine p3-seatset-coarse";; g4-snap2) echo "p3-seat-coarse p3-seat-long-coarse";; g4-scroll) echo p3-seat-long-coarse;;
+  g6-flow) echo "p3-hover-fine p4-hover-390 p4-hover-key";; g6-overflow) echo "p4-hover-key p9-press-fine";;
+  g9-scope|g9-three) echo "p3-fold-pill-fine p9-tiers-fine";;
+  g10-rm) echo "p3-fold-pill-rm p3-swap-xf-rm p3-swap-layers-rm";; g2-fitwhole) echo "p3-fold-pill-fine p3-fold-ctl6-c360 p3-fold-transport-rm";;
+  g2-whole-never) echo "p3-fold-many-coarse p3-fold-many-c360";; g2-whole-length|g2-room) echo p5-many-lift-fine;; g4-openseat) echo p3-seat-fine;;
+  g2-nocut) echo "p3-fold-outlet-fine p3-region-fine";; g2-facehalf) echo "p3-fold-pill-fine p3-fold-rim-coarse p3-fold-ctl-te-parent-coarse";;
+  s6-words) echo p6-words-fine;; fill1) echo "p10-curword-fine p6-words-fine";; s6-nogate) echo p9-press-fine;;
+  hc3) echo "p10-edge-fine p10-edge-390";; cand-ru143) echo "p10-edge-fine p9-persist-fine";;
+  ru211-floor) echo "p3-seat-long-coarse p11-seat-long-key";; ru210-nodip) echo "p3-seatset-rm p3-seatset-fine";;
+  ru190-snap) echo "p3-fold-wide-coarse p10-edge-fine";; ru209-nohold) echo "p3-swap-color-fine p3-swap-return-15 p3-seatset-fine p3-region-fine";;
+  ru208-nofresh) echo "p3-region-fine p3-fold-outlet-fine";;
+  *) echo "";; esac; }
+side_cmd() { local E="$2"; case "$1" in
+  g1-linger) echo "node m9/h1.mjs 5594 m10-plant-g1-linger --engine $E --only k";;
+  g1-afterseat) echo "node m9/h1.mjs 5594 m10-plant-g1-afterseat --engine $E --only k2";;
+  g1-presshold) echo "node m9/h1.mjs 5594 m10-plant-g1-presshold --engine $E --only finger";;
+  g8-nohold) echo "node m9/h1.mjs 5594 m10-plant-g8-nohold --engine $E --only menu";;
+  g1-lift) echo "node m6/cells6.mjs 5594 m10-g1-lift --engine $E --only finger,tapseat,c390";;
+  g7-provide) echo "env LOG_TAG=m10-g7-provide node g7.mjs 5594 --engine $E";;
+  g8-hold) echo "env LOG_TAG=m10-g8-hold node g8.mjs 5594 --engine $E; node m6/cells6.mjs 5594 m10-g8-hold --engine $E --only hoveresc,sheetout";;
+  g8-exempt|g8-trigger) echo "node m8/trig8.mjs 5594 m10-$1 --engine $E";;
+  g2-lane) echo "node m9/frames9.mjs 5594 m10-plant-g2-lane --engine $E --cell w-persist --scheme light";;
+  touchcure) echo "node m8/trig8.mjs 5594 m10-touchcure --engine $E --only select-touch,sheet-touch,sheet-touch-scrim";;
+  g13-safe) [ "$E" = chromium ] && echo "node m6/cells6.mjs 5594 m10-g13-safe --engine $E --only safearea";;
+  g13-shown) echo "node m9/g13b.mjs 5594 m10-plant-g13-shown --engine $E";;
+  g11-rest) [ "$E" = chromium ] && echo "node s9/cost9.mjs 5594 m10-g11-rest --reps 1" || echo "node s9/cost9.mjs 5594 m10-g11-rest --engine webkit";;
+  s7-nogate) [ "$E" = chromium ] && echo "node s9/cost9.mjs 5594 m10-s7-nogate --reps 1 --cells w-pill,w-flow";;
+  g14-fitmemory|g14-fitsibs) echo "node m7/fit7.mjs 5594 m10-$1 --engine $E";;
+  g15-baked|g15-onestep) echo "node m9/ink9.mjs 5594 m10-plant-$1 --engine $E --pages nav,action-row,canvas-tools,dials --grounds field,flat --base ../logs/m8-ink-base.$E.json";;
+  s4-cureqhover) echo "node m9/ink9.mjs 5594 m10-plant-s4-cureqhover --engine $E --pages nav --grounds flat";;
+  g13-tabsvg|iconword) echo "node m8/census8.mjs 5594 m10-$1 --engine $E";;
+  s1-facepad) echo "node m9/face9.mjs 5594 m10-plant-$1 --engine $E";;
+  cand-ru140) echo "node m9/face9.mjs 5594 m10-plant-$1 --engine $E; node m9m/atlashead.mjs 5594 m10-plant-$1 --engine $E";;
+  ru140-out) [ "$E" = webkit ] && echo "node m9m/atlashead.mjs 5594 m10-plant-$1 --engine $E" || echo "node m9/face9.mjs 5594 m10-plant-$1 --engine $E; node m9m/atlashead.mjs 5594 m10-plant-$1 --engine $E";;
+  g13-trigseat|g4-groupframe) echo "node m7/adds7.mjs 5594 m10-$1 --engine $E";;
+  s5-tab38|s5-trigrun|s5-ctlglyph) echo "node s9/trig9.mjs 5594 m10-plant-$1 --engine $E";;
+  s4-channel|s4-toggle08) echo "node s9/seg9.mjs 5594 m10-plant-$1 --engine $E";;
+  dark|s3-nodark) echo "node s9/level9.mjs 5594 m10-plant-$1 --engine $E";;
+  s3-moresel) echo "node m10/level10.mjs 5594 m10-plant-$1 --engine $E | node -e 'let s=\"\";process.stdin.on(\"data\",d=>s+=d).on(\"end\",()=>{const o=JSON.parse(s);for(const r of o.rows)console.log(r.id,\"want\",r.want,\"level\",r.level,r.ok?\"ok\":\"FAIL\");console.log(\"level10:\",JSON.stringify(o.summary))})'";;
+  fold) echo "node s8/fold8b.mjs 5594 m10-fold --engine $E";;
+  mark) echo "node s8/mark8.mjs 5594 m10-mark --engine $E; node m10/mark10.mjs 5594 m10-plant-mark --engine $E";;
+  g4-openseat) echo "node m10/cells10.mjs 5594 m10-plant-g4-openseat --engine $E --only o427";;
+  xf-outguard) echo "node m10/cells10.mjs 5594 m10-plant-xf-outguard --engine $E --only xfout";;
+  ru127-hold) echo "node m10/cells10.mjs 5594 m10-plant-ru127-hold --engine $E --only rail";;
+  ru190-ends12) echo "node m11/cells11.mjs 5594 m10-plant-ru190-ends12 --engine $E --only conc";;
+  ru237-ignore) echo "node m11/cells11.mjs 5594 m10-plant-ru237-ignore --engine $E --only gregg,conc";;
+  ind-flush) echo "node m11/cells11.mjs 5594 m10-plant-ind-flush --engine $E --only indic,indscale,drawer";;
+  hc3) echo "node m11/cells11.mjs 5594 m10-plant-hc3 --engine $E --only toolbar";;
+  ru194-atrest) echo "node m11/cells11.mjs 5594 m10-plant-ru194-atrest --engine $E --only toolbar";;
+  ru213-cross) echo "node m10/corner10.mjs 5594 5594 m10-plant-ru213-cross --engine $E";;
+  ru198-tab0|ru190-o427) echo "node m10/cells10.mjs 5594 m10-plant-$1 --engine $E --only o427";;
+  ru201-inset) [ "$E" = chromium ] && echo "node m11/band11.mjs 5594 m10-plant-ru201-inset";;
+  ru190-segpress) echo "node m9/ink9.mjs 5594 m10-plant-ru190-segpress --engine $E --pages nav,dials --grounds field --base ../logs/m8-ink-base.$E.json";;
+  ru190-platedock) echo "node m10/cause10.mjs 5594 m10-plant-ru190-platedock --engine $E --only atlas";;
+  dwell-half) echo "node m9/h1.mjs 5594 m10-plant-dwell-half --engine $E --only k";;
+  ha3pitch) echo "node m11/cells11.mjs 5594 m10-plant-ha3pitch --engine $E --only hasym";;
+  facerule) echo "node m11/face11.mjs 5594 m10-plant-facerule --engine $E";;
+  films-held) echo "node m11/cells11.mjs 5594 m10-plant-films-held-exp --engine $E --only films --q '&lift=expanded'; node m11/cells11.mjs 5594 m10-plant-films-held --engine $E --only films";;
+  ru195-hasempty) [ "$E" = chromium ] && echo "node m11/cells11.mjs 5594 m10-plant-ru195-hasempty --engine $E --only insert";;
+  *) echo "";; esac; }
+unit_cmd() { case "$1" in
+  g1-lift|g1-presshold|g1-frompress) echo "tests/components/custom/dock/GlassDock.posture.test.ts -t G-1";;
+  mark) echo "tests/components/custom/dock/GlassDock.run-mark.test.ts";;
+  hc6) echo "tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts";;
+  g14-rmclock) echo "tests/components/custom/dock/GlassDock.motion-parity.test.ts";;
+  *) echo "";; esac; }
+judge() { local F; F=$(ls "$R/$X-plant-$P"/*.rows.json 2>/dev/null); [ -z "$F" ] && return; case "$K" in
+  g2-clock|g3-hold|g10-rm|g2-laneinset|g2-nocut|g2-facehalf) for E in chromium webkit; do echo "-- judge8 $E"; node "$H/m11/judge11.mjs" $(ls "$R/$X-plant-$P"/*.$E.*.rows.json 2>/dev/null); done;;
+  g2-step|g9-scope|g9-three) for E in chromium webkit; do echo "-- op9 $E"; node "$H/m9/op9.mjs" $(ls "$R/$X-plant-$P"/*.$E.*.rows.json 2>/dev/null); done;;
+  g4-snap2) node "$H/m3/seat4.mjs" $F; node "$H/m6/read6.mjs" $F;;
+  g4-scroll) node "$H/m3/seat4.mjs" $F; node "$H/m6/read6.mjs" $F; node "$H/m10/law10.mjs" --q seat#0.x,seat#1.x,seat#2.x,seat#3.x,seat#4.x,seat#5.x,seat#6.x,seat#7.x $F;;
+  g2-room) node "$H/m6/read6.mjs" $F; node "$H/m11/judge11.mjs" $F;;
+  g4-ghost|s6-words|fill1|ru210-nodip) node "$H/m10/ink10.mjs" $F; node "$H/m6/read6.mjs" $F;;
+  ru211-floor) node "$H/m10/law10.mjs" --q seat#0.x,seat#1.x,seat#2.x,seat#3.x,seat#4.x,seat#5.x,seat#6.x,seat#7.x $F;;
+  ru190-snap) node "$H/m10/law10.mjs" --q plate.l,plate.r $F;;
+  ru208-nofresh|ru209-nohold) node "$H/m11/judge11.mjs" $F; node "$H/m10/ink10.mjs" $F;;
+  g6-flow) node "$H/m7/g6c.mjs" $F;;
+  g6-overflow) node "$H/m7/g6c.mjs" $(ls "$R/$X-plant-$P"/p4-*.rows.json); node "$H/m9/g6d.mjs" $(ls "$R/$X-plant-$P"/p9-press-*.rows.json);;
+  s6-nogate) node "$H/m9/g6d.mjs" $F;;
+  g2-curve) node "$H/m6/read6.mjs" $F; node "$H/m9/corner9.mjs" $F;;
+  g2-lane) node "$H/m10/lane10.mjs" $F;;
+  hc3) node "$H/m10/edge10.mjs" $F;;
+  cand-ru143) node "$H/m10/law10.mjs" --q plate.l,plate.r,persistent.x,pend.x $F;;
+  *) node "$H/m6/read6.mjs" $F;;
+  esac; }
+scen() { for d in scenarios-m11 scenarios-m10 scenarios-m9 scenarios-m6 scenarios-m5 scenarios-m3; do [ -f "$H/$d/$1.json" ] && { echo "$d/$1.json"; return; }; done; echo "MISSING-$1"; }
+revert() { if [ -d "$T/.s9-orig/$S" ]; then python3 "$PL" "$T" "$S" revert >> "$tmp" 2>&1; fi; }
+trap revert EXIT INT TERM
+KD=$(kind "$K")
+echo "== $P [$ENGINES] page $KD $(date '+%F %T') (load $(sysctl -n vm.loadavg))" > "$tmp"
+for d in "$T"/.s9-orig/*; do [ -d "$d" ] || continue; echo "-- a plant left applied: $(basename "$d"), reverted" >> "$tmp"; python3 "$PL" "$T" "$(basename "$d")" revert >> "$tmp" 2>&1; done
+[ "$S" = tip ] || python3 "$PL" "$T" "$S" check >> "$tmp" 2>&1 || { echo "plant site not on the tip" >> "$tmp"; mv "$tmp" "$log"; trap - EXIT; exit 0; }
+if [ "$P" = g12-scale ]; then
+  echo "-- the tree's src" >> "$tmp"; G12_TREE="$T" node "$H/pm/g12.mjs" >> "$tmp" 2>&1
+  python3 "$PL" "$T" "$P" apply >> "$tmp" 2>&1
+  echo "-- under the plant" >> "$tmp"; G12_TREE="$T" node "$H/pm/g12.mjs" >> "$tmp" 2>&1
+  revert; python3 "$H/pm/clean.py" "$T" >> "$tmp" 2>&1 || { mv "$tmp" "$log"; exit 3; }
+  echo "== done $(date '+%F %T')" >> "$tmp"; mv "$tmp" "$log"; exit 0
+fi
+u=""; has chromium && u=$(unit_cmd "$K")
+if [ -n "$u" ]; then
+  [ "$S" = tip ] || python3 "$PL" "$T" "$S" apply >> "$tmp" 2>&1 || { echo "apply failed" >> "$tmp"; mv "$tmp" "$log"; exit 0; }
+  (cd "$T" && $G --light --timeout 15 -- node_modules/.bin/vitest run $u --maxWorkers=2 --reporter=verbose 2>&1 | grep -E "✓|×|✗|FAIL|Tests |Test Files|AssertionError|expected" | head -60) >> "$tmp" 2>&1; echo "unit rc=$?" >> "$tmp"
+  revert
+fi
+if [ "$S" = tip ]; then DIST=dist-m10; WD="$T/wdist-m11m"
+else
+  DIST="dist-plant-$K"; WD="$T/wdist-plant-$K"
+  if [ "$KD" = demo ] && [ ! -f "$T/$DIST/index.html" ]; then
+    python3 "$PL" "$T" "$K" apply >> "$tmp" 2>&1 || { echo "apply failed" >> "$tmp"; mv "$tmp" "$log"; exit 0; }
+    (cd "$T" && $G --light --timeout 10 -- sh -c "VITE_DOCK_HOLD=1 node node_modules/vite/bin/vite.js build --config demo/vite.demo-dist.config.ts --outDir $DIST --emptyOutDir --sourcemap > '$L/m11m-buildplant-$K.log' 2>&1"); echo "build rc=$?" >> "$tmp"
+    revert
+    python3 "$H/pm/clean.py" "$T" >> "$tmp" 2>&1 || { echo "TREE NOT CLEAN after the build of $K" >> "$tmp"; mv "$tmp" "$log"; exit 3; }
+    echo "$(date '+%F %T') $DIST built (m11m)" >> "$L/m11-disk.log"
+  elif [ "$KD" = wpage ] && [ ! -f "$WD/index.html" ]; then
+    python3 "$PL" "$T" "$K" apply >> "$tmp" 2>&1 || { echo "apply failed" >> "$tmp"; mv "$tmp" "$log"; exit 0; }
+    bash "$H/m11/wbuild11.sh" "$T" "plant-$K" >> "$tmp" 2>&1; echo "wbuild rc=$?" >> "$tmp"
+    revert; python3 "$H/pm/clean.py" "$T" >> "$tmp" 2>&1 || { echo "TREE NOT CLEAN after the build of $K" >> "$tmp"; mv "$tmp" "$log"; exit 3; }
+    echo "$(date '+%F %T') wdist-plant-$K built (m11m)" >> "$L/m11-disk.log"
+  fi
+fi
+cells="${PLANT_CELLS:-$(probe_cells "$K")}"; RO="${R:?}/$X-plant-${P:?}"; mkdir -p "$RO"
+for E in $ENGINES; do find "$RO" -maxdepth 1 -name "*.$E.*" -delete; done
+for E in $ENGINES; do
+  cmd=""
+  if [ "$KD" = wpage ]; then
+    wc=$(wcells "$K")
+    if [ "$wc" = ends ]; then cmd="node m11/ends11.mjs $E st=$WD ../logs/$X-plant-$P.ends.$E.json"
+    else cmd="node m11/inv11.mjs $E st=$WD ../logs/$X-plant-$P.inv.$E.json --only $wc"; fi
+  else
+    for c in $cells; do cmd="${cmd:+$cmd; }node probe.mjs $W dock-wi8 $(scen $c) --port 5592 --engine $E --out ../rows/$X-plant-$P --no-strip 2>&1 | cut -c1-200"; done
+    s=$(side_cmd "$K" "$E" | sed "s/m10-plant-$K /@@-plant-$P /g; s/m10-plant-$K-/@@-plant-$P-/g; s/m10-$K /@@-$P /g; s/ m10-plant-/ @@-plant-/g; s/LOG_TAG=m10-/LOG_TAG=@@-/g; s/@@/$X/g; s/5594/5592/g"); [ -n "$s" ] && cmd="${cmd:+$cmd; }$s"
+  fi
+  [ -z "$cmd" ] && continue
+  if [ "$KD" = demo ]; then printf '%s\n' "$cmd" > "$tmp.cmd"; cmd="bash m11/serve11.sh $DIST 5592 -- sh $tmp.cmd"; fi
+  echo "-- $E $(date '+%T') (load $(sysctl -n vm.loadavg))" >> "$tmp"
+  if [ "$E" = webkit ] && [ "${WK_HELD:-0}" = 1 ]; then (cd "$H" && $G --timeout 45 -- "$H/m10/at10.sh" "m11m-plant-$P.$E" sh -c "$cmd") >> "$tmp" 2>&1
+  elif [ "$E" = webkit ]; then (cd "$H" && $G --exclusive webkit --timeout 45 -- "$H/m10/at10.sh" "m11m-plant-$P.$E" sh -c "$cmd") >> "$tmp" 2>&1
+  else (cd "$H" && $G --timeout 45 --cpu-cores 0 -- "$H/m10/at10.sh" "m11m-plant-$P.$E" sh -c "$cmd") >> "$tmp" 2>&1; fi
+  rc=$?; echo "$E rc=$rc" >> "$tmp"; [ -f "$tmp.cmd" ] && mv "$tmp.cmd" "$tmp.cmd.done"
+  [ $rc = 75 ] && { echo "guard REFUSED" >> "$tmp"; revert; mv "$tmp" "$log"; exit 75; }
+done
+revert
+python3 "$H/pm/clean.py" "$T" >> "$tmp" 2>&1 || { echo "TREE NOT CLEAN after $P" >> "$tmp"; mv "$tmp" "$log"; exit 3; }
+[ -n "$cells" ] && [ "$KD" = demo ] && { echo "-- judge" >> "$tmp"; (cd "$H" && judge) >> "$tmp" 2>&1; }
+has webkit && ls "$RO"/*.webkit.*.rows.json >/dev/null 2>&1 && { echo "-- the WebKit row clock (RU-196: printed, judged by class)" >> "$tmp"; node "$H/m10/clock10.mjs" $(ls "$RO"/*.webkit.*.rows.json) >> "$tmp" 2>&1; }
+if [ "$S" != tip ] && has "$(lastleg "$K")"; then
+  for d in "${T:?}/dist-plant-${K:?}" "${T:?}/wdist-plant-${K:?}"; do [ -d "$d" ] && find "$d" -delete; done
+  echo "$(date '+%F %T') dist-plant-$K / wdist-plant-$K deleted after its last leg (m11m)" >> "$L/m11-disk.log"
+fi
+has webkit && for f in "$RO"/*.rows.json; do [ -f "$f" ] && gzip -f "$f"; done
+echo "== done $(date '+%F %T')" >> "$tmp"
+mv "$tmp" "$log"

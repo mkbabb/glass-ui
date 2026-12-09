@@ -1,0 +1,5 @@
+# MEASURE-10 part M, WebKit 2287 batch (m10/wkbatch10.py)
+cell-cross8 prev webkit 15 ../logs/m8-cross-m11m.webkit.json ~/.claude/guard/guarded --timeout 15 -- ./m10/at10.sh m11m-cross8.webkit node m8/cross8.mjs 5591 m11m --engine webkit >> ../logs/m11m-cells-webkit.log 2>&1
+cell-fold8b prev webkit 12 ../logs/s8-fold-m11m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m11m-fold8b.webkit node s8/fold8b.mjs 5591 m11m --engine webkit >> ../logs/m11m-cells-webkit.log 2>&1
+cell-rail9 plant webkit 12 ../logs/m9-rail.m11m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m11m-rail9.webkit node m9/rail9.mjs 5594 m11m --engine webkit >> ../logs/m11m-cells-webkit.log 2>&1
+cell-atlashead plant webkit 12 ../logs/m9m-atlashead-m11m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m11m-atlashead.webkit node m9m/atlashead.mjs 5594 m11m --engine webkit >> ../logs/m11m-cells-webkit.log 2>&1

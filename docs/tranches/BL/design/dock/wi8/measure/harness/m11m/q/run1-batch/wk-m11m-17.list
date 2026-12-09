@@ -1,0 +1,4 @@
+# MEASURE-10 part M, WebKit 2287 batch (m10/wkbatch10.py)
+owner-webkit-build prev webkit 40 ../logs/m11m-owner/owner11.build.webkit.json ~/.claude/guard/guarded --timeout 40 -- ./m10/at10.sh m11m-owner.webkit node m11/owner11.mjs 5591 ../logs/m11m-owner --engine webkit >> ../logs/m11m-owner.log 2>&1
+owner-webkit-today base webkit 20 ../logs/m11m-owner/owner11.today.webkit.json ~/.claude/guard/guarded --timeout 20 -- ./m10/at10.sh m11m-owner-today.webkit node m11/owner11.mjs 5593 ../logs/m11m-owner --engine webkit --label today --only q21 >> ../logs/m11m-owner.log 2>&1
+owner-webkit-q31 none webkit 30 ../logs/m11m-owner/q31.webkit.json ~/.claude/guard/guarded --timeout 30 -- ./m10/at10.sh m11m-q31.webkit node m11/q31strip11.mjs webkit build=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/wdist-m11m,v1122=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m11-1122/wdist-v1122 ../logs/m11m-owner >> ../logs/m11m-owner.log 2>&1
