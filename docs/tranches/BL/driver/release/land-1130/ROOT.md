@@ -1,5 +1,57 @@
 # The 11.3.0 landing's build seat: how it ran, and what remains
 
+## Round 4, the last (claude-opus-5-5, 2026-12-08, from 15:05)
+
+Read first: `critique.md` (round 3's critic: one blocking item, four notes), LANDING, ROOT and
+the critic's witnesses in `readings/critic-r3/tests/`. The item was cured at its root in one
+commit (45) with its browser cells (46), the notes taken in commits 47 to 49, and the ratchet
+rebound (50); LANDING's "Round 4" section names each cure and witness.
+
+How it ran:
+1. The re-pin step and its unit cases in the worktree; the unit witnesses green, then red with
+   the step's source reversed (`git apply -R readings/r4/fix-src.patch`) and applied back, the
+   critic's `critic3.test.ts` beside them; the browser file in Chromium the same way, with the
+   critic's `reseed.browser.test.ts`. The critic's files were copied into the worktree's
+   `tests/r4-critic/` for those runs and removed before the head was read. Never a reset, a
+   stash or a checkout in the worktree.
+2. One scratch tree, `trees/r4`: a git archive of the head (`540e897ae`) without `docs/`, its own
+   git root, `node_modules` a symlink to the main checkout's, the private-cache wrappers and the
+   critic's reseed witness copied in, untracked.
+3. One WebKit lock on `trees/r4` (`tools/r4-webkit.sh`): the browser file and the critic's
+   witness on the head, on round 3's head (the step reversed) and on round 2's head (round 3's
+   clock reversed after it), the source set back from the tree's own commit; test:browser in
+   WebKit; the exits gate's part 4 in its WebKit projects.
+4. `tools/r4-head.sh` read the head in Chromium, each step through `tools/r4-step.sh`, which
+   holds a seat lock (`readings/r4/.seat`) that the WebKit batch takes too and waits while that
+   batch holds the WebKit lock, so no two heavy runs of this seat overlapped. `tools/r4-chromium-r2.sh`
+   read round 2's head in Chromium on `trees/r4`; `tools/r4-chromium-extra.sh` read the critic's
+   reseed witness on the head and the scratch resize probe there.
+5. The run log's "exit" figures after each vitest call in `tools/r4-webkit.sh` read 0 whatever
+   the run did (the `$(date)` in the same `echo` resets `$?`); the result files are the record.
+
+Tools added: `tools/r4-step.sh`, `tools/r4-webkit.sh`, `tools/r4-head.sh`, `tools/r4-chromium-r2.sh`,
+`tools/r4-chromium-extra.sh`, `tools/r4-summary.py` (the witness runs' cells and the readings
+their failures carry); `readings/r4/tests/resize.browser.test.ts`, the scratch resize probe.
+
+### Trees that remain
+
+None: `trees/` is empty. The release worktree holds the head's own builds, `dist/` (built at
+`540e897ae`, whose package files equal the head's: commit 50 changes `.bundle-ratchet` alone) and
+`dist-demo/` (built at `de601cf13`), both ignored by git, and its tree is clean at `de601cf13`.
+
+### Deleted
+
+Each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`, at 15:56:11, once their readings were
+taken: `trees/r4` (30 MB), the scratch tree, its `node_modules` link removed as a link; and
+`trees/vite-cache` (10 MB), the exits gate's private Vite cache.
+
+### No process remains
+
+Every browser run went through `guarded`, the WebKit batch through `guarded --exclusive webkit`
+(the lock held from 15:19:31, the minute it was queued, to 15:36:05), one browser per run with a
+context per cell, closed in `finally`; the exits gate's demo servers were Playwright's own. The
+seat lock is released, and none of this seat's processes remains.
+
 ## Round 3 (claude-opus-5-5, 2026-12-08, from 13:32)
 
 Read first: `critique.md` (round 2's critic: two blocking items, four notes), LANDING, ROOT,

@@ -1,0 +1,17 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/r4
+
+stdout | tests/r4-critic/resize.browser.test.ts > resized during a leg, 1440 -> 390
+r4-resize {"from":1440,"to":390,"engine":"chromium","before":[0.17,0.26,0.21],"largestAfter":0.68,"after":[0.23,0.23,0.23,0.25],"pin":[1372.49,77.33],"anchor":[1400.63,70.56]}
+
+ ✓ tests/r4-critic/resize.browser.test.ts > resized during a leg, 1440 -> 390 2806ms
+stdout | tests/r4-critic/resize.browser.test.ts > resized during a leg, 390 -> 1440
+r4-resize {"from":390,"to":1440,"engine":"chromium","before":[0.07,0.07,0.08],"largestAfter":0.25,"after":[0.08,0.07,0.09,0.09],"pin":[371.68,77.36],"anchor":[379.34,70.56]}
+
+ ✓ tests/r4-critic/resize.browser.test.ts > resized during a leg, 390 -> 1440 2793ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:36:44
+   Duration  6.61s (transform 22ms, setup 40ms, import 207ms, tests 6.05s, environment 194ms)
+

@@ -1,0 +1,166 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r4
+
+stdout | tests/critic4/critic3.test.ts > pinNode mid-leg: the newly pinned node's step in the frames after
+critic3 pinNode {"pinSteps":[0.59,0.59,0.6,0.61,0.62],"freeSteps":[0.1,0.1,0.1],"after":[0,245.78,0.58,0.57]}
+
+stdout | tests/critic4/critic4.test.ts > a count change while pinned (pinned 5, count 10 -> 3 -> 10): the pin against a load with the final props
+critic4 countDip {"props":{"pinned":5,"count":10},"low":3,"first":5,"dipped":5,"liveIndex":5,"liveNodes":10,"liveArmed":true,"freshIndex":5,"freshArmed":true}
+
+stdout | tests/critic4/critic4.test.ts > a count change while pinned (pinned true, count 24 -> 0 -> 24): the pin against a load with the final props
+critic4 countDip {"props":{"pinned":true,"count":24},"low":0,"first":0,"dipped":0,"liveIndex":0,"liveNodes":24,"liveArmed":true,"freshIndex":0,"freshArmed":true}
+
+stdout | tests/critic4/critic3.test.ts > a hidden tab that comes back: the pin's step on the first frames after
+critic3 hiddenTab {"before":[0.41,0.4,0.4,0.39,0.38],"held":0,"after":[8.42,0,0,0]}
+
+stdout | tests/critic4/critic4.test.ts > pinNode to the node already pinned, mid-leg: the pin's steps before and after
+critic4 pinNodeSame {"before":[0.59,0.59,0.6,0.61,0.62],"after":[0,1.23,0.6,0.59,0.59,0.58,0.57,0.56,0.55,0.54,0.54,0.53],"stillFrames":1}
+
+stdout | tests/critic4/critic3.test.ts > a pinned drifting field replaced by a live seed change, against a load with that seed
+critic3 reseedPinned {"index":[0,0],"liveOthers":23,"oldAnchor":[778.13,88.2],"liveAnchor":[778.13,88.2],"freshAnchor":[66.95,178.41],"anchorGap":716.88,"pinGap":701.86}
+
+stdout | tests/critic4/critic4.test.ts > a seed change while frozen, then thawed: the pin's steps after
+critic4 reseedFrozen {"before":[0.34,0.35,0.35,0.36,0.37],"heldMove":14.97,"moved":38.37,"after":[0.05,0.06,0.07,0.08,0.09,0.1],"largestAfter":0.25,"anchorGap":46.8}
+
+stdout | tests/critic4/critic3.test.ts > a leg's length in wall time at 16 ms a frame
+critic3 pace {"frameMs":16,"legMs":2400,"restMs":1296,"durMs":2400}
+
+stdout | tests/critic4/critic4.test.ts > a seed change during a hidden-tab park: the new field's anchor against a load
+critic4 reseedHidden {"before":[0.34,0.35,0.35,0.36,0.37],"parkedIndex":0,"firstAfterReturn":[0,0,0],"replacedAt":-1,"largestBeforeReplace":0,"largestAfterReplace":0.78,"anchorGap":716.88}
+
+ ✓ tests/critic4/critic4.test.ts > a count change while pinned (pinned 5, count 10 -> 3 -> 10): the pin against a load with the final props 37ms
+ ✓ tests/critic4/critic4.test.ts > a count change while pinned (pinned true, count 24 -> 0 -> 24): the pin against a load with the final props 18ms
+ ✓ tests/critic4/critic4.test.ts > pinNode to the node already pinned, mid-leg: the pin's steps before and after 10ms
+ × tests/critic4/critic4.test.ts > a seed change while frozen, then thawed: the pin's steps after 17ms
+   → expected 14.972510561087503 to be +0 // Object.is equality
+ × tests/critic4/critic4.test.ts > a seed change during a hidden-tab park: the new field's anchor against a load 12ms
+   → expected 716.8803207654785 to be less than 1
+stdout | tests/critic4/critic3.test.ts > a leg's length in wall time at 50 ms a frame
+critic3 pace {"frameMs":50,"legMs":2400,"restMs":1300,"durMs":2400}
+
+ × tests/critic4/critic3.test.ts > pinNode mid-leg: the newly pinned node's step in the frames after 36ms
+   → expected 245.77584889611848 to be less than or equal to 1.8590867280017025
+ × tests/critic4/critic3.test.ts > a new durMs while paused, then resume(): the pin runs its leg on from where it stood 10ms
+   → vm.pause is not a function
+ × tests/critic4/critic3.test.ts > a hidden tab that comes back: the pin's step on the first frames after 10ms
+   → expected 8.422037190611718 to be less than or equal to 0.8578000852289377
+ × tests/critic4/critic3.test.ts > a freeze thawed while paused, then resume(): the pin runs on from where it stood 8ms
+   → vm.pause is not a function
+ × tests/critic4/critic3.test.ts > a pinned drifting field replaced by a live seed change, against a load with that seed 14ms
+   → expected 716.88 to be less than 1
+ × tests/critic4/critic3.test.ts > a pinned drifting field paused mid-leg, given a new seed, then resumed: the pin's step after 8ms
+   → vm.pause is not a function
+ ✓ tests/critic4/critic3.test.ts > a leg's length in wall time at 16 ms a frame 7ms
+ ✓ tests/critic4/critic3.test.ts > a leg's length in wall time at 50 ms a frame 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic4/critic3.test.ts > pinNode mid-leg: the newly pinned node's step in the frames after
+AssertionError: expected 245.77584889611848 to be less than or equal to 1.8590867280017025
+ ❯ tests/critic4/critic3.test.ts:109:32
+    107|     console.log("critic3 pinNode", JSON.stringify({ pinSteps: steps.ma…
+    108|     w.unmount();
+    109|     expect(Math.max(...after)).toBeLessThanOrEqual(3 * Math.max(...ste…
+       |                                ^
+    110| });
+    111|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/critic4/critic3.test.ts > a new durMs while paused, then resume(): the pin runs its leg on from where it stood
+TypeError: vm.pause is not a function
+ ❯ tests/critic4/critic3.test.ts:114:8
+    112| it("a new durMs while paused, then resume(): the pin runs its leg on f…
+    113|     const { w, vm, pin, steps, last } = midLeg(100);
+    114|     vm.pause();
+       |        ^
+    115|     for (let i = 0; i < 60; i++) frame();
+    116|     await w.setProps({ pinnedDrift: { ...DRIFT, durMs: 3600 } });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/critic4/critic3.test.ts > a hidden tab that comes back: the pin's step on the first frames after
+AssertionError: expected 8.422037190611718 to be less than or equal to 0.8578000852289377
+ ❯ tests/critic4/critic3.test.ts:153:32
+    151|     w.unmount();
+    152|     expect(held).toBe(0);
+    153|     expect(Math.max(...after)).toBeLessThanOrEqual((1000 / 30 / 16) * …
+       |                                ^
+    154| });
+    155|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/critic4/critic3.test.ts > a freeze thawed while paused, then resume(): the pin runs on from where it stood
+TypeError: vm.pause is not a function
+ ❯ tests/critic4/critic3.test.ts:160:8
+    158|     await w.setProps({ freeze: true });
+    159|     for (let i = 0; i < 30; i++) frame();
+    160|     vm.pause();
+       |        ^
+    161|     for (let i = 0; i < 30; i++) frame();
+    162|     await w.setProps({ freeze: false });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/critic4/critic3.test.ts > a pinned drifting field replaced by a live seed change, against a load with that seed
+AssertionError: expected 716.88 to be less than 1
+ ❯ tests/critic4/critic3.test.ts:215:40
+    213|         }),
+    214|     );
+    215|     expect(d(liveAnchor, freshAnchor)).toBeLessThan(1);
+       |                                        ^
+    216| });
+    217|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/critic4/critic3.test.ts > a pinned drifting field paused mid-leg, given a new seed, then resumed: the pin's step after
+TypeError: vm.pause is not a function
+ ❯ tests/critic4/critic3.test.ts:220:8
+    218| it("a pinned drifting field paused mid-leg, given a new seed, then res…
+    219|     const { w, vm, pin, steps } = midLeg(40);
+    220|     vm.pause();
+       |        ^
+    221|     await w.setProps({ seed: "other" });
+    222|     for (let i = 0; i < 160; i++) frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/critic4/critic4.test.ts > a seed change while frozen, then thawed: the pin's steps after
+AssertionError: expected 14.972510561087503 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 14.972510561087503
+
+ ❯ tests/critic4/critic4.test.ts:155:22
+    153|     );
+    154|     w.unmount();
+    155|     expect(heldMove).toBe(0);
+       |                      ^
+    156|     expect(Math.max(...after)).toBeLessThanOrEqual(3 * Math.max(...ste…
+    157|     expect(d(anchor, shown)).toBeLessThan(0.01);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/critic4/critic4.test.ts > a seed change during a hidden-tab park: the new field's anchor against a load
+AssertionError: expected 716.8803207654785 to be less than 1
+ ❯ tests/critic4/critic4.test.ts:206:40
+    204|         }),
+    205|     );
+    206|     expect(d(liveAnchor, freshAnchor)).toBeLessThan(1);
+       |                                        ^
+    207|     expect(Math.max(0, ...afterReplace)).toBeLessThanOrEqual(3 * Math.…
+    208| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  8 failed | 5 passed (13)
+   Start at  16:03:10
+   Duration  751ms (transform 555ms, setup 106ms, import 605ms, tests 194ms, environment 325ms)
+

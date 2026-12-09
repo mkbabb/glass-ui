@@ -430,3 +430,142 @@ freeze, Reduce Motion, a long frame, a hidden tab and an off-screen park in both
 two sentences are right. Item 1 is a one-frame jump of 354 to 1,281 px behind `resume()`, and a
 false determinism line, both in T-17's live props. Its cure is one re-pin step, which also cures
 note 1.
+
+## Round 4, the last (claude-opus-5-5, 2026-12-08, 15:57 to 16:41)
+
+Read: LANDING.md (its round 4 section, the commits table, Row 2, "Reading the head", "Found at the
+landing"), ROOT.md, SITES.md's one changed sentence, round 3 of this critique, and the six commits
+round 4 added (`7ea720d8b`, `978ff5e4e`, `f0f1c39c0`, `4902ce608`, `540e897ae`, `de601cf13`) line
+by line; `useConstellation.ts` at the head in full, with `stepPinnedDrift`, `makePinnedDrift`,
+`createConstellationField`, the step pass's and the well's pin reads, and the lifecycle's `wake`,
+`suspend`, `resume` and held paint. Consumers at origin/master (atlas, value.js, keyframes.js,
+fourier, daraksha, gaggle, Home Assistant's repository, the slides deck): none mounts glass's
+Constellation (sci-report's gallery names it in a comment only), so none reaches what follows.
+
+My tree: `trees/critic-r4`, a git archive of v11.2.2 without `docs/`, its own git root,
+`node_modules` a symlink to the main checkout's, with the 50 commits (`git format-patch
+v11.2.2..de601cf13`) applied in order by `git am --3way`. One stop, as in round 3: commit 21's
+`docs/precepts` gitlink has no place in a tree without `docs/`, so I dropped it from the index and
+went on. Tags `base` (v11.2.2), `r3` (after 44 commits) and `cure4` (after 50); `ls-tree` reads
+each equal to v11.2.2, `80ec2eb80` and `de601cf13` outside `docs/`. States were set with
+`git -C <tree> restore --source=<tag> -- src` and set back to `cure4` after each step. Readings,
+runners (`run-unit.sh`, `run-browser.sh`), my witnesses (`tests/critic4.test.ts`,
+`tests/critic4.browser.test.ts`, `tests/critic4.fixture.ts`) and a cure sketch
+(`cure-sketch.patch`) are in `readings/critic-r4/`.
+
+Every run went through `guarded`: the unit runs and `npm pack` `--light`; the library build 16:25
+to 16:28; Chromium 16:05 to 16:25 and the sketch's cells from 16:35; WebKit under
+`guarded --exclusive webkit`, queued 16:07, lock held 16:11:44 to 16:21:28. A seat lock
+(`readings/critic-r4/.seat`, now gone) kept the two engines' steps from overlapping on the shared
+tree. No run was refused or stopped. Free disk 54 GB at 15:58 and 58 GB at 16:38.
+
+### Round 3's item holds
+
+**A new seed under a pinned drift.** On my tree, light and dark, 1440 and 390:
+- The head's `constellation-rerender.browser.test.ts` and my round 3 `reseed.browser.test.ts`:
+  44 of 44 in Chromium and 44 of 44 in Playwright WebKit. On `r3` the same files read 20 red in
+  each engine: commit 46's 12 cells and my 8. After the resume the pin moves 1,281.5 px at 1440
+  and 353.7 px at 390, and the anchor sits 1,282.16 px and 354.13 px from a load's. On the head
+  the step after the resume is 0, and the anchor's and the pin's gaps from a load's are 0.
+- Unit (happy-dom, the real Canvas2D substrate): commit 45's three cases and my round 3
+  `critic3.test.ts` are green on the head and red on `r3` (245.78 px, 713.85 px, a 716.88 px
+  anchor gap), as LANDING says.
+
+**The edges the orchestrator named, on the head, both engines, light and dark, 1440 and 390:**
+- A seed change while frozen, then thawed: the held frames draw the new field. After the thaw
+  the pin's largest step is 0 and its anchor is where the held frames drew it, 8 of 8. On `r3`
+  the thaw throws the pin 1,281.5 px at 1440 and 353.7 px at 390. Unit: 0 after the thaw, where
+  `r3` reads 713.85 px.
+- A reseed during a park: the field is scrolled out of view mid-leg (the IntersectionObserver
+  park), given a new seed, and scrolled back. The first step after is the one 30 Hz frame (0.28 to
+  0.32 px against 0.05 to 0.16 before). The new field comes in behind its fade, and its anchor
+  equals a load's, 8 of 8. On `r3` the anchor is 1,282.16 px and 354.13 px off. The unit's
+  hidden tab reads the same: anchor gap 0, and no step over 0.41 px.
+- A count change while pinned, and `pinNode` to the node already pinned: blocking items 1 and 2.
+
+The rest holds:
+- I built the library at the head in my tree. `npm pack --dry-run --ignore-scripts` reads
+  3,350,671 B in 954 files, equal to `.bundle-ratchet` (commit 50).
+- The head's readings in `readings/r4/head/` match LANDING's table: 388 files, with 3,323 pass
+  and 5 expected fails; test:browser 247 of 247 in Chromium and 255 of 255 in WebKit; the
+  typecheck clean; the exits gate's part 4 at 17 + 1, 18, 16 + 2 and 18.
+- Round 4 adds no public name: `repin` is a closure.
+- The register lint finds nothing in LANDING.md, ROOT.md, SITES.md, the 11.3.0 section or
+  Constellation's README. SITES.md's new sentence agrees with my consumer read.
+- The CHANGELOG's "On 11.2.2, `pinNode` during a leg threw the new pin onto the old pin's leg"
+  agrees with my v11.2.2 unit reading (245.78 px).
+
+### Blocking
+
+1. **A count that drops below the pin's index and comes back loses the pin for good.**
+   - The replacement calls `repin(field.pinnedIndex < field.nodes.length ? field.pinnedIndex :
+     -1)`. Commit 25 brought in that clamp and commit 45 kept it.
+   - Once the index is −1, nothing brings it back: the `pinned` watch fires only on a change of
+     its value.
+   - Witness (`critic4.browser.test.ts`, "countDip"): `pinned` 5 with `count` 10. The count goes
+     to 3 and back to 10, live. The field ends with no pin (index −1, no drift armed). A page
+     loaded with count 10 and pinned 5 pins node 5 and arms its drift.
+   - Cells: with and without Reduce Motion, light and dark, 1440 and 390. The head reads 8 red in
+     Chromium and 8 red in Playwright WebKit, and so does `r3`. v11.2.2 reads 8 green in each,
+     since there a count change does nothing without a remount.
+   - Unit: the same, and `pinned: true` with `count` 24 → 0 → 24 loses node 0.
+   - The head adds this fault: live count is new in 11.3.0. Three lines say otherwise:
+     - the CHANGELOG: "a seeded field replaced this way is the one a load with those props
+       shows";
+     - round 4's CHANGELOG line: the pin of a field replaced by a new `count` or `seed` starts
+       "afresh where the pin stands, as a load does";
+     - the README: "a pinned node's drift starts afresh in the new field, as a load does".
+   - Cure at the root: keep the index, `repin(field.pinnedIndex)`. Every reader already bounds
+     it: `stepPinnedDrift` returns when the index is past the nodes, and the step pass, the well
+     and `buildEdges` compare `i === pinned`. A field shrunk under its pin then draws no pin, as a
+     load with those props does, and pins the node again when the count returns.
+2. **`pinNode` to the node already pinned stops the pin dead in the middle of its leg.**
+   - Commit 45 sends `pinNode` through `repin`, which clears the leg whatever the index.
+   - Witness ("pinNodeSame"): mid-leg, `pinNode(` the pinned index `)`.
+     - On the head the pin stops on the next frame and stays still through all 16 frames read
+       (and then rests 1.2 to 2.0 s before a new leg). Before the call it moved 0.15 to 0.26 px a
+       frame in Chromium and 0.33 to 0.50 in WebKit. 4 of 4 red in each engine.
+     - On `r3` and on v11.2.2 it loses one frame and runs on along its leg: 0, then 0.41 to 0.51
+       px in Chromium and 0.79 to 0.97 in WebKit, then its own pace. 4 of 4 green in each engine
+       on each.
+     - Unit: 0.59 to 0.62 px a frame, then 12 frames at 0 on the head; 0, 1.23, 0.60 and on, on
+       both earlier trees.
+   - This is the class of fault T-17's ruling cured for the props (a behaviour acts on a change of
+     its value). A site that calls `pinNode` with the node it already pins halts the drift each
+     time. Examples: a click on the pinned node, or a watcher that runs on unrelated state. Called
+     more often than the rest lasts, the drift never runs.
+   - It breaks the owner's law that nothing changes instantly. The CHANGELOG restarts the drift
+     for "a new pin", and this is not one.
+   - Cure: `if (idx !== field.pinnedIndex) repin(idx)` in `pinNode`. In the `pinned` watch, the
+     same test against the new index, since `true` to `0` names the same node.
+
+   With both cures (`cure-sketch.patch`, four lines in `useConstellation.ts`):
+   - my unit witnesses, round 3's and Constellation's unit suite read 82 of 82;
+   - in Chromium, my 20 cells and the head's 36 read 56 of 56. The pin runs on through
+     `pinNode` to itself with no still frame, and the count dip ends on node 5 with its drift
+     armed, as a load does.
+
+   The cure has no WebKit reading. Each needs a case in `Constellation.rerender.test.ts` and a
+   cell in the browser file, red on the head.
+
+### Notes
+
+1. The behaviour watch's comment says that on a change "a pin's drift keeps its anchor and its
+   leg". A change of `pinned` re-pins and drops both, as the watch's own line says, so the
+   comment could name that case. It dates from round 1.
+2. Consumers: none mounts glass's Constellation, so neither block reaches a site today, and no
+   letter changes for them.
+
+### Trees and deletions
+
+`trees/critic-r4` (40 MB, its `node_modules` link removed as a link) and `trees/critic-r4-patches`
+(820 KB) were deleted at 16:38:59, each logged in `DELETED.tsv`. `trees/` is empty. The release
+worktree was read with `git -C` only. No process of mine remains.
+
+### Verdict
+
+Does not hold, on two small items. Round 3's item is cured in both engines, light and dark, at
+1440 and 390. A seed change while frozen and a reseed during a park hold. A count change while
+pinned loses the pin, which is a fault 11.3.0 adds and which contradicts three lines. And
+`pinNode` to the same node halts the drift, which round 4 adds. Together the two cures are four
+lines; the sketch is in `readings/critic-r4/cure-sketch.patch`.

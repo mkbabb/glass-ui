@@ -1,0 +1,30 @@
+--- a/src/components/constellation/composables/useConstellation.ts	2026-12-08 16:12:51
++++ b/src/components/constellation/composables/useConstellation.ts	2026-12-08 16:12:51
+@@ -251,7 +251,8 @@
+                     live.jitter = nextDrift.jitter;
+                 } else field.pinnedDrift = nextDrift;
+             }
+-            if (pinned !== wasPinned) repin(next.field.pinnedIndex);
++            if (pinned !== wasPinned && next.field.pinnedIndex !== field.pinnedIndex)
++                repin(next.field.pinnedIndex);
+             field.warpAutoRelease = next.field.warpAutoRelease;
+             field.wander = field.wander && next.field.wander ? field.wander : next.field.wander;
+             if (next.field.well) {
+@@ -509,7 +510,7 @@
+                         field.warp.y = h / 2;
+                         field.warp.vx = 0;
+                         field.warp.vy = 0;
+-                        repin(field.pinnedIndex < field.nodes.length ? field.pinnedIndex : -1);
++                        repin(field.pinnedIndex);
+                         presence = 0;
+                         presenceTarget = 1;
+                     }
+@@ -668,7 +669,7 @@
+         },
+         warpSettled: () => fieldWarpSettled(field),
+         pinNode(idx: number): void {
+-            repin(idx);
++            if (idx !== field.pinnedIndex) repin(idx);
+             handle?.wake();
+         },
+         pause(): void {

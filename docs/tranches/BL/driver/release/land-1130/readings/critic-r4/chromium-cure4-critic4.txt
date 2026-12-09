@@ -1,0 +1,304 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r4
+
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+critic4-browser countDip {"width":1440,"dark":false,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}
+
+ × tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference) 4051ms
+   → {"width":1440,"dark":false,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+critic4-browser countDip {"width":1440,"dark":false,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}
+
+ × tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce) 4010ms
+   → {"width":1440,"dark":false,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+critic4-browser pinNodeSame {"width":1440,"dark":false,"before":[0.22,0.2,0.19,0.25,0.19,0.26,0.21,0.21],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}
+
+ × tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps 3369ms
+   → {"width":1440,"dark":false,"before":[0.22,0.2,0.19,0.25,0.19,0.26,0.21,0.21],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}: expected 16 to be less than or equal to 2
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > reseedFrozen: frozen mid-leg, given a new seed, thawed
+critic4-browser reseedFrozen {"width":1440,"dark":false,"before":[0.07,0.06,0.07,0.07],"after":[0,0,0,0,0,0],"largestAfter":0,"anchorGap":0}
+
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back
+critic4-browser reseedOffscreen {"width":1440,"dark":false,"before":[0.06,0.07,0.07,0.07],"firstAfterReturn":[0.31,0.07,0.09],"replacedAt":69,"largestAfterReplace":0,"anchorGap":0}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > reseedFrozen: frozen mid-leg, given a new seed, thawed 4607ms
+ ✓ tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back 5405ms
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+critic4-browser countDip {"width":1440,"dark":true,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}
+
+ × tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference) 3984ms
+   → {"width":1440,"dark":true,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+critic4-browser countDip {"width":1440,"dark":true,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}
+
+ × tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce) 3989ms
+   → {"width":1440,"dark":true,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+critic4-browser pinNodeSame {"width":1440,"dark":true,"before":[0.22,0.21,0.23,0.21,0.18,0.24,0.21,0.22],"after":[0.22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":15,"framesRead":16}
+
+ × tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps 3347ms
+   → {"width":1440,"dark":true,"before":[0.22,0.21,0.23,0.21,0.18,0.24,0.21,0.22],"after":[0.22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":15,"framesRead":16}: expected 15 to be less than or equal to 2
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > reseedFrozen: frozen mid-leg, given a new seed, thawed
+critic4-browser reseedFrozen {"width":1440,"dark":true,"before":[0.06,0.07,0.07,0.07],"after":[0,0,0,0,0,0],"largestAfter":0,"anchorGap":0}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > reseedFrozen: frozen mid-leg, given a new seed, thawed 4604ms
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back
+critic4-browser reseedOffscreen {"width":1440,"dark":true,"before":[0.06,0.07,0.07,0.07],"firstAfterReturn":[0.31,0.08,0.07],"replacedAt":69,"largestAfterReplace":0,"anchorGap":0}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back 5387ms
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+critic4-browser countDip {"width":390,"dark":false,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}
+
+ × tests/critic4/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference) 3978ms
+   → {"width":390,"dark":false,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+critic4-browser countDip {"width":390,"dark":false,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}
+
+ × tests/critic4/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce) 3977ms
+   → {"width":390,"dark":false,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+critic4-browser pinNodeSame {"width":390,"dark":false,"before":[0.19,0.18,0.19,0.2,0.21,0.19,0.2,0.19],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}
+
+ × tests/critic4/critic4.browser.test.ts > at 390 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps 3337ms
+   → {"width":390,"dark":false,"before":[0.19,0.18,0.19,0.2,0.21,0.19,0.2,0.19],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}: expected 16 to be less than or equal to 2
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark false > reseedFrozen: frozen mid-leg, given a new seed, thawed
+critic4-browser reseedFrozen {"width":390,"dark":false,"before":[0.06,0.06,0.05,0.07],"after":[0,0,0,0,0,0],"largestAfter":0,"anchorGap":0}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 390 px > dark false > reseedFrozen: frozen mid-leg, given a new seed, thawed 4606ms
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark false > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back
+critic4-browser reseedOffscreen {"width":390,"dark":false,"before":[0.06,0.06,0.06,0.05],"firstAfterReturn":[0.28,0.07,0.08],"replacedAt":69,"largestAfterReplace":0,"anchorGap":0}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 390 px > dark false > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back 5383ms
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+critic4-browser countDip {"width":390,"dark":true,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}
+
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+critic4-browser countDip {"width":390,"dark":true,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}
+
+ × tests/critic4/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference) 3968ms
+   → {"width":390,"dark":true,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+ × tests/critic4/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce) 3963ms
+   → {"width":390,"dark":true,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+critic4-browser pinNodeSame {"width":390,"dark":true,"before":[0.15,0.2,0.19,0.19,0.19,0.2,0.24,0.19],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}
+
+ × tests/critic4/critic4.browser.test.ts > at 390 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps 3335ms
+   → {"width":390,"dark":true,"before":[0.15,0.2,0.19,0.19,0.19,0.2,0.24,0.19],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}: expected 16 to be less than or equal to 2
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark true > reseedFrozen: frozen mid-leg, given a new seed, thawed
+critic4-browser reseedFrozen {"width":390,"dark":true,"before":[0.05,0.07,0.06,0.05],"after":[0,0,0,0,0,0],"largestAfter":0,"anchorGap":0}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 390 px > dark true > reseedFrozen: frozen mid-leg, given a new seed, thawed 4601ms
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark true > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back
+critic4-browser reseedOffscreen {"width":390,"dark":true,"before":[0.05,0.07,0.06,0.06],"firstAfterReturn":[0.28,0.07,0.07],"replacedAt":69,"largestAfterReplace":0,"anchorGap":0}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 390 px > dark true > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back 5407ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+AssertionError: {"width":1440,"dark":false,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/critic4/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+AssertionError: {"width":1440,"dark":false,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/critic4/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+AssertionError: {"width":1440,"dark":false,"before":[0.22,0.2,0.19,0.25,0.19,0.26,0.21,0.21],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}: expected 16 to be less than or equal to 2
+ ❯ tests/critic4/critic4.browser.test.ts:155:48
+    153|             console.log("critic4-browser pinNodeSame", JSON.stringify(…
+    154|             expect(Math.min(...before), "the pin is moving on its leg …
+    155|             expect(still, JSON.stringify(out)).toBeLessThanOrEqual(2);
+       |                                                ^
+    156|         }, 30_000);
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+AssertionError: {"width":1440,"dark":true,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/critic4/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+AssertionError: {"width":1440,"dark":true,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/critic4/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+AssertionError: {"width":1440,"dark":true,"before":[0.22,0.21,0.23,0.21,0.18,0.24,0.21,0.22],"after":[0.22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":15,"framesRead":16}: expected 15 to be less than or equal to 2
+ ❯ tests/critic4/critic4.browser.test.ts:155:48
+    153|             console.log("critic4-browser pinNodeSame", JSON.stringify(…
+    154|             expect(Math.min(...before), "the pin is moving on its leg …
+    155|             expect(still, JSON.stringify(out)).toBeLessThanOrEqual(2);
+       |                                                ^
+    156|         }, 30_000);
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  tests/critic4/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+AssertionError: {"width":390,"dark":false,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/critic4/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  tests/critic4/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+AssertionError: {"width":390,"dark":false,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/critic4/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  tests/critic4/critic4.browser.test.ts > at 390 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+AssertionError: {"width":390,"dark":false,"before":[0.19,0.18,0.19,0.2,0.21,0.19,0.2,0.19],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}: expected 16 to be less than or equal to 2
+ ❯ tests/critic4/critic4.browser.test.ts:155:48
+    153|             console.log("critic4-browser pinNodeSame", JSON.stringify(…
+    154|             expect(Math.min(...before), "the pin is moving on its leg …
+    155|             expect(still, JSON.stringify(out)).toBeLessThanOrEqual(2);
+       |                                                ^
+    156|         }, 30_000);
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  tests/critic4/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+AssertionError: {"width":390,"dark":true,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/critic4/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  tests/critic4/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+AssertionError: {"width":390,"dark":true,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/critic4/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  tests/critic4/critic4.browser.test.ts > at 390 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+AssertionError: {"width":390,"dark":true,"before":[0.15,0.2,0.19,0.19,0.19,0.2,0.24,0.19],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}: expected 16 to be less than or equal to 2
+ ❯ tests/critic4/critic4.browser.test.ts:155:48
+    153|             console.log("critic4-browser pinNodeSame", JSON.stringify(…
+    154|             expect(Math.min(...before), "the pin is moving on its leg …
+    155|             expect(still, JSON.stringify(out)).toBeLessThanOrEqual(2);
+       |                                                ^
+    156|         }, 30_000);
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 8 passed (20)
+   Start at  16:07:09
+   Duration  86.89s (transform 55ms, setup 84ms, import 382ms, tests 85.86s, environment 374ms)
+

@@ -4,7 +4,8 @@ Written on 2026-12-08 from 10:05 by this Mac's clock, at release/11.3.0's head (
 it), and corrected in the landing's second round from 12:44: Home Assistant's letter (its sheet,
 opened with no trigger and mounted open, and its dark scheme, now read; re-read at `apx/ui-r18`
 `b617a8339`, 12:43, which still pins 11.2.1, imports `dist/collapsible.css` and names 24 dist
-chunks that 11.3.0 renames) and the warnings' list (TextMark). Each site was read with `git show` and `git grep` only: atlas, value.js, keyframes.js,
+chunks that 11.3.0 renames) and the warnings' list (TextMark). The fourth round changed
+no letter: no site pins a drifting Constellation node, reseeds one live or pauses one. Each site was read with `git show` and `git grep` only: atlas, value.js, keyframes.js,
 fourier, daraksha and gaggle at origin/master, Home Assistant at `apx/ui-r18` (`82c3a2da2`, 08:27
 today, which pins glass-ui 11.2.1; its origin/master holds no glass code).
 

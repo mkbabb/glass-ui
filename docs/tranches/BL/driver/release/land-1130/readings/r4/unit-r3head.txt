@@ -1,0 +1,144 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1130
+
+stdout | tests/r4-critic/critic3.test.ts > pinNode mid-leg: the newly pinned node's step in the frames after
+critic3 pinNode {"pinSteps":[0.59,0.59,0.6,0.61,0.62],"freeSteps":[0.1,0.1,0.1],"after":[0,245.78,0.58,0.57]}
+
+stdout | tests/r4-critic/critic3.test.ts > a new durMs while paused, then resume(): the pin runs its leg on from where it stood
+critic3 durWhilePaused {"before":[0.41,0.4,0.4,0.39,0.38],"held":0,"after":[0.25,0.24,0.24]}
+
+stdout | tests/r4-critic/critic3.test.ts > a hidden tab that comes back: the pin's step on the first frames after
+critic3 hiddenTab {"before":[0.41,0.4,0.4,0.39,0.38],"held":0,"after":[0.76,0.35,0.34,0.34]}
+
+stdout | tests/r4-critic/critic3.test.ts > a freeze thawed while paused, then resume(): the pin runs on from where it stood
+critic3 freezeThenPause {"before":[0.41,0.4,0.4,0.39,0.38],"held":0,"after":[0.37,0.36,0.35]}
+
+stdout | tests/r4-critic/critic3.test.ts > a pinned drifting field replaced by a live seed change, against a load with that seed
+critic3 reseedPinned {"index":[0,0],"liveOthers":23,"oldAnchor":[778.13,88.2],"liveAnchor":[778.13,88.2],"freshAnchor":[66.95,178.41],"anchorGap":716.88,"pinGap":701.86}
+
+stdout | tests/r4-critic/critic3.test.ts > a pinned drifting field paused mid-leg, given a new seed, then resumed: the pin's step after
+critic3 reseedPausedResume {"before":[0.34,0.35,0.35,0.36,0.37],"shownWhileHeld":[66.95,178.41],"after":[713.85,0.39,0.4]}
+
+stdout | tests/r4-critic/critic3.test.ts > a leg's length in wall time at 16 ms a frame
+critic3 pace {"frameMs":16,"legMs":2400,"restMs":1296,"durMs":2400}
+
+stdout | tests/r4-critic/critic3.test.ts > a leg's length in wall time at 50 ms a frame
+critic3 pace {"frameMs":50,"legMs":3650,"restMs":1950,"durMs":2400}
+
+ × tests/r4-critic/critic3.test.ts > pinNode mid-leg: the newly pinned node's step in the frames after 21ms
+   → expected 245.77584889611848 to be less than or equal to 1.8590867280017025
+ ✓ tests/r4-critic/critic3.test.ts > a new durMs while paused, then resume(): the pin runs its leg on from where it stood 8ms
+ ✓ tests/r4-critic/critic3.test.ts > a hidden tab that comes back: the pin's step on the first frames after 7ms
+ ✓ tests/r4-critic/critic3.test.ts > a freeze thawed while paused, then resume(): the pin runs on from where it stood 6ms
+ × tests/r4-critic/critic3.test.ts > a pinned drifting field replaced by a live seed change, against a load with that seed 8ms
+   → expected 716.88 to be less than 1
+ × tests/r4-critic/critic3.test.ts > a pinned drifting field paused mid-leg, given a new seed, then resumed: the pin's step after 4ms
+   → expected 713.8450803141271 to be less than or equal to 1.1104611999473273
+ ✓ tests/r4-critic/critic3.test.ts > a leg's length in wall time at 16 ms a frame 6ms
+ ✓ tests/r4-critic/critic3.test.ts > a leg's length in wall time at 50 ms a frame 4ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node's drift runs on through a re-render with equal objects, its anchor and leg kept 26ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > new drift numbers ride the running drift, its anchor kept 4ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a new leg length mid-leg keeps the pinned node where its leg stands, at the new pace 6ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node held by pause() stays still and resume() runs its leg on from there 5ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node held by a freeze runs its leg on from there when the freeze thaws 7ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a long frame moves a pinned node's leg on by one 30 Hz frame at most 4ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pin set by pinNode stays through a re-render with equal objects, and a new pinned moves it 1ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a seeded field replaced by a live change of count is the field a load with that count shows 4ms
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg 7ms
+   → before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 232.38555549803817, 0.3535176104701107, 0.34519954904731265, 0.33688148762444714, 0.3285634262016476, 0.3202453647788358, 0.31192730335598406, 0.30360924193313077, 0.2952911805103866, 0.2869731190874795, 0.27865505766468157, 0.270336996241856, 0.26201893481905797, 0.2537008733962047, 0.24538281197335293, 0.2370647505505534, 0.22874668912770169, 0.22042862770492977, 0.21211056628207808: expected 232.38555549803817 to be less than or equal to 0.4117440404298901
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned field paused mid-leg and given a new seed runs on from the new pin with no jump 7ms
+   → before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 704.2458731600573, 0.36183567189296395, 0.3535176104701107, 0.34519954904731265, 0.33688148762444714, 0.3285634262016476, 0.3202453647788358, 0.31192730335598406, 0.30360924193313077, 0.2952911805103866, 0.2869731190874795, 0.27865505766468157, 0.270336996241856, 0.26201893481905797, 0.2537008733962047, 0.24538281197335293, 0.2370647505505534, 0.22874668912770169, 0.22042862770492977, 0.21211056628207808: expected 704.2458731600573 to be less than or equal to 0.4117440404298901
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > a running pinned field given a new seed anchors its drift where a load with that seed does 10ms
+   → expected { x: 778.1287521123886, …(1) } to deeply equal { x: 66.9470127671957, …(1) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/r4-critic/critic3.test.ts > pinNode mid-leg: the newly pinned node's step in the frames after
+AssertionError: expected 245.77584889611848 to be less than or equal to 1.8590867280017025
+ ❯ tests/r4-critic/critic3.test.ts:109:32
+    107|     console.log("critic3 pinNode", JSON.stringify({ pinSteps: steps.ma…
+    108|     w.unmount();
+    109|     expect(Math.max(...after)).toBeLessThanOrEqual(3 * Math.max(...ste…
+       |                                ^
+    110| });
+    111|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/r4-critic/critic3.test.ts > a pinned drifting field replaced by a live seed change, against a load with that seed
+AssertionError: expected 716.88 to be less than 1
+ ❯ tests/r4-critic/critic3.test.ts:215:40
+    213|         }),
+    214|     );
+    215|     expect(d(liveAnchor, freshAnchor)).toBeLessThan(1);
+       |                                        ^
+    216| });
+    217|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/r4-critic/critic3.test.ts > a pinned drifting field paused mid-leg, given a new seed, then resumed: the pin's step after
+AssertionError: expected 713.8450803141271 to be less than or equal to 1.1104611999473273
+ ❯ tests/r4-critic/critic3.test.ts:234:32
+    232|     console.log("critic3 reseedPausedResume", JSON.stringify({ before:…
+    233|     w.unmount();
+    234|     expect(Math.max(...after)).toBeLessThanOrEqual(3 * Math.max(...ste…
+       |                                ^
+    235| });
+    236|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg
+AssertionError: before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 232.38555549803817, 0.3535176104701107, 0.34519954904731265, 0.33688148762444714, 0.3285634262016476, 0.3202453647788358, 0.31192730335598406, 0.30360924193313077, 0.2952911805103866, 0.2869731190874795, 0.27865505766468157, 0.270336996241856, 0.26201893481905797, 0.2537008733962047, 0.24538281197335293, 0.2370647505505534, 0.22874668912770169, 0.22042862770492977, 0.21211056628207808: expected 232.38555549803817 to be less than or equal to 0.4117440404298901
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:290:89
+    288|         at = node();
+    289|     }
+    290|     expect(Math.max(...after), `before ${steps.join(", ")}; after ${af…
+       |                                                                                         ^
+    291|         Math.max(...steps),
+    292|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned field paused mid-leg and given a new seed runs on from the new pin with no jump
+AssertionError: before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 704.2458731600573, 0.36183567189296395, 0.3535176104701107, 0.34519954904731265, 0.33688148762444714, 0.3285634262016476, 0.3202453647788358, 0.31192730335598406, 0.30360924193313077, 0.2952911805103866, 0.2869731190874795, 0.27865505766468157, 0.270336996241856, 0.26201893481905797, 0.2537008733962047, 0.24538281197335293, 0.2370647505505534, 0.22874668912770169, 0.22042862770492977, 0.21211056628207808: expected 704.2458731600573 to be less than or equal to 0.4117440404298901
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:315:89
+    313|     vm.resume();
+    314|     const after = stepsFrom(shown, 20);
+    315|     expect(Math.max(...after), `before ${steps.join(", ")}; after ${af…
+       |                                                                                         ^
+    316|         Math.max(...steps),
+    317|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > a running pinned field given a new seed anchors its drift where a load with that seed does
+AssertionError: expected { x: 778.1287521123886, …(1) } to deeply equal { x: 66.9470127671957, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "x": 66.9470127671957,
+-   "y": 178.4082586877048,
++   "x": 778.1287521123886,
++   "y": 88.19779409095645,
+  }
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:339:22
+    337|     const loaded = { x: fvm.field.pinnedDrift.anchorX, y: fvm.field.pi…
+    338|     fresh.unmount();
+    339|     expect(replaced).toEqual(loaded);
+       |                      ^
+    340| });
+    341|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 13 passed (19)
+   Start at  15:09:12
+   Duration  520ms (transform 354ms, setup 74ms, import 370ms, tests 145ms, environment 227ms)
+

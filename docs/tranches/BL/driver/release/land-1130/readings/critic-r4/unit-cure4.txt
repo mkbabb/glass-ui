@@ -1,0 +1,128 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r4
+
+stdout | tests/critic4/critic3.test.ts > pinNode mid-leg: the newly pinned node's step in the frames after
+critic3 pinNode {"pinSteps":[0.59,0.59,0.6,0.61,0.62],"freeSteps":[0.1,0.1,0.1],"after":[0,0,0,0]}
+
+stdout | tests/critic4/critic3.test.ts > a new durMs while paused, then resume(): the pin runs its leg on from where it stood
+critic3 durWhilePaused {"before":[0.41,0.4,0.4,0.39,0.38],"held":0,"after":[0.25,0.24,0.24]}
+
+stdout | tests/critic4/critic3.test.ts > a hidden tab that comes back: the pin's step on the first frames after
+critic3 hiddenTab {"before":[0.41,0.4,0.4,0.39,0.38],"held":0,"after":[0.76,0.35,0.34,0.34]}
+
+stdout | tests/critic4/critic3.test.ts > a freeze thawed while paused, then resume(): the pin runs on from where it stood
+critic3 freezeThenPause {"before":[0.41,0.4,0.4,0.39,0.38],"held":0,"after":[0.37,0.36,0.35]}
+
+stdout | tests/critic4/critic3.test.ts > a pinned drifting field replaced by a live seed change, against a load with that seed
+critic3 reseedPinned {"index":[0,0],"liveOthers":23,"oldAnchor":[778.13,88.2],"liveAnchor":[66.95,178.41],"freshAnchor":[66.95,178.41],"anchorGap":0,"pinGap":2.73}
+
+stdout | tests/critic4/critic3.test.ts > a pinned drifting field paused mid-leg, given a new seed, then resumed: the pin's step after
+critic3 reseedPausedResume {"before":[0.34,0.35,0.35,0.36,0.37],"shownWhileHeld":[66.95,178.41],"after":[0,0,0]}
+
+stdout | tests/critic4/critic3.test.ts > a leg's length in wall time at 16 ms a frame
+critic3 pace {"frameMs":16,"legMs":2400,"restMs":1296,"durMs":2400}
+
+stdout | tests/critic4/critic3.test.ts > a leg's length in wall time at 50 ms a frame
+critic3 pace {"frameMs":50,"legMs":3650,"restMs":1950,"durMs":2400}
+
+ ✓ tests/critic4/critic3.test.ts > pinNode mid-leg: the newly pinned node's step in the frames after 29ms
+ ✓ tests/critic4/critic3.test.ts > a new durMs while paused, then resume(): the pin runs its leg on from where it stood 9ms
+ ✓ tests/critic4/critic3.test.ts > a hidden tab that comes back: the pin's step on the first frames after 9ms
+ ✓ tests/critic4/critic3.test.ts > a freeze thawed while paused, then resume(): the pin runs on from where it stood 7ms
+ ✓ tests/critic4/critic3.test.ts > a pinned drifting field replaced by a live seed change, against a load with that seed 10ms
+ ✓ tests/critic4/critic3.test.ts > a pinned drifting field paused mid-leg, given a new seed, then resumed: the pin's step after 9ms
+ ✓ tests/critic4/critic3.test.ts > a leg's length in wall time at 16 ms a frame 7ms
+ ✓ tests/critic4/critic3.test.ts > a leg's length in wall time at 50 ms a frame 5ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node's drift runs on through a re-render with equal objects, its anchor and leg kept 37ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > new drift numbers ride the running drift, its anchor kept 7ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a new leg length mid-leg keeps the pinned node where its leg stands, at the new pace 7ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node held by pause() stays still and resume() runs its leg on from there 8ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node held by a freeze runs its leg on from there when the freeze thaws 11ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a long frame moves a pinned node's leg on by one 30 Hz frame at most 7ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pin set by pinNode stays through a re-render with equal objects, and a new pinned moves it 3ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a seeded field replaced by a live change of count is the field a load with that count shows 6ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg 8ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned field paused mid-leg and given a new seed runs on from the new pin with no jump 9ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a running pinned field given a new seed anchors its drift where a load with that seed does 9ms
+stdout | tests/critic4/critic4.test.ts > a count change while pinned (pinned 5, count 10 -> 3 -> 10): the pin against a load with the final props
+critic4 countDip {"props":{"pinned":5,"count":10},"low":3,"first":5,"dipped":-1,"liveIndex":-1,"liveNodes":10,"liveArmed":false,"freshIndex":5,"freshArmed":true}
+
+stdout | tests/critic4/critic4.test.ts > a count change while pinned (pinned true, count 24 -> 0 -> 24): the pin against a load with the final props
+critic4 countDip {"props":{"pinned":true,"count":24},"low":0,"first":0,"dipped":-1,"liveIndex":-1,"liveNodes":24,"liveArmed":false,"freshIndex":0,"freshArmed":true}
+
+stdout | tests/critic4/critic4.test.ts > pinNode to the node already pinned, mid-leg: the pin's steps before and after
+critic4 pinNodeSame {"before":[0.59,0.59,0.6,0.61,0.62],"after":[0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":12}
+
+stdout | tests/critic4/critic4.test.ts > a seed change while frozen, then thawed: the pin's steps after
+critic4 reseedFrozen {"before":[0.34,0.35,0.35,0.36,0.37],"heldMove":0,"moved":713.97,"after":[0,0,0,0,0,0],"largestAfter":0,"anchorGap":0}
+
+stdout | tests/critic4/critic4.test.ts > a seed change during a hidden-tab park: the new field's anchor against a load
+critic4 reseedHidden {"before":[0.34,0.35,0.35,0.36,0.37],"parkedIndex":0,"firstAfterReturn":[0.4,0.4,0.41],"replacedAt":34,"largestBeforeReplace":0.62,"largestAfterReplace":0.2,"anchorGap":0}
+
+ × tests/critic4/critic4.test.ts > a count change while pinned (pinned 5, count 10 -> 3 -> 10): the pin against a load with the final props 44ms
+   → expected -1 to be 5 // Object.is equality
+ × tests/critic4/critic4.test.ts > a count change while pinned (pinned true, count 24 -> 0 -> 24): the pin against a load with the final props 18ms
+   → expected -1 to be +0 // Object.is equality
+ × tests/critic4/critic4.test.ts > pinNode to the node already pinned, mid-leg: the pin's steps before and after 6ms
+   → expected 12 to be less than or equal to 1
+ ✓ tests/critic4/critic4.test.ts > a seed change while frozen, then thawed: the pin's steps after 10ms
+ ✓ tests/critic4/critic4.test.ts > a seed change during a hidden-tab park: the new field's anchor against a load 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic4/critic4.test.ts > a count change while pinned (pinned 5, count 10 -> 3 -> 10): the pin against a load with the final props
+AssertionError: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/critic4/critic4.test.ts:114:23
+    112|     fresh.unmount();
+    113|     console.log("critic4 countDip", JSON.stringify({ props, low, first…
+    114|     expect(liveIndex).toBe(freshIndex);
+       |                       ^
+    115| });
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/critic4/critic4.test.ts > a count change while pinned (pinned true, count 24 -> 0 -> 24): the pin against a load with the final props
+AssertionError: expected -1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ -1
+
+ ❯ tests/critic4/critic4.test.ts:114:23
+    112|     fresh.unmount();
+    113|     console.log("critic4 countDip", JSON.stringify({ props, low, first…
+    114|     expect(liveIndex).toBe(freshIndex);
+       |                       ^
+    115| });
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/critic4/critic4.test.ts > pinNode to the node already pinned, mid-leg: the pin's steps before and after
+AssertionError: expected 12 to be less than or equal to 1
+ ❯ tests/critic4/critic4.test.ts:130:19
+    128|     console.log("critic4 pinNodeSame", JSON.stringify({ before: steps.…
+    129|     w.unmount();
+    130|     expect(still).toBeLessThanOrEqual(1);
+       |                   ^
+    131| });
+    132|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  3 failed | 21 passed (24)
+   Start at  16:03:06
+   Duration  1.19s (transform 501ms, setup 155ms, import 547ms, tests 288ms, environment 531ms)
+

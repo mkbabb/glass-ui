@@ -6,7 +6,7 @@ Part H is the harness seat's. Other parts belong to the seats that write them. T
 
 Seat harness-11, claude-opus-5-5 (asserted from its own system identity), 2026-12-08. Items H1 to H8 of RULINGS-10's "The eleventh pass's order (final)", with ORCH-LINES-10's fourteen lines. No commit of this seat touches `src/`; M0 is the source seat's.
 
-**The stop and the resume.** The seat's first attempt stopped at 07:39 on the account's 5-hour usage limit, after committing H1 (`eadaa3e4e`, unpushed). It wrote no record here; H1 below is written from its committed logs. The seat resumed at 09:31 and continued from H2.
+**The stop and the resume.** The seat's first attempt stopped at 07:39 on the account's 5-hour usage limit, after committing H1 (`eadaa3e4e`, unpushed). It wrote no record here; H1 below is written from its committed logs. The seat resumed at 09:31 and continued from H2. It resumed a second time at 11:58 for the eleven sub-cells that H3 to H5 had not built; they are in "The second resume" below, which also corrects H4's reading of v11.2.2's hold.
 
 **Branch and build.** `bl/dock/wi8` at `eadaa3e4e` (src `fd6dc77cc`, the tenth tip; every commit after `fd6dc77cc` touches only `docs/`). Every cell reads `.m10-tip`, the tenth's tree of that src (MEASURE-10 part H), checked clean against `HEAD`'s 698 `src/` files before each run (`pm/clean.py`). Its build is `dist-m10` (VITE_DOCK_HOLD=1, source maps), served by `vite preview` on 5591, rebuilt with each change to the eleventh page (`m11/buildtip11.sh`); a planted build is kept as `dist-plant-<plant>` only until its WebKit leg is read, served on 5592 or 5595 inside its run, then deleted (`logs/m11-disk.log`). v11.2.2 is read from `.m11-1122`, a `git archive` of the tag, the one comparison tree this pass adds. Every WebKit run is WebKit 2287 under `guarded --exclusive webkit`, in seven runs, each taking the lock once; the waits were up to 26 minutes (10:16 to 10:42, and 10:55 to 11:15), none near the 60-minute line. The harness for this pass is `measure/harness/m11/`, with m10's pieces copied in where a ruling leaves them unchanged.
 
@@ -85,10 +85,10 @@ The plants whose state is the tip's own form, read on the tip (H4 and H5 give th
 - *hard cell 5's retarget floor* (RU-211): the tip's legs, 82 and 150 ms (part M).
 - *the two-host-arm mix* (RU-246): `dock.css:156-160` on the tip; `:493` is read on builds in H5.
 
-**Not built.**
-- g6-overflow at a 1 to 8 px overflow (RU-218): the sweep cell that finds the width is not built; g6-overflow stays unbitten in Chromium (H1).
-- Hard cell 1's second plant on the films' composition (RU-193), 10.1.2's held width (a source plant). The first, the lift keyed on `[data-expanded]` alone, is read and does not bite (H4).
-- The press's settle to the nearest seat (11.2.2's, RU-239): it needs the merged tree's carrier and the press-glide variant, which is not built.
+**Not built in this attempt; the second resume's items 1, 2 and 8:**
+- g6-overflow at a 1 to 8 px overflow (RU-218): the sweep is built and finds 1 to 4 px. The plant does not bite in either engine at any of those widths, so G-6's press clause is printed "cannot fail on this build".
+- Hard cell 1's second plant (RU-193), 10.1.2's held width: built, and it bites in both engines (the 390 row wraps 60 px for about 600 ms on the close).
+- The press's settle to the nearest seat (11.2.2's, RU-239): the press-glide variant is built and the settle bites on v11.2.2's build. Its reading on the merged tree's carrier is the measure seat's.
 
 ### H4. New cells (RU-194, RU-195, RU-193, RU-228, RU-224, RU-225, RU-243, RU-211, RU-207, RU-237, RU-227, RU-220, RU-201, RU-238 to RU-241, RU-251; ORCH-LINES-10 items 12 to 14)
 
@@ -102,14 +102,14 @@ The plants whose state is the tip's own form, read on the tip (H4 and H5 give th
 **The reading on the tenth tip's build** (both engines unless named; `logs/m11-h-ends.*`, `logs/m11-h-inv*.json`, `logs/m11-cells-h-tip*.json`, `logs/m11-wkbatch.txt`).
 - *The invitation form at 320 to 440* (ORCH 12, RU-224, RU-243). The tip's run is `data-run-whole` at every phone width. Whole seats that show and the plate beside the first and last of them, Chromium and WebKit alike: 320, one (24.5 and 28.5 px); 360, two (18.5 and 22.5); 390, three (7.5 and 11.5); 402, three (13.5 and 17.5); 430, four (1.5 and 5.5); 440, four (6.5 and 10.5); against the 4 px reserve, so the plate does not shed the leftover. The leftover splits 4 px unevenly (the run's margins are the reserve at its start and the gap at its end). The count is not odd at 430 and 440. **No seat rests cut at rest** at any phone width with two or three capsule seats; with four at 360 the run's port is 8 px and shows a sliver of one seat and no whole one, against RU-243's floor (one current seat, whole). With three capsule seats: 360 one whole, 390 two; with four: 390 one. v11.2.2 at the same cells: one whole seat (its open seat, 45 to 148 px wide) and the neighbours cut by the port at every phone width (18 px slivers each side at 320 to 402 when centred, 21 to 27 px at 430 and 440); its plate rests flush at the run's ends. This is ORCH 12's reading, reproduced in glass's own page.
 - *Hard cell 5's keyboard reaches* (RU-211; `scenarios-m11/p11-seat-long-key.json`: the run focused, then End, Home and, 90 ms into that glide, End again, then an arrow; Chromium, law10): End's far reach runs 208 ms and lands on its seat; Home's leg is cut by the retarget at 92 ms, 24 px from its seat, as the scenario's `click()` form is (H5); the retarget, a reversal to the far end, runs 200 ms and lands. The arrow moves no run (its seat was in view). So a reach that turns back runs its full leg, where the `click()` retarget onward ran 150 ms (H5). WebKit 2287 reads the same form: the far reach 232 ms and landed, Home cut at 99 ms 51 px from its seat, the retarget 216 ms and landed, the arrow no move (rows 17 ms).
-- *Hard cell 5's pointer-press variant* (RU-211, B1), Chromium, twelve pages at 390, the page's glide from page 1 to page 12 pressed 60 ms in on the whole seat nearest the port's middle, held 300 ms: on the tip the run keeps gliding under the button (242 px on the page, 270 in a shadow root): no hold, B1's plant state, since B1 arrives with M0. On v11.2.2 the run holds under the button (0 px over 36 frames, page and shadow root). On both builds the page reads page 12 current after the lift, not the pressed page, so the cell's "chosen" clause is not met as built and is read for cause before it is judged (the press may land where the seat stood when its box was read, 60 ms into the glide).
+- *Hard cell 5's pointer-press variant* (RU-211, B1), Chromium, twelve pages at 390, the page's glide from page 1 to page 12 pressed 60 ms in on the whole seat nearest the port's middle, held 300 ms: on the tip the run keeps gliding under the button (242 px on the page, 270 in a shadow root): no hold, B1's plant state, since B1 arrives with M0. On v11.2.2 the run holds under the button (0 px over 36 frames, page and shadow root). *Corrected by the second resume, item 4: this read the run's first seat. The offset holds, but the pressed seat slides about 51.5 px under the button as the open seat's length is exchanged.* On both builds the page reads page 12 current after the lift, not the pressed page, so the cell's "chosen" clause is not met as built and is read for cause before it is judged (the press may land where the seat stood when its box was read, 60 ms into the glide).
 - *The open dock's inset* (ORCH 14): on the tip the dock's painted extent stands 8 px from the screen's left side and 6 px from its right (5 px at ratio 2 in WebKit) at every phone width, against the page's 8 px gutter: 2 to 3 px nearer on the right. v11.2.2: 8 and 8. (A line for the top line, by ORCH 14.)
 - *The desktop cells:* twelve pages in 640 px at 1000 and 1024 px rest as nine whole seats with 8.5 and 12.5 px of plate beside the ends, both engines (C10-1's case); at 1440 the seats are word tabs of unequal widths, so the run is not `data-run-whole` and keeps today's scroll, one seat cut at its end.
 - *The reduced-motion run cell* (RU-238): the run's offset moves 152 px in one frame (25 to 27 ms) on the page and in a shadow root, both engines: RED, the tip's form. v11.2.2 eases over 142 ms (Chromium) and 158 to 166 ms (WebKit), with one step against the travel.
 - *The Tab cell* (RU-239), Chromium: Tab from the button before the dock into a run scrolled off its tab stop moves the run in one frame at 390 and 1440 on the tip and on v11.2.2 (on the first frame with the new focus the run is already at its destination). WebKit 2287 moves focus to the page seats (links) only with Option held, as Safari does with "Press Tab to highlight each item" off, so its leg presses Option+Tab: on the tip and on v11.2.2 the run reaches its destination over 16 to 18 frames, and the first frame that reports the new focus already shows the destination (rows 17 ms), so whether WebKit paints its own focus scroll before script can answer it is not settled by this cell (the glide may be WebKit's own). The Shift+Tab half, from the capsule's toggle into a run at its start, reads no move in either engine, since the run's tab stop is then in view: as built it cannot fail.
 - *The critic's press cells* (RU-239), Chromium: on the tip, twelve pages at 390, the whole seat farthest from the current pressed for 300 ms moves 0.10 px at most from down to up and is chosen, on the page and in a shadow root, with full and reduced motion. On v11.2.2 at 390 the open seat fills the port and no whole seat stands beside it, so the cell is not read there. WebKit reads the same on the tip (0.10 px at most, chosen, all four forms).
 - *The shadow-root press* (RU-195): a press on a page seat folds nothing, on the page and in an open shadow root, on the tip and on v11.2.2, both engines; its plant bites (H3).
-- *The films' composition* (RU-193, hard cell 1), Chromium: at 1440 and at 390 nothing beside the dock moves in any frame of the open or the close (0 px; the key, its link and the figure), and the seat keeps its rest width in every frame (0 px). The dock lifts out of the row on 148 to 150 of the open's frames and holds the lift through the close's morph (47 frames after a press outside). The Escape close reads the dock still open through 1300 ms (focus was not in the dock), so only the press-outside close is a close. Its plant, the lift keyed on `[data-expanded]` alone (10.1.2's form, `&lift=expanded`), does not bite: the lift lets go on the close's first frame (0 or 1 lifted frames), but the dock's box is already its folded size, so the row neither widens nor wraps at 390. This is RU-193's amended case: the second plant, 10.1.2's mechanism (the dock's box held at its open width until landing), is a source plant and is not built, so the cell is printed "cannot fail on this build" until it is. WebKit 2287 reads the same: 0 px beside the dock and on the seat at 1440 and 390, the plant's lift letting go on the close's first frame (`logs/m11-wkbatch-d.txt`).
+- *The films' composition* (RU-193, hard cell 1), Chromium: at 1440 and at 390 nothing beside the dock moves in any frame of the open or the close (0 px; the key, its link and the figure), and the seat keeps its rest width in every frame (0 px). The dock lifts out of the row on 148 to 150 of the open's frames and holds the lift through the close's morph (47 frames after a press outside). The Escape close reads the dock still open through 1300 ms (focus was not in the dock), so only the press-outside close is a close. Its plant, the lift keyed on `[data-expanded]` alone (10.1.2's form, `&lift=expanded`), does not bite: the lift lets go on the close's first frame (0 or 1 lifted frames), but the dock's box is already its folded size, so the row neither widens nor wraps at 390. This is RU-193's amended case: the second plant, 10.1.2's mechanism (the dock's box held at its open width until landing), was not built in this attempt. The second resume builds it, and it bites in both engines (item 2), so the cell is not printed "cannot fail on this build". WebKit 2287 reads the same: 0 px beside the dock and on the seat at 1440 and 390, the plant's lift letting go on the close's first frame (`logs/m11-wkbatch-d.txt`).
 - *The scrolled-run corner and the reopened run* (RU-241), pill, rounded and card, each with a capsule and with none (`toggle=run`), 1440 and 390 (`logs/m11-h-inv-corner.chromium.json`; the first pill reading in both engines, `logs/m11-h-inv.*`): the tip's used leading corner never steps in a frame; the pill and the rounded dock read 0 px, and the card's corner glides 0.55 to 0.62 px a row (8.3 ms rows) through the travel. The tip reopens its run 2 to 206.6 px off its current seat's rest (it lacks 11.2.2's reopen, which M0 brings). v11.2.2, the same cells: the leading corner steps 12 to 14 px in one frame on the fold on every shape, with a capsule and without, and 1.5 to 21.15 px on the open (12 to 14 px on the docks with no capsule): the arms; it reopens at its rest. WebKit reads the same on every shape (v11.2.2 12 to 14 px on the fold; the tip 0 px, the card's corner gliding 1.05 to 1.18 px a row on 17 ms rows).
 - *A dock Select's exit and a popover's neighbours* (RU-241 items 99 and 198), Chromium, w-trigr-h: the start Select's list, an item picked at 1440, sits 0 px off its open box in its first exit frame and in every exit frame after (30 frames), so the 10 px hop is not on the tip. Opening the run's menu or the start Select moves none of the dock's four other seats (0.00 px) at 1440, nor the menu at 390; at 390 the start Select's trigger cannot be clicked (the page's vertical dock covers it), so that one is not read. WebKit 2287 reads the same (0 px; 18 exit frames).
 - *11.2.0's first placement under a scaled parent* (RU-207), Chromium: a SegmentedTabs mounted inside a parent scaled to 0.8, its second option current, shows its indicator at its rest against its tab on the first frame it shows (0.01 px) and moves no more over 69 frames; WebKit the same over 35 frames.
@@ -124,14 +124,16 @@ The plants whose state is the tip's own form, read on the tip (H4 and H5 give th
 
 **The plant's bite per engine.** H3's table (the shedding form, the odd count, the gregg-form ends, the reduced-motion run, the focus scroll and the arms are the tip's own form or v11.2.2's, read above).
 
-**Not built.**
-- The films' second plant (10.1.2's held width, a source plant).
-- atlas's rail with its `Dock.css` ride in place (RU-228).
-- Hard cell 5's pointer-press variant in WebKit, and its chosen-seat clause read for cause (RU-211).
-- 11.2.0's indicator placement in a drawer (RU-207); the entering dock face and the scaled parent are built.
-- The static paper dock in ink9 (RU-227); the icon seat's band with its area (RU-201).
-- The press-glide variant (RU-239); the plate's reduced cross-fade with a page's `style` shadow, a seat's filter, a plate ring, a running page animation and a shadow turned off mid-fade (RU-240: the base cell is built); and atlas's host translate (RU-241).
-These are not unbuildable: each needs a page cell or a trace this pass did not reach. The measure seat owes them, or the orchestrator rules them out.
+**Not built in this attempt; built and read in the second resume** (items 2 to 10):
+- the films' second plant;
+- atlas's rail with its `Dock.css` ride;
+- the pointer-press variant's cause and its WebKit leg;
+- the drawer's indicator;
+- the static paper dock;
+- the icon seat's band;
+- the press-glide variant;
+- the reduced cross-fade's variants;
+- atlas's host translate.
 
 ### H5. Causes read before their cures (RU-224, RU-192, RU-211, RU-207, RU-194, RU-202, RU-200, RU-198, RU-210, RU-191, RU-246, RU-247, RU-239, RU-240, RU-241)
 
@@ -142,7 +144,7 @@ These are not unbuildable: each needs a page cell or a trace this pass did not r
 - *The capsule plate's computed `scale` through a first unfold* (RU-192 as amended): on the tip, mounted folded and opened by a hover (1440) or a tap (390), the dock plate's `scale` reads `none`, then `1 1`, and the capsule plate's `none`, then `1`, on every frame, both engines; no frame reads 0 on an axis. **The hypothesis is false**: the engine resolves the unset variables to a scale of 1, so the go-now removal cures no visible fault on this build (it stays a removal of rules with no behaviour). The capsule plate stays 2 to 3 px wide through the open: the tip draws no parting (RU-223's to build). v11.2.2, the same cell: the plate scales from 0.95 (1440) or 1.19 (390) to 1 and the capsule plate from 1.44 or 0.64 to 1, the measure-driven parting 11.2.1 publishes.
 - *A reach asked mid-glide runs 82 to 150 ms* (RU-211), read from part M's rows of `p3-seat-long-coarse` (law10, both engines): the scenario asks the "twice" reach (`w-long-0`) and, 90 ms later (`wait 90`), the retarget (`w-long-3`), and law10 segments the rows at each mark. So the "twice" leg is the 95.9 ms between the two marks (Chromium; 74 ms in WebKit), and its "lands 23.82 px short" (48.09 in WebKit) is where the run stood when the retarget took it over: the run was moving about 10 px a row at the retarget's mark (rows 278 to 281). The twice reach's red is the scenario's own interruption, not a short landing. The retarget's leg is measured from its mark, from a moving start (the carrier keeps the offset's displacement and velocity, R-1), and lands on its seat in 150 ms in Chromium (162 and 167 ms in WebKit); a reach from rest runs 208 ms. So the cure RU-211 names (one leg of 167 ms or more from the current place and velocity) is a floor on a retarget's leg, and the twice clause can be read only on the leg that ends the travel.
 - *Which condition fires on w-flow's indicator landing* (RU-207), on a build planted with `diag-indic` (each pass down the landing path records its three flags; `m11/h5indic11.mjs`, Chromium, `logs/m11-h5-indic.*`): every unfold takes the path twice, at 1x and at 4x CPU throttle, three takes each: first `!placed` with `!inView` (86 to 90 ms after the hover at 1x, 115 to 119 at 4x), then `!placed` alone 2 to 16 ms later. `landing` never fires. So the indicator in the entering face is unplaced each time its face enters, and each pass commits its frame with the synchronous read at `useSelectionIndicator.ts:209`: two flushes an unfold, whose frames depend on timing, which fits G-11's 1 to 5. The reading favours RU-207's second form ("a strip whose face is hidden stays placed"). The entering face's indicator lands at its tab-relative rest with no glide in both engines (H4), and the landing's plant bites (H3).
-- *The dev server's three differences* (RU-194, RU-202). *The 83.5 px edge*, read (`m11/h5dev11.mjs`, Chromium, `/?c=dock`'s `dock-h-closed` on the dev server and on the build; `logs/m11-h5-dev.*.json`): on neither server does the root move at rest after mount (one box from its first frame through 4.5 s; no font load or stylesheet after the dock mounts). The difference is the page's: on the dev server the dock's parent is `display: flex` and the dock rests centred by its own margin (170.03 px at rest, 86.53 px open), so it grows from its centre and both plate edges move 83.5 px on the open; on the build the parent is `display: block` with no margin, and the plate's left edge holds (0 px) while its right moves 167 px. So the 83.5 px is the harness page laying out differently on the dev server (its stylesheets arrive through script there, 230 ms after the page starts), not a stale box, and it does not join hard cell 3's form: RU-202's rule that a plant whose clause depends on ground or timing is read on a build covers it. *The ground 66 to 70 levels darker* and *trig8's select-touch*: **not read**.
+- *The dev server's three differences* (RU-194, RU-202). *The 83.5 px edge*, read (`m11/h5dev11.mjs`, Chromium, `/?c=dock`'s `dock-h-closed` on the dev server and on the build; `logs/m11-h5-dev.*.json`): on neither server does the root move at rest after mount (one box from its first frame through 4.5 s; no font load or stylesheet after the dock mounts). The difference is the page's: on the dev server the dock's parent is `display: flex` and the dock rests centred by its own margin (170.03 px at rest, 86.53 px open), so it grows from its centre and both plate edges move 83.5 px on the open; on the build the parent is `display: block` with no margin, and the plate's left edge holds (0 px) while its right moves 167 px. So the 83.5 px is the harness page laying out differently on the dev server (its stylesheets arrive through script there, 230 ms after the page starts), not a stale box, and it does not join hard cell 3's form: RU-202's rule that a plant whose clause depends on ground or timing is read on a build covers it. *The ground 66 to 70 levels darker* and *trig8's select-touch* were not read in this attempt; the second resume reads both, item 11 (the demo shell's `main.anim-root` under the dock on the dev server).
 - *The reduced-motion fold fade in WebKit, ten takes, against 11.2.2's on the same WebKit* (RU-200 as amended): on the invitation-form page, ten reduced folds each: the tip's summary and full faces fade over 98 to 116 ms in WebKit 2287 (98 to 110 in Chromium), and v11.2.2's over 141 to 150 ms in WebKit (131 to 143 in Chromium), both within their bounds on every take. So on this page the tip's WebKit fade is not the 564 to 599 ms of RU-200's record. On the demo page's own cells, `p3-fold-flow-rm` and `p3-fold-outlet-rm` read ten times each on the tip's build in WebKit 2287 (`rows/m11-h5-rmfade/`, rows 15 to 17 ms apart, largest gaps 20 to 33 ms): **the cause is the judge, not the fade.** Read from the rows themselves, the summary face's fade lasts 100 to 115 ms on the open and on the fold in every take of both cells (each a run of 6 to 8 changing values between rests). judge11 (judge8's fade clause unchanged) fails 3 of the 20 flow segments and 2 of the 20 outlet segments at 576 to 588 ms, "11 or 12 values": on those takes it closes the open's segment after two rows (`f14-f15`, `f15-f16`) and then reads the summary's values from the open's fade through the fold's, across the rest between them. So one take of a pair fails and the other passes, as RU-200's record has it. The cure is the judge's segment (a fade ends at its rest), and no source item follows from this reading; G-10's WebKit fade is within its bound on 20 of 20 takes by the rows.
 - *`:1386` with S7's run-trigger rule out alone* (RU-198), in webkit on the dev server (the spec opens `/tests-visual/release-11-0-2/radius-harness.html`, a dev-server page), the tip and then `ru190-o427` (`logs/m11-wkbatch-b.txt`): it fails on the tip and passes with the rule out alone. So, by RU-198, the trigger's clip box is S7's, and the cure keeps the trigger's painted plate a stadium of its own box under the tab's padding.
 - *The 184 px route's leaving fill* (RU-210), from part M's Chromium rows: in the row ink10 names (row 128, `seat#4`'s fill over `seat#5`'s glyph) the fill is a moving seat's hover fill, not a leaving seat's: `seat#4` is at opacity 1 with its background at 5.5 % of the ink and fading (6.2 % two rows before, 4.3 % two rows after), and `seat#5`, the leaving seat, at opacity 0.58 with no fill. So the case RU-210 names (a leaving fill at 0.1 or more) does not arise; the ink over the glyph is under 0.1, and by RU-210 the clause reads inks above 0.1 and prints the rest.
@@ -157,7 +159,7 @@ These are not unbuildable: each needs a page cell or a trace this pass did not r
 - *GM-12's plate fade on v11.2.2's build, the comparator* (RU-240): under reduced motion v11.2.2's fold paints up to 10 plate copies at once and its plate box changes on two frames while the copies cross-fade over 131 to 150 ms, both engines. The tip paints one plate and changes its outline in one frame (794 to 258.7 px), on 10 of 10 takes in each engine: the instant change RU-240 names.
 - *The frame writes of unchanged values on a w-pill fold* (RU-241, item 90), `m11/cells11.mjs`'s `writes` (every style write wrapped by an init script; Chromium, the tip's build): in the fold's first second 91 style writes, 28 of them the value already there (`--dock-expand-t` 15, `--dock-morph-t` 13); at rest after it, none. So unchanged writes show, and RU-241's skip (about +0 to +3 lines) has its reading.
 
-**Not built.** The readings marked **not read** above: two of the dev server's differences (the ground and select-touch, RU-202). None is unbuildable; each is a run this pass did not reach, owed before its source item's cure.
+**Not built.** Nothing now: the dev server's ground and select-touch are read in the second resume, item 11.
 
 ### H6. The strips' tooling (RU-201, RU-202, RU-193, RU-224, RU-212; ORCH-LINES-10 item 13)
 
@@ -200,11 +202,335 @@ The strips follow the source items (RULINGS-10's order), so the measure seat sho
 
 **Not built.** Nothing.
 
+### The second resume: the eleven sub-cells (RU-218, RU-193, RU-228, RU-211, RU-207, RU-227, RU-201, RU-239, RU-240, RU-241, RU-202)
+
+*Resumed 11:58 on 2026-12-08 at `e9e4f2cf0`; the runs went from 12:11 to 13:06; commits `30186dce8` to `375aa7e8b`.*
+
+**Builds and runs.** Everything below reads the tenth tip's src (`fd6dc77cc`, `.m10-tip`, checked clean against `HEAD`'s 698 `src/` files after each plant build), and v11.2.2 from `.m11-1122`, the comparison tree part H already had. The tip's demo build `dist-m10` was rebuilt once with the page's new cells and the paper stage (`m11/buildtip11.sh`, `--light`, 7 s); the invitation-form page was rebuilt over both trees (`m11/wbuild11.sh`); three plant builds were made (`films-held`, `g6-overflow`, `ind-flush`) and deleted after their WebKit leg (`logs/m11-disk.log`). The Chromium legs ran in five guarded runs, one at a time (`m11/r2chrome.sh` steps 1 to 7, `m11/r2dev.sh` with the dev server up); every WebKit leg ran in one `guarded --exclusive webkit` run (`m11/wkbatch11r2.sh`, WebKit 2287), which took the lock at 13:01 after a 9-minute wait. Logs: `logs/m11-r2-chromium-{12,345,67}.txt`, `logs/m11-r2-dev.chromium.txt`, `logs/m11-wkbatch-r2.txt`, and each reader's JSON.
+
+**1. g6-overflow at a 1 to 8 px overflow (RU-218).**
+- *Built.* `m11/g6sweep11.mjs`: the stage's inline size (`&stagecap`, a new page option) stepped down 1 px at a time with the dock open, each step's fit flag, port, seats' span and overflow read, then each width that fits and overflows by 1 to 8 px loaded fresh and read again; the press cell at each such width (`scenarios-m11/p11-press-cap<w>.json`, p9-press-fine with the cap) judged by `m9/g6d.mjs`; fourier's theme press (s1cells10's `fit` cell) at each of fourier's widths; and, as a further attempt, the keyboard cell (`p11-key-cap<w>.json`, p4-hover-key) judged by `m7/g6c.mjs`.
+- *Reading on the tip's build* (Chromium). w-seat's run fits and overflows its port by 1, 2, 3 and 4 px at stage widths 330 to 327 px (port 256 to 253 px against a 253 px span) and stops fitting at 326 (a scroll port again, 9 px); fourier's dock does the same at 316 to 313 (span 289, flip at 312). The yielded reserves give at most 4 px on either dock, so the sweep reaches 1 to 4 of RU-218's 1 to 8 px. The press cell reads 0.01 px on every press at 328 to 330. At 327 the Home press's window ends on a row where the dock has folded (209 px, the dock's own box; the end seat's press 0.01 px), which is not a run scroll; the plant build reads 0.01 px there with no fold. fourier's theme press moves the run 0 px at all four widths; the keyboard cell reads 0.00 px at 327 and 329.
+- *The plant's bite.* g6-overflow (the fit rule removed): **does not bite in either engine.** Chromium: the press cell 0.01 px at all four widths, the keyboard cell 0.00 px, fourier's theme press 0 px. WebKit 2287 at 327: the press cell 0.01 px and the keyboard cell 0.00 px, on the tip and on the plant (rows 17 ms). *Source*: a pointer's focus reaches with no ring room (`useDockRun.ts:568-571`), and with no ring room every seat of a fitting run lies in view, so the reach's destination is where the run stands and it moves nothing (`:376-381`); the 1 to 4 px past the port are the yielded reserves, which nothing on this build asks the run to show. Why the keyboard cell, whose focus reaches with its ring's room, also reads 0.00 px is not read.
+- *Status.* Built and read. G-6's press clause has no plant that bites on this build at any width the sweep finds, so it is printed "cannot fail on this build" (Chromium, its claimed engine; WebKit the same).
+
+**2. Hard cell 1's second plant, 10.1.2's held width (RU-193).**
+- *Built.* `films-held` in `m11/plant11.py`: on a fold the dock's root is held at the inline size it had open (read where the carrier reads the leaving face, before the posture class changes) and let go when the travel lands (`onSettle`, registered after the posture sync starts the travel). The films cell now counts the frames on which something beside the dock moves.
+- *The plant's bite*, read on the films cell with the lift keyed on `[data-expanded]` alone (`&lift=expanded`, 10.1.2's composition). Chromium: at 390 the close by a press outside wraps the row: the figure drops 60 px on 75 frames, 7 to 623 ms, and the seat is 156 px off its rest width; at 1440 nothing beside the dock moves and the seat is 156 px off its rest width. WebKit 2287: the same, 60 px on 39 frames from 9 to 644 ms at 390 (rows 17 ms), the seat 156 px off at both widths. **It bites in both engines**, with the films' own form (the row jumps for about 600 ms, then snaps back).
+- With atlas's production lift (`[data-expanded]` or a running morph) on the same plant build, both widths read 0 px beside the dock and 0 px on the seat in both engines: the lift holds through the close (78 to 79 lifted frames of the close in Chromium, 40 in WebKit).
+- *Status.* Hard cell 1 has a plant that bites in both engines; the films cell is no longer printed "cannot fail on this build". The Escape close still reads the dock open through 1300 ms (focus is not in the dock), as in H4.
+
+**3. atlas's rail with its `Dock.css` ride in place (RU-228).**
+- *Built.* `w-arail11` (`m11/dock-wi8.vue`): atlas's desktop rail as `Dock.vue` mounts it at `u/o73-int1-atlas` `ada6c8f` (`:594-684`: vertical, `anchor="start"`, static, folded at rest, the crest in `#persistent`, six rungs in the run, the foot in `#persistent-end`), with `Dock.css`'s rules in place, unscoped (`:10-70` the host and its rest insets on `--dock-expand-t`, `:81-100` the width ride and the region's, `:124-127` the open pane's width). The ref has moved since H8's `3b4cf99`; RU-228's `:72-117` is `:71-127` here. `&ride=0` takes `:81-100` out. The cell (`arail11` in `m11/cells11.mjs`) opens it by a hover on the crest and folds it by a press outside at 1440, and reads per frame the plate's four edges against the rail's border box, the root's width, the reads of the root's box (`getBoundingClientRect` on the root, counted per frame by an init script; each carrier sync reads it), and in Chromium a trace's forced layouts. Its clause is the inline (cross) axis: on the block axis the plate's travel between the two boxes is the morph itself (348 px), printed apart.
+- *Reading with the ride in place.* No step on screen: the plate's inline edges move at most 0.87 px a frame (Chromium) and 1.36 (WebKit). But the plate trails the rail's riding width by up to 7.22 px on each side mid-travel (Chromium; 7.47 in WebKit), at an expand-t of about 0.72 open and 0.28 closing. The root's box is read on 24 of 61 morph frames of the open and 27 of 65 of the close in Chromium (15 of 33 and 17 of 50 in WebKit), at most 2 in a frame: the carrier re-reads and retargets as the host's CSS rides the width, the two writers RU-228's hypothesis names. Forced layouts in the dock's chunk: 2 on the open, 1 on the close.
+- *Reading with the ride out* (`&ride=0`). The root takes its new width in one frame (44 to 72 px and back), and the carrier carries the plate. On the open the plate's inline edges glide (largest step 1.33 px Chromium, 2.08 WebKit). **On the close they step 14 px in one frame** on the close's first morph frame (Chromium at 30 ms and WebKit at 29 ms: the plate's left edge 14 px and its right 42 px past the root's), while the root's left still sits at its open inset (expand-t 1). The root's box is read on 1 to 3 morph frames; forced layouts 2 and 1, as with the ride.
+- *Status.* Built and read in both engines. Neither of RU-228's two readings holds as written. With the ride the rail does not step, but two writers move its width and the plate trails it by about 7 px. With the ride out the close steps 14 px in one frame while the host's inset ride (`:44-49`, outside `:72-117`) stays. The cell stops here; which change the atlas draft carries is the ruling seat's.
+
+**4. Hard cell 5's pointer-press variant: the chosen-seat clause read for cause, and its WebKit leg (RU-211).**
+- *Built.* `pressglide` in `m11/inv11.mjs` now logs every pointerdown, pointerup and click at the window (capture and bubble), the seat under the pointer just before the down and the up, and the pressed seat's box at both. The clause is restated on that reading: the seat pressed is the one under the pointer at the down (H4's form took the seat read 60 ms into the glide, and the glide moves on before the down), it must not move under the button, and it must be chosen.
+- *The cause, both engines.* On the tip the run glides on under the button: the down lands on page 6, the run carries it 216 to 247 px, and the up lands on page 11 (Chromium; WebKit the same), so the click goes to their common ancestor (`div.dock-layer`) and nothing is chosen. On one Chromium take the down landed between seats (on `div.dock-layer`). On v11.2.2 the run's offset holds (0 px on its first seat), but the pressed seat still slides 51.4 to 52.4 px under the button in both engines. When `aria-current` moves to page 12, page 1's 148 px open seat gives its length to page 12's: the exchange RU-239 names ("the seats between slide 20 to 60 px, and a press chooses nothing"). So the down lands on page 6, the up on page 7, the click on `div.dock-layer`, and nothing is chosen. **H4's line "v11.2.2 holds under the button (0 px)" read the run's first seat and is corrected here**: the offset holds, the pressed seat does not.
+- *WebKit 2287* (rows 17 ms): the tip glides 240 to 247 px under the button; v11.2.2 holds its offset and slides the pressed seat 51.4 px; nothing is chosen on either build, page and shadow root alike.
+- *Status.* Read. Neither build holds the pressed seat and chooses it. On the merged tree, B1's hold arrives with M0 and the redesign exchanges no lengths, so the measure seat judges the restated clause there; B1's plant (the hold removed) is the tip's state read above.
+
+**5. 11.2.0's indicator placement in a drawer (RU-207).**
+- *Built.* `w-drawer` (a SegmentedTabs, its second option current, in a Dialog's `SheetContent` from the right, mounted as the drawer opens) and the `drawer` cell: every frame for 900 ms from the click, the indicator against its selected tab while it shows.
+- *Reading on the tip.* The strip mounts 53 to 64 ms after the click, and the indicator shows at its rest against its tab on its first shown frame (0 px, its full 111.33 px width) and moves no more: 82 frames in Chromium, 53 in WebKit.
+- *The plant's bite.* ind-flush (the landing's commit removed): the indicator shows first 18 px wide (14.48 in WebKit), 96.67 px (100.31) left of its rest, and glides to it over 19 shown frames (14 in WebKit). **It bites in both engines.**
+- *Status.* Built and read. With H4's entering dock face and the scaled parent, 11.2.0's placement cell holds in all three forms RU-207 names.
+
+**6. The static paper dock in ink9 (RU-227).**
+- *Built.* `m11/paper.stage.vue`, ink9's `--pages paper`: the dials stage at the tip with the dock `backdrop-mode="static"` and atlas's paper rule (`elevation.css` at `ada6c8f`: `--dock-paper: var(--card)`, and `.glass-dock[data-backdrop-mode="static"] { --glass-veil-ink: var(--dock-paper) }`). `m11/paper11.py` judges its marks on 1.2, since ink9's floor is v11.0.2's reading and the paper dock has none.
+- *Reading on the tip.* The segmented marks (5Y, Lin) against the paper plate read 1.252 light and 1.361 dark in Chromium, and 1.26 light and 1.36 dark in WebKit, on the field and the flat ground: 8 of 8 pass in each engine. No word or glyph fails. The plate stands 1.044 (light) and 1.418 (dark) off the flat ground.
+- *The plant's bite.* With the current step set equal to hover (8 %, g15-onestep's form, ink9's `--cstep 8`), the light marks read 1.199 (Chromium) and 1.191 to 1.192 (WebKit): 4 of 8 RED in each engine, and dark stays 1.28.
+- *Status.* Built and read. The mark's 1.2 bound decides with a 0.05 to 0.06 margin in light, and the indicator draws no edge of its own on the paper plate.
+
+**7. The icon seat's band with its area (RU-201).**
+- *Built.* `m11/band11.mjs`, canvas tools open at 1440, device scale 2, both themes, the field and the flat ground, Chromium (the witness's engine). States: Grid current (Draw pressed off), Draw current (Grid off), Layers hovered beside the current Grid, the pencil hovered. For each it takes a shot and a twin with the seat's glyph hidden. The glyph's ink is where the two differ; its hull is that ink's convex hull; the band is the seat's inscribed disc less 1 px, outside the hull. The fill is the band's modal colour in the twin, read against a ring 3 to 5 px outside the seat. The dock is opened by its folded face: the folded dock's centre is its Draw seat, whose hover keeps a folded dock folded (11.1.4) and whose press toggles Draw.
+- *Reading on the tip* (the inset in place, RU-201's plant state). Grid's band is 282 px² and Layers' 268 px², so both are judged. Grid current reads 1.002 to 1.051 against the 1.2 bound and Layers hovered 1.000 to 1.009 against 1.1: **RED on every ground and theme**. The fill (`oklab(0 0 0 / 0.1)`, clipped to the 32 px content box) sits under the glyph, and the band shows the plate. The pencil's band is 711.5 px², because its diagonal hull leaves most of the content box outside it. It passes: current 1.237 to 1.317, hovered 1.131 to 1.154.
+- *With the cure's form as a candidate* (`m11/cure-r201.css`: the icon seat's padding `var(--dock-icon-padding, 0px)`, no inset; no source changed). All 16 pass: Grid current 1.233 to 1.342, Layers hovered 1.118 to 1.155, the pencil unchanged.
+- *Status.* Built and read. The plant state (the inset back, the ring 0 px) is the tip's own and reads RED. Every band is over 150 px², so none is printed below the line.
+
+**8. The press-glide variant (RU-239).**
+- *Built.* `pressmenu` in `m11/inv11.mjs`, on the invitation-form page with `menu=all` (every page seat a DropdownMenu trigger whose click moves no `aria-current`). Twelve pages at 390, fine, page and shadow root: the page moves the current page from 1 to 12, 60 ms in the nearest whole seat to the port's middle is pressed for 300 ms and lifted, and Escape follows. 1.5 s after the lift the run's offset is read against page 12's rest (centred, or flush at an end), bound 0.5 px.
+- *Reading.* The tip rests on page 12's rest (428 of 428, flush) in both engines. It passes only because it has no press hold: the run glides on under the button (209 to 261 px). v11.2.2 holds the run (0 px) and after the lift rests at offset 0, page 2 nearest the middle, against page 12's rest at 474 to 477. One Chromium shadow-root take rested at 223 against 488. So it is off by 265 to 477 px in both engines: **the settle to the nearest seat, 11.2.2's form and RU-239's plant, bites on v11.2.2's build.**
+- *The menu.* In neither build does the pressed seat's menu open during the glide (read while the button is held and after the lift; the events show the down and the up on different seats). At rest the same seat's menu opens about 344 ms after the down, on the click after the lift (a Chromium probe of the page, not kept). So during the glide no click reaches a seat, for the causes item 4 reads. The variant's scene, "a seat whose click opens a menu", stands as built: the press opens nothing and moves no `aria-current`, which is the case the settle is judged on.
+- *Status.* The cell is built and read on the tip and on v11.2.2 in both engines. The plant's own reading on the merged tree, the settle to the nearest seat written back into the carrier, needs the merged tree's carrier and is **the measure seat's** (the orchestrator's rule), with the cell itself on the merged build.
+
+**9. The variants of the plate's reduced cross-fade (RU-240).**
+- *Built.* `rmvar` in `m11/inv11.mjs` and the page options `vshadow`, `vfilter`, `vring` and `vanim`. Under Reduce Motion at 1440, six pages, mounted folded, opened by a hover and folded by a press outside, two takes each: a `box-shadow` with `!important` in the dock's own `style` (11.2.1 row 09); Home's own `filter`; an inset ring the page gives `.dock-plate` (row 12); Home running a page animation (a 6 px `translate`, 700 ms each way); and the shadow turned off by the page 60 ms into the fold.
+- *Reading on the tip* (one plate, nothing copied). All 10 takes pass in both engines. The root carries the page's shadow on every frame and nothing else paints it. Home keeps the page's filter. The plate keeps the page's ring at full opacity on every frame. Home's animation steps at most 0.15 px a frame (Chromium) and 0.26 (WebKit, 17 ms rows). After the page turns the shadow off (102 to 113 ms), no frame paints it.
+- *v11.2.2, the comparator* (up to 10 plate copies and 2 copies of Home). The shadow is painted by plate copies as well as the root on 16 to 17 frames (Chromium) and 9 to 10 (WebKit): FAIL. Home's copy carries the page's filter with an `opacity()` the fade adds: FAIL. After the page turns the shadow off, 8 to 9 frames still paint it (Chromium), 5 in WebKit: FAIL. The first plate's shadow changes from the page's ring to the dock's own 20 px shadow and back, 51 to 218 ms, while the copies cross-fade, never returning in one frame: pass. The animation stays continuous (0.15 and 0.28 px a frame): pass. GM-12's residuals are the copies', as RU-240 says.
+- *The plant's bite.* The plate seated in one frame, the tip's form, is RU-240's plant, and H5 reads it on the base cell (the outline in one frame on 10 of 10 reduced folds, both engines). The variants pass on the tip because the tip writes nothing and copies nothing, so they cannot show the plant. They are the merged tree's cells for the carrier's cross-fade, against the comparator's three FAILs.
+- *Status.* Built and read in both engines on both builds.
+
+**10. atlas's host translate on the close (RU-241).**
+- *Built.* `&xlate=1` on `w-arail11`: the rail's rest shift moved from its insets to a host `translate` keyed on `--dock-expand-t` (both insets at `--cp-inset`, `translate` at `(1 - t)` times the 14 px shift), as atlas's rc.1 note has it. The clause is the plate's inline edges against the rail's box through the close, 0 ± 0.5 px.
+- *Reading.* With the translate, the plate's inline edges against the rail's (transformed) box read as with the inset ride, within 0.05 px in Chromium and 0.02 in WebKit: 7.19 px (7.45) off their rest mid-close, at most 0.95 px (1.36) a frame, with the translate at 10.0 to 10.5 px. So the host's transform does not enter the plate's edges against its own box, and the carrier's read does not double the translate on this build. The 0.5 px clause fails on the ride's trail of item 3, not on the translate.
+- *Status.* Built and read in both engines. The translate case reads as the ride case, so RU-241's "if the carrier's box read takes the host's transform in" does not arise on the tip.
+
+**11. The dev server's darker ground and its select-touch (RU-202).**
+- *Built.* `m11/ground11.mjs`: w-segpair folded, light, 1440, `&ground=flat` (MEASURE-10 H7 item 8's page). It reads the pixel at the mark and 3 px before its strip on the plate, the page there with the dock hidden, and every element `elementsFromPoint` gives with its backgrounds. `m11/devsel11.py` prints trig8's `select-touch` and `select-touch-item` side by side from the dev server (`.m10-tip`, 5594) and the build (5591), Chromium.
+- *The ground, both engines.* Under the dock the build has `html` alone, (252,241,230). The dev server has the demo shell's `main.anim-root` there: `oklch(0.96 0.01 80)` under radial gradients, which the build's page has not under that point. The page under the plate reads (187,164,154) on the dev server in WebKit against (252,241,230) on the build: 65 to 77 levels darker, MEASURE-10's 66 to 70. In Chromium it reads (251,216,200), and the plate beside the strip (218,183,165) against (217,204,191). So the dev server's darker ground is the page's shell, and in WebKit its gradient paints darker there than Chromium's.
+- *select-touch, Chromium.* The build passes both cells. On the dev server the same shell narrows w-g8 at 390: plate 32 to 358 px, port 36 to 354, against the build's port 12 to 378. The Select trigger sits past the run's cut (300 to 361.7 px), the harness's 11.7 px swipe does not move the run, and the first tap lands on a `div`. The Select never opens (select-touch-item), or opens on the second tap and reads as reopened (select-touch).
+- *Status.* Built and read. With the 83.5 px edge of H5, all three of RU-202's dev-server differences are the page's shell, not the dock. RU-202's rule stands: a plant whose clause depends on ground, timing or touch is read on a build.
+
+**Left to the measure seat, by the orchestrator's rule** (each tool built above or in H6 and H7):
+- H3's press settle to the nearest seat (RU-239), written into the merged tree's carrier and read on `pressmenu`.
+- H6's strips on the merged build.
+- H7's counts on the merged tree.
+
+They do not block part H.
+
 ### What part H hands on
 
 Readings that change what a later seat builds or judges, each from its item above:
 - *For the source seat.* The outlet cells' lane reds are a fault of the tip: the first sync marks every region `fresh` (`useDockBody.ts:699-703` before `readRegions()`), so a region laid out at rest yields to the run on the dock's first open (H2). RU-192's zero scale is not on the tip in either engine (H5). RU-207's indicator takes its landing path twice an unfold by `!placed`, never `landing` (H5). RU-211's "twice" red is the scenario's own 90 ms interruption, and the retarget's leg from a moving start is 150 ms (H5). RU-191's fit memory can go: the many-dock first frame holds one layout without it (H5). `:1386` passes with S7's run-trigger rule out alone (H5). RU-200's long WebKit fade is the judge's segment, not the fade (H5), so no source item follows from it. The tip's capsule plate is 2 to 3 px wide through an open (H5). On the invitation form the tip leaves 7.5 to 28.5 px of plate beside the end seats, shows four seats at 430 and 440, and with four capsule seats at 360 shows an 8 px sliver and no whole seat (H4).
-- *For the measure seat.* judge11 replaces judge8 on the lane and the first row (H2), and its fade segment needs the same restating (H5). The plants of H3 are in `m11/plant11.py` against the tenth tip's lines and are re-anchored on the merged tree; hc3, ha3pitch and the films' first plant do not bite on this build, and g6-overflow's sweep, the films' second plant and the press's settle are not built. The strips' tools (H6) and the code groups (H7) take the merged build and tree as arguments.
+- *For the measure seat.* judge11 replaces judge8 on the lane and the first row (H2), and its fade segment needs the same restating (H5). The plants of H3 are in `m11/plant11.py` against the tenth tip's lines and are re-anchored on the merged tree. hc3, ha3pitch, the films' first plant and g6-overflow (at every width its sweep finds, both engines) do not bite on this build. The films' second plant (`films-held`) bites in both engines. The press's settle to the nearest seat is read on v11.2.2's build, where it bites; its reading on the merged carrier is this seat's, with H6's strips and H7's counts on the merged tree. The restated pointer-press clause (the seat under the pointer at the down holds and is chosen) and the press-glide variant are judged on the merged build, where B1's hold arrives and no lengths are exchanged. The strips' tools (H6) and the code groups (H7) take the merged build and tree as arguments.
 - *For the orchestrator.* H1's witness does not hold: the two clauses that expect 0 movement read a slowly moving plate's motion between rows and change verdict on rows twice as far apart, so RU-196's position class does not fit them. `:493` fails on v11.2.2's own build in both engines (ask 10's case); `:545` fails at its own precondition on both builds; `:1228` fails on both builds for two different causes (H5). On a phone the tip's open dock reaches 6 px from the screen's right side, 2 to 3 px inside the page's 8 px gutter (ORCH 14's top-line line, H4). w-ha's symmetric-fill clause fails on the tip itself by 0.57 and 1.12 px on two tabs (H4). 11.2.1's dwell growth is about 25 code lines, not 40 to 70 (H7); `capsule.css`'s transform rules are 11 lines, not about 23 (H7); `controlCount` is the one added name with no site line (H8).
-- *Not built in part H* (listed under each item): H3's g6-overflow sweep, the films' second plant and the press's settle; H4's atlas rail ride, the pointer-press variant's chosen clause and WebKit leg, the drawer indicator, the paper dock, the icon seat's band, the press-glide variant, the reduced cross-fade's variants and atlas's host translate; H5's dev-server ground and select-touch. None is unbuildable.
+- *From the second resume.*
+  - G-6's press clause has no biting plant on the tenth tip: g6-overflow does not move the press, keyboard or fourier cells at a 1 to 4 px overflow in either engine (item 1).
+  - atlas's rail reads neither way RU-228 expected. With its ride the plate trails the riding width by about 7 px a side while the carrier re-reads the root on about 40 % of morph frames. Without it the close steps 14 px in one frame, with the host's inset ride (`Dock.css:44-49`) still in place (item 3).
+  - A host translate on `--dock-expand-t` reads as the ride does (item 10).
+  - The icon seat's inset holds Grid's and Layers' fills under their glyphs (1.00 to 1.05 on their bands); the cure's form passes all 16 (item 7).
+  - The paper dock's marks pass at 1.25 to 1.26 light (item 6).
+  - v11.2.2's reduced cross-fade fails the shadow, filter and shadow-off variants by its copies; the tip passes all five (item 9).
+  - All three of RU-202's dev-server differences are the demo shell's (item 11).
+- *Not built in part H.* Nothing that can be built on the tenth tip. The press's settle on the merged carrier, H6's strips and H7's counts are the measure seat's, with their tools built.
 
+## Part S: the source
+
+Seat source-11, claude-opus-5-5 (asserted from its own system identity), 2026-12-08, from 13:09 to 15:25 by this Mac's clock. M0 and S1 to S9 of RULINGS-10's "The eleventh pass's order (final)", with ORCH-LINES-10's lines. Each item is one commit on `bl/dock/wi8`, pushed. The tip is `51be9b238`.
+
+**Branch and builds.** The worktree is `.claude/worktrees/bl/dock/wi8` (sparse, patterns unchanged), started at `375aa7e8b`. v11.3.0 was not tagged (origin, 13:10), so M0 merges v11.2.2 alone.
+- Every run went through `~/.claude/guard/guarded`: builds and typechecks `--light`, vitest `--maxWorkers=2`, browser cells one browser per run. No WebKit run was started, so the WebKit lock was never taken.
+- The reads used two builds of this tree, each rebuilt for the item it read and both deleted at the end: the invitation-form page (`m11/wbuild11.sh`'s page, built over this tree into `wdist-s1`) and the demo page (`m11/dock-wi8.vue` copied in for the build and restored after, `dist-s1`, `VITE_DOCK_HOLD=1`).
+- The cells were read with part H's tools as built: `m11/ends11.mjs`, `m11/inv11.mjs`, `m11/cells11.mjs`, `m11/band11.mjs`, `probe.mjs` with `m6/read6.mjs` and `m10/ink10.mjs`.
+- Every reading is Chromium's. No new comparison tree was made, and `.m10-tip` and `.m11-1122` were not touched.
+
+**The record by item.** Code lines into `src/components/dock` (`s8/codelines.mjs`), with public names (`m7/names.mjs`):
+
+| item | commit | code lines | names |
+|---|---|---|---|
+| start | `375aa7e8b` | 5,771 | 80 |
+| M0 | `44fbb2e03` | 6,392 (+621) | 80 |
+| S1 | `a8eeea00e` | 6,524 (+132) | 80 |
+| S2 | `390541b18` | 6,469 (−55) | 80 |
+| S3 | `4ab6fa333` | 6,490 (+21) | 80 |
+| S4 | `d3d687bf1` | 6,522 (+32) | 80 |
+| S5 | `6ace041e0` | 6,526 (+4) | 80 |
+| S6 | `5663d704a` | 6,568 (+42) | 80 |
+| S7 | `b9383313f` | 6,543 (−25) | 80 |
+| S8 | `88538e084` | 6,548 (+5) | 79 |
+| S9 | `51be9b238` | 6,548 | 79 |
+
+The eleventh tree is 6,548 code lines: 1,807 over 4,741, the v11.1.0 bound, and 338 under v11.2.2's 6,886. RULINGS-10 projected 6,025 to 6,360. Two things account for the difference:
+- RU-240's cross-fade is not built (+25 to +50 still to come).
+- M0 carried 11.2.2's run gates whole in `useDockRun.ts` (+302). S1 took out only 11.2.2's spring loop and clock, against the −100 to −150 estimated for 11.2.2's own glide; the hold, the settle and the reach stay as the gates the carrier's target reads.
+
+At the tip, the dock's 53 unit files pass (469 tests). The dock's browser tests (`dock-host`, `run-centre`, `run-press`, `exit-clock`) pass 62 of 62 in Chromium. Typecheck shows no error but the two that were there before (M0).
+
+### M0. v11.2.2 merged into `bl/dock/wi8` (RULINGS-10's S M0, RU-221, RU-240, RU-242) — `44fbb2e03`
+
+**Done.** v11.2.2 (`3dcbcec54`, which carries v11.2.1, `483db65a9`) merged into `bl/dock/wi8` at `375aa7e8b`, never master. v11.3.0 was not tagged (`git ls-remote` on origin, 13:10), so M0 has no second half. The merge raised 19 conflicts; each is resolved by the rulings, and the commit message lists them:
+- *Kept out.* `dockMorphMeasure.ts` stays deleted, and its two tests go with it. The tag's eight commits to the measure land by their behaviour on the carrier or in a later item: the centring's and the end rule's measure halves (`57e24e864`, `afc09b646`) have no reader on the carrier, which keeps no room and no open-seat bound; the capsule parting and its reduced fades (`c57f827db`, `44ff7a4c8`) are S2's; reduced rows 09 and 12 (`5f04715f7`, `c43067d1c`) are S6's; row 07's font wait (`193740bf3`) is S3's; the dwell fold's measure half goes with the growth. 11.2.2's plate cut-cap arms (the `gl-dock-cap-*` keyframes and capsule.css's `--_dock-cap-*` on the plate) stay out (RU-13). So does 11.2.2's open seat, with its width rules, THE OPEN SEAT GIVES WAY and the exchange's clock (RU-28, RU-239). 11.2.1's dwell growth stays out too (`dockLinger`, `dwellMs`, `tallyDwell`, `linger()`), on question 32's default.
+- *Landed in the branch's forms.* dock-linger's keyboard, portal and Escape fixes are ported into S8's `useDockState` (the keyboard's focus record, `handFocus`, `focusRests` and `portalOpen` in `holdsOpen`, RU-62 in 11.2.1's form, a leave onto a portal of its own, a fold ending the keyboard's hold). The page-wide record is now attached with the first dock and taken off with the last. Also landed:
+  - 11.2.2 row 4 (a leave the pointer did not make), on RU-3's client-coordinate record;
+  - row 2, `deepActive` in the hand-off and in the rove;
+  - a tap into a frame folds the dock;
+  - the capsule hidden, inert and of the face;
+  - 11.2.2's centring, end rule and press hold in `useDockRun.ts`, with the branch's R-13 rows, RU-52 and `restingScroll`;
+  - rings 139 beside the branch's touch close in DockTrigger;
+  - rings 140 in the theme toggle;
+  - dock-1112 rows 03 and 06, through RU-98's `--dock-tab-h`;
+  - the static dock at level 0 (R70-2);
+  - a group frame's seats snapping centred.
+- *Tests.* `GlassDock.linger.test.ts` is restated to the fixed six-second wait and to RU-3's moves; the growth's seven cases and the release grace's case go. The finger-rest lift case is restated to R-2 (a tap lingers from the lift). The capsule hover is restated to RU-3's move, and fonts-wait to RU-242. The lattice reads the run clip's one range and no open seat. In the browser tests, run-centre's and run-press's open-seat cases go, and the cut-seat press reads a 180 px port of eleven seats.
+
+**Reading.** Public names 80 to 80 (`m7/names.mjs`: `375aa7e8b` 80, `44fbb2e03` 80; v11.2.2 itself reads 83). Code lines into `src/components/dock` 5,771 to 6,392, +621 (`s8/codelines.mjs`): `useDockRun.ts` +302, `useDockState.ts` +124, `capsule.css` +61, `GlassDock.vue` +40, `useDockClickIntegrity.ts` +17, `adaptive-legibility.css` +14, `useDockRunMark.ts` +13, `run.css` +9, `constants.ts` +8, `triggers.css` +5, `icon-button.css` +5, `tab-button.css` +4, `shell.css` +4, `DockTrigger.vue` +4, `touch-floor.css` +3, `density.css` +3, `layers.css` +3, `DockCrossfade.vue` +1, `layer-group.css` +1. Typecheck: no new error. The only errors are in `demo/__anim/mounts/dock-wi8.vue` (the branch's tracked harness page, which the merge leaves unchanged) and in `FourierField.smoke.test.ts` (it needs the built package); both were there before. Vitest, the dock's 53 unit files (`--maxWorkers=2`): 467 pass and 2 fail, both in fonts-wait, on S7's `loadingdone` listener; S3 reverts it. Browser tests in Chromium (`dock-host`, `run-centre`, `run-press`, `exit-clock`): 58 of 58 pass. Not read at M0: the WebKit legs, and `ends.mjs` (S1's cells read the run).
+
+### S1. The run: one writer of its offset, the shedding form and the odd count, the reduced ease, the focus scroll as a retarget, a press's lift, one predicate (RU-222, RU-225, RU-211, RU-224, RU-243, RU-238, RU-239) — `a8eeea00e`
+
+**Done.**
+- *One writer (RU-222).* The carrier (`useDockBody`) gains `aimScroll`, `haltScroll` and `seatScroll`. `useDockRun` takes them through a `carry` option that GlassDock wires to the carrier. It says where the offset goes (11.2.2's `centreFor`, `restingScroll`) and when a hand holds it; it writes nothing. 11.2.2's dock-spring glide (`useDockSpring`) and its reduced clock (`runExitClock`) are gone from the run. The carrier no longer starts an offset travel of its own when `aria-current` moves (the tenth tip's `scrollOnly`): the run's centring aims it. A seat-set change still carries the offset in the carrier's sync, to `restingScroll`, now 11.2.2's target (the current seat centred unless the reader strayed). A glide of the offset alone sets no `data-morphing`, so the click guard (`useDockClickIntegrity`, which reads `[data-morphing]`) holds no click for it.
+- *RU-211.* An aim taken mid-glide keeps the offset's velocity, held where it would cross its rest sooner than 167 ms (the underdamped step solved for v at T = 0.167 s; a leg from rest is unchanged).
+- *RU-238.* Under reduced motion at rest the offset eases on the dock's reduced clock, read in the run's own tree (`readExitClock`, at most 150 ms) and stepped by the carrier's loop. In a posture travel it is seated with the geometry (R-11). Where the clock does not resolve, the offset lands in one frame and the console warns once.
+- *RU-224, RU-243.* On the deciding frame the carrier reads the room uncapped and writes the whole-seat window's length on the run (`--_dock-run-window`). The run takes that length and no more (`flex: 0 0 auto`), so the dock is as long as what it shows. On a coarse pointer the count is the largest odd number from three, two where three do not fit, one where two do not. An even window (`data-run-window="even"`) rests its seats at their starts, with the current seat in the nearer middle slot: centred, it cut both neighbours by half a seat (the first read, below). Where the room holds no whole seat the run keeps today's scroll: a window of one pushed its seat past the plate (the first read, below). The carrier observes the root's parent, and S1 added the host's and the window's room to the fit's key, so a lifted cap is read again. S7 later takes out the fit memory, and those keys with it.
+- *RU-239.* A keyboard focus whose engine scroll moved the run before script answered takes the run back to where it stood, at the focus or at the scroll event it sends, and the reach glides from there. A hand that stopped a glide and lifts without moving the run rests it on the seat its press reached, or on its current seat's rest; a swipe still settles on the nearest seat. The current seat is one predicate, `openIndexOf`'s (a run child that is or holds a rendered `aria-current`), for the tab stop and the centring. The mark keeps its own seat lookup inside that child (published `bd36094db`).
+- *Tests.* `run-press.fixture.ts` stands a 250 ms writer in for the carrier, since the composable mounted alone has none; the lattice pins the window's length and the even window's start alignment.
+
+**Reading** (Chromium, the invitation-form page built over this tree, `m11/wbuild11.sh`, and the demo page's build, `dist-s1`; both deleted after).
+- Names 80 to 80. Code lines 6,392 to 6,524, +132: `useDockBody.ts` +107, `useDockRun.ts` +14, `GlassDock.vue` +10, `run.css` +1. Typecheck as M0. Vitest: the dock's unit files 467 pass, 2 fail (fonts-wait, S3's); browser files 62 of 62 (`dock-host`, `run-centre`, `run-press`, `exit-clock`).
+- *`ends11.mjs`, phone cells, light, ratio 1* (`ends-s1b`). With two capsule seats, 390, 402, 430 and 440 rest three whole seats with the current one in the middle and 0 to 4 px of plate beside the end seats (0/4 flush at the start, 4/0 at the end, 2/2 centred), GREEN. 360 rests two whole seats (0/4 and 4/0) with the current seat in a middle slot. 320 rests one whole seat (0/4). With three capsule seats: 430 and 440 three; 390 and 402 two; 320 and 360 one. With four: 430 and 440 two; 390 and 402 one; 360 shows one seat whole in today's scroll; at 320 the run's port is 8 px and shows no whole seat. The four-seat capsule leaves no room for a whole seat at 320, so RU-243's floor cannot be met there. ends11's old clauses still print RED on every one-seat and two-seat window ("no peek", and "current off the middle" on the two-seat ones): they read 11.2.2's centred form, which RU-224 and RU-243 restate, so the measure seat judges those cells by the restated clause. Desktop: twelve pages in 640 px at 1000 rest nine whole seats with 0/4 and 2/2 px, GREEN; the site at 390 fine three whole, GREEN. On the first read the two-seat windows rested centred and cut both neighbours by 24 px, and a four-seat capsule at 320 and 360 pushed its one seat 44 px and 7 px past the layers' box; both faults are cured above.
+- *`g2-whole-length`'s cell* (`p5-many-lift-fine`, read6, the S1 demo build): the lift clause passes (every seat shows 0 rows after the host's cap lifts). One line fails: read6's RU-27 clause that a run which does not fit rests as wide as its room (300 against 304 px). That 4 px is the leftover the shedding form sheds. By RU-224 the odd count holds on this reading.
+- *`inv11.mjs`* (`inv-s1b`). `rmrun` (RU-238): the offset eases over 119 ms (page) and 123 ms (shadow root), largest gaps 30 and 26 ms, with no step against its travel, GREEN on the leg; v11.2.2 read 142 ms and the tenth tip one frame (H4). `tab` (RU-239): at 390 and 1440 the first frame with the new focus shows the run where it stood (−136 and −808 px), and it glides over 33 frames, where the tip and v11.2.2 jumped in that frame; Shift+Tab moves nothing as built. `press` (the critic's cells): the pressed seat moves 0.10, 0.00, 0.09 and 0.00 px from down to up and is chosen, full and reduced, on the page and in a shadow root, GREEN. `pressglide` (RU-211's restated clause): the seat under the pointer at the down holds (0.08 and 0.02 px) and is chosen (page 7; page 6 in the shadow root), GREEN. The tip and v11.2.2 chose nothing. Before the `data-morphing` fix the click was swallowed and nothing was chosen. `pressmenu` (RU-239's variant): the run holds under the button (0.33 and 0.11 px); after the lift it rests centred on the pressed seat (page 7, offset 238; page 6 in the shadow root), whose click reached it because the glide's destination cut it. That is RU-239's "the seat the press reached", never a third seat. The cell's clause reads only the current seat's rest (428), so it prints off by 190. Before the fix the click was swallowed and the run rested on 428.
+
+**Not built or not read.**
+- The WebKit legs of these cells, `ends11` at ratio 2 and dark, and the second-writer plant: the measure seat's.
+- Hard cell 5's keyboard reaches (`p11-seat-long-key`) and the leg-floor plant are not read here; the leg floor is built.
+- Odd counts on a fine pointer: an even fine-pointer window rests its seats at their starts, so a current seat in the middle of an even window sits half a pitch off the port's centre. RU-224 rules the odd count for a coarse pointer only.
+
+### S2. The capsule's two plates drawn by the carrier; `capsule.css`'s scale parting and its readers of the measure's values out (RU-192, RU-223, RU-206) — `390541b18`
+
+**Done.**
+- *Go now* (RU-192 as amended): the `scale` and `transform-origin` rules on the dock's plate under `[data-morphing]`, the capsule plate's `scale`, `transform-origin` and `will-change`, the capsule region's `transform-origin` and `translate: none`, and the `--_dock-main-m` rule that read `--dock-expanded-px` and `--dock-size-scale`.
+- *The rest of the five-variable rules*, in the same commit as RU-223 asks: the plates' corners lose their `/m` and `/g` counter-scales (`--_dock-capsule-m`, `-g` and `-grow` go). The run's mid-morph clip that read `--dock-capsule-clip` and `--dock-capsule-reach` goes too; the carrier clips each region to its lane. Nothing in `src` reads `--dock-capsule-clip`, `--dock-capsule-reach`, `--dock-morph-origin` or `--dock-size-scale` now (`grep`). `--dock-capsule-px` is written again, by the carrier.
+- *The carrier* (RU-223), on a trigger frame: the capsule's plate; K, the capsule region's laid length (the same folded and open), written on the root as `--dock-capsule-px`; and G, the open capsule's margin less the root's pad. On each travel frame:
+  - it draws the capsule's plate as the bud b = r + (K − r)·T at the painted trailing edge, where r is the dock's own corner, so at T 0 the bud is the folded plate's end cap;
+  - it stops the dock's own plate b + G·part short of that edge;
+  - it gives the seam's corners the neck (T over the 0.55 window);
+  - it rides the capsule's region on the painted trailing edge;
+  - it cuts the other regions' lanes from the dock's own plate.
+  At rest, `capsule.css` holds the open and folded rests from `--dock-capsule-px`, and the region's strength (`part`) and its cut (K − b). The six inert-capsule clauses are unchanged; they are in `GlassDock.vue`, `useDockRun.ts` and `useDockState.ts` (M0).
+
+**Reading.**
+- Names 80. Code lines 6,524 to 6,469, −55: `capsule.css` −113 (RU-192's go-now and RU-223's rest), `useDockBody.ts` +58. Typecheck as M0. Vitest as S1 (the dock's 53 unit files: 467 pass, fonts-wait's 2 S3's).
+- `inv11.mjs scale` on the invitation-form page built over this tree (Chromium, `inv-s2`): a capsule dock mounted folded and opened by a hover at 1440 and by a tap at 390. The dock plate and the capsule plate read `scale: none` on every frame (132 and 131 frames), with no zero scale. The capsule plate's width starts at the folded plate's corner (28 px at 1440, 30 at 390) and grows through 35, 40, 45 and 50 px toward K. The tenth tip drew no parting (2 to 3 px wide through the open, H5); v11.2.2 parted by scale (0.95 to 1, 0.64 to 1).
+
+**Not built or not read.** The per-frame law against the painted edges (capsule-fission's `lawOf`, 0.5 px, 1, 2, 3 and 6 seats at 1440 and 390), the crops folded, open and mid-morph, the WebKit legs, G-12's archive and CAPSULE-RADIUS: the measure seat reads them on the merged build. The six-seat cell at 390 (RU-243) is S1's window counted in the room left beside the capsule.
+
+### S3. The box is read where a travel is asked; the at-rest resize sync and the font listener out (RU-194, RU-242) — `4ab6fa333`
+
+**Done.**
+- At rest a window resize marks the carrier's box stale and reads nothing; the at-rest half of `4c6f4fc60`'s resize sync goes. Through a travel a resize retargets as before.
+- A travel asked later reads the stale box once, at layout and with no travel, before the posture changes (`exchange`, called pre-flush by the posture watch and the face swaps). A content record or an observer's delivery after a stale resize reads the box with its change.
+- S7's `document.fonts` `loadingdone` listener (`5e8fb9a51`) goes, so a font that loads reaches the carrier only as a change of box its observers see (RU-242, dock-1112 row 07).
+
+**Reading.**
+- No line under `src/components/dock` reads `document.fonts` (`git grep`).
+- `GlassDock.fonts-wait.test.ts`'s two cases pass, the RU-242 restatement from M0: no read of `document.fonts.ready`, with a ResizeObserver or without one. The dock's 53 unit files pass, 469 tests.
+- Names 80. Code lines 6,469 to 6,490, +21 (`useDockBody.ts`), against the ruling's estimate of about −12 +8: the stale flag and its read on a content record cost more than estimated.
+
+**Not read here.** The toolbar cell (RU-194: the plate's bottom against the root's over 40 height steps, and no forced layout in Chromium's trace) and hard cell 3 on builds are the measure seat's, with `hc3` printed "cannot fail on this build" as H3 read it.
+
+### S4. Shape: the line sentence, the dock's Select and SegmentedTabs as stadiums, the end pad's input; the edge's mix read and not built (RU-213, RU-227, RU-237, RU-246) — `d3d687bf1`
+
+**Done.**
+- *RU-213, the line sentence.* On the frame a face changes (a posture change, the first layout, a leaving face), beside the layout that frame reads and never at rest, the carrier walks the showing face's leaves. A leaf is an element with no element child; an `svg`, `img` or `picture` is one leaf. The face is one line when every leaf box overlaps the tallest one on the cross axis. A face of more than one line sets `data-dock-lines` on the root. `run.css` then rests a pill with no `data-dock-lines` as a capsule of its measured cross (`--dock-plate-cross-px` / 2, which the carrier writes), and a face of more lines keeps the one-row corner from the token row (`min(--radius-dock, --dock-cross / 2)`). The corner is on question 25's default; the stadium answer would change one value.
+- *RU-227 (R70-4).* Inside a dock a Select's trigger (`button[role=combobox].control-surface`) and a SegmentedTabs' tabs, indicator and track take a seat's stadium, half their block size. The paper option stays out (RU-227).
+- *RU-237.* A horizontal dock's end pad reads the inline density input (`--dock-density-comfortable-padding-inline`) where a site sets one, through a private value that is invalid while the input is unset; otherwise it reads the block pad.
+
+**Reading.**
+- Names 80. Code lines 6,490 to 6,522, +32: `useDockBody.ts` +25, `run.css` +3, `dock.css` +3, `density.css` +1.
+- Typecheck as M0. The dock's 53 unit files pass. `dock-hover-corner.test.ts` pins the one rule that reads `--dock-plate-cross-px`, since RU-213 restates RU-35's "read by no rule".
+- `cells11.mjs` on the demo page built over this tree (Chromium):
+  - `gregg` (RU-237): the open dock's end pad is 6 px, the inline input, against the block's 4 px. The tip's pad was 4 px. The cell's other clause, concentric ends, reads 2 px off at each end, as a 6 px end beside a 4 px block must, so the cell prints FAIL. The two clauses cannot both hold with gregg's inputs; RU-237's end pad holds.
+  - `conc` (the final tip): every default dock's ends are concentric, 0 px on w-seat, w-vert, w-cockpit, w-blockpad and w-ctl, folded and open. The demo rail was not read (its page timed out).
+  - `glyph` passes on five docks.
+
+**Not built.** RU-246, the edge's one-level mix: the cure must follow `:493`'s failing assertion, and that assertion reads two things.
+- On v11.2.2's own build, a host's `--glass-border-floating` on a static dock's edge (H5).
+- 11.2.0 published `d853acd8d`: a static dock keeps its own hairline. So whether `:493`'s static clause is a regression or a later published change is for the orchestrator to read, as asked in RULINGS-10 ask 10.
+- The one-level form also needs a library-only arm for the edge's other end. `--glass-border-floating` is itself host-settable, so the published tokens offer none.
+
+Not read here: the corner cells (corner10 on RU-126's cells; `:336` and `:849`), the stadium controls in both engines and `:493` in four projects. They are the measure seat's.
+
+### S5. Inks and press: the icon seat's whole-seat fill, the press under reduced motion, one gap, `:1386`'s cause (RU-201, RU-214, RU-198) — `6ace041e0`
+
+**Done.**
+- *RU-201.* `glass-capsule.css`'s one read of the safe inset becomes `padding: var(--dock-icon-padding, 0)` inside a dock. `density.css`'s two `--dock-control-safe-inset` lines had no reader left, so they go (−2). A site that sets `--dock-icon-padding` keeps its own inset.
+- *RU-214.* The dock's press layer is `--_dock-press-step`, 2 % at full motion. Under reduced motion it is 8 %, the ruling's form where none of 4, 6 and 8 % reaches 1.1; the readings of the three steps against the hover step have not been taken. `:443` stays the published check.
+- *RU-198.* A trigger in a run keeps the icon-to-label gap (`--icon-label-gap`, the tab's), reverting S7's `gap: 0`. Under the tab's padding the trigger's painted plate is a stadium of its own box (`--radius-stadium`; `:1386`'s cause, H5).
+
+**Reading.**
+- Names 80. Code lines 6,522 to 6,526, +4: `dock.css` +5, `density.css` −2, `triggers.css` +1. `glass-capsule.css` is outside the directory.
+- Typecheck as M0. The dock's 53 unit files pass. Four style tests fail outside the dock, on the worktree as it stands: two read the built `dist/` and the demo tree, one reads a BJ record the sparse checkout leaves out, and one is `layout-canon`'s demo scan.
+- *`band11.mjs`* (RU-201, the demo build, Chromium, the field and the flat ground, light and dark): all 16 readings pass, where the tip read RED on all 16 at 1.00 to 1.05.
+  - Grid current: 1.233 to 1.342 against 1.2, band 282 px².
+  - Layers hovered: 1.118 to 1.155 against 1.1, band 267.5 to 268.8 px².
+  - The pencil: current 1.24 to 1.317, hovered 1.131 to 1.153, band 711.5 px².
+- *`cells11.mjs o427`*: the largest width change on a choice is 0.00 px on w-seat, w-trigr and w-ha. The one gap answers the 4 px that w-ha read on S4's build. `w-ha&chev=ha` reads 28.60 px; that is Home Assistant's own chevron, printed, and it witnesses nothing (RU-190).
+
+**Not read here.** The 4, 6 and 8 % press readings, `:443`, `:409` and `:1386` in their projects (tests-visual on a dev server or a build): the measure seat's.
+
+### S6. Motion: the mark's width, the reduced-motion dip; the 184 px route and WebKit's reduced fade on their causes; the plate's reduced cross-fade not built (RU-210, RU-200, RU-240) — `5663d704a`
+
+**Done.**
+- *RU-210, the mark's width.* When the current seat's own box changes (its word), the run mark carries its width and place on its spring from where it painted, never in one frame.
+- *RU-210, the dip.* Under reduced motion every seat that a seat-set change moves fades out where it painted (100 ms), lands while hidden, and fades in (100 ms), stepped by the carrier's loop.
+- *The 184 px route (RU-210) and WebKit's reduced fade (RU-200).* H5 reads no source cause for either: the leaving fill is under 0.1, and the long fade is the judge's segment. Nothing is built for them.
+
+**Reading.**
+- Names 80. Code lines 6,526 to 6,568, +42: `useDockBody.ts` +38, `useDockRunMark.ts` +4. The dock's 53 unit files pass.
+- Probe rows on the demo build (Chromium):
+  - `p10-curword-fine`, ink10: the held carriage reads 0.10 px over 2 windows and the ink overlap 0.00, both GREEN, where the tip read 116.00 px (H3, fill1's state). read6's layout-box forms print 115.91 and 230.55 px.
+  - `p3-seatset-rm`, ink10: an ink overlap of 14.00 px (seat 0's fill over seat 1's glyph, row 225), RED, the tip's 12 to 14 px. read6's join reads "fades in 100 ms, out 100 ms". So the dip as built does not cure this cell. Not read: whether the dip ran for seat 0 and seat 1, or whether the overlap is between a moved seat and a joining or leaving face, which the dip does not hold back. The cause is read before any further cure.
+
+**Not built.**
+- RU-240, the plate's cross-fade under reduced motion, with 11.2.1's reduced rows 09 and 12 and `data-fading`'s stand-down. On this tree a reduced-motion fold still changes the plate's outline in one frame, as on the tip (H5: 794 to 258.7 px on 10 of 10 folds). The form has three limits: it copies no content, draws the dock's shadow once and writes no style a page set, and the glass inside the two outlines' overlap holds. Meeting all three needs a second plate drawn to the old outline and an overlap-aware fade of the two, about +25 to +50 lines. It was not built in this seat.
+- The variant cells (`rmvar`) read the tip passing because nothing is copied; they are the cells for that cure.
+
+### S7. Cost: the indicator's landing with no synchronous flush, the fit memory out; the arrival walker not built (RU-207, RU-191, RU-192) — `b9383313f`
+
+**Done.**
+- *RU-207.* `useSelectionIndicator`'s first placement writes the un-transitioned frame and restores the transition two animation frames later, once that style has been computed. It replaces the synchronous `offsetWidth` read in `nextTick` (`:209` on the tip) and applies to every SegmentedTabs and Tabs. `useSelectionIndicator.first-placement.test.ts` waits out the two frames.
+- *RU-191.* RU-54's fit memory goes (`d5d3f09b0`: `fitKey`, `fitHeld`, `fitFresh`, `roomOf`), on H5's reading that the many-dock first frame holds one layout without it. S1's host and window keys go with it, since the fit is decided on each trigger frame that reads the open run.
+- S4's and S5's stadium literal becomes the ladder's `--radius-stadium` (the token-hygiene gate).
+
+**Reading.**
+- Names 80. Code lines 6,568 to 6,543, −25 (`useDockBody.ts`; the REMOVES row's −21 with the S1 keys). The dock's 53 unit files and the indicator's tests pass.
+- `cells11.mjs` on the final tip's demo build (Chromium). 11.2.0's first placement holds in all three of RU-207's forms with no flush:
+  - `indic`, the entering face: 0 of 91 shown frames off the rest;
+  - `indscale`, under a parent scaled to 0.8: 0 of 69;
+  - `drawer`: 0 of 87, the indicator at its full 111.33 px on its first shown frame.
+
+**Not built or not read.**
+- The arrival walker (RU-192). Whether the carrier's join path can carry the folded face's arrivals has not been read, so the walker (`0f76cef5b`'s lines in `GlassDock.vue`) stays.
+- Not read here: G-11's forced layouts in the two frames after a w-flow unfold at 4x, on the GPU lane, and the many-dock first frame on this tree. Both are the measure seat's.
+
+### S8. Names and the API lane: `controlCount` to an internal channel; the API lane's dock hunks (RU-205, RU-231) — `88538e084`
+
+**Done.**
+- *RU-205.* GlassDock no longer exposes `controlCount`. `ControlsDock` provides a ref under `DOCK_CONTROL_COUNT_KEY` (in `dockContext.ts`, not exported from the package), and GlassDock writes its run's control count into it. ControlsDock's one-control rule and its development warning read that ref.
+- *RU-231, and the orchestrator's items 1 and 5.* None of the API lane's three dock hunks lands here:
+  - The `useDockSearch.ts` hunk has no file to land in: the dock's search is deleted, question 12's ratified default.
+  - M-23's `data-dock-reserve` rule in `dock.css`, and its README lines, are held out of 11.3.0 and wait for 12.0.0 with Z-14.
+  - The lane's other rows land in 11.3.0, ahead of the redesign.
+
+**Reading.**
+- Public names 80 to 79 (`m7/names.mjs`: exposed members 11 to 10), under ORCH-LINES-9 line 6's "fewer than 80".
+- Code lines 6,543 to 6,548, +5: `GlassDock.vue` +2, `dockContext.ts` +2, `ControlsDock.vue` +1. No test or demo file reads `controlCount`. The dock's 53 unit files pass.
+
+### S9. The README (RU-226, RU-224, RU-223, RU-215, RU-237) — `51be9b238`
+
+**Done.** In the dock's README:
+- the many-pages recipe, in one paragraph with no code: Home in `#persistent` with a `DockSeparator`, the pages in the run, the toggle and the music in `#capsule`; the separator stays in `#persistent`, and a separator, layer group or group frame in the run leaves the run a plain scroll;
+- the phone carousel and the runs it applies to: whole seats, the dock as long as what it shows, odd from three on a coarse pointer, then two, then the current page alone, 44 px buttons, a host that places by width, and keeping a phone's capsule short;
+- the capsule's two plates, drawn edge by edge and never scaled;
+- the contrast note at this build's figures: Lin 4.37 resting and 4.39 open; 5Y, which reads 4.5 or over, struck;
+- the end pad's input.
+The dock's 53 unit files pass.
+
+**Not written.** The README keeps 11.2.1's line that under reduced motion each capsule body's glass fades out where it stood and in where it stands. That holds once RU-240's cross-fade is built (S6). The ready list's other README lines (the touch rule, `reserve` outside a dock only, the folded preset's box) were not part of S9 and are unchanged.
+
+
+### What part S hands on
+
+- *Built and read GREEN in Chromium on this tree*:
+  - the run's one writer, its reduced ease (119 and 123 ms), the Tab retarget, the critic's press cells and the restated press-glide clause (S1);
+  - the shedding form with the odd count and its floor at 390 to 440, and `g2-whole-length`'s lift clause (S1);
+  - the capsule parting on the carrier, with no scale (S2);
+  - the toolbar cell (S3);
+  - the icon seats' band, 16 of 16, and O-427's 0 px (S5);
+  - the mark's width (S6);
+  - 11.2.0's first placement in three forms (S7);
+  - 79 names (S8).
+- *For the measure seat*:
+  - the WebKit legs of all of the above;
+  - `ends11`'s old clauses ("no peek", "off the middle") on one- and two-seat windows, read by RU-224 and RU-243's restated slot;
+  - `pressmenu`'s clause, which reads only the current seat where RU-239 also allows the seat the press reached;
+  - read6's RU-27 clause that a run rests as wide as its room, which the shedding form makes 4 px short at 1440;
+  - the gregg cell's concentric clause beside RU-237's 6 px pad;
+  - the four-capsule-seat cells at 320, where no whole seat fits;
+  - G-11 on the GPU lane with the flush removed;
+  - the capsule law per frame against capsule-fission's `lawOf`;
+  - H7's counts on this tree.
+- *Not built*, each with its reading above:
+  - RU-246, the edge's one-level mix (S4);
+  - RU-240, the plate's reduced cross-fade with 11.2.1's rows 09 and 12 (S6);
+  - the arrival walker (S7);
+  - the RU-214 readings of 4, 6 and 8 % (8 % ships, S5).
+  - The reduced dip is built but `p3-seatset-rm` still reads 14.00 px, its cause unread (S6).
+- *For the orchestrator*:
+  - RU-224 rules the odd count for a coarse pointer only. A fine pointer's even window rests its seats at their starts, so its current seat sits half a pitch off the port's centre (S1).
+  - RU-243's floor of one whole seat cannot be met beside a four-seat capsule at 320 (an 8 px port), so the run keeps today's scroll there (S1).
+  - `:493`'s static clause is read against `d853acd8d` (S4).

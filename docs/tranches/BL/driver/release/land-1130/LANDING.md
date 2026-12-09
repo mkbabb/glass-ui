@@ -1,20 +1,101 @@
-# glass-ui 11.3.0's landing: the build seat, rounds 1 to 3
+# glass-ui 11.3.0's landing: the build seat, rounds 1 to 4
 
 Built by the build seat (claude-opus-5-5) on 2026-12-08. Round 1 ran from 07:23, stopped at 07:40
 on the account's usage limit, and resumed at 09:31; its critic (`critique.md`) did not hold, on
 five items. Round 2 ran from 11:54 and cured the five; its critic did not hold, on two. Round 3
-ran from 13:32 and cured the two (below). The base is release/11.3.0 in
+ran from 13:32 and cured the two; its critic did not hold, on one. Round 4, the last, ran from
+15:05 and cured the one (below). The base is release/11.3.0 in
 `/Users/mkbabb/Programming/.glass-release-1130`, cut from v11.2.2 (`3dcbcec54`). Its head is
-**`80ec2eb80`**, 44 commits over v11.2.2, none pushed, tagged or published. The worktree is clean.
+**`de601cf13`**, 50 commits over v11.2.2, none pushed, tagged or published. The worktree is clean.
 Round 1 read its head twice, at `2e619d85f` (`readings/head/`) and at `d4f549d19`
 (`readings/head2/`, `readings/probes2/`); round 2 read `fb3bb470c` (`readings/r2/head/`), and its
-witnesses red and green on three trees (`readings/r2/`); round 3 read the head (`readings/r3/head/`)
-and its witnesses red on `fb3bb470c` and green on the head (`readings/r3/`).
+witnesses red and green on three trees (`readings/r2/`); round 3 read `80ec2eb80`
+(`readings/r3/head/`) and its witnesses red on `fb3bb470c` and green on its head
+(`readings/r3/`); round 4 read the head (`readings/r4/head/`) and its witnesses red on
+`80ec2eb80` and `fb3bb470c` and green on the head (`readings/r4/`).
 
 The release ships the API lane (`design/m1-api`, M-23 held out) and the marks and depth lane
 (`design/t17-1130`), each with the fix its close ruling names, the shadow-root reads outside the
 dock (ORCH-LINES-10 item 8), and no R70-5 build (item 9: the token exists, below). The dock
 redesign is not in it.
+
+## Round 4: the round 3 critic's item and notes, and their cures
+
+Round 4 ran from 15:05. The cure is commit 45 with its unit cases and commit 46 with its browser
+cells; the critic's notes are commits 47 to 49; the ratchet is commit 50. Each witness is red on
+round 3's head (`80ec2eb80`: the cure's source, `readings/r4/fix-src.patch`, reversed and applied
+back) and green on the head. The browser file was also read on round 2's head (`fb3bb470c`:
+round 3's `readings/r3/fix-src.patch` reversed after it), where the tightened hold cells must
+still be red.
+
+1. **A pinned, drifting Constellation given a new seed or count kept the old field's drift.** The
+   replacement in `render()` reseeded the nodes but left `field.pinnedDrift` as it was, with its
+   anchor and the leg it was running; `pinNode` cleared the drift's wait (`nextAt`) but not its
+   leg (`legStart`). **Cure (commit 45):** one step, `repin(index)`, sets `field.pinnedIndex` and
+   clears the drift's `nextAt` and `legStart`, so the next stepped frame anchors the drift where
+   the pin then stands, and the pin rests (`minIdle` plus up to `jitter`) before its first leg, as
+   a load does. The replacement (with `-1` where the old index is past the new count), the
+   `pinned` watch and `pinNode` each call it. A field replaced while held (a pause, a freeze,
+   Reduce Motion) anchors on its first stepped frame after the hold, where the held frames drew
+   the pin. This also cures the critic's note 1, `pinNode` during a leg, which v11.2.2 had too;
+   the CHANGELOG says so. `dist/constellation.js` is 34 B shorter (commit 50). What matches a
+   load is the field and the drift's anchor and rest; the legs after it draw from the seeded
+   generator where the replacement left it, so with `wander` on (whose wait is not re-armed) or
+   after other draws, their targets can differ from a fresh load's.
+   **Witnesses:**
+   - Unit, `Constellation.rerender.test.ts` (happy-dom, the real Canvas2D substrate and
+     lifecycle), three cases:
+     - `pinNode` 1.6 s into a 2.4 s leg: over 20 frames the new pin moves no more than the old
+       pin's largest step before, its anchor is where it was pinned, and its own legs then run
+       within `wanderFrac` of that place;
+     - paused during a leg and given a new seed: the new field is drawn while held, and after
+       `resume()` no step over 20 frames is larger than before, the anchor where the held frames
+       drew the pin;
+     - running and given a new seed: the drift's anchor equals a load's with that seed.
+
+     Round 3's head: 3 red (`pinNode` 232.39 px in one frame and the paused reseed 704.25 px,
+     against 0.38 to 0.41 px a frame before; the anchor at (778.13, 88.20) against a load's
+     (66.95, 178.41)). The head: 3 green. The critic's `critic3.test.ts` beside them: its three
+     cases red on round 3's head (245.78 px, 713.85 px, a 716.88 px anchor gap) and green on the
+     head (0 px over the 4 frames after `pinNode` and the 3 after the resume; an anchor gap of 0);
+     its other five cases green on both (`readings/r4/unit-r3head.txt`, `unit-cure.txt`).
+   - Browser, `constellation-rerender.browser.test.ts` (commit 46), three cells beside the hold
+     cells, light and dark, 1440 and 390, 12 cells:
+     - a pin paused during a leg and given a new seed: the new field is drawn while held, and after
+       `resume()` no step is over three times the largest before;
+     - a running pin given a new seed: the drift's anchor is within a pixel of a page loaded with
+       that seed;
+     - a node pinned by `pinNode` during the old pin's leg: no step is over three times its own
+       before, and its anchor is where it was pinned.
+
+     Chromium: round 3's head 12 red (after the resume 1,278.2 px at 1440 and 352.9 px at 390,
+     against 0.20 to 0.24 px and 0.07 to 0.08 px; the anchor 1,282.16 px and 354.13 px from a
+     load's; the new pin 324.2 px and 180.4 px in one frame, against 0.18 px and 0.05 px); round 2's
+     head the same 12 red; the head 36 of 36. Playwright WebKit: round 3's head 12 red (1,278.2 px
+     and 352.9 px, against 0.42 to 0.44 px and 0.15 px; 1,282.16 px and 354.13 px; 343.2 px and
+     187.2 px, against 0.18 px and 0.05 px); round 2's head the same 12 red; the head 36 of 36
+     (`readings/r4/cbrowser-*.txt`, summed by `tools/r4-summary.py`).
+   - The critic's `reseed.browser.test.ts` beside it, in both engines: round 3's head 8 red
+     (1,281.5 px at 1440 and 353.7 px at 390 after the resume; the anchor 1,282.16 px and 354.13
+     px from a load's), the head 8 green (0 px after the resume; the anchor's gap and the pin's
+     gap from a load's both 0) (`readings/r4/critic-reseed-chromium-cure.txt`,
+     `cbrowser-webkit-cure.txt`).
+   - No consumer at origin/master passes `pinnedDrift` or calls `pinNode`, `pause()` or
+     `resume()` (the round 3 critic's read), so no letter changes.
+
+The critic's notes:
+- **Below 30 frames a second the field's clock runs slow** (note 2; commit 49): a README
+  paragraph says the clock moves by each stepped frame's time up to one 30 Hz frame, so below 30
+  frames a second a leg and a rest take longer than their `durMs`, `minIdle` and `jitter`, as
+  the nodes' own drift slows too; the CHANGELOG's sentence says "at most one 30 Hz frame a
+  frame" and adds the slow pace. The cap is kept as it is: it is the shared 30 Hz step glass's
+  own clocks take, and a looser one would move a parked pin further on its return.
+- **"On 11.2.2,"** opens commit 41's sentence (note 3; commit 48, a correction, no amend).
+- **The hold cells read the first three frames the pin moves after the release** (note 4;
+  commit 47), still under three times its largest step before, and still ask that it moves.
+  Round 2's head: 12 red in Chromium (88.5 to 89.7 px at 1440, 31.1 to 31.3 px at 390) and in
+  WebKit (88.4 to 90.6 px and 31.1 to 31.9 px); the head 12 green in both.
+- **`pinNode` during a leg** (note 1): cured by the same step (above).
 
 ## Round 3: the round 2 critic's two items, and their cures
 
@@ -191,6 +272,12 @@ written and witnessed in its lane (its LANDING), which pass in the head's full s
 | 42 | `df1c22412` test(constellation): a pin held by pause(), a freeze or Reduce Motion runs its leg on from where it stood, in a real engine | round 2 critic's item 1 | `constellation-rerender.browser.test.ts`, 12 new cells: Chromium round 2's head 12 red (88.5 to 89.6 px at 1440, 31.1 to 31.6 px at 390), the head 24 of 24; Playwright WebKit round 2's head 12 red (89.7 px at 1440 and the like), the head 24 of 24 (`readings/r3/cbrowser-*`) | landed |
 | 43 | `c7d8cadd4` chore(build): bundle-ratchet rebind 3350682 -> 3350705 | the work | `npm pack --dry-run` of the committed tree's build against round 2's listing: +23 B, `dist/constellation.js` alone (`readings/r3/ratchet-diff.txt`); verify:package (below) | landed |
 | 44 | `80ec2eb80` test(shadow-root): the fade cells open each surface by its trigger as well | round 2 critic's note | `shadow-root.browser.test.ts`, 12 more cells (below) | landed |
+| 45 | `7ea720d8b` fix(constellation): a new pin, or a new field under it, starts the pin's drift afresh where it stands | round 3 critic's item 1 and note 1 | unit, `Constellation.rerender.test.ts`'s three cases (`pinNode` during a leg, a paused reseed and resume, a running reseed against a load): round 3's head 3 red (232.39 px, 704.25 px, the anchor 717 px off), the head 3 green; the critic's three `critic3.test.ts` cases red (245.78 px, 713.85 px, 716.88 px) and green (0, 0, 0) (`readings/r4/unit-*`) | landed |
+| 46 | `978ff5e4e` test(constellation): a new seed under a pinned drift, paused or running, and pinNode during a leg, in a real engine | round 3 critic's item 1 | `constellation-rerender.browser.test.ts`, 12 new cells: Chromium and Playwright WebKit each, round 3's head 12 red (1,278 px and 353 px after the resume, the anchor 1,282 px and 354 px from a load's, the new pin 324 to 343 px and 180 to 187 px), round 2's head 12 red, the head 36 of 36; the critic's `reseed.browser.test.ts` 8 red and 8 green in each (`readings/r4/cbrowser-*`) | landed |
+| 47 | `f0f1c39c0` test(constellation): a hold cell judges the first three frames the pin moves after the release | round 3 critic's note 4 | the 12 hold cells: round 2's head 12 red in each engine (88.4 to 90.6 px at 1440, 31.1 to 31.9 px at 390), the head 12 green | landed |
+| 48 | `4902ce608` docs(changelog): the shadow-root entry's sentence on how a Dialog and a Sheet moved before says it was 11.2.2 | round 3 critic's note 3 | `consumer-prose.test.ts`; the register lint | landed |
+| 49 | `540e897ae` docs(constellation): below 30 frames a second the field's own clock runs slow, so a drift leg and its rests take longer than their ms | round 3 critic's note 2 | the critic's pace reading on the head (`unit-cure.txt`: 3,650 ms a leg and 1,950 ms a rest at 50 ms a frame); the register lint | landed |
+| 50 | `de601cf13` chore(build): bundle-ratchet rebind 3350705 -> 3350671 | the work | `npm pack --dry-run` of the committed tree's build against round 3's listing: -34 B, `dist/constellation.js` alone (`readings/r4/head/ratchet-diff.txt`); verify:package (below) | landed |
 
 Every row applied over the head three-way (`tools/apply-row.sh`, CHANGELOG.md and
 `boot-graph.test.ts` left out), so no row was re-cut. The two hand merges the rulings name are
@@ -299,7 +386,9 @@ critic's item 5); commit 37 moves the leg's start with it, so the share of the l
 holds. `wanderFrac`, `minIdle` and `jitter` act at the next leg and the next rest, so they need
 nothing. A hold jumped the node the same way (round 2's critic): commit 40 runs the drift and the
 wander's waits on the field's own clock, which stands still while the field is held, and commit
-37's rebase reads that clock (Round 3, above).
+37's rebase reads that clock (Round 3, above). A new seed or count under a pinned drift kept the old field's
+anchor and leg, and `pinNode` kept the old pin's leg (round 3's critic): commit 45 re-pins in one
+step, as a load does, from the replacement, the `pinned` watch and `pinNode` (Round 4, above).
 
 **Its notes.**
 - A seeded field's live count or seed change reseeds from a fresh generator made from the seed at
@@ -478,32 +567,36 @@ sci-report's letter says so (SITES.md). Nothing goes to the next minor for it.
   declaration ships in `dist/` as every internal module's does. Round 3 adds none either: the
   field clock is private to `useConstellation`, and the roster reads 295 of 295.
 
-## Reading the head (`80ec2eb80`)
+## Reading the head (`de601cf13`)
 
-Round 3 read the head with `tools/r3-head.sh` (Chromium, each step under the seat lock and its
-own guarded call, 14:03 to 14:21, then typecheck again at `80ec2eb80`, 14:22) and two WebKit locks
-(`tools/r3-webkit.sh`, 13:50 to 13:59; `tools/r3-webkit2.sh`, 14:13 to 14:19), into
-`readings/r3/head/`. The library build ran at `df1c22412`; the two commits after it change no
-package file (the ratchet's datum, and two test files), so its `dist/` is the head's. The
-WebKit test:browser ran at `df1c22412` too, and the one test file commit 44 changes was read
-again in WebKit after it. Round 2's reading stands beside it; round 1's are in `readings/head2/`.
+Round 4 read the head with `tools/r4-head.sh` (Chromium, each step under the seat lock and its
+own guarded call: the build and `npm pack` 15:39 to 15:43, the rest 15:43 to 15:55) and one
+WebKit lock (`tools/r4-webkit.sh`, 15:19 to 15:36, on `trees/r4`), into `readings/r4/head/`. The
+library build ran at `540e897ae`; commit 50 changes `.bundle-ratchet` alone, so its `dist/` is
+the head's. WebKit read `540e897ae` the same way. Round 3's reading stands beside it; round 2's
+is in `readings/r2/head/`, round 1's in `readings/head2/`.
 
-| Reading | The head, `80ec2eb80` (`readings/r3/head/`) | Round 2's head, `fb3bb470c` (`readings/r2/head/`) |
+| Reading | The head, `de601cf13` (`readings/r4/head/`) | Round 3's head, `80ec2eb80` (`readings/r3/head/`) |
 |---|---|---|
 | The library build (`npm run build`) | exit 0; 69 public declaration entries | exit 0; the same |
-| Typecheck after the build (`npm run typecheck`, src and tests) | exit 0 at `c7d8cadd4` and again at `80ec2eb80` | exit 0 |
-| The demo build (`demo:dist:build`) and its eager graph | exit 0; 58 + 1 files, 517,246 B, 898 B under 506 KiB | the same |
-| vitest, `--maxWorkers=2`, the whole suite | 388 files; 3,320 pass, 5 fail as expected (the 3 more: the pause, the thawed freeze and the long frame); boot-graph, dev-warnings, public-surface and consumer-prose among them | 388 files; 3,317 and 5 |
-| test:browser, Chromium | 14 files, 235 of 235 (Constellation's file 24, was 12; the shadow-root file 76, was 64) | 14 files, 211 of 211 |
-| test:browser, Playwright WebKit (`GLASS_BROWSER=webkit`; two files read Chromium only) | 14 files, 223 of 223 at `df1c22412`, then the shadow-root file at the head 76 of 76 | 14 files, 211 of 211 |
-| verify:package | terminal CLEAN: 212 claims, 480 declarations, 157 CSS files, the roster 295 of 295, the packed tarball's install and type resolution, the ratchet equal at 3,350,705 | CLEAN, the ratchet equal at 3,350,682 |
+| Typecheck after the build (`npm run typecheck`, src and tests) | exit 0 | exit 0 |
+| The demo build (`demo:dist:build`) and its eager graph | exit 0; 58 + 1 files, 517,246 B, the same files and bytes as round 3's (`eager-head.txt`), 898 B under 506 KiB | exit 0; 58 + 1 files, 517,246 B |
+| vitest, `--maxWorkers=2`, the whole suite | 388 files; 3,323 pass, 5 fail as expected (the 3 more: `pinNode` during a leg, the paused reseed, the running reseed); boot-graph, dev-warnings, public-surface and consumer-prose among them | 388 files; 3,320 and 5 |
+| test:browser, Chromium | 14 files, 247 of 247 (Constellation's file 36, was 24) | 14 files, 235 of 235 |
+| test:browser, Playwright WebKit (`GLASS_BROWSER=webkit`; two files read Chromium only) | 15 files, 255 of 255 on `trees/r4`: the 14 files' 247 and the round 3 critic's reseed witness, 8, which sat untracked in the tree's `tests/r4-critic/` | 14 files, 223 of 223, then the shadow-root file 76 of 76 |
+| verify:package | terminal CLEAN: 212 claims, 480 declarations, 157 CSS files, the roster 295 of 295, the packed tarball's install and type resolution, the ratchet equal at 3,350,671 | CLEAN, the ratchet equal at 3,350,705 |
 | regen-exports | exact: 75 of 75 export keys, 68 JS subpaths, no drop and no add | exact |
 | The exits gate, part 4 (`(site\|fade\|fold\|mark\|press\|still) · `), through the private-cache wrappers in the scratch tree, `--workers=1`, `GLASS_UI_DEMO_OWN=1` on a free port | chromium-phone 17 passed, 1 skipped; chromium-desktop 18 passed; webkit-phone 16 passed, 2 skipped; webkit-desktop 18 passed; 0 unexpected, 0 flaky, no retry | the same counts |
 
+Round 4 adds no public name: `repin` is a closure inside `useConstellation`. The published roster
+(295) and the surface counts are round 3's, unchanged. The boot-graph ceiling stays at 506 KiB,
+since the demo's eager graph did not move.
+
 The browser suite carries every row's own browser witnesses in the repository: the Sheet's flip
 (1440, with and without Reduce Motion, read as contrast), Constellation's re-render and holds
-(light and dark, 1440 and 390, the pin under Reduce Motion, and a pin held by a pause, a freeze
-and Reduce Motion turned on and off live), the shadow-root reads (light and dark, 1440 and 390,
+(light and dark, 1440 and 390, the pin under Reduce Motion, a pin held by a pause, a freeze
+and Reduce Motion turned on and off live, a new seed under a paused or a running pin, and
+`pinNode` during a leg), the shadow-root reads (light and dark, 1440 and 390,
 the fades under Reduce Motion, each surface opened by its trigger and three ways with no
 trigger), TextMark's draw, and the earlier releases' own (the dock host, the run's
 centring and press, the trigger press, the exit clock, a static dock's nested surfaces, the
@@ -604,6 +697,16 @@ The API lane's "Booked for 11.3.0's release cut", its ruling's notes, and T-17's
   form read reaches it. A development warning, gated as the others are, would name it. Booked
   for the next minor, not built here.
 
+- **A resize during a pinned leg** (read from the code; round 4's scratch probe did not reach it).
+  `refitField` scales the nodes, the pin among them, but not the drift's anchor or its leg's
+  ends, so the frame after a resize during a leg would put the pin back on the leg as it ran
+  before, and later legs would run round the old anchor. v11.2.2 has the same code. The probe
+  (`readings/r4/tests/resize.browser.test.ts`, Chromium, `readings/r4/resize-chromium-head.txt`)
+  resized the page from 1440 to 390 and back during a leg and read the pin for 500 ms: no step
+  over 0.68 px, but the field had not refit in that time (the pin still at x 1,372 in a 390 px
+  page), so it proves nothing either way. Scaling the anchor and the leg's ends in `refitField`
+  would cure it. For the next minor; no consumer pins a drifting node.
+
 ## Not run
 
 - Push, tag and publish: not this seat's. The precepts commit is unpushed too (above).
@@ -623,6 +726,10 @@ The API lane's "Booked for 11.3.0's release cut", its ruling's notes, and T-17's
   the detented Sheet's fade only before its first frame, the clock's node only where a
   `ConfigProvider` teleports into a shadow root, and Constellation's drift only when `durMs`
   changes mid-leg. Each has its own witness above.
+- Round 4 did not run T-17's Constellation probe or the API lane's probe again: the probe's
+  field pins no node (its props hold no `pinned`), so the re-pin step does not reach it, and
+  nothing of round 4 reaches a Dialog's or a Sheet's code. The scratch resize probe ran in
+  Chromium only.
 - Firefox (the machine's law names Chromium and Playwright WebKit).
 
 ## Machine events
@@ -662,3 +769,11 @@ The API lane's "Booked for 11.3.0's release cut", its ruling's notes, and T-17's
   while `verify:package` finished, after which `tools/r3-step.sh` makes a Chromium step wait
   while a WebKit batch holds that lock. The unit runs were `--light`; the browser witnesses' red
   and green runs in Chromium ran one at a time before the first WebKit queue.
+- Round 4, from 15:05: no run refused or stopped by the guard; the zone near 534,000 to 536,000
+  elements, free disk 62 GB at 15:08 and 61 GB at 15:56. One WebKit lock: queued and held at
+  15:19:31, done 15:36:05. From that queue on every heavy step took the seat lock, and a Chromium step waited while
+  the WebKit batch held its lock, so no two of this seat's heavy runs overlapped. The unit runs
+  were `--light`; the browser witnesses' red and green runs in Chromium on the worktree ran one at
+  a time before the WebKit queue. `npm pack --dry-run --json` ran the package's `prepare` (a
+  second build of the same tree) into the same stream; the listing was taken from its end
+  (`readings/r4/head/build-prepare.txt` holds the rest).

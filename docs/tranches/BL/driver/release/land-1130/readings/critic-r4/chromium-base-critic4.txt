@@ -1,0 +1,65 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r4
+
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+critic4-browser countDip {"width":1440,"dark":false,"motion":"no-preference","first":[5,10],"dipped":[5,10],"end":[5,10,true],"load":[5,10,true]}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference) 4118ms
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+critic4-browser countDip {"width":1440,"dark":false,"motion":"reduce","first":[5,10],"dipped":[5,10],"end":[5,10,false],"load":[5,10,false]}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce) 4075ms
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+critic4-browser pinNodeSame {"width":1440,"dark":false,"before":[0.21,0.18,0.26,0.22,0.19,0.26,0.22,0.2],"after":[0,0.49,0.23,0.23,0.24,0.19,0.3,0.23,0.25,0.2,0.31,0.24,0.22,0.31,0.2,0.31],"stillFrames":1,"framesRead":16}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps 3389ms
+ ↓ tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > reseedFrozen: frozen mid-leg, given a new seed, thawed
+ ↓ tests/critic4/critic4.browser.test.ts > at 1440 px > dark false > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+critic4-browser countDip {"width":1440,"dark":true,"motion":"no-preference","first":[5,10],"dipped":[5,10],"end":[5,10,true],"load":[5,10,true]}
+
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+critic4-browser countDip {"width":1440,"dark":true,"motion":"reduce","first":[5,10],"dipped":[5,10],"end":[5,10,false],"load":[5,10,false]}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference) 4098ms
+ ✓ tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce) 4044ms
+stdout | tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+critic4-browser pinNodeSame {"width":1440,"dark":true,"before":[0.21,0.22,0.22,0.22,0.21,0.23,0.22,0.18],"after":[0,0.51,0.22,0.24,0.23,0.24,0.2,0.23,0.3,0.23,0.25,0.25,0.24,0.28,0.21,0.27],"stillFrames":1,"framesRead":16}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps 3370ms
+ ↓ tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > reseedFrozen: frozen mid-leg, given a new seed, thawed
+ ↓ tests/critic4/critic4.browser.test.ts > at 1440 px > dark true > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+critic4-browser countDip {"width":390,"dark":false,"motion":"no-preference","first":[5,10],"dipped":[5,10],"end":[5,10,true],"load":[5,10,true]}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference) 4040ms
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+critic4-browser countDip {"width":390,"dark":false,"motion":"reduce","first":[5,10],"dipped":[5,10],"end":[5,10,false],"load":[5,10,false]}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce) 4051ms
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+critic4-browser pinNodeSame {"width":390,"dark":false,"before":[0.21,0.18,0.22,0.19,0.18,0.22,0.17,0.19],"after":[0,0.41,0.24,0.21,0.17,0.26,0.16,0.24,0.22,0.24,0.22,0.22,0.22,0.23,0.19,0.24],"stillFrames":1,"framesRead":16}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 390 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps 3374ms
+ ↓ tests/critic4/critic4.browser.test.ts > at 390 px > dark false > reseedFrozen: frozen mid-leg, given a new seed, thawed
+ ↓ tests/critic4/critic4.browser.test.ts > at 390 px > dark false > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+critic4-browser countDip {"width":390,"dark":true,"motion":"no-preference","first":[5,10],"dipped":[5,10],"end":[5,10,true],"load":[5,10,true]}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference) 4074ms
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+critic4-browser countDip {"width":390,"dark":true,"motion":"reduce","first":[5,10],"dipped":[5,10],"end":[5,10,false],"load":[5,10,false]}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce) 4086ms
+stdout | tests/critic4/critic4.browser.test.ts > at 390 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+critic4-browser pinNodeSame {"width":390,"dark":true,"before":[0.21,0.17,0.2,0.21,0.17,0.23,0.2,0.19],"after":[0.18,0,0.45,0.21,0.18,0.2,0.26,0.2,0.23,0.22,0.21,0.21,0.22,0.21,0.26,0.25],"stillFrames":1,"framesRead":16}
+
+ ✓ tests/critic4/critic4.browser.test.ts > at 390 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps 3396ms
+ ↓ tests/critic4/critic4.browser.test.ts > at 390 px > dark true > reseedFrozen: frozen mid-leg, given a new seed, thawed
+ ↓ tests/critic4/critic4.browser.test.ts > at 390 px > dark true > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back
+
+ Test Files  1 passed (1)
+      Tests  12 passed | 8 skipped (20)
+   Start at  16:24:02
+   Duration  49.56s (transform 45ms, setup 114ms, import 698ms, tests 47.31s, environment 942ms)
+

@@ -1,0 +1,496 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/r4
+
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pinned node's drift runs on through a re-render with equal objects 3255ms
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by pause stays still and runs its leg on from where it stood 3896ms
+   → {"before":[0.2064636545930907,0.20548145343028304,0.2141775950236123,0.21777427187831405],"after":[88.51427909204955,0.613654730400237,0.6393063756385026,0.6487160014181746,0.6348467808397944,0.6287371787386624,0.6226275743472947,0.6239086463733653]}: expected 88.51427909204955 to be less than or equal to 0.6750013134520165
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by freeze stays still and runs its leg on from where it stood 3893ms
+   → {"before":[0.21227970678689526,0.20398753159945132,0.1762681606029335,0.2576090875165833],"after":[0,88.58226695461249,0.5971111725990378,0.6540052568225756,0.5171608485166654,0.650370445285838,0.7719865161040679,0.48713873776421907]}: expected 88.58226695461249 to be less than or equal to 0.7728272625497499
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by reduce stays still and runs its leg on from where it stood 3894ms
+   → {"before":[0.18718855827265107,0.2176647434475006,0.17289940954620778,0.21924336152522045],"after":[0,0,88.88801012701857,0.6471396015782823,0.6487159991277179,0.6348467831302512,0.6287371787386624,0.6226275721225573]}: expected 88.88801012701857 to be less than or equal to 0.6577300845756613
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion no-preference) 442ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion reduce) 433ms
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed 4291ms
+   → {"before":[0.22802819022749274,0.16063097955062702,0.24150851922809638,0.22553122597558653],"after":[1167.2458559339404,0.10006173341353763,0.27167962326137257,0.29773789817393226]}: expected 1167.2458559339404 to be less than or equal to 0.7245255576842892
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a running pin given a new seed anchors its drift where a load with that seed does 4163ms
+   → {"live":{"ready":true,"x":1280.3809387952663,"y":99.49236825431964,"index":0,"leg":1971.2999999821186,"armed":true,"anchorX":1400.6317538022995,"anchorY":70.55823527276516},"loaded":{"ready":true,"x":120.50462298095226,"y":142.72660695016384,"index":0,"leg":-1,"armed":true,"anchorX":120.50462298095226,"anchorY":142.72660695016384}}: expected 1282.1597969580318 to be less than 1
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg 2880ms
+   → {"before":[0.1799999999999856,0.1799999999999856,0.1799999999999856,0.1799999999999856],"after":[324.23061703864994,0.39263453656693537,0.3943102659049244,0.3957625041586705]}: expected 324.23061703864994 to be less than or equal to 0.5399999999999567
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pinned node's drift runs on through a re-render with equal objects 3251ms
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by pause stays still and runs its leg on from where it stood 3914ms
+   → {"before":[0.20548145343028304,0.20900540594186887,0.22294646096005744,0.22388387626968184],"after":[89.10740248241069,0.6142005945617572,0.3781786556060188,0.7423595022645489,0.605976263114385,0.6376306475121479,0.6164443580663562,0.5371241533344379]}: expected 89.10740248241069 to be less than or equal to 0.6716516288090455
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by freeze stays still and runs its leg on from where it stood 3907ms
+   → {"before":[0.18259105618138552,0.2253675988621404,0.2119591062784347,0.21806870987605928],"after":[88.7324134306126,0.41619495988530364,0.6390154843246562,0.6484180151934997,0.6345523443383205,0.5455063442724009,0.6007260297099648,0.7281541616478032]}: expected 88.7324134306126 to be less than or equal to 0.6761027965864211
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by reduce stays still and runs its leg on from where it stood 3895ms
+   → {"before":[0.20173667108720683,0.20548145343028304,0.21417759579465565,0.21777427110727068],"after":[0,0,89.70338733775735,0.35516764899438036,0.7884613378343873,0.5983665291608653,0.6301663592051389,0.6239086485758814]}: expected 89.70338733775735 to be less than or equal to 0.6813388401633287
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion no-preference) 449ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion reduce) 442ms
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed 4296ms
+   → {"before":[0.22633649777546916,0.2013202882568138,0.21232715471345281,0.22110577540143167],"after":[1167.177555541958,0.017378981009880116,0.24610868229615554,0.3827260513243304]}: expected 1167.177555541958 to be less than or equal to 0.6790094933264075
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a running pin given a new seed anchors its drift where a load with that seed does 4176ms
+   → {"live":{"ready":true,"x":1280.1733316013108,"y":99.54232163016565,"index":0,"leg":1981.5999999940395,"armed":true,"anchorX":1400.6317538022995,"anchorY":70.55823527276516},"loaded":{"ready":true,"x":120.50462298095226,"y":142.72660695016384,"index":0,"leg":-1,"armed":true,"anchorX":120.50462298095226,"anchorY":142.72660695016384}}: expected 1282.1597969580318 to be less than 1
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg 2887ms
+   → {"before":[0.1799999999999856,0.1799999999999856,0.1799999999999856,0.1799999999999856],"after":[324.063465112009,0.36985765831996475,0.45132141466137204,0.38715992635969654]}: expected 324.063465112009 to be less than or equal to 0.5399999999999567
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pinned node's drift runs on through a re-render with equal objects 3252ms
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by pause stays still and runs its leg on from where it stood 3899ms
+   → {"before":[0.07024996990902055,0.07240193429766434,0.07455389841475624,0.07389587665829368],"after":[31.15481991238756,0.05843899950489027,0.1800095246267392,0.19238043034000832,0.27487994728306353,0.2101028210338272,0.22679421116445864,0.21927998543335347]}: expected 31.15481991238756 to be less than or equal to 0.2236616952442687
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by freeze stays still and runs its leg on from where it stood 3920ms
+   → {"before":[0.059148563771611436,0.0685918730789413,0.08415558322295859,0.07941120293783775],"after":[31.214165273379557,0.24060970429213638,0.17275863180794795,0.2013393996552342,0.2452478756740633,0.18157343983571964,0.24335908866437567,0.20686144208963406]}: expected 31.214165273379557 to be less than or equal to 0.2524667496688758
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by reduce stays still and runs its leg on from where it stood 3919ms
+   → {"before":[0.055789262667884844,0.0880089082285615,0.0747094623753077,0.07686142648411498],"after":[0,0,31.314092922042605,0.23878885858857798,0.22290090230422566,0.22348020427578413,0.1921192837366881,0.25626697024511336]}: expected 31.314092922042605 to be less than or equal to 0.2640267246856845
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion no-preference) 450ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion reduce) 442ms
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed 4302ms
+   → {"before":[0.06939077732937014,0.06707184724588483,0.08256620972841976,0.07488283138505208],"after":[319.03414870642604,0.10032171180264396,0.12423057052519389,0.12207860570207651]}: expected 319.03414870642604 to be less than or equal to 0.24769862918525926
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a running pin given a new seed anchors its drift where a load with that seed does 4184ms
+   → {"live":{"ready":true,"x":346.70950663354284,"y":99.54596773019392,"index":0,"leg":1992.300000011921,"armed":true,"anchorX":379.33776665478945,"anchorY":70.55823527276516},"loaded":{"ready":true,"x":32.636668724007905,"y":142.72660695016384,"index":0,"leg":-1,"armed":true,"anchorX":32.636668724007905,"anchorY":142.72660695016384}}: expected 354.1326378307661 to be less than 1
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg 2889ms
+   → {"before":[0.048750000000008675,0.048750000000008675,0.048750000000008675,0.048750000000008675],"after":[180.42510570469,0.15656829426858904,0.1343437724915533,0.14148423879229022]}: expected 180.42510570469 to be less than or equal to 0.14625000000002603
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pinned node's drift runs on through a re-render with equal objects 3242ms
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by pause stays still and runs its leg on from where it stood 3892ms
+   → {"before":[0.07933998111914718,0.07412000708012083,0.07455389841475624,0.07576888864709844],"after":[31.139012548360412,0.04456243719065016,0.18573664298805642,0.24182219419598883,0.19063111976634045,0.2777169546621264,0.2107605304061002,0.22196127229302048]}: expected 31.139012548360412 to be less than or equal to 0.23801994335744153
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by freeze stays still and runs its leg on from where it stood 3910ms
+   → {"before":[0.07022404238050556,0.07326112687731474,0.07455389868634119,0.07858074904608124],"after":[0,31.211353413258063,0.1772301514240735,0.23067283895282792,0.2284687068202049,0.19139160193802804,0.2456581825496005,0.21146665820050095]}: expected 31.211353413258063 to be less than or equal to 0.2357422471382437
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by reduce stays still and runs its leg on from where it stood 3906ms
+   → {"before":[0.0710832352084684,0.07240193429766434,0.06454956006089704,0.0876474882181859],"after":[0,0,31.31615523442272,0.22515501311496294,0.19325461689862578,0.26683905412607833,0.21073585263339295,0.22456384018147604]}: expected 31.31615523442272 to be less than or equal to 0.2629424646545577
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion no-preference) 450ms
+ ✓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion reduce) 449ms
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed 4301ms
+   → {"before":[0.07105699555137904,0.07237600675374135,0.07452797139839686,0.06173082720517926],"after":[319.0252273840087,0.0881071509940976,0.12574044412411978,0.12207860570207651]}: expected 319.0252273840087 to be less than or equal to 0.24515338181623197
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a running pin given a new seed anchors its drift where a load with that seed does 4201ms
+   → {"live":{"ready":true,"x":346.76141099209866,"y":99.49985464729554,"index":0,"leg":1994,"armed":true,"anchorX":379.33776665478945,"anchorY":70.55823527276516},"loaded":{"ready":true,"x":32.636668724007905,"y":142.72660695016384,"index":0,"leg":-1,"armed":true,"anchorX":32.636668724007905,"anchorY":142.72660695016384}}: expected 354.1326378307661 to be less than 1
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg 2904ms
+   → {"before":[0.048750000000008675,0.048750000000008675,0.048750000000008675,0.048750000000008675],"after":[180.43560131316931,0.13829627686335802,0.13388832649542973,0.14439621644425088]}: expected 180.43560131316931 to be less than or equal to 0.14625000000002603
+stdout | tests/r4-critic/reseed.browser.test.ts > at 1440 px > dark false > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+critic3-browser reseedPaused {"width":1440,"dark":false,"before":[0.06,0.07,0.07,0.07],"largestAfter":1262.34,"after":[1262.34,0.03,0.09,0.09]}
+
+ × tests/r4-critic/reseed.browser.test.ts > at 1440 px > dark false > paused mid-leg and given a new seed, resume() runs the pin on with no jump 4319ms
+   → {"width":1440,"dark":false,"before":[0.06,0.07,0.07,0.07],"largestAfter":1262.34,"after":[1262.34,0.03,0.09,0.09]}: expected 1262.3443233034263 to be less than or equal to 0.22946620962252817
+stdout | tests/r4-critic/reseed.browser.test.ts > at 1440 px > dark false > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+critic3-browser reseedAnchor {"width":1440,"dark":false,"liveAnchor":[1400.63,70.56],"loadAnchor":[120.5,142.73],"anchorGap":1282.16,"pinGap":1261.93}
+
+ × tests/r4-critic/reseed.browser.test.ts > at 1440 px > dark false > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it 4184ms
+   → {"width":1440,"dark":false,"liveAnchor":[1400.63,70.56],"loadAnchor":[120.5,142.73],"anchorGap":1282.16,"pinGap":1261.93}: expected 1282.1597969580318 to be less than 1
+stdout | tests/r4-critic/reseed.browser.test.ts > at 1440 px > dark true > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+critic3-browser reseedPaused {"width":1440,"dark":true,"before":[0.06,0.07,0.07,0.06],"largestAfter":1262.35,"after":[1262.35,0.03,0.09,0.08]}
+
+ × tests/r4-critic/reseed.browser.test.ts > at 1440 px > dark true > paused mid-leg and given a new seed, resume() runs the pin on with no jump 4304ms
+   → {"width":1440,"dark":true,"before":[0.06,0.07,0.07,0.06],"largestAfter":1262.35,"after":[1262.35,0.03,0.09,0.08]}: expected 1262.349796630854 to be less than or equal to 0.20752291664591865
+stdout | tests/r4-critic/reseed.browser.test.ts > at 1440 px > dark true > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+critic3-browser reseedAnchor {"width":1440,"dark":true,"liveAnchor":[1400.63,70.56],"loadAnchor":[120.5,142.73],"anchorGap":1282.16,"pinGap":1261.93}
+
+ × tests/r4-critic/reseed.browser.test.ts > at 1440 px > dark true > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it 4158ms
+   → {"width":1440,"dark":true,"liveAnchor":[1400.63,70.56],"loadAnchor":[120.5,142.73],"anchorGap":1282.16,"pinGap":1261.93}: expected 1282.1597969580318 to be less than 1
+stdout | tests/r4-critic/reseed.browser.test.ts > at 390 px > dark false > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+critic3-browser reseedPaused {"width":390,"dark":false,"before":[0.06,0.06,0.06,0.06],"largestAfter":343.8,"after":[343.8,0.03,0.08,0.07]}
+
+ × tests/r4-critic/reseed.browser.test.ts > at 390 px > dark false > paused mid-leg and given a new seed, resume() runs the pin on with no jump 4290ms
+   → {"width":390,"dark":false,"before":[0.06,0.06,0.06,0.06],"largestAfter":343.8,"after":[343.8,0.03,0.08,0.07]}: expected 343.80048737940314 to be less than or equal to 0.18598744901573655
+stdout | tests/r4-critic/reseed.browser.test.ts > at 390 px > dark false > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+critic3-browser reseedAnchor {"width":390,"dark":false,"liveAnchor":[379.34,70.56],"loadAnchor":[32.64,142.73],"anchorGap":354.13,"pinGap":343.61}
+
+ × tests/r4-critic/reseed.browser.test.ts > at 390 px > dark false > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it 4159ms
+   → {"width":390,"dark":false,"liveAnchor":[379.34,70.56],"loadAnchor":[32.64,142.73],"anchorGap":354.13,"pinGap":343.61}: expected 354.1326378307661 to be less than 1
+stdout | tests/r4-critic/reseed.browser.test.ts > at 390 px > dark true > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+critic3-browser reseedPaused {"width":390,"dark":true,"before":[0.05,0.06,0.05,0.08],"largestAfter":343.8,"after":[343.8,0.07,0.06,0.08]}
+
+ × tests/r4-critic/reseed.browser.test.ts > at 390 px > dark true > paused mid-leg and given a new seed, resume() runs the pin on with no jump 4293ms
+   → {"width":390,"dark":true,"before":[0.05,0.06,0.05,0.08],"largestAfter":343.8,"after":[343.8,0.07,0.06,0.08]}: expected 343.80221779564465 to be less than or equal to 0.2315848765022453
+stdout | tests/r4-critic/reseed.browser.test.ts > at 390 px > dark true > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+critic3-browser reseedAnchor {"width":390,"dark":true,"liveAnchor":[379.34,70.56],"loadAnchor":[32.64,142.73],"anchorGap":354.13,"pinGap":343.61}
+
+ × tests/r4-critic/reseed.browser.test.ts > at 390 px > dark true > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it 4167ms
+   → {"width":390,"dark":true,"liveAnchor":[379.34,70.56],"loadAnchor":[32.64,142.73],"anchorGap":354.13,"pinGap":343.61}: expected 354.1326378307661 to be less than 1
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 32 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/r4-critic/reseed.browser.test.ts > at 1440 px > dark false > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+AssertionError: {"width":1440,"dark":false,"before":[0.06,0.07,0.07,0.07],"largestAfter":1262.34,"after":[1262.34,0.03,0.09,0.09]}: expected 1262.3443233034263 to be less than or equal to 0.22946620962252817
+ ❯ tests/r4-critic/reseed.browser.test.ts:114:61
+    112|             const out = { width, dark, before: stepsOf(r.before).slice…
+    113|             console.log("critic3-browser reseedPaused", JSON.stringify…
+    114|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    115|         }, 30_000);
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/32]⎯
+
+ FAIL  tests/r4-critic/reseed.browser.test.ts > at 1440 px > dark false > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+AssertionError: {"width":1440,"dark":false,"liveAnchor":[1400.63,70.56],"loadAnchor":[120.5,142.73],"anchorGap":1282.16,"pinGap":1261.93}: expected 1282.1597969580318 to be less than 1
+ ❯ tests/r4-critic/reseed.browser.test.ts:139:46
+    137|             };
+    138|             console.log("critic3-browser reseedAnchor", JSON.stringify…
+    139|             expect(gap, JSON.stringify(out)).toBeLessThan(1);
+       |                                              ^
+    140|         }, 30_000);
+    141|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/32]⎯
+
+ FAIL  tests/r4-critic/reseed.browser.test.ts > at 1440 px > dark true > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+AssertionError: {"width":1440,"dark":true,"before":[0.06,0.07,0.07,0.06],"largestAfter":1262.35,"after":[1262.35,0.03,0.09,0.08]}: expected 1262.349796630854 to be less than or equal to 0.20752291664591865
+ ❯ tests/r4-critic/reseed.browser.test.ts:114:61
+    112|             const out = { width, dark, before: stepsOf(r.before).slice…
+    113|             console.log("critic3-browser reseedPaused", JSON.stringify…
+    114|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    115|         }, 30_000);
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/32]⎯
+
+ FAIL  tests/r4-critic/reseed.browser.test.ts > at 1440 px > dark true > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+AssertionError: {"width":1440,"dark":true,"liveAnchor":[1400.63,70.56],"loadAnchor":[120.5,142.73],"anchorGap":1282.16,"pinGap":1261.93}: expected 1282.1597969580318 to be less than 1
+ ❯ tests/r4-critic/reseed.browser.test.ts:139:46
+    137|             };
+    138|             console.log("critic3-browser reseedAnchor", JSON.stringify…
+    139|             expect(gap, JSON.stringify(out)).toBeLessThan(1);
+       |                                              ^
+    140|         }, 30_000);
+    141|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/32]⎯
+
+ FAIL  tests/r4-critic/reseed.browser.test.ts > at 390 px > dark false > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+AssertionError: {"width":390,"dark":false,"before":[0.06,0.06,0.06,0.06],"largestAfter":343.8,"after":[343.8,0.03,0.08,0.07]}: expected 343.80048737940314 to be less than or equal to 0.18598744901573655
+ ❯ tests/r4-critic/reseed.browser.test.ts:114:61
+    112|             const out = { width, dark, before: stepsOf(r.before).slice…
+    113|             console.log("critic3-browser reseedPaused", JSON.stringify…
+    114|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    115|         }, 30_000);
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/32]⎯
+
+ FAIL  tests/r4-critic/reseed.browser.test.ts > at 390 px > dark false > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+AssertionError: {"width":390,"dark":false,"liveAnchor":[379.34,70.56],"loadAnchor":[32.64,142.73],"anchorGap":354.13,"pinGap":343.61}: expected 354.1326378307661 to be less than 1
+ ❯ tests/r4-critic/reseed.browser.test.ts:139:46
+    137|             };
+    138|             console.log("critic3-browser reseedAnchor", JSON.stringify…
+    139|             expect(gap, JSON.stringify(out)).toBeLessThan(1);
+       |                                              ^
+    140|         }, 30_000);
+    141|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/32]⎯
+
+ FAIL  tests/r4-critic/reseed.browser.test.ts > at 390 px > dark true > paused mid-leg and given a new seed, resume() runs the pin on with no jump
+AssertionError: {"width":390,"dark":true,"before":[0.05,0.06,0.05,0.08],"largestAfter":343.8,"after":[343.8,0.07,0.06,0.08]}: expected 343.80221779564465 to be less than or equal to 0.2315848765022453
+ ❯ tests/r4-critic/reseed.browser.test.ts:114:61
+    112|             const out = { width, dark, before: stepsOf(r.before).slice…
+    113|             console.log("critic3-browser reseedPaused", JSON.stringify…
+    114|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    115|         }, 30_000);
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/32]⎯
+
+ FAIL  tests/r4-critic/reseed.browser.test.ts > at 390 px > dark true > running and given a new seed, the pin's drift is anchored where a load with that seed anchors it
+AssertionError: {"width":390,"dark":true,"liveAnchor":[379.34,70.56],"loadAnchor":[32.64,142.73],"anchorGap":354.13,"pinGap":343.61}: expected 354.1326378307661 to be less than 1
+ ❯ tests/r4-critic/reseed.browser.test.ts:139:46
+    137|             };
+    138|             console.log("critic3-browser reseedAnchor", JSON.stringify…
+    139|             expect(gap, JSON.stringify(out)).toBeLessThan(1);
+       |                                              ^
+    140|         }, 30_000);
+    141|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by pause stays still and runs its leg on from where it stood
+AssertionError: {"before":[0.2064636545930907,0.20548145343028304,0.2141775950236123,0.21777427187831405],"after":[88.51427909204955,0.613654730400237,0.6393063756385026,0.6487160014181746,0.6348467808397944,0.6287371787386624,0.6226275743472947,0.6239086463733653]}: expected 88.51427909204955 to be less than or equal to 0.6750013134520165
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:191:55
+    189|                 expect(travel(held), "the pin holds still while held")…
+    190|                 expect(moving, "the pin moves again once let go").toBe…
+    191|                 expect(Math.max(...firstThree), note).toBeLessThanOrEq…
+       |                                                       ^
+    192|             },
+    193|             30_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by freeze stays still and runs its leg on from where it stood
+AssertionError: {"before":[0.21227970678689526,0.20398753159945132,0.1762681606029335,0.2576090875165833],"after":[0,88.58226695461249,0.5971111725990378,0.6540052568225756,0.5171608485166654,0.650370445285838,0.7719865161040679,0.48713873776421907]}: expected 88.58226695461249 to be less than or equal to 0.7728272625497499
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:191:55
+    189|                 expect(travel(held), "the pin holds still while held")…
+    190|                 expect(moving, "the pin moves again once let go").toBe…
+    191|                 expect(Math.max(...firstThree), note).toBeLessThanOrEq…
+       |                                                       ^
+    192|             },
+    193|             30_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by reduce stays still and runs its leg on from where it stood
+AssertionError: {"before":[0.18718855827265107,0.2176647434475006,0.17289940954620778,0.21924336152522045],"after":[0,0,88.88801012701857,0.6471396015782823,0.6487159991277179,0.6348467831302512,0.6287371787386624,0.6226275721225573]}: expected 88.88801012701857 to be less than or equal to 0.6577300845756613
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:191:55
+    189|                 expect(travel(held), "the pin holds still while held")…
+    190|                 expect(moving, "the pin moves again once let go").toBe…
+    191|                 expect(Math.max(...firstThree), note).toBeLessThanOrEq…
+       |                                                       ^
+    192|             },
+    193|             30_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed
+AssertionError: {"before":[0.22802819022749274,0.16063097955062702,0.24150851922809638,0.22553122597558653],"after":[1167.2458559339404,0.10006173341353763,0.27167962326137257,0.29773789817393226]}: expected 1167.2458559339404 to be less than or equal to 0.7245255576842892
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:240:46
+    238|             expect(largest, "the pin moves on its leg before the pause…
+    239|             expect(Math.hypot(shown.x - last.x, shown.y - last.y), "th…
+    240|             expect(Math.max(...after), note).toBeLessThanOrEqual(3 * l…
+       |                                              ^
+    241|         }, 30_000);
+    242|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a running pin given a new seed anchors its drift where a load with that seed does
+AssertionError: {"live":{"ready":true,"x":1280.3809387952663,"y":99.49236825431964,"index":0,"leg":1971.2999999821186,"armed":true,"anchorX":1400.6317538022995,"anchorY":70.55823527276516},"loaded":{"ready":true,"x":120.50462298095226,"y":142.72660695016384,"index":0,"leg":-1,"armed":true,"anchorX":120.50462298095226,"anchorY":142.72660695016384}}: expected 1282.1597969580318 to be less than 1
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:264:59
+    262|             );
+    263|             const gap = Math.hypot(live.anchorX - loaded.anchorX, live…
+    264|             expect(gap, JSON.stringify({ live, loaded })).toBeLessThan…
+       |                                                           ^
+    265|         }, 30_000);
+    266|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg
+AssertionError: {"before":[0.1799999999999856,0.1799999999999856,0.1799999999999856,0.1799999999999856],"after":[324.23061703864994,0.39263453656693537,0.3943102659049244,0.3957625041586705]}: expected 324.23061703864994 to be less than or equal to 0.5399999999999567
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:289:46
+    287|             const note = JSON.stringify({ before: stepsOf(before).slic…
+    288|             expect(largest, "node 7 drifts before it is pinned").toBeG…
+    289|             expect(Math.max(...after), note).toBeLessThanOrEqual(3 * l…
+       |                                              ^
+    290|             expect(end.index).toBe(7);
+    291|             expect(Math.hypot(end.anchorX - reads.at.x, end.anchorY - …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by pause stays still and runs its leg on from where it stood
+AssertionError: {"before":[0.20548145343028304,0.20900540594186887,0.22294646096005744,0.22388387626968184],"after":[89.10740248241069,0.6142005945617572,0.3781786556060188,0.7423595022645489,0.605976263114385,0.6376306475121479,0.6164443580663562,0.5371241533344379]}: expected 89.10740248241069 to be less than or equal to 0.6716516288090455
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:191:55
+    189|                 expect(travel(held), "the pin holds still while held")…
+    190|                 expect(moving, "the pin moves again once let go").toBe…
+    191|                 expect(Math.max(...firstThree), note).toBeLessThanOrEq…
+       |                                                       ^
+    192|             },
+    193|             30_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by freeze stays still and runs its leg on from where it stood
+AssertionError: {"before":[0.18259105618138552,0.2253675988621404,0.2119591062784347,0.21806870987605928],"after":[88.7324134306126,0.41619495988530364,0.6390154843246562,0.6484180151934997,0.6345523443383205,0.5455063442724009,0.6007260297099648,0.7281541616478032]}: expected 88.7324134306126 to be less than or equal to 0.6761027965864211
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:191:55
+    189|                 expect(travel(held), "the pin holds still while held")…
+    190|                 expect(moving, "the pin moves again once let go").toBe…
+    191|                 expect(Math.max(...firstThree), note).toBeLessThanOrEq…
+       |                                                       ^
+    192|             },
+    193|             30_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by reduce stays still and runs its leg on from where it stood
+AssertionError: {"before":[0.20173667108720683,0.20548145343028304,0.21417759579465565,0.21777427110727068],"after":[0,0,89.70338733775735,0.35516764899438036,0.7884613378343873,0.5983665291608653,0.6301663592051389,0.6239086485758814]}: expected 89.70338733775735 to be less than or equal to 0.6813388401633287
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:191:55
+    189|                 expect(travel(held), "the pin holds still while held")…
+    190|                 expect(moving, "the pin moves again once let go").toBe…
+    191|                 expect(Math.max(...firstThree), note).toBeLessThanOrEq…
+       |                                                       ^
+    192|             },
+    193|             30_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed
+AssertionError: {"before":[0.22633649777546916,0.2013202882568138,0.21232715471345281,0.22110577540143167],"after":[1167.177555541958,0.017378981009880116,0.24610868229615554,0.3827260513243304]}: expected 1167.177555541958 to be less than or equal to 0.6790094933264075
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:240:46
+    238|             expect(largest, "the pin moves on its leg before the pause…
+    239|             expect(Math.hypot(shown.x - last.x, shown.y - last.y), "th…
+    240|             expect(Math.max(...after), note).toBeLessThanOrEqual(3 * l…
+       |                                              ^
+    241|         }, 30_000);
+    242|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a running pin given a new seed anchors its drift where a load with that seed does
+AssertionError: {"live":{"ready":true,"x":1280.1733316013108,"y":99.54232163016565,"index":0,"leg":1981.5999999940395,"armed":true,"anchorX":1400.6317538022995,"anchorY":70.55823527276516},"loaded":{"ready":true,"x":120.50462298095226,"y":142.72660695016384,"index":0,"leg":-1,"armed":true,"anchorX":120.50462298095226,"anchorY":142.72660695016384}}: expected 1282.1597969580318 to be less than 1
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:264:59
+    262|             );
+    263|             const gap = Math.hypot(live.anchorX - loaded.anchorX, live…
+    264|             expect(gap, JSON.stringify({ live, loaded })).toBeLessThan…
+       |                                                           ^
+    265|         }, 30_000);
+    266|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg
+AssertionError: {"before":[0.1799999999999856,0.1799999999999856,0.1799999999999856,0.1799999999999856],"after":[324.063465112009,0.36985765831996475,0.45132141466137204,0.38715992635969654]}: expected 324.063465112009 to be less than or equal to 0.5399999999999567
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:289:46
+    287|             const note = JSON.stringify({ before: stepsOf(before).slic…
+    288|             expect(largest, "node 7 drifts before it is pinned").toBeG…
+    289|             expect(Math.max(...after), note).toBeLessThanOrEqual(3 * l…
+       |                                              ^
+    290|             expect(end.index).toBe(7);
+    291|             expect(Math.hypot(end.anchorX - reads.at.x, end.anchorY - …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by pause stays still and runs its leg on from where it stood
+AssertionError: {"before":[0.07024996990902055,0.07240193429766434,0.07455389841475624,0.07389587665829368],"after":[31.15481991238756,0.05843899950489027,0.1800095246267392,0.19238043034000832,0.27487994728306353,0.2101028210338272,0.22679421116445864,0.21927998543335347]}: expected 31.15481991238756 to be less than or equal to 0.2236616952442687
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:191:55
+    189|                 expect(travel(held), "the pin holds still while held")…
+    190|                 expect(moving, "the pin moves again once let go").toBe…
+    191|                 expect(Math.max(...firstThree), note).toBeLessThanOrEq…
+       |                                                       ^
+    192|             },
+    193|             30_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by freeze stays still and runs its leg on from where it stood
+AssertionError: {"before":[0.059148563771611436,0.0685918730789413,0.08415558322295859,0.07941120293783775],"after":[31.214165273379557,0.24060970429213638,0.17275863180794795,0.2013393996552342,0.2452478756740633,0.18157343983571964,0.24335908866437567,0.20686144208963406]}: expected 31.214165273379557 to be less than or equal to 0.2524667496688758
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:191:55
+    189|                 expect(travel(held), "the pin holds still while held")…
+    190|                 expect(moving, "the pin moves again once let go").toBe…
+    191|                 expect(Math.max(...firstThree), note).toBeLessThanOrEq…
+       |                                                       ^
+    192|             },
+    193|             30_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by reduce stays still and runs its leg on from where it stood
+AssertionError: {"before":[0.055789262667884844,0.0880089082285615,0.0747094623753077,0.07686142648411498],"after":[0,0,31.314092922042605,0.23878885858857798,0.22290090230422566,0.22348020427578413,0.1921192837366881,0.25626697024511336]}: expected 31.314092922042605 to be less than or equal to 0.2640267246856845
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:191:55
+    189|                 expect(travel(held), "the pin holds still while held")…
+    190|                 expect(moving, "the pin moves again once let go").toBe…
+    191|                 expect(Math.max(...firstThree), note).toBeLessThanOrEq…
+       |                                                       ^
+    192|             },
+    193|             30_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed
+AssertionError: {"before":[0.06939077732937014,0.06707184724588483,0.08256620972841976,0.07488283138505208],"after":[319.03414870642604,0.10032171180264396,0.12423057052519389,0.12207860570207651]}: expected 319.03414870642604 to be less than or equal to 0.24769862918525926
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:240:46
+    238|             expect(largest, "the pin moves on its leg before the pause…
+    239|             expect(Math.hypot(shown.x - last.x, shown.y - last.y), "th…
+    240|             expect(Math.max(...after), note).toBeLessThanOrEqual(3 * l…
+       |                                              ^
+    241|         }, 30_000);
+    242|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a running pin given a new seed anchors its drift where a load with that seed does
+AssertionError: {"live":{"ready":true,"x":346.70950663354284,"y":99.54596773019392,"index":0,"leg":1992.300000011921,"armed":true,"anchorX":379.33776665478945,"anchorY":70.55823527276516},"loaded":{"ready":true,"x":32.636668724007905,"y":142.72660695016384,"index":0,"leg":-1,"armed":true,"anchorX":32.636668724007905,"anchorY":142.72660695016384}}: expected 354.1326378307661 to be less than 1
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:264:59
+    262|             );
+    263|             const gap = Math.hypot(live.anchorX - loaded.anchorX, live…
+    264|             expect(gap, JSON.stringify({ live, loaded })).toBeLessThan…
+       |                                                           ^
+    265|         }, 30_000);
+    266|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg
+AssertionError: {"before":[0.048750000000008675,0.048750000000008675,0.048750000000008675,0.048750000000008675],"after":[180.42510570469,0.15656829426858904,0.1343437724915533,0.14148423879229022]}: expected 180.42510570469 to be less than or equal to 0.14625000000002603
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:289:46
+    287|             const note = JSON.stringify({ before: stepsOf(before).slic…
+    288|             expect(largest, "node 7 drifts before it is pinned").toBeG…
+    289|             expect(Math.max(...after), note).toBeLessThanOrEqual(3 * l…
+       |                                              ^
+    290|             expect(end.index).toBe(7);
+    291|             expect(Math.hypot(end.anchorX - reads.at.x, end.anchorY - …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by pause stays still and runs its leg on from where it stood
+AssertionError: {"before":[0.07933998111914718,0.07412000708012083,0.07455389841475624,0.07576888864709844],"after":[31.139012548360412,0.04456243719065016,0.18573664298805642,0.24182219419598883,0.19063111976634045,0.2777169546621264,0.2107605304061002,0.22196127229302048]}: expected 31.139012548360412 to be less than or equal to 0.23801994335744153
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:191:55
+    189|                 expect(travel(held), "the pin holds still while held")…
+    190|                 expect(moving, "the pin moves again once let go").toBe…
+    191|                 expect(Math.max(...firstThree), note).toBeLessThanOrEq…
+       |                                                       ^
+    192|             },
+    193|             30_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by freeze stays still and runs its leg on from where it stood
+AssertionError: {"before":[0.07022404238050556,0.07326112687731474,0.07455389868634119,0.07858074904608124],"after":[0,31.211353413258063,0.1772301514240735,0.23067283895282792,0.2284687068202049,0.19139160193802804,0.2456581825496005,0.21146665820050095]}: expected 31.211353413258063 to be less than or equal to 0.2357422471382437
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:191:55
+    189|                 expect(travel(held), "the pin holds still while held")…
+    190|                 expect(moving, "the pin moves again once let go").toBe…
+    191|                 expect(Math.max(...firstThree), note).toBeLessThanOrEq…
+       |                                                       ^
+    192|             },
+    193|             30_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by reduce stays still and runs its leg on from where it stood
+AssertionError: {"before":[0.0710832352084684,0.07240193429766434,0.06454956006089704,0.0876474882181859],"after":[0,0,31.31615523442272,0.22515501311496294,0.19325461689862578,0.26683905412607833,0.21073585263339295,0.22456384018147604]}: expected 31.31615523442272 to be less than or equal to 0.2629424646545577
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:191:55
+    189|                 expect(travel(held), "the pin holds still while held")…
+    190|                 expect(moving, "the pin moves again once let go").toBe…
+    191|                 expect(Math.max(...firstThree), note).toBeLessThanOrEq…
+       |                                                       ^
+    192|             },
+    193|             30_000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed
+AssertionError: {"before":[0.07105699555137904,0.07237600675374135,0.07452797139839686,0.06173082720517926],"after":[319.0252273840087,0.0881071509940976,0.12574044412411978,0.12207860570207651]}: expected 319.0252273840087 to be less than or equal to 0.24515338181623197
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:240:46
+    238|             expect(largest, "the pin moves on its leg before the pause…
+    239|             expect(Math.hypot(shown.x - last.x, shown.y - last.y), "th…
+    240|             expect(Math.max(...after), note).toBeLessThanOrEqual(3 * l…
+       |                                              ^
+    241|         }, 30_000);
+    242|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a running pin given a new seed anchors its drift where a load with that seed does
+AssertionError: {"live":{"ready":true,"x":346.76141099209866,"y":99.49985464729554,"index":0,"leg":1994,"armed":true,"anchorX":379.33776665478945,"anchorY":70.55823527276516},"loaded":{"ready":true,"x":32.636668724007905,"y":142.72660695016384,"index":0,"leg":-1,"armed":true,"anchorX":32.636668724007905,"anchorY":142.72660695016384}}: expected 354.1326378307661 to be less than 1
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:264:59
+    262|             );
+    263|             const gap = Math.hypot(live.anchorX - loaded.anchorX, live…
+    264|             expect(gap, JSON.stringify({ live, loaded })).toBeLessThan…
+       |                                                           ^
+    265|         }, 30_000);
+    266|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/32]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg
+AssertionError: {"before":[0.048750000000008675,0.048750000000008675,0.048750000000008675,0.048750000000008675],"after":[180.43560131316931,0.13829627686335802,0.13388832649542973,0.14439621644425088]}: expected 180.43560131316931 to be less than or equal to 0.14625000000002603
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:289:46
+    287|             const note = JSON.stringify({ before: stepsOf(before).slic…
+    288|             expect(largest, "node 7 drifts before it is pinned").toBeG…
+    289|             expect(Math.max(...after), note).toBeLessThanOrEqual(3 * l…
+       |                                              ^
+    290|             expect(end.index).toBe(7);
+    291|             expect(Math.hypot(end.anchorX - reads.at.x, end.anchorY - …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/32]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  32 failed | 12 passed (44)
+   Start at  15:36:59
+   Duration  144.90s (transform 40ms, setup 98ms, import 538ms, tests 143.57s, environment 430ms)
+
