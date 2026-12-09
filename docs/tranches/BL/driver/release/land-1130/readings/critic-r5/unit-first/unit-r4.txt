@@ -1,0 +1,361 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r5
+
+stdout | tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned true, running), against a load
+critic5 dip0 {"pinned":true,"paused":false,"dipped":{"index":-1,"nodes":0},"live":{"index":-1,"nodes":10,"anchor":{"x":778.1287521123886,"y":88.19779409095645}},"loaded":{"index":0,"nodes":10,"anchor":{"x":778.1287521123886,"y":88.19779409095645}},"largestAfter":0.1}
+
+stdout | tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned 0, running), against a load
+critic5 dip0 {"pinned":0,"paused":false,"dipped":{"index":-1,"nodes":0},"live":{"index":-1,"nodes":10,"anchor":{"x":778.1287521123886,"y":88.19779409095645}},"loaded":{"index":0,"nodes":10,"anchor":{"x":778.1287521123886,"y":88.19779409095645}},"largestAfter":0.1}
+
+stdout | tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned true, paused through the dip), against a load
+critic5 dip0 {"pinned":true,"paused":true,"dipped":{"index":-1,"nodes":0},"live":{"index":-1,"nodes":10,"anchor":{"x":778.1287521123886,"y":88.19779409095645}},"loaded":{"index":0,"nodes":10,"anchor":{"x":778.1287521123886,"y":88.19779409095645}},"largestAfter":0.1}
+
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node's drift runs on through a re-render with equal objects, its anchor and leg kept 42ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > new drift numbers ride the running drift, its anchor kept 6ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a new leg length mid-leg keeps the pinned node where its leg stands, at the new pace 7ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node held by pause() stays still and resume() runs its leg on from there 7ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node held by a freeze runs its leg on from there when the freeze thaws 12ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a long frame moves a pinned node's leg on by one 30 Hz frame at most 6ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pin set by pinNode stays through a re-render with equal objects, and a new pinned moves it 4ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a seeded field replaced by a live change of count is the field a load with that count shows 7ms
+stdout | tests/critic5/critic5.test.ts > toggle: pinned true -> false -> true -> false -> true mid-leg (running)
+critic5 toggle {"paused":false,"before":[0.34,0.35,0.35,0.36,0.37],"largestThrough":0.1,"tail":[0,0,0,0],"index":0,"leg":-1,"anchorGap":0}
+
+ × tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned true, running), against a load 50ms
+   → expected { index: -1, nodes: +0 } to deeply equal { index: +0, nodes: +0 }
+ × tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned 0, running), against a load 24ms
+   → expected { index: -1, nodes: +0 } to deeply equal { index: +0, nodes: +0 }
+ × tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned true, paused through the dip), against a load 20ms
+   → expected { index: -1, nodes: +0 } to deeply equal { index: +0, nodes: +0 }
+stdout | tests/critic5/critic5.test.ts > toggle: pinned true -> false -> true -> false -> true mid-leg (paused)
+critic5 toggle {"paused":true,"before":[0.34,0.35,0.35,0.36,0.37],"largestThrough":0,"tail":[0,0,0,0],"index":0,"leg":-1,"anchorGap":0}
+
+stdout | tests/critic5/critic5.test.ts > pinNodeNew: pinNode(7) mid-leg (running)
+critic5 pinNodeNew {"paused":false,"free":[0.1,0.1,0.1,0.1],"after":[0,0,0,0,0,0],"largestAfter":0,"index":7,"leg":-1,"anchorGap":0}
+
+stdout | tests/critic5/critic5.test.ts > pinNodeNew: pinNode(7) mid-leg (paused)
+critic5 pinNodeNew {"paused":true,"free":[],"after":[0,0,0,0,0,0],"largestAfter":0,"index":7,"leg":-1,"anchorGap":0}
+
+stdout | tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (running)
+critic5 pinNodeSameRest {"paused":false,"before":{"nextAt":6612.553946003318,"anchorX":778.1287521123886,"anchorY":88.19779409095645},"after":{"nextAt":6880.436351619661,"anchorX":767.3834972977638,"anchorY":133.73633773252368},"largestStep":0.68,"legStarted":true}
+
+stdout | tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (paused)
+critic5 pinNodeSameRest {"paused":true,"before":{"nextAt":6612.553946003318,"anchorX":778.1287521123886,"anchorY":88.19779409095645},"after":{"nextAt":-1,"anchorX":778.1287521123886,"anchorY":88.19779409095645},"largestStep":0.68,"legStarted":true}
+
+stdout | tests/critic5/critic5.test.ts > dipNamed: during a dip below the pin, the pin named again by pinNode, then the count back, against a load
+critic5 dipNamed {"how":"pinNode","dipped":{"index":5,"nodes":3},"live":{"index":5,"nodes":10,"anchor":{"x":474.288441427052,"y":161.39330379664898}},"loaded":{"index":5,"nodes":10,"anchor":{"x":474.288441427052,"y":161.39330379664898}}}
+
+stdout | tests/critic5/critic5.test.ts > dipNamed: during a dip below the pin, the pin named again by pinned, then the count back, against a load
+critic5 dipNamed {"how":"pinned","dipped":{"index":5,"nodes":3},"live":{"index":5,"nodes":10,"anchor":{"x":474.288441427052,"y":161.39330379664898}},"loaded":{"index":5,"nodes":10,"anchor":{"x":474.288441427052,"y":161.39330379664898}}}
+
+ ✓ tests/critic5/critic5.test.ts > toggle: pinned true -> false -> true -> false -> true mid-leg (running) 11ms
+ ✓ tests/critic5/critic5.test.ts > toggle: pinned true -> false -> true -> false -> true mid-leg (paused) 7ms
+ ✓ tests/critic5/critic5.test.ts > pinNodeNew: pinNode(7) mid-leg (running) 7ms
+ ✓ tests/critic5/critic5.test.ts > pinNodeNew: pinNode(7) mid-leg (paused) 6ms
+ × tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (running) 15ms
+   → expected { nextAt: 6880.436351619661, …(2) } to deeply equal { nextAt: 6612.553946003318, …(2) }
+ × tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (paused) 13ms
+   → expected { nextAt: -1, …(2) } to deeply equal { nextAt: 6612.553946003318, …(2) }
+ ✓ tests/critic5/critic5.test.ts > dipNamed: during a dip below the pin, the pin named again by pinNode, then the count back, against a load 8ms
+ ✓ tests/critic5/critic5.test.ts > dipNamed: during a dip below the pin, the pin named again by pinned, then the count back, against a load 9ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg 11ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned field paused mid-leg and given a new seed runs on from the new pin with no jump 11ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a running pinned field given a new seed anchors its drift where a load with that seed does 9ms
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > a count that drops below the pin and comes back pins the node a load pins (pinned 5, count 10 -> 3 -> 10) 13ms
+   → expected { index: -1, nodes: 10, …(2) } to deeply equal { index: 5, nodes: 10, …(2) }
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > a count that drops below the pin and comes back pins the node a load pins (pinned true, count 24 -> 0 -> 24) 10ms
+   → expected { index: -1, nodes: 24, …(2) } to deeply equal { index: +0, nodes: 24, …(2) }
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode, mid-leg, with the node already pinned is not a new pin: its leg runs on 8ms
+   → before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(12) ] to have a length of +0 but got 12
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > pinned, mid-leg, naming the same node (true, then 0) is not a new pin: its leg runs on 9ms
+   → before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(12) ] to have a length of +0 but got 12
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode, paused mid-leg, with the node already pinned is not a new pin: its leg runs on 9ms
+   → before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(11) ] to have a length of +0 but got 11
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > pinned, paused mid-leg, naming the same node is not a new pin: its leg runs on 7ms
+   → before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(11) ] to have a length of +0 but got 11
+stdout | tests/critic5/critic4.test.ts > a count change while pinned (pinned 5, count 10 -> 3 -> 10): the pin against a load with the final props
+critic4 countDip {"props":{"pinned":5,"count":10},"low":3,"first":5,"dipped":-1,"liveIndex":-1,"liveNodes":10,"liveArmed":false,"freshIndex":5,"freshArmed":true}
+
+stdout | tests/critic5/critic4.test.ts > a count change while pinned (pinned true, count 24 -> 0 -> 24): the pin against a load with the final props
+critic4 countDip {"props":{"pinned":true,"count":24},"low":0,"first":0,"dipped":-1,"liveIndex":-1,"liveNodes":24,"liveArmed":false,"freshIndex":0,"freshArmed":true}
+
+stdout | tests/critic5/critic4.test.ts > pinNode to the node already pinned, mid-leg: the pin's steps before and after
+critic4 pinNodeSame {"before":[0.59,0.59,0.6,0.61,0.62],"after":[0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":12}
+
+stdout | tests/critic5/critic4.test.ts > a seed change while frozen, then thawed: the pin's steps after
+critic4 reseedFrozen {"before":[0.34,0.35,0.35,0.36,0.37],"heldMove":0,"moved":713.97,"after":[0,0,0,0,0,0],"largestAfter":0,"anchorGap":0}
+
+stdout | tests/critic5/critic4.test.ts > a seed change during a hidden-tab park: the new field's anchor against a load
+critic4 reseedHidden {"before":[0.34,0.35,0.35,0.36,0.37],"parkedIndex":0,"firstAfterReturn":[0.4,0.4,0.41],"replacedAt":34,"largestBeforeReplace":0.62,"largestAfterReplace":0.2,"anchorGap":0}
+
+ × tests/critic5/critic4.test.ts > a count change while pinned (pinned 5, count 10 -> 3 -> 10): the pin against a load with the final props 38ms
+   → expected -1 to be 5 // Object.is equality
+ × tests/critic5/critic4.test.ts > a count change while pinned (pinned true, count 24 -> 0 -> 24): the pin against a load with the final props 20ms
+   → expected -1 to be +0 // Object.is equality
+ × tests/critic5/critic4.test.ts > pinNode to the node already pinned, mid-leg: the pin's steps before and after 6ms
+   → expected 12 to be less than or equal to 1
+ ✓ tests/critic5/critic4.test.ts > a seed change while frozen, then thawed: the pin's steps after 10ms
+ ✓ tests/critic5/critic4.test.ts > a seed change during a hidden-tab park: the new field's anchor against a load 13ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic5/critic4.test.ts > a count change while pinned (pinned 5, count 10 -> 3 -> 10): the pin against a load with the final props
+AssertionError: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/critic5/critic4.test.ts:114:23
+    112|     fresh.unmount();
+    113|     console.log("critic4 countDip", JSON.stringify({ props, low, first…
+    114|     expect(liveIndex).toBe(freshIndex);
+       |                       ^
+    115| });
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  tests/critic5/critic4.test.ts > a count change while pinned (pinned true, count 24 -> 0 -> 24): the pin against a load with the final props
+AssertionError: expected -1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ -1
+
+ ❯ tests/critic5/critic4.test.ts:114:23
+    112|     fresh.unmount();
+    113|     console.log("critic4 countDip", JSON.stringify({ props, low, first…
+    114|     expect(liveIndex).toBe(freshIndex);
+       |                       ^
+    115| });
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  tests/critic5/critic4.test.ts > pinNode to the node already pinned, mid-leg: the pin's steps before and after
+AssertionError: expected 12 to be less than or equal to 1
+ ❯ tests/critic5/critic4.test.ts:130:19
+    128|     console.log("critic4 pinNodeSame", JSON.stringify({ before: steps.…
+    129|     w.unmount();
+    130|     expect(still).toBeLessThanOrEqual(1);
+       |                   ^
+    131| });
+    132|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned true, running), against a load
+ FAIL  tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned 0, running), against a load
+ FAIL  tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned true, paused through the dip), against a load
+AssertionError: expected { index: -1, nodes: +0 } to deeply equal { index: +0, nodes: +0 }
+
+- Expected
++ Received
+
+  {
+-   "index": 0,
++   "index": -1,
+    "nodes": 0,
+  }
+
+ ❯ tests/critic5/critic5.test.ts:134:20
+    132|     const loaded = loadRead({ count: 10, pinned });
+    133|     console.log("critic5 dip0", JSON.stringify({ pinned, paused, dippe…
+    134|     expect(dipped).toEqual({ index: 0, nodes: 0 });
+       |                    ^
+    135|     expect(live).toEqual(loaded);
+    136|     expect(Math.max(...after)).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (running)
+AssertionError: expected { nextAt: 6880.436351619661, …(2) } to deeply equal { nextAt: 6612.553946003318, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "anchorX": 778.1287521123886,
+-   "anchorY": 88.19779409095645,
+-   "nextAt": 6612.553946003318,
++   "anchorX": 767.3834972977638,
++   "anchorY": 133.73633773252368,
++   "nextAt": 6880.436351619661,
+  }
+
+ ❯ tests/critic5/critic5.test.ts:226:19
+    224|     expect(Math.max(...steps)).toBeLessThan(5);
+    225|     expect(legStarted).toBe(true);
+    226|     expect(after).toEqual(before);
+       |                   ^
+    227| });
+    228|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (paused)
+AssertionError: expected { nextAt: -1, …(2) } to deeply equal { nextAt: 6612.553946003318, …(2) }
+
+- Expected
++ Received
+
+  {
+    "anchorX": 778.1287521123886,
+    "anchorY": 88.19779409095645,
+-   "nextAt": 6612.553946003318,
++   "nextAt": -1,
+  }
+
+ ❯ tests/critic5/critic5.test.ts:226:19
+    224|     expect(Math.max(...steps)).toBeLessThan(5);
+    225|     expect(legStarted).toBe(true);
+    226|     expect(after).toEqual(before);
+       |                   ^
+    227| });
+    228|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > a count that drops below the pin and comes back pins the node a load pins (pinned 5, count 10 -> 3 -> 10)
+AssertionError: expected { index: -1, nodes: 10, …(2) } to deeply equal { index: 5, nodes: 10, …(2) }
+
+- Expected
++ Received
+
+  {
+    "anchor": {
+      "x": 474.288441427052,
+      "y": 161.39330379664898,
+    },
+-   "armed": true,
+-   "index": 5,
++   "armed": false,
++   "index": -1,
+    "nodes": 10,
+  }
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:372:22
+    370|     fresh.unmount();
+    371|     expect(loaded.armed).toBe(true);
+    372|     expect(replaced).toEqual(loaded);
+       |                      ^
+    373| });
+    374|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > a count that drops below the pin and comes back pins the node a load pins (pinned true, count 24 -> 0 -> 24)
+AssertionError: expected { index: -1, nodes: 24, …(2) } to deeply equal { index: +0, nodes: 24, …(2) }
+
+- Expected
++ Received
+
+  {
+    "anchor": {
+      "x": 778.1287521123886,
+      "y": 88.19779409095645,
+    },
+-   "armed": true,
+-   "index": 0,
++   "armed": false,
++   "index": -1,
+    "nodes": 24,
+  }
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:372:22
+    370|     fresh.unmount();
+    371|     expect(loaded.armed).toBe(true);
+    372|     expect(replaced).toEqual(loaded);
+       |                      ^
+    373| });
+    374|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode, mid-leg, with the node already pinned is not a new pin: its leg runs on
+AssertionError: before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(12) ] to have a length of +0 but got 12
+
+- Expected
++ Received
+
+- 0
++ 12
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:397:68
+    395|     expect(vm.field.pinnedIndex).toBe(0);
+    396|     // A resume's first frame steps nothing; every frame after it move…
+    397|     expect(after.slice(held ? 1 : 0).filter((s) => s === 0), note).toH…
+       |                                                                    ^
+    398|     expect(Math.max(...after), note).toBeLessThanOrEqual(Math.max(...s…
+    399|     expect(drift.legStart).toBe(leg);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > pinned, mid-leg, naming the same node (true, then 0) is not a new pin: its leg runs on
+AssertionError: before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(12) ] to have a length of +0 but got 12
+
+- Expected
++ Received
+
+- 0
++ 12
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:397:68
+    395|     expect(vm.field.pinnedIndex).toBe(0);
+    396|     // A resume's first frame steps nothing; every frame after it move…
+    397|     expect(after.slice(held ? 1 : 0).filter((s) => s === 0), note).toH…
+       |                                                                    ^
+    398|     expect(Math.max(...after), note).toBeLessThanOrEqual(Math.max(...s…
+    399|     expect(drift.legStart).toBe(leg);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode, paused mid-leg, with the node already pinned is not a new pin: its leg runs on
+AssertionError: before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(11) ] to have a length of +0 but got 11
+
+- Expected
++ Received
+
+- 0
++ 11
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:397:68
+    395|     expect(vm.field.pinnedIndex).toBe(0);
+    396|     // A resume's first frame steps nothing; every frame after it move…
+    397|     expect(after.slice(held ? 1 : 0).filter((s) => s === 0), note).toH…
+       |                                                                    ^
+    398|     expect(Math.max(...after), note).toBeLessThanOrEqual(Math.max(...s…
+    399|     expect(drift.legStart).toBe(leg);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > pinned, paused mid-leg, naming the same node is not a new pin: its leg runs on
+AssertionError: before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(11) ] to have a length of +0 but got 11
+
+- Expected
++ Received
+
+- 0
++ 11
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:397:68
+    395|     expect(vm.field.pinnedIndex).toBe(0);
+    396|     // A resume's first frame steps nothing; every frame after it move…
+    397|     expect(after.slice(held ? 1 : 0).filter((s) => s === 0), note).toH…
+       |                                                                    ^
+    398|     expect(Math.max(...after), note).toBeLessThanOrEqual(Math.max(...s…
+    399|     expect(drift.legStart).toBe(leg);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  14 failed | 19 passed (33)
+   Start at  00:50:12
+   Duration  1.33s (transform 465ms, setup 143ms, import 671ms, tests 440ms, environment 497ms)
+

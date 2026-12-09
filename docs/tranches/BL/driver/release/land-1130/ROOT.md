@@ -1,6 +1,55 @@
 # The 11.3.0 landing's build seat: how it ran, and what remains
 
-## Round 4, the last (claude-opus-5-5, 2026-12-08, from 15:05)
+## Round 5 (claude-opus-5-5, 2026-12-08 23:42 to 00:28 on the 9th)
+
+Read first: `critique.md` (round 4's critic: two blocking items, two notes), the orchestrator's
+round 5 brief, LANDING, ROOT, SITES, the critic's witnesses in `readings/critic-r4/tests/` and its
+`cure-sketch.patch`. The two items were cured at their root in one commit (51) with its unit
+cases, the browser cells in the next (52), the CHANGELOG's and README's lines in a third (53),
+and the ratchet rebound (54); LANDING's "Round 5" section names each cure and witness.
+
+How it ran:
+1. The cure and its unit cases in the worktree; the unit file green, then red with the cure's
+   source reversed (`git apply -R readings/r5/fix-src.patch`) and applied back; the critic's
+   `critic4.test.ts` and round 3's `critic3.test.ts` were copied into the worktree's
+   `tests/r5-critic/` for one run beside Constellation's unit folder and removed. The new browser
+   cells ran once in Chromium on the worktree before the commits. Never a reset, a stash or a
+   checkout in the worktree.
+2. One scratch tree, `trees/r5`: a git archive of `659ce29c0` without `docs/`, its own git root,
+   `node_modules` a symlink to the main checkout's, the critic's `critic4.browser.test.ts` and its
+   fixture untracked in `tests/r5-critic/`. Each red reading reversed the cure's source there and
+   set it back with `git -C <tree> checkout HEAD -- src`.
+3. One WebKit lock on `trees/r5` (`tools/r5-webkit.sh`): Constellation's browser file and the
+   critic's witness on the cure, the new cells and the critic's count dip and `pinNodeSame` on
+   `de601cf13`, then test:browser in WebKit with the critic's file left out.
+4. `tools/r5-chromium.sh` ran the same three in Chromium on `trees/r5`, and `tools/r5-head.sh`
+   read the head in the worktree (build, `npm pack`, typecheck, demo build, the full suite,
+   verify:package, regen-exports), each step through `tools/r5-step.sh`, which holds a seat lock
+   (`readings/r5/.seat`) that the WebKit batch takes too and waits while that batch holds the
+   WebKit lock, so no two heavy runs of this seat overlapped.
+
+Tools added: `tools/r5-step.sh`, `tools/r5-webkit.sh`, `tools/r5-chromium.sh`, `tools/r5-head.sh`,
+`tools/r5-summary.py` (each witness run's cells, and the readings their failures carry).
+
+### Trees that remain
+
+None: `trees/` is empty. The release worktree holds the head's own builds, `dist/` (built at
+`20a46669c`, whose package files equal the head's: commit 54 changes `.bundle-ratchet` alone) and
+`dist-demo/` (built at `20a46669c`), both ignored by git, and its tree is clean at `14698ffe7`.
+
+### Deleted
+
+`trees/r5` (30 MB), the scratch tree, its `node_modules` link removed as a link, at 00:26:27 once
+its readings were taken; logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`.
+
+### No process remains
+
+Every browser run went through `guarded`, the WebKit batch through `guarded --exclusive webkit`
+(queued 23:50:57, the lock held 23:53:42 to 00:11:24), one browser per run with a context per
+cell, closed in `finally`. No server was started. The seat lock is released, and none of this
+seat's processes remains.
+
+## Round 4 (claude-opus-5-5, 2026-12-08, from 15:05)
 
 Read first: `critique.md` (round 3's critic: one blocking item, four notes), LANDING, ROOT and
 the critic's witnesses in `readings/critic-r3/tests/`. The item was cured at its root in one

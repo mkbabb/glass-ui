@@ -1,0 +1,137 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r5
+
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > dip0: pinned true, count 10 -> 0 -> 10 (motion no-preference)
+critic5-browser dip0 {"width":1440,"dark":false,"motion":"no-preference","dipped":[0,0,0],"end":[0,10,true,0],"load":[0,10,true],"anchorGap":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > dip0: pinned true, count 10 -> 0 -> 10 (motion no-preference) 4603ms
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > dip0: pinned true, count 10 -> 0 -> 10 (motion reduce)
+critic5-browser dip0 {"width":1440,"dark":false,"motion":"reduce","dipped":[0,0,0],"end":[0,10,false,0],"load":[0,10,false],"anchorGap":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > dip0: pinned true, count 10 -> 0 -> 10 (motion reduce) 3361ms
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > toggle: pinned true, false, true, false, true mid-leg (hold no-preference)
+critic5-browser toggle {"width":1440,"dark":false,"hold":"no-preference","before":[0.18,0.23,0.17,0.21],"largestDuring":0.18,"heldTravel":null,"end":[0,true,-1],"anchorGap":0,"travelAfterArm":0,"errors":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > toggle: pinned true, false, true, false, true mid-leg (hold no-preference) 4790ms
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > toggle: pinned true, false, true, false, true mid-leg (hold reduce)
+critic5-browser toggle {"width":1440,"dark":false,"hold":"reduce","before":[0.18,0.25,0.17,0.23],"largestDuring":0.26,"heldTravel":0,"end":[0,true,-1],"anchorGap":0,"travelAfterArm":0,"errors":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > toggle: pinned true, false, true, false, true mid-leg (hold reduce) 5039ms
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold no-preference)
+critic5-browser pinNodeNew {"width":1440,"dark":false,"hold":"no-preference","node7Before":[0.18,0.18,0.18,0.18],"node7After":[0,0,0,0,0,0],"largestAfter":0,"end":[7,true,-1],"anchorGap":0,"travelAfterArm":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold no-preference) 4064ms
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold reduce)
+critic5-browser pinNodeNew {"width":1440,"dark":false,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":0,"end":[7,true,-1],"anchorGap":0,"travelAfterArm":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold reduce) 4315ms
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold no-preference)
+critic5-browser pinNodeSameRest {"width":1440,"dark":false,"hold":"no-preference","restEndKept":true,"restEndShift":0,"anchorShift":0,"largestStep":0.24,"nextLeg":true}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold no-preference) 6121ms
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold reduce)
+critic5-browser pinNodeSameRest {"width":1440,"dark":false,"hold":"reduce","restEndKept":true,"restEndShift":0,"anchorShift":0,"largestStep":0.24,"nextLeg":true}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold reduce) 6535ms
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > dip0: pinned true, count 10 -> 0 -> 10 (motion no-preference)
+critic5-browser dip0 {"width":1440,"dark":true,"motion":"no-preference","dipped":[0,0,0],"end":[0,10,true,0],"load":[0,10,true],"anchorGap":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > dip0: pinned true, count 10 -> 0 -> 10 (motion no-preference) 4179ms
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > dip0: pinned true, count 10 -> 0 -> 10 (motion reduce)
+critic5-browser dip0 {"width":1440,"dark":true,"motion":"reduce","dipped":[0,0,0],"end":[0,10,false,0],"load":[0,10,false],"anchorGap":0}
+
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > toggle: pinned true, false, true, false, true mid-leg (hold no-preference)
+critic5-browser toggle {"width":1440,"dark":true,"hold":"no-preference","before":[0.21,0.21,0.25,0.19],"largestDuring":0.18,"heldTravel":null,"end":[0,true,-1],"anchorGap":0,"travelAfterArm":0,"errors":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > dip0: pinned true, count 10 -> 0 -> 10 (motion reduce) 3369ms
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > toggle: pinned true, false, true, false, true mid-leg (hold no-preference) 4779ms
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > toggle: pinned true, false, true, false, true mid-leg (hold reduce)
+critic5-browser toggle {"width":1440,"dark":true,"hold":"reduce","before":[0.23,0.21,0.21,0.17],"largestDuring":0,"heldTravel":0,"end":[0,true,-1],"anchorGap":0,"travelAfterArm":0,"errors":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > toggle: pinned true, false, true, false, true mid-leg (hold reduce) 5035ms
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold no-preference)
+critic5-browser pinNodeNew {"width":1440,"dark":true,"hold":"no-preference","node7Before":[0.18,0.18,0.18,0.18],"node7After":[0.18,0,0,0,0,0],"largestAfter":0.18,"end":[7,true,-1],"anchorGap":0,"travelAfterArm":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold no-preference) 4106ms
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold reduce)
+critic5-browser pinNodeNew {"width":1440,"dark":true,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":0,"end":[7,true,-1],"anchorGap":0,"travelAfterArm":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold reduce) 4337ms
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold no-preference)
+critic5-browser pinNodeSameRest {"width":1440,"dark":true,"hold":"no-preference","restEndKept":true,"restEndShift":0,"anchorShift":0,"largestStep":0.27,"nextLeg":true}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold no-preference) 6106ms
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold reduce)
+critic5-browser pinNodeSameRest {"width":1440,"dark":true,"hold":"reduce","restEndKept":true,"restEndShift":0,"anchorShift":0,"largestStep":0.23,"nextLeg":true}
+
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark false > dip0: pinned true, count 10 -> 0 -> 10 (motion no-preference)
+critic5-browser dip0 {"width":390,"dark":false,"motion":"no-preference","dipped":[0,0,0],"end":[0,10,true,0],"load":[0,10,true],"anchorGap":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold reduce) 6594ms
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark false > dip0: pinned true, count 10 -> 0 -> 10 (motion no-preference) 4144ms
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark false > dip0: pinned true, count 10 -> 0 -> 10 (motion reduce)
+critic5-browser dip0 {"width":390,"dark":false,"motion":"reduce","dipped":[0,0,0],"end":[0,10,false,0],"load":[0,10,false],"anchorGap":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark false > dip0: pinned true, count 10 -> 0 -> 10 (motion reduce) 3399ms
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark false > toggle: pinned true, false, true, false, true mid-leg (hold no-preference)
+critic5-browser toggle {"width":390,"dark":false,"hold":"no-preference","before":[0.24,0.11,0.25,0.17],"largestDuring":0.05,"heldTravel":null,"end":[0,true,-1],"anchorGap":0,"travelAfterArm":0,"errors":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark false > toggle: pinned true, false, true, false, true mid-leg (hold no-preference) 4827ms
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark false > toggle: pinned true, false, true, false, true mid-leg (hold reduce)
+critic5-browser toggle {"width":390,"dark":false,"hold":"reduce","before":[0.15,0.19,0.23,0.17],"largestDuring":0,"heldTravel":0,"end":[0,true,-1],"anchorGap":0,"travelAfterArm":0,"errors":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark false > toggle: pinned true, false, true, false, true mid-leg (hold reduce) 5063ms
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold no-preference)
+critic5-browser pinNodeNew {"width":390,"dark":false,"hold":"no-preference","node7Before":[0.05,0.05,0.05,0.05],"node7After":[0,0,0,0,0,0],"largestAfter":0,"end":[7,true,-1],"anchorGap":0,"travelAfterArm":0}
+
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold reduce)
+critic5-browser pinNodeNew {"width":390,"dark":false,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":0,"end":[7,true,-1],"anchorGap":0,"travelAfterArm":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold no-preference) 4077ms
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold reduce) 4308ms
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold no-preference)
+critic5-browser pinNodeSameRest {"width":390,"dark":false,"hold":"no-preference","restEndKept":true,"restEndShift":0,"anchorShift":0,"largestStep":0.07,"nextLeg":true}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold no-preference) 6153ms
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold reduce)
+critic5-browser pinNodeSameRest {"width":390,"dark":false,"hold":"reduce","restEndKept":true,"restEndShift":0,"anchorShift":0,"largestStep":0.07,"nextLeg":true}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold reduce) 6545ms
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark true > dip0: pinned true, count 10 -> 0 -> 10 (motion no-preference)
+critic5-browser dip0 {"width":390,"dark":true,"motion":"no-preference","dipped":[0,0,0],"end":[0,10,true,0],"load":[0,10,true],"anchorGap":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark true > dip0: pinned true, count 10 -> 0 -> 10 (motion no-preference) 4929ms
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark true > dip0: pinned true, count 10 -> 0 -> 10 (motion reduce)
+critic5-browser dip0 {"width":390,"dark":true,"motion":"reduce","dipped":[0,0,0],"end":[0,10,false,0],"load":[0,10,false],"anchorGap":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark true > dip0: pinned true, count 10 -> 0 -> 10 (motion reduce) 3326ms
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark true > toggle: pinned true, false, true, false, true mid-leg (hold no-preference)
+critic5-browser toggle {"width":390,"dark":true,"hold":"no-preference","before":[0.22,0.19,0.15,0.23],"largestDuring":0.05,"heldTravel":null,"end":[0,true,-1],"anchorGap":0,"travelAfterArm":0,"errors":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark true > toggle: pinned true, false, true, false, true mid-leg (hold no-preference) 4797ms
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark true > toggle: pinned true, false, true, false, true mid-leg (hold reduce)
+critic5-browser toggle {"width":390,"dark":true,"hold":"reduce","before":[0.2,0.19,0.23,0.13],"largestDuring":0,"heldTravel":0,"end":[0,true,-1],"anchorGap":0,"travelAfterArm":0,"errors":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark true > toggle: pinned true, false, true, false, true mid-leg (hold reduce) 5182ms
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold no-preference)
+critic5-browser pinNodeNew {"width":390,"dark":true,"hold":"no-preference","node7Before":[0.05,0.05,0.05,0.05],"node7After":[0,0,0,0,0,0],"largestAfter":0,"end":[7,true,-1],"anchorGap":0,"travelAfterArm":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold no-preference) 4159ms
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold reduce)
+critic5-browser pinNodeNew {"width":390,"dark":true,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":0,"end":[7,true,-1],"anchorGap":0,"travelAfterArm":0}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold reduce) 4422ms
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold no-preference)
+critic5-browser pinNodeSameRest {"width":390,"dark":true,"hold":"no-preference","restEndKept":true,"restEndShift":0,"anchorShift":0,"largestStep":0.07,"nextLeg":true}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold no-preference) 6096ms
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold reduce)
+critic5-browser pinNodeSameRest {"width":390,"dark":true,"hold":"reduce","restEndKept":true,"restEndShift":0,"anchorShift":0,"largestStep":0.08,"nextLeg":true}
+
+ ✓ tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold reduce) 7310ms
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  00:36:39
+   Duration  157.79s (transform 40ms, setup 60ms, import 332ms, tests 156.89s, environment 334ms)
+

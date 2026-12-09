@@ -1,0 +1,654 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/r5
+
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pinned node's drift runs on through a re-render with equal objects
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by pause stays still and runs its leg on from where it stood
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by freeze stays still and runs its leg on from where it stood
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by reduce stays still and runs its leg on from where it stood
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion no-preference)
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion reduce)
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a running pin given a new seed anchors its drift where a load with that seed does
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion no-preference) 4356ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":853.7191945686936,"anchorY":129.11464303731918},"loaded":{"ready":true,"nodes":10,"x":853.7191945686936,"y":129.11464303731918,"index":5,"leg":-1,"armed":true,"anchorX":853.7191945686936,"anchorY":129.11464303731918}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, true ]
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion reduce) 4651ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":0,"anchorY":0},"loaded":{"ready":true,"nodes":10,"x":853.7191945686936,"y":129.11464303731918,"index":5,"leg":-1,"armed":false,"anchorX":0,"anchorY":0}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, false ]
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on 3505ms
+   → {"before":[0.7715714625237714,0.8589718850891358,0.7107769524593172,0.9588770865297239,0.727538677335051,0.8168015137752305,1.075100580970675,0.6690500130207827],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3715ms
+   → {"before":[0.23147143875717596,0.2403400762574045,0.19865748000608185,0.3086285850096406],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on 3444ms
+   → {"before":[0.6186761520191574,0.9386565930291483,0.6328659720194816,0.959941323029745,0.728336854710066,0.8176883775253189,0.9097004915906195,0.9204315429658876],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3706ms
+   → {"before":[0.2541308075704439,0.21590697994418065,0.2990504565092494,0.25896421500795347],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pinned node's drift runs on through a re-render with equal objects
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by pause stays still and runs its leg on from where it stood
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by freeze stays still and runs its leg on from where it stood
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by reduce stays still and runs its leg on from where it stood
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion no-preference)
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion reduce)
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a running pin given a new seed anchors its drift where a load with that seed does
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion no-preference) 4234ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":853.7191945686936,"anchorY":129.11464303731918},"loaded":{"ready":true,"nodes":10,"x":853.7191945686936,"y":129.11464303731918,"index":5,"leg":-1,"armed":true,"anchorX":853.7191945686936,"anchorY":129.11464303731918}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, true ]
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion reduce) 4225ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":0,"anchorY":0},"loaded":{"ready":true,"nodes":10,"x":853.7191945686936,"y":129.11464303731918,"index":5,"leg":-1,"armed":false,"anchorX":0,"anchorY":0}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, false ]
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on 3475ms
+   → {"before":[0.7813269637743095,0.8697029364644003,0.6392513910195983,0.9695194515301327,0.8176883775253189,0.9929326545305474,0.6690500130207827,0.8442942900260112],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3714ms
+   → {"before":[0.2767014900086349,0.2403400762574045,0.19865748000608185,0.3086285850096406],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on 3456ms
+   → {"before":[0.9269499915285004,0.782213827524177,0.79108246502463,0.8804339878396651,0.8097066037749577,0.7363186284604271,0.9929326545305474,0.8371993800259596],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3706ms
+   → {"before":[0.2305845750073085,0.23945321250731602,0.22309057631930573,0.25630362375790566],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pinned node's drift runs on through a re-render with equal objects
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by pause stays still and runs its leg on from where it stood
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by freeze stays still and runs its leg on from where it stood
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by reduce stays still and runs its leg on from where it stood
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion no-preference)
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion reduce)
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a running pin given a new seed anchors its drift where a load with that seed does
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion no-preference) 4189ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":231.21561519568786,"anchorY":129.11464303731918},"loaded":{"ready":true,"nodes":10,"x":231.21561519568786,"y":129.11464303731918,"index":5,"leg":-1,"armed":true,"anchorX":231.21561519568786,"anchorY":129.11464303731918}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, true ]
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion reduce) 4192ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":0,"anchorY":0},"loaded":{"ready":true,"nodes":10,"x":231.21561519568786,"y":129.11464303731918,"index":5,"leg":-1,"armed":false,"anchorX":0,"anchorY":0}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, false ]
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on 3445ms
+   → {"before":[0.24754306501615225,0.3620291945239533,0.2537281274016028,0.28488772199475004,0.23015929119051035,0.3489874594435767,0.35348568663297936,0.20827729017546573],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3698ms
+   → {"before":[0.06497439273563936,0.09260412849272343,0.10533348668491022,0.09121405134043567],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on 3436ms
+   → {"before":[0.2730174002449981,0.2761411691264814,0.2792649380080498,0.28238870688954254,0.3142355306366707,0.3180152909833037,0.23365791233779415,0.32454396794568097],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3718ms
+   → {"before":[0.09783644136925479,0.06772330935137416,0.08746552868258199,0.10908200934276388],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pinned node's drift runs on through a re-render with equal objects
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by pause stays still and runs its leg on from where it stood
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by freeze stays still and runs its leg on from where it stood
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by reduce stays still and runs its leg on from where it stood
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion no-preference)
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion reduce)
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a running pin given a new seed anchors its drift where a load with that seed does
+ ↓ tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion no-preference) 4254ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":231.21561519568786,"anchorY":129.11464303731918},"loaded":{"ready":true,"nodes":10,"x":231.21561519568786,"y":129.11464303731918,"index":5,"leg":-1,"armed":true,"anchorX":231.21561519568786,"anchorY":129.11464303731918}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, true ]
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion reduce) 4203ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":0,"anchorY":0},"loaded":{"ready":true,"nodes":10,"x":231.21561519568786,"y":129.11464303731918,"index":5,"leg":-1,"armed":false,"anchorX":0,"anchorY":0}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, false ]
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on 3452ms
+   → {"before":[0.3272460280282161,0.24838648261417612,0.2789525611198693,0.31045577029002824,0.2568206585943068,0.3463634935831055,0.23340801082725735,0.2945714055274844],"after":[0.2976951744090102,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 15 to be less than or equal to 2
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3716ms
+   → {"before":[0.09821129363504583,0.07661043181931733,0.07914068461335606,0.10945686160851242],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on 3449ms
+   → {"before":[0.2727050233568507,0.2758287922383435,0.25091673540820547,0.33849159600169215,0.28551247577107786,0.2886362446525612,0.29176001353412956,0.3542353911645189],"after":[0.23865594254825154,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 15 to be less than or equal to 2
+ × tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3723ms
+   → {"before":[0.08121799091953032,0.0929477430696832,0.07885954541399744,0.10908200934276388],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+stdout | tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+critic4-browser countDip {"width":1440,"dark":false,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}
+
+ × tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference) 4375ms
+   → {"width":1440,"dark":false,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+stdout | tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+critic4-browser countDip {"width":1440,"dark":false,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}
+
+ × tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce) 4182ms
+   → {"width":1440,"dark":false,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+stdout | tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+critic4-browser pinNodeSame {"width":1440,"dark":false,"before":[0.25,0.25,0.26,0.26,0.26,0.32,0.24,0.24],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}
+
+ × tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps 3446ms
+   → {"width":1440,"dark":false,"before":[0.25,0.25,0.26,0.26,0.26,0.32,0.24,0.24],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}: expected 16 to be less than or equal to 2
+ ↓ tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark false > reseedFrozen: frozen mid-leg, given a new seed, thawed
+ ↓ tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark false > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back
+stdout | tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+critic4-browser countDip {"width":1440,"dark":true,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}
+
+ × tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference) 4216ms
+   → {"width":1440,"dark":true,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+stdout | tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+critic4-browser countDip {"width":1440,"dark":true,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}
+
+ × tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce) 4217ms
+   → {"width":1440,"dark":true,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+stdout | tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+critic4-browser pinNodeSame {"width":1440,"dark":true,"before":[0.27,0.25,0.26,0.26,0.29,0.26,0.27,0.27],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}
+
+ × tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps 3446ms
+   → {"width":1440,"dark":true,"before":[0.27,0.25,0.26,0.26,0.29,0.26,0.27,0.27],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}: expected 16 to be less than or equal to 2
+ ↓ tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark true > reseedFrozen: frozen mid-leg, given a new seed, thawed
+ ↓ tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark true > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back
+stdout | tests/r5-critic/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+critic4-browser countDip {"width":390,"dark":false,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}
+
+stdout | tests/r5-critic/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+critic4-browser countDip {"width":390,"dark":false,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}
+
+ × tests/r5-critic/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference) 4186ms
+   → {"width":390,"dark":false,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+ × tests/r5-critic/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce) 4188ms
+   → {"width":390,"dark":false,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+stdout | tests/r5-critic/critic4.browser.test.ts > at 390 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+critic4-browser pinNodeSame {"width":390,"dark":false,"before":[0.22,0.2,0.27,0.23,0.23,0.24,0.19,0.29],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}
+
+ × tests/r5-critic/critic4.browser.test.ts > at 390 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps 3463ms
+   → {"width":390,"dark":false,"before":[0.22,0.2,0.27,0.23,0.23,0.24,0.19,0.29],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}: expected 16 to be less than or equal to 2
+ ↓ tests/r5-critic/critic4.browser.test.ts > at 390 px > dark false > reseedFrozen: frozen mid-leg, given a new seed, thawed
+ ↓ tests/r5-critic/critic4.browser.test.ts > at 390 px > dark false > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back
+stdout | tests/r5-critic/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+critic4-browser countDip {"width":390,"dark":true,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}
+
+ × tests/r5-critic/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference) 4194ms
+   → {"width":390,"dark":true,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+stdout | tests/r5-critic/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+critic4-browser countDip {"width":390,"dark":true,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}
+
+ × tests/r5-critic/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce) 4200ms
+   → {"width":390,"dark":true,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+stdout | tests/r5-critic/critic4.browser.test.ts > at 390 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+critic4-browser pinNodeSame {"width":390,"dark":true,"before":[0.2,0.27,0.23,0.21,0.28,0.19,0.29,0.29],"after":[0.17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":15,"framesRead":16}
+
+ × tests/r5-critic/critic4.browser.test.ts > at 390 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps 3435ms
+   → {"width":390,"dark":true,"before":[0.2,0.27,0.23,0.21,0.28,0.19,0.29,0.29],"after":[0.17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":15,"framesRead":16}: expected 15 to be less than or equal to 2
+ ↓ tests/r5-critic/critic4.browser.test.ts > at 390 px > dark true > reseedFrozen: frozen mid-leg, given a new seed, thawed
+ ↓ tests/r5-critic/critic4.browser.test.ts > at 390 px > dark true > reseedOffscreen: parked out of view mid-leg, given a new seed, scrolled back
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 36 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+AssertionError: {"width":1440,"dark":false,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/r5-critic/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/36]⎯
+
+ FAIL  tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+AssertionError: {"width":1440,"dark":false,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/r5-critic/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/36]⎯
+
+ FAIL  tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+AssertionError: {"width":1440,"dark":false,"before":[0.25,0.25,0.26,0.26,0.26,0.32,0.24,0.24],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}: expected 16 to be less than or equal to 2
+ ❯ tests/r5-critic/critic4.browser.test.ts:155:48
+    153|             console.log("critic4-browser pinNodeSame", JSON.stringify(…
+    154|             expect(Math.min(...before), "the pin is moving on its leg …
+    155|             expect(still, JSON.stringify(out)).toBeLessThanOrEqual(2);
+       |                                                ^
+    156|         }, 30_000);
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/36]⎯
+
+ FAIL  tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+AssertionError: {"width":1440,"dark":true,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/r5-critic/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/36]⎯
+
+ FAIL  tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+AssertionError: {"width":1440,"dark":true,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/r5-critic/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/36]⎯
+
+ FAIL  tests/r5-critic/critic4.browser.test.ts > at 1440 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+AssertionError: {"width":1440,"dark":true,"before":[0.27,0.25,0.26,0.26,0.29,0.26,0.27,0.27],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}: expected 16 to be less than or equal to 2
+ ❯ tests/r5-critic/critic4.browser.test.ts:155:48
+    153|             console.log("critic4-browser pinNodeSame", JSON.stringify(…
+    154|             expect(Math.min(...before), "the pin is moving on its leg …
+    155|             expect(still, JSON.stringify(out)).toBeLessThanOrEqual(2);
+       |                                                ^
+    156|         }, 30_000);
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/36]⎯
+
+ FAIL  tests/r5-critic/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+AssertionError: {"width":390,"dark":false,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/r5-critic/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/36]⎯
+
+ FAIL  tests/r5-critic/critic4.browser.test.ts > at 390 px > dark false > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+AssertionError: {"width":390,"dark":false,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/r5-critic/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/36]⎯
+
+ FAIL  tests/r5-critic/critic4.browser.test.ts > at 390 px > dark false > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+AssertionError: {"width":390,"dark":false,"before":[0.22,0.2,0.27,0.23,0.23,0.24,0.19,0.29],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":16,"framesRead":16}: expected 16 to be less than or equal to 2
+ ❯ tests/r5-critic/critic4.browser.test.ts:155:48
+    153|             console.log("critic4-browser pinNodeSame", JSON.stringify(…
+    154|             expect(Math.min(...before), "the pin is moving on its leg …
+    155|             expect(still, JSON.stringify(out)).toBeLessThanOrEqual(2);
+       |                                                ^
+    156|         }, 30_000);
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/36]⎯
+
+ FAIL  tests/r5-critic/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion no-preference)
+AssertionError: {"width":390,"dark":true,"motion":"no-preference","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,true]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/r5-critic/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/36]⎯
+
+ FAIL  tests/r5-critic/critic4.browser.test.ts > at 390 px > dark true > countDip: pinned 5, count 10 -> 3 -> 10 (motion reduce)
+AssertionError: {"width":390,"dark":true,"motion":"reduce","first":[5,10],"dipped":[-1,3],"end":[-1,10,false],"load":[5,10,false]}: expected -1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ -1
+
+ ❯ tests/r5-critic/critic4.browser.test.ts:132:57
+    130|             };
+    131|             console.log("critic4-browser countDip", JSON.stringify(out…
+    132|             expect(live.end.index, JSON.stringify(out)).toBe(loaded.in…
+       |                                                         ^
+    133|         }, 30_000);
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/36]⎯
+
+ FAIL  tests/r5-critic/critic4.browser.test.ts > at 390 px > dark true > pinNodeSame: pinNode to the node already pinned, mid-leg, and the pin's steps
+AssertionError: {"width":390,"dark":true,"before":[0.2,0.27,0.23,0.21,0.28,0.19,0.29,0.29],"after":[0.17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"stillFrames":15,"framesRead":16}: expected 15 to be less than or equal to 2
+ ❯ tests/r5-critic/critic4.browser.test.ts:155:48
+    153|             console.log("critic4-browser pinNodeSame", JSON.stringify(…
+    154|             expect(Math.min(...before), "the pin is moving on its leg …
+    155|             expect(still, JSON.stringify(out)).toBeLessThanOrEqual(2);
+       |                                                ^
+    156|         }, 30_000);
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion no-preference)
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion no-preference)
+AssertionError: {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":853.7191945686936,"anchorY":129.11464303731918},"loaded":{"ready":true,"nodes":10,"x":853.7191945686936,"y":129.11464303731918,"index":5,"leg":-1,"armed":true,"anchorX":853.7191945686936,"anchorY":129.11464303731918}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, true ]
+
+- Expected
++ Received
+
+  [
+-   5,
++   -1,
+    10,
+-   true,
++   false,
+  ]
+
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:329:80
+    327|                 const note = JSON.stringify({ dipped: [live.dipped.ind…
+    328|                 expect(live.dipped.nodes, "the field was replaced by t…
+    329|                 expect([live.end.index, live.end.nodes, live.end.armed…
+       |                                                                                ^
+    330|                 expect(Math.hypot(live.end.anchorX - loaded.anchorX, l…
+    331|             },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion reduce)
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion reduce)
+AssertionError: {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":0,"anchorY":0},"loaded":{"ready":true,"nodes":10,"x":853.7191945686936,"y":129.11464303731918,"index":5,"leg":-1,"armed":false,"anchorX":0,"anchorY":0}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, false ]
+
+- Expected
++ Received
+
+  [
+-   5,
++   -1,
+    10,
+    false,
+  ]
+
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:329:80
+    327|                 const note = JSON.stringify({ dipped: [live.dipped.ind…
+    328|                 expect(live.dipped.nodes, "the field was replaced by t…
+    329|                 expect([live.end.index, live.end.nodes, live.end.armed…
+       |                                                                                ^
+    330|                 expect(Math.hypot(live.end.anchorX - loaded.anchorX, l…
+    331|             },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.7715714625237714,0.8589718850891358,0.7107769524593172,0.9588770865297239,0.727538677335051,0.8168015137752305,1.075100580970675,0.6690500130207827],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.23147143875717596,0.2403400762574045,0.19865748000608185,0.3086285850096406],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.6186761520191574,0.9386565930291483,0.6328659720194816,0.959941323029745,0.728336854710066,0.8176883775253189,0.9097004915906195,0.9204315429658876],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.2541308075704439,0.21590697994418065,0.2990504565092494,0.25896421500795347],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.7813269637743095,0.8697029364644003,0.6392513910195983,0.9695194515301327,0.8176883775253189,0.9929326545305474,0.6690500130207827,0.8442942900260112],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.2767014900086349,0.2403400762574045,0.19865748000608185,0.3086285850096406],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.9269499915285004,0.782213827524177,0.79108246502463,0.8804339878396651,0.8097066037749577,0.7363186284604271,0.9929326545305474,0.8371993800259596],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.2305845750073085,0.23945321250731602,0.22309057631930573,0.25630362375790566],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion no-preference)
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion no-preference)
+AssertionError: {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":231.21561519568786,"anchorY":129.11464303731918},"loaded":{"ready":true,"nodes":10,"x":231.21561519568786,"y":129.11464303731918,"index":5,"leg":-1,"armed":true,"anchorX":231.21561519568786,"anchorY":129.11464303731918}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, true ]
+
+- Expected
++ Received
+
+  [
+-   5,
++   -1,
+    10,
+-   true,
++   false,
+  ]
+
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:329:80
+    327|                 const note = JSON.stringify({ dipped: [live.dipped.ind…
+    328|                 expect(live.dipped.nodes, "the field was replaced by t…
+    329|                 expect([live.end.index, live.end.nodes, live.end.armed…
+       |                                                                                ^
+    330|                 expect(Math.hypot(live.end.anchorX - loaded.anchorX, l…
+    331|             },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion reduce)
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion reduce)
+AssertionError: {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":0,"anchorY":0},"loaded":{"ready":true,"nodes":10,"x":231.21561519568786,"y":129.11464303731918,"index":5,"leg":-1,"armed":false,"anchorX":0,"anchorY":0}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, false ]
+
+- Expected
++ Received
+
+  [
+-   5,
++   -1,
+    10,
+    false,
+  ]
+
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:329:80
+    327|                 const note = JSON.stringify({ dipped: [live.dipped.ind…
+    328|                 expect(live.dipped.nodes, "the field was replaced by t…
+    329|                 expect([live.end.index, live.end.nodes, live.end.armed…
+       |                                                                                ^
+    330|                 expect(Math.hypot(live.end.anchorX - loaded.anchorX, l…
+    331|             },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.24754306501615225,0.3620291945239533,0.2537281274016028,0.28488772199475004,0.23015929119051035,0.3489874594435767,0.35348568663297936,0.20827729017546573],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.06497439273563936,0.09260412849272343,0.10533348668491022,0.09121405134043567],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.2730174002449981,0.2761411691264814,0.2792649380080498,0.28238870688954254,0.3142355306366707,0.3180152909833037,0.23365791233779415,0.32454396794568097],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.09783644136925479,0.06772330935137416,0.08746552868258199,0.10908200934276388],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.3272460280282161,0.24838648261417612,0.2789525611198693,0.31045577029002824,0.2568206585943068,0.3463634935831055,0.23340801082725735,0.2945714055274844],"after":[0.2976951744090102,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 15 to be less than or equal to 2
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.09821129363504583,0.07661043181931733,0.07914068461335606,0.10945686160851242],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.2727050233568507,0.2758287922383435,0.25091673540820547,0.33849159600169215,0.28551247577107786,0.2886362446525612,0.29176001353412956,0.3542353911645189],"after":[0.23865594254825154,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 15 to be less than or equal to 2
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/36]⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.08121799091953032,0.0929477430696832,0.07885954541399744,0.10908200934276388],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/36]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  36 failed | 44 skipped (80)
+   Start at  00:01:00
+   Duration  141.74s (transform 49ms, setup 100ms, import 555ms, tests 140.36s, environment 443ms)
+

@@ -1,0 +1,94 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r5
+
+stdout | tests/critic5/critic5.test.ts > pinNodeNew: pinNode(7) mid-leg (running)
+critic5 pinNodeNew {"paused":false,"free":[0.1,0.1,0.1,0.1],"after":[0,262.12,0.43,0.44,0.45,0.45],"largestAfter":262.12,"index":7,"leg":2920,"anchorGap":244.31}
+
+stdout | tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (running)
+critic5 pinNodeSameRest {"paused":false,"before":{"nextAt":6612.553946003318,"anchorX":778.1287521123886,"anchorY":88.19779409095645},"after":{"nextAt":6880.436351619661,"anchorX":767.3834972977638,"anchorY":133.73633773252368},"largestStep":0.68,"legStarted":true}
+
+ ↓ tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned true, running), against a load
+ ↓ tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned 0, running), against a load
+ ↓ tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned true, paused through the dip), against a load
+ ↓ tests/critic5/critic5.test.ts > toggle: pinned true -> false -> true -> false -> true mid-leg (running)
+ ↓ tests/critic5/critic5.test.ts > toggle: pinned true -> false -> true -> false -> true mid-leg (paused)
+ × tests/critic5/critic5.test.ts > pinNodeNew: pinNode(7) mid-leg (running) 33ms
+   → expected 262.11998004076975 to be less than 5
+ × tests/critic5/critic5.test.ts > pinNodeNew: pinNode(7) mid-leg (paused) 7ms
+   → vm.pause is not a function
+ × tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (running) 18ms
+   → expected { nextAt: 6880.436351619661, …(2) } to deeply equal { nextAt: 6612.553946003318, …(2) }
+ × tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (paused) 8ms
+   → vm.pause is not a function
+ ↓ tests/critic5/critic5.test.ts > dipNamed: during a dip below the pin, the pin named again by pinNode, then the count back, against a load
+ ↓ tests/critic5/critic5.test.ts > dipNamed: during a dip below the pin, the pin named again by pinned, then the count back, against a load
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic5/critic5.test.ts > pinNodeNew: pinNode(7) mid-leg (running)
+AssertionError: expected 262.11998004076975 to be less than 5
+ ❯ tests/critic5/critic5.test.ts:199:32
+    197|     console.log("critic5 pinNodeNew", JSON.stringify(out));
+    198|     w.unmount();
+    199|     expect(Math.max(...after)).toBeLessThan(5);
+       |                                ^
+    200|     expect(vm.field.pinnedIndex).toBe(7);
+    201|     expect(drift.legStart).toBe(-1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/critic5/critic5.test.ts > pinNodeNew: pinNode(7) mid-leg (paused)
+TypeError: vm.pause is not a function
+ ❯ tests/critic5/critic5.test.ts:186:20
+    184| ])("pinNodeNew: pinNode(7) mid-leg (%s)", async (_, paused) => {
+    185|     const { w, vm } = midLeg(40);
+    186|     if (paused) vm.pause();
+       |                    ^
+    187|     const n7 = () => nodeAt(vm, 7);
+    188|     const free = stepsOf(n7, paused ? 0 : 4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (running)
+AssertionError: expected { nextAt: 6880.436351619661, …(2) } to deeply equal { nextAt: 6612.553946003318, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "anchorX": 778.1287521123886,
+-   "anchorY": 88.19779409095645,
+-   "nextAt": 6612.553946003318,
++   "anchorX": 767.3834972977638,
++   "anchorY": 133.73633773252368,
++   "nextAt": 6880.436351619661,
+  }
+
+ ❯ tests/critic5/critic5.test.ts:226:19
+    224|     expect(Math.max(...steps)).toBeLessThan(5);
+    225|     expect(legStarted).toBe(true);
+    226|     expect(after).toEqual(before);
+       |                   ^
+    227| });
+    228|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (paused)
+TypeError: vm.pause is not a function
+ ❯ tests/critic5/critic5.test.ts:212:20
+    210|     for (let g = 0; vm.field.pinnedDrift!.legStart >= 0 && g < 600; g+…
+    211|     for (let i = 0; i < 10; i++) frame();
+    212|     if (paused) vm.pause();
+       |                    ^
+    213|     const drift = vm.field.pinnedDrift!;
+    214|     const before = { nextAt: drift.nextAt, anchorX: drift.anchorX, anc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 7 skipped (11)
+   Start at  00:50:14
+   Duration  751ms (transform 298ms, setup 58ms, import 308ms, tests 66ms, environment 173ms)
+

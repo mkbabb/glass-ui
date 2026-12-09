@@ -1,0 +1,356 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r5
+
+ ↓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > dip0: pinned true, count 10 -> 0 -> 10 (motion no-preference)
+ ↓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > dip0: pinned true, count 10 -> 0 -> 10 (motion reduce)
+ ↓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > toggle: pinned true, false, true, false, true mid-leg (hold no-preference)
+ ↓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > toggle: pinned true, false, true, false, true mid-leg (hold reduce)
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold no-preference)
+critic5-browser pinNodeNew {"width":1440,"dark":false,"hold":"no-preference","node7Before":[0.18,0.18,0.18,0.18],"node7After":[0,314.12,0.21,0.2,0.25,0.14],"largestAfter":314.12,"end":[7,true,1962.9000000059605],"anchorGap":0,"travelAfterArm":339.16}
+
+ × tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold no-preference) 3948ms
+   → {"width":1440,"dark":false,"hold":"no-preference","node7Before":[0.18,0.18,0.18,0.18],"node7After":[0,314.12,0.21,0.2,0.25,0.14],"largestAfter":314.12,"end":[7,true,1962.9000000059605],"anchorGap":0,"travelAfterArm":339.16}: expected 314.1199786588556 to be less than 5
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold reduce)
+critic5-browser pinNodeNew {"width":1440,"dark":false,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":299.61,"end":[7,true,1960.5999999940395],"anchorGap":0,"travelAfterArm":307.6}
+
+ × tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold reduce) 4193ms
+   → {"width":1440,"dark":false,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":299.61,"end":[7,true,1960.5999999940395],"anchorGap":0,"travelAfterArm":307.6}: expected 299.6059566194833 to be less than 5
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold no-preference)
+critic5-browser pinNodeSameRest {"width":1440,"dark":false,"hold":"no-preference","restEndKept":false,"restEndShift":401.78,"anchorShift":41.25,"largestStep":0.08,"nextLeg":true}
+
+ × tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold no-preference) 6386ms
+   → {"width":1440,"dark":false,"hold":"no-preference","restEndKept":false,"restEndShift":401.78,"anchorShift":41.25,"largestStep":0.08,"nextLeg":true}: expected 6061.636351637542 to be 5659.853946015239 // Object.is equality
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold reduce)
+critic5-browser pinNodeSameRest {"width":1440,"dark":false,"hold":"reduce","restEndKept":false,"restEndShift":-5668.25,"anchorShift":0,"largestStep":0.07,"nextLeg":true}
+
+ × tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold reduce) 6819ms
+   → {"width":1440,"dark":false,"hold":"reduce","restEndKept":false,"restEndShift":-5668.25,"anchorShift":0,"largestStep":0.07,"nextLeg":true}: expected -1 to be 5667.253945991397 // Object.is equality
+ ↓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > dip0: pinned true, count 10 -> 0 -> 10 (motion no-preference)
+ ↓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > dip0: pinned true, count 10 -> 0 -> 10 (motion reduce)
+ ↓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > toggle: pinned true, false, true, false, true mid-leg (hold no-preference)
+ ↓ tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > toggle: pinned true, false, true, false, true mid-leg (hold reduce)
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold no-preference)
+critic5-browser pinNodeNew {"width":1440,"dark":true,"hold":"no-preference","node7Before":[0.18,0.18,0.18,0.18],"node7After":[0,313.98,0.2,0.24,0.22,0.24],"largestAfter":313.98,"end":[7,true,1969.0999999940395],"anchorGap":0,"travelAfterArm":339.01}
+
+ × tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold no-preference) 3941ms
+   → {"width":1440,"dark":true,"hold":"no-preference","node7Before":[0.18,0.18,0.18,0.18],"node7After":[0,313.98,0.2,0.24,0.22,0.24],"largestAfter":313.98,"end":[7,true,1969.0999999940395],"anchorGap":0,"travelAfterArm":339.01}: expected 313.9784345424867 to be less than 5
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold reduce)
+critic5-browser pinNodeNew {"width":1440,"dark":true,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":299.72,"end":[7,true,1964.7999999821186],"anchorGap":0,"travelAfterArm":307.66}
+
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold no-preference)
+critic5-browser pinNodeSameRest {"width":1440,"dark":true,"hold":"no-preference","restEndKept":false,"restEndShift":408.18,"anchorShift":41.25,"largestStep":0.07,"nextLeg":true}
+
+ × tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold reduce) 4189ms
+   → {"width":1440,"dark":true,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":299.72,"end":[7,true,1964.7999999821186],"anchorGap":0,"travelAfterArm":307.66}: expected 299.716476819132 to be less than 5
+stdout | tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold reduce)
+critic5-browser pinNodeSameRest {"width":1440,"dark":true,"hold":"reduce","restEndKept":false,"restEndShift":-5658.95,"anchorShift":0,"largestStep":0.07,"nextLeg":true}
+
+ × tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold no-preference) 6391ms
+   → {"width":1440,"dark":true,"hold":"no-preference","restEndKept":false,"restEndShift":408.18,"anchorShift":41.25,"largestStep":0.07,"nextLeg":true}: expected 6069.236351631582 to be 5661.053946003318 // Object.is equality
+ × tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold reduce) 6802ms
+   → {"width":1440,"dark":true,"hold":"reduce","restEndKept":false,"restEndShift":-5658.95,"anchorShift":0,"largestStep":0.07,"nextLeg":true}: expected -1 to be 5657.953946009278 // Object.is equality
+ ↓ tests/critic5/critic5.browser.test.ts > at 390 px > dark false > dip0: pinned true, count 10 -> 0 -> 10 (motion no-preference)
+ ↓ tests/critic5/critic5.browser.test.ts > at 390 px > dark false > dip0: pinned true, count 10 -> 0 -> 10 (motion reduce)
+ ↓ tests/critic5/critic5.browser.test.ts > at 390 px > dark false > toggle: pinned true, false, true, false, true mid-leg (hold no-preference)
+ ↓ tests/critic5/critic5.browser.test.ts > at 390 px > dark false > toggle: pinned true, false, true, false, true mid-leg (hold reduce)
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold no-preference)
+critic5-browser pinNodeNew {"width":390,"dark":false,"hold":"no-preference","node7Before":[0.05,0.05,0.05,0.05],"node7After":[0,168.53,0.14,0.19,0.17,0.23],"largestAfter":168.53,"end":[7,true,1963.300000011921],"anchorGap":0,"travelAfterArm":190.79}
+
+ × tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold no-preference) 3936ms
+   → {"width":390,"dark":false,"hold":"no-preference","node7Before":[0.05,0.05,0.05,0.05],"node7After":[0,168.53,0.14,0.19,0.17,0.23],"largestAfter":168.53,"end":[7,true,1963.300000011921],"anchorGap":0,"travelAfterArm":190.79}: expected 168.5264339167855 to be less than 5
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold reduce)
+critic5-browser pinNodeNew {"width":390,"dark":false,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":152.46,"end":[7,true,1964.800000011921],"anchorGap":0,"travelAfterArm":159.64}
+
+ × tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold reduce) 4194ms
+   → {"width":390,"dark":false,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":152.46,"end":[7,true,1964.800000011921],"anchorGap":0,"travelAfterArm":159.64}: expected 152.46198617704616 to be less than 5
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold no-preference)
+critic5-browser pinNodeSameRest {"width":390,"dark":false,"hold":"no-preference","restEndKept":false,"restEndShift":400.98,"anchorShift":36.81,"largestStep":0.07,"nextLeg":true}
+
+ × tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold no-preference) 6381ms
+   → {"width":390,"dark":false,"hold":"no-preference","restEndKept":false,"restEndShift":400.98,"anchorShift":36.81,"largestStep":0.07,"nextLeg":true}: expected 6058.2363516017795 to be 5657.253945991397 // Object.is equality
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold reduce)
+critic5-browser pinNodeSameRest {"width":390,"dark":false,"hold":"reduce","restEndKept":false,"restEndShift":-5661.05,"anchorShift":0,"largestStep":0.07,"nextLeg":true}
+
+ × tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold reduce) 6801ms
+   → {"width":390,"dark":false,"hold":"reduce","restEndKept":false,"restEndShift":-5661.05,"anchorShift":0,"largestStep":0.07,"nextLeg":true}: expected -1 to be 5660.053946003318 // Object.is equality
+ ↓ tests/critic5/critic5.browser.test.ts > at 390 px > dark true > dip0: pinned true, count 10 -> 0 -> 10 (motion no-preference)
+ ↓ tests/critic5/critic5.browser.test.ts > at 390 px > dark true > dip0: pinned true, count 10 -> 0 -> 10 (motion reduce)
+ ↓ tests/critic5/critic5.browser.test.ts > at 390 px > dark true > toggle: pinned true, false, true, false, true mid-leg (hold no-preference)
+ ↓ tests/critic5/critic5.browser.test.ts > at 390 px > dark true > toggle: pinned true, false, true, false, true mid-leg (hold reduce)
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold no-preference)
+critic5-browser pinNodeNew {"width":390,"dark":true,"hold":"no-preference","node7Before":[0.05,0.05,0.05,0.05],"node7After":[0,168.79,0.22,0.2,0.21,0.21],"largestAfter":168.79,"end":[7,true,1968.4000000059605],"anchorGap":0,"travelAfterArm":191.13}
+
+ × tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold no-preference) 3940ms
+   → {"width":390,"dark":true,"hold":"no-preference","node7Before":[0.05,0.05,0.05,0.05],"node7After":[0,168.79,0.22,0.2,0.21,0.21],"largestAfter":168.79,"end":[7,true,1968.4000000059605],"anchorGap":0,"travelAfterArm":191.13}: expected 168.78864438173744 to be less than 5
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold reduce)
+critic5-browser pinNodeNew {"width":390,"dark":true,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":152.52,"end":[7,true,1967.699999988079],"anchorGap":0,"travelAfterArm":159.67}
+
+ × tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold reduce) 4195ms
+   → {"width":390,"dark":true,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":152.52,"end":[7,true,1967.699999988079],"anchorGap":0,"travelAfterArm":159.67}: expected 152.52440514909335 to be less than 5
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold no-preference)
+critic5-browser pinNodeSameRest {"width":390,"dark":true,"hold":"no-preference","restEndKept":false,"restEndShift":404.28,"anchorShift":36.81,"largestStep":0.08,"nextLeg":true}
+
+ × tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold no-preference) 6388ms
+   → {"width":390,"dark":true,"hold":"no-preference","restEndKept":false,"restEndShift":404.28,"anchorShift":36.81,"largestStep":0.08,"nextLeg":true}: expected 6066.336351625621 to be 5662.053946003318 // Object.is equality
+stdout | tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold reduce)
+critic5-browser pinNodeSameRest {"width":390,"dark":true,"hold":"reduce","restEndKept":false,"restEndShift":-5663.75,"anchorShift":0,"largestStep":0.07,"nextLeg":true}
+
+ × tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold reduce) 6803ms
+   → {"width":390,"dark":true,"hold":"reduce","restEndKept":false,"restEndShift":-5663.75,"anchorShift":0,"largestStep":0.07,"nextLeg":true}: expected -1 to be 5662.753945991397 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold no-preference)
+AssertionError: {"width":1440,"dark":false,"hold":"no-preference","node7Before":[0.18,0.18,0.18,0.18],"node7After":[0,314.12,0.21,0.2,0.25,0.14],"largestAfter":314.12,"end":[7,true,1962.9000000059605],"anchorGap":0,"travelAfterArm":339.16}: expected 314.1199786588556 to be less than 5
+ ❯ tests/critic5/critic5.browser.test.ts:229:61
+    227|             };
+    228|             console.log("critic5-browser pinNodeNew", JSON.stringify(o…
+    229|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    230|             expect(end.index).toBe(7);
+    231|             expect(armed, JSON.stringify(out)).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold reduce)
+AssertionError: {"width":1440,"dark":false,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":299.61,"end":[7,true,1960.5999999940395],"anchorGap":0,"travelAfterArm":307.6}: expected 299.6059566194833 to be less than 5
+ ❯ tests/critic5/critic5.browser.test.ts:229:61
+    227|             };
+    228|             console.log("critic5-browser pinNodeNew", JSON.stringify(o…
+    229|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    230|             expect(end.index).toBe(7);
+    231|             expect(armed, JSON.stringify(out)).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold no-preference)
+AssertionError: {"width":1440,"dark":false,"hold":"no-preference","restEndKept":false,"restEndShift":401.78,"anchorShift":41.25,"largestStep":0.08,"nextLeg":true}: expected 6061.636351637542 to be 5659.853946015239 // Object.is equality
+
+- Expected
++ Received
+
+- 5659.853946015239
++ 6061.636351637542
+
+ ❯ tests/critic5/critic5.browser.test.ts:272:57
+    270|             expect(Math.max(...steps), JSON.stringify(out)).toBeLessTh…
+    271|             expect(r.nextLeg, "the next leg starts").toBe(true);
+    272|             expect(r.after.nextAt, JSON.stringify(out)).toBe(r.before.…
+       |                                                         ^
+    273|             expect(Math.hypot(r.after.anchorX - r.before.anchorX, r.af…
+    274|         }, 40_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 1440 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold reduce)
+AssertionError: {"width":1440,"dark":false,"hold":"reduce","restEndKept":false,"restEndShift":-5668.25,"anchorShift":0,"largestStep":0.07,"nextLeg":true}: expected -1 to be 5667.253945991397 // Object.is equality
+
+- Expected
++ Received
+
+- 5667.253945991397
++ -1
+
+ ❯ tests/critic5/critic5.browser.test.ts:272:57
+    270|             expect(Math.max(...steps), JSON.stringify(out)).toBeLessTh…
+    271|             expect(r.nextLeg, "the next leg starts").toBe(true);
+    272|             expect(r.after.nextAt, JSON.stringify(out)).toBe(r.before.…
+       |                                                         ^
+    273|             expect(Math.hypot(r.after.anchorX - r.before.anchorX, r.af…
+    274|         }, 40_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold no-preference)
+AssertionError: {"width":1440,"dark":true,"hold":"no-preference","node7Before":[0.18,0.18,0.18,0.18],"node7After":[0,313.98,0.2,0.24,0.22,0.24],"largestAfter":313.98,"end":[7,true,1969.0999999940395],"anchorGap":0,"travelAfterArm":339.01}: expected 313.9784345424867 to be less than 5
+ ❯ tests/critic5/critic5.browser.test.ts:229:61
+    227|             };
+    228|             console.log("critic5-browser pinNodeNew", JSON.stringify(o…
+    229|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    230|             expect(end.index).toBe(7);
+    231|             expect(armed, JSON.stringify(out)).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold reduce)
+AssertionError: {"width":1440,"dark":true,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":299.72,"end":[7,true,1964.7999999821186],"anchorGap":0,"travelAfterArm":307.66}: expected 299.716476819132 to be less than 5
+ ❯ tests/critic5/critic5.browser.test.ts:229:61
+    227|             };
+    228|             console.log("critic5-browser pinNodeNew", JSON.stringify(o…
+    229|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    230|             expect(end.index).toBe(7);
+    231|             expect(armed, JSON.stringify(out)).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold no-preference)
+AssertionError: {"width":1440,"dark":true,"hold":"no-preference","restEndKept":false,"restEndShift":408.18,"anchorShift":41.25,"largestStep":0.07,"nextLeg":true}: expected 6069.236351631582 to be 5661.053946003318 // Object.is equality
+
+- Expected
++ Received
+
+- 5661.053946003318
++ 6069.236351631582
+
+ ❯ tests/critic5/critic5.browser.test.ts:272:57
+    270|             expect(Math.max(...steps), JSON.stringify(out)).toBeLessTh…
+    271|             expect(r.nextLeg, "the next leg starts").toBe(true);
+    272|             expect(r.after.nextAt, JSON.stringify(out)).toBe(r.before.…
+       |                                                         ^
+    273|             expect(Math.hypot(r.after.anchorX - r.before.anchorX, r.af…
+    274|         }, 40_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 1440 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold reduce)
+AssertionError: {"width":1440,"dark":true,"hold":"reduce","restEndKept":false,"restEndShift":-5658.95,"anchorShift":0,"largestStep":0.07,"nextLeg":true}: expected -1 to be 5657.953946009278 // Object.is equality
+
+- Expected
++ Received
+
+- 5657.953946009278
++ -1
+
+ ❯ tests/critic5/critic5.browser.test.ts:272:57
+    270|             expect(Math.max(...steps), JSON.stringify(out)).toBeLessTh…
+    271|             expect(r.nextLeg, "the next leg starts").toBe(true);
+    272|             expect(r.after.nextAt, JSON.stringify(out)).toBe(r.before.…
+       |                                                         ^
+    273|             expect(Math.hypot(r.after.anchorX - r.before.anchorX, r.af…
+    274|         }, 40_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold no-preference)
+AssertionError: {"width":390,"dark":false,"hold":"no-preference","node7Before":[0.05,0.05,0.05,0.05],"node7After":[0,168.53,0.14,0.19,0.17,0.23],"largestAfter":168.53,"end":[7,true,1963.300000011921],"anchorGap":0,"travelAfterArm":190.79}: expected 168.5264339167855 to be less than 5
+ ❯ tests/critic5/critic5.browser.test.ts:229:61
+    227|             };
+    228|             console.log("critic5-browser pinNodeNew", JSON.stringify(o…
+    229|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    230|             expect(end.index).toBe(7);
+    231|             expect(armed, JSON.stringify(out)).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeNew: pinNode(7) mid-leg (hold reduce)
+AssertionError: {"width":390,"dark":false,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":152.46,"end":[7,true,1964.800000011921],"anchorGap":0,"travelAfterArm":159.64}: expected 152.46198617704616 to be less than 5
+ ❯ tests/critic5/critic5.browser.test.ts:229:61
+    227|             };
+    228|             console.log("critic5-browser pinNodeNew", JSON.stringify(o…
+    229|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    230|             expect(end.index).toBe(7);
+    231|             expect(armed, JSON.stringify(out)).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold no-preference)
+AssertionError: {"width":390,"dark":false,"hold":"no-preference","restEndKept":false,"restEndShift":400.98,"anchorShift":36.81,"largestStep":0.07,"nextLeg":true}: expected 6058.2363516017795 to be 5657.253945991397 // Object.is equality
+
+- Expected
++ Received
+
+- 5657.253945991397
++ 6058.2363516017795
+
+ ❯ tests/critic5/critic5.browser.test.ts:272:57
+    270|             expect(Math.max(...steps), JSON.stringify(out)).toBeLessTh…
+    271|             expect(r.nextLeg, "the next leg starts").toBe(true);
+    272|             expect(r.after.nextAt, JSON.stringify(out)).toBe(r.before.…
+       |                                                         ^
+    273|             expect(Math.hypot(r.after.anchorX - r.before.anchorX, r.af…
+    274|         }, 40_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 390 px > dark false > pinNodeSameRest: pinNode to the pin at rest (hold reduce)
+AssertionError: {"width":390,"dark":false,"hold":"reduce","restEndKept":false,"restEndShift":-5661.05,"anchorShift":0,"largestStep":0.07,"nextLeg":true}: expected -1 to be 5660.053946003318 // Object.is equality
+
+- Expected
++ Received
+
+- 5660.053946003318
++ -1
+
+ ❯ tests/critic5/critic5.browser.test.ts:272:57
+    270|             expect(Math.max(...steps), JSON.stringify(out)).toBeLessTh…
+    271|             expect(r.nextLeg, "the next leg starts").toBe(true);
+    272|             expect(r.after.nextAt, JSON.stringify(out)).toBe(r.before.…
+       |                                                         ^
+    273|             expect(Math.hypot(r.after.anchorX - r.before.anchorX, r.af…
+    274|         }, 40_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold no-preference)
+AssertionError: {"width":390,"dark":true,"hold":"no-preference","node7Before":[0.05,0.05,0.05,0.05],"node7After":[0,168.79,0.22,0.2,0.21,0.21],"largestAfter":168.79,"end":[7,true,1968.4000000059605],"anchorGap":0,"travelAfterArm":191.13}: expected 168.78864438173744 to be less than 5
+ ❯ tests/critic5/critic5.browser.test.ts:229:61
+    227|             };
+    228|             console.log("critic5-browser pinNodeNew", JSON.stringify(o…
+    229|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    230|             expect(end.index).toBe(7);
+    231|             expect(armed, JSON.stringify(out)).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeNew: pinNode(7) mid-leg (hold reduce)
+AssertionError: {"width":390,"dark":true,"hold":"reduce","node7Before":[0,0,0,0],"node7After":[0,0,0,0,0,0],"largestAfter":152.52,"end":[7,true,1967.699999988079],"anchorGap":0,"travelAfterArm":159.67}: expected 152.52440514909335 to be less than 5
+ ❯ tests/critic5/critic5.browser.test.ts:229:61
+    227|             };
+    228|             console.log("critic5-browser pinNodeNew", JSON.stringify(o…
+    229|             expect(Math.max(...after), JSON.stringify(out)).toBeLessTh…
+       |                                                             ^
+    230|             expect(end.index).toBe(7);
+    231|             expect(armed, JSON.stringify(out)).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold no-preference)
+AssertionError: {"width":390,"dark":true,"hold":"no-preference","restEndKept":false,"restEndShift":404.28,"anchorShift":36.81,"largestStep":0.08,"nextLeg":true}: expected 6066.336351625621 to be 5662.053946003318 // Object.is equality
+
+- Expected
++ Received
+
+- 5662.053946003318
++ 6066.336351625621
+
+ ❯ tests/critic5/critic5.browser.test.ts:272:57
+    270|             expect(Math.max(...steps), JSON.stringify(out)).toBeLessTh…
+    271|             expect(r.nextLeg, "the next leg starts").toBe(true);
+    272|             expect(r.after.nextAt, JSON.stringify(out)).toBe(r.before.…
+       |                                                         ^
+    273|             expect(Math.hypot(r.after.anchorX - r.before.anchorX, r.af…
+    274|         }, 40_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL  tests/critic5/critic5.browser.test.ts > at 390 px > dark true > pinNodeSameRest: pinNode to the pin at rest (hold reduce)
+AssertionError: {"width":390,"dark":true,"hold":"reduce","restEndKept":false,"restEndShift":-5663.75,"anchorShift":0,"largestStep":0.07,"nextLeg":true}: expected -1 to be 5662.753945991397 // Object.is equality
+
+- Expected
++ Received
+
+- 5662.753945991397
++ -1
+
+ ❯ tests/critic5/critic5.browser.test.ts:272:57
+    270|             expect(Math.max(...steps), JSON.stringify(out)).toBeLessTh…
+    271|             expect(r.nextLeg, "the next leg starts").toBe(true);
+    272|             expect(r.after.nextAt, JSON.stringify(out)).toBe(r.before.…
+       |                                                         ^
+    273|             expect(Math.hypot(r.after.anchorX - r.before.anchorX, r.af…
+    274|         }, 40_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  16 failed | 16 skipped (32)
+   Start at  01:01:55
+   Duration  86.06s (transform 21ms, setup 34ms, import 185ms, tests 85.62s, environment 113ms)
+

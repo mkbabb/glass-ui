@@ -569,3 +569,144 @@ Does not hold, on two small items. Round 3's item is cured in both engines, ligh
 pinned loses the pin, which is a fault 11.3.0 adds and which contradicts three lines. And
 `pinNode` to the same node halts the drift, which round 4 adds. Together the two cures are four
 lines; the sketch is in `readings/critic-r4/cure-sketch.patch`.
+
+## Round 5, the last (claude-opus-5-5, 2026-12-09, 00:29 to 01:07)
+
+Read: LANDING.md's round 5 section and the table's rows 51 to 54, and the four commits round 5
+added (`ec93dde78`, `659ce29c0`, `20a46669c`, `14698ffe7`) line by line; `useConstellation.ts` at
+the head (`repin`, the behaviour watch, the replacement in `render()`, `pinNode`) and every reader
+of `pinnedIndex`: `stepField`, `stepWell`, `stepPinnedDrift`, the accent index, `buildEdges`,
+`createConstellationField` and the demo stage's focal mark.
+
+My tree: `trees/critic-r5`, a git archive of v11.2.2 without `docs/`, its own git root,
+`node_modules` a symlink to the main checkout's (kept out of its index), with the 54 commits
+(`git format-patch v11.2.2..14698ffe7`) applied in order by `git am --3way`. One stop, as in
+rounds 3 and 4: commit 21's `docs/precepts` gitlink, dropped from the index. Tags `base`
+(v11.2.2), `r4` (after 50 commits) and `cure5` (after 54); `ls-tree` reads each equal to v11.2.2,
+`de601cf13` and `14698ffe7` outside `docs/`. The tree's `src` stayed at `cure5`. The `src` of
+`r4` and `base` were git archives in `states/<tag>/src`, and each witness took its `@glass` from
+`GLASS_SRC`, so no state was set in place. Readings, runners (`run-unit.sh`, `run-browser.sh`,
+`summary.py`, `vitest.critic.config.ts`) and my witnesses (`tests/critic5.test.ts`,
+`tests/critic5.browser.test.ts`, `tests/critic5.fixture.ts`, and copies of the head's browser
+file and round 4's `critic4.browser.test.ts` that take their `src` from `GLASS_SRC`) are in
+`readings/critic-r5/`.
+
+Every run went through `guarded`. WebKit ran under `guarded --exclusive webkit`, queued 00:36:37;
+the lock came at once and was held 00:36:38 to 00:50:05. Chromium ran 00:50:25 to 01:03:21. A
+first Chromium call, started 00:36:39, was stopped before it took a step, so the WebKit lock was
+not held through Chromium's steps. The unit runs (`--light`) ran at 00:50:08 and 01:03:23. A
+seat lock (`readings/critic-r5/.seat`, now gone) kept the steps from overlapping.
+
+One run was refused: the library build for the ratchet, at 01:04:02. The guard's disk latch had
+been set at 00:54:58 (31 GB free; it clears above 60 GB). I stopped that run and did not retry
+it. Free disk read 53 GB at 00:31, 40 at 00:51, 32 at 00:56 and 53 at 01:03; my tree was 49 MB.
+
+### Round 4's two items hold
+
+**1. A count that dips below the pin and comes back.** Light and dark, 1440 and 390, with and
+without Reduce Motion:
+- The head's 8 count-dip cells (pinned 5, count 10 → 3 → 10) and round 4's 8 `countDip` cells
+  read 16 of 16 on the head in Chromium and in Playwright WebKit. The field ends on index 5, 10
+  nodes and the drift armed when motion runs, as a load does; the anchor sits within a pixel of
+  the load's.
+- On `de601cf13` the same 16 read red in each engine: index −1.
+- Unit: the head's two dip cases are red on `de601cf13` (index −1) and green on the head.
+
+**2. The node already pinned, named again.**
+- Browser: the head's 16 cells read 16 of 16 on the head in each engine. They name the pin again
+  by `pinNode` and by `pinned` (`true`, then `0`), mid-leg and under a Reduce Motion hold. On
+  `de601cf13` the 16 read red in each engine.
+- Round 4's `pinNodeSame`, 4 cells in each engine: on the head no frame stands still, and the
+  pin moves 0.13 to 0.32 px a frame in Chromium. On `de601cf13` all 16 frames stand still.
+- Unit: the head's four cases (running and paused) are red on `de601cf13` and green on the
+  head, and round 4's `critic4.test.ts` is 5 of 5 on the head.
+- The head's Constellation unit folder with my cases reads 91 of 91. On `de601cf13`, the 14
+  cases that bite are red: the head's 6, round 4's 3, and my 5 below.
+
+The figures agree with LANDING's round 5 section and the table's rows 51 and 52: 24 red and 60 of
+60 in each engine, 6 red in the unit file and 17 of 17 on the head.
+
+### The cure's edges
+
+My `critic5.browser.test.ts` ran 32 cells in each engine: four edges, light and dark, 1440 and 390,
+each without and with Reduce Motion. In the Reduce Motion cells, the motion setting turns reduce
+mid-leg (or mid-rest) and back after the change; the count dip loads the page under it. On the
+head it reads 32 of 32 in Chromium and 32 of 32 in Playwright WebKit. The unit file
+(`critic5.test.ts`, 11 cases) runs the same edges running and paused, plus a pin named again
+during a dip. It reads 11 of 11 on the head.
+- **A count dip with the pin at index 0** (pinned `true`, count 10 → 0 → 10; unit also pinned
+  `0`, and paused through the dip): the dip holds index 0 over no nodes, with no error. The field
+  ends on index 0, 10 nodes, the drift armed as a load's, and an anchor gap of 0. On `de601cf13`
+  it ends at −1 (8 red in each engine, 3 in the unit).
+- **`pinned` toggled `true`, `false`, `true`, `false`, `true` mid-leg:** node 0 never moves more
+  than 0.26 px in a frame, the last pin anchors where node 0 stands (gap 0) and rests, in each
+  engine, under a hold or not. `de601cf13` reads the same: both re-pin on a change of index, so
+  the cure changes nothing here. v11.2.2 took no live `pinned`.
+- **`pinNode` to a new node mid-leg** (`pinNode(7)`): node 7 is held where it stands, anchors
+  there (gap 0) and rests, with no step over 0.18 px, under a hold or not, in each engine. This
+  is the same as `de601cf13`. On v11.2.2 node 7 is thrown onto the old leg: in Chromium 299.6 to
+  314.1 px at 1440 and 152.5 to 168.8 at 390, in WebKit 312.4 to 326.7 and 157.4 to 173.5, and
+  262.1 px in the unit. The cure keeps round 4's re-pin step there.
+- **`pinNode` to the pinned node at rest:** the rest's end and the anchor are kept, nothing moves
+  over 0.27 px a frame, and the next leg starts, under a hold or not, in each engine. On
+  `de601cf13` and v11.2.2 the call re-anchored the drift where the pin rested (41.25 px from the
+  seeded anchor at 1440, 36.81 at 390) and moved the rest's end about 400 ms later. Under a hold
+  it cleared the rest. That is red in my cell, but it is a change, not a fault (note 1).
+- **Named again during a dip** (unit; pinned 5, count 3, then `pinNode(5)` or `pinned: 5.2`):
+  nothing changes, and when the count comes back the field equals a load's.
+
+No edge adds a fault against `de601cf13` or v11.2.2. Nothing moves at once: the only step over a
+pixel on the head is a running leg's.
+
+The lines the cure changed hold:
+- the CHANGELOG's two new sentences, and the README's paragraph, `pinNode` row and `pinnedIndex`
+  row;
+- the three comments;
+- the commit messages.
+
+The ratchet's 3,350,697 B was not measured again, because the build was refused (above). It rests
+on the build seat's readings:
+- `npm pack --dry-run` at `20a46669c` reads 3,350,697 B in 954 files, +26 B in
+  `dist/constellation.js` alone;
+- `20a46669c` and `14698ffe7` differ only in `.bundle-ratchet`;
+- verify:package at `14698ffe7` reads CLEAN with the ratchet equal.
+
+Round 5 adds no public name.
+
+My first unit run had one wrong assertion of my own. The running dip case held that the pin still
+rested 160 frames after the count came back, but its first leg had begun; the step was 1.1 px.
+I loosened it to "no step over 5 px" and ran it again. Both runs are kept (`unit-first/`).
+
+### Blocking
+
+None.
+
+### Notes (next minor)
+
+1. `pinNode` to the pinned node at rest no longer moves the drift's anchor or restarts its rest.
+   v11.2.2 did both. This follows the new sentence ("is not a new pin"), and no consumer calls
+   `pinNode`. The CHANGELOG's "On 11.2.2" sentence names only the throw during a leg. One clause
+   would tell a site that used `pinNode` with the same index to re-centre the drift.
+2. A `count` equal to the pinned index also pins no node. The CHANGELOG's "falls below the
+   pinned index" and the README's "a `pinned` past `count` … past `nodes.length`" leave that case
+   out, though neither is false. "To or below" and "at or past" would cover it.
+3. The comment on `repin` says the node already pinned "is not a new pin: its leg runs on". But
+   `repin` re-arms whatever index it is given, and the replacement relies on that. The test is in
+   `pinNode` and the watch, so the sentence belongs there.
+
+### Trees and deletions
+
+`trees/critic-r5` (49 MB, its `node_modules` link removed as a link) and
+`trees/critic-r5-patches` (864 KB) were deleted at 01:06:25. Each deletion is logged in
+`DELETED.tsv`, and `trees/` is empty. I read the release worktree with `git -C` only. No process of
+mine remains.
+
+### Verdict
+
+Holds. Round 4's two items are cured in Chromium and Playwright WebKit, light and dark, at 1440
+and 390, with and without Reduce Motion: a count dip keeps the pin, and the node already pinned,
+named again, runs its leg on. The cure's own edges hold too: the dip at index 0, `pinned` toggled
+and back, `pinNode` to a new node mid-leg, and `pinNode` to the same node at rest. None adds a
+fault against `de601cf13` or v11.2.2, and the lines the cure changed are true. The ratchet's
+figure rests on the build seat's readings, since the guard refused my build. The three notes are
+for the next minor.

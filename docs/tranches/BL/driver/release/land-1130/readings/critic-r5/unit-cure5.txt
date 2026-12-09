@@ -1,0 +1,148 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r5
+
+stdout | tests/critic5/critic4.test.ts > a count change while pinned (pinned 5, count 10 -> 3 -> 10): the pin against a load with the final props
+critic4 countDip {"props":{"pinned":5,"count":10},"low":3,"first":5,"dipped":5,"liveIndex":5,"liveNodes":10,"liveArmed":true,"freshIndex":5,"freshArmed":true}
+
+stdout | tests/critic5/critic4.test.ts > a count change while pinned (pinned true, count 24 -> 0 -> 24): the pin against a load with the final props
+critic4 countDip {"props":{"pinned":true,"count":24},"low":0,"first":0,"dipped":0,"liveIndex":0,"liveNodes":24,"liveArmed":true,"freshIndex":0,"freshArmed":true}
+
+stdout | tests/critic5/critic4.test.ts > pinNode to the node already pinned, mid-leg: the pin's steps before and after
+critic4 pinNodeSame {"before":[0.59,0.59,0.6,0.61,0.62],"after":[0.62,0.61,0.6,0.59,0.59,0.58,0.57,0.56,0.55,0.54,0.54,0.53],"stillFrames":0}
+
+stdout | tests/critic5/critic4.test.ts > a seed change while frozen, then thawed: the pin's steps after
+critic4 reseedFrozen {"before":[0.34,0.35,0.35,0.36,0.37],"heldMove":0,"moved":713.97,"after":[0,0,0,0,0,0],"largestAfter":0,"anchorGap":0}
+
+stdout | tests/critic5/critic4.test.ts > a seed change during a hidden-tab park: the new field's anchor against a load
+critic4 reseedHidden {"before":[0.34,0.35,0.35,0.36,0.37],"parkedIndex":0,"firstAfterReturn":[0.4,0.4,0.41],"replacedAt":34,"largestBeforeReplace":0.62,"largestAfterReplace":0.2,"anchorGap":0}
+
+ ✓ tests/critic5/critic4.test.ts > a count change while pinned (pinned 5, count 10 -> 3 -> 10): the pin against a load with the final props 25ms
+ ✓ tests/critic5/critic4.test.ts > a count change while pinned (pinned true, count 24 -> 0 -> 24): the pin against a load with the final props 10ms
+ ✓ tests/critic5/critic4.test.ts > pinNode to the node already pinned, mid-leg: the pin's steps before and after 4ms
+ ✓ tests/critic5/critic4.test.ts > a seed change while frozen, then thawed: the pin's steps after 6ms
+ ✓ tests/critic5/critic4.test.ts > a seed change during a hidden-tab park: the new field's anchor against a load 9ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node's drift runs on through a re-render with equal objects, its anchor and leg kept 24ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > new drift numbers ride the running drift, its anchor kept 5ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a new leg length mid-leg keeps the pinned node where its leg stands, at the new pace 4ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node held by pause() stays still and resume() runs its leg on from there 4ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node held by a freeze runs its leg on from there when the freeze thaws 8ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a long frame moves a pinned node's leg on by one 30 Hz frame at most 5ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pin set by pinNode stays through a re-render with equal objects, and a new pinned moves it 1ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a seeded field replaced by a live change of count is the field a load with that count shows 4ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg 6ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned field paused mid-leg and given a new seed runs on from the new pin with no jump 7ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a running pinned field given a new seed anchors its drift where a load with that seed does 8ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a count that drops below the pin and comes back pins the node a load pins (pinned 5, count 10 -> 3 -> 10) 5ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a count that drops below the pin and comes back pins the node a load pins (pinned true, count 24 -> 0 -> 24) 5ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode, mid-leg, with the node already pinned is not a new pin: its leg runs on 4ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > pinned, mid-leg, naming the same node (true, then 0) is not a new pin: its leg runs on 4ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode, paused mid-leg, with the node already pinned is not a new pin: its leg runs on 4ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > pinned, paused mid-leg, naming the same node is not a new pin: its leg runs on 6ms
+stdout | tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned true, running), against a load
+critic5 dip0 {"pinned":true,"paused":false,"dipped":{"index":0,"nodes":0},"live":{"index":0,"nodes":10,"anchor":{"x":778.1287521123886,"y":88.19779409095645}},"loaded":{"index":0,"nodes":10,"anchor":{"x":778.1287521123886,"y":88.19779409095645}},"largestAfter":1.12}
+
+stdout | tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned 0, running), against a load
+critic5 dip0 {"pinned":0,"paused":false,"dipped":{"index":0,"nodes":0},"live":{"index":0,"nodes":10,"anchor":{"x":778.1287521123886,"y":88.19779409095645}},"loaded":{"index":0,"nodes":10,"anchor":{"x":778.1287521123886,"y":88.19779409095645}},"largestAfter":1.12}
+
+stdout | tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned true, paused through the dip), against a load
+critic5 dip0 {"pinned":true,"paused":true,"dipped":{"index":0,"nodes":0},"live":{"index":0,"nodes":10,"anchor":{"x":778.1287521123886,"y":88.19779409095645}},"loaded":{"index":0,"nodes":10,"anchor":{"x":778.1287521123886,"y":88.19779409095645}},"largestAfter":0}
+
+stdout | tests/critic5/critic5.test.ts > toggle: pinned true -> false -> true -> false -> true mid-leg (running)
+critic5 toggle {"paused":false,"before":[0.34,0.35,0.35,0.36,0.37],"largestThrough":0.1,"tail":[0,0,0,0],"index":0,"leg":-1,"anchorGap":0}
+
+stdout | tests/critic5/critic5.test.ts > toggle: pinned true -> false -> true -> false -> true mid-leg (paused)
+critic5 toggle {"paused":true,"before":[0.34,0.35,0.35,0.36,0.37],"largestThrough":0,"tail":[0,0,0,0],"index":0,"leg":-1,"anchorGap":0}
+
+stdout | tests/critic5/critic5.test.ts > pinNodeNew: pinNode(7) mid-leg (running)
+critic5 pinNodeNew {"paused":false,"free":[0.1,0.1,0.1,0.1],"after":[0,0,0,0,0,0],"largestAfter":0,"index":7,"leg":-1,"anchorGap":0}
+
+stdout | tests/critic5/critic5.test.ts > pinNodeNew: pinNode(7) mid-leg (paused)
+critic5 pinNodeNew {"paused":true,"free":[],"after":[0,0,0,0,0,0],"largestAfter":0,"index":7,"leg":-1,"anchorGap":0}
+
+stdout | tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (running)
+critic5 pinNodeSameRest {"paused":false,"before":{"nextAt":6612.553946003318,"anchorX":778.1287521123886,"anchorY":88.19779409095645},"after":{"nextAt":6612.553946003318,"anchorX":778.1287521123886,"anchorY":88.19779409095645},"largestStep":0.78,"legStarted":true}
+
+stdout | tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (paused)
+critic5 pinNodeSameRest {"paused":true,"before":{"nextAt":6612.553946003318,"anchorX":778.1287521123886,"anchorY":88.19779409095645},"after":{"nextAt":6612.553946003318,"anchorX":778.1287521123886,"anchorY":88.19779409095645},"largestStep":0.78,"legStarted":true}
+
+stdout | tests/critic5/critic5.test.ts > dipNamed: during a dip below the pin, the pin named again by pinNode, then the count back, against a load
+critic5 dipNamed {"how":"pinNode","dipped":{"index":5,"nodes":3},"live":{"index":5,"nodes":10,"anchor":{"x":474.288441427052,"y":161.39330379664898}},"loaded":{"index":5,"nodes":10,"anchor":{"x":474.288441427052,"y":161.39330379664898}}}
+
+stdout | tests/critic5/critic5.test.ts > dipNamed: during a dip below the pin, the pin named again by pinned, then the count back, against a load
+critic5 dipNamed {"how":"pinned","dipped":{"index":5,"nodes":3},"live":{"index":5,"nodes":10,"anchor":{"x":474.288441427052,"y":161.39330379664898}},"loaded":{"index":5,"nodes":10,"anchor":{"x":474.288441427052,"y":161.39330379664898}}}
+
+ ✓ tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned true, running), against a load 25ms
+ ✓ tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned 0, running), against a load 8ms
+ ✓ tests/critic5/critic5.test.ts > dip0: count 10 -> 0 -> 10 under a pin at index 0 (pinned true, paused through the dip), against a load 7ms
+ ✓ tests/critic5/critic5.test.ts > toggle: pinned true -> false -> true -> false -> true mid-leg (running) 5ms
+ ✓ tests/critic5/critic5.test.ts > toggle: pinned true -> false -> true -> false -> true mid-leg (paused) 5ms
+ ✓ tests/critic5/critic5.test.ts > pinNodeNew: pinNode(7) mid-leg (running) 5ms
+ ✓ tests/critic5/critic5.test.ts > pinNodeNew: pinNode(7) mid-leg (paused) 5ms
+ ✓ tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (running) 8ms
+ ✓ tests/critic5/critic5.test.ts > pinNodeSameRest: pinNode to the pin while it rests between legs (paused) 8ms
+ ✓ tests/critic5/critic5.test.ts > dipNamed: during a dip below the pin, the pin named again by pinNode, then the count back, against a load 6ms
+ ✓ tests/critic5/critic5.test.ts > dipNamed: during a dip below the pin, the pin named again by pinned, then the count back, against a load 5ms
+ ✓ tests/components/custom/constellation/Constellation.live.test.ts > Constellation: pause and resume > pause holds every node where it is and resume runs on with no jump 13ms
+ ✓ tests/components/custom/constellation/Constellation.live.test.ts > Constellation: pause and resume > a theme change repaints a paused field without running it 58ms
+ ✓ tests/components/custom/constellation/Constellation.live.test.ts > Constellation: pause and resume > resume does not thaw a freeze 1ms
+ ✓ tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > link, warpOnClick, gravityWell, pinned and freeze change the running field with no remount 3ms
+ ✓ tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new count fades the field out, replaces it and fades it in, with no frame at a cut 11ms
+ ✓ tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new seed is replaced the same way; under reduced motion the fade is kept, shorter 4ms
+ ✓ tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a well turned off and on again while its pull eases away is still there 25ms
+ ✓ tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new link and a new opacity ceiling ease in over frames (with motion) 24ms
+ ✓ tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new link and a new opacity ceiling ease in over frames (under reduced motion) 4ms
+ ✓ tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a new link and a new opacity ceiling ease in over frames (while paused) 20ms
+ ✓ tests/components/custom/constellation/Constellation.live.test.ts > Constellation: live props > a pause that lands while a new seed fades in leaves the field settling, so its held frames finish it 5ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellationField — the pure proximity-graph engine > seedField produces `count` nodes within bounds, reproducible under a seed 4ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellationField — the pure proximity-graph engine > stepField bounces a node off a wall (velocity sign flips, position clamps) 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellationField — the pure proximity-graph engine > pointer steering preserves node speed (leans, does not accelerate) 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellationField — the pure proximity-graph engine > buildEdges joins nodes within reach with a distance-falloff alpha (the ONE math source) 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellationField — the pure proximity-graph engine > buildEdges flags the accent-incident edges + caps to the eMax budget 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellationField — the pure proximity-graph engine > appendPointerWeb adds focus tethers from the cursor virtual node 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellationField — the pure proximity-graph engine > parallaxNodePos offsets a node toward the pointer by depth, no-op when flat/inactive 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation focal-node + warp spring > nearestNode returns the min-d² node and excludes the excluded index 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation focal-node + warp spring > warpTo re-points the focal to the nearest node (excluding the current focal) 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation focal-node + warp spring > warpTo no-ops when the click lands on the current focal node 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation focal-node + warp spring > warpStep springs the focal toward the LIVE target and converges onto it 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation focal-node + warp spring > warpStep CHASES a moving target (re-reads the node each frame) 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation focal-node + warp spring > warpStep is monotone-ish (spring-eased, NOT a single-frame snap) 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation focal-node + warp spring > warpStep clamps dt — a huge resume gap does not teleport the mark 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation refit + auto-drift wander > refit-fills-box — proportional rescale doubles every node + the warp 1ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation refit + auto-drift wander > refit-conserves-velocity (the cool-down invariant — no heat-up) 1ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation refit + auto-drift wander > refit-noop-first-layout + unchanged-dims leaves positions byte-identical 1ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation refit + auto-drift wander > wander-arms-then-fires — nextAt arms on the first frame, then re-targets a different node 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation refit + auto-drift wander > wander-yields-to-click — an in-flight warp (NOT settled) blocks the cadence 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation refit + auto-drift wander > wander-picks-different-node — pickWanderTarget never returns the current focal 21ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation refit + auto-drift wander > default-OFF byte-identity — a wander-absent field steps identically across `now` 1ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation warp ω-reconcile + gravity-well > warp-settle-matches-keyframes-model — the 2%-settle frame tracks round(5.83·response/(2π)·60) at ζ=1 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation warp ω-reconcile + gravity-well > warp-settle-SCALES-with-response — halving response ≈ halves the settle frame (the token semantics) 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation warp ω-reconcile + gravity-well > interaction-config-overrides-spring — a response:0.30 field settles FASTER than the 0.55 default 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation warp ω-reconcile + gravity-well > well-perturbs-then-cools — mean |v| RISES while held, RETURNS to ~speed after release 1ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation warp ω-reconcile + gravity-well > well-no-slingshot — a co-located max-strength well keeps every node in [0,w]×[0,h] 75ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation warp ω-reconcile + gravity-well > well-default-off byte-identity — a well-absent field steps identically to a no-well field 1ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation warp ω-reconcile + gravity-well > stepWell is a no-op when field.well is undefined (the skipped pass) 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > the generalized constellation field engine > G1 — a PINNED node is HELD: stepField does not drift/bounce it while others move 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > the generalized constellation field engine > G1 — the gravity-well + pointer-steer leave the pinned node alone 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > the generalized constellation field engine > G1 — pinnedIndex -1 (default) is byte-identical to a no-pin field 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > the generalized constellation field engine > G2 — buildEdges flags the accent register for edges incident on the accentIndex node 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > the generalized constellation field engine > G2/G3 — accentIndex -1 (default) keeps the neutral single-color edge set 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > the generalized constellation field engine > G3 — DEFAULT_PALETTE carries accent/edgeFloor/edgeAccentAlpha (the SSR fallback) 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > the generalized constellation field engine > G5 — stepPinnedDrift eases the pinned node around its anchor and stays within wanderFrac 4ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > the generalized constellation field engine > G5 — stepPinnedDrift is a no-op without pinnedDrift / without a pin / at now<=0 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > the generalized constellation field engine > G6 — warpAutoRelease clears targetIdx once the spring settles (the identity-ride) 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > the generalized constellation field engine > G6 — without warpAutoRelease the warp HOLDS its target (the default) 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation kVis floor > floors the visual scale on a narrow canvas (390px → k≈0.30 reads 0.72) 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation kVis floor > is the IDENTITY at/above the floor width — desktop + the 1280 export byte-stable 0ms
+ ✓ tests/components/custom/constellation/constellationField.test.ts > constellation kVis floor > honors a per-instance kFloor override (the --constellation-k-floor knob) 0ms
+ ✓ tests/components/custom/constellation/Constellation.palette-lifecycle.test.ts > Constellation Canvas2D lifecycle > uses the shared Canvas2D lifecycle and releases it after the theme observer 61ms
+ ✓ tests/components/custom/constellation/Constellation.palette-lifecycle.test.ts > Constellation Canvas2D lifecycle > invokes drawOverlay exactly once as the final pass with frozen time 3ms
+ ✓ tests/components/custom/constellation/Constellation.palette-lifecycle.test.ts > Constellation Canvas2D lifecycle > makes retained warp and well input keyboard-operable through one host 3ms
+ ✓ tests/components/custom/constellation/Constellation.lifecycle.test.ts > a pause that lands while a new count fades in draws on in held frames until it lands 15ms
+ ✓ tests/components/custom/constellation/Constellation.lifecycle.test.ts > a new link eases in over painted frames (under reduced motion) 4ms
+ ✓ tests/components/custom/constellation/Constellation.lifecycle.test.ts > a new link eases in over painted frames (while paused) 4ms
+
+ Test Files  7 passed (7)
+      Tests  91 passed (91)
+   Start at  01:03:23
+   Duration  1.39s (transform 369ms, setup 193ms, import 442ms, tests 622ms, environment 707ms)
+

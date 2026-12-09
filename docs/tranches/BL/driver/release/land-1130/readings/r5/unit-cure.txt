@@ -1,0 +1,26 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1130
+
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node's drift runs on through a re-render with equal objects, its anchor and leg kept 39ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > new drift numbers ride the running drift, its anchor kept 7ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a new leg length mid-leg keeps the pinned node where its leg stands, at the new pace 6ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node held by pause() stays still and resume() runs its leg on from there 6ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node held by a freeze runs its leg on from there when the freeze thaws 10ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a long frame moves a pinned node's leg on by one 30 Hz frame at most 7ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pin set by pinNode stays through a re-render with equal objects, and a new pinned moves it 3ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a seeded field replaced by a live change of count is the field a load with that count shows 4ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg 7ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned field paused mid-leg and given a new seed runs on from the new pin with no jump 9ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a running pinned field given a new seed anchors its drift where a load with that seed does 9ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a count that drops below the pin and comes back pins the node a load pins (pinned 5, count 10 -> 3 -> 10) 6ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a count that drops below the pin and comes back pins the node a load pins (pinned true, count 24 -> 0 -> 24) 8ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode with the node already pinned mid-leg is not a new pin: its leg runs on 4ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > pinned that names the same node (true, then 0) mid-leg is not a new pin: its leg runs on 5ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode with the node already pinned, while paused mid-leg is not a new pin: its leg runs on 4ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > pinned that names the same node, while paused mid-leg is not a new pin: its leg runs on 6ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  23:46:01
+   Duration  802ms (transform 216ms, setup 54ms, import 221ms, tests 140ms, environment 273ms)
+

@@ -5,9 +5,15 @@ it), and corrected in the landing's second round from 12:44: Home Assistant's le
 opened with no trigger and mounted open, and its dark scheme, now read; re-read at `apx/ui-r18`
 `b617a8339`, 12:43, which still pins 11.2.1, imports `dist/collapsible.css` and names 24 dist
 chunks that 11.3.0 renames) and the warnings' list (TextMark). The fourth round changed
-no letter: no site pins a drifting Constellation node, reseeds one live or pauses one. Each site was read with `git show` and `git grep` only: atlas, value.js, keyframes.js,
-fourier, daraksha and gaggle at origin/master, Home Assistant at `apx/ui-r18` (`82c3a2da2`, 08:27
-today, which pins glass-ui 11.2.1; its origin/master holds no glass code).
+no letter: no site pins a drifting Constellation node, reseeds one live or pauses one. The fifth
+round, from 23:42, changed one figure. No site's code at the commits below imports glass's
+Constellation or calls `pinNode`, so its cure reaches none. Home Assistant's `apx/ui-r18` had
+moved to `97d8cf68b` (22:02), which pins glass-ui 11.2.2 and still imports `dist/collapsible.css`;
+its `@source` list, made again for 11.2.2, names 84 dist chunks, 18 of which 11.3.0 renames, so
+its letter now says 18 where it said 24. Each site was read with `git show` and `git grep` only:
+atlas, value.js, keyframes.js, fourier, daraksha and gaggle at origin/master, Home Assistant at
+`apx/ui-r18` (`82c3a2da2`, 08:27 on the 8th, which pinned glass-ui 11.2.1, and `97d8cf68b` in the
+fifth round; its origin/master holds no glass code).
 
 The base is the two lanes' notes, `design/m1-api/SITES.md` and `design/t17-1130/SITES.md`, as
 their close rulings correct them:
@@ -166,7 +172,7 @@ If you call `useSpringMount` yourself, it takes `within` now: a node in the tree
 
 Two things to change with the bump, both in `frontend/src/core/sheet.css`:
 - It imports `dist/collapsible.css`, which 11.3.0 no longer writes. The Collapsible's rules now come in `dist/disclosure-context.css`, a file the new Accordion import shares, at the same size. An import of the old name fails your CSS build, so point that line at the new file.
-- Its `@source` lines name glass's dist chunks by their hashed file names, and 24 of those names change in 11.3.0 (`useSpringMount-CeAIN2-9.js` among them). A line whose file is gone scans nothing, so the classes only those chunks use would drop out of your sheet. Regenerate the list against 11.3.0's dist.
+- Its `@source` lines name glass's dist chunks by their hashed file names, and 18 of the 84 it names change in 11.3.0 (`useSpringMount-CbYuZalL.js` among them). A line whose file is gone scans nothing, so the classes only those chunks use would drop out of your sheet. Regenerate the list against 11.3.0's dist.
 
 Your development build will now show glass's development warnings. Your cards' markup at `apx/ui-r18` uses no retired Button prop.
 

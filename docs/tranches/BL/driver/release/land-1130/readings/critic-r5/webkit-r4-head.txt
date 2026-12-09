@@ -1,0 +1,386 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1130/trees/critic-r5
+
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > a pinned node's drift runs on through a re-render with equal objects
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by pause stays still and runs its leg on from where it stood
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by freeze stays still and runs its leg on from where it stood
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > a pin held mid-leg by reduce stays still and runs its leg on from where it stood
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion no-preference)
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion reduce)
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > a running pin given a new seed anchors its drift where a load with that seed does
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg
+ × tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion no-preference) 4337ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":853.7191945686936,"anchorY":129.11464303731918},"loaded":{"ready":true,"nodes":10,"x":853.7191945686936,"y":129.11464303731918,"index":5,"leg":-1,"armed":true,"anchorX":853.7191945686936,"anchorY":129.11464303731918}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, true ]
+ × tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion reduce) 4168ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":0,"anchorY":0},"loaded":{"ready":true,"nodes":10,"x":853.7191945686936,"y":129.11464303731918,"index":5,"leg":-1,"armed":false,"anchorX":0,"anchorY":0}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, false ]
+ × tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on 3439ms
+   → {"before":[0.7751189175239077,0.8628740855893516,0.6342849540195823,0.9620697960297806,0.9748406340300073,0.6569886660202763,0.9126271419658945,0.8389731075259155],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ × tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3720ms
+   → {"before":[0.2531552574454996,0.23945321250731602,0.2483218500077656,0.2571904875077764],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ × tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on 3507ms
+   → {"before":[0.8511674840887038,0.7043915334592005,0.950363194529575,0.7211532583347199,0.8097066037749577,0.9009205404654679,0.6619551030205101,1.0035750195309563],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ × tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3702ms
+   → {"before":[0.2305845750073085,0.26388630882053987,0.22388875369454175,0.28339731132118057],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > a pinned node's drift runs on through a re-render with equal objects
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by pause stays still and runs its leg on from where it stood
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by freeze stays still and runs its leg on from where it stood
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > a pin held mid-leg by reduce stays still and runs its leg on from where it stood
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion no-preference)
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion reduce)
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > a running pin given a new seed anchors its drift where a load with that seed does
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg
+ × tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion no-preference) 4189ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":853.7191945686936,"anchorY":129.11464303731918},"loaded":{"ready":true,"nodes":10,"x":853.7191945686936,"y":129.11464303731918,"index":5,"leg":-1,"armed":true,"anchorX":853.7191945686936,"anchorY":129.11464303731918}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, true ]
+ × tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion reduce) 4161ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":0,"anchorY":0},"loaded":{"ready":true,"nodes":10,"x":853.7191945686936,"y":129.11464303731918,"index":5,"leg":-1,"armed":false,"anchorX":0,"anchorY":0}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, false ]
+ × tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on 3428ms
+   → {"before":[0.7742320537740369,0.7831006912742687,0.8716540367145067,0.8017248300245967,0.8105934675252706,0.8194621050252782,0.7450985795855788,1.0046392560309774],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ × tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3697ms
+   → {"before":[0.25510635769538814,0.29053656450910054,0.2262832858193624,0.259851078758042],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ × tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on 3447ms
+   → {"before":[0.7733451900237274,0.7035933560844064,0.9492989580293363,0.8008379662747291,0.8097066037749577,0.8185752412754108,0.9106760417155637,0.8371993800259596],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ × tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3697ms
+   → {"before":[0.23147143875717596,0.19156257000603033,0.3233948664473998,0.2326687048196968],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > a pinned node's drift runs on through a re-render with equal objects
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by pause stays still and runs its leg on from where it stood
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by freeze stays still and runs its leg on from where it stood
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > a pin held mid-leg by reduce stays still and runs its leg on from where it stood
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion no-preference)
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > a pin set by pinNode stays through a re-render with equal objects (motion reduce)
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > a running pin given a new seed anchors its drift where a load with that seed does
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg
+ × tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion no-preference) 4186ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":231.21561519568786,"anchorY":129.11464303731918},"loaded":{"ready":true,"nodes":10,"x":231.21561519568786,"y":129.11464303731918,"index":5,"leg":-1,"armed":true,"anchorX":231.21561519568786,"anchorY":129.11464303731918}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, true ]
+ × tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion reduce) 4164ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":0,"anchorY":0},"loaded":{"ready":true,"nodes":10,"x":231.21561519568786,"y":129.11464303731918,"index":5,"leg":-1,"armed":false,"anchorX":0,"anchorY":0}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, false ]
+ × tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on 3425ms
+   → {"before":[0.27239264646867023,0.2755164153501961,0.25063559620889875,0.3381167437359011,0.28520009888293046,0.28832386776442326,0.23290820780624513,0.3827397822084157],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ × tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3688ms
+   → {"before":[0.06747340784088932,0.11390823226467292,0.08195207660670147,0.07497045315651167],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ × tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on 3444ms
+   → {"before":[0.2727050233568507,0.3035834787506487,0.2792649380080498,0.28238870688954254,0.28551247577107786,0.23065909421152256,0.3790849726170464,0.2951961593038028],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ × tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3687ms
+   → {"before":[0.08121799091953032,0.07576701422133593,0.11390823226467292,0.08195207660670147],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > a pinned node's drift runs on through a re-render with equal objects
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by pause stays still and runs its leg on from where it stood
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by freeze stays still and runs its leg on from where it stood
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > a pin held mid-leg by reduce stays still and runs its leg on from where it stood
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion no-preference)
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > a pin set by pinNode stays through a re-render with equal objects (motion reduce)
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > a pin paused mid-leg and given a new seed runs on from the new field's pin when resumed
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > a running pin given a new seed anchors its drift where a load with that seed does
+ ↓ tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg
+ × tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion no-preference) 4185ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":231.21561519568786,"anchorY":129.11464303731918},"loaded":{"ready":true,"nodes":10,"x":231.21561519568786,"y":129.11464303731918,"index":5,"leg":-1,"armed":true,"anchorX":231.21561519568786,"anchorY":129.11464303731918}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, true ]
+ × tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion reduce) 4165ms
+   → {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":0,"anchorY":0},"loaded":{"ready":true,"nodes":10,"x":231.21561519568786,"y":129.11464303731918,"index":5,"leg":-1,"armed":false,"anchorX":0,"anchorY":0}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, false ]
+ × tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on 3434ms
+   → {"before":[0.30014733298101803,0.22066303379065022,0.3347430733438809,0.28238870688954254,0.28551247577107786,0.2886362446525612,0.26244344258103064,0.35386053889877983],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ × tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3686ms
+   → {"before":[0.08121799091953032,0.08434175980109865,0.08746552868258199,0.08138979820806921],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ × tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on 3438ms
+   → {"before":[0.2727050233568507,0.3035834787506487,0.33549277787542053,0.22616086702217178,0.28551247577107786,0.3176716764063345,0.26272458178035624,0.3542353911645189],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ × tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3716ms
+   → {"before":[0.08184274469589119,0.08496651357737454,0.08809028245890982,0.09121405134043567],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion no-preference)
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion no-preference)
+AssertionError: {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":853.7191945686936,"anchorY":129.11464303731918},"loaded":{"ready":true,"nodes":10,"x":853.7191945686936,"y":129.11464303731918,"index":5,"leg":-1,"armed":true,"anchorX":853.7191945686936,"anchorY":129.11464303731918}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, true ]
+
+- Expected
++ Received
+
+  [
+-   5,
++   -1,
+    10,
+-   true,
++   false,
+  ]
+
+ ❯ tests/critic5/head-rerender.browser.test.ts:329:80
+    327|                 const note = JSON.stringify({ dipped: [live.dipped.ind…
+    328|                 expect(live.dipped.nodes, "the field was replaced by t…
+    329|                 expect([live.end.index, live.end.nodes, live.end.armed…
+       |                                                                                ^
+    330|                 expect(Math.hypot(live.end.anchorX - loaded.anchorX, l…
+    331|             },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion reduce)
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion reduce)
+AssertionError: {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":0,"anchorY":0},"loaded":{"ready":true,"nodes":10,"x":853.7191945686936,"y":129.11464303731918,"index":5,"leg":-1,"armed":false,"anchorX":0,"anchorY":0}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, false ]
+
+- Expected
++ Received
+
+  [
+-   5,
++   -1,
+    10,
+    false,
+  ]
+
+ ❯ tests/critic5/head-rerender.browser.test.ts:329:80
+    327|                 const note = JSON.stringify({ dipped: [live.dipped.ind…
+    328|                 expect(live.dipped.nodes, "the field was replaced by t…
+    329|                 expect([live.end.index, live.end.nodes, live.end.armed…
+       |                                                                                ^
+    330|                 expect(Math.hypot(live.end.anchorX - loaded.anchorX, l…
+    331|             },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.7751189175239077,0.8628740855893516,0.6342849540195823,0.9620697960297806,0.9748406340300073,0.6569886660202763,0.9126271419658945,0.8389731075259155],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ ❯ tests/critic5/head-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.2531552574454996,0.23945321250731602,0.2483218500077656,0.2571904875077764],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/critic5/head-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.8511674840887038,0.7043915334592005,0.950363194529575,0.7211532583347199,0.8097066037749577,0.9009205404654679,0.6619551030205101,1.0035750195309563],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ ❯ tests/critic5/head-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark false > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.2305845750073085,0.26388630882053987,0.22388875369454175,0.28339731132118057],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/critic5/head-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.7742320537740369,0.7831006912742687,0.8716540367145067,0.8017248300245967,0.8105934675252706,0.8194621050252782,0.7450985795855788,1.0046392560309774],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ ❯ tests/critic5/head-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.25510635769538814,0.29053656450910054,0.2262832858193624,0.259851078758042],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/critic5/head-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.7733451900237274,0.7035933560844064,0.9492989580293363,0.8008379662747291,0.8097066037749577,0.8185752412754108,0.9106760417155637,0.8371993800259596],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ ❯ tests/critic5/head-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.23147143875717596,0.19156257000603033,0.3233948664473998,0.2326687048196968],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/critic5/head-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion no-preference)
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion no-preference)
+AssertionError: {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":231.21561519568786,"anchorY":129.11464303731918},"loaded":{"ready":true,"nodes":10,"x":231.21561519568786,"y":129.11464303731918,"index":5,"leg":-1,"armed":true,"anchorX":231.21561519568786,"anchorY":129.11464303731918}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, true ]
+
+- Expected
++ Received
+
+  [
+-   5,
++   -1,
+    10,
+-   true,
++   false,
+  ]
+
+ ❯ tests/critic5/head-rerender.browser.test.ts:329:80
+    327|                 const note = JSON.stringify({ dipped: [live.dipped.ind…
+    328|                 expect(live.dipped.nodes, "the field was replaced by t…
+    329|                 expect([live.end.index, live.end.nodes, live.end.armed…
+       |                                                                                ^
+    330|                 expect(Math.hypot(live.end.anchorX - loaded.anchorX, l…
+    331|             },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > a count that drops below the pin and comes back pins the node a load pins (motion reduce)
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > a count that drops below the pin and comes back pins the node a load pins (motion reduce)
+AssertionError: {"dipped":[-1,3],"end":{"ready":false,"nodes":10,"x":0,"y":0,"index":-1,"leg":-1,"armed":false,"anchorX":0,"anchorY":0},"loaded":{"ready":true,"nodes":10,"x":231.21561519568786,"y":129.11464303731918,"index":5,"leg":-1,"armed":false,"anchorX":0,"anchorY":0}}: expected [ -1, 10, false ] to deeply equal [ 5, 10, false ]
+
+- Expected
++ Received
+
+  [
+-   5,
++   -1,
+    10,
+    false,
+  ]
+
+ ❯ tests/critic5/head-rerender.browser.test.ts:329:80
+    327|                 const note = JSON.stringify({ dipped: [live.dipped.ind…
+    328|                 expect(live.dipped.nodes, "the field was replaced by t…
+    329|                 expect([live.end.index, live.end.nodes, live.end.armed…
+       |                                                                                ^
+    330|                 expect(Math.hypot(live.end.anchorX - loaded.anchorX, l…
+    331|             },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.27239264646867023,0.2755164153501961,0.25063559620889875,0.3381167437359011,0.28520009888293046,0.28832386776442326,0.23290820780624513,0.3827397822084157],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ ❯ tests/critic5/head-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.06747340784088932,0.11390823226467292,0.08195207660670147,0.07497045315651167],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/critic5/head-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.2727050233568507,0.3035834787506487,0.2792649380080498,0.28238870688954254,0.28551247577107786,0.23065909421152256,0.3790849726170464,0.2951961593038028],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ ❯ tests/critic5/head-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 390 px > dark false > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.08121799091953032,0.07576701422133593,0.11390823226467292,0.08195207660670147],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/critic5/head-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinNode > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.30014733298101803,0.22066303379065022,0.3347430733438809,0.28238870688954254,0.28551247577107786,0.2886362446525612,0.26244344258103064,0.35386053889877983],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ ❯ tests/critic5/head-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.08121799091953032,0.08434175980109865,0.08746552868258199,0.08138979820806921],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/critic5/head-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinned > mid-leg, is not a new pin: its leg runs on
+AssertionError: {"before":[0.2727050233568507,0.3035834787506487,0.33549277787542053,0.22616086702217178,0.28551247577107786,0.3176716764063345,0.26272458178035624,0.3542353911645189],"after":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}: expected 16 to be less than or equal to 2
+ ❯ tests/critic5/head-rerender.browser.test.ts:359:67
+    357|                 const note = JSON.stringify({ before, after });
+    358|                 expect(Math.min(...before), "the pin moves on its leg …
+    359|                 expect(after.filter((s) => s === 0).length, note).toBe…
+       |                                                                   ^
+    360|                 expect(end.index).toBe(0);
+    361|                 expect(end.leg, "the same leg runs on").toBe(r.all[r.n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/24]⎯
+
+ FAIL  tests/critic5/head-rerender.browser.test.ts > at 390 px > dark true > the node already pinned, named again by pinned > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.08184274469589119,0.08496651357737454,0.08809028245890982,0.09121405134043567],"after":[0,0,0,0,0,0,0,0]}: expected -1 to be greater than or equal to 0
+ ❯ tests/critic5/head-rerender.browser.test.ts:389:38
+    387|                 expect(travel(held), "the pin holds still while held")…
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+       |                                      ^
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/24]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  24 failed | 36 skipped (60)
+   Start at  00:46:14
+   Duration  91.78s (transform 27ms, setup 40ms, import 245ms, tests 91.19s, environment 193ms)
+

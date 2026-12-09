@@ -1,0 +1,167 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1130
+
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node's drift runs on through a re-render with equal objects, its anchor and leg kept 39ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > new drift numbers ride the running drift, its anchor kept 9ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a new leg length mid-leg keeps the pinned node where its leg stands, at the new pace 8ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node held by pause() stays still and resume() runs its leg on from there 8ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned node held by a freeze runs its leg on from there when the freeze thaws 13ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a long frame moves a pinned node's leg on by one 30 Hz frame at most 8ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pin set by pinNode stays through a re-render with equal objects, and a new pinned moves it 3ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a seeded field replaced by a live change of count is the field a load with that count shows 6ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode mid-leg starts the new pin's drift where it stands, off the old pin's leg 9ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a pinned field paused mid-leg and given a new seed runs on from the new pin with no jump 9ms
+ ✓ tests/components/custom/constellation/Constellation.rerender.test.ts > a running pinned field given a new seed anchors its drift where a load with that seed does 10ms
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > a count that drops below the pin and comes back pins the node a load pins (pinned 5, count 10 -> 3 -> 10) 11ms
+   → expected { index: -1, nodes: 10, …(2) } to deeply equal { index: 5, nodes: 10, …(2) }
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > a count that drops below the pin and comes back pins the node a load pins (pinned true, count 24 -> 0 -> 24) 9ms
+   → expected { index: -1, nodes: 24, …(2) } to deeply equal { index: +0, nodes: 24, …(2) }
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode, mid-leg, with the node already pinned is not a new pin: its leg runs on 5ms
+   → before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(12) ] to have a length of +0 but got 12
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > pinned, mid-leg, naming the same node (true, then 0) is not a new pin: its leg runs on 7ms
+   → before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(12) ] to have a length of +0 but got 12
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode, paused mid-leg, with the node already pinned is not a new pin: its leg runs on 7ms
+   → before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(11) ] to have a length of +0 but got 11
+ × tests/components/custom/constellation/Constellation.rerender.test.ts > pinned, paused mid-leg, naming the same node is not a new pin: its leg runs on 10ms
+   → before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(11) ] to have a length of +0 but got 11
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > a count that drops below the pin and comes back pins the node a load pins (pinned 5, count 10 -> 3 -> 10)
+AssertionError: expected { index: -1, nodes: 10, …(2) } to deeply equal { index: 5, nodes: 10, …(2) }
+
+- Expected
++ Received
+
+  {
+    "anchor": {
+      "x": 474.288441427052,
+      "y": 161.39330379664898,
+    },
+-   "armed": true,
+-   "index": 5,
++   "armed": false,
++   "index": -1,
+    "nodes": 10,
+  }
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:372:22
+    370|     fresh.unmount();
+    371|     expect(loaded.armed).toBe(true);
+    372|     expect(replaced).toEqual(loaded);
+       |                      ^
+    373| });
+    374|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > a count that drops below the pin and comes back pins the node a load pins (pinned true, count 24 -> 0 -> 24)
+AssertionError: expected { index: -1, nodes: 24, …(2) } to deeply equal { index: +0, nodes: 24, …(2) }
+
+- Expected
++ Received
+
+  {
+    "anchor": {
+      "x": 778.1287521123886,
+      "y": 88.19779409095645,
+    },
+-   "armed": true,
+-   "index": 0,
++   "armed": false,
++   "index": -1,
+    "nodes": 24,
+  }
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:372:22
+    370|     fresh.unmount();
+    371|     expect(loaded.armed).toBe(true);
+    372|     expect(replaced).toEqual(loaded);
+       |                      ^
+    373| });
+    374|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode, mid-leg, with the node already pinned is not a new pin: its leg runs on
+AssertionError: before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(12) ] to have a length of +0 but got 12
+
+- Expected
++ Received
+
+- 0
++ 12
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:397:68
+    395|     expect(vm.field.pinnedIndex).toBe(0);
+    396|     // A resume's first frame steps nothing; every frame after it move…
+    397|     expect(after.slice(held ? 1 : 0).filter((s) => s === 0), note).toH…
+       |                                                                    ^
+    398|     expect(Math.max(...after), note).toBeLessThanOrEqual(Math.max(...s…
+    399|     expect(drift.legStart).toBe(leg);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > pinned, mid-leg, naming the same node (true, then 0) is not a new pin: its leg runs on
+AssertionError: before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(12) ] to have a length of +0 but got 12
+
+- Expected
++ Received
+
+- 0
++ 12
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:397:68
+    395|     expect(vm.field.pinnedIndex).toBe(0);
+    396|     // A resume's first frame steps nothing; every frame after it move…
+    397|     expect(after.slice(held ? 1 : 0).filter((s) => s === 0), note).toH…
+       |                                                                    ^
+    398|     expect(Math.max(...after), note).toBeLessThanOrEqual(Math.max(...s…
+    399|     expect(drift.legStart).toBe(leg);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > pinNode, paused mid-leg, with the node already pinned is not a new pin: its leg runs on
+AssertionError: before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(11) ] to have a length of +0 but got 11
+
+- Expected
++ Received
+
+- 0
++ 11
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:397:68
+    395|     expect(vm.field.pinnedIndex).toBe(0);
+    396|     // A resume's first frame steps nothing; every frame after it move…
+    397|     expect(after.slice(held ? 1 : 0).filter((s) => s === 0), note).toH…
+       |                                                                    ^
+    398|     expect(Math.max(...after), note).toBeLessThanOrEqual(Math.max(...s…
+    399|     expect(drift.legStart).toBe(leg);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/components/custom/constellation/Constellation.rerender.test.ts > pinned, paused mid-leg, naming the same node is not a new pin: its leg runs on
+AssertionError: before 0.4117440404298901, 0.4034259790071044, 0.39510791758423874, 0.3867898561614531, 0.3784717947385875; after 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0: expected [ Array(11) ] to have a length of +0 but got 11
+
+- Expected
++ Received
+
+- 0
++ 11
+
+ ❯ tests/components/custom/constellation/Constellation.rerender.test.ts:397:68
+    395|     expect(vm.field.pinnedIndex).toBe(0);
+    396|     // A resume's first frame steps nothing; every frame after it move…
+    397|     expect(after.slice(held ? 1 : 0).filter((s) => s === 0), note).toH…
+       |                                                                    ^
+    398|     expect(Math.max(...after), note).toBeLessThanOrEqual(Math.max(...s…
+    399|     expect(drift.legStart).toBe(leg);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 11 passed (17)
+   Start at  23:46:22
+   Duration  912ms (transform 272ms, setup 57ms, import 284ms, tests 170ms, environment 231ms)
+

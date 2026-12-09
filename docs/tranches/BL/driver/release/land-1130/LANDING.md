@@ -1,23 +1,102 @@
-# glass-ui 11.3.0's landing: the build seat, rounds 1 to 4
+# glass-ui 11.3.0's landing: the build seat, rounds 1 to 5
 
 Built by the build seat (claude-opus-5-5) on 2026-12-08. Round 1 ran from 07:23, stopped at 07:40
 on the account's usage limit, and resumed at 09:31; its critic (`critique.md`) did not hold, on
 five items. Round 2 ran from 11:54 and cured the five; its critic did not hold, on two. Round 3
-ran from 13:32 and cured the two; its critic did not hold, on one. Round 4, the last, ran from
-15:05 and cured the one (below). The base is release/11.3.0 in
-`/Users/mkbabb/Programming/.glass-release-1130`, cut from v11.2.2 (`3dcbcec54`). Its head is
-**`de601cf13`**, 50 commits over v11.2.2, none pushed, tagged or published. The worktree is clean.
+ran from 13:32 and cured the two; its critic did not hold, on one. Round 4 ran from 15:05 and
+cured the one; its critic did not hold, on two. Round 5 ran from 23:42 and cured the two (below).
+The base is release/11.3.0 in `/Users/mkbabb/Programming/.glass-release-1130`, cut from v11.2.2
+(`3dcbcec54`). Its head is **`14698ffe7`**, 54 commits over v11.2.2, none pushed, tagged or
+published. The worktree is clean.
 Round 1 read its head twice, at `2e619d85f` (`readings/head/`) and at `d4f549d19`
 (`readings/head2/`, `readings/probes2/`); round 2 read `fb3bb470c` (`readings/r2/head/`), and its
 witnesses red and green on three trees (`readings/r2/`); round 3 read `80ec2eb80`
 (`readings/r3/head/`) and its witnesses red on `fb3bb470c` and green on its head
-(`readings/r3/`); round 4 read the head (`readings/r4/head/`) and its witnesses red on
-`80ec2eb80` and `fb3bb470c` and green on the head (`readings/r4/`).
+(`readings/r3/`); round 4 read `de601cf13` (`readings/r4/head/`) and its witnesses red on
+`80ec2eb80` and `fb3bb470c` and green on its head (`readings/r4/`); round 5 read the head
+(`readings/r5/head/`) and its witnesses red on `de601cf13` and green on the head
+(`readings/r5/`).
 
 The release ships the API lane (`design/m1-api`, M-23 held out) and the marks and depth lane
 (`design/t17-1130`), each with the fix its close ruling names, the shadow-root reads outside the
 dock (ORCH-LINES-10 item 8), and no R70-5 build (item 9: the token exists, below). The dock
 redesign is not in it.
+
+## Round 5: the round 4 critic's two items, and their cure
+
+Round 5 ran from 23:42 on 2026-12-08 to 00:28 on the 9th. The cure is commit 51 with its unit
+cases, commit 52 its browser cells and commit 53 the CHANGELOG's and README's lines; commit 54
+rebinds the ratchet (+26 B). Each witness is red on round 4's head (`de601cf13`: the cure's
+source, `readings/r5/fix-src.patch`, reversed and applied back) and green on the cure, in both
+engines, light and dark, at 1440 and 390, with and without Reduce Motion. The cure is the critic's
+sketch (`readings/critic-r4/cure-sketch.patch`) and three comments: the re-pin step's, the watch's
+(the critic's note 1) and the replacement's.
+
+1. **A count that drops below the pin's index and comes back lost the pin for good.** The
+   replacement in `render()` re-pinned `-1` where the old index was past the new field, and
+   nothing set it back, since the `pinned` watch acts only on a change of its value. Pinned 5
+   with count 10, a count taken to 3 and back to 10 ended with no pin; a page loaded with those
+   props pins node 5 and arms its drift. **Cure (commit 51):** the replacement keeps the index,
+   `repin(field.pinnedIndex)`. Every reader already bounds it: `stepPinnedDrift` returns when the
+   index is past the nodes, and the step pass, the well, `buildEdges` and the accent compare
+   `i === pinned`. A field smaller than its pin pins no node, as a load with `pinned` past `count`
+   does (`createConstellationField` keeps that index too), and pins the node again once the count
+   grows past it, its drift afresh there, as a load does.
+2. **`pinNode` to the node already pinned stopped the pin dead mid-leg**, and so did a `pinned`
+   that names the same node (`true`, then `0`): both went through `repin`, which clears the leg
+   whatever the index. **Cure (commit 51):** `pinNode` re-pins only for another index, and the
+   `pinned` watch only when the new index differs from the field's. The leg runs on, through a
+   pause or Reduce Motion as well. The critic's note 1 is taken in the same commit: the watch's
+   comment says a pin's drift keeps its anchor and its leg "unless the pin moves to another
+   node".
+
+**Witnesses:**
+- Unit, `Constellation.rerender.test.ts` (happy-dom, the real Canvas2D substrate and lifecycle),
+  six cases:
+  - a count taken below the pin and back, pinned 5 with count 10 → 3 → 10 and pinned `true`
+    with count 24 → 0 → 24: the pin's index, the node count, the armed drift and its anchor
+    equal a load's with the final props;
+  - the node already pinned, named again mid-leg (1.6 s into a 2.4 s leg) by `pinNode` and by
+    `pinned` (`true`, then `0`), running and paused: over the 12 frames after (after the resume's
+    first, when paused) no frame stands still, no step is over the largest before, and the leg
+    and the anchor are the ones it ran.
+
+  `de601cf13`: 6 red (the count dips end at index −1 against a load's 5 and 0; named again, the
+  pin moved 0.38 to 0.41 px a frame before and stood still all 12 frames after, or the 11 after
+  the resume's first). The cure: 17 of 17 (`readings/r5/unit-head.txt`, `unit-cure.txt`). The
+  critic's `critic4.test.ts` and round 3's `critic3.test.ts` beside Constellation's unit folder on
+  the cure: 88 of 88 (`unit-cure-all.txt`); the critic's count dips end on index 5 and 0 with the
+  drift armed, as a fresh load, and its `pinNode` to itself reads no still frame (0.62 to 0.53 px
+  a frame after, against 0.59 to 0.62 before).
+- Browser, `constellation-rerender.browser.test.ts` (commit 52), 24 new cells, light and dark,
+  1440 and 390: the page takes its count and pin from its parent (the fixture's `set`, which
+  replaces `reseed`):
+  - the count dip, pinned 5 with count 10 → 3 → 10, with and without Reduce Motion: the field is
+    replaced by three nodes, and ends on the index, node count and armed drift of a page loaded
+    with those props, its anchor within a pixel of the load's (8 cells);
+  - the node already pinned, named again mid-leg by `pinNode` or by `pinned` (`true`, then `0`):
+    no more than two still frames in the 16 after, on the same leg (8 cells);
+  - the same, named again while Reduce Motion holds the pin mid-leg: still while held, moving
+    within four frames of Reduce Motion turning off, on the same leg (8 cells).
+
+  Chromium: `de601cf13` 24 red (the dip ends at index −1 against the load's 5; named again
+  mid-leg, 15 or 16 still frames of 16 against 0.20 to 0.82 px a frame before; under the hold,
+  all 8 frames after the release still, where the leg ran 0.06 to 0.25 px a frame before); the
+  cure 60 of 60. Playwright WebKit: `de601cf13` the same 24 red (15 or 16 of 16 still against
+  0.21 to 1.08 px a frame; 8 of 8 still after the release against 0.06 to 0.31 px); the cure 60
+  of 60 (`readings/r5/chromium-*.txt`, `webkit-*.txt`, summed by `tools/r5-summary.py`).
+- The critic's `critic4.browser.test.ts` beside it, from the scratch tree's `tests/r5-critic/`:
+  on the cure 20 of 20 in each engine (the count dip ends on node 5 with its drift armed when
+  motion runs, as the load; `pinNode` to itself, 0 still frames of 16, 0.18 to 0.29 px a frame
+  after in Chromium and 0.21 to 0.38 in WebKit); on `de601cf13` its count dip and `pinNodeSame`
+  12 red in each engine (index −1; 15 or 16 still frames of 16).
+- No consumer at origin/master, nor Home Assistant's `apx/ui-r18` at `97d8cf68b`, imports glass's
+  Constellation or calls `pinNode` (`git grep`), so the cure changes no letter. One figure did
+  change: Home Assistant's branch had moved to `97d8cf68b` (22:02 on the 8th), which pins 11.2.2,
+  and its `@source` list, made again for 11.2.2, names 84 dist chunks, 18 of which are gone from
+  the head's `dist/` (the letter said 24, read at `b617a8339` on 11.2.1). Its letter now says 18
+  and names `useSpringMount-CbYuZalL.js`; it still imports `dist/collapsible.css`, so that line
+  stands. SITES' opening paragraph says so.
 
 ## Round 4: the round 3 critic's item and notes, and their cures
 
@@ -278,6 +357,10 @@ written and witnessed in its lane (its LANDING), which pass in the head's full s
 | 48 | `4902ce608` docs(changelog): the shadow-root entry's sentence on how a Dialog and a Sheet moved before says it was 11.2.2 | round 3 critic's note 3 | `consumer-prose.test.ts`; the register lint | landed |
 | 49 | `540e897ae` docs(constellation): below 30 frames a second the field's own clock runs slow, so a drift leg and its rests take longer than their ms | round 3 critic's note 2 | the critic's pace reading on the head (`unit-cure.txt`: 3,650 ms a leg and 1,950 ms a rest at 50 ms a frame); the register lint | landed |
 | 50 | `de601cf13` chore(build): bundle-ratchet rebind 3350705 -> 3350671 | the work | `npm pack --dry-run` of the committed tree's build against round 3's listing: -34 B, `dist/constellation.js` alone (`readings/r4/head/ratchet-diff.txt`); verify:package (below) | landed |
+| 51 | `ec93dde78` fix(constellation): a count that dips below the pin keeps it, and the node already pinned, named again, keeps its leg | round 4 critic's items 1 and 2, and note 1 | unit, `Constellation.rerender.test.ts`'s six cases (the count dips, pinned 5 with 10 → 3 → 10 and `true` with 24 → 0 → 24, against a load; the same node named again by `pinNode` and by `pinned`, running and paused): `de601cf13` 6 red (index −1 against 5 and 0; 12 still frames of 12, or 11 after the resume's first), the head 17 of 17; the critic's `critic4.test.ts` and `critic3.test.ts` with Constellation's unit folder, 88 of 88 (`readings/r5/unit-*`) | landed |
+| 52 | `659ce29c0` test(constellation): a count below the pin and back, and the node already pinned named again, in a real engine | round 4 critic's items 1 and 2 | `constellation-rerender.browser.test.ts`, 24 new cells: Chromium and Playwright WebKit each, `de601cf13` 24 red, the head 60 of 60; the critic's `critic4.browser.test.ts` 12 red on `de601cf13` and 20 of 20 on the head in each (`readings/r5/chromium-*`, `webkit-*`) | landed |
+| 53 | `20a46669c` docs(constellation): a count below the pin pins no node until it grows back, and the node already pinned, named again, keeps its leg | round 4 critic's item 1 (the three lines it named) | the CHANGELOG's Constellation entry and the README's paragraph, `pinNode` row and `pinnedIndex` row; `consumer-prose.test.ts` in the full suite; the register lint | landed |
+| 54 | `14698ffe7` chore(build): bundle-ratchet rebind 3350671 -> 3350697 | the work | `npm pack --dry-run` of the committed tree's build (at `20a46669c`, whose package files equal the head's) against round 4's listing: +26 B, `dist/constellation.js` alone (`readings/r5/head/ratchet-diff.txt`); verify:package at the head, the ratchet equal (below) | landed |
 
 Every row applied over the head three-way (`tools/apply-row.sh`, CHANGELOG.md and
 `boot-graph.test.ts` left out), so no row was re-cut. The two hand merges the rulings name are
@@ -567,36 +650,42 @@ sci-report's letter says so (SITES.md). Nothing goes to the next minor for it.
   declaration ships in `dist/` as every internal module's does. Round 3 adds none either: the
   field clock is private to `useConstellation`, and the roster reads 295 of 295.
 
-## Reading the head (`de601cf13`)
+## Reading the head (`14698ffe7`)
 
-Round 4 read the head with `tools/r4-head.sh` (Chromium, each step under the seat lock and its
-own guarded call: the build and `npm pack` 15:39 to 15:43, the rest 15:43 to 15:55) and one
-WebKit lock (`tools/r4-webkit.sh`, 15:19 to 15:36, on `trees/r4`), into `readings/r4/head/`. The
-library build ran at `540e897ae`; commit 50 changes `.bundle-ratchet` alone, so its `dist/` is
-the head's. WebKit read `540e897ae` the same way. Round 3's reading stands beside it; round 2's
-is in `readings/r2/head/`, round 1's in `readings/head2/`.
+Round 5 read the head with `tools/r5-head.sh` in the release worktree (each step under the seat
+lock, `tools/r5-step.sh`, and its own guarded call: the build, `npm pack`, typecheck and the demo
+build 00:21 to 00:23 at `20a46669c`, the full suite 00:22 to 00:25 at `20a46669c`, verify:package
+and regen-exports at `14698ffe7`), and test:browser in both engines on `trees/r5`, a git archive
+of `659ce29c0`, whose `src` and tests equal the head's but for Constellation's README (Chromium
+through `tools/r5-chromium.sh` 00:13 to 00:21; WebKit inside the one WebKit lock,
+`tools/r5-webkit.sh`, 00:03 to 00:11). Commit 54 changes `.bundle-ratchet` alone, so the
+`dist/` built at `20a46669c` is the head's. Round 4's reading stands beside it; round 3's is in
+`readings/r3/head/`, round 2's in `readings/r2/head/`, round 1's in `readings/head2/`.
 
-| Reading | The head, `de601cf13` (`readings/r4/head/`) | Round 3's head, `80ec2eb80` (`readings/r3/head/`) |
+| Reading | The head, `14698ffe7` (`readings/r5/head/`) | Round 4's head, `de601cf13` (`readings/r4/head/`) |
 |---|---|---|
 | The library build (`npm run build`) | exit 0; 69 public declaration entries | exit 0; the same |
 | Typecheck after the build (`npm run typecheck`, src and tests) | exit 0 | exit 0 |
-| The demo build (`demo:dist:build`) and its eager graph | exit 0; 58 + 1 files, 517,246 B, the same files and bytes as round 3's (`eager-head.txt`), 898 B under 506 KiB | exit 0; 58 + 1 files, 517,246 B |
-| vitest, `--maxWorkers=2`, the whole suite | 388 files; 3,323 pass, 5 fail as expected (the 3 more: `pinNode` during a leg, the paused reseed, the running reseed); boot-graph, dev-warnings, public-surface and consumer-prose among them | 388 files; 3,320 and 5 |
-| test:browser, Chromium | 14 files, 247 of 247 (Constellation's file 36, was 24) | 14 files, 235 of 235 |
-| test:browser, Playwright WebKit (`GLASS_BROWSER=webkit`; two files read Chromium only) | 15 files, 255 of 255 on `trees/r4`: the 14 files' 247 and the round 3 critic's reseed witness, 8, which sat untracked in the tree's `tests/r4-critic/` | 14 files, 223 of 223, then the shadow-root file 76 of 76 |
-| verify:package | terminal CLEAN: 212 claims, 480 declarations, 157 CSS files, the roster 295 of 295, the packed tarball's install and type resolution, the ratchet equal at 3,350,671 | CLEAN, the ratchet equal at 3,350,705 |
+| The demo build (`demo:dist:build`) and its eager graph | exit 0; 58 + 1 files, 517,246 B, the same files and bytes as round 4's (`eager-head.txt`), 898 B under 506 KiB | exit 0; 58 + 1 files, 517,246 B |
+| vitest, `--maxWorkers=2`, the whole suite | 388 files; 3,329 pass, 5 fail as expected (the 6 more: the two count dips and the four cases of the same node named again); boot-graph, dev-warnings, public-surface and consumer-prose among them | 388 files; 3,323 and 5 |
+| test:browser, Chromium (the round 4 critic's witness left out) | 14 files, 271 of 271 (Constellation's file 60, was 36) | 14 files, 247 of 247 |
+| test:browser, Playwright WebKit (`GLASS_BROWSER=webkit`, the critic's witness left out) | 14 files, 271 of 271 | 15 files, 255 of 255: the 14 files' 247 and the round 3 critic's witness, 8 |
+| verify:package | terminal CLEAN: 212 claims, 480 declarations, 157 CSS files, the roster 295 of 295, the packed tarball's install and type resolution, the ratchet equal at 3,350,697 | CLEAN, the ratchet equal at 3,350,671 |
 | regen-exports | exact: 75 of 75 export keys, 68 JS subpaths, no drop and no add | exact |
-| The exits gate, part 4 (`(site\|fade\|fold\|mark\|press\|still) · `), through the private-cache wrappers in the scratch tree, `--workers=1`, `GLASS_UI_DEMO_OWN=1` on a free port | chromium-phone 17 passed, 1 skipped; chromium-desktop 18 passed; webkit-phone 16 passed, 2 skipped; webkit-desktop 18 passed; 0 unexpected, 0 flaky, no retry | the same counts |
+| The exits gate, part 4 | not run in round 5 (below, "Not run") | chromium-phone 17 passed, 1 skipped; chromium-desktop 18 passed; webkit-phone 16 passed, 2 skipped; webkit-desktop 18 passed |
 
-Round 4 adds no public name: `repin` is a closure inside `useConstellation`. The published roster
-(295) and the surface counts are round 3's, unchanged. The boot-graph ceiling stays at 506 KiB,
-since the demo's eager graph did not move.
+Round 5 adds no public name and removes none: `pinNode`'s and `repin`'s signatures are as they
+were. The published roster (295) and the surface counts are round 4's, unchanged. The boot-graph
+ceiling stays at 506 KiB, since the demo's eager graph did not move. The package is 26 B larger,
+all of it in `dist/constellation.js`.
 
 The browser suite carries every row's own browser witnesses in the repository: the Sheet's flip
 (1440, with and without Reduce Motion, read as contrast), Constellation's re-render and holds
 (light and dark, 1440 and 390, the pin under Reduce Motion, a pin held by a pause, a freeze
-and Reduce Motion turned on and off live, a new seed under a paused or a running pin, and
-`pinNode` during a leg), the shadow-root reads (light and dark, 1440 and 390,
+and Reduce Motion turned on and off live, a new seed under a paused or a running pin,
+`pinNode` during a leg, a count taken below the pin and back, with and without Reduce Motion, and
+the node already pinned named again by `pinNode` or `pinned`, running and under Reduce Motion), the
+shadow-root reads (light and dark, 1440 and 390,
 the fades under Reduce Motion, each surface opened by its trigger and three ways with no
 trigger), TextMark's draw, and the earlier releases' own (the dock host, the run's
 centring and press, the trigger press, the exit clock, a static dock's nested surfaces, the
@@ -730,6 +819,12 @@ The API lane's "Booked for 11.3.0's release cut", its ruling's notes, and T-17's
   field pins no node (its props hold no `pinned`), so the re-pin step does not reach it, and
   nothing of round 4 reaches a Dialog's or a Sheet's code. The scratch resize probe ran in
   Chromium only.
+- Round 5 did not run the exits gate's part 4 again: the round changes `useConstellation.ts`
+  alone, and the gate's cells (the dock's site, fade, fold, mark, press and still) mount no
+  Constellation; round 4's counts stand. Nor T-17's Constellation probe or the API lane's probe:
+  the probe's field pins no node, so neither the kept index nor `pinNode` reaches it, and nothing
+  of round 5 reaches a Dialog's or a Sheet's code. The demo's Constellation story
+  (`tests-visual/constellation.spec.ts`) was not run in any round.
 - Firefox (the machine's law names Chromium and Playwright WebKit).
 
 ## Machine events
@@ -777,3 +872,28 @@ The API lane's "Booked for 11.3.0's release cut", its ruling's notes, and T-17's
   a time before the WebKit queue. `npm pack --dry-run --json` ran the package's `prepare` (a
   second build of the same tree) into the same stream; the listing was taken from its end
   (`readings/r4/head/build-prepare.txt` holds the rest).
+- Round 5, from 23:42: no run refused or stopped by the guard; the zone near 540,700 to 541,200
+  elements, free disk 66 GB at 23:44 and 54 GB at 00:27. One WebKit lock: queued 23:50:57,
+  another seat's run held it until 23:53:42, and the batch then waited for the seat lock while the
+  Chromium cure step finished (the lock idle 23:53:42 to 23:56:03), done 00:11:24. Every heavy
+  step took the seat lock (`tools/r5-step.sh`), and a Chromium step waited while the WebKit batch
+  held its lock, so no two of this seat's heavy runs overlapped; the first Chromium run of the new
+  cells (23:48, before the WebKit queue) ran alone. The unit runs were `--light`. `npm pack
+  --dry-run --json` ran the package's `prepare` into the same stream again, so `tools/r5-head.sh`
+  wrote an empty `ratchet-diff.txt`; the listing was cut from its end into
+  `readings/r5/head/npm-pack-dry.clean.json`, and `tools/r3-ratchet.py` read the diff from it.
+
+## The orchestrator's ruling at the close (2026-12-09 01:07)
+
+The run (`wf_b3ed6ec5-133`) ended at about 01:07 after five rounds. Round 5 held after fixes, with no blocking item. release/11.3.0 is at `14698ffe7`, 54 commits over v11.2.2. The worktree is clean and nothing is pushed.
+
+- **Release:** 11.3.0 releases from `14698ffe7` (`driver/glass-11.3.0-final.js`, folder `driver/release/final-1130/`). Before its battery the release seat does four things:
+  - It adds the edge-colour lane's row: `design/edge493-1130/rows/01-test-dock-static-edge-witness.patch`, sha256 `3f879a4d…`, with `git am --3way`, then its CHANGELOG entry under 11.3.0's Documentation as its own commit (`design/edge493-1130/LANDING.md`).
+  - It takes round 5's three wording notes in one `docs` commit:
+    - the CHANGELOG's "On 11.2.2" sentence names the anchor and rest a repeated `pinNode` moved;
+    - "falls below" becomes "falls to or below the pinned index", and the README says "at or past";
+    - the `repin` comment's "is not a new pin" sentence moves to `pinNode` and the watch.
+  - It re-dates the CHANGELOG heading to the day it publishes.
+  - It pushes precepts' `af883ee54` to its origin/main first, as this LANDING's push order says, then the branch and the tag.
+- **Records:** commits 16 to 18 carry lane-id subjects. They are on the branch and are not rewritten, and the release seat records them. Home Assistant's sheet.css imports `dist/collapsible.css`, which 11.3.0 no longer writes, and its letter gives the fix. R70-5 needs nothing.
+- **For the next minor:** the notes in this file's rounds that read the same on v11.2.2, including the field clock below 30 fps if the README line was the cure taken.
