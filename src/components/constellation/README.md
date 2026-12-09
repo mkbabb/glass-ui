@@ -160,7 +160,10 @@ the field in place, the nodes keeping their places; a well that is turned off le
 ease away. A new `link` or `opacityCeiling` eases to its value, 95% there in about a third of
 a second. A new `count` or `seed` replaces the field: it fades out, is replaced and fades in,
 about a second in all, and a pinned node's drift starts afresh in the new field, as a load
-does. Under reduced motion each of these is kept and shortened, each way
+does. A field whose `count` falls below the pinned index pins no node, as a load with that
+count does, and pins the node again once the count grows past it. The node already pinned,
+named again by `pinned` (`true` and `0` name the same node) or by `pinNode`, is not a new pin,
+and its drift's leg runs on. Under reduced motion each of these is kept and shortened, each way
 about 150 ms. A paused or frozen field draws such a change until it lands, then holds again.
 
 A pinned node's drift and the wander's waits run on the field's own clock, which moves on with
@@ -177,7 +180,7 @@ frames a second it runs slow, so a leg and a rest take longer than their `durMs`
 | `warpTo` | `warpTo(localPoint: {x,y}): number` | warp to the nearest node to an **already-canvas-local** px point (the lower primitive) |
 | `warpTo` | `warpTo(clientX, clientY): number` | warp to the nearest node to a **client** point, mapped through the deck-scale `toLocal` (the sugar `warpOnClick` calls). Returns the chosen node index, or `-1` on a degenerate no-op |
 | `warpSettled` | `warpSettled(): boolean` | `true` when the warp spring has arrived on its target, or when no warp is active. A consumer can poll it to drive a “warping…” indicator. |
-| `pinNode` | `pinNode(idx: number): void` | imperatively re-point the pinned node (G1) — `idx` is HELD by every step pass; `idx < 0` clears the pin. A `pinnedDrift` starts afresh on the new pin, anchored where it stands and resting before its first leg |
+| `pinNode` | `pinNode(idx: number): void` | imperatively re-point the pinned node (G1) — `idx` is HELD by every step pass; `idx < 0` clears the pin. A `pinnedDrift` starts afresh on the new pin, anchored where it stands and resting before its first leg. The node already pinned changes nothing, and its leg runs on |
 | `holdWellAt` / `releaseWell` | `(x, y) => boolean` / `() => void` | imperatively arm/release the gravity-well at a canvas-local point (the test/debug seam; no-op when `gravityWell` is off) |
 | `pause` / `resume` | `() => void` | hold the field still where it is, and run it on from there. A held field still repaints a change of colour or size, and finishes a change of `count`, `seed`, `link` or `opacityCeiling` it was easing in. `resume` does not thaw a `freeze` |
 
@@ -194,7 +197,7 @@ The live field handed to `drawOverlay` — read-only, the consumer paints agains
 | `dpr` | `number` | the device-pixel ratio the context is transformed by (clamped ≤ 2) |
 | `focalIndex` | `number` | the designated focal node's INDEX, or `-1` when none is focal (re-points on each `warpTo`; node count is conserved) |
 | `warp` | `ConstellationWarp` | the engine-owned warp spring: `{ x, y, vx, vy, targetIdx }`. A `drawOverlay` paints the focal mark at `warp.{x,y}` (the spring-eased position) |
-| `pinnedIndex` | `number` | The pinned node's index, or `-1` when none is pinned. A `drawOverlay` reads `field.nodes[field.pinnedIndex]` to attach a mark to it. |
+| `pinnedIndex` | `number` | The pinned node's index, or `-1` when none is pinned. A `drawOverlay` reads `field.nodes[field.pinnedIndex]` to attach a mark to it. A `pinned` past `count`, at a load or after the count drops, leaves the index past `nodes.length`: no node is pinned, and `field.nodes[field.pinnedIndex]` is `undefined`. |
 | `pinnedDrift?` | `ConstellationPinnedDrift` | the autonomous pinned-anchor drift state (G5), present when `pinnedDrift` is on (absent → the pin holds dead-still) |
 | `warpAutoRelease?` | `boolean` | the warp auto-release flag (G6) — a settled warp clears its target (the identity-ride) |
 
