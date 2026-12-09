@@ -84,10 +84,12 @@ export const COMPONENT_CLASS = {
     // already had.
     input: "PUBLISH", textarea: "PUBLISH",
     checkbox: "PUBLISH", "radio-group": "PUBLISH",
-    // INTERNAL (7) — reached via the root barrel / a curated subpath / substrate.
-    _shared: "INTERNAL", accordion: "INTERNAL", alert: "INTERNAL", avatar: "INTERNAL",
-    carousel: "INTERNAL",
-    skeleton: "INTERNAL", table: "INTERNAL",
+    // INTERNAL (4) — reached via the root barrel / a curated subpath / substrate.
+    _shared: "INTERNAL", avatar: "INTERNAL",
+    carousel: "INTERNAL", table: "INTERNAL",
+    // Three components that were reachable only from the root take their own doors, as
+    // every other component has one. The root keeps them too.
+    accordion: "PUBLISH", alert: "PUBLISH", skeleton: "PUBLISH",
     // [2026-08-09 · BK #66 CLOSE · RT-18A] `tags-input` DELETED with its directory —
     // no key, no alias. It held no export key to lose (INTERNAL) and no consumer
     // edge in the 19-root walk.
@@ -100,10 +102,14 @@ export const COMPONENT_CLASS = {
     // BI.W-DIALOG-PLACEMENT demoted confirm-dialog to a consumer Dialog preset.
     configurator: "PUBLISH", constellation: "PUBLISH",
     "dark-mode-toggle": "PUBLISH", deck: "PUBLISH", dock: "PUBLISH",
+    // The work-in-flight mark, on its own door (its source stays in `_shared/feedback`).
+    "dot-ring": "PUBLISH",
     easing: "PUBLISH", "expandable-container": "PUBLISH",
     // BI.W-GLASS-DEDUP retired glass-panel (FAM-10; the Surface/Card axis is the one plate).
     "fading-scroll": "PUBLISH", "fourier-field": "PUBLISH",
     blob: "PUBLISH", handmark: "PUBLISH",
+    // The typographic mark: the `mark-*` classes' draw (HandMark's successor).
+    "text-mark": "PUBLISH",
     // BI.W-OVERLAY-UNION retired hover-popover (folded onto <Popover trigger="hover">).
     "labeled-field": "PUBLISH",
     metric: "PUBLISH",

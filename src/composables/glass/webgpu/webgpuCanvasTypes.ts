@@ -28,6 +28,8 @@ export interface WebGPUCanvasFrame {
     frame: (timeSec: number) => void;
     /** Demand-gate: is there live motion to render next frame? `false` → park. */
     shouldContinue: () => boolean;
+    /** A change still easing in; the loop draws until it lands (`CanvasFrameHooks`). */
+    settling?: () => boolean;
     /**
      * Upload the backing geometry: the leaf sizes the backing + passes the live
      * `BackingSize` here (the WGSL swap chain auto-tracks the backing, so the consumer

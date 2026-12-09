@@ -5,6 +5,7 @@ import { cn } from "../_shared/class-names";
 import type { ComboboxValue } from "../_shared/selection";
 import { isSelectionValue } from "../_shared/selection";
 import type { CommandEmits, CommandProps } from "./types";
+import { CommandRankScope } from "./rank";
 
 /* TWO REPAIRS, ONE SHAPE.
  *
@@ -40,6 +41,11 @@ const props = withDefaults(defineProps<CommandProps>(), {
 const emit = defineEmits<CommandEmits>();
 const attrs = useAttrs();
 
+/* A host that passes `ignore-filter` filters for itself; otherwise the palette filters
+ * and ranks with the library's matcher (`rank.ts`), and reka's own filter stays off. */
+const on = (value: unknown) => value !== undefined && value !== false && value !== "false";
+const hostFilters = computed(() => on(attrs["ignore-filter"]) || on(attrs.ignoreFilter));
+
 /* `open` IS OMITTED WHEN UNSET, and it has to be omitted rather than bound to
  * `undefined`. Reka declares `open` as a `Boolean` prop, and Vue's boolean-prop
  * casting resolves an explicitly-bound `undefined` to `false` — so `:open="props
@@ -58,6 +64,7 @@ const rootProps = computed(() => ({
     resetSearchTermOnSelect: false,
     resetSearchTermOnBlur: false,
     ...attrs,
+    ignoreFilter: true,
     modelValue: props.modelValue,
     ...(props.open === undefined ? {} : { open: props.open }),
     defaultOpen: props.defaultOpen,
@@ -94,7 +101,7 @@ function updateModelValue(value: unknown): void {
         @update:model-value="updateModelValue"
         @update:open="emit('update:open', $event)"
     >
-        <slot />
+        <CommandRankScope :host-filters="hostFilters"><slot /></CommandRankScope>
     </RekaComboboxRoot>
 </template>
 

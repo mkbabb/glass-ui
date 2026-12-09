@@ -45,6 +45,8 @@ export interface BlobWGPUSetupDeps {
     resolveFrame: (timeSec: number) => BlobFrameState;
     /** Demand-gate (the renderer's quiescence layer — substrate-agnostic). */
     shouldContinue: () => boolean;
+    /** A config still easing in (`CanvasFrameHooks.settling`). */
+    settling: () => boolean;
     /** Records the backing geometry already measured by the shared lifecycle. */
     onResize: (size: BackingSize) => void;
     /** Records a frame only after its draw submission succeeds. */
@@ -70,6 +72,7 @@ export function createBlobWGPUSetup(
         satellites,
         resolveFrame,
         shouldContinue,
+        settling,
         onResize,
         onDraw,
     } = deps;
@@ -174,6 +177,7 @@ export function createBlobWGPUSetup(
         return {
             frame,
             shouldContinue,
+            settling,
             resize,
             teardown: () => {
                 uniformBuffer.destroy();

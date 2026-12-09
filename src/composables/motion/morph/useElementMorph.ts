@@ -443,7 +443,7 @@ export function useElementMorph(
                   : null;
         keepShown(null);
         if (reveals && shown && !reduced && typeof requestAnimationFrame === "function") {
-            const clock = readExitClock(presetName, false);
+            const clock = readExitClock(presetName, false, 1, el);
             if (clock) {
                 leave(el, shown, clock);
                 return;

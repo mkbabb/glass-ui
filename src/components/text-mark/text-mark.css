@@ -1,0 +1,94 @@
+/*
+  The draw. The mark itself is the `mark-underline` / `mark-highlight` classes
+  (styles/typography/utilities.css) and needs none of this. These rules exist only while
+  `TextMark` draws (`data-ink` is `wait` or `draw`); at rest the host is the class alone.
+*/
+@layer components {
+    :is(.mark-underline, .mark-highlight):is([data-ink="wait"], [data-ink="draw"]) {
+        position: relative;
+    }
+    .mark-layer {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+        z-index: -1;
+        pointer-events: none;
+    }
+    .mark-line {
+        position: absolute;
+        box-sizing: border-box;
+        padding-inline: 1px;
+        overflow-x: clip;
+        overflow-y: visible;
+        text-align: start;
+        white-space: nowrap;
+    }
+    .mark-slide {
+        display: block;
+    }
+    /* The window's strut is the line's own box. Nothing inside the copy may grow it, or a
+       larger child would push the copy's baseline down. */
+    .mark-slide * {
+        line-height: 0;
+    }
+    .mark-line:dir(rtl) {
+        --mark-dir: -1;
+    }
+    /* The copies paint the decoration and no glyphs. The mark classes sit in the utilities
+       layer, which outranks this one, so their colour and decoration take the draw's values
+       through two properties: the host's own decoration is hidden while it draws (below),
+       and the copies under the layer take the decoration back and drop the glyphs. */
+    .mark-layer {
+        --_mark-text: transparent;
+        --_mark-deco: initial;
+    }
+    .mark-layer :is(.mark-underline, .mark-highlight),
+    .mark-layer :is(.mark-underline, .mark-highlight) * {
+        color: transparent;
+    }
+
+    /* The mark waits and draws only where a draw can run: a screen, motion allowed,
+       script on, author colours. Everywhere else it stands drawn from the first frame.
+       `TextMark.vue` reads the same condition (MOTION). */
+    @media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) and (forced-colors: none) {
+        :is(.mark-underline, .mark-highlight):is([data-ink="wait"], [data-ink="draw"]) {
+            isolation: isolate;
+            --_mark-deco: transparent;
+        }
+        /* One line's window slides open along the writing direction while its copy slides
+           back by the same distance: the ink holds still and the window's edge travels.
+           Line i starts when line i-1 lands. The travel is the line's width and one pixel,
+           so a window that waits on a fractional edge shows no sliver of the ink. */
+        .mark-line,
+        .mark-slide {
+            animation-duration: var(--spring-present-duration);
+            animation-timing-function: var(--spring-present);
+            animation-delay: calc(var(--mark-i, 0) * var(--spring-present-duration));
+            animation-fill-mode: both;
+        }
+        .mark-line {
+            animation-name: text-mark-window;
+        }
+        .mark-slide {
+            animation-name: text-mark-slide;
+        }
+    }
+}
+@keyframes text-mark-window {
+    from {
+        transform: translateX(calc((-100% - 1px) * var(--mark-dir, 1)));
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+@keyframes text-mark-slide {
+    from {
+        transform: translateX(calc((var(--mark-w) + 1px) * var(--mark-dir, 1)));
+    }
+    to {
+        transform: translateX(0);
+    }
+}

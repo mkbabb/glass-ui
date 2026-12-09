@@ -12,6 +12,7 @@ import {
     DialogClose as RekaDialogClose,
     DialogContent as RekaDialogContent,
     DialogPortal as RekaDialogPortal,
+    DialogTitle as RekaDialogTitle,
     useForwardPropsEmits,
 } from "reka-ui";
 import { cn } from "../_shared/class-names";
@@ -24,8 +25,9 @@ import { useResizeObserver } from "../../composables/dom";
 import type { Motion, Surface } from "../_shared/axes";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import { surfaceClass } from "../_shared/surface/resolve";
-import { scrimOpacity } from "../sheet/motion";
+import { PLATE_FADE, scrimOpacity } from "../sheet/motion";
 import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
+import { deepActive } from "../_shared/focus";
 import {
     holdsFocus,
     keepTriggerPress,
@@ -35,7 +37,8 @@ import {
     useOverlayOutside,
 } from "../_shared/overlay";
 import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
-import { useDialogRoot, useShadowModal } from "../_shared/overlay/shadow-modal";
+import { warnTitleBeside } from "../_shared/overlay/title";
+import { useDialogRoot, useShadowModal, useTeleportTarget } from "../_shared/overlay/shadow-modal";
 import type { DismissableContentEmits } from "../_shared/interaction";
 
 /**
@@ -51,6 +54,9 @@ import type { DismissableContentEmits } from "../_shared/interaction";
  */
 export type DialogDismiss = "free" | "deliberate" | "locked";
 
+/** How heavily a modal's scrim dims the page: 40, 50 (the default) or 80 percent. */
+export type DialogScrim = "subtle" | "default" | "strong";
+
 export interface DialogContentProps {
     forceMount?: boolean;
     disableOutsidePointerEvents?: boolean;
@@ -59,6 +65,13 @@ export interface DialogContentProps {
     motion?: Motion;
     scroll?: boolean;
     dismiss?: DialogDismiss;
+    /** How heavily the scrim dims the page behind a modal Dialog. */
+    scrim?: DialogScrim;
+    /**
+     * A title for screen readers only: the surface's accessible name when it shows no
+     * `DialogTitle` of its own. Render one or the other, never both.
+     */
+    ariaLabel?: string;
 }
 
 defineOptions({ inheritAttrs: false });
@@ -67,6 +80,7 @@ const props = withDefaults(defineProps<DialogContentProps>(), {
     surface: "glass",
     scroll: false,
     dismiss: "free",
+    scrim: "default",
 });
 const emits = defineEmits<DismissableContentEmits & { leaveFinished: [] }>();
 
@@ -77,6 +91,8 @@ const delegatedProps = computed(() => {
         motion: _mo,
         scroll: _sl,
         dismiss: _di,
+        scrim: _sc,
+        ariaLabel: _al,
         // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
         // spring's mount-hold survives reka's logical close — never forwarded, or the
         // passthrough would clobber the hold.
@@ -127,6 +143,16 @@ function restRect(el: HTMLElement): Box | null {
 }
 
 const contentAnchorEl = ref<HTMLElement | null>(null);
+// Render one title or the other: a site's development build names a DialogTitle drawn beside
+// `ariaLabel`. The site's bundler replaces `process.env.NODE_ENV`, as it does for Vue's own
+// warnings, and drops this from its production build; glass's library build leaves it in
+// place. The try keeps a page built with no replacement from throwing.
+try {
+    if (process.env.NODE_ENV !== "production")
+        warnTitleBeside("DialogContent", () => props.ariaLabel, contentAnchorEl);
+} catch {
+    // No replacement: no warning.
+}
 const resolveContentEl = (): HTMLElement | null =>
     (contentAnchorEl.value?.closest(
         '[data-slot="dialog-content"]',
@@ -157,6 +183,7 @@ watch(
 // Grown from an origin, the entrance waits at the opener until the plate has a box to grow
 // into, so a plate whose body lays out late still grows from its opener; the scrim comes in
 // meanwhile (the mount's lead), so the page shows that the press took.
+const teleportTarget = useTeleportTarget();
 const fillsRoom = (box: Box): boolean =>
     box.width * 2 >= window.innerWidth && box.height * 2 >= window.innerHeight;
 const springMount = useSpringMount({
@@ -164,6 +191,9 @@ const springMount = useSpringMount({
     preset: () =>
         !from.value ? "present" : rest.value && fillsRoom(rest.value) ? "bloom" : "panel",
     hold: () => from.value !== null && rest.value === null,
+    // The plate, or before it renders the layer it is drawn in: a Dialog opened by its `open`
+    // with no trigger reads the clock there from its first open.
+    within: () => resolveContentEl() ?? teleportTarget(),
 });
 const reducedMotion = useReducedMotion();
 
@@ -174,6 +204,10 @@ const reducedMotion = useReducedMotion();
 // is a `transform` laid over that centring, centre-origin like every FLIP the library
 // writes: its translate moves the plate's centre and its scale sizes the box about it.
 //
+// The transition lists only the plate's legs of a scrim weight's change (`PLATE_FADE`), so
+// the spring's values are the sole source of the motion and a weight changed while open
+// still tweens the plate on the scrim's clock.
+//
 // No `animation: none` leg: the plate composes no `animate-in`/`animate-out` utility
 // and no `.glass-reveal`, so there is no keyframe to defeat — and writing one here
 // would silence the rebuff, which needs this element's animation channel.
@@ -183,24 +217,24 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     // Under reduced motion the position is a fade's clock: the plate keeps its size and
     // its place, origin or not.
     if (reducedMotion.value)
-        return { transform: "none", scale: "1", opacity: String(1 - p), transition: "none" };
+        return { transform: "none", scale: "1", opacity: String(1 - p), transition: PLATE_FADE };
     if (from.value) {
         // Until the plate is laid out its resting box is unknown, and it paints nothing.
         if (!rest.value)
-            return { transform: "none", scale: "1", opacity: "0", transition: "none" };
+            return { transform: "none", scale: "1", opacity: "0", transition: PLATE_FADE };
         return {
             transform: originFrame(from.value, rest.value, p),
             transformOrigin: "50% 50%",
             scale: "1",
             opacity: String(1 - p),
-            transition: "none",
+            transition: PLATE_FADE,
         };
     }
     return {
         transform: "none",
         scale: String(1 - 0.05 * p),
         opacity: String(1 - p),
-        transition: "none",
+        transition: PLATE_FADE,
     };
 });
 
@@ -242,7 +276,7 @@ watch(
     () => dialogRoot.open.value,
     (open) => {
         if (!live.value || open !== false) return;
-        const active = document.activeElement;
+        const active = deepActive();
         if (!active || active === document.body || holdsFocus(resolveContentEl()))
             dialogRoot.triggerElement.value?.focus({ preventScroll: true });
     },
@@ -399,6 +433,7 @@ const contentClass = computed(() =>
              for. `sheet/SheetContent.vue` composes the same scrim and passes none. -->
         <ModalOverlay
             veil
+            :weight="props.scrim"
             :opacity="scrimAlpha"
             :force-mount="scrimForceMount"
             :layer="layer.index.value"
@@ -416,6 +451,7 @@ const contentClass = computed(() =>
             :class="contentClass"
             :style="contentStyle"
             :data-surface="props.surface"
+            :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
             data-slot="dialog-content"
             @close-auto-focus="onCloseAutoFocus"
             :data-dismiss="props.dismiss"
@@ -430,6 +466,9 @@ const contentClass = computed(() =>
             <!-- Hidden anchor — the focus-handoff watch resolves the live content root
                  via `closest`, never a Presence-transient `$el`. -->
             <span ref="contentAnchorEl" hidden />
+            <RekaDialogTitle v-if="props.ariaLabel" class="sr-only">{{
+                props.ariaLabel
+            }}</RekaDialogTitle>
             <!-- DOM-FIRST. The ✕ was reachable last by Tab while reading first visually;
                  it is authored first so tab order, DOM order and visual order agree. -->
             <!-- The glyph is inline, not an icon-package import. It is two strokes, it

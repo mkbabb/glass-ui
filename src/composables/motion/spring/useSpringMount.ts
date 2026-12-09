@@ -97,6 +97,12 @@ export interface UseSpringMountOptions {
     /** Honor `prefers-reduced-motion`. Default true. */
     respectReducedMotion?: boolean;
     /**
+     * A node in the tree the surface is drawn in, read at each open and close. The clock
+     * is read there: in a shadow root that adopts glass's sheet, its own tokens; otherwise
+     * the document's. Default none, the document's.
+     */
+    within?: MaybeRefOrGetter<Node | null | undefined>;
+    /**
      * Dismiss-position threshold as a fraction of full travel. When pointer
      * release crosses this, the target snaps to 1 and on-settle fires
      * `onDismiss`. Default 0.3 (iOS sheet convention).
@@ -230,7 +236,12 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
     function tween(to: 0 | 1): boolean {
         const reduced = reducedMotion();
         if (to === 0 && !reduced) return false;
-        const exit = readExitClock(presetName, reduced, MOUNT_EXIT_STRETCH[presetName]);
+        const exit = readExitClock(
+            presetName,
+            reduced,
+            MOUNT_EXIT_STRETCH[presetName],
+            toValue(options.within),
+        );
         if (!exit || typeof requestAnimationFrame !== "function") return false;
         stopExit();
         const from = exitPosition.value ?? springRef.value.value.value;
@@ -259,7 +270,12 @@ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
     function runLead(from: number): void {
         stopLead();
         leadPosition.value = from;
-        const clock = readExitClock(presetName, reducedMotion(), MOUNT_EXIT_STRETCH[presetName]);
+        const clock = readExitClock(
+            presetName,
+            reducedMotion(),
+            MOUNT_EXIT_STRETCH[presetName],
+            toValue(options.within),
+        );
         if (!clock || typeof requestAnimationFrame !== "function" || from === 0) return;
         stopLead = runExitClock(clock, (k) => (leadPosition.value = from * (1 - k)), () => {});
     }

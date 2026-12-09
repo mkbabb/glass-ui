@@ -53,6 +53,7 @@ export const CANON_HOMES = Object.freeze({
     "component:dock": "src/components/dock/README.md",
     "component:easing": "src/components/easing/README.md",
     "component:handmark": "src/components/handmark/README.md",
+    "component:text-mark": "src/components/text-mark/README.md",
 });
 
 /** Resolve a canon key to an ABSOLUTE path. Throws on unknown key (fail-explicit). */

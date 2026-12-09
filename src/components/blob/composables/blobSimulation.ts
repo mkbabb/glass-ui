@@ -4,6 +4,7 @@ import { usePointerVelocityField } from "../../../composables/motion/pointer/use
 import { cssToOklch, oklchToGammaRgb, type OklchStop } from "../../../composables/color";
 import { frameStep } from "../../../composables/motion/spring/exitClock";
 import { PALETTE_EASE_MS } from "../constants";
+import { CONFIG_EASE_MS, CONFIG_EASE_REDUCED_MS } from "../../../composables/glass/configEase";
 import type { BlobConfig, MoodParams } from "../types";
 import type { BlobMoodSystem } from "./useBlobMood";
 import type { BlobPointer } from "./useBlobPointer";
@@ -88,6 +89,11 @@ interface BlobSimulationDeps {
     pointer: BlobPointer;
     satellites: BlobSatelliteSystem;
     config: BlobConfig;
+    /**
+     * Step the config the frame reads toward the live one by the wall clock, at the
+     * given time constant; returns whether it has landed (`createConfigEase`).
+     */
+    easeConfig?: (nowMs: number, easeMs: number) => boolean;
     getReducedMotion: () => boolean;
     wake: () => void;
 }
@@ -105,6 +111,7 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
     let backingSize: BackingSize | null = null;
     let wakeTimer: ReturnType<typeof setTimeout> | null = null;
     let wasDecelerating = false;
+    let configSettled = true;
 
     deps.satellites.onPinch((impulse) => deps.pointer.click(impulse));
 
@@ -210,8 +217,12 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
         stops.every((s) => s.settled) &&
         sats.every((s) => !s || s.settled);
 
+    // The palette and the config both still on their way.
+    const easesLanded = (): boolean =>
+        paletteSettled() && configSettled && !deps.satellites.fading();
+
     const isQuiescent = (): boolean =>
-        paletteSettled() &&
+        easesLanded() &&
         deps.mood.isSettled() &&
         deps.pointer.isAtRest() &&
         deps.satellites.isQuiescent();
@@ -248,6 +259,10 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
         lastTimeSec = timeSec;
         const dtMs = Math.max(0, Math.min(rawDtMs, 50));
         const reduced = deps.getReducedMotion();
+        // The config this frame reads, eased toward the live one (shorter under reduced
+        // motion, where the body's size eases as a box does).
+        configSettled =
+            deps.easeConfig?.(wallMs, reduced ? CONFIG_EASE_REDUCED_MS : CONFIG_EASE_MS) ?? true;
         // A pause reaches the motion through the canvas clock, which eases to a stop
         // before the loop parks, so the motion slows to rest rather than stopping dead.
         const tempo = reduced ? 0 : deps.config.tempo;
@@ -286,12 +301,12 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
         deps.mood.tick(stepMs);
         if (reduced) deps.pointer.rest();
         else deps.pointer.tick(stepMs);
-        deps.satellites.tick(simTimeMs, deps.mood.params.value);
+        deps.satellites.tick(simTimeMs, deps.mood.params.value, tempo === 0, paletteMs);
         easePalette(paletteMs, reduced);
         // A paused Blob's colour still on its way asks for the next frame, one at a time:
         // a held frame at the time its clock stopped, so the body stays still. While a
         // pause still eases the motion, each of its frames pushes the wake back.
-        if (paused && !paletteSettled()) scheduleWake(simTimeMs);
+        if (paused && !easesLanded()) scheduleWake(simTimeMs);
 
         return {
             params: deps.mood.params.value,
@@ -323,6 +338,8 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
     return {
         resolveFrame,
         shouldContinue,
+        /** A config still easing in: the loop draws on under reduced motion until it lands. */
+        settling: (): boolean => !configSettled || deps.satellites.fading(),
         recordBackingSize: (size: BackingSize) => {
             backingSize = size;
         },
@@ -335,7 +352,7 @@ export function createBlobSimulation(deps: BlobSimulationDeps) {
             // A colour still on its way goes on over held frames. A pause that parks the
             // loop at once (a slow loop, a hidden tab, a field already at rest) draws no
             // frame of its own to ask for the next, so the pause asks for it.
-            if (base && !paletteSettled()) scheduleWake(simTimeMs);
+            if (base && !easesLanded()) scheduleWake(simTimeMs);
             else clearWake();
         },
         resume: () => {

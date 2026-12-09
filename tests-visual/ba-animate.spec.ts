@@ -99,8 +99,9 @@ test("(d) the hero <h1> fade-rises on entrance with no overshoot past 0", async 
     page,
 }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    // The home/landing route carries the StoryHero display <h1>.
-    await page.goto("/", { waitUntil: "commit" });
+    // A section landing carries the StoryHero display <h1>. The front page opens on a
+    // depth scene, whose heading has no entrance.
+    await page.goto("/forms", { waitUntil: "commit" });
 
     // Sample the hero title transform across the entrance window. The fade-slide
     // enter-from is translateY(-4px) settling to 0; the SETTLE register never

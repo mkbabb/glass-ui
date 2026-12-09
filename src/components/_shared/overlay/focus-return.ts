@@ -1,3 +1,5 @@
+import { deepActive } from "../focus";
+
 /**
  * THE QUIET RETURN (U/B7b L · O-11, O-19). reka's modal content answers its
  * close-auto-focus with a bare `triggerElement.focus()`. In WebKit a clicked button
@@ -14,7 +16,7 @@ export function returnFocusQuietly(trigger: () => HTMLElement | null | undefined
     return (event: Event): void => {
         if (event.defaultPrevented) return;
         event.preventDefault();
-        const at = document.activeElement;
+        const at = deepActive();
         if (at && at !== document.body && !holdsFocus(event.target as Element)) return;
         trigger()?.focus({ preventScroll: true });
     };

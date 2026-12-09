@@ -44,6 +44,8 @@ interface UseMetaballRendererOptions {
     pointer: BlobPointer;
     satellites: BlobSatelliteSystem;
     config: BlobConfig;
+    /** Step the config `config` reads toward the live one; see `createBlobSimulation`. */
+    easeConfig?: (nowMs: number, easeMs: number) => boolean;
     /**
      * Reveal-bloom consumer door, paired with `AuroraRuntimeOptions.revealBloom`.
      * chromatic runtimes). The one-shot cold-first-VISIBLE `filter`-bloom
@@ -129,6 +131,7 @@ export function useMetaballRenderer(
         pointer,
         satellites,
         config,
+        easeConfig,
     } = options;
 
     let canvasHandle: ReturnType<typeof createGpuSubstrate> | null = null;
@@ -145,6 +148,7 @@ export function useMetaballRenderer(
         pointer,
         satellites,
         config,
+        easeConfig,
         getReducedMotion: () => canvasHandle?.reducedMotion ?? false,
         wake: () => canvasHandle?.wake(),
     });
@@ -187,6 +191,7 @@ export function useMetaballRenderer(
                 satellites,
                 resolveFrame: simulation.resolveFrame,
                 shouldContinue: simulation.shouldContinue,
+                settling: simulation.settling,
                 onResize: simulation.recordBackingSize,
                 onDraw: simulation.recordDraw,
             }),
@@ -222,6 +227,7 @@ export function useMetaballRenderer(
                 return {
                     frame: drawFrame,
                     shouldContinue: simulation.shouldContinue,
+                    settling: simulation.settling,
                     resize,
                     teardown: () => {
                         gl.deleteProgram(prog);

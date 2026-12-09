@@ -293,8 +293,10 @@ describe("dot-ring — the fences it was built inside", () => {
             /@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n {4}\}/.exec(
                 REGISTER_RULES,
             )?.[1] ?? "";
+        // The direct wrap's arm (the ring carrying the leave class itself) ties at (0,2,0)
+        // and is silenced in the same rule.
         expect(prm).toMatch(
-            /\.glass-dot-ring-leave-active,\s*\.glass-dot-ring-leave-active \.glass-dot-ring\s*\{\s*transition: none;/,
+            /\.glass-dot-ring-leave-active,\s*\.glass-dot-ring-leave-active \.glass-dot-ring,\s*\.glass-dot-ring\.glass-dot-ring-leave-active\s*\{\s*transition: none;/,
         );
         expect(prmAt).toBeGreaterThan(
             REGISTER_RULES.indexOf(".glass-dot-ring-leave-active .glass-dot-ring"),

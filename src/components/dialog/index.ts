@@ -4,6 +4,7 @@ export {
     default as DialogContent,
     type DialogContentProps,
     type DialogDismiss,
+    type DialogScrim,
 } from "./DialogContent.vue";
 export { default as DialogHeader } from "./DialogHeader.vue";
 export { default as DialogTitle, type DialogTitleProps } from "./DialogTitle.vue";

@@ -221,19 +221,28 @@ export function useDockSearch<T extends SearchableItem = SearchableItem>(
     }
 
     // ── The autocomplete ghost-text (the words `useAutocomplete` generalized) ────────
-    // When `results[0].item.label` starts-with the query (case-insensitive), the
-    // ghost-text is the unmatched suffix. Generic over the fuzzy result — NO words type.
+    // The rest of the top result's label when the query begins it; else, when the query's
+    // last word begins a word of that label ("ing" in "The Ingress"), the rest of that
+    // word, passing the words the query already holds ("the t" offers nothing). Generic
+    // over the fuzzy result — NO words type.
     const autocompleteText = computed<string>(() => {
         const q = fuzzy.query.value;
         if (!q) return "";
         const top = fuzzy.results.value[0];
         if (!top) return "";
         const label = top.item.label;
-        if (
-            label.toLowerCase().startsWith(q.toLowerCase()) &&
-            label.length > q.length
-        ) {
+        const lower = label.toLowerCase();
+        if (lower.startsWith(q.toLowerCase()) && label.length > q.length) {
             return label.slice(q.length);
+        }
+        const last = q.toLowerCase().match(/\S+$/)?.[0];
+        if (!last) return "";
+        const held = new Set(q.toLowerCase().split(/\s+/).slice(0, -1));
+        for (const word of lower.matchAll(/\S+/g)) {
+            if (held.has(word[0])) continue;
+            if (word[0].startsWith(last) && word[0].length > last.length) {
+                return label.slice(word.index! + last.length, word.index! + word[0].length);
+            }
         }
         return "";
     });

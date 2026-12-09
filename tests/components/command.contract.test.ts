@@ -247,7 +247,13 @@ describe("Command contract", () => {
 
         const visibleOptions = Array.from(
             dialog.querySelectorAll<HTMLElement>('[role="option"]'),
-        ).filter((option) => !option.hidden && option.style.display !== "none");
+        ).filter(
+            // A row the query dropped fades out hidden from assistive tech, then goes.
+            (option) =>
+                !option.hidden &&
+                option.style.display !== "none" &&
+                option.getAttribute("aria-hidden") !== "true",
+        );
         expect(visibleOptions).toHaveLength(1);
         expect(visibleOptions[0]!.textContent).toContain("Second command");
     });

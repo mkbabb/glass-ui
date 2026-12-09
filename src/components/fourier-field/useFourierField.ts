@@ -28,6 +28,12 @@ import {
 } from "../../composables/glass/webgpu/useGpuSubstrate";
 import { pendingRenderer } from "../../composables/glass/webgpu/rendererStatus";
 import { usePointerVelocityField } from "../../composables/motion/pointer/usePointerVelocityField";
+import { frameStep } from "../../composables/motion/spring/exitClock";
+import {
+    CONFIG_EASE_MS,
+    CONFIG_EASE_REDUCED_MS,
+    createConfigEase,
+} from "../../composables/glass/configEase";
 import type { OklchStop } from "../../composables/color";
 import { FOURIER_DPR_CAP, type FourierFieldConfig } from "./constants";
 import { createFourierClock } from "./clock";
@@ -79,6 +85,9 @@ export interface FourierFieldHandle {
     dispose: () => void;
 }
 
+/** The field's share at the bottom of a figure swap's fade, where the new figure is taken. */
+const PRESENCE_FLOOR = 0.02;
+
 export function useFourierField(
     canvasRef: Ref<HTMLCanvasElement | null>,
     options: UseFourierFieldOptions,
@@ -99,11 +108,50 @@ export function useFourierField(
         respectReducedMotion: config.respectReducedMotion,
     });
 
+    // ── What the frames paint: the config and the ramp eased toward the live ones, so an
+    //    edit or a preset arrives over a few frames. A new spectrum is a new figure: the
+    //    field fades out, takes it at the bottom and fades back in. The first frame draws
+    //    the live values as they stand; until it, the renderer reads them directly. ──
+    const configEase = createConfigEase<FourierFieldConfig>();
+    const paletteEase = createConfigEase<OklchStop[]>();
+    let drawn: FourierFieldConfig | null = null;
+    let palette: OklchStop[] | null = null;
+    let spectrum: MintedSpectrum | null = null;
+    let presence = 1;
+    let easing = false;
+    let lastEaseMs = 0;
+    function easeFrame(): void {
+        const now = performance.now();
+        const easeMs = handle?.reducedMotion ? CONFIG_EASE_REDUCED_MS : CONFIG_EASE_MS;
+        const k = 1 - Math.exp(-frameStep(now, lastEaseMs) / (easeMs / 2));
+        lastEaseMs = now;
+        const next = getSpectrum();
+        spectrum ??= next;
+        const swap = next !== spectrum;
+        const down = swap && presence > PRESENCE_FLOOR;
+        // The frame that takes the new figure draws it at the bottom; the next ones rise.
+        if (swap && !down) spectrum = next;
+        if (down) presence *= 1 - k;
+        else if (!swap) presence += (1 - presence) * k;
+        if (presence > 0.999) presence = 1;
+        drawn = configEase.step(config, now, easeMs);
+        palette = paletteEase.step(getPalette(), now, easeMs);
+        easing = swap || presence < 1 || !configEase.settled || !paletteEase.settled;
+    }
+    const shownConfig = new Proxy({} as FourierFieldConfig, {
+        get: (_t, key) => {
+            const at = drawn ?? config;
+            return key === "intensity" ? at.intensity * presence : Reflect.get(at, key);
+        },
+        has: (_t, key) => Reflect.has(drawn ?? config, key),
+    });
+
     /** Frozen means the CLOCK holds. Reduced motion is the same event, not a second one. */
     const isFrozen = (): boolean =>
         (options.freeze?.() ?? false) || (handle?.reducedMotion ?? false);
 
     function onFrame(timeSec: number): void {
+        easeFrame();
         const deltaMs = lastFrameSec >= 0 ? (timeSec - lastFrameSec) * 1000 : 16.7;
         lastFrameSec = timeSec;
         pointer.tick(deltaMs);
@@ -111,7 +159,7 @@ export function useFourierField(
         const engaged = isInteractive() && pointer.active.value;
         clock.step({
             dt: deltaMs / 1000,
-            speed: config.speed,
+            speed: shownConfig.speed,
             scrubVelocity: engaged ? pointer.velocity.value.x : 0,
             burst: engaged ? pointer.burst.value : 0,
             engaged,
@@ -198,11 +246,12 @@ export function useFourierField(
                 revealBloom: true,
                 setupWGPU: createFourierWGPUSetup({
                     canvas,
-                    config,
-                    getSpectrum,
-                    getPalette,
+                    config: shownConfig,
+                    getSpectrum: () => spectrum ?? getSpectrum(),
+                    getPalette: () => palette ?? getPalette(),
                     getHeadT: () => clock.headT,
                     shouldContinue: () => true,
+                    settling: () => easing,
                     onFrame,
                 }),
                 // Declared closed — see `createFourierUnsupportedSetup`. There is one

@@ -35,8 +35,8 @@ const emit = defineEmits<{ rendererStatus: [status: RendererStatus] }>();
  * The prop contract is the public `ConstellationProps` (constellationTypes.ts);
  * the render-loop + lifecycle wiring lives in the `useConstellation` composable
  * (the SFC keeps only its template, prop defaults, and thin
- * composable call). `freeze` is resolved via the RAW vnode prop inside the
- * composable (NOT a default here) because Vue casts an absent Boolean prop to
+ * composable call). Every prop is live: a change reaches the running field with no
+ * remount. `freeze` defaults to `undefined` because Vue casts an absent Boolean prop to
  * `false`, which would erase the omitted-vs-explicit-false distinction the
  * auto-derive needs.
  */
@@ -53,6 +53,7 @@ const props = withDefaults(defineProps<ConstellationProps>(), {
     pinnedDrift: false,
     warpAutoRelease: false,
     backgroundInteractive: false,
+    freeze: undefined,
 });
 
 const hostRef = useTemplateRef<HTMLElement>("hostRef");

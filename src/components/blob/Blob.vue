@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { inject, useTemplateRef, watch, ref, computed, onScopeDispose } from "vue";
 import { createTokenColorCache } from "../../composables/dom";
+import { createConfigEase } from "../../composables/glass/configEase";
 import type { BlobMood, BlobConfig } from "./types";
 import { BLOB_CONFIG_KEY } from "./types";
 import { POS_SCALE } from "./constants";
@@ -87,14 +88,21 @@ if (!cfg) {
 // The `config` PROP is reactive: a consumer that drives a seed or harmony UI feeds a
 // fresh config object (the demo's `heroConfig` computed re-emits `color.paletteStops`
 // from the seed). `liveConfig()` re-reads the prop, falling back to the injected config,
-// and `live` is a view of it: the renderer and the satellite system read their atoms
-// through it on every frame, so a new config object reaches them with no remount, and a
-// geometry change is followed by the satellites' own count and radius sync.
+// and `live` is a view of it on an ease: the renderer and the satellite system read their
+// atoms through it on every frame, and the renderer steps it toward the live config before
+// each one, so a new config object or an edited one arrives over a few frames with no
+// remount. The satellites follow a new count by merging into the body or emerging from it.
 const liveConfig = (): BlobConfig => config ?? injectedConfig ?? cfg!;
+const configEase = createConfigEase<BlobConfig>(new Set(["satelliteCount", "canvasSize"]));
+let shown = configEase.snap(liveConfig());
 const live = new Proxy({} as BlobConfig, {
-    get: (_target, key) => Reflect.get(liveConfig(), key),
-    has: (_target, key) => Reflect.has(liveConfig(), key),
+    get: (_target, key) => Reflect.get(shown, key),
+    has: (_target, key) => Reflect.has(shown, key),
 });
+function easeConfig(nowMs: number, easeMs: number): boolean {
+    shown = configEase.step(liveConfig(), nowMs, easeMs);
+    return configEase.settled;
+}
 
 const canvasRef = useTemplateRef<HTMLCanvasElement>("canvasRef");
 const wrapperRef = useTemplateRef<HTMLElement>("wrapperRef");
@@ -162,6 +170,7 @@ const renderer = useMetaballRenderer({
     pointer,
     satellites: satelliteSystem,
     config: live,
+    easeConfig,
 });
 if (renderer.rendererStatus) {
     watch(renderer.rendererStatus, (status) => emit("rendererStatus", status), {
@@ -213,6 +222,9 @@ watch(
     () => refreshResolvedColors(),
     { deep: true },
 );
+
+// A config change wakes a parked loop, which eases to it.
+watch(liveConfig, () => renderer.wake(), { deep: true });
 
 // Wake the demand loop when pointer activity begins. The loop parks when fully at rest
 // (all satellites orbiting,

@@ -1729,6 +1729,30 @@ tokens still ship at 9.0.0**, so either spelling reproduces itself. Pick by whic
 your page actually looked like: the grain pair is the warm paper material, the clean
 pair is the glass whisper.
 
+_`--paper-aged-texture` is removed_
+
+The SVG-noise "aged" paper token `--paper-aged-texture`, and the `frequency="aged"` value of `<PaperBackdrop>` that read it, left in this cut. The SVG-noise look has no successor, by owner ruling. The warm paper register is the raster `--paper-grain-tooth`, with the optional `--paper-grain-relief` layer (`styles/paper.css`). Scope either at the owning route, as the `PaperBackdrop opacity` / `frequency` row below says.
+
+_`Button` `variant` splits into `emphasis` and `tone`_
+
+`variant` is gone. `emphasis` sets visual priority (`"primary" | "secondary" | "quiet" | "text"`, default `"secondary"`), and `tone` sets intent (`"neutral" | "destructive"`, default `"neutral"`). Each row below was judged in paint: the successor is the emphasis whose rest plate, shadow and ink sit nearest the old variant's in light theme. Dark theme does not separate `primary` from `secondary` at rest.
+
+| old `variant` | successor | note |
+|---|---|---|
+| `variant="default"` | `emphasis="secondary"` | the default; drop the prop |
+| `variant="solid"` | `emphasis="primary"` | retired at 4.1.0 (see there); the heavier plate is the nearest successor to an opaque fill |
+| `variant="primary-audacious"` | `emphasis="secondary"` | at rest it painted as `default`; its press punch has no successor. Use `emphasis="primary"` for a heavier plate |
+| `variant="gold-audacious"` | `emphasis="secondary"` | the gold accent has no successor |
+| `variant="destructive"` | `emphasis="secondary" tone="destructive"` | moved to `tone` at 5.0.0 (see there) |
+| `variant="outline"` | `emphasis="secondary"` | |
+| `variant="secondary"` | `emphasis="secondary"` | |
+| `variant="accent"` | `emphasis="secondary"` | not `primary`: at rest it painted as `default` |
+| `variant="ghost"` | `emphasis="quiet"` | |
+| `variant="glass"` | `emphasis="secondary"` | |
+| `variant="glass-wash"` | `emphasis="quiet"` | the wash had no shadow; `quiet` is nearer than a capsule |
+| `variant="ai"` | `emphasis="secondary"` | the amber ink has no successor |
+| `variant="link"` | `emphasis="text"` | |
+
 | 6.x surface | 7.0 migration |
 |---|---|
 | `phase="ping|download|upload|jitter|complete"` | Map product phases locally to `state="ready|active|complete|loading"` and pass the consumer color through `tone`. |
@@ -1757,6 +1781,7 @@ pair is the glass whisper.
 | `@mkbabb/glass-ui/controls` | Import `DarkModeToggle` from `@mkbabb/glass-ui/dark-mode-toggle`. The collective alias is removed. |
 | `DarkModeToggle eclipse` | Remove the long-press mode. The component is one native pressed theme command. |
 | `PaperBackdrop opacity` / `frequency` | Scope the shared paper variables at the owning route. `PaperBackdrop` only mounts the global content-field recipe. |
+| `.btn-interactive` (the scale-based four-state utility) | `<Button>` carries the one press register; there is no utility form. |
 | `HeaderRibbon hideTimeoutMs` | Remove the prop. The band is persistent; there is no timed reveal. |
 | `HeaderRibbon mode` / `anchorLabel` / `anchor` slot | Removed. `HeaderRibbon` is persistent-only: action rows render expanded from first paint. There is no `collapsible` mode, disclosure anchor, or reveal/pin gesture. |
 | `HeaderRibbonMode` / `HeaderRibbonAnchorSlotProps` types | Removed with the collapsible contract. `HeaderRibbon` takes only `placement`, `ariaLabel`, and `class` (`HeaderRibbonProps` / `HeaderRibbonPlacement`). |

@@ -536,6 +536,20 @@
         backdrop-filter: none;
     }
 
+    /* A light glass sheet shows the scrim through it, so under the strong scrim (80 %) its
+     * words read 1.7:1 over a blank page. A strong scrim firms its plate as a request for
+     * more contrast firms a plate, and seats the light glass Dialog's muted ink
+     * (glass/surface-axis.css): the words then read 9.5:1. Reduced transparency still
+     * lays it down solid. */
+    :where([data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
+        --glass-level: 0.3;
+    }
+    @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+        :where([data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
+            --glass-level: 0;
+        }
+    }
+
     :where([data-slot="glass-graded-halo"]) {
         position: fixed;
         position-anchor: --glass-sheet-edge;

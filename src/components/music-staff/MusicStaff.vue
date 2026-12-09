@@ -51,12 +51,19 @@ const loading = computed(() => props.mode === "loading");
 
 // The loading surface engraves its own motif, composed for the treble staff; a
 // forced clef re-reads all fourteen notes in the wrong register (in bass, every
-// one of them lands on ledgers). Loud in DEV, per Progress.
+// one of them lands on ledgers). Loud in a site's development build, where it throws; a
+// production build logs it. The build is read as Button's warning reads it.
 watchEffect(() => {
     if (!loading.value || props.clef === "auto") return;
     const message = "[glass-ui] MusicStaff: `clef` does not apply in loading mode — "
         + "the composed motif is engraved for the treble staff.";
-    if (import.meta.env.DEV) throw new Error(message);
+    let dev = false;
+    try {
+        dev = process.env.NODE_ENV !== "production";
+    } catch {
+        // No replacement: a production build.
+    }
+    if (dev) throw new Error(message);
     console.error(message);
 });
 

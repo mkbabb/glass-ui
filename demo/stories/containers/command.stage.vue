@@ -26,7 +26,7 @@ const dialogOpen = ref(false);
                     aria-label="Search commands"
                 />
                 <CommandList class="command-stage-list">
-                    <CommandRows :query="inlineQuery" />
+                    <CommandRows />
                 </CommandList>
             </Command>
 
@@ -44,7 +44,7 @@ const dialogOpen = ref(false);
                         aria-label="Search commands"
                     />
                     <CommandList>
-                        <CommandRows :query="dialogQuery" @run="dialogOpen = false" />
+                        <CommandRows @run="dialogOpen = false" />
                     </CommandList>
                 </CommandDialog>
             </div>

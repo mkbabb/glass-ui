@@ -27,6 +27,7 @@ defineOptions({ name: "CommandDialog", inheritAttrs: false });
  * false one. */
 const props = withDefaults(defineProps<CommandDialogProps>(), {
     surface: "glass",
+    scrim: "default",
     open: undefined,
     defaultOpen: undefined,
     modal: undefined,
@@ -46,6 +47,7 @@ provide(COMMAND_INPUT_REGISTER, "palette");
 const dialogProps = computed(() => {
     const {
         surface: _,
+        scrim: _sc,
         modelValue: __,
         open,
         defaultOpen,
@@ -81,8 +83,10 @@ const commandProps = computed(() => ({
              still dismiss. -->
         <DialogContent
             :surface="props.surface"
+            :scrim="props.scrim"
             dismiss="deliberate"
             class="command-dialog__content"
+            @leave-finished="emit('leaveFinished')"
         >
             <!-- No plate class here, and none inside `Command` either — DialogContent
                  above IS the plate. The struck `command-dialog__command` hook never

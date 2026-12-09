@@ -206,7 +206,7 @@ export function useAurora(
         // beacon without stacking a chain per frame of the drag.
         if (settleRaf !== 0) return;
         const step = (now: number): void => {
-            if (now < settleDeadline) {
+            if (now < settleDeadline || inst?.settling) {
                 settleRaf = requestAnimationFrame(step);
                 return;
             }
