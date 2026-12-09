@@ -445,3 +445,7 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - **23:42, the owner: "Continue. Re-deploy all workflows."** Both runs resumed from their run ids, and the seats started with no limit refusal.
   - The landing (`wnxlw0rww`) gets round 5, scoped to the two items and the critic's cure.
   - The eleventh pass (`w3ok33ea2`) resumes at measure-11, with the harness and source from cache.
+- **00:54:58 on 2026-12-09, DISK-LOW set again** at 31 GB, 13 GB of it in the last five minutes. The drop was not glass's: the measure seat's trees are under 0.5 GB.
+  - **The eleventh pass's measure stopped on the refusal** (`w3ok33ea2` ended, `measured=false`). It had run the full budget, 63 cell items, 85 of 156 probes with their judges, and two plants, both of which bite, all in Chromium on the merged tip `51be9b238`. The strips, the owner's page and WebKit have not run.
+  - Free space read 53 GB at 01:03, and the flag holds until it reads above 60. A background wait resumes the measure when it clears.
+- **The 11.3.0 landing's build 5 is done** and its critic 5 is reading. Its browser runs will meet the same refusal until the flag clears.

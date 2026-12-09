@@ -2,6 +2,29 @@
 
 Part H is the harness seat's. Other parts belong to the seats that write them. The top line and part M are the measuring seat's.
 
+**Top line (part M, 2026-12-08 23:42 to 2026-12-09 01:02): NOT READY for the dock-redesign minor's build seat. The measure is not complete: at 00:54:58 the guard refused a run (`1085-probe-chromium-p3-fold-transport-coarse`): disk low, 31 GB free against its 40 GB line. By the seat's rule no browser, build or probe ran after it.** The one build is `51be9b238`, the branch's merged tip (v11.2.2 merged by M0; master's later commits are records only; v11.3.0 is not tagged, so M0 has no second half). The first measure seat read it from 15:31 to 16:32 on 8 December; its queue stopped inside item 0110 with no read line and its browser closed under it. This seat resumed the same queue at 23:43:44 on the same build. Read before the refusal, all in Chromium: the budget, 63 cell items, 85 of the 156 probes with their judges, two plants. Not read: every WebKit leg (no WebKit run was started), the other 71 probes, the other plants, G-11 on the GPU lane, ORCH line 5's leg, G-14, the units and types, the plate rule, the strips, the pack and the step-10 messages (part M, M8).
+
+By RULINGS-10's final ready list, every failing line read so far:
+
+1. **Code lines** (RU-203): 6,548 against 4,741, 1,807 over; 338 under v11.2.2's 6,886. RULINGS-10 projected 6,025 to 6,360. NOT READY on question 26's default (A: the release waits).
+2. **G-16** (RU-204): 111,736 B at gzip 6 against 104,297, 7,439 over (v11.2.1 114,634; v11.2.2 116,665, so the tip is 4,929 under the dock it replaces). The plant bites (a used 8 KB literal adds 2,590 B, an unused one 0). DOCK-BYTES not priced apart (not reached).
+3. **G-12's archive**: 14 of 15. `run.css` reads `--dock-plate-cross-px`, RU-213's capsule of its measured cross, against the line "no rule of glass reads `--dock-expanded-px`, `--dock-collapsed-px` or `--dock-plate-cross-px`". RU-213 restates RU-35's "read by no rule" (S4's test) and is silent on the archive line.
+4. **G-2's outlet lanes** (judge11m): `p3-fold-outlet-coarse`, `-dark` and `-fine` fail the lane clause on the dock's first open, the persistent-end region closed at 52.01 and 48.02 px: H2's first-sync `fresh` fault, which no S item cured.
+5. **G-2, the corner** (judge11m): on the fold, the plate's corner leaves the range between its two rests on 2 rows of each `p3-fold-flow-*` cell and on 28 to 30 rows of each `p3-fold-layers-*` cell.
+6. **read6's curve, in Chromium**: content 1.11 px outside the plate's curve at rest on `p3-fold-flow-coarse` and `p3-fold-layers-coarse` (390). H1 read these cells passing in Chromium on the tenth tip.
+7. **G-4, a seat in its lane** (judge11m): `p3-fold-many-c360` hides a seat that meets its lane on 7 and 2 unit-rows (1.7 and 4.0 px).
+8. **ink10's overlap**: `p10-seatset184-fine` 13.05 px (seat 4's fill over seat 5's glyph, row 142). H5 read that fill as a moving seat's hover fill under 0.1, which RU-210 prints; ink10 counts it.
+9. **G-10 and RU-240**: the plate's reduced cross-fade is not built (S6). Under reduced motion the plate's outline changes in one frame on 10 of 10 folds (`rmfade`: 312 by 706 to 637.6 by 54.7).
+10. **The phone carousel beside a four-seat capsule** (RU-243, ORCH-LINES-10 item 12): at 320 the run's port is 8 px and shows no whole seat, one cut; at 360 its one seat stands 4 and 3 px past the plate's ends. Every other phone cell holds by the restated clauses (64 of 72).
+11. **Hard cell 5's pointer-press variant** (RU-211's restated clause): of 8 takes, 3 downs landed between seats (nothing pressed). The 5 on a seat were all chosen; the pressed seat moved 0.03 to 0.10 px on 4 and 0.51 px on 1, over the 0.5 px bound.
+12. **The press-glide variant** (RU-239): every lift rested on the seat the press reached (7) or the current seat (1), but on 1 of 8 takes the run moved 13.03 px under the held button (0.01 to 0.49 px on the other 7). Cause not read.
+13. **G-15's words**: dials's 5Y reads 4.49 on one dark read on the warm page, a name under 4.5 beside question 21's Reports (4.24, 4.26) and Lin (4.37, 4.40). The README no longer names 5Y (S9).
+14. **w-ha's symmetric fill** (RU-251): Rooms 1.12 px and Media 0.57 px against 0.5, as on the tenth tip.
+15. **atlas's rail with its `Dock.css` ride** (RU-228): the plate trails the riding width by 7.19 px a side mid-open and 7.17 mid-close, as part H read on the tenth tip.
+16. **Not built by part S**, so RED or unread wherever the ready list names them: RU-246's one-level edge mix (`:493`), RU-240's cross-fade (item 9), RU-214's 4, 6 and 8 % readings, the arrival walker's removal, and RU-241 item 90's skip of unchanged writes (28 of 93 style writes on a w-pill fold write the value already there).
+
+The open phone dock stands 8 px or more from the screen's sides at every width from 320 to 440 (ORCH-LINES-10 item 14), so that line adds nothing to this list. The other Chromium lines read GREEN or are printed (part M, M1).
+
 ## Part H: the harness
 
 Seat harness-11, claude-opus-5-5 (asserted from its own system identity), 2026-12-08. Items H1 to H8 of RULINGS-10's "The eleventh pass's order (final)", with ORCH-LINES-10's fourteen lines. No commit of this seat touches `src/`; M0 is the source seat's.
@@ -534,3 +557,116 @@ The dock's 53 unit files pass.
   - RU-224 rules the odd count for a coarse pointer only. A fine pointer's even window rests its seats at their starts, so its current seat sits half a pitch off the port's centre (S1).
   - RU-243's floor of one whole seat cannot be met beside a four-seat capsule at 320 (an 8 px port), so the run keeps today's scroll there (S1).
   - `:493`'s static clause is read against `d853acd8d` (S4).
+
+## Part M: one whole measure (stopped at the guard's refusal)
+
+Seat measure-11, claude-opus-5-5 (asserted from its own system identity), re-deployed on 8 December at 23:42 by this Mac's clock. Item M of RULINGS-10's "The eleventh pass's order (final)", on `bl/dock/wi8` at `51be9b238` (S9, the last commit; `src/` last changed in S8, `88538e084`). Paths below are relative to the worktree's `docs/tranches/BL/design/dock/wi8/measure/`. The harness is `harness/m11m/`. Its queue is `harness/m11m/q/run1/`, one item file per run, run in name order by `m11m/runq11m.py` and logged with the 1-minute load in `logs/m11m-q.log`; WebKit items are grouped into lock batches (`q/run1-batch/`). `verify-11.md` does not exist; the state this part starts from is parts H and S above.
+
+**The one build.** `m10/tree10.sh` laid `git archive 51be9b238` into `.m10-tip` (699 `src/` files, equal to the tip by `pm/clean.py`), and `m11/buildtip11.sh` built it with `VITE_DOCK_HOLD=1` and m11's page to `dist-m10` at 15:32 on 8 December, served by `vite preview` on 5591. The invitation-form page was built over the same tree (`wdist-m11m`, 15:37), and v11.0.2's page (`.v11.0.2/dist-base`) serves "today". v11.2.2's readings stay part H's, from `.m11-1122`. At 23:42 the branch's head was still `51be9b238`, the tree clean against it, and origin had no `v11.3*` tag, so the build stood and was not rebuilt.
+
+**How the runs went.** The first measure seat queued the whole measure (`m11m/items11m.py`, 495 items) and ran from 15:31:57 to 16:32:25. Its last item, `0110` (the paper dock), has no read line; its browser closed under it. This seat logged the resume and ran the same queue from 23:43:44. On the way:
+- `0110` was skipped as read, though its JSON held 2 of its 8 cells and its `--cstep 8` half had not run. Both halves were queued again (`0110a`, `0110b`), the partial file kept as `logs/m9-ink-m11m-paper.chromium.partial-1632.json`.
+- `inv11`'s pressglide landed both downs between seats, and pressmenu read 13.03 px of run movement under the held button, so three more takes of both were queued (`0152`, Chromium; appended to `wk-m11m-02b.list` for WebKit).
+- adds10's group cell read every rest off its snap: its judge computes start-aligned snaps, while M0 carries 11.2.2's group frame whose seats snap centred. `m11m/adds11m.mjs` reads each seat's snap by its own `scroll-snap-align` (`0153`; appended to `wk-m11m-02.list`).
+- ORCH line 5's items (`3102`, `3103`) read `roattr10` on the dev server with 3 reps. RU-197 as amended wants the build's preview, the control on the same build and 12 or more tip reps, so `m11m/orch5b.sh` now builds ro-loop's harness page over the tree (and over the tree with `noguard` applied) and reads it on that build's preview, 12 tip reps and 6 control reps. A trial build of the page succeeded; the items never ran.
+- `m11/sites11.mjs` had overwritten part H's `logs/m11-h8-sites.txt` with today's refs; part H's copy was restored, and the measure's reading is `logs/m11m-sites.txt`.
+- Every plant in the table was checked against the merged tree with `m11m/plant11m.py check`: all anchor.
+
+**The refusal.** The guard admitted every run from 23:43:44 to 00:54:58 at 1-minute loads of 19.4 or under (`logs/m11m-q.log`). At 00:54:58 it refused `1085-probe-chromium-p3-fold-transport-coarse` (rc 75): "disk low (free=31G (set below 40G; clears above 60G))". The runner wrote STOP and its servers went down at 00:55:05. The disk watch read 68 GB free at 23:34 and fell to 31 GB by 00:54 (`~/.dev-logs/disk-watch/free-agent.log`), 13 GB of it in the last five minutes; this seat's trees are under 0.5 GB (rows 15 MB gzipped, logs 90 MB, the three build trees 55 MB). By the seat's rule no browser, build or probe ran after the refusal. The judges over the banked Chromium rows (`m11m/analyse11m.sh`, no browser, admitted under `--light`) finished at 00:56:34. A second judge run (`m10/law10.mjs` on hard cell 5's keyboard rows, `--light`) was refused at about 00:58, so that reach is unread, and nothing ran after it. Nothing is left applied in the tree, no server is up, and `dist-m10`, `wdist-m11m`, `.m11-1122` and `.v11.0.2` are kept for the resume. The harness and the readings are on `bl/dock/wi8` in `44e3ee108`, `0d21e3c14` and `d541bf32a` (g6-overflow's sweep rows), pushed.
+
+### M0. The merge: none
+
+At 15:31:34 and again at 23:42 origin had no `v11.3*` tag (`logs/m11m-m0.txt`; `git ls-remote`). v11.2.2 (`3dcbcec54`) is an ancestor of the branch (their merge base is the tag), so the build contains it. origin/master `468f382cf` is not an ancestor of the branch, but master changed no file outside `docs/` since its merge base with v11.2.2, so every `src/`, `tests/` and `tests-visual/` line master has is in this build. Nothing was merged in this part.
+
+### M1. What was read, by gate (Chromium only)
+
+Logs: `logs/m11m-cells-chromium.log`, each cell's JSON, `logs/m11m-eleventh-chromium.txt`, `logs/m11m-judge8-chromium.txt` (judge11m), `logs/m11m-read6-chromium.txt`, `logs/m11m-ink-chromium.txt`. The probes read are the 85 scenarios that sort before `p3-fold-transport-coarse` (`p10-*`, `p11-seat-long-key`, `p3-ctl1-*` and `p3-fold-card-*` to `p3-fold-seatscroll-coarse`); their rows are in `rows/m11m`. No WebKit leg of any cell was run.
+
+| gate or cell | Chromium, on this build | verdict on what ran |
+|---|---|---|
+| G-1 | (k) folds 6,006.6 ms after the leave, (k2) 5.7 ms; the held finger: no fold while held, folds 3,015 ms after the lift; the menu holds the dock 72 s | GREEN in Chromium |
+| G-2 (judge11m, 85 probes) | 132 segments pass; the outlet cells' lane 52.01 and 48.02 px on the first open; the corner off its rests on `p3-fold-flow-*` (2 rows) and `p3-fold-layers-*` (28 to 30) | RED |
+| G-4 on the probes read | `p3-fold-many-c360`: a seat in its lane hidden on 7 and 2 unit-rows; the seat-set and swap cells not reached | RED |
+| read6 | curve 1.11 px at rest on `p3-fold-flow-coarse` and `p3-fold-layers-coarse`; `p3-fold-many-c360`'s RU-27 clause (272 px in a room of 344) printed, since RU-224 makes the dock as long as what it shows | RED (the curve) |
+| ink10 | `p10-curword-fine` overlap 0.00 and carriage 0.10 (the mark's width, RU-210, GREEN; the tenth tip read 116.00); `p10-seatset184-fine` overlap 13.05 (RED by ink10, the fill H5 read under 0.1); `p10-seatset184-coarse` 0.00 | RED by ink10 |
+| hard cell 3 | the fixed edge 0 px in all four windows (`p10-edge-fine`, `-390`) | GREEN in Chromium; hc3 "cannot fail on this build" (part H) |
+| hard cell 4 | the edge folds: law 7 at 13.9 %, lands 0.00 | GREEN in Chromium |
+| w-kf's edge | Play 0.00 px on the open and the fold | GREEN in Chromium |
+| hard cell 5 | the keyboard reaches' rows read (`p11-seat-long-key`) but not judged (the second refusal); `p3-seat-long-coarse` not reached | unread |
+| hard cell 5, pointer press (RU-211) | 8 takes: 3 downs between seats; on the 5 on a seat, all chosen, the pressed seat 0.03 to 0.10 px on 4 and 0.51 px on 1 | RED by 0.01 px on one take |
+| the press-glide variant (RU-239) | the run holds 0.01 to 0.49 px on 7 of 8 takes and moves 13.03 px on 1; every lift rests on the reached seat (7) or the current one (1) | RED on the hold (one take) |
+| the critic's press cells, the shadow-root press | 0.00 to 0.10 px and chosen, full and reduced, page and shadow root; the shadow-root press folds nothing | GREEN in Chromium |
+| the reduced run (RU-238), Tab (RU-239) | the offset eases over 118.6 and 112.6 ms, no step against the travel; Tab and Shift+Tab move no run in one frame | GREEN in Chromium |
+| the capsule (RU-223, RU-192) | `scale: none` on every frame of a first unfold at 1440 and 390; the capsule plate grows from the corner (28, 30 px) toward K | GREEN in Chromium; the per-frame law against `lawOf` not read |
+| the scrolled-run corner, the reopened run (RU-241) | pill with and without a capsule at 1440 and 390: the leading corner never steps; the reopen 0 to 0.41 px off its rest | GREEN in Chromium (rounded and card not in this run of the cell) |
+| WebKit's 1 px at a morph's end (open5) | no step against the travel, two runs | GREEN in Chromium |
+| G-10 and RU-240 | `rmfade`: the faces fade over 97 to 106.7 ms, and the plate's outline changes in one frame on 10 of 10 reduced folds; `rmvar`'s five variants pass 10 of 10 (one plate, nothing copied) | RED (the cross-fade is not built) |
+| the phone carousel (RU-224, RU-243, ORCH 12, 14) | `m11m/endsjudge11m.py` on `logs/m11m-ends-tip2.chromium.json` and `-h`: phone 64 of 72 and 19 of 21 by the restated clauses (no seat cut, 0 to 4 px of plate beside the end seats, odd from three, two where three do not fit, one where two do not, the current in the middle slot); the reds are a four-seat capsule at 320 (8 px port, no whole seat) and 360 (one seat 4 and 3 px past the plate's ends). Two capsule seats: 320 one whole, 360 two, 390 to 440 three. The open dock stands 8 to 40.5 px from the screen's sides | RED at 320 and 360 beside a four-seat capsule |
+| the desktop ends (RU-225) | six pages 28 of 28 and twelve pages 28 of 28 (1000 and 1024: nine whole seats with 0/4 and 2/2 px); at 1280 to 2560 the twelve word tabs are not whole seats, keep today's scroll, and rest with one to three tabs cut at the port's edge, printed | GREEN in Chromium |
+| `cells11` | conc 11 of 11 (w-seat, w-vert, w-cockpit, w-blockpad, w-ctl folded and open, the demo rail), 0 px; toolbar 40 steps 0 px folded and open, no forced layout in the dock; films 0 px beside the dock at 1440 and 390, the seat at its rest width; vpane 0 px; indic, indscale and drawer 0 frames off their rest; selexit 0 px; popnb 0.00 px (390's start Select not clickable, as in H); the rail and xfout pass | GREEN in Chromium |
+| `cells11`, printed or red | hasym RED (Rooms 1.12, Media 0.57); gregg: the end pad 6 px (RU-237 GREEN), its concentric clause 2 px off (the two cannot both hold, S4); writes: 28 of 93 style writes on a w-pill fold unchanged; insert: the body 0 under the dock, the dock's parent restyles the root itself (15 invalidations, every named one on the root), as H read; ringd: cut on 8 frames at the open, 1.5 px, gaps 8.4 and 20.9 ms; arail11 RED (7.19 and 7.17 px), its ride-out and translate forms as H read | as listed |
+| hard cell 1 (RU-193) | films 0 px at 1440 and 390; the `&lift=expanded` form 0 px (the first plant does not bite, as H); the head row with the reserve live: the title moves 52 px at 401 ms, as MEASURE-10 | GREEN in Chromium; films-held not read on this build |
+| G-13 | face11 32 of 32 (the folded glyph at nine tenths); g13b, seg9 and trig9 no failure (12 trigger, 6 tab, 2 controls-glyph reads); conc above | GREEN in Chromium; the corners (corner10, corner8) read and not judged in this part |
+| level8 | level10 14 of 14, level9 12 of 12 | GREEN in Chromium |
+| G-15 (ink9, one run) | words: Reports 4.24 and 4.26, Lin 4.37 and 4.40 (question 21), 5Y 4.49 (dials, warm page, dark); marks 1.203 or over (one run, not the three-run median); hover against the dock 1.13 or over; at 8 %: words 4.5 or over, marks down to 1.178; at 9 %: Reports 4.36 and 4.38, Lin 4.48 | RED (5Y) |
+| the icon seats' band (RU-201) | 16 of 16, 1.118 or over | GREEN in Chromium |
+| the paper dock (RU-227) | marks 1.251 or over, 8 of 8; with the current step at 8 %, 4 of 8 under 1.2 (the plant bites) | GREEN in Chromium |
+| G-6 (g6sweep) | logged (`logs/m11-g6-m11m-*.chromium.json`), not judged in this part | unread |
+| O-427 (`cells11`) | widths printed per choice on w-seat, w-trigr, w-ha and w-ha with its chevron; not judged in this part | unread |
+| adds10 and adds11m | trig passes; the group frame's rests on their snaps by each seat's own alignment, 8 of 8 at 1440 and 390 (adds11m) | GREEN in Chromium |
+| fold8b, census8, comp58, trig8, marks9 | 20 of 20; pass; pass; pass; no unexpected mark | GREEN in Chromium |
+| face10, atlashead11, mark10, corner10, cause10, s1cells10, cells610, corner8, atlas9, atlas8, veil9, blur9, nofill9 (tip and v11.0.2), clock2, g13, g7, g8, c2, fit7, mark8, cross8, rail9, atlashead | logged, not judged in this part | unread |
+
+### M2. G-14 against master's re-taken snapshot
+
+Not read. The items (`2200` to `2313`, `3500` to `3600`) did not run.
+
+### M3. The plants
+
+Read in Chromium, each against the tip on the same page: `ind-flush` bites (w-flow's entering indicator off its rest on 5 shown frames; the tip 0), and `ru238-onefr` bites (the offset seated in one frame, page and shadow root; the tip eases over 119.5 and 124.1 ms). The other plants, in both engines, did not run.
+
+### M4. The budget
+
+Read on the merged tree (`logs/m11m-lines.txt`, `m11m-lines-files.txt`, `m11m-groups.txt`, `m11m-names.txt`, `pm-g16-m11m-*.json`, `m11m-cand-g12-archive.txt`, `m11m-sites.txt`, `m11m-appgrep.txt`).
+
+| | code lines (`src/components/dock`) | G-16 (gzip 6) |
+|---|---|---|
+| v11.0.2 | 4,375 | 102,631 (MEASURE-10) |
+| v11.1.0 | 4,741 (the bound) | 104,297 (the bound; read again here) |
+| v11.2.0 | 6,248 | 111,654 (MEASURE-10) |
+| v11.2.1 | 6,492 | 114,634 (+2,980) |
+| v11.2.2 | 6,886 | 116,665 (+2,031) |
+| `51be9b238` | 6,548: 1,807 over, 338 under v11.2.2 | 111,736: 7,439 over, 4,929 under v11.2.2 |
+
+- *The groups on the merged tree* (H7's script, RU-244): v11.1.0's own commits 3,272; RU-244's published groups 560 (the first and last frames 235, the capsule 157, the cut cap and the clip 24, folded under a resting pointer 24, the reduced-motion press and plate 23, a slider's touch 22, the pressed control 17, the compact door 13, GM-12's markup 9, the mark 9, `run="plain"` and `hoverIntent` 8, the chevron 8, held open 6, the toolbar hold 3, the hairline 2); 11.2.0's hover intent 13; 11.2.1's commits 235; 11.2.2's 326 (the centring 265, the press hold 46, the leave 8, the shadow-root focus 6, a dock with no box 1); the branch's 2,142 (`useDockBody.ts` 1,229). 11.2.1's dwell commit keeps 46 lines here (`useDockState.ts` 32, `GlassDock.vue` 14), dock-linger's keyboard, portal and Escape fixes, with the growth out.
+- *`capsule.css`*: 0 transform rules under `[data-morphing]` (RU-192's go-now holds), 47 lines that read the five variables or the private values, 113 the rest.
+- *The arrival walker* and 11.1.2's first and last frames keep 124 lines of `GlassDock.vue`; `useDockSpring`'s frame cap 47, with two callers (`DockCrossfade.vue:121`, `useDockRunMark.ts:174`).
+- *Names*: 79 (+16 −17 on v11.1.0), under line 6's "fewer than 80".
+- *G-16*: the plant bites (a used 8 KB literal +2,590 B, an unused one +0). DOCK-BYTES not priced apart.
+- *G-12's archive*: 14 of 15 (top line item 3).
+- *The site lines* at each app's current ref (`logs/m11m-sites.txt`; refs moved since H8: atlas `ada6c8f`, Home Assistant `0417458d2`, the invitation `3c4f44f`): `run` at atlas (`PlateDock.vue:459`, `PlateReadingDock.vue:70`) and the invitation (`SiteDock.vue:397`); `hoverIntent` at atlas (`PlateDock.vue:458`); `#capsule` at Home Assistant (`shell_dock.ts:322`) and the invitation (`SiteDock.vue:441`); ControlsDock and its `#collapsed`, `#persistent` and `#persistent-end` by the GlassDock body that daraksha's `ControlsSeat.vue` says it will become (`:14`, `:182`, `:185`, `:191`), lines it replaces. The other names stand on H8's replaced lines. RU-86's table: 40 of its cited lines are no longer at their ref (`logs/m11m-appgrep.txt`).
+- *The plate rule*: not read.
+
+### M5. The strips and the owner's page
+
+Not made. The owner items (`2600` to `2602`) and the plate ladder did not run, so no `*-11*` strip is under `fold/` and `OWNER-READ.md` is unchanged.
+
+### M6. The pack
+
+Not made (`8900`; `npm pack` builds `dist/` under a guarded run, which the disk flag refuses). `.cache/glass-ui-dock11.tgz` does not exist.
+
+### M7. The step-10 messages
+
+Not written again: the numbers they need (WebKit's readings, G-14, the strips, the pack's size) are unread. RULINGS-10's drafts stand as drafts. When they are written, ORCH-LINES-10 item 5 renames the release "the dock-redesign minor" in each, and two drafts need a line changed by the 11.3.0 landing (`driver/release/land-1130/LANDING.md`): Home Assistant's "booking those as a fix of their own" (the shadow-root reads outside the dock land in 11.3.0, row 3), and atlas's Slider line (`--slider-range-bg` has been the fill's token since 11.0.2, row 4).
+
+### M8. What was not read, and what the resume takes
+
+The queue stands at 352 items in `harness/m11m/q/run1/`, the refused item first; `STOP` names it. To resume once the disk flag clears (above 60 GB): check the tree clean against `51be9b238` and origin for a `v11.3*` tag (if one stands, M0's second half comes first and the build is taken again), move `STOP` into `done/`, and run `python3 m11m/runq11m.py m11m/q/run1 ../logs/m11m-q.log`. Not read:
+- every WebKit leg: the 17 cell, probe, plate and owner batches and the 10 plant batches;
+- 71 Chromium probes from `p3-fold-transport-coarse` on, the return run twenty times, and the judges after them (hard cell 5, the seat-set and swap cells, G-3, G-9);
+- G-11 on the GPU lane, the many-dock first frame and the idle writer;
+- ORCH line 5 (`orch5b.sh` and `hold10.sh`);
+- G-14 in four projects, 11.2.2's browser tests on the tree, the three shares on harness builds, RU-198's and RU-214's spec plants, master's snapshot;
+- the units and types; the plate rule; RU-240's ten rows (`w1121.sh`);
+- every plant but two, in both engines;
+- the strips, the owner's page, the pack and the step-10 messages.
