@@ -3,9 +3,11 @@
 // with its anchor and its leg, and a pin set by `pinNode` stays. A pin held mid-leg by
 // `pause()`, by a freeze or by Reduce Motion turned on stays still, and runs its leg on from
 // where it stood when let go. A new pin set by `pinNode` mid-leg, and a new seed under the pin,
-// paused or running, start its drift afresh where the pin stands, as a load does. Light and
-// dark, at 1440 and 390, with and without Reduce Motion for the pin (under Reduce Motion nothing
-// drifts).
+// paused or running, start its drift afresh where the pin stands, as a load does. A count that
+// drops below the pin and comes back pins the node a load pins. The node already pinned, named
+// again by `pinNode` or by `pinned` (true, then 0), is not a new pin: its leg runs on, and a leg
+// held by Reduce Motion runs on when it turns off. Light and dark, at 1440 and 390, with and
+// without Reduce Motion for the pin (under Reduce Motion nothing drifts).
 //
 // A REAL ENGINE, so the field runs on the engine's own frames. `GLASS_BROWSER=webkit` runs it
 // in Playwright's WebKit. The page is built by Vite in memory with glass's sheet.
@@ -19,6 +21,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 type Fixture = typeof import("./constellation-rerender.fixture");
 type Read = ReturnType<Fixture["read"]>;
+type Props = Parameters<Fixture["mount"]>[1];
 
 const engine = process.env.GLASS_BROWSER === "webkit" ? webkit : chromium;
 const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
@@ -61,7 +64,7 @@ async function open<T>(
     dark: boolean,
     motion: "no-preference" | "reduce",
     body: (page: Page) => Promise<T>,
-    seed = "glass-ui",
+    props: Props = {},
 ): Promise<T> {
     const context = await browser.newContext({ reducedMotion: motion, viewport: { width, height: 800 } });
     try {
@@ -69,8 +72,8 @@ async function open<T>(
         await page.setContent(`<style>${sheet}</style>`);
         await page.addScriptTag({ content: bundle });
         await page.evaluate(
-            ([d, s]) => (window as unknown as { fixture: Fixture }).fixture.mount(d, s),
-            [dark, seed] as const,
+            ([d, p]) => (window as unknown as { fixture: Fixture }).fixture.mount(d, p),
+            [dark, props] as const,
         );
         await page.waitForFunction(() => (window as unknown as { fixture: Fixture }).fixture.read().ready);
         return await body(page);
@@ -221,7 +224,7 @@ describe.each([1440, 390])("at %i px", (width) => {
                 await page.evaluate(() => {
                     const f = (window as unknown as { fixture: Fixture }).fixture;
                     f.hold("pause", true);
-                    f.reseed("other");
+                    f.set({ seed: "other" });
                 });
                 await page.waitForTimeout(1600);
                 const resumedAt = await recorded(page);
@@ -244,7 +247,7 @@ describe.each([1440, 390])("at %i px", (width) => {
             const live = await open(width, dark, "no-preference", async (page) => {
                 await onLeg(page);
                 await page.waitForTimeout(300);
-                await page.evaluate(() => (window as unknown as { fixture: Fixture }).fixture.reseed("other"));
+                await page.evaluate(() => (window as unknown as { fixture: Fixture }).fixture.set({ seed: "other" }));
                 await page.waitForTimeout(1800);
                 return page.evaluate(() => (window as unknown as { fixture: Fixture }).fixture.read());
             });
@@ -258,7 +261,7 @@ describe.each([1440, 390])("at %i px", (width) => {
                     });
                     return page.evaluate(() => (window as unknown as { fixture: Fixture }).fixture.read());
                 },
-                "other",
+                { seed: "other" },
             );
             const gap = Math.hypot(live.anchorX - loaded.anchorX, live.anchorY - loaded.anchorY);
             expect(gap, JSON.stringify({ live, loaded })).toBeLessThan(1);
@@ -290,5 +293,103 @@ describe.each([1440, 390])("at %i px", (width) => {
             expect(end.index).toBe(7);
             expect(Math.hypot(end.anchorX - reads.at.x, end.anchorY - reads.at.y), "anchored where it was pinned").toBeLessThan(0.01);
         }, 30_000);
+
+        it.each(["no-preference", "reduce"] as const)(
+            "a count that drops below the pin and comes back pins the node a load pins (motion %s)",
+            async (motion) => {
+                const props = { count: 10, pinned: 5 };
+                const read = (page: Page) => page.evaluate(() => (window as unknown as { fixture: Fixture }).fixture.read());
+                const live = await open(
+                    width,
+                    dark,
+                    motion,
+                    async (page) => {
+                        await page.waitForTimeout(400);
+                        await page.evaluate(() => (window as unknown as { fixture: Fixture }).fixture.set({ count: 3 }));
+                        await page.waitForTimeout(1500);
+                        const dipped = await read(page);
+                        await page.evaluate(() => (window as unknown as { fixture: Fixture }).fixture.set({ count: 10 }));
+                        await page.waitForTimeout(1500);
+                        return { dipped, end: await read(page) };
+                    },
+                    props,
+                );
+                const loaded = await open(
+                    width,
+                    dark,
+                    motion,
+                    async (page) => {
+                        await page.waitForTimeout(400);
+                        return read(page);
+                    },
+                    props,
+                );
+                const note = JSON.stringify({ dipped: [live.dipped.index, live.dipped.nodes], end: live.end, loaded });
+                expect(live.dipped.nodes, "the field was replaced by three nodes").toBe(3);
+                expect([live.end.index, live.end.nodes, live.end.armed], note).toEqual([loaded.index, loaded.nodes, loaded.armed]);
+                expect(Math.hypot(live.end.anchorX - loaded.anchorX, live.end.anchorY - loaded.anchorY), note).toBeLessThan(1);
+            },
+            30_000,
+        );
+
+        describe.each(["pinNode", "pinned"] as const)("the node already pinned, named again by %s", (how) => {
+            const nameAgain = (page: Page) =>
+                page.evaluate((h) => {
+                    const f = (window as unknown as { fixture: Fixture }).fixture;
+                    if (h === "pinNode") f.pinNode(f.read().index);
+                    else f.set({ pinned: 0 });
+                }, how);
+
+            it("mid-leg, is not a new pin: its leg runs on", async () => {
+                const r = await open(width, dark, "no-preference", async (page) => {
+                    await onLeg(page);
+                    await page.waitForTimeout(700);
+                    await record(page);
+                    await page.waitForTimeout(250);
+                    const namedAt = await recorded(page);
+                    await nameAgain(page);
+                    await page.waitForTimeout(400);
+                    return { all: await stopRecording(page), namedAt };
+                });
+                const before = stepsOf(r.all.slice(0, r.namedAt)).slice(-8);
+                const after = stepsOf(r.all.slice(r.namedAt - 1)).slice(0, 16);
+                const end = r.all.at(-1)!;
+                const note = JSON.stringify({ before, after });
+                expect(Math.min(...before), "the pin moves on its leg before").toBeGreaterThan(0);
+                expect(after.filter((s) => s === 0).length, note).toBeLessThanOrEqual(2);
+                expect(end.index).toBe(0);
+                expect(end.leg, "the same leg runs on").toBe(r.all[r.namedAt - 1]!.leg);
+            }, 30_000);
+
+            it("while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off", async () => {
+                const r = await open(width, dark, "no-preference", async (page) => {
+                    await onLeg(page);
+                    await record(page);
+                    await page.waitForTimeout(300);
+                    const heldAt = await recorded(page);
+                    await page.emulateMedia({ reducedMotion: "reduce" });
+                    await page.waitForTimeout(300);
+                    await nameAgain(page);
+                    await page.waitForTimeout(600);
+                    const releasedAt = await recorded(page);
+                    await page.emulateMedia({ reducedMotion: "no-preference" });
+                    await page.waitForTimeout(400);
+                    return { all: await stopRecording(page), heldAt, releasedAt };
+                });
+                const before = r.all.slice(0, r.heldAt);
+                const held = r.all.slice(r.heldAt + 10, r.releasedAt);
+                const after = stepsOf(r.all.slice(r.releasedAt - 1));
+                const end = r.all.at(-1)!;
+                const largest = Math.max(...stepsOf(before));
+                const moving = after.findIndex((s) => s > 0);
+                const note = JSON.stringify({ before: stepsOf(before).slice(-4), after: after.slice(0, 8) });
+                expect(largest, "the pin moves on its leg before the hold").toBeGreaterThan(0);
+                expect(travel(held), "the pin holds still while held").toBe(0);
+                // Let go, it moves within a few frames, on the leg it stood on.
+                expect(moving, note).toBeGreaterThanOrEqual(0);
+                expect(moving, note).toBeLessThanOrEqual(4);
+                expect(end.leg, "the same leg runs on").toBe(before.at(-1)!.leg);
+            }, 30_000);
+        });
     });
 });

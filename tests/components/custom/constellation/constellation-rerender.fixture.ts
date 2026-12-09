@@ -2,7 +2,7 @@
 // passes `pinnedDrift` and `wander` as inline objects and reads a ceiling it can change, so a
 // change of the ceiling re-renders the parent and hands the field equal new objects, as a
 // site's stage with live controls does. `hold` pauses or freezes the field and lets it go, and
-// `reseed` hands it a new seed.
+// `set` hands it a new seed, count or pin.
 
 import "./constellation-rerender.fixture.css";
 import { createApp, h, reactive, ref } from "vue";
@@ -12,11 +12,12 @@ type Drift = { legStart: number; nextAt: number; anchorX: number; anchorY: numbe
 type Field = { nodes: { x: number; y: number }[]; pinnedIndex: number; pinnedDrift?: Drift };
 type Exposed = { field: Field; pinNode(index: number): void; pause(): void; resume(): void };
 
-const state = reactive({ ceiling: 1, freeze: false, seed: "glass-ui" });
+type Props = { seed?: string; count?: number; pinned?: boolean | number };
+const state = reactive({ ceiling: 1, freeze: false, seed: "glass-ui", count: 24, pinned: true as boolean | number });
 const field = ref<Exposed | null>(null);
 
-export function mount(dark: boolean, seed = "glass-ui"): void {
-    state.seed = seed;
+export function mount(dark: boolean, props: Props = {}): void {
+    Object.assign(state, props);
     if (dark) document.documentElement.classList.add("dark");
     const host = document.createElement("div");
     host.style.cssText = "width: 100%; height: 320px; position: relative";
@@ -26,11 +27,11 @@ export function mount(dark: boolean, seed = "glass-ui"): void {
             h(Constellation, {
                 ref: field,
                 seed: state.seed,
-                count: 24,
+                count: state.count,
                 pointerReactive: false,
                 opacityCeiling: state.ceiling,
                 freeze: state.freeze,
-                pinned: true,
+                pinned: state.pinned,
                 pinnedDrift: { wanderFrac: 0.16, durMs: 2400, minIdle: 1200, jitter: 800 },
                 wander: { minIdle: 1400, jitter: 600 },
             }),
@@ -47,6 +48,7 @@ export function read() {
     const node = f ? f.nodes[f.pinnedIndex] : undefined;
     return {
         ready: !!node,
+        nodes: f?.nodes.length ?? 0,
         x: node?.x ?? 0,
         y: node?.y ?? 0,
         index: f?.pinnedIndex ?? -1,
@@ -63,9 +65,9 @@ export function nodeAt(index: number) {
     return { x: node?.x ?? 0, y: node?.y ?? 0 };
 }
 
-/** The parent hands the field a new seed. */
-export function reseed(value: string): void {
-    state.seed = value;
+/** The parent hands the field a new seed, count or pin. */
+export function set(props: Props): void {
+    Object.assign(state, props);
 }
 
 export function pinNode(index: number): void {
