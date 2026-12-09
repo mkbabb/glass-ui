@@ -455,3 +455,6 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - sixteen closed lanes' scratch trees (`*/trees`, 1.6 GB, each last written 2 h or more ago and none open);
   - the published `.glass-release-1122` worktree (0.5 GB, clean, pushed, merged).
   Free space read 55 GB after, still under the 60 GB line. The rest of the use is not glass's: another session's scratchpad `s/150744176124` holds 4.1 GB. The background wait resumes the measure and launches the 11.3.0 release when the flag clears.
+- **01:10, both runs started under the flag,** each told a disk refusal is a wait, not a stop. The seats do their light steps and wait in the foreground for DISK-LOW to clear before each heavy run.
+  - The 11.3.0 release: `glass-11.3.0-final.js`, `wf_fdd810c0-9f8`, task `wi2175wt6`.
+  - The eleventh measure: `wk7zdp6se`, with a measure-11 resume line, the harness and source from cache.
