@@ -471,3 +471,13 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - **11:28, two launched** within the ceiling: `bm-3-steps.js` (`wf_00e3b232-435`, folder `BM/build/bm-3/`) and `bm-5-slider.js` (`wf_046fc070-422`, folder `BM/build/bm-5/`). Each is build and critic, up to 3 rounds, Opus, on a v11.3.0 base. Their law has a stale base sentence replaced (release/11.2.0 and `.glass-release-1112/1120`), and a disk refusal is a wait.
   - bm6 and the carousel rows take the next free seats.
 - Glass holds 3: the eleventh measure, BM-3 and BM-5. The desk holds about 3.
+
+## 2026-12-09: every seat stopped on the weekly limit
+
+- **About 12:44 to 21:2x on 2026-12-09, all three runs failed on the account's weekly limit:** "You've hit your weekly limit · resets Dec 12 at 2am (America/New_York) · out of usage credits". The notices arrived together at about 21:26. No seat can run until the reset. **Resume each from its run id with its own script after 2026-12-12 02:00:**
+  - The eleventh dock pass: `dock-pass-11.js`, `wf_38265e7d-d68`, with the same args, the `harness-11` and `measure-11` resume lines in `PAUSE-2026-12-03-zone.runs.json` and in this file's 01:10 entry. The harness and source come from cache. The measure had read the budget, 63 cells, 85 of 156 probes and two plants in Chromium on `51be9b238`; WebKit, the strips, the owner's page and the pack remain. The measure keeps its build: v11.3.0's merge goes to the next source seat (ORCH-LINES-10 item 16).
+  - BM-3: `bm-3-steps.js`, `wf_00e3b232-435`. Build 1 left no result.
+  - BM-5: `bm-5-slider.js`, `wf_046fc070-422`. Build 1 left no result.
+  - **Then**, as seats free: bm6 (the presentations) and the carousel rows (f-rows-1140), from the totality plan's rows 27 and 28.
+- **DISK-LOW again from 20:30**, at 46 GB free. The desk relayed the owner's ask that each session clear its own banked temp space. **21:26, glass removed** the dock pass's two comparison trees (`.m10-tip`, `.m11-1122`) and two lane caches, about 130 MB, each logged. Glass holds nothing else large: its lane trees were cleared at 01:08.
+- **What shipped today:** 11.3.0, published 02:14, with its letters to Home Assistant, sci-report, gaggle and the desk. Still owed: the letters to atlas, value.js, keyframes, fourier and daraksha for 11.2.0 to 11.3.0, the owner's dock questions 10, 21, 23 to 29, 31 to 33 and 5, 12, 18 to 20, the BM-14/15 designs (four questions), and the master push.
