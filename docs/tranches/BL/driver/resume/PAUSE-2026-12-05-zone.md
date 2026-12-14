@@ -495,3 +495,6 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - twenty old seat folders under `.claude/worktrees/` (10.1.x critics and November probes, 208 MB);
   - the clean, pushed `.u-build/sp-integ-glass` worktree (220 MB).
   Kept under RULES 7, since they hold uncommitted work: `bl/D2`, `bl/D4`, `bl/demo` and `.u-build/b7-glass-perf`. Kept because it is live: `bl/dock/wi8`. Free space still read 44 GB. A zone burst of +158,653 in 66 s came at 14:52, before the seats started, with other sessions' runs in the guard's list.
+- **About 14:58, all three seats failed again on the weekly limit:** "You've hit your weekly limit · resets Dec 17 at 7pm (America/New_York) · out of usage credits". The seats had run about five minutes.
+  - **The owner, again: "Continue. Re-deploy all workflows."** BM-3 resumed at 15:01 (`wdp5m5eus`). It was still writing at 15:02, so the other two followed at 15:02: BM-5 (`wmepjotq0`) and the eleventh pass (`w06x9j1yx`). If the limit still holds, each fails within minutes, and every run resumes by its id after Dec 17 at 19:00.
+  - Free disk read 64 GB at 15:01 and DISK-LOW is clear. The zone read 14.1M, ARMED.
