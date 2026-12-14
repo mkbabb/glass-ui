@@ -491,3 +491,7 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - **Disk:** DISK-LOW set at 44 GB. The seats wait on it before each heavy run.
   - **Kernel zone:** 13,839,438 elements and ARMED, rising about 52 a second, so about 11 h to the 16M refusal line. The machine has been up 9 days. The owner needs to reboot before that line; the seats stop if guarded refuses for the zone.
   - **The tenth-pass worktree:** holds the measure seat's uncommitted logs and rows, about 2,100 paths. They are its partial work.
+- **14:54, glass's reclaim at Home Assistant's relay of the owner's ask** (44 GB free, zone 13.8M), each item logged:
+  - twenty old seat folders under `.claude/worktrees/` (10.1.x critics and November probes, 208 MB);
+  - the clean, pushed `.u-build/sp-integ-glass` worktree (220 MB).
+  Kept under RULES 7, since they hold uncommitted work: `bl/D2`, `bl/D4`, `bl/demo` and `.u-build/b7-glass-perf`. Kept because it is live: `bl/dock/wi8`. Free space still read 44 GB. A zone burst of +158,653 in 66 s came at 14:52, before the seats started, with other sessions' runs in the guard's list.
