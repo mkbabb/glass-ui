@@ -481,3 +481,13 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - **Then**, as seats free: bm6 (the presentations) and the carousel rows (f-rows-1140), from the totality plan's rows 27 and 28.
 - **DISK-LOW again from 20:30**, at 46 GB free. The desk relayed the owner's ask that each session clear its own banked temp space. **21:26, glass removed** the dock pass's two comparison trees (`.m10-tip`, `.m11-1122`) and two lane caches, about 130 MB, each logged. Glass holds nothing else large: its lane trees were cleared at 01:08.
 - **What shipped today:** 11.3.0, published 02:14, with its letters to Home Assistant, sci-report, gaggle and the desk. Still owed: the letters to atlas, value.js, keyframes, fourier and daraksha for 11.2.0 to 11.3.0, the owner's dock questions 10, 21, 23 to 29, 31 to 33 and 5, 12, 18 to 20, the BM-14/15 designs (four questions), and the master push.
+
+## 2026-12-14: resumed after the weekly limit
+
+- **14:53, the owner: "Continue. Re-deploy all workflows."** The weekly limit reset on 12-12. All three runs resumed from their run ids, and their seats started at 14:53 with no limit text:
+  - the eleventh dock pass (`w4zmbdyks`), at measure-11, with a new measure-11 line: keep the partial work, a disk refusal is a wait, a zone refusal is a stop;
+  - BM-3 (`wp36di4xn`) and BM-5 (`wndlem4l4`), at build 1.
+- **The machine at 14:52:**
+  - **Disk:** DISK-LOW set at 44 GB. The seats wait on it before each heavy run.
+  - **Kernel zone:** 13,839,438 elements and ARMED, rising about 52 a second, so about 11 h to the 16M refusal line. The machine has been up 9 days. The owner needs to reboot before that line; the seats stop if guarded refuses for the zone.
+  - **The tenth-pass worktree:** holds the measure seat's uncommitted logs and rows, about 2,100 paths. They are its partial work.
