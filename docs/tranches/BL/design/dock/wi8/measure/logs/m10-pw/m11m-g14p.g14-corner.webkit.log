@@ -1,0 +1,941 @@
+== m11m-g14p [g14-corner] webkit release-11-0-1.config.ts webkit,webkit-touch release-10-1-5.spec.ts:217 release-10-1-5.spec.ts:294 release-10-1-5.spec.ts:318 release-10-1-5.spec.ts:336 release-10-1-5.spec.ts:999 release-11-0-1.spec.ts:105 release-11-0-1.spec.ts:115 release-11-0-1.spec.ts:126 release-11-0-1.spec.ts:142  2026-12-15 14:33:49 load { 15.14 16.65 16.61 }
+plant up on 5594 (1 min)
+applied g14-corner - G-14 corner: the pill's rest corner a fixed 16 px
+
+Running 28 tests using 1 worker
+
+  ✘   1 [webkit] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 390: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (3.0s)
+  ✘   2 [webkit] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 844: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (2.2s)
+  ✘   3 [webkit] › tests-visual/release-10-1-5.spec.ts:217:5 › g1 rest dock at 1280: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (2.2s)
+  ✘   4 [webkit] › tests-visual/release-10-1-5.spec.ts:294:1 › g1 an overflowing run at scroll 0: the leading cap rests at half the block extent, a length; the trailing cap is cut (1.4s)
+  ✘   5 [webkit] › tests-visual/release-10-1-5.spec.ts:318:1 › g2 collapsed: the plate is a circle, half its extent on both axes (1.7s)
+  ✘   6 [webkit] › tests-visual/release-10-1-5.spec.ts:336:1 › g2 expanded (collapsible), each layer and input mode hold g1 (1.3s)
+  ✘   7 [webkit] › tests-visual/release-10-1-5.spec.ts:999:1 › h4 with no ResizeObserver the plate rests at half its block extent (1.5s)
+o2 open house tokens plate {"radii":["16px","16px","16px","16px"],"w":248,"h":56} root {"radii":["16px","16px","16px","16px"],"w":248,"h":56}
+  ✘   8 [webkit] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, house tokens › o2 house tokens: open at rest, the plate and the box are round (917ms)
+o2 collapsed house tokens plate {"radii":["16px","16px","16px","16px"],"w":102,"h":56} root {"radii":["16px","16px","16px","16px"],"w":102,"h":56}
+  ✘   9 [webkit] › tests-visual/release-11-0-1.spec.ts:115:9 › o2 the dock's end, house tokens › o2 house tokens: collapsed with a persistent seat beside the summary, the plate and the box are round (908ms)
+o2 narrow house tokens plate {"radii":["16px","16px","16px","16px"],"w":156,"h":56} root {"radii":["16px","16px","16px","16px"],"w":156,"h":56} run {"scroll":0}
+  ✘  10 [webkit] › tests-visual/release-11-0-1.spec.ts:126:9 › o2 the dock's end, house tokens › o2 house tokens: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round (916ms)
+o2 open radius-dock 1.875rem plate {"radii":["16px","16px","16px","16px"],"w":248,"h":56} root {"radii":["16px","16px","16px","16px"],"w":248,"h":56}
+  ✘  11 [webkit] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open at rest, the plate and the box are round (1.0s)
+o2 collapsed radius-dock 1.875rem plate {"radii":["16px","16px","16px","16px"],"w":102,"h":56} root {"radii":["16px","16px","16px","16px"],"w":102,"h":56}
+  ✘  12 [webkit] › tests-visual/release-11-0-1.spec.ts:115:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: collapsed with a persistent seat beside the summary, the plate and the box are round (1.1s)
+o2 narrow radius-dock 1.875rem plate {"radii":["16px","16px","16px","16px"],"w":156,"h":56} root {"radii":["16px","16px","16px","16px"],"w":156,"h":56} run {"scroll":0}
+  ✘  13 [webkit] › tests-visual/release-11-0-1.spec.ts:126:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round (906ms)
+o3 expand {"frames":141,"morphing":38,"bad":["0ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28","5ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28","15ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28","16ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28","17ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28","30ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28"]}
+o3 collapse {"frames":138,"morphing":38,"bad":["7ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28","18ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28","28ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28","38ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28","46ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28","58ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28"]}
+  ✘  14 [webkit] › tests-visual/release-11-0-1.spec.ts:142:1 › o3 every frame of the expand and of the collapse paints a round end (3.7s)
+  ✘  15 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 390: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (2.2s)
+  ✘  16 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 844: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (2.2s)
+  ✘  17 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › g1 rest dock at 1280: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (2.3s)
+  ✘  18 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:294:1 › g1 an overflowing run at scroll 0: the leading cap rests at half the block extent, a length; the trailing cap is cut (1.5s)
+  ✘  19 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:318:1 › g2 collapsed: the plate is a circle, half its extent on both axes (1.8s)
+  ✘  20 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:336:1 › g2 expanded (collapsible), each layer and input mode hold g1 (1.3s)
+  ✘  21 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:999:1 › h4 with no ResizeObserver the plate rests at half its block extent (1.6s)
+o2 open house tokens plate {"radii":["16px","16px","16px","16px"],"w":249,"h":60} root {"radii":["16px","16px","16px","16px"],"w":249,"h":60}
+  ✘  22 [webkit-touch] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, house tokens › o2 house tokens: open at rest, the plate and the box are round (1.1s)
+o2 collapsed house tokens plate {"radii":["16px","16px","16px","16px"],"w":110,"h":60} root {"radii":["16px","16px","16px","16px"],"w":110,"h":60}
+  ✘  23 [webkit-touch] › tests-visual/release-11-0-1.spec.ts:115:9 › o2 the dock's end, house tokens › o2 house tokens: collapsed with a persistent seat beside the summary, the plate and the box are round (1.3s)
+o2 narrow house tokens plate {"radii":["16px","16px","16px","16px"],"w":168,"h":60} root {"radii":["16px","16px","16px","16px"],"w":168,"h":60} run {"scroll":0}
+  ✘  24 [webkit-touch] › tests-visual/release-11-0-1.spec.ts:126:9 › o2 the dock's end, house tokens › o2 house tokens: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round (1.1s)
+o2 open radius-dock 1.875rem plate {"radii":["16px","16px","16px","16px"],"w":249,"h":60} root {"radii":["16px","16px","16px","16px"],"w":249,"h":60}
+  ✘  25 [webkit-touch] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open at rest, the plate and the box are round (1.0s)
+o2 collapsed radius-dock 1.875rem plate {"radii":["16px","16px","16px","16px"],"w":110,"h":60} root {"radii":["16px","16px","16px","16px"],"w":110,"h":60}
+  ✘  26 [webkit-touch] › tests-visual/release-11-0-1.spec.ts:115:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: collapsed with a persistent seat beside the summary, the plate and the box are round (1.1s)
+o2 narrow radius-dock 1.875rem plate {"radii":["16px","16px","16px","16px"],"w":168,"h":60} root {"radii":["16px","16px","16px","16px"],"w":168,"h":60} run {"scroll":0}
+  ✘  27 [webkit-touch] › tests-visual/release-11-0-1.spec.ts:126:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round (996ms)
+o3 expand {"frames":140,"morphing":38,"bad":["1ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30","8ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30","18ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30","19ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30","33ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30","39ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30"]}
+o3 collapse {"frames":138,"morphing":38,"bad":["7ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30","15ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30","25ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30","35ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30","47ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30","56ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30"]}
+  ✘  28 [webkit-touch] › tests-visual/release-11-0-1.spec.ts:142:1 › o3 every frame of the expand and of the collapse paints a round end (3.8s)
+
+
+  1) [webkit] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 390: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+
+    Error: 390 rest: corner 16px = half the block extent 30 ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":278.765625,"h":60,"radii":["16px","16px","16px","16px"],"runs":[{"sw":271,"cw":271,"sh":52,"ch":52,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:233:9
+
+    Error Context: .pw-out/release-10-1-5-coarse-phon-a994e-ff-and-on-the-trailing-seat-webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 844: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+
+    Error: 844 rest: corner 16px = half the block extent 30 ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":282.515625,"h":60,"radii":["16px","16px","16px","16px"],"runs":[{"sw":275,"cw":275,"sh":52,"ch":52,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:233:9
+
+    Error Context: .pw-out/release-10-1-5-coarse-phon-2730d-ff-and-on-the-trailing-seat-webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-10-1-5.spec.ts:217:5 › g1 rest dock at 1280: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+
+    Error: 1280 rest: corner 16px = half the block extent 28 ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":275.03125,"h":56,"radii":["16px","16px","16px","16px"],"runs":[{"sw":267,"cw":267,"sh":48,"ch":48,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    12
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:233:9
+
+    Error Context: .pw-out/release-10-1-5-g1-rest-doc-dccb9-ff-and-on-the-trailing-seat-webkit/error-context.md
+
+  4) [webkit] › tests-visual/release-10-1-5.spec.ts:294:1 › g1 an overflowing run at scroll 0: the leading cap rests at half the block extent, a length; the trailing cap is cut 
+
+    Error: leading 16px = h/2
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    12
+
+      305 |     for (const r of [tl, bl]) {
+      306 |         expect(r, `leading corner ${r} is one length (${JSON.stringify(read)})`).toMatch(/^[\d.]+px$/);
+    > 307 |         expect(Math.abs(Number.parseFloat(r) - read.h / 2), `leading ${r} = h/2`).toBeLessThanOrEqual(0.5);
+          |                                                                                   ^
+      308 |     }
+      309 |     // W-I.8 R-1 (RU-13) deletes the cut cap's writes to the plate: what says the run
+      310 |     // scrolls is drawn on the run's port (W-I.1), and the plate stays a stadium.
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:307:83
+
+    Error Context: .pw-out/release-10-1-5-g1-an-overf-f9764-gth-the-trailing-cap-is-cut-webkit/error-context.md
+
+  5) [webkit] › tests-visual/release-10-1-5.spec.ts:318:1 › g2 collapsed: the plate is a circle, half its extent on both axes 
+
+    Error: collapsed: corner 16px = half the block extent 28 ({"cls":"glass-dock horizontal shape-pill collapsed fit-content","w":56,"h":56,"radii":["16px","16px","16px","16px"],"runs":[{"sw":0,"cw":0,"sh":0,"ch":0,"active":false}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    12
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:327:5
+
+    Error Context: .pw-out/release-10-1-5-g2-collapse-09b64-alf-its-extent-on-both-axes-webkit/error-context.md
+
+  6) [webkit] › tests-visual/release-10-1-5.spec.ts:336:1 › g2 expanded (collapsible), each layer and input mode hold g1 
+
+    Error: expanded: corner 16px = half the block extent 28 ({"cls":"glass-dock horizontal shape-pill expanded fit-content","w":275.03125,"h":56,"radii":["16px","16px","16px","16px"],"runs":[{"sw":267,"cw":267,"sh":48,"ch":48,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    12
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:341:5
+
+    Error Context: .pw-out/release-10-1-5-g2-expanded-a9b97-ayer-and-input-mode-hold-g1-webkit/error-context.md
+
+  7) [webkit] › tests-visual/release-10-1-5.spec.ts:999:1 › h4 with no ResizeObserver the plate rests at half its block extent 
+
+    Error: no ResizeObserver: corner 16px = half the block extent 28 ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":152,"h":56,"radii":["16px","16px","16px","16px"],"runs":[{"sw":144,"cw":144,"sh":48,"ch":48,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    12
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:1004:5
+
+    Error Context: .pw-out/release-10-1-5-h4-with-no--6cc04-ts-at-half-its-block-extent-webkit/error-context.md
+
+  8) [webkit] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, house tokens › o2 house tokens: open at rest, the plate and the box are round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":248,"h":56}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      109 |             await shoot(page, page.locator(ROOT), `o2-open-${radius ? "rd" : "house"}-${info.project.name}`);
+      110 |             console.log(`o2 open ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)}`);
+    > 111 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      112 |             expect(root.radii).toEqual(plate.radii);
+      113 |         });
+      114 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:111:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-5effe-plate-and-the-box-are-round-webkit/error-context.md
+
+  9) [webkit] › tests-visual/release-11-0-1.spec.ts:115:9 › o2 the dock's end, house tokens › o2 house tokens: collapsed with a persistent seat beside the summary, the plate and the box are round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":102,"h":56}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      120 |             await shoot(page, page.locator(ROOT), `o2-collapsed-${radius ? "rd" : "house"}-${info.project.name}`);
+      121 |             console.log(`o2 collapsed ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)}`);
+    > 122 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      123 |             expect(root.radii).toEqual(plate.radii);
+      124 |         });
+      125 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:122:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-b7623-plate-and-the-box-are-round-webkit/error-context.md
+
+  10) [webkit] › tests-visual/release-11-0-1.spec.ts:126:9 › o2 the dock's end, house tokens › o2 house tokens: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":156,"h":56}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      134 |             await shoot(page, page.locator(ROOT), `o2-narrow-${radius ? "rd" : "house"}-${info.project.name}`);
+      135 |             console.log(`o2 narrow ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)} run ${JSON.stringify(run)}`);
+    > 136 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      137 |             expect(root.radii).toEqual(plate.radii);
+      138 |         });
+      139 |     });
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:136:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-b862f-end-seat-the-plate-is-round-webkit/error-context.md
+
+  11) [webkit] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open at rest, the plate and the box are round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":248,"h":56}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      109 |             await shoot(page, page.locator(ROOT), `o2-open-${radius ? "rd" : "house"}-${info.project.name}`);
+      110 |             console.log(`o2 open ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)}`);
+    > 111 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      112 |             expect(root.radii).toEqual(plate.radii);
+      113 |         });
+      114 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:111:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-ce341-plate-and-the-box-are-round-webkit/error-context.md
+
+  12) [webkit] › tests-visual/release-11-0-1.spec.ts:115:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: collapsed with a persistent seat beside the summary, the plate and the box are round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":102,"h":56}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      120 |             await shoot(page, page.locator(ROOT), `o2-collapsed-${radius ? "rd" : "house"}-${info.project.name}`);
+      121 |             console.log(`o2 collapsed ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)}`);
+    > 122 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      123 |             expect(root.radii).toEqual(plate.radii);
+      124 |         });
+      125 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:122:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-fa514-plate-and-the-box-are-round-webkit/error-context.md
+
+  13) [webkit] › tests-visual/release-11-0-1.spec.ts:126:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":156,"h":56}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      134 |             await shoot(page, page.locator(ROOT), `o2-narrow-${radius ? "rd" : "house"}-${info.project.name}`);
+      135 |             console.log(`o2 narrow ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)} run ${JSON.stringify(run)}`);
+    > 136 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      137 |             expect(root.radii).toEqual(plate.radii);
+      138 |         });
+      139 |     });
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:136:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-b74d4-end-seat-the-plate-is-round-webkit/error-context.md
+
+  14) [webkit] › tests-visual/release-11-0-1.spec.ts:142:1 › o3 every frame of the expand and of the collapse paints a round end 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 143
+
+    - Array []
+    + Array [
+    +   "0ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "5ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "15ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "16ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "17ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "30ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "36ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "46ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "56ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "66ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "76ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "87ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "97ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "107ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "117ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "127ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "138ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "148ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "158ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "168ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "179ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "189ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "199ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "209ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "217ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "230ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "238ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "250ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "260ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "270ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "280ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "292ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "301ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "313ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "322ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "332ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "342ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "354ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "362ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "373ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "383ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "393ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "403ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "413ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "423ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "433ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "445ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "454ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "464ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "475ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "485ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "495ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "505ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "517ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "526ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "534ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "546ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "556ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "566ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "577ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "587ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "597ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "607ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "617ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "628ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "637ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "648ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "657ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "670ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "677ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "690ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "699ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "708ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "720ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "728ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "740ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "750ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "760ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "770ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "781ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "791ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "801ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "811ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "821ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "832ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "841ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "850ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "862ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "872ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "883ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "893ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "903ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "912ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "923ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "933ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "945ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "953ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "965ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "975ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "983ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "995ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1007ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1014ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1024ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1037ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1046ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1056ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1066ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1077ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1085ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1097ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1107ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1116ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1127ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1137ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1148ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1158ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1168ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1180ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1189ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1202ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1216ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1224ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1230ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1239ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1252ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1260ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1271ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1279ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1292ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1299ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1312ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1322ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1331ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1340ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1352ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1362ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1373ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1383ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1393ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    +   "1403ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=28",
+    + ]
+
+      187 |     expect(expand.morphing, "the expand morphed").toBeGreaterThan(2);
+      188 |     expect(collapse.morphing, "the collapse morphed").toBeGreaterThan(2);
+    > 189 |     expect(expand.bad).toEqual([]);
+          |                        ^
+      190 |     expect(collapse.bad).toEqual([]);
+      191 | });
+      192 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:189:24
+
+    Error Context: .pw-out/release-11-0-1-o3-every-fr-1c7bf-collapse-paints-a-round-end-webkit/error-context.md
+
+  15) [webkit-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 390: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+
+    Error: 390 rest: corner 16px = half the block extent 30 ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":278.765625,"h":60,"radii":["16px","16px","16px","16px"],"runs":[{"sw":271,"cw":271,"sh":52,"ch":52,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:233:9
+
+    Error Context: .pw-out/release-10-1-5-coarse-phon-a994e-ff-and-on-the-trailing-seat-webkit-touch/error-context.md
+
+  16) [webkit-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 844: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+
+    Error: 844 rest: corner 16px = half the block extent 30 ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":282.515625,"h":60,"radii":["16px","16px","16px","16px"],"runs":[{"sw":275,"cw":275,"sh":52,"ch":52,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:233:9
+
+    Error Context: .pw-out/release-10-1-5-coarse-phon-2730d-ff-and-on-the-trailing-seat-webkit-touch/error-context.md
+
+  17) [webkit-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › g1 rest dock at 1280: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+
+    Error: 1280 rest: corner 16px = half the block extent 30 ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":287.03125,"h":60,"radii":["16px","16px","16px","16px"],"runs":[{"sw":279,"cw":279,"sh":52,"ch":52,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:233:9
+
+    Error Context: .pw-out/release-10-1-5-g1-rest-doc-dccb9-ff-and-on-the-trailing-seat-webkit-touch/error-context.md
+
+  18) [webkit-touch] › tests-visual/release-10-1-5.spec.ts:294:1 › g1 an overflowing run at scroll 0: the leading cap rests at half the block extent, a length; the trailing cap is cut 
+
+    Error: leading 16px = h/2
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      305 |     for (const r of [tl, bl]) {
+      306 |         expect(r, `leading corner ${r} is one length (${JSON.stringify(read)})`).toMatch(/^[\d.]+px$/);
+    > 307 |         expect(Math.abs(Number.parseFloat(r) - read.h / 2), `leading ${r} = h/2`).toBeLessThanOrEqual(0.5);
+          |                                                                                   ^
+      308 |     }
+      309 |     // W-I.8 R-1 (RU-13) deletes the cut cap's writes to the plate: what says the run
+      310 |     // scrolls is drawn on the run's port (W-I.1), and the plate stays a stadium.
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:307:83
+
+    Error Context: .pw-out/release-10-1-5-g1-an-overf-f9764-gth-the-trailing-cap-is-cut-webkit-touch/error-context.md
+
+  19) [webkit-touch] › tests-visual/release-10-1-5.spec.ts:318:1 › g2 collapsed: the plate is a circle, half its extent on both axes 
+
+    Error: collapsed: corner 16px = half the block extent 30 ({"cls":"glass-dock horizontal shape-pill collapsed fit-content","w":60,"h":60,"radii":["16px","16px","16px","16px"],"runs":[{"sw":0,"cw":0,"sh":0,"ch":0,"active":false}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:327:5
+
+    Error Context: .pw-out/release-10-1-5-g2-collapse-09b64-alf-its-extent-on-both-axes-webkit-touch/error-context.md
+
+  20) [webkit-touch] › tests-visual/release-10-1-5.spec.ts:336:1 › g2 expanded (collapsible), each layer and input mode hold g1 
+
+    Error: expanded: corner 16px = half the block extent 30 ({"cls":"glass-dock horizontal shape-pill expanded fit-content","w":278.765625,"h":60,"radii":["16px","16px","16px","16px"],"runs":[{"sw":271,"cw":271,"sh":52,"ch":52,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:341:5
+
+    Error Context: .pw-out/release-10-1-5-g2-expanded-a9b97-ayer-and-input-mode-hold-g1-webkit-touch/error-context.md
+
+  21) [webkit-touch] › tests-visual/release-10-1-5.spec.ts:999:1 › h4 with no ResizeObserver the plate rests at half its block extent 
+
+    Error: no ResizeObserver: corner 16px = half the block extent 30 ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":164,"h":60,"radii":["16px","16px","16px","16px"],"runs":[{"sw":156,"cw":156,"sh":52,"ch":52,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:1004:5
+
+    Error Context: .pw-out/release-10-1-5-h4-with-no--6cc04-ts-at-half-its-block-extent-webkit-touch/error-context.md
+
+  22) [webkit-touch] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, house tokens › o2 house tokens: open at rest, the plate and the box are round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":249,"h":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      109 |             await shoot(page, page.locator(ROOT), `o2-open-${radius ? "rd" : "house"}-${info.project.name}`);
+      110 |             console.log(`o2 open ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)}`);
+    > 111 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      112 |             expect(root.radii).toEqual(plate.radii);
+      113 |         });
+      114 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:111:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-5effe-plate-and-the-box-are-round-webkit-touch/error-context.md
+
+  23) [webkit-touch] › tests-visual/release-11-0-1.spec.ts:115:9 › o2 the dock's end, house tokens › o2 house tokens: collapsed with a persistent seat beside the summary, the plate and the box are round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":110,"h":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      120 |             await shoot(page, page.locator(ROOT), `o2-collapsed-${radius ? "rd" : "house"}-${info.project.name}`);
+      121 |             console.log(`o2 collapsed ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)}`);
+    > 122 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      123 |             expect(root.radii).toEqual(plate.radii);
+      124 |         });
+      125 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:122:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-b7623-plate-and-the-box-are-round-webkit-touch/error-context.md
+
+  24) [webkit-touch] › tests-visual/release-11-0-1.spec.ts:126:9 › o2 the dock's end, house tokens › o2 house tokens: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":168,"h":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      134 |             await shoot(page, page.locator(ROOT), `o2-narrow-${radius ? "rd" : "house"}-${info.project.name}`);
+      135 |             console.log(`o2 narrow ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)} run ${JSON.stringify(run)}`);
+    > 136 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      137 |             expect(root.radii).toEqual(plate.radii);
+      138 |         });
+      139 |     });
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:136:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-b862f-end-seat-the-plate-is-round-webkit-touch/error-context.md
+
+  25) [webkit-touch] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open at rest, the plate and the box are round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":249,"h":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      109 |             await shoot(page, page.locator(ROOT), `o2-open-${radius ? "rd" : "house"}-${info.project.name}`);
+      110 |             console.log(`o2 open ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)}`);
+    > 111 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      112 |             expect(root.radii).toEqual(plate.radii);
+      113 |         });
+      114 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:111:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-ce341-plate-and-the-box-are-round-webkit-touch/error-context.md
+
+  26) [webkit-touch] › tests-visual/release-11-0-1.spec.ts:115:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: collapsed with a persistent seat beside the summary, the plate and the box are round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":110,"h":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      120 |             await shoot(page, page.locator(ROOT), `o2-collapsed-${radius ? "rd" : "house"}-${info.project.name}`);
+      121 |             console.log(`o2 collapsed ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)}`);
+    > 122 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      123 |             expect(root.radii).toEqual(plate.radii);
+      124 |         });
+      125 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:122:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-fa514-plate-and-the-box-are-round-webkit-touch/error-context.md
+
+  27) [webkit-touch] › tests-visual/release-11-0-1.spec.ts:126:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":168,"h":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      134 |             await shoot(page, page.locator(ROOT), `o2-narrow-${radius ? "rd" : "house"}-${info.project.name}`);
+      135 |             console.log(`o2 narrow ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)} run ${JSON.stringify(run)}`);
+    > 136 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      137 |             expect(root.radii).toEqual(plate.radii);
+      138 |         });
+      139 |     });
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:136:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-b74d4-end-seat-the-plate-is-round-webkit-touch/error-context.md
+
+  28) [webkit-touch] › tests-visual/release-11-0-1.spec.ts:142:1 › o3 every frame of the expand and of the collapse paints a round end 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 142
+
+    - Array []
+    + Array [
+    +   "1ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "8ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "18ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "19ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "33ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "39ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "48ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "59ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "69ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "79ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "89ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "100ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "108ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "121ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "130ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "140ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "151ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "161ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "171ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "180ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "191ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "202ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "210ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "222ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "232ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "242ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "253ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "263ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "271ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "283ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "293ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "303ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "315ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "324ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "334ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "344ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "355ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "365ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "373ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "385ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "397ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "404ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "416ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "426ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "435ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "447ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "457ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "467ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "477ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "485ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "498ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "507ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "519ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "528ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "538ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "549ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "559ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "569ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "579ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "589ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "600ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "610ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "620ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "630ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "640ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "651ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "661ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "670ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "681ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "691ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "702ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "712ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "722ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "734ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "742ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "753ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "763ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "773ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "782ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "794ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "804ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "814ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "823ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "833ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "845ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "854ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "863ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "875ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "885ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "895ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "906ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "915ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "926ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "935ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "947ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "957ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "967ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "977ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "987ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "998ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1008ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1017ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1029ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1038ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1049ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1057ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1070ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1079ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1089ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1100ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1110ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1120ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1130ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1141ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1149ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1162ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1171ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1181ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1192ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1202ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1212ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1222ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1232ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1244ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1251ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1263ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1273ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1282ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1294ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1304ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1314ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1323ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1336ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1345ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1353ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1365ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1374ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1387ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1396ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    +   "1406ms 16px 16px 16px 16px painted 16.0x16.0 16.0x16.0 16.0x16.0 16.0x16.0 half=30",
+    + ]
+
+      187 |     expect(expand.morphing, "the expand morphed").toBeGreaterThan(2);
+      188 |     expect(collapse.morphing, "the collapse morphed").toBeGreaterThan(2);
+    > 189 |     expect(expand.bad).toEqual([]);
+          |                        ^
+      190 |     expect(collapse.bad).toEqual([]);
+      191 | });
+      192 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:189:24
+
+    Error Context: .pw-out/release-11-0-1-o3-every-fr-1c7bf-collapse-paints-a-round-end-webkit-touch/error-context.md
+
+  28 failed
+    [webkit] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 390: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+    [webkit] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 844: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+    [webkit] › tests-visual/release-10-1-5.spec.ts:217:5 › g1 rest dock at 1280: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+    [webkit] › tests-visual/release-10-1-5.spec.ts:294:1 › g1 an overflowing run at scroll 0: the leading cap rests at half the block extent, a length; the trailing cap is cut 
+    [webkit] › tests-visual/release-10-1-5.spec.ts:318:1 › g2 collapsed: the plate is a circle, half its extent on both axes 
+    [webkit] › tests-visual/release-10-1-5.spec.ts:336:1 › g2 expanded (collapsible), each layer and input mode hold g1 
+    [webkit] › tests-visual/release-10-1-5.spec.ts:999:1 › h4 with no ResizeObserver the plate rests at half its block extent 
+    [webkit] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, house tokens › o2 house tokens: open at rest, the plate and the box are round 
+    [webkit] › tests-visual/release-11-0-1.spec.ts:115:9 › o2 the dock's end, house tokens › o2 house tokens: collapsed with a persistent seat beside the summary, the plate and the box are round 
+    [webkit] › tests-visual/release-11-0-1.spec.ts:126:9 › o2 the dock's end, house tokens › o2 house tokens: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round 
+    [webkit] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open at rest, the plate and the box are round 
+    [webkit] › tests-visual/release-11-0-1.spec.ts:115:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: collapsed with a persistent seat beside the summary, the plate and the box are round 
+    [webkit] › tests-visual/release-11-0-1.spec.ts:126:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round 
+    [webkit] › tests-visual/release-11-0-1.spec.ts:142:1 › o3 every frame of the expand and of the collapse paints a round end 
+    [webkit-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 390: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+    [webkit-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 844: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+    [webkit-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › g1 rest dock at 1280: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+    [webkit-touch] › tests-visual/release-10-1-5.spec.ts:294:1 › g1 an overflowing run at scroll 0: the leading cap rests at half the block extent, a length; the trailing cap is cut 
+    [webkit-touch] › tests-visual/release-10-1-5.spec.ts:318:1 › g2 collapsed: the plate is a circle, half its extent on both axes 
+    [webkit-touch] › tests-visual/release-10-1-5.spec.ts:336:1 › g2 expanded (collapsible), each layer and input mode hold g1 
+    [webkit-touch] › tests-visual/release-10-1-5.spec.ts:999:1 › h4 with no ResizeObserver the plate rests at half its block extent 
+    [webkit-touch] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, house tokens › o2 house tokens: open at rest, the plate and the box are round 
+    [webkit-touch] › tests-visual/release-11-0-1.spec.ts:115:9 › o2 the dock's end, house tokens › o2 house tokens: collapsed with a persistent seat beside the summary, the plate and the box are round 
+    [webkit-touch] › tests-visual/release-11-0-1.spec.ts:126:9 › o2 the dock's end, house tokens › o2 house tokens: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round 
+    [webkit-touch] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open at rest, the plate and the box are round 
+    [webkit-touch] › tests-visual/release-11-0-1.spec.ts:115:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: collapsed with a persistent seat beside the summary, the plate and the box are round 
+    [webkit-touch] › tests-visual/release-11-0-1.spec.ts:126:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round 
+    [webkit-touch] › tests-visual/release-11-0-1.spec.ts:142:1 › o3 every frame of the expand and of the collapse paints a round end 
+rc=1 2026-12-15 14:34:58 | m11m-g14p.g14-corner.webkit#1 start load 15 (guard e798050b5e) counts
+reverted g14-corner
+tree clean: 699 src files equal 51be9b238

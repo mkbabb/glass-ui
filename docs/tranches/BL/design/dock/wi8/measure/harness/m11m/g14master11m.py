@@ -61,7 +61,14 @@ if __name__ == "__main__":
             titles = sorted({x["title"] for x in xs}); projs = sorted({x["project"] for x in xs})
             # 2026-12-14 resume: ask only for the projects master's config defines (v11.2.2's configs have no
             # webkit-touch; asking for it failed the whole WebKit leg on 12-09). A project master lacks stays "not on master".
-            ctext = open(os.path.join(M, "tests-visual", cfgm)).read()
+            # 2026-12-15: a config that spreads webkit-2287.config (which maps playwright.config's projects) names no
+            # project itself, so the text read is the config with every local config it imports, followed down.
+            def cfgtext(name, seen=()):
+                fp = os.path.join(M, "tests-visual", name if name.endswith(".ts") else name + ".ts")
+                if fp in seen or not os.path.exists(fp): return ""
+                t = open(fp).read()
+                return t + "".join(cfgtext(m, seen + (fp,)) for m in re.findall(r'from\s+["\']\./([\w.-]+)["\']', t))
+            ctext = cfgtext(cfgm)
             projs = [p for p in projs if re.search(r"name:\s*['\"]" + re.escape(p) + r"['\"]", ctext)]
             if not projs: print("no project master defines:", e, fi); continue
             rx = "|".join(re.escape(t) for t in titles)

@@ -1,5 +1,9 @@
-== master (v11.2.0) webkit ro-loop.config.ts ro-loop.spec.ts ['webkit', 'webkit-touch'] load 3.5
-Error: Project(s) "webkit-touch" not found. Available projects: "chromium-headless-new", "coarse-touch", "webkit"
-    at Object.filterProjects (/Users/mkbabb/Programming/glass-ui/node_modules/playwright/lib/runner/index.js:2096:11)
-    at runTests (/Users/mkbabb/Programming/glass-ui/node_modules/playwright/lib/cli/testActions.js:61:30)
-    at _Command.<anonymous> (/Users/mkbabb/Programming/glass-ui/node_modules/playwright/lib/program.js:53:7)
+== master (v11.2.2) webkit ro-loop.config.ts ro-loop.spec.ts ['webkit'] load 16.0
+[guarded] waiting for the 'webkit' lock
+
+Running 2 tests using 1 worker
+
+  ✓  1 [webkit] › tests-visual/ro-loop.spec.ts:75:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › unfold: the crossing pair while a hover unfold runs (10.3s)
+  ✓  2 [webkit] › tests-visual/ro-loop.spec.ts:91:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › fold: the crossing pair while the idle fold runs (9.3s)
+
+  2 passed (24.5s)

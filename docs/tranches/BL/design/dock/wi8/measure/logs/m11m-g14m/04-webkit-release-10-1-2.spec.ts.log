@@ -1,5 +1,51 @@
-== master (v11.2.0) webkit webkit-2287.config.ts release-10-1-2.spec.ts ['webkit', 'webkit-touch'] load 2.4
-Error: Project(s) "webkit-touch" not found. Available projects: "chromium-headless-new", "coarse-touch", "webkit"
-    at Object.filterProjects (/Users/mkbabb/Programming/glass-ui/node_modules/playwright/lib/runner/index.js:2096:11)
-    at runTests (/Users/mkbabb/Programming/glass-ui/node_modules/playwright/lib/cli/testActions.js:61:30)
-    at _Command.<anonymous> (/Users/mkbabb/Programming/glass-ui/node_modules/playwright/lib/program.js:53:7)
+== master (v11.2.2) webkit webkit-2287.config.ts release-10-1-2.spec.ts ['webkit'] load 15.1
+
+Running 2 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.6s)
+  ✘  2 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.1s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m11-1122/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: .pw-out/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m11-1122/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: .pw-out/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit/error-context.md
+
+  2 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
