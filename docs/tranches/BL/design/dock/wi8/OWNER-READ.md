@@ -350,3 +350,112 @@ Your questions with strips from this build. Each has a default, and the work goe
 26. **The dock's size.** The code is 5,771 lines against 11.1.0's 4,741, and a page loads 106,775 bytes against 104,297. The list of behaviours, with who asked for each, is in `MEASURE-10.md`. Your apps' 425 deletable lines are listed beside it.
 
     Default: keep every behaviour. The release waits until the count is met, or until you name what to drop.
+
+*Dated lines under the tenth section, 2026-12-15:*
+- The loose control's highlight (above, "1.28 to 1 off the dock in dark"): read again on one ground it reads the same as 11.0.2's, 1.418 in light and 1.361 in dark, so it was never under today's. The 1.28 was a reading on two different grounds.
+- The three capsule lines (above, "still scale the dock's plate mid-movement"): they read size values nothing wrote any more, so on that build they worked out to no scale at all and nothing scaled on screen. The eleventh build removes them.
+- Question 14 is now question 29, with atlas's production layout and the three choices.
+
+## Added 2026-12-15, after the eleventh build was measured
+
+The eleventh build carries this round's rulings, on top of 11.2.2's dock. It is no longer headed for 11.3.0: 11.3.0 shipped on 9 December with the API work and the marks and depth changes, and the dock redesign is its own minor release after it, numbered when it ships. The build was measured in two browsers. Chromium is where the glass's blur can be judged. Headless WebKit without blur is the other browser we can run here, and it is not what Safari shows.
+
+The measure ran in four sittings between 8 and 15 December: the Mac's disk ran low once, and the account's weekly limit stopped it twice. Every sitting read the same build, and every test of the dock was read in both browsers, with the older releases' tests, the word-contrast cells, the size, the code count and the faults we plant to show a test can fail.
+
+It isn't ready yet. These stand in the way, in both browsers unless named:
+
+- **The dock's code is 1,807 lines over its budget**: 6,548 against 11.1.0's 4,741. It is 338 lines smaller than 11.2.2's dock, which sites run today (question 26).
+- **A page that uses the dock loads 7,439 bytes more than on 11.1.0** (111,736 compressed against 104,297). It loads 4,929 bytes less than on 11.2.2.
+- **Some movements still jump or overlap.**
+  - When the dock first opens after a page loads, the gap a region at its end leaves holds at 48 to 52 px for part of the open.
+  - On a tall two-line dock, the corner leaves its resting shape for a few frames as it folds.
+  - With reduced motion, a button added beside the current one overlaps it by 14 px, and the dock's outline changes size in a single frame on every fold.
+  - When a fold is reversed partway, the face that stays sits about 1 px off the dock's edge for a frame.
+  - A dock in a rail whose host resizes it each frame trails that size by about 7 px on each side mid-fold.
+  - A selected button's ring is cut by 1.5 px on a few frames as the dock opens.
+- **Some faces are not as round as you asked.** A dock whose face shows two stacked lines rests as a full capsule, where your default (question 25) keeps a one-row dock's corner; on one of them the words sit up to 6.5 px outside the rounded edge. speedtest's two-row result strip rests fully round too.
+- **Pressing while the dock glides.** A page-changing glide paused by a press holds the pressed button still within half a pixel on most tries, but on one try in eight it moved 0.5 to 0.8 px, and on one try the dock came to rest on a page that was neither the one pressed nor the current one. A second quick reach on a phone lasts 138 to 148 ms where it should take at least 167.
+- **On a phone, beside four capsule buttons** the row has room for no whole page at 320 px, and at 360 its one page pokes a few pixels past the dock's ends. With two capsule buttons, as on the invitation, every width holds (question 31).
+- **A host that lifts its width cap** while the row is scrolled leaves the row at its narrow carousel length, so not every page shows. This is a published test from 10.1.5, and it is the case the rule for an odd number of whole pages was conditional on.
+- **A page with a resizing host raises a browser warning** ("ResizeObserver loop") when the window crosses a breakpoint while the dock opens or folds. 11.2.2 does not.
+- **Opening a dock with a long row** forces one extra layout just after it starts, on four of five opens with the processor slowed four times.
+- **Older releases' tests that 11.2.2 passes fail here:** the lifted cap above (12 tests across the two browsers), the breakpoint warning (6), a press shown by colour under reduced motion on a phone (2), and in WebKit a trigger's corner at desktop width (2). A host's border colour on a static dock's edge fails here as it does on 11.2.2.
+- **One selected word in dark** reads 4.49 to 1 on the warm figure page, under the 4.5 floor and not among the names question 21 covers (dials's 5Y). WebKit reads every word at 4.97 or more.
+- **A dock whose fixed buttons change width** can leave its row marked as not fitting after the buttons shrink back.
+- **Not built in this round:** the reduced-motion cross-fade of the dock's outline (published in 11.2.0), the one-level mix for a host's border colour, and a skip for style writes that change nothing.
+
+These read well, in both browsers unless named:
+- A dock folds 6 s after you leave, and a controls dock 3 s. A held finger keeps it open until the lift.
+- atlas's figure header as production builds it: nothing beside the dock moves in any frame, at desktop and phone widths.
+- On the invitation's shape with two capsule buttons: three whole pages at 390 to 440 px, two at 360 and one at 320, the current page in the middle where it can be, flush at either end, no page cut, and the open dock at least 8 px from the screen's sides. On a desktop, twelve pages rest as whole buttons with no blank glass beside the ends.
+- The capsule parts from the dock as two plates with nothing scaled.
+- With reduced motion the row eases to its page over about 120 ms; a Tab into a scrolled row glides there in Chromium (WebKit glides on its own, as Safari may).
+- A press on a dock button holds still and chooses it, with and without reduced motion and inside a shadow root.
+- Icons fill nine tenths of their button, and an icon button's hover and current fill now fill the whole button: the grid and the pencil read 1.12 or more against the dock on every ground.
+- Picking a page changes no width; keyframes's Play stays still, 0 px; the vertical rail's leaving pane holds still; a segmented control lands without a glide in a dock face, a drawer or a scaled parent.
+- 79 names a site can use, under the budget of 80.
+
+Your questions with strips from this build. Each has a default, and the work goes on with it unless you say otherwise. Questions 5, 12, 18, 19 and 20 stand with their defaults; their strips from this build are `fold/strip-q5-11.chromium.png`, `fold/strip-q12-names-11.png`, `fold/strip-q18-11.chromium.png`, `fold/strip-q19-11.chromium.png` (and `.webkit.png`) and `fold/strip-q20-11.chromium.png` (and `.webkit.png`).
+
+10. **A firmer dock.** In dark the dock takes the third of five steps and stands 1.44 to 1 off the warm figure page, where today's stands 1.01; on daraksha's near-black ground 1.08, and in light 1.31. No step meets the rule on every dock in Chromium: at the third, the round dock and the transport let a little more of the dark grid through than the light dock lets of the white one.
+
+    ![a firmer dock, on the grid page](fold/strip-q10-grid-11.chromium.png)
+
+    Also `fold/strip-q10-field-11.chromium.png` and `fold/strip-q10-daraksha-11.chromium.png`. The light toggle is today's; the release carries the coloured face.
+    Default: the third of five in dark, the first in light.
+
+21. **The selected tab in dark.** At 10 % Reports reads 4.24 to 1 and Lin 4.37 on the warm figure page, under the 4.5 floor. At 8 % in dark both reach 4.5 and the highlight still stands 1.2 off the dock; in light 8 % is too faint, so it would be a dark-only step.
+
+    ![the selected tab in dark](fold/strip-q21-11.chromium.png)
+
+    Default: 10 % in both themes, with those names in the README.
+
+23. **A hover beside the current page, in light.** At 6.5 % a hovered button stands 1.00 to 1.07 from the current page's highlight and 1.13 or more off the dock; at 5 % it stands further from the current page and still 1.1 off the dock.
+
+    ![hover against the current page](fold/strip-q23-11.chromium.png)
+
+    Default: as you ratified, 6.5 % in light and 5 % in dark.
+
+24. **Icons at nine tenths beside words.** An icon button's hover and current fill now fills the whole button as a disc; a square icon's corners reach the disc's edge. A folded vertical dock holds its icon in a 64 px disc.
+
+    ![the grid and the pencil, enlarged](fold/strip-q23z-11.chromium.png)
+
+    Also `fold/strip-q24-11.chromium.png`, the folded discs side by side.
+    Default: as ratified.
+
+25. **A dock taller than one row.** A dock whose content stands in one line is a full capsule; a dock with more than one line keeps a one-row corner. On this build two stacked faces and speedtest's strip rest as capsules, which is being fixed.
+
+    ![a dock taller than one row](fold/strip-q25-11.chromium.png)
+
+    Default: the one-row corner.
+
+26. **The dock's size.** Counted the way the budget is, the dock was 4,741 lines in 11.1.0, 6,248 in 11.2.0, 6,492 in 11.2.1 and 6,886 in 11.2.2; this build is 6,548, 1,807 over 11.1.0's and 338 under 11.2.2's, with the reduced-motion cross-fade of the outline still to add. A page that uses the dock loads 111,736 bytes against 104,297 on 11.1.0 and 116,665 on 11.2.2. The groups of lines over 11.1.0's, with who asked for each, are in `RULINGS-10.md` under question 26 and counted on this build in `MEASURE-11.md`. The choices: (A) the release waits until it is under 11.1.0's size; (B) you name behaviours to drop; (C) the apps' 425 deletable lines count against the growth; (D) the budget becomes the published dock it replaces.
+
+    Default: A.
+
+27. **More buttons than fit.** Default: no menu in this release.
+
+28. **A menu over a live stage.** Default: with the menu work.
+
+29. **A dock that sits in a row with other things.** A dock left in a row with no lift of its own pushes its neighbours 33 px in one frame as it opens and again as it folds. atlas's production figure docks lift themselves out of their row, and on this build nothing beside them moves. The choices: (A) no change, so a dock left in a row still pushes it; (B) it opens over its row and moves nothing, covering part of whatever sits beside it; (C) the row keeps an empty space the size of the open dock at all times.
+
+    ![a dock left in a row with no lift](fold/strip-q14-11.chromium.png)
+
+    Default: A.
+
+31. **The dock on a phone.** Home, a divider, the pages as a carousel, and day and night with the music parting off as the dock opens. With 44 px buttons and two capsule buttons, three whole pages show at 390 to 440 px, two at 360 and one at 320, the current one in the middle where it can be, flush at either end, the dock as long as what it shows. With 48 px buttons two show at 390. 11.2.2 as published shows one whole page with the neighbours cut.
+
+    ![the dock on a phone at 390](fold/strip-q31-390-11.chromium.png)
+
+    Also `fold/strip-q31-360-11.chromium.png`, `-430-` and `-440-`, and each in headless WebKit without blur (`.webkit.png`).
+    Default: 44 px buttons, an odd number of whole pages, the dock as long as what it shows.
+
+32. **How long a dock waits before it folds.** Built with your ratified waits: 6 s for a site's dock and 3 s for a controls dock, every time. 11.2.1's wait grows with how long you used the dock. The choices: (A) 6 s and 3 s, every time; (B) 11.2.1's growing wait.
+
+    Default: A.
+
+33. **The folded dock with Home kept in it.** With Home in the dock's always-shown part, the folded dock shows Home and its divider beside the current page. The choices: (A) as built, and a site that wants the current page alone keeps Home out of that part; (B) the folded dock shows the current page alone.
+
+    ![the folded dock with and without Home](fold/strip-q33-11.chromium.png)
+
+    Default: A.

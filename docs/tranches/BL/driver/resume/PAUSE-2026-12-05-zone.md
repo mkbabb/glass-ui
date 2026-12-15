@@ -514,3 +514,8 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
     - `bl-1140-rows.js` (`wf_8f9906ea-f14`, folder `design/rows-1140/`).
   - Glass holds 5: the eleventh measure, BM-3, BM-5, BM-6 and the carousel rows. BM-1/2 and BM-4/7 wait on the dock redesign.
   - The reboot cleared the session scratch folder, and the lane generators and the dry-run harness with it. The harness now lives at `driver/tools/dry.mjs`, and the two new drivers were derived from `bm-5-slider.js` in the repo.
+- **The eleventh dock pass closed** (`wf_38265e7d-d68`, at about 14:59).
+  - **The measure** ran on the merged tip `51be9b238`, branch `56e443d95`, with the pack `.cache/glass-ui-dock11.tgz`. It says NOT READY: code lines 6,548 against 4,741 (338 under v11.2.2), G-16 at 111,736 B, names 79. Twenty failing lines are on its top line.
+  - **verify-11** holds NOT READY and refutes 13 claims: `:493` against a stale spec, seven GREEN lines on witnesses that did not run or plants that cannot bite, RU-240's twelve unrun cells, and two strip labels.
+  - **Its owner view:** on the phone strips the carousel reads clean, with whole pages, flush ends and the current page a clear disc.
+- **15:01, the eleventh rulings** (`dock-rulings-11.js`, `wf_aa4af766-71e`) launched, derived by `driver/tools/gen_rulings11.py`, which is in the repo. It rules RU-254 onward: verify-11's refutations, the budget with question 26 again, each failing line's cure, v11.3.0's merge, and the owner's eye. Glass holds 5: the rulings, BM-3, BM-5, BM-6 and the carousel rows.
