@@ -1,0 +1,139 @@
+-- tip chromium l1-1319 (release-10-1-5.spec.ts -g "l1 a cap lifted under a run scrolled") 17:57:11
+  ✓   1 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.1s)
+  ✓   2 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.0s)
+  ✘   3 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (1.9s)
+  ✘   4 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (1.9s)
+  ✓   5 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (4.1s)
+  ✓   6 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.0s)
+  ✘   7 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (1.8s)
+  ✘   8 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (1.8s)
+  ✓   9 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.0s)
+  ✓  10 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.0s)
+  ✘  11 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (1.8s)
+  ✘  12 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (1.9s)
+  ✓  13 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (4.0s)
+  ✓  14 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.0s)
+  ✘  15 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (1.9s)
+  ✘  16 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (1.9s)
+    Error: end, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: mid, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: end, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":184,"h":40,"radii":["20px","20px","20px","20px"],"runs":[{"sw":304,"cw":184,"sh":40,"ch":40,"active":true}]}): every seat shows ({"span":280,"port":184})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    280
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: mid, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":184,"h":40,"radii":["20px","20px","20px","20px"],"runs":[{"sw":304,"cw":184,"sh":40,"ch":40,"active":true}]}): every seat shows ({"span":280,"port":184})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    280
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: end, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: mid, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+-- tip chromium ro-loop (ro-loop.spec.ts ) 17:57:58
+  ✓  1 [chromium-headless-new] › tests-visual/ro-loop.spec.ts:59:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › out-and-back: 1440 -> 390, ~230 ms -> 1440 (4.2s)
+  ✓  2 [chromium-headless-new] › tests-visual/ro-loop.spec.ts:67:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › back-and-out: 390 -> 1440, ~230 ms -> 390 (4.1s)
+  ✘  3 [chromium-headless-new] › tests-visual/ro-loop.spec.ts:75:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › unfold: the crossing pair while a hover unfold runs (9.4s)
+  ✘  4 [chromium-headless-new] › tests-visual/ro-loop.spec.ts:91:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › fold: the crossing pair while the idle fold runs (8.9s)
+  ✓  5 [coarse-touch] › tests-visual/ro-loop.spec.ts:59:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › out-and-back: 1440 -> 390, ~230 ms -> 1440 (4.2s)
+  ✓  6 [coarse-touch] › tests-visual/ro-loop.spec.ts:67:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › back-and-out: 390 -> 1440, ~230 ms -> 390 (4.2s)
+  ✘  7 [coarse-touch] › tests-visual/ro-loop.spec.ts:75:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › unfold: the crossing pair while a hover unfold runs (9.8s)
+  ✘  8 [coarse-touch] › tests-visual/ro-loop.spec.ts:91:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › fold: the crossing pair while the idle fold runs (9.0s)
+    Error: expect(received).toEqual(expected) // deep equality
+    + Received  + 29
+    Error: expect(received).toEqual(expected) // deep equality
+    + Received  + 33
+    Error: expect(received).toEqual(expected) // deep equality
+    + Received  + 36
+    Error: expect(received).toEqual(expected) // deep equality
+    + Received  + 3
+  4 failed
+  4 passed (56.0s)
+-- ru280-noparent chromium l1-1319 (release-10-1-5.spec.ts -g "l1 a cap lifted under a run scrolled") 17:58:56
+  ✓   1 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.5s)
+  ✓   2 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.0s)
+  ✘   3 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (1.8s)
+  ✘   4 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (1.9s)
+  ✓   5 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.0s)
+  ✓   6 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.0s)
+  ✘   7 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (1.8s)
+  ✘   8 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (1.9s)
+  ✓   9 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.1s)
+  ✓  10 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.0s)
+  ✘  11 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (1.8s)
+  ✘  12 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (1.9s)
+  ✓  13 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.2s)
+  ✓  14 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.1s)
+  ✘  15 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (1.8s)
+  ✘  16 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (2.3s)
+    Error: end, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: mid, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: end, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":184,"h":40,"radii":["20px","20px","20px","20px"],"runs":[{"sw":304,"cw":184,"sh":40,"ch":40,"active":true}]}): every seat shows ({"span":280,"port":184})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    280
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: mid, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":184,"h":40,"radii":["20px","20px","20px","20px"],"runs":[{"sw":304,"cw":184,"sh":40,"ch":40,"active":true}]}): every seat shows ({"span":280,"port":184})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    280
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: end, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: mid, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+-- ru280-noparent chromium ro-loop (ro-loop.spec.ts ) 17:59:42
+  ✓  1 [chromium-headless-new] › tests-visual/ro-loop.spec.ts:59:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › out-and-back: 1440 -> 390, ~230 ms -> 1440 (4.2s)
+  ✓  2 [chromium-headless-new] › tests-visual/ro-loop.spec.ts:67:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › back-and-out: 390 -> 1440, ~230 ms -> 390 (4.2s)
+  ✓  3 [chromium-headless-new] › tests-visual/ro-loop.spec.ts:75:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › unfold: the crossing pair while a hover unfold runs (9.4s)
+  ✓  4 [chromium-headless-new] › tests-visual/ro-loop.spec.ts:91:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › fold: the crossing pair while the idle fold runs (8.9s)
+  ✓  5 [coarse-touch] › tests-visual/ro-loop.spec.ts:59:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › out-and-back: 1440 -> 390, ~230 ms -> 1440 (4.2s)
+  ✓  6 [coarse-touch] › tests-visual/ro-loop.spec.ts:67:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › back-and-out: 390 -> 1440, ~230 ms -> 390 (4.2s)
+  ✓  7 [coarse-touch] › tests-visual/ro-loop.spec.ts:75:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › unfold: the crossing pair while a hover unfold runs (9.4s)
+  ✓  8 [coarse-touch] › tests-visual/ro-loop.spec.ts:91:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › fold: the crossing pair while the idle fold runs (9.0s)
+  8 passed (54.8s)
+-- proto-shed_ru310-odd chromium l1-1319 (release-10-1-5.spec.ts -g "l1 a cap lifted under a run scrolled") 18:00:38
+  ✓   1 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.1s)
+  ✓   2 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.0s)
+  ✓   3 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (3.0s)
+  ✓   4 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (3.1s)
+  ✓   5 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.1s)
+  ✓   6 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.1s)
+  ✓   7 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (3.1s)
+  ✓   8 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (3.1s)
+  ✓   9 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.1s)
+  ✓  10 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.1s)
+  ✓  11 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (3.1s)
+  ✓  12 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (3.1s)
+  ✓  13 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.1s)
+  ✓  14 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.1s)
+  ✓  15 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (3.0s)
+  ✓  16 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (3.0s)
+  16 passed (50.6s)
+-- proto-shed_ru310-odd chromium ro-loop (ro-loop.spec.ts ) 18:01:29
+  ✓  1 [chromium-headless-new] › tests-visual/ro-loop.spec.ts:59:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › out-and-back: 1440 -> 390, ~230 ms -> 1440 (4.2s)
+  ✓  2 [chromium-headless-new] › tests-visual/ro-loop.spec.ts:67:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › back-and-out: 390 -> 1440, ~230 ms -> 390 (4.2s)
+  ✓  3 [chromium-headless-new] › tests-visual/ro-loop.spec.ts:75:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › unfold: the crossing pair while a hover unfold runs (9.4s)
+  ✓  4 [chromium-headless-new] › tests-visual/ro-loop.spec.ts:91:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › fold: the crossing pair while the idle fold runs (8.9s)
+  ✓  5 [coarse-touch] › tests-visual/ro-loop.spec.ts:59:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › out-and-back: 1440 -> 390, ~230 ms -> 1440 (4.2s)
+  ✓  6 [coarse-touch] › tests-visual/ro-loop.spec.ts:67:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › back-and-out: 390 -> 1440, ~230 ms -> 390 (4.3s)
+  ✓  7 [coarse-touch] › tests-visual/ro-loop.spec.ts:75:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › unfold: the crossing pair while a hover unfold runs (9.4s)
+  ✓  8 [coarse-touch] › tests-visual/ro-loop.spec.ts:91:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › fold: the crossing pair while the idle fold runs (8.9s)
+  8 passed (55.3s)

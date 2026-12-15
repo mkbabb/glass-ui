@@ -1,0 +1,108 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+-- tip webkit l1-1319 (release-10-1-5.spec.ts -g "l1 a cap lifted under a run scrolled") 17:33:22
+  ✓   1 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.6s)
+  ✓   2 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.2s)
+  ✘   3 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (2.0s)
+  ✘   4 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (2.1s)
+  ✓   5 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.3s)
+  ✓   6 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.3s)
+  ✘   7 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (2.0s)
+  ✘   8 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (2.1s)
+  ✓   9 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.3s)
+  ✓  10 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.3s)
+  ✘  11 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (2.1s)
+  ✘  12 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (2.2s)
+  ✓  13 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.3s)
+  ✓  14 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.2s)
+  ✘  15 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (2.0s)
+  ✘  16 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (2.2s)
+    Error: end, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: mid, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: end, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":184,"h":40,"radii":["20px","20px","20px","20px"],"runs":[{"sw":304,"cw":184,"sh":40,"ch":40,"active":true}]}): every seat shows ({"span":280,"port":184})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    280
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: mid, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":184,"h":40,"radii":["20px","20px","20px","20px"],"runs":[{"sw":304,"cw":184,"sh":40,"ch":40,"active":true}]}): every seat shows ({"span":280,"port":184})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    280
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: end, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: mid, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+-- tip webkit ro-loop (ro-loop.spec.ts ) 17:34:11
+  8 skipped
+-- ru280-noparent webkit l1-1319 (release-10-1-5.spec.ts -g "l1 a cap lifted under a run scrolled") 17:34:13
+  ✓   1 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.4s)
+  ✓   2 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.2s)
+  ✘   3 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (2.1s)
+  ✘   4 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (2.2s)
+  ✓   5 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.3s)
+  ✓   6 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.6s)
+  ✘   7 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (2.0s)
+  ✘   8 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (2.3s)
+  ✓   9 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.4s)
+  ✓  10 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.4s)
+  ✘  11 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (2.1s)
+  ✘  12 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (2.3s)
+  ✓  13 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.3s)
+  ✓  14 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.2s)
+  ✘  15 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (2.0s)
+  ✘  16 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (2.2s)
+    Error: end, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: mid, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: end, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":184,"h":40,"radii":["20px","20px","20px","20px"],"runs":[{"sw":304,"cw":184,"sh":40,"ch":40,"active":true}]}): every seat shows ({"span":280,"port":184})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    280
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: mid, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":184,"h":40,"radii":["20px","20px","20px","20px"],"runs":[{"sw":304,"cw":184,"sh":40,"ch":40,"active":true}]}): every seat shows ({"span":280,"port":184})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    280
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: end, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+    Error: mid, 300 ms after the lift ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":148,"h":44,"radii":["22px","22px","22px","22px"],"runs":[{"sw":328,"cw":148,"sh":44,"ch":44,"active":true}]}): every seat shows ({"span":304,"port":148})
+    expect(received).toBeLessThanOrEqual(expected)
+    Received:    304
+    > 1311 |     expect(fit.span, `${at}: every seat shows (${JSON.stringify(fit)})`).toBeLessThanOrEqual(fit.port);
+-- ru280-noparent webkit ro-loop (ro-loop.spec.ts ) 17:35:03
+  8 skipped
+-- proto-shed_ru310-odd webkit l1-1319 (release-10-1-5.spec.ts -g "l1 a cap lifted under a run scrolled") 17:35:05
+  ✓   1 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.6s)
+  ✓   2 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.5s)
+  ✓   3 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (3.4s)
+  ✓   4 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (3.2s)
+  ✓   5 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.3s)
+  ✓   6 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.2s)
+  ✓   7 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (3.2s)
+  ✓   8 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (3.3s)
+  ✓   9 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.6s)
+  ✓  10 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.3s)
+  ✓  11 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (3.3s)
+  ✓  12 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (3.3s)
+  ✓  13 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.4s)
+  ✓  14 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.3s)
+  ✓  15 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (3.3s)
+  ✓  16 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (3.2s)
+  16 passed (55.2s)
+-- proto-shed_ru310-odd webkit ro-loop (ro-loop.spec.ts ) 17:36:01
+  8 skipped
+rc=0

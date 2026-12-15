@@ -1,0 +1,175 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+31 commits
+
+fca26fdbb [11.1.0] fix(dock): through a morph no capture writes inside an observer delivery (O-360a)
+   tests-visual/ro-loop.config.ts: changed, no title added
+   tests-visual/ro-loop.spec.ts: 'out-and-back: 1440 -> 390, ~230 ms -> 1440' HEAD v11.3.0
+   tests-visual/ro-loop.spec.ts: 'back-and-out: 390 -> 1440, ~230 ms -> 390' HEAD v11.3.0
+   tests-visual/ro-loop.spec.ts: 'unfold: the crossing pair while a hover unfold runs' HEAD v11.3.0
+   tests-visual/ro-loop.spec.ts: 'fold: the crossing pair while the idle fold runs' HEAD v11.3.0
+   tests-visual/ro-loop/ro-harness.ts: changed, no title added
+
+4adbb0225 [11.1.0] Revert "fix(dock): useDockState resolves its root through asElement, so a template ref on a GlassDock (the dock search page) mounts without a throw an
+   tests/components/custom/dock/useDockState.root-instance.test.ts: GONE on HEAD (0 titles added)
+
+665c5ca1f [11.1.0] fix(dock): useDockState resolves its root through asElement, so a template ref on a GlassDock (the dock search page) mounts without a throw and its pr
+   tests/components/custom/dock/useDockState.root-instance.test.ts: GONE on HEAD (1 titles added)
+
+e6980788a [11.1.0] fix(dock): the persistent face is decided at render, so a #collapsed slot that comes or goes after mount keeps the summary's role, tab stop and name i
+   tests/components/custom/dock/GlassDock.persistent-face.test.ts: 'follows a #collapsed slot that comes or goes after mount' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.persistent-face.test.ts: 'names the leading region as the start, the trailing as the end' HEAD v11.3.0
+
+02d13a4c7 [11.1.0] fix(dock): the run's mark measures layout boxes against the run, so a zoom, a scaled stage or a dialog blooming in scales the plate once and it sits o
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 'measures layout boxes, so a zoom or a transform above the run scales the plate once' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 'glides on the dock spring preset, never a literal' HEAD v11.3.0
+
+564031139 [11.0.2] fix(dock): a host's --glass-border-floating colours the folded edge and a held or static dock's edge again
+   tests-visual/release-11-0-2.spec.ts: 'edge · a host' HEAD v11.3.0
+
+df8a65446 [11.1.0] fix(dock): the run's mark watches every seat's size — a seat before the current one that widens or narrows moves the plate with its control in a run t
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 're-measures when any seat resizes, not only the run and the destination' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 'glides on the dock spring preset, never a literal' HEAD v11.3.0
+
+ea27f9a36 [11.0.2] docs(dock): controls contributed from outside the dock's tree, and a cell for a keep-dock-open Popover in the dock's own slot
+   tests-visual/release-11-0-2.spec.ts: 'hold · a keep-dock-open Popover in the dock' HEAD v11.3.0
+   tests-visual/release-11-0-2.spec.ts: 'static · a live dock' HEAD v11.3.0
+   tests-visual/release-11-0-2/popover-harness.html: changed, no title added
+   tests-visual/release-11-0-2/popover-harness.ts: changed, no title added
+
+e12789fef [11.0.2] feat(dock): the idle window is six seconds, so a dock the pointer leaves stays open longer before it folds
+   tests-visual/release-10-1-5.spec.ts: changed, no title added
+   tests-visual/release-11-0-2.spec.ts: changed, no title added
+   tests/components/custom/dock/GlassDock.idle-window.test.ts: 'the idle window is six seconds' HEAD
+   tests/components/custom/dock/GlassDock.idle-window.test.ts: 'a dock the pointer leaves stays open for six seconds, then folds' HEAD
+
+fd9452769 [11.0.2] fix(dock): the edge's expanded end reads --glass-border-dock again, its collapsed end a relative colour of --foreground, so the page stays alive in Pl
+   tests-visual/release-11-0-2.spec.ts: 'edge · a host' HEAD v11.3.0
+
+46ec8d30f [11.0.2] fix(dock): a control slotted into the run keeps its own transitions, and the fold drives its seats on the morph's clock alone (O-300 a, O-288)
+   tests-visual/release-11-0-2.spec.ts: 'transition · a control slotted into a dock' HEAD v11.3.0
+   tests-visual/release-11-0-2.spec.ts: 'fold · a ${orientation} dock' NOT ON HEAD not-v11.3.0
+   tests-visual/release-11-0-2/fold-content-harness.html: changed, no title added
+   tests-visual/release-11-0-2/fold-content-harness.ts: changed, no title added
+
+beb176f5f [11.0.2] fix(dock): a host's --dock-plate-expanded-border and --dock-plate-collapsed-border still colour the plate edge
+   tests-visual/release-11-0-2.spec.ts: 'edge · a host' HEAD v11.3.0
+
+648d70e59 [11.0.2] Revert "fix(dock): the row after a persistent region measures what it did in 11.0.0, and the trailing ring box sits in the run's end padding (O-271)"
+   tests-visual/release-11-0-2.spec.ts: changed, no title added
+   tests-visual/release-11-0-2/rows-harness.html: GONE on HEAD (0 titles added)
+   tests-visual/release-11-0-2/rows-harness.ts: GONE on HEAD (0 titles added)
+
+6dc977fe2 [11.1.0] fix(merge): the owner's --radius-dock knob on 11.0.1's measured corner — the stadium's rest is min(--radius-dock, half the cross extent), --radius-doc
+   tests/components/custom/dock/dock-hover-corner.test.ts: 'a finite-shape collapsed dock with a persistent control beside a summary keeps the bar cor' HEAD v11.3.0
+   tests/components/custom/dock/g-dock-lattice.test.ts: changed, no title added
+   tests/styles/radius-role-canon.test.ts: 'resolves the dock corner to the stadium (a capsule in every posture)' HEAD v11.3.0
+   tests/styles/radius-role-canon.test.ts: 'declares the circle as 50%, apart from the pill rung' HEAD v11.3.0
+   tests/styles/radius-role-canon.test.ts: 'declares the stadium as an unbounded radius, apart from the circle' HEAD v11.3.0
+   tests/styles/radius-role-canon.test.ts: 'declares every rung the role spine names (deleting one silently fails)' HEAD v11.3.0
+
+e7f07b2c9 [11.0.2] fix(dock): triggers and tab seats take the icon control's corner, half the seat's block size (O-270)
+   tests-visual/release-11-0-2.spec.ts: 'radius · every dock seat' HEAD v11.3.0
+   tests-visual/release-11-0-2/radius-harness.html: changed, no title added
+   tests-visual/release-11-0-2/radius-harness.ts: changed, no title added
+
+ecefe3260 [11.1.0] fix(dock): the run's mark mounts without a ResizeObserver — it observes seat resizes only where the host has one, as the dock's endpoints do; release-
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 'mounts and marks without a ResizeObserver' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 'glides on the dock spring preset, never a literal' HEAD v11.3.0
+
+cbe498028 [11.0.2] fix(dock): the row after a persistent region measures what it did in 11.0.0, and the trailing ring box sits in the run's end padding (O-271)
+   tests-visual/release-11-0-2.spec.ts: 'rows · the ${scene} dock' NOT ON HEAD not-v11.3.0
+   tests-visual/release-11-0-2/rows-harness.html: GONE on HEAD (0 titles added)
+   tests-visual/release-11-0-2/rows-harness.ts: GONE on HEAD (0 titles added)
+
+5afae24e9 [11.0.2] fix(dock): an edge-anchored dock's morph holds its anchored edge, and a collapse starts from the open box it leaves (O-262)
+   tests-visual/release-11-0-2.spec.ts: 'rail · a start-anchored rail' HEAD v11.3.0
+   tests-visual/release-11-0-2.spec.ts: 'rail · a start-anchored rail' HEAD v11.3.0
+   tests-visual/release-11-0-2/rail-harness.html: changed, no title added
+   tests-visual/release-11-0-2/rail-harness.ts: changed, no title added
+   tests/components/custom/dock/dockMorphMeasure.test.ts: GONE on HEAD (3 titles added)
+
+b512568d4 [11.0.2] fix(dock): the run contains overscroll on its own scroll axis only, so a vertical wheel over a horizontal dock scrolls the page (O-263)
+   tests-visual/release-11-0-2.spec.ts: 'wheel · a vertical wheel over a horizontal dock' HEAD v11.3.0
+   tests-visual/release-11-0-2.spec.ts: 'wheel · a vertical dock' HEAD v11.3.0
+   tests-visual/release-11-0-2/wheel-harness.html: changed, no title added
+   tests-visual/release-11-0-2/wheel-harness.ts: changed, no title added
+   tests/components/custom/dock/g-dock-lattice.test.ts: changed, no title added
+
+0bd7ed13d [11.1.0] fix(dock): under reduced motion the run's clip holds the plate's rest corner, still (no scroll-driven animation, as the plate's cap); the mark's class
+   (no test file)
+
+f4557c102 [11.0.2] fix(dock): a morph frame captures no endpoint, so a fold lays out once a frame (O-268)
+   tests-visual/release-11-0-2.spec.ts: 'fold · an idle fold lays out once per morph frame on a scrolling page' HEAD v11.3.0
+   tests-visual/release-11-0-2.spec.ts: 'static · a live dock' HEAD v11.3.0
+   tests-visual/release-11-0-2/fold-harness.html: changed, no title added
+   tests-visual/release-11-0-2/fold-harness.ts: changed, no title added
+
+9d0b77e12 [11.0.2] fix(dock): a static dock's controls carry no backdrop-filter (O-232)
+   tests-visual/release-11-0-2.spec.ts: 'static · a static dock' HEAD v11.3.0
+   tests-visual/release-11-0-2.spec.ts: 'static · a live dock' HEAD v11.3.0
+   tests-visual/release-11-0-2/static-harness.html: changed, no title added
+   tests-visual/release-11-0-2/static-harness.ts: changed, no title added
+
+ac27d0868 [11.0.2] fix(dock): the plate edge lerps one ink strength inside one color-mix (O-227)
+   tests-visual/release-11-0-2.config.ts: changed, no title added
+   tests-visual/release-11-0-2.spec.ts: 'edge · a GlassDock page opens and stays alive' HEAD v11.3.0
+   tests-visual/release-11-0-2.spec.ts: 'edge · the plate edge computes 11.0.0' HEAD v11.3.0
+
+55c5dc48d [11.1.0] fix(dock): 11.1.0 fix 6 — an icon control's face keeps its inset clip under every state fill (active and the --dock-active-* cohort included), a seat 
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 'is one plate on the run, under the seats, and the marked seat paints no plate of its own' HEAD v11.3.0
+
+bd16cb097 [11.1.0] fix(dock): 11.1.0 fix 5 — a glyph seat's hover and press fills set background-color, so the clip stays content-box and the run mark keeps its rest box
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 'takes its first measure in the next frame, not in the mount task' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 'leaves a destination inside its own scroller to paint itself' HEAD v11.3.0
+
+5b63db193 [11.1.0] fix(dock): the run mark's lengths inherit again (WebKit never restyles the plate otherwise)
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: changed, no title added
+
+33a826d11 [11.1.0] perf(dock): the run mark's lengths do not inherit, and its observer ignores seat contents
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 'writes five non-inheriting lengths that only the plate takes up' NOT ON HEAD not-v11.3.0
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 'glides on the dock spring preset, never a literal' HEAD v11.3.0
+
+72f2d5ec5 [11.1.0] feat(dock): the dock rests as a capsule; persistent seats are the collapsed face and a press on one is its own; trailing region keeps the gap; reduced
+   tests/components/custom/dock/GlassDock.persistent-face.test.ts: 'is no disclosure: the collapsed summary carries no role, tab stop or name' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.persistent-face.test.ts: 'counts #persistent-end the same as #persistent' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.persistent-face.test.ts: 'keeps the summary disclosure when #collapsed is authored' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.persistent-face.test.ts: 'names the leading region as the start, the trailing as the end' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.persistent-face.test.ts: 'a fine press on a #${slot} seat inside the hover dwell never expands the dock' NOT ON HEAD not-v11.3.0
+   tests/components/custom/dock/GlassDock.persistent-face.test.ts: 'a tap' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.persistent-face.test.ts: 'a hover-opened dock the pointer leaves after a seat press collapses at once' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.persistent-face.test.ts: 'a press on the run keeps the patient dwell' NOT ON HEAD not-v11.3.0
+   tests/components/custom/dock/GlassDock.persistent-face.test.ts: 'expands a collapsed dock, and its release presses nothing' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.persistent-face.test.ts: 'a press that travels is a drag, never a long press' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.persistent-face.test.ts: 'a mouse press held on a seat is only a press' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.press-posture.test.ts: 'a focus-in during a seat press never expands the dock, before or after the click' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.press-posture.test.ts: 'a touch press holds past its pointerup to the tap' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.press-posture.test.ts: 'a touch press with no tap lets go at its pointerup, and its compatibility hover expands no' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.press-posture.test.ts: 'a mouse press that produces no click resolves when its pointerup task ends, expanding noth' HEAD v11.3.0
+   tests/components/custom/dock/dock-hover-corner.test.ts: 'the dock' HEAD v11.3.0
+   tests/components/custom/dock/g-dock-lattice.test.ts: changed, no title added
+   tests/styles/radius-role-canon.test.ts: 'resolves the dock corner to the stadium (a capsule in every posture)' HEAD v11.3.0
+   tests/styles/radius-role-canon.test.ts: 'declares the circle as 50%, apart from the pill rung' HEAD v11.3.0
+
+d4b06c675 [11.1.0] fix(dock): paint the plate grain as gradient dots, not a mask; the dock band carries no mask-image
+   (no test file)
+
+429cae999 [11.1.0] feat(type,material): IBM Plex Sans and a file-delivered font sheet, the class as the one scheme authority, the public shadow tokens, a gradient dock g
+   tests/styles/shadow-token-surface.test.ts: 'are listed in the README' HEAD v11.3.0
+   tests/styles/shadow-token-surface.test.ts: 'each exists in the stylesheets' HEAD v11.3.0
+
+1263cd5cf [11.1.0] feat(dock): content-sized collapsed face, gliding nav mark, border-edge progress rim
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 'is drawn while a seat is the run' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 'leaves a destination inside its own scroller to paint itself' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 'is one plate on the run, under the seats, and the marked seat paints no fill of its own' HEAD v11.3.0
+   tests/components/custom/dock/GlassDock.run-mark.test.ts: 'glides on the dock spring preset, never a literal' HEAD v11.3.0
+   tests/components/custom/dock/collapsed-face-content-sized.test.ts: 'is a 1:1 box whose inline minimum is its content' NOT ON HEAD v11.3.0
+   tests/components/custom/dock/collapsed-face-content-sized.test.ts: 'carries no padding or box model of its own' NOT ON HEAD v11.3.0
+   tests/components/custom/dock/dock-hover-corner.test.ts: 'the square collapsed dock is a circle, and a content-sized one a stadium' NOT ON HEAD not-v11.3.0
+   tests/components/custom/dock/g-dock-lattice.test.ts: changed, no title added
+   tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts: 'draws one stroke and no track, checkpoint or spectrum' HEAD v11.3.0
+   tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts: 'writes the fill on the stroke, with the first stop as its one ink' HEAD v11.3.0
+   tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts: 'keeps the inset edge as the default' HEAD v11.3.0
+   tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts: 'is a border-width stroke at the host radius, clipped along the axis, cut by reduced motion' HEAD v11.3.0
+   tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts: 'strokes at the dock plate' HEAD v11.3.0
+   tests/styles/radius-role-canon.test.ts: 'declares the stadium as an unbounded radius, apart from the circle' HEAD v11.3.0
+   tests/styles/radius-role-canon.test.ts: 'declares every rung the role spine names (deleting one silently fails)' HEAD v11.3.0
