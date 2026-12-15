@@ -1,0 +1,359 @@
+diff --git a/src/components/_shared/disclosure/disclosure.css b/src/components/_shared/disclosure/disclosure.css
+index f987acecc..bae57402a 100644
+--- a/src/components/_shared/disclosure/disclosure.css
++++ b/src/components/_shared/disclosure/disclosure.css
+@@ -52,12 +52,7 @@
+        restates `.focus-ring:focus-visible` (`utilities/base.css`), as `.menu__trigger`
+        does, so the trigger keeps one ring whatever it composes. */
+     .disclosure-trigger:focus-visible {
+-        outline: var(--focus-ring-width) solid
+-            color-mix(
+-                in oklab,
+-                var(--foreground) calc(var(--ink-perimeter) * 100%),
+-                transparent
+-            );
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+     }
+ 
+diff --git a/src/components/_shared/field/control.css b/src/components/_shared/field/control.css
+index 25885157f..7f6bb6c03 100644
+--- a/src/components/_shared/field/control.css
++++ b/src/components/_shared/field/control.css
+@@ -30,8 +30,8 @@
+        so a second `box-shadow` here would be resolved by bundler source order and
+        nothing else — the collision class #83 convicted at CURE-4.
+ 
+-   3 · THE RING LIVES ON `outline`. Focus arrives as a real 2px outline at the
+-       perimeter rung with a 2px offset, so it cannot be defeated by a
++   3 · THE RING LIVES ON `outline`. Focus arrives as a real 2px outline in the
++       ring's colour (`--focus-ring-color`) with a 2px offset, so it cannot be defeated by a
+        `box-shadow: none` anywhere downstream, plus the house A1 halo in the ring
+        slot. `outline: none` — which this file shipped, on the one element in a
+        form a keyboard user must be able to find — is gone. */
+@@ -220,12 +220,12 @@
+         }
+     }
+ 
+-    /* ── FOCUS — an outline, not a shadow swap. The ring is the perimeter rung at
+-       full mass with a 2px offset (so it reads OUTSIDE the border rather than
++    /* ── FOCUS — an outline, not a shadow swap. The ring is the house ring, the page's
++       ink at full strength, with a 2px offset (so it reads OUTSIDE the border rather than
+        recolouring it), the border keeps its resting ink, and the A1 halo lands in
+        the ring slot. Nothing about the resting silhouette moves. */
+     .field-control:focus-visible {
+-        outline: var(--focus-ring-width) solid var(--field-control-ink);
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+         --control-edge-ring: 0 0 8px
+             color-mix(in srgb, var(--focus-ring-color) 15%, transparent);
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index fd8959ca3..cdd17a9e2 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -126,7 +126,7 @@
+        legal here because this rule owns the COMPLETE resting list (C-7) — it
+        appends to `--card-cast` instead of replacing it. */
+     .card[role="option"]:focus-visible {
+-        outline: 2px solid oklch(from var(--foreground) l c h / var(--ink-perimeter));
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+     }
+ 
+diff --git a/src/components/command/styles.css b/src/components/command/styles.css
+index 6585088cc..8eb80e349 100644
+--- a/src/components/command/styles.css
++++ b/src/components/command/styles.css
+@@ -51,8 +51,7 @@
+        edge, round its stadium corner, while its input has focus. A text input matches
+        `:focus-visible` on any focus, as a browser's own field shows it. */
+     .command__input-wrapper[data-register="field"]:has(.command__input:focus-visible) {
+-        outline: var(--focus-ring-width) solid
+-            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+     }
+ 
+@@ -79,21 +78,16 @@
+        box would run into the plate's clipped edge, blind to its corner. The row draws the
+        house ring (`.focus-ring`, utilities/base.css) inside itself instead, inset 4px with
+        radius r - 4, so it is concentric with the plate's `--radius-card` corner and the
+-       plate never cuts it. Its ink is the perimeter rung plus the edge
+-       rung: the perimeter alone holds 3:1 on the page, and inside the plate it sits on
+-       the plate's own tint, where it read 2.8:1 in light. A field draws its ring on its
+-       own edge (above). */
++       plate never cuts it. Its ink is the house ring's, `--focus-ring-color` at full
++       strength: inside the plate it sits on the plate's own tint over the scrim, where the
++       perimeter and edge rungs it drew before read 2.5:1 in light; the token reads 8.5:1
++       in both schemes. A field draws its ring on its own edge (above). */
+     .command__input-wrapper[data-register="palette"]:has(.command__input:focus-visible)::after {
+         content: "";
+         position: absolute;
+         inset: 4px;
+         border-radius: calc(var(--radius-card) - 4px);
+-        outline: var(--focus-ring-width) solid
+-            color-mix(
+-                in oklab,
+-                var(--foreground) calc((var(--ink-perimeter) + var(--ink-edge)) * 100%),
+-                transparent
+-            );
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: calc(-1 * var(--focus-ring-width));
+         pointer-events: none;
+     }
+diff --git a/src/components/dark-mode-toggle/dark-mode-toggle.css b/src/components/dark-mode-toggle/dark-mode-toggle.css
+index 3140d6dfe..4da725ce9 100644
+--- a/src/components/dark-mode-toggle/dark-mode-toggle.css
++++ b/src/components/dark-mode-toggle/dark-mode-toggle.css
+@@ -29,8 +29,7 @@
+     }
+ 
+     .dark-mode-toggle-button:focus-visible {
+-        outline: var(--focus-ring-width) solid
+-            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+         opacity: 1;
+     }
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index f767e4484..6f6e688a7 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -154,7 +154,7 @@
+     /* A real focus indicator. The shipped `outline: 3px none` painted nothing and left a
+      * keyboard-only shadow ring at α.30 (1.91:1) as the whole cue. */
+     :where([data-slot="dialog-close"]):focus-visible {
+-        outline: 2px solid color-mix(in oklab, var(--foreground) 48%, transparent);
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+     }
+ }
+diff --git a/src/components/dock/styles/index.css b/src/components/dock/styles/index.css
+index 6b683e102..9c928c188 100644
+--- a/src/components/dock/styles/index.css
++++ b/src/components/dock/styles/index.css
+@@ -251,16 +251,14 @@
+            `--focus-ring-width`'s value; it is READ here rather than restated, so a
+            retune of the house ring moves the dock with it.
+ 
+-           COLOR at 0.48α against the house 0.30. The ring now sits on `outline`, which
+-           paints OUTSIDE the control box over the dock's own frosted plate rather than
+-           over the page: the plate is a blurred, saturated, mid-luminance surface, and a
+-           30% wash of the accent over it lands well under the contrast a focus indicator
+-           owes. 48% is the rung that clears it while staying a ring rather than a fill.
+-           The two-stop `--focus-ring-shadow` this replaces spent its second stop on a
++           COLOR is the house ring's, `--focus-ring-color` at full strength. The ring
++           paints OUTSIDE the control box over the dock's own frosted plate, a blurred,
++           mid-luminance surface, where a 48% mix of the accent read under 3:1. The
++           two-stop `--focus-ring-shadow` this replaces spent its second stop on a
+            spread halo the outline gets for free from `outline-offset`. */
+         --dock-ring-width: var(--focus-ring-width);
+         --dock-ring-offset: var(--focus-ring-width);
+-        --dock-ring-color: color-mix(in srgb, var(--focus-ring-color) 48%, transparent);
++        --dock-ring-color: var(--focus-ring-color);
+ 
+         /* [2026-08-28 · BK π-CURE · R2 · owner #47 W8 MATERIAL + W3 LATTICE] THE RING'S
+            OUTER EXTENT, as a length any box that must contain the ring can reserve.
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 958682500..62ba5d61a 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -373,8 +373,7 @@
+    mouse painted the keyboard ring. No `:focus-within` fallback pairs with it — that
+    would paint back the very ring this predicate removes. */
+ .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track {
+-    outline: var(--focus-ring-width) solid
+-        color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
++    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+     outline-offset: 2px;
+ }
+ 
+@@ -383,8 +382,7 @@
+    screen. The focused end takes the house ring (`.focus-ring`, utilities/base.css)
+    beside the track's; a single thumb keeps the track's ring alone. */
+ .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
+-    outline: var(--focus-ring-width) solid
+-        color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
++    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+     outline-offset: 2px;
+ }
+ 
+@@ -494,8 +492,7 @@
+ 
+ /* The house ring is the ONE focus mark: an outline beside the thumb's own shadow. */
+ .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible {
+-    outline: var(--focus-ring-width) solid
+-        color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
++    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+     outline-offset: 2px;
+     box-shadow: var(--shadow-sm);
+ }
+diff --git a/src/components/sortable-list/styles.css b/src/components/sortable-list/styles.css
+index aee50d217..2ccca2cc7 100644
+--- a/src/components/sortable-list/styles.css
++++ b/src/components/sortable-list/styles.css
+@@ -214,8 +214,7 @@
+ 
+     /* The ONE house focus register — never a second ring minted beside it. */
+     .sortable-handle:focus-visible {
+-        outline: var(--focus-ring-width) solid
+-            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+     }
+ 
+diff --git a/src/components/timeline/Timeline.vue b/src/components/timeline/Timeline.vue
+index c55e972c0..b17648987 100644
+--- a/src/components/timeline/Timeline.vue
++++ b/src/components/timeline/Timeline.vue
+@@ -591,8 +591,7 @@ defineExpose({ value });
+     }
+ 
+     .tl__mark:focus-visible {
+-        outline: var(--focus-ring-width) solid
+-            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+     }
+ 
+diff --git a/src/styles/glass/control-bit.css b/src/styles/glass/control-bit.css
+index 4ee793278..a19742328 100644
+--- a/src/styles/glass/control-bit.css
++++ b/src/styles/glass/control-bit.css
+@@ -107,7 +107,7 @@
+            L* 0.15 and a page at L* 0.99, and the token that tries is this defect
+            re-minted at library scope. */
+         --control-bit-fill: color-mix(in oklab, var(--foreground) 4%, transparent);
+-        /* The PERIMETER rung — a control's own edge AND its focus ring, 0.48, 3.0:1
++        /* The PERIMETER rung — a control's own edge, 0.48, 3.0:1
+            (tokens/color-radius.css §1.2). This retires `--control-ring`, whose only
+            two readers were the two faces this register replaces. It was a
+            COLOUR-VALUED ink at a hand-set alpha sitting beside the one-ink register,
+@@ -315,7 +315,7 @@
+         );
+     }
+ 
+-    /* FOCUS — PROPORTION A1 verbatim, ON THE FACE: a 2px perimeter-ink outline at
++    /* FOCUS — PROPORTION A1, ON THE FACE: the house ring (`--focus-ring-color`) at
+        offset 2 PLUS the 8px @15% glow leg. `outline` is a channel nothing else in
+        this cascade competes for, so the ring sits BESIDE the material instead of
+        replacing it — the switch used to re-list `--glass-material-rim,
+@@ -323,7 +323,7 @@
+        delivery forced it to. The two rim legs here are byte-identical to the resting
+        rule above; that identity is a gate clause, not a coincidence. */
+     .control-bit:focus-visible .control-bit__face {
+-        outline: 2px solid var(--control-bit-ink);
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+         box-shadow:
+             var(--glass-rim-top),
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index 06b6bd31d..24b62b2d1 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -196,20 +196,14 @@
+            ring vanishes entirely.
+ 
+            The recipe RESTATES `.focus-ring:focus-visible` (`utilities/base.css:144`, the
+-           source of record — the `--ink-perimeter` 0.48 rung BK #80 measured at 3.0:1
+-           against the retired shadow's 1.91:1) rather than composing the class, and the
++           source of record) rather than composing the class, and the
+            reason is the cascade, not preference: `.focus-ring` is authored LATER than
+            `dock/styles/index.css` at equal specificity, so putting the utility on the
+            trigger would take the outline channel away from the DOCK ring on every dock
+            dropdown — trading three rings for one wrong one. `border-radius` STAYS: it is
+            the trigger's own rung, not part of the indicator, and an outline traces the
+            border box without restating its shape. */
+-        outline: var(--focus-ring-width) solid
+-            color-mix(
+-                in oklab,
+-                var(--foreground) calc(var(--ink-perimeter) * 100%),
+-                transparent
+-            );
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: var(--focus-ring-width);
+         border-radius: var(--radius-control);
+     }
+diff --git a/src/styles/tokens/color-radius.css b/src/styles/tokens/color-radius.css
+index 46dc6882d..356edda0b 100644
+--- a/src/styles/tokens/color-radius.css
++++ b/src/styles/tokens/color-radius.css
+@@ -144,7 +144,7 @@
+        against no measurement. */
+     --ink-seam: 0.08;      /* in-content rule · group ↔ group · a FLUSH plate's own edge (break-even 0.0705) */
+     --ink-edge: 0.16;      /* a FLOATING plate's boundary — where a drop shadow sits outside it */
+-    --ink-perimeter: 0.48; /* a control's own edge · the focus ring · the selection indicator — 3.0:1 */
++    --ink-perimeter: 0.48; /* a control's own edge · the selection indicator — 3.0:1 */
+ 
+     /* §1.3 FILL — the channel the stroke ladder does not cover. Same ink.
+        Where a glyph or a stroke CO-carries the state, these two rungs suffice. Where
+diff --git a/src/styles/utilities/base.css b/src/styles/utilities/base.css
+index cf214c1b7..e6a571ee1 100644
+--- a/src/styles/utilities/base.css
++++ b/src/styles/utilities/base.css
+@@ -82,8 +82,7 @@
+            the same outline `.focus-ring` draws. */
+     }
+     .popover-content:focus-visible {
+-        outline: var(--focus-ring-width) solid
+-            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+     }
+ 
+@@ -132,20 +131,18 @@
+        all snapped from their own corner to a stadium the moment they were tabbed to.
+        A focus indicator may not restate the element's shape.
+ 
+-       The ink is the PERIMETER rung (`--ink-perimeter`, 0.48 — a control's own edge,
+-       the focus ring, the selection indicator; 3.0:1), which clears the 3:1 bar alone.
+-       The retired `--focus-ring-shadow` recipe carried a 0.30 ring measuring 1.91:1
++       The ink is the ring's own token, `--focus-ring-color`, at full strength: the
++       page's ink in light and a mid-tone in dark, and a site that sets the token colours
++       every ring. The perimeter rung (0.48) read 2.6 to 3.0:1 on paper, a card, a tinted
++       card and a glass plate, under the 3:1 a ring owes; the token at full strength reads
++       8.5:1 and up in light and 4.5:1 and up in dark on those grounds. The retired
++       `--focus-ring-shadow` recipe carried a 0.30 ring measuring 1.91:1
+        plus an 8px bloom whose whole job was rescuing it — the bloom is gone with the
+        thing it was rescuing, and its own mass spread over 8px was sub-edge (1.17:1)
+        anyway. No rule in the library reads `--focus-ring-shadow` now; it stays defined
+        for sites that read it. */
+     .focus-ring:focus-visible {
+-        outline: var(--focus-ring-width) solid
+-            color-mix(
+-                in oklab,
+-                var(--foreground) calc(var(--ink-perimeter) * 100%),
+-                transparent
+-            );
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+     }
+ 
+@@ -246,12 +243,7 @@
+        `box-shadow` transition leg, so a ring living on that property fought the row's
+        own surface cross-fade. One indicator recipe, two composers. */
+     .interactive-item:focus-visible {
+-        outline: var(--focus-ring-width) solid
+-            color-mix(
+-                in oklab,
+-                var(--foreground) calc(var(--ink-perimeter) * 100%),
+-                transparent
+-            );
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+     }
+     .interactive-item:active {
+diff --git a/src/styles/utilities/components.css b/src/styles/utilities/components.css
+index e61db945c..7673169cb 100644
+--- a/src/styles/utilities/components.css
++++ b/src/styles/utilities/components.css
+@@ -38,8 +38,7 @@
+             border-color var(--duration-fast) var(--ease-standard);
+     }
+     .input-bar:focus-within {
+-        outline: var(--focus-ring-width) solid
+-            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+         border-color: var(--border);
+     }

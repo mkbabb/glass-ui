@@ -1,0 +1,12 @@
+applied ru311-mixtokens - RU-311 plant: glass's two edge tokens (--glass-border-floating, --glass-border-dock) each written as a color-mix()
+ ❯ tests/styles/color-mix-endpoints.test.ts (3 tests | 1 failed) 201ms
+     × never gives a color-mix two endpoints that each hold a color-mix, or one property twice 69ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/styles/color-mix-endpoints.test.ts > gate:G-WK-COLORMIX-BUDGET — color-mix endpoint structure > never gives a color-mix two endpoints that each hold a color-mix, or one property twice
+AssertionError: expected [ Array(1) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+reverted ru311-mixtokens
+tree clean: 699 src files equal HEAD
+ Test Files  1 passed (1)
+      Tests  3 passed (3)

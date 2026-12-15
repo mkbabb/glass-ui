@@ -1,0 +1,32 @@
+diff --git a/src/components/dock/styles/shell.css b/src/components/dock/styles/shell.css
+index 77ccad6f3..35c54e534 100644
+--- a/src/components/dock/styles/shell.css
++++ b/src/components/dock/styles/shell.css
+@@ -13,7 +13,14 @@
+  * carve is isomorphic (same layer, same source order → ZERO visual delta). */
+ 
+ @layer components {
++    /* A field inside the dock keeps its own selection (the dock takes none, below). */
++    .glass-dock :is(input, textarea, [contenteditable]) {
++        user-select: text;
++    }
++
+     .glass-dock {
++        /* A drag or a double press on the dock selects no text. */
++        user-select: none;
+         /* The dock's backdrop re-points onto the SHARED
+            `--glass-blur-resting` (the unified 7px material), so the dock reads the
+            SAME `blur(7px)` radius leg as the ordinary `.button`, the
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 455abfcb8..78f060a3e 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -63,6 +63,8 @@
+         grid-auto-columns: 1fr;
+         padding: var(--bouncy-track-trim);
+         border-radius: var(--bouncy-track-radius);
++        /* A drag that starts on the strip selects none of its labels. */
++        user-select: none;
+         /* The warm-glass quiet surface + the rim + the iOS-27
+            sunken recess now live in the SHARED `.glass-capsule-track` register (the SFC
+            composes it onto the pill track). The track is a thin warm-glass quiet capsule

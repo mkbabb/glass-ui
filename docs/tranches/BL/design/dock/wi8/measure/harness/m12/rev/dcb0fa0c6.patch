@@ -1,0 +1,161 @@
+diff --git a/src/components/_shared/overlay/leaving-popper.ts b/src/components/_shared/overlay/leaving-popper.ts
+index 0c0fb3797..667e7fd39 100644
+--- a/src/components/_shared/overlay/leaving-popper.ts
++++ b/src/components/_shared/overlay/leaving-popper.ts
+@@ -26,6 +26,9 @@ export function useLeavingPopper(o: {
+     trigger: () => HTMLElement | null | undefined;
+     /** The content, or an element around it, while it is mounted. */
+     content: () => unknown;
++    /** True when the close came from a pointer, so the trigger takes focus without the
++     * keyboard ring (a pointer pick leaves the trigger as a click leaves a button). */
++    quiet?: () => boolean;
+ }): {
+     reference: ComputedRef<Element | AnchorBox | undefined>;
+     inert: ComputedRef<"" | undefined>;
+@@ -46,6 +49,8 @@ export function useLeavingPopper(o: {
+     };
+     const trigger = () => o.trigger() ?? (opener instanceof HTMLElement ? opener : null);
+     const lost = (active = document.activeElement) => active === document.body || !!own(active);
++    const hand = (to: HTMLElement) =>
++        to.focus({ preventScroll: true, focusVisible: o.quiet?.() ? false : undefined });
+     // Each frame while mounted: closed, the box takes in a re-lay; open, it glides home.
+     const tick = () => {
+         const h = held.value;
+@@ -97,7 +102,7 @@ export function useLeavingPopper(o: {
+                         node.removeAttribute("aria-hidden");
+                         lifted.push(node);
+                     }
+-                to.focus({ preventScroll: true });
++                hand(to);
+             }
+         },
+         { flush: "post" },
+@@ -114,7 +119,7 @@ export function useLeavingPopper(o: {
+             const to = trigger();
+             if (event.defaultPrevented || !to) return;
+             event.preventDefault();
+-            if (!kept && lost()) to.focus({ preventScroll: true });
++            if (!kept && lost()) hand(to);
+         },
+     };
+ }
+diff --git a/src/components/dock/DockTrigger.vue b/src/components/dock/DockTrigger.vue
+index 2549577ab..0b66fbf19 100644
+--- a/src/components/dock/DockTrigger.vue
++++ b/src/components/dock/DockTrigger.vue
+@@ -9,6 +9,7 @@ import {
+ import { cn } from "../_shared/class-names";
+ import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
+ import DropdownMenuTrigger from "../menu/DropdownMenuTrigger.vue";
++import { injectSelectOpenInput } from "../select/openInput";
+ import { DOCK_SEAT_ATTR } from "./constants";
+ 
+ /**
+@@ -54,6 +55,10 @@ const seat = { [DOCK_SEAT_ATTR]: "" };
+ /* The select arm's chevron shows the face of the list's state. */
+ const selectRoot = injectSelectRootContext(null);
+ 
++/* The select arm records how its list was opened, as the Select's own trigger does, so a
++ * list opened by a pointer shows its highlight without the keyboard ring. */
++const openInput = injectSelectOpenInput();
++
+ /**
+  * The trigger's `<button>`, under each reka trigger's `as-child`. reka's own guards keep
+  * a disabled select and menu shut (they read the state, not the attribute); the click
+@@ -97,6 +102,8 @@ const triggerClass = computed(() =>
+         v-bind="{ ...$attrs, ...seat }"
+         as-child
+         :class="triggerClass"
++        @pointerdown="openInput?.mark('pointer')"
++        @keydown="openInput?.mark('keyboard')"
+     >
+         <SeatHost>
+             <slot />
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index 7b08f99e1..3653547ef 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -203,6 +203,8 @@ const leaving = useLeavingPopper({
+               restingAnchor(selectRoot?.triggerElement.value)),
+     trigger: () => selectRoot?.triggerElement.value,
+     content: () => document.getElementById(selectRoot?.contentId ?? ""),
++    // A list opened and picked by a pointer hands the trigger back without the ring.
++    quiet: () => openInput?.input.value === "pointer",
+ });
+ 
+ const dock = useDockParticipation({
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 78f060a3e..acbc16bf9 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -360,6 +360,14 @@
+         text-align: start;
+     }
+ 
++    /* The house ring (utilities/base.css), drawn just inside the tab's own stadium: the
++       strip's trim is narrower than a ring drawn outside it, and an overflowing strip
++       clips at its edge. */
++    .segmented-tab:focus-visible {
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
++        outline-offset: calc(-1 * var(--focus-ring-width));
++    }
++
+     /* The underline strip has no trim, so a focus ring drawn outside the tab falls past
+        the strip's padding box, where the strip clips it. The tab draws the ring inside
+        its own box, in its padding: the browser's ring reaches 2 px (Chromium) or 3 px
+diff --git a/src/styles/utilities/base-misc.css b/src/styles/utilities/base-misc.css
+index 0705a930a..a8632b6f4 100644
+--- a/src/styles/utilities/base-misc.css
++++ b/src/styles/utilities/base-misc.css
+@@ -81,6 +81,51 @@
+         );
+     }
+ 
++    /* The port is a Tab stop. Its ring is the house ring, drawn inside the port, since
++       the mask clips whatever paints outside the port's box. While it is focused, four
++       more mask layers hold the ring's band opaque along each edge, so the fade keeps
++       its place and the ring shows whole. */
++    .fading-scroll:focus-visible {
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
++        outline-offset: calc(-1 * var(--focus-ring-width));
++        mask-size:
++            100% 100%,
++            100% var(--focus-ring-width),
++            100% var(--focus-ring-width),
++            var(--focus-ring-width) 100%,
++            var(--focus-ring-width) 100%;
++        mask-position: 0 0, top, bottom, left, right;
++        mask-repeat: no-repeat;
++    }
++    .fading-scroll--x:focus-visible {
++        mask-image:
++            linear-gradient(
++                to right,
++                transparent 0,
++                black var(--fade-start),
++                black calc(100% - var(--fade-end)),
++                transparent 100%
++            ),
++            linear-gradient(black, black),
++            linear-gradient(black, black),
++            linear-gradient(black, black),
++            linear-gradient(black, black);
++    }
++    .fading-scroll--y:focus-visible {
++        mask-image:
++            linear-gradient(
++                to bottom,
++                transparent 0,
++                black var(--fade-start),
++                black calc(100% - var(--fade-end)),
++                transparent 100%
++            ),
++            linear-gradient(black, black),
++            linear-gradient(black, black),
++            linear-gradient(black, black),
++            linear-gradient(black, black);
++    }
++
+     /* The NATIVE primary path: drive the per-edge customs off a `scroll(self)`
+        timeline — ZERO JS on a supporting engine (the `scroll-driven.css` /
+        Baseline-Newly-Available bar). UNLIKE `scroll-driven.css` this is NOT
