@@ -507,3 +507,10 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - BM-3 (`w8clqc6hv`);
   - BM-5 (`wv5ugmazq`).
   If the weekly limit still holds, each fails within minutes and resumes by its id after Dec 17 at 19:00.
+- **About 14:25, the owner's word relayed by the EDDIE session to every session:** "No limits. … Continue. and re deploy all workflows. Communicate to all active sessions to go full boar." The guard still decides when each run starts.
+  - The three runs were live, writing at 14:09 to 14:15.
+  - **14:16, the two remaining due 11.4.0 lanes launched,** each build and critic, up to 3 rounds, on v11.3.0:
+    - `bm-6-presentations.js` (`wf_eeb73c20-b2e`, folder `BM/build/bm-6/`);
+    - `bl-1140-rows.js` (`wf_8f9906ea-f14`, folder `design/rows-1140/`).
+  - Glass holds 5: the eleventh measure, BM-3, BM-5, BM-6 and the carousel rows. BM-1/2 and BM-4/7 wait on the dock redesign.
+  - The reboot cleared the session scratch folder, and the lane generators and the dry-run harness with it. The harness now lives at `driver/tools/dry.mjs`, and the two new drivers were derived from `bm-5-slider.js` in the repo.
