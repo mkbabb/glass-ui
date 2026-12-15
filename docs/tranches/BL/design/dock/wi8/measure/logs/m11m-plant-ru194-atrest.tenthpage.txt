@@ -1,0 +1,27 @@
+== ru194-atrest [chromium] page demo 2026-12-09 04:58:07 (load { 5.03 5.00 6.61 })
+OK   ru194-atrest
+applied ru194-atrest - RU-194 plant: the at-rest resize sync back (a window resize at rest syncs, the tip's form)
+build rc=0
+reverted ru194-atrest
+tree clean: 699 src files equal 51be9b238
+-- chromium 04:58:13 (load { 5.02 5.00 6.60 })
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid=w-toolbar]') to be visible[22m
+
+    at load (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m11/cells11.mjs:141:70)
+    at async file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m11/cells11.mjs:431:17 {
+  log: [
+    "  - waiting for locator('[data-testid=w-toolbar]') to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.0.0
+chromium rc=1
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-09 04:58:49

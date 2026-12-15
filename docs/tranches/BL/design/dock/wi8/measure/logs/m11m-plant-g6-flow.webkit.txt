@@ -1,0 +1,21 @@
+== g6-flow [webkit] page demo 2026-12-09 09:46:27 (load { 3.00 3.93 3.76 })
+OK   g6-flow
+-- webkit 09:46:28 (load { 3.00 3.93 3.76 })
+{"cell":"1440-fine-light","rows":"p3-hover-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":972,"firstChange":210,"lastChange":9252,"screencast":null,"consoleErrors":0}
+{"cell":"390-fine-light","rows":"p4-hover-390.wi8.webkit.390-fine-light.rows.json","strips":[],"frames":975,"firstChange":218,"lastChange":9284,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p4-hover-key.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":325,"firstChange":76,"lastChange":3016,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+FAIL p3-hover-fine.wi8.chromium.1440-fine-light.rows.json: rows 1087, largest box change 24.03 px (seat#1 row 1043), folded rows 0
+FAIL p3-hover-fine.wi8.webkit.1440-fine-light.rows.json: rows 865, largest box change 24.03 px (seat#2 row 706), folded rows 0
+FAIL p4-hover-390.wi8.chromium.390-fine-light.rows.json: rows 1102, largest box change 24.03 px (seat#1 row 1050), folded rows 0
+FAIL p4-hover-390.wi8.webkit.390-fine-light.rows.json: rows 865, largest box change 24.03 px (seat#2 row 709), folded rows 0
+pass p4-hover-key.wi8.chromium.1440-fine-light.rows.json: rows 299, largest box change 0.00 px (-), folded rows 0
+pass p4-hover-key.wi8.webkit.1440-fine-light.rows.json: rows 240, largest box change 0.00 px (-), folded rows 0
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-hover-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  972  interval median 10 p90 11 max 15 ms  load 3.08,3.48  counts
+p4-hover-390.wi8.webkit.390-fine-light.rows.json                 webkit   rows  975  interval median 10 p90 11 max 19 ms  load 3.48,3.1  counts
+p4-hover-key.wi8.webkit.1440-fine-light.rows.json                webkit   rows  325  interval median 10 p90 11 max 19 ms  load 3.1,3.09  counts
+clock10: 3 cells, 0 void
+== done 2026-12-09 09:47:03

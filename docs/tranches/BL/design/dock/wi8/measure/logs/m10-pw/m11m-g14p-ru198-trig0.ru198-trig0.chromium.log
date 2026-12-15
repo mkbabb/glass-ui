@@ -1,0 +1,56 @@
+== m11m-g14p-ru198-trig0 [ru198-trig0] chromium playwright.config.ts chromium-headless-new,coarse-touch release-10-1-5.spec.ts:409  2026-12-09 03:02:52 load { 7.68 6.41 5.92 }
+plant up on 5594 (10 min)
+applied ru198-trig0 - RU-198 plant: a run trigger's gap back at 0 (S7's form)
+
+Running 2 tests using 1 worker
+
+  ✘  1 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:409:1 › g5 the DropdownMenuItem icon-to-label gap is the icon-slot token, the dock trigger's own (1.8s)
+  ✘  2 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:409:1 › g5 the DropdownMenuItem icon-to-label gap is the icon-slot token, the dock trigger's own (1.7s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:409:1 › g5 the DropdownMenuItem icon-to-label gap is the icon-slot token, the dock trigger's own 
+
+    Error: dock trigger gap 0 = menu gap
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    4
+
+      432 |         return label.left - icon.right;
+      433 |     });
+    > 434 |     expect(Math.abs(trigger - menu.gap), `dock trigger gap ${trigger} = menu gap`).toBeLessThanOrEqual(0.5);
+          |                                                                                    ^
+      435 | });
+      436 |
+      437 | /* ── critique round 1 ───────────────────────────────────────────────────────── */
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:434:84
+
+    Error Context: .pw-out/release-10-1-5-g5-the-Drop-0f319-oken-the-dock-trigger-s-own-chromium-headless-new/error-context.md
+
+  2) [coarse-touch] › tests-visual/release-10-1-5.spec.ts:409:1 › g5 the DropdownMenuItem icon-to-label gap is the icon-slot token, the dock trigger's own 
+
+    Error: dock trigger gap 0 = menu gap
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    4
+
+      432 |         return label.left - icon.right;
+      433 |     });
+    > 434 |     expect(Math.abs(trigger - menu.gap), `dock trigger gap ${trigger} = menu gap`).toBeLessThanOrEqual(0.5);
+          |                                                                                    ^
+      435 | });
+      436 |
+      437 | /* ── critique round 1 ───────────────────────────────────────────────────────── */
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:434:84
+
+    Error Context: .pw-out/release-10-1-5-g5-the-Drop-0f319-oken-the-dock-trigger-s-own-coarse-touch/error-context.md
+
+  2 failed
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:409:1 › g5 the DropdownMenuItem icon-to-label gap is the icon-slot token, the dock trigger's own 
+    [coarse-touch] › tests-visual/release-10-1-5.spec.ts:409:1 › g5 the DropdownMenuItem icon-to-label gap is the icon-slot token, the dock trigger's own 
+rc=1 2026-12-09 03:03:01 | m11m-g14p-ru198-trig0.ru198-trig0.chromium#1 start load 8 (guard 035d235a4a) counts
+reverted ru198-trig0
+tree clean: 699 src files equal 51be9b238

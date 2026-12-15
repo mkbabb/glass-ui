@@ -1,0 +1,56 @@
+== tip-g15-onestep [webkit] page demo 2026-12-09 10:16:08 (load { 3.45 4.62 4.24 })
+-- webkit 10:16:08 (load { 3.45 4.62 4.24 })
+{"cells":18,"failing":0,"minText":4.97,"minIcon":5.78,"marks":10,"markFails":10,"minMark":1.215,"hoverReads":9,"hoverFails":8,"hoverNotes":9,"unsettledFails":0,"unsettledSteady":0,"notOpened":0,"minHover":1.059,"looseFails":0,"schemeMismatch":0}
+nav field dark open Site: mark Reports 1.284 < v11.0.2 1.32, hover Home against its ground 1.142 < v11.0.2 1.17
+nav field light open Site: mark Reports 1.238 < v11.0.2 1.363, hover Home against its ground 1.155 < v11.0.2 1.284
+nav flat dark open Site: mark Reports 1.301 < v11.0.2 1.358
+nav flat light open Site: mark Reports 1.244 < v11.0.2 1.396, hover Home against its ground 1.153 < v11.0.2 1.301
+action-row field dark open Stylesheet actions: mark Format 1.332 < v11.0.2 1.373, hover Copy against its ground 1.165 < v11.0.2 1.213
+action-row field light open Stylesheet actions: mark Format 1.215 < v11.0.2 1.34, hover Copy against its ground 1.144 < v11.0.2 1.251
+action-row flat dark open Stylesheet actions: mark Format 1.299 < v11.0.2 1.361, hover Copy against its ground 1.124 < v11.0.2 1.161
+action-row flat light open Stylesheet actions: mark Format 1.238 < v11.0.2 1.371, hover Copy against its ground 1.154 < v11.0.2 1.281
+canvas-tools field dark open Canvas tools: mark Grid 1.298 < v11.0.2 1.321, mark Draw 1.295 < v11.0.2 1.328, hover Layers against its ground 1.151 < v11.0.2 1.178
+plate nav field dark rest (no dock folds): 
+plate nav field dark open Site: Site 1.66 (spread 0.008)
+plate nav field light rest (no dock folds): 
+plate nav field light open Site: Site 1.292 (spread 0.009)
+plate nav flat dark rest (no dock folds): 
+plate nav flat dark open Site: Site 1.082 (spread 0)
+plate nav flat light rest (no dock folds): 
+plate nav flat light open Site: Site 1.31 (spread 0)
+plate action-row field dark rest (no dock folds): 
+plate action-row field dark open Stylesheet actions: Stylesheet actions 1.471 (spread 0.029)
+plate action-row field light rest (no dock folds): 
+plate action-row field light open Stylesheet actions: Stylesheet actions 1.278 (spread 0.01)
+plate action-row flat dark rest (no dock folds): 
+plate action-row flat dark open Stylesheet actions: Stylesheet actions 1.082 (spread 0)
+plate action-row flat light rest (no dock folds): 
+plate action-row flat light open Stylesheet actions: Stylesheet actions 1.306 (spread 0)
+plate canvas-tools field dark folded: Canvas tools 1.609 (spread 0.017)
+plate canvas-tools field dark open Canvas tools: Canvas tools 1.632 (spread 0.021)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.screenshot: Timeout 30000ms exceeded.
+Call log:
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+
+    at shoot1 (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m9/ink9.mjs:248:42)
+    at async shoot (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m9/ink9.mjs:262:62)
+    at async fieldUnder (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m9/ink9.mjs:216:45)
+    at async file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m9/ink9.mjs:282:24 {
+  log: [
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.0.0
+webkit rc=1
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-09 11:05:13

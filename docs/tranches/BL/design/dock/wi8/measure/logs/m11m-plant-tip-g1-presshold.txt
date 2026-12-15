@@ -1,0 +1,11 @@
+== tip-g1-presshold [chromium] page demo 2026-12-09 03:35:17 (load { 8.35 9.08 8.14 })
+ ✓ tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (the tap's FocusEvent on the seat) 13ms
+ ✓ tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (no event) 2ms
+ Test Files  1 passed (1)
+      Tests  2 passed | 20 skipped (22)
+unit rc=0
+-- chromium 03:35:22 (load { 8.16 9.03 8.13 })
+{"finger":{"how":"CDP touchStart/touchEnd","restsFolded":true,"opened":true,"foldedWhileHeld":false,"heldFoldAtMs":null,"foldAfterLiftMs":3018,"pass":true}}
+chromium rc=0
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-09 03:35:52

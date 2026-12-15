@@ -1,0 +1,17 @@
+== g2-clock [webkit] page demo 2026-12-09 09:42:20 (load { 3.71 4.23 3.77 })
+OK   g2-clock
+-- webkit 09:42:20 (load { 3.71 4.23 3.77 })
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":170,"firstChange":230,"lastChange":1323,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+-- judge8 chromium
+p3-fold-pill-fine | wi8 | chromium | 1440-fine-light | load 4.82/4.82 | f29-f60 243ms | L 72px first 15% max 15% last 0.05px; R 72px first 15% max 15% last 0.04px | op60 0.39 | out 0px | first row: summary leaving 0.00 px | FAIL: L from rest 15.0% > 1.6% at 8.4 ms; L step 15.0% > 8.1% (f30, 8.4 ms); R from rest 15.0% > 1.6% at 8.4 ms; R step 15.0% > 8.1% (f30, 8.4 ms); summary fade lasts 56.8 ms interpolated (bound 66.7 ms)
+p3-fold-pill-fine | wi8 | chromium | 1440-fine-light | load 4.82/4.82 | f127-f159 240ms | L 72px first 16% max 16% last 0.08px; R 72px first 16% max 16% last 0.08px | op60 0.41 | out 0px | first row: full leaving 0.00 px | FAIL: L from rest 16.0% > 1.3% at 7.4 ms; L step 16.0% > 7.1% (f128, 7.4 ms); R from rest 16.0% > 1.3% at 7.4 ms; R step 16.0% > 7.1% (f128, 7.4 ms); opacity 0.41 in 60 Hz at full f127; full fade lasts 56.9 ms interpolated (bound 66.7 ms) (+4)
+-- judge8 webkit
+p3-fold-pill-fine | wi8 | webkit | 1440-fine-light | load 3.71/3.65 | f21-f45 245ms | L 72px first 16% max 16% last 0.09px; R 72px first 16% max 16% last 0.1px | op60 0.29 | out 0px | first row: summary leaving 0.00 px | FAIL: L from rest 16.0% > 2.2% at 10.0 ms; L step 16.0% > 9.6% (f22, 10.0 ms); R from rest 16.0% > 2.2% at 10.0 ms; R step 16.0% > 9.6% (f22, 10.0 ms); summary fade lasts 59.2 ms interpolated (bound 66.7 ms)
+p3-fold-pill-fine | wi8 | webkit | 1440-fine-light | load 3.71/3.65 | f95-f119 245ms | L 72px first 16% max 16% last 0.11px; R 72px first 16% max 16% last 0.11px | op60 0.29 | out 0px | first row: full leaving 0.00 px | FAIL: L from rest 16.0% > 2.7% at 11.0 ms; L step 16.0% > 10.6% (f96, 11.0 ms); R from rest 16.0% > 2.7% at 11.0 ms; R step 16.0% > 10.6% (f96, 11.0 ms); full fade lasts 59.3 ms interpolated (bound 66.7 ms); seat#0 fade lasts 59.3 ms interpolated (bound 66.7 ms) (+3)
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json           webkit   rows  170  interval median 10 p90 11 max 13 ms  load 3.71,3.65  counts
+clock10: 1 cells, 0 void
+== done 2026-12-09 09:42:29

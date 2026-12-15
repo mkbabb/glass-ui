@@ -40,6 +40,30 @@ def read(done):
             except Exception: return False
             if isinstance(d, dict) and (d.get("cells") == [] or (isinstance(d.get("summary"), dict) and d["summary"].get("cells") == 0)): return False
     return True
+# The resume of 2026-12-09 01:10 (the orchestrator): a refusal for the disk is a wait, not a stop. Before each heavy,
+# browser or raw item, and after any refusal for the disk, the runner waits until ~/.claude/guard/DISK-LOW is gone
+# (polled every 30 s), then runs the item again. A refusal for the kernel zone, or for any reason but the disk, writes
+# STOP as before. The reason is read from the guard's own log (its refuse lines since the run started; the zone gate is
+# machine-wide, so any seat's zone refusal in that window counts).
+DISK = os.path.expanduser("~/.claude/guard/DISK-LOW")
+GLOG = os.path.expanduser("~/.claude/guard/log/guarded.log")
+def disk_wait(name):
+    if not os.path.exists(DISK): return
+    t = time.time(); log(f"DISK-LOW set before {name}: waiting for it to clear (polled every 30 s)")
+    while os.path.exists(DISK): time.sleep(30)
+    log(f"DISK-LOW cleared after {int(time.time() - t)} s; {name} runs")
+def refusals_since(t0):
+    out = []
+    try:
+        with open(GLOG) as f: tail = f.readlines()[-600:]
+        for l in tail:
+            if " refuse " not in l: continue
+            if time.mktime(time.strptime(l[:19], "%Y-%m-%d %H:%M:%S")) >= t0 - 2: out.append(l.strip())
+    except Exception: pass
+    return out
+def disk_only(rs):
+    if any("zone" in l and "disk low" not in l for l in rs): return False
+    return os.path.exists(DISK) or any("disk low" in l for l in rs)
 log(f"spool {sp} up")
 try:
     while True:
@@ -53,17 +77,26 @@ try:
         if read(done):
             log(f"skip (read) {name}")
         else:
-            for attempt in range(1, 4):
+            attempt = 0
+            while attempt < 3:
+                if eng != "light": disk_wait(name)
+                attempt += 1
                 if not ensure(srv): time.sleep(30); continue
                 flags = {"webkit": ["--exclusive", "webkit"], "gpu": ["--cpu-cores", "0"], "light": ["--light"]}.get(eng, [])
                 log(f"run {attempt} [{srv} {eng}] {name}: {cmd[:170]}")
                 argv = ["sh", "-c", cmd] if eng == "raw" else [G, *flags, "--timeout", mins, "--", "sh", "-c", cmd]
                 env = {**os.environ, "PORT": str(PORT.get(srv, 5591)), "PYTHONDONTWRITEBYTECODE": "1", "CLEAN_REF": "51be9b238"}
+                t0 = time.time()
                 r = subprocess.run(argv, cwd=H, env=env)
+                rs = refusals_since(t0)
                 if r.returncode == 75:
-                    log(f"guard REFUSED (rc 75) {name}: STOP written"); open(os.path.join(sp, "STOP"), "w").write(f"guard refused at {name}\n"); break
+                    if disk_only(rs):
+                        log(f"guard REFUSED (rc 75) {name} for the disk: waits for DISK-LOW to clear, then runs again"); attempt -= 1; continue
+                    log(f"guard REFUSED (rc 75) {name}: STOP written ({(rs or ['no refuse line'])[-1][20:200]})"); open(os.path.join(sp, "STOP"), "w").write(f"guard refused at {name}\n"); break
                 if done == "-" or read(done):
                     log(f"read rc={r.returncode} {name}"); break
+                if disk_only(rs) and rs:
+                    log(f"NOT READ rc={r.returncode} {name}, a disk refusal inside: runs again once DISK-LOW clears"); attempt -= 1; continue
                 log(f"NOT READ rc={r.returncode} {name}")
         if os.path.exists(os.path.join(sp, "STOP")): break
         os.replace(path, os.path.join(sp, "done", name))

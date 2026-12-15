@@ -1,0 +1,14 @@
+== ru239-settle [chromium] page wpage 2026-12-09 05:58:15 (load { 6.39 5.02 4.42 })
+OK   ru239-settle
+applied ru239-settle - RU-239 plant: after a press that stopped a glide, the settle to the nearest seat (11.2.2's form) in place of the current seat's rest
+wbuild rc=0
+reverted ru239-settle
+tree clean: 699 src files equal 51be9b238
+-- chromium 05:58:19 (load { 5.95 4.96 4.40 })
+pressmenu st: the page's glide to page 12, a menu seat (page 5) pressed 60 ms in and lifted (its menu closed while held, open (page 6) after the lift); while held the run moved 0.06 px over 41 frames; at rest the offset 190 against page 12's rest 428 (of 428; page 6 nearest the middle) -> off by 238 px (gaps 7.8/24)
+   events: pointerdown/cap seat 6 closed | pointerdown/bub seat 6 state closed expanded false | pointerup/cap seat 6 closed | pointerup/bub seat 6 state closed expanded false | click/cap seat 6 closed | click/bub seat 6 prevented state open expanded true
+pressmenu st shadow: the page's glide to page 12, a menu seat (page 5) pressed 60 ms in and lifted (its menu closed while held, open (page 6) after the lift); while held the run moved 0.2 px over 40 frames; at rest the offset 190 against page 12's rest 428 (of 428; page 6 nearest the middle) -> off by 238 px (gaps 7.7/19.1)
+   events: pointerdown/cap seat 6 closed | pointerdown/bub seat 6 state closed expanded false | pointerup/cap seat 6 closed | pointerup/bub seat 6 state closed expanded false | click/cap seat 6 closed | click/bub seat 6 prevented state open expanded true
+chromium rc=0
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-09 05:58:35

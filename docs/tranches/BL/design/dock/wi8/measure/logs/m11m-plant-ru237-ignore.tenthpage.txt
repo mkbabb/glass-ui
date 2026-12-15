@@ -1,0 +1,36 @@
+== ru237-ignore [chromium] page demo 2026-12-09 05:55:55 (load { 3.95 3.71 3.91 })
+OK   ru237-ignore
+applied ru237-ignore - RU-237 plant: the inline density input ignored (the end pad from the block pad, the tip's rule)
+build rc=0
+reverted ru237-ignore
+tree clean: 699 src files equal 51be9b238
+-- chromium 05:56:01 (load { 3.87 3.70 3.91 })
+conc w-seat folded: start 0 end 0 (cross 0/0), r 28, plate 102x56, w-seat-home .. face, padding block 8px inline 8px -> pass
+conc w-seat open: start 0 end 0 (cross 0/0), r 28, plate 319x56, w-seat-home .. w-seat-settings, padding block 8px inline 8px -> pass
+conc w-vert folded: start 0 end 0 (cross 0/0), r 32, plate 64x64, face .. face, padding block 12px inline 12px -> pass
+conc w-vert open: start 0 end 0 (cross 0/0), r 32, plate 64x160, Home .. Library, padding block 12px inline 12px -> pass
+conc w-cockpit folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 4px inline 4px -> pass
+conc w-cockpit open: start 0 end 0 (cross 0/0), r 26, plate 156x52, Table .. Chart, padding block 4px inline 4px -> pass
+conc w-blockpad folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 6px inline 6px -> pass
+conc w-blockpad open: start 0 end 0 (cross 0/0), r 26, plate 148x52, Home .. Library, padding block 6px inline 6px -> pass
+conc w-ctl folded: start 0 end 0 (cross 0/0), r 26, plate 52x52, face .. face, padding block 4px inline 4px -> pass
+conc w-ctl open: start 0 end 0 (cross 0/0), r 26, plate 208x52, Table .. Panel, padding block 4px inline 4px -> pass
+conc demo-rail open: start 0 end 0 (cross 0/0), r 32, plate 64x661, Foundations .. Open the configurator, padding block 12px inline 12px -> pass
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid=w-gregg]') to be visible[22m
+
+    at load (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m11/cells11.mjs:141:70)
+    at async file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m11/cells11.mjs:411:13 {
+  log: [ "  - waiting for locator('[data-testid=w-gregg]') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.0.0
+chromium rc=1
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-09 05:56:49

@@ -1,0 +1,21 @@
+== ru222-nohold [webkit] page wpage 2026-12-14 15:04:52 (load { 20.04 17.29 13.43 })
+OK   ru222-nohold
+applied ru222-nohold - RU-222/RU-211 plant (B1): the press hold removed (a mouse or pen press no longer holds the run)
+wbuild rc=0
+reverted ru222-nohold
+tree clean: 699 src files equal 51be9b238
+-- webkit 15:04:59 (load { 28.29 19.10 14.11 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797038113 slope=22.0/s inuse=6802032 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+pressglide st: the page's glide to page 12; page 4 read nearest the port's middle 60 ms in, page 5 under the pointer at the down, page 5 at the up; the pressed seat moved 21.85 px under the button (the first seat 19.78 px over 18 frames); current after the lift 5 -> not held, chosen (gaps 17/25)
+   cause: the seat's box read at 2332 ms; under the pointer at the down {"t":2350,"seat":5,"seatLeft":129.64,"el":"a.dock-icon-button","pageLeft":81.64}, at the up {"t":2656,"seat":5,"seatLeft":151.49,"el":"a.dock-icon-button","pageLeft":151.49}
+   events: pointerdown/capture@2352 seat 5 a.dock-icon-button cur 12 | pointerdown/bubble@2353 seat 5 cur 12 | pointerup/capture@2659 seat 5 a.dock-icon-button cur 12 | pointerup/bubble@2660 seat 5 cur 12 | click/capture@2660 seat 5 a.dock-icon-button cur 12 | click/bubble@2667 seat 5 prevented cur 5
+pressglide st shadow: the page's glide to page 12; page 4 read nearest the port's middle 60 ms in, page 5 under the pointer at the down, page 5 at the up; the pressed seat moved 15.68 px under the button (the first seat 14.94 px over 19 frames); current after the lift 5 -> not held, chosen (gaps 17/25)
+   cause: the seat's box read at 2278 ms; under the pointer at the down {"t":2296,"seat":5,"seatLeft":136.66,"el":"a.dock-icon-button","pageLeft":88.66}, at the up {"t":2603,"seat":5,"seatLeft":152.34,"el":"span.w-glyph","pageLeft":152.34}
+   events: pointerdown/capture@2299 seat 5 a.dock-icon-button cur 12 | pointerdown/bubble@2300 seat 5 cur 12 | pointerup/capture@2613 seat 5 span.w-glyph cur 12 | pointerup/bubble@2614 seat 5 cur 12 | click/capture@2614 seat 5 a.dock-icon-button cur 12 | click/bubble@2624 seat 5 prevented cur 5
+press st: page 2 at 106.50 down, 106.40 held, 106.39 up (moves 0.11 px), current now 2 -> pass
+press st rm: page 2 at 106.50 down, 106.50 held, 106.50 up (moves 0.00 px), current now 2 -> pass
+press st shadow: page 2 at 106.50 down, 106.40 held, 106.40 up (moves 0.10 px), current now 2 -> pass
+press st shadow rm: page 2 at 106.50 down, 106.50 held, 106.50 up (moves 0.00 px), current now 2 -> pass
+webkit rc=0
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-14 15:05:36

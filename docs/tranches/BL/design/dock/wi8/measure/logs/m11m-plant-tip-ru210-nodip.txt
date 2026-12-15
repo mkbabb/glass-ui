@@ -1,0 +1,12 @@
+== tip-ru210-nodip [chromium] page demo 2026-12-09 05:59:42 (load { 4.70 4.85 4.41 })
+-- chromium 05:59:42 (load { 4.70 4.85 4.41 })
+{"cell":"1440-fine-light-rm","rows":"p3-seatset-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":311,"firstChange":228,"lastChange":1935,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":465,"firstChange":235.3,"lastChange":3094.9,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+p3-seatset-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1279 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-rm.wi8.chromium.1440-fine-light-rm | ink overlap 14.00 RED (seat#0 fill over seat#1 glyph, row 244) [1162 glyph readings]
+p3-seatset-fine | chromium | 1440-fine-light | curve 0.01 | held 0 | overlap 2.61 | ghost {"rows":40,"hidden":0} | join {"step":0.25,"cuts":0,"fades":"in 183ms out 85ms"} | whole {"row":464,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 2.61 px (seat#3 over seat#4 row 266)
+p3-seatset-rm | chromium | 1440-fine-light-rm | curve 0 | held 0 | overlap 16 | ghost {"rows":48,"hidden":0} | join {"step":0.21,"cuts":0,"fades":"in 105ms out 101ms"} | whole {"row":310,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 16.00 px (seat#3 over seat#4 row 176)
+== done 2026-12-09 05:59:56

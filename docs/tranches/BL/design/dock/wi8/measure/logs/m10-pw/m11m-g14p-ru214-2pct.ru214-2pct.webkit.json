@@ -1,0 +1,223 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "tests-visual/release-11-1-1.config.ts",
+      "release-11-1-1-reduce.spec.ts:443",
+      "--project=webkit-desktop",
+      "--workers=1",
+      "--retries=0",
+      "--reporter=list,json",
+      "--output=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-1-1.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5199",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/",
+      "url": "http://127.0.0.1:5594",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-1-1-reduce.spec.ts",
+      "file": "release-11-1-1-reduce.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "press · a pressed control shows its press by colour, not by size, under reduced motion",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10067,
+                  "error": {
+                    "message": "Error: the icon seat's press is painted: a quarter of its crop changes colour {\"Button\":{\"rest\":69.42,\"active\":29,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[69.42],\"fill\":[\"oklab(0.537124 0.017932 0.060189 / 0.37336) none\",\"oklab(0.497904 0.017023 0.056025 / 0.44056) none\"],\"painted\":0.732},\"icon seat\":{\"rest\":40,\"active\":30,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[40],\"fill\":[\"oklab(0 0 0 / 0.065) none\",\"oklab(0 0 0 / 0.065) linear-gradient(oklab(0 0 0 / 0.02), oklab(0 0 0 / 0.02))\"],\"painted\":0.095},\"tab seat\":{\"rest\":51.77,\"active\":30,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[51.77],\"fill\":[\"oklab(0 0 0 / 0.065) none\",\"oklab(0 0 0 / 0.065) linear-gradient(oklab(0 0 0 / 0.02), oklab(0 0 0 / 0.02))\"],\"painted\":0.093},\"pressable Card\":{\"rest\":78.91,\"active\":30,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[78.91],\"fill\":[\"color(srgb 0.203993 0.148252 0.08296 / 0.14) linear-gradient(oklch(0.216129 0.006249 56.035591 / 0.05), oklch(0.216129 0.006249 56.035591 / 0.05))\",\"color(srgb 0.203993 0.148252 0.08296 / 0.14) linear-gradient(oklch(0.216129 0.006249 56.035591 / 0.1), oklch(0.216129 0.006249 56.035591 / 0.1))\"],\"painted\":0.818},\"SortableList handle\":{\"rest\":32,\"active\":29,\"scales\":[\"none\",\"1\"],\"transforms\":[\"none\"],\"widths\":[32],\"fill\":[\"rgba(0, 0, 0, 0) none\",\"oklch(0.216129 0.006249 56.035591 / 0.12) none\"],\"painted\":0.605},\"menu row\":{\"rest\":102,\"active\":29,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[102],\"fill\":[\"color(srgb 0.203993 0.148252 0.08296 / 0.1) none\",\"color(srgb 0.203993 0.148252 0.08296 / 0.14) none\"],\"painted\":0.361},\"Dialog close plate\":{\"rest\":44,\"active\":29,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[44],\"fill\":[\"oklab(0.216129 0.003491 0.005182 / 0.05) none\",\"oklab(0.216129 0.003491 0.005182 / 0.12) none\"],\"painted\":0.648}}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m0.25\u001b[39m\nReceived:    \u001b[31m0.095\u001b[39m",
+                    "stack": "Error: the icon seat's press is painted: a quarter of its crop changes colour {\"Button\":{\"rest\":69.42,\"active\":29,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[69.42],\"fill\":[\"oklab(0.537124 0.017932 0.060189 / 0.37336) none\",\"oklab(0.497904 0.017023 0.056025 / 0.44056) none\"],\"painted\":0.732},\"icon seat\":{\"rest\":40,\"active\":30,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[40],\"fill\":[\"oklab(0 0 0 / 0.065) none\",\"oklab(0 0 0 / 0.065) linear-gradient(oklab(0 0 0 / 0.02), oklab(0 0 0 / 0.02))\"],\"painted\":0.095},\"tab seat\":{\"rest\":51.77,\"active\":30,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[51.77],\"fill\":[\"oklab(0 0 0 / 0.065) none\",\"oklab(0 0 0 / 0.065) linear-gradient(oklab(0 0 0 / 0.02), oklab(0 0 0 / 0.02))\"],\"painted\":0.093},\"pressable Card\":{\"rest\":78.91,\"active\":30,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[78.91],\"fill\":[\"color(srgb 0.203993 0.148252 0.08296 / 0.14) linear-gradient(oklch(0.216129 0.006249 56.035591 / 0.05), oklch(0.216129 0.006249 56.035591 / 0.05))\",\"color(srgb 0.203993 0.148252 0.08296 / 0.14) linear-gradient(oklch(0.216129 0.006249 56.035591 / 0.1), oklch(0.216129 0.006249 56.035591 / 0.1))\"],\"painted\":0.818},\"SortableList handle\":{\"rest\":32,\"active\":29,\"scales\":[\"none\",\"1\"],\"transforms\":[\"none\"],\"widths\":[32],\"fill\":[\"rgba(0, 0, 0, 0) none\",\"oklch(0.216129 0.006249 56.035591 / 0.12) none\"],\"painted\":0.605},\"menu row\":{\"rest\":102,\"active\":29,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[102],\"fill\":[\"color(srgb 0.203993 0.148252 0.08296 / 0.1) none\",\"color(srgb 0.203993 0.148252 0.08296 / 0.14) none\"],\"painted\":0.361},\"Dialog close plate\":{\"rest\":44,\"active\":29,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[44],\"fill\":[\"oklab(0.216129 0.003491 0.005182 / 0.05) none\",\"oklab(0.216129 0.003491 0.005182 / 0.12) none\"],\"painted\":0.648}}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m0.25\u001b[39m\nReceived:    \u001b[31m0.095\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-1-1-reduce.spec.ts:478:105",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-1-1-reduce.spec.ts",
+                      "column": 105,
+                      "line": 478
+                    },
+                    "snippet": "  476 |         expect(Math.max(...r.widths.map((w) => Math.abs(w - r.rest))), `the ${name} keeps its width ${at}`).toBeLessThanOrEqual(0.5);\n  477 |         expect(r.fill[1], `the ${name}'s fill steps while it is held ${at}`).not.toBe(r.fill[0]);\n> 478 |         expect(r.painted, `the ${name}'s press is painted: a quarter of its crop changes colour ${at}`).toBeGreaterThanOrEqual(0.25);\n      |                                                                                                         ^\n  479 |     }\n  480 | });\n  481 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-1-1-reduce.spec.ts",
+                        "column": 105,
+                        "line": 478
+                      },
+                      "message": "Error: the icon seat's press is painted: a quarter of its crop changes colour {\"Button\":{\"rest\":69.42,\"active\":29,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[69.42],\"fill\":[\"oklab(0.537124 0.017932 0.060189 / 0.37336) none\",\"oklab(0.497904 0.017023 0.056025 / 0.44056) none\"],\"painted\":0.732},\"icon seat\":{\"rest\":40,\"active\":30,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[40],\"fill\":[\"oklab(0 0 0 / 0.065) none\",\"oklab(0 0 0 / 0.065) linear-gradient(oklab(0 0 0 / 0.02), oklab(0 0 0 / 0.02))\"],\"painted\":0.095},\"tab seat\":{\"rest\":51.77,\"active\":30,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[51.77],\"fill\":[\"oklab(0 0 0 / 0.065) none\",\"oklab(0 0 0 / 0.065) linear-gradient(oklab(0 0 0 / 0.02), oklab(0 0 0 / 0.02))\"],\"painted\":0.093},\"pressable Card\":{\"rest\":78.91,\"active\":30,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[78.91],\"fill\":[\"color(srgb 0.203993 0.148252 0.08296 / 0.14) linear-gradient(oklch(0.216129 0.006249 56.035591 / 0.05), oklch(0.216129 0.006249 56.035591 / 0.05))\",\"color(srgb 0.203993 0.148252 0.08296 / 0.14) linear-gradient(oklch(0.216129 0.006249 56.035591 / 0.1), oklch(0.216129 0.006249 56.035591 / 0.1))\"],\"painted\":0.818},\"SortableList handle\":{\"rest\":32,\"active\":29,\"scales\":[\"none\",\"1\"],\"transforms\":[\"none\"],\"widths\":[32],\"fill\":[\"rgba(0, 0, 0, 0) none\",\"oklch(0.216129 0.006249 56.035591 / 0.12) none\"],\"painted\":0.605},\"menu row\":{\"rest\":102,\"active\":29,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[102],\"fill\":[\"color(srgb 0.203993 0.148252 0.08296 / 0.1) none\",\"color(srgb 0.203993 0.148252 0.08296 / 0.14) none\"],\"painted\":0.361},\"Dialog close plate\":{\"rest\":44,\"active\":29,\"scales\":[\"1\"],\"transforms\":[\"none\"],\"widths\":[44],\"fill\":[\"oklab(0.216129 0.003491 0.005182 / 0.05) none\",\"oklab(0.216129 0.003491 0.005182 / 0.12) none\"],\"painted\":0.648}}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m0.25\u001b[39m\nReceived:    \u001b[31m0.095\u001b[39m\n\n  476 |         expect(Math.max(...r.widths.map((w) => Math.abs(w - r.rest))), `the ${name} keeps its width ${at}`).toBeLessThanOrEqual(0.5);\n  477 |         expect(r.fill[1], `the ${name}'s fill steps while it is held ${at}`).not.toBe(r.fill[0]);\n> 478 |         expect(r.painted, `the ${name}'s press is painted: a quarter of its crop changes colour ${at}`).toBeGreaterThanOrEqual(0.25);\n      |                                                                                                         ^\n  479 |     }\n  480 | });\n  481 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-1-1-reduce.spec.ts:478:105"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T14:29:07.087Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "press",
+                      "contentType": "application/json",
+                      "body": "eyJCdXR0b24iOnsicmVzdCI6NjkuNDIsImFjdGl2ZSI6MjksInNjYWxlcyI6WyIxIl0sInRyYW5zZm9ybXMiOlsibm9uZSJdLCJ3aWR0aHMiOls2OS40Ml0sImZpbGwiOlsib2tsYWIoMC41MzcxMjQgMC4wMTc5MzIgMC4wNjAxODkgLyAwLjM3MzM2KSBub25lIiwib2tsYWIoMC40OTc5MDQgMC4wMTcwMjMgMC4wNTYwMjUgLyAwLjQ0MDU2KSBub25lIl0sInBhaW50ZWQiOjAuNzMyfSwiaWNvbiBzZWF0Ijp7InJlc3QiOjQwLCJhY3RpdmUiOjMwLCJzY2FsZXMiOlsiMSJdLCJ0cmFuc2Zvcm1zIjpbIm5vbmUiXSwid2lkdGhzIjpbNDBdLCJmaWxsIjpbIm9rbGFiKDAgMCAwIC8gMC4wNjUpIG5vbmUiLCJva2xhYigwIDAgMCAvIDAuMDY1KSBsaW5lYXItZ3JhZGllbnQob2tsYWIoMCAwIDAgLyAwLjAyKSwgb2tsYWIoMCAwIDAgLyAwLjAyKSkiXSwicGFpbnRlZCI6MC4wOTV9LCJ0YWIgc2VhdCI6eyJyZXN0Ijo1MS43NywiYWN0aXZlIjozMCwic2NhbGVzIjpbIjEiXSwidHJhbnNmb3JtcyI6WyJub25lIl0sIndpZHRocyI6WzUxLjc3XSwiZmlsbCI6WyJva2xhYigwIDAgMCAvIDAuMDY1KSBub25lIiwib2tsYWIoMCAwIDAgLyAwLjA2NSkgbGluZWFyLWdyYWRpZW50KG9rbGFiKDAgMCAwIC8gMC4wMiksIG9rbGFiKDAgMCAwIC8gMC4wMikpIl0sInBhaW50ZWQiOjAuMDkzfSwicHJlc3NhYmxlIENhcmQiOnsicmVzdCI6NzguOTEsImFjdGl2ZSI6MzAsInNjYWxlcyI6WyIxIl0sInRyYW5zZm9ybXMiOlsibm9uZSJdLCJ3aWR0aHMiOls3OC45MV0sImZpbGwiOlsiY29sb3Ioc3JnYiAwLjIwMzk5MyAwLjE0ODI1MiAwLjA4Mjk2IC8gMC4xNCkgbGluZWFyLWdyYWRpZW50KG9rbGNoKDAuMjE2MTI5IDAuMDA2MjQ5IDU2LjAzNTU5MSAvIDAuMDUpLCBva2xjaCgwLjIxNjEyOSAwLjAwNjI0OSA1Ni4wMzU1OTEgLyAwLjA1KSkiLCJjb2xvcihzcmdiIDAuMjAzOTkzIDAuMTQ4MjUyIDAuMDgyOTYgLyAwLjE0KSBsaW5lYXItZ3JhZGllbnQob2tsY2goMC4yMTYxMjkgMC4wMDYyNDkgNTYuMDM1NTkxIC8gMC4xKSwgb2tsY2goMC4yMTYxMjkgMC4wMDYyNDkgNTYuMDM1NTkxIC8gMC4xKSkiXSwicGFpbnRlZCI6MC44MTh9LCJTb3J0YWJsZUxpc3QgaGFuZGxlIjp7InJlc3QiOjMyLCJhY3RpdmUiOjI5LCJzY2FsZXMiOlsibm9uZSIsIjEiXSwidHJhbnNmb3JtcyI6WyJub25lIl0sIndpZHRocyI6WzMyXSwiZmlsbCI6WyJyZ2JhKDAsIDAsIDAsIDApIG5vbmUiLCJva2xjaCgwLjIxNjEyOSAwLjAwNjI0OSA1Ni4wMzU1OTEgLyAwLjEyKSBub25lIl0sInBhaW50ZWQiOjAuNjA1fSwibWVudSByb3ciOnsicmVzdCI6MTAyLCJhY3RpdmUiOjI5LCJzY2FsZXMiOlsiMSJdLCJ0cmFuc2Zvcm1zIjpbIm5vbmUiXSwid2lkdGhzIjpbMTAyXSwiZmlsbCI6WyJjb2xvcihzcmdiIDAuMjAzOTkzIDAuMTQ4MjUyIDAuMDgyOTYgLyAwLjEpIG5vbmUiLCJjb2xvcihzcmdiIDAuMjAzOTkzIDAuMTQ4MjUyIDAuMDgyOTYgLyAwLjE0KSBub25lIl0sInBhaW50ZWQiOjAuMzYxfSwiRGlhbG9nIGNsb3NlIHBsYXRlIjp7InJlc3QiOjQ0LCJhY3RpdmUiOjI5LCJzY2FsZXMiOlsiMSJdLCJ0cmFuc2Zvcm1zIjpbIm5vbmUiXSwid2lkdGhzIjpbNDRdLCJmaWxsIjpbIm9rbGFiKDAuMjE2MTI5IDAuMDAzNDkxIDAuMDA1MTgyIC8gMC4wNSkgbm9uZSIsIm9rbGFiKDAuMjE2MTI5IDAuMDAzNDkxIDAuMDA1MTgyIC8gMC4xMikgbm9uZSJdLCJwYWludGVkIjowLjY0OH19"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out/release-11-1-1-reduce-pres-c2d8b-y-size-under-reduced-motion-webkit-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-1-1-reduce.spec.ts",
+                    "column": 105,
+                    "line": 478
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-7c94c4c015f40129e479",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 443,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T14:29:06.856Z",
+    "duration": 10495.112,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

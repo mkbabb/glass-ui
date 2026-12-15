@@ -1,0 +1,26 @@
+== ru201-inset [chromium] page demo 2026-12-09 06:03:25 (load { 4.08 4.46 4.34 })
+OK   ru201-inset
+applied ru201-inset - RU-201 plant: the icon seat's safe inset back inside a dock (10 % of the seat a side)
+build rc=0
+reverted ru201-inset
+tree clean: 699 src files equal 51be9b238
+-- chromium 06:03:31 (load { 4.24 4.48 4.35 })
+band field light grid-current: Grid (seat 40 px, glyph 36 px, padding 4px, fill oklab(0 0 0 / 0.1) clipped to content-box); band 282 px² outside the glyph's hull, fill [220.9,190.8,178] against the dock [220,190.6,178.3]: 1.004 (bound 1.2) -> FAIL
+band field light draw-current: Draw (seat 40 px, glyph 36 px, padding 4px, fill oklab(0 0 0 / 0.1) clipped to content-box); band 711.5 px² outside the glyph's hull, fill [195.2,176.2,168.2] against the dock [216.7,195.6,186.7]: 1.237 (bound 1.2) -> pass
+band field light layers-hover: Layers (seat 40 px, glyph 36 px, padding 4px, fill oklab(0 0 0 / 0.065) clipped to content-box); band 267.8 px² outside the glyph's hull, fill [217.6,192.7,181.9] against the dock [217.6,192.7,181.7]: 1 (bound 1.1) -> FAIL
+band field light draw-hover: Draw (seat 40 px, glyph 36 px, padding 4px, fill oklab(0 0 0 / 0.065) clipped to content-box); band 711.5 px² outside the glyph's hull, fill [202.8,182.8,174.8] against the dock [216.7,195.6,186.7]: 1.147 (bound 1.1) -> pass
+band field dark grid-current: Grid (seat 40 px, glyph 36 px, padding 4px, fill oklab(0.999994 0.0000455678 0.0000200868 / 0.1) clipped to content-box); band 282 px² outside the glyph's hull, fill [115.2,89.3,80.2] against the dock [110.2,86.6,78.7]: 1.051 (bound 1.2) -> FAIL
+band field dark draw-current: Draw (seat 40 px, glyph 36 px, padding 4px, fill oklab(0.999994 0.0000455678 0.0000200868 / 0.1) clipped to content-box); band 711.5 px² outside the glyph's hull, fill [117.1,101.1,96.1] against the dock [101,84,78.1]: 1.294 (bound 1.2) -> pass
+band field dark layers-hover: Layers (seat 40 px, glyph 36 px, padding 4px, fill oklab(0.999994 0.0000455678 0.0000200868 / 0.05) clipped to content-box); band 268.8 px² outside the glyph's hull, fill [103.9,83.9,76.6] against the dock [103.5,83.7,76.4]: 1.004 (bound 1.1) -> FAIL
+band field dark draw-hover: Draw (seat 40 px, glyph 36 px, padding 4px, fill oklab(0.999994 0.0000455678 0.0000200868 / 0.05) clipped to content-box); band 711.8 px² outside the glyph's hull, fill [108.7,92.7,86.7] against the dock [101,84,78.1]: 1.139 (bound 1.1) -> pass
+band flat light grid-current: Grid (seat 40 px, glyph 36 px, padding 4px, fill oklab(0 0 0 / 0.1) clipped to content-box); band 282 px² outside the glyph's hull, fill [222.5,219.7,215.6] against the dock [222.2,219.3,215.3]: 1.004 (bound 1.2) -> FAIL
+band flat light draw-current: Draw (seat 40 px, glyph 36 px, padding 4px, fill oklab(0 0 0 / 0.1) clipped to content-box); band 711.5 px² outside the glyph's hull, fill [200.1,198.1,194.1] against the dock [222.5,219.5,215.5]: 1.241 (bound 1.2) -> pass
+band flat light layers-hover: Layers (seat 40 px, glyph 36 px, padding 4px, fill oklab(0 0 0 / 0.065) clipped to content-box); band 267.5 px² outside the glyph's hull, fill [222.3,219.4,215.5] against the dock [221.3,218.5,214.5]: 1.009 (bound 1.1) -> FAIL
+band flat light draw-hover: Draw (seat 40 px, glyph 36 px, padding 4px, fill oklab(0 0 0 / 0.065) clipped to content-box); band 711.5 px² outside the glyph's hull, fill [208,205,202] against the dock [222.5,219.5,215.5]: 1.153 (bound 1.1) -> pass
+band flat dark grid-current: Grid (seat 40 px, glyph 36 px, padding 4px, fill oklab(0.999994 0.0000455678 0.0000200868 / 0.1) clipped to content-box); band 282 px² outside the glyph's hull, fill [26.3,20.3,17.3] against the dock [26.5,20.5,17.4]: 1.002 (bound 1.2) -> FAIL
+band flat dark draw-current: Draw (seat 40 px, glyph 36 px, padding 4px, fill oklab(0.999994 0.0000455678 0.0000200868 / 0.1) clipped to content-box); band 711.5 px² outside the glyph's hull, fill [48.1,44.1,40.1] against the dock [25.4,20.4,16.4]: 1.317 (bound 1.2) -> pass
+band flat dark layers-hover: Layers (seat 40 px, glyph 36 px, padding 4px, fill oklab(0.999994 0.0000455678 0.0000200868 / 0.05) clipped to content-box); band 267.5 px² outside the glyph's hull, fill [25.7,20.3,16.6] against the dock [25.8,20.4,16.6]: 1.001 (bound 1.1) -> FAIL
+band flat dark draw-hover: Draw (seat 40 px, glyph 36 px, padding 4px, fill oklab(0.999994 0.0000455678 0.0000200868 / 0.05) clipped to content-box); band 711.5 px² outside the glyph's hull, fill [37.1,32.1,28.1] against the dock [25.4,20.4,16.4]: 1.131 (bound 1.1) -> pass
+chromium rc=0
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-09 06:04:50

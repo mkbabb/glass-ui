@@ -1,0 +1,43 @@
+== hc6 [chromium] page demo 2026-12-09 04:38:37 (load { 9.79 10.40 9.33 })
+OK   hc6
+applied hc6 - RU-145 hard cell 6 plant: the close on the hiding edge removed (participation.ts's face watch; re-anchored)
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a dropdown opened from a seat closes on collapse() 45ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from a seat closes on collapse() 12ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > an expand opens nothing back, and an open overlay on an expanded dock stays open 18ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a select opened from a seat closes on collapse() 74ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a collapse with focus inside a seat's menu hands focus to the summary 69ms
+   → expected true to be false // Object.is equality
+ ✓ tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from #persistent stays open, and keeps focus, through a collapse 49ms
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from #collapsed closes on expand() 6ms
+   → expected true to be false // Object.is equality
+ × tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a tooltip closes on the edge that hides its trigger: #collapsed on expand(), a seat on collapse() 7ms
+   → expected true to be false // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a dropdown opened from a seat closes on collapse()
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from a seat closes on collapse()
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > an expand opens nothing back, and an open overlay on an expanded dock stays open
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a select opened from a seat closes on collapse()
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a collapse with focus inside a seat's menu hands focus to the summary
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a popover opened from #collapsed closes on expand()
+AssertionError: expected true to be false // Object.is equality
+ FAIL  tests/components/custom/dock/GlassDock.collapse-closes-overlays.test.ts > GlassDock — the collapse closes what its seats opened > a tooltip closes on the edge that hides its trigger: #collapsed on expand(), a seat on collapse()
+AssertionError: expected true to be false // Object.is equality
+ Test Files  1 failed (1)
+      Tests  7 failed | 1 passed (8)
+unit rc=0
+reverted hc6
+applied hc6 - RU-145 hard cell 6 plant: the close on the hiding edge removed (participation.ts's face watch; re-anchored)
+build rc=0
+reverted hc6
+tree clean: 699 src files equal 51be9b238
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-09 04:38:50

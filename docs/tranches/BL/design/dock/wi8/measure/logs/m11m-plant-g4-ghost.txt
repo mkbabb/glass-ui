@@ -1,0 +1,17 @@
+== g4-ghost [chromium] page demo 2026-12-09 03:41:38 (load { 4.41 6.00 6.95 })
+OK   g4-ghost
+applied g4-ghost - G-4 (RU-81): a removed seat keeps painting at its own opacity through its exit and is cut at the landing
+build rc=0
+reverted g4-ghost
+tree clean: 699 src files equal 51be9b238
+-- chromium 03:41:43 (load { 4.13 5.92 6.92 })
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":467,"firstChange":230.9,"lastChange":3100.6,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seatset-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":323,"firstChange":78.2,"lastChange":2010.8,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+p3-seatset-coarse.wi8.chromium.390-coarse-light | ink overlap 13.59 RED (seat#3 glyph over seat#4 glyph, row 266) [1042 glyph readings] | carriage held 0.00 GREEN over 3 windows
+p3-seatset-fine.wi8.chromium.1440-fine-light | ink overlap 15.13 RED (seat#5 glyph over seat#1 glyph, row 370) [1387 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-coarse | chromium | 390-coarse-light | curve 0.02 | held 0 | overlap 17.99 | ghost {"rows":36,"hidden":0} | join {"step":0.26,"cuts":1,"fades":"in 176ms out 8ms"} | whole {"row":322,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":216,"over":0,"room":374,"offset":0,"focused":false} | touch true | FAIL: two seats overlap by 17.99 px (seat#3 over seat#4 row 266); joining seat cut in 1 rows; joining seat fade out 8ms (bound 75 ms)
+p3-seatset-fine | chromium | 1440-fine-light | curve 0.02 | held 0 | overlap 27.22 | ghost {"rows":143,"hidden":0} | join {"step":0.2,"cuts":1,"fades":"in 180ms out 7ms"} | whole {"row":466,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 27.22 px (seat#5 over seat#1 row 361); joining seat cut in 1 rows; joining seat fade out 7ms (bound 75 ms)
+== done 2026-12-09 03:41:58

@@ -1,0 +1,14 @@
+== films-held [chromium] page demo 2026-12-09 09:34:05 (load { 3.15 3.10 3.15 })
+OK   films-held
+applied films-held - RU-193 plant (hard cell 1, the second): the dock's box held at its open width until landing (10.1.2's)
+build rc=0
+reverted films-held
+tree clean: 699 src files equal 51be9b238
+-- chromium 09:34:11 (load { 3.54 3.18 3.17 })
+films 1440 (&lift=expanded): open (hover) 172 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 162 | close (press outside) 173 frames, beside the dock 0 px, the seat 156 px off its rest width, lifted on 1 | open again 170 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 162 | close (Escape) 175 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 175 -> FAIL
+films 390 (&lift=expanded): open (hover) 169 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 161 | close (press outside) 174 frames, beside the dock 75 px (fig at 119 ms, 83 frames moved, 5 to 615 ms), the seat 156 px off its rest width, lifted on 0 | open again 173 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 165 | close (Escape) 170 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 170 -> FAIL
+films 1440: open (hover) 171 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 163 | close (press outside) 174 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 87 | open again 171 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 163 | close (Escape) 169 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 169 -> pass
+films 390: open (hover) 176 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 167 | close (press outside) 175 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 88 | open again 174 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 165 | close (Escape) 176 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 176 -> pass
+chromium rc=0
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-09 09:34:44

@@ -1,0 +1,18 @@
+== tip-g9-scope [webkit] page demo 2026-12-09 09:56:02 (load { 2.39 2.82 3.24 })
+-- webkit 09:56:02 (load { 2.39 2.82 3.24 })
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":200,"firstChange":235,"lastChange":1622,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p9-tiers-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":199,"firstChange":230,"lastChange":1609,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+-- op9 chromium
+p3-fold-pill-fine chromium 1440-fine-light: sample interval 7.70 ms (240 rows) | op60 0.26 at summary f37, shortest fade 73.5 ms | op60 0.25 at full f140, shortest fade 74.5 ms | root --dock-expand-t: 240 rows, largest 60 Hz move 0.132 at 1082 ms, travels 0.02-0.98 204.8, 204.9 ms -> root clause pass
+p9-tiers-fine chromium 1440-fine-light: sample interval 7.80 ms (241 rows) | op60 0.26 at summary f35, shortest fade 75.3 ms | op60 0.24 at full f141, shortest fade 73.3 ms | root --dock-expand-t: 241 rows, largest 60 Hz move 0.132 at 1072 ms, travels 0.02-0.98 204.5, 204.9 ms -> root clause pass
+-- op9 webkit
+p3-fold-pill-fine webkit 1440-fine-light: sample interval 10.00 ms (200 rows) | op60 0.17 at summary f27, shortest fade 74.7 ms | op60 0.18 at summary f130, shortest fade 75.2 ms | root --dock-expand-t: 200 rows, largest 60 Hz move 0.091 at 284 ms, travels 0.02-0.98 204.3, 204.7 ms -> root clause pass
+p9-tiers-fine webkit 1440-fine-light: sample interval 10.00 ms (199 rows) | op60 0.17 at summary f28, shortest fade 74.8 ms | op60 0.18 at summary f129, shortest fade 74.1 ms | root --dock-expand-t: 199 rows, largest 60 Hz move 0.096 at 1261 ms, travels 0.02-0.98 204.2, 204.5 ms -> root clause pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json           webkit   rows  200  interval median 10 p90 12 max 17 ms  load 2.39,2.68  counts
+p9-tiers-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  199  interval median 10 p90 12 max 14 ms  load 2.68,2.54  counts
+clock10: 2 cells, 0 void
+== done 2026-12-09 09:56:15

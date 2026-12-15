@@ -1,0 +1,34 @@
+== m11m-g14p-ru198-1386 [tip] webkit release-11-0-2.config.ts webkit release-11-0-2.spec.ts:1386  2026-12-09 09:29:21 load { 2.48 2.84 3.13 }
+plant up on 5594 (0 min)
+
+Running 2 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-11-0-2.spec.ts:1386:5 › radius · every dock seat's corner is half its block size, at 1440 (8.8s)
+  ✓  2 [webkit] › tests-visual/release-11-0-2.spec.ts:1386:5 › radius · every dock seat's corner is half its block size, at 390 (8.8s)
+
+
+  1) [webkit] › tests-visual/release-11-0-2.spec.ts:1386:5 › radius · every dock seat's corner is half its block size, at 1440 
+
+    Error: trigger: the unpainted corner area
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 68.67258771281655
+    Received:    66.93500000000003
+
+      1425 |         for (const [kind, cell] of Object.entries(cells)) {
+      1426 |             expect(cell.span, `${kind} paints a plate`).toBeGreaterThan(12);
+    > 1427 |             expect(cell.measured, `${kind}: the unpainted corner area`).toBeGreaterThanOrEqual(cell.expected * 0.8);
+           |                                                                         ^
+      1428 |         }
+      1429 |     });
+      1430 | }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts:1427:73
+
+    Error Context: .pw-out/release-11-0-2-radius-·-ev-2f393-half-its-block-size-at-1440-webkit/error-context.md
+
+  1 failed
+    [webkit] › tests-visual/release-11-0-2.spec.ts:1386:5 › radius · every dock seat's corner is half its block size, at 1440 
+  1 passed (18.4s)
+rc=1 2026-12-09 09:29:46 | m11m-g14p-ru198-1386.tip.webkit#1 start load 2 (guard 1390e7bc6e) counts
+tree clean: 699 src files equal 51be9b238

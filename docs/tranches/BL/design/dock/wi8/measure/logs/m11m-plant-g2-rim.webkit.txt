@@ -1,0 +1,13 @@
+== g2-rim [webkit] page demo 2026-12-09 11:24:52 (load { 13.50 10.86 11.97 })
+OK   g2-rim
+-- webkit 11:24:52 (load { 13.50 10.86 11.97 })
+{"cell":"1440-fine-light","rows":"p3-fold-rim-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":124,"firstChange":240,"lastChange":1653,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+p3-fold-rim-fine | chromium | 1440-fine-light | curve 0.01 | held 0 | rim {"dev":72,"fill":"Infinity..-Infinity%"} | whole {"row":138,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: rim 72.00 px off the plate's edge
+p3-fold-rim-fine | webkit | 1440-fine-light | curve 0.01 | held 0 | rim {"dev":72,"fill":"Infinity..-Infinity%"} | whole {"row":75,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: rim 72.00 px off the plate's edge
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-rim-fine.wi8.webkit.1440-fine-light.rows.json            webkit   rows  124  interval median 17 p90 18 max 24 ms  load 13.5,14.34  VOID (over 12 ms)
+clock10: 1 cells, 1 void
+== done 2026-12-09 11:25:01

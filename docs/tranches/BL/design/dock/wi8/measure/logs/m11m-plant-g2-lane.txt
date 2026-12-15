@@ -1,0 +1,41 @@
+== g2-lane [chromium] page demo 2026-12-09 03:40:54 (load { 5.43 6.39 7.14 })
+OK   g2-lane
+applied g2-lane - G-2 (inside the plate): every lane corner rounded, as before (re-anchored: the lane is cut from Pd, S2)
+build rc=0
+reverted g2-lane
+tree clean: 699 src files equal 51be9b238
+-- chromium 03:40:59 (load { 5.16 6.32 7.10 })
+{"cell":"1440-fine-light","rows":"p9-persist-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":240,"firstChange":246.8,"lastChange":1432.5,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":618,"firstChange":228.8,"lastChange":4265.5,"screencast":null,"consoleErrors":0}
+m11m-plant-g2-lane w-persist light chromium: 28 frames, t 1.0000 0.9503 0.8378 0.7014 0.5645 0.4395 0.3323 0.2443 0.1747 0.1213 0.0815 0.0526 ...
+chromium rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+p3-region-fine.wi8.chromium.1440-fine-light.rows.json: 6 travels, RED
+  travel 1 frame 2 (row 30): layers: inner none | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 3 (row 31): layers: inner none | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 4 (row 32): layers: inner none | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 2 frame 2 (row 138): layers: inner none
+  travel 2 frame 3 (row 139): layers: inner none
+  travel 2 frame 4 (row 140): layers: inner none
+  travel 3 frame 2 (row 230): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 3 frame 3 (row 231): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 3 frame 4 (row 232): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 4 frame 2 (row 318): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 28, bl 28 ROUNDS
+  travel 4 frame 3 (row 319): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 28, bl 28 ROUNDS
+  travel 4 frame 4 (row 320): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 28, bl 28 ROUNDS
+  travel 5 frame 2 (row 437): layers: inner none
+  travel 5 frame 3 (row 438): layers: inner none
+  travel 5 frame 4 (row 439): layers: inner none
+  travel 6 frame 2 (row 527): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 6 frame 3 (row 528): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 6 frame 4 (row 529): layers: inner tr 28, br 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+p9-persist-fine.wi8.chromium.1440-fine-light.rows.json: 2 travels, RED
+  travel 1 frame 2 (row 30): persistent: inner tr 28, br 28 ROUNDS | layers: inner tl 28, bl 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 3 (row 31): persistent: inner tr 28, br 28 ROUNDS | layers: inner tl 28, bl 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 4 (row 32): persistent: inner tr 28, br 28 ROUNDS | layers: inner tl 28, bl 28 ROUNDS | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 2 frame 2 (row 135): persistent: inner tr 28, br 28 ROUNDS | layers: inner tl 28, tr 28, br 28, bl 28 ROUNDS | pend: inner tl 28, bl 28 ROUNDS
+  travel 2 frame 3 (row 136): persistent: inner tr 28, br 28 ROUNDS | layers: inner tl 28, tr 28, br 28, bl 28 ROUNDS | pend: inner tl 28, bl 28 ROUNDS
+  travel 2 frame 4 (row 137): persistent: inner tr 28, br 28 ROUNDS | layers: inner tl 28, tr 28, br 28, bl 28 ROUNDS | pend: inner tl 28, bl 28 ROUNDS
+lane10: 2 files, 2 RED
+== done 2026-12-09 03:41:21

@@ -1,0 +1,51 @@
+== ru209-nohold [webkit] page demo 2026-12-09 11:35:46 (load { 8.15 12.18 12.80 })
+OK   ru209-nohold
+-- webkit 11:35:46 (load { 8.15 12.18 12.80 })
+{"cell":"1440-fine-light","rows":"p3-swap-color-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":88,"firstChange":68,"lastChange":1050,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-swap-return-15.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":57,"firstChange":72,"lastChange":423,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":215,"firstChange":220,"lastChange":3166,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":285,"firstChange":206,"lastChange":4321,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 4.55/4.51 | f30-f65 267ms | L 74px first 1.5% max 7.4% last 0.08px; R 74px first 1.5% max 7.4% last 0.08px | op60 0.25 | out 0px | first row: summary leaving 1.08 px | FAIL: a region's clip is off its lane in 46 region-rows, up to 48.02 px (pend closed with a 48.0 px lane f46); leaving face summary moves 1.08 px in the first row (plate 1.10 px)
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 4.55/4.51 | f137-f172 267ms | L 25px first 1.4% max 6.7% last 0.03px; R 25px first 1.4% max 6.7% last 0.03px | op60 0 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 4.55/4.51 | f229-f264 267ms | L 25px first 1.3% max 7% last 0.03px; R 25px first 1.3% max 7% last 0.03px | op60 0 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 4.55/4.51 | f321-f357 269ms | L 74px first 1.4% max 6.8% last 0.03px; R 74px first 1.4% max 6.8% last 0.03px | op60 0.23 | out 0px | first row: full leaving 0.99 px | FAIL: leaving face full moves 0.99 px in the first row (plate 1.00 px)
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 4.55/4.51 | f439-f475 267ms | L 23px first 0.6% max 7.7% last 0.03px; R 23px first 0.5% max 7.7% last 0.03px | op60 0 | out 0px | first row: summary stays, 0.010 px off the plate's step | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 4.55/4.51 | f530-f565 270ms | L 23px first 1.3% max 7.2% last 0.02px; R 23px first 1.3% max 7.2% last 0.01px | op60 0 | out 0px | first row: summary stays, 0.010 px off the plate's step | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.67/7.37 | f13-f29 265ms | L 74px first 3.6% max 14% last 0.28px; R 74px first 3.6% max 14% last 0.28px | op60 0.26 | out 0px | first row: summary leaving 2.68 px | FAIL: a region's clip is off its lane in 22 region-rows, up to 48.02 px (pend closed with a 48.0 px lane f20); leaving face summary moves 2.68 px in the first row (plate 2.69 px)
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.67/7.37 | f64-f80 267ms | L 25px first 5.2% max 13.5% last 0.08px; R 25px first 5.2% max 13.5% last 0.08px | op60 0 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.67/7.37 | f105-f121 266ms | L 25px first 4.6% max 14% last 0.08px; R 25px first 4.6% max 14% last 0.08px | op60 0 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.67/7.37 | f147-f163 267ms | L 74px first 5.1% max 14% last 0.23px; R 74px first 5.1% max 14% last 0.24px | op60 0.25 | out 0px | first row: full leaving 3.81 px | FAIL: leaving face full moves 3.81 px in the first row (plate 3.81 px)
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.67/7.37 | f201-f217 265ms | L 23px first 4.1% max 14.1% last 0.08px; R 23px first 4.2% max 14% last 0.08px | op60 0 | out 0px | first row: summary stays, 0.010 px off the plate's step | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.67/7.37 | f243-f259 266ms | L 23px first 4.6% max 14.7% last 0.08px; R 23px first 4.7% max 14.7% last 0.08px | op60 0 | out 0px | first row: summary stays, 0.000 px off the plate's step | pass
+p3-seatset-fine | wi8 | chromium | 1440-fine-light | load 4.42/4.55 | f27-f62 268ms | L 72px first 1% max 7.8% last 0.09px; R 72px first 1% max 7.8% last 0.1px | op60 0.26 | out 0px | first row: summary leaving 0.69 px | FAIL: leaving face summary moves 0.69 px in the first row (plate 0.71 px)
+p3-seatset-fine | wi8 | chromium | 1440-fine-light | load 4.42/4.55 | f134-f169 265ms | L 24px first 1.9% max 7.5% last 0.03px; R 24px first 1.9% max 7.5% last 0.03px | op60 0.19 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-seatset-fine | wi8 | chromium | 1440-fine-light | load 4.42/4.55 | f252-f285 266ms | L 24px first 1.7% max 8.3% last 0.03px; R 24px first 1.8% max 8.3% last 0.03px | op60 0.25 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-seatset-fine | wi8 | chromium | 1440-fine-light | load 4.42/4.55 | f342-f377 262ms | L 24px first 1% max 6.9% last 0.05px; R 24px first 1% max 7% last 0.04px | op60 0.25 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-seatset-fine | wi8 | webkit | 1440-fine-light | load 7.9/7.67 | f13-f30 279ms | L 72px first 2.7% max 13.6% last 0.05px; R 72px first 2.7% max 13.6% last 0.04px | op60 0.25 | out 0px | first row: summary leaving 1.96 px | FAIL: leaving face summary moves 1.96 px in the first row (plate 1.97 px)
+p3-seatset-fine | wi8 | webkit | 1440-fine-light | load 7.9/7.67 | f77-f93 266ms | L 24px first 4.6% max 13.9% last 0.08px; R 24px first 4.6% max 13.8% last 0.08px | op60 0.2 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-seatset-fine | wi8 | webkit | 1440-fine-light | load 7.9/7.67 | f120-f136 267ms | L 24px first 5.2% max 14.8% last 0.08px; R 24px first 5.2% max 14.8% last 0.08px | op60 0.22 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-seatset-fine | wi8 | webkit | 1440-fine-light | load 7.9/7.67 | f162-f178 267ms | L 24px first 5.2% max 13.2% last 0.08px; R 24px first 5.2% max 13.2% last 0.08px | op60 0.24 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-swap-color-fine | wi8 | chromium | 1440-fine-light | load 4.37/4.42 | f8-f42 267ms | L 14px first 2.9% max 7.9% last 0.02px; R 14px first 2.9% max 7.9% last 0.01px | op60 0.23 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-color-fine | wi8 | chromium | 1440-fine-light | load 4.37/4.42 | f98-f132 262ms | L 14px first 1.1% max 6.9% last 0.03px; R 14px first 1.1% max 7% last 0.03px | op60 0.23 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-swap-color-fine | wi8 | webkit | 1440-fine-light | load 8.15/8.15 | f4-f20 264ms | L 14px first 6.4% max 13.8% last 0.05px; R 14px first 6.4% max 13.9% last 0.04px | op60 0.24 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-swap-color-fine | wi8 | webkit | 1440-fine-light | load 8.15/8.15 | f46-f62 266ms | L 14px first 4.7% max 14% last 0.03px; R 14px first 4.6% max 13.9% last 0.03px | op60 0.25 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-swap-return-15 | wi8 | chromium | 1440-fine-light | load 4.42/4.42 | f6-f53 351ms | T 6px first 1.4% max 6.6% last 0.02px; B 6px first 1.3% max 6.8% last 0.01px | op60 0.21 | out 0px | first row: full stays, 0.000 px off the plate's step | FAIL: pill corner off half the cross extent in 4 rows (worst 4.09 px)
+p3-swap-return-15 | wi8 | webkit | 1440-fine-light | load 7.9/7.9 | f4-f26 367ms | T 4.7px first 4.7% max 10.5% last 0.02px; B 4.7px first 4.6% max 10.6% last 0.01px | op60 0.19 | out 0px | first row: full stays, 0.000 px off the plate's step | FAIL: pill corner off half the cross extent in 2 rows (worst 2.70 px)
+p3-region-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [0 glyph readings] | carriage held 0.00 GREEN over 6 windows
+p3-region-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [0 glyph readings] | carriage held 0.00 GREEN over 6 windows
+p3-seatset-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1279 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [584 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-swap-color-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [0 glyph readings] | carriage held 0.00 GREEN over 2 windows
+p3-swap-color-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [0 glyph readings] | carriage held 0.00 GREEN over 2 windows
+p3-swap-return-15.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [0 glyph readings] | carriage held 0.00 GREEN over 1 windows
+p3-swap-return-15.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [0 glyph readings] | carriage held 0.00 GREEN over 1 windows
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-region-fine.wi8.webkit.1440-fine-light.rows.json              webkit   rows  285  interval median 17 p90 18 max 19 ms  load 7.67,7.37  VOID (over 12 ms)
+p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  215  interval median 17 p90 17 max 21 ms  load 7.9,7.67  VOID (over 12 ms)
+p3-swap-color-fine.wi8.webkit.1440-fine-light.rows.json          webkit   rows   88  interval median 17 p90 18 max 19 ms  load 8.15,8.15  VOID (over 12 ms)
+p3-swap-return-15.wi8.webkit.1440-fine-light.rows.json           webkit   rows   57  interval median 17 p90 17 max 20 ms  load 7.9,7.9  VOID (over 12 ms)
+clock10: 4 cells, 4 void
+== done 2026-12-09 11:36:09

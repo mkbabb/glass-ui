@@ -1,0 +1,538 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "tests-visual/playwright.config.ts",
+      "ro-loop.spec.ts",
+      "--project=chromium-headless-new",
+      "--project=coarse-touch",
+      "--workers=1",
+      "--retries=0",
+      "--reporter=list,json",
+      "--output=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/playwright.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5199",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/",
+      "url": "http://127.0.0.1:5594",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "ro-loop.spec.ts",
+      "file": "ro-loop.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop",
+          "file": "ro-loop.spec.ts",
+          "line": 56,
+          "column": 6,
+          "specs": [
+            {
+              "title": "out-and-back: 1440 -> 390, ~230 ms -> 1440",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4186,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T07:36:06.726Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "737c18602f8461db99d0-d4d01e78b9c720ebf74a",
+              "file": "ro-loop.spec.ts",
+              "line": 59,
+              "column": 5
+            },
+            {
+              "title": "back-and-out: 390 -> 1440, ~230 ms -> 390",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4108,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T07:36:11.009Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "737c18602f8461db99d0-e794eb22e57248bec6e7",
+              "file": "ro-loop.spec.ts",
+              "line": 67,
+              "column": 5
+            },
+            {
+              "title": "unfold: the crossing pair while a hover unfold runs",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 9441,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 33\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 33\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts:88:46",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts",
+                          "column": 46,
+                          "line": 88
+                        },
+                        "snippet": "  86 |         await page.waitForTimeout(60);\n  87 |         await cross(page, NARROW, WIDE);\n> 88 |         expect(await errorsOf(page, errors)).toEqual([]);\n     |                                              ^\n  89 |     });\n  90 |\n  91 |     test(\"fold: the crossing pair while the idle fold runs\", async ({ page }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts",
+                            "column": 46,
+                            "line": 88
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 33\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  86 |         await page.waitForTimeout(60);\n  87 |         await cross(page, NARROW, WIDE);\n> 88 |         expect(await errorsOf(page, errors)).toEqual([]);\n     |                                              ^\n  89 |     });\n  90 |\n  91 |     test(\"fold: the crossing pair while the idle fold runs\", async ({ page }) => {\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts:88:46"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T07:36:15.120Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out/ro-loop-ro-loop-·-a-breakp-0103a-r-while-a-hover-unfold-runs-chromium-headless-new/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts",
+                        "column": 46,
+                        "line": 88
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "737c18602f8461db99d0-9ec9f9db289a02cd16b9",
+              "file": "ro-loop.spec.ts",
+              "line": 75,
+              "column": 5
+            },
+            {
+              "title": "fold: the crossing pair while the idle fold runs",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 8952,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 33\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 33\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts:99:46",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts",
+                          "column": 46,
+                          "line": 99
+                        },
+                        "snippet": "   97 |         await page.waitForTimeout(60);\n   98 |         await cross(page, NARROW, WIDE);\n>  99 |         expect(await errorsOf(page, errors)).toEqual([]);\n      |                                              ^\n  100 |     });\n  101 | });\n  102 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts",
+                            "column": 46,
+                            "line": 99
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 33\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   97 |         await page.waitForTimeout(60);\n   98 |         await cross(page, NARROW, WIDE);\n>  99 |         expect(await errorsOf(page, errors)).toEqual([]);\n      |                                              ^\n  100 |     });\n  101 | });\n  102 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts:99:46"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T07:36:24.788Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out/ro-loop-ro-loop-·-a-breakp-f9e63-ir-while-the-idle-fold-runs-chromium-headless-new/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts",
+                        "column": 46,
+                        "line": 99
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "737c18602f8461db99d0-01e5c257973320ee8bae",
+              "file": "ro-loop.spec.ts",
+              "line": 91,
+              "column": 5
+            },
+            {
+              "title": "out-and-back: 1440 -> 390, ~230 ms -> 1440",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4163,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T07:36:34.045Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "737c18602f8461db99d0-e2f9e59bed69568f925a",
+              "file": "ro-loop.spec.ts",
+              "line": 59,
+              "column": 5
+            },
+            {
+              "title": "back-and-out: 390 -> 1440, ~230 ms -> 390",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4113,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T07:36:38.291Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "737c18602f8461db99d0-316633e4d4704a788021",
+              "file": "ro-loop.spec.ts",
+              "line": 67,
+              "column": 5
+            },
+            {
+              "title": "unfold: the crossing pair while a hover unfold runs",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 9781,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 43\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 43\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts:88:46",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts",
+                          "column": 46,
+                          "line": 88
+                        },
+                        "snippet": "  86 |         await page.waitForTimeout(60);\n  87 |         await cross(page, NARROW, WIDE);\n> 88 |         expect(await errorsOf(page, errors)).toEqual([]);\n     |                                              ^\n  89 |     });\n  90 |\n  91 |     test(\"fold: the crossing pair while the idle fold runs\", async ({ page }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts",
+                            "column": 46,
+                            "line": 88
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 43\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  86 |         await page.waitForTimeout(60);\n  87 |         await cross(page, NARROW, WIDE);\n> 88 |         expect(await errorsOf(page, errors)).toEqual([]);\n     |                                              ^\n  89 |     });\n  90 |\n  91 |     test(\"fold: the crossing pair while the idle fold runs\", async ({ page }) => {\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts:88:46"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T07:36:42.409Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out/ro-loop-ro-loop-·-a-breakp-0103a-r-while-a-hover-unfold-runs-coarse-touch/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts",
+                        "column": 46,
+                        "line": 88
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "737c18602f8461db99d0-7a49ba23c04070cae7ee",
+              "file": "ro-loop.spec.ts",
+              "line": 75,
+              "column": 5
+            },
+            {
+              "title": "fold: the crossing pair while the idle fold runs",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 8943,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts:99:46",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts",
+                          "column": 46,
+                          "line": 99
+                        },
+                        "snippet": "   97 |         await page.waitForTimeout(60);\n   98 |         await cross(page, NARROW, WIDE);\n>  99 |         expect(await errorsOf(page, errors)).toEqual([]);\n      |                                              ^\n  100 |     });\n  101 | });\n  102 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts",
+                            "column": 46,
+                            "line": 99
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"window error: ResizeObserver loop completed with undelivered notifications.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   97 |         await page.waitForTimeout(60);\n   98 |         await cross(page, NARROW, WIDE);\n>  99 |         expect(await errorsOf(page, errors)).toEqual([]);\n      |                                              ^\n  100 |     });\n  101 | });\n  102 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts:99:46"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T07:36:52.418Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out/ro-loop-ro-loop-·-a-breakp-f9e63-ir-while-the-idle-fold-runs-coarse-touch/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/ro-loop.spec.ts",
+                        "column": 46,
+                        "line": 99
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "737c18602f8461db99d0-094c1b545e163739c99c",
+              "file": "ro-loop.spec.ts",
+              "line": 91,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T07:36:06.494Z",
+    "duration": 54979.727,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

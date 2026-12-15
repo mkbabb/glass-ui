@@ -1,0 +1,33 @@
+== ru213-cross [webkit] page demo 2026-12-14 15:07:21 (load { 18.04 19.41 15.06 })
+OK   ru213-cross
+applied ru213-cross - RU-213 plant: the corner back on the tokens alone (a one-line pill's capsule of its measured cross out)
+build rc=0
+reverted ru213-cross
+tree clean: 699 src files equal 51be9b238
+-- webkit 15:07:28 (load { 17.64 19.30 15.05 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797038113 slope=22.0/s inuse=6802032 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+w-tallrow [open] plate 344.94x64 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 32 | outline at the tip's 0, at the sentence's 0 | want 32 (a capsule of 64)
+w-tall [open] plate 255.06x108 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 54 | outline at the tip's 0, at the sentence's 0 | want the one-row corner
+w-xf:assets [open] plate 100.72x82.44 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 41.22 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-xf:layers [open] plate 99.28x117.94 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 58.97 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-xf:type [open] plate 86x64.69 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 32.34 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-xf:media [open] plate 96.38x100.19 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 50.09 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-cockpit [open] plate 156x52 | row 44 from capsule box button.dock-icon-button + 2 x 4 = cross 52 -> corner 26 px (used 26) | one row | tip 26px used 26, half its cross 26 | outline at the tip's 0, at the sentence's 0 | want the cockpit plate's one-row corner
+w-speedtest [open] plate 324.3x64.39 | row 24 from capsule box span.wi8-st-pill[w-speedtest-pill] + 2 x 8 = cross 40 -> corner 20 px (used 20) | taller than one row | tip 0px used 0, half its cross 32.2 | outline at the tip's 0, at the sentence's 0 | want the default row, a px corner (not 0)
+webkit rc=143
+:336 input layer: ERROR Error: page.waitForSelector: Target page, context or browser has been closed
+Call log:
+[2m  - waiting for locator('.glass-dock') to be visible[22m
+[2m    - locator resolved to 2 elements. Proceedin
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browser.newContext: Target page, context or browser has been closed
+    at async file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m10/corner10.mjs:146:21 {
+  log: []
+}
+
+Node.js v26.0.0
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-14 15:07:55

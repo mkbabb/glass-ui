@@ -1,0 +1,56 @@
+== m11m-g14p-ru214-2pct [ru214-2pct] chromium release-11-1-1.config.ts chromium-phone,chromium-desktop release-11-1-1-reduce.spec.ts:443  2026-12-09 03:03:31 load { 7.02 6.40 5.94 }
+plant up on 5594 (10 min)
+applied ru214-2pct - RU-214 plant: the press layer at 2 % under reduced motion
+
+Running 2 tests using 1 worker
+
+  ✘  1 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:443:1 › press · a pressed control shows its press by colour, not by size, under reduced motion (14.1s)
+  ✘  2 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:443:1 › press · a pressed control shows its press by colour, not by size, under reduced motion (9.5s)
+
+
+  1) [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:443:1 › press · a pressed control shows its press by colour, not by size, under reduced motion 
+
+    Error: the tab seat's press is painted: a quarter of its crop changes colour {"Button":{"rest":88.53,"active":15,"scales":["1"],"transforms":["none"],"widths":[88.53],"fill":["oklab(0.673443 0.0210928 0.0746619 / 0.244) none","oklab(0.497904 0.0170229 0.0560246 / 0.44056) none"],"painted":0.754},"icon seat":{"rest":44,"active":18,"scales":["1"],"transforms":["none"],"widths":[44],"fill":["rgba(0, 0, 0, 0) none","oklab(0 0 0 / 0.065) linear-gradient(oklab(0 0 0 / 0.02), oklab(0 0 0 / 0.02))"],"painted":0.653},"tab seat":{"rest":47.69,"active":18,"scales":["1"],"transforms":["none"],"widths":[47.69],"fill":["rgba(0, 0, 0, 0) none","oklab(0 0 0 / 0.065) linear-gradient(oklab(0 0 0 / 0.02), oklab(0 0 0 / 0.02))"],"painted":0.208},"pressable Card":{"rest":73.73,"active":17,"scales":["1"],"transforms":["none"],"widths":[73.73],"fill":["color(srgb 0.20397 0.148263 0.0829736 / 0.14) linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))","color(srgb 0.20397 0.148263 0.0829736 / 0.14) linear-gradient(oklch(0.216128 0.00625756 55.9827 / 0.1), oklch(0.216128 0.00625756 55.9827 / 0.1))"],"painted":0.828},"SortableList handle":{"rest":44,"active":18,"scales":["none","1"],"transforms":["none"],"widths":[44],"fill":["rgba(0, 0, 0, 0) none","oklch(0.216128 0.00625756 55.9827 / 0.12) none"],"painted":0.749},"menu row":{"rest":102,"active":19,"scales":["1"],"transforms":["none"],"widths":[102],"fill":["rgba(0, 0, 0, 0) none","color(srgb 0.20397 0.148263 0.0829736 / 0.14) none"],"painted":0.832},"Dialog close plate":{"rest":44,"active":20,"scales":["none","1"],"transforms":["none"],"widths":[44],"fill":["rgba(0, 0, 0, 0) none","oklab(0.216128 0.00350075 0.00518669 / 0.12) none"],"painted":0.652}}
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.25
+    Received:    0.208
+
+      476 |         expect(Math.max(...r.widths.map((w) => Math.abs(w - r.rest))), `the ${name} keeps its width ${at}`).toBeLessThanOrEqual(0.5);
+      477 |         expect(r.fill[1], `the ${name}'s fill steps while it is held ${at}`).not.toBe(r.fill[0]);
+    > 478 |         expect(r.painted, `the ${name}'s press is painted: a quarter of its crop changes colour ${at}`).toBeGreaterThanOrEqual(0.25);
+          |                                                                                                         ^
+      479 |     }
+      480 | });
+      481 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-1-1-reduce.spec.ts:478:105
+
+    Error Context: .pw-out/release-11-1-1-reduce-pres-c2d8b-y-size-under-reduced-motion-chromium-phone/error-context.md
+
+  2) [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:443:1 › press · a pressed control shows its press by colour, not by size, under reduced motion 
+
+    Error: the icon seat's press is painted: a quarter of its crop changes colour {"Button":{"rest":69.41,"active":39,"scales":["1"],"transforms":["none"],"widths":[69.41],"fill":["oklab(0.537124 0.0179322 0.0601887 / 0.37336) none","oklab(0.497904 0.0170229 0.0560246 / 0.44056) none"],"painted":0.738},"icon seat":{"rest":40,"active":40,"scales":["1"],"transforms":["none"],"widths":[40],"fill":["oklab(0 0 0 / 0.065) none","oklab(0 0 0 / 0.065) linear-gradient(oklab(0 0 0 / 0.02), oklab(0 0 0 / 0.02))"],"painted":0},"tab seat":{"rest":51.75,"active":41,"scales":["1"],"transforms":["none"],"widths":[51.75],"fill":["oklab(0 0 0 / 0.065) none","oklab(0 0 0 / 0.065) linear-gradient(oklab(0 0 0 / 0.02), oklab(0 0 0 / 0.02))"],"painted":0.001},"pressable Card":{"rest":78.91,"active":40,"scales":["1"],"transforms":["none"],"widths":[78.91],"fill":["color(srgb 0.20397 0.148263 0.0829736 / 0.14) linear-gradient(oklch(0.216128 0.00625756 55.9827 / 0.05), oklch(0.216128 0.00625756 55.9827 / 0.05))","color(srgb 0.20397 0.148263 0.0829736 / 0.14) linear-gradient(oklch(0.216128 0.00625756 55.9827 / 0.1), oklch(0.216128 0.00625756 55.9827 / 0.1))"],"painted":0.847},"SortableList handle":{"rest":32,"active":41,"scales":["none","1"],"transforms":["none"],"widths":[32],"fill":["rgba(0, 0, 0, 0) none","oklch(0.216128 0.00625756 55.9827 / 0.12) none"],"painted":0.608},"menu row":{"rest":102,"active":39,"scales":["1"],"transforms":["none"],"widths":[102],"fill":["color(srgb 0.20397 0.148263 0.0829736 / 0.1) none","color(srgb 0.20397 0.148263 0.0829736 / 0.14) none"],"painted":0.443},"Dialog close plate":{"rest":44,"active":40,"scales":["1"],"transforms":["none"],"widths":[44],"fill":["oklab(0.216128 0.00350075 0.00518669 / 0.05) none","oklab(0.216128 0.00350075 0.00518669 / 0.12) none"],"painted":0.658}}
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.25
+    Received:    0
+
+      476 |         expect(Math.max(...r.widths.map((w) => Math.abs(w - r.rest))), `the ${name} keeps its width ${at}`).toBeLessThanOrEqual(0.5);
+      477 |         expect(r.fill[1], `the ${name}'s fill steps while it is held ${at}`).not.toBe(r.fill[0]);
+    > 478 |         expect(r.painted, `the ${name}'s press is painted: a quarter of its crop changes colour ${at}`).toBeGreaterThanOrEqual(0.25);
+          |                                                                                                         ^
+      479 |     }
+      480 | });
+      481 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-1-1-reduce.spec.ts:478:105
+
+    Error Context: .pw-out/release-11-1-1-reduce-pres-c2d8b-y-size-under-reduced-motion-chromium-desktop/error-context.md
+
+  2 failed
+    [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:443:1 › press · a pressed control shows its press by colour, not by size, under reduced motion 
+    [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:443:1 › press · a pressed control shows its press by colour, not by size, under reduced motion 
+rc=1 2026-12-09 03:04:00 | m11m-g14p-ru214-2pct.ru214-2pct.chromium#1 start load 7 (guard c9d5cee831) counts
+reverted ru214-2pct
+tree clean: 699 src files equal 51be9b238

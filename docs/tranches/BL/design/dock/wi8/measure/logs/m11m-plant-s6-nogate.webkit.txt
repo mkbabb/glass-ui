@@ -1,0 +1,13 @@
+== s6-nogate [webkit] page demo 2026-12-09 09:47:55 (load { 3.64 3.87 3.75 })
+OK   s6-nogate
+-- webkit 09:47:55 (load { 3.64 3.87 3.75 })
+{"cell":"1440-fine-light","rows":"p9-press-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":590,"firstChange":214,"lastChange":6010,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+FAIL p9-press-fine.wi8.chromium.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 601 to the lift; largest box change 217.00 px (dock row 767 (press-home)); folded rows 9 (first 292 ms after its press); per press read 0.01, search 0.00, library 0.01, marks 0.01, settings 0.01, home 217.00
+FAIL p9-press-fine.wi8.webkit.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 442 to the lift; largest box change 217.00 px (dock row 564 (press-home)); folded rows 6 (first 294 ms after its press); per press read 0.01, search 0.01, library 0.00, marks 0.01, settings 0.00, home 217.00
+-- the WebKit row clock (RU-196: printed, judged by class)
+p9-press-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  590  interval median 10 p90 11 max 14 ms  load 3.64,3.83  counts
+clock10: 1 cells, 0 void
+== done 2026-12-09 09:48:08

@@ -1,0 +1,40 @@
+== films-held [chromium] page demo 2026-12-09 04:56:47 (load { 3.39 4.82 6.71 })
+OK   films-held
+applied films-held - RU-193 plant (hard cell 1, the second): the dock's box held at its open width until landing (10.1.2's)
+build rc=0
+reverted films-held
+tree clean: 699 src files equal 51be9b238
+-- chromium 04:56:52 (load { 3.44 4.81 6.70 })
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid=w-films]') to be visible[22m
+
+    at load (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m11/cells11.mjs:141:70)
+    at async file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m11/cells11.mjs:507:17 {
+  log: [ "  - waiting for locator('[data-testid=w-films]') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.0.0
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid=w-films]') to be visible[22m
+
+    at load (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m11/cells11.mjs:141:70)
+    at async file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m11/cells11.mjs:507:17 {
+  log: [ "  - waiting for locator('[data-testid=w-films]') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.0.0
+chromium rc=1
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-09 04:57:58

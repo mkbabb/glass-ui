@@ -1,0 +1,65 @@
+m11/hbuild/hbuild11.sh: line 6: $2: unbound variable
+m11/hbuild/hbuild11.sh: line 6: $2: unbound variable
+m11/hbuild/hbuild11.sh: line 6: $2: unbound variable
+-- m11m chromium d1-545
+Error: Timed out waiting 120000ms from config.webServer.
+-- m11m chromium k3-1228
+Error: Timed out waiting 120000ms from config.webServer.
+-- m11m chromium edge-493
+Error: Timed out waiting 120000ms from config.webServer.
+-- m11m chromium d1-545
+  ✘  1 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:545:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (2.6s)
+  ✘  2 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:545:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (2.4s)
+  ✘  3 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:545:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (2.4s)
+  ✘  4 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:545:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (2.4s)
+    Error: the swipe dispatched a press with no click
+    expect(received).toEqual(expected) // deep equality
+    + Received  + 0
+    Error: the swipe dispatched a press with no click
+    expect(received).toEqual(expected) // deep equality
+    + Received  + 0
+    Error: the swipe dispatched a press with no click
+    expect(received).toEqual(expected) // deep equality
+    + Received  + 0
+    Error: the swipe dispatched a press with no click
+    expect(received).toEqual(expected) // deep equality
+    + Received  + 0
+  4 failed
+-- m11m chromium k3-1228
+  ✓  1 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1228:5 › critique 5, coarse phone › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (1.9s)
+  ✓  2 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1228:5 › critique 5, coarse phone › k3 at 306, unsized tab glyphs: a capped dock whose seats all show holds the fit law and rests round (1.4s)
+  ✓  3 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1228:5 › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (1.9s)
+  ✓  4 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1228:5 › k3 at 306, unsized tab glyphs: a capped dock whose seats all show holds the fit law and rests round (1.9s)
+  ✓  5 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1228:5 › critique 5, coarse phone › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (1.9s)
+  ✓  6 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1228:5 › critique 5, coarse phone › k3 at 306, unsized tab glyphs: a capped dock whose seats all show holds the fit law and rests round (1.5s)
+  ✓  7 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1228:5 › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (1.9s)
+  ✓  8 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:1228:5 › k3 at 306, unsized tab glyphs: a capped dock whose seats all show holds the fit law and rests round (1.5s)
+  8 passed (14.8s)
+-- m11m chromium edge-493
+  ✘  1 [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:493:1 › edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge (824ms)
+  ✘  2 [coarse-touch] › tests-visual/release-11-0-2.spec.ts:493:1 › edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge (819ms)
+    Error: literal, static dock, t = 0: 28.00002,24.999996000000003,23.0000055,0.08 against 200,0,0,0.5
+    expect(received).toBeLessThan(expected)
+    Received:   171.99998
+    Error: literal, static dock, t = 0: 28.00002,24.999996000000003,23.0000055,0.08 against 200,0,0,0.5
+    expect(received).toBeLessThan(expected)
+    Received:   171.99998
+  2 failed
+-- m11m webkit d1-545
+  2 skipped
+-- m11m webkit k3-1228
+  ✓  1 [webkit] › tests-visual/release-10-1-5.spec.ts:1228:5 › critique 5, coarse phone › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (2.2s)
+  ✓  2 [webkit] › tests-visual/release-10-1-5.spec.ts:1228:5 › critique 5, coarse phone › k3 at 306, unsized tab glyphs: a capped dock whose seats all show holds the fit law and rests round (1.6s)
+  ✓  3 [webkit] › tests-visual/release-10-1-5.spec.ts:1228:5 › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (2.0s)
+  ✓  4 [webkit] › tests-visual/release-10-1-5.spec.ts:1228:5 › k3 at 306, unsized tab glyphs: a capped dock whose seats all show holds the fit law and rests round (2.0s)
+  4 passed (8.3s)
+-- m11m webkit edge-493
+  ✘  1 [webkit] › tests-visual/release-11-0-2.spec.ts:493:1 › edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge (1.1s)
+  ✘  2 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:493:1 › edge · a host's --glass-border-floating colours the folded edge and a held or static dock's edge (1.1s)
+    Error: literal, static dock, t = 0: 28.00002,24.999945,22.99998,0.08 against 200,0,0,0.5
+    expect(received).toBeLessThan(expected)
+    Received:   171.99998
+    Error: literal, static dock, t = 0: 28.00002,24.999945,22.99998,0.08 against 200,0,0,0.5
+    expect(received).toBeLessThan(expected)
+    Received:   171.99998
+  2 failed

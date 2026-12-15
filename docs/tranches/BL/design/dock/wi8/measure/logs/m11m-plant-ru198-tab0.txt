@@ -1,0 +1,14 @@
+== ru198-tab0 [chromium] page demo 2026-12-09 04:52:01 (load { 3.76 6.38 7.85 })
+OK   ru198-tab0
+applied ru198-tab0 - RU-198 plant: the tab's icon-to-label gap at 0
+build rc=0
+reverted ru198-tab0
+tree clean: 699 src files equal 51be9b238
+-- chromium 04:52:06 (load { 3.78 6.34 7.82 })
+o427 w-seat: largest width change 0.00 px (none) over 5 choices -> pass
+o427 w-trigr: largest width change 0.00 px (none) over 6 choices; marks past their seat 0 of 3 -> pass
+o427 w-ha: largest width change 4.00 px (w-ha-home after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+o427 w-ha&chev=ha: largest width change 32.60 px (w-ha-rooms after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+chromium rc=0
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-09 04:52:39

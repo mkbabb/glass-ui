@@ -1,0 +1,21 @@
+== tip-ru210-nodip [webkit] page demo 2026-12-14 15:05:36 (load { 27.94 20.01 14.64 })
+-- webkit 15:05:36 (load { 27.94 20.01 14.64 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797038113 slope=22.0/s inuse=6802032 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light-rm","rows":"p3-seatset-rm.wi8.webkit.1440-fine-light-rm.rows.json","strips":[],"frames":145,"firstChange":230,"lastChange":1980,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":212,"firstChange":218,"lastChange":3113,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+p3-seatset-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1279 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [585 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-rm.wi8.chromium.1440-fine-light-rm | ink overlap 14.00 RED (seat#0 fill over seat#1 glyph, row 244) [1162 glyph readings]
+p3-seatset-rm.wi8.webkit.1440-fine-light-rm | ink overlap 14.00 RED (seat#0 fill over seat#1 glyph, row 112) [540 glyph readings]
+p3-seatset-fine | chromium | 1440-fine-light | curve 0.01 | held 0 | overlap 2.61 | ghost {"rows":40,"hidden":0} | join {"step":0.25,"cuts":0,"fades":"in 183ms out 85ms"} | whole {"row":464,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 2.61 px (seat#3 over seat#4 row 266)
+p3-seatset-fine | webkit | 1440-fine-light | curve 0.02 | held 0 | overlap 2.52 | ghost {"rows":20,"hidden":0} | join {"step":0.26,"cuts":0,"fades":"in 183ms out 98ms"} | whole {"row":211,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 2.52 px (seat#0 over seat#1 row 163)
+p3-seatset-rm | chromium | 1440-fine-light-rm | curve 0 | held 0 | overlap 16 | ghost {"rows":48,"hidden":0} | join {"step":0.21,"cuts":0,"fades":"in 105ms out 101ms"} | whole {"row":310,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 16.00 px (seat#3 over seat#4 row 176)
+p3-seatset-rm | webkit | 1440-fine-light-rm | curve 0 | held 0 | overlap 16 | ghost {"rows":27,"hidden":0} | join {"step":0.18,"cuts":0,"fades":"in 101ms out 106ms"} | whole {"row":144,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 16.00 px (seat#3 over seat#4 row 80)
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  212  interval median 17 p90 18 max 23 ms  load 27.56,25.75  VOID (over 12 ms)
+p3-seatset-rm.wi8.webkit.1440-fine-light-rm.rows.json            webkit   rows  145  interval median 17 p90 18 max 35 ms  load 27.87,27.56  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-14 15:05:56

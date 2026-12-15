@@ -1,0 +1,22 @@
+== tip-ru213-cross [webkit] page demo 2026-12-14 15:06:24 (load { 27.65 20.89 15.26 })
+-- webkit 15:06:24 (load { 27.65 20.89 15.26 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797038113 slope=22.0/s inuse=6802032 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+w-tallrow [open] plate 344.94x64 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 32px used 32, half its cross 32 | outline at the tip's 0, at the sentence's 0 | want 32 (a capsule of 64)
+w-tall [open] plate 255.06x108 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 28px used 28, half its cross 54 | outline at the tip's 0, at the sentence's 0 | want the one-row corner
+w-xf:assets [open] plate 100.72x82.44 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 41.220001px used 41.22, half its cross 41.22 | outline at the tip's 3.02 FAIL span.px-1.text-micro.text-muted-foreground, at the sentence's 0 | want 28, the token row
+w-xf:layers [open] plate 99.28x117.94 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 58.970001px used 49.64, half its cross 58.97 | outline at the tip's 6.49 FAIL span.px-1.text-micro.text-muted-foreground, at the sentence's 0 | want 28, the token row
+w-xf:type [open] plate 86x64.69 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 32.345001px used 32.34, half its cross 32.34 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-xf:media [open] plate 96.38x100.19 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 50.095001px used 48.19, half its cross 50.09 | outline at the tip's 5.89 FAIL span.px-1.text-micro.text-muted-foreground, at the sentence's 0 | want 28, the token row
+w-cockpit [open] plate 156x52 | row 44 from capsule box button.dock-icon-button + 2 x 4 = cross 52 -> corner 26 px (used 26) | one row | tip 26px used 26, half its cross 26 | outline at the tip's 0, at the sentence's 0 | want the cockpit plate's one-row corner
+w-speedtest [open] plate 324.3x64.39 | row 24 from capsule box span.wi8-st-pill[w-speedtest-pill] + 2 x 8 = cross 40 -> corner 20 px (used 20) | taller than one row | tip 32.195px used 32.2, half its cross 32.2 | outline at the tip's 0, at the sentence's 0 | want the default row, a px corner (not 0)
+:336 input layer: ERROR TimeoutError: page.waitForSelector: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('.glass-dock') to be visible[22m
+[2m    - locator resolved to 2 elements. Proceeding with the firs
+:849 cockpit S8: ERROR TimeoutError: page.waitForSelector: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('.glass-dock') to be visible[22m
+[2m    - locator resolved to 2 elements. Proceeding with the firs
+webkit rc=0
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-14 15:07:21

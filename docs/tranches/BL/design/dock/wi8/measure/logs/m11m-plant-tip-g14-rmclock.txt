@@ -1,0 +1,11 @@
+== tip-g14-rmclock [chromium] page demo 2026-12-09 04:43:31 (load { 7.88 9.03 9.03 })
+ ✓ tests/components/custom/dock/GlassDock.motion-parity.test.ts > GlassDock isTransitioning — spring-settle source > a stray transitionend is INERT — only the spring's own settle clears the flag 28ms
+ ✓ tests/components/custom/dock/GlassDock.motion-parity.test.ts > GlassDock isTransitioning — spring-settle source > rapid A→B→A never stale-clears: the flag stays true across the chain, false at settle 8ms
+ ✓ tests/components/custom/dock/GlassDock.motion-parity.test.ts > GlassDock isTransitioning — spring-settle source > an exact-origin reversal does not fabricate a busy window 5ms
+ ✓ tests/components/custom/dock/GlassDock.motion-parity.test.ts > GlassDock isTransitioning — spring-settle source > reverses from the live plate position without reseating its expandedness 7ms
+ ✓ tests/components/custom/dock/GlassDock.motion-parity.test.ts > GlassDock isTransitioning — spring-settle source > settles an active morph immediately when reduced motion becomes preferred 3ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+unit rc=0
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-09 04:43:36

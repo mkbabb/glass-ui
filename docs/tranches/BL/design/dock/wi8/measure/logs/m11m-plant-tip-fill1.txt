@@ -1,0 +1,12 @@
+== tip-fill1 [chromium] page demo 2026-12-09 03:42:20 (load { 4.71 5.86 6.86 })
+-- chromium 03:42:21 (load { 4.71 5.86 6.86 })
+{"cell":"1440-fine-light","rows":"p10-curword-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":258,"firstChange":375.2,"lastChange":1426.2,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p6-words-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":255,"firstChange":378.6,"lastChange":1437.6,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+p10-curword-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1548 glyph readings] | carriage held 0.10 GREEN over 2 windows
+p6-words-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1511 glyph readings] | carriage held 0.33 GREEN over 2 windows
+p10-curword-fine | chromium | 1440-fine-light | curve 0 | held 115.91 | overlap 230.55 | whole {"row":257,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":352.3,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 115.91 px in the window's first row (seat#1 row 150); two seats overlap by 230.55 px (seat#1 over seat#3 row 83)
+p6-words-fine | chromium | 1440-fine-light | curve 0 | held 93.32 | whole {"row":254,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":343.6,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 93.32 px in the window's first row (seat#1 row 151)
+== done 2026-12-09 03:42:32

@@ -1,0 +1,19 @@
+== tip-g10-rm [chromium] page demo 2026-12-09 03:55:12 (load { 9.32 8.38 7.64 })
+-- chromium 03:55:12 (load { 9.32 8.38 7.64 })
+{"cell":"1440-fine-light-rm","rows":"p3-fold-pill-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":173,"firstChange":248.8,"lastChange":887,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-swap-xf-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":238,"firstChange":78.4,"lastChange":1300.4,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-swap-layers-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":266,"firstChange":233.8,"lastChange":1497.1,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+-- judge8 chromium
+p3-fold-pill-rm | wi8 | chromium | 1440-fine-light-rm | load 9.21/9.21 | f32-f33 8ms | L 72px first 100% max 100% last 72px; R 72px first 100% max 100% last 72px | op60 0.08 | out 0px | first row: summary stays, 72.000 px off the plate's step | pass
+p3-fold-pill-rm | wi8 | chromium | 1440-fine-light-rm | load 9.21/9.21 | f104-f105 8ms | L 72px first 100% max 100% last 72px; R 72px first 100% max 100% last 72px | op60 0.08 | out 0px | first row: full stays, 72.000 px off the plate's step | pass
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 8.95/8.95 | f29-f30 7ms | L 99.5px first 100% max 100% last 99.53px; R 99.5px first 100% max 100% last 99.53px; T 26px first 100% max 100% last 26px; B 26px first 100% max 100% last 26px | op60 0.1 | out 0px | first row: summary stays, 99.530 px off the plate's step | pass
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 8.95/8.95 | f98-f99 15ms | L 6.1px first 100% max 100% last 6.09px; R 6.1px first 100% max 100% last 6.08px | op60 0.08 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 8.95/8.95 | f169-f184 110ms | L 5.4px first 5.4% max 5.4% last 5.4px; R 5.4px first 5.4% max 5.4% last 5.39px | op60 0.17 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 9.21/8.95 | f6-f20 113ms | T 17.8px first 100% max 100% last 17.75px; B 17.8px first 100% max 100% last 17.75px | op60 0.17 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 9.21/8.95 | f74-f89 111ms | L 6.6px first 100% max 100% last 6.64px; R 6.6px first 100% max 100% last 6.64px; T 26.6px first 100% max 100% last 26.62px; B 26.6px first 100% max 100% last 26.63px | op60 0.16 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 9.21/8.95 | f143-f169 199ms | L 7.4px first 70.5% max 70.5% last 2.17px; R 7.4px first 70.5% max 70.5% last 2.17px; T 17.8px first 66.7% max 66.7% last 8.88px; B 17.8px first 66.7% max 66.7% last 8.87px | op60 0.17 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+-- judge8 webkit
+== done 2026-12-09 03:55:28

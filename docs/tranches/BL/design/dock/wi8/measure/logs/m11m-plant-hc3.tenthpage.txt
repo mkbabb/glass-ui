@@ -1,0 +1,34 @@
+== hc3 [chromium] page demo 2026-12-09 04:37:38 (load { 9.45 10.42 9.26 })
+OK   hc3
+applied hc3 - RU-194/RU-218 plant (hard cell 3): the stale-box read removed (S3's readStale and sync's stale read)
+build rc=0
+reverted hc3
+tree clean: 699 src files equal 51be9b238
+-- chromium 04:37:46 (load { 9.70 10.44 9.28 })
+{"cell":"1440-fine-light","rows":"p10-edge-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":242,"firstChange":253.6,"lastChange":1415,"screencast":null,"consoleErrors":0}
+{"cell":"390-fine-light","rows":"p10-edge-390.wi8.chromium.390-fine-light.rows.json","strips":[],"frames":230,"firstChange":183.4,"lastChange":1354.9,"screencast":null,"consoleErrors":0}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid=w-toolbar]') to be visible[22m
+
+    at load (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m11/cells11.mjs:141:70)
+    at async file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m11/cells11.mjs:431:17 {
+  log: [
+    "  - waiting for locator('[data-testid=w-toolbar]') to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.0.0
+chromium rc=1
+tree clean: 699 src files equal 51be9b238
+-- judge
+p10-edge-390 chromium 390-fine-light r23-r70: fixed edge first row 0 px, largest 0 px at r23 -> pass | r22 t174 root 0.0+56.0 plate 0.0+56.0 (rest) | r23 t182 root 0.0+223.0 plate 0.0+56.0 | r24 t190 root 0.0+223.0 plate 0.0+58.2 | r25 t197 root 0.0+223.0 plate 0.0+62.4 | r26 t204 root 0.0+223.0 plate 0.0+69.7
+p10-edge-390 chromium 390-fine-light r127-r174: fixed edge first row 0 px, largest 0 px at r127 -> pass | r126 t972 root 0.0+223.0 plate 0.0+223.0 (rest) | r127 t980 root 0.0+56.0 plate 0.0+223.0 | r128 t989 root 0.0+56.0 plate 0.0+220.3 | r129 t999 root 0.0+56.0 plate 0.0+212.5 | r130 t1004 root 0.0+56.0 plate 0.0+206.8
+p10-edge-fine chromium 1440-fine-light r34-r82: fixed edge first row 0 px, largest 0 px at r34 -> pass | r33 t246 root 477.6+56.0 plate 477.6+56.0 (rest) | r34 t253 root 477.6+223.0 plate 477.6+56.0 | r35 t262 root 477.6+223.0 plate 477.6+58.8 | r36 t270 root 477.6+223.0 plate 477.6+64.7 | r37 t278 root 477.6+223.0 plate 477.6+72.8
+p10-edge-fine chromium 1440-fine-light r138-r186: fixed edge first row 0 px, largest 0 px at r138 -> pass | r137 t1032 root 477.6+223.0 plate 477.6+223.0 (rest) | r138 t1040 root 477.6+56.0 plate 477.6+223.0 | r139 t1046 root 477.6+56.0 plate 477.6+221.7 | r140 t1054 root 477.6+56.0 plate 477.6+217.3 | r141 t1061 root 477.6+56.0 plate 477.6+210.8
+== done 2026-12-09 04:38:30

@@ -59,6 +59,11 @@ if __name__ == "__main__":
             if not os.path.exists(spec): print("not on master:", fi); continue
             cfgm = c if os.path.exists(os.path.join(M, "tests-visual", c)) else "playwright.config.ts"
             titles = sorted({x["title"] for x in xs}); projs = sorted({x["project"] for x in xs})
+            # 2026-12-14 resume: ask only for the projects master's config defines (v11.2.2's configs have no
+            # webkit-touch; asking for it failed the whole WebKit leg on 12-09). A project master lacks stays "not on master".
+            ctext = open(os.path.join(M, "tests-visual", cfgm)).read()
+            projs = [p for p in projs if re.search(r"name:\s*['\"]" + re.escape(p) + r"['\"]", ctext)]
+            if not projs: print("no project master defines:", e, fi); continue
             rx = "|".join(re.escape(t) for t in titles)
             jo = os.path.join(OUT, f"{k:02d}-{e}-{fi.replace('/', '_')}.json")
             if os.path.exists(jo) and os.path.getsize(jo) > 0: print("read", jo); continue
@@ -67,7 +72,7 @@ if __name__ == "__main__":
                    *[f"--project={p}" for p in projs], "--workers=1", "--retries=0", "--reporter=list,json", f"--output={M}/.pw-out"]
             env = {**os.environ, "GLASS_UI_DEMO_PORT": "5595", "PLAYWRIGHT_JSON_OUTPUT_NAME": jo, "RO_LOOP_WEBKIT": "1"}
             with open(jo[:-5] + ".log", "w") as lg:
-                lg.write(f"== master (v11.2.0) {e} {cfgm} {fi} {projs} load {os.getloadavg()[0]:.1f}\n"); lg.flush()
+                lg.write(f"== master (v11.2.2) {e} {cfgm} {fi} {projs} load {os.getloadavg()[0]:.1f}\n"); lg.flush()
                 r = subprocess.run(cmd, cwd=M, env=env, stdout=lg, stderr=subprocess.STDOUT)
             print(e, fi, "rc", r.returncode)
             if r.returncode == 75: sys.exit(75)

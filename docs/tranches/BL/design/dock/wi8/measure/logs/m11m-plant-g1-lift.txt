@@ -1,0 +1,20 @@
+== g1-lift [chromium] page demo 2026-12-09 03:37:38 (load { 4.81 7.47 7.65 })
+OK   g1-lift
+applied g1-lift - G-1 (f): the linger scheduled in the touch pointerup, before the tap's focus
+ ✓ tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (the tap's FocusEvent on the seat) 13ms
+ ✓ tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (no event) 2ms
+ Test Files  1 passed (1)
+      Tests  2 passed | 20 skipped (22)
+unit rc=0
+reverted g1-lift
+applied g1-lift - G-1 (f): the linger scheduled in the touch pointerup, before the tap's focus
+build rc=0
+reverted g1-lift
+tree clean: 699 src files equal 51be9b238
+-- chromium 03:37:49 (load { 4.69 7.36 7.60 })
+{"finger":{"how":"CDP touchStart/touchEnd","opened":true,"foldedWhileHeld":false,"lifted":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true},"foldAfterLiftMs":null,"end":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true},"events":[[731,"pointerdown","touch"],[731,"pointerup","touch"],[731,"touchend",""],[731,"focusin",""],[731,"click","touch"],[1643,"pointerdown","touch"],[10648,"pointerup","touch"],[10648,"touchend",""],[10649,"focusin",""],[10649,"click","touch"]],"tDown":1641,"tUp":10647}}
+{"tapseat":{"foldAfterSeatTapMs":null,"end":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true}}}
+{"c390":{"g":{"opened":true,"pinned":false,"foldAfterTapMs":6009},"hOutside":{"opened":true,"foldAfterTapOutsideMs":5.5}}}
+chromium rc=0
+tree clean: 699 src files equal 51be9b238
+== done 2026-12-09 03:38:49

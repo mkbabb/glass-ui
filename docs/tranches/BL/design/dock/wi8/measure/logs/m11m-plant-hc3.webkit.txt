@@ -1,0 +1,23 @@
+== hc3 [webkit] page demo 2026-12-09 11:22:51 (load { 8.93 9.85 11.87 })
+OK   hc3
+-- webkit 11:22:51 (load { 8.93 9.85 11.87 })
+{"cell":"1440-fine-light","rows":"p10-edge-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":110,"firstChange":232,"lastChange":1416,"screencast":null,"consoleErrors":0}
+{"cell":"390-fine-light","rows":"p10-edge-390.wi8.webkit.390-fine-light.rows.json","strips":[],"frames":108,"firstChange":164,"lastChange":1364,"screencast":null,"consoleErrors":0}
+toolbar folded: 40 height steps, the plate's bottom off the root's by at most 0 px; forced layouts: Chromium's (not traced in this engine) -> pass
+toolbar open: 40 height steps, the plate's bottom off the root's by at most 0 px; forced layouts: Chromium's (not traced in this engine) -> pass
+webkit rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+p10-edge-390 chromium 390-fine-light r23-r71: fixed edge first row 0 px, largest 0 px at r23 -> pass | r22 t172 root 0.0+56.0 plate 0.0+56.0 (rest) | r23 t180 root 0.0+223.0 plate 0.0+56.0 | r24 t189 root 0.0+223.0 plate 0.0+58.5 | r25 t195 root 0.0+223.0 plate 0.0+63.3 | r26 t203 root 0.0+223.0 plate 0.0+71.2
+p10-edge-390 chromium 390-fine-light r127-r175: fixed edge first row 0 px, largest 0 px at r127 -> pass | r126 t963 root 0.0+223.0 plate 0.0+223.0 (rest) | r127 t968 root 0.0+56.0 plate 0.0+223.0 | r128 t975 root 0.0+56.0 plate 0.0+221.4 | r129 t984 root 0.0+56.0 plate 0.0+215.6 | r130 t992 root 0.0+56.0 plate 0.0+207.8
+p10-edge-390 webkit 390-fine-light r10-r32: fixed edge first row 0 px, largest 0 px at r10 -> pass | r9 t144 root 0.0+56.0 plate 0.0+56.0 (rest) | r10 t164 root 0.0+223.0 plate 0.0+56.0 | r11 t178 root 0.0+223.0 plate 0.0+62.0 | r12 t194 root 0.0+223.0 plate 0.0+78.8 | r13 t211 root 0.0+223.0 plate 0.0+101.7
+p10-edge-390 webkit 390-fine-light r59-r81: fixed edge first row 0 px, largest 0 px at r59 -> pass | r58 t961 root 0.0+223.0 plate 0.0+223.0 (rest) | r59 t978 root 0.0+56.0 plate 0.0+223.0 | r60 t995 root 0.0+56.0 plate 0.0+214.4 | r61 t1011 root 0.0+56.0 plate 0.0+196.3 | r62 t1028 root 0.0+56.0 plate 0.0+173.1
+p10-edge-fine chromium 1440-fine-light r33-r82: fixed edge first row 0 px, largest 0 px at r33 -> pass | r32 t242 root 477.6+56.0 plate 477.6+56.0 (rest) | r33 t249 root 477.6+223.0 plate 477.6+56.0 | r34 t258 root 477.6+223.0 plate 477.6+58.4 | r35 t265 root 477.6+223.0 plate 477.6+63.3 | r36 t274 root 477.6+223.0 plate 477.6+72.9
+p10-edge-fine chromium 1440-fine-light r137-r186: fixed edge first row 0 px, largest 0 px at r137 -> pass | r136 t1020 root 477.6+223.0 plate 477.6+223.0 (rest) | r137 t1028 root 477.6+56.0 plate 477.6+223.0 | r138 t1036 root 477.6+56.0 plate 477.6+220.8 | r139 t1041 root 477.6+56.0 plate 477.6+217.8 | r140 t1050 root 477.6+56.0 plate 477.6+210.0
+p10-edge-fine webkit 1440-fine-light r14-r36: fixed edge first row 0 px, largest 0 px at r14 -> pass | r13 t213 root 477.8+56.0 plate 477.8+56.0 (rest) | r14 t232 root 477.8+223.0 plate 477.8+56.0 | r15 t246 root 477.8+223.0 plate 477.8+62.0 | r16 t262 root 477.8+223.0 plate 477.8+78.8 | r17 t280 root 477.8+223.0 plate 477.8+103.1
+p10-edge-fine webkit 1440-fine-light r62-r84: fixed edge first row 0 px, largest 0 px at r62 -> pass | r61 t1013 root 477.8+223.0 plate 477.8+223.0 (rest) | r62 t1030 root 477.8+56.0 plate 477.8+223.0 | r63 t1046 root 477.8+56.0 plate 477.8+215.3 | r64 t1063 root 477.8+56.0 plate 477.8+196.3 | r65 t1080 root 477.8+56.0 plate 477.8+173.1
+-- the WebKit row clock (RU-196: printed, judged by class)
+p10-edge-390.wi8.webkit.390-fine-light.rows.json                 webkit   rows  108  interval median 17 p90 18 max 23 ms  load 9.73,9.73  VOID (over 12 ms)
+p10-edge-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  110  interval median 17 p90 18 max 20 ms  load 8.93,9.73  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-09 11:23:10

@@ -1,0 +1,13 @@
+== g2-touch [chromium] page demo 2026-12-09 04:40:06 (load { 9.09 10.08 9.32 })
+OK   g2-touch
+applied g2-touch - G-2 (no folded face under touch): the rule removed (re-anchored on restsOpen)
+build rc=0
+reverted g2-touch
+tree clean: 699 src files equal 51be9b238
+-- chromium 04:40:12 (load { 8.84 10.01 9.30 })
+{"cell":"390-coarse-light","rows":"p3-fold-transport-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":122,"firstChange":79.3,"lastChange":516,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+p3-fold-transport-coarse | chromium | 390-coarse-light | curve 0 | held 0 | touch true | restsOpen false | FAIL: keyframes's transport is folded under touch (glass-dock horizontal shape-pill collapsed)
+== done 2026-12-09 04:40:20

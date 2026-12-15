@@ -1,0 +1,33 @@
+== g2-curve [webkit] page demo 2026-12-09 09:42:50 (load { 3.66 4.16 3.75 })
+OK   g2-curve
+-- webkit 09:42:50 (load { 3.66 4.16 3.75 })
+{"cell":"1440-fine-light","rows":"p9-tall-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":178,"firstChange":235,"lastChange":1419,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-dark","rows":"p9-tall-dark.wi8.webkit.1440-fine-dark.rows.json","strips":[],"frames":179,"firstChange":234,"lastChange":1419,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-swap-layers-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":255,"firstChange":217,"lastChange":2105,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-fold-flow-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":178,"firstChange":248,"lastChange":1418,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 699 src files equal 51be9b238
+-- judge
+p3-fold-flow-fine | chromium | 1440-fine-light | curve 11.05 | held 0 | FAIL: content 11.05 px outside the plate's curve (kid#0 row 82 (rest))
+p3-fold-flow-fine | webkit | 1440-fine-light | curve 11.05 | held 0 | FAIL: content 11.05 px outside the plate's curve (kid#0 row 59 (rest))
+p3-swap-layers-fine | chromium | 1440-fine-light | curve 11.05 | held 0 | FAIL: content 11.05 px outside the plate's curve (kid#0 row 79 (rest))
+p3-swap-layers-fine | webkit | 1440-fine-light | curve 11.05 | held 0 | FAIL: content 11.05 px outside the plate's curve (kid#0 row 57 (rest))
+p9-tall-dark | chromium | 1440-fine-dark | curve 11.05 | held 0 | FAIL: content 11.05 px outside the plate's curve (kid#0 row 78 (rest))
+p9-tall-dark | webkit | 1440-fine-dark | curve 11.05 | held 0 | FAIL: content 11.05 px outside the plate's curve (kid#0 row 60 (rest))
+p9-tall-fine | chromium | 1440-fine-light | curve 11.05 | held 0 | FAIL: content 11.05 px outside the plate's curve (kid#0 row 80 (rest))
+p9-tall-fine | webkit | 1440-fine-light | curve 11.05 | held 0 | FAIL: content 11.05 px outside the plate's curve (kid#0 row 59 (rest))
+p3-fold-flow-fine chromium 1440-fine-light: folded {"w":56,"h":56,"computed":"stadium","used":28,"halfCross":28,"short":0} open {"w":137.72,"h":108,"computed":"stadium","used":54,"halfCross":54,"short":0} taller than one row: open corner 54 px, half its cross 54 px, half one row 28 px
+p3-fold-flow-fine webkit 1440-fine-light: folded {"w":56,"h":56,"computed":"stadium","used":28,"halfCross":28,"short":0} open {"w":137.72,"h":108,"computed":"stadium","used":54,"halfCross":54,"short":0} taller than one row: open corner 54 px, half its cross 54 px, half one row 28 px
+p3-swap-layers-fine chromium 1440-fine-light: folded {"w":56,"h":56,"computed":"stadium","used":28,"halfCross":28,"short":0} open {"w":267.23,"h":108,"computed":"stadium","used":54,"halfCross":54,"short":0} taller than one row: open corner 54 px, half its cross 54 px, half one row 28 px
+p3-swap-layers-fine webkit 1440-fine-light: folded {"w":56,"h":56,"computed":"stadium","used":28,"halfCross":28,"short":0} open {"w":267.23,"h":108,"computed":"stadium","used":54,"halfCross":54,"short":0} taller than one row: open corner 54 px, half its cross 54 px, half one row 28 px
+p9-tall-dark chromium 1440-fine-dark: folded {"w":56,"h":56,"computed":"stadium","used":28,"halfCross":28,"short":0} open {"w":255.06,"h":108,"computed":"stadium","used":54,"halfCross":54,"short":0} taller than one row: open corner 54 px, half its cross 54 px, half one row 28 px
+p9-tall-dark webkit 1440-fine-dark: folded {"w":56,"h":56,"computed":"stadium","used":28,"halfCross":28,"short":0} open {"w":255.06,"h":108,"computed":"stadium","used":54,"halfCross":54,"short":0} taller than one row: open corner 54 px, half its cross 54 px, half one row 28 px
+p9-tall-fine chromium 1440-fine-light: folded {"w":56,"h":56,"computed":"stadium","used":28,"halfCross":28,"short":0} open {"w":255.06,"h":108,"computed":"stadium","used":54,"halfCross":54,"short":0} taller than one row: open corner 54 px, half its cross 54 px, half one row 28 px
+p9-tall-fine webkit 1440-fine-light: folded {"w":56,"h":56,"computed":"stadium","used":28,"halfCross":28,"short":0} open {"w":255.06,"h":108,"computed":"stadium","used":54,"halfCross":54,"short":0} taller than one row: open corner 54 px, half its cross 54 px, half one row 28 px
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-flow-fine.wi8.webkit.1440-fine-light.rows.json           webkit   rows  178  interval median 10 p90 12 max 25 ms  load 3.25,3.31  counts
+p3-swap-layers-fine.wi8.webkit.1440-fine-light.rows.json         webkit   rows  255  interval median 10 p90 12 max 18 ms  load 3.45,3.25  counts
+p9-tall-dark.wi8.webkit.1440-fine-dark.rows.json                 webkit   rows  179  interval median 10 p90 11 max 15 ms  load 3.45,3.45  counts
+p9-tall-fine.wi8.webkit.1440-fine-light.rows.json                webkit   rows  178  interval median 10 p90 11 max 17 ms  load 3.66,3.66  counts
+clock10: 4 cells, 0 void
+== done 2026-12-09 09:43:10
