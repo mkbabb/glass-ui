@@ -498,3 +498,12 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - **About 14:58, all three seats failed again on the weekly limit:** "You've hit your weekly limit · resets Dec 17 at 7pm (America/New_York) · out of usage credits". The seats had run about five minutes.
   - **The owner, again: "Continue. Re-deploy all workflows."** BM-3 resumed at 15:01 (`wdp5m5eus`). It was still writing at 15:02, so the other two followed at 15:02: BM-5 (`wmepjotq0`) and the eleventh pass (`w06x9j1yx`). If the limit still holds, each fails within minutes, and every run resumes by its id after Dec 17 at 19:00.
   - Free disk read 64 GB at 15:01 and DISK-LOW is clear. The zone read 14.1M, ARMED.
+
+## 2026-12-15: resumed after the reboot
+
+- **The 12-14 runs ended at about 15:07,** when that session ended. The weekly limit's notice of 12-14 read "resets Dec 17 at 7pm". The machine has since rebooted: up 22:57 at 14:05 on 12-15, the zone at 10,726 elements and not armed, free disk 61 GB with DISK-LOW clear.
+- **14:05, the owner: "Continue. Re-deploy all workflows."** All three runs resumed from their run ids, and their seats started at 14:05:38 to 39 with no limit text:
+  - the eleventh dock pass (`w9q3mvd79`), at measure-11, with a new measure-11 line: the reboot, rebuild the build from `51be9b238`, a disk refusal is a wait;
+  - BM-3 (`w8clqc6hv`);
+  - BM-5 (`wv5ugmazq`).
+  If the weekly limit still holds, each fails within minutes and resumes by its id after Dec 17 at 19:00.
