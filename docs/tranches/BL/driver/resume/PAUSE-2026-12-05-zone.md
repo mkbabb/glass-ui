@@ -534,3 +534,4 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - BM-1 (`bm-1-toggle.js`, `wf_683280a0-9e9`, folder `BM/build/bm-1/`), the toggle's new face and the theme's one crossfade, landing with the dock-redesign minor.
   - **A fault found while generating:** the eleventh driver's "start from" line had read MEASURE-11 and verify-11, not MEASURE-10 and verify-10, because a global replace caught it. The twelfth's generator shields that line.
 - Glass holds 6: the twelfth pass, BM-1, BM-3, BM-5, BM-6 and the carousel rows (the owner's "full boar").
+- **18:40 on 2026-12-15, DISK-LOW set again** at 38 GB, relayed by the hassio-config session. Glass had nothing finished to clear: six live lanes' trees, about 0.3 GB, and the twelfth pass's worktree at 1.3 GB, all in use. Free space read 45 GB at 18:49. The runs wait on the flag.
