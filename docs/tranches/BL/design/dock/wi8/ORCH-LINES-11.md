@@ -12,3 +12,11 @@ RULINGS-11.md, "Asked of the orchestrator", after fold 11's two rounds:
 7. **The names bound is "fewer than 80"** (ORCH-LINES-10 item 1). The rulings driver's law line is aligned to it from the twelfth rulings on.
 
 The twelfth pass runs now from RULINGS-11's final order (`driver/dock-pass-12.js`).
+
+## Added 18:55 on 2026-12-15: the owner's order of 15:35 on shape and hover (atlas's item 95)
+
+8. **The owner's order of 2026-12-15 15:35**, relayed by the sci-report session from atlas's item 95, verbatim: "glass ui elelemtns need to be refined dramatically, items should not be so rounded; hovers suck and need to be snappier, less in your way; pills not fully rounded; the serach bar and control bar should be better […] our filters should be refined, we should have presets AND sliders for each option […] better scroll animations (bi-directional)". He also asked for WCAG AA colour on every dashboard.
+   - **It supersedes** the 2026-11-14 rule that every dock is a full stadium, the "Rounded, always" premise, and this pass's BIND line "a one-row dock is a full capsule".
+   - **For the twelfth pass:** build no new stadium or full-capsule corner work. S4's line sentence and question 25's one-row corner are held. The dock's corner becomes a finite corner by role. atlas's plan draws 6 px for a control or seat and 10 px for a surface or dock; glass rules the steps in its owner-95 lane (`design/owner-95-1215/`), and S4 builds to that ruling when it lands.
+   - Until then, S4 changes no corner, and the measure judges no corner as a capsule; a corner gate is printed "held for the owner's 12-15 order".
+   - Hover rows (snappier, less in the way) and the run's flush ends are untouched.

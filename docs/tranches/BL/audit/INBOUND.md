@@ -644,3 +644,18 @@ The owner, 21:25, with a crop of the invitation's dock, verbatim: "the dock caro
 - **The answer to ORCH-LINES-11 item 5.** tracker.wedding.babb.dev is still served after the wedding (200 at 17:06; Pages deployment 57944115, a direct upload of Dec 11, so it carries no commit). Its live bundle fills the dock's `#search` slot and drives a component of the shape `useDockSearch` returns, with the placeholder "Search venues, food, decor and messages". The desk can't read the source: macOS has refused ~/Documents to that session since 12-14 15:35.
 - **The live site breaks with neither answer**, since its glass-ui version is compiled in. The question matters only for a rebuild against the dock-redesign minor.
 - **Routed:** question 12 goes back to the owner with the tracker named (RULINGS-11 question 12; default: delete as ratified). At 17:07 the desk got the replacement path to pass on with the retire-or-keep question, and it is the same path the rulings give: a `DockTrigger` opening a `CommandDialog` beside the dock, ranked by `Command`'s matcher, or by the exported `fuzzyMatch` with `ignore-filter`. REMOVES names the tracker as the user of `useDockSearch` and `#search`.
+
+## 2026-12-15 18:55: the owner's order of 15:35, glass "refined dramatically" (relayed by sci-report from atlas's item 95)
+
+- **The owner, verbatim:** "glass ui elelemtns need to be refined dramatically, items should not be so rounded; hovers suck and need to be snappier, less in your way; pills not fully rounded; the serach bar and control bar should be better […] our filters should be refined, we should have presets AND sliders for each option […] better scroll animations (bi-directional) for all vizzes and items on every atlas page". He also asked for WCAG AA colour on every dashboard.
+- **atlas's relay** (read-only, `~/Programming/sci-report/atlas/docs/tranches/U/design/owner-95-1215/`):
+  - `RELAY-GLASS-95.md`: 26 rows.
+    - Shape, R-1 to R-4 and R-23 to R-26: a mark 4 px, a control 6 px, a surface 10 px, with no stadium on any control; no plate inside a plate; one shadow.
+    - Hints: the tooltip delay, `disableHoverableContent`, 12 px text, the hover dock's linger.
+    - The Slider: key and press values glide, and presets mark the track.
+    - The figure rail on `useSelectionGroup`.
+    - `data-reveal` both ways.
+    - Disclosure, surface and sheet rows.
+  - `WCAG-AA-1215.md` G-1 to G-6: the SegmentedTabs pill cues, DataTable's phone labels, the dark placeholder at 4.35:1, the `.glass-control-edge` rim at 1.33 to 1.46:1, `--border` at 1.84:1, and `--destructive` (4.47:1) and `--accent-pink` (3.80:1) as text.
+- **It supersedes** the 2026-11-14 full-stadium dock rule and the dock redesign's "Rounded, always" premise. The twelfth pass holds its corner work (ORCH-LINES-11 item 8).
+- **Routed:** to the owner-95 lane (`driver/bl-1215-owner95.js`, `design/owner-95-1215/`). It assigns a vehicle to each of the 32 rows (an 11.3.x patch, 11.4.0, the dock-redesign minor or 12.0.0) and reshapes rows where glass's source or rulings say so. atlas's session gets the table back. It asks for no answer before Friday 12-18.
