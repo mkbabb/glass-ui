@@ -369,8 +369,10 @@
            the two values this rule set already carries: engagement (hover / focus / drag)
            keeps its full headroom at every rung, and nothing is minted to say so. */
         opacity: calc(0.45 + ((0.85 - 0.45) / 2) * clamp(0, var(--detent-t), 1));
+        /* Its width rides the dock spring and holds still under Reduce Motion; its α is
+           an effect, on the effect clock, so it still fades there. */
         transition:
-            opacity var(--spring-dock-duration) var(--spring-dock),
+            opacity var(--duration-fast) var(--ease-standard),
             inline-size var(--spring-dock-duration) var(--spring-dock);
     }
 
@@ -396,12 +398,6 @@
         [data-slot="sheet-detent-handle"]:focus-visible > [data-slot="sheet-detent-grip"]
     ) {
         box-shadow: 0 0 0 3px var(--focus-ring-color);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        :where([data-slot="sheet-detent-grip"]) {
-            transition: none;
-        }
     }
 
     /* ── THE SHARED ROW ────────────────────────────────────────────────────────────────

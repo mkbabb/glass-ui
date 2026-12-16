@@ -81,6 +81,14 @@ function labelOf(source: HTMLElement | null | undefined): HTMLElement | null {
     return source?.querySelector<HTMLElement>(`[${ROUTE_LABEL_ATTR}]`) ?? null;
 }
 
+function prefersReducedMotion(): boolean {
+    return (
+        typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+}
+
 /**
  * Run a route mutation under the typed grammar.
  *
@@ -107,7 +115,11 @@ export function routeTransition(options: RouteTransitionOptions): {
 
     const named: NamedElement[] = [];
     let sourceNamed = false;
-    if (nav !== "route") {
+    // UNDER REDUCE MOTION NOTHING IS NAMED. The sheet's reduced rule holds every group at
+    // its new box, so a named window's old picture would be drawn at the destination's
+    // size while it fades. Unnamed, the window stays in the root pair, and the whole page
+    // cross-fades in place.
+    if (nav !== "route" && !prefersReducedMotion()) {
         const sourceMark = nameElement(source, ROUTE_WINDOW_NAME);
         sourceNamed = sourceMark.length > 0;
         named.push(...sourceMark);

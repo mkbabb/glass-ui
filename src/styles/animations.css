@@ -375,11 +375,13 @@
         }
     }
 
-    /* Reduced-motion carve — flatten the scale to a fade, shorten the duration. */
+    /* Reduced motion — the scale and the blur hold still, so what is left is the fade, on
+       the effect clock (150 ms under reduce). */
     @media (prefers-reduced-motion: reduce) {
         .glass-top-layer[popover],
         dialog.glass-top-layer {
             scale: none;
+            --top-layer-enter-blur: 0px;
             transition-duration: var(--duration-fast);
         }
     }

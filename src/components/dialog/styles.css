@@ -134,8 +134,8 @@
 
     /* The scrim's weight (`scrim`) changes in a fade: a host that moves it on an open modal
      * cross-fades the fill on the normal clock. The scrim's opacity is its surface's,
-     * written per frame, and is not transitioned here. Reduce Motion keeps the fade (the
-     * carve below), since it moves nothing. */
+     * written per frame, and is not transitioned here. Reduce Motion keeps the fade, on
+     * the normal clock held to 150 ms (tokens/scheme-motion.css), since it moves nothing. */
     :where([data-slot="modal-scrim"]) {
         transition: background-color var(--duration-normal) var(--ease-standard);
     }
@@ -343,14 +343,8 @@
             scale: 1;
         }
 
-        /* The scrim's cross-fade survives the reduced-motion layer's zero clock: a carve,
-           as the reveal's and the Toast's fades are. */
-        :where([data-slot="modal-scrim"]) {
-            transition-duration: var(--duration-normal) !important;
-        }
-
         /* The plate's legs keep the scrim's clock with it, whoever writes the list; the
-           floating rung's own legs take the zero clock, as they would. */
+           floating rung's own legs take their reduced clocks, as they would. */
         :where([data-slot="dialog-content"], [data-slot="sheet-content"]) {
             transition: var(--_plate-fade) !important;
         }

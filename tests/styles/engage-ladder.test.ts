@@ -55,6 +55,8 @@ const SCALES = read("src/styles/tokens/scale-paper.css");
 
 /** Strip CSS comments so prose quoting a retired clock never scores as a live one. */
 const decomment = (css: string): string => css.replace(/\/\*[\s\S]*?\*\//g, "");
+/** Where the reduced-motion block starts: the mirror is the base block before it. */
+const REDUCED_AT = REGISTERS.search(/@media \(prefers-reduced-motion: reduce\)/);
 
 /**
  * The text from `open` through the `}` that closes the first `{` at or after it — real
@@ -180,11 +182,21 @@ describe("G-ENGAGE-RUNG · mirror arm — the CSS light clocks ARE the table", (
     });
 
     it("emits exactly one pair per row and no orphan --engage-* token", () => {
-        const emitted = [...decomment(REGISTERS).matchAll(/--engage-[a-z-]+:/g)].map(
+        const emitted = [...decomment(REGISTERS.slice(0, REDUCED_AT)).matchAll(/--engage-[a-z-]+:/g)].map(
             (m) => m[0],
         );
         expect(emitted).toHaveLength(ENGAGE_ENVELOPES.length * 2);
         expect(new Set(emitted).size).toBe(emitted.length);
+    });
+
+    it("under Reduce Motion holds every clock over 150 ms to 150 ms, and no other", () => {
+        const reduced = decomment(REGISTERS.slice(REDUCED_AT));
+        const held = [...reduced.matchAll(/(--engage-[a-z-]+):\s*(\d+)ms;/g)].map((m) => [m[1], Number(m[2])]);
+        const long = ENGAGE_ENVELOPES.flatMap((row) => [
+            [`--engage-${row.role}-attack`, row.attackMs],
+            [`--engage-${row.role}-release`, row.releaseMs],
+        ]).filter(([, ms]) => (ms as number) > 150);
+        expect(held).toEqual(long.map(([name]) => [name, 150]));
     });
 
     it("the mirror REDS on drift — a hand-edited clock cannot survive", () => {

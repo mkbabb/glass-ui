@@ -70,6 +70,9 @@ describe("spring token regen", () => {
         expect(() =>
             regenerate(tokens.replace("--transition-liquid-spatial: var(--spring-", "--x: var(--y-")),
         ).toThrow(/--transition-liquid-spatial/);
+        expect(() =>
+            regenerate(tokens.replace("        --transition-liquid-spatial-duration: 0s;", "        --x: 0s;")),
+        ).toThrow(/Reduced block/);
     });
 });
 

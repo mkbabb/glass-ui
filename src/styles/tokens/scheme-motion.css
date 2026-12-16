@@ -269,6 +269,13 @@
     :root {
         --motion-weight: 0;
         --ease-cartoon-punch: var(--ease-standard);
+        /* The effect clocks: a fade or a colour change on one of these keeps running, on
+           150 ms or less. The spatial clocks are 0s (scheme-spring.css), so nothing on them
+           travels; the two below 150 ms keep their lengths. */
+        --duration-fast: 0.15s;
+        --duration-normal: 0.15s;
+        --duration-slow: 0.15s;
+        --duration-panel: 0.15s;
         /* The interactive-spatial DEFAULT loses its
            overshoot under reduce (the vestibular floor). The re-alias is homed in
            scheme-spring.css BESIDE its base `--transition-liquid-spatial: var(--spring-*)`

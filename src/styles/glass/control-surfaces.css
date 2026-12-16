@@ -109,12 +109,15 @@
         background-color: var(--control-surface-fill);
         border: 1px solid var(--control-surface-border);
         backdrop-filter: var(--control-surface-blur);
-        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+        /* Its colour legs under reduced motion (utilities/a11y-overrides.css), the edge's
+           and the lift's among them (glass/defined.css). */
         --_transition-reduced:
             --control-surface-fill var(--duration-control) var(--ease-standard),
             --control-surface-rim var(--duration-control) var(--ease-standard),
             background-color var(--duration-control) var(--ease-standard),
             color var(--duration-control) var(--ease-standard),
+            border-color var(--duration-control) var(--ease-standard),
+            box-shadow var(--duration-control) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         transition:
             --control-surface-fill var(--engage-control-engage-release)

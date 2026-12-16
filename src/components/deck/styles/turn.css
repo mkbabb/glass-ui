@@ -190,8 +190,8 @@
 
     /* ── PRM — the turn becomes a cross-fade in place ─────────────────────────
        Every slide holds its place, whatever its state, and the one that leaves keeps its
-       visibility until its fade is done. The clocks are `!important` so the reduced-motion
-       fallback, a later layer, does not zero them. */
+       visibility until its fade is done. The clocks are `!important`, so no other layered
+       rule replaces them. */
     @media (prefers-reduced-motion: reduce) {
         .deck-stage[data-register="turn"] .deck-slide[data-state] {
             --turn-x: 0px;

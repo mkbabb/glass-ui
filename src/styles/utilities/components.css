@@ -87,6 +87,12 @@
         transition-duration: var(--duration-normal);
         transition-timing-function: var(--ease-standard);
     }
+    /* Under reduced motion the lift lands at once and the shadow still fades. */
+    @media (prefers-reduced-motion: reduce) {
+        :where(.hover-lift, .hover-lift-md, .hover-lift-lg) {
+            transition-duration: 0s, var(--duration-normal);
+        }
+    }
     .hover-lift:hover:not(:disabled):not([aria-disabled='true']) {
         translate: 0 var(--lift-sm);
         box-shadow: var(--shadow-md);

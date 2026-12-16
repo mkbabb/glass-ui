@@ -325,14 +325,27 @@ export function generateArrivalDurationBlock() {
 // no-overshoot bezier; the EFFECTS legs keep their own `--ease-standard` (P1 split).
 export const INTERACTIVE_SPATIAL_SPRING = "press";
 
-// Its clock goes with it: `.motion-calm` and the PRM carve swap the curve for a bezier, and
-// swap the clock for the press row's length before its curve ran to its 0.1 % horizon, so
-// the bezier is not stretched over the spring's tail.
+// Its clock goes with it: `.motion-calm` swaps the curve for a bezier on the control clock,
+// and the reduced block sets the clock to 0s, so the press moves nothing under reduce.
 export function generateInteractiveSpatialBlock() {
     return (
         `    --transition-liquid-spatial: var(--spring-${INTERACTIVE_SPATIAL_SPRING});\n` +
         `    --transition-liquid-spatial-duration: var(--spring-${INTERACTIVE_SPATIAL_SPRING}-duration);`
     );
+}
+
+// ── Reduce Motion ───────────────────────────────────────────────────────────────────
+// Under `prefers-reduced-motion: reduce` every row's clock is 0s, so a spatial leg that rides
+// its row's own clock stops at its end state, and the interactive-spatial default's clock is
+// 0s with it. An exit, written over `-settle`, keeps the clamp's floor, 0.12 s: an exit is a
+// fade. The effect clocks are held at 150 ms in scheme-motion.css. This is the clock half of
+// the reduced-motion rule; utilities/a11y-overrides.css holds the rest.
+export function generateReducedBlock() {
+    return [
+        "        --transition-liquid-spatial: var(--ease-standard);",
+        "        --transition-liquid-spatial-duration: 0s;",
+        ...PRESETS.map((preset) => `        --spring-${preset.name}-settle: 0s;`),
+    ].join("\n");
 }
 
 // The §-number was dropped from the CSS header when scheme-motion.css's easing block
@@ -394,6 +407,13 @@ export const MIRROR_LINES_RE = /^( {9}[a-z][a-z-]*: +\([^)\n]*\)[^\n]*\n)+/m;
 // gen WRITE + the drift-check READ both anchor on. It resolves to a `--spring-*`
 // register (the interactive-spatial default is a spring alias — the gate asserts it is
 // never a bare `--ease-*` bezier).
+// The reduced block: the spatial default's pair and every row's zero clock, eight spaces in.
+export const REDUCED_LINES_RE = new RegExp(
+    `(        --transition-liquid-spatial: var\\(--ease-standard\\);\\n)` +
+        `(        --transition-liquid-spatial-duration: [^;\\n]+;\\n)` +
+        `(        --spring-(?:${NAME_ALTERNATION})-settle: 0s;\\n?)*`,
+    "m",
+);
 export const INTERACTIVE_SPATIAL_LINE_RE = new RegExp(
     `    --transition-liquid-spatial: var\\(--spring-(?:${NAME_ALTERNATION})\\);\\n?` +
         `(?:    --transition-liquid-spatial-duration: var\\(--spring-(?:${NAME_ALTERNATION})-duration\\);\\n?)?`,
@@ -443,6 +463,12 @@ export function regenerate(source) {
                 `mirror rows may have moved out of the EASING header.`,
         );
     }
+    if (!REDUCED_LINES_RE.test(source)) {
+        throw new Error(
+            `Reduced block matched nothing — the reduced-motion :root of scheme-spring.css ` +
+                `may have moved or lost its spatial default.`,
+        );
+    }
     if (!INTERACTIVE_SPATIAL_LINE_RE.test(source)) {
         throw new Error(
             `--transition-liquid-spatial line matched nothing — the interactive-spatial ` +
@@ -456,6 +482,7 @@ export function regenerate(source) {
     const arrivalDurationBlock = generateArrivalDurationBlock() + "\n";
     const mirrorBlock = generateMirrorBlock() + "\n";
     const interactiveSpatialBlock = generateInteractiveSpatialBlock() + "\n";
+    const reducedBlock = generateReducedBlock() + "\n";
     // The replacements are idempotent when the PRESETS table is unchanged — a
     // no-op rewrite is correct (the regen is also a sync-verifier), so we do NOT
     // throw on `next === source`; the match-presence checks above are the guard.
@@ -465,7 +492,8 @@ export function regenerate(source) {
         .replace(SPRING_EXIT_DURATION_LINES_RE, exitDurationBlock)
         .replace(SPRING_ARRIVAL_DURATION_LINES_RE, arrivalDurationBlock)
         .replace(SPRING_DURATION_LINES_RE, durationBlock)
-        .replace(INTERACTIVE_SPATIAL_LINE_RE, interactiveSpatialBlock);
+        .replace(INTERACTIVE_SPATIAL_LINE_RE, interactiveSpatialBlock)
+        .replace(REDUCED_LINES_RE, reducedBlock);
 }
 
 export function main() {

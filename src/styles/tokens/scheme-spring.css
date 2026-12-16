@@ -135,9 +135,8 @@
        The EFFECTS legs (color/opacity/box-shadow) KEEP the bezier `--ease-standard`
        (the spatial/effects split: a colour cross-fade on a spring reads
        as a wobble); this token is SPATIAL-only. `.motion-calm` (scheme-motion.css) is
-       the EXPLICIT opt-out (→ var(--ease-standard)); the PRM carve re-aliases it the
-       same way (no overshoot under reduce — the vestibular floor). Each swaps the clock
-       with the curve: the bezier runs the press row's 0.12 s, not the spring's horizon. */
+       the EXPLICIT opt-out (→ var(--ease-standard) on the control clock); under reduce
+       its clock is 0s (the reduced block below), so a press moves nothing. */
     --transition-liquid-spatial: var(--spring-press);
     --transition-liquid-spatial-duration: var(--spring-press-duration);
 
@@ -170,28 +169,29 @@
 }
 
 /* ═══════════════════════════════════════════════
-   Reduced-motion re-alias of the interactive-spatial default.
+   Reduce Motion: the clock half of the reduced-motion rule.
 
-   Under `prefers-reduced-motion: reduce` the base interactive scale legs
-   (`.interactive-item` / `.tap-squish`) lose their spring
-   overshoot for the flat no-overshoot `--ease-standard` bezier — the vestibular floor. The
-   springs keep their OWN `respectReducedMotion` endpoint-snap; this re-alias strips the
-   overshoot CURVE from the CSS scale legs library-wide (the same belt-and-suspenders shape
-   as `--ease-cartoon-punch`'s PRM re-alias + the `.motion-calm` opt-out).
+   Generated from `scripts/regen-spring-tokens.mjs` — DO NOT hand-edit.
+   Under `prefers-reduced-motion: reduce` every row's `-settle` is 0s, so every spatial leg on
+   its row's own clock stops at its end state, and the interactive-spatial default loses its
+   spring and its clock. An exit keeps its clamp's floor, 0.12 s, since an exit is a fade.
+   The effect clocks are held at 150 ms or less in scheme-motion.css, so a fade on them still
+   runs; utilities/a11y-overrides.css stops every non-ambient animation. Nothing here is
+   `!important`: a site's own unlayered `:root` declaration of any of these wins.
 
-   It lives here because the base default
-   `:root { --transition-liquid-spatial: var(--spring-press) }` (above) and this PRM
-   re-alias both target `:root`, so they carry EQUAL specificity — at a MATCH (reduce
-   active) the later source-order declaration wins. scheme-spring.css is imported last among
-   the token partials (tokens.css, immediately after scheme-motion.css), so a PRM re-alias
-   parked in scheme-motion.css (imported FIRST) LOSES to THIS file's base default and the
-   overshoot survives under reduce. Homing the re-alias here, AFTER the base default, makes
-   it the LAST `:root` declaration of the token — so under reduce it wins and the overshoot
-   is stripped, exactly as required. Do NOT move it back to scheme-motion.css (it would lose
-   the cascade). */
+   It lives here, after the base declarations it overrides: both target `:root` at equal
+   specificity, so the later source-order declaration wins under reduce. scheme-spring.css is
+   imported after scheme-motion.css, so a block parked in scheme-motion.css would lose to the
+   base declarations here. */
 @media (prefers-reduced-motion: reduce) {
     :root {
         --transition-liquid-spatial: var(--ease-standard);
-        --transition-liquid-spatial-duration: calc(var(--duration-control) * var(--motion-tempo));
+        --transition-liquid-spatial-duration: 0s;
+        --spring-press-settle: 0s;
+        --spring-present-settle: 0s;
+        --spring-dock-settle: 0s;
+        --spring-panel-settle: 0s;
+        --spring-bloom-settle: 0s;
+        --spring-world-settle: 0s;
     }
 }

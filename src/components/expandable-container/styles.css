@@ -184,8 +184,8 @@
 
         /* The spatial leg drops; the arrival and the departure still read. A 0.12s
          * opacity fade is the house's reduced rung, not a cut, which would have the room
-         * appear and vanish with no event at all. The clocks are `!important` so the
-         * reduced-motion fallback, a later layer, does not zero them. */
+         * appear and vanish with no event at all. The clocks are `!important`, so no other
+         * layered rule replaces them. */
         .expandable-container[data-state="expanded"] > [data-part="panel"],
         .expandable-container[data-state="expanded"][data-leaving] > [data-part="panel"] {
             scale: none;

@@ -50,9 +50,11 @@
            press below, which steps on from it. */
         --button-hover-veil: calc(var(--glass-veil-resting) * 1.1);
         /* Its colour legs under reduced motion (utilities/a11y-overrides.css): the fill,
-           the words, the edge and the lift on the control clock and the ring on its own,
-           so a hover, a press and a toggle fade there. No scale. */
+           the words, the edge, the lift and its opacity on the control clock and the ring
+           on its own, so a hover, a press, a toggle and a disabled state fade there. No
+           scale. */
         --_transition-reduced:
+            opacity var(--duration-control) var(--ease-standard),
             background-color var(--duration-control) var(--ease-standard),
             color var(--duration-control) var(--ease-standard),
             border-color var(--duration-control) var(--ease-standard),
@@ -561,8 +563,8 @@
 /* Under reduced motion the mark's slot still eases its width, so neither the label nor a
    neighbour moves in one frame, and the ring fades in and out at its full size, open and
    still. Both ways ride the ring's exit clock held to 150 ms, on `--exit-curve`. In the
-   reduced-motion layer, whose zero clock these rules outweigh
-   (utilities/a11y-overrides.css), so a site's own rule outside any layer still wins. */
+   reduced-motion layer (utilities/a11y-overrides.css), so a site's own rule outside any
+   layer still wins. */
 @layer reduced-motion {
     @media (prefers-reduced-motion: reduce) {
         .button > .button-mark {

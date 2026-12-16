@@ -344,8 +344,8 @@
        [2026-09-22 · BK register wave 10-1 — the carve is in this layer at 10.0.0. It
        still wins over `reduced` (disjoint properties: that arm swaps knobs only); the
        `off` rows at (0,2,0) now outrank its (0,1,0) `.glass-reveal` row on the
-       transition clock, and under PRM the universal instant fallback zeroes both clocks,
-       so no motion returns. At rest two static rows now outrank the carve's `none`s: the
+       transition clock, and under PRM the reduced carve below sets both clocks, so no
+       motion returns. At rest two static rows now outrank the carve's `none`s: the
        open row's `scale: 1 1` (identity) and a later `components` rule's static
        `translate` (the `shadow-cartoon-*` stamp lift, 1-2px) — the same paint the surface
        has without PRM.]
@@ -386,10 +386,10 @@
  * trigger; the surface fades, never flies, never disappears). The fade rides
  * `--exit-curve` over at most 150 ms both ways: an exit whose
  * register clock is shorter keeps it. The side slide does not travel either: a closing
- * surface keeps its place under the fade. The clocks are
- * `!important`: the reduced-motion fallback (utilities/a11y-overrides.css) is a later
- * layer and zeroes every normal clock, so a fade that survives says so. The closed
- * state restates its hold keyframe's duration for the same reason, or reka would unmount
+ * surface keeps its place under the fade. The clocks are `!important`, so the `off` rows,
+ * which outrank `.glass-reveal`, do not replace them, and the closed state restates its
+ * hold keyframe's duration the same way: the reduced-motion layer
+ * (utilities/a11y-overrides.css) stops every animation, and reka would otherwise unmount
  * the surface at once. */
 @layer components {
     @media (prefers-reduced-motion: reduce) {

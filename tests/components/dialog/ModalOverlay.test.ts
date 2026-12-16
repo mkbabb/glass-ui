@@ -306,8 +306,14 @@ describe("ModalOverlay", () => {
         expect(rule).toMatch(
             /transition:\s*background-color var\(--duration-normal\) var\(--ease-standard\)/,
         );
-        // Reduce Motion keeps it: a carve past the reduced-motion layer's zero clock.
-        const reduced = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*?:where\(\[data-slot="modal-scrim"\]\)\s*\{([^}]*)\}/)?.[1] ?? "";
-        expect(reduced).toMatch(/transition-duration:\s*var\(--duration-normal\) !important/);
+        // Reduce Motion keeps it with no carve of its own: the normal clock is held to
+        // 150 ms there, so the fade runs and moves nothing.
+        expect(css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"))).not.toContain("modal-scrim");
+        const motion = readFileSync(
+            resolve(__dirname, "../../../src/styles/tokens/scheme-motion.css"),
+            "utf8",
+        ).replace(/\/\*[\s\S]*?\*\//g, "");
+        const reducedTokens = motion.slice(motion.indexOf("@media (prefers-reduced-motion: reduce)"));
+        expect(reducedTokens).toMatch(/--duration-normal:\s*0\.15s;/);
     });
 });

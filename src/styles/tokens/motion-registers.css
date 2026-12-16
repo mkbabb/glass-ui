@@ -195,3 +195,14 @@
     --engage-signal-decay-attack: 40ms;
     --engage-signal-decay-release: 220ms;
 }
+
+/* Under Reduce Motion a release is a fade like any other, so it runs 150 ms or less. The
+   attacks and the press drain are shorter already. A site's own unlayered `:root`
+   declaration still wins. */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --engage-medium-exit-release: 150ms;
+        --engage-control-engage-release: 150ms;
+        --engage-signal-decay-release: 150ms;
+    }
+}
