@@ -136,8 +136,15 @@ export const ROSTER_MD_PATH =
 // scripts are gone; the row now enrolls at the pre-tag run in `scripts/release.sh`, where
 // the green leg already required every floor and the planted legs bite blob and its
 // ceiling. `activeVitest` is untouched, so both semantic-class digests stand.
+//
+// [2026-12-16 · 11.4.0, the spring steps] Moved `851a4d71…` → `d7321c82…` by two rows:
+// `spring.projection.byte-sync` and `spring.projection.peak-overshoot`. Each spring token is
+// now one cubic-bezier() and the `linear()` projection is gone, its test with it; what the
+// two rows held (the settle each token plays over, and how far a curve passes its target)
+// is read off the shipped sheet by `tests/styles/spring-curves.test.ts`. The ids are kept,
+// so both semantic-class digests stand.
 export const PINNED_ROSTER_SHA256 =
-    "851a4d71e2036b07353ce113c2846879ed2887c1e54ab15691d937c8a371fe66";
+    "d7321c8200ffdb2366d0faffb8201dce899dcd1cd44e5f0961da08872368bd7f";
 
 // The declared budget, now itself CHECKED against §B.5's heading, family table and sum
 // line rather than standing as the only independent record of the ceiling.
