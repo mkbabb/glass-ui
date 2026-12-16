@@ -201,8 +201,11 @@
         --field-control-height: var(--control-h-lg);
     }
 
+    /* The placeholder sits on the field's own fill, `--input-on-glass`, so it takes the
+       muted ink made for that fill rather than the muted ink of whatever surface holds
+       the field: 4.5:1 or more on the resting, hovered and focused fill, light and dark. */
     .field-control::placeholder {
-        color: var(--muted-foreground);
+        color: var(--on-glass-muted);
     }
 
     /* ── HOVER — the well deepens by one ink rung, the blur by one radius rung.
