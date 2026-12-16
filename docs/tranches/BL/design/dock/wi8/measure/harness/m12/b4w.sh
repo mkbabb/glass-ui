@@ -46,6 +46,7 @@ S dist-tip node m12/cells12.mjs 5592 b4c-tip --engine chromium --only hasym
 S dist-ru291-lf14 node m12/cells12.mjs 5592 b4c-ru291-lf14 --engine chromium --only hasym
 node m12/second12.mjs chromium "tip=$T/wdist-tip,second=$T/wdist-ru297-second" "$L/m12-b4c-second.chromium.json"
 node m12/owner12w.mjs chromium "$T/wdist-tip" /private/tmp/claude-504/s/988127592248/scratchpad/owner12w-try2 --only q24t
+S dist-tip node m12/owner12.mjs 5592 /private/tmp/claude-504/s/988127592248/scratchpad/owner12-try --only q23zpair,q29,q19,q25
 } > "$L/m12-b4c.chromium.txt" 2>&1
 node m12/owner12w.mjs webkit "$T/wdist-tip" /private/tmp/claude-504/s/988127592248/scratchpad/owner12w-try-webkit > "$L/m12-h5-owner12w-try.webkit.txt" 2>&1
 echo "== $(date +%T) done"
