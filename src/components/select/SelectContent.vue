@@ -70,9 +70,28 @@ const selectRoot = injectSelectRootContext(null);
  * behind it holds still (`useOverlayOutside`).
  * The reference reads the viewport on every call, so a resize or a URL-bar retraction
  * re-anchors it through floating-ui's own update. */
-const { sheet, layer: outsideLayer } = useOverlayOutside(
+const { sheet: narrow, layer: outsideLayer } = useOverlayOutside(
     () => selectRoot?.open.value ?? false,
 );
+
+/* A SHORT LIST OPENS AT ITS TRIGGER at any width: seven options or fewer sit beside the
+ * field they set, and the sheet form above is for a longer list. The count is read as the list opens
+ * and held, as the width is, so the list leaves in the form it opened in. A list whose
+ * options are not counted yet (one open from its first render) takes the sheet. The count
+ * is reka-ui's `optionsSet` on the Select root context, which is internal to reka-ui (2.10):
+ * a release that renames it throws here as the list opens. */
+const SHORT_LIST = 7;
+const long = shallowRef(true);
+watch(
+    () => selectRoot?.open.value ?? false,
+    (open) => {
+        if (!open) return;
+        const count = selectRoot?.optionsSet.value.size ?? 0;
+        long.value = count === 0 || count > SHORT_LIST;
+    },
+    { flush: "sync", immediate: true },
+);
+const sheet = computed(() => narrow.value && long.value);
 
 /* THE SHEET OPENS CLEAR OF ITS TRIGGER. Its seat is read once as it opens and held while
  * it is open and through its exit, as the form is: a trigger in the upper half of the

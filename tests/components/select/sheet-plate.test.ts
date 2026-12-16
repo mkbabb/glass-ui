@@ -48,15 +48,15 @@ function narrow(matches: boolean) {
     );
 }
 
-async function openSelect() {
+/** `n` options: a list of seven or fewer opens at its trigger at any width. */
+const items = (n: number) => Array.from({ length: n }, (_, i) => h(SelectItem, { value: String.fromCharCode(97 + i) }, () => `Option ${i + 1}`));
+
+async function openSelect(n = 8) {
     const open = ref(false);
     const Host = defineComponent(() => () =>
         h(Select, { modelValue: "a", open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
             h(SelectTrigger, { "aria-label": "Pick" }, () => h(SelectValue)),
-            h(SelectContent, {}, () => [
-                h(SelectItem, { value: "a" }, () => "A"),
-                h(SelectItem, { value: "b" }, () => "B"),
-            ]),
+            h(SelectContent, {}, () => items(n)),
         ]),
     );
     mounted.push(mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } }));
@@ -73,6 +73,14 @@ describe("Select sheet form takes the firm plate", () => {
         expect(plate!.getAttribute("data-form")).toBe("sheet");
         expect(plate!.getAttribute("data-plate")).toBe("firm");
         expect(plate!.hasAttribute("data-surface")).toBe(false);
+    });
+
+    it("below 30rem a short list, seven options or fewer, opens at its trigger on the glass rung", async () => {
+        narrow(true);
+        const plate = await openSelect(7);
+        expect(plate).not.toBeNull();
+        expect(plate!.hasAttribute("data-form")).toBe(false);
+        expect(plate!.hasAttribute("data-plate")).toBe(false);
     });
 
     it("above 30rem the anchored plate keeps the glass rung (no surface stamp)", async () => {
@@ -133,7 +141,7 @@ describe("the Select sheet form opens without the hover scroll buttons", () => {
         const Host = defineComponent(() => () =>
             h(Select, { modelValue: "a", open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
                 h(SelectTrigger, { "aria-label": "Pick" }, () => h(SelectValue)),
-                h(SelectContent, {}, () => [h(SelectItem, { value: "a" }, () => "A")]),
+                h(SelectContent, {}, () => items(8)),
             ]),
         );
         // A stub renders whether or not the list overflows, which jsdom cannot lay out.
