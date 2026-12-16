@@ -1,0 +1,155 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/trees/critic
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/veil.browser.test.ts (40 tests | 24 failed) 67330ms
+     × dialog, webkit light 1440 no-preference 1993ms
+     × dialog-tall, webkit light 1440 no-preference 1585ms
+     × command, webkit light 1440 no-preference 1592ms
+     × dialog, webkit light 1440 reduce 1858ms
+     × dialog-tall, webkit light 1440 reduce 1591ms
+     × command, webkit light 1440 reduce 1647ms
+     × dialog, webkit light 390 no-preference 1814ms
+     × dialog-tall, webkit light 390 no-preference 1646ms
+     × command, webkit light 390 no-preference 1613ms
+     × dialog, webkit light 390 reduce 1840ms
+     × dialog-tall, webkit light 390 reduce 1650ms
+     × command, webkit light 390 reduce 1648ms
+     × dialog, webkit dark 1440 no-preference 1806ms
+     × dialog-tall, webkit dark 1440 no-preference 1621ms
+     × command, webkit dark 1440 no-preference 1633ms
+     × dialog, webkit dark 1440 reduce 1815ms
+     × dialog-tall, webkit dark 1440 reduce 1648ms
+     × command, webkit dark 1440 reduce 1654ms
+     × dialog, webkit dark 390 no-preference 1827ms
+     × dialog-tall, webkit dark 390 no-preference 1639ms
+     × command, webkit dark 390 no-preference 1623ms
+     × dialog, webkit dark 390 reduce 1832ms
+     × dialog-tall, webkit dark 390 reduce 1591ms
+     × command, webkit dark 390 reduce 1606ms
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts (24 tests | 16 failed) 48824ms
+     × webkit light 1440 no-preference 2312ms
+     × webkit light 1440 reduce 2240ms
+     × webkit light 390 no-preference 2156ms
+     × webkit light 390 reduce 2234ms
+     × webkit dark 1440 no-preference 2172ms
+     × webkit dark 1440 reduce 2155ms
+     × webkit dark 390 no-preference 2247ms
+     × webkit dark 390 reduce 2325ms
+     × webkit light 1440 no-preference 2172ms
+     × webkit light 1440 reduce 2157ms
+     × webkit light 390 no-preference 2182ms
+     × webkit light 390 reduce 2216ms
+     × webkit dark 1440 no-preference 2184ms
+     × webkit dark 1440 reduce 2196ms
+     × webkit dark 390 no-preference 2204ms
+     × webkit dark 390 reduce 2153ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 40 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit light 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit light 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit light 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit light 390 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit dark 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit dark 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit dark 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit dark 390 reduce
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:100:41
+     98|                 reading.aheadOut = Number(ahead(close).toFixed(3));
+     99|                 readings[`button ${cellName(cell)}`] = reading;
+    100|                 expect(reading.inPanel).toBe(true);
+       |                                         ^
+    101|                 expect(reading.takesPress).toBe(true);
+    102|                 expect(reading.inView).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/40]⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit light 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit light 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit light 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit light 390 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit dark 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit dark 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit dark 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit dark 390 reduce
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:147:41
+    145|                 reading.aheadOut = Number(ahead(close).toFixed(3));
+    146|                 readings[`head row ${cellName(cell)}`] = reading;
+    147|                 expect(reading.inPanel).toBe(true);
+       |                                         ^
+    148|                 expect(reading.rowHeight).toBeCloseTo(48, 0);
+    149|                 expect(reading.rowOverFigure).toBeGreaterThanOrEqual(-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/40]⎯
+
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, webkit light 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, webkit light 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, webkit light 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, webkit light 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, webkit light 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, webkit light 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, webkit light 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, webkit light 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, webkit light 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, webkit light 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, webkit light 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, webkit light 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, webkit dark 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, webkit dark 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, webkit dark 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, webkit dark 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, webkit dark 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, webkit dark 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, webkit dark 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, webkit dark 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, webkit dark 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, webkit dark 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, webkit dark 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, webkit dark 390 reduce
+AssertionError: expected [ Array(2) ] to deeply equal [ 'glass-focus-veil' ]
+
+- Expected
++ Received
+
+  [
+    "glass-focus-veil",
++   "dialog-content",
+  ]
+
+ ❯ tests/components/presentations/veil.browser.test.ts:186:40
+    184|                     expect(reading.own || (reading.outside as number) …
+    185|                     if (kind === "dialog-origin") expect(reading.own).…
+    186|                     else expect(blurs).toEqual(["glass-focus-veil"]);
+       |                                        ^
+    187|                     if (underRead) expect((reading.under as { worst: n…
+    188|                     if (reading.underOverlayRung)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/40]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  40 failed | 64 passed (104)
+   Start at  02:42:06
+   Duration  194.03s (transform 41ms, setup 96ms, import 627ms, tests 192.51s, environment 481ms)
+

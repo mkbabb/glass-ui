@@ -1,0 +1,100 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/trees/critic
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/critic-r2.browser.test.ts (76 tests | 6 failed) 186214ms
+     × dialog-band-z50, chromium light 1440 no-preference 1925ms
+     × dialog-band-z50, chromium light 390 no-preference 1971ms
+     × dialog-band-z50, chromium dark 1440 no-preference 1932ms
+     × dialog-band-z50, chromium dark 390 no-preference 1953ms
+     × expandable-media, chromium light 1440 no-preference 1518ms
+     × expandable-media, chromium light 390 no-preference 1521ms
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/critic-r2.browser.test.ts > B: words on a raised layer of the page under the plate > dialog-band-z50, chromium light 1440 no-preference
+AssertionError: expected 0.899 to be less than or equal to 0.1
+ ❯ tests/components/presentations/critic-r2.browser.test.ts:217:91
+    215|                     }
+    216|                     readings[`B ${kind} ${cellName(cell)}`] = reading;
+    217|                     if (reading.under) expect((reading.under as { wors…
+       |                                                                                           ^
+    218|                 } finally {
+    219|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/components/presentations/critic-r2.browser.test.ts > B: words on a raised layer of the page under the plate > dialog-band-z50, chromium light 390 no-preference
+AssertionError: expected 0.659 to be less than or equal to 0.1
+ ❯ tests/components/presentations/critic-r2.browser.test.ts:217:91
+    215|                     }
+    216|                     readings[`B ${kind} ${cellName(cell)}`] = reading;
+    217|                     if (reading.under) expect((reading.under as { wors…
+       |                                                                                           ^
+    218|                 } finally {
+    219|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/components/presentations/critic-r2.browser.test.ts > B: words on a raised layer of the page under the plate > dialog-band-z50, chromium dark 1440 no-preference
+AssertionError: expected 1.008 to be less than or equal to 0.1
+ ❯ tests/components/presentations/critic-r2.browser.test.ts:217:91
+    215|                     }
+    216|                     readings[`B ${kind} ${cellName(cell)}`] = reading;
+    217|                     if (reading.under) expect((reading.under as { wors…
+       |                                                                                           ^
+    218|                 } finally {
+    219|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/components/presentations/critic-r2.browser.test.ts > B: words on a raised layer of the page under the plate > dialog-band-z50, chromium dark 390 no-preference
+AssertionError: expected 0.752 to be less than or equal to 0.1
+ ❯ tests/components/presentations/critic-r2.browser.test.ts:217:91
+    215|                     }
+    216|                     readings[`B ${kind} ${cellName(cell)}`] = reading;
+    217|                     if (reading.under) expect((reading.under as { wors…
+       |                                                                                           ^
+    218|                 } finally {
+    219|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/components/presentations/critic-r2.browser.test.ts > E: content sized by itself keeps its size in the expanded panel > expandable-media, chromium light 1440 no-preference
+AssertionError: expected 1440 to be less than or equal to 201
+ ❯ tests/components/presentations/critic-r2.browser.test.ts:320:42
+    318|                 });
+    319|                 readings[`E expandable-media ${cellName(cell)}`] = { r…
+    320|                 expect(reading.media[2]).toBeLessThanOrEqual(rest[0] +…
+       |                                          ^
+    321|                 expect(reading.media[3]).toBeLessThanOrEqual(rest[1] +…
+    322|                 expect(reading.gap).toBeLessThanOrEqual(25);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/components/presentations/critic-r2.browser.test.ts > E: content sized by itself keeps its size in the expanded panel > expandable-media, chromium light 390 no-preference
+AssertionError: expected 390 to be less than or equal to 201
+ ❯ tests/components/presentations/critic-r2.browser.test.ts:320:42
+    318|                 });
+    319|                 readings[`E expandable-media ${cellName(cell)}`] = { r…
+    320|                 expect(reading.media[2]).toBeLessThanOrEqual(rest[0] +…
+       |                                          ^
+    321|                 expect(reading.media[3]).toBeLessThanOrEqual(rest[1] +…
+    322|                 expect(reading.gap).toBeLessThanOrEqual(25);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed | 9 passed (10)
+      Tests  6 failed | 428 passed (434)
+   Start at  23:25:26
+   Duration  818.84s (transform 1.21s, setup 753ms, import 5.34s, tests 805.46s, environment 4.73s)
+

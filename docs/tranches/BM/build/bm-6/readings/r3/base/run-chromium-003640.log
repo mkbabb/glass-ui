@@ -1,0 +1,191 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/trees/base
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/veil.browser.test.ts (40 tests | 24 failed) 78590ms
+     × dialog, chromium light 1440 no-preference 2533ms
+     × dialog-tall, chromium light 1440 no-preference 1850ms
+     × command, chromium light 1440 no-preference 1902ms
+     × dialog, chromium light 1440 reduce 2491ms
+     × dialog-tall, chromium light 1440 reduce 1895ms
+     × command, chromium light 1440 reduce 1849ms
+     × dialog, chromium light 390 no-preference 2447ms
+     × dialog-tall, chromium light 390 no-preference 1864ms
+     × command, chromium light 390 no-preference 1923ms
+     × dialog, chromium light 390 reduce 2479ms
+     × dialog-tall, chromium light 390 reduce 1901ms
+     × command, chromium light 390 reduce 1913ms
+     × dialog, chromium dark 1440 no-preference 3074ms
+     × dialog-tall, chromium dark 1440 no-preference 1899ms
+     × command, chromium dark 1440 no-preference 1863ms
+     × dialog, chromium dark 1440 reduce 2516ms
+     × dialog-tall, chromium dark 1440 reduce 1949ms
+     × command, chromium dark 1440 reduce 1926ms
+     × dialog, chromium dark 390 no-preference 2418ms
+     × dialog-tall, chromium dark 390 no-preference 1838ms
+     × command, chromium dark 390 no-preference 1872ms
+     × dialog, chromium dark 390 reduce 2425ms
+     × dialog-tall, chromium dark 390 reduce 1864ms
+     × command, chromium dark 390 reduce 1916ms
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts (24 tests | 16 failed) 46303ms
+     × chromium light 1440 no-preference 2109ms
+     × chromium light 1440 reduce 2100ms
+     × chromium light 390 no-preference 2090ms
+     × chromium light 390 reduce 2098ms
+     × chromium dark 1440 no-preference 2083ms
+     × chromium dark 1440 reduce 2098ms
+     × chromium dark 390 no-preference 2136ms
+     × chromium dark 390 reduce 2079ms
+     × chromium light 1440 no-preference 2088ms
+     × chromium light 1440 reduce 2077ms
+     × chromium light 390 no-preference 2090ms
+     × chromium light 390 reduce 2095ms
+     × chromium dark 1440 no-preference 2099ms
+     × chromium dark 1440 reduce 2090ms
+     × chromium dark 390 no-preference 2098ms
+     × chromium dark 390 reduce 2072ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 40 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium light 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium light 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium light 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium light 390 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium dark 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium dark 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium dark 390 reduce
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:100:41
+     98|                 reading.aheadOut = Number(ahead(close).toFixed(3));
+     99|                 readings[`button ${cellName(cell)}`] = reading;
+    100|                 expect(reading.inPanel).toBe(true);
+       |                                         ^
+    101|                 expect(reading.takesPress).toBe(true);
+    102|                 expect(reading.inView).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/40]⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium light 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium light 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium light 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium light 390 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium dark 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium dark 390 reduce
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:147:41
+    145|                 reading.aheadOut = Number(ahead(close).toFixed(3));
+    146|                 readings[`head row ${cellName(cell)}`] = reading;
+    147|                 expect(reading.inPanel).toBe(true);
+       |                                         ^
+    148|                 expect(reading.rowHeight).toBeCloseTo(48, 0);
+    149|                 expect(reading.rowOverFigure).toBeGreaterThanOrEqual(-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/40]⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium dark 1440 reduce
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:147:41
+    145|                 reading.aheadOut = Number(ahead(close).toFixed(3));
+    146|                 readings[`head row ${cellName(cell)}`] = reading;
+    147|                 expect(reading.inPanel).toBe(true);
+       |                                         ^
+    148|                 expect(reading.rowHeight).toBeCloseTo(48, 0);
+    149|                 expect(reading.rowOverFigure).toBeGreaterThanOrEqual(-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/40]⎯
+
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium light 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium light 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium light 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium light 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium light 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium light 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium light 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium light 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium light 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium light 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium dark 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium dark 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium dark 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium dark 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium dark 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium dark 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium dark 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium dark 390 reduce
+AssertionError: expected [ Array(2) ] to deeply equal [ 'glass-focus-veil' ]
+
+- Expected
++ Received
+
+  [
+    "glass-focus-veil",
++   "dialog-content",
+  ]
+
+ ❯ tests/components/presentations/veil.browser.test.ts:186:40
+    184|                     expect(reading.own || (reading.outside as number) …
+    185|                     if (kind === "dialog-origin") expect(reading.own).…
+    186|                     else expect(blurs).toEqual(["glass-focus-veil"]);
+       |                                        ^
+    187|                     if (underRead) expect((reading.under as { worst: n…
+    188|                     if (reading.underOverlayRung)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/40]⎯
+
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium light 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium light 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium dark 1440 reduce
+AssertionError: expected [ Array(2) ] to deeply equal [ 'glass-focus-veil' ]
+
+- Expected
++ Received
+
+  [
+    "glass-focus-veil",
++   "dialog-content",
+  ]
+
+ ❯ tests/components/presentations/veil.browser.test.ts:186:40
+    184|                     expect(reading.own || (reading.outside as number) …
+    185|                     if (kind === "dialog-origin") expect(reading.own).…
+    186|                     else expect(blurs).toEqual(["glass-focus-veil"]);
+       |                                        ^
+    187|                     if (underRead) expect((reading.under as { worst: n…
+    188|                     if (reading.underOverlayRung)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/40]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  40 failed | 24 passed (64)
+   Start at  00:36:41
+   Duration  126.44s (transform 81ms, setup 131ms, import 670ms, tests 124.89s, environment 444ms)
+

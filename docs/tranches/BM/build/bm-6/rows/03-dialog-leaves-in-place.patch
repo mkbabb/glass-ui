@@ -111,7 +111,7 @@ index e5d45ad320f9b80e25dff89449c7df1672435f2a..68e90f1bfc7c781a2cb54c287ee74b67
          transition: PLATE_FADE,
      };
 diff --git a/src/components/dialog/Dialog.vue b/src/components/dialog/Dialog.vue
-index d8be7e25d059b53a264695d60d9672c327c312bf..e696b429b026b3437b49fe0f9b34d73b6e18e2ec 100644
+index d8be7e25d059b53a264695d60d9672c327c312bf..6e8886c4e0b29b0da7a69ad38e0b3d1fac3cc192 100644
 --- a/src/components/dialog/Dialog.vue
 +++ b/src/components/dialog/Dialog.vue
 @@ -10,12 +10,11 @@ export interface DialogProps {
@@ -128,7 +128,7 @@ index d8be7e25d059b53a264695d60d9672c327c312bf..e696b429b026b3437b49fe0f9b34d73b
 +     * pressed, taken from its click), or a rect in viewport coordinates. Pass `null` when
 +     * no control opened it (a link loaded with the dialog open, a history step), and the
 +     * plate blooms in place. A control is read as the dialog opens. The plate leaves by
-+     * its fade where it stands, as every surface does.
++     * its fade where it stands, as every floating surface does.
       */
      origin?: DialogOrigin;
  }

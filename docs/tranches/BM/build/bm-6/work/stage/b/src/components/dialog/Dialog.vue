@@ -14,7 +14,7 @@ export interface DialogProps {
      * pressed, taken from its click), or a rect in viewport coordinates. Pass `null` when
      * no control opened it (a link loaded with the dialog open, a history step), and the
      * plate blooms in place. A control is read as the dialog opens. The plate leaves by
-     * its fade where it stands, as every surface does.
+     * its fade where it stands, as every floating surface does.
      */
     origin?: DialogOrigin;
 }

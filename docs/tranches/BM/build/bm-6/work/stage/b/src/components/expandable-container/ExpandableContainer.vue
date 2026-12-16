@@ -95,8 +95,8 @@ defineOptions({ inheritAttrs: false });
  * `--overlay-scrim` and nothing else; a consumer's own plate paints INSIDE
  * `[data-part="panel"]`, where it belongs. The fullscreen chrome sits inside the panel
  * too, ahead of the content, so a plate on the panel holds a head row and the content
- * together, and the chrome comes and goes with the panel; the expanded panel lays the
- * two out as a column (`styles.css`).
+ * together, and the chrome comes and goes with the panel; with a head row there, the
+ * expanded panel lays the two out as a column (`styles.css`).
  *
  * The template below is comment-free on purpose: `<FocusScope as-child>` merges a
  * SINGLE child vnode, and a template comment is a vnode. One added comment cost this

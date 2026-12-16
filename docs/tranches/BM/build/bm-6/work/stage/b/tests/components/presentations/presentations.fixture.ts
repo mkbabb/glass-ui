@@ -44,7 +44,8 @@ export type Kind =
     | "sheet"
     | "sheet-ring"
     | "expandable"
-    | "expandable-flow";
+    | "expandable-flow"
+    | "expandable-media";
 
 const ROWS = ["Copy", "Paste", "Rename", "Move", "Delete"];
 
@@ -248,6 +249,33 @@ function part(kind: Kind) {
                                 h("div", { "data-testid": "headrow", style: "height:48px;display:flex;align-items:center;padding-inline:16px" }, [
                                     h("button", { type: "button", "data-testid": "head", onClick: collapse }, "Close"),
                                 ]),
+                        },
+                    ),
+                );
+        case "expandable-media":
+            // glass's own collapse button over content sized by itself: an image, then two
+            // paragraphs with margins.
+            return () =>
+                h(
+                    "div",
+                    { style: "width:360px;height:220px" },
+                    h(
+                        ExpandableContainer,
+                        { "data-testid": "surface" },
+                        {
+                            default: () => [
+                                h("img", {
+                                    "data-testid": "media",
+                                    alt: "",
+                                    src:
+                                        "data:image/svg+xml," +
+                                        encodeURIComponent(
+                                            '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" fill="teal"/></svg>',
+                                        ),
+                                }),
+                                h("p", { "data-testid": "first", style: "margin:24px 0" }, "A paragraph with a margin."),
+                                h("p", { "data-testid": "second", style: "margin:24px 0" }, "A second one."),
+                            ],
                         },
                     ),
                 );

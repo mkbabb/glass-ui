@@ -9,7 +9,9 @@
 //
 // In Chromium the page under the plate is read as well, over a full-viewport layer of
 // words: how sharp the words paint under the plate's edges, its head and its centre (its
-// content hidden, its tint and rim kept), against the same strips with no blur at all. The
+// content hidden, its tint and rim kept), against the same strips with no blur at all. Under
+// the default plate the layer is read twice, on the page's own rung and on the overlay rung
+// (z 50, a site's `z-50` bar), which the frost must cover as 11.3.0's did. The
 // words above the plate are read at rest, halfway through a fade and with no veil, so a blur
 // that stops under a fading ancestor shows. Screenshots of Playwright's WebKit do not paint
 // a backdrop blur, so the pixel readings are Chromium's. Light and dark, at 1440 and 390
@@ -80,16 +82,16 @@ const seat = (page: Page) =>
         return { own, plate: box, core: core.map((n) => Math.round(n)), outside: Number(outside.toFixed(1)) };
     });
 
-/** A full-viewport layer of words under everything, so every part of a plate has words
- *  behind it. */
-const wordLayer = (page: Page) =>
-    page.evaluate(() => {
+/** A full-viewport layer of words on rung `z`, first in the page, so every part of a plate
+ *  has words behind it. */
+const wordLayer = (page: Page, z: number) =>
+    page.evaluate((z) => {
         const d = document.createElement("div");
-        d.style.cssText =
-            "position:fixed;inset:0;z-index:0;pointer-events:none;font:14px/18px sans-serif;overflow:hidden;color:currentColor;word-break:break-all";
+        d.dataset.words = "";
+        d.style.cssText = `position:fixed;inset:0;z-index:${z};pointer-events:none;font:14px/18px sans-serif;overflow:hidden;color:currentColor;word-break:break-all`;
         d.textContent = "Wordsbehindtheplate ".repeat(2400);
         document.body.prepend(d);
-    });
+    }, z);
 
 /** How sharp a strip of the page paints: the mean step in luminance between neighbouring
  *  pixels along each row. */
@@ -107,10 +109,12 @@ async function sharpness(page: Page, clip: { x: number; y: number; width: number
     return Number((sum / n).toFixed(2));
 }
 
-/** The page under the plate, its content hidden: four 24 px strips (its left edge, its head,
- *  its top-left corner and its centre), then the same with no blur anywhere. */
-async function underPlate(page: Page) {
-    await page.addStyleTag({ content: `${PLATE} * { visibility: hidden !important; }` });
+/** The page under the plate over a layer of words on rung `z`, the plate's content hidden:
+ *  four 24 px strips (its left edge, its head, its top-left corner and its centre), then the
+ *  same with no blur anywhere. The layer and the styles go after the read. */
+async function underPlate(page: Page, z: number) {
+    await wordLayer(page, z);
+    const hide = await page.addStyleTag({ content: `${PLATE} * { visibility: hidden !important; }` });
     await page.waitForTimeout(100);
     const p = (await page.locator(PLATE).boundingBox())!;
     const strip = (x: number, y: number) => ({ x: Math.round(x), y: Math.round(y), width: 24, height: 24 });
@@ -125,11 +129,13 @@ async function underPlate(page: Page) {
             await Promise.all(Object.entries(strips).map(async ([k, c]) => [k, await sharpness(page, c)] as const)),
         ) as Record<keyof typeof strips, number>;
     const blurred = await read();
-    await page.addStyleTag({
+    const noBlur = await page.addStyleTag({
         content: `.glass-focus-veil { display: none !important; } ${PLATE} { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }`,
     });
     await page.waitForTimeout(100);
     const bare = await read();
+    for (const el of [hide, noBlur]) await el.evaluate((n) => (n as Element).remove());
+    await page.$$eval("[data-words]", (els) => els.forEach((el) => el.remove()));
     // The share of the bare page's sharpness that shows through, on the worst strip.
     const worst = Math.max(...(Object.keys(strips) as (keyof typeof strips)[]).map((k) => blurred[k] / Math.max(bare[k], 1)));
     return { blurred, bare, worst: Number(worst.toFixed(3)) };
@@ -169,9 +175,8 @@ describe("one blur under a modal dialog, and under the whole plate", () => {
                     }
                     const underRead = engineName === "chromium" && kind !== "sheet";
                     if (underRead) {
-                        await wordLayer(page);
-                        await page.waitForTimeout(100);
-                        reading.under = await underPlate(page);
+                        reading.under = await underPlate(page, 0);
+                        if (kind === "dialog") reading.underOverlayRung = await underPlate(page, 50);
                     }
                     readings[`${kind} ${cellName(cell)}`] = reading;
                     if (kind === "sheet") return;
@@ -180,6 +185,8 @@ describe("one blur under a modal dialog, and under the whole plate", () => {
                     if (kind === "dialog-origin") expect(reading.own).toBe(true);
                     else expect(blurs).toEqual(["glass-focus-veil"]);
                     if (underRead) expect((reading.under as { worst: number }).worst).toBeLessThanOrEqual(0.1);
+                    if (reading.underOverlayRung)
+                        expect((reading.underOverlayRung as { worst: number }).worst).toBeLessThanOrEqual(0.1);
                 } finally {
                     await context.close();
                 }

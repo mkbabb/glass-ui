@@ -1,0 +1,43 @@
+The dock redesign against round 3's cure.patch, read 2026-12-16 00:30 from git archive copies (bl/dock/wi8 at 804f6829c; its ten files equal 56e443d95's; merge base 3dcbcec54; v11.3.0 at f4f316d1d).
+
+1. Each source file of the cure on the branch's copy as it stands (git apply --check):
+   applies: _shared/overlay/origin.ts, dialog/Dialog.vue, dialog/origin.ts, dialog/styles.css, expandable-container/ExpandableContainer.vue, README.md, styles.css, styles/glass/reveal.css
+   fails:   dialog/DialogContent.vue ('patch failed: src/components/dialog/DialogContent.vue:120'), dialog/ModalOverlay.vue ('patch failed: src/components/dialog/ModalOverlay.vue:6')
+
+2. git merge-file of v11.3.0 into the branch's two dialog files over 3dcbcec54: 0 conflicts in each.
+
+3. The cure on the merged files:
+   ModalOverlay.vue: applies as it stands; the redesign's dock stamp (inheritAttrs: false, v-bind="$attrs") stays on ModalScrim, and the veil follows the scrim.
+   DialogContent.vue: fails ('patch failed: ...:120'; with -C1 it fails at :428). git apply --reject: 9 of 11 hunks apply; hunk 1 (THE ORIGIN's comment, whose context holds the redesign's 8-line useDockParticipation block after useOverlayOutside) and hunk 10 (the ModalOverlay binding, where the redesign adds v-bind="dock.portalAttrs.value") reject.
+
+4. git merge-file of the cure's DialogContent.vue into the merged file over v11.3.0's: 1 conflict, comments only, at THE ORIGIN: the redesign's dock block (kept) against the cure's rewritten ORIGIN and RESTING BOX comment (taken). The template merges clean: v-bind="dock.portalAttrs.value" and :veil-box="rest" side by side on ModalOverlay.
+
+The conflict as merge-file wrote it:
+<<<<<<< dc.cure
+// THE ORIGIN. With one, the plate grows out of its opener's rect: the frame lerps the
+// plate's centre and size between that rect and its own resting box on the mount position.
+// The opener's rect is read at the open, the plate's own once it is laid out. Without one,
+// the plate blooms in place. The rule and the frame are the ones every surface with an
+// origin reads (`_shared/overlay/origin.ts`). The way out does not retrace it: the plate
+// fades where it stands (`frameAt` below).
+//
+// THE RESTING BOX is read for every plate, origin or not: the focus veil under a modal
+// plate centres and sizes its frost on it, so the one blur covers the whole plate wherever
+// it is seated (the command palette hangs from a fixed top).
+=======
+// W-I.8 R-2 (RU-16): a dialog opened from a dock seat is part of that dock. While open it
+// holds the dock and its content carries the dock's mark, so focus moving into it and a
+// press inside it are not leaving the dock, however the dock was opened, and on close
+// focus returns to a live seat. It closes with the dock's fold, by its own exit (R-9).
+const dock = useDockParticipation({
+    hold: () => dialogRoot.open.value,
+    close: () => dialogRoot.onOpenChange(false),
+});
+
+// THE ORIGIN. With one, the plate grows out of its opener's rect and returns to it: the
+// frame lerps the plate's centre and size between that rect and its own resting box on the
+// mount position. Both rects are read at each edge, the opener's at the open and again at
+// the close (it keeps the open's rect if it has left the page), the plate's own once it is
+// laid out. Without one, the plate blooms in place. The rule and the frame are the ones
+// every surface with an origin reads (`_shared/overlay/origin.ts`).
+>>>>>>> dc.merged

@@ -227,10 +227,10 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..01a0bca0128def1ca4c972cc2a3c0acf
 +}
 diff --git a/tests/components/presentations/presentations.fixture.ts b/tests/components/presentations/presentations.fixture.ts
 new file mode 100644
-index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..befba0167467e4f1745e84def72f7640aad3bde3 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..fe9852b4b187e1dcc5fa9946dc0efbfa439be212 100644
 --- /dev/null
 +++ b/tests/components/presentations/presentations.fixture.ts
-@@ -0,0 +1,273 @@
+@@ -0,0 +1,301 @@
 +// The page the presentations witnesses drive: one overlay part at a time, opened from a
 +// trigger in the page, over a page of words so a blur has something to take. Each part is
 +// opened and closed through its own routes (a press, a key, a pick); the witnesses read
@@ -277,7 +277,8 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..befba0167467e4f1745e84def72f7640
 +    | "sheet"
 +    | "sheet-ring"
 +    | "expandable"
-+    | "expandable-flow";
++    | "expandable-flow"
++    | "expandable-media";
 +
 +const ROWS = ["Copy", "Paste", "Rename", "Move", "Delete"];
 +
@@ -481,6 +482,33 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..befba0167467e4f1745e84def72f7640
 +                                h("div", { "data-testid": "headrow", style: "height:48px;display:flex;align-items:center;padding-inline:16px" }, [
 +                                    h("button", { type: "button", "data-testid": "head", onClick: collapse }, "Close"),
 +                                ]),
++                        },
++                    ),
++                );
++        case "expandable-media":
++            // glass's own collapse button over content sized by itself: an image, then two
++            // paragraphs with margins.
++            return () =>
++                h(
++                    "div",
++                    { style: "width:360px;height:220px" },
++                    h(
++                        ExpandableContainer,
++                        { "data-testid": "surface" },
++                        {
++                            default: () => [
++                                h("img", {
++                                    "data-testid": "media",
++                                    alt: "",
++                                    src:
++                                        "data:image/svg+xml," +
++                                        encodeURIComponent(
++                                            '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" fill="teal"/></svg>',
++                                        ),
++                                }),
++                                h("p", { "data-testid": "first", style: "margin:24px 0" }, "A paragraph with a margin."),
++                                h("p", { "data-testid": "second", style: "margin:24px 0" }, "A second one."),
++                            ],
 +                        },
 +                    ),
 +                );

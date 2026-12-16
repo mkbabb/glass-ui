@@ -1,0 +1,361 @@
+diff --git a/tests/components/presentations/critic-r3.fixture.ts b/tests/components/presentations/critic-r3.fixture.ts
+new file mode 100644
+index 0000000..035a95f
+--- /dev/null
++++ b/tests/components/presentations/critic-r3.fixture.ts
+@@ -0,0 +1,104 @@
++// The round-3 critic's page: the parts its probes drive, over a page of words.
++
++import "./presentations.fixture.css";
++import { createApp, h, ref } from "vue";
++import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@glass/components/dialog";
++import { ExpandableContainer } from "@glass/components/expandable-container";
++import { CommandDialog, CommandInput, CommandItem, CommandList } from "@glass/components/command";
++
++export type Kind = "dialog" | "command" | "expandable-own-close";
++
++const ROWS = ["Copy", "Paste", "Rename", "Move", "Delete"];
++
++const words = (n: number) =>
++    h(
++        "div",
++        { class: "p-8 grid gap-3" },
++        Array.from({ length: n }, (_, i) =>
++            h("p", { class: "text-sm" }, `Line ${i + 1}: the page behind the surface, with words for a blur to take.`),
++        ),
++    );
++
++const trigger = (label: string, onClick?: () => void) =>
++    h("button", { type: "button", "data-testid": "trigger", class: "border rounded px-3 py-2", onClick }, label);
++
++function part(kind: Kind) {
++    const open = ref(false);
++    switch (kind) {
++        case "dialog":
++            return () =>
++                h(Dialog, null, () => [
++                    h(DialogTrigger, { asChild: true }, () => trigger("Dialog")),
++                    h(DialogContent, { "data-testid": "surface" }, () => [
++                        h(DialogTitle, null, () => "A dialog"),
++                        h(DialogDescription, null, () => "Its plate sits over the page."),
++                    ]),
++                ]);
++        case "command":
++            return () =>
++                h("div", null, [
++                    trigger("Palette", () => (open.value = true)),
++                    h(
++                        CommandDialog,
++                        { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v), "data-testid": "surface" },
++                        () => [
++                            h(CommandInput, { placeholder: "Search" }),
++                            h(CommandList, null, () => ROWS.map((row) => h(CommandItem, { value: row }, () => row))),
++                        ],
++                    ),
++                ]);
++        case "expandable-own-close":
++            // A site's own close in the chrome slot, positioned over the panel's corner as
++            // a site styles one, with no `data-part`; content sized by itself below.
++            return () =>
++                h(
++                    "div",
++                    { style: "width:360px;height:220px" },
++                    h(
++                        ExpandableContainer,
++                        { "data-testid": "surface" },
++                        {
++                            default: () => [
++                                h("img", {
++                                    "data-testid": "media",
++                                    alt: "",
++                                    src:
++                                        "data:image/svg+xml," +
++                                        encodeURIComponent(
++                                            '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" fill="teal"/></svg>',
++                                        ),
++                                }),
++                                h("p", { "data-testid": "first", style: "margin:24px 0" }, "A paragraph with a margin."),
++                                h("p", { "data-testid": "second", style: "margin:24px 0" }, "A second one."),
++                            ],
++                            "fullscreen-chrome": ({ collapse }: { collapse: () => void }) =>
++                                h(
++                                    "button",
++                                    {
++                                        type: "button",
++                                        "data-testid": "own-close",
++                                        style: "position:absolute;top:8px;right:8px;z-index:2",
++                                        onClick: collapse,
++                                    },
++                                    "Close",
++                                ),
++                        },
++                    ),
++                );
++    }
++}
++
++export function mount(kind: string, dark: boolean, lines = 24): void {
++    document.documentElement.classList.toggle("dark", dark);
++    document.documentElement.style.colorScheme = dark ? "dark" : "light";
++    const host = document.createElement("div");
++    document.body.append(host);
++    const render = part(kind as Kind);
++    createApp({
++        render: () =>
++            h("main", { style: "position:relative" }, [
++                h("div", { style: "position:absolute;top:96px;left:120px;z-index:1" }, render()),
++                words(lines),
++            ]),
++    }).mount(host);
++}
+diff --git a/tests/components/presentations/critic-r3.browser.test.ts b/tests/components/presentations/critic-r3.browser.test.ts
+new file mode 100644
+index 0000000..1f2147d
+--- /dev/null
++++ b/tests/components/presentations/critic-r3.browser.test.ts
+@@ -0,0 +1,245 @@
++// The round-3 critic's probes, on v11.3.0 and on the cure, in the engine GLASS_BROWSER names.
++//
++// A: the veil's seat after the viewport changes height alone, with the plate's size kept
++//    (the palette hangs from 18dvh, so it moves; the default dialog stays centred).
++// B: the veil's seat on a long page scrolled down, under the root lock.
++// C: an ExpandableContainer whose chrome slot holds a site's own positioned close with no
++//    `data-part`, over content sized by itself.
++
++import { fileURLToPath } from "node:url";
++import tailwindcss from "@tailwindcss/vite";
++import vue from "@vitejs/plugin-vue";
++import { PNG } from "pngjs";
++import { build } from "vite";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { Browser, Page } from "playwright";
++import { CELLS, cellName, engineName, launch, press, record, type Built, type Cell } from "./harness";
++
++let browser: Browser;
++let built: Built;
++const readings: Record<string, unknown> = {};
++const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
++
++async function buildProbe(): Promise<Built> {
++    const out = await build({
++        configFile: false,
++        logLevel: "silent",
++        plugins: [tailwindcss(), vue()],
++        resolve: { alias: { "@glass": at("../../../src") } },
++        define: { "process.env.NODE_ENV": JSON.stringify("production") },
++        build: {
++            write: false,
++            cssCodeSplit: false,
++            lib: { entry: at("./critic-r3.fixture.ts"), formats: ["iife"], name: "fixture" },
++            rollupOptions: { output: { inlineDynamicImports: true } },
++        },
++    });
++    let bundle = "";
++    let sheet = "";
++    for (const output of [out].flat())
++        if ("output" in output)
++            for (const file of output.output) {
++                if (file.type === "chunk") bundle += file.code;
++                else if (file.fileName.endsWith(".css")) sheet += String(file.source);
++            }
++    return { bundle, sheet };
++}
++
++beforeAll(async () => {
++    built = await buildProbe();
++    browser = await launch();
++}, 180_000);
++
++afterAll(async () => {
++    await record("critic-r3", readings);
++    await browser?.close();
++});
++
++async function open(cell: Cell, kind: string, lines = 24) {
++    const touch = cell.width === 390;
++    const context = await browser.newContext({
++        reducedMotion: cell.motion,
++        colorScheme: cell.scheme,
++        viewport: { width: cell.width, height: touch ? 844 : 900 },
++        hasTouch: touch,
++    });
++    const page = await context.newPage();
++    await page.setContent(`<!doctype html><html><head><style>${built.sheet}</style></head><body></body></html>`);
++    await page.addScriptTag({ content: built.bundle });
++    await page.evaluate(
++        ([k, d, n]) =>
++            (window as unknown as { fixture: { mount: (k: string, d: boolean, n: number) => void } }).fixture.mount(
++                k as string,
++                d as boolean,
++                n as number,
++            ),
++        [kind, cell.scheme === "dark", lines] as const,
++    );
++    await page.waitForTimeout(150);
++    return { context, page };
++}
++
++const PLATE = '[data-slot="dialog-content"]';
++
++/** The plate's box, whether it keeps its own blur, and how far it reaches past the veil's
++ *  full-strength core (the veil witness's reading). */
++const seat = (page: Page) =>
++    page.$eval(PLATE, (plate) => {
++        const cs = getComputedStyle(plate) as CSSStyleDeclaration & { webkitBackdropFilter?: string };
++        const own = (cs.backdropFilter || cs.webkitBackdropFilter || "none") !== "none";
++        const p = plate.getBoundingClientRect();
++        const veil = document.querySelector(".glass-focus-veil");
++        const box = [p.left, p.top, p.right, p.bottom].map((v) => Math.round(v));
++        if (!veil) return { own, plate: box, core: null as number[] | null, outside: null as number | null };
++        const v = getComputedStyle(veil);
++        const vr = veil.getBoundingClientRect();
++        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
++        const length = (t: string) => (t.trim().endsWith("rem") ? parseFloat(t) * rem : parseFloat(t));
++        const cx = vr.left + (parseFloat(v.getPropertyValue("--veil-x")) / 100) * vr.width;
++        const cy = vr.top + (parseFloat(v.getPropertyValue("--veil-y")) / 100) * vr.height;
++        const hx = length(v.getPropertyValue("--glass-focus-veil-core-x"));
++        const hy = length(v.getPropertyValue("--glass-focus-veil-core-y"));
++        const core = [cx - hx, cy - hy, cx + hx, cy + hy];
++        const outside = Math.max(core[0] - p.left, core[1] - p.top, p.right - core[2], p.bottom - core[3], 0);
++        return { own, plate: box, core: core.map(Math.round), outside: Number(outside.toFixed(1)) };
++    });
++
++const covered = (s: { own: boolean; outside: number | null }) => s.own || (s.outside ?? 0) <= 1;
++
++async function sharpness(page: Page, clip: { x: number; y: number; width: number; height: number }) {
++    const png = PNG.sync.read(await page.screenshot({ clip }));
++    const l = (k: number) => 0.2126 * png.data[k] + 0.7152 * png.data[k + 1] + 0.0722 * png.data[k + 2];
++    let sum = 0;
++    let n = 0;
++    for (let y = 0; y < png.height; y++)
++        for (let x = 1; x < png.width; x++) {
++            const i = (y * png.width + x) * 4;
++            sum += Math.abs(l(i) - l(i - 4));
++            n++;
++        }
++    return Number((sum / n).toFixed(2));
++}
++
++/** The page under the plate's foot and head over a full-viewport layer of words, its content
++ *  hidden, as a share of the same strips with no blur anywhere (Chromium). */
++async function underFootAndHead(page: Page) {
++    await page.evaluate(() => {
++        const d = document.createElement("div");
++        d.dataset.words = "";
++        d.style.cssText = "position:fixed;inset:0;z-index:0;pointer-events:none;font:14px/18px sans-serif;overflow:hidden;color:currentColor;word-break:break-all";
++        d.textContent = "Wordsbehindtheplate ".repeat(2400);
++        document.body.prepend(d);
++    });
++    const hide = await page.addStyleTag({ content: `${PLATE} * { visibility: hidden !important; }` });
++    await page.waitForTimeout(100);
++    const p = (await page.locator(PLATE).boundingBox())!;
++    const strips = {
++        foot: { x: Math.round(p.x + p.width / 2 - 12), y: Math.round(p.y + p.height - 32), width: 24, height: 24 },
++        head: { x: Math.round(p.x + p.width / 2 - 12), y: Math.round(p.y + 8), width: 24, height: 24 },
++    };
++    const read = async () => ({ foot: await sharpness(page, strips.foot), head: await sharpness(page, strips.head) });
++    const blurred = await read();
++    const none = await page.addStyleTag({
++        content: `.glass-focus-veil { display: none !important; } ${PLATE} { backdrop-filter: none !important; }`,
++    });
++    await page.waitForTimeout(100);
++    const bare = await read();
++    for (const el of [hide, none]) await el.evaluate((n) => (n as Element).remove());
++    await page.$$eval("[data-words]", (els) => els.forEach((el) => el.remove()));
++    return {
++        blurred,
++        bare,
++        worst: Number(Math.max(blurred.foot / Math.max(bare.foot, 1), blurred.head / Math.max(bare.head, 1)).toFixed(3)),
++    };
++}
++
++describe("A: the veil's seat after the viewport changes height alone", () => {
++    for (const cell of CELLS)
++        for (const kind of ["command", "dialog"])
++            it(`${kind}, ${cellName(cell)}`, async () => {
++                const { context, page } = await open(cell, kind);
++                try {
++                    await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector(PLATE);
++                    await page.waitForTimeout(1200);
++                    const steps: Record<string, unknown> = { rest: await seat(page) };
++                    const h = cell.width === 1440 ? 680 : 624;
++                    await page.setViewportSize({ width: cell.width, height: h });
++                    await page.waitForTimeout(600);
++                    steps.shorter = await seat(page);
++                    if (engineName === "chromium") steps.under = await underFootAndHead(page);
++                    readings[`A ${kind} ${cellName(cell)}`] = steps;
++                    expect(covered(steps.rest as never), "rest").toBe(true);
++                    expect(covered(steps.shorter as never), "shorter").toBe(true);
++                    if (steps.under) expect((steps.under as { worst: number }).worst).toBeLessThanOrEqual(0.1);
++                } finally {
++                    await context.close();
++                }
++            }, 40_000);
++});
++
++describe("B: the veil's seat on a long page scrolled down", () => {
++    for (const cell of CELLS)
++        for (const kind of ["command", "dialog"])
++            it(`${kind}, ${cellName(cell)}`, async () => {
++                const { context, page } = await open(cell, kind, 160);
++                try {
++                    await page.evaluate(() => window.scrollTo(0, 1200));
++                    await page.waitForTimeout(100);
++                    // The trigger scrolled out of view: open it by a script click, as a key
++                    // or a site's own control would.
++                    await page.$eval('[data-testid="trigger"]', (b) => (b as HTMLElement).click());
++                    await page.waitForSelector(PLATE);
++                    await page.waitForTimeout(1200);
++                    const s = await seat(page);
++                    const geometry = await page.evaluate(() => ({
++                        scrollY: window.scrollY,
++                        clientWidth: document.documentElement.clientWidth,
++                        innerWidth: window.innerWidth,
++                        veilWidth: document.querySelector(".glass-focus-veil")?.getBoundingClientRect().width ?? null,
++                    }));
++                    readings[`B ${kind} ${cellName(cell)}`] = { ...s, ...geometry };
++                    expect(covered(s as never)).toBe(true);
++                } finally {
++                    await context.close();
++                }
++            }, 40_000);
++});
++
++describe("C: a site's own positioned close in the chrome slot over content sized by itself", () => {
++    for (const cell of CELLS)
++        it(cellName(cell), async () => {
++            const { context, page } = await open(cell, "expandable-own-close");
++            try {
++                const size = () =>
++                    page.$eval('[data-testid="media"]', (m) => {
++                        const r = m.getBoundingClientRect();
++                        return [Number(r.width.toFixed(1)), Number(r.height.toFixed(1))];
++                    });
++                await page.waitForFunction(() => (document.querySelector('[data-testid="media"]') as HTMLImageElement | null)?.complete);
++                const rest = await size();
++                await press(page, cell, '[data-mode="expand"]');
++                await page.waitForSelector('.expandable-container[data-state="expanded"]');
++                await page.waitForTimeout(1200);
++                const reading: Record<string, unknown> = await page.evaluate(() => {
++                    const r = (sel: string) => document.querySelector(sel)!.getBoundingClientRect();
++                    const panel = document.querySelector('.expandable-container [data-part="panel"]')!;
++                    const close = r('[data-testid="own-close"]');
++                    return {
++                        panelDisplay: getComputedStyle(panel).display,
++                        gap: Number((r('[data-testid="second"]').top - r('[data-testid="first"]').bottom).toFixed(1)),
++                        close: [Math.round(close.x), Math.round(close.y)],
++                    };
++                });
++                reading.rest = rest;
++                reading.media = await size();
++                readings[`C ${cellName(cell)}`] = reading;
++                const [w, hgt] = reading.media as number[];
++                expect(Math.abs(w - rest[0])).toBeLessThanOrEqual(1);
++                expect(Math.abs(hgt - rest[1])).toBeLessThanOrEqual(1);
++                expect(Math.abs((reading.gap as number) - 24)).toBeLessThanOrEqual(1);
++            } finally {
++                await context.close();
++            }
++        }, 30_000);
++});

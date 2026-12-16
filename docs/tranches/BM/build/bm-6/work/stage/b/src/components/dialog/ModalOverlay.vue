@@ -101,10 +101,10 @@ const root = useDialogRoot();
 /* The veil stands beside the scrim, not inside it, and takes the scrim's opacity as its
    own. An ancestor below full opacity bounds what a `backdrop-filter` samples, so a veil
    inside a fading scrim blurred nothing until the scrim landed, then all at once; on its
-   own opacity the blur fades in and out with the dim. It sits under the scrim's dim, on
-   the scrim's layer when one is raised. Its frost is seated on the plate's resting box:
-   the centre as a share of the viewport the veil covers, the core as the box's half
-   size. */
+   own opacity the blur fades in and out with the dim. It follows the scrim on the scrim's
+   rung, so its frost lies over the dim and over whatever the page raises to that rung. Its
+   frost is seated on the plate's resting box: the centre as a share of the viewport the
+   veil covers, the core as the box's half size. */
 const veilSeat = (box: OriginBox) => {
     const { clientWidth, clientHeight } = document.documentElement;
     return {
@@ -117,18 +117,11 @@ const veilSeat = (box: OriginBox) => {
 const veilStyle = computed(() => ({
     ...(props.veilBox ? veilSeat(props.veilBox) : {}),
     ...(props.opacity == null ? {} : { opacity: props.opacity, transition: "none" }),
-    ...(props.layer === 0 ? {} : { zIndex: scrimZ(props.layer) }),
+    zIndex: scrimZ(props.layer),
 }));
 </script>
 
 <template>
-    <span
-        v-if="root.modal.value && props.veil && (props.forceMount || root.open.value)"
-        class="glass-focus-veil"
-        data-engaged
-        aria-hidden="true"
-        :style="veilStyle"
-    />
     <Presence
         v-if="root.modal.value"
         v-slot="{ present }"
@@ -150,4 +143,11 @@ const veilStyle = computed(() => ({
             <slot />
         </ModalScrim>
     </Presence>
+    <span
+        v-if="root.modal.value && props.veil && (props.forceMount || root.open.value)"
+        class="glass-focus-veil"
+        data-engaged
+        aria-hidden="true"
+        :style="veilStyle"
+    />
 </template>

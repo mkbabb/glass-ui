@@ -35,7 +35,7 @@ index 8c36ee09aa96e4dc548e77799ee85dcb2864a7db..f898d2dfaf4972607bf49263e054b68a
  
  /** A rect in viewport coordinates. */
 diff --git a/src/components/dialog/Dialog.vue b/src/components/dialog/Dialog.vue
-index d8be7e25d059b53a264695d60d9672c327c312bf..e696b429b026b3437b49fe0f9b34d73b6e18e2ec 100644
+index d8be7e25d059b53a264695d60d9672c327c312bf..6e8886c4e0b29b0da7a69ad38e0b3d1fac3cc192 100644
 --- a/src/components/dialog/Dialog.vue
 +++ b/src/components/dialog/Dialog.vue
 @@ -10,12 +10,11 @@ export interface DialogProps {
@@ -52,7 +52,7 @@ index d8be7e25d059b53a264695d60d9672c327c312bf..e696b429b026b3437b49fe0f9b34d73b
 +     * pressed, taken from its click), or a rect in viewport coordinates. Pass `null` when
 +     * no control opened it (a link loaded with the dialog open, a history step), and the
 +     * plate blooms in place. A control is read as the dialog opens. The plate leaves by
-+     * its fade where it stands, as every surface does.
++     * its fade where it stands, as every floating surface does.
       */
      origin?: DialogOrigin;
  }
@@ -282,7 +282,7 @@ index e5d45ad320f9b80e25dff89449c7df1672435f2a..dbe480f26e70e601d5d54485cdd8f6da
              :data-dismiss="props.dismiss"
              :data-rebuff="rebuffRung"
 diff --git a/src/components/dialog/ModalOverlay.vue b/src/components/dialog/ModalOverlay.vue
-index 1d0060b21e3fb19e9929375168ecb7a500bf600e..dc738ae58c6d79f2802a0e7bb8e0be57024346c0 100644
+index 1d0060b21e3fb19e9929375168ecb7a500bf600e..56ba11fa5a6f49c8e664a2d7da0bc5face4d6bbe 100644
 --- a/src/components/dialog/ModalOverlay.vue
 +++ b/src/components/dialog/ModalOverlay.vue
 @@ -6,6 +6,7 @@ import { scrimZ } from "../_shared/overlay/modal-layers";
@@ -341,7 +341,7 @@ index 1d0060b21e3fb19e9929375168ecb7a500bf600e..dc738ae58c6d79f2802a0e7bb8e0be57
      layer: 0,
      weight: "default",
  });
-@@ -91,9 +97,38 @@ const scrimStyle = computed(() =>
+@@ -91,6 +97,28 @@ const scrimStyle = computed(() =>
     force-mounted through the spring exit), shown while present. The element is
     `ModalScrim`, which holds the page through the root lock rather than `body`. */
  const root = useDialogRoot();
@@ -349,10 +349,10 @@ index 1d0060b21e3fb19e9929375168ecb7a500bf600e..dc738ae58c6d79f2802a0e7bb8e0be57
 +/* The veil stands beside the scrim, not inside it, and takes the scrim's opacity as its
 +   own. An ancestor below full opacity bounds what a `backdrop-filter` samples, so a veil
 +   inside a fading scrim blurred nothing until the scrim landed, then all at once; on its
-+   own opacity the blur fades in and out with the dim. It sits under the scrim's dim, on
-+   the scrim's layer when one is raised. Its frost is seated on the plate's resting box:
-+   the centre as a share of the viewport the veil covers, the core as the box's half
-+   size. */
++   own opacity the blur fades in and out with the dim. It follows the scrim on the scrim's
++   rung, so its frost lies over the dim and over whatever the page raises to that rung. Its
++   frost is seated on the plate's resting box: the centre as a share of the viewport the
++   veil covers, the core as the box's half size. */
 +const veilSeat = (box: OriginBox) => {
 +    const { clientWidth, clientHeight } = document.documentElement;
 +    return {
@@ -365,22 +365,12 @@ index 1d0060b21e3fb19e9929375168ecb7a500bf600e..dc738ae58c6d79f2802a0e7bb8e0be57
 +const veilStyle = computed(() => ({
 +    ...(props.veilBox ? veilSeat(props.veilBox) : {}),
 +    ...(props.opacity == null ? {} : { opacity: props.opacity, transition: "none" }),
-+    ...(props.layer === 0 ? {} : { zIndex: scrimZ(props.layer) }),
++    zIndex: scrimZ(props.layer),
 +}));
  </script>
  
  <template>
-+    <span
-+        v-if="root.modal.value && props.veil && (props.forceMount || root.open.value)"
-+        class="glass-focus-veil"
-+        data-engaged
-+        aria-hidden="true"
-+        :style="veilStyle"
-+    />
-     <Presence
-         v-if="root.modal.value"
-         v-slot="{ present }"
-@@ -112,7 +147,6 @@ const root = useDialogRoot();
+@@ -112,8 +140,14 @@ const root = useDialogRoot();
              "
              :style="scrimStyle"
          >
@@ -388,6 +378,14 @@ index 1d0060b21e3fb19e9929375168ecb7a500bf600e..dc738ae58c6d79f2802a0e7bb8e0be57
              <slot />
          </ModalScrim>
      </Presence>
++    <span
++        v-if="root.modal.value && props.veil && (props.forceMount || root.open.value)"
++        class="glass-focus-veil"
++        data-engaged
++        aria-hidden="true"
++        :style="veilStyle"
++    />
+ </template>
 diff --git a/src/components/dialog/origin.ts b/src/components/dialog/origin.ts
 index 4519bae034b8f6c9715f9fb5cddcdd7459fa3d6d..74df311fd7ae9147e2f353653cc8a07e9936073c 100644
 --- a/src/components/dialog/origin.ts
@@ -424,7 +422,7 @@ index 017d4b8f4e7fd85f9314aa14a6beda083332e613..b548d49d6da8b70cad147dc174a10f59
      /* Header: term ↔ value is the ATOM rung, and the alignment does not flip per viewport
       * (a per-viewport alignment flip is on no series). */
 diff --git a/src/components/expandable-container/ExpandableContainer.vue b/src/components/expandable-container/ExpandableContainer.vue
-index 3f3ce22c6f82792b118c62d66135399a2eb0e365..9394b1f358ed294ccc6b7bba4ddeb7ae625a8b80 100644
+index 3f3ce22c6f82792b118c62d66135399a2eb0e365..a48899ab6cad5c9044058af8f36297e511d706e0 100644
 --- a/src/components/expandable-container/ExpandableContainer.vue
 +++ b/src/components/expandable-container/ExpandableContainer.vue
 @@ -42,28 +42,27 @@
@@ -483,41 +481,48 @@ index 3f3ce22c6f82792b118c62d66135399a2eb0e365..9394b1f358ed294ccc6b7bba4ddeb7ae
 - * `[data-part="panel"]`, where it belongs.
 + * `[data-part="panel"]`, where it belongs. The fullscreen chrome sits inside the panel
 + * too, ahead of the content, so a plate on the panel holds a head row and the content
-+ * together, and the chrome comes and goes with the panel; the expanded panel lays the
-+ * two out as a column (`styles.css`).
++ * together, and the chrome comes and goes with the panel; with a head row there, the
++ * expanded panel lays the two out as a column (`styles.css`).
   *
   * The template below is comment-free on purpose: `<FocusScope as-child>` merges a
   * SINGLE child vnode, and a template comment is a vnode. One added comment cost this
 diff --git a/src/components/expandable-container/README.md b/src/components/expandable-container/README.md
-index 761a5e97c31abbd07e215cbfda520c428ffcdc2b..f8cc982cf0f1783b1bdd61577429676ed5ba1d9c 100644
+index 761a5e97c31abbd07e215cbfda520c428ffcdc2b..f9a5fe1f43dbdd59093e99f287d9bc00cd796cc4 100644
 --- a/src/components/expandable-container/README.md
 +++ b/src/components/expandable-container/README.md
-@@ -26,6 +26,12 @@ overlay through a disabled/enabled Teleport.
+@@ -26,6 +26,15 @@ overlay through a disabled/enabled Teleport.
  Use `data-part="trigger|panel"`, `data-mode="expand|collapse"`, and the
  `#expand-trigger`/`#fullscreen-chrome` slots to repaint or replace chrome. These hooks
  share the same `v-model:open`; Teleport, locking, Escape, and focus remain component-owned.
 +The `#fullscreen-chrome` slot renders inside `[data-part="panel"]`, ahead of the content,
 +so a plate painted on the panel holds the head row and the content as one, and the chrome
-+enters and leaves with the panel. The expanded panel is a column: a head row in the slot
-+keeps its own height, and content sized to the panel (`block-size: 100%`) takes the rest,
-+its foot at the viewport's foot. The default collapse button is positioned over the
-+panel's corner and stays above the content.
++enters and leaves with the panel. A head row in the slot (anything but a positioned
++`data-part="trigger"`) makes the expanded panel a column: the row keeps its own height,
++and content sized to the panel (`block-size: 100%`) takes the rest, its foot at the
++viewport's foot. The panel's direct children are then the column's items, so one with no
++width of its own spans the panel and their margins do not collapse. With the default
++button, or a site's own `data-part="trigger"`, the panel stays a block. The default
++collapse button is positioned over the panel's corner and stays above the content.
  
  ## The origin, the settle and the phase
  
 diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
-index 982ff61ceb9440fbb8b2fff6a6250937614e5efa..2c56a3f66d5e8b4aa33eed5a471739b68172f55e 100644
+index 982ff61ceb9440fbb8b2fff6a6250937614e5efa..722ca2dd812d69b72b33269e3561c2492824df8d 100644
 --- a/src/components/expandable-container/styles.css
 +++ b/src/components/expandable-container/styles.css
-@@ -169,6 +169,25 @@
+@@ -169,6 +169,29 @@
          block-size: 100%;
      }
  
-+    /* THE EXPANDED PANEL is a column: the fullscreen chrome's row, then the content. A
-+       head row a site puts in `#fullscreen-chrome` keeps its own height, and content
-+       sized to the panel (`block-size: 100%`) gives up that height, so its foot stays at
-+       the viewport's foot. Content sized to itself keeps its size. */
-+    .expandable-container[data-state="expanded"] > [data-part="panel"] {
++    /* A HEAD ROW. When a site puts a row in flow in `#fullscreen-chrome` (anything there
++       but a positioned `data-part="trigger"`), the expanded panel is a column: the head
++       row at its own height, then the content, and content sized to the panel
++       (`block-size: 100%`) gives up the row's height, so its foot stays at the viewport's
++       foot. The panel's direct children are then the column's items: one with no width of
++       its own spans the panel, and their margins do not collapse. glass's own button, or a
++       site's own `data-part="trigger"`, takes no row, and the panel stays a block. */
++    .expandable-container[data-state="expanded"]
++        > [data-part="panel"]:has(> .expandable-container__chrome > :not([data-part="trigger"])) {
 +        display: flex;
 +        flex-direction: column;
 +    }
@@ -659,10 +664,10 @@ index acac6784e3395f2dcfbf37e3095c0a40d3469d4a..4c9b2ddf480cf065f7e4e87f44f62dcc
          .glass-reveal.glass-reveal.glass-reveal[data-reveal="menu"][data-state] {
 diff --git a/tests/components/presentations/chrome-in-panel.browser.test.ts b/tests/components/presentations/chrome-in-panel.browser.test.ts
 new file mode 100644
-index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..85337b1e006204e9e46b5dc9ba0116261272b639 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..ec59b3463752f67e219f33e5448c5eb6a22f1a06 100644
 --- /dev/null
 +++ b/tests/components/presentations/chrome-in-panel.browser.test.ts
-@@ -0,0 +1,154 @@
+@@ -0,0 +1,193 @@
 +// An ExpandableContainer's fullscreen chrome sits inside its panel, laid out above the
 +// content, and comes and goes with it. Two pages:
 +//
@@ -671,7 +676,10 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..85337b1e006204e9e46b5dc9ba011626
 +//   press at its centre, and that press collapses the container;
 +// - a head row a site puts in `#fullscreen-chrome`, in flow, above a figure that fills the
 +//   panel: the head row is inside the panel at its own height, and the figure's foot is at
-+//   the viewport's foot.
++//   the viewport's foot;
++// - glass's own button over content sized by itself (an image, two paragraphs with 24 px
++//   margins): with no head row the panel stays a block, so the image keeps its own size and
++//   the paragraphs stand 24 px apart, as on 11.3.0.
 +//
 +// Through each expand and collapse every frame reads the chrome's opacity and the panel's
 +// (each with its ancestors'): the chrome is never more opaque than the panel, so it neither
@@ -812,6 +820,42 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..85337b1e006204e9e46b5dc9ba011626
 +                expect(Math.abs(reading.footBelowViewport as number)).toBeLessThanOrEqual(1);
 +                expect(reading.aheadIn).toBeLessThanOrEqual(0.02);
 +                expect(reading.aheadOut).toBeLessThanOrEqual(0.02);
++            } finally {
++                await context.close();
++            }
++        }, 30_000);
++});
++
++describe("with glass's own button, content sized by itself keeps its layout", () => {
++    for (const cell of CELLS)
++        it(cellName(cell), async () => {
++            const { context, page } = await openCell(browser, built, cell, "expandable-media");
++            try {
++                const size = () =>
++                    page.$eval('[data-testid="media"]', (m) => {
++                        const r = m.getBoundingClientRect();
++                        return [Number(r.width.toFixed(1)), Number(r.height.toFixed(1))];
++                    });
++                await page.waitForFunction(() => (document.querySelector('[data-testid="media"]') as HTMLImageElement | null)?.complete);
++                const rest = await size();
++                await press(page, cell, '[data-mode="expand"]');
++                await page.waitForSelector('.expandable-container[data-state="expanded"]');
++                await page.waitForTimeout(1200);
++                const reading: Record<string, unknown> = await page.evaluate(() => {
++                    const r = (sel: string) => document.querySelector(sel)!.getBoundingClientRect();
++                    const panel = document.querySelector('.expandable-container [data-part="panel"]')!;
++                    return {
++                        panelDisplay: getComputedStyle(panel).display,
++                        gap: Number((r('[data-testid="second"]').top - r('[data-testid="first"]').bottom).toFixed(1)),
++                    };
++                });
++                reading.rest = rest;
++                reading.media = await size();
++                readings[`media ${cellName(cell)}`] = reading;
++                const [w, h] = reading.media as number[];
++                expect(Math.abs(w - rest[0])).toBeLessThanOrEqual(1);
++                expect(Math.abs(h - rest[1])).toBeLessThanOrEqual(1);
++                expect(Math.abs((reading.gap as number) - 24)).toBeLessThanOrEqual(1);
 +            } finally {
 +                await context.close();
 +            }
@@ -1474,10 +1518,10 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..fd12405d11fcbc478ef0e0e54e584512
 +@import "../../../src/styles/index.css";
 diff --git a/tests/components/presentations/presentations.fixture.ts b/tests/components/presentations/presentations.fixture.ts
 new file mode 100644
-index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..befba0167467e4f1745e84def72f7640aad3bde3 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..fe9852b4b187e1dcc5fa9946dc0efbfa439be212 100644
 --- /dev/null
 +++ b/tests/components/presentations/presentations.fixture.ts
-@@ -0,0 +1,273 @@
+@@ -0,0 +1,301 @@
 +// The page the presentations witnesses drive: one overlay part at a time, opened from a
 +// trigger in the page, over a page of words so a blur has something to take. Each part is
 +// opened and closed through its own routes (a press, a key, a pick); the witnesses read
@@ -1524,7 +1568,8 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..befba0167467e4f1745e84def72f7640
 +    | "sheet"
 +    | "sheet-ring"
 +    | "expandable"
-+    | "expandable-flow";
++    | "expandable-flow"
++    | "expandable-media";
 +
 +const ROWS = ["Copy", "Paste", "Rename", "Move", "Delete"];
 +
@@ -1731,6 +1776,33 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..befba0167467e4f1745e84def72f7640
 +                        },
 +                    ),
 +                );
++        case "expandable-media":
++            // glass's own collapse button over content sized by itself: an image, then two
++            // paragraphs with margins.
++            return () =>
++                h(
++                    "div",
++                    { style: "width:360px;height:220px" },
++                    h(
++                        ExpandableContainer,
++                        { "data-testid": "surface" },
++                        {
++                            default: () => [
++                                h("img", {
++                                    "data-testid": "media",
++                                    alt: "",
++                                    src:
++                                        "data:image/svg+xml," +
++                                        encodeURIComponent(
++                                            '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" fill="teal"/></svg>',
++                                        ),
++                                }),
++                                h("p", { "data-testid": "first", style: "margin:24px 0" }, "A paragraph with a margin."),
++                                h("p", { "data-testid": "second", style: "margin:24px 0" }, "A second one."),
++                            ],
++                        },
++                    ),
++                );
 +    }
 +}
 +
@@ -1753,10 +1825,10 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..befba0167467e4f1745e84def72f7640
 +}
 diff --git a/tests/components/presentations/veil.browser.test.ts b/tests/components/presentations/veil.browser.test.ts
 new file mode 100644
-index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..0a0edc5b9b5431f0ba40457cc410ab218452538b 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..74f2b2ed5ffa654b94ad0f8a1f0a4d722f2ad0e3 100644
 --- /dev/null
 +++ b/tests/components/presentations/veil.browser.test.ts
-@@ -0,0 +1,187 @@
+@@ -0,0 +1,194 @@
 +// One blur under a modal dialog, and that blur under the whole plate. With a modal Dialog
 +// open and settled, every element that paints a live `backdrop-filter` is counted: the focus
 +// veil is the one blur, and the plate is a tint over it. Three plates: the default one, a
@@ -1768,7 +1840,9 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..0a0edc5b9b5431f0ba40457cc410ab21
 +//
 +// In Chromium the page under the plate is read as well, over a full-viewport layer of
 +// words: how sharp the words paint under the plate's edges, its head and its centre (its
-+// content hidden, its tint and rim kept), against the same strips with no blur at all. The
++// content hidden, its tint and rim kept), against the same strips with no blur at all. Under
++// the default plate the layer is read twice, on the page's own rung and on the overlay rung
++// (z 50, a site's `z-50` bar), which the frost must cover as 11.3.0's did. The
 +// words above the plate are read at rest, halfway through a fade and with no veil, so a blur
 +// that stops under a fading ancestor shows. Screenshots of Playwright's WebKit do not paint
 +// a backdrop blur, so the pixel readings are Chromium's. Light and dark, at 1440 and 390
@@ -1839,16 +1913,16 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..0a0edc5b9b5431f0ba40457cc410ab21
 +        return { own, plate: box, core: core.map((n) => Math.round(n)), outside: Number(outside.toFixed(1)) };
 +    });
 +
-+/** A full-viewport layer of words under everything, so every part of a plate has words
-+ *  behind it. */
-+const wordLayer = (page: Page) =>
-+    page.evaluate(() => {
++/** A full-viewport layer of words on rung `z`, first in the page, so every part of a plate
++ *  has words behind it. */
++const wordLayer = (page: Page, z: number) =>
++    page.evaluate((z) => {
 +        const d = document.createElement("div");
-+        d.style.cssText =
-+            "position:fixed;inset:0;z-index:0;pointer-events:none;font:14px/18px sans-serif;overflow:hidden;color:currentColor;word-break:break-all";
++        d.dataset.words = "";
++        d.style.cssText = `position:fixed;inset:0;z-index:${z};pointer-events:none;font:14px/18px sans-serif;overflow:hidden;color:currentColor;word-break:break-all`;
 +        d.textContent = "Wordsbehindtheplate ".repeat(2400);
 +        document.body.prepend(d);
-+    });
++    }, z);
 +
 +/** How sharp a strip of the page paints: the mean step in luminance between neighbouring
 + *  pixels along each row. */
@@ -1866,10 +1940,12 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..0a0edc5b9b5431f0ba40457cc410ab21
 +    return Number((sum / n).toFixed(2));
 +}
 +
-+/** The page under the plate, its content hidden: four 24 px strips (its left edge, its head,
-+ *  its top-left corner and its centre), then the same with no blur anywhere. */
-+async function underPlate(page: Page) {
-+    await page.addStyleTag({ content: `${PLATE} * { visibility: hidden !important; }` });
++/** The page under the plate over a layer of words on rung `z`, the plate's content hidden:
++ *  four 24 px strips (its left edge, its head, its top-left corner and its centre), then the
++ *  same with no blur anywhere. The layer and the styles go after the read. */
++async function underPlate(page: Page, z: number) {
++    await wordLayer(page, z);
++    const hide = await page.addStyleTag({ content: `${PLATE} * { visibility: hidden !important; }` });
 +    await page.waitForTimeout(100);
 +    const p = (await page.locator(PLATE).boundingBox())!;
 +    const strip = (x: number, y: number) => ({ x: Math.round(x), y: Math.round(y), width: 24, height: 24 });
@@ -1884,11 +1960,13 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..0a0edc5b9b5431f0ba40457cc410ab21
 +            await Promise.all(Object.entries(strips).map(async ([k, c]) => [k, await sharpness(page, c)] as const)),
 +        ) as Record<keyof typeof strips, number>;
 +    const blurred = await read();
-+    await page.addStyleTag({
++    const noBlur = await page.addStyleTag({
 +        content: `.glass-focus-veil { display: none !important; } ${PLATE} { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }`,
 +    });
 +    await page.waitForTimeout(100);
 +    const bare = await read();
++    for (const el of [hide, noBlur]) await el.evaluate((n) => (n as Element).remove());
++    await page.$$eval("[data-words]", (els) => els.forEach((el) => el.remove()));
 +    // The share of the bare page's sharpness that shows through, on the worst strip.
 +    const worst = Math.max(...(Object.keys(strips) as (keyof typeof strips)[]).map((k) => blurred[k] / Math.max(bare[k], 1)));
 +    return { blurred, bare, worst: Number(worst.toFixed(3)) };
@@ -1928,9 +2006,8 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..0a0edc5b9b5431f0ba40457cc410ab21
 +                    }
 +                    const underRead = engineName === "chromium" && kind !== "sheet";
 +                    if (underRead) {
-+                        await wordLayer(page);
-+                        await page.waitForTimeout(100);
-+                        reading.under = await underPlate(page);
++                        reading.under = await underPlate(page, 0);
++                        if (kind === "dialog") reading.underOverlayRung = await underPlate(page, 50);
 +                    }
 +                    readings[`${kind} ${cellName(cell)}`] = reading;
 +                    if (kind === "sheet") return;
@@ -1939,6 +2016,8 @@ index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..0a0edc5b9b5431f0ba40457cc410ab21
 +                    if (kind === "dialog-origin") expect(reading.own).toBe(true);
 +                    else expect(blurs).toEqual(["glass-focus-veil"]);
 +                    if (underRead) expect((reading.under as { worst: number }).worst).toBeLessThanOrEqual(0.1);
++                    if (reading.underOverlayRung)
++                        expect((reading.underOverlayRung as { worst: number }).worst).toBeLessThanOrEqual(0.1);
 +                } finally {
 +                    await context.close();
 +                }

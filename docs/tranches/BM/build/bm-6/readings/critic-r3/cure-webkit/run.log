@@ -1,0 +1,117 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/trees/critic
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/critic-r3.browser.test.ts (40 tests | 16 failed) 80567ms
+     × command, webkit light 1440 no-preference 2506ms
+     × command, webkit light 1440 reduce 2222ms
+     × command, webkit light 390 no-preference 2287ms
+     × command, webkit light 390 reduce 2248ms
+     × command, webkit dark 1440 no-preference 2201ms
+     × command, webkit dark 1440 reduce 2266ms
+     × command, webkit dark 390 no-preference 2198ms
+     × command, webkit dark 390 reduce 2277ms
+     × webkit light 1440 no-preference 1576ms
+     × webkit light 1440 reduce 1581ms
+     × webkit light 390 no-preference 1602ms
+     × webkit light 390 reduce 1628ms
+     × webkit dark 1440 no-preference 1596ms
+     × webkit dark 1440 reduce 1587ms
+     × webkit dark 390 no-preference 1629ms
+     × webkit dark 390 reduce 1603ms
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit light 1440 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit light 1440 reduce
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit light 390 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit light 390 reduce
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit dark 1440 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit dark 1440 reduce
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit dark 390 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit dark 390 reduce
+AssertionError: shorter: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/critic-r3.browser.test.ts:173:72
+    171|                     readings[`A ${kind} ${cellName(cell)}`] = steps;
+    172|                     expect(covered(steps.rest as never), "rest").toBe(…
+    173|                     expect(covered(steps.shorter as never), "shorter")…
+       |                                                                        ^
+    174|                     if (steps.under) expect((steps.under as { worst: n…
+    175|                 } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > webkit light 1440 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > webkit light 1440 reduce
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > webkit dark 1440 no-preference
+AssertionError: expected 1240 to be less than or equal to 1
+ ❯ tests/components/presentations/critic-r3.browser.test.ts:238:47
+    236|                 readings[`C ${cellName(cell)}`] = reading;
+    237|                 const [w, hgt] = reading.media as number[];
+    238|                 expect(Math.abs(w - rest[0])).toBeLessThanOrEqual(1);
+       |                                               ^
+    239|                 expect(Math.abs(hgt - rest[1])).toBeLessThanOrEqual(1);
+    240|                 expect(Math.abs((reading.gap as number) - 24)).toBeLes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > webkit light 390 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > webkit light 390 reduce
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > webkit dark 390 reduce
+AssertionError: expected 190 to be less than or equal to 1
+ ❯ tests/components/presentations/critic-r3.browser.test.ts:238:47
+    236|                 readings[`C ${cellName(cell)}`] = reading;
+    237|                 const [w, hgt] = reading.media as number[];
+    238|                 expect(Math.abs(w - rest[0])).toBeLessThanOrEqual(1);
+       |                                               ^
+    239|                 expect(Math.abs(hgt - rest[1])).toBeLessThanOrEqual(1);
+    240|                 expect(Math.abs((reading.gap as number) - 24)).toBeLes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > webkit dark 1440 reduce
+AssertionError: expected 1240 to be less than or equal to 1
+ ❯ tests/components/presentations/critic-r3.browser.test.ts:238:47
+    236|                 readings[`C ${cellName(cell)}`] = reading;
+    237|                 const [w, hgt] = reading.media as number[];
+    238|                 expect(Math.abs(w - rest[0])).toBeLessThanOrEqual(1);
+       |                                               ^
+    239|                 expect(Math.abs(hgt - rest[1])).toBeLessThanOrEqual(1);
+    240|                 expect(Math.abs((reading.gap as number) - 24)).toBeLes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > webkit dark 390 no-preference
+AssertionError: expected 190 to be less than or equal to 1
+ ❯ tests/components/presentations/critic-r3.browser.test.ts:238:47
+    236|                 readings[`C ${cellName(cell)}`] = reading;
+    237|                 const [w, hgt] = reading.media as number[];
+    238|                 expect(Math.abs(w - rest[0])).toBeLessThanOrEqual(1);
+       |                                               ^
+    239|                 expect(Math.abs(hgt - rest[1])).toBeLessThanOrEqual(1);
+    240|                 expect(Math.abs((reading.gap as number) - 24)).toBeLes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+
+ Test Files  1 failed | 9 passed (10)
+      Tests  16 failed | 390 passed (406)
+   Start at  02:20:25
+   Duration  718.11s (transform 128ms, setup 415ms, import 2.55s, tests 711.66s, environment 2.21s)
+

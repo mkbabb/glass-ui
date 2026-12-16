@@ -1,0 +1,154 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/trees/base
+
+ ❯ tests/public-surface.spec.ts (110 tests | 7 failed) 1551ms
+     × G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster 6ms
+     × has a built dist/ to accept 1ms
+     × ships exactly the style closure, the chunk sheets and the two generated members 1ms
+     × rejects packed CSS drift against the built artifact 0ms
+     × walks every shipped sheet from an export or a published chunk (U/B7b X3) 1ms
+     × keeps side-effect stylesheet imports out of the declarations 0ms
+     × keeps raw code-bearing sources out of the built artifact 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 package falsifiers > G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster
+AssertionError: dist/ is absent — run `npm run build` first: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1023:83
+    1021|     // here), so what it measures is exactly what `npm run verify:pack…
+    1022|     it("G-NO-ORPHAN-EXPORT: the committed .published-roster equals the…
+    1023|         expect(existsSync("dist"), "dist/ is absent — run `npm run bui…
+       |                                                                                   ^
+    1024|         const verifier = pathToFileURL(resolve("scripts/verify-export-…
+    1025|         const probe = `
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > has a built dist/ to accept
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1048:34
+    1046|
+    1047|     it("has a built dist/ to accept", () => {
+    1048|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1049|     });
+    1050|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > ships exactly the style closure, the chunk sheets and the two generated members
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1060:34
+    1058|
+    1059|     it("ships exactly the style closure, the chunk sheets and the two …
+    1060|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1061|         const closure = collectStyleClosure(process.cwd());
+    1062|         const sourceRoot = resolve(process.cwd(), "src");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > rejects packed CSS drift against the built artifact
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1089:34
+    1087|
+    1088|     it("rejects packed CSS drift against the built artifact", () => {
+    1089|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1090|         const verifier = pathToFileURL(resolve("scripts/verify-export-…
+    1091|         const probe = `
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > walks every shipped sheet from an export or a published chunk (U/B7b X3)
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1119:34
+    1117|
+    1118|     it("walks every shipped sheet from an export or a published chunk …
+    1119|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1120|         const verifier = pathToFileURL(resolve("scripts/verify-export-…
+    1121|         const probe = `
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps side-effect stylesheet imports out of the declarations
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1133:34
+    1131|     // rejects it (TS2882, no declarations for the side-effect import).
+    1132|     it("keeps side-effect stylesheet imports out of the declarations",…
+    1133|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1134|         const carriers = filesUnder("dist")
+    1135|             .filter((file) => /\.d\.(?:ts|mts|cts)$/.test(file))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps raw code-bearing sources out of the built artifact
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1141:34
+    1139|
+    1140|     it("keeps raw code-bearing sources out of the built artifact", () …
+    1141|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1142|         const files = filesUnder("dist");
+    1143|         expect(files.filter((file) => /\.vue$/.test(file))).toEqual([]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed | 104 passed | 1 skipped (106)
+      Tests  7 failed | 760 passed | 4 skipped (771)
+   Start at  00:25:06
+   Duration  55.57s (transform 7.60s, setup 3.86s, import 26.63s, tests 49.90s, environment 17.09s)
+

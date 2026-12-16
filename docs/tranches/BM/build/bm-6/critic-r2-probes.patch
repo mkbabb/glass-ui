@@ -1,0 +1,526 @@
+diff --git a/tests/components/presentations/critic-r2.fixture.ts b/tests/components/presentations/critic-r2.fixture.ts
+new file mode 100644
+index 0000000..c632cde
+--- /dev/null
++++ b/tests/components/presentations/critic-r2.fixture.ts
+@@ -0,0 +1,111 @@
++// The round-2 critic's page: the parts the build's fixture mounts, plus a page with words
++// on a raised layer under the plate, a fixed header raised the same way, and an expanded
++// panel whose content is sized by itself (an image, then two paragraphs with margins).
++
++import "./presentations.fixture.css";
++import { createApp, h, ref } from "vue";
++import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@glass/components/dialog";
++import { ExpandableContainer } from "@glass/components/expandable-container";
++import { CommandDialog, CommandInput, CommandItem, CommandList } from "@glass/components/command";
++
++const ROWS = ["Copy", "Paste", "Rename", "Move", "Delete"];
++const LINE = "Words on the page under the plate, set close for a blur to take. ";
++
++const trigger = (label: string) =>
++    h("button", { type: "button", "data-testid": "trigger", class: "border rounded px-3 py-2" }, label);
++
++const words = () =>
++    h(
++        "div",
++        { class: "p-8 grid gap-3" },
++        Array.from({ length: 24 }, (_, i) => h("p", { class: "text-sm" }, `Line ${i + 1}: ${LINE}`)),
++    );
++
++/** A band of words across the middle of the viewport, on a layer of its own at `z`. */
++const band = (z: number) =>
++    h(
++        "div",
++        {
++            "data-testid": "band",
++            style: `position:fixed;left:0;right:0;top:30%;height:40%;z-index:${z};overflow:hidden;font:14px/18px sans-serif;word-break:break-all;pointer-events:none`,
++        },
++        LINE.repeat(400),
++    );
++
++/** A fixed header of words at the top of the viewport at `z`, as a site's sticky bar. */
++const header = (z: number) =>
++    h(
++        "div",
++        {
++            "data-testid": "header",
++            style: `position:fixed;left:0;right:0;top:0;height:72px;z-index:${z};overflow:hidden;font:14px/18px sans-serif;word-break:break-all;pointer-events:none`,
++        },
++        LINE.repeat(60),
++    );
++
++const dialogBody = (tall: boolean) => () => [
++    h(DialogTitle, null, () => (tall ? "A tall dialog" : "A dialog")),
++    h(DialogDescription, null, () => "Its plate sits over the page."),
++    ...(tall ? Array.from({ length: 14 }, (_, i) => h("p", null, `Field ${i + 1}`)) : []),
++];
++
++function part(kind: string) {
++    const open = ref(false);
++    const opener = ref<HTMLElement | null>(null);
++    const tall = kind.includes("tall");
++    if (kind === "command")
++        return () =>
++            h("div", null, [
++                h("button", { type: "button", "data-testid": "trigger", class: "border rounded px-3 py-2", onClick: () => (open.value = true) }, "Palette"),
++                h(CommandDialog, { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v), "data-testid": "surface" }, () => [
++                    h(CommandInput, { placeholder: "Search" }),
++                    h(CommandList, null, () => ROWS.map((row) => h(CommandItem, { value: row }, () => row))),
++                ]),
++            ]);
++    if (kind === "dialog-origin")
++        return () =>
++            h(Dialog, { open: open.value, origin: opener.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
++                h("button", { ref: opener, type: "button", "data-testid": "trigger", class: "border rounded px-3 py-2", onClick: () => (open.value = true) }, "Dialog from here"),
++                h(DialogContent, { "data-testid": "surface" }, dialogBody(false)),
++            ]);
++    if (kind === "expandable-media")
++        return () =>
++            h(
++                "div",
++                { style: "width:360px;height:220px" },
++                h(ExpandableContainer, { "data-testid": "surface" }, {
++                    default: () => [
++                        h("img", {
++                            "data-testid": "media",
++                            alt: "",
++                            src: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" fill="teal"/></svg>'),
++                        }),
++                        h("p", { "data-testid": "first", style: "margin:24px 0" }, "A paragraph with a margin."),
++                        h("p", { "data-testid": "second", style: "margin:24px 0" }, "A second one."),
++                    ],
++                }),
++            );
++    return () =>
++        h(Dialog, null, () => [
++            h(DialogTrigger, { asChild: true }, () => trigger("Dialog")),
++            h(DialogContent, { "data-testid": "surface" }, dialogBody(tall)),
++        ]);
++}
++
++export function mount(kind: string, dark: boolean): void {
++    document.documentElement.classList.toggle("dark", dark);
++    document.documentElement.style.colorScheme = dark ? "dark" : "light";
++    const host = document.createElement("div");
++    document.body.append(host);
++    const render = part(kind);
++    const z = /-z(\d+)/.exec(kind);
++    createApp({
++        render: () =>
++            h("main", { style: "position:relative" }, [
++                h("div", { style: "position:absolute;top:96px;left:120px;z-index:1" }, render()),
++                words(),
++                z && kind.startsWith("dialog-band") ? band(Number(z[1])) : null,
++                z && kind.startsWith("dialog-tall-header") ? header(Number(z[1])) : null,
++            ]),
++    }).mount(host);
++}
+diff --git a/tests/components/presentations/critic-r2.browser.test.ts b/tests/components/presentations/critic-r2.browser.test.ts
+new file mode 100644
+index 0000000..0e7b3b8
+--- /dev/null
++++ b/tests/components/presentations/critic-r2.browser.test.ts
+@@ -0,0 +1,327 @@
++// The round-2 critic's probes of BM-6's cure, over `critic-r2.fixture.ts`. Readings go to
++// `PRESENT_OUT` as `critic-r2-<engine>.json`. Each assertion states a claim of the cure, so
++// a failure on the cure is a claim that does not hold, and a pass on v11.3.0 with a failure
++// on the cure is a regression.
++//
++// A. The veil's seat after the viewport changes size, and while the palette filters.
++// B. Words on a raised layer of the page (z 50, a common site rung, and z 10) under the plate.
++// C. Reduced transparency (Chromium): the plate with no veil under it.
++// D. The veil leaves the document with the dialog, and what is live at rest.
++// E. Content sized by itself in the expanded panel (an image, two paragraphs with margins).
++
++import { fileURLToPath } from "node:url";
++import tailwindcss from "@tailwindcss/vite";
++import vue from "@vitejs/plugin-vue";
++import { PNG } from "pngjs";
++import { build } from "vite";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { Browser, Page } from "playwright";
++import { CELLS, cellName, engineName, launch, openCell, press, record, type Built, type Cell } from "./harness";
++
++const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
++async function buildCritic(): Promise<Built> {
++    const out = await build({
++        configFile: false,
++        logLevel: "silent",
++        plugins: [tailwindcss(), vue()],
++        resolve: { alias: { "@glass": at("../../../src") } },
++        define: { "process.env.NODE_ENV": JSON.stringify("production") },
++        build: {
++            write: false,
++            minify: false,
++            cssCodeSplit: false,
++            lib: { entry: at("./critic-r2.fixture.ts"), formats: ["iife"], name: "fixture" },
++            rollupOptions: { output: { inlineDynamicImports: true } },
++        },
++    });
++    let bundle = "";
++    let sheet = "";
++    for (const output of [out].flat())
++        if ("output" in output)
++            for (const file of output.output) {
++                if (file.type === "chunk") bundle += file.code;
++                else if (file.fileName.endsWith(".css")) sheet += String(file.source);
++            }
++    return { bundle, sheet };
++}
++
++let browser: Browser;
++let built: Built;
++const readings: Record<string, unknown> = {};
++
++beforeAll(async () => {
++    built = await buildCritic();
++    browser = await launch();
++}, 180_000);
++
++afterAll(async () => {
++    await record("critic-r2", readings);
++    await browser?.close();
++});
++
++const PLATE = '[data-slot="dialog-content"]';
++const MOVING = CELLS.filter((c) => c.motion === "no-preference");
++const open = (kind: string, cell: Cell) => openCell(browser, built, cell, kind as never);
++
++const liveBlurs = (page: Page) =>
++    page.evaluate(() =>
++        [...document.querySelectorAll<HTMLElement>("body *")]
++            .filter((el) => {
++                const cs = getComputedStyle(el) as CSSStyleDeclaration & { webkitBackdropFilter?: string };
++                const f = cs.backdropFilter || cs.webkitBackdropFilter || "none";
++                if (f === "none" || cs.visibility === "hidden" || el.getClientRects().length === 0) return false;
++                let o = 1;
++                for (let n: Element | null = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity);
++                return o > 0.01;
++            })
++            .map((el) => el.dataset.slot ?? el.className.toString().split(" ")[0]),
++    );
++
++/** The plate's box, whether it keeps its own blur, and how far it reaches past the veil's
++ *  full-strength core (px, worst side). */
++const seat = (page: Page) =>
++    page.$eval(PLATE, (plate) => {
++        const cs = getComputedStyle(plate) as CSSStyleDeclaration & { webkitBackdropFilter?: string };
++        const own = (cs.backdropFilter || cs.webkitBackdropFilter || "none") !== "none";
++        const p = plate.getBoundingClientRect();
++        const veil = document.querySelector(".glass-focus-veil");
++        const box = [p.left, p.top, p.right, p.bottom].map(Math.round);
++        if (!veil) return { own, plate: box, core: null as number[] | null, outside: null as number | null };
++        const v = getComputedStyle(veil);
++        const vr = veil.getBoundingClientRect();
++        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
++        const len = (t: string) => (t.trim().endsWith("rem") ? parseFloat(t) * rem : parseFloat(t));
++        const cx = vr.left + (parseFloat(v.getPropertyValue("--veil-x")) / 100) * vr.width;
++        const cy = vr.top + (parseFloat(v.getPropertyValue("--veil-y")) / 100) * vr.height;
++        const hx = len(v.getPropertyValue("--glass-focus-veil-core-x"));
++        const hy = len(v.getPropertyValue("--glass-focus-veil-core-y"));
++        const core = [cx - hx, cy - hy, cx + hx, cy + hy];
++        const outside = Math.max(core[0] - p.left, core[1] - p.top, p.right - core[2], p.bottom - core[3], 0);
++        return { own, plate: box, core: core.map(Math.round), outside: Number(outside.toFixed(1)) };
++    });
++const covered = (s: { own: boolean; outside: number | null }) => s.own || (s.outside ?? 0) <= 1;
++
++async function sharpness(page: Page, clip: { x: number; y: number; width: number; height: number }) {
++    const png = PNG.sync.read(await page.screenshot({ clip }));
++    const l = (k: number) => 0.2126 * png.data[k] + 0.7152 * png.data[k + 1] + 0.0722 * png.data[k + 2];
++    let sum = 0;
++    let n = 0;
++    for (let y = 0; y < png.height; y++)
++        for (let x = 1; x < png.width; x++) {
++            const i = (y * png.width + x) * 4;
++            sum += Math.abs(l(i) - l(i - 4));
++            n++;
++        }
++    return Number((sum / n).toFixed(2));
++}
++
++const wordLayer = (page: Page) =>
++    page.evaluate(() => {
++        const d = document.createElement("div");
++        d.style.cssText =
++            "position:fixed;inset:0;z-index:0;pointer-events:none;font:14px/18px sans-serif;overflow:hidden;color:currentColor;word-break:break-all";
++        d.textContent = "Wordsbehindtheplate ".repeat(2400);
++        document.body.prepend(d);
++    });
++
++type Strip = { x: number; y: number; width: number; height: number };
++/** The page under the plate through the named strips, its content hidden, against the same
++ *  strips with no blur anywhere: the share of the bare page's sharpness that shows. */
++async function under(page: Page, strips: Record<string, Strip>) {
++    await page.addStyleTag({ content: `${PLATE} * { visibility: hidden !important; }` });
++    await page.waitForTimeout(150);
++    const read = async () => {
++        const out: Record<string, number> = {};
++        for (const [k, c] of Object.entries(strips)) out[k] = await sharpness(page, c);
++        return out;
++    };
++    const blurred = await read();
++    await page.addStyleTag({
++        content: `.glass-focus-veil { display: none !important; } ${PLATE} { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }`,
++    });
++    await page.waitForTimeout(150);
++    const bare = await read();
++    const share: Record<string, number> = {};
++    for (const k of Object.keys(strips)) share[k] = Number((blurred[k] / Math.max(bare[k], 1)).toFixed(3));
++    return { blurred, bare, share, worst: Math.max(...Object.values(share)) };
++}
++const plateBox = async (page: Page) => (await page.locator(PLATE).boundingBox())!;
++const strip = (x: number, y: number): Strip => ({ x: Math.round(x), y: Math.round(y), width: 24, height: 24 });
++
++describe("A: the veil's seat after the viewport changes size, and while the palette filters", () => {
++    for (const cell of MOVING)
++        for (const kind of ["command", "dialog-tall", "dialog"])
++            it(`${kind}, ${cellName(cell)}`, async () => {
++                const { context, page } = await open(kind, cell);
++                try {
++                    await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector(PLATE);
++                    await page.waitForTimeout(1200);
++                    const steps: Record<string, unknown> = { rest: await seat(page) };
++                    if (kind === "command") {
++                        await page.keyboard.type("Ren");
++                        await page.waitForTimeout(400);
++                        steps.filtered = await seat(page);
++                    }
++                    const tall = cell.width === 1440 ? { width: 1440, height: 680 } : { width: 390, height: 600 };
++                    await page.setViewportSize(tall);
++                    await page.waitForTimeout(400);
++                    steps.shorter = await seat(page);
++                    const turned = cell.width === 1440 ? { width: 1100, height: 680 } : { width: 844, height: 390 };
++                    await page.setViewportSize(turned);
++                    await page.waitForTimeout(400);
++                    steps.turned = await seat(page);
++                    if (engineName === "chromium") {
++                        await page.setViewportSize(tall);
++                        await page.waitForTimeout(400);
++                        steps.back = await seat(page);
++                        await wordLayer(page);
++                        const p = await plateBox(page);
++                        steps.under = await under(page, {
++                            head: strip(p.x + p.width / 2 - 12, p.y + 8),
++                            topLeft: strip(p.x + 8, p.y + 8),
++                            foot: strip(p.x + p.width / 2 - 12, p.y + p.height - 32),
++                            centre: strip(p.x + p.width / 2 - 12, p.y + p.height / 2 - 12),
++                        });
++                    }
++                    readings[`A ${kind} ${cellName(cell)}`] = steps;
++                    for (const k of ["rest", "filtered", "shorter", "turned", "back"])
++                        if (steps[k]) expect(covered(steps[k] as never), k).toBe(true);
++                    if (steps.under) expect((steps.under as { worst: number }).worst).toBeLessThanOrEqual(0.1);
++                } finally {
++                    await context.close();
++                }
++            }, 40_000);
++});
++
++describe("B: words on a raised layer of the page under the plate", () => {
++    for (const cell of MOVING)
++        for (const kind of ["dialog-band-z50", "dialog-band-z10", "dialog-tall-header-z50"])
++            it(`${kind}, ${cellName(cell)}`, async () => {
++                const { context, page } = await open(kind, cell);
++                try {
++                    await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector(PLATE);
++                    await page.waitForTimeout(1200);
++                    const reading: Record<string, unknown> = { blurs: await liveBlurs(page), seat: await seat(page) };
++                    const p = await plateBox(page);
++                    const headerOver = kind.includes("header") && p.y + 32 <= 72;
++                    reading.headerOver = headerOver;
++                    if (engineName === "chromium" && (!kind.includes("header") || headerOver)) {
++                        const strips: Record<string, Strip> = kind.includes("header")
++                            ? { head: strip(p.x + p.width / 2 - 12, p.y + 4), headLeft: strip(p.x + 8, p.y + 4) }
++                            : { centre: strip(p.x + p.width / 2 - 12, p.y + p.height / 2 - 12), left: strip(p.x + 8, p.y + p.height / 2 - 12) };
++                        reading.under = await under(page, strips);
++                    }
++                    readings[`B ${kind} ${cellName(cell)}`] = reading;
++                    if (reading.under) expect((reading.under as { worst: number }).worst).toBeLessThanOrEqual(0.1);
++                } finally {
++                    await context.close();
++                }
++            }, 40_000);
++});
++
++describe("C: reduced transparency, the plate with no veil under it (Chromium)", () => {
++    for (const cell of MOVING.filter((c) => c.width === 1440))
++        it(`dialog, ${cellName(cell)}`, async () => {
++            if (engineName !== "chromium") return;
++            const { context, page } = await open("dialog", cell);
++            try {
++                const cdp = await context.newCDPSession(page);
++                await cdp.send("Emulation.setEmulatedMedia", {
++                    features: [
++                        { name: "prefers-reduced-transparency", value: "reduce" },
++                        { name: "prefers-color-scheme", value: cell.scheme },
++                        { name: "prefers-reduced-motion", value: cell.motion },
++                    ],
++                });
++                await page.waitForTimeout(100);
++                await press(page, cell, '[data-testid="trigger"]');
++                await page.waitForSelector(PLATE);
++                await page.waitForTimeout(1200);
++                const fill = await page.$eval(PLATE, (el) => getComputedStyle(el).backgroundColor);
++                const reading: Record<string, unknown> = { blurs: await liveBlurs(page), fill };
++                await wordLayer(page);
++                const p = await plateBox(page);
++                reading.under = await under(page, {
++                    centre: strip(p.x + p.width / 2 - 12, p.y + p.height / 2 - 12),
++                    left: strip(p.x + 8, p.y + p.height / 2 - 12),
++                });
++                readings[`C dialog ${cellName(cell)}`] = reading;
++                expect((reading.under as { worst: number }).worst).toBeLessThanOrEqual(0.1);
++            } finally {
++                await context.close();
++            }
++        }, 40_000);
++});
++
++describe("D: the veil leaves the document with the dialog", () => {
++    for (const cell of CELLS)
++        for (const kind of ["dialog", "dialog-origin", "command"])
++            for (const route of ["escape", "reopen-then-escape"])
++                it(`${kind} by ${route}, ${cellName(cell)}`, async () => {
++                    if (kind !== "dialog" && cell.scheme === "dark") return;
++                    const { context, page } = await open(kind, cell);
++                    try {
++                        await press(page, cell, '[data-testid="trigger"]');
++                        await page.waitForSelector(PLATE);
++                        await page.waitForTimeout(1200);
++                        const atRest = await liveBlurs(page);
++                        const count = await page.$eval(PLATE, (el) => el.getAttribute("data-motion-count"));
++                        if (route === "reopen-then-escape") {
++                            await page.keyboard.press("Escape");
++                            await page.waitForTimeout(70);
++                            await press(page, cell, '[data-testid="trigger"]');
++                            await page.waitForTimeout(900);
++                        }
++                        await page.keyboard.press("Escape");
++                        await page.waitForTimeout(1500);
++                        const after = await page.evaluate(() => ({
++                            veils: document.querySelectorAll(".glass-focus-veil").length,
++                            scrims: document.querySelectorAll('[data-slot="modal-scrim"]').length,
++                            plates: document.querySelectorAll('[data-slot="dialog-content"]').length,
++                        }));
++                        const reading = { atRest, count, after, blursAfter: await liveBlurs(page) };
++                        readings[`D ${kind} ${route} ${cellName(cell)}`] = reading;
++                        expect(after.veils).toBe(0);
++                        expect(reading.blursAfter.length).toBe(0);
++                    } finally {
++                        await context.close();
++                    }
++                }, 40_000);
++});
++
++describe("E: content sized by itself keeps its size in the expanded panel", () => {
++    for (const cell of MOVING.filter((c) => c.scheme === "light"))
++        it(`expandable-media, ${cellName(cell)}`, async () => {
++            const { context, page } = await open("expandable-media", cell);
++            try {
++                const rest = await page.evaluate(() => {
++                    const m = document.querySelector('[data-testid="media"]')!.getBoundingClientRect();
++                    return [Math.round(m.width), Math.round(m.height)];
++                });
++                await press(page, cell, '[data-mode="expand"]');
++                await page.waitForSelector('.expandable-container[data-state="expanded"]');
++                await page.waitForTimeout(1200);
++                const reading = await page.evaluate(() => {
++                    const r = (s: string) => document.querySelector(s)!.getBoundingClientRect();
++                    const m = r('[data-testid="media"]');
++                    const a = r('[data-testid="first"]');
++                    const b = r('[data-testid="second"]');
++                    const panel = document.querySelector('.expandable-container [data-part="panel"]')!;
++                    return {
++                        panelDisplay: getComputedStyle(panel).display,
++                        media: [Math.round(m.x), Math.round(m.y), Math.round(m.width), Math.round(m.height)],
++                        firstTop: Math.round(a.top - m.bottom),
++                        gap: Math.round(b.top - a.bottom),
++                    };
++                });
++                readings[`E expandable-media ${cellName(cell)}`] = { rest, ...reading };
++                expect(reading.media[2]).toBeLessThanOrEqual(rest[0] + 1);
++                expect(reading.media[3]).toBeLessThanOrEqual(rest[1] + 1);
++                expect(reading.gap).toBeLessThanOrEqual(25);
++            } finally {
++                await context.close();
++            }
++        }, 40_000);
++});
+diff --git a/tests/components/presentations/critic-r2-tone.browser.test.ts b/tests/components/presentations/critic-r2-tone.browser.test.ts
+new file mode 100644
+index 0000000..314303d
+--- /dev/null
++++ b/tests/components/presentations/critic-r2-tone.browser.test.ts
+@@ -0,0 +1,70 @@
++// The round-2 critic's tone probe (Chromium; WebKit's screenshots paint no backdrop
++// blur). With a modal Dialog settled over a page of words, the mean colour of a strip at the
++// plate's centre is read three ways: the plate as it paints with its content hidden (its
++// tint and rim kept), the plate hidden altogether (the frost and the dim alone), and a strip
++// 40 px outside the plate's left edge. On v11.3.0 the veil paints over the scrim's dim (it is
++// the dim's child); on the cure it stands beside the dim, under it. Readings go to
++// `PRESENT_OUT` as `critic-r2-tone-<engine>.json`; nothing is asserted.
++
++import { PNG } from "pngjs";
++import { afterAll, beforeAll, describe, it } from "vitest";
++import type { Browser, Page } from "playwright";
++import { CELLS, buildPage, cellName, engineName, launch, openCell, press, record, type Built } from "./harness";
++
++let browser: Browser;
++let built: Built;
++const readings: Record<string, unknown> = {};
++
++beforeAll(async () => {
++    built = await buildPage();
++    browser = await launch();
++}, 180_000);
++
++afterAll(async () => {
++    await record("critic-r2-tone", readings);
++    await browser?.close();
++});
++
++const PLATE = '[data-slot="dialog-content"]';
++
++async function mean(page: Page, clip: { x: number; y: number; width: number; height: number }) {
++    const png = PNG.sync.read(await page.screenshot({ clip }));
++    let r = 0;
++    let g = 0;
++    let b = 0;
++    const n = png.width * png.height;
++    for (let i = 0; i < n * 4; i += 4) {
++        r += png.data[i];
++        g += png.data[i + 1];
++        b += png.data[i + 2];
++    }
++    const c = [r / n, g / n, b / n];
++    return { rgb: c.map((v) => Math.round(v)), luma: Number((0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]).toFixed(1)) };
++}
++
++describe("the tone of the frost under and beside a modal plate", () => {
++    for (const cell of CELLS.filter((c) => c.motion === "no-preference"))
++        for (const kind of ["dialog", "command"] as const)
++            it(`${kind}, ${cellName(cell)}`, async () => {
++                if (engineName !== "chromium") return;
++                const { context, page } = await openCell(browser, built, cell, kind);
++                try {
++                    await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector(PLATE);
++                    await page.waitForTimeout(1200);
++                    await page.addStyleTag({ content: `${PLATE} * { visibility: hidden !important; }` });
++                    await page.waitForTimeout(150);
++                    const p = (await page.locator(PLATE).boundingBox())!;
++                    const centre = { x: Math.round(p.x + p.width / 2 - 40), y: Math.round(p.y + p.height / 2 - 12), width: 80, height: 24 };
++                    const beside = { x: Math.max(0, Math.round(p.x - 64)), y: Math.round(p.y + p.height / 2 - 12), width: 24, height: 24 };
++                    const plate = await mean(page, centre);
++                    const outside = await mean(page, beside);
++                    await page.addStyleTag({ content: `${PLATE} { visibility: hidden !important; }` });
++                    await page.waitForTimeout(150);
++                    const frost = await mean(page, centre);
++                    readings[`${kind} ${cellName(cell)}`] = { plate, frost, outside };
++                } finally {
++                    await context.close();
++                }
++            }, 40_000);
++});

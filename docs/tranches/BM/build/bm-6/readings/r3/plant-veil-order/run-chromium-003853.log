@@ -1,0 +1,75 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/trees/base
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/veil.browser.test.ts (40 tests | 8 failed) 77279ms
+     × dialog, chromium light 1440 no-preference 2471ms
+     × dialog, chromium light 1440 reduce 2472ms
+     × dialog, chromium light 390 no-preference 2417ms
+     × dialog, chromium light 390 reduce 2422ms
+     × dialog, chromium dark 1440 no-preference 2418ms
+     × dialog, chromium dark 1440 reduce 2438ms
+     × dialog, chromium dark 390 no-preference 2456ms
+     × dialog, chromium dark 390 reduce 2464ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium light 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium light 1440 reduce
+AssertionError: expected 0.901 to be less than or equal to 0.1
+ ❯ tests/components/presentations/veil.browser.test.ts:189:87
+    187|                     if (underRead) expect((reading.under as { worst: n…
+    188|                     if (reading.underOverlayRung)
+    189|                         expect((reading.underOverlayRung as { worst: n…
+       |                                                                                       ^
+    190|                 } finally {
+    191|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium light 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium light 390 reduce
+AssertionError: expected 0.9 to be less than or equal to 0.1
+ ❯ tests/components/presentations/veil.browser.test.ts:189:87
+    187|                     if (underRead) expect((reading.under as { worst: n…
+    188|                     if (reading.underOverlayRung)
+    189|                         expect((reading.underOverlayRung as { worst: n…
+       |                                                                                       ^
+    190|                 } finally {
+    191|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium dark 1440 reduce
+AssertionError: expected 1.009 to be less than or equal to 0.1
+ ❯ tests/components/presentations/veil.browser.test.ts:189:87
+    187|                     if (underRead) expect((reading.under as { worst: n…
+    188|                     if (reading.underOverlayRung)
+    189|                         expect((reading.underOverlayRung as { worst: n…
+       |                                                                                       ^
+    190|                 } finally {
+    191|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium dark 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium dark 390 reduce
+AssertionError: expected 1.008 to be less than or equal to 0.1
+ ❯ tests/components/presentations/veil.browser.test.ts:189:87
+    187|                     if (underRead) expect((reading.under as { worst: n…
+    188|                     if (reading.underOverlayRung)
+    189|                         expect((reading.underOverlayRung as { worst: n…
+       |                                                                                       ^
+    190|                 } finally {
+    191|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 32 passed (40)
+   Start at  00:38:54
+   Duration  78.43s (transform 364ms, setup 345ms, import 382ms, tests 77.28s, environment 302ms)
+

@@ -35,7 +35,7 @@ index 8c36ee0..f898d2d 100644
  
  /** A rect in viewport coordinates. */
 diff --git a/src/components/dialog/Dialog.vue b/src/components/dialog/Dialog.vue
-index d8be7e2..e696b42 100644
+index d8be7e2..6e8886c 100644
 --- a/src/components/dialog/Dialog.vue
 +++ b/src/components/dialog/Dialog.vue
 @@ -10,12 +10,11 @@ export interface DialogProps {
@@ -52,7 +52,7 @@ index d8be7e2..e696b42 100644
 +     * pressed, taken from its click), or a rect in viewport coordinates. Pass `null` when
 +     * no control opened it (a link loaded with the dialog open, a history step), and the
 +     * plate blooms in place. A control is read as the dialog opens. The plate leaves by
-+     * its fade where it stands, as every surface does.
++     * its fade where it stands, as every floating surface does.
       */
      origin?: DialogOrigin;
  }
@@ -282,7 +282,7 @@ index e5d45ad..dbe480f 100644
              :data-dismiss="props.dismiss"
              :data-rebuff="rebuffRung"
 diff --git a/src/components/dialog/ModalOverlay.vue b/src/components/dialog/ModalOverlay.vue
-index 1d0060b..dc738ae 100644
+index 1d0060b..56ba11f 100644
 --- a/src/components/dialog/ModalOverlay.vue
 +++ b/src/components/dialog/ModalOverlay.vue
 @@ -6,6 +6,7 @@ import { scrimZ } from "../_shared/overlay/modal-layers";
@@ -341,7 +341,7 @@ index 1d0060b..dc738ae 100644
      layer: 0,
      weight: "default",
  });
-@@ -91,9 +97,38 @@ const scrimStyle = computed(() =>
+@@ -91,6 +97,28 @@ const scrimStyle = computed(() =>
     force-mounted through the spring exit), shown while present. The element is
     `ModalScrim`, which holds the page through the root lock rather than `body`. */
  const root = useDialogRoot();
@@ -349,10 +349,10 @@ index 1d0060b..dc738ae 100644
 +/* The veil stands beside the scrim, not inside it, and takes the scrim's opacity as its
 +   own. An ancestor below full opacity bounds what a `backdrop-filter` samples, so a veil
 +   inside a fading scrim blurred nothing until the scrim landed, then all at once; on its
-+   own opacity the blur fades in and out with the dim. It sits under the scrim's dim, on
-+   the scrim's layer when one is raised. Its frost is seated on the plate's resting box:
-+   the centre as a share of the viewport the veil covers, the core as the box's half
-+   size. */
++   own opacity the blur fades in and out with the dim. It follows the scrim on the scrim's
++   rung, so its frost lies over the dim and over whatever the page raises to that rung. Its
++   frost is seated on the plate's resting box: the centre as a share of the viewport the
++   veil covers, the core as the box's half size. */
 +const veilSeat = (box: OriginBox) => {
 +    const { clientWidth, clientHeight } = document.documentElement;
 +    return {
@@ -365,22 +365,12 @@ index 1d0060b..dc738ae 100644
 +const veilStyle = computed(() => ({
 +    ...(props.veilBox ? veilSeat(props.veilBox) : {}),
 +    ...(props.opacity == null ? {} : { opacity: props.opacity, transition: "none" }),
-+    ...(props.layer === 0 ? {} : { zIndex: scrimZ(props.layer) }),
++    zIndex: scrimZ(props.layer),
 +}));
  </script>
  
  <template>
-+    <span
-+        v-if="root.modal.value && props.veil && (props.forceMount || root.open.value)"
-+        class="glass-focus-veil"
-+        data-engaged
-+        aria-hidden="true"
-+        :style="veilStyle"
-+    />
-     <Presence
-         v-if="root.modal.value"
-         v-slot="{ present }"
-@@ -112,7 +147,6 @@ const root = useDialogRoot();
+@@ -112,8 +140,14 @@ const root = useDialogRoot();
              "
              :style="scrimStyle"
          >
@@ -388,6 +378,14 @@ index 1d0060b..dc738ae 100644
              <slot />
          </ModalScrim>
      </Presence>
++    <span
++        v-if="root.modal.value && props.veil && (props.forceMount || root.open.value)"
++        class="glass-focus-veil"
++        data-engaged
++        aria-hidden="true"
++        :style="veilStyle"
++    />
+ </template>
 diff --git a/src/components/dialog/origin.ts b/src/components/dialog/origin.ts
 index 4519bae..74df311 100644
 --- a/src/components/dialog/origin.ts
@@ -424,7 +422,7 @@ index 017d4b8..b548d49 100644
      /* Header: term ↔ value is the ATOM rung, and the alignment does not flip per viewport
       * (a per-viewport alignment flip is on no series). */
 diff --git a/src/components/expandable-container/ExpandableContainer.vue b/src/components/expandable-container/ExpandableContainer.vue
-index 3f3ce22..9394b1f 100644
+index 3f3ce22..a48899a 100644
 --- a/src/components/expandable-container/ExpandableContainer.vue
 +++ b/src/components/expandable-container/ExpandableContainer.vue
 @@ -42,28 +42,27 @@
@@ -483,41 +481,48 @@ index 3f3ce22..9394b1f 100644
 - * `[data-part="panel"]`, where it belongs.
 + * `[data-part="panel"]`, where it belongs. The fullscreen chrome sits inside the panel
 + * too, ahead of the content, so a plate on the panel holds a head row and the content
-+ * together, and the chrome comes and goes with the panel; the expanded panel lays the
-+ * two out as a column (`styles.css`).
++ * together, and the chrome comes and goes with the panel; with a head row there, the
++ * expanded panel lays the two out as a column (`styles.css`).
   *
   * The template below is comment-free on purpose: `<FocusScope as-child>` merges a
   * SINGLE child vnode, and a template comment is a vnode. One added comment cost this
 diff --git a/src/components/expandable-container/README.md b/src/components/expandable-container/README.md
-index 761a5e9..f8cc982 100644
+index 761a5e9..f9a5fe1 100644
 --- a/src/components/expandable-container/README.md
 +++ b/src/components/expandable-container/README.md
-@@ -26,6 +26,12 @@ overlay through a disabled/enabled Teleport.
+@@ -26,6 +26,15 @@ overlay through a disabled/enabled Teleport.
  Use `data-part="trigger|panel"`, `data-mode="expand|collapse"`, and the
  `#expand-trigger`/`#fullscreen-chrome` slots to repaint or replace chrome. These hooks
  share the same `v-model:open`; Teleport, locking, Escape, and focus remain component-owned.
 +The `#fullscreen-chrome` slot renders inside `[data-part="panel"]`, ahead of the content,
 +so a plate painted on the panel holds the head row and the content as one, and the chrome
-+enters and leaves with the panel. The expanded panel is a column: a head row in the slot
-+keeps its own height, and content sized to the panel (`block-size: 100%`) takes the rest,
-+its foot at the viewport's foot. The default collapse button is positioned over the
-+panel's corner and stays above the content.
++enters and leaves with the panel. A head row in the slot (anything but a positioned
++`data-part="trigger"`) makes the expanded panel a column: the row keeps its own height,
++and content sized to the panel (`block-size: 100%`) takes the rest, its foot at the
++viewport's foot. The panel's direct children are then the column's items, so one with no
++width of its own spans the panel and their margins do not collapse. With the default
++button, or a site's own `data-part="trigger"`, the panel stays a block. The default
++collapse button is positioned over the panel's corner and stays above the content.
  
  ## The origin, the settle and the phase
  
 diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
-index 982ff61..2c56a3f 100644
+index 982ff61..722ca2d 100644
 --- a/src/components/expandable-container/styles.css
 +++ b/src/components/expandable-container/styles.css
-@@ -169,6 +169,25 @@
+@@ -169,6 +169,29 @@
          block-size: 100%;
      }
  
-+    /* THE EXPANDED PANEL is a column: the fullscreen chrome's row, then the content. A
-+       head row a site puts in `#fullscreen-chrome` keeps its own height, and content
-+       sized to the panel (`block-size: 100%`) gives up that height, so its foot stays at
-+       the viewport's foot. Content sized to itself keeps its size. */
-+    .expandable-container[data-state="expanded"] > [data-part="panel"] {
++    /* A HEAD ROW. When a site puts a row in flow in `#fullscreen-chrome` (anything there
++       but a positioned `data-part="trigger"`), the expanded panel is a column: the head
++       row at its own height, then the content, and content sized to the panel
++       (`block-size: 100%`) gives up the row's height, so its foot stays at the viewport's
++       foot. The panel's direct children are then the column's items: one with no width of
++       its own spans the panel, and their margins do not collapse. glass's own button, or a
++       site's own `data-part="trigger"`, takes no row, and the panel stays a block. */
++    .expandable-container[data-state="expanded"]
++        > [data-part="panel"]:has(> .expandable-container__chrome > :not([data-part="trigger"])) {
 +        display: flex;
 +        flex-direction: column;
 +    }

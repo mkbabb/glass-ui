@@ -6,7 +6,10 @@
 //   press at its centre, and that press collapses the container;
 // - a head row a site puts in `#fullscreen-chrome`, in flow, above a figure that fills the
 //   panel: the head row is inside the panel at its own height, and the figure's foot is at
-//   the viewport's foot.
+//   the viewport's foot;
+// - glass's own button over content sized by itself (an image, two paragraphs with 24 px
+//   margins): with no head row the panel stays a block, so the image keeps its own size and
+//   the paragraphs stand 24 px apart, as on 11.3.0.
 //
 // Through each expand and collapse every frame reads the chrome's opacity and the panel's
 // (each with its ancestors'): the chrome is never more opaque than the panel, so it neither
@@ -147,6 +150,42 @@ describe("a head row in flow sits in the panel above a figure that fills the res
                 expect(Math.abs(reading.footBelowViewport as number)).toBeLessThanOrEqual(1);
                 expect(reading.aheadIn).toBeLessThanOrEqual(0.02);
                 expect(reading.aheadOut).toBeLessThanOrEqual(0.02);
+            } finally {
+                await context.close();
+            }
+        }, 30_000);
+});
+
+describe("with glass's own button, content sized by itself keeps its layout", () => {
+    for (const cell of CELLS)
+        it(cellName(cell), async () => {
+            const { context, page } = await openCell(browser, built, cell, "expandable-media");
+            try {
+                const size = () =>
+                    page.$eval('[data-testid="media"]', (m) => {
+                        const r = m.getBoundingClientRect();
+                        return [Number(r.width.toFixed(1)), Number(r.height.toFixed(1))];
+                    });
+                await page.waitForFunction(() => (document.querySelector('[data-testid="media"]') as HTMLImageElement | null)?.complete);
+                const rest = await size();
+                await press(page, cell, '[data-mode="expand"]');
+                await page.waitForSelector('.expandable-container[data-state="expanded"]');
+                await page.waitForTimeout(1200);
+                const reading: Record<string, unknown> = await page.evaluate(() => {
+                    const r = (sel: string) => document.querySelector(sel)!.getBoundingClientRect();
+                    const panel = document.querySelector('.expandable-container [data-part="panel"]')!;
+                    return {
+                        panelDisplay: getComputedStyle(panel).display,
+                        gap: Number((r('[data-testid="second"]').top - r('[data-testid="first"]').bottom).toFixed(1)),
+                    };
+                });
+                reading.rest = rest;
+                reading.media = await size();
+                readings[`media ${cellName(cell)}`] = reading;
+                const [w, h] = reading.media as number[];
+                expect(Math.abs(w - rest[0])).toBeLessThanOrEqual(1);
+                expect(Math.abs(h - rest[1])).toBeLessThanOrEqual(1);
+                expect(Math.abs((reading.gap as number) - 24)).toBeLessThanOrEqual(1);
             } finally {
                 await context.close();
             }

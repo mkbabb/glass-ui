@@ -1,0 +1,64 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/trees/base
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts (24 tests | 8 failed) 46514ms
+     × chromium light 1440 no-preference 1516ms
+     × chromium light 1440 reduce 1520ms
+     × chromium light 390 no-preference 1518ms
+     × chromium light 390 reduce 1515ms
+     × chromium dark 1440 no-preference 1506ms
+     × chromium dark 1440 reduce 1521ms
+     × chromium dark 390 no-preference 1510ms
+     × chromium dark 390 reduce 1515ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > with glass's own button, content sized by itself keeps its layout > chromium light 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > with glass's own button, content sized by itself keeps its layout > chromium dark 1440 no-preference
+AssertionError: expected 1240 to be less than or equal to 1
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:186:47
+    184|                 readings[`media ${cellName(cell)}`] = reading;
+    185|                 const [w, h] = reading.media as number[];
+    186|                 expect(Math.abs(w - rest[0])).toBeLessThanOrEqual(1);
+       |                                               ^
+    187|                 expect(Math.abs(h - rest[1])).toBeLessThanOrEqual(1);
+    188|                 expect(Math.abs((reading.gap as number) - 24)).toBeLes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > with glass's own button, content sized by itself keeps its layout > chromium light 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > with glass's own button, content sized by itself keeps its layout > chromium dark 1440 reduce
+AssertionError: expected 1240 to be less than or equal to 1
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:186:47
+    184|                 readings[`media ${cellName(cell)}`] = reading;
+    185|                 const [w, h] = reading.media as number[];
+    186|                 expect(Math.abs(w - rest[0])).toBeLessThanOrEqual(1);
+       |                                               ^
+    187|                 expect(Math.abs(h - rest[1])).toBeLessThanOrEqual(1);
+    188|                 expect(Math.abs((reading.gap as number) - 24)).toBeLes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > with glass's own button, content sized by itself keeps its layout > chromium light 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > with glass's own button, content sized by itself keeps its layout > chromium light 390 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > with glass's own button, content sized by itself keeps its layout > chromium dark 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > with glass's own button, content sized by itself keeps its layout > chromium dark 390 reduce
+AssertionError: expected 190 to be less than or equal to 1
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:186:47
+    184|                 readings[`media ${cellName(cell)}`] = reading;
+    185|                 const [w, h] = reading.media as number[];
+    186|                 expect(Math.abs(w - rest[0])).toBeLessThanOrEqual(1);
+       |                                               ^
+    187|                 expect(Math.abs(h - rest[1])).toBeLessThanOrEqual(1);
+    188|                 expect(Math.abs((reading.gap as number) - 24)).toBeLes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 16 passed (24)
+   Start at  00:40:20
+   Duration  47.31s (transform 41ms, setup 56ms, import 313ms, tests 46.51s, environment 278ms)
+

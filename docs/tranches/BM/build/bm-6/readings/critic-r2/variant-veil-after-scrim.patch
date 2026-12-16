@@ -1,0 +1,36 @@
+diff --git a/src/components/dialog/ModalOverlay.vue b/src/components/dialog/ModalOverlay.vue
+index dc738ae..5388b27 100644
+--- a/src/components/dialog/ModalOverlay.vue
++++ b/src/components/dialog/ModalOverlay.vue
+@@ -117,18 +117,11 @@ const veilSeat = (box: OriginBox) => {
+ const veilStyle = computed(() => ({
+     ...(props.veilBox ? veilSeat(props.veilBox) : {}),
+     ...(props.opacity == null ? {} : { opacity: props.opacity, transition: "none" }),
+-    ...(props.layer === 0 ? {} : { zIndex: scrimZ(props.layer) }),
++    zIndex: scrimZ(props.layer),
+ }));
+ </script>
+ 
+ <template>
+-    <span
+-        v-if="root.modal.value && props.veil && (props.forceMount || root.open.value)"
+-        class="glass-focus-veil"
+-        data-engaged
+-        aria-hidden="true"
+-        :style="veilStyle"
+-    />
+     <Presence
+         v-if="root.modal.value"
+         v-slot="{ present }"
+@@ -150,4 +143,11 @@ const veilStyle = computed(() => ({
+             <slot />
+         </ModalScrim>
+     </Presence>
++    <span
++        v-if="root.modal.value && props.veil && (props.forceMount || root.open.value)"
++        class="glass-focus-veil"
++        data-engaged
++        aria-hidden="true"
++        :style="veilStyle"
++    />
+ </template>
