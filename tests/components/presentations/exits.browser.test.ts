@@ -1,10 +1,10 @@
 // Every exit fades where it is. A popover, a menu and a Select close by each of their
 // routes, and each frame of the leave is read: the surface keeps its place and its size
 // (no slide toward its side), and a menu's clip stays open (it does not run back into a
-// strip). A Select in its sheet form on a phone still leaves the way a sheet came, down
-// past the foot, and keeps its whole plate. Light and dark, at 1440 and 390 (touch), with
-// and without Reduce Motion, and at 1440 under forced colours and more contrast, in the
-// engine `GLASS_BROWSER` names.
+// strip). A Select of more than seven options opens as a sheet on a phone, and still leaves
+// the way a sheet came, down past the foot, and keeps its whole plate. Light and dark, at
+// 1440 and 390 (touch), with and without Reduce Motion, and at 1440 under forced colours
+// and more contrast, in the engine `GLASS_BROWSER` names.
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser, Page } from "playwright";
@@ -52,13 +52,14 @@ async function leave(page: Page, cell: Cell, route: Route) {
     return collect(page);
 }
 
-const CASES: { kind: "popover" | "menu" | "select"; route: Route }[] = [
+const CASES: { kind: "popover" | "menu" | "select" | "select-long"; route: Route }[] = [
     { kind: "popover", route: "escape" },
     { kind: "popover", route: "outside" },
     { kind: "menu", route: "escape" },
     { kind: "menu", route: "pick" },
     { kind: "select", route: "escape" },
     { kind: "select", route: "pick" },
+    { kind: "select-long", route: "escape" },
 ];
 
 describe("every exit fades where it is", () => {
@@ -84,6 +85,7 @@ describe("every exit fades where it is", () => {
                     };
                     readings[`${kind} ${route} ${cellName(cell)}`] = reading;
                     expect(reading.gone).toBe(true);
+                    expect(sheet).toBe(kind === "select-long" && cell.width === 390);
                     // The plate's clip never runs back as it fades: one clip on every frame.
                     expect(reading.clips.length).toBe(1);
                     // The sheet form leaves the way it came (down past the foot) unless

@@ -35,6 +35,7 @@ export type Kind =
     | "popover"
     | "menu"
     | "select"
+    | "select-long"
     | "context"
     | "dialog"
     | "dialog-origin"
@@ -48,6 +49,8 @@ export type Kind =
     | "expandable-media";
 
 const ROWS = ["Copy", "Paste", "Rename", "Move", "Delete"];
+/** More than seven options, so on a phone the Select still rises as a sheet. */
+const LONG_ROWS = [...ROWS, "Share", "Archive", "Print", "Close"];
 
 /** What the last pick chose, read by the witnesses. */
 export const picked: string[] = [];
@@ -113,6 +116,7 @@ function part(kind: Kind) {
                     ),
                 ]);
         case "select":
+        case "select-long":
             return () =>
                 h(
                     Select,
@@ -128,7 +132,9 @@ function part(kind: Kind) {
                             h(SelectValue, { placeholder: "Choose" }),
                         ),
                         h(SelectContent, { "data-testid": "surface" }, () =>
-                            ROWS.map((row) => h(SelectItem, { value: row }, () => row)),
+                            (kind === "select-long" ? LONG_ROWS : ROWS).map((row) =>
+                                h(SelectItem, { value: row }, () => row),
+                            ),
                         ),
                     ],
                 );
