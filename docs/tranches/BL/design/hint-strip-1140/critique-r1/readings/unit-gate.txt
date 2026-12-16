@@ -1,0 +1,18 @@
+ ❯ tests/public-surface.spec.ts (111 tests | 7 failed) 995ms
+     × G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster 3ms
+     × has a built dist/ to accept 0ms
+     × ships exactly the style closure, the chunk sheets and the two generated members 0ms
+     × rejects packed CSS drift against the built artifact 1ms
+     × walks every shipped sheet from an export or a published chunk (U/B7b X3) 0ms
+     × keeps side-effect stylesheet imports out of the declarations 0ms
+     × keeps raw code-bearing sources out of the built artifact 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/public-surface.spec.ts > Row 8 package falsifiers > G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > has a built dist/ to accept
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > ships exactly the style closure, the chunk sheets and the two generated members
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > rejects packed CSS drift against the built artifact
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > walks every shipped sheet from an export or a published chunk (U/B7b X3)
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps side-effect stylesheet imports out of the declarations
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps raw code-bearing sources out of the built artifact
+ Test Files  1 failed | 3 passed (4)
+      Tests  7 failed | 122 passed (129)

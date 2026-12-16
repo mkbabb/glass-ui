@@ -1,0 +1,80 @@
+read at 2026-12-16 04:15:47
+2026-12-16 03:09:21 122482 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/shape-1140/cure.patch
+2026-12-16 00:22:16 101531 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/cure.patch
+== shape-1140 on the stack: --check
+ok
+== this lane on stack+shape: --check
+error: patch failed: src/components/tabs/styles/segmented.css:57
+error: src/components/tabs/styles/segmented.css: patch does not apply
+check failed
+== this lane on stack+shape: --3way
+Applied patch to 'src/components/pager-dots/PagerDots.vue' cleanly.
+Applied patch to 'src/components/tabs/README.md' cleanly.
+Applied patch to 'src/components/tabs/SegmentedTabs.vue' cleanly.
+Applied patch to 'src/components/tabs/composables/useStripOverflow.ts' cleanly.
+Applied patch to 'src/components/tabs/styles/segmented.css' cleanly.
+Applied patch to 'src/components/tooltip/README.md' cleanly.
+Applied patch to 'src/components/tooltip/TooltipContent.vue' cleanly.
+Applied patch to 'src/components/tooltip/TooltipProvider.vue' cleanly.
+Applied patch to 'src/composables/motion/core/index.ts' cleanly.
+Applied patch to 'src/composables/motion/morph/useSelectionGroup.ts' cleanly.
+Applied patch to 'src/styles/glass/overlay-plate.css' cleanly.
+Applied patch to 'src/styles/glass/reveal.css' cleanly.
+Applied patch to 'src/styles/tokens/motion-registers.css' cleanly.
+Applied patch to 'src/styles/tokens/offsets.css' cleanly.
+Falling back to direct application...
+Falling back to direct application...
+Applied patch to 'tests/public-surface.spec.ts' cleanly.
+rc=0
+M  src/components/pager-dots/PagerDots.vue
+M  src/components/tabs/README.md
+M  src/components/tabs/SegmentedTabs.vue
+M  src/components/tabs/composables/useStripOverflow.ts
+M  src/components/tabs/styles/segmented.css
+M  src/components/tooltip/README.md
+M  src/components/tooltip/TooltipContent.vue
+M  src/components/tooltip/TooltipProvider.vue
+M  src/composables/motion/core/index.ts
+M  src/composables/motion/morph/useSelectionGroup.ts
+M  src/styles/glass/overlay-plate.css
+M  src/styles/glass/reveal.css
+M  src/styles/tokens/motion-registers.css
+M  src/styles/tokens/offsets.css
+A  tests/components/custom/tabs/useStripOverflow.test.ts
+A  tests/composables/motion/useSelectionGroup.reveal.test.ts
+M  tests/public-surface.spec.ts
+== BM-6 latest (00:22:16, 101531 bytes, the file the stack applied): reverse --check on the gate
+ok: BM-6 latest is in the gate whole
+== gate = stack + shape-1140 + this lane
+5c76b77 gate: this lane, three-way on stack+shape
+af4fc48 gate: shape-1140 cure.patch
+== shape-1140 cure.patch applied: sha256 bb7113acc6f64fdbd331865bd1d04ea7642bb960a1f89ef6786425ca05e1cf77
+
+== re-read at 2026-12-16 05:02:43: shape-1140 cure.patch 2026-12-16 04:40:19 128491 sha256 28fda79ec0f40633268031e2dfb664540a0e385240550077d5f265a9cd845f46; BM-6 cure.patch unchanged at 00:22:16
+== shape-1140 (04:40:19) on the stack: --check
+ok
+== this lane (cure.patch, final) on stack+shape(04:40): --check
+error: patch failed: src/components/tabs/styles/segmented.css:57
+error: src/components/tabs/styles/segmented.css: patch does not apply
+check failed; --3way
+Applied patch to 'src/components/pager-dots/PagerDots.vue' cleanly.
+Applied patch to 'src/components/tabs/README.md' cleanly.
+Applied patch to 'src/components/tabs/SegmentedTabs.vue' cleanly.
+Applied patch to 'src/components/tabs/composables/useStripOverflow.ts' cleanly.
+Applied patch to 'src/components/tabs/styles/segmented.css' cleanly.
+Applied patch to 'src/components/tooltip/README.md' cleanly.
+Applied patch to 'src/components/tooltip/TooltipContent.vue' cleanly.
+Applied patch to 'src/components/tooltip/TooltipProvider.vue' cleanly.
+Applied patch to 'src/composables/motion/core/index.ts' cleanly.
+Applied patch to 'src/composables/motion/morph/useSelectionGroup.ts' cleanly.
+Applied patch to 'src/styles/glass/overlay-plate.css' cleanly.
+Applied patch to 'src/styles/glass/reveal.css' cleanly.
+Applied patch to 'src/styles/tokens/motion-registers.css' cleanly.
+Applied patch to 'src/styles/tokens/offsets.css' cleanly.
+Falling back to direct application...
+Falling back to direct application...
+Applied patch to 'tests/public-surface.spec.ts' cleanly.
+rc=0
+== gate is now stack + shape(04:40) + this lane: f1ebcfd gate2: this lane, three-way on stack+shape(04:40) edf7e46 gate2: shape-1140 cure.patch of 04:40:19 
+== this lane's files, cure vs gate:
+(end)

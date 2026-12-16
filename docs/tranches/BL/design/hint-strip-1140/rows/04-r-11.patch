@@ -1,0 +1,18 @@
+R-11: the hint keeps 8 px from its trigger
+
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/components/tooltip/TooltipContent.vue b/src/components/tooltip/TooltipContent.vue
+index 021dd5c..15d1f83 100644
+--- a/src/components/tooltip/TooltipContent.vue
++++ b/src/components/tooltip/TooltipContent.vue
+@@ -42,7 +42,8 @@ defineOptions({ name: "TooltipContent", inheritAttrs: false });
+ 
+ const props = withDefaults(defineProps<TooltipContentProps>(), {
+     side: "top",
+-    sideOffset: 4,
++    // The gap between the trigger and the hint, in px.
++    sideOffset: 8,
+     align: "center",
+     alignOffset: 0,
+     collisionPadding: 16,

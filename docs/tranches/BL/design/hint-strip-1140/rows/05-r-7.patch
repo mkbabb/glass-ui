@@ -1,0 +1,220 @@
+R-7: a hint takes no pointer unless it reaches its cap or covers another hint's trigger, read at every placement
+
+ 3 files changed, 171 insertions(+), 1 deletion(-)
+
+diff --git a/src/components/tooltip/README.md b/src/components/tooltip/README.md
+index e5aa54f..01f0659 100644
+--- a/src/components/tooltip/README.md
++++ b/src/components/tooltip/README.md
+@@ -30,3 +30,23 @@ hint closes, the next one opens at once, so a pointer moving along a row of trig
+ reads each hint without waiting again. `TooltipProvider` takes both as
+ `delayDuration` and `skipDelayDuration`, and a `Tooltip` can set its own
+ `delayDuration`. A tap opens no hint; keyboard focus opens one at once.
++
++## A hint gives way
++
++A hint takes no pointer, so a hover or a press where it lies lands on what is under it.
++It stays open while the pointer is over its trigger or its box, closes once the pointer
++is on neither, and gives way at once when the pointer reaches another hint's trigger.
++
++Two hints take the pointer, as every hint did before 11.4.0, and carry
++`data-hoverable`:
++
++- one whose text reaches its height limit, so a wheel or a trackpad scrolls to its end;
++- one that lies over another hint's trigger, as in a two-row toolbar or a column of icon
++  buttons. Moving onto it keeps it open; the trigger under it answers once the pointer
++  leaves it.
++
++A hint that takes the pointer also owns the gap between it and its trigger, so a pointer
++crossing the gap reaches the hint and not a trigger the gap leaves showing.
++
++Glass reads this each time the hint is placed, so a hint that moves while open (a caret
++with `update-position-strategy="always"`) is judged where it is. Escape closes a hint.
+diff --git a/src/components/tooltip/TooltipContent.vue b/src/components/tooltip/TooltipContent.vue
+index 15d1f83..7f629ed 100644
+--- a/src/components/tooltip/TooltipContent.vue
++++ b/src/components/tooltip/TooltipContent.vue
+@@ -1,5 +1,5 @@
+ <script setup lang="ts">
+-import { computed, ref, useAttrs, type HTMLAttributes } from "vue";
++import { computed, onBeforeUnmount, ref, shallowRef, useAttrs, watch, type HTMLAttributes } from "vue";
+ import { unrefElement } from "@vueuse/core";
+ import {
+     TooltipContent as RekaTooltipContent,
+@@ -92,6 +92,101 @@ const onEscapeKeyDown = useLayerEscape({
+     close: () => tooltipRoot.onClose(),
+ });
+ 
++/* A HINT GIVES WAY. It takes no pointer, so a hover or a press under it lands on what is
++   there, and reka's grace area (the hull of the pointer's exit point and the hint's box)
++   keeps it open while the pointer is over its box and closes it once the pointer is on
++   neither. Two hints take the pointer (`data-hoverable`), with the gap to their trigger:
++   - one whose text reaches its height cap, so its tail can be scrolled to;
++   - one whose box covers another hint's trigger. reka ends the grace area on a move onto
++     any `[data-grace-area-trigger]`, so letting the pointer through there would close the
++     hint under the pointer and open the covered one (WCAG 1.4.13, hoverable content).
++   The reading runs once the popper has placed the hint, at each placement it writes
++   after that (a trigger that moves, a resize, every frame under
++   `updatePositionStrategy: "always"`) and at each size change of the plate; the
++   attribute is written only when the answer changes. */
++const hoverable = shallowRef(false);
++let placed = false;
++let placement: MutationObserver | null = null;
++let size: ResizeObserver | null = null;
++
++const plateOf = (): HTMLElement | null => {
++    const el = unrefElement(contentRef) as HTMLElement | null | undefined;
++    if (!(el instanceof HTMLElement)) return null;
++    return el.matches('[data-slot="tooltip-content"]')
++        ? el
++        : el.querySelector<HTMLElement>('[data-slot="tooltip-content"]');
++};
++
++function coversTrigger(plate: HTMLElement): boolean {
++    const box = plate.getBoundingClientRect();
++    const own = tooltipRoot.trigger.value;
++    // A hint portaled into a shadow root can lie over triggers in that root and in the page.
++    const scopes = new Set<Document | ShadowRoot>([plate.ownerDocument]);
++    const root = plate.getRootNode();
++    if (root instanceof ShadowRoot) scopes.add(root);
++    for (const scope of scopes) {
++        for (const el of scope.querySelectorAll("[data-grace-area-trigger]")) {
++            if (el === own || own?.contains(el) || plate.contains(el)) continue;
++            const r = el.getBoundingClientRect();
++            if (r.width === 0 || r.height === 0) continue;
++            if (r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top)
++                return true;
++        }
++    }
++    return false;
++}
++
++function readCover(): void {
++    const plate = plateOf();
++    if (!placed || !plate?.isConnected) return;
++    // A pixel of slack: the cap and the content can differ by a rounding.
++    const capped = plate.scrollHeight - plate.clientHeight > 1;
++    const next = capped || coversTrigger(plate);
++    if (next !== hoverable.value) hoverable.value = next;
++}
++
++function stopReading(): void {
++    placement?.disconnect();
++    size?.disconnect();
++    placement = null;
++    size = null;
++}
++
++function onPlaced(): void {
++    const plate = plateOf();
++    if (!plate) return;
++    stopReading();
++    placed = true;
++    const wrapper = plate.parentElement;
++    // The gap a hint that takes the pointer bridges to its trigger (overlay-plate.css).
++    wrapper?.style.setProperty("--_hint-gap", `${props.sideOffset}px`);
++    if (wrapper && typeof MutationObserver !== "undefined") {
++        placement = new MutationObserver(readCover);
++        placement.observe(wrapper, { attributes: true, attributeFilter: ["style"] });
++    }
++    if (typeof ResizeObserver !== "undefined") {
++        size = new ResizeObserver(readCover);
++        size.observe(plate);
++    }
++    readCover();
++}
++
++watch(
++    () => tooltipRoot.open.value,
++    (open) => {
++        // A hint reopened while it fades out keeps its node, and its popper does not
++        // place it anew, so the reading restarts here.
++        if (open) {
++            if (plateOf()) onPlaced();
++            return;
++        }
++        placed = false;
++        hoverable.value = false;
++        stopReading();
++    },
++);
++onBeforeUnmount(stopReading);
++
+ /* The `z-tooltip` rung is the hint ROLE's, written by the ONE register with
+    everything else the plate is. The retired
+    `border text-popover-foreground rounded-tooltip overflow-hidden` utilities
+@@ -122,8 +217,10 @@ const contentAttrs = computed(() =>
+                 ...forwardedAttrs,
+                 ...contentAttrs,
+                 ...leave.attrs,
++                'data-hoverable': hoverable ? '' : undefined,
+             }"
+             ref="contentRef"
++            @placed="onPlaced"
+             @escape-key-down="onEscapeKeyDown"
+             @pointer-down-outside="emit('pointerDownOutside', $event)"
+         >
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index a7af600..16391c3 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -150,6 +150,59 @@
+         overflow-y: auto;
+     }
+ 
++    /* A HINT TAKES NO POINTER unless it must (`data-hoverable`, TooltipContent.vue): one
++       whose text reaches the cap above, so its tail scrolls, and one that covers another
++       hint's trigger. Its popper wrapper takes none either. `!important` beats the
++       `pointer-events: auto` reka writes on the plate above a page a modal holds. */
++    .glass-overlay-plate[data-reveal="tooltip"]:not([data-hoverable]),
++    [data-reka-popper-content-wrapper]:has(
++            > .glass-overlay-plate[data-reveal="tooltip"]:not([data-hoverable])
++        ) {
++        pointer-events: none !important;
++    }
++
++    /* A hint that takes the pointer owns the gap to its trigger (`--_hint-gap`, its
++       `sideOffset`, written by TooltipContent), so a pointer crossing the gap toward it
++       never lands on another trigger the gap leaves showing: in a column of rows closer
++       than the gap, the next row's edge. The bridge is the popper wrapper's: over it the
++       pointer is on no trigger and inside reka's grace area, so the hint stays open.
++       `data-side` is physical, so the bridge's sides are too, in either direction. */
++    [data-reka-popper-content-wrapper]:has(
++            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable]
++        )::before {
++        content: "";
++        position: absolute;
++        inset: 0;
++    }
++    [data-reka-popper-content-wrapper]:has(
++            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="top"]
++        )::before {
++        top: 100%;
++        bottom: auto;
++        height: var(--_hint-gap, 0px);
++    }
++    [data-reka-popper-content-wrapper]:has(
++            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="bottom"]
++        )::before {
++        top: auto;
++        bottom: 100%;
++        height: var(--_hint-gap, 0px);
++    }
++    [data-reka-popper-content-wrapper]:has(
++            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="left"]
++        )::before {
++        left: 100%;
++        right: auto;
++        width: var(--_hint-gap, 0px);
++    }
++    [data-reka-popper-content-wrapper]:has(
++            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="right"]
++        )::before {
++        left: auto;
++        right: 100%;
++        width: var(--_hint-gap, 0px);
++    }
++
+     /* ── The menu family's INTERIOR ─────────────────────────────────────────
+        Folded verbatim from `components/dropdown-menu/styles.css`, which an SFC
+        `<style src>` used to inject UNLAYERED. Only the plate-material rows were

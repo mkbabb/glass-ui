@@ -1,0 +1,62 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/hint-strip-1140/trees/t
+
+ ❯ tests/components/custom/tabs/useStripOverflow.test.ts (8 tests | 2 failed) 26ms
+     × pans the same members under rtl, where the start is the right 4ms
+     × reads the direction the scroll runs from the computed style, for the feather and pan alike 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/tabs/useStripOverflow.test.ts > useStripOverflow: each end, and a pan by members > pans the same members under rtl, where the start is the right
+AssertionError: expected [ 40, 120, 200, 120 ] to deeply equal [ 160, 160, 320, +0 ]
+
+- Expected
++ Received
+
+  [
+-   160,
+-   160,
+-   320,
+-   0,
++   40,
++   120,
++   200,
++   120,
+  ]
+
+ ❯ tests/components/custom/tabs/useStripOverflow.test.ts:137:25
+    135|         result.pan(-10);
+    136|         // The distances from the start match the ltr case: 160, 160, …
+    137|         expect(lefts()).toEqual([160, 160, 320, 0]);
+       |                         ^
+    138|         expect(scrollTo.mock.calls.every(([o]) => (o.left ?? 0) <= 0))…
+    139|         unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/tabs/useStripOverflow.test.ts > useStripReading: the feather's sides and its lifetime > reads the direction the scroll runs from the computed style, for the feather and pan alike
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/tabs/useStripOverflow.test.ts:168:34
+    166|         expect(result.rtl.value).toBe(false);
+    167|         TestResizeObserver.deliverInitial();
+    168|         expect(result.rtl.value).toBe(true);
+       |                                  ^
+    169|         result.pan(2);
+    170|         expect(scrollTo).toHaveBeenLastCalledWith({ left: -160, behavi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  08:33:03
+   Duration  472ms (transform 102ms, setup 53ms, import 109ms, tests 26ms, environment 163ms)
+
+rc=1

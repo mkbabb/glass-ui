@@ -1,0 +1,15 @@
+{
+    // The tree's tsconfig with keyframes.js 6.6.1's and value.js 4.3.0's types from the
+    // lane's pkgs/, the versions the 11.4.0 stack's lock pins. The harness folder is the
+    // lane's, not the library's.
+    "extends": "../trees/t/tsconfig.json",
+    "compilerOptions": {
+        "paths": {
+            "@glass/*": ["../trees/t/src/*"],
+            "@mkbabb/keyframes.js": ["../pkgs/node_modules/@mkbabb/keyframes.js/dist/keyframes.d.ts"],
+            "@mkbabb/value.js/*": ["../pkgs/node_modules/@mkbabb/value.js/dist/subpaths/*.d.ts"]
+        }
+    },
+    "include": ["../trees/t/src/", "../trees/t/demo/"],
+    "exclude": ["../trees/t/demo/__hint/"]
+}

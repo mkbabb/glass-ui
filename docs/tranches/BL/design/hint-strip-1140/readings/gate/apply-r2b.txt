@@ -1,0 +1,59 @@
+read at 2026-12-16 06:35:23
+2026-12-16 06:32:06 130920 8bb91cb5a1a64f41 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/shape-1140/cure.patch
+2026-12-16 00:22:16 101531 38bb0ca61113b732 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/cure.patch
+2026-12-16 05:58:44 57795 7fec78bcebe87b6f /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/hint-strip-1140/cure.patch
+== the corners patch on the stack: --check
+ok
+== BM-6's patch, reversed, on the corners branch: --check
+in whole
+== this lane on stack+corners: --check
+error: patch failed: src/components/tabs/styles/segmented.css:57
+error: src/components/tabs/styles/segmented.css: patch does not apply
+check failed
+== this lane on stack+corners: --3way
+Applied patch to 'src/components/pager-dots/PagerDots.vue' cleanly.
+Applied patch to 'src/components/tabs/README.md' cleanly.
+Applied patch to 'src/components/tabs/SegmentedTabs.vue' cleanly.
+Applied patch to 'src/components/tabs/composables/useStripOverflow.ts' cleanly.
+Applied patch to 'src/components/tabs/styles/segmented.css' cleanly.
+Applied patch to 'src/components/tooltip/README.md' cleanly.
+Applied patch to 'src/components/tooltip/TooltipContent.vue' cleanly.
+Applied patch to 'src/components/tooltip/TooltipProvider.vue' cleanly.
+Applied patch to 'src/composables/motion/core/index.ts' cleanly.
+Applied patch to 'src/composables/motion/morph/useSelectionGroup.ts' cleanly.
+Applied patch to 'src/styles/glass/overlay-plate.css' cleanly.
+Applied patch to 'src/styles/glass/reveal.css' cleanly.
+Applied patch to 'src/styles/tokens/motion-registers.css' cleanly.
+Applied patch to 'src/styles/tokens/offsets.css' cleanly.
+Falling back to direct application...
+Falling back to direct application...
+Applied patch to 'tests/public-surface.spec.ts' cleanly.
+rc=0
+M  src/components/pager-dots/PagerDots.vue
+M  src/components/tabs/README.md
+M  src/components/tabs/SegmentedTabs.vue
+M  src/components/tabs/composables/useStripOverflow.ts
+M  src/components/tabs/styles/segmented.css
+M  src/components/tooltip/README.md
+M  src/components/tooltip/TooltipContent.vue
+M  src/components/tooltip/TooltipProvider.vue
+M  src/composables/motion/core/index.ts
+M  src/composables/motion/morph/useSelectionGroup.ts
+M  src/styles/glass/overlay-plate.css
+M  src/styles/glass/reveal.css
+M  src/styles/tokens/motion-registers.css
+M  src/styles/tokens/offsets.css
+A  tests/components/custom/tabs/useStripOverflow.test.ts
+A  tests/composables/motion/useSelectionGroup.reveal.test.ts
+M  tests/public-surface.spec.ts
+== on this lane's files, gate against cure
+ src/components/tabs/README.md            |  2 +-
+ src/components/tabs/styles/segmented.css | 47 +++++++++++++++-----------------
+ src/styles/glass/overlay-plate.css       | 17 +++++-------
+ 3 files changed, 30 insertions(+), 36 deletions(-)
+8ec3729 this lane, three-way on shape-r2b
+86d18a0 shape-1140 cure.patch as read at r2b
+34b1629 11.4.0 stack: rows-1140 (Dec 15 18:07:54), bm-3 minus carousel/styles.css (Dec 15 18:22:40), bm-5 (Dec 16 00:44:09), bm-6 (Dec 16 00:22:16)
+
+== this lane's changed lines, stack..cure against shape-r2b..gate-r2b (diff -U0, +/- lines only)
+identical, 900 lines

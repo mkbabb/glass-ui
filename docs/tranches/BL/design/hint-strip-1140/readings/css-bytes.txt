@@ -1,0 +1,4 @@
+dist-base: 107 css assets, 498616 raw, 103204 gzip; chunks with the strip 365887/58764; with the hint plate 365887/58764
+dist-stack: 107 css assets, 500280 raw, 102628 gzip; chunks with the strip 367200/58145; with the hint plate 367200/58145
+dist-cure: 108 css assets, 503583 raw, 103257 gzip; chunks with the strip 370035/58463; with the hint plate 370035/58463
+The harness's own chunks: hints-*.css (1,066 raw) and strip-*.css (215) carry the same bytes in every build that has them; rail-*.css (468 raw, 330 gzip) is only in the cure, whose ref exports useStripOverflow. Two library chunks differ between the stack and the cure: the main chunk, which carries both the strip and the hint plate, 367,200 to 370,035 raw (+2,835) and 58,163 to 58,481 gzip -9 (+318, gzip(1)); and PagerDots' chunk, 4,156 raw in both (its hash moved with its import). Every other CSS asset is byte-identical by name and hash.

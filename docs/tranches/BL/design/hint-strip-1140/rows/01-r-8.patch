@@ -1,0 +1,72 @@
+R-8: the first hint opens after 300 ms; the pager dots' hints take glass's provider
+
+ 3 files changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
+index 2e43189..d2cad5c 100644
+--- a/src/components/pager-dots/PagerDots.vue
++++ b/src/components/pager-dots/PagerDots.vue
+@@ -1,10 +1,9 @@
+ <script setup lang="ts">
+ import type { FunctionalComponent, HTMLAttributes } from "vue";
+ import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+-import { TooltipProvider as RekaTooltipProvider } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import { deepActive } from "../_shared/focus";
+-import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip";
++import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../tooltip";
+ import { sequenceWindow, type SequenceWindowPolicy } from "../deck";
+ import { usePagerWorm } from "./worm";
+ 
+@@ -470,7 +469,7 @@ const liveMessage = computed(() => {
+             <!-- With `slideLabel` each dot names its slide in a Tooltip: on hover, on a focus the
+                  keyboard gave it, and on a touch or pen press held half a second. Without it the
+                  wrappers render nothing of their own. -->
+-            <component :is="named ? RekaTooltipProvider : Bare" ignore-non-keyboard-focus>
++            <component :is="named ? TooltipProvider : Bare">
+                 <component
+                     :is="named ? Tooltip : Bare"
+                     v-for="(i, k) in shown"
+diff --git a/src/components/tooltip/README.md b/src/components/tooltip/README.md
+index c207bb9..e5aa54f 100644
+--- a/src/components/tooltip/README.md
++++ b/src/components/tooltip/README.md
+@@ -22,3 +22,11 @@ new object.
+     <TooltipContent :reference="datum">{{ label }}</TooltipContent>
+ </Tooltip>
+ ```
++
++## When a hint opens
++
++The first hint opens 300 ms after the pointer rests on its trigger. For 300 ms after a
++hint closes, the next one opens at once, so a pointer moving along a row of triggers
++reads each hint without waiting again. `TooltipProvider` takes both as
++`delayDuration` and `skipDelayDuration`, and a `Tooltip` can set its own
++`delayDuration`. A tap opens no hint; keyboard focus opens one at once.
+diff --git a/src/components/tooltip/TooltipProvider.vue b/src/components/tooltip/TooltipProvider.vue
+index 93647ae..3cfb8e4 100644
+--- a/src/components/tooltip/TooltipProvider.vue
++++ b/src/components/tooltip/TooltipProvider.vue
+@@ -2,16 +2,19 @@
+ import { TooltipProvider as RekaTooltipProvider } from "reka-ui";
+ 
+ export interface TooltipProviderProps {
+-    /** Pointer dwell before the first tooltip opens, in milliseconds. */
++    /** Pointer dwell before the first tooltip opens, in milliseconds. Default 300. */
+     delayDuration?: number;
+-    /** Grace period for moving between sibling tooltips, in milliseconds. */
++    /**
++     * How long after a hint closes the next one opens at once, in milliseconds, so a
++     * pointer moving along a row of triggers reads each hint without a wait. Default 300.
++     */
+     skipDelayDuration?: number;
+ }
+ 
+ defineOptions({ name: "TooltipProvider", inheritAttrs: false });
+ 
+ const props = withDefaults(defineProps<TooltipProviderProps>(), {
+-    delayDuration: 700,
++    delayDuration: 300,
+     skipDelayDuration: 300,
+ });
+ defineSlots<{ default?: () => unknown }>();

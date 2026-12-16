@@ -1,0 +1,34 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/hint-strip-1140/trees/t
+
+ ❯ tests/components/custom/tabs/useStripOverflow.test.ts (8 tests | 1 failed) 27ms
+     × keeps the feather after the strip fits until both ramps have closed 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/tabs/useStripOverflow.test.ts > useStripReading: the feather's sides and its lifetime > keeps the feather after the strip fits until both ramps have closed
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/custom/tabs/useStripOverflow.test.ts:208:38
+    206|         await Promise.resolve();
+    207|         await Promise.resolve();
+    208|         expect(result.feather.value).toBe(true);
+       |                                      ^
+    209|         // Both closed; the transform's transition is not a ramp and i…
+    210|         end.finish();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  08:32:58
+   Duration  476ms (transform 112ms, setup 47ms, import 123ms, tests 27ms, environment 147ms)
+
+rc=1

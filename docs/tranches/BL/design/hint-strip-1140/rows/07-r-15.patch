@@ -1,0 +1,364 @@
+R-15: the strip's tabs sit in a port that feathers each end that hides tabs; the track stays whole
+
+ 3 files changed, 226 insertions(+), 64 deletions(-)
+
+diff --git a/src/components/tabs/README.md b/src/components/tabs/README.md
+index c7731c0..e2afc2f 100644
+--- a/src/components/tabs/README.md
++++ b/src/components/tabs/README.md
+@@ -83,6 +83,29 @@ themselves are untouched: they are the accessibility contract, not the paint hoo
+ 
+ ---
+ 
++## A strip that pans
++
++A strip is no wider than its container. Past it, the strip scrolls its tabs and keeps
++the selected one in view. Its edge feathers on each side that hides tabs, and only
++there: at the start only the end feathers, midway both, at the end only the start. A
++side's feather widens over 120 ms when that side starts to hide tabs and narrows when
++it stops, also when the strip widens until its tabs fit. Where the strip runs right to
++left, by a `dir` attribute or a CSS `direction`, the start is the right.
++`--fade-scroll-width` (1rem) sets its width; `0` gives a hard edge.
++
++The strip is two boxes. The outer one (`.segmented-tabs`) keeps the role, the ARIA,
++your class and attributes, draws the track and scrolls; its `scrollWidth` is still the
++width the tabs need. The inner one (`.segmented-tabs__port`) holds the indicator and the
++tabs and carries the feather, so the track's fill and rim stay whole at both ends. The
++port is not positioned: the indicator and the tabs are placed and measured against the
++strip, and no tab moves when the strip starts to scroll. A mark drawn on the selected
++tab belongs in the port, where it scrolls with its tab.
++
++The feather needs scroll-driven animation (Chrome 115, Safari 26). Elsewhere the edge
++is hard.
++
++---
++
+ ## A strip of your own: `useStripOverflow`
+ 
+ `useStripOverflow(scroller, members, selected?)`, on `@mkbabb/glass-ui/motion-core`, is
+diff --git a/src/components/tabs/SegmentedTabs.vue b/src/components/tabs/SegmentedTabs.vue
+index 15ff23e..8cdd78e 100644
+--- a/src/components/tabs/SegmentedTabs.vue
++++ b/src/components/tabs/SegmentedTabs.vue
+@@ -29,7 +29,7 @@ import {
+ import { useSelectionGroup } from "../../composables/motion/morph/useSelectionGroup";
+ import { useTabDragMorph } from "./composables/useTabDragMorph";
+ import { useTabResponsive } from "./composables/useTabResponsive";
+-import { useStripOverflow } from "./composables/useStripOverflow";
++import { useStripReading } from "./composables/useStripOverflow";
+ import type { SegmentedTabOption, SegmentedTabsProps } from "./types";
+ // Motion weight is the sole drag-enrichment axis.
+ import { useMotionAxis } from "../_shared/useMotionAxis";
+@@ -120,7 +120,7 @@ const isActive = (value: T) => selection.isSelected(value);
+ 
+ /* The strip scrolls only while its tabs run past it (segmented.css), and keeps the
+  * selected tab in view while it does. */
+-const strip = useStripOverflow(containerRef, buttonRefs, () =>
++const strip = useStripReading(containerRef, buttonRefs, () =>
+     stripOptions.value.findIndex((option) => option.value === stripModel.value),
+ );
+ 
+@@ -218,68 +218,94 @@ function onMobileUpdate(value: unknown) {
+         "
+         @keydown="onStripKeydown"
+     >
+-        <!-- THE ONE indicator node — both materials, every engine, always present.
+-             `aria-hidden` because it is pure decoration and would otherwise be a
+-             non-`tab` element child of a `role="tablist"`. When draggable it carries
+-             the `.glass-drag-grabbable` rest affordance + the `.glass-drag-lift`
+-             grabbed state; the shared morph engine owns its compositor offset. -->
++        <!-- The port holds the indicator and the tabs, and takes their layout. The strip
++             around it keeps its role, its class and a site's attributes, paints the
++             track and scrolls; the port is not positioned, so the tabs and the
++             indicator are still placed and measured against the strip. While the strip
++             pans, the port carries the edge's feather (segmented.css), which fades its
++             own content only, so the track stays whole at both ends. The reading gives
++             the feather its sides (the direction the strip scrolls) and its lifetime
++             (until its ramps close after the strip stops overflowing); the port's
++             `left` runs a transition when the strip's direction turns (segmented.css),
++             and the reading reads it again. -->
+         <div
+-            ref="indicatorRef"
+-            aria-hidden="true"
+-            :class="[
+-                'segmented-indicator',
+-                // The measured writer paints on every engine.
+-                'segmented-indicator--js',
+-                // The material composes onto the measured box, so geometry,
+-                // clipping, and motion share one owner and one settled scale. The
+-                // pill is glass; the underline composes the shared paper ink-mark
+-                // register, which this makes its FIRST real class consumer.
+-                isUnderline ? 'paper-ink-mark' : 'glass-capsule',
+-                dragEnabled && 'glass-drag-grabbable',
+-                dragEnabled && drag.dragging.value && 'glass-drag-lift',
+-            ]"
+-            :style="singleSliderStyle"
+-        />
++            class="segmented-tabs__port"
++            :data-feather="strip.feather.value ? '' : undefined"
++            :data-rtl="strip.rtl.value ? '' : undefined"
++            :data-fade-start="strip.start.value ? '' : undefined"
++            :data-fade-end="strip.end.value ? '' : undefined"
++            :style="
++                strip.feather.value ? { '--_strip-window': `${strip.width.value}px` } : undefined
++            "
++            @transitionrun.self="
++                (event: TransitionEvent) => {
++                    if (event.propertyName === 'left') strip.readDirection();
++                }
++            "
++        >
++            <!-- THE ONE indicator node — both materials, every engine, always present.
++                 `aria-hidden` because it is pure decoration and would otherwise be a
++                 non-`tab` element child of a `role="tablist"`. When draggable it carries
++                 the `.glass-drag-grabbable` rest affordance + the `.glass-drag-lift`
++                 grabbed state; the shared morph engine owns its compositor offset. -->
++            <div
++                ref="indicatorRef"
++                aria-hidden="true"
++                :class="[
++                    'segmented-indicator',
++                    // The measured writer paints on every engine.
++                    'segmented-indicator--js',
++                    // The material composes onto the measured box, so geometry,
++                    // clipping, and motion share one owner and one settled scale. The
++                    // pill is glass; the underline composes the shared paper ink-mark
++                    // register, which this makes its FIRST real class consumer.
++                    isUnderline ? 'paper-ink-mark' : 'glass-capsule',
++                    dragEnabled && 'glass-drag-grabbable',
++                    dragEnabled && drag.dragging.value && 'glass-drag-lift',
++                ]"
++                :style="singleSliderStyle"
++            />
+ 
+-        <!-- Buttons. ONE branch — the tooltip fork is gone (a tab whose label needs
+-             an explanatory tooltip has the wrong label), so nine duplicated
+-             attributes and a three-prop slot cannot diverge. `data-active` is
+-             PRESENCE-gated (`|| undefined`), the house emit form; it is the styling
+-             hook for both semantics, because `[aria-pressed]` and `[aria-selected]`
+-             are two spellings of one state and paint may not know which. The ARIA
+-             attributes themselves are untouched. -->
+-        <template v-for="(option, idx) in stripOptions" :key="option.value">
+-            <button
+-                type="button"
+-                :ref="
+-                    (el) => {
+-                        if (el) buttonRefs[idx] = el as HTMLElement;
+-                    }
+-                "
+-                class="segmented-tab"
+-                :role="isTabsSemantic ? 'tab' : undefined"
+-                :tabindex="rovingTabindex(idx)"
+-                v-bind="{
+-                    // Presence-gated, in the house form the landed emit sites use
+-                    // (`DockControl.vue:113`, `PagerDots.vue`): the empty string when
+-                    // on, the key absent when off. `data-active=&quot;false&quot;` would make
+-                    // `[data-active]` match every tab in the strip.
+-                    ...(isActive(option.value) ? { 'data-active': '' } : {}),
+-                    ...(isTabsSemantic
+-                        ? {
+-                              'aria-selected': isActive(option.value) ? 'true' : 'false',
+-                              'aria-controls': option.controls || undefined,
+-                          }
+-                        : { 'aria-pressed': isActive(option.value) ? 'true' : 'false' }),
+-                }"
+-                :disabled="option.disabled"
+-                :class="[option.disabled && 'is-disabled']"
+-                @click="select(option.value, idx)"
+-            >
+-                <slot name="option" :option="option" :active="isActive(option.value)">
+-                    {{ option.label }}
+-                </slot>
+-            </button>
+-        </template>
++            <!-- Buttons. ONE branch — the tooltip fork is gone (a tab whose label needs
++                 an explanatory tooltip has the wrong label), so nine duplicated
++                 attributes and a three-prop slot cannot diverge. `data-active` is
++                 PRESENCE-gated (`|| undefined`), the house emit form; it is the styling
++                 hook for both semantics, because `[aria-pressed]` and `[aria-selected]`
++                 are two spellings of one state and paint may not know which. The ARIA
++                 attributes themselves are untouched. -->
++            <template v-for="(option, idx) in stripOptions" :key="option.value">
++                <button
++                    type="button"
++                    :ref="
++                        (el) => {
++                            if (el) buttonRefs[idx] = el as HTMLElement;
++                        }
++                    "
++                    class="segmented-tab"
++                    :role="isTabsSemantic ? 'tab' : undefined"
++                    :tabindex="rovingTabindex(idx)"
++                    v-bind="{
++                        // Presence-gated, in the house form the landed emit sites use
++                        // (`DockControl.vue:113`, `PagerDots.vue`): the empty string when
++                        // on, the key absent when off. `data-active=&quot;false&quot;` would make
++                        // `[data-active]` match every tab in the strip.
++                        ...(isActive(option.value) ? { 'data-active': '' } : {}),
++                        ...(isTabsSemantic
++                            ? {
++                                  'aria-selected': isActive(option.value) ? 'true' : 'false',
++                                  'aria-controls': option.controls || undefined,
++                              }
++                            : { 'aria-pressed': isActive(option.value) ? 'true' : 'false' }),
++                    }"
++                    :disabled="option.disabled"
++                    :class="[option.disabled && 'is-disabled']"
++                    @click="select(option.value, idx)"
++                >
++                    <slot name="option" :option="option" :active="isActive(option.value)">
++                        {{ option.label }}
++                    </slot>
++                </button>
++            </template>
++        </div>
+     </div>
+ </template>
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index da6e4d6..7c4c0a1 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -57,6 +57,8 @@
+            `--radius-tab` as before. */
+         --bouncy-slider-radius: max(var(--radius-tab), calc(var(--control-floor) / 2));
+         --bouncy-track-radius: calc(var(--bouncy-slider-radius) + var(--bouncy-track-trim));
++        /* The strip's padding, which the port's feather reads (below). */
++        --_strip-pad: var(--bouncy-track-trim);
+         position: relative;
+         display: inline-grid;
+         grid-auto-flow: column;
+@@ -118,6 +120,112 @@
+         display: none;
+     }
+ 
++    /* THE PORT. The indicator and the tabs sit in one inner box, laid out as the strip
++       laid them before it: a row of equal columns, a column on the vertical axis, a
++       spaced row for the underline. The strip keeps its own box and paint, sizes to the
++       port as it sized to the tabs, and scrolls; the port is not positioned, so the
++       indicator's containing block and each tab's offset parent are still the strip,
++       and no tab moves. */
++    .segmented-tabs__port {
++        display: grid;
++        grid-auto-flow: column;
++        grid-auto-columns: 1fr;
++    }
++
++    .segmented-tabs--vertical > .segmented-tabs__port {
++        display: flex;
++        flex-direction: column;
++        align-items: stretch;
++    }
++
++    /* THE EDGE OF A PANNING STRIP feathers each end that hides tabs, over
++       `--fade-scroll-width`, and only that end: `data-fade-start` and `data-fade-end`
++       come from `useStripOverflow`'s ends, so they change only when an end does, and the
++       ramp widens or narrows over the control clock. `--fade-scroll-width: 0` gives
++       the hard edge.
++
++       The feather is a mask on the port, never on the strip: a mask fades all of its
++       own box, so on the strip it faded the track's fill, rim and recess at the ends.
++       The port scrolls inside the strip, so its mask is one window the width of the
++       strip's scrollport (`--_strip-window`, the strip's reading) and the scroll moves it
++       by the strip's own timeline, keeping it over the scrollport. The port reaches
++       over the strip's trim on the block axis, so the mask clips where the scroller
++       already clips. The masked port is its own backdrop root, so the indicator's frost
++       samples none of the track while the feather is drawn.
++
++       The reading sets the port's attributes. `data-feather` holds from the first
++       overflowing reading until the ramps have closed after the strip stops
++       overflowing, so the feather narrows at that flip as at any other and a strip
++       that fits has no mask at rest; between, the strip no longer scrolls and the
++       window rests over the whole port. `data-rtl` is the direction the strip scrolls,
++       read from its computed `direction`, so a `dir` attribute and a CSS `direction`
++       draw alike. The port is not positioned, so `left` places nothing, but its
++       computed value follows the direction through `inset-inline-start`: when the
++       strip turns while it stands still, the transition on it runs, and SegmentedTabs
++       reads the direction again.
++
++       Where scroll-driven animation is missing (Safari before 26) the edge is hard, as
++       before 11.4.0. */
++    @supports (animation-timeline: scroll()) {
++        @keyframes segmented-port-window {
++            from {
++                mask-position: calc(0% - var(--_strip-pad)) 0;
++            }
++            to {
++                mask-position: calc(100% + var(--_strip-pad)) 0;
++            }
++        }
++
++        .segmented-tabs:not(.segmented-tabs--vertical) > .segmented-tabs__port[data-feather] {
++            margin-block: calc(-1 * var(--_strip-pad));
++            padding-block: var(--_strip-pad);
++            mask-image: linear-gradient(
++                to right,
++                transparent 0,
++                black var(--fade-start),
++                black calc(100% - var(--fade-end)),
++                transparent 100%
++            );
++            mask-size: var(--_strip-window) 100%;
++            mask-repeat: no-repeat;
++            mask-position: calc(0% - var(--_strip-pad)) 0;
++            left: 0;
++            inset-inline-start: 1px;
++            transition:
++                --fade-start var(--duration-control) var(--ease-standard),
++                --fade-end var(--duration-control) var(--ease-standard),
++                left 1ms;
++        }
++
++        .segmented-tabs[data-overflow]:not(.segmented-tabs--vertical) > .segmented-tabs__port[data-feather] {
++            animation-name: segmented-port-window;
++            animation-timing-function: linear;
++            animation-fill-mode: both;
++            animation-timeline: scroll(nearest inline);
++        }
++
++        /* Where the strip scrolls from the right, its scroll runs from the port's right
++           end, so the window runs the other way and the start's ramp is on the right. */
++        .segmented-tabs:not(.segmented-tabs--vertical) > .segmented-tabs__port[data-feather][data-rtl] {
++            mask-image: linear-gradient(
++                to left,
++                transparent 0,
++                black var(--fade-start),
++                black calc(100% - var(--fade-end)),
++                transparent 100%
++            );
++            animation-direction: reverse;
++        }
++
++        .segmented-tabs__port[data-fade-start] {
++            --fade-start: var(--fade-scroll-width);
++        }
++
++        .segmented-tabs__port[data-fade-end] {
++            --fade-end: var(--fade-scroll-width);
++        }
++    }
++
+     /* Past 20rem the horizontal strip is a bar (U/B7 G1-7, `useBarShape`): the one
+        radius seam re-binds to `--radius-bar`, so the tabs, the indicator and the
+        concentric track follow it. Under a coarse pointer the bar keeps round ends: the
+@@ -306,8 +414,8 @@
+         display: flex;
+         grid-auto-flow: unset;
+         grid-auto-columns: unset;
+-        gap: 0.25rem;
+         padding: 0;
++        --_strip-pad: 0px;
+         background: none;
+         backdrop-filter: none;
+         -webkit-backdrop-filter: none;
+@@ -326,6 +434,11 @@
+         border-block-end: 1px solid var(--border);
+     }
+ 
++    .segmented-tabs--underline > .segmented-tabs__port {
++        display: flex;
++        gap: 0.25rem;
++    }
++
+     /* Vertical underline = the leading-edge ink rail (the math-paper `border-l` read).
+        The hairline runs the block extent of the active tab on its inline-start edge,
+        so the ground moves to the same edge. */

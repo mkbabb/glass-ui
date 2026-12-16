@@ -1,0 +1,1205 @@
+diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
+index 2e43189..d2cad5c 100644
+--- a/src/components/pager-dots/PagerDots.vue
++++ b/src/components/pager-dots/PagerDots.vue
+@@ -1,10 +1,9 @@
+ <script setup lang="ts">
+ import type { FunctionalComponent, HTMLAttributes } from "vue";
+ import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+-import { TooltipProvider as RekaTooltipProvider } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import { deepActive } from "../_shared/focus";
+-import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip";
++import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../tooltip";
+ import { sequenceWindow, type SequenceWindowPolicy } from "../deck";
+ import { usePagerWorm } from "./worm";
+ 
+@@ -470,7 +469,7 @@ const liveMessage = computed(() => {
+             <!-- With `slideLabel` each dot names its slide in a Tooltip: on hover, on a focus the
+                  keyboard gave it, and on a touch or pen press held half a second. Without it the
+                  wrappers render nothing of their own. -->
+-            <component :is="named ? RekaTooltipProvider : Bare" ignore-non-keyboard-focus>
++            <component :is="named ? TooltipProvider : Bare">
+                 <component
+                     :is="named ? Tooltip : Bare"
+                     v-for="(i, k) in shown"
+diff --git a/src/components/tabs/README.md b/src/components/tabs/README.md
+index 1a5cf06..2057dc2 100644
+--- a/src/components/tabs/README.md
++++ b/src/components/tabs/README.md
+@@ -83,6 +83,91 @@ themselves are untouched: they are the accessibility contract, not the paint hoo
+ 
+ ---
+ 
++## A strip that pans
++
++A strip is no wider than its container. Past it, the strip scrolls its tabs and keeps
++the selected one in view. Its edge feathers on each side that hides tabs, and only
++there: at the start only the end feathers, midway both, at the end only the start. A
++side's feather widens over 120 ms when that side starts to hide tabs and narrows when
++it stops. `--fade-scroll-width` (1rem) sets its width; `0` gives a hard edge.
++
++The strip is two boxes. The outer one (`.segmented-tabs`) keeps the role, the ARIA,
++your class and attributes, draws the track and scrolls; its `scrollWidth` is still the
++width the tabs need. The inner one (`.segmented-tabs__port`) holds the indicator and the
++tabs and carries the feather, so the track's fill and rim stay whole at both ends. The
++port is not positioned: the indicator and the tabs are placed and measured against the
++strip, and no tab moves when the strip starts to scroll. A mark drawn on the selected
++tab belongs in the port, where it scrolls with its tab.
++
++The feather needs scroll-driven animation (Chrome 115, Safari 26). Elsewhere the edge
++is hard.
++
++---
++
++## A strip of your own: `useStripOverflow`
++
++`useStripOverflow(scroller, members, selected?)`, on `@mkbabb/glass-ui/motion-core`, is
++the reading SegmentedTabs makes of its own strip. It returns:
++
++- `overflow`: `""` while the members run past the scroller, else `undefined`. Bind it to
++  `data-overflow` and make the scroller scroll only under it.
++- `start` and `end`: whether members are hidden past that end. They are the inline
++  start and end, so under `dir="rtl"` the start is the right. An IntersectionObserver on
++  the first and last member reads them, with a pixel of slack, so no scroll listener
++  runs, and each changes only when its end flips.
++- `pan(n)`: brings the member n places past the first one wholly in view to the start
++  (n < 0 goes back), in either direction, on the scroller's own `scroll-behavior`.
++
++`selected`, a function returning the selected member's index, keeps that member in view
++as the strip resizes or the choice changes. The scroller is the members' offset parent
++(`position: relative`).
++
++End buttons are your own glass icon Buttons, out of the tab order (arrow keys already
++reach every member), shown while their end hides members:
++
++```vue
++<script setup lang="ts">
++import { ref } from "vue";
++import { useStripOverflow } from "@mkbabb/glass-ui/motion-core";
++import { Button } from "@mkbabb/glass-ui/button";
++
++const rail = ref<HTMLElement | null>(null);
++const cards = ref<HTMLElement[]>([]);
++const { overflow, start, end, pan } = useStripOverflow(rail, cards);
++</script>
++
++<template>
++    <Transition name="fade">
++        <Button v-if="start" icon-only emphasis="quiet" tabindex="-1" aria-label="Earlier" @click="pan(-3)">‹</Button>
++    </Transition>
++    <div ref="rail" class="rail" :data-overflow="overflow">
++        <article v-for="(c, i) in items" :key="c.id" :ref="(el) => { if (el) cards[i] = el as HTMLElement; }">…</article>
++    </div>
++    <Transition name="fade">
++        <Button v-if="end" icon-only emphasis="quiet" tabindex="-1" aria-label="Later" @click="pan(3)">›</Button>
++    </Transition>
++</template>
++
++<style>
++.rail {
++    position: relative;
++    display: flex;
++    gap: 8px;
++}
++.rail[data-overflow] {
++    overflow-x: auto;
++}
++/* The pan glides, unless the reader asks for less motion. */
++@media (prefers-reduced-motion: no-preference) {
++    .rail {
++        scroll-behavior: smooth;
++    }
++}
++</style>
++```
++
++---
++
+ ## Colocation map
+ 
+ The feature-dir convention (see `docs/precepts/design-idioms.md` §7):
+@@ -93,6 +178,7 @@ src/components/tabs/
+ ├── composables/
+ │   ├── useTabResponsive.ts    # the below-breakpoint collapse-to-<Select> resolver
+ │   ├── useTabRovingFocus.ts   # the WAI-ARIA roving-tabindex keyboard machine
++│   ├── useStripOverflow.ts    # overflow, each end, the pan (on /motion-core)
+ │   └── useTabDragMorph.ts     # the pull/drag-to-morph liquid-tab gesture (useDragMorph)
+ ├── styles/
+ │   ├── segmented.css          # the material grammar, the glide and the rest paint
+diff --git a/src/components/tabs/SegmentedTabs.vue b/src/components/tabs/SegmentedTabs.vue
+index bb3d570..002d34a 100644
+--- a/src/components/tabs/SegmentedTabs.vue
++++ b/src/components/tabs/SegmentedTabs.vue
+@@ -29,7 +29,7 @@ import {
+ import { useSelectionGroup } from "../../composables/motion/morph/useSelectionGroup";
+ import { useTabDragMorph } from "./composables/useTabDragMorph";
+ import { useTabResponsive } from "./composables/useTabResponsive";
+-import { useStripOverflow } from "./composables/useStripOverflow";
++import { useStripReading } from "./composables/useStripOverflow";
+ import type { SegmentedTabOption, SegmentedTabsProps } from "./types";
+ // Motion weight is the sole drag-enrichment axis.
+ import { useMotionAxis } from "../_shared/useMotionAxis";
+@@ -120,7 +120,7 @@ const isActive = (value: T) => selection.isSelected(value);
+ 
+ /* The strip scrolls only while its tabs run past it (segmented.css), and keeps the
+  * selected tab in view while it does. */
+-const overflow = useStripOverflow(containerRef, buttonRefs, () =>
++const strip = useStripReading(containerRef, buttonRefs, () =>
+     stripOptions.value.findIndex((option) => option.value === stripModel.value),
+ );
+ 
+@@ -202,7 +202,7 @@ function onMobileUpdate(value: unknown) {
+         "
+         :data-motion="motionAxis.dataMotion.value"
+         :data-shape="barShape"
+-        :data-overflow="overflow"
++        :data-overflow="strip.overflow.value"
+         :style="motionAxis.hostStyle.value"
+         :class="
+             cn(
+@@ -218,68 +218,85 @@ function onMobileUpdate(value: unknown) {
+         "
+         @keydown="onStripKeydown"
+     >
+-        <!-- THE ONE indicator node — both materials, every engine, always present.
+-             `aria-hidden` because it is pure decoration and would otherwise be a
+-             non-`tab` element child of a `role="tablist"`. When draggable it carries
+-             the `.glass-drag-grabbable` rest affordance + the `.glass-drag-lift`
+-             grabbed state; the shared morph engine owns its compositor offset. -->
++        <!-- The port holds the indicator and the tabs, and takes their layout. The strip
++             around it keeps its role, its class and a site's attributes, paints the
++             track and scrolls; the port is not positioned, so the tabs and the
++             indicator are still placed and measured against the strip. While the strip
++             pans, the port carries the edge's feather (segmented.css), which fades its
++             own content only, so the track stays whole at both ends. -->
+         <div
+-            ref="indicatorRef"
+-            aria-hidden="true"
+-            :class="[
+-                'segmented-indicator',
+-                // The measured writer paints on every engine.
+-                'segmented-indicator--js',
+-                // The material composes onto the measured box, so geometry,
+-                // clipping, and motion share one owner and one settled scale. The
+-                // pill is glass; the underline composes the shared paper ink-mark
+-                // register, which this makes its FIRST real class consumer.
+-                isUnderline ? 'paper-ink-mark' : 'glass-capsule',
+-                dragEnabled && 'glass-drag-grabbable',
+-                dragEnabled && drag.dragging.value && 'glass-drag-lift',
+-            ]"
+-            :style="singleSliderStyle"
+-        />
++            class="segmented-tabs__port"
++            :data-fade-start="strip.start.value ? '' : undefined"
++            :data-fade-end="strip.end.value ? '' : undefined"
++            :style="
++                strip.overflow.value === ''
++                    ? { '--_strip-window': `${strip.width.value}px` }
++                    : undefined
++            "
++        >
++            <!-- THE ONE indicator node — both materials, every engine, always present.
++                 `aria-hidden` because it is pure decoration and would otherwise be a
++                 non-`tab` element child of a `role="tablist"`. When draggable it carries
++                 the `.glass-drag-grabbable` rest affordance + the `.glass-drag-lift`
++                 grabbed state; the shared morph engine owns its compositor offset. -->
++            <div
++                ref="indicatorRef"
++                aria-hidden="true"
++                :class="[
++                    'segmented-indicator',
++                    // The measured writer paints on every engine.
++                    'segmented-indicator--js',
++                    // The material composes onto the measured box, so geometry,
++                    // clipping, and motion share one owner and one settled scale. The
++                    // pill is glass; the underline composes the shared paper ink-mark
++                    // register, which this makes its FIRST real class consumer.
++                    isUnderline ? 'paper-ink-mark' : 'glass-capsule',
++                    dragEnabled && 'glass-drag-grabbable',
++                    dragEnabled && drag.dragging.value && 'glass-drag-lift',
++                ]"
++                :style="singleSliderStyle"
++            />
+ 
+-        <!-- Buttons. ONE branch — the tooltip fork is gone (a tab whose label needs
+-             an explanatory tooltip has the wrong label), so nine duplicated
+-             attributes and a three-prop slot cannot diverge. `data-active` is
+-             PRESENCE-gated (`|| undefined`), the house emit form; it is the styling
+-             hook for both semantics, because `[aria-pressed]` and `[aria-selected]`
+-             are two spellings of one state and paint may not know which. The ARIA
+-             attributes themselves are untouched. -->
+-        <template v-for="(option, idx) in stripOptions" :key="option.value">
+-            <button
+-                type="button"
+-                :ref="
+-                    (el) => {
+-                        if (el) buttonRefs[idx] = el as HTMLElement;
+-                    }
+-                "
+-                class="segmented-tab"
+-                :role="isTabsSemantic ? 'tab' : undefined"
+-                :tabindex="rovingTabindex(idx)"
+-                v-bind="{
+-                    // Presence-gated, in the house form the landed emit sites use
+-                    // (`DockControl.vue:113`, `PagerDots.vue`): the empty string when
+-                    // on, the key absent when off. `data-active=&quot;false&quot;` would make
+-                    // `[data-active]` match every tab in the strip.
+-                    ...(isActive(option.value) ? { 'data-active': '' } : {}),
+-                    ...(isTabsSemantic
+-                        ? {
+-                              'aria-selected': isActive(option.value) ? 'true' : 'false',
+-                              'aria-controls': option.controls || undefined,
+-                          }
+-                        : { 'aria-pressed': isActive(option.value) ? 'true' : 'false' }),
+-                }"
+-                :disabled="option.disabled"
+-                :class="[option.disabled && 'is-disabled']"
+-                @click="select(option.value, idx)"
+-            >
+-                <slot name="option" :option="option" :active="isActive(option.value)">
+-                    {{ option.label }}
+-                </slot>
+-            </button>
+-        </template>
++            <!-- Buttons. ONE branch — the tooltip fork is gone (a tab whose label needs
++                 an explanatory tooltip has the wrong label), so nine duplicated
++                 attributes and a three-prop slot cannot diverge. `data-active` is
++                 PRESENCE-gated (`|| undefined`), the house emit form; it is the styling
++                 hook for both semantics, because `[aria-pressed]` and `[aria-selected]`
++                 are two spellings of one state and paint may not know which. The ARIA
++                 attributes themselves are untouched. -->
++            <template v-for="(option, idx) in stripOptions" :key="option.value">
++                <button
++                    type="button"
++                    :ref="
++                        (el) => {
++                            if (el) buttonRefs[idx] = el as HTMLElement;
++                        }
++                    "
++                    class="segmented-tab"
++                    :role="isTabsSemantic ? 'tab' : undefined"
++                    :tabindex="rovingTabindex(idx)"
++                    v-bind="{
++                        // Presence-gated, in the house form the landed emit sites use
++                        // (`DockControl.vue:113`, `PagerDots.vue`): the empty string when
++                        // on, the key absent when off. `data-active=&quot;false&quot;` would make
++                        // `[data-active]` match every tab in the strip.
++                        ...(isActive(option.value) ? { 'data-active': '' } : {}),
++                        ...(isTabsSemantic
++                            ? {
++                                  'aria-selected': isActive(option.value) ? 'true' : 'false',
++                                  'aria-controls': option.controls || undefined,
++                              }
++                            : { 'aria-pressed': isActive(option.value) ? 'true' : 'false' }),
++                    }"
++                    :disabled="option.disabled"
++                    :class="[option.disabled && 'is-disabled']"
++                    @click="select(option.value, idx)"
++                >
++                    <slot name="option" :option="option" :active="isActive(option.value)">
++                        {{ option.label }}
++                    </slot>
++                </button>
++            </template>
++        </div>
+     </div>
+ </template>
+diff --git a/src/components/tabs/composables/useStripOverflow.ts b/src/components/tabs/composables/useStripOverflow.ts
+index 06873a0..9f4617f 100644
+--- a/src/components/tabs/composables/useStripOverflow.ts
++++ b/src/components/tabs/composables/useStripOverflow.ts
+@@ -1,7 +1,7 @@
+-import { nextTick, onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
++import { computed, nextTick, onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
+ 
+ /* WHETHER THE STRIP'S TABS RUN PAST ITS BOX, and the selected tab kept in view while they
+- * do. Bind the result to `data-overflow`; segmented.css makes the strip a scroller only
++ * do. Bind `overflow` to `data-overflow`; segmented.css makes the strip a scroller only
+  * while it holds, because a scroll container ends the `touch-action` its ancestors set
+  * (Pointer Events read it only up to the nearest scroll container), and a strip with
+  * nothing to scroll must not lift a `touch-action: none` box's or a detented Sheet
+@@ -31,14 +31,56 @@ import { nextTick, onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
+  * `display: none`) is at its tab from its first frame; one already on screen glides there
+  * (`behavior: "auto"` takes segmented.css's `scroll-behavior`, smooth unless motion is
+  * reduced). A tab already in view moves nothing, so a strip the reader has panned stays
+- * where it is until its choice changes or it or one of its tabs resizes. */
++ * where it is until its choice changes or it or one of its tabs resizes.
++ *
++ * EACH END. `start` and `end` say whether members are hidden past that end of the scroller,
++ * its inline start and end, so under `dir="rtl"` the start is the right. An
++ * IntersectionObserver rooted on the scroller watches the first and the last member, so no
++ * scroll listener runs and an end is written only when it flips. Its root margin of 1 px is
++ * the same slack the overflow reading keeps: a member within a pixel of the edge is in
++ * view. `pan(n)` brings the member n places past the first one wholly in view to the
++ * scroller's start (n < 0 goes back), on the scroller's own `scroll-behavior`. The
++ * members' offsets are read against the scroller, so the scroller is their offset parent
++ * (`position: relative`).
++ *
++ * `selected` is optional for a scroller with no selection to keep in view. */
++export interface StripOverflow {
++    /** `""` while the members run past the scroller, `undefined` otherwise: bind it to
++     *  `data-overflow`. */
++    overflow: Readonly<Ref<"" | undefined>>;
++    /** Whether members are hidden past the scroller's inline start. */
++    start: Readonly<Ref<boolean>>;
++    /** Whether members are hidden past the scroller's inline end. */
++    end: Readonly<Ref<boolean>>;
++    /** Pan by `n` members, toward the end for n > 0 and toward the start for n < 0. */
++    pan: (n: number) => void;
++}
++
++/** The members' overflow past the scroller, each end apart, and the pan. */
+ export function useStripOverflow(
+     strip: Ref<HTMLElement | null>,
+     tabs: Ref<HTMLElement[]>,
+-    selected: () => number,
+-): Readonly<Ref<"" | undefined>> {
++    selected?: () => number,
++): StripOverflow {
++    const { overflow, start, end, pan } = useStripReading(strip, tabs, selected);
++    return { overflow, start, end, pan };
++}
++
++/** The same reading with the scroller's visible width (`clientWidth`, 0 before the first
++ *  reading), which SegmentedTabs' feather sizes its mask by. The package exports
++ *  `useStripOverflow` only, so the width stays inside glass. */
++export function useStripReading(
++    strip: Ref<HTMLElement | null>,
++    tabs: Ref<HTMLElement[]>,
++    selected: () => number = () => -1,
++): StripOverflow & { width: Readonly<Ref<number>> } {
+     const overflow = shallowRef<"" | undefined>(undefined);
++    const width = shallowRef(0);
++    // Whether the first and the last member are wholly in view, by the end observer.
++    const firstWhole = shallowRef(true);
++    const lastWhole = shallowRef(true);
+     let observer: ResizeObserver | null = null;
++    let ends: IntersectionObserver | null = null;
+     let observedStrip: HTMLElement | null = null;
+     let observed: HTMLElement[] = [];
+     // The strip's width at the last reading: 0 before the first and while it has no layout.
+@@ -76,6 +118,7 @@ export function useStripOverflow(
+         overflow.value = end - start > room + 1 ? "" : undefined;
+         const behavior: ScrollBehavior = laidOut > 0 ? "auto" : "instant";
+         laidOut = el.clientWidth;
++        width.value = laidOut;
+         // The attribute, and the scroller with it, lands at Vue's next flush.
+         if (overflow.value === "") void nextTick(() => reveal(behavior));
+     };
+@@ -92,23 +135,73 @@ export function useStripOverflow(
+             if (same) return;
+             observer?.disconnect();
+             observer = null;
++            ends?.disconnect();
++            ends = null;
+             if (el !== observedStrip) laidOut = 0;
+             observedStrip = el;
+             observed = list;
+-            if (!el || typeof ResizeObserver === "undefined") return;
+-            observer = new ResizeObserver(measure);
+-            observer.observe(el);
+-            for (const tab of list) observer.observe(tab);
++            if (!el) return;
++            if (typeof ResizeObserver !== "undefined") {
++                observer = new ResizeObserver(measure);
++                observer.observe(el);
++                for (const tab of list) observer.observe(tab);
++            }
++            const first = list[0];
++            const last = list[list.length - 1];
++            if (!first || !last || typeof IntersectionObserver === "undefined") return;
++            ends = new IntersectionObserver(
++                (entries) => {
++                    for (const entry of entries) {
++                        const whole = entry.isIntersecting && entry.intersectionRatio >= 1;
++                        if (entry.target === first) firstWhole.value = whole;
++                        if (entry.target === last) lastWhole.value = whole;
++                    }
++                },
++                { root: el, rootMargin: "1px", threshold: 1 },
++            );
++            ends.observe(first);
++            if (last !== first) ends.observe(last);
+         },
+         { flush: "post", immediate: true },
+     );
+ 
+     watch(selected, () => reveal("auto"), { flush: "post" });
+ 
++    const pan = (n: number) => {
++        const el = strip.value;
++        const list = observed.filter((tab) => tab.isConnected);
++        if (!el || !list.length || !n) return;
++        const style = getComputedStyle(el);
++        // Read along the inline axis from the scroller's start edge. Offsets and the scroll
++        // position are physical, and the scrollport is [scrollLeft, scrollLeft +
++        // clientWidth] in offset space either way (under rtl `scrollLeft` runs from 0 down),
++        // so rtl mirrors both about the scrollport.
++        const rtl = style.direction === "rtl";
++        const pad = parseFloat(rtl ? style.scrollPaddingRight : style.scrollPaddingLeft) || 0;
++        const startOf = (tab: HTMLElement) =>
++            rtl ? el.clientWidth - tab.offsetLeft - tab.offsetWidth : tab.offsetLeft;
++        const at = (rtl ? -el.scrollLeft : el.scrollLeft) + pad - 0.5;
++        let from = list.findIndex((tab) => startOf(tab) >= at);
++        if (from < 0) from = list.length - 1;
++        const to = list[Math.max(0, Math.min(list.length - 1, from + n))]!;
++        const left = startOf(to) - pad;
++        el.scrollTo({ left: rtl ? -left : left, behavior: "auto" });
++    };
++
+     onBeforeUnmount(() => {
+         observer?.disconnect();
+         observer = null;
++        ends?.disconnect();
++        ends = null;
+     });
+ 
+-    return overflow;
++    return {
++        overflow,
++        // An end hides members only while the strip runs past its box, so a strip that is
++        // out of layout reads no cut end.
++        start: computed(() => overflow.value === "" && !firstWhole.value),
++        end: computed(() => overflow.value === "" && !lastWhole.value),
++        width,
++        pan,
++    };
+ }
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index da6e4d6..1b613b6 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -57,6 +57,8 @@
+            `--radius-tab` as before. */
+         --bouncy-slider-radius: max(var(--radius-tab), calc(var(--control-floor) / 2));
+         --bouncy-track-radius: calc(var(--bouncy-slider-radius) + var(--bouncy-track-trim));
++        /* The strip's padding, which the port's feather reads (below). */
++        --_strip-pad: var(--bouncy-track-trim);
+         position: relative;
+         display: inline-grid;
+         grid-auto-flow: column;
+@@ -118,6 +120,93 @@
+         display: none;
+     }
+ 
++    /* THE PORT. The indicator and the tabs sit in one inner box, laid out as the strip
++       laid them before it: a row of equal columns, a column on the vertical axis, a
++       spaced row for the underline. The strip keeps its own box and paint, sizes to the
++       port as it sized to the tabs, and scrolls; the port is not positioned, so the
++       indicator's containing block and each tab's offset parent are still the strip,
++       and no tab moves. */
++    .segmented-tabs__port {
++        display: grid;
++        grid-auto-flow: column;
++        grid-auto-columns: 1fr;
++    }
++
++    .segmented-tabs--vertical > .segmented-tabs__port {
++        display: flex;
++        flex-direction: column;
++        align-items: stretch;
++    }
++
++    /* THE EDGE OF A PANNING STRIP feathers each end that hides tabs, over
++       `--fade-scroll-width`, and only that end: `data-fade-start` and `data-fade-end`
++       come from `useStripOverflow`'s ends, so they change only when an end does, and the
++       ramp widens or narrows over the control clock. `--fade-scroll-width: 0` gives
++       the hard edge.
++
++       The feather is a mask on the port, never on the strip: a mask fades all of its
++       own box, so on the strip it faded the track's fill, rim and recess at the ends.
++       The port scrolls inside the strip, so its mask is one window the width of the
++       strip's scrollport (`--_strip-window`, the strip's reading) and the scroll moves it
++       by the strip's own timeline, keeping it over the scrollport. The port reaches
++       over the strip's trim on the block axis, so the mask clips where the scroller
++       already clips. The masked port is its own backdrop root, so the indicator's frost
++       samples none of the track while the strip pans.
++
++       Where scroll-driven animation is missing (Safari before 26) the edge is hard, as
++       before 11.4.0. */
++    @supports (animation-timeline: scroll()) {
++        @keyframes segmented-port-window {
++            from {
++                mask-position: calc(0% - var(--_strip-pad)) 0;
++            }
++            to {
++                mask-position: calc(100% + var(--_strip-pad)) 0;
++            }
++        }
++
++        .segmented-tabs[data-overflow]:not(.segmented-tabs--vertical) > .segmented-tabs__port {
++            margin-block: calc(-1 * var(--_strip-pad));
++            padding-block: var(--_strip-pad);
++            mask-image: linear-gradient(
++                to right,
++                transparent 0,
++                black var(--fade-start),
++                black calc(100% - var(--fade-end)),
++                transparent 100%
++            );
++            mask-size: var(--_strip-window) 100%;
++            mask-repeat: no-repeat;
++            animation: segmented-port-window linear both;
++            animation-timeline: scroll(nearest inline);
++            transition:
++                --fade-start var(--duration-control) var(--ease-standard),
++                --fade-end var(--duration-control) var(--ease-standard);
++        }
++
++        /* Under rtl the inline start is the right. The strip's scroll runs from the
++           port's right end, so the window runs the other way, and the start's ramp is
++           on the right. */
++        .segmented-tabs[data-overflow]:not(.segmented-tabs--vertical):dir(rtl) > .segmented-tabs__port {
++            mask-image: linear-gradient(
++                to left,
++                transparent 0,
++                black var(--fade-start),
++                black calc(100% - var(--fade-end)),
++                transparent 100%
++            );
++            animation-direction: reverse;
++        }
++
++        .segmented-tabs__port[data-fade-start] {
++            --fade-start: var(--fade-scroll-width);
++        }
++
++        .segmented-tabs__port[data-fade-end] {
++            --fade-end: var(--fade-scroll-width);
++        }
++    }
++
+     /* Past 20rem the horizontal strip is a bar (U/B7 G1-7, `useBarShape`): the one
+        radius seam re-binds to `--radius-bar`, so the tabs, the indicator and the
+        concentric track follow it. Under a coarse pointer the bar keeps round ends: the
+@@ -306,8 +395,8 @@
+         display: flex;
+         grid-auto-flow: unset;
+         grid-auto-columns: unset;
+-        gap: 0.25rem;
+         padding: 0;
++        --_strip-pad: 0px;
+         background: none;
+         backdrop-filter: none;
+         -webkit-backdrop-filter: none;
+@@ -326,6 +415,11 @@
+         border-block-end: 1px solid var(--border);
+     }
+ 
++    .segmented-tabs--underline > .segmented-tabs__port {
++        display: flex;
++        gap: 0.25rem;
++    }
++
+     /* Vertical underline = the leading-edge ink rail (the math-paper `border-l` read).
+        The hairline runs the block extent of the active tab on its inline-start edge,
+        so the ground moves to the same edge. */
+diff --git a/src/components/tooltip/README.md b/src/components/tooltip/README.md
+index c207bb9..01f0659 100644
+--- a/src/components/tooltip/README.md
++++ b/src/components/tooltip/README.md
+@@ -22,3 +22,31 @@ new object.
+     <TooltipContent :reference="datum">{{ label }}</TooltipContent>
+ </Tooltip>
+ ```
++
++## When a hint opens
++
++The first hint opens 300 ms after the pointer rests on its trigger. For 300 ms after a
++hint closes, the next one opens at once, so a pointer moving along a row of triggers
++reads each hint without waiting again. `TooltipProvider` takes both as
++`delayDuration` and `skipDelayDuration`, and a `Tooltip` can set its own
++`delayDuration`. A tap opens no hint; keyboard focus opens one at once.
++
++## A hint gives way
++
++A hint takes no pointer, so a hover or a press where it lies lands on what is under it.
++It stays open while the pointer is over its trigger or its box, closes once the pointer
++is on neither, and gives way at once when the pointer reaches another hint's trigger.
++
++Two hints take the pointer, as every hint did before 11.4.0, and carry
++`data-hoverable`:
++
++- one whose text reaches its height limit, so a wheel or a trackpad scrolls to its end;
++- one that lies over another hint's trigger, as in a two-row toolbar or a column of icon
++  buttons. Moving onto it keeps it open; the trigger under it answers once the pointer
++  leaves it.
++
++A hint that takes the pointer also owns the gap between it and its trigger, so a pointer
++crossing the gap reaches the hint and not a trigger the gap leaves showing.
++
++Glass reads this each time the hint is placed, so a hint that moves while open (a caret
++with `update-position-strategy="always"`) is judged where it is. Escape closes a hint.
+diff --git a/src/components/tooltip/TooltipContent.vue b/src/components/tooltip/TooltipContent.vue
+index 021dd5c..7f629ed 100644
+--- a/src/components/tooltip/TooltipContent.vue
++++ b/src/components/tooltip/TooltipContent.vue
+@@ -1,5 +1,5 @@
+ <script setup lang="ts">
+-import { computed, ref, useAttrs, type HTMLAttributes } from "vue";
++import { computed, onBeforeUnmount, ref, shallowRef, useAttrs, watch, type HTMLAttributes } from "vue";
+ import { unrefElement } from "@vueuse/core";
+ import {
+     TooltipContent as RekaTooltipContent,
+@@ -42,7 +42,8 @@ defineOptions({ name: "TooltipContent", inheritAttrs: false });
+ 
+ const props = withDefaults(defineProps<TooltipContentProps>(), {
+     side: "top",
+-    sideOffset: 4,
++    // The gap between the trigger and the hint, in px.
++    sideOffset: 8,
+     align: "center",
+     alignOffset: 0,
+     collisionPadding: 16,
+@@ -91,6 +92,101 @@ const onEscapeKeyDown = useLayerEscape({
+     close: () => tooltipRoot.onClose(),
+ });
+ 
++/* A HINT GIVES WAY. It takes no pointer, so a hover or a press under it lands on what is
++   there, and reka's grace area (the hull of the pointer's exit point and the hint's box)
++   keeps it open while the pointer is over its box and closes it once the pointer is on
++   neither. Two hints take the pointer (`data-hoverable`), with the gap to their trigger:
++   - one whose text reaches its height cap, so its tail can be scrolled to;
++   - one whose box covers another hint's trigger. reka ends the grace area on a move onto
++     any `[data-grace-area-trigger]`, so letting the pointer through there would close the
++     hint under the pointer and open the covered one (WCAG 1.4.13, hoverable content).
++   The reading runs once the popper has placed the hint, at each placement it writes
++   after that (a trigger that moves, a resize, every frame under
++   `updatePositionStrategy: "always"`) and at each size change of the plate; the
++   attribute is written only when the answer changes. */
++const hoverable = shallowRef(false);
++let placed = false;
++let placement: MutationObserver | null = null;
++let size: ResizeObserver | null = null;
++
++const plateOf = (): HTMLElement | null => {
++    const el = unrefElement(contentRef) as HTMLElement | null | undefined;
++    if (!(el instanceof HTMLElement)) return null;
++    return el.matches('[data-slot="tooltip-content"]')
++        ? el
++        : el.querySelector<HTMLElement>('[data-slot="tooltip-content"]');
++};
++
++function coversTrigger(plate: HTMLElement): boolean {
++    const box = plate.getBoundingClientRect();
++    const own = tooltipRoot.trigger.value;
++    // A hint portaled into a shadow root can lie over triggers in that root and in the page.
++    const scopes = new Set<Document | ShadowRoot>([plate.ownerDocument]);
++    const root = plate.getRootNode();
++    if (root instanceof ShadowRoot) scopes.add(root);
++    for (const scope of scopes) {
++        for (const el of scope.querySelectorAll("[data-grace-area-trigger]")) {
++            if (el === own || own?.contains(el) || plate.contains(el)) continue;
++            const r = el.getBoundingClientRect();
++            if (r.width === 0 || r.height === 0) continue;
++            if (r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top)
++                return true;
++        }
++    }
++    return false;
++}
++
++function readCover(): void {
++    const plate = plateOf();
++    if (!placed || !plate?.isConnected) return;
++    // A pixel of slack: the cap and the content can differ by a rounding.
++    const capped = plate.scrollHeight - plate.clientHeight > 1;
++    const next = capped || coversTrigger(plate);
++    if (next !== hoverable.value) hoverable.value = next;
++}
++
++function stopReading(): void {
++    placement?.disconnect();
++    size?.disconnect();
++    placement = null;
++    size = null;
++}
++
++function onPlaced(): void {
++    const plate = plateOf();
++    if (!plate) return;
++    stopReading();
++    placed = true;
++    const wrapper = plate.parentElement;
++    // The gap a hint that takes the pointer bridges to its trigger (overlay-plate.css).
++    wrapper?.style.setProperty("--_hint-gap", `${props.sideOffset}px`);
++    if (wrapper && typeof MutationObserver !== "undefined") {
++        placement = new MutationObserver(readCover);
++        placement.observe(wrapper, { attributes: true, attributeFilter: ["style"] });
++    }
++    if (typeof ResizeObserver !== "undefined") {
++        size = new ResizeObserver(readCover);
++        size.observe(plate);
++    }
++    readCover();
++}
++
++watch(
++    () => tooltipRoot.open.value,
++    (open) => {
++        // A hint reopened while it fades out keeps its node, and its popper does not
++        // place it anew, so the reading restarts here.
++        if (open) {
++            if (plateOf()) onPlaced();
++            return;
++        }
++        placed = false;
++        hoverable.value = false;
++        stopReading();
++    },
++);
++onBeforeUnmount(stopReading);
++
+ /* The `z-tooltip` rung is the hint ROLE's, written by the ONE register with
+    everything else the plate is. The retired
+    `border text-popover-foreground rounded-tooltip overflow-hidden` utilities
+@@ -121,8 +217,10 @@ const contentAttrs = computed(() =>
+                 ...forwardedAttrs,
+                 ...contentAttrs,
+                 ...leave.attrs,
++                'data-hoverable': hoverable ? '' : undefined,
+             }"
+             ref="contentRef"
++            @placed="onPlaced"
+             @escape-key-down="onEscapeKeyDown"
+             @pointer-down-outside="emit('pointerDownOutside', $event)"
+         >
+diff --git a/src/components/tooltip/TooltipProvider.vue b/src/components/tooltip/TooltipProvider.vue
+index 93647ae..3cfb8e4 100644
+--- a/src/components/tooltip/TooltipProvider.vue
++++ b/src/components/tooltip/TooltipProvider.vue
+@@ -2,16 +2,19 @@
+ import { TooltipProvider as RekaTooltipProvider } from "reka-ui";
+ 
+ export interface TooltipProviderProps {
+-    /** Pointer dwell before the first tooltip opens, in milliseconds. */
++    /** Pointer dwell before the first tooltip opens, in milliseconds. Default 300. */
+     delayDuration?: number;
+-    /** Grace period for moving between sibling tooltips, in milliseconds. */
++    /**
++     * How long after a hint closes the next one opens at once, in milliseconds, so a
++     * pointer moving along a row of triggers reads each hint without a wait. Default 300.
++     */
+     skipDelayDuration?: number;
+ }
+ 
+ defineOptions({ name: "TooltipProvider", inheritAttrs: false });
+ 
+ const props = withDefaults(defineProps<TooltipProviderProps>(), {
+-    delayDuration: 700,
++    delayDuration: 300,
+     skipDelayDuration: 300,
+ });
+ defineSlots<{ default?: () => unknown }>();
+diff --git a/src/composables/motion/core/index.ts b/src/composables/motion/core/index.ts
+index e393773..4ffe1b8 100644
+--- a/src/composables/motion/core/index.ts
++++ b/src/composables/motion/core/index.ts
+@@ -114,3 +114,10 @@ export * from "./writeVelocityWeight";
+ // the scrollIntoView recenter, reka-free.
+ export * from "../morph/useSelectionIndicator";
+ export * from "../morph/useSelectionGroup";
++// The strip's overflow reading, each end apart, and its pan by members: SegmentedTabs'
++// own, and a site's door for a strip of its own on `useSelectionGroup`. It imports `vue`
++// only. Named, so the reader SegmentedTabs sizes its feather with stays inside glass.
++export {
++    useStripOverflow,
++    type StripOverflow,
++} from "../../../components/tabs/composables/useStripOverflow";
+diff --git a/src/composables/motion/morph/useSelectionGroup.ts b/src/composables/motion/morph/useSelectionGroup.ts
+index 7964013..8f4bf65 100644
+--- a/src/composables/motion/morph/useSelectionGroup.ts
++++ b/src/composables/motion/morph/useSelectionGroup.ts
+@@ -44,6 +44,11 @@ import {
+  *     (`revealInScroller`): the strip's own run when it has one, or else the pane or
+  *     the page it sits in. No scroller past that container moves.
+  *
++ * `select()` is the press and key path, and it reveals. A selection made outside the
++ * group (a stepper, a list elsewhere on the page, a key the page owns) writes `model`:
++ * the indicator moves and nothing scrolls. A strip that should keep such a selection in
++ * its own view passes it to `useStripOverflow`, which scrolls that strip only.
++ *
+  * ROLE-PER-MODE rides the engine (the WAI-ARIA contract):
+  *   • `radiogroup` — a single-select CHOOSER: `role="radio"` + `aria-checked`;
+  *   • `tablist` — panel navigation: `role="tab"` + `aria-selected`;
+@@ -106,7 +111,8 @@ export interface UseSelectionGroupReturn<V extends SelectionValue = string> {
+     isSelected: (value: V) => boolean;
+     /**
+      * Commit a selection at `idx` — writes the model (toggle in `multiple`),
+-     * and recenters the item in its nearest scroll container.
++     * and recenters the item in its nearest scroll container. A write to `model`
++     * from outside recenters nothing.
+      */
+     select: (value: V, idx: number) => void;
+     /** The roving tabindex for option `idx` (`0` for the tabstop, `-1` else). */
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index a7af600..16391c3 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -150,6 +150,59 @@
+         overflow-y: auto;
+     }
+ 
++    /* A HINT TAKES NO POINTER unless it must (`data-hoverable`, TooltipContent.vue): one
++       whose text reaches the cap above, so its tail scrolls, and one that covers another
++       hint's trigger. Its popper wrapper takes none either. `!important` beats the
++       `pointer-events: auto` reka writes on the plate above a page a modal holds. */
++    .glass-overlay-plate[data-reveal="tooltip"]:not([data-hoverable]),
++    [data-reka-popper-content-wrapper]:has(
++            > .glass-overlay-plate[data-reveal="tooltip"]:not([data-hoverable])
++        ) {
++        pointer-events: none !important;
++    }
++
++    /* A hint that takes the pointer owns the gap to its trigger (`--_hint-gap`, its
++       `sideOffset`, written by TooltipContent), so a pointer crossing the gap toward it
++       never lands on another trigger the gap leaves showing: in a column of rows closer
++       than the gap, the next row's edge. The bridge is the popper wrapper's: over it the
++       pointer is on no trigger and inside reka's grace area, so the hint stays open.
++       `data-side` is physical, so the bridge's sides are too, in either direction. */
++    [data-reka-popper-content-wrapper]:has(
++            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable]
++        )::before {
++        content: "";
++        position: absolute;
++        inset: 0;
++    }
++    [data-reka-popper-content-wrapper]:has(
++            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="top"]
++        )::before {
++        top: 100%;
++        bottom: auto;
++        height: var(--_hint-gap, 0px);
++    }
++    [data-reka-popper-content-wrapper]:has(
++            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="bottom"]
++        )::before {
++        top: auto;
++        bottom: 100%;
++        height: var(--_hint-gap, 0px);
++    }
++    [data-reka-popper-content-wrapper]:has(
++            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="left"]
++        )::before {
++        left: 100%;
++        right: auto;
++        width: var(--_hint-gap, 0px);
++    }
++    [data-reka-popper-content-wrapper]:has(
++            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="right"]
++        )::before {
++        left: auto;
++        right: 100%;
++        width: var(--_hint-gap, 0px);
++    }
++
+     /* ── The menu family's INTERIOR ─────────────────────────────────────────
+        Folded verbatim from `components/dropdown-menu/styles.css`, which an SFC
+        `<style src>` used to inject UNLAYERED. Only the plate-material rows were
+diff --git a/src/styles/glass/reveal.css b/src/styles/glass/reveal.css
+index 6060bed..a57aac7 100644
+--- a/src/styles/glass/reveal.css
++++ b/src/styles/glass/reveal.css
+@@ -136,13 +136,12 @@
+         --reveal-spring: var(--enter-tooltip-spring);
+         --reveal-clock: var(--enter-tooltip-clock);
+         --reveal-fade-clock: var(--enter-tooltip-clock);
+-        /* The hint enters on a BEZIER, so it owns no row of its own to derive from;
+-           it borrows the anchored-entrance row's exit reader, which is the shortest
+-           the table ships and stays inside the hint's own arrival. */
+-        --reveal-exit-clock: var(--spring-present-exit-duration);
++        /* The hint enters on a BEZIER, so it owns no row of its own to derive from. It
++           leaves on the instant clock, 100 ms, shorter than its 120 ms arrival. */
++        --reveal-exit-clock: var(--duration-instant);
+         /* A hint is all fade: it keeps its size and its focus both ways, and it comes in
+-           on the exit's own even curve, so no frame of its short clock carries more than
+-           a tenth of its light, and a hint turned back mid-way retraces at the same pace. */
++           on the exit's own even curve, so a hint turned back mid-way retraces at the
++           same pace. */
+         --reveal-fade: var(--exit-curve);
+         --glass-reveal-enter-scale: 1;
+         --lq-stretch-x: 1;
+diff --git a/src/styles/tokens/motion-registers.css b/src/styles/tokens/motion-registers.css
+index f5e24a7..befc0bc 100644
+--- a/src/styles/tokens/motion-registers.css
++++ b/src/styles/tokens/motion-registers.css
+@@ -81,9 +81,12 @@
+     --enter-menu-blur: 2px;
+     --enter-menu-slide: 0.5rem;
+ 
+-    /* ── enter-tooltip — tooltip / hover-card (NO overshoot, fastest) ── */
++    /* ── enter-tooltip — tooltip / hover-card (NO overshoot, fastest) ──
++       A hint arrives on the control clock, 120 ms, and leaves on the instant clock,
++       100 ms (glass/reveal.css), so it is there as the pointer settles and gone as it
++       moves on. */
+     --enter-tooltip-spring: var(--ease-out-expo);
+-    --enter-tooltip-clock: var(--duration-fast);
++    --enter-tooltip-clock: var(--duration-control);
+     --enter-tooltip-scale: 0.97;
+     --enter-tooltip-blur: 0px;
+     --enter-tooltip-slide: 0px;
+diff --git a/src/styles/tokens/offsets.css b/src/styles/tokens/offsets.css
+index 83b6b30..a622db4 100644
+--- a/src/styles/tokens/offsets.css
++++ b/src/styles/tokens/offsets.css
+@@ -94,12 +94,11 @@
+        pads in the family. */
+     --overlay-pad-hint: 8px;
+     /* The tooltip type rung. Read as font-size by the tooltip arm of
+-       glass/overlay-plate.css, which pairs it with `--type-leading-caption`; defaults
+-       to `--type-caption` so the chip reads the house caption rung; a consumer
+-       retunes it from `:root`. [2026-09-22 · O-23 L-6: rewritten—TooltipContent
+-       has carried no `text-sm` since 7.0.0, and the caption rung is not on the √φ
+-       ladder.] */
+-    --tooltip-text: var(--type-caption);
++       glass/overlay-plate.css, which pairs it with `--type-leading-caption`. It reads
++       the house caption rung and never falls under 14 px, on any pointer and at any
++       width: the caption's own floor is 12 px on a fine pointer, and a hint is read in
++       passing. A consumer retunes it from `:root`. */
++    --tooltip-text: max(0.875rem, var(--type-caption));
+     /* The Select trigger chevron opacity — the token-backing of the bare
+        `opacity-50` so a consumer retunes the affordance prominence from `:root`. */
+     --select-chevron-opacity: 0.5;
+diff --git a/tests/components/custom/tabs/useStripOverflow.test.ts b/tests/components/custom/tabs/useStripOverflow.test.ts
+new file mode 100644
+index 0000000..e732f87
+--- /dev/null
++++ b/tests/components/custom/tabs/useStripOverflow.test.ts
+@@ -0,0 +1,142 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { nextTick, ref, watch } from "vue";
++import { useStripOverflow } from "@glass/composables/motion/core";
++import { useStripReading } from "@glass/components/tabs/composables/useStripOverflow";
++import { mountComposable } from "../../../utils/mountComposable";
++import { TestIntersectionObserver, TestResizeObserver } from "../../../setup";
++
++/** A scroller 200 px wide holding five 80 px members laid end to end, with layout stubbed
++ *  the way the engine reports it: offsets against the scroller, its client width, no
++ *  padding. Under rtl the first member sits at the right and the rest run off to the left,
++ *  at negative offsets, and the scroll position runs from 0 down. */
++function strip(dir: "ltr" | "rtl" = "ltr") {
++    const scroller = document.createElement("div");
++    scroller.style.padding = "0px";
++    scroller.style.scrollPaddingLeft = "0px";
++    scroller.style.direction = dir;
++    Object.defineProperty(scroller, "clientWidth", { configurable: true, get: () => 200 });
++    const members = Array.from({ length: 5 }, (_, i) => {
++        const m = document.createElement("button");
++        const left = dir === "rtl" ? 200 - (i + 1) * 80 : i * 80;
++        Object.defineProperty(m, "offsetLeft", { configurable: true, get: () => left });
++        Object.defineProperty(m, "offsetWidth", { configurable: true, get: () => 80 });
++        scroller.append(m);
++        return m;
++    });
++    document.body.append(scroller);
++    const scrollTo = vi.fn((o: ScrollToOptions) => {
++        scroller.scrollLeft = o.left ?? scroller.scrollLeft;
++    });
++    scroller.scrollTo = scrollTo as unknown as typeof scroller.scrollTo;
++    return { scroller, members, scrollTo };
++}
++
++afterEach(() => {
++    document.body.innerHTML = "";
++});
++
++describe("useStripOverflow: each end, and a pan by members", () => {
++    it("reports each end apart, from an observer on the first and last member", async () => {
++        const { scroller, members } = strip();
++        const { result, unmount } = mountComposable(() =>
++            useStripOverflow(ref(scroller), ref(members)),
++        );
++        await nextTick();
++        TestResizeObserver.deliverInitial();
++        expect(result.overflow.value).toBe("");
++        // The public reading is these four; the scroller's width stays inside glass.
++        expect(Object.keys(result).sort()).toEqual(["end", "overflow", "pan", "start"]);
++
++        const io = TestIntersectionObserver.instances.at(-1)!;
++        expect(io.options).toMatchObject({ root: scroller, rootMargin: "1px", threshold: 1 });
++        expect(io.observe.mock.calls.map(([t]) => t)).toEqual([members[0], members[4]]);
++
++        // At the start: the first member is whole, the last is cut.
++        io.trigger(members[0]!, true);
++        io.trigger(members[4]!, false);
++        expect(result.start.value).toBe(false);
++        expect(result.end.value).toBe(true);
++
++        // Midway: both cut.
++        io.trigger(members[0]!, false);
++        expect(result.start.value).toBe(true);
++        expect(result.end.value).toBe(true);
++
++        // At the end: only the start.
++        io.trigger(members[4]!, true);
++        expect(result.start.value).toBe(true);
++        expect(result.end.value).toBe(false);
++        unmount();
++    });
++
++    it("writes an end only when it flips, and reads none while the members fit", async () => {
++        const { scroller, members } = strip();
++        const { result, unmount } = mountComposable(() =>
++            useStripOverflow(ref(scroller), ref(members)),
++        );
++        await nextTick();
++        const flips: boolean[] = [];
++        mountComposable(() => watch(result.end, (v) => flips.push(v), { flush: "sync" }));
++        const io = TestIntersectionObserver.instances.find((o) => o.options?.root === scroller)!;
++        // Cut before the overflow reading lands: no end reads cut.
++        io.trigger(members[4]!, false);
++        expect(result.end.value).toBe(false);
++        TestResizeObserver.deliverInitial();
++        io.trigger(members[4]!, false);
++        io.trigger(members[4]!, false);
++        expect(flips).toEqual([true]);
++        unmount();
++    });
++
++    it("pans by n members from the first one wholly in view, toward either end", async () => {
++        const { scroller, members, scrollTo } = strip();
++        const { result, unmount } = mountComposable(() =>
++            useStripOverflow(ref(scroller), ref(members)),
++        );
++        await nextTick();
++        result.pan(2);
++        expect(scrollTo).toHaveBeenLastCalledWith({ left: 160, behavior: "auto" });
++        // A member cut at the start does not count as in view: from 170 the first whole
++        // member is the fourth (240), and one back brings the third (160) to the start.
++        scroller.scrollLeft = 170;
++        result.pan(-1);
++        expect(scrollTo).toHaveBeenLastCalledWith({ left: 160, behavior: "auto" });
++        result.pan(10);
++        expect(scrollTo).toHaveBeenLastCalledWith({ left: 320, behavior: "auto" });
++        result.pan(-10);
++        expect(scrollTo).toHaveBeenLastCalledWith({ left: 0, behavior: "auto" });
++        unmount();
++    });
++
++    it("pans the same members under rtl, where the start is the right", async () => {
++        const { scroller, members, scrollTo } = strip("rtl");
++        const { result, unmount } = mountComposable(() =>
++            useStripOverflow(ref(scroller), ref(members)),
++        );
++        await nextTick();
++        const lefts = () => scrollTo.mock.calls.map(([o]) => Math.abs(o.left ?? 0));
++        result.pan(2);
++        scroller.scrollLeft = -170;
++        result.pan(-1);
++        result.pan(10);
++        result.pan(-10);
++        // The distances from the start match the ltr case: 160, 160, 320 and 0.
++        expect(lefts()).toEqual([160, 160, 320, 0]);
++        expect(scrollTo.mock.calls.every(([o]) => (o.left ?? 0) <= 0)).toBe(true);
++        unmount();
++    });
++});
++
++describe("useStripReading: the width SegmentedTabs sizes its feather by", () => {
++    it("reads the scroller's client width with each reading", async () => {
++        const { scroller, members } = strip();
++        const { result, unmount } = mountComposable(() =>
++            useStripReading(ref(scroller), ref(members)),
++        );
++        await nextTick();
++        expect(result.width.value).toBe(0);
++        TestResizeObserver.deliverInitial();
++        expect(result.width.value).toBe(200);
++        unmount();
++    });
++});
+diff --git a/tests/composables/motion/useSelectionGroup.reveal.test.ts b/tests/composables/motion/useSelectionGroup.reveal.test.ts
+new file mode 100644
+index 0000000..462a285
+--- /dev/null
++++ b/tests/composables/motion/useSelectionGroup.reveal.test.ts
+@@ -0,0 +1,75 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { computed, nextTick, ref } from "vue";
++import { useSelectionGroup } from "@glass/composables/motion/core";
++import { mountComposable } from "../../utils/mountComposable";
++
++/** A scroller 100 px wide whose third item sits past its end, so a reveal of that item
++ *  has somewhere to go. */
++function rail() {
++    const scroller = document.createElement("div");
++    scroller.style.overflowX = "auto";
++    Object.defineProperty(scroller, "clientWidth", { configurable: true, get: () => 100 });
++    Object.defineProperty(scroller, "scrollWidth", { configurable: true, get: () => 400 });
++    scroller.getBoundingClientRect = () => new DOMRect(0, 0, 100, 40);
++    const items = [0, 1, 2].map((i) => {
++        const b = document.createElement("button");
++        b.getBoundingClientRect = () => new DOMRect(i * 150, 0, 80, 40);
++        scroller.append(b);
++        return b;
++    });
++    document.body.append(scroller);
++    const scrolls = vi.fn();
++    scroller.scrollBy = scrolls as unknown as typeof scroller.scrollBy;
++    scroller.scrollTo = scrolls as unknown as typeof scroller.scrollTo;
++    const page = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
++    const pageBy = vi.spyOn(window, "scrollBy").mockImplementation(() => {});
++    return { scroller, items, scrolls, page, pageBy };
++}
++
++afterEach(() => {
++    vi.restoreAllMocks();
++    document.body.innerHTML = "";
++});
++
++describe("useSelectionGroup: who reveals", () => {
++    const options = computed(() => ["a", "b", "c"].map((value) => ({ value, label: value })));
++
++    it("a model write from outside moves the selection and scrolls nothing", async () => {
++        const { scroller, items, scrolls, page, pageBy } = rail();
++        const model = ref<string | undefined>("a");
++        const { result, unmount } = mountComposable(() =>
++            useSelectionGroup({
++                options,
++                model,
++                containerRef: ref(scroller),
++                buttonRefs: ref(items),
++            }),
++        );
++        model.value = "c";
++        await nextTick();
++        expect(result.isSelected("c")).toBe(true);
++        expect(scrolls).not.toHaveBeenCalled();
++        expect(page).not.toHaveBeenCalled();
++        expect(pageBy).not.toHaveBeenCalled();
++        for (const item of items) expect(item.scrollIntoView).not.toHaveBeenCalled();
++        unmount();
++    });
++
++    it("select(), the press and key path, brings the same item into view", async () => {
++        const { scroller, items, scrolls } = rail();
++        const model = ref<string | undefined>("a");
++        const { result, unmount } = mountComposable(() =>
++            useSelectionGroup({
++                options,
++                model,
++                containerRef: ref(scroller),
++                buttonRefs: ref(items),
++            }),
++        );
++        result.select("c", 2);
++        await nextTick();
++        expect(model.value).toBe("c");
++        expect(scrolls).toHaveBeenCalledWith({ left: 280, top: 0 });
++        unmount();
++    });
++});
+diff --git a/tests/public-surface.spec.ts b/tests/public-surface.spec.ts
+index 9f34c5d..810b66e 100644
+--- a/tests/public-surface.spec.ts
++++ b/tests/public-surface.spec.ts
+@@ -397,6 +397,8 @@ const subpathRuntimeExports = [
+     { subpath: "motion-core", surface: MotionCore, name: "useIntersectionPause" },
+     // The INP-under-load lever. Engine-free (`/motion-core`).
+     { subpath: "motion-core", surface: MotionCore, name: "useYieldToMain" },
++    // The strip's overflow reading, each end apart, with its pan.
++    { subpath: "motion-core", surface: MotionCore, name: "useStripOverflow" },
+     { subpath: "motion-core", surface: MotionCore, name: "yieldToMain" },
+     { subpath: "motion", surface: Motion, name: "DAMPING" },
+     { subpath: "motion", surface: Motion, name: "SNAP_THRESHOLD" },

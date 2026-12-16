@@ -1,0 +1,57 @@
+# Round 2 site reads, 2026-12-16 06:04, read-only (git show, git grep at the refs named)
+
+## keyframes.js origin/master fae4b7c45: demo/composables/useDockTip.ts
+import { useMediaQuery } from "@vueuse/core";
+import type { Ref } from "vue";
+
+/**
+ * Whether a dock seat's tooltip may open: only for a hovering pointer (a desk's
+ * mouse or trackpad). On a phone there is no hover, so a tooltip could only
+ * open on the tap itself, under the finger and over the seat beside it, after
+ * the seat has already acted (FORTY-SIXTH A, K-4: a tap on the theme seat
+ * opened "Dark mode" under the dock). Every seat keeps its accessible name.
+ * (Glass's Tooltip opens on a tap by default; a provider-level hover gate is
+ * glass's to offer.)
+ */
+export const useDockTip = (): Readonly<Ref<boolean>> => useMediaQuery("(hover: hover) and (pointer: fine)");
+
+## keyframes.js: every use of the gate
+origin/master:demo/app/dock/ChromeDock.vue:77:const dockTip = useDockTip();
+origin/master:demo/app/dock/ChromeDock.vue:495:                            <Tooltip :disabled="!dockTip">
+origin/master:demo/app/dock/ChromeDock.vue:588:                                <Tooltip :disabled="!dockTip">
+origin/master:demo/app/dock/ChromeDock.vue:643:                        <Tooltip :disabled="!dockTip">
+origin/master:demo/app/dock/ChromeDock.vue:698:                    <Tooltip :disabled="!dockTip">
+origin/master:demo/app/dock/menu/MbabbMenu.vue:15:        <Tooltip :disabled="!dockTip">
+origin/master:demo/app/dock/menu/MbabbMenu.vue:357:const dockTip = useDockTip();
+origin/master:demo/components/instrument/transport/TransportDock.vue:81:                <Tooltip :disabled="!dockTip">
+origin/master:demo/components/instrument/transport/TransportDock.vue:205:                    <Tooltip :disabled="!dockTip">
+origin/master:demo/components/instrument/transport/TransportDock.vue:227:                        <Tooltip :disabled="!dockTip">
+origin/master:demo/components/instrument/transport/TransportDock.vue:292:const dockTip = useDockTip();
+
+## keyframes.js: the glass it pins
+80:        "@mkbabb/glass-ui": "11.1.0",
+
+## value.js origin/master b447e4304: the dir seam
+<!doctype html>
+<!-- U.W-A11Y · U-F58 (BR-10) — RTL mechanical readiness. `dir="ltr"` is the
+     explicit default-direction plumbing (was absent: `lang` present, `dir` not).
+     The single-locale English tool does NOT do full string extraction (that half
+     is out-of-scope, recorded in the U-F58 decision table); this establishes the
+     `dir` seam so `dir="rtl"` flips the whole document and the grid/flex layout
+     (style.css uses grid + flex + shorthand padding — no global physical
+     left/right positioning) stays integral by construction. Per-component
+     physical-property → logical conversions are BOOKED follow-ups
+     (docs/tranches/U/audit/w-a11y/rtl-logical-property-audit.md). -->
+origin/master:demo/app/index.html:6:     `dir` seam so `dir="rtl"` flips the whole document and the grid/flex layout
+origin/master:demo/picker/controls/SpectrumCanvas/SpectrumCanvas.vue:444:   start would sit it on the right edge under dir="rtl" and the transform would
+
+## atlas u/lv-atlas d581ebb85: ControlTip's offset
+u/lv-atlas:src/charts/frame/PlateDock.vue:450:                    :side-offset="6"
+u/lv-atlas:src/charts/frame/PlateDock.vue:501:                    :side-offset="6"
+u/lv-atlas:src/charts/legend/LegendTierSeat.vue:159:            :side-offset="6"
+u/lv-atlas:src/interaction/ControlTip.vue:46:            <TooltipContent side="top" :side-offset="8">{{ label }}</TooltipContent>
+u/lv-atlas:src/interaction/ControlTip.vue:53:        <TooltipContent side="top" :side-offset="8">{{ label }}</TooltipContent>
+u/lv-atlas:src/interaction/FigureNote.vue:69:            :side-offset="8"
+u/lv-atlas:src/interaction/Term.vue:136:            :side-offset="8"
+u/lv-atlas:src/platform/chrome/dock/components/DockHint.vue:29:        <TooltipContent :side="side" :side-offset="8" class="dock-hint" data-testid="dock-hint">
+u/lv-atlas:src/platform/chrome/dock/components/DockSectionSelect.vue:140:            :side-offset="8"

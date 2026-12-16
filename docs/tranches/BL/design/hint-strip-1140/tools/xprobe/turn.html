@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+/* An unpositioned box, where `left` places nothing: its computed value follows the
+   direction through `inset-inline-start`, and a transition on it runs at a turn. */
+.p { height: 10px; left: 0px; inset-inline-start: 1px; transition: left 1ms; }
+.rtl { direction: rtl; }
+</style>
+<section id="a"><div class="p" id="pa"></div></section>
+<section id="b"><div class="p" id="pb"></div></section>
+<script>
+window.log = [];
+for (const id of ["pa", "pb"]) {
+  const el = document.getElementById(id);
+  for (const t of ["transitionrun", "transitionend"]) el.addEventListener(t, (e) => log.push(`${id} ${t} ${e.propertyName}`));
+}
+</script>

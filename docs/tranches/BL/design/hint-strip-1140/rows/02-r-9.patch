@@ -1,0 +1,46 @@
+R-9: a hint fades in over 120 ms and out over 100 ms
+
+ 2 files changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/src/styles/glass/reveal.css b/src/styles/glass/reveal.css
+index 6060bed..a57aac7 100644
+--- a/src/styles/glass/reveal.css
++++ b/src/styles/glass/reveal.css
+@@ -136,13 +136,12 @@
+         --reveal-spring: var(--enter-tooltip-spring);
+         --reveal-clock: var(--enter-tooltip-clock);
+         --reveal-fade-clock: var(--enter-tooltip-clock);
+-        /* The hint enters on a BEZIER, so it owns no row of its own to derive from;
+-           it borrows the anchored-entrance row's exit reader, which is the shortest
+-           the table ships and stays inside the hint's own arrival. */
+-        --reveal-exit-clock: var(--spring-present-exit-duration);
++        /* The hint enters on a BEZIER, so it owns no row of its own to derive from. It
++           leaves on the instant clock, 100 ms, shorter than its 120 ms arrival. */
++        --reveal-exit-clock: var(--duration-instant);
+         /* A hint is all fade: it keeps its size and its focus both ways, and it comes in
+-           on the exit's own even curve, so no frame of its short clock carries more than
+-           a tenth of its light, and a hint turned back mid-way retraces at the same pace. */
++           on the exit's own even curve, so a hint turned back mid-way retraces at the
++           same pace. */
+         --reveal-fade: var(--exit-curve);
+         --glass-reveal-enter-scale: 1;
+         --lq-stretch-x: 1;
+diff --git a/src/styles/tokens/motion-registers.css b/src/styles/tokens/motion-registers.css
+index f5e24a7..befc0bc 100644
+--- a/src/styles/tokens/motion-registers.css
++++ b/src/styles/tokens/motion-registers.css
+@@ -81,9 +81,12 @@
+     --enter-menu-blur: 2px;
+     --enter-menu-slide: 0.5rem;
+ 
+-    /* ── enter-tooltip — tooltip / hover-card (NO overshoot, fastest) ── */
++    /* ── enter-tooltip — tooltip / hover-card (NO overshoot, fastest) ──
++       A hint arrives on the control clock, 120 ms, and leaves on the instant clock,
++       100 ms (glass/reveal.css), so it is there as the pointer settles and gone as it
++       moves on. */
+     --enter-tooltip-spring: var(--ease-out-expo);
+-    --enter-tooltip-clock: var(--duration-fast);
++    --enter-tooltip-clock: var(--duration-control);
+     --enter-tooltip-scale: 0.97;
+     --enter-tooltip-blur: 0px;
+     --enter-tooltip-slide: 0px;

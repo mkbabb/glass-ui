@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@property --p { syntax: "<number>"; inherits: false; initial-value: -1; }
+@keyframes prog { from { --p: 0; } to { --p: 1; } }
+.s { width: 200px; overflow-x: auto; }
+.c { width: 1000px; height: 20px; animation: prog linear both; }
+.x .c { animation-timeline: scroll(nearest x); }
+.i .c { animation-timeline: scroll(nearest inline); }
+</style>
+<div class="s x" id="xl" style="direction: ltr"><div class="c"></div></div>
+<div class="s x" id="xr" style="direction: rtl"><div class="c"></div></div>
+<div class="s i" id="il" style="direction: ltr"><div class="c"></div></div>
+<div class="s i" id="ir" style="direction: rtl"><div class="c"></div></div>

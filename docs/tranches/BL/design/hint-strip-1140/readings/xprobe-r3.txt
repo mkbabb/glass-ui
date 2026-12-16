@@ -1,0 +1,5 @@
+# tools/xprobe-turn.mjs (a turn starts a transition on left) and tools/xprobe.mjs (a physical x scroll timeline under rtl), round 3, 07:58 to 08:46, one headless browser each through guarded (WebKit under --exclusive webkit).
+chromium 149.0.7827.55 {"before":"1px@8,1px@8","after":"0px@8,0px@8","back":"1px@8,1px@8","log":["pa transitionrun left","pa transitionend left","pb transitionrun left","pb transitionend left","pa transitionrun left","pa transitionend left","pb transitionrun left","pb transitionend left"]}
+webkit 26.5 {"before":"1px@8,1px@8","after":"0px@8,0px@8","back":"1px@8,1px@8","log":["pa transitionrun left","pb transitionrun left","pa transitionend left","pb transitionend left","pa transitionrun left","pb transitionrun left","pa transitionend left","pb transitionend left"]}
+webkit 26.5 {"rest":{"xl":"0.000 @0","xr":"0.000 @0","il":"0.000 @0","ir":"0.000 @0"},"far":{"xl":"1.000 @800","xr":"1.000 @-800","il":"1.000 @800","ir":"1.000 @-800"}}
+chromium 149.0.7827.55 {"rest":{"xl":"0.000 @0","xr":"0.000 @0","il":"0.000 @0","ir":"0.000 @0"},"far":{"xl":"1.000 @800","xr":"1.000 @-800","il":"1.000 @800","ir":"1.000 @-800"}}

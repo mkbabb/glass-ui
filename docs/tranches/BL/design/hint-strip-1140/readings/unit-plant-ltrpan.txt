@@ -1,0 +1,9 @@
+plant: pan() reads every scroller as ltr (const rtl = false), on the round-2 cure
+ ✓ tests/components/custom/tabs/useStripOverflow.test.ts > useStripOverflow: each end, and a pan by members > reports each end apart, from an observer on the first and last member 15ms
+ ✓ tests/components/custom/tabs/useStripOverflow.test.ts > useStripOverflow: each end, and a pan by members > writes an end only when it flips, and reads none while the members fit 3ms
+ ✓ tests/components/custom/tabs/useStripOverflow.test.ts > useStripOverflow: each end, and a pan by members > pans by n members from the first one wholly in view, toward either end 2ms
+ × tests/components/custom/tabs/useStripOverflow.test.ts > useStripOverflow: each end, and a pan by members > pans the same members under rtl, where the start is the right 6ms
+ ✓ tests/components/custom/tabs/useStripOverflow.test.ts > useStripReading: the width SegmentedTabs sizes its feather by > reads the scroller's client width with each reading 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 40, 120, 200, 120 ] to deeply equal [ 160, 160, 320, +0 ]
+      Tests  1 failed | 4 passed (5)

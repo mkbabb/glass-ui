@@ -1,0 +1,640 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+## atlas live line  /Users/mkbabb/Programming/atlas u/lv-atlas d581ebb85
+### strips (2)
+src/filter/ui/components/YearScrubber.vue:213:            <SegmentedTabs
+tests/unit/dp1-dock.spec.ts:92:        expect(band).not.toMatch(/<SegmentedTabs|<ToggleGroup/);
+### strip CSS (7)
+src/charts/frame/PlateControls.browser.spec.ts:121:        expect(row.querySelector(".segmented-tabs"), "no strip at rest").toBeNull();
+src/charts/frame/PlateControls.browser.spec.ts:167:        expect(row.querySelector(".segmented-tabs")).toBeNull();
+src/filter/ui/FilterPanel.drawer.browser.spec.ts:196:            expect(await until(() => !!q(".cp-drawer__body .segmented-tabs"))).toBe(true);
+src/filter/ui/FilterPanel.drawer.browser.spec.ts:198:            const strip = q(".cp-drawer__body .segmented-tabs")!;
+src/filter/ui/FilterPanel.drawer.browser.spec.ts:200:            const items = [...strip.querySelectorAll<HTMLElement>(".segmented-tab")];
+src/filter/ui/FilterPanel.vue:734:.cp-drawer__body :deep(.segmented-tabs) {
+src/filter/ui/VizOptionsBand.row.browser.spec.ts:54:        expect(host!.querySelector(".segmented-tabs, [role='group'], [role='tablist']"), "no strip").toBeNull();
+### strip measures (61)
+scripts/box-identity/inpage.js:305:        return [se.scrollWidth, se.clientWidth, se.scrollHeight, se.clientHeight, R.clientWidth, R.clientHeight, R.scrollWidth];
+src/charts/frame/PlateControls.browser.spec.ts:150:        expect(seatOf("measure")!.scrollWidth, "the list never scrolls sideways").toBeLessThanOrEqual(seatOf("measure")!.clientWidth + 1);
+src/charts/frame/PlateControls.browser.spec.ts:184:        expect(row.scrollWidth).toBeLessThanOrEqual(row.clientWidth + 1);
+src/charts/frame/PlateTable.browser.spec.ts:177:        expect(sc.scrollWidth, "no sideways scroll").toBeLessThanOrEqual(sc.clientWidth + 1);
+src/charts/frame/PlateTable.browser.spec.ts:189:        expect(label.scrollWidth, "the long name reads whole").toBeLessThanOrEqual(label.clientWidth + 1);
+src/charts/frame/PlateTable.browser.spec.ts:217:        [...plate.querySelectorAll<HTMLElement>(".plate-table__label")].filter((l) => l.scrollWidth > l.clientWidth + 1).map((l) => l.textContent);
+src/charts/frame/PlateTable.browser.spec.ts:237:        [...plate.querySelectorAll<HTMLElement>("thead th")].filter((th) => th.scrollWidth > th.clientWidth + 1).map((th) => th.textContent);
+src/charts/frame/PlateTable.browser.spec.ts:247:                    if (width < 400 && n > 3) expect(sc.scrollWidth, "the table scrolls sideways").toBeGreaterThan(sc.clientWidth + 1);
+src/charts/frame/PlateTable.browser.spec.ts:269:            expect(sc.scrollWidth, "no sideways scroll").toBeLessThanOrEqual(sc.clientWidth + 1);
+src/charts/frame/PlateTable.browser.spec.ts:286:            expect(sc.scrollWidth, "no sideways scroll").toBeLessThanOrEqual(sc.clientWidth);
+src/charts/frame/PlateTable.browser.spec.ts:296:        expect(sc.scrollWidth, "no sideways scroll").toBeLessThanOrEqual(sc.clientWidth + 1);
+src/charts/frame/PlateTable.browser.spec.ts:333:                expect(sc.scrollWidth - sc.clientWidth, "at most a few px of sideways room").toBeLessThanOrEqual(4);
+src/charts/frame/PlateTable.browser.spec.ts:407:            if (l.scrollWidth <= l.clientWidth + 1) return full;
+src/charts/frame/PlateTable.browser.spec.ts:471:            expect(sc.scrollWidth, "no sideways scroll").toBeLessThanOrEqual(sc.clientWidth + 1);
+src/charts/frame/PlateTable.browser.spec.ts:501:        expect(sc.scrollWidth, "no sideways scroll").toBeLessThanOrEqual(sc.clientWidth + 1);
+src/charts/frame/PlateTable.vue:330:    moreRight.value = sc.scrollLeft + sc.clientWidth < sc.scrollWidth - 2;
+src/charts/frame/PlateTable.window.browser.spec.ts:189:            expect(sc.scrollWidth, `${head}: no sideways scroll`).toBeLessThanOrEqual(sc.clientWidth + 1);
+src/charts/frame/PlateTable.window.browser.spec.ts:194:            expect(figure.scrollWidth, `${head}: the figure fits its cell`).toBeLessThanOrEqual(figure.clientWidth + 1);
+src/charts/frame/PlateTable.window.browser.spec.ts:197:            expect(valueHead.scrollWidth, `${head}: the head fits on one line`).toBeLessThanOrEqual(valueHead.clientWidth + 1);
+src/charts/frame/VizPlate.phone-width.browser.spec.ts:84:            expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width);
+src/charts/frame/VizPlate.st-p2.browser.spec.ts:263:                    const x = /(auto|scroll)/.test(cs.overflowX) ? el.scrollWidth - el.clientWidth : 0;
+src/charts/frame/VizPlate.st-p3.browser.spec.ts:110:        const x = el.scrollWidth - el.clientWidth;
+src/charts/frame/menus-sideways.coarse.browser.spec.ts:83:        .filter((el) => el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0)
+src/charts/frame/menus-sideways.coarse.browser.spec.ts:84:        .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} ${el.scrollWidth}/${el.clientWidth} (${getComputedStyl
+### hints (3)
+src/interaction/ControlTip.vue:46:            <TooltipContent side="top" :side-offset="8">{{ label }}</TooltipContent>
+src/interaction/ControlTip.vue:53:        <TooltipContent side="top" :side-offset="8">{{ label }}</TooltipContent>
+src/platform/chrome/dock/components/DockHint.vue:29:        <TooltipContent :side="side" :side-offset="8" class="dock-hint" data-testid="dock-hint">
+### providers (2)
+src/platform/chrome/shell/SiteShell.vue:143:    <TooltipProvider :delay-duration="500" :skip-delay-duration="300">
+styles/contract.spec.ts:171:    "top-N": "prose", "right-gutter": "placement key", "delay-duration": "component prop",
+### hint props (10)
+src/charts/frame/PlateDock.vue:450:                    :side-offset="6"
+src/charts/frame/PlateDock.vue:501:                    :side-offset="6"
+src/charts/legend/LegendTierSeat.vue:159:            :side-offset="6"
+src/interaction/ControlTip.vue:46:            <TooltipContent side="top" :side-offset="8">{{ label }}</TooltipContent>
+src/interaction/ControlTip.vue:53:        <TooltipContent side="top" :side-offset="8">{{ label }}</TooltipContent>
+src/interaction/FigureNote.vue:69:            :side-offset="8"
+src/interaction/Term.vue:136:            :side-offset="8"
+src/platform/chrome/dock/components/DockHint.vue:29:        <TooltipContent :side="side" :side-offset="8" class="dock-hint" data-testid="dock-hint">
+src/platform/chrome/dock/components/DockSectionSelect.vue:140:            :side-offset="8"
+tests/unit/dp1-dock.spec.ts:117:        expect(sfc).toMatch(/:side-offset="8"\s+class="dock-sections__list"/);
+### hint tokens (0)
+
+### pager dots (0)
+
+### selection engine (0)
+
+## atlas  /Users/mkbabb/Programming/atlas origin/master e46ec7115
+### strips (0)
+
+### strip CSS (0)
+
+### strip measures (0)
+
+### hints (0)
+
+### providers (0)
+
+### hint props (3)
+src/charts/frame/VizPlate.vue:223:                    <DropdownMenuContent align="end" :side-offset="6">
+src/charts/legend/VizOptions.vue:139:            :side-offset="6"
+src/platform/chrome/dock/DockSettings.vue:80:            :side-offset="8"
+### hint tokens (0)
+
+### pager dots (0)
+
+### selection engine (0)
+
+## sci-report  /Users/mkbabb/Programming/sci-report origin/master bbcbd503d
+### strips (2)
+dashboards/home/gallery/GalleryView.vue:173:                <SegmentedTabs
+dashboards/vft-germination/story/points/03-the-conditions/Point.vue:91:            <SegmentedTabs
+### strip CSS (1)
+dashboards/home/gallery/GalleryView.vue:435:.gallery__discovery-tabs :deep(.segmented-tab) {
+### strip measures (1)
+atlas/docs/tranches/Q/design/pass5/proto-c/b1-lozenge-harness.js:77:  function truncated(el) { return el.scrollWidth > el.clientWidth + 1; }
+### hints (0)
+
+### providers (0)
+
+### hint props (0)
+
+### hint tokens (0)
+
+### pager dots (0)
+
+### selection engine (0)
+
+## value.js  /Users/mkbabb/Programming/value.js origin/master b447e4304
+### strips (3)
+demo/palettes/admin/panels/AdminNamesPanel.vue:28:        <SegmentedTabs
+demo/workbenches/gradient/GradientVisualizer/GradientVisualizer.vue:298:                <SegmentedTabs
+demo/workbenches/mix/MixSourceSelector.vue:147:            <SegmentedTabs
+### strip CSS (4)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWH
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);fo
+e2e/smoke/c40-picker-one-box.spec.ts:77:                if (target instanceof Element && target.closest(".segmented-indicator")) continue;
+e2e/visual/capture.ts:747: * clicked `.pane-segmented-control button.segmented-tab`, the 390 pane switch
+### strip measures (51)
+demo/picker/ColorPicker.vue:516:    nameOverflows.value = line.scrollWidth > line.clientWidth;
+demo/shell/dock/layers/ActionBarLayer.vue:153: * children's extent against its content box. `scrollWidth` is not used — it
+demo/test/palettes/n-fixtures/browser.ts:4: * jsdom has no layout engine (`scrollWidth`/`clientWidth` read 0), so a G9
+demo/test/palettes/n-fixtures/browser.ts:106:    scrollWidth: number;
+demo/test/palettes/n-fixtures/browser.ts:113:    /** `documentElement.scrollWidth` vs the viewport — page-level overflow. */
+demo/test/palettes/n-fixtures/browser.ts:125:            scrollWidth: card.scrollWidth,
+demo/test/palettes/n-fixtures/browser.ts:131:            docScrollWidth: document.documentElement.scrollWidth,
+demo/test/palettes/palette-card-layout.test.ts:6: *        30-char tags + featured + 4–5-digit counts): card `scrollWidth <=
+demo/test/palettes/palette-card-layout.test.ts:37:        expect(g.scrollWidth).toBeLessThanOrEqual(g.clientWidth);
+demo/test/palettes/palette-card-layout.test.ts:50:            expect(g.scrollWidth, key).toBeLessThanOrEqual(g.clientWidth);
+e2e/smoke/a11y-web-modality.spec.ts:59:    // is the document scrollWidth vs the client width.
+e2e/smoke/a11y-web-modality.spec.ts:63:            scrollW: de.scrollWidth,
+e2e/smoke/a11y-web-modality.spec.ts:68:        `[BR-10] RTL overflow: scrollWidth=${overflow.scrollW} clientWidth=${overflow.clientW}`,
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:169:            sw: r.scrollWidth,
+e2e/smoke/c40-eyedropper-desk.spec.ts:86:                    cut: el.scrollWidth > el.clientWidth + 1,
+e2e/smoke/c40-eyedropper-desk.spec.ts:101:            await readout.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+e2e/smoke/c48-nothing-sideways.spec.ts:62:                        clipped: val.scrollWidth > val.clientWidth + 0.5,
+e2e/smoke/c48-nothing-sideways.spec.ts:90:            return { x: cs.overflowX, y: cs.overflowY, sw: el.scrollWidth, cw: el.clientWidth };
+e2e/smoke/c60s-space-pages.spec.ts:121:                    sideways: document.documentElement.scrollWidth - window.innerWidth,
+e2e/smoke/c60s-space-pages.spec.ts:165:            const wide = rows.reduce((a, b) => (b.scrollWidth - b.clientWidth > a.scrollWidth - a.clientWidth ? b : a));
+e2e/smoke/c60s-space-pages.spec.ts:173:            return { over: wide.scrollWidth - wide.clientWidth, x, y, inside: !!hit && wide.contains(hit) };
+e2e/smoke/embed-slice.spec.ts:107:        return { tops: new Set(tops).size, strip: el.classList.contains("swatch-chip"), inner: el.querySelectorAll(".swatch-chip").length, overflow: el.scrollWidth - 
+e2e/smoke/mobile/blob-presence-mobile.spec.ts:194:    const scrollWidth = await page.evaluate(
+e2e/smoke/mobile/blob-presence-mobile.spec.ts:195:        () => document.documentElement.scrollWidth,
+### hints (7)
+demo/palettes/browser/card/CurrentPaletteEditor.vue:134:                        <TooltipContent class="text-mono-small">
+demo/picker/controls/ComponentSliders/ConsoleRail.vue:83:                    <TooltipContent
+demo/shared/ui/PaletteColorStrip.vue:52:                <TooltipContent side="top" :side-offset="6">
+demo/shell/dock/ColorInput.vue:77:                            <TooltipContent class="text-mono-small max-w-tooltip">
+demo/workbenches/generate/GenerateControls.vue:305:                            <TooltipContent class="text-mono-small" data-generate-seed>Seed {{ seedHex }}</TooltipContent>
+demo/workbenches/generate/GenerateControls.vue:320:                            <TooltipContent>Save palette</TooltipContent>
+demo/workbenches/generate/GenerateControls.vue:335:                            <TooltipContent>Copy all colors</TooltipContent>
+### providers (5)
+demo/palettes/browser/card/CurrentPaletteEditor.vue:104:                <TooltipProvider :delay-duration="200">
+demo/picker/controls/ComponentSliders/ConsoleRail.vue:25:            <TooltipProvider :delay-duration="300">
+demo/shared/ui/PaletteColorStrip.vue:42:        <TooltipProvider v-else-if="!summary" :delay-duration="200">
+demo/shell/dock/ColorInput.vue:65:                    <TooltipProvider v-if="currentColorMeta && !proposeMode" :delay-duration="200">
+demo/workbenches/generate/GenerateControls.vue:284:                <TooltipProvider :delay-duration="300">
+### hint props (9)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWH
+demo/picker/ColorPicker.vue:96:                            :side-offset="8"
+demo/shared/ui/PaletteColorStrip.vue:52:                <TooltipContent side="top" :side-offset="6">
+demo/shared/ui/SwatchHoverMenu.vue:39:                :side-offset="8"
+demo/shell/dock/layers/GenericActionBar.vue:197:            <DropdownMenuContent align="end" :side-offset="DOCK_MENU_SIDE_OFFSET" class="min-w-menu font-display">
+demo/shell/dock/menus/MobileMenuDropdown.vue:67:            <DropdownMenuContent v-if="opened" align="end" :side-offset="DOCK_MENU_SIDE_OFFSET" class="min-w-menu font-display">
+demo/shell/dock/menus/ProfileSection.vue:103:                <DropdownMenuContent v-if="profileOpened" align="end" :side-offset="DOCK_MENU_SIDE_OFFSET" class="min-w-menu font-display">
+demo/shell/dock/menus/ProfileSection.vue:164:                <DropdownMenuContent v-if="profileOpened" align="end" :side-offset="DOCK_MENU_SIDE_OFFSET" class="min-w-menu font-display">
+demo/shell/dock/menus/ProfileSection.vue:218:            <DropdownMenuContent v-if="mbabbOpened" align="end" :side-offset="DOCK_MENU_SIDE_OFFSET" class="min-w-menu font-display">
+### hint tokens (4)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWH
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);fo
+demo/shared/ui/PaneHeader.vue:101: * `--fade-scroll-width` (1rem) is sized for the horizontal strips; this is
+demo/shared/ui/PaneHeader.vue:104:    --fade-scroll-width: 1.5rem;
+### pager dots (0)
+
+### selection engine (0)
+
+## keyframes.js  /Users/mkbabb/Programming/keyframes.js origin/master fae4b7c45
+### strips (2)
+demo/components/EasingCatalogue/EasingCatalogue.vue:64:            <SegmentedTabs
+demo/components/instrument/pane/channel-controls/composables/useSelectedControlSurface.ts:30: * The `<SegmentedTabs> :model-value` is a MACHINE-PROJECTED, synchronously-correct
+### strip CSS (3)
+demo/components/EasingCatalogue/EasingCatalogue.vue:294:    const strip = root.querySelector<HTMLElement>(".segmented-tabs.catalogue-filter");
+test/demo/scenes/easing-picker-hierarchy.test.ts:158:            expect(picker.querySelector(".segmented-tabs")).toBeNull();
+test/demo/scenes/easing-picker-hierarchy.test.ts:161:            expect(trigger.closest(".segmented-tabs__mobile")).not.toBeNull();
+### strip measures (14)
+demo/components/EasingCatalogue/EasingCatalogue.vue:283: *  one-row width is read while it shows (its `scrollWidth`: the row does not
+demo/components/EasingCatalogue/EasingCatalogue.vue:295:    if (strip) stripWidth.value = strip.scrollWidth;
+scripts/observe/demo/occlusion.mjs:8: *   1. NO horizontal viewport overflow (`document.scrollWidth <= innerWidth`);
+scripts/observe/demo/occlusion.mjs:82:    const overflowX = document.documentElement.scrollWidth - vw;
+scripts/probe/kf-stage-and-orbit.mjs:166:    const titleText = title ? [...title.querySelectorAll("*")].find((e) => e.scrollWidth > e.clientWidth + 1) : null;
+scripts/probe/kf-stage-and-orbit.mjs:170:        scrollWidth: document.documentElement.scrollWidth,
+scripts/probe/kf-stage-and-orbit.mjs:264:                out.push({ cell: `${vp.w}x${vp.h}@${vp.dpr}-${scene}`, scene, desktop: true, subject: d.subject, sheetVars: d.sheetVars, scrollWidth: d.scrollW
+scripts/probe/kf-stage-and-orbit.mjs:1085:        if (c.peek.scrollWidth > c.peek.iw) fails.push(`M1.2 ${c.cell} scrollWidth ${c.peek.scrollWidth} > ${c.peek.iw}`);
+scripts/probe/kf-stage-fit.mjs:25: *       `text-overflow: ellipsis` has scrollWidth > clientWidth + 1.
+scripts/probe/kf-stage-fit.mjs:136:                if (clips && e.scrollWidth > e.clientWidth + 1)
+scripts/probe/kf-stage-fit.mjs:137:                    clipped.push({ text: e.textContent.trim().slice(0, 40), sw: e.scrollWidth, cw: e.clientWidth });
+test/e2e/no-sideways.spec.mjs:108:        return { header: { right: h.right }, chip: { right: c.right, sw: chip.scrollWidth, cw: chip.clientWidth }, readouts };
+test/e2e/no-sideways.spec.mjs:158:        return { over: run.scrollWidth - run.clientWidth, right: r.right, vw: innerWidth, theme: t && t.width > 0 ? { right: t.right } : null };
+test/e2e/timeline.spec.mjs:510:        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+### hints (25)
+demo/app/dock/ChromeDock.vue:501:                                <TooltipContent>Home</TooltipContent>
+demo/app/dock/ChromeDock.vue:602:                                    <TooltipContent>Editor surfaces</TooltipContent>
+demo/app/dock/ChromeDock.vue:647:                            <TooltipContent>Dark mode</TooltipContent>
+demo/app/dock/ChromeDock.vue:704:                        <TooltipContent>Scene</TooltipContent>
+demo/app/dock/menu/MbabbMenu.vue:19:            <TooltipContent>@mbabb menu</TooltipContent>
+demo/components/CopyButton/CopyButton.vue:60:        <TooltipContent>{{ isCopied ? "Copied" : label }}</TooltipContent>
+demo/components/instrument/pane/RibbonBar.vue:108:                        <TooltipContent>Copy keyframes</TooltipContent>
+demo/components/instrument/pane/RibbonBar.vue:120:                        <TooltipContent>Format the CSS</TooltipContent>
+demo/components/instrument/pane/RibbonBar.vue:131:                        <TooltipContent>Copy compiled CSS</TooltipContent>
+demo/components/instrument/pane/SheetResetButton.vue:23:        <TooltipContent>Reset animation</TooltipContent>
+demo/components/instrument/pane/channel-controls/EasingField.vue:141:            <TooltipContent>Edit easing curve</TooltipContent>
+demo/components/instrument/timeline/KeyframeTimeline.vue:89:                        <TooltipContent>Add a keyframe here</TooltipContent>
+demo/components/instrument/timeline/KeyframeTimeline.vue:103:                        <TooltipContent>Remove this keyframe</TooltipContent>
+demo/components/instrument/timeline/KeyframeTimeline.vue:118:                        <TooltipContent>Copy keyframes</TooltipContent>
+demo/components/instrument/transport/TransportDock.vue:98:                    <TooltipContent>{{ isPlaying ? "Pause" : "Play" }}</TooltipContent>
+demo/components/instrument/transport/TransportDock.vue:213:                        <TooltipContent>Reset animation</TooltipContent>
+demo/components/instrument/transport/TransportDock.vue:242:                            <TooltipContent>Controls</TooltipContent>
+demo/components/playback/PlaybackRibbon.vue:83:                    <TooltipContent>Scrub animation timeline</TooltipContent>
+demo/components/playback/PlaybackRibbon.vue:143:                    <TooltipContent>{{ userReversed ? "Play forwards" : "Play in reverse" }}</TooltipContent>
+demo/components/playback/PlaybackRibbon.vue:167:                    <TooltipContent>{{ preview === "hidden" ? "Show ball preview" : "Hide ball preview" }}</TooltipContent>
+demo/scenes/cube/matrix-editor/MatrixEditor.vue:49:                        <TooltipContent>Reset matrix: return every entry to the identity</TooltipContent>
+demo/scenes/spring/SpringPhysicsFacet.vue:81:                        <TooltipContent class="max-w-64">
+demo/scenes/spring/SpringPhysicsFacet.vue:202:                    <TooltipContent>{{ t.preset.blurb }}</TooltipContent>
+test/demo/instrument/transport-w13x.test.ts:245:        expect(read(TRANSPORT)).not.toMatch(/<TooltipContent>Channel to edit<\/TooltipContent>/);
+### providers (7)
+demo/app/App.vue:19:    <TooltipProvider :delay-duration="100" :skip-delay-duration="0">
+demo/app/embed/EmbedApp.vue:3:    <TooltipProvider :delay-duration="100" :skip-delay-duration="0">
+test/demo/app/mbabb-menu-dialogs.test.ts:62:    template: `<TooltipProvider><GlassDock collapse="open"><MbabbMenu :on-scene-restore="noop" :skins="skins" /></GlassDock></TooltipProvider>`,
+test/demo/app/mbabb-menu-self-hold.test.ts:75:        <TooltipProvider>
+test/demo/app/mbabb-menu-share-keyboard.test.ts:67:        <TooltipProvider>
+test/demo/app/r4dock-register.test.ts:53:            template: `<TooltipProvider><GlassDock collapse="open"><MbabbMenu :on-scene-restore="() => {}" /></GlassDock></TooltipProvider>`,
+test/demo/instrument/transport-w13x.test.ts:395:                    h(TooltipProvider, { delayDuration: 0 }, () =>
+### hint props (22)
+demo/app/dock/ChromeDock.vue:541:                                :side-offset="sceneListOffset"
+demo/app/dock/ChromeDock.vue:607:                                <DropdownMenuContent align="center" :side-offset="surfaceMenuOffset" :collision-padding="16" :reference="surfaceTrigger?.$el" class="te
+demo/app/dock/menu/MbabbMenu.vue:37:        <DropdownMenuContent align="end" :side-offset="menuOffset" :collision-padding="16" :reference="mbabbTrigger?.$el" class="min-w-[var(--dock-panel-width)] tex
+demo/app/dock/menu/MbabbMenu.vue:281:    <SharePopover ref="sharePopover" v-model:open="shareOpen" :anchor="mbabbTrigger?.$el" :side-offset="shareOffset" />
+demo/app/dock/menu/SharePopover.vue:23:             the same trigger; `sideOffset` is the host's (the menu's own
+demo/app/dock/menu/SharePopover.vue:41:            :side-offset="sideOffset"
+demo/app/dock/menu/SharePopover.vue:105:const { anchor, sideOffset = 8 } = defineProps<{
+demo/app/dock/menu/SharePopover.vue:109:    sideOffset?: number;
+demo/components/instrument/transport/TransportDock.vue:164:                                :side-offset="channelListOffset"
+demo/composables/dockEdge.ts:8: * The floating content is placed from its TRIGGER (`sideOffset` past the
+demo/composables/dockEdge.ts:32: * The `sideOffset` for a popup whose trigger is `trigger`, re-measured each
+demo/scenes/cube/CubeTarget.css:108:    --side-offset: calc(var(--side-size) / 2);
+demo/scenes/cube/CubeTarget.css:161:        transform: rotateY(0deg) translateZ(var(--side-offset));
+demo/scenes/cube/CubeTarget.css:164:        transform: rotateY(180deg) translateZ(var(--side-offset));
+demo/scenes/cube/CubeTarget.css:167:        transform: rotateX(90deg) translateZ(var(--side-offset));
+demo/scenes/cube/CubeTarget.css:170:        transform: rotateX(-90deg) translateZ(var(--side-offset));
+demo/scenes/cube/CubeTarget.css:173:        transform: rotateY(-90deg) translateZ(var(--side-offset));
+demo/scenes/cube/CubeTarget.css:176:        transform: rotateY(90deg) translateZ(var(--side-offset));
+demo/scenes/spring/SpringPhysicsFacet.vue:138:                                    :side-offset="rail ? outsideOffset(p.key) : 6"
+demo/scenes/spring/SpringPhysicsFacet.vue:292:const outsideOffset = (key: ParamKey): number => {
+test/demo/app/chrome-dock-triggers.test.ts:141:        const offsets = () => w.findAllComponents({ name: "PopperContent" }).map((c) => c.props("sideOffset"));
+test/demo/instrument/transport-w13x.test.ts:226:        expect(content.props("sideOffset")).toBeGreaterThanOrEqual(8);
+### hint tokens (10)
+demo/components/instrument/pane/ControlsPaneWrapper.css:95:       both hold. glass's public `--fade-scroll-width` is set by state, the
+demo/components/instrument/pane/ControlsPaneWrapper.css:109:        --fade-scroll-width: 0px;
+demo/components/instrument/pane/composables/useFoldLanding.ts:157:    const raw = getComputedStyle(scroller).getPropertyValue("--fade-scroll-width").trim();
+demo/components/instrument/pane/composables/useStageReserve.ts:129: * over glass's `--fade-scroll-width` ramp. The foot reserve is read off the
+demo/styles/layout.css:30:       `--fade-scroll-width` (the readers — a header's scroll margin, the
+demo/styles/layout.css:34:    --mask-fade: var(--fade-scroll-width);
+scripts/probe/kf-0hm-docket-probe.mjs:235:                            ramp: port ? getComputedStyle(port).getPropertyValue("--fade-scroll-width").trim() : null,
+scripts/probe/kf-0hm-docket-probe.mjs:284:                            ramp: ps ? ps.getPropertyValue("--fade-scroll-width").trim() : null,
+test/demo/instrument/peek-row-boundary-port.test.ts:25:const RAMP = 16; // glass's --fade-scroll-width token (1rem); 0 at a resting PEEK
+test/demo/instrument/peek-row-boundary-port.test.ts:55:        [port, { overflowY: "auto", borderBottomWidth: "0px", "--fade-end": "0px", "--fade-scroll-width": "1rem" }],
+### pager dots (0)
+
+### selection engine (5)
+test/demo/instrument/KfPillTabs.test.ts:11: * glass-ui 7.0.0 the same roving machine is PUBLISHED as `useSelectionGroup` on
+test/demo/instrument/KfPillTabs.test.ts:79:import { useSelectionGroup } from "@mkbabb/glass-ui/motion-core";
+test/demo/instrument/KfPillTabs.test.ts:159:            const group = useSelectionGroup<StripOption>({
+test/demo/setup/jsdom-layout.ts:25: * `useSelectionGroup` indicator measure) constructs one in a post-flush watch,
+test/demo/setup/jsdom-layout.ts:47: * item on select (`useSelectionGroup` → `scrollIntoView`), so a click on a
+## fourier  /Users/mkbabb/Programming/fourier-analysis origin/master 8fa418825
+### strips (2)
+web/src/components/equation/EquationModeToggle.vue:59:    <SegmentedTabs
+web/src/components/gallery/GalleryView.vue:479:                <SegmentedTabs semantics="tabs"
+### strip CSS (0)
+
+### strip measures (44)
+web/e2e/about-account-phone.spec.ts:146:        const e = await err.evaluate((p) => ({ sw: p.scrollWidth, cw: p.clientWidth, r: p.getBoundingClientRect().right }));
+web/e2e/dock-theme-press.spec.ts:73:        return { scroll: run.scrollWidth, client: run.clientWidth };
+web/e2e/f-t1-glass-held.spec.ts:40:                .filter((el) => el.scrollWidth > el.clientWidth + 0.5 || getComputedStyle(el).textOverflow === "ellipsis")
+web/e2e/f-t1-glass-held.spec.ts:41:                .map((el) => `${(el.textContent ?? "").trim()} (${el.scrollWidth}/${el.clientWidth}, ${getComputedStyle(el).textOverflow})`),
+web/e2e/f-w14-admin-table.spec.ts:16: *      `scrollWidth <= clientWidth` for every glass `Badge` in the panel.
+web/e2e/f-w14-admin-table.spec.ts:112:/** Every glass Badge in the panel: [text, scrollWidth, clientWidth]. */
+web/e2e/f-w14-admin-table.spec.ts:117:            scroll: el.scrollWidth,
+web/e2e/f-w14-uia-r2.spec.ts:176:    // symptom directly: no title is cut (no ellipsis, scrollWidth <= clientWidth).
+web/e2e/f-w14-uia-r2.spec.ts:194:                .filter((l) => getComputedStyle(l).textOverflow === "ellipsis" || l.scrollWidth > l.clientWidth)
+web/e2e/f-w14-uia.spec.ts:534:            els.filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.textContent),
+web/e2e/f-w14-uia.spec.ts:555:            return { right: r.right, colRight: c.right, vw: innerWidth, docScroll: document.documentElement.scrollWidth };
+web/e2e/f-w14-uia.spec.ts:850:        const e = await err.evaluate((p) => ({ sw: p.scrollWidth, cw: p.clientWidth, r: p.getBoundingClientRect().right }));
+web/e2e/f-w14u-admin.spec.ts:594:        expect(await t.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+web/e2e/f-w14u-vdock.spec.ts:103:                        overflowX: el.scrollWidth - el.clientWidth,
+web/e2e/f-w14u-vedit.spec.ts:258:                    e.scrollWidth > e.clientWidth + 1 &&
+web/e2e/f-w14u-vedit.spec.ts:551:            overflow: el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1,
+web/e2e/f-w14v-au0.spec.ts:144:            .filter((el) => el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0)
+web/e2e/f-w14v-au0.spec.ts:145:            .map((el) => `${(el.className || el.tagName).toString().split(" ")[0]} ${el.scrollWidth}/${el.clientWidth}`);
+web/e2e/f-w14v-au0.spec.ts:149:            docScrollW: d.scrollWidth,
+web/e2e/f-w14v-au1.spec.ts:247:        const over = await page.locator(".eq-card .eq-scroll-region").evaluate((e) => e.scrollWidth - e.clientWidth);
+web/e2e/f-w14v-au1.spec.ts:473:        .filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== "visible")
+web/e2e/f-w14v-au1.spec.ts:474:        .map((e) => `${e.className.toString().slice(0, 40)} ${e.scrollWidth}/${e.clientWidth}`);
+web/e2e/f-w14v-au1.spec.ts:515:            const doc = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: innerWidth }));
+web/e2e/f-w14v-au2.spec.ts:134:                .filter((e) => e.scrollWidth > e.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(e).overflowX))
+### hints (4)
+web/src/components/shared/FourierTimeline.vue:210:            <TooltipContent
+web/src/components/ui/tooltip/Tooltip.vue:48:type TooltipSide = NonNullable<TooltipContentProps["side"]>;
+web/src/components/ui/tooltip/Tooltip.vue:49:type TooltipAlign = NonNullable<TooltipContentProps["align"]>;
+web/src/components/ui/tooltip/Tooltip.vue:156:        <TooltipContent
+### providers (1)
+web/src/App.vue:182:    <TooltipProvider :delay-duration="400" :skip-delay-duration="200">
+### hint props (22)
+web/e2e/f-w14u-shell.spec.ts:361:        expect(gap, "the consumer's 10px side-offset literal").not.toBe(10);
+web/src/components/admin/AdminAuditLog.vue:448:                    <PopoverContent align="start" :side-offset="6" class="flex w-[min(20rem,calc(100vw-2rem))] flex-wrap items-center gap-2">
+web/src/components/admin/AdminFlaggedActions.vue:50:            <DropdownMenuContent align="end" :side-offset="6">
+web/src/components/admin/AdminUserTable.vue:152:                    <DropdownMenuContent align="end" :side-offset="6">
+web/src/components/admin/AdminUserToolbar.vue:106:            <DropdownMenuContent align="end" :side-offset="6">
+web/src/components/equation/EquationTools.vue:69:        <PopoverContent v-if="tier" class="info-hovercard" :side="tooltipSide" :side-offset="6" align="end"
+web/src/components/equation/PlotToolsDock.vue:61:                <DropdownMenuContent side="bottom" align="end" :side-offset="8">
+web/src/components/gallery/GallerySearchBar.vue:140:                    <PopoverContent align="end" :side-offset="8" aria-label="Filters and sorting">
+web/src/components/paper/PaperTocBar.vue:146:                        :side-offset="6"
+web/src/components/shared/FourierTimeline.vue:213:                :side-offset="6"
+web/src/components/shared/FourierTimeline.vue:215:                update-position-strategy="always"
+web/src/components/ui/tooltip/Tooltip.vue:81:        sideOffset?: number;
+web/src/components/ui/tooltip/Tooltip.vue:98:    { side: "top", sideOffset: 6, measure: "16rem" },
+web/src/components/ui/tooltip/Tooltip.vue:161:            :side-offset="sideOffset"
+web/src/components/ui/tooltip/index.ts:62: *    banked cure is `disable-hoverable-content`, and it CONFLICTS with D §6's
+web/src/components/ui/tooltip/index.ts:70: *    `sideOffset` default is **6** — the value it already shipped, now a NAMED
+web/src/components/visualization/AnimationControls.vue:317:            <DropdownMenuContent class="menu-popup" :side-offset="8" align="end">
+web/src/components/visualization/AnimationControls.vue:334:            <DropdownMenuContent class="menu-popup" :side-offset="8" align="end">
+web/src/components/visualization/AnimationControls.vue:426:                        <DropdownMenuContent class="menu-popup" side="top" :side-offset="8" align="end" @close-auto-focus="onMenuClosed">
+web/src/components/visualization/AnimationControls.vue:476:                            :side-offset="8"
+web/src/components/visualization/AnimationControls.vue:492:                        <DropdownMenuContent class="menu-popup" side="top" :side-offset="8" align="end">
+web/src/components/visualization/EditorControlsDock.vue:116:                <DropdownMenuContent :side-offset="8" align="center">
+### hint tokens (1)
+web/src/components/equation/EquationResult.vue:167:    --fade-scroll-width: 2rem;
+### pager dots (0)
+
+### selection engine (0)
+
+## daraksha  /Users/mkbabb/Programming/daraksha origin/master 33b37e70c
+### strips (0)
+
+### strip CSS (0)
+
+### strip measures (25)
+e2e/colour.spec.ts:172:    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+e2e/colour.spec.ts:243:    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+e2e/dock.spec.ts:1019:            expect(await page.evaluate(() => document.documentElement.scrollWidth), `${at}: no sideways scroll`).toBeLessThanOrEqual(w);
+e2e/name.spec.ts:901:                scrollX: de.scrollWidth - de.clientWidth,
+e2e/portraits.spec.ts:1708:                        scroll: document.documentElement.scrollWidth,
+e2e/portraits.spec.ts:1752:                    scroll: document.documentElement.scrollWidth,
+e2e/reader-fill.spec.ts:119:            overflowX: leaf.scrollWidth - leaf.clientWidth,
+e2e/reader-fill.spec.ts:132:            doc: { sh: s.scrollHeight, sw: s.scrollWidth, ih: innerHeight, iw: innerWidth },
+e2e/smoke.spec.ts:126:const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+e2e/smoke.spec.ts:1046:                sw: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+e2e/veil-floor.spec.ts:76:                return { sh: de.scrollHeight, sw: de.scrollWidth, ih: innerHeight, iw: innerWidth, y: scrollY, x: scrollX, root: bg(de), body: bg(document.body) };
+e2e/veil-letter.spec.ts:147:            return { sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, vw: innerWidth, left: sheet.left, right: sheet.right };
+e2e/veil-manuscript.spec.ts:151:                expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(vw);
+e2e/veil-pages.spec.ts:531:                scrollX: de.scrollWidth - de.clientWidth,
+e2e/veil-phone.spec.ts:199:                expect(await page.evaluate(() => document.documentElement.scrollWidth), `${at}: no sideways scroll`).toBeLessThanOrEqual(w);
+e2e/veil-reader-scroll.spec.ts:103:        return { sh: s.scrollHeight, sw: s.scrollWidth, st: s.scrollTop, sl: s.scrollLeft, ih: innerHeight, iw: innerWidth };
+e2e/veil-seat.spec.ts:256:        expect(await page.evaluate(() => [...document.querySelectorAll(".bench .name")].filter((el) => el.scrollWidth > el.clientWidth + 1 || getComputedStyle(el).textOverflo
+e2e/veil-tag.spec.ts:310:        const tr = await t.locator(".occ-tag-tr").evaluate((e) => ({ sw: e.scrollWidth, cw: e.clientWidth, ov: getComputedStyle(e).textOverflow, clamp: getComputedStyle(e).web
+e2e/veil-tag.spec.ts:320:        const over = await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight]);
+e2e/veil-tag.spec.ts:643:                        wide: words.scrollWidth - words.clientWidth,
+e2e/veil-tag.spec.ts:694:                        return { sel, over: el.scrollWidth - el.clientWidth, inside: b.left >= t.left - 1 && b.right <= t.right + 1, ellipsis: cs.textOverflow === "ellipsis", 
+e2e/veil-tag.spec.ts:698:                        wide: words ? words.scrollWidth - words.clientWidth : 0,
+e2e/veil-tag.spec.ts:700:                        page: [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight],
+test/glass-repro/dock-cutcap.ts:58:        { glass: "see package.json", active, end, collapsed: dock.classList.contains("collapsed"), corners, plateCorners: pcs ? [pcs.borderTopLeftRadius, pcs.borderT
+### hints (17)
+src/name/NameDock.vue:104:                <TooltipContent side="top">{{ label }}</TooltipContent>
+src/pages/ColourPage.vue:243:                <TooltipContent side="top">Reset</TooltipContent>
+src/pages/ColourPage.vue:251:                <TooltipContent side="top">Picker</TooltipContent>
+src/pages/MotionPage.vue:161:                <TooltipContent side="top">{{ pair ? "One die" : "Two dice" }}</TooltipContent>
+src/pages/MotionPage.vue:197:                <TooltipContent side="top">{{ face === "throw" ? "Throw" : playing ? "Pause" : "Play" }}</TooltipContent>
+src/portraits/PortraitsDock.vue:73:                <TooltipContent side="top">Back</TooltipContent>
+src/portraits/PortraitsDock.vue:81:                <TooltipContent side="top">Next</TooltipContent>
+src/scripture/CreditInfo.vue:54:                <TooltipContent side="top">About</TooltipContent>
+src/scripture/HeadDock.vue:114:                <TooltipContent :side="nameTip.side" :side-offset="2" class="hd-name-tip">
+src/scripture/ReaderDock.vue:111:                <TooltipContent side="top">{{ it.label }}</TooltipContent>
+src/scripture/TextSeat.vue:71:            <TooltipContent :side="name.side">Text</TooltipContent>
+src/scripture/TurnTip.vue:18:        <TooltipContent side="top">{{ text }}</TooltipContent>
+src/shell/FactsInfo.vue:89:                <TooltipContent side="top">About</TooltipContent>
+src/shell/SiteDock.vue:260:                                <TooltipContent side="top" :side-offset="10">{{ i === current && hasTools(p) ? `${p.label} controls` : p.label }}</TooltipContent>
+src/shell/SiteDock.vue:271:                            <TooltipContent side="top">Pages</TooltipContent>
+src/shell/StageSeat.vue:37:        <TooltipContent :side="name.side">{{ label }}</TooltipContent>
+src/shell/ThemeControl.vue:58:        <TooltipContent side="top">Dark mode</TooltipContent>
+### providers (1)
+src/App.vue:44:    <TooltipProvider :delay-duration="233">
+### hint props (9)
+src/palette/StopCard.vue:22:            :side-offset="14"
+src/scripture/CreditInfo.vue:56:            <PopoverContent :reference="anchor" side="top" align="end" :side-offset="10" class="gloss credit-card" aria-label="About this text" data-testid="credit-card
+src/scripture/HeadDock.vue:114:                <TooltipContent :side="nameTip.side" :side-offset="2" class="hd-name-tip">
+src/scripture/TextSeat.vue:73:        <PopoverContent :reference="anchor" side="bottom" align="end" :side-offset="8" class="text-panel" aria-label="Text">
+src/shell/FactsInfo.vue:91:            <PopoverContent :reference="anchor" side="top" align="end" :side-offset="10" class="gloss facts-card" aria-label="About this drawing" data-testid="facts-card">
+src/shell/Gloss.vue:118:        <PopoverContent side="bottom" :side-offset="8" class="gloss" :aria-label="label" @open-auto-focus.prevent>
+src/shell/SiteDock.vue:260:                                <TooltipContent side="top" :side-offset="10">{{ i === current && hasTools(p) ? `${p.label} controls` : p.label }}</TooltipContent>
+src/veil/Lock.vue:177:        :side-offset="10"
+src/veil/film/Clasp.vue:107:        <DropdownMenuContent side="bottom" :side-offset="10" class="film-menu" :aria-label="labels.clasp">
+### hint tokens (0)
+
+### pager dots (1)
+src/pages/PortraitsPage.vue:556:                    <PagerDots
+### selection engine (0)
+
+## gaggle  /Users/mkbabb/Programming/gaggle origin/master 648b2b05d
+### strips (0)
+
+### strip CSS (0)
+
+### strip measures (0)
+
+### hints (0)
+
+### providers (0)
+
+### hint props (0)
+
+### hint tokens (0)
+
+### pager dots (0)
+
+### selection engine (0)
+
+## gaggle redesign  /Users/mkbabb/Programming/gaggle origin/site-redesign 15780887e
+### strips (0)
+
+### strip CSS (0)
+
+### strip measures (70)
+dashboard/proto/F0/DayStrip.vue:133:    const right = x + wEl > track.value.scrollWidth;
+dashboard/proto/F0/capture.mjs:93:            return plate && (b.bottom > plate.bottom + 0.5 || b.right > plate.right + 0.5 || e.scrollWidth > e.clientWidth + 1);
+dashboard/proto/F1/capture.mjs:62:            return e.scrollWidth > e.clientWidth + 1 || b.right > hb.right + 1;
+dashboard/proto/F1/capture.mjs:90:            scrollW: document.documentElement.scrollWidth,
+dashboard/proto/F2/capture.mjs:130:            R.frame = await page.evaluate(() => ({ state: window.__f2.state(), band: document.querySelector(".band__text").textContent.length, doc_h: document.docume
+dashboard/proto/F5/Stops.vue:112:        if (props.narrow && host.value) host.value.scrollLeft = host.value.scrollWidth;
+dashboard/proto/F5/capture.mjs:80:        const clipped = cells.filter((c) => c.scrollWidth > c.clientWidth + 1 || getComputedStyle(c).textOverflow === "ellipsis").map((c) => c.dataset.cell);
+dashboard/proto/F6/capture.mjs:79:        const heads = [...document.querySelectorAll("[data-head-col]")].filter((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1).length
+dashboard/proto/M/RunStrip.vue:97:    edges.value = { l: s.scrollLeft > 1, r: s.scrollLeft + s.clientWidth < s.scrollWidth - 1 };
+dashboard/proto/M/RunStrip.vue:109:    if (!s || !col || s.scrollWidth <= s.clientWidth + 1) return onScroll();
+dashboard/proto/M/RunStrip.vue:110:    const to = Math.max(0, Math.min(s.scrollWidth - s.clientWidth, col.offsetLeft + col.offsetWidth / 2 - s.clientWidth / 2));
+dashboard/proto/M/capture.mjs:197:                const ok = getComputedStyle(cutoff).position !== "sticky" && Math.abs(cb.height - want) <= 0.5 && lines >= 1 && lines <= (narrow ? 2 : 1) && words.scr
+dashboard/proto/M/capture.mjs:296:                return { seat: e.getAttribute("data-seat"), x: +b.x.toFixed(1), w: +b.width.toFixed(1), h: +b.height.toFixed(1), right: +b.right.toFixed(1), cut: e.sc
+dashboard/proto/M/capture.mjs:310:                const over = rows.flatMap((e) => [...e.querySelectorAll("[data-fact]")]).filter((c) => vis(c) && c.scrollWidth > c.clientWidth + 1).map((c) => c.getAt
+dashboard/proto/R/kit/capture.mjs:130:        return { position: getComputedStyle(row).position, h: +row.getBoundingClientRect().height.toFixed(2), lines: hb ? Math.round(hb.height / lh) : 0, overX: w
+dashboard/proto/R/kit/capture.mjs:261:            return { seat: e.getAttribute("data-seat"), x: +b.x.toFixed(1), w: +b.width.toFixed(1), right: +b.right.toFixed(1), cut: e.scrollWidth > e.clientWidth
+dashboard/proto/R/kit/film/film.mjs:917:            g.push({ gate: "no horizontal scroll", ok: document.documentElement.scrollWidth <= innerWidth + 1, value: document.documentElement.scrollWidth });
+dashboard/proto/R/kit/film/film.mjs:918:            const clipped = [...document.querySelectorAll("[data-sentence]")].filter((e) => vis(e) && e.scrollWidth > e.clientWidth + 1);
+dashboard/proto/R/kit/film/film.mjs:940:                    const over = e.scrollWidth > e.clientWidth + 1 || (host && e.getBoundingClientRect().right > host.getBoundingClientRect().right + 1);
+dashboard/proto/R/page/F1Strip.vue:326:    atEnd.value = s.scrollLeft + s.clientWidth >= s.scrollWidth - 1;
+dashboard/proto/R/page/capture-a5.mjs:404:    return { wholeRows: rows.filter((tr) => { const b = tr.getBoundingClientRect(); return b.height > 0 && b.top >= 0 && b.bottom <= lim + 0.5; }).length, f1:
+dashboard/proto/R/page/capture-c.mjs:159:            return vis(e) && /(auto|scroll)/.test(s.overflowY + s.overflowX) && (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2);
+dashboard/proto/R/page/capture-c.mjs:179:    o.pageScrollX = document.documentElement.scrollWidth > innerWidth + 1;
+dashboard/proto/R/page/capture-c4.mjs:115:                const sw = td.scrollWidth > td.clientWidth + 1 || kids.some((k) => getComputedStyle(k).textOverflow === "ellipsis" && k.scrollWidth > k.client
+### hints (28)
+dashboard/proto/F0/App.vue:355:                    <TooltipContent side="top" :side-offset="12">{{ fw.earlierDay }}</TooltipContent>
+dashboard/proto/F0/App.vue:361:                    <TooltipContent side="top" :side-offset="12">{{ fw.laterDay }}</TooltipContent>
+dashboard/proto/F1/App.vue:826:                    <TooltipContent side="top" :side-offset="12">{{ f.orderName(openKey, order[openKey]) }}, now</TooltipContent>
+dashboard/proto/F3/App.vue:408:                    <TooltipContent side="top" :side-offset="6">
+dashboard/proto/F6/TeamPage.vue:685:                        <TooltipContent side="top" :side-offset="12">{{ face === "grid" ? f.face.table : f.face.grid }}</TooltipContent>
+dashboard/proto/M/App.vue:992:                    <TooltipContent side="top" :side-offset="12">{{ iDay <= 0 && pickedDay ? `${dayShort(sentDays[0] ?? pickedDay)} is the first day.` : "Earlier day" }}<
+dashboard/proto/M/App.vue:998:                    <TooltipContent side="top" :side-offset="12">{{ ready && iDay >= sentDays.length - 1 && pickedDay ? `${dayShort(pickedDay)} is the newest day.` : "Lat
+dashboard/proto/R/kit/KitDock.vue:71:                <TooltipContent side="top" :side-offset="12">Home</TooltipContent>
+dashboard/proto/R/kit/KitDock.vue:93:                <TooltipContent side="top" :side-offset="12">Switch the theme</TooltipContent>
+dashboard/proto/R/page/PageDock.vue:76:                        <TooltipContent side="top" :side-offset="12">Go to {{ s.name }}</TooltipContent>
+dashboard/proto/R/page/PageDock.vue:122:                        <TooltipContent side="top" :side-offset="12">Switch between light and dark</TooltipContent>
+dashboard/proto/kit/KitDock.vue:69:                <TooltipContent side="top" :side-offset="12">Home</TooltipContent>
+dashboard/proto/kit/KitDock.vue:91:                <TooltipContent side="top" :side-offset="12">Switch the theme</TooltipContent>
+dashboard/src/components/ItemMark.vue:47:        <TooltipContent :side-offset="6">
+dashboard/src/components/Term.vue:21:        <TooltipContent :side-offset="6">{{ meaning }}</TooltipContent>
+dashboard/src/parts/ItemSheet.vue:108:                        <TooltipContent>{{ hasPrev ? "Previous ( k )" : "This is the first in the list" }}</TooltipContent>
+dashboard/src/parts/ItemSheet.vue:116:                        <TooltipContent>{{ hasNext ? "Next ( j )" : "This is the last in the list" }}</TooltipContent>
+dashboard/src/parts/RunBand.vue:108:                <TooltipContent>{{ page === 0 ? "This is the run's first week" : "Show the week before (PageUp)" }}</TooltipContent>
+dashboard/src/parts/RunBand.vue:140:                            <TooltipContent>{{ c.words }}</TooltipContent>
+dashboard/src/parts/RunBand.vue:152:                <TooltipContent>{{ page >= pages - 1 ? "This is the run's last week" : "Show the week after (PageDown)" }}</TooltipContent>
+dashboard/src/report/kit/KitDock.vue:71:                <TooltipContent side="top" :side-offset="12">Home</TooltipContent>
+dashboard/src/report/kit/KitDock.vue:93:                <TooltipContent side="top" :side-offset="12">Switch the theme</TooltipContent>
+dashboard/src/report/page/PageDock.vue:92:                        <TooltipContent side="top" :side-offset="12">{{ s.off ? (offWhy ?? `${s.name} starts when the first item goes out`) : `Go to ${s.name}
+dashboard/src/report/page/PageDock.vue:140:                        <TooltipContent side="top" :side-offset="12">Switch between light and dark</TooltipContent>
+### providers (9)
+dashboard/proto/F0/entry.ts:35:    const app = createApp({ render: () => h(TooltipProvider, { delayDuration: 120 }, () => h(Boot, { load, page: App, title: f0.title, loadingWords: f0.loading })) });
+dashboard/proto/F1/entry.ts:36:    const app = createApp({ render: () => h(TooltipProvider, { delayDuration: 120 }, () => h(Boot, { load, page: App, title: f1.title, loadingWords: f1.loading })) });
+dashboard/proto/F3/App.vue:382:    <TooltipProvider>
+dashboard/proto/F3/App.vue:404:                <Tooltip :open="!!hover" :delay-duration="0">
+dashboard/proto/F5/entry.ts:39:    const app = createApp({ render: () => h(TooltipProvider, { delayDuration: token("--duration-fast") }, () => h(Boot, { load, page: App, title: f5.title, loadingWords:
+dashboard/proto/F6/main.ts:34:const app = createApp({ render: () => h(TooltipProvider, { delayDuration: 120 }, () => h(Boot, { load, page: TeamPage, title: team.title, loadingWords: team.loading })) }
+dashboard/proto/M/main.ts:46:const app = createApp({ render: () => h(TooltipProvider, { delayDuration: 120 }, () => h(Boot, { load, page: App })) });
+dashboard/proto/M/vendor-main.ts:42:const app = createApp({ render: () => h(TooltipProvider, { delayDuration: 120 }, () => h(Boot, { load, page: App })) });
+dashboard/src/App.vue:88:    <TooltipProvider :delay-duration="120">
+### hint props (43)
+dashboard/proto/F0/App.vue:301:                <PopoverContent side="bottom" align="start" :side-offset="8" :aria-label="fw.healthOpen">
+dashboard/proto/F0/App.vue:355:                    <TooltipContent side="top" :side-offset="12">{{ fw.earlierDay }}</TooltipContent>
+dashboard/proto/F0/App.vue:361:                    <TooltipContent side="top" :side-offset="12">{{ fw.laterDay }}</TooltipContent>
+dashboard/proto/F1/App.vue:826:                    <TooltipContent side="top" :side-offset="12">{{ f.orderName(openKey, order[openKey]) }}, now</TooltipContent>
+dashboard/proto/F3/App.vue:408:                    <TooltipContent side="top" :side-offset="6">
+dashboard/proto/F6/TeamPage.vue:685:                        <TooltipContent side="top" :side-offset="12">{{ face === "grid" ? f.face.table : f.face.grid }}</TooltipContent>
+dashboard/proto/M/App.vue:992:                    <TooltipContent side="top" :side-offset="12">{{ iDay <= 0 && pickedDay ? `${dayShort(sentDays[0] ?? pickedDay)} is the first day.` : "Earlier day" }}<
+dashboard/proto/M/App.vue:998:                    <TooltipContent side="top" :side-offset="12">{{ ready && iDay >= sentDays.length - 1 && pickedDay ? `${dayShort(pickedDay)} is the newest day.` : "Lat
+dashboard/proto/R/kit/KitDock.vue:71:                <TooltipContent side="top" :side-offset="12">Home</TooltipContent>
+dashboard/proto/R/kit/KitDock.vue:83:                <PopoverContent side="top" :side-offset="12" aria-label="Find an item" class="kit-find-pop">
+dashboard/proto/R/kit/KitDock.vue:93:                <TooltipContent side="top" :side-offset="12">Switch the theme</TooltipContent>
+dashboard/proto/R/kit/Lamp.vue:45:            <PopoverContent side="top" :side-offset="12" aria-label="How fresh the data is">
+dashboard/proto/R/page/Figure.vue:253:                    <PopoverContent side="bottom" align="end" :side-offset="6" class="r-menu" :aria-label="`More for ${title}`">
+dashboard/proto/R/page/Gloss.vue:32:        <PopoverContent side="top" :side-offset="8" class="r-gloss__pop" data-film="gloss">
+dashboard/proto/R/page/PageDock.vue:76:                        <TooltipContent side="top" :side-offset="12">Go to {{ s.name }}</TooltipContent>
+dashboard/proto/R/page/PageDock.vue:86:                    <PopoverContent side="top" :side-offset="12" class="r-menu" aria-label="Sections of the page">
+dashboard/proto/R/page/PageDock.vue:111:                    <PopoverContent side="top" :side-offset="12" aria-label="Find an item" class="r-find-pop">
+dashboard/proto/R/page/PageDock.vue:122:                        <TooltipContent side="top" :side-offset="12">Switch between light and dark</TooltipContent>
+dashboard/proto/kit/KitDock.vue:69:                <TooltipContent side="top" :side-offset="12">Home</TooltipContent>
+dashboard/proto/kit/KitDock.vue:81:                <PopoverContent side="top" :side-offset="12" aria-label="Find an item" class="kit-find-pop">
+dashboard/proto/kit/KitDock.vue:91:                <TooltipContent side="top" :side-offset="12">Switch the theme</TooltipContent>
+dashboard/proto/kit/Lamp.vue:56:            <PopoverContent side="top" :side-offset="12" aria-label="How fresh the data is">
+dashboard/src/components/ItemMark.vue:47:        <TooltipContent :side-offset="6">
+dashboard/src/components/Term.vue:21:        <TooltipContent :side-offset="6">{{ meaning }}</TooltipContent>
+### hint tokens (0)
+
+### pager dots (0)
+
+### selection engine (0)
+
+## Home Assistant  /Users/mkbabb/Programming/hassio-config hassos/master 0ffb9a396
+### strips (0)
+
+### strip CSS (10)
+tests/frontend/e2e/witness/u12_parts.ts:139:                ".segmented-tabs, .status-pills, .dark-mode-toggle-button, .dock-trigger"
+www/glass/chunks/GlassSchedule.BZ2TxsH1.js:2790:				"segmented-indicator",
+www/glass/chunks/GlassSchedule.BZ2TxsH1.js:2791:				"segmented-indicator--js",
+www/glass/chunks/GlassSchedule.C8jyZBwv.js:2637:				"segmented-indicator",
+www/glass/chunks/GlassSchedule.C8jyZBwv.js:2638:				"segmented-indicator--js",
+www/glass/chunks/GlassSchedule.CGeMX6Oc.js:2790:				"segmented-indicator",
+www/glass/chunks/GlassSchedule.CGeMX6Oc.js:2791:				"segmented-indicator--js",
+www/glass/glass-ha.BIeEOndQ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--sprin
+www/glass/glass-ha.DAXl5fqZ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--sprin
+www/glass/glass-ha.DGyWfA-7.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--sprin
+### strip measures (78)
+frontend/src/tiles/inline_choices.ts:113:                measured = { words: words(), width: group.scrollWidth };
+tests/frontend/cards/glass-day/widths.component.ts:97:        expect(control.scrollWidth).toBeLessThanOrEqual(control.clientWidth);
+tests/frontend/cards/glass-day/widths.component.ts:126:            expect(control.scrollWidth).toBeLessThanOrEqual(control.clientWidth);
+tests/frontend/cards/glass-day/widths.component.ts:128:        expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(at.width);
+tests/frontend/cards/glass-room/widths.component.ts:119:        expect(room.scrollWidth).toBeLessThanOrEqual(room.clientWidth);
+tests/frontend/cards/glass-room/widths.component.ts:128:        expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(at.width);
+tests/frontend/cards/glass-room/widths.component.ts:158:        expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(at.width);
+tests/frontend/cards/glass-space/controls.component.ts:345:            expect(drawn.scrollWidth, `${part} cut short`).toBeLessThanOrEqual(drawn.clientWidth);
+tests/frontend/cards/glass-space/final.component.ts:225:        expect(word.scrollWidth).toBeLessThanOrEqual(word.clientWidth + 1);
+tests/frontend/cards/glass-space/final.component.ts:273:        expect(name.scrollWidth).toBeLessThanOrEqual(name.clientWidth);
+tests/frontend/cards/glass-space/round4.component.ts:100:                expect(word.scrollWidth).toBeLessThanOrEqual(word.clientWidth + 1);
+tests/frontend/component/core/pills_drawn.component.ts:109:        (name) => name.scrollWidth <= name.clientWidth
+tests/frontend/e2e/witness/contained.ts:33:            if (/(auto|scroll)/.test(style.overflowX) && at.scrollWidth > at.clientWidth + 1)
+tests/frontend/e2e/witness/e13_3.witness.ts:85:                groupCut: group.scrollWidth > group.clientWidth + 1,
+tests/frontend/e2e/witness/e13_3.witness.ts:86:                rowCut: name.scrollWidth > name.clientWidth + 1,
+tests/frontend/e2e/witness/r11/u16_lanes.ts:171:                cut: word === null || word.scrollWidth > word.clientWidth + 1,
+tests/frontend/e2e/witness/r11/u7/dom_dock.ts:63:            word: { scroll: word.scrollWidth, client: word.clientWidth },
+tests/frontend/e2e/witness/r11/u7/dom_dock.ts:64:            button: { scroll: button.scrollWidth, client: button.clientWidth },
+tests/frontend/e2e/witness/r12/dock_measure.ts:34:        if (document.documentElement.scrollWidth <= window.innerWidth) return [];
+tests/frontend/e2e/witness/r12/dock_measure.ts:125:        scrolls: run !== null && run.scrollWidth > run.clientWidth + 0.5,
+tests/frontend/e2e/witness/r12/dock_measure.ts:128:        sideways: document.documentElement.scrollWidth - window.innerWidth,
+tests/frontend/e2e/witness/r12/sweep.ts:48:    page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+tests/frontend/e2e/witness/r12/u5_reads.ts:120:                line.scrollWidth > line.clientWidth + 0.5 ||
+tests/frontend/e2e/witness/r12/u6_reads.ts:301:        if (el.scrollWidth > el.clientWidth + 1) said.push(`${at}: "${words}" runs past its box`);
+### hints (0)
+
+### providers (24)
+www/glass/chunks/tip.L-RX6nyh.js:2658:		delayDuration: {
+www/glass/chunks/tip.L-RX6nyh.js:2692:		let { delayDuration: t, skipDelayDuration: n, disableHoverableContent: r, disableClosingTrigger: i, ignoreNonKeyboardFocus: a, disabled: o, content: s } = Ct(e)
+www/glass/chunks/tip.L-RX6nyh.js:2699:			delayDuration: t,
+www/glass/chunks/tip.L-RX6nyh.js:2727:		delayDuration: {
+www/glass/chunks/tip.L-RX6nyh.js:2757:		let i = vo(), a = R(() => n.disableHoverableContent ?? i.disableHoverableContent.value), o = R(() => n.disableClosingTrigger ?? i.disableClosingTrigger.value), 
+www/glass/chunks/tip.L-RX6nyh.js:3457:		delayDuration: {},
+www/glass/chunks/tip.L-RX6nyh.js:3467:			"delay-duration": e.delayDuration,
+www/glass/chunks/tip.L-RX6nyh.js:3477:			"delay-duration",
+www/glass/chunks/tip.L-RX6nyh.js:3583:		delayDuration: { default: 700 },
+www/glass/chunks/tip.L-RX6nyh.js:3588:			"delay-duration": e.delayDuration,
+www/glass/chunks/tip.L-RX6nyh.js:3589:			"skip-delay-duration": e.skipDelayDuration
+www/glass/chunks/tip.L-RX6nyh.js:3593:		}, 8, ["delay-duration", "skip-delay-duration"]));
+www/glass/chunks/tip.QPjynH8B.js:3596:		delayDuration: {
+www/glass/chunks/tip.QPjynH8B.js:3630:		let { delayDuration: t, skipDelayDuration: n, disableHoverableContent: r, disableClosingTrigger: i, ignoreNonKeyboardFocus: a, disabled: o, content: s } = Pt(e)
+www/glass/chunks/tip.QPjynH8B.js:3637:			delayDuration: t,
+www/glass/chunks/tip.QPjynH8B.js:3665:		delayDuration: {
+www/glass/chunks/tip.QPjynH8B.js:3695:		let i = Mc(), a = V(() => n.disableHoverableContent ?? i.disableHoverableContent.value), o = V(() => n.disableClosingTrigger ?? i.disableClosingTrigger.value), 
+www/glass/chunks/tip.QPjynH8B.js:4395:		delayDuration: {},
+www/glass/chunks/tip.QPjynH8B.js:4405:			"delay-duration": e.delayDuration,
+www/glass/chunks/tip.QPjynH8B.js:4414:			"delay-duration",
+www/glass/chunks/tip.QPjynH8B.js:4513:		delayDuration: { default: 700 },
+www/glass/chunks/tip.QPjynH8B.js:4518:			"delay-duration": e.delayDuration,
+www/glass/chunks/tip.QPjynH8B.js:4519:			"skip-delay-duration": e.skipDelayDuration
+www/glass/chunks/tip.QPjynH8B.js:4523:		}, 8, ["delay-duration", "skip-delay-duration"]));
+### hint props (93)
+frontend/src/cards/glass-day/phases.ts:302:                            sideOffset: 8,
+www/glass/chunks/GlassSchedule.BZ2TxsH1.js:259:		sideOffset: {
+www/glass/chunks/GlassSchedule.BZ2TxsH1.js:385:		sideOffset: {
+www/glass/chunks/GlassSchedule.BZ2TxsH1.js:726:		sideOffset: {
+www/glass/chunks/GlassSchedule.BZ2TxsH1.js:1830:		sideOffset: { default: 4 },
+www/glass/chunks/GlassSchedule.BZ2TxsH1.js:1868:				sideOffset: 0,
+www/glass/chunks/GlassSchedule.BZ2TxsH1.js:1880:				sideOffset: r.sideOffset,
+www/glass/chunks/GlassSchedule.C8jyZBwv.js:259:		sideOffset: {
+www/glass/chunks/GlassSchedule.C8jyZBwv.js:385:		sideOffset: {
+www/glass/chunks/GlassSchedule.C8jyZBwv.js:726:		sideOffset: {
+www/glass/chunks/GlassSchedule.C8jyZBwv.js:1828:		sideOffset: { default: 4 },
+www/glass/chunks/GlassSchedule.C8jyZBwv.js:1846:				sideOffset: 0,
+www/glass/chunks/GlassSchedule.C8jyZBwv.js:1852:				sideOffset: i.sideOffset,
+www/glass/chunks/GlassSchedule.CGeMX6Oc.js:259:		sideOffset: {
+www/glass/chunks/GlassSchedule.CGeMX6Oc.js:385:		sideOffset: {
+www/glass/chunks/GlassSchedule.CGeMX6Oc.js:726:		sideOffset: {
+www/glass/chunks/GlassSchedule.CGeMX6Oc.js:1830:		sideOffset: { default: 4 },
+www/glass/chunks/GlassSchedule.CGeMX6Oc.js:1868:				sideOffset: 0,
+www/glass/chunks/GlassSchedule.CGeMX6Oc.js:1880:				sideOffset: r.sideOffset,
+www/glass/chunks/controls.BW417ywb.js:151:		sideOffset: {
+www/glass/chunks/controls.BW417ywb.js:358:						"side-offset": e.sideOffset,
+www/glass/chunks/controls.BW417ywb.js:367:						"update-position-strategy": e.updatePositionStrategy,
+www/glass/chunks/controls.BW417ywb.js:384:						"side-offset",
+www/glass/chunks/controls.BW417ywb.js:393:						"update-position-strategy",
+### hint tokens (4)
+frontend/src/styles/scale.css:13:    --fade-scroll-width: 16px;
+www/glass/glass-ha.BIeEOndQ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--sprin
+www/glass/glass-ha.DAXl5fqZ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--sprin
+www/glass/glass-ha.DGyWfA-7.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--sprin
+### pager dots (0)
+
+### selection engine (3)
+frontend/src/core/sheet.css:146:@source "../../node_modules/@mkbabb/glass-ui/dist/useSelectionGroup-B-pRJPrn.js";
+www/glass/chunks/engine_status.BpX3OReZ.js:4960://#region node_modules/@mkbabb/glass-ui/dist/useSelectionGroup-B-pRJPrn.js
+www/glass/chunks/engine_status.CzN6kE7d.js:4896://#region node_modules/@mkbabb/glass-ui/dist/useSelectionGroup-B-pRJPrn.js
+## slides  /Users/mkbabb/Programming/slides origin/main a1712668c
+### strips (0)
+
+### strip CSS (0)
+
+### strip measures (3)
+tests/e2e/deck.spec.ts:92:    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+tests/e2e/mobile-layout.spec.ts:59:                () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+tests/e2e/mobile-layout.spec.ts:171:        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+### hints (0)
+
+### providers (0)
+
+### hint props (1)
+src/decks/feedback-coder/components/CodedTurnBank.vue:104:                <HoverCardContent class="turnbank__gloss" :side-offset="8">
+### hint tokens (0)
+
+### pager dots (0)
+
+### selection engine (0)
+

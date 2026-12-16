@@ -1,0 +1,4501 @@
+{
+ "label": "gate-r2",
+ "engine": "chromium",
+ "dist": "trees/dist-gate",
+ "at": "Wed Dec 16 2026 06:21:52 GMT-0500 (Eastern Standard Time)",
+ "cells": {
+  "pass": {
+   "light": {
+    "opened": 321,
+    "pe": "none",
+    "wrapperPe": "none",
+    "hoverable": false,
+    "keptOnHint": true,
+    "pressLandsUnder": true,
+    "under": 1,
+    "closedAway": true
+   },
+   "dark": {
+    "opened": 312,
+    "pe": "none",
+    "wrapperPe": "none",
+    "hoverable": false,
+    "keptOnHint": true,
+    "pressLandsUnder": true,
+    "under": 1,
+    "closedAway": true
+   }
+  },
+  "neighbour": {
+   "light": {
+    "bOpenAfterArrivalMs": 1,
+    "aClosed": true
+   },
+   "dark": {
+    "bOpenAfterArrivalMs": 3,
+    "aClosed": true
+   }
+  },
+  "escape": {
+   "light": {
+    "closed": true
+   },
+   "dark": {
+    "closed": true
+   }
+  },
+  "toolbar": {
+   "light": {
+    "opened": 321,
+    "covered": [
+     "u1",
+     "u2",
+     "u3",
+     "u4"
+    ],
+    "hoverable": true,
+    "pe": "auto",
+    "keptOnHint": true,
+    "otherOpened": [],
+    "writes": 1
+   },
+   "dark": {
+    "opened": 316,
+    "covered": [
+     "u1",
+     "u2",
+     "u3",
+     "u4"
+    ],
+    "hoverable": true,
+    "pe": "auto",
+    "keptOnHint": true,
+    "otherOpened": [],
+    "writes": 1
+   }
+  },
+  "column": {
+   "light": {
+    "opened": 318,
+    "covered": [
+     "r2"
+    ],
+    "hoverable": true,
+    "pe": "auto",
+    "keptOnHint": true,
+    "otherOpened": [],
+    "writes": 1
+   },
+   "dark": {
+    "opened": 314,
+    "covered": [
+     "r2"
+    ],
+    "hoverable": true,
+    "pe": "auto",
+    "keptOnHint": true,
+    "otherOpened": [],
+    "writes": 1
+   }
+  },
+  "moving": {
+   "light": {
+    "start": {
+     "covers": [],
+     "hoverable": false,
+     "hasAttr": true
+    },
+    "over": {
+     "covers": [
+      "u3",
+      "u4"
+     ],
+     "hoverable": true
+    },
+    "back": {
+     "covers": [],
+     "hoverable": false
+    }
+   },
+   "dark": {
+    "start": {
+     "covers": [],
+     "hoverable": false,
+     "hasAttr": true
+    },
+    "over": {
+     "covers": [
+      "u3",
+      "u4"
+     ],
+     "hoverable": true
+    },
+    "back": {
+     "covers": [],
+     "hoverable": false
+    }
+   }
+  },
+  "capped": {
+   "light": {
+    "opened": 318,
+    "capped": true,
+    "hoverable": true,
+    "pe": "auto",
+    "keptOnHint": true,
+    "scrolledTo": 240,
+    "openAfterWheel": true,
+    "rect": {
+     "x": 544,
+     "y": 456,
+     "w": 352,
+     "h": 384
+    }
+   },
+   "light@390": {
+    "opened": 323,
+    "capped": true,
+    "hoverable": true,
+    "pe": "auto",
+    "keptOnHint": true,
+    "scrolledTo": 240,
+    "openAfterWheel": true,
+    "rect": {
+     "x": 19,
+     "y": 400,
+     "w": 352,
+     "h": 384
+    }
+   },
+   "dark": {
+    "opened": 314,
+    "capped": true,
+    "hoverable": true,
+    "pe": "auto",
+    "keptOnHint": true,
+    "scrolledTo": 240,
+    "openAfterWheel": true,
+    "rect": {
+     "x": 544,
+     "y": 456,
+     "w": 352,
+     "h": 384
+    }
+   },
+   "dark@390": {
+    "opened": 316,
+    "capped": true,
+    "hoverable": true,
+    "pe": "auto",
+    "keptOnHint": true,
+    "scrolledTo": 240,
+    "openAfterWheel": true,
+    "rect": {
+     "x": 19,
+     "y": 400,
+     "w": 352,
+     "h": 384
+    }
+   }
+  },
+  "delay": {
+   "light": 317,
+   "light@1280": {
+    "pagerOpenMs": 317
+   },
+   "dark": 315,
+   "dark@1280": {
+    "pagerOpenMs": 310
+   }
+  },
+  "fade": {
+   "light": {
+    "inMs": 116,
+    "outMs": 97,
+    "inSteps": [
+     0.0472021,
+     0.0851813,
+     0.145451,
+     0.215901,
+     0.282396,
+     0.357816,
+     0.455914,
+     0.534919,
+     0.629437,
+     0.706137,
+     0.759047,
+     0.836059,
+     0.881799,
+     0.951024
+    ],
+    "outSteps": [
+     1,
+     0.930822,
+     0.850146,
+     0.763633,
+     0.701222,
+     0.60201,
+     0.523504,
+     0.448126,
+     0.331999,
+     0.231245,
+     0.129784,
+     0.0542456,
+     0.0099699
+    ]
+   },
+   "dark": {
+    "inMs": 115,
+    "outMs": 102,
+    "inSteps": [
+     0.0391028,
+     0.0953931,
+     0.160752,
+     0.210514,
+     0.284903,
+     0.352011,
+     0.426276,
+     0.478527,
+     0.556559,
+     0.619848,
+     0.702285,
+     0.749992,
+     0.827576,
+     0.88162,
+     0.940616
+    ],
+    "outSteps": [
+     1,
+     0.939777,
+     0.888731,
+     0.804822,
+     0.731231,
+     0.643228,
+     0.526508,
+     0.419261,
+     0.321622,
+     0.231908,
+     0.147684,
+     0.0943383,
+     0.0271713,
+     null
+    ]
+   }
+  },
+  "type": {
+   "light@1024": {
+    "font": 14
+   },
+   "light@1280": {
+    "font": 14.048
+   },
+   "light@1440": {
+    "font": 14.384
+   },
+   "dark@1024": {
+    "font": 14
+   },
+   "dark@1280": {
+    "font": 14.048
+   },
+   "dark@1440": {
+    "font": 14.384
+   }
+  },
+  "gap": {
+   "light": {
+    "top": 7.8,
+    "right": 7.91,
+    "bottom": 8,
+    "left": 7.88
+   },
+   "dark": {
+    "top": 7.8,
+    "right": 7.91,
+    "bottom": 8,
+    "left": 7.88
+   }
+  },
+  "tap": {
+   "light@390": {
+    "coarse": true,
+    "openAfterTap": false
+   },
+   "dark@390": {
+    "coarse": true,
+    "openAfterTap": false
+   }
+  },
+  "offsets": {
+   "light-fine": {
+    "flip@900": {
+     "overflow": false,
+     "trackW": 872.875,
+     "clientW": 873,
+     "scrollW": 873,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       108.11,
+       4
+      ],
+      [
+       112.11,
+       108.11,
+       4
+      ],
+      [
+       220.22,
+       108.11,
+       4
+      ],
+      [
+       328.33,
+       108.11,
+       4
+      ],
+      [
+       436.44,
+       108.11,
+       4
+      ],
+      [
+       544.55,
+       108.11,
+       4
+      ],
+      [
+       652.66,
+       108.11,
+       4
+      ],
+      [
+       760.77,
+       108.11,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 873,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@700": {
+     "overflow": true,
+     "trackW": 700,
+     "clientW": 700,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@560": {
+     "overflow": true,
+     "trackW": 560,
+     "clientW": 560,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@420": {
+     "overflow": true,
+     "trackW": 420,
+     "clientW": 420,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@320": {
+     "overflow": true,
+     "trackW": 320,
+     "clientW": 320,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@240": {
+     "overflow": true,
+     "trackW": 240,
+     "clientW": 240,
+     "scrollW": 727,
+     "scrollLeft": 41,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "underline@900": {
+     "overflow": false,
+     "trackW": 855,
+     "clientW": 855,
+     "scrollW": 855,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       0,
+       113.06,
+       0
+      ],
+      [
+       117.06,
+       93.23,
+       0
+      ],
+      [
+       214.3,
+       108.22,
+       0
+      ],
+      [
+       326.52,
+       91.75,
+       0
+      ],
+      [
+       422.27,
+       125.31,
+       0
+      ],
+      [
+       551.58,
+       101.97,
+       0
+      ],
+      [
+       657.55,
+       114.3,
+       0
+      ],
+      [
+       775.84,
+       79.16,
+       0
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": null,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--underline",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "underline@320": {
+     "overflow": true,
+     "trackW": 320,
+     "clientW": 320,
+     "scrollW": 855,
+     "scrollLeft": 6,
+     "offsets": [
+      [
+       0,
+       113.06,
+       0
+      ],
+      [
+       117.06,
+       93.23,
+       0
+      ],
+      [
+       214.3,
+       108.22,
+       0
+      ],
+      [
+       326.52,
+       91.75,
+       0
+      ],
+      [
+       422.27,
+       125.31,
+       0
+      ],
+      [
+       551.58,
+       101.97,
+       0
+      ],
+      [
+       657.55,
+       114.3,
+       0
+      ],
+      [
+       775.84,
+       79.16,
+       0
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": null,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--underline",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "vertical@320": {
+     "overflow": false,
+     "trackW": 116.109375,
+     "clientW": 116,
+     "scrollW": 116,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       108.11,
+       4
+      ],
+      [
+       4,
+       108.11,
+       38.61
+      ],
+      [
+       4,
+       108.11,
+       73.22
+      ],
+      [
+       4,
+       108.11,
+       107.83
+      ],
+      [
+       4,
+       108.11,
+       142.44
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": null,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill segmented-tabs--vertical glass-capsule-track",
+      "tabs": 5
+     },
+     "port": true,
+     "trackMask": "none"
+    }
+   },
+   "light-coarse": {
+    "flip@900": {
+     "overflow": false,
+     "trackW": 872.875,
+     "clientW": 873,
+     "scrollW": 873,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       108.11,
+       4
+      ],
+      [
+       112.11,
+       108.11,
+       4
+      ],
+      [
+       220.22,
+       108.11,
+       4
+      ],
+      [
+       328.33,
+       108.11,
+       4
+      ],
+      [
+       436.44,
+       108.11,
+       4
+      ],
+      [
+       544.55,
+       108.11,
+       4
+      ],
+      [
+       652.66,
+       108.11,
+       4
+      ],
+      [
+       760.77,
+       108.11,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 873,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@700": {
+     "overflow": true,
+     "trackW": 700,
+     "clientW": 700,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@560": {
+     "overflow": true,
+     "trackW": 560,
+     "clientW": 560,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@420": {
+     "overflow": true,
+     "trackW": 420,
+     "clientW": 420,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@320": {
+     "overflow": true,
+     "trackW": 320,
+     "clientW": 320,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@240": {
+     "overflow": true,
+     "trackW": 240,
+     "clientW": 240,
+     "scrollW": 727,
+     "scrollLeft": 41,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "underline@900": {
+     "overflow": false,
+     "trackW": 855,
+     "clientW": 855,
+     "scrollW": 855,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       0,
+       113.06,
+       0
+      ],
+      [
+       117.06,
+       93.23,
+       0
+      ],
+      [
+       214.3,
+       108.22,
+       0
+      ],
+      [
+       326.52,
+       91.75,
+       0
+      ],
+      [
+       422.27,
+       125.31,
+       0
+      ],
+      [
+       551.58,
+       101.97,
+       0
+      ],
+      [
+       657.55,
+       114.3,
+       0
+      ],
+      [
+       775.84,
+       79.16,
+       0
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": null,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--underline",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "underline@320": {
+     "overflow": true,
+     "trackW": 320,
+     "clientW": 320,
+     "scrollW": 855,
+     "scrollLeft": 6,
+     "offsets": [
+      [
+       0,
+       113.06,
+       0
+      ],
+      [
+       117.06,
+       93.23,
+       0
+      ],
+      [
+       214.3,
+       108.22,
+       0
+      ],
+      [
+       326.52,
+       91.75,
+       0
+      ],
+      [
+       422.27,
+       125.31,
+       0
+      ],
+      [
+       551.58,
+       101.97,
+       0
+      ],
+      [
+       657.55,
+       114.3,
+       0
+      ],
+      [
+       775.84,
+       79.16,
+       0
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": null,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--underline",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "vertical@320": {
+     "overflow": false,
+     "trackW": 116.109375,
+     "clientW": 116,
+     "scrollW": 116,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       108.11,
+       4
+      ],
+      [
+       4,
+       108.11,
+       48
+      ],
+      [
+       4,
+       108.11,
+       92
+      ],
+      [
+       4,
+       108.11,
+       136
+      ],
+      [
+       4,
+       108.11,
+       180
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": null,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill segmented-tabs--vertical glass-capsule-track",
+      "tabs": 5
+     },
+     "port": true,
+     "trackMask": "none"
+    }
+   },
+   "dark-fine": {
+    "flip@900": {
+     "overflow": false,
+     "trackW": 872.875,
+     "clientW": 873,
+     "scrollW": 873,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       108.11,
+       4
+      ],
+      [
+       112.11,
+       108.11,
+       4
+      ],
+      [
+       220.22,
+       108.11,
+       4
+      ],
+      [
+       328.33,
+       108.11,
+       4
+      ],
+      [
+       436.44,
+       108.11,
+       4
+      ],
+      [
+       544.55,
+       108.11,
+       4
+      ],
+      [
+       652.66,
+       108.11,
+       4
+      ],
+      [
+       760.77,
+       108.11,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 873,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@700": {
+     "overflow": true,
+     "trackW": 700,
+     "clientW": 700,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@560": {
+     "overflow": true,
+     "trackW": 560,
+     "clientW": 560,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@420": {
+     "overflow": true,
+     "trackW": 420,
+     "clientW": 420,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@320": {
+     "overflow": true,
+     "trackW": 320,
+     "clientW": 320,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@240": {
+     "overflow": true,
+     "trackW": 240,
+     "clientW": 240,
+     "scrollW": 727,
+     "scrollLeft": 41,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "underline@900": {
+     "overflow": false,
+     "trackW": 855,
+     "clientW": 855,
+     "scrollW": 855,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       0,
+       113.06,
+       0
+      ],
+      [
+       117.06,
+       93.23,
+       0
+      ],
+      [
+       214.3,
+       108.22,
+       0
+      ],
+      [
+       326.52,
+       91.75,
+       0
+      ],
+      [
+       422.27,
+       125.31,
+       0
+      ],
+      [
+       551.58,
+       101.97,
+       0
+      ],
+      [
+       657.55,
+       114.3,
+       0
+      ],
+      [
+       775.84,
+       79.16,
+       0
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": null,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--underline",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "underline@320": {
+     "overflow": true,
+     "trackW": 320,
+     "clientW": 320,
+     "scrollW": 855,
+     "scrollLeft": 6,
+     "offsets": [
+      [
+       0,
+       113.06,
+       0
+      ],
+      [
+       117.06,
+       93.23,
+       0
+      ],
+      [
+       214.3,
+       108.22,
+       0
+      ],
+      [
+       326.52,
+       91.75,
+       0
+      ],
+      [
+       422.27,
+       125.31,
+       0
+      ],
+      [
+       551.58,
+       101.97,
+       0
+      ],
+      [
+       657.55,
+       114.3,
+       0
+      ],
+      [
+       775.84,
+       79.16,
+       0
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": null,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--underline",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "vertical@320": {
+     "overflow": false,
+     "trackW": 116.109375,
+     "clientW": 116,
+     "scrollW": 116,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       108.11,
+       4
+      ],
+      [
+       4,
+       108.11,
+       38.61
+      ],
+      [
+       4,
+       108.11,
+       73.22
+      ],
+      [
+       4,
+       108.11,
+       107.83
+      ],
+      [
+       4,
+       108.11,
+       142.44
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": null,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill segmented-tabs--vertical glass-capsule-track",
+      "tabs": 5
+     },
+     "port": true,
+     "trackMask": "none"
+    }
+   },
+   "dark-coarse": {
+    "flip@900": {
+     "overflow": false,
+     "trackW": 872.875,
+     "clientW": 873,
+     "scrollW": 873,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       108.11,
+       4
+      ],
+      [
+       112.11,
+       108.11,
+       4
+      ],
+      [
+       220.22,
+       108.11,
+       4
+      ],
+      [
+       328.33,
+       108.11,
+       4
+      ],
+      [
+       436.44,
+       108.11,
+       4
+      ],
+      [
+       544.55,
+       108.11,
+       4
+      ],
+      [
+       652.66,
+       108.11,
+       4
+      ],
+      [
+       760.77,
+       108.11,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 873,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@700": {
+     "overflow": true,
+     "trackW": 700,
+     "clientW": 700,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@560": {
+     "overflow": true,
+     "trackW": 560,
+     "clientW": 560,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@420": {
+     "overflow": true,
+     "trackW": 420,
+     "clientW": 420,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@320": {
+     "overflow": true,
+     "trackW": 320,
+     "clientW": 320,
+     "scrollW": 727,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "flip@240": {
+     "overflow": true,
+     "trackW": 240,
+     "clientW": 240,
+     "scrollW": 727,
+     "scrollLeft": 41,
+     "offsets": [
+      [
+       4,
+       97.73,
+       4
+      ],
+      [
+       101.73,
+       81.52,
+       4
+      ],
+      [
+       183.25,
+       93.59,
+       4
+      ],
+      [
+       276.84,
+       80.33,
+       4
+      ],
+      [
+       357.17,
+       108.11,
+       4
+      ],
+      [
+       465.28,
+       88.56,
+       4
+      ],
+      [
+       553.84,
+       98.75,
+       4
+      ],
+      [
+       652.59,
+       69.92,
+       4
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": 727,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill glass-capsule-track site-strip",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "underline@900": {
+     "overflow": false,
+     "trackW": 855,
+     "clientW": 855,
+     "scrollW": 855,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       0,
+       113.06,
+       0
+      ],
+      [
+       117.06,
+       93.23,
+       0
+      ],
+      [
+       214.3,
+       108.22,
+       0
+      ],
+      [
+       326.52,
+       91.75,
+       0
+      ],
+      [
+       422.27,
+       125.31,
+       0
+      ],
+      [
+       551.58,
+       101.97,
+       0
+      ],
+      [
+       657.55,
+       114.3,
+       0
+      ],
+      [
+       775.84,
+       79.16,
+       0
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": null,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--underline",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "underline@320": {
+     "overflow": true,
+     "trackW": 320,
+     "clientW": 320,
+     "scrollW": 855,
+     "scrollLeft": 6,
+     "offsets": [
+      [
+       0,
+       113.06,
+       0
+      ],
+      [
+       117.06,
+       93.23,
+       0
+      ],
+      [
+       214.3,
+       108.22,
+       0
+      ],
+      [
+       326.52,
+       91.75,
+       0
+      ],
+      [
+       422.27,
+       125.31,
+       0
+      ],
+      [
+       551.58,
+       101.97,
+       0
+      ],
+      [
+       657.55,
+       114.3,
+       0
+      ],
+      [
+       775.84,
+       79.16,
+       0
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": null,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--underline",
+      "tabs": 8
+     },
+     "port": true,
+     "trackMask": "none"
+    },
+    "vertical@320": {
+     "overflow": false,
+     "trackW": 116.109375,
+     "clientW": 116,
+     "scrollW": 116,
+     "scrollLeft": 0,
+     "offsets": [
+      [
+       4,
+       108.11,
+       4
+      ],
+      [
+       4,
+       108.11,
+       48
+      ],
+      [
+       4,
+       108.11,
+       92
+      ],
+      [
+       4,
+       108.11,
+       136
+      ],
+      [
+       4,
+       108.11,
+       180
+      ]
+     ],
+     "indicatorOnTab": 0,
+     "siteScrollW": null,
+     "roleHolder": {
+      "cls": "segmented-tabs segmented-tabs--pill segmented-tabs--vertical glass-capsule-track",
+      "tabs": 5
+     },
+     "port": true,
+     "trackMask": "none"
+    }
+   }
+  },
+  "paint": {
+   "light-fine": {
+    "start": {
+     "max": 624,
+     "rect": {
+      "x": 457.484375,
+      "y": 144,
+      "w": 320,
+      "h": 40.609375
+     },
+     "clientLeft": 0,
+     "clientTop": 0,
+     "pad": 4,
+     "scrollLeft": 0,
+     "ends": {
+      "start": false,
+      "end": true
+     },
+     "ramps": {
+      "start": "0px",
+      "end": "16px"
+     },
+     "portMask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 0px, rgb(0, 0, 0) calc(100% - 16px), rgba(0, 0, 0, 0) 100%)",
+     "trackMask": "none",
+     "px": {
+      "startBand": 0,
+      "endBand": 178,
+      "middle": 0,
+      "trackTopStart": 0,
+      "trackTopEnd": 0,
+      "trackBottomStart": 0,
+      "trackBottomEnd": 0
+     }
+    },
+    "mid": {
+     "max": 624,
+     "rect": {
+      "x": 457.484375,
+      "y": 144,
+      "w": 320,
+      "h": 40.609375
+     },
+     "clientLeft": 0,
+     "clientTop": 0,
+     "pad": 4,
+     "scrollLeft": 312,
+     "ends": {
+      "start": true,
+      "end": true
+     },
+     "ramps": {
+      "start": "16px",
+      "end": "16px"
+     },
+     "portMask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 16px, rgb(0, 0, 0) calc(100% - 16px), rgba(0, 0, 0, 0) 100%)",
+     "trackMask": "none",
+     "px": {
+      "startBand": 181,
+      "endBand": 167,
+      "middle": 0,
+      "trackTopStart": 0,
+      "trackTopEnd": 0,
+      "trackBottomStart": 0,
+      "trackBottomEnd": 0
+     }
+    },
+    "end": {
+     "max": 624,
+     "rect": {
+      "x": 457.484375,
+      "y": 144,
+      "w": 320,
+      "h": 40.609375
+     },
+     "clientLeft": 0,
+     "clientTop": 0,
+     "pad": 4,
+     "scrollLeft": 624,
+     "ends": {
+      "start": true,
+      "end": false
+     },
+     "ramps": {
+      "start": "16px",
+      "end": "0px"
+     },
+     "portMask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 16px, rgb(0, 0, 0) 100%, rgba(0, 0, 0, 0) 100%)",
+     "trackMask": "none",
+     "px": {
+      "startBand": 181,
+      "endBand": 0,
+      "middle": 0,
+      "trackTopStart": 0,
+      "trackTopEnd": 0,
+      "trackBottomStart": 0,
+      "trackBottomEnd": 0
+     }
+    }
+   },
+   "light-coarse": {
+    "start": {
+     "max": 624,
+     "rect": {
+      "x": 457.484375,
+      "y": 144,
+      "w": 320,
+      "h": 52
+     },
+     "clientLeft": 0,
+     "clientTop": 0,
+     "pad": 4,
+     "scrollLeft": 0,
+     "ends": {
+      "start": false,
+      "end": true
+     },
+     "ramps": {
+      "start": "0px",
+      "end": "16px"
+     },
+     "portMask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 0px, rgb(0, 0, 0) calc(100% - 16px), rgba(0, 0, 0, 0) 100%)",
+     "trackMask": "none",
+     "px": {
+      "startBand": 0,
+      "endBand": 178,
+      "middle": 0,
+      "trackTopStart": 0,
+      "trackTopEnd": 0,
+      "trackBottomStart": 0,
+      "trackBottomEnd": 0
+     }
+    },
+    "mid": {
+     "max": 624,
+     "rect": {
+      "x": 457.484375,
+      "y": 144,
+      "w": 320,
+      "h": 52
+     },
+     "clientLeft": 0,
+     "clientTop": 0,
+     "pad": 4,
+     "scrollLeft": 312,
+     "ends": {
+      "start": true,
+      "end": true
+     },
+     "ramps": {
+      "start": "16px",
+      "end": "16px"
+     },
+     "portMask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 16px, rgb(0, 0, 0) calc(100% - 16px), rgba(0, 0, 0, 0) 100%)",
+     "trackMask": "none",
+     "px": {
+      "startBand": 181,
+      "endBand": 167,
+      "middle": 0,
+      "trackTopStart": 0,
+      "trackTopEnd": 0,
+      "trackBottomStart": 0,
+      "trackBottomEnd": 0
+     }
+    },
+    "end": {
+     "max": 624,
+     "rect": {
+      "x": 457.484375,
+      "y": 144,
+      "w": 320,
+      "h": 52
+     },
+     "clientLeft": 0,
+     "clientTop": 0,
+     "pad": 4,
+     "scrollLeft": 624,
+     "ends": {
+      "start": true,
+      "end": false
+     },
+     "ramps": {
+      "start": "16px",
+      "end": "0px"
+     },
+     "portMask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 16px, rgb(0, 0, 0) 100%, rgba(0, 0, 0, 0) 100%)",
+     "trackMask": "none",
+     "px": {
+      "startBand": 181,
+      "endBand": 0,
+      "middle": 0,
+      "trackTopStart": 0,
+      "trackTopEnd": 0,
+      "trackBottomStart": 0,
+      "trackBottomEnd": 0
+     }
+    }
+   },
+   "dark-fine": {
+    "start": {
+     "max": 624,
+     "rect": {
+      "x": 457.484375,
+      "y": 144,
+      "w": 320,
+      "h": 40.609375
+     },
+     "clientLeft": 0,
+     "clientTop": 0,
+     "pad": 4,
+     "scrollLeft": 0,
+     "ends": {
+      "start": false,
+      "end": true
+     },
+     "ramps": {
+      "start": "0px",
+      "end": "16px"
+     },
+     "portMask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 0px, rgb(0, 0, 0) calc(100% - 16px), rgba(0, 0, 0, 0) 100%)",
+     "trackMask": "none",
+     "px": {
+      "startBand": 0,
+      "endBand": 218,
+      "middle": 0,
+      "trackTopStart": 0,
+      "trackTopEnd": 0,
+      "trackBottomStart": 0,
+      "trackBottomEnd": 0
+     }
+    },
+    "mid": {
+     "max": 624,
+     "rect": {
+      "x": 457.484375,
+      "y": 144,
+      "w": 320,
+      "h": 40.609375
+     },
+     "clientLeft": 0,
+     "clientTop": 0,
+     "pad": 4,
+     "scrollLeft": 312,
+     "ends": {
+      "start": true,
+      "end": true
+     },
+     "ramps": {
+      "start": "16px",
+      "end": "16px"
+     },
+     "portMask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 16px, rgb(0, 0, 0) calc(100% - 16px), rgba(0, 0, 0, 0) 100%)",
+     "trackMask": "none",
+     "px": {
+      "startBand": 150,
+      "endBand": 204,
+      "middle": 0,
+      "trackTopStart": 0,
+      "trackTopEnd": 0,
+      "trackBottomStart": 0,
+      "trackBottomEnd": 0
+     }
+    },
+    "end": {
+     "max": 624,
+     "rect": {
+      "x": 457.484375,
+      "y": 144,
+      "w": 320,
+      "h": 40.609375
+     },
+     "clientLeft": 0,
+     "clientTop": 0,
+     "pad": 4,
+     "scrollLeft": 624,
+     "ends": {
+      "start": true,
+      "end": false
+     },
+     "ramps": {
+      "start": "16px",
+      "end": "0px"
+     },
+     "portMask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 16px, rgb(0, 0, 0) 100%, rgba(0, 0, 0, 0) 100%)",
+     "trackMask": "none",
+     "px": {
+      "startBand": 224,
+      "endBand": 0,
+      "middle": 0,
+      "trackTopStart": 0,
+      "trackTopEnd": 0,
+      "trackBottomStart": 0,
+      "trackBottomEnd": 0
+     }
+    }
+   },
+   "dark-coarse": {
+    "start": {
+     "max": 624,
+     "rect": {
+      "x": 457.484375,
+      "y": 144,
+      "w": 320,
+      "h": 52
+     },
+     "clientLeft": 0,
+     "clientTop": 0,
+     "pad": 4,
+     "scrollLeft": 0,
+     "ends": {
+      "start": false,
+      "end": true
+     },
+     "ramps": {
+      "start": "0px",
+      "end": "16px"
+     },
+     "portMask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 0px, rgb(0, 0, 0) calc(100% - 16px), rgba(0, 0, 0, 0) 100%)",
+     "trackMask": "none",
+     "px": {
+      "startBand": 0,
+      "endBand": 218,
+      "middle": 0,
+      "trackTopStart": 0,
+      "trackTopEnd": 0,
+      "trackBottomStart": 0,
+      "trackBottomEnd": 0
+     }
+    },
+    "mid": {
+     "max": 624,
+     "rect": {
+      "x": 457.484375,
+      "y": 144,
+      "w": 320,
+      "h": 52
+     },
+     "clientLeft": 0,
+     "clientTop": 0,
+     "pad": 4,
+     "scrollLeft": 312,
+     "ends": {
+      "start": true,
+      "end": true
+     },
+     "ramps": {
+      "start": "16px",
+      "end": "16px"
+     },
+     "portMask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 16px, rgb(0, 0, 0) calc(100% - 16px), rgba(0, 0, 0, 0) 100%)",
+     "trackMask": "none",
+     "px": {
+      "startBand": 150,
+      "endBand": 204,
+      "middle": 0,
+      "trackTopStart": 0,
+      "trackTopEnd": 0,
+      "trackBottomStart": 0,
+      "trackBottomEnd": 0
+     }
+    },
+    "end": {
+     "max": 624,
+     "rect": {
+      "x": 457.484375,
+      "y": 144,
+      "w": 320,
+      "h": 52
+     },
+     "clientLeft": 0,
+     "clientTop": 0,
+     "pad": 4,
+     "scrollLeft": 624,
+     "ends": {
+      "start": true,
+      "end": false
+     },
+     "ramps": {
+      "start": "16px",
+      "end": "0px"
+     },
+     "portMask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 16px, rgb(0, 0, 0) 100%, rgba(0, 0, 0, 0) 100%)",
+     "trackMask": "none",
+     "px": {
+      "startBand": 223,
+      "endBand": 0,
+      "middle": 0,
+      "trackTopStart": 0,
+      "trackTopEnd": 0,
+      "trackBottomStart": 0,
+      "trackBottomEnd": 0
+     }
+    }
+   }
+  },
+  "follow": {
+   "light-fine": {
+    "scrolledBy": 60,
+    "before": 0,
+    "after": 0
+   },
+   "light-coarse": {
+    "scrolledBy": 60,
+    "before": 0,
+    "after": 0
+   },
+   "dark-fine": {
+    "scrolledBy": 60,
+    "before": 0,
+    "after": 0
+   },
+   "dark-coarse": {
+    "scrolledBy": 60,
+    "before": 0,
+    "after": 0
+   }
+  },
+  "prm": {
+   "light": {
+    "mid": {
+     "max": 624,
+     "rect": {
+      "x": 457.484375,
+      "y": 144,
+      "w": 320,
+      "h": 40.609375
+     },
+     "clientLeft": 0,
+     "clientTop": 0,
+     "pad": 4,
+     "scrollLeft": 312,
+     "ends": {
+      "start": true,
+      "end": true
+     },
+     "ramps": {
+      "start": "16px",
+      "end": "16px"
+     },
+     "portMask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 16px, rgb(0, 0, 0) calc(100% - 16px), rgba(0, 0, 0, 0) 100%)",
+     "trackMask": "none",
+     "px": {
+      "startBand": 181,
+      "endBand": 167,
+      "middle": 0,
+      "trackTopStart": 0,
+      "trackTopEnd": 0,
+      "trackBottomStart": 0,
+      "trackBottomEnd": 0
+     }
+    }
+   },
+   "dark": {
+    "mid": {
+     "max": 624,
+     "rect": {
+      "x": 457.484375,
+      "y": 144,
+      "w": 320,
+      "h": 40.609375
+     },
+     "clientLeft": 0,
+     "clientTop": 0,
+     "pad": 4,
+     "scrollLeft": 312,
+     "ends": {
+      "start": true,
+      "end": true
+     },
+     "ramps": {
+      "start": "16px",
+      "end": "16px"
+     },
+     "portMask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 16px, rgb(0, 0, 0) calc(100% - 16px), rgba(0, 0, 0, 0) 100%)",
+     "trackMask": "none",
+     "px": {
+      "startBand": 150,
+      "endBand": 204,
+      "middle": 0,
+      "trackTopStart": 0,
+      "trackTopEnd": 0,
+      "trackBottomStart": 0,
+      "trackBottomEnd": 0
+     }
+    }
+   }
+  },
+  "tween": {
+   "light-motion": {
+    "port": true,
+    "full": 16,
+    "endRisingFrames": 14,
+    "startFallingFrames": 14,
+    "frames": [
+     [
+      0,
+      16,
+      0
+     ],
+     [
+      8,
+      16,
+      0
+     ],
+     [
+      18,
+      15.753,
+      0.246979
+     ],
+     [
+      26,
+      15.013,
+      0.98695
+     ],
+     [
+      34,
+      13.5,
+      2.5
+     ],
+     [
+      38,
+      12.1505,
+      3.84952
+     ],
+     [
+      47,
+      9.28798,
+      6.71202
+     ],
+     [
+      54,
+      6.8347,
+      9.1653
+     ],
+     [
+      63,
+      4.66787,
+      11.3321
+     ],
+     [
+      67,
+      3.81541,
+      12.1846
+     ],
+     [
+      75,
+      2.58872,
+      13.4113
+     ],
+     [
+      83,
+      1.74484,
+      14.2552
+     ],
+     [
+      92,
+      1.03364,
+      14.9664
+     ],
+     [
+      100,
+      0.565652,
+      15.4343
+     ],
+     [
+      106,
+      0.340331,
+      15.6597
+     ],
+     [
+      114,
+      0.138227,
+      15.8618
+     ],
+     [
+      122,
+      0.0247185,
+      15.9753
+     ],
+     [
+      129,
+      0,
+      16
+     ],
+     [
+      141,
+      0,
+      16
+     ],
+     [
+      149,
+      0,
+      16
+     ],
+     [
+      159,
+      0,
+      16
+     ],
+     [
+      168,
+      0,
+      16
+     ],
+     [
+      178,
+      0,
+      16
+     ],
+     [
+      182,
+      0,
+      16
+     ],
+     [
+      191,
+      0,
+      16
+     ],
+     [
+      198,
+      0,
+      16
+     ],
+     [
+      207,
+      0,
+      16
+     ],
+     [
+      216,
+      0,
+      16
+     ],
+     [
+      226,
+      0,
+      16
+     ],
+     [
+      236,
+      0,
+      16
+     ],
+     [
+      243,
+      0,
+      16
+     ],
+     [
+      249,
+      0,
+      16
+     ],
+     [
+      258,
+      0,
+      16
+     ],
+     [
+      266,
+      0,
+      16
+     ],
+     [
+      272,
+      0,
+      16
+     ],
+     [
+      278,
+      0,
+      16
+     ],
+     [
+      287,
+      0,
+      16
+     ],
+     [
+      294,
+      0,
+      16
+     ],
+     [
+      301,
+      0,
+      16
+     ],
+     [
+      309,
+      0,
+      16
+     ],
+     [
+      317,
+      0,
+      16
+     ],
+     [
+      324,
+      0,
+      16
+     ],
+     [
+      333,
+      0,
+      16
+     ],
+     [
+      340,
+      0,
+      16
+     ],
+     [
+      350,
+      0,
+      16
+     ],
+     [
+      359,
+      0,
+      16
+     ],
+     [
+      367,
+      0,
+      16
+     ],
+     [
+      375,
+      0,
+      16
+     ],
+     [
+      384,
+      0,
+      16
+     ],
+     [
+      392,
+      0,
+      16
+     ],
+     [
+      401,
+      0,
+      16
+     ],
+     [
+      409,
+      0,
+      16
+     ],
+     [
+      415,
+      0,
+      16
+     ],
+     [
+      425,
+      0,
+      16
+     ],
+     [
+      432,
+      0,
+      16
+     ],
+     [
+      440,
+      0,
+      16
+     ],
+     [
+      445,
+      0,
+      16
+     ],
+     [
+      454,
+      0,
+      16
+     ],
+     [
+      460,
+      0,
+      16
+     ],
+     [
+      469,
+      0,
+      16
+     ],
+     [
+      478,
+      0,
+      16
+     ],
+     [
+      487,
+      0,
+      16
+     ],
+     [
+      496,
+      0,
+      16
+     ],
+     [
+      504,
+      0,
+      16
+     ]
+    ]
+   },
+   "light-reduced": {
+    "port": true,
+    "full": 16,
+    "endRisingFrames": 14,
+    "startFallingFrames": 14,
+    "frames": [
+     [
+      0,
+      16,
+      0
+     ],
+     [
+      8,
+      16,
+      0
+     ],
+     [
+      16,
+      15.8388,
+      0.161245
+     ],
+     [
+      25,
+      15.013,
+      0.98695
+     ],
+     [
+      33,
+      13.5,
+      2.5
+     ],
+     [
+      40,
+      11.4132,
+      4.58684
+     ],
+     [
+      50,
+      7.80169,
+      8.19831
+     ],
+     [
+      53,
+      6.95385,
+      9.04615
+     ],
+     [
+      60,
+      4.97232,
+      11.0277
+     ],
+     [
+      69,
+      3.26772,
+      12.7323
+     ],
+     [
+      78,
+      2.15742,
+      13.8426
+     ],
+     [
+      79,
+      2.05882,
+      13.9412
+     ],
+     [
+      87,
+      1.3293,
+      14.6707
+     ],
+     [
+      96,
+      0.736764,
+      15.2632
+     ],
+     [
+      105,
+      0.350342,
+      15.6497
+     ],
+     [
+      114,
+      0.121024,
+      15.879
+     ],
+     [
+      119,
+      0.0421146,
+      15.9579
+     ],
+     [
+      127,
+      0.000145138,
+      15.9999
+     ],
+     [
+      135,
+      0,
+      16
+     ],
+     [
+      143,
+      0,
+      16
+     ],
+     [
+      153,
+      0,
+      16
+     ],
+     [
+      158,
+      0,
+      16
+     ],
+     [
+      165,
+      0,
+      16
+     ],
+     [
+      173,
+      0,
+      16
+     ],
+     [
+      181,
+      0,
+      16
+     ],
+     [
+      190,
+      0,
+      16
+     ],
+     [
+      195,
+      0,
+      16
+     ],
+     [
+      202,
+      0,
+      16
+     ],
+     [
+      211,
+      0,
+      16
+     ],
+     [
+      219,
+      0,
+      16
+     ],
+     [
+      224,
+      0,
+      16
+     ],
+     [
+      231,
+      0,
+      16
+     ],
+     [
+      240,
+      0,
+      16
+     ],
+     [
+      246,
+      0,
+      16
+     ],
+     [
+      256,
+      0,
+      16
+     ],
+     [
+      263,
+      0,
+      16
+     ],
+     [
+      269,
+      0,
+      16
+     ],
+     [
+      278,
+      0,
+      16
+     ],
+     [
+      286,
+      0,
+      16
+     ],
+     [
+      290,
+      0,
+      16
+     ],
+     [
+      299,
+      0,
+      16
+     ],
+     [
+      306,
+      0,
+      16
+     ],
+     [
+      315,
+      0,
+      16
+     ],
+     [
+      322,
+      0,
+      16
+     ],
+     [
+      331,
+      0,
+      16
+     ],
+     [
+      339,
+      0,
+      16
+     ],
+     [
+      347,
+      0,
+      16
+     ],
+     [
+      357,
+      0,
+      16
+     ],
+     [
+      361,
+      0,
+      16
+     ],
+     [
+      370,
+      0,
+      16
+     ],
+     [
+      378,
+      0,
+      16
+     ],
+     [
+      386,
+      0,
+      16
+     ],
+     [
+      391,
+      0,
+      16
+     ],
+     [
+      398,
+      0,
+      16
+     ],
+     [
+      407,
+      0,
+      16
+     ],
+     [
+      415,
+      0,
+      16
+     ],
+     [
+      423,
+      0,
+      16
+     ],
+     [
+      429,
+      0,
+      16
+     ],
+     [
+      437,
+      0,
+      16
+     ],
+     [
+      444,
+      0,
+      16
+     ],
+     [
+      453,
+      0,
+      16
+     ],
+     [
+      458,
+      0,
+      16
+     ],
+     [
+      465,
+      0,
+      16
+     ],
+     [
+      472,
+      0,
+      16
+     ],
+     [
+      482,
+      0,
+      16
+     ],
+     [
+      490,
+      0,
+      16
+     ],
+     [
+      495,
+      0,
+      16
+     ],
+     [
+      503,
+      0,
+      16
+     ]
+    ]
+   },
+   "dark-motion": {
+    "port": true,
+    "full": 16,
+    "endRisingFrames": 14,
+    "startFallingFrames": 14,
+    "frames": [
+     [
+      0,
+      16,
+      0
+     ],
+     [
+      12,
+      16,
+      0
+     ],
+     [
+      22,
+      15.7237,
+      0.276303
+     ],
+     [
+      30,
+      14.8728,
+      1.12724
+     ],
+     [
+      38,
+      13.1613,
+      2.83869
+     ],
+     [
+      48,
+      9.97743,
+      6.02257
+     ],
+     [
+      50,
+      9.39614,
+      6.60386
+     ],
+     [
+      60,
+      6.18248,
+      9.81752
+     ],
+     [
+      68,
+      4.14603,
+      11.854
+     ],
+     [
+      78,
+      2.69315,
+      13.3069
+     ],
+     [
+      87,
+      1.6424,
+      14.3576
+     ],
+     [
+      92,
+      1.20055,
+      14.7994
+     ],
+     [
+      101,
+      0.674892,
+      15.3251
+     ],
+     [
+      108,
+      0.37437,
+      15.6256
+     ],
+     [
+      114,
+      0.207393,
+      15.7926
+     ],
+     [
+      121,
+      0.0725548,
+      15.9274
+     ],
+     [
+      129,
+      0.00461965,
+      15.9954
+     ],
+     [
+      136,
+      0,
+      16
+     ],
+     [
+      144,
+      0,
+      16
+     ],
+     [
+      154,
+      0,
+      16
+     ],
+     [
+      163,
+      0,
+      16
+     ],
+     [
+      167,
+      0,
+      16
+     ],
+     [
+      176,
+      0,
+      16
+     ],
+     [
+      182,
+      0,
+      16
+     ],
+     [
+      191,
+      0,
+      16
+     ],
+     [
+      196,
+      0,
+      16
+     ],
+     [
+      204,
+      0,
+      16
+     ],
+     [
+      210,
+      0,
+      16
+     ],
+     [
+      219,
+      0,
+      16
+     ],
+     [
+      228,
+      0,
+      16
+     ],
+     [
+      232,
+      0,
+      16
+     ],
+     [
+      241,
+      0,
+      16
+     ],
+     [
+      248,
+      0,
+      16
+     ],
+     [
+      257,
+      0,
+      16
+     ],
+     [
+      261,
+      0,
+      16
+     ],
+     [
+      271,
+      0,
+      16
+     ],
+     [
+      277,
+      0,
+      16
+     ],
+     [
+      287,
+      0,
+      16
+     ],
+     [
+      293,
+      0,
+      16
+     ],
+     [
+      301,
+      0,
+      16
+     ],
+     [
+      307,
+      0,
+      16
+     ],
+     [
+      316,
+      0,
+      16
+     ],
+     [
+      324,
+      0,
+      16
+     ],
+     [
+      329,
+      0,
+      16
+     ],
+     [
+      337,
+      0,
+      16
+     ],
+     [
+      345,
+      0,
+      16
+     ],
+     [
+      353,
+      0,
+      16
+     ],
+     [
+      360,
+      0,
+      16
+     ],
+     [
+      369,
+      0,
+      16
+     ],
+     [
+      377,
+      0,
+      16
+     ],
+     [
+      385,
+      0,
+      16
+     ],
+     [
+      395,
+      0,
+      16
+     ],
+     [
+      400,
+      0,
+      16
+     ],
+     [
+      406,
+      0,
+      16
+     ],
+     [
+      416,
+      0,
+      16
+     ],
+     [
+      423,
+      0,
+      16
+     ],
+     [
+      429,
+      0,
+      16
+     ],
+     [
+      436,
+      0,
+      16
+     ],
+     [
+      443,
+      0,
+      16
+     ],
+     [
+      453,
+      0,
+      16
+     ],
+     [
+      461,
+      0,
+      16
+     ],
+     [
+      467,
+      0,
+      16
+     ],
+     [
+      475,
+      0,
+      16
+     ],
+     [
+      481,
+      0,
+      16
+     ],
+     [
+      491,
+      0,
+      16
+     ],
+     [
+      496,
+      0,
+      16
+     ],
+     [
+      503,
+      0,
+      16
+     ]
+    ]
+   },
+   "dark-reduced": {
+    "port": true,
+    "full": 16,
+    "endRisingFrames": 15,
+    "startFallingFrames": 15,
+    "frames": [
+     [
+      0,
+      16,
+      0
+     ],
+     [
+      12,
+      16,
+      0
+     ],
+     [
+      22,
+      15.8388,
+      0.161245
+     ],
+     [
+      24,
+      15.5706,
+      0.429431
+     ],
+     [
+      32,
+      14.7038,
+      1.29625
+     ],
+     [
+      40,
+      12.8246,
+      3.17539
+     ],
+     [
+      44,
+      11.4823,
+      4.51765
+     ],
+     [
+      52,
+      8.64901,
+      7.35099
+     ],
+     [
+      60,
+      6.18248,
+      9.81752
+     ],
+     [
+      68,
+      4.2228,
+      11.7772
+     ],
+     [
+      78,
+      2.73316,
+      13.2668
+     ],
+     [
+      86,
+      1.76395,
+      14.2361
+     ],
+     [
+      90,
+      1.38499,
+      14.615
+     ],
+     [
+      99,
+      0.824718,
+      15.1753
+     ],
+     [
+      104,
+      0.539099,
+      15.4609
+     ],
+     [
+      112,
+      0.266262,
+      15.7337
+     ],
+     [
+      117,
+      0.144243,
+      15.8558
+     ],
+     [
+      124,
+      0.0341998,
+      15.9658
+     ],
+     [
+      132,
+      0,
+      16
+     ],
+     [
+      141,
+      0,
+      16
+     ],
+     [
+      149,
+      0,
+      16
+     ],
+     [
+      160,
+      0,
+      16
+     ],
+     [
+      164,
+      0,
+      16
+     ],
+     [
+      172,
+      0,
+      16
+     ],
+     [
+      180,
+      0,
+      16
+     ],
+     [
+      188,
+      0,
+      16
+     ],
+     [
+      193,
+      0,
+      16
+     ],
+     [
+      201,
+      0,
+      16
+     ],
+     [
+      210,
+      0,
+      16
+     ],
+     [
+      217,
+      0,
+      16
+     ],
+     [
+      227,
+      0,
+      16
+     ],
+     [
+      231,
+      0,
+      16
+     ],
+     [
+      238,
+      0,
+      16
+     ],
+     [
+      248,
+      0,
+      16
+     ],
+     [
+      254,
+      0,
+      16
+     ],
+     [
+      259,
+      0,
+      16
+     ],
+     [
+      268,
+      0,
+      16
+     ],
+     [
+      276,
+      0,
+      16
+     ],
+     [
+      283,
+      0,
+      16
+     ],
+     [
+      293,
+      0,
+      16
+     ],
+     [
+      300,
+      0,
+      16
+     ],
+     [
+      308,
+      0,
+      16
+     ],
+     [
+      316,
+      0,
+      16
+     ],
+     [
+      327,
+      0,
+      16
+     ],
+     [
+      331,
+      0,
+      16
+     ],
+     [
+      340,
+      0,
+      16
+     ],
+     [
+      346,
+      0,
+      16
+     ],
+     [
+      356,
+      0,
+      16
+     ],
+     [
+      360,
+      0,
+      16
+     ],
+     [
+      368,
+      0,
+      16
+     ],
+     [
+      375,
+      0,
+      16
+     ],
+     [
+      385,
+      0,
+      16
+     ],
+     [
+      392,
+      0,
+      16
+     ],
+     [
+      397,
+      0,
+      16
+     ],
+     [
+      406,
+      0,
+      16
+     ],
+     [
+      414,
+      0,
+      16
+     ],
+     [
+      422,
+      0,
+      16
+     ],
+     [
+      427,
+      0,
+      16
+     ],
+     [
+      435,
+      0,
+      16
+     ],
+     [
+      443,
+      0,
+      16
+     ],
+     [
+      450,
+      0,
+      16
+     ],
+     [
+      460,
+      0,
+      16
+     ],
+     [
+      464,
+      0,
+      16
+     ],
+     [
+      473,
+      0,
+      16
+     ],
+     [
+      481,
+      0,
+      16
+     ],
+     [
+      488,
+      0,
+      16
+     ],
+     [
+      494,
+      0,
+      16
+     ],
+     [
+      500,
+      0,
+      16
+     ]
+    ]
+   }
+  },
+  "drag": {
+   "light": {
+    "260": {
+     "grabbable": true,
+     "ind": [
+      599.9765625,
+      165.3046875
+     ],
+     "target": [
+      0,
+      510.3515625
+     ],
+     "overflow": true,
+     "model": "t0",
+     "want": "t0"
+    },
+    "900": {
+     "grabbable": true,
+     "ind": [
+      436.1640625,
+      165.3046875
+     ],
+     "target": [
+      0,
+      328.0546875
+     ],
+     "overflow": false,
+     "model": "t0",
+     "want": "t0"
+    }
+   },
+   "dark": {
+    "260": {
+     "grabbable": true,
+     "ind": [
+      599.9765625,
+      165.3046875
+     ],
+     "target": [
+      0,
+      510.3515625
+     ],
+     "overflow": true,
+     "model": "t0",
+     "want": "t0"
+    },
+    "900": {
+     "grabbable": true,
+     "ind": [
+      436.1640625,
+      165.3046875
+     ],
+     "target": [
+      0,
+      328.0546875
+     ],
+     "overflow": false,
+     "model": "t0",
+     "want": "t0"
+    }
+   }
+  },
+  "rail": {
+   "light": {
+    "rail": true,
+    "steps": [
+     {
+      "start": false,
+      "end": true,
+      "model": "c0",
+      "flips": {
+       "start": 0,
+       "end": 1
+      },
+      "overflow": true,
+      "scrollLeft": 0,
+      "max": 1116,
+      "earlier": false,
+      "later": true,
+      "laterTab": "-1",
+      "cardLeft": [
+       4,
+       132,
+       260,
+       388,
+       516,
+       644,
+       772,
+       900,
+       1028,
+       1156,
+       1284,
+       1412
+      ]
+     },
+     {
+      "start": true,
+      "end": true,
+      "model": "c0",
+      "flips": {
+       "start": 1,
+       "end": 0
+      },
+      "overflow": true,
+      "scrollLeft": 384,
+      "max": 1116,
+      "earlier": true,
+      "later": true,
+      "laterTab": "-1",
+      "cardLeft": [
+       4,
+       132,
+       260,
+       388,
+       516,
+       644,
+       772,
+       900,
+       1028,
+       1156,
+       1284,
+       1412
+      ]
+     },
+     {
+      "start": true,
+      "end": true,
+      "model": "c0",
+      "flips": {
+       "start": 1,
+       "end": 0
+      },
+      "overflow": true,
+      "scrollLeft": 768,
+      "max": 1116,
+      "earlier": true,
+      "later": true,
+      "laterTab": "-1",
+      "cardLeft": [
+       4,
+       132,
+       260,
+       388,
+       516,
+       644,
+       772,
+       900,
+       1028,
+       1156,
+       1284,
+       1412
+      ]
+     },
+     {
+      "start": true,
+      "end": false,
+      "model": "c0",
+      "flips": {
+       "start": 1,
+       "end": 1
+      },
+      "overflow": true,
+      "scrollLeft": 1116,
+      "max": 1116,
+      "earlier": true,
+      "later": false,
+      "laterTab": null,
+      "cardLeft": [
+       4,
+       132,
+       260,
+       388,
+       516,
+       644,
+       772,
+       900,
+       1028,
+       1156,
+       1284,
+       1412
+      ]
+     }
+    ],
+    "keysReached": 12,
+    "railListeners": [
+     "keydown"
+    ]
+   },
+   "dark": {
+    "rail": true,
+    "steps": [
+     {
+      "start": false,
+      "end": true,
+      "model": "c0",
+      "flips": {
+       "start": 0,
+       "end": 1
+      },
+      "overflow": true,
+      "scrollLeft": 0,
+      "max": 1116,
+      "earlier": false,
+      "later": true,
+      "laterTab": "-1",
+      "cardLeft": [
+       4,
+       132,
+       260,
+       388,
+       516,
+       644,
+       772,
+       900,
+       1028,
+       1156,
+       1284,
+       1412
+      ]
+     },
+     {
+      "start": true,
+      "end": true,
+      "model": "c0",
+      "flips": {
+       "start": 1,
+       "end": 0
+      },
+      "overflow": true,
+      "scrollLeft": 384,
+      "max": 1116,
+      "earlier": true,
+      "later": true,
+      "laterTab": "-1",
+      "cardLeft": [
+       4,
+       132,
+       260,
+       388,
+       516,
+       644,
+       772,
+       900,
+       1028,
+       1156,
+       1284,
+       1412
+      ]
+     },
+     {
+      "start": true,
+      "end": true,
+      "model": "c0",
+      "flips": {
+       "start": 1,
+       "end": 0
+      },
+      "overflow": true,
+      "scrollLeft": 768,
+      "max": 1116,
+      "earlier": true,
+      "later": true,
+      "laterTab": "-1",
+      "cardLeft": [
+       4,
+       132,
+       260,
+       388,
+       516,
+       644,
+       772,
+       900,
+       1028,
+       1156,
+       1284,
+       1412
+      ]
+     },
+     {
+      "start": true,
+      "end": false,
+      "model": "c0",
+      "flips": {
+       "start": 1,
+       "end": 1
+      },
+      "overflow": true,
+      "scrollLeft": 1116,
+      "max": 1116,
+      "earlier": true,
+      "later": false,
+      "laterTab": null,
+      "cardLeft": [
+       4,
+       132,
+       260,
+       388,
+       516,
+       644,
+       772,
+       900,
+       1028,
+       1156,
+       1284,
+       1412
+      ]
+     }
+    ],
+    "keysReached": 12,
+    "railListeners": [
+     "keydown"
+    ]
+   }
+  }
+ }
+}
