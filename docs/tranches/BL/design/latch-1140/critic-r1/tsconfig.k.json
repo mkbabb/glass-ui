@@ -1,0 +1,12 @@
+{
+    "extends": "../trees/k/tsconfig.json",
+    "compilerOptions": {
+        "paths": {
+            "@glass/*": ["../trees/k/src/*"],
+            "@mkbabb/keyframes.js": ["../pkgs/node_modules/@mkbabb/keyframes.js/dist/keyframes.d.ts"],
+            "@mkbabb/value.js/*": ["../pkgs/node_modules/@mkbabb/value.js/dist/subpaths/*.d.ts"]
+        }
+    },
+    "include": ["../trees/k/src/", "../trees/k/demo/"],
+    "exclude": ["../trees/k/demo/__latch/"]
+}

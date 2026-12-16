@@ -1,0 +1,154 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/latch-1140/trees/t
+
+ ❯ tests/public-surface.spec.ts (112 tests | 7 failed) 1051ms
+     × G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster 3ms
+     × has a built dist/ to accept 0ms
+     × ships exactly the style closure, the chunk sheets and the two generated members 0ms
+     × rejects packed CSS drift against the built artifact 0ms
+     × walks every shipped sheet from an export or a published chunk (U/B7b X3) 0ms
+     × keeps side-effect stylesheet imports out of the declarations 0ms
+     × keeps raw code-bearing sources out of the built artifact 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 package falsifiers > G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster
+AssertionError: dist/ is absent — run `npm run build` first: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1026:83
+    1024|     // here), so what it measures is exactly what `npm run verify:pack…
+    1025|     it("G-NO-ORPHAN-EXPORT: the committed .published-roster equals the…
+    1026|         expect(existsSync("dist"), "dist/ is absent — run `npm run bui…
+       |                                                                                   ^
+    1027|         const verifier = pathToFileURL(resolve("scripts/verify-export-…
+    1028|         const probe = `
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > has a built dist/ to accept
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1051:34
+    1049|
+    1050|     it("has a built dist/ to accept", () => {
+    1051|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1052|     });
+    1053|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > ships exactly the style closure, the chunk sheets and the two generated members
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1063:34
+    1061|
+    1062|     it("ships exactly the style closure, the chunk sheets and the two …
+    1063|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1064|         const closure = collectStyleClosure(process.cwd());
+    1065|         const sourceRoot = resolve(process.cwd(), "src");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > rejects packed CSS drift against the built artifact
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1092:34
+    1090|
+    1091|     it("rejects packed CSS drift against the built artifact", () => {
+    1092|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1093|         const verifier = pathToFileURL(resolve("scripts/verify-export-…
+    1094|         const probe = `
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > walks every shipped sheet from an export or a published chunk (U/B7b X3)
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1122:34
+    1120|
+    1121|     it("walks every shipped sheet from an export or a published chunk …
+    1122|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1123|         const verifier = pathToFileURL(resolve("scripts/verify-export-…
+    1124|         const probe = `
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps side-effect stylesheet imports out of the declarations
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1136:34
+    1134|     // rejects it (TS2882, no declarations for the side-effect import).
+    1135|     it("keeps side-effect stylesheet imports out of the declarations",…
+    1136|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1137|         const carriers = filesUnder("dist")
+    1138|             .filter((file) => /\.d\.(?:ts|mts|cts)$/.test(file))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps raw code-bearing sources out of the built artifact
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1144:34
+    1142|
+    1143|     it("keeps raw code-bearing sources out of the built artifact", () …
+    1144|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1145|         const files = filesUnder("dist");
+    1146|         expect(files.filter((file) => /\.vue$/.test(file))).toEqual([]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  7 failed | 139 passed (146)
+   Start at  05:46:31
+   Duration  3.16s (transform 1.63s, setup 107ms, import 2.13s, tests 1.08s, environment 315ms)
+
+rc=1

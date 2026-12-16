@@ -1,0 +1,36 @@
+diff --git a/src/composables/motion/scroll/useScrollLatch.ts b/src/composables/motion/scroll/useScrollLatch.ts
+index 82f596b..6066d15 100644
+--- a/src/composables/motion/scroll/useScrollLatch.ts
++++ b/src/composables/motion/scroll/useScrollLatch.ts
+@@ -320,8 +320,12 @@ class LatchRoot implements ScrollLatch {
+             };
+             for (const unit of units) {
+                 let next = latchNext(unit, signal, this.rules);
+-                // A unit that holds the focus stays in, and is in at its first reading.
+-                if (next?.state === "out" && entry.target.matches(":focus-within")) next = next.first ? { ...next, state: "in" } : null;
++                // A unit that holds the focus is in at its first reading, and comes in as soon
++                // as any of it shows; once wholly out it goes out like any other.
++                const focused = (): boolean => entry.target.matches(":focus-within");
++                if (next?.state === "out" && next.first && focused()) next = { ...next, state: "in" };
++                else if (!next && observer === "edge" && unit.state === "out" && signal.intersecting && focused())
++                    next = { state: "in", from: unit.from, first: false, room: 0 };
+                 if (!next) continue;
+                 unit.state = next.state;
+                 unit.from = next.from;
+diff --git a/src/styles/scroll-choreography.css b/src/styles/scroll-choreography.css
+index 6661a9c..f0ce2d1 100644
+--- a/src/styles/scroll-choreography.css
++++ b/src/styles/scroll-choreography.css
+@@ -201,7 +201,11 @@
+             opacity: 0;
+             pointer-events: none;
+         }
+-        [data-latch="out"] * {
++        [data-latch="out"] *,
++        [data-latch="out"]::before,
++        [data-latch="out"]::after,
++        [data-latch="out"] *::before,
++        [data-latch="out"] *::after {
+             pointer-events: inherit !important;
+         }
+     }

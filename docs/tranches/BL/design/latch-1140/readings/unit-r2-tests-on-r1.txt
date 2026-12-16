@@ -1,0 +1,148 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/latch-1140/trees/t
+
+ ❯ tests/composables/motion/latch-r2-on-r1.test.ts (30 tests | 5 failed) 44ms
+     × keeps it too when a jump lands it under the bar and across the line, by either observer 5ms
+     × gives the root back the options of a call still mounted when another call's scope ends 3ms
+     × keeps the options another call set when a call sets only some 1ms
+     × keeps a call's place when its options change, under a call made after it 1ms
+     × watches a unit under the root it belongs to when the call passes none 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/latch-r2-on-r1.test.ts > latchNext: from the top > keeps it too when a jump lands it under the bar and across the line, by either observer
+AssertionError: expected 'start' to be 'end' // Object.is equality
+
+Expected: "end"
+Received: "start"
+
+ ❯ tests/composables/motion/latch-r2-on-r1.test.ts:106:65
+    104|         // Its top 80 px down: under the bar's edge, above the 64 px l…
+    105|         expect(latchNext(outBelow, edge(80, 200), RULES)?.from).toBe("…
+    106|         expect(latchNext(outBelow, line(80, 200), RULES)?.from).toBe("…
+       |                                                                 ^
+    107|     });
+    108| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/composables/motion/latch-r2-on-r1.test.ts > useScrollLatch > gives the root back the options of a call still mounted when another call's scope ends
+AssertionError: expected [ '-56px 0px 0px 0px', …(5) ] to deeply equal [ '-56px 0px 0px 0px', …(5) ]
+
+- Expected
++ Received
+
+  [
+    "-56px 0px 0px 0px",
+    "-120px 0px -25% 0px",
+    "-72px 0px 0px 0px",
+    "-136px 0px -25% 0px",
+-   "-56px 0px 0px 0px",
+-   "-120px 0px -25% 0px",
++   "0px 0px 0px 0px",
++   "-64px 0px -25% 0px",
+  ]
+
+ ❯ tests/composables/motion/latch-r2-on-r1.test.ts:293:33
+    291|         page.run(() => useScrollLatch({ root, inset: 72, upward: false…
+    292|         page.stop();
+    293|         expect(margins(before)).toEqual([
+       |                                 ^
+    294|             "-56px 0px 0px 0px",
+    295|             "-120px 0px -25% 0px",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/composables/motion/latch-r2-on-r1.test.ts > useScrollLatch > keeps the options another call set when a call sets only some
+AssertionError: expected [ '-56px 0px 0px 0px', …(3) ] to deeply equal [ '-56px 0px 0px 0px', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "-56px 0px 0px 0px",
+    "-120px 0px -25% 0px",
++   "0px 0px 0px 0px",
++   "-64px 0px -25% 0px",
+  ]
+
+ ❯ tests/composables/motion/latch-r2-on-r1.test.ts:311:33
+    309|         const page = effectScope();
+    310|         page.run(() => useScrollLatch({ root, upward: false }));
+    311|         expect(margins(before)).toEqual(["-56px 0px 0px 0px", "-120px …
+       |                                 ^
+    312|         page.stop();
+    313|         shell.stop();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/composables/motion/latch-r2-on-r1.test.ts > useScrollLatch > keeps a call's place when its options change, under a call made after it
+AssertionError: expected [ '-56px 0px 0px 0px', …(5) ] to deeply equal [ '-56px 0px 0px 0px', …(5) ]
+
+- Expected
++ Received
+
+  [
+    "-56px 0px 0px 0px",
+    "-120px 0px -25% 0px",
+    "-72px 0px 0px 0px",
+    "-136px 0px -25% 0px",
+-   "-40px 0px 0px 0px",
+-   "-104px 0px -25% 0px",
++   "0px 0px 0px 0px",
++   "-64px 0px -25% 0px",
+  ]
+
+ ❯ tests/composables/motion/latch-r2-on-r1.test.ts:328:33
+    326|         // The page's 72 still holds; once it ends, the shell's new 40.
+    327|         page.stop();
+    328|         expect(margins(before)).toEqual([
+       |                                 ^
+    329|             "-56px 0px 0px 0px",
+    330|             "-120px 0px -25% 0px",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/composables/motion/latch-r2-on-r1.test.ts > useScrollLatch > watches a unit under the root it belongs to when the call passes none
+AssertionError: expected [ [ null, '0px 0px 0px 0px' ], …(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     <section>
+-       <div />
+-     </section>,
+-     "-40px 0px 0px 0px",
++     null,
++     "0px 0px 0px 0px",
+    ],
+    [
+-     <section>
+-       <div />
+-     </section>,
+-     "-104px 0px -25% 0px",
++     null,
++     "-64px 0px -25% 0px",
+    ],
+  ]
+
+ ❯ tests/composables/motion/latch-r2-on-r1.test.ts:349:75
+    347|         });
+    348|         const made = TestIntersectionObserver.instances.slice(before);
+    349|         expect(made.map((o) => [o.options?.root, o.options?.rootMargin…
+       |                                                                           ^
+    350|             [root, "-40px 0px 0px 0px"],
+    351|             [root, "-104px 0px -25% 0px"],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 25 passed (30)
+   Start at  06:35:35
+   Duration  653ms (transform 166ms, setup 73ms, import 180ms, tests 44ms, environment 175ms)
+
+rc=1

@@ -1,0 +1,37 @@
+shape-1140/cure.patch: Dec 16 04:40:19 128491 B
+bm-6/cure.patch: Dec 16 00:22:16 101531 B
+== shape-1140 --check on stack
+clean
+== latch diff --check on stack+shape
+clean
+== latch diff applied (--index, no --3way needed)
+applied
+(first gate commit, remade with the file time in its message)
+
+12830a8 bm-6 cure.patch (Dec 16 00:22:16)
+== the latch's lines on gate equal stack..cure: yes
+== files both touch
+DESIGN.md
+== gate remade: 9a1119f latch-1140 cure over stack+shape 65b482b shape-1140 cure.patch (Dec 16 04:40:19, 128491 B) 
+
+== 05:02:57 the gate again, on the cure as it stands (416877f)
+shape-1140/cure.patch: Dec 16 04:40:19 128491 B
+bm-6/cure.patch: Dec 16 00:22:16 101531 B (the stack's own)
+shape --check on stack: clean
+latch --check on stack+shape: clean
+latch applied with no --3way
+c98c9db latch-1140 cure over stack+shape
+4498d89 shape-1140 cure.patch (Dec 16 04:40:19, 128491 B)
+12830a8 bm-6 cure.patch (Dec 16 00:22:16)
+files both touch: DESIGN.md 
+
+== 05:47:02 the gate again, the hidden state in the components layer (cure 7505acc)
+shape-1140/cure.patch: Dec 16 04:40:19 128491 B
+bm-6/cure.patch: Dec 16 00:22:16 101531 B (the stack's own: Dec 16 00:22:16 101531 B)
+shape --check on stack: clean
+latch --check on stack+shape: clean
+latch applied with no --3way
+a2e0f02 latch-1140 cure over stack+shape
+22be72b shape-1140 cure.patch (Dec 16 04:40:19, 128491 B)
+12830a8 bm-6 cure.patch (Dec 16 00:22:16)
+files both touch: DESIGN.md 

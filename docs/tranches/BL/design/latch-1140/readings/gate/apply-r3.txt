@@ -1,0 +1,53 @@
+== 2026-12-16 07:58:06 round 3 gate
+BL/design/shape-1140/cure.patch Dec 16 07:15:18 130967 B sha256 2281d97eab7e94dd
+BM/build/bm-6/cure.patch Dec 16 00:22:16 101531 B sha256 38bb0ca61113b732
+-- shape --check
+clean
+-- latch r3 --check
+clean
+-- latch r3 --3way
+Applied patch to 'DESIGN.md' cleanly.
+Applied patch to 'demo/stories/motion/scroll.stage.vue' cleanly.
+Applied patch to 'demo/stories/motion/scroll.vue' cleanly.
+Applied patch to 'src/composables/motion/README.md' cleanly.
+Applied patch to 'src/composables/motion/core/index.ts' cleanly.
+Falling back to direct application...
+Falling back to direct application...
+Applied patch to 'src/styles/glass/viz-enter.css' cleanly.
+Applied patch to 'src/styles/index.css' cleanly.
+Applied patch to 'src/styles/scroll-choreography.css' cleanly.
+Applied patch to 'src/styles/scroll-driven.css' cleanly.
+Falling back to direct application...
+Applied patch to 'tests/public-surface.spec.ts' cleanly.
+rc=0
+tree 45f6cdc
+no conflict marker
+== 2026-12-16 08:01:50 round 3 gate, again with the focus hold
+BL/design/shape-1140/cure.patch Dec 16 07:15:18 130967 B sha256 2281d97eab7e94dd
+BM/build/bm-6/cure.patch Dec 16 00:22:16 101531 B sha256 38bb0ca61113b732
+5c61da2 shape-1140 cure.patch (Dec 16 07:15:18)
+-- latch r3 --check
+clean
+-- latch r3 --3way
+Falling back to direct application...
+Falling back to direct application...
+Falling back to direct application...
+rc=
+gate4 tree c1186ba, cure3 tree 56877c4
+== 2026-12-16 08:24:06 the final cure.patch on the same base
+BL/design/shape-1140/cure.patch Dec 16 07:15:18 130967 B sha256 2281d97eab7e94dd
+BM/build/bm-6/cure.patch Dec 16 00:22:16 101531 B sha256 38bb0ca61113b732
+cure.patch 81111 B sha256 8bfa7c85fbbca0de
+-- --check
+clean
+gate5 differs from gate4 in:
+ src/composables/motion/scroll/vLatch.ts | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+== 2026-12-16 08:47:17 the stack's and the peers' file times at the close
+BL/design/rows-1140/cure.patch Dec 15 18:07:54 62572 B sha256 3e11b78163a6d9ac
+BM/build/bm-3/cure.patch Dec 15 18:22:40 224363 B sha256 92ae03e8ca2a7562
+BM/build/bm-5/cure.patch Dec 16 00:44:09 176519 B sha256 135b51db605c97d1
+BM/build/bm-6/cure.patch Dec 16 00:22:16 101531 B sha256 38bb0ca61113b732
+BL/design/shape-1140/cure.patch Dec 16 07:15:18 130967 B sha256 2281d97eab7e94dd
+BL/design/hint-strip-1140/cure.patch Dec 16 08:34:10 67000 B sha256 1891abdba877eda3
+BL/design/glide-1140/cure.patch Dec 16 07:25:30 30620 B sha256 d31a26e0ceb864ee

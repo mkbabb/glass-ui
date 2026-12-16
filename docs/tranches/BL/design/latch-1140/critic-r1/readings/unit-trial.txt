@@ -1,0 +1,38 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/latch-1140/trees/k
+
+ ❯ tests/composables/motion/latch-attack.test.ts (3 tests | 1 failed) 7ms
+     × a call that sets only `upward` keeps the inset another call set 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/latch-attack.test.ts > the root's options across two setting scopes > a call that sets only `upward` keeps the inset another call set
+AssertionError: expected [ '-56px 0px 0px 0px', …(3) ] to deeply equal [ '-56px 0px 0px 0px', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "-56px 0px 0px 0px",
+    "-120px 0px -25% 0px",
++   "0px 0px 0px 0px",
++   "-64px 0px -25% 0px",
+  ]
+
+ ❯ tests/composables/motion/latch-attack.test.ts:31:33
+     29|         const page = effectScope();
+     30|         page.run(() => useScrollLatch({ root, upward: false }));
+     31|         expect(margins(before)).toEqual(["-56px 0px 0px 0px", "-120px …
+       |                                 ^
+     32|         page.stop();
+     33|         shell.stop();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 27 passed (28)
+   Start at  06:19:31
+   Duration  521ms (transform 128ms, setup 87ms, import 130ms, tests 33ms, environment 409ms)
+

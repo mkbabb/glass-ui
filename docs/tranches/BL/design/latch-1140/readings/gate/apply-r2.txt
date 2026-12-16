@@ -1,0 +1,47 @@
+== 2026-12-16 06:40:05 EST the gate for round 2, on shape-1140's patch of Dec 16 06:32:06
+Dec 16 06:40:05 130920 B
+8bb91cb5a1a64f41
+== --check of shape-1140's patch on the stack
+check-clean
+applied
+committed
+== --check of the round-2 diff on stack + shape
+check-clean
+Applied patch to 'DESIGN.md' cleanly.
+Applied patch to 'demo/stories/motion/scroll.stage.vue' cleanly.
+Applied patch to 'demo/stories/motion/scroll.vue' cleanly.
+Applied patch to 'src/composables/motion/README.md' cleanly.
+Applied patch to 'src/composables/motion/core/index.ts' cleanly.
+Falling back to direct application...
+Falling back to direct application...
+Applied patch to 'src/styles/glass/viz-enter.css' cleanly.
+Applied patch to 'src/styles/index.css' cleanly.
+Applied patch to 'src/styles/scroll-choreography.css' cleanly.
+Applied patch to 'src/styles/scroll-driven.css' cleanly.
+Falling back to direct application...
+Applied patch to 'tests/public-surface.spec.ts' cleanly.
+applied
+committed
+abd2a18 latch-1140 r2 over stack+shape (shape Dec 16 06:32:06)
+e91d381 shape-1140 cure.patch (Dec 16 06:32:06, 130920 B)
+12830a8 bm-6 cure.patch (Dec 16 00:22:16)
+== the files both touch
+DESIGN.md
+== 2026-12-16 06:57:42 EST the final cure.patch (65,769 B, sha-256 d41a435b14ee21db) on stack + shape (06:32:06)
+check-clean
+files applied cleanly: 10
+committed
+== gate3 against gate2 (the gate the witnesses ran on, built from the diff at 06:39)
+ src/composables/motion/README.md   | 19 ++++++++++++++-----
+ src/styles/scroll-choreography.css |  7 ++++---
+ 2 files changed, 18 insertions(+), 8 deletions(-)
+== 2026-12-16 06:58:02 EST the final cure.patch (65805 B, sha-256 3a5906ddc7b08623) on stack + shape (06:32:06), again
+check-clean
+files applied cleanly: 10
+committed
+== gate3 against gate2
+ src/composables/motion/README.md   | 19 ++++++++++++++-----
+ src/styles/scroll-choreography.css |  7 ++++---
+ 2 files changed, 18 insertions(+), 8 deletions(-)
+== rows 01 and 02 on stack against cure
+rows tree 5ac1afaf9b1550c31dc66604b99db637d0edeb69 cure tree 5ac1afaf9b1550c31dc66604b99db637d0edeb69

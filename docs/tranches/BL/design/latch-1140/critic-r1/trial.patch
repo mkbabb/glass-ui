@@ -1,0 +1,125 @@
+diff --git a/src/composables/motion/scroll/useScrollLatch.ts b/src/composables/motion/scroll/useScrollLatch.ts
+index e417356..07c3776 100644
+--- a/src/composables/motion/scroll/useScrollLatch.ts
++++ b/src/composables/motion/scroll/useScrollLatch.ts
+@@ -112,8 +112,8 @@ export interface LatchStep {
+ /** The edge a unit straddles or lies past: the root's top or foot for the edge observer,
+  *  the band's top for the line's. Anywhere else it keeps the edge it went out by, the one
+  *  it travels back from. */
+-function sideOf(signal: LatchSignal, was: ScrollLatchEdge): ScrollLatchEdge {
+-    if (signal.top < signal.rootTop) return "start";
++function sideOf(signal: LatchSignal, was: ScrollLatchEdge, insetLine: number): ScrollLatchEdge {
++    if (signal.top < insetLine) return "start";
+     if (signal.observer === "edge" && signal.bottom > signal.rootBottom) return "end";
+     return was;
+ }
+@@ -123,10 +123,10 @@ function sideOf(signal: LatchSignal, was: ScrollLatchEdge): ScrollLatchEdge {
+  * signal flips nothing. The first reading comes from the edge observer alone.
+  */
+ export function latchNext(unit: LatchUnit, signal: LatchSignal, rules: LatchRules): LatchStep | null {
+-    const side = sideOf(signal, unit.from);
+     // From the top, the unit's foot to the line under the inset; from the foot, its top to
+     // the root's foot.
+     const insetLine = signal.observer === "line" ? signal.rootTop - rules.line : signal.rootTop;
++    const side = sideOf(signal, unit.from, insetLine);
+     const come = (): LatchStep => ({
+         state: "in",
+         from: side,
+@@ -190,6 +190,18 @@ class LatchRoot implements ScrollLatch {
+ 
+     constructor(readonly root: Element | null) {}
+ 
++    private readonly setters: Array<[object, LatchRules]> = [];
++
++    /** `owner` sets the root's options; `null` rules give them back to the setter before. */
++    set(owner: object, next: LatchRules | null): void {
++        const at = this.setters.findIndex(([o]) => o === owner);
++        if (next && at >= 0) this.setters[at] = [owner, next];
++        else if (next) this.setters.push([owner, next]);
++        else if (at >= 0) this.setters.splice(at, 1);
++        const top = this.setters.at(-1);
++        this.configure(top ? top[1] : DEFAULTS, top ? top[0] : null);
++    }
++
+     configure(next: LatchRules, owner: object | null): void {
+         const was = this.rules;
+         this.owner = owner;
+@@ -352,9 +364,9 @@ export function useScrollLatch(options: ScrollLatchOptions = {}): ScrollLatch {
+     const bind = (next: LatchRoot | null): void => {
+         if (next === latch) return;
+         for (const w of watched.values()) w.stop();
+-        if (latch?.owner === owner) latch.configure(DEFAULTS, null);
++        latch?.set(owner, null);
+         latch = next;
+-        if (latch && sets) latch.configure(rules(), owner);
++        if (latch && sets) latch.set(owner, rules());
+         for (const [el, w] of watched) w.stop = latch ? latch.observe(el, w.listener) : () => {};
+     };
+ 
+@@ -365,14 +377,14 @@ export function useScrollLatch(options: ScrollLatchOptions = {}): ScrollLatch {
+ 
+     if (sets)
+         watch(rules, (next) => {
+-            if (latch?.owner === owner) latch.configure(next, owner);
++            latch?.set(owner, next);
+         });
+ 
+     if (getCurrentScope()) {
+         onScopeDispose(() => {
+             for (const w of watched.values()) w.stop();
+             watched.clear();
+-            if (latch?.owner === owner) latch.configure(DEFAULTS, null);
++            latch?.set(owner, null);
+         });
+     }
+ 
+diff --git a/src/composables/motion/scroll/vLatch.ts b/src/composables/motion/scroll/vLatch.ts
+index fa20555..9268aba 100644
+--- a/src/composables/motion/scroll/vLatch.ts
++++ b/src/composables/motion/scroll/vLatch.ts
+@@ -73,7 +73,7 @@ function play(): void {
+         if (!curve) return null;
+         const turning = unit.motion?.playState === "running";
+         const drawn = turning || flip.state === "out" ? { opacity: cs.opacity, translate: cs.translate } : null;
+-        return { curve, drawn, rise: cs.getPropertyValue("--scroll-reveal-rise").trim() };
++        return { curve, drawn, shown: cs.opacity, own: cs.translate, rise: cs.getPropertyValue("--scroll-reveal-rise").trim() };
+     });
+     batch.forEach(([el, flip], i) => {
+         const unit = units.get(el);
+@@ -90,7 +90,7 @@ function play(): void {
+                       [read.drawn!, { opacity: 0, translate: read.drawn!.translate }],
+                       { duration: OUT_MS, easing: read.curve },
+                   )
+-                : el.animate([{ offset: 0, ...(read.drawn ?? arrival(unit.kind, flip, read.rise)) }], {
++                : el.animate([{ offset: 0, ...(read.drawn ?? arrival(unit.kind, flip, read.rise, read.shown, read.own)) }], {
+                       duration: unit.kind === "fade" ? FADE_MS : RISE_MS,
+                       // A unit turned mid-way goes back at once; one at rest takes its place.
+                       delay: read.drawn || unit.kind === "fade" ? 0 : Math.min(flip.step, STEP_CAP) * motionStagger.tight,
+@@ -111,10 +111,12 @@ function play(): void {
+  *  away from its rest toward the edge it comes in by. Its rest is its own. The rise is
+  *  held a pixel inside the room the unit has, so a small unit that has just come in is
+  *  never moved back out of view by its own motion. */
+-function arrival(kind: ScrollLatchKind, flip: ScrollLatchFlip, rise: string): Keyframe {
+-    if (kind === "fade") return { opacity: 0 };
++function arrival(kind: ScrollLatchKind, flip: ScrollLatchFlip, rise: string, shown: string, own: string): Keyframe {
++    if (kind === "fade") return { opacity: shown };
+     const travel = `min(${rise || "0px"}, ${Math.max(0, flip.room - 1)}px)`;
+-    return { opacity: 0, translate: flip.from === "start" ? `0 calc(-1 * ${travel})` : `0 ${travel}` };
++    const [x = "0px", y = "0px", z] = own === "none" ? [] : own.split(" ");
++    const dy = flip.from === "start" ? `calc(${y} - ${travel})` : `calc(${y} + ${travel})`;
++    return { opacity: shown, translate: [x, dy, z].filter(Boolean).join(" ") };
+ }
+ 
+ function flip(el: HTMLElement, f: ScrollLatchFlip): void {
+diff --git a/src/styles/scroll-choreography.css b/src/styles/scroll-choreography.css
+index 92f8e0d..d9cc80d 100644
+--- a/src/styles/scroll-choreography.css
++++ b/src/styles/scroll-choreography.css
+@@ -194,6 +194,7 @@
+     @layer components {
+         [data-latch="out"] {
+             opacity: 0;
++            pointer-events: none;
+         }
+     }
+ }

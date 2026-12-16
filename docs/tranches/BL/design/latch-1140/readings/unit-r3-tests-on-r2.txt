@@ -1,0 +1,194 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/latch-1140/trees/t
+
+ ❯ tests/composables/motion/latch-r3-on-r2.test.ts (37 tests | 7 failed) 55ms
+     × tells v-latch and a site's own listener added later, each from its own reading 8ms
+     × tells a site's listener that came first, once v-latch joins it 4ms
+     × keeps each of one handle's listeners on an element until its own stop 3ms
+     × reports a listener that throws and tells the units of the same frame 4ms
+     × comes in where it is, with no room, and goes out once wholly out of view 5ms
+     × writes v-latch's unit in, under the bar too 6ms
+     × stays in while it is wholly out of view, and goes out once the focus has left 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/latch-r3-on-r2.test.ts > one element, several listeners > tells v-latch and a site's own listener added later, each from its own reading
+AssertionError: expected 'out' to be 'in' // Object.is equality
+
+Expected: "in"
+Received: "out"
+
+ ❯ tests/composables/motion/latch-r3-on-r2.test.ts:429:48
+    427|             ["in", false],
+    428|         ]);
+    429|         expect(fig.getAttribute("data-latch")).toBe("in");
+       |                                                ^
+    430|         scope.stop();
+    431|         vLatch.beforeUnmount!(fig, {} as never, null as never, null as…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/composables/motion/latch-r3-on-r2.test.ts > one element, several listeners > tells a site's listener that came first, once v-latch joins it
+AssertionError: expected [] to deeply equal [ 'out', 'in' ]
+
+- Expected
++ Received
+
+- [
+-   "out",
+-   "in",
+- ]
++ []
+
+ ❯ tests/composables/motion/latch-r3-on-r2.test.ts:449:42
+    447|         await frame();
+    448|         await Promise.resolve();
+    449|         expect(seen.map((f) => f.state)).toEqual(["out", "in"]);
+       |                                          ^
+    450|         expect(fig.getAttribute("data-latch")).toBe("in");
+    451|         // Each stop ends its own listener; the element is watched unt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/composables/motion/latch-r3-on-r2.test.ts > one element, several listeners > keeps each of one handle's listeners on an element until its own stop
+AssertionError: expected [] to deeply equal [ 'out' ]
+
+- Expected
++ Received
+
+- [
+-   "out",
+- ]
++ []
+
+ ❯ tests/composables/motion/latch-r3-on-r2.test.ts:480:19
+    478|         deliver(edgeObserver!, [entry(el, 300, 200, edgeObserver!)]);
+    479|         await frame();
+    480|         expect(a).toEqual(["out"]);
+       |                   ^
+    481|         expect(b).toEqual(["out", "in"]);
+    482|         scope.stop();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/composables/motion/latch-r3-on-r2.test.ts > one element, several listeners > reports a listener that throws and tells the units of the same frame
+AssertionError: expected "vi.fn()" to be called with arguments: [ Error: a site's listener ]
+
+Number of calls: 0
+
+ ❯ tests/composables/motion/latch-r3-on-r2.test.ts:509:26
+    507|         await frame();
+    508|         await Promise.resolve();
+    509|         expect(reported).toHaveBeenCalledWith(boom);
+       |                          ^
+    510|         expect(card.getAttribute("data-latch")).toBe("in");
+    511|         scope.stop();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/composables/motion/latch-r3-on-r2.test.ts > a unit that takes the focus while it is out > comes in where it is, with no room, and goes out once wholly out of view
+AssertionError: expected [] to deeply equal [ { state: 'in', from: 'end', …(3) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "first": false,
+-     "from": "end",
+-     "room": 0,
+-     "state": "in",
+-     "step": 0,
+-   },
+- ]
++ []
+
+ ❯ tests/composables/motion/latch-r3-on-r2.test.ts:543:31
+    541|         focusIn(button);
+    542|         await frame();
+    543|         expect(seen.slice(1)).toEqual([{ state: "in", from: "end", fir…
+       |                               ^
+    544|         // Held in at the same reading, and sent out only once wholly …
+    545|         deliver(edgeObserver!, [entry(card, 770, 200, edgeObserver!)]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/composables/motion/latch-r3-on-r2.test.ts > a unit that takes the focus while it is out > writes v-latch's unit in, under the bar too
+AssertionError: expected [ 'out', 'start' ] to deeply equal [ 'in', 'start' ]
+
+- Expected
++ Received
+
+  [
+-   "in",
++   "out",
+    "start",
+  ]
+
+ ❯ tests/composables/motion/latch-r3-on-r2.test.ts:588:89
+    586|         await frame();
+    587|         await Promise.resolve();
+    588|         expect([card.getAttribute("data-latch"), card.getAttribute("da…
+       |                                                                                         ^
+    589|         vLatch.beforeUnmount!(card, {} as never, null as never, null a…
+    590|         scope.stop();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/composables/motion/latch-r3-on-r2.test.ts > a unit that holds the focus > stays in while it is wholly out of view, and goes out once the focus has left
+AssertionError: expected [ 'in', 'out' ] to deeply equal [ 'in' ]
+
+- Expected
++ Received
+
+  [
+    "in",
++   "out",
+  ]
+
+ ❯ tests/composables/motion/latch-r3-on-r2.test.ts:619:22
+    617|         deliver(edgeObserver!, [entry(card, 900, 200, edgeObserver!)]);
+    618|         await frame();
+    619|         expect(seen).toEqual(["in"]);
+       |                      ^
+    620|         elsewhere.focus();
+    621|         deliver(edgeObserver!, [entry(card, 700, 200, edgeObserver!)]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: a site's listener
+ ❯ tests/composables/motion/latch-r3-on-r2.test.ts:494:22
+    492|         const scope = effectScope();
+    493|         const before = TestIntersectionObserver.instances.length;
+    494|         const boom = new Error("a site's listener");
+       |                      ^
+    495|         scope.run(() =>
+    496|             useScrollLatch({ root, inset: 56 }).observe(own, (f) => {
+ ❯ ../../../../../../../node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+ ❯ ../../../../../../../node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+ ❯ ../../../../../../../node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+ ❯ runWithCancel ../../../../../../../node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10
+ ❯ ../../../../../../../node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+ ❯ runWithTimeout ../../../../../../../node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10
+ ❯ ../../../../../../../node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64
+
+This error originated in "tests/composables/motion/latch-r3-on-r2.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "reports a listener that throws and tells the units of the same frame". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 30 passed (37)
+     Errors  1 error
+   Start at  08:03:53
+   Duration  472ms (transform 101ms, setup 42ms, import 111ms, tests 55ms, environment 145ms)
+

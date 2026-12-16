@@ -1,0 +1,40 @@
+== 2026-12-16 08:06:54 round 3, beside the peer lanes, in the merge order on the stack and shape
+BL/design/shape-1140/cure.patch Dec 16 07:15:18 130967 B sha256 2281d97eab7e94dd
+BL/design/hint-strip-1140/cure.patch Dec 16 07:55:58 65891 B sha256 7cedcf5370ea63f2
+BL/design/glide-1140/cure.patch Dec 16 07:25:30 30620 B sha256 d31a26e0ceb864ee
+-- hint --check
+error: patch failed: src/components/tabs/styles/segmented.css:57
+error: src/components/tabs/styles/segmented.css: patch does not apply
+-- hint --3way
+Falling back to direct application...
+Falling back to direct application...
+-- cure3 --check
+error: patch failed: tests/public-surface.spec.ts:395
+error: tests/public-surface.spec.ts: patch does not apply
+-- cure3 --3way
+Falling back to direct application...
+Falling back to direct application...
+Falling back to direct application...
+-- glide --check
+clean
+unmerged:        0
+no conflict marker
+== 2026-12-16 08:47:24 again beside hint-strip's newer patch, the final cure.patch
+hint-strip Dec 16 08:34:10 67000 B sha256 1891abdba877eda3
+-- hint --check
+error: patch failed: src/components/tabs/styles/segmented.css:57
+error: src/components/tabs/styles/segmented.css: patch does not apply
+-- hint --3way
+Falling back to direct application...
+Falling back to direct application...
+-- cure3 --check
+error: patch failed: tests/public-surface.spec.ts:395
+error: tests/public-surface.spec.ts: patch does not apply
+-- cure3 --3way
+Falling back to direct application...
+Falling back to direct application...
+Falling back to direct application...
+-- glide --check
+clean
+unmerged: 0
+no conflict marker

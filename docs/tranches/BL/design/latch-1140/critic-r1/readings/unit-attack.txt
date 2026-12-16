@@ -1,0 +1,79 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/latch-1140/trees/k
+
+ ❯ tests/composables/motion/latch-attack.test.ts (3 tests | 3 failed) 11ms
+     × an inner scope that ends gives the root back the outer scope's options 7ms
+     × a call that sets only `upward` keeps the inset another call set 1ms
+     × the two observers name the same edge 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/latch-attack.test.ts > the root's options across two setting scopes > an inner scope that ends gives the root back the outer scope's options
+AssertionError: expected [ '-56px 0px 0px 0px', …(3) ] to deeply equal [ '-56px 0px 0px 0px', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "-56px 0px 0px 0px",
+    "-120px 0px -25% 0px",
++   "0px 0px 0px 0px",
++   "-64px 0px -25% 0px",
+  ]
+
+ ❯ tests/composables/motion/latch-attack.test.ts:20:33
+     18|         page.stop();
+     19|         // The shell still holds a 56 px bar: no pair of observers at …
+     20|         expect(margins(before)).toEqual(["-56px 0px 0px 0px", "-120px …
+       |                                 ^
+     21|         shell.stop();
+     22|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/composables/motion/latch-attack.test.ts > the root's options across two setting scopes > a call that sets only `upward` keeps the inset another call set
+AssertionError: expected [ '-56px 0px 0px 0px', …(3) ] to deeply equal [ '-56px 0px 0px 0px', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "-56px 0px 0px 0px",
+    "-120px 0px -25% 0px",
++   "0px 0px 0px 0px",
++   "-64px 0px -25% 0px",
+  ]
+
+ ❯ tests/composables/motion/latch-attack.test.ts:31:33
+     29|         const page = effectScope();
+     30|         page.run(() => useScrollLatch({ root, upward: false }));
+     31|         expect(margins(before)).toEqual(["-56px 0px 0px 0px", "-120px …
+       |                                 ^
+     32|         page.stop();
+     33|         shell.stop();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/composables/motion/latch-attack.test.ts > the entering edge after a jump that lands a unit across the line > the two observers name the same edge
+AssertionError: expected 'start' to be 'end' // Object.is equality
+
+Expected: "end"
+Received: "start"
+
+ ❯ tests/composables/motion/latch-attack.test.ts:45:56
+     43|     const line: LatchSignal = { observer: "line", rootTop: 120, rootBo…
+     44|     it("the two observers name the same edge", () => {
+     45|         expect(latchNext(outBelow, line, RULES)?.from).toBe(latchNext(…
+       |                                                        ^
+     46|     });
+     47| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 25 passed (28)
+   Start at  06:08:18
+   Duration  561ms (transform 180ms, setup 112ms, import 182ms, tests 30ms, environment 448ms)
+

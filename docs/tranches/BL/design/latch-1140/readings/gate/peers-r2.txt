@@ -1,0 +1,24 @@
+== 2026-12-16 06:50:28 EST the landing beside the peer lanes, in the merge order
+Dec 16 06:32:06 130920 B  BL/design/shape-1140/cure.patch
+Dec 16 05:58:44 57795 B  BL/design/hint-strip-1140/cure.patch
+Dec 16 06:40:14 28355 B  BL/design/glide-1140/cure.patch
+-- peer-hint: --check
+error: patch failed: src/components/tabs/styles/segmented.css:57
+error: src/components/tabs/styles/segmented.css: patch does not apply
+-- peer-hint: --3way
+3way rc=1
+committed
+-- latch-r2: --check
+error: patch failed: tests/public-surface.spec.ts:395
+error: tests/public-surface.spec.ts: patch does not apply
+-- latch-r2: --3way
+3way rc=1
+committed
+-- peer-glide: --check
+clean
+committed
+70fa474 peer-glide
+008927e latch-r2
+217b597 peer-hint
+e91d381 shape-1140 cure.patch (Dec 16 06:32:06, 130920 B)
+3way: no unmerged paths, no markers

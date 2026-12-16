@@ -1,0 +1,16 @@
+# What this lane leaves on disk
+
+Everything durable is under `/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/latch-1140/`. Nothing was written to the main checkout, a branch of it or a site; the main checkout was read with `git show`, `git archive`, `git log` and, in round 1, one `git apply --check` (row 03, which changes nothing). Rounds 2 and 3 checked row 03 with `patch` on copies of `master`'s doc instead (round 3's copies were in the session scratchpad). Nothing durable is in `/tmp` or the session scratchpad.
+
+| Path | Size | What it is | Keep or delete |
+|---|---|---|---|
+| `rows/`, `cure.patch` | 140 KB, 81 KB | the deliverable: three row patches and the combined diff over the stack | keep |
+| `LANDING.md`, `CHANGELOG-11.4.0.md`, `SITES.md`, `ROOT.md` | about 60 KB | the record | keep |
+| `critique.md`, `critic-r1/`, `critic-r2/` | 3.2 MB | the critic's rounds 1 and 2: its record, tools, readings (a 0.9 MB trace in each) and trial patches | keep |
+| `readings/` | about 9 MB | every reading the record cites, rounds 1 to 3: the witness JSON per engine and ref, three GPU traces (gzipped, 0.9 MB each) and their summaries, the unit runs (the JSON is most of the rest), the types, the bytes, the clocks, the sites, the gate's apply logs in `gate/` | keep while the round is critiqued |
+| `tools/` | 128 KB | the build, unit, typecheck, witness, sites, bytes and clocks scripts, `run-r2.sh`, `run-r3.sh`, the harness page and the stack configs | keep |
+| `pkgs/node_modules/@mkbabb/` | 1.1 MB | keyframes.js 6.6.1 and value.js 4.3.0, copied from BM-3's `pkgs/` for stack builds | keep while the tree is |
+| `trees/t` | 34 MB | the lane's one tree, its own git root, `node_modules` a link. Branches: `master` (v11.3.0), `stack`, `cure` (round 2's cure), `cure3` (round 3's; `git diff stack cure3` is `cure.patch`), `cure-r1` (round 1's), `gate`, `gate2`, `gate3` (rounds 1 and 2's gates), `gate4` (the stack, shape-1140's patch of 07:15:18, round 3 as built), `gate5` (the same base with the final `cure.patch`), `peers` (round 2's), `peers3` (the stack, shape, hint-strip of 08:34:10, the final `cure.patch`, glide of 07:25:30, in the merge order) | keep for the critique round, delete at the lane's close (`rows/` and `cure.patch` rebuild `cure3` on `stack`) |
+| `trees/k`, `trees/kdist-cure`, `trees/kdist-trial` | 33 MB, 3.5 MB each | the critic's tree and demo builds; the permission check refused their removal to the critic | the critic's to delete |
+
+Deleted, each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. Round 1: `trees/bytes`, `trees/doc`, `trees/cure-diff.patch`, `trees/dist-cure` and `trees/dist-gate` after the final readings. Round 2: `trees/bytes` at 06:54; `trees/dist-r1`, `trees/dist-r2`, `trees/dist-gate2`, `trees/doc` and the copies of the four patches the gate and peers branches were built from, at 07:04. Round 3: `trees/bytes` (the bundle the shipped bytes were measured on) at 08:06; `trees/t/docs` (`master`'s `docs/design` with row 03, untracked, for the doc tests) at 08:24; `trees/dist-r2`, `trees/dist-r3` and `trees/dist-gate4` (the demo builds; `tools/build.sh cure r2 cure3 r3 gate4 gate4` rebuilds them) at 08:47, after the WebKit focus reruns.

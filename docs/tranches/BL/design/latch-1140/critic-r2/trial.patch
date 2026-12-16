@@ -1,0 +1,205 @@
+diff --git a/src/composables/motion/scroll/useScrollLatch.ts b/src/composables/motion/scroll/useScrollLatch.ts
+index 4af21e3..2c3e985 100644
+--- a/src/composables/motion/scroll/useScrollLatch.ts
++++ b/src/composables/motion/scroll/useScrollLatch.ts
+@@ -187,7 +187,7 @@ class LatchRoot implements ScrollLatch {
+     private readonly settings = new Map<object, Partial<LatchRules>>();
+     private edge: IntersectionObserver | null = null;
+     private band: IntersectionObserver | null = null;
+-    private readonly units = new Map<Element, Unit>();
++    private readonly units = new Map<Element, Set<Unit>>();
+     /** The flips of this frame's callbacks, told together on the next frame. */
+     private pending: Array<[Element, Unit, LatchStep]> = [];
+ 
+@@ -214,18 +214,44 @@ class LatchRoot implements ScrollLatch {
+         if (typeof IntersectionObserver === "undefined") return () => {};
+         const unit: Unit = { state: null, from: "end", told: null, listener };
+         if (!this.edge) this.connect();
+-        // Watched again, a unit is read again from its first reading.
+-        if (this.units.has(el)) this.unwatch(el);
+-        this.units.set(el, unit);
++        // An element watched again is read again: a new listener takes its first reading,
++        // and the listeners it has keep their states.
++        const units = this.units.get(el);
++        if (units) {
++            units.add(unit);
++            this.unwatch(el);
++        } else this.units.set(el, new Set([unit]));
+         this.watch(el);
+         return () => {
+-            if (this.units.get(el) !== unit) return;
++            const units = this.units.get(el);
++            if (!units?.delete(unit) || units.size > 0) return;
+             this.units.delete(el);
+             this.unwatch(el);
+             if (this.units.size === 0) this.disconnect();
+         };
+     }
+ 
++    /** A unit that takes focus while it is out comes in where it is, from its nearer edge. */
++    admit(el: Element): void {
++        const out = [...(this.units.get(el) ?? [])].filter((u) => u.state === "out");
++        if (out.length === 0) return;
++        const box = el.getBoundingClientRect();
++        const top = (this.root?.getBoundingClientRect().top ?? 0) + this.rules.inset;
++        const foot = this.root?.getBoundingClientRect().bottom ?? innerHeight;
++        const from: ScrollLatchEdge = box.top - top < foot - box.bottom ? "start" : "end";
++        for (const unit of out) {
++            unit.state = "in";
++            unit.from = from;
++        }
++        this.queue(out.map((unit) => [el, unit, { state: "in", from, first: false, room: 0 }]));
++    }
++
++    private queue(flips: Array<[Element, Unit, LatchStep]>): void {
++        if (flips.length === 0) return;
++        if (this.pending.length === 0) requestAnimationFrame(() => this.tell());
++        this.pending.push(...flips);
++    }
++
+     private connect(): void {
+         const { inset, line } = this.rules;
+         this.edge = new IntersectionObserver((entries) => this.read("edge", entries), {
+@@ -259,14 +285,12 @@ class LatchRoot implements ScrollLatch {
+     private read(observer: "edge" | "line", entries: IntersectionObserverEntry[]): void {
+         const flips: Array<[Element, Unit, LatchStep]> = [];
+         for (const entry of entries) {
+-            const unit = this.units.get(entry.target);
+-            if (!unit) continue;
++            const units = this.units.get(entry.target);
++            if (!units) continue;
+             const box = entry.boundingClientRect;
+             const rootTop = entry.rootBounds?.top ?? 0;
+             const rootBottom = entry.rootBounds?.bottom ?? innerHeight;
+-            const next = latchNext(
+-                unit,
+-                {
++            const signal: LatchSignal = {
+                     observer,
+                     intersecting: entry.isIntersecting,
+                     ratio: entry.intersectionRatio,
+@@ -281,34 +305,41 @@ class LatchRoot implements ScrollLatch {
+                         observer === "line"
+                             ? rootBottom + (rootBottom - rootTop + this.rules.inset + this.rules.line) / 3
+                             : rootBottom,
+-                },
+-                this.rules,
+-            );
+-            if (!next) continue;
+-            unit.state = next.state;
+-            unit.from = next.from;
+-            flips.push([entry.target, unit, next]);
++            };
++            for (const unit of units) {
++                const next = latchNext(unit, signal, this.rules);
++                if (!next) continue;
++                unit.state = next.state;
++                unit.from = next.from;
++                flips.push([entry.target, unit, next]);
++            }
+         }
+-        if (flips.length === 0) return;
+-        if (this.pending.length === 0) requestAnimationFrame(() => this.tell());
+-        this.pending.push(...flips);
++        this.queue(flips);
+     }
+ 
+     /** Tells each unit its state at the end of the last frame, where it differs from the
+      *  state it was last told. Both observers' callbacks for a frame are in by then, so the
+      *  siblings that came in together, by either line, are counted together. */
+     private tell(): void {
+-        const last = new Map<Element, [Unit, LatchStep]>();
++        const last = new Map<Unit, [Element, LatchStep]>();
+         for (const [el, unit, f] of this.pending) {
+-            if (this.units.get(el) === unit) last.set(el, [unit, f]);
++            if (this.units.get(el)?.has(unit)) last.set(unit, [el, f]);
+         }
+         this.pending = [];
+-        const told = [...last].filter(([, [unit, f]]) => unit.told === null || unit.told !== f.state);
+-        const steps = latchSteps(told.filter(([, [unit, f]]) => unit.told !== null && f.state === "in").map(([el]) => el));
+-        for (const [el, [unit, f]] of told) {
++        const told = [...last].filter(([unit, [, f]]) => unit.told === null || unit.told !== f.state);
++        const arriving = new Set(told.filter(([unit, [, f]]) => unit.told !== null && f.state === "in").map(([, [el]]) => el));
++        const steps = latchSteps([...arriving]);
++        for (const [unit, [el, f]] of told) {
+             const first = unit.told === null;
+             unit.told = f.state;
+-            unit.listener({ state: f.state, from: f.from, first, step: steps.get(el) ?? 0, room: f.room });
++            // Each listener on its own: one that throws is reported and the rest are told.
++            try {
++                unit.listener({ state: f.state, from: f.from, first, step: steps.get(el) ?? 0, room: f.room });
++            } catch (error) {
++                queueMicrotask(() => {
++                    throw error;
++                });
++            }
+         }
+     }
+ }
+@@ -331,7 +362,7 @@ function parentOf(node: Element): Element | null {
+ 
+ /** The latch a unit belongs to: the nearest root among its ancestors, across shadow
+  *  roots, that a `useScrollLatch({ root })` set up, else the viewport's. */
+-export function latchFor(el: Element): ScrollLatch {
++export function latchFor(el: Element): LatchRoot {
+     for (let node = parentOf(el); node; node = parentOf(node)) {
+         const latch = elementRoots.get(node);
+         if (latch) return latch;
+diff --git a/src/composables/motion/scroll/vLatch.ts b/src/composables/motion/scroll/vLatch.ts
+index aac7ec7..c265a0b 100644
+--- a/src/composables/motion/scroll/vLatch.ts
++++ b/src/composables/motion/scroll/vLatch.ts
+@@ -42,6 +42,7 @@ const STEP_CAP = 5;
+ const MOVING = "screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)";
+ 
+ interface Unit {
++    focus: () => void;
+     kind: ScrollLatchKind;
+     stop: (() => void) | null;
+     motion: Animation | null;
+@@ -135,7 +136,9 @@ function words(value: string): string[] {
+  *  by. The rise is held a pixel inside the room the unit has, so a small unit that has
+  *  just come in is never moved back out of view by its own motion. */
+ function arrival(kind: ScrollLatchKind, flip: ScrollLatchFlip, rise: string, drawn: { opacity: string; translate: string }): Keyframe {
+-    if (kind === "fade") return { opacity: drawn.opacity };
++    // A unit already drawn (an opacity of the site's own, an entrance that holds it) has
++    // nothing to arrive: it moves nowhere.
++    if (kind === "fade" || Number(drawn.opacity) > 0) return { opacity: drawn.opacity };
+     const travel = `min(${rise || "0px"}, ${Math.max(0, flip.room - 1)}px)`;
+     const [x = "0px", y = "0px", z] = drawn.translate === "none" ? [] : words(drawn.translate);
+     const to = `calc(${y} ${flip.from === "start" ? "-" : "+"} ${travel})`;
+@@ -149,8 +152,12 @@ function flip(el: HTMLElement, f: ScrollLatchFlip): void {
+ 
+ export const vLatch: ObjectDirective<HTMLElement, ScrollLatchKind | undefined> = {
+     mounted(el, binding) {
+-        const unit: Unit = { kind: kindOf(binding), stop: null, motion: null, attached: true };
++        const focus = (): void => {
++            if (el.getAttribute("data-latch") === "out") latchFor(el).admit(el);
++        };
++        const unit: Unit = { focus, kind: kindOf(binding), stop: null, motion: null, attached: true };
+         units.set(el, unit);
++        el.addEventListener("focusin", focus);
+         // A root the page sets up in this same render is registered by the time the
+         // render's work is done.
+         queueMicrotask(() => {
+@@ -166,6 +173,7 @@ export const vLatch: ObjectDirective<HTMLElement, ScrollLatchKind | undefined> =
+         const unit = units.get(el);
+         if (!unit) return;
+         unit.attached = false;
++        el.removeEventListener("focusin", unit.focus);
+         unit.stop?.();
+         unit.motion?.cancel();
+         units.delete(el);
+diff --git a/src/styles/scroll-choreography.css b/src/styles/scroll-choreography.css
+index d9092ae..e4dea5b 100644
+--- a/src/styles/scroll-choreography.css
++++ b/src/styles/scroll-choreography.css
+@@ -199,5 +199,8 @@
+             opacity: 0;
+             pointer-events: none;
+         }
++        [data-latch="out"] * {
++            pointer-events: inherit !important;
++        }
+     }
+ }

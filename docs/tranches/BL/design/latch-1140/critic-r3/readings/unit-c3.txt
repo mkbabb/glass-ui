@@ -1,0 +1,38 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/latch-1140/trees/k
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: a site listener that throws
+ ❯ Object.listener tests/composables/motion/latch-attack2.test.ts:99:57
+     97|         scope.run(() => {
+     98|             useScrollLatch({ root, inset: 56 }).observe(own, (f) => {
+     99|                 if (!f.first && f.state === "in") throw new Error("a s…
+       |                                                         ^
+    100|             });
+    101|         });
+ ❯ LatchRoot.tell src/composables/motion/scroll/useScrollLatch.ts:355:22
+ ❯ src/composables/motion/scroll/useScrollLatch.ts:336:73
+ ❯ Timeout._onTimeout tests/setup.ts:83:33
+ ❯ listOnTimeout node:internal/timers:605:17
+ ❯ processTimers node:internal/timers:541:7
+
+This error originated in "tests/composables/motion/latch-attack2.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "leaves the units told on the same frame told". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+     Errors  1 error
+   Start at  08:59:32
+   Duration  707ms (transform 171ms, setup 146ms, import 180ms, tests 91ms, environment 486ms)
+
+rc=1

@@ -1,0 +1,64 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/latch-1140/trees/k
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts (37 tests | 1 failed) 56ms
+     × stays in while it is wholly out of view, and goes out once the focus has left 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/useScrollLatch.test.ts > a unit that holds the focus > stays in while it is wholly out of view, and goes out once the focus has left
+AssertionError: expected [ 'in', 'out' ] to deeply equal [ 'in' ]
+
+- Expected
++ Received
+
+  [
+    "in",
++   "out",
+  ]
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts:619:22
+    617|         deliver(edgeObserver!, [entry(card, 900, 200, edgeObserver!)]);
+    618|         await frame();
+    619|         expect(seen).toEqual(["in"]);
+       |                      ^
+    620|         elsewhere.focus();
+    621|         deliver(edgeObserver!, [entry(card, 700, 200, edgeObserver!)]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: a site listener that throws
+ ❯ Object.listener tests/composables/motion/latch-attack2.test.ts:99:57
+     97|         scope.run(() => {
+     98|             useScrollLatch({ root, inset: 56 }).observe(own, (f) => {
+     99|                 if (!f.first && f.state === "in") throw new Error("a s…
+       |                                                         ^
+    100|             });
+    101|         });
+ ❯ LatchRoot.tell src/composables/motion/scroll/useScrollLatch.ts:359:22
+ ❯ src/composables/motion/scroll/useScrollLatch.ts:340:73
+ ❯ Timeout._onTimeout tests/setup.ts:83:33
+ ❯ listOnTimeout node:internal/timers:605:17
+ ❯ processTimers node:internal/timers:541:7
+
+This error originated in "tests/composables/motion/latch-attack2.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "leaves the units told on the same frame told". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 42 passed (43)
+     Errors  1 error
+   Start at  09:05:13
+   Duration  505ms (transform 129ms, setup 100ms, import 140ms, tests 80ms, environment 313ms)
+
+rc=1
