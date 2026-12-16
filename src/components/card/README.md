@@ -23,14 +23,38 @@ at the Card's edge. The `tier="floating"` and `tier="overlay"` plates do not cli
 `CardTitle` reads `--type-card-title`, √φ above the body (`calc(var(--type-body) * 1.272)`,
 about 24 px at 1440). Set it on `:root` for every Card, or on one Card for its title alone.
 
+## The corner it publishes
+
+Every Card publishes its corner as `--radius-ctx` and its padding as `--radius-inset`, so
+whatever inside it reads that pair follows the Card, and not a Dialog or a Sheet the Card
+sits in, which publish their own. A box at the Card's padding takes the concentric corner
+with `max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))`.
+
+## A ruled Card
+
+An inner rule is the Card's `::after`, drawn a few pixels in. Its corner is the Card's less
+that inset, so the rule stays concentric with the Card at either size, at either corner, and
+inside a Dialog or a Sheet:
+
+```css
+.ruled::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid color-mix(in oklab, var(--foreground) 30%, transparent);
+    border-radius: max(var(--radius-floor), calc(var(--radius-ctx) - 6px));
+    pointer-events: none;
+}
+```
+
 ## The room's corner
 
 A Card that floats over the page, such as a tray at the screen's foot or a panel over a
 canvas, sets `corner="room"`. Its corner is then 24 px (`--radius-3xl`), the corner a Dialog
-and a Sheet have. The Card publishes it as `--radius-ctx`, with its padding as
-`--radius-inset`, so whatever reads that pair inside it follows. `corner` sets the corner
-only: the plate's material is still `tier`'s, so `tier="floating"` and `corner="room"` are
-two choices, and a Card may take either or both.
+and a Sheet have, and its padding 20 px (12 px at `size="sm"`), one step under the corner
+as a Card's 12 px is under its 16. It publishes both like any Card. `corner` sets the
+corner and its padding only: the plate's material is still `tier`'s, so `tier="floating"`
+and `corner="room"` are two choices, and a Card may take either or both.
 
 ```vue
 <Card corner="room" tier="floating" size="sm">…</Card>

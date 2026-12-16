@@ -32,27 +32,35 @@
        what puts a value off-series (0.86 × 12 = 10.32), which is why C13 ruled
        "one rung down, all rungs" against the scalar. TYPE takes no part in
        either: no type rung appears in sizing.css's arm and none appears below. */
+    /* Every card publishes its corner and its pad on the radius relay (theme/radius.css),
+       as a Dialog and a Sheet publish theirs, so the plate's clip, an inner rule drawn on
+       `::after` and a nested surface that derives its corner from `--radius-ctx` follow
+       this card's corner, never one inherited from a Dialog or a Sheet around it. */
     .card {
         --card-pad: var(--space-body); /* 12 */
         --card-gap: var(--space-atom); /* 8 — intra-group */
         --card-group-gap: var(--space-body); /* 12 — group ↔ group */
-        border-radius: var(--radius-card); /* 16 */
+        --radius-ctx: var(--radius-card); /* 16 */
+        --radius-inset: var(--card-pad);
+        border-radius: var(--radius-ctx);
         color: var(--card-foreground);
     }
 
-    /* The room's corner, the rung Dialog and Sheet read (theme/radius.css). It is
-       published on the relay, as the Dialog publishes its own, so the plate's clip and a
-       nested surface that derives its corner from `--radius-ctx` follow it. */
+    /* The room's corner, the rung Dialog and Sheet read. */
     .card[data-corner="room"] {
+        --card-pad: var(--space-family); /* 20: the pairing law's one rung under 24 */
         --radius-ctx: var(--radius-3xl); /* 24 */
-        --radius-inset: var(--card-pad);
-        border-radius: var(--radius-ctx);
     }
 
     .card[data-size="sm"] {
         --card-pad: var(--space-atom); /* 8 */
         --card-gap: var(--space-residue); /* 4 */
         --card-group-gap: var(--space-atom); /* 8 */
+    }
+
+    /* A small room card is one rung down, as a small card is. */
+    .card[data-corner="room"][data-size="sm"] {
+        --card-pad: var(--space-body); /* 12 */
     }
 
     /* ── EDGE — one ink, two arms, keyed on the elevation the plate declares.

@@ -26,12 +26,16 @@ describe("Card corner", () => {
         expect(mount(Card, { props: { corner: "room" } }).classes()).toContain("glass-resting");
     });
 
-    it("publishes the room's corner on the relay and draws its own from it", () => {
-        expect(decls(".card")["border-radius"]).toBe("var(--radius-card)");
-        expect(decls('.card[data-corner="room"]')).toEqual({
-            "--radius-ctx": "var(--radius-3xl)",
-            "--radius-inset": "var(--card-pad)",
-            "border-radius": "var(--radius-ctx)",
-        });
+    it("publishes its corner and its pad on the relay and draws its own corner from it", () => {
+        const card = decls(".card");
+        expect(card["--radius-ctx"]).toBe("var(--radius-card)");
+        expect(card["--radius-inset"]).toBe("var(--card-pad)");
+        expect(card["border-radius"]).toBe("var(--radius-ctx)");
+        expect(decls('.card[data-corner="room"]')["--radius-ctx"]).toBe("var(--radius-3xl)");
+    });
+
+    it("pads the room one step under its corner, and a small room one rung down", () => {
+        expect(decls('.card[data-corner="room"]')["--card-pad"]).toBe("var(--space-family)");
+        expect(decls('.card[data-corner="room"][data-size="sm"]')["--card-pad"]).toBe("var(--space-body)");
     });
 });
