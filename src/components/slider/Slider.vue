@@ -937,6 +937,9 @@ function portClip(box: DOMRect, reach: number[]): number[] | null {
         // A layer in the top layer is placed in the viewport: nothing above it clips it.
         if (el.matches(":popover-open, :modal")) wants = "top";
         if (el === page || (el === document.body && pageVisible) || !(el instanceof HTMLElement)) continue;
+        // An element with no box of its own, or an inline box, clips nothing: the page
+        // ignores its overflow, and its box reads empty or is a line's.
+        if (style.display === "contents" || style.display === "inline") continue;
         const paint = /paint|strict|content/.test(style.getPropertyValue("contain"));
         const [cx, cy] = [paint || style.overflowX !== "visible", paint || style.overflowY !== "visible"];
         if (!cx && !cy) continue;
