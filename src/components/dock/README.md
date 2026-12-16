@@ -18,7 +18,9 @@ state machine, and one motion spine. Import the family from `@mkbabb/glass-ui/do
 ## Public anatomy
 
 - `GlassDock` owns the plate, orientation, collapse state, overflow, and backdrop mode.
-- `DockControl` is the button face. Use `shape="icon"` or `shape="tab"`.
+- `DockControl` is the button face. Use `shape="icon"` or `shape="tab"`. Its host is a
+  `button` with `type="button"`; a host tag passed through its attributes (`as="a"` with
+  an `href`) reaches the host, which then takes no `type`.
 - `DockTrigger` (from `@mkbabb/glass-ui/dock-trigger`) applies the same face to select, dropdown, or popover triggers.
 - `DockSeparator` follows the dock's orientation and layout.
 - `DockLayerGroup` and `DockLayer` compose consumer-owned selectable panes.
@@ -138,11 +140,12 @@ the dock spring.
 
 Where the run's seats are all one size and do not fit, it shows a whole number of them
 and the dock is only as long as what it shows, so no empty plate sits beside an end seat.
-On a phone (a coarse pointer) it shows an odd number from three, with the current page in
-the middle; where three do not fit it shows two, and where two do not fit, the current
-page alone. The buttons stay 44 px. A host that places the dock by its width reads the
-narrower dock. Keep a phone's capsule short: beside four capsule seats a 320 px dock has
-no room for a whole page. A finger on it, or a mouse or pen button held down in it, stops a glide
+It shows an odd number from three, with the current page in the middle; where three do
+not fit it shows two, and where two do not fit, the current page alone. The buttons stay
+44 px. A host that places the dock by its width reads the narrower dock. Below 390 px a
+dock carries at most two capsule buttons, so that a whole page fits beside them. A run
+whose seats differ in length (a run of words) keeps its scroll and is cut at its port's
+edge: give it icon seats where its words do not fit. A finger on it, or a mouse or pen button held down in it, stops a glide
 where it is, and the run waits for the lift, so the glide does not carry a pressed seat
 away. A run whose seats all fit is unchanged. `run="plain"` lays the run out as a plain
 row instead: it clips on both axes and scrolls nothing, so no layer of the dock is a
@@ -162,7 +165,7 @@ transparency and 0.3 under more contrast, so the plate follows the dock in each.
 A selected seat's highlight is the faintest that still reads as selected, so on a warm
 dark page a selected name can read under 4.5:1. Read in Chromium on the demo's warm dark
 ground: the navigation dock's Reports at 4.24:1 resting and 4.25:1 open, and the dials
-dock's Lin at 4.37:1 resting and 4.39:1 open.
+dock's Lin at 4.37:1 resting and 4.39:1 open, and its 5Y at 4.48:1.
 
 A horizontal dock's end pad follows `--dock-density-comfortable-padding-inline` where a
 site sets it, and the block pad otherwise, so a dock with only a block pad keeps its ends
@@ -171,8 +174,9 @@ concentric with its corners.
 ## Slots
 
 - `default`: the expanded controls (the run).
-- `collapsed`: the folded face's content. One glyph collapses to a circle; a glyph with
-  a short reading ("⌁ 12") collapses to a capsule sized to fit it. With no `collapsed`
+- `collapsed`: the folded face's content. One glyph collapses to a square at the dock's
+  corner (a circle on a pill); a glyph with a short reading ("⌁ 12") collapses to a box
+  sized to fit it. With no `collapsed`
   slot, the persistent seats are the whole collapsed face (leading, then trailing), with
   no summary disclosure beside them.
 - `persistent`: leading controls present in collapsed and expanded states.
@@ -219,8 +223,10 @@ not the dock's to close: hold the dock open while it is up (`keepOpen()` on its 
   Written on `.glass-dock`, it would paint one pill across the pair, gap included.
 - The edge is the dock's own: colour it with `--dock-plate-expanded-border` and
   `--dock-plate-collapsed-border`, and size it with `--dock-plate-border-width`, on
-  `.glass-dock`. The edges at the seam then fade in with the corners there as the dock
-  opens and out as it folds. A `border` or `border-color` on `.dock-plate` overrides
+  `.glass-dock`. Give each a flat or a relative colour, and the same for
+  `--glass-border-dock` and `--glass-border-floating`: the edge mixes each pair, and a
+  mix whose two arms are both `color-mix()` values has crashed WebKit. The edges at the seam then fade
+  in with the corners there as the dock opens and out as it folds. A `border` or `border-color` on `.dock-plate` overrides
   that fade, and the seam shows as a line at full strength from the first frame of an
   expand to the last frame of a fold.
 - The root casts one shadow for the pair, so a host's `box-shadow` goes on
@@ -234,10 +240,13 @@ not the dock's to close: hold the dock open while it is up (`keepOpen()` on its 
   Escape on a capsule seat folds the dock and moves focus to the folded face.
 - A `ScrollProgressRim edge="border"` traces the root's box, which is the pair's.
 
-The dock rests as a capsule: its corner is half its cross extent in every posture, open,
-collapsed and vertical, and through the morph, bounded by `--radius-dock` (the stadium).
-A host sets `--radius-dock: 1rem` for the bar corner. Each persistent
-region keeps `--dock-layer-gap` toward the run, in both orientations.
+A dock rests on a finite corner, `--radius-card`, folded and open (`shape="rounded"`, the
+default); `shape="card"` rests on `--dock-card-radius` the same way. `shape="pill"` rests as a
+capsule: its corner is half its cross extent in every posture and through the morph,
+bounded by `--radius-dock` (the stadium), and a host sets `--radius-dock: 1rem` for the bar
+corner. Each persistent region keeps `--dock-layer-gap` toward the run, in both
+orientations. A host may read `--dock-expand-t` (0 folded, 1 open) for paint, never to size,
+scale, place or offset the dock's own box or its regions: the dock draws those.
 
 ## Interaction contracts
 
