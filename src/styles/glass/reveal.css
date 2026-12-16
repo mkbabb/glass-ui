@@ -171,7 +171,7 @@
            top-layer grammar to the data-state recipe lets the entrance
            interpolate FROM the closed values on the register's own clock (≥6 intermediate
            frames). The from-state is the bloom; the exit below does not retrace it, it
-           only fades and slides. The transition/timing is inherited
+           only fades where it is. The transition/timing is inherited
            from the base `.glass-reveal` rule (the register spring on the SPATIAL legs,
            ease-out on the EFFECTS legs); the
            closed rule's fast un-sprung exit clock is NOT reached on enter. Under PRM
@@ -189,9 +189,10 @@
        `--exit-curve` (a bezier, NO overshoot — a closing surface must never overshoot
        past gone); NO `--spring-*` token on the exit. */
     .glass-reveal[data-state="closed"] {
-        /* The exit is opacity and the side's few pixels of slide, nothing else: the
-           surface keeps its size and its focus as it goes. The bloom (scale, squish and
-           blur) belongs to the entrance alone, in the open rule's `@starting-style`. */
+        /* The exit is opacity alone: the surface fades where it is, keeping its place,
+           its size and its focus as it goes. The bloom (scale, squish and blur) and the
+           side's slide belong to the entrance alone, in the open rules' `@starting-style`.
+           A sheet leaves the way it came (the sheet form's rule below). */
         scale: 1 1;
         opacity: 0;
         filter: blur(0);
@@ -233,8 +234,8 @@
     /* Each side-anchored open variant seats `translate: 0 0` (slid home) AND carries an
        `@starting-style` translate from-state at its edge — so the enter SLIDES in from
        the anchor edge (reka mounts already `open`, so without the from-state the side
-       popover would pop in place). The from-state MIRRORS the matching closed exit-slide
-       below (enter blooms from where the exit recedes to). */
+       popover would pop in place). The way out has no slide: a closing surface fades
+       where it stands, and one closed mid-entrance settles home as it fades. */
     .glass-reveal[data-side="top"][data-state$="open"] {
         translate: 0 0;
         @starting-style {
@@ -259,18 +260,6 @@
             translate: calc(-1 * var(--glass-reveal-slide)) 0;
         }
     }
-    .glass-reveal[data-state="closed"][data-side="top"] {
-        translate: 0 var(--glass-reveal-slide);
-    }
-    .glass-reveal[data-state="closed"][data-side="bottom"] {
-        translate: 0 calc(-1 * var(--glass-reveal-slide));
-    }
-    .glass-reveal[data-state="closed"][data-side="left"] {
-        translate: var(--glass-reveal-slide) 0;
-    }
-    .glass-reveal[data-state="closed"][data-side="right"] {
-        translate: calc(-1 * var(--glass-reveal-slide)) 0;
-    }
     .glass-reveal[data-form="sheet"][data-state="closed"] {
         translate: 0 100%;
     }
@@ -280,9 +269,9 @@
        plate from the edge facing the trigger, from a strip the trigger's height to the
        whole plate, on the `bloom` spring. The rows are at their final size from the
        first frame and only the plate's far edge travels. There is no blur and no fade
-       in: opacity is 1 from the first frame. On close the clip runs back into the strip
-       as the plate fades, on the exit clock. Both legs are transitions, so a menu
-       reversed mid-way turns from the edge where it stands. The open clip reaches past
+       in: opacity is 1 from the first frame. On close the plate fades where it is, its
+       clip held open: nothing runs back into the strip. Both legs are transitions, so a
+       menu turned back mid-way goes on from where it stands. The open clip reaches past
        the plate by `--menu-grow-bleed` on every side, so the plate's shadow is inside it. */
     .glass-reveal[data-reveal="menu"] {
         --menu-grow-bleed: 2rem;
@@ -322,14 +311,11 @@
             clip-path: var(--menu-clip-strip);
         }
     }
+    /* The way out is the fade alone, with the whole plate uncovered to the last frame.
+       The sheet form leaves the way a sheet does: it slides down past the foot of the
+       screen as it fades, on the exit clock, and keeps its full width and its material
+       (the closed state's `translate`, above). */
     .glass-reveal[data-reveal="menu"][data-state="closed"] {
-        clip-path: var(--menu-clip-strip);
-    }
-    /* The sheet form leaves the way a sheet does: it slides down past the foot of the
-       screen as it fades, on the exit clock, and keeps its full width, its material and
-       its whole plate to the last frame. The slide is the closed state's `translate`,
-       after the side rules it replaces. */
-    .glass-reveal[data-reveal="menu"][data-form="sheet"][data-state="closed"] {
         clip-path: var(--menu-clip-open);
     }
 
@@ -414,9 +400,6 @@
             transition-duration: min(var(--reveal-exit-clock), 150ms) !important;
             transition-timing-function: var(--exit-curve) !important;
             animation-duration: min(var(--reveal-exit-clock), 150ms) !important;
-        }
-        .glass-reveal[data-state="closed"][data-side] {
-            translate: none;
         }
         /* The menu keeps no geometry under reduced motion: it fades in and out on the
            same short clock as every reveal, its whole plate uncovered. */
