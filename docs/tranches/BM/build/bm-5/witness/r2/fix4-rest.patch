@@ -1,0 +1,180 @@
+diff --git a/src/components/labeled-field/LabeledSlider.vue b/src/components/labeled-field/LabeledSlider.vue
+index 37cb332..e446de0 100644
+--- a/src/components/labeled-field/LabeledSlider.vue
++++ b/src/components/labeled-field/LabeledSlider.vue
+@@ -6,7 +6,12 @@ import type { LabeledSliderProps } from "./types";
+ 
+ defineOptions({ name: "LabeledSlider" });
+ 
+-const props = defineProps<LabeledSliderProps>();
++/* The Slider's own defaults, restated: a boolean the wrapper declares and leaves unset
++   reaches the Slider as `false`, so each one whose default is not `false` is given here. */
++const props = withDefaults(defineProps<LabeledSliderProps>(), {
++    knob: undefined,
++    expand: true,
++});
+ const emit = defineEmits<{ "update:modelValue": [value: number] }>();
+ 
+ const controlProps = computed(() => {
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 39e32d5..0be9433 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -601,11 +601,18 @@ const { isHeld } = useDockHold(getRootEl, {
+    In use means: held, a finger down on it before its axis shows (the ground grows on the
+    press, and a swipe across folds it), Tab on it, or a mouse resting on it (the sheet
+    waits 120 ms). Each is a mark on the root.
+-   - The body is placed from ONE rectangle, the root's, read when it floats and again on a
+-     scroll or a resize while it floats, never inside a drag: its place, its layout size
+-     and the scale an ancestor's transform gives it. Whether the ground is an image,
+-     which stays on the band's box, is read with it; the ring Reduce Motion shows (the
+-     ground with the band cut out) is read from the grown ground's own box once it floats.
++   - The body is placed from ONE rectangle, the root's, read on every frame while it
++     floats: its place, its layout size and the scale an ancestor's transform gives it.
++     So the body stays on the root's box whatever moves the root (a scroll, a resize, a
++     layout shift above it, a dock or a sheet that springs or slides). Only reads run on
++     a frame, and the body's place is written only on a frame where the root moved.
++   - The body carries what the page composites the slider through, read with the
++     rectangle: the product of the root's and its ancestors' opacity, and their filters,
++     innermost first. A mask or a blend cannot be carried, so a slider inside a masked
++     or blended group does not float.
++   - Whether the ground is an image, which stays on the band's box, is read as it floats;
++     the ring Reduce Motion shows (the ground with the band cut out) is read from the
++     grown ground's own box once it floats.
+    - It returns to the page when its ground has folded: when the shell's last transition
+      ends, or at once where nothing is running (a mouse that left inside the dwell).
+    - A finger's tap leaves no hover mark: the mark is a mouse's `pointerenter`, never
+@@ -645,6 +652,26 @@ function capsule(x: number, y: number, w: number, h: number): string {
+         : `M${x},${y + r} A${r},${r} 0 0 1 ${x + w},${y + r} V${y + h - r} A${r},${r} 0 0 1 ${x},${y + h - r} Z`;
+ }
+ 
++/** The element the page composites an element through: its slot, its parent, or its
++    shadow root's host. */
++function flatParent(el: Element): Element | null {
++    if (el.assignedSlot) return el.assignedSlot;
++    if (el.parentElement) return el.parentElement;
++    const node = el.getRootNode();
++    return node instanceof ShadowRoot ? node.host : null;
++}
++
++/** The computed styles of the root and its ancestors, read as the body floats. */
++let lineage: CSSStyleDeclaration[] = [];
++/** The body's last place, so a frame where nothing moved writes nothing. */
++let placed = "";
++let following = 0;
++
++const MASKS = ["mask-image", "-webkit-mask-image"] as const;
++const masks = (style: CSSStyleDeclaration): boolean =>
++    MASKS.some((name) => !["", "none"].includes(style.getPropertyValue(name))) ||
++    !["", "normal"].includes(style.mixBlendMode);
++
+ function placeBody(): void {
+     const root = getRootEl();
+     const body = bodyRef.value;
+@@ -652,11 +679,24 @@ function placeBody(): void {
+     const box = root.getBoundingClientRect();
+     const w = root.offsetWidth;
+     const h = root.offsetHeight;
++    let opacity = 1;
++    const filters: string[] = [];
++    for (const style of lineage) {
++        opacity *= Number(style.opacity) || 0;
++        if (style.filter && style.filter !== "none") filters.push(style.filter);
++    }
++    const scale = w > 0 ? box.width / w : 1;
++    const filter = filters.join(" ") || "none";
++    const at = [box.left, box.top, w, h, scale, opacity, filter].join("|");
++    if (at === placed) return;
++    placed = at;
+     body.style.setProperty("--slider-body-x", `${box.left}px`);
+     body.style.setProperty("--slider-body-y", `${box.top}px`);
+     body.style.setProperty("--slider-body-w", `${w}px`);
+     body.style.setProperty("--slider-body-h", `${h}px`);
+-    body.style.setProperty("--slider-body-scale", String(w > 0 ? box.width / w : 1));
++    body.style.setProperty("--slider-body-scale", String(scale));
++    body.style.setProperty("--slider-body-opacity", String(opacity));
++    body.style.setProperty("--slider-body-filter", filter);
+ }
+ 
+ /** Before the body floats: whether the ground is an image, which stays on the band's box. */
+@@ -683,28 +723,43 @@ function cutRing(): void {
+     );
+ }
+ 
+-function followViewport(on: boolean): void {
++function followRoot(on: boolean): void {
+     if (typeof window === "undefined") return;
+-    window.removeEventListener("scroll", placeBody, true);
+-    window.removeEventListener("resize", placeBody);
++    cancelAnimationFrame(following);
++    following = 0;
+     if (!on) return;
+-    window.addEventListener("scroll", placeBody, { passive: true, capture: true });
+-    window.addEventListener("resize", placeBody, { passive: true });
++    const frame = (): void => {
++        placeBody();
++        following = requestAnimationFrame(frame);
++    };
++    following = requestAnimationFrame(frame);
+ }
+ 
+ function floatBody(): void {
+     const body = bodyRef.value;
+-    if (!body?.showPopover || body.matches(":popover-open")) return;
++    const root = getRootEl();
++    if (!root || !body?.showPopover || body.matches(":popover-open")) return;
++    lineage = [];
++    for (let el: Element | null = root; el; el = flatParent(el)) {
++        lineage.push(getComputedStyle(el));
++    }
++    if (lineage.some(masks)) {
++        lineage = [];
++        return;
++    }
++    placed = "";
+     placeBody();
+     readGround();
+     body.showPopover();
+     cutRing();
+-    followViewport(true);
++    followRoot(true);
+ }
+ 
+ function landBody(): void {
+     const body = bodyRef.value;
+-    followViewport(false);
++    followRoot(false);
++    lineage = [];
++    placed = "";
+     if (body?.matches(":popover-open")) body.hidePopover();
+ }
+ 
+diff --git a/tests/components/labeled-field.contract.test.ts b/tests/components/labeled-field.contract.test.ts
+index b93378b..7709319 100644
+--- a/tests/components/labeled-field.contract.test.ts
++++ b/tests/components/labeled-field.contract.test.ts
+@@ -197,6 +197,24 @@ describe("LabeledField contract", () => {
+         });
+     });
+ 
++    // A boolean the wrapper declares and leaves unset reaches the Slider as `false`, so
++    // the wrapper restates each Slider default that is not `false`.
++    it("gives the slider its own defaults: the expanded view on, no knob on one value", () => {
++        const plain = mount(LabeledSlider, { props: { label: "Level", modelValue: 40 } });
++        const root = plain.get('[data-slot="slider"]');
++        expect(root.attributes("data-expand")).toBe("true");
++        expect(root.attributes("data-thumbless")).toBe("true");
++        expect(plain.find(".slider-knob").exists()).toBe(false);
++        plain.unmount();
++
++        const set = mount(LabeledSlider, {
++            props: { label: "Level", modelValue: 40, expand: false, knob: true },
++        });
++        expect(set.get('[data-slot="slider"]').attributes("data-expand")).toBeUndefined();
++        expect(set.find(".slider-knob").exists()).toBe(true);
++        set.unmount();
++    });
++
+     // The uncontrolled switch field. `modelValue` was declared required and bound
+     // unconditionally onto `<Switch>`; with no own `default` key an ABSENT prop casts to
+     // `false`, so `default-value` never seeds. The type moves to the runtime truth in the

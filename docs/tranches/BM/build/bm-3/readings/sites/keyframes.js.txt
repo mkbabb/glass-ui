@@ -1,0 +1,87 @@
+# keyframes.js: /Users/mkbabb/Programming/keyframes.js @ origin/master fae4b7c4 (2026-12-04)
+## package.json
+2:    "name": "@mkbabb/keyframes.js",
+73:        "@mkbabb/value.js": "4.3.0"
+80:        "@mkbabb/glass-ui": "11.1.0",
+## package-lock.json
+        "node_modules/@mkbabb/glass-ui": {	            "version": "11.1.0",
+        "node_modules/@mkbabb/value.js": {	            "version": "4.3.0",
+## readers
+CHANGELOG.md:10:- **A spring a rounding error off critical damping samples and settles like a critical one.** The bound `springKeyframes` and `settleTime` read between samples grew without limit as `dampingFraction` near
+CHANGELOG.md:17:- **`springKeyframes`: a spring as keyframes, to a tolerance you set.** `springKeyframes({ response, dampingFraction, initial, initialVelocity, target, tolerance })` returns keyframe `offsets` (in `[0, 1]
+README.md:633:**Seeded curves.** `initialVelocity` starts the curve already moving, in travel/s on the spring's clock (travel is the leg's distance, so the curve still runs 0 → 1; `< 0` is still heading away). A reversed
+README.md:664:### `springKeyframes`
+README.md:678:const kf = springKeyframes({ ...spring, initial: 0, initialVelocity: 900, target: 240 });
+README.md:690:const next = springKeyframes({ ...spring, initial: now.value, initialVelocity: now.velocity, target: 80 });
+README.md:704:let kf = springKeyframes({ ...spring, initial: 0, initialVelocity: 900, target: 240 });
+README.md:711:kf = springKeyframes({ ...spring, initial: here.value, initialVelocity: here.velocity, target: 80 });
+README.md:818:**Pass-through.** With `passThrough: true` the pointer's value is written straight through while the pointer is down: each move seats the spring at the pointer's value (rubber-banded past `bounds`) at rest 
+README.md:824:    // else: the release — springKeyframes({ initial: value, initialVelocity: velocity, target: held.spring.target, … })
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:420:    --drill-clock: var(--spring-present-duration);
+demo/components/instrument/transport/AnimationControlsGroup.css:233:            translate var(--spring-dock-duration) var(--spring-dock),
+demo/components/instrument/transport/AnimationControlsGroup.css:234:            scale var(--spring-dock-duration) var(--spring-dock);
+demo/components/instrument/transport/AnimationControlsGroup.css:252:        transition: translate var(--spring-dock-duration) var(--spring-dock);
+demo/scenes/sequence/SequenceTarget.css:192:    animation: seq-lane-drop var(--duration-fast, 200ms) var(--spring-panel) backwards;
+demo/scenes/spring/SpringPhysicsFacet.vue:532:            scale var(--duration-normal, 240ms) var(--ease-cartoon-punch);
+src/animation/index.ts:66:export { springKeyframes } from "./physics/spring";
+src/animation/index.ts:77:// SpringDurationOptions — the spring-from-duration option surface (R.W1: the
+src/animation/physics/spring/css/index.ts:5:export { springKeyframes } from "./keyframes";
+src/animation/physics/spring/css/keyframes.ts:23: * Options for {@link springKeyframes}: the spring config `SpringProgress`
+src/animation/physics/spring/css/keyframes.ts:47:/** The keyframes {@link springKeyframes} returns, and the spring behind them. */
+src/animation/physics/spring/css/keyframes.ts:103: * const kf = springKeyframes({
+src/animation/physics/spring/css/keyframes.ts:112:export function springKeyframes(opts: SpringKeyframesOptions): SpringKeyframes {
+src/animation/physics/spring/css/keyframes.ts:125:        throw new RangeError(`springKeyframes: ${what}; got ${value}.`);
+src/animation/physics/spring/css/keyframes.ts:166:                ? "springKeyframes: an undamped spring never settles."
+src/animation/physics/spring/css/keyframes.ts:167:                : "springKeyframes: this spring never settles in floating-point arithmetic " +
+src/animation/physics/spring/css/keyframes.ts:242:                        `springKeyframes: tolerance ${tolerance} is below what floating point ` +
+src/animation/physics/spring/css/keyframes.ts:268:                `springKeyframes: this spring needs more than ${MAX_KEYFRAMES} keyframes ` +
+src/animation/physics/spring/index.ts:6: * (`reseat.ts`), the spring-from-duration construction surface (`duration.ts`),
+src/animation/physics/spring/index.ts:29:    springKeyframes,
+src/animation/physics/spring/progress.ts:23:// The spring-from-duration surface (`{ visualDuration | duration, bounce }`) and
+src/animation/physics/spring/solver/duration.ts:2: * The spring-from-duration surface — the modern, time-based `{ visualDuration |
+src/animation/physics/spring/types.ts:4: * (the spring-from-duration surface), and `reseat.ts` (the velocity-continuous
+test/physics/drag-pass-through.test.ts:3:import { SpringProgress, springKeyframes } from "../../src/animation/physics/spring";
+test/physics/drag-pass-through.test.ts:86:            const kf = springKeyframes({
+test/physics/spring-near-critical.test.ts:8: * curve tends to the ζ = 1 curve, so `springKeyframes` took hundreds to
+test/physics/spring-near-critical.test.ts:22:    springKeyframes,
+test/physics/spring-near-critical.test.ts:72:    const kf = springKeyframes({ ...o, dampingFraction: zeta });
+test/physics/spring-near-critical.test.ts:90:describe("springKeyframes near critical damping", () => {
+test/physics/spring-near-critical.test.ts:96:                const critical = springKeyframes({ ...leg, dampingFraction: 1 });
+test/physics/spring-near-critical.test.ts:97:                const criticalWork = evaluations(1, () => springKeyframes({ ...leg, dampingFraction: 1 }));
+test/physics/spring-near-critical.test.ts:98:                const kf = springKeyframes({ ...leg, dampingFraction: zeta });
+test/physics/spring-near-critical.test.ts:104:                const work = evaluations(zeta, () => springKeyframes({ ...leg, dampingFraction: zeta }));
+test/physics/spring-near-critical.test.ts:116:        const a = springKeyframes({ ...near, ...leg });
+test/physics/spring-near-critical.test.ts:117:        const b = springKeyframes({ ...exact, ...leg });
+test/physics/springKeyframes.test.ts:5:    springKeyframes,
+test/physics/springKeyframes.test.ts:69:describe("springKeyframes — the curve to a set tolerance", () => {
+test/physics/springKeyframes.test.ts:76:                const kf = springKeyframes(o);
+test/physics/springKeyframes.test.ts:81:                const kf = springKeyframes(o);
+test/physics/springKeyframes.test.ts:96:                (tolerance) => springKeyframes({ ...regime, ...leg, tolerance }).offsets.length,
+test/physics/springKeyframes.test.ts:113:        const kf = springKeyframes(o);
+test/physics/springKeyframes.test.ts:131:            const kf = springKeyframes({ ...regime, ...leg, tolerance: 0.05 });
+test/physics/springKeyframes.test.ts:146:        const kf = springKeyframes(o);
+test/physics/springKeyframes.test.ts:155:        const both = springKeyframes(base);
+test/physics/springKeyframes.test.ts:156:        const kf = springKeyframes(band);
+test/physics/springKeyframes.test.ts:167:        const kf = springKeyframes({ initial: 5, target: 5, tolerance: 0.1 });
+test/physics/springKeyframes.test.ts:175:        const a = springKeyframes({ target: 1, tolerance: 1e-3 });
+test/physics/springKeyframes.test.ts:176:        const b = springKeyframes({
+test/physics/springKeyframes.test.ts:208:            expect(() => springKeyframes({ ...ok, ...bad })).toThrow(RangeError);
+test/physics/springKeyframes.test.ts:210:        expect(() => springKeyframes(ok).at(Number.NaN)).toThrow(RangeError);
+test/physics/springKeyframes.test.ts:216:        expect(() => springKeyframes(ringing)).toThrow(
+test/physics/springKeyframes.test.ts:217:            /^springKeyframes: this spring needs more than 10000 keyframes to stay within tolerance 0\.001 over its \d[\d.e+]* s span\.$/,
+test/physics/springKeyframes.test.ts:222:describe("springKeyframes — the spring's state at any time", () => {
+test/physics/springKeyframes.test.ts:226:            const kf = springKeyframes({ ...regime, ...leg, tolerance: 0.05 });
+test/physics/springKeyframes.test.ts:253:            const kf = springKeyframes(first);
+test/physics/springKeyframes.test.ts:265:            const next = springKeyframes(second);
+test/physics/springKeyframes.test.ts:291:describe("springKeyframes — WAAPI-shaped output", () => {
+test/physics/springKeyframes.test.ts:312:                    const kf = springKeyframes({ ...regime, ...leg, tolerance });
+test/physics/springKeyframes.test.ts:335:        expect(barrel.springKeyframes).toBe(springKeyframes);
+## reduced motion: layered transition utilities and motion-reduce variants (counts per file)
+demo/app/dock/ChromeDock.vue:1
+demo/components/instrument/transport/TransportDock.vue:1
+demo/scenes/sequence/SequenceTarget.vue:2
+demo/scenes/spring/SpringTarget.vue:1
+## transition utilities
+files 11 occurrences 15
+## motion-reduce
+files 28 occurrences 31

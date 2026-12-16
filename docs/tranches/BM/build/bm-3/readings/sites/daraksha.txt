@@ -1,0 +1,24 @@
+# daraksha: /Users/mkbabb/Programming/daraksha @ origin/master 33b37e7 (2026-12-14)
+## package.json
+32:        "@mkbabb/glass-ui": "11.1.4",
+33:        "@mkbabb/keyframes.js": "6.6.0",
+34:        "@mkbabb/value.js": "4.3.0",
+## package-lock.json
+        "node_modules/@mkbabb/glass-ui": {	            "version": "11.1.4",
+        "node_modules/@mkbabb/keyframes.js": {	            "version": "6.6.0",
+        "node_modules/@mkbabb/value.js": {	            "version": "4.3.0",
+## readers
+src/pages/PortraitsPage.vue:969:        translate var(--spring-dock-duration, 382ms) var(--spring-dock, ease-out),
+src/pages/PortraitsPage.vue:970:        opacity var(--spring-dock-duration, 382ms) var(--spring-dock, ease-out);
+src/scripture/Folio.vue:535:        grid-template-columns var(--spring-dock-duration, 210ms) var(--spring-dock, ease-out) 89ms;
+src/scripture/Folio.vue:543:        grid-template-columns var(--spring-dock-duration, 210ms) var(--spring-dock, ease-out),
+src/scripture/Folio.vue:688:            left var(--spring-panel-duration, 0.45s) var(--spring-panel, ease-out);
+src/scripture/Folio.vue:705:        transition: translate var(--spring-panel-duration, 0.45s) var(--spring-panel, ease-out);
+src/scripture/correspond.ts:177:    return { duration: ms(token("--spring-panel-exit-duration", "270ms"), 270), easing: token("--ease-out", "ease-out") };
+src/shell/Gloss.vue:179:    --enter-overlay-slide: 4px;
+## reduced motion: layered transition utilities and motion-reduce variants (counts per file)
+src/shell/SiteDock.vue:1
+## transition utilities
+files 7 occurrences 12
+## motion-reduce
+files 31 occurrences 62

@@ -1,0 +1,451 @@
+diff --git a/tests/components/presentations/presentations.fixture.ts b/tests/components/presentations/presentations.fixture.ts
+index 43ad1b2..a5c300c 100644
+--- a/tests/components/presentations/presentations.fixture.ts
++++ b/tests/components/presentations/presentations.fixture.ts
+@@ -29,6 +29,7 @@ import {
+     SelectValue,
+ } from "@glass/components/select";
+ import { ExpandableContainer } from "@glass/components/expandable-container";
++import { CommandDialog, CommandInput, CommandItem, CommandList } from "@glass/components/command";
+ 
+ export type Kind =
+     | "popover"
+@@ -39,7 +40,12 @@ export type Kind =
+     | "dialog-origin"
+     | "dialog-ring"
+     | "sheet"
+-    | "expandable";
++    | "expandable"
++    | "dialog-tall"
++    | "command"
++    | "expandable-flow"
++    | "sheet-ring"
++    | "popover-ring";
+ 
+ const ROWS = ["Copy", "Paste", "Rename", "Move", "Delete"];
+ 
+@@ -157,6 +163,62 @@ function part(kind: Kind) {
+                         h(DialogContent, { "data-testid": "surface" }, body),
+                     ],
+                 );
++        case "dialog-tall":
++            return () =>
++                h(Dialog, null, () => [
++                    h(DialogTrigger, { asChild: true }, () => trigger("Dialog")),
++                    h(DialogContent, { "data-testid": "surface" }, () => [
++                        h(DialogTitle, null, () => "A tall dialog"),
++                        h(DialogDescription, null, () => "A form with many rows."),
++                        ...Array.from({ length: 14 }, (_, i) => h("p", null, `Field ${i + 1}`)),
++                    ]),
++                ]);
++        case "command":
++            return () =>
++                h("div", null, [
++                    h("button", { type: "button", "data-testid": "trigger", class: "border rounded px-3 py-2", onClick: () => (open.value = true) }, "Palette"),
++                    h(
++                        CommandDialog,
++                        { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v), "data-testid": "surface" },
++                        () => [
++                            h(CommandInput, { placeholder: "Search" }),
++                            h(CommandList, null, () => ROWS.map((row) => h(CommandItem, { value: row }, () => row))),
++                        ],
++                    ),
++                ]);
++        case "sheet-ring":
++            return () =>
++                h(Dialog, null, () => [
++                    h(DialogTrigger, { asChild: true }, () => trigger("Sheet")),
++                    h(SheetContent, { side: "bottom", "data-testid": "surface" }, () => [
++                        h(DialogTitle, null, () => "A sheet"),
++                        ring(),
++                    ]),
++                ]);
++        case "popover-ring":
++            return () =>
++                h(Popover, null, () => [
++                    h(PopoverTrigger, { asChild: true }, () => trigger("Popover")),
++                    h(PopoverContent, { side: "bottom", "data-testid": "surface" }, () => [h("p", null, "Busy"), ring()]),
++                ]);
++        case "expandable-flow":
++            return () =>
++                h(
++                    "div",
++                    { style: "width:360px;height:220px" },
++                    h(
++                        ExpandableContainer,
++                        { "data-testid": "surface" },
++                        {
++                            default: () =>
++                                h("div", { "data-testid": "plate", class: "glass-floating rounded-card p-4", style: "height:100%" }, "A figure"),
++                            "fullscreen-chrome": ({ collapse }: { collapse: () => void }) =>
++                                h("div", { "data-testid": "headrow", style: "height:48px;display:flex;align-items:center" }, [
++                                    h("button", { type: "button", "data-testid": "head", onClick: collapse }, "Close"),
++                                ]),
++                        },
++                    ),
++                );
+         case "sheet":
+             return () =>
+                 h(Dialog, null, () => [
+diff --git a/tests/components/presentations/critic.browser.test.ts b/tests/components/presentations/critic.browser.test.ts
+new file mode 100644
+index 0000000..0da8a1d
+--- /dev/null
++++ b/tests/components/presentations/critic.browser.test.ts
+@@ -0,0 +1,356 @@
++// The critic's probes of BM-6 round 1, run on v11.3.0 and on the cure. Readings only: each
++// case records what it reads, and the assertions are kept loose so every cell reports.
++
++import { PNG } from "pngjs";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { Browser, Page } from "playwright";
++import { buildPage, engineName, launch, openCell, press, record, type Built, type Cell } from "./harness";
++
++let browser: Browser;
++let built: Built;
++const readings: Record<string, unknown> = {};
++
++beforeAll(async () => {
++    built = await buildPage();
++    browser = await launch();
++}, 180_000);
++
++afterAll(async () => {
++    await record("critic", readings);
++    await browser?.close();
++});
++
++const cells = (motions: Cell["motion"][]): Cell[] =>
++    (["light", "dark"] as const).flatMap((scheme) =>
++        ([1440, 390] as const).flatMap((width) => motions.map((motion) => ({ scheme, width, motion }))),
++    );
++const name = (c: Cell) => `${engineName} ${c.scheme} ${c.width} ${c.motion}`;
++const PLATE = '[data-slot="dialog-content"]';
++
++/** A full-viewport layer of text under everything, so any part of a plate has words behind it. */
++const textLayer = (page: Page) =>
++    page.evaluate(() => {
++        const d = document.createElement("div");
++        d.style.cssText =
++            "position:fixed;inset:0;z-index:0;pointer-events:none;font:14px/18px sans-serif;overflow:hidden;color:currentColor;word-break:break-all";
++        d.textContent = "Wordsbehindtheplate ".repeat(2400);
++        document.body.prepend(d);
++    });
++
++async function sharpness(page: Page, clip: { x: number; y: number; width: number; height: number }) {
++    const png = PNG.sync.read(await page.screenshot({ clip }));
++    let sum = 0;
++    let n = 0;
++    const l = (k: number) => 0.2126 * png.data[k] + 0.7152 * png.data[k + 1] + 0.0722 * png.data[k + 2];
++    for (let y = 0; y < png.height; y++)
++        for (let x = 1; x < png.width; x++) {
++            const i = (y * png.width + x) * 4;
++            sum += Math.abs(l(i) - l(i - 4));
++            n++;
++        }
++    return Number((sum / n).toFixed(2));
++}
++
++describe("the page under a modal plate, outside the veil's core", () => {
++    for (const cell of cells(["no-preference"]))
++        for (const kind of ["dialog", "dialog-tall", "command"] as const)
++            it(`${kind}, ${name(cell)}`, async () => {
++                const { context, page } = await openCell(browser, built, cell, kind);
++                try {
++                    await textLayer(page);
++                    await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector(PLATE);
++                    await page.waitForTimeout(1200);
++                    // Hide the plate's own content; its tint, rim and blur stay.
++                    await page.addStyleTag({ content: `${PLATE} * { visibility: hidden !important; }` });
++                    await page.waitForTimeout(100);
++                    const g = await page.$eval(PLATE, (el) => {
++                        const r = el.getBoundingClientRect();
++                        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
++                        const core = { x0: innerWidth / 2 - 13 * rem, x1: innerWidth / 2 + 13 * rem, y0: innerHeight / 2 - 13 * rem, y1: innerHeight / 2 + 13 * rem };
++                        const cs = getComputedStyle(el) as CSSStyleDeclaration & { webkitBackdropFilter?: string };
++                        return {
++                            plate: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)],
++                            core: [core.x0, core.y0, core.x1 - core.x0, core.y1 - core.y0].map(Math.round),
++                            outsideCoreLeft: Math.round(Math.max(0, core.x0 - r.x)),
++                            outsideCoreTop: Math.round(Math.max(0, core.y0 - r.y)),
++                            outsideCoreBottom: Math.round(Math.max(0, r.bottom - core.y1)),
++                            plateBackdrop: cs.backdropFilter || cs.webkitBackdropFilter || "none",
++                            plateFill: cs.backgroundColor,
++                        };
++                    });
++                    const [px, py, pw, ph] = g.plate;
++                    const strip = (x: number, y: number) => ({ x: Math.round(x), y: Math.round(y), width: 24, height: 24 });
++                    const reading: Record<string, unknown> = { ...g };
++                    reading.centre = await sharpness(page, strip(px + pw / 2 - 12, py + ph / 2 - 12));
++                    reading.leftEdge = await sharpness(page, strip(px + 8, py + ph / 2 - 12));
++                    reading.topEdge = await sharpness(page, strip(px + pw / 2 - 12, py + 8));
++                    reading.topLeft = await sharpness(page, strip(px + 8, py + 8));
++                    // The same strips with no blur anywhere: the scale's top.
++                    await page.addStyleTag({ content: `.glass-focus-veil { display: none !important; } ${PLATE} { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }` });
++                    await page.waitForTimeout(100);
++                    reading.noBlur = {
++                        centre: await sharpness(page, strip(px + pw / 2 - 12, py + ph / 2 - 12)),
++                        leftEdge: await sharpness(page, strip(px + 8, py + ph / 2 - 12)),
++                        topEdge: await sharpness(page, strip(px + pw / 2 - 12, py + 8)),
++                        topLeft: await sharpness(page, strip(px + 8, py + 8)),
++                    };
++                    readings[`under ${kind} ${name(cell)}`] = reading;
++                    expect(true).toBe(true);
++                } finally {
++                    await context.close();
++                }
++            }, 40_000);
++});
++
++/** Samples the plate (by selector) every frame until `ms` passes: box, opacity. */
++const sampleFor = (page: Page, selector: string, ms: number) =>
++    page.evaluate(
++        ([sel, max]) =>
++            new Promise<{ t: number; on: boolean; x: number; y: number; w: number; h: number; o: number }[]>((done) => {
++                const frames: { t: number; on: boolean; x: number; y: number; w: number; h: number; o: number }[] = [];
++                const t0 = performance.now();
++                const read = () => {
++                    const el = document.querySelector(sel as string) as HTMLElement | null;
++                    const t = performance.now() - t0;
++                    if (el && el.isConnected) {
++                        const r = el.getBoundingClientRect();
++                        frames.push({ t, on: true, x: r.x, y: r.y, w: r.width, h: r.height, o: Number(getComputedStyle(el).opacity) });
++                    } else frames.push({ t, on: false, x: 0, y: 0, w: 0, h: 0, o: 0 });
++                    if (t > (max as number)) return done(frames);
++                    requestAnimationFrame(read);
++                };
++                read();
++            }),
++        [selector, ms] as const,
++    );
++
++const boxMove = (a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }) =>
++    Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y), Math.abs(a.w - b.w), Math.abs(a.h - b.h));
++
++describe("a Dialog closed mid-grow, and one opened again mid-fade", () => {
++    for (const cell of cells(["no-preference", "reduce"]).filter((c) => c.scheme === "light"))
++        for (const kind of ["dialog", "dialog-origin"] as const) {
++            it(`closed mid-grow: ${kind}, ${name(cell)}`, async () => {
++                const { context, page } = await openCell(browser, built, cell, kind);
++                try {
++                    await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector('[data-testid="surface"]');
++                    await page.waitForTimeout(90);
++                    const sampling = sampleFor(page, '[data-testid="surface"]', 1200);
++                    await page.waitForTimeout(40);
++                    await page.keyboard.press("Escape");
++                    const frames = await sampling;
++                    // The close's first frame: the first whose opacity falls.
++                    let k = frames.findIndex((f, i) => i > 0 && f.on && frames[i - 1].on && f.o < frames[i - 1].o - 0.005);
++                    let after = 0;
++                    if (k > 0)
++                        for (const f of frames.slice(k)) if (f.on && f.o > 0.01) after = Math.max(after, boxMove(f, frames[k - 1]));
++                    readings[`midgrow ${kind} ${name(cell)}`] = {
++                        closeFrame: k,
++                        opacityAtClose: k > 0 ? Number(frames[k - 1].o.toFixed(2)) : null,
++                        moveAfterClose: Number(after.toFixed(1)),
++                        gone: !frames[frames.length - 1].on,
++                    };
++                    expect(true).toBe(true);
++                } finally {
++                    await context.close();
++                }
++            }, 30_000);
++            it(`opened again mid-fade: ${kind}, ${name(cell)}`, async () => {
++                const { context, page } = await openCell(browser, built, cell, kind);
++                try {
++                    await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector('[data-testid="surface"]');
++                    await page.waitForTimeout(1200);
++                    const sampling = sampleFor(page, '[data-testid="surface"]', 1500);
++                    await page.waitForTimeout(30);
++                    await page.keyboard.press("Escape");
++                    await page.waitForTimeout(70);
++                    await press(page, cell, '[data-testid="trigger"]');
++                    const frames = await sampling;
++                    const rest = frames[0];
++                    let most = 0;
++                    let lowest = 1;
++                    let jumpUp = 0;
++                    for (let i = 1; i < frames.length; i++) {
++                        const f = frames[i];
++                        if (!f.on) continue;
++                        if (f.o > 0.01) most = Math.max(most, boxMove(f, rest));
++                        lowest = Math.min(lowest, f.o);
++                        if (frames[i - 1].on) jumpUp = Math.max(jumpUp, f.o - frames[i - 1].o);
++                    }
++                    const last = frames[frames.length - 1];
++                    readings[`reopen ${kind} ${name(cell)}`] = {
++                        frames: frames.length,
++                        mostMove: Number(most.toFixed(1)),
++                        lowestOpacity: Number(lowest.toFixed(2)),
++                        largestRise: Number(jumpUp.toFixed(3)),
++                        endOpacity: Number(last.o.toFixed(2)),
++                        endMove: last.on ? Number(boxMove(last, rest).toFixed(1)) : null,
++                        unmounted: frames.some((f) => !f.on),
++                    };
++                    expect(true).toBe(true);
++                } finally {
++                    await context.close();
++                }
++            }, 30_000);
++        }
++});
++
++describe("the veil beside the scrim, through a close", () => {
++    for (const cell of cells(["no-preference", "reduce"]).filter((c) => c.scheme === "light"))
++        it(`dialog, ${name(cell)}`, async () => {
++            const { context, page } = await openCell(browser, built, cell, "dialog");
++            try {
++                await press(page, cell, '[data-testid="trigger"]');
++                await page.waitForSelector('[data-testid="surface"]');
++                // The way in: the veil's effective opacity beside the scrim's, each frame.
++                const sample = (ms: number) =>
++                    page.evaluate(
++                        (max) =>
++                            new Promise<{ t: number; veil: number | null; scrim: number | null }[]>((done) => {
++                                const out: { t: number; veil: number | null; scrim: number | null }[] = [];
++                                const t0 = performance.now();
++                                const eff = (el: Element | null) => {
++                                    if (!el) return null;
++                                    let o = 1;
++                                    for (let n: Element | null = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity);
++                                    return Number(o.toFixed(3));
++                                };
++                                const read = () => {
++                                    const t = performance.now() - t0;
++                                    out.push({
++                                        t,
++                                        veil: eff(document.querySelector(".glass-focus-veil")),
++                                        scrim: eff(document.querySelector('[data-slot="modal-scrim"]')),
++                                    });
++                                    if (t > max) return done(out);
++                                    requestAnimationFrame(read);
++                                };
++                                read();
++                            }),
++                        ms,
++                    );
++                const opening = await sample(700);
++                await page.waitForTimeout(600);
++                const closing = sample(900);
++                await page.waitForTimeout(20);
++                await page.keyboard.press("Escape");
++                const out = await closing;
++                // The veil's last frame present, and the scrim's opacity there.
++                let veilGoneAt = -1;
++                for (let i = 1; i < out.length; i++) if (out[i - 1].veil !== null && out[i].veil === null) veilGoneAt = i;
++                const lagIn = opening.reduce((m, f) => Math.max(m, (f.scrim ?? 0) - (f.veil ?? 0)), 0);
++                readings[`veil ${name(cell)}`] = {
++                    veilBeforeGone: veilGoneAt > 0 ? out[veilGoneAt - 1].veil : null,
++                    scrimWhenVeilGone: veilGoneAt > 0 ? out[veilGoneAt].scrim : null,
++                    largestVeilStepOut: out.reduce((m, f, i) => (i && f.veil !== null && out[i - 1].veil !== null ? Math.max(m, out[i - 1].veil! - f.veil) : m), 0),
++                    largestLagIn: Number(lagIn.toFixed(3)),
++                    firstOpening: opening.slice(0, 6).map((f) => [Math.round(f.t), f.veil, f.scrim]),
++                };
++                expect(true).toBe(true);
++            } finally {
++                await context.close();
++            }
++        }, 30_000);
++});
++
++describe("the fullscreen chrome through an expand and a collapse", () => {
++    for (const cell of cells(["no-preference"]).filter((c) => c.scheme === "light"))
++        for (const kind of ["expandable", "expandable-flow"] as const)
++            it(`${kind}, ${name(cell)}`, async () => {
++                const { context, page } = await openCell(browser, built, cell, kind);
++                try {
++                    const sample = (ms: number) =>
++                        page.evaluate(
++                            (max) =>
++                                new Promise<{ t: number; head: number | null; panel: number | null }[]>((done) => {
++                                    const out: { t: number; head: number | null; panel: number | null }[] = [];
++                                    const t0 = performance.now();
++                                    const eff = (el: Element | null) => {
++                                        if (!el || !(el as HTMLElement).getClientRects().length) return null;
++                                        let o = 1;
++                                        for (let n: Element | null = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity);
++                                        return Number(o.toFixed(3));
++                                    };
++                                    const read = () => {
++                                        const t = performance.now() - t0;
++                                        out.push({
++                                            t,
++                                            head: eff(document.querySelector('[data-testid="head"]')),
++                                            panel: eff(document.querySelector('.expandable-container[data-state="expanded"] > [data-part="panel"]')),
++                                        });
++                                        if (t > max) return done(out);
++                                        requestAnimationFrame(read);
++                                    };
++                                    read();
++                                }),
++                            ms,
++                        );
++                    const opening = sample(900);
++                    await page.waitForTimeout(16);
++                    await press(page, cell, '[data-mode="expand"]');
++                    const open = await opening;
++                    const layout = await page.evaluate(() => {
++                        const plate = document.querySelector('.expandable-container[data-state="expanded"] [data-testid="plate"]');
++                        const r = plate?.getBoundingClientRect();
++                        return r ? { plateBottom: Math.round(r.bottom), viewport: innerHeight } : null;
++                    });
++                    const closing = sample(900);
++                    await page.waitForTimeout(16);
++                    await press(page, cell, '[data-testid="head"]');
++                    const close = await closing;
++                    const headFirst = open.find((f) => f.head !== null);
++                    let headGoneAt = -1;
++                    for (let i = 1; i < close.length; i++) if (close[i - 1].head !== null && close[i].head === null) headGoneAt = i;
++                    readings[`chrome ${kind} ${name(cell)}`] = {
++                        headFirstOpacity: headFirst?.head ?? null,
++                        panelAtHeadFirst: headFirst?.panel ?? null,
++                        headBeforeGone: headGoneAt > 0 ? close[headGoneAt - 1].head : null,
++                        panelBeforeHeadGone: headGoneAt > 0 ? close[headGoneAt - 1].panel : null,
++                        layout,
++                    };
++                    expect(true).toBe(true);
++                } finally {
++                    await context.close();
++                }
++            }, 30_000);
++});
++
++describe("a busy ring inside a side Sheet and a Popover", () => {
++    for (const cell of cells(["no-preference", "reduce"]).filter((c) => c.scheme === "light"))
++        for (const kind of ["sheet-ring", "popover-ring"] as const)
++            it(`${kind}, ${name(cell)}`, async () => {
++                const { context, page } = await openCell(browser, built, cell, kind);
++                try {
++                    await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector('[data-testid="ring"]');
++                    await page.waitForTimeout(1200);
++                    const hiddenWhileOpen = await page.$$eval('[aria-hidden="true"]', (els) =>
++                        els.filter((el) => !el.closest('[role="dialog"]') && !el.classList.contains("glass-focus-veil")).length,
++                    );
++                    const done = page.evaluate(
++                        () =>
++                            new Promise<number>((resolve) => {
++                                const t0 = performance.now();
++                                const read = () => {
++                                    const hidden = [...document.querySelectorAll('[aria-hidden="true"]')].filter(
++                                        (el) => !el.closest('[role="dialog"]') && !el.classList.contains("glass-focus-veil"),
++                                    ).length;
++                                    const plate = document.querySelector('[data-testid="surface"]');
++                                    if (!hidden && !plate) return resolve(performance.now() - t0);
++                                    if (performance.now() - t0 > 4000) return resolve(-1);
++                                    requestAnimationFrame(read);
++                                };
++                                requestAnimationFrame(read);
++                            }),
++                    );
++                    await page.keyboard.press("Escape");
++                    readings[`presence ${kind} ${name(cell)}`] = { hiddenWhileOpen, releasedAfterMs: Math.round(await done) };
++                    expect(true).toBe(true);
++                } finally {
++                    await context.close();
++                }
++            }, 30_000);
++});

@@ -1,0 +1,1280 @@
+diff --git a/src/components/card/README.md b/src/components/card/README.md
+index af574ee..dd7abd2 100644
+--- a/src/components/card/README.md
++++ b/src/components/card/README.md
+@@ -23,14 +23,38 @@ at the Card's edge. The `tier="floating"` and `tier="overlay"` plates do not cli
+ `CardTitle` reads `--type-card-title`, √φ above the body (`calc(var(--type-body) * 1.272)`,
+ about 24 px at 1440). Set it on `:root` for every Card, or on one Card for its title alone.
+ 
++## The corner it publishes
++
++Every Card publishes its corner as `--radius-ctx` and its padding as `--radius-inset`, so
++whatever inside it reads that pair follows the Card, and not a Dialog or a Sheet the Card
++sits in, which publish their own. A box at the Card's padding takes the concentric corner
++with `max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))`.
++
++## A ruled Card
++
++An inner rule is the Card's `::after`, drawn a few pixels in. Its corner is the Card's less
++that inset, so the rule stays concentric with the Card at either size, at either corner, and
++inside a Dialog or a Sheet:
++
++```css
++.ruled::after {
++    content: "";
++    position: absolute;
++    inset: 6px;
++    border: 1px solid color-mix(in oklab, var(--foreground) 30%, transparent);
++    border-radius: max(var(--radius-floor), calc(var(--radius-ctx) - 6px));
++    pointer-events: none;
++}
++```
++
+ ## The room's corner
+ 
+ A Card that floats over the page, such as a tray at the screen's foot or a panel over a
+ canvas, sets `corner="room"`. Its corner is then 24 px (`--radius-3xl`), the corner a Dialog
+-and a Sheet have. The Card publishes it as `--radius-ctx`, with its padding as
+-`--radius-inset`, so whatever reads that pair inside it follows. `corner` sets the corner
+-only: the plate's material is still `tier`'s, so `tier="floating"` and `corner="room"` are
+-two choices, and a Card may take either or both.
++and a Sheet have, and its padding 20 px (12 px at `size="sm"`), one step under the corner
++as a Card's 12 px is under its 16. It publishes both like any Card. `corner` sets the
++corner and its padding only: the plate's material is still `tier`'s, so `tier="floating"`
++and `corner="room"` are two choices, and a Card may take either or both.
+ 
+ ```vue
+ <Card corner="room" tier="floating" size="sm">…</Card>
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index fe32034..6ab0472 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -32,21 +32,24 @@
+        what puts a value off-series (0.86 × 12 = 10.32), which is why C13 ruled
+        "one rung down, all rungs" against the scalar. TYPE takes no part in
+        either: no type rung appears in sizing.css's arm and none appears below. */
++    /* Every card publishes its corner and its pad on the radius relay (theme/radius.css),
++       as a Dialog and a Sheet publish theirs, so the plate's clip, an inner rule drawn on
++       `::after` and a nested surface that derives its corner from `--radius-ctx` follow
++       this card's corner, never one inherited from a Dialog or a Sheet around it. */
+     .card {
+         --card-pad: var(--space-body); /* 12 */
+         --card-gap: var(--space-atom); /* 8 — intra-group */
+         --card-group-gap: var(--space-body); /* 12 — group ↔ group */
+-        border-radius: var(--radius-card); /* 16 */
++        --radius-ctx: var(--radius-card); /* 16 */
++        --radius-inset: var(--card-pad);
++        border-radius: var(--radius-ctx);
+         color: var(--card-foreground);
+     }
+ 
+-    /* The room's corner, the rung Dialog and Sheet read (theme/radius.css). It is
+-       published on the relay, as the Dialog publishes its own, so the plate's clip and a
+-       nested surface that derives its corner from `--radius-ctx` follow it. */
++    /* The room's corner, the rung Dialog and Sheet read. */
+     .card[data-corner="room"] {
++        --card-pad: var(--space-family); /* 20: the pairing law's one rung under 24 */
+         --radius-ctx: var(--radius-3xl); /* 24 */
+-        --radius-inset: var(--card-pad);
+-        border-radius: var(--radius-ctx);
+     }
+ 
+     .card[data-size="sm"] {
+@@ -55,6 +58,11 @@
+         --card-group-gap: var(--space-atom); /* 8 */
+     }
+ 
++    /* A small room card is one rung down, as a small card is. */
++    .card[data-corner="room"][data-size="sm"] {
++        --card-pad: var(--space-body); /* 12 */
++    }
++
+     /* ── EDGE — one ink, two arms, keyed on the elevation the plate declares.
+        A FLOATING plate's boundary is `--ink-edge` (0.16); a FLUSH plate's own
+        edge is `--ink-seam` (0.08). The rung's own `--glass-border-resting` paints
+diff --git a/src/components/carousel/CarouselItem.vue b/src/components/carousel/CarouselItem.vue
+index bc5c069..57c54e9 100644
+--- a/src/components/carousel/CarouselItem.vue
++++ b/src/components/carousel/CarouselItem.vue
+@@ -30,7 +30,7 @@ const props = defineProps<
+     } & WithClassAsProps
+ >();
+ 
+-const { deck, orientation, pattern } = useCarousel();
++const { deck, orientation, pattern, moving } = useCarousel();
+ 
+ const state = computed(() => deck.stateFor(props.index));
+ const active = computed(() => state.value === "active");
+@@ -59,7 +59,7 @@ provideSlideContext({
+     >
+         <!-- The content node — the travel scale lives HERE, never on the snap area. -->
+         <div class="carousel-item-content">
+-            <slot :index="index" :active="active" />
++            <slot :index="index" :active="active" :moving="moving" />
+         </div>
+     </div>
+ </template>
+diff --git a/src/components/carousel/styles.css b/src/components/carousel/styles.css
+index 912d6d8..05b5cd4 100644
+--- a/src/components/carousel/styles.css
++++ b/src/components/carousel/styles.css
+@@ -96,8 +96,8 @@
+         }
+     }
+ 
+-    /* Under reduced motion nothing travels or scales: a press seats the strip at once.
+-       The neighbours still dim, on a short fade carved past the universal reduced-motion
++    /* Under reduced motion nothing travels or scales: a press fades the strip out, seats it
++       and fades it back in (useDeckSnap). The neighbours still dim, on a short fade carved past the universal reduced-motion
+        layer, as glass's other kept fades are: reduced motion keeps a fade. */
+     @media (prefers-reduced-motion: reduce) {
+         .carousel-item {
+diff --git a/src/components/carousel/types.ts b/src/components/carousel/types.ts
+index e7888de..a10dcaf 100644
+--- a/src/components/carousel/types.ts
++++ b/src/components/carousel/types.ts
+@@ -1,4 +1,4 @@
+-import type { HTMLAttributes } from "vue";
++import type { HTMLAttributes, Ref } from "vue";
+ import type { DeckAxis, DeckCore } from "../deck";
+ 
+ /* The carousel's own vocabulary. It is small now, because the carousel is a
+@@ -43,6 +43,8 @@ export interface CarouselContext {
+     deck: DeckCore;
+     /** The scroll container the travel arm drives. */
+     viewport: { value: HTMLElement | null };
++    /** The strip is moving (a gesture, a fling, a turn), until it rests. */
++    moving: Readonly<Ref<boolean>>;
+     /** Report the live member count (the content half owns the DOM). */
+     setCount: (n: number) => void;
+     /** The resolved props the register reads. */
+diff --git a/src/components/carousel/useCarousel.ts b/src/components/carousel/useCarousel.ts
+index 44e5905..9dd1195 100644
+--- a/src/components/carousel/useCarousel.ts
++++ b/src/components/carousel/useCarousel.ts
+@@ -51,11 +51,12 @@ export function useProvideCarousel(
+ 
+     // The inertial travel arm. It commits the settled index from the platform's
+     // own snap signal and feeds the continuous channel off the same scroll.
+-    useDeckSnap({ strip: viewport, deck });
++    const { moving } = useDeckSnap({ strip: viewport, deck });
+ 
+     const context: CarouselContext = {
+         deck,
+         viewport,
++        moving,
+         setCount: (n: number) => {
+             count.value = n;
+         },
+diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/deck/composables/useDeckSnap.ts
+index f1eee87..258fa86 100644
+--- a/src/components/deck/composables/useDeckSnap.ts
++++ b/src/components/deck/composables/useDeckSnap.ts
+@@ -1,4 +1,4 @@
+-import { onBeforeUnmount, onMounted, watch, type Ref } from "vue";
++import { onBeforeUnmount, onMounted, ref, watch, type Ref } from "vue";
+ import { useReducedMotion } from "../../../composables/motion/core/useReducedMotion";
+ import type { DeckCore } from "./useDeck";
+ 
+@@ -20,7 +20,9 @@ import type { DeckCore } from "./useDeck";
+    the members' own offsets. The same reading commits each time the strip rests,
+    since a strip that shows part of a card can make its last crossing while it is
+    still nearer the member it is leaving, and after this arm's own scroll, whose
+-   reports were held back.
++   reports were held back. Under a finger nothing commits: a drag commits the member
++   the finger lifts over, at the lift, and the coast that follows a flick commits as a
++   wheel does, once the strip passes the middle of a member.
+ 
+    THE CONTINUOUS CHANNEL is fed from the same scroll the platform is already
+    dispatching — a fractional member position plus its derivative, zeroed at rest —
+@@ -48,11 +50,14 @@ export interface UseDeckSnapOptions {
+ 
+ export interface UseDeckSnap {
+     /** Scroll a member into view. `smooth` rides the platform's own inertia; under
+-        reduced motion every press seats the strip at once. A press made while the
+-        reader's gesture still settles waits for the strip to rest. */
++        reduced motion a press fades the strip out, seats it and fades it back in. A press
++        made while the reader's gesture still settles waits for the strip to rest. */
+     scrollTo(index: number, behavior?: ScrollBehavior): void;
+     /** Re-measure the member extent (a resize, a member count change). */
+     measure(): void;
++    /** The strip is moving: from its first scroll event, or a scroll call, until it
++        rests (its `scrollend`, or 150 ms with no scroll event). */
++    moving: Readonly<Ref<boolean>>;
+ }
+ 
+ interface SnapChangeEvent extends Event {
+@@ -81,13 +86,26 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+     const scrollEnds = typeof window === "undefined" || "onscrollend" in window;
+     const REST_IDLE_MS = 150;
+     let idle: ReturnType<typeof setTimeout> | undefined;
+-    /** The strip has scrolled since it last rested. */
+-    let moving = false;
+-    /** The finger on the strip as it came down, and whether the reader's last touch first
+-        moved (past 10 px) along the axis: null until it moves, undefined after a wheel. */
++    /** The strip is moving: it has scrolled, or been sent, since it last rested. */
++    const moving = ref(false);
++    /** The finger that came down on the strip, as it came down, and whether the reader's
++        last touch first moved (past 10 px) along the axis: null until it moves, undefined
++        after a wheel. `touches` lists every finger on the screen, wherever it came down, so
++        the strip follows its own finger by its identifier, and the lift is the event in
++        which that finger leaves `touches`. */
+     let start: Touch | undefined;
+     let along: boolean | null | undefined;
+     const TOUCH = ["touchstart", "touchmove", "touchend", "touchcancel"] as const;
++    /** The node the finger came down on. Its touch events go to it even once the page has
++        taken it out of the strip (a slide that swaps its content as the strip moves), and
++        then they no longer reach the strip, so the lift is heard on the node as well. */
++    let touched: EventTarget | null = null;
++    const onLift = (event: Event): void => onTouch(event as TouchEvent);
++    function hear(target: EventTarget | null): void {
++        for (const type of TOUCH.slice(2)) touched?.removeEventListener(type, onLift);
++        touched = target;
++        for (const type of TOUCH.slice(2)) touched?.addEventListener(type, onLift, { passive: true });
++    }
+     /** Armed by each wheel event along the axis until the wheel pauses for the idle floor.
+         A wheel has no end of its own and the engine snaps once it pauses (WebKit about
+         115 ms after the last event), so a `scrollend` before then is the wheel's, not rest. */
+@@ -98,6 +116,12 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+     /** The side the member pressed for lay on when it was pressed, read from the member
+         the strip was nearest: 1 ahead, -1 behind, 0 that member. */
+     let side = 0;
++    /** Under reduced motion a press dips: the strip fades out where it is, seats while
++        hidden, and fades back in, each leg 100 ms (the canon's figure; no token names it).
++        `dip` is the out leg while it runs, `shown` the in leg. */
++    const DIP_MS = 100;
++    let dip: Animation | null = null;
++    let shown: Animation | null = null;
+ 
+     const members = (): HTMLElement[] => {
+         const el = strip.value;
+@@ -179,10 +203,9 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+ 
+     /** The strip is at rest: a waiting press goes, the strip commits the member it rests
+         on, and the continuous channel reads its position, still. While a wheel is armed or
+-        a finger is down, the wheel's pause commits instead, and so does the lift: at once on
+-        a still strip, else at the rest that follows. */
++        a finger is down, the wheel's pause commits instead, and so does the lift. */
+     function rest(): void {
+-        moving = false;
++        moving.value = false;
+         lastTime = 0;
+         settle();
+         if (!wheeling && !start) commit(restingOn());
+@@ -192,12 +215,18 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+     }
+ 
+     /** A waiting press seats once the strip rests, no wheel coasts and no finger is down.
+-        Dropped, it goes, and the strip commits where it is now and again where it rests. */
++        Dropped, it goes, and the strip commits where it is now and again where it rests.
++        A dip's out leg drops the same way, fading the strip back in from what it shows. */
+     function settle(drop = false): void {
+         const el = strip.value;
+-        if (!waiting || !el || (!drop && (moving || wheeling || start))) return;
++        if (!el) return;
++        if (drop && dip) {
++            reveal(el);
++            return commit(restingOn());
++        }
++        if (!waiting || (!drop && (moving.value || wheeling || start))) return;
+         waiting = false;
+-        if (!drop) return seat(el, heading, reduced.value ? "instant" : "smooth");
++        if (!drop) return land(el, heading, "smooth");
+         commit(restingOn());
+     }
+ 
+@@ -205,18 +234,23 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+     // its first move decides: along the axis the press drops, across it (a page pan begun on
+     // the strip) it waits on, and a lift with no move drops it. A page pan cancels a pointer.
+     function onTouch(event: TouchEvent): void {
+-        const t = event.touches[0];
+-        if (!t) {
+-            if (!start) return;
++        const held = start && Array.from(event.touches).find((t) => t.identifier === start!.identifier);
++        if (start && !held) {
+             start = undefined;
++            hear(null);
+             settle(along === null);
+-            if (!moving) commit(restingOn());
+-        } else if (!start) {
++            commit(restingOn());
++        }
++        if (!start) {
++            const t = event.type === "touchstart" ? event.changedTouches[0] : undefined;
++            if (!t) return;
+             start = t;
+             along = null;
+-        } else if (along === null) {
+-            const dx = Math.abs(t.clientX - start.clientX);
+-            const dy = Math.abs(t.clientY - start.clientY);
++            hear(event.target);
++            if (dip) settle(true);
++        } else if (held && along === null) {
++            const dx = Math.abs(held.clientX - start.clientX);
++            const dy = Math.abs(held.clientY - start.clientY);
+             if (dx < 10 && dy < 10) return;
+             along = deck.axis.value === "vertical" ? dy > dx : dx > dy;
+             if (along) settle(true);
+@@ -237,13 +271,13 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         clearTimeout(wheeling);
+         wheeling = setTimeout(() => {
+             wheeling = undefined;
+-            if (!moving) rest();
++            if (!moving.value) rest();
+         }, REST_IDLE_MS);
+         if (anew) settle(true);
+     }
+ 
+     function onScroll(): void {
+-        moving = true;
++        moving.value = true;
+         // Under reduced motion a waiting press drops once the reader's gesture carries the
+         // strip past the member pressed for (for the member it was nearest, once another is
+         // nearer), so the press never takes the strip back.
+@@ -265,7 +299,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         const e = event as SnapChangeEvent;
+         const target =
+             deck.axis.value === "vertical" ? e.snapTargetBlock : e.snapTargetInline;
+-        if (!target) return;
++        if (!target || start) return;
+         const i = members().indexOf(target as HTMLElement);
+         if (i >= 0) commit(i);
+     }
+@@ -276,7 +310,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         observer?.disconnect();
+         observer = new IntersectionObserver(
+             (entries) => {
+-                if (entries.some((e) => e.intersectionRatio >= 0.55)) commit(restingOn());
++                if (!start && entries.some((e) => e.intersectionRatio >= 0.55)) commit(restingOn());
+             },
+             { root: el, threshold: [0.55, 0.75, 1] },
+         );
+@@ -288,14 +322,65 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         if (!el || !members()[index]) return;
+         heading = index;
+         side = Math.sign(index - restingOn());
++        // During a dip's out leg a press moves only the seat; a press back to the member on
++        // show turns the strip round.
++        if (dip) {
++            if (Math.abs(offset() - offsetOf(index)) < 1) reveal(el);
++            return;
++        }
+         if (waiting) return;
+         // A strip settling from the reader carries itself back off a scroll sent into it, so
+         // the press waits for rest: under reduced motion after any gesture (an instant seat
+         // never stops a settle), with motion allowed after a touch (its settle resumes when a
+         // smooth scroll ends). A wheel's coast gives way to a smooth scroll, and a scroll this
+-        // arm sent is retargeted at once. Under reduced motion a press seats at once.
+-        if (programmatic === 0 && (reduced.value ? moving || wheeling : moving && along !== undefined)) waiting = true;
+-        else seat(el, index, reduced.value ? "instant" : behavior);
++        // arm sent is retargeted at once. Under reduced motion a press at rest dips.
++        const settling = moving.value && (reduced.value || along !== undefined);
++        if (programmatic === 0 && (settling || (reduced.value && wheeling))) waiting = true;
++        else land(el, index, behavior);
++    }
++
++    /** Send the strip to member `index`: a press under reduced motion dips, anything else
++        scrolls (at once under reduced motion). */
++    function land(el: HTMLElement, index: number, behavior: ScrollBehavior): void {
++        if (!reduced.value) return seat(el, index, behavior);
++        if (behavior === "smooth" && Math.abs(offset() - offsetOf(index)) >= 1) return dipTo(el);
++        seat(el, index, "instant");
++    }
++
++    const ease = (el: HTMLElement, token: string): string =>
++        getComputedStyle(el).getPropertyValue(token).trim();
++
++    /** The out leg, from the opacity on screen (an in leg turns round from where it is),
++        on `--ease-in`, whose steepest frame is its last. It holds the strip's reports from
++        the press; at its end the strip seats on the last member pressed for and fades in.
++        Each leg is made before the state it changes, so a curve that does not parse throws
++        with the strip live and on show. */
++    function dipTo(el: HTMLElement): void {
++        const from = Number(getComputedStyle(el).opacity);
++        const out = el.animate({ opacity: [from, 0] }, { duration: DIP_MS, easing: ease(el, "--ease-in"), fill: "forwards" });
++        shown?.cancel();
++        programmatic += 1;
++        dip = out;
++        out.finished.then(
++            () => {
++                if (dip !== out) return;
++                seat(el, heading, "instant");
++                reveal(el);
++            },
++            () => {},
++        );
++    }
++
++    /** The in leg, from the opacity on screen, on `--ease-apple`, which starts slowly
++        enough that no 60 Hz frame lands more than two fifths of it. */
++    function reveal(el: HTMLElement): void {
++        const out = dip;
++        if (!out) return;
++        dip = null;
++        programmatic -= 1;
++        const now = Number(getComputedStyle(el).opacity);
++        out.cancel();
++        shown = el.animate([{ opacity: now }, {}], { duration: DIP_MS, easing: ease(el, "--ease-apple") });
+     }
+ 
+     /** Scroll the strip to member `index`, holding its reports until it rests. */
+@@ -303,6 +388,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         const to = offsetOf(index);
+         if (Math.abs(offset() - to) < 1) return;
+         programmatic += 1;
++        moving.value = true;
+         el.scrollTo(
+             deck.axis.value === "vertical" ? { top: to, behavior } : { left: to, behavior },
+         );
+@@ -319,14 +405,14 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         const release = (event?: Event): void => {
+             if (released || (event && wheeling)) return;
+             if (event && Math.abs(offset() - to) > 1) {
+-                setTimeout(() => moving || release(), REST_IDLE_MS);
++                setTimeout(() => moving.value || release(), REST_IDLE_MS);
+                 return;
+             }
+             released = true;
+             clearTimeout(floor);
+             el.removeEventListener("scrollend", release);
+             programmatic -= 1;
+-            if (programmatic === 0 && !moving) commit(restingOn());
++            if (programmatic === 0 && !moving.value) commit(restingOn());
+         };
+         const floor = setTimeout(release, 900);
+         el.addEventListener("scrollend", release);
+@@ -373,8 +459,11 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         el?.removeEventListener("scroll", onScroll);
+         el?.removeEventListener("wheel", onWheel);
+         for (const type of TOUCH) el?.removeEventListener(type, onTouch);
++        hear(null);
+         el?.removeEventListener("scrollend", rest);
+         clearTimeout(wheeling);
++        dip?.cancel();
++        shown?.cancel();
+         observer?.disconnect();
+         observer = null;
+         resizer?.disconnect();
+@@ -382,5 +471,5 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         clearTimeout(idle);
+     });
+ 
+-    return { scrollTo, measure };
++    return { scrollTo, measure, moving };
+ }
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index e5d45ad..09f4a17 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -477,7 +477,7 @@ const contentClass = computed(() =>
+                  command palette, which sets `deliberate` and never renders a ✕ at all. -->
+             <RekaDialogClose v-if="closeVisible" data-slot="dialog-close">
+                 <svg
+-                    class="w-4 h-4"
++                    class="size-(--ui-glyph)"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 017d4b8..de7bd60 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -173,7 +173,8 @@
+             var(--_plate-fade);
+     }
+ 
+-    /* THE ✕. 44×44 hit box via the button's own padding, glyph 16, capsule on an inset
++    /* THE ✕. 44×44 hit box via the button's own padding, glyph `--ui-glyph` (16 at a 16 px
++     * root on a fine pointer, as a Button's glyph), capsule on an inset
+      * ::before. Rest ink is `--foreground` at ≥3:1 — the shipped `opacity-70` compounded
+      * every state into the same wash. */
+     :where([data-slot="dialog-close"]) {
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index c31f112..164d0db 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -70,10 +70,29 @@ const selectRoot = injectSelectRootContext(null);
+  * behind it holds still (`useOverlayOutside`).
+  * The reference reads the viewport on every call, so a resize or a URL-bar retraction
+  * re-anchors it through floating-ui's own update. */
+-const { sheet, layer: outsideLayer } = useOverlayOutside(
++const { sheet: narrow, layer: outsideLayer } = useOverlayOutside(
+     () => selectRoot?.open.value ?? false,
+ );
+ 
++/* A SHORT LIST OPENS AT ITS TRIGGER at any width: seven options or fewer sit beside the
++ * field they set, and the sheet form above is for a longer list. The count is read as the list opens
++ * and held, as the width is, so the list leaves in the form it opened in. A list whose
++ * options are not counted yet (one open from its first render) takes the sheet. The count
++ * is reka-ui's `optionsSet` on the Select root context, which is internal to reka-ui (2.10):
++ * a release that renames it throws here as the list opens. */
++const SHORT_LIST = 7;
++const long = shallowRef(true);
++watch(
++    () => selectRoot?.open.value ?? false,
++    (open) => {
++        if (!open) return;
++        const count = selectRoot?.optionsSet.value.size ?? 0;
++        long.value = count === 0 || count > SHORT_LIST;
++    },
++    { flush: "sync", immediate: true },
++);
++const sheet = computed(() => narrow.value && long.value);
++
+ /* THE SHEET OPENS CLEAR OF ITS TRIGGER. Its seat is read once as it opens and held while
+  * it is open and through its exit, as the form is: a trigger in the upper half of the
+  * screen keeps the sheet below it (the sheet rises from the foot and stops 8 px short of
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index a93b778..88d59b3 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -607,7 +607,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+                      DOM order and the family's one contract agree. -->
+                 <RekaDialogClose data-slot="dialog-close">
+                     <svg
+-                        class="w-4 h-4"
++                        class="size-(--ui-glyph)"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+diff --git a/src/components/toggle-group/ToggleGroup.vue b/src/components/toggle-group/ToggleGroup.vue
+index b563ca5..c7c7399 100644
+--- a/src/components/toggle-group/ToggleGroup.vue
++++ b/src/components/toggle-group/ToggleGroup.vue
+@@ -42,6 +42,13 @@ import { provideToggleGroupContext, type ToggleItemEntry } from "./context";
+ export interface ToggleGroupProps extends ControlProps {
+     /** `single` — a one-of-N chooser. `multiple` — N independent toggles. */
+     type: SelectionMode;
++    /**
++     * Whether an arrow key also chooses, in a `single` group. `"automatic"` (the default)
++     * chooses the item the arrow reaches, as a radio group does; `"manual"` moves focus
++     * only, and Enter or Space chooses, for a group whose choice opens or costs something.
++     * A `multiple` group is always manual.
++     */
++    activation?: "automatic" | "manual";
+     orientation?: Orientation;
+     size?: ControlSize;
+     class?: HTMLAttributes["class"];
+@@ -92,9 +99,9 @@ const selection = useSelectionGroup<{ value: SelectionValue; disabled: boolean }
+     /* MODE-DERIVED, never flat. `automatic` activation fires the engine's `select`
+      * on every arrow move, and `select` in `multiple` mode TOGGLES membership — so a
+      * flat `automatic` would have arrows flip every item they crossed. `single` is
+-     * the native radio behaviour (arrows move AND choose); `multiple` moves focus
+-     * only and commits on Space/Enter. */
+-    activation: computed(() => (props.type === "single" ? "automatic" : "manual")),
++     * the native radio behaviour (arrows move AND choose) unless the page asks for
++     * `manual`; `multiple` moves focus only and commits on Space/Enter. */
++    activation: computed(() => (props.type === "single" ? (props.activation ?? "automatic") : "manual")),
+     containerRef,
+     buttonRefs,
+     /* indicatorRef DELIBERATELY OMITTED — see the header. What that omission actually
+diff --git a/src/styles/tokens/light-dark.css b/src/styles/tokens/light-dark.css
+index 05d1b83..60d5bfa 100644
+--- a/src/styles/tokens/light-dark.css
++++ b/src/styles/tokens/light-dark.css
+@@ -5,7 +5,7 @@
+ 
+ /* The GLOBAL coarse-pointer comfort amplification. The WHOLE library
+    — buttons, inputs, badges, toggles, the dock (a specialization that reads
+-   `--ui-scale`) — grows ~1.5× on touch from this ONE place, the dock-only 1.5×
++   `--ui-scale`) — grows 1.25× on touch from this ONE place, the dock-only touch scale
+    lifted to the master scalar so the touch scale is CONSISTENT across the library
+    (without this the dock grows but the buttons do not — a three-scale split). The
+    WCAG-2.5.5 44px touch floor is enforced HERE too: `--control-floor` lifts to
+@@ -16,11 +16,11 @@
+    retunes. */
+ @media (pointer: coarse) {
+     :root {
+-        --ui-scale: var(--ui-coarse-scale, 1.5);
++        --ui-scale: var(--ui-coarse-scale, 1.25);
+         --control-floor: var(--touch-target, 2.75rem);
+-        /* THE TYPE TAKES THE NO-ZOOM FLOOR, NOT THE COMFORT SCALE. The coarse 1.5×
+-           applied to the type would paint 21px field text in a 54px bar at 390, 1.72×
+-           its pane subtitle against 1.14× on desktop. A touch target is BOX — the heights above keep the 1.5× — and the one type law touch
++        /* THE TYPE TAKES THE NO-ZOOM FLOOR, NOT THE COMFORT SCALE. The coarse scale
++           applied to the type would set field text far above its pane subtitle at 390,
++           where desktop keeps 1.14×. A touch target is BOX — the heights above keep the coarse scale — and the one type law touch
+            adds is iOS Safari's: a focused field under 16px zooms the page. So the
+            default rung floors at 16px over its unscaled fluid base. The caption step
+            floors at 14px, and the `-sm` rung is the caption step, so menu
+diff --git a/src/styles/tokens/sizing.css b/src/styles/tokens/sizing.css
+index fa9a2b4..eb4e402 100644
+--- a/src/styles/tokens/sizing.css
++++ b/src/styles/tokens/sizing.css
+@@ -17,7 +17,7 @@
+     /* The coarse-pointer comfort default the `@media (pointer: coarse)` block lifts
+        `:root --ui-scale` to. Public library-default identity — consumers set their
+        own on `:root` or a scope. */
+-    --ui-coarse-scale: 1.5;
++    --ui-coarse-scale: 1.25;
+     /* Control-height cohort, 28/36/40/44px, each scaled by the master axis.
+        `--control-floor` is the WCAG-2.5.5 clamp seam: 0 at desktop, lifted to
+        `--touch-target` under coarse-pointer, so a sub-1 scale cannot drop a control
+@@ -31,7 +31,7 @@
+        base lives ONCE in `--type-small`/`--type-caption` (typography.css §scale, a
+        gentle `clamp(…vw…)`); the comfort scalar multiplies that fluid base exactly
+        ONCE, here. Do NOT inline a second clamp() and do NOT multiply the rung by
+-       `--ui-scale` at the rung — under coarse 1.5× that over-scales as vw×1.5. */
++       `--ui-scale` at the rung — under the coarse scale that over-scales the vw term. */
+     --control-text:    calc(var(--type-small) * var(--ui-scale));
+     --control-text-sm: calc(var(--type-caption) * var(--ui-scale));
+     /* PROPORTION §1.4 states this as an INVARIANT, not a value:
+diff --git a/src/styles/typography/scale.css b/src/styles/typography/scale.css
+index 887a938..fdea39a 100644
+--- a/src/styles/typography/scale.css
++++ b/src/styles/typography/scale.css
+@@ -88,7 +88,7 @@
+        a GENTLE clamp() viewport base so the control/body register grows ~1-2 steps
+        on a wide display (the 27" "font too small" the user flagged) WITHOUT a
+        media-query staircase. The <min> of every clamp is the rung's prior fixed rem
+-       — byte-identical at narrow/mobile (no shipped-narrow reflow; the coarse 1.5×
++       — byte-identical at narrow/mobile (no shipped-narrow reflow; the coarse
+        --ui-scale still lifts the comfort axis ON TOP). The vw slope is the body
+        register's GENTLE slope (not the φ-display ladder's aggressive vw) — the
+        "non-contrived" bar. The vw fluid term lives HERE (the typographic base),
+diff --git a/tests/components/card/card-corner.test.ts b/tests/components/card/card-corner.test.ts
+index 411e923..33670e9 100644
+--- a/tests/components/card/card-corner.test.ts
++++ b/tests/components/card/card-corner.test.ts
+@@ -26,12 +26,16 @@ describe("Card corner", () => {
+         expect(mount(Card, { props: { corner: "room" } }).classes()).toContain("glass-resting");
+     });
+ 
+-    it("publishes the room's corner on the relay and draws its own from it", () => {
+-        expect(decls(".card")["border-radius"]).toBe("var(--radius-card)");
+-        expect(decls('.card[data-corner="room"]')).toEqual({
+-            "--radius-ctx": "var(--radius-3xl)",
+-            "--radius-inset": "var(--card-pad)",
+-            "border-radius": "var(--radius-ctx)",
+-        });
++    it("publishes its corner and its pad on the relay and draws its own corner from it", () => {
++        const card = decls(".card");
++        expect(card["--radius-ctx"]).toBe("var(--radius-card)");
++        expect(card["--radius-inset"]).toBe("var(--card-pad)");
++        expect(card["border-radius"]).toBe("var(--radius-ctx)");
++        expect(decls('.card[data-corner="room"]')["--radius-ctx"]).toBe("var(--radius-3xl)");
++    });
++
++    it("pads the room one step under its corner, and a small room one rung down", () => {
++        expect(decls('.card[data-corner="room"]')["--card-pad"]).toBe("var(--space-family)");
++        expect(decls('.card[data-corner="room"][data-size="sm"]')["--card-pad"]).toBe("var(--space-body)");
+     });
+ });
+diff --git a/tests/components/deck/snap-travel.test.ts b/tests/components/deck/snap-travel.test.ts
+index ae5aa49..e91854f 100644
+--- a/tests/components/deck/snap-travel.test.ts
++++ b/tests/components/deck/snap-travel.test.ts
+@@ -18,10 +18,29 @@ const PITCH = 400;
+ let calls: ScrollToOptions[] = [];
+ let report: ((entries: Partial<IntersectionObserverEntry>[]) => void) | null = null;
+ 
+-/** A finger on the strip at (x, y), or lifted. */
++/** The strip's fades. happy-dom has no Web Animations, so each is a stand-in that
++    finishes at once unless `holdDips` keeps it running until the test finishes it. */
++interface Dip {
++    keyframes: unknown;
++    options: KeyframeAnimationOptions;
++    finish: () => void;
++    cancelled: boolean;
++}
++let dips: Dip[] = [];
++let holdDips = false;
++
++/** A finger at (x, y) with its identifier, as a browser lists it. */
++const finger = (x: number, y = 100, identifier = 1): Touch => ({ clientX: x, clientY: y, identifier }) as Touch;
++
++/** A touch event on `node`: `touches` lists every finger on the screen, `changedTouches`
++    the ones that came down, moved or lifted, as a browser's do. */
++function fire(node: EventTarget, type: string, touches: Touch[], changedTouches: Touch[]): void {
++    node.dispatchEvent(new TouchEvent(type, { touches, changedTouches, bubbles: true }));
++}
++
++/** The one finger on the strip at (x, y), or lifted. */
+ function touchAt(el: HTMLElement, type: "touchstart" | "touchmove" | "touchend", x = 0, y = 0): void {
+-    const touches = type === "touchend" ? [] : [{ clientX: x, clientY: y } as Touch];
+-    el.dispatchEvent(new TouchEvent(type, { touches }));
++    fire(el, type, type === "touchend" ? [] : [finger(x, y)], [finger(x, y)]);
+ }
+ 
+ /** The strip reports member `i` as holding the viewport. */
+@@ -60,6 +79,25 @@ beforeEach(() => {
+     vi.useFakeTimers();
+     calls = [];
+     report = null;
++    dips = [];
++    holdDips = false;
++    HTMLElement.prototype.animate = function (keyframes: unknown, options?: unknown) {
++        let done = (): void => {};
++        const finished = new Promise<void>((resolve) => (done = resolve));
++        const dip: Dip & { finished: Promise<void>; cancel: () => void } = {
++            keyframes,
++            options: options as KeyframeAnimationOptions,
++            finish: () => done(),
++            cancelled: false,
++            finished,
++            cancel: () => {
++                dip.cancelled = true;
++            },
++        };
++        dips.push(dip);
++        if (!holdDips) done();
++        return dip as unknown as Animation;
++    } as typeof HTMLElement.prototype.animate;
+     setReduced(false);
+     (window as unknown as { onscrollend: null }).onscrollend = null;
+     vi.stubGlobal(
+@@ -198,6 +236,7 @@ describe("useDeckSnap — the strip and the index", () => {
+         await nextTick();
+         el.scrollLeft = 400;
+         el.dispatchEvent(new Event("scrollend"));
++        await Promise.resolve(); // the seat comes at the end of the dip's out leg
+         expect(calls).toEqual([{ left: 3 * PITCH, behavior: "instant" }]);
+         expect(deck.index.value).toBe(3);
+     });
+@@ -212,6 +251,7 @@ describe("useDeckSnap — the strip and the index", () => {
+         vi.advanceTimersByTime(140);
+         expect(calls).toHaveLength(0);
+         vi.advanceTimersByTime(20);
++        await Promise.resolve(); // the seat comes at the end of the dip's out leg
+         expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
+     });
+     it("under reduced motion takes no scrollend as rest until the wheel has paused", async () => {
+@@ -232,6 +272,7 @@ describe("useDeckSnap — the strip and the index", () => {
+         vi.advanceTimersByTime(40);
+         expect(calls).toHaveLength(0);
+         el.dispatchEvent(new Event("scrollend"));
++        await Promise.resolve(); // the seat comes at the end of the dip's out leg
+         expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
+         expect(deck.index.value).toBe(2);
+     });
+@@ -247,6 +288,7 @@ describe("useDeckSnap — the strip and the index", () => {
+         vi.advanceTimersByTime(140);
+         expect(calls).toHaveLength(0);
+         vi.advanceTimersByTime(20);
++        await Promise.resolve(); // the seat comes at the end of the dip's out leg
+         expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
+     });
+     it("holds a waiting press under a finger, and drops it when the finger moves along the strip", async () => {
+@@ -295,6 +337,7 @@ describe("useDeckSnap — the strip and the index", () => {
+         el.scrollLeft = 400;
+         el.dispatchEvent(new Event("scroll"));
+         el.dispatchEvent(new Event("scrollend"));
++        await Promise.resolve(); // the seat comes at the end of the dip's out leg
+         expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
+         expect(deck.index.value).toBe(2);
+         el.dispatchEvent(new Event("scrollend"));
+@@ -550,6 +593,147 @@ describe("useDeckSnap — the strip and the index", () => {
+         expect(deck.index.value).toBe(1);
+     });
+ 
++    it("commits nothing a drag carries the strip over, and at the lift the member under the finger", async () => {
++        const { deck, el } = harness();
++        touchAt(el, "touchstart", 300, 100);
++        touchAt(el, "touchmove", 40, 100);
++        el.scrollLeft = 260;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        await nextTick();
++        expect(deck.index.value).toBe(0);
++        // The lift commits the member the finger lifts over, before the strip settles.
++        touchAt(el, "touchend");
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++    });
++
++    it("commits a flick's coast once it passes the middle of a member, after the lift", async () => {
++        const { deck, el } = harness();
++        touchAt(el, "touchstart", 300, 100);
++        touchAt(el, "touchmove", 200, 100);
++        el.scrollLeft = 100;
++        el.dispatchEvent(new Event("scroll"));
++        touchAt(el, "touchend");
++        await nextTick();
++        expect(deck.index.value).toBe(0);
++        el.scrollLeft = 260;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++    });
++
++    it("hears the lift on the node the finger came down on once the page takes it out of the strip", async () => {
++        const { deck, el } = harness();
++        const kid = el.children[0] as HTMLElement;
++        fire(kid, "touchstart", [finger(300)], [finger(300)]);
++        fire(kid, "touchmove", [finger(40)], [finger(40)]);
++        el.scrollLeft = 260;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        // The page swaps the slide's content as the strip moves, so the lift goes to a node
++        // that is no longer in the strip.
++        el.replaceChild(kid.cloneNode() as HTMLElement, kid);
++        await nextTick();
++        expect(deck.index.value).toBe(0);
++        fire(kid, "touchend", [], [finger(40)]);
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++    });
++
++    it("commits a later wheel after a lift the strip never heard of its own", async () => {
++        const { deck, el } = harness();
++        const kid = el.children[0] as HTMLElement;
++        fire(kid, "touchstart", [finger(300)], [finger(300)]);
++        el.replaceChild(kid.cloneNode() as HTMLElement, kid);
++        fire(kid, "touchend", [], [finger(300)]);
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 800 }));
++        el.scrollLeft = 800;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 2);
++        vi.advanceTimersByTime(400);
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        expect(deck.index.value).toBe(2);
++    });
++
++    // `touches` lists every finger on the screen, so a second finger anywhere must not hide
++    // the lift of the finger on the strip.
++    it("follows its own finger past a thumb resting outside the strip: it commits where it rests, and a later wheel", async () => {
++        const { deck, el } = harness();
++        const outside = document.createElement("div");
++        document.body.append(outside);
++        const thumb = finger(5, 100, 2);
++        fire(outside, "touchstart", [thumb], [thumb]);
++        fire(el, "touchstart", [thumb, finger(300)], [finger(300)]);
++        fire(el, "touchmove", [thumb, finger(40)], [finger(40)]);
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        fire(el, "touchend", [thumb], [finger(40)]);
++        fire(outside, "touchend", [], [thumb]);
++        vi.advanceTimersByTime(400);
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        const lifted = deck.index.value;
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 400 }));
++        el.scrollLeft = 800;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 2);
++        vi.advanceTimersByTime(400);
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        expect([lifted, deck.index.value]).toEqual([1, 2]);
++    });
++
++    it("hears its finger's lift past a thumb put down outside the strip during the drag", async () => {
++        const { deck, el } = harness();
++        const outside = document.createElement("div");
++        document.body.append(outside);
++        const thumb = finger(5, 100, 2);
++        fire(el, "touchstart", [finger(300)], [finger(300)]);
++        fire(el, "touchmove", [finger(40)], [finger(40)]);
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        fire(outside, "touchstart", [finger(40), thumb], [thumb]);
++        fire(el, "touchend", [thumb], [finger(40)]);
++        fire(outside, "touchend", [], [thumb]);
++        vi.advanceTimersByTime(400);
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        const lifted = deck.index.value;
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 400 }));
++        el.scrollLeft = 800;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 2);
++        vi.advanceTimersByTime(400);
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        expect([lifted, deck.index.value]).toEqual([1, 2]);
++    });
++
++    it("hears its finger's lift with a second finger on another slide, both swapped out by the page", async () => {
++        const { deck, el } = harness();
++        const a = el.children[0] as HTMLElement;
++        const b = el.children[1] as HTMLElement;
++        fire(a, "touchstart", [finger(300)], [finger(300)]);
++        fire(b, "touchstart", [finger(300), finger(420, 100, 2)], [finger(420, 100, 2)]);
++        fire(a, "touchmove", [finger(40), finger(160, 100, 2)], [finger(40)]);
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        el.replaceChild(a.cloneNode() as HTMLElement, a);
++        el.replaceChild(b.cloneNode() as HTMLElement, b);
++        fire(a, "touchend", [finger(160, 100, 2)], [finger(40)]);
++        fire(b, "touchend", [], [finger(160, 100, 2)]);
++        vi.advanceTimersByTime(400);
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++    });
++
+     it("commits where the strip rests at a lift with no move, after a settle that ended under the finger", async () => {
+         const { deck, el } = harness(6);
+         touchAt(el, "touchstart", 300, 100);
+@@ -599,6 +783,153 @@ describe("useDeckSnap — the strip and the index", () => {
+     });
+ });
+ 
++describe("useDeckSnap — the dip, a press under reduced motion", () => {
++    const out = (d: Dip | undefined) => (d?.keyframes as { opacity: number[] }).opacity.at(-1);
++
++    it("fades the strip out, seats it while hidden, and fades it back in, 100 ms each way", async () => {
++        setReduced(true);
++        holdDips = true;
++        const { deck } = harness();
++        calls = [];
++        deck.go(2);
++        await nextTick();
++        expect(calls).toHaveLength(0);
++        expect(dips).toHaveLength(1);
++        expect(out(dips[0])).toBe(0);
++        expect(dips[0]!.options.duration).toBe(100);
++        dips[0]!.finish();
++        await Promise.resolve();
++        expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
++        expect(dips[0]!.cancelled).toBe(true);
++        expect(dips[1]!.keyframes).toEqual([{ opacity: expect.any(Number) }, {}]);
++        expect(dips[1]!.options.duration).toBe(100);
++        expect(deck.index.value).toBe(2);
++    });
++
++    it("moves the seat on a press during the out leg, and starts no second dip", async () => {
++        setReduced(true);
++        holdDips = true;
++        const { deck } = harness();
++        calls = [];
++        deck.go(2);
++        await nextTick();
++        deck.go(3);
++        await nextTick();
++        expect(dips).toHaveLength(1);
++        dips[0]!.finish();
++        await Promise.resolve();
++        expect(calls).toEqual([{ left: 3 * PITCH, behavior: "instant" }]);
++    });
++
++    it("turns round on a press back to the member on show, and seats nothing", async () => {
++        setReduced(true);
++        holdDips = true;
++        const { deck } = harness();
++        calls = [];
++        deck.go(2);
++        await nextTick();
++        deck.go(0);
++        await nextTick();
++        expect(dips[0]!.cancelled).toBe(true);
++        expect(dips[1]!.keyframes).toEqual([{ opacity: expect.any(Number) }, {}]);
++        dips[0]!.finish();
++        await Promise.resolve();
++        expect(calls).toHaveLength(0);
++        expect(deck.index.value).toBe(0);
++    });
++
++    it("drops the press when a finger comes down during the out leg, and commits where the strip is", async () => {
++        setReduced(true);
++        holdDips = true;
++        const { deck, el } = harness();
++        calls = [];
++        deck.go(2);
++        await nextTick();
++        touchAt(el, "touchstart", 200, 100);
++        await nextTick();
++        expect(dips[0]!.cancelled).toBe(true);
++        expect(deck.index.value).toBe(0);
++        dips[0]!.finish();
++        await Promise.resolve();
++        expect(calls).toHaveLength(0);
++    });
++
++    it("fades out from what the strip shows on a press during the in leg", async () => {
++        setReduced(true);
++        holdDips = true;
++        const { deck } = harness();
++        calls = [];
++        deck.go(1);
++        await nextTick();
++        dips[0]!.finish();
++        await Promise.resolve();
++        deck.go(2);
++        await nextTick();
++        expect(dips[1]!.cancelled).toBe(true);
++        expect(out(dips[2])).toBe(0);
++        dips[2]!.finish();
++        await Promise.resolve();
++        expect(calls.at(-1)).toEqual({ left: 2 * PITCH, behavior: "instant" });
++    });
++
++    it("throws on an out curve that does not parse with the strip live, and commits where the reader takes it", async () => {
++        setReduced(true);
++        const { deck, el } = harness();
++        HTMLElement.prototype.animate = function () {
++            throw new TypeError("not a valid easing");
++        } as typeof HTMLElement.prototype.animate;
++        const errors: unknown[] = [];
++        try {
++            deck.go(2);
++            await nextTick();
++        } catch (error) {
++            errors.push(error);
++        }
++        expect(errors).toHaveLength(1);
++        el.scrollLeft = PITCH;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++    });
++
++    it("turns round with the strip on show when the in curve does not parse", async () => {
++        setReduced(true);
++        holdDips = true;
++        const { deck, el } = harness();
++        deck.go(2);
++        await nextTick();
++        const animate = HTMLElement.prototype.animate;
++        HTMLElement.prototype.animate = function (this: HTMLElement, keyframes, options) {
++            if (Array.isArray(keyframes)) throw new TypeError("not a valid easing");
++            return animate.call(this, keyframes, options);
++        } as typeof HTMLElement.prototype.animate;
++        const errors: unknown[] = [];
++        try {
++            deck.go(0);
++            await nextTick();
++        } catch (error) {
++            errors.push(error);
++        }
++        expect(errors).toHaveLength(1);
++        expect(dips[0]!.cancelled).toBe(true);
++        el.scrollLeft = PITCH;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++    });
++
++    it("dips nothing with motion allowed, nor at mount", async () => {
++        const { deck } = harness();
++        deck.go(2);
++        await nextTick();
++        expect(dips).toHaveLength(0);
++        expect(calls.at(-1)).toEqual({ left: 2 * PITCH, behavior: "smooth" });
++    });
++});
++
+ describe("useDeckSnap — the strip at rest", () => {
+     it("feeds a zero velocity at the strip's scrollend", () => {
+         const { deck, el } = harness();
+@@ -630,6 +961,56 @@ describe("useDeckSnap — the strip at rest", () => {
+     });
+ });
+ 
++describe("useDeckSnap — moving", () => {
++    function movingHarness() {
++        const deck = useDeck(4);
++        const strip = ref<HTMLElement | null>(null);
++        let arm!: ReturnType<typeof useDeckSnap>;
++        const Host = defineComponent({
++            setup() {
++                arm = useDeckSnap({ strip, deck });
++                return { strip };
++            },
++            template: `<div ref="strip">${"<div />".repeat(4)}</div>`,
++        });
++        const wrapper = mount(Host, { attachTo: document.body });
++        return { deck, el: wrapper.element as HTMLElement, moving: arm.moving };
++    }
++
++    it("rises with the strip's first scroll and falls at its scrollend", () => {
++        const { el, moving } = movingHarness();
++        el.dispatchEvent(new Event("scrollend"));
++        expect(moving.value).toBe(false);
++        el.scrollLeft = 120;
++        el.dispatchEvent(new Event("scroll"));
++        expect(moving.value).toBe(true);
++        el.dispatchEvent(new Event("scrollend"));
++        expect(moving.value).toBe(false);
++    });
++
++    it("rises at a press and falls 150 ms after the last scroll where no scrollend comes", async () => {
++        const { deck, moving } = movingHarness();
++        vi.advanceTimersByTime(200);
++        deck.go(2);
++        await nextTick();
++        expect(moving.value).toBe(true);
++        vi.advanceTimersByTime(150);
++        expect(moving.value).toBe(false);
++    });
++
++    it("hands each slide the strip's moving beside active", async () => {
++        const seen: boolean[] = [];
++        const Host = defineComponent({
++            components: { Carousel, CarouselContent, CarouselItem },
++            setup: () => ({ seen }),
++            template: `<Carousel><CarouselContent><CarouselItem :index="0" v-slot="{ moving }">{{ seen.push(moving) && "" }}</CarouselItem></CarouselContent></Carousel>`,
++        });
++        mount(Host, { attachTo: document.body });
++        await nextTick();
++        expect(seen.at(-1)).toBe(false);
++    });
++});
++
+ describe("Carousel — v-model:active", () => {
+     function carousel(start: number) {
+         const active = ref(start);
+diff --git a/tests/components/no-trailing-zero.test.ts b/tests/components/no-trailing-zero.test.ts
+new file mode 100644
+index 0000000..d1e5469
+--- /dev/null
++++ b/tests/components/no-trailing-zero.test.ts
+@@ -0,0 +1,37 @@
++import { mount } from "@vue/test-utils";
++import { describe, expect, it } from "vitest";
++import { nextTick } from "vue";
++import { NumberField, NumberFieldInput } from "@glass/components/number-field";
++import { Metric, coalesceMetric } from "@glass/components/metric";
++
++/* No face prints a trailing ".0" by default: a whole value reads "167", never "167.0".
++   The numbers glass prints itself are NumberField's value (through Intl, on reka-ui's
++   formatter) and Metric's value and delta (as written, or Intl's compact form). A page
++   that asks for fixed decimals through `formatOptions` still gets them. */
++
++describe("numbers print no trailing zero by default", () => {
++    it("NumberField prints a whole value whole, at any step", async () => {
++        for (const [value, step] of [
++            [167, 0.1],
++            [3, 0.5],
++            [0, 0.25],
++        ] as const) {
++            const wrapper = mount({
++                components: { NumberField, NumberFieldInput },
++                data: () => ({ value }),
++                template: `<NumberField v-model="value" :step="${step}" locale="en-US"><NumberFieldInput /></NumberField>`,
++            });
++            await nextTick();
++            expect((wrapper.find("input").element as HTMLInputElement).value).toBe(String(value));
++            wrapper.unmount();
++        }
++    });
++
++    it("Metric prints a whole value and a whole compact value whole", () => {
++        expect(coalesceMetric(167, {}).display).toBe("167");
++        expect(coalesceMetric(12000, { compact: true, locale: "en-US" }).display).toBe("12K");
++        expect(coalesceMetric(2, { signed: true }).display).toBe("+2");
++        const wrapper = mount(Metric, { props: { label: "Price", value: 167, delta: 2 } });
++        expect(wrapper.text()).not.toMatch(/\d\.0(?!\d)/);
++    });
++});
+diff --git a/tests/components/select/sheet-name.test.ts b/tests/components/select/sheet-name.test.ts
+index fa7d27a..5f74050 100644
+--- a/tests/components/select/sheet-name.test.ts
++++ b/tests/components/select/sheet-name.test.ts
+@@ -37,6 +37,8 @@ async function openWith(trigger: () => VNode, before: () => VNode[] = () => [])
+             h(SelectContent, {}, () => [
+                 h(SelectItem, { value: "a" }, () => "Linear"),
+                 h(SelectItem, { value: "b" }, () => "Spring"),
++                // Eight options: a list of seven or fewer opens at its trigger.
++                ...["c", "d", "e", "f", "g", "h"].map((v) => h(SelectItem, { value: v }, () => v)),
+             ]),
+         ]),
+     ]);
+diff --git a/tests/components/select/sheet-plate.test.ts b/tests/components/select/sheet-plate.test.ts
+index 7032a0f..8cef382 100644
+--- a/tests/components/select/sheet-plate.test.ts
++++ b/tests/components/select/sheet-plate.test.ts
+@@ -48,15 +48,15 @@ function narrow(matches: boolean) {
+     );
+ }
+ 
+-async function openSelect() {
++/** `n` options: a list of seven or fewer opens at its trigger at any width. */
++const items = (n: number) => Array.from({ length: n }, (_, i) => h(SelectItem, { value: String.fromCharCode(97 + i) }, () => `Option ${i + 1}`));
++
++async function openSelect(n = 8) {
+     const open = ref(false);
+     const Host = defineComponent(() => () =>
+         h(Select, { modelValue: "a", open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
+             h(SelectTrigger, { "aria-label": "Pick" }, () => h(SelectValue)),
+-            h(SelectContent, {}, () => [
+-                h(SelectItem, { value: "a" }, () => "A"),
+-                h(SelectItem, { value: "b" }, () => "B"),
+-            ]),
++            h(SelectContent, {}, () => items(n)),
+         ]),
+     );
+     mounted.push(mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } }));
+@@ -75,6 +75,14 @@ describe("Select sheet form takes the firm plate", () => {
+         expect(plate!.hasAttribute("data-surface")).toBe(false);
+     });
+ 
++    it("below 30rem a short list, seven options or fewer, opens at its trigger on the glass rung", async () => {
++        narrow(true);
++        const plate = await openSelect(7);
++        expect(plate).not.toBeNull();
++        expect(plate!.hasAttribute("data-form")).toBe(false);
++        expect(plate!.hasAttribute("data-plate")).toBe(false);
++    });
++
+     it("above 30rem the anchored plate keeps the glass rung (no surface stamp)", async () => {
+         narrow(false);
+         const plate = await openSelect();
+@@ -133,7 +141,7 @@ describe("the Select sheet form opens without the hover scroll buttons", () => {
+         const Host = defineComponent(() => () =>
+             h(Select, { modelValue: "a", open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
+                 h(SelectTrigger, { "aria-label": "Pick" }, () => h(SelectValue)),
+-                h(SelectContent, {}, () => [h(SelectItem, { value: "a" }, () => "A")]),
++                h(SelectContent, {}, () => items(8)),
+             ]),
+         );
+         // A stub renders whether or not the list overflows, which jsdom cannot lay out.
+diff --git a/tests/components/ui/toggle-group/ToggleGroup.test.ts b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+index 24d40cb..f83e4f6 100644
+--- a/tests/components/ui/toggle-group/ToggleGroup.test.ts
++++ b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+@@ -128,6 +128,33 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+         multiple.unmount();
+     });
+ 
++    it("a single group with manual activation moves focus on an arrow and chooses on Enter", async () => {
++        const wrapper = mount(ToggleGroup, {
++            props: { type: "single", modelValue: "one", activation: "manual" },
++            slots: {
++                default: `
++                    <ToggleGroupItem value="one">One</ToggleGroupItem>
++                    <ToggleGroupItem value="two">Two</ToggleGroupItem>
++                    <ToggleGroupItem value="three">Three</ToggleGroupItem>
++                `,
++            },
++            global: { components: { ToggleGroupItem } },
++            attachTo: document.body,
++        });
++        await nextTick();
++        const items = wrapper.findAll("button");
++        items[0]!.element.focus();
++        await items[0]!.trigger("keydown", { key: "ArrowRight" });
++        await nextTick();
++        expect(document.activeElement).toBe(items[1]!.element);
++        expect(wrapper.emitted("update:modelValue")).toBeUndefined();
++        await items[1]!.trigger("keydown", { key: "Enter" });
++        await items[1]!.trigger("click");
++        await nextTick();
++        expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual(["two"]);
++        wrapper.unmount();
++    });
++
+     it("G-TOGGLE-ROLE · the group stamps its own orientation and one invalid grammar", () => {
+         const wrapper = mount(ToggleGroup, {
+             props: { type: "single", orientation: "vertical", invalid: true },
+diff --git a/tests/styles/typography.test.ts b/tests/styles/typography.test.ts
+index 8db9fe7..5c94c72 100644
+--- a/tests/styles/typography.test.ts
++++ b/tests/styles/typography.test.ts
+@@ -31,7 +31,7 @@ describe("proportional headline and kicker", () => {
+    THE DEFECT IT LOCKS OUT is not a size, it is a token CLASS. The alert root bound
+    `--control-text` (= `--type-small` × `--ui-scale`, `tokens/sizing.css`) and the title
+    inherited it, while the description bound the bare `--type-small`. `--ui-scale` is the
+-   coarse-pointer comfort scalar (1 fine, 1.5 coarse), so the title:body ratio was 1.00 on
++   coarse-pointer comfort scalar (1 fine, 1.25 coarse), so the title:body ratio was 1.00 on
+    a mouse and 1.50 on a finger — the ladder inverted itself with the pointer class, and
+    the coarse title reached 24.6px, which is what made a `line-clamp-1` look necessary.
+    Reading BOTH steps off the content scale is what makes the ratio a constant:

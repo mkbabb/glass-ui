@@ -1,0 +1,3236 @@
+{
+ "tree": "trees/t",
+ "count": 357,
+ "summary": {
+  "effect|duration-instant": 40,
+  "effect|duration-control": 6,
+  "effect|spring-dock-duration": 5,
+  "effect|spring-dock-exit-duration": 9,
+  "undefined|list-var": 14,
+  "effect|var": 8,
+  "spatial|var": 16,
+  "effect|none": 76,
+  "spatial|spring-dock-duration": 26,
+  "effect|duration-slow": 1,
+  "spatial|duration-slow": 1,
+  "other|none": 7,
+  "spatial|spring-dock-exit-duration": 4,
+  "effect|duration-normal": 11,
+  "effect|literal": 13,
+  "spatial|literal": 1,
+  "effect|duration-fast": 64,
+  "effect|spring-world-duration": 1,
+  "effect|spring-press-duration": 20,
+  "spatial|spring-press-duration": 10,
+  "spatial|none": 9,
+  "spatial|spring-present-duration": 4,
+  "spatial|spring-present-exit-duration": 1,
+  "effect|spring-present-exit-duration": 1,
+  "spatial|duration-normal": 2,
+  "spatial|duration-fast": 2,
+  "other|duration-normal": 2,
+  "spatial|spring-panel-duration": 2,
+  "other|duration-instant": 1
+ },
+ "records": [
+  {
+   "file": "src/components/_shared/disclosure/disclosure.css",
+   "line": 52,
+   "sel": ":where(.disclosure-trigger)",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/_shared/disclosure/disclosure.css",
+   "line": 84,
+   "sel": ".disclosure-group-trigger",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-control)",
+   "clock": "duration-control"
+  },
+  {
+   "file": "src/components/_shared/disclosure/disclosure.css",
+   "line": 84,
+   "sel": ".disclosure-group-trigger",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "var(--duration-control)",
+   "clock": "duration-control"
+  },
+  {
+   "file": "src/components/_shared/disclosure/disclosure.css",
+   "line": 84,
+   "sel": ".disclosure-group-trigger",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-control)",
+   "clock": "duration-control"
+  },
+  {
+   "file": "src/components/_shared/disclosure/disclosure.css",
+   "line": 84,
+   "sel": ".disclosure-group-trigger",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/_shared/feedback/dot-ring.css",
+   "line": 112,
+   "sel": ".glass-dot-ring",
+   "prop": "--dot-ring-extent",
+   "kind": "effect",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/_shared/feedback/dot-ring.css",
+   "line": 145,
+   "sel": ".glass-dot-ring-leave-active",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--spring-dock-exit-duration)",
+   "clock": "spring-dock-exit-duration"
+  },
+  {
+   "file": "src/components/_shared/feedback/dot-ring.css",
+   "line": 149,
+   "sel": ".glass-dot-ring-leave-active .glass-dot-ring",
+   "prop": "--dot-ring-extent",
+   "kind": "effect",
+   "dur": "var(--spring-dock-exit-duration)",
+   "clock": "spring-dock-exit-duration"
+  },
+  {
+   "file": "src/components/_shared/feedback/dot-ring.css",
+   "line": 166,
+   "sel": ".glass-dot-ring.glass-dot-ring-leave-active",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--spring-dock-exit-duration)",
+   "clock": "spring-dock-exit-duration"
+  },
+  {
+   "file": "src/components/_shared/feedback/dot-ring.css",
+   "line": 166,
+   "sel": ".glass-dot-ring.glass-dot-ring-leave-active",
+   "prop": "--dot-ring-extent",
+   "kind": "effect",
+   "dur": "var(--spring-dock-exit-duration)",
+   "clock": "spring-dock-exit-duration"
+  },
+  {
+   "file": "src/components/_shared/feedback/dot-ring.css",
+   "line": 257,
+   "sel": ".glass-dot-ring",
+   "prop": "(whole)",
+   "dur": "none",
+   "clock": "list-var"
+  },
+  {
+   "file": "src/components/_shared/feedback/dot-ring.css",
+   "line": 269,
+   "sel": " .glass-dot-ring-leave-active .glass-dot-ring, .glass-dot-ring.glass-dot-ring-leave-active",
+   "prop": "(whole)",
+   "dur": "none",
+   "clock": "list-var"
+  },
+  {
+   "file": "src/components/_shared/field/control.css",
+   "line": 138,
+   "sel": ".field-control",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--field-control-duration)",
+   "clock": "var:--field-control-duration"
+  },
+  {
+   "file": "src/components/_shared/field/control.css",
+   "line": 138,
+   "sel": ".field-control",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "var(--field-control-duration)",
+   "clock": "var:--field-control-duration"
+  },
+  {
+   "file": "src/components/_shared/field/control.css",
+   "line": 138,
+   "sel": ".field-control",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--field-control-duration)",
+   "clock": "var:--field-control-duration"
+  },
+  {
+   "file": "src/components/_shared/field/control.css",
+   "line": 138,
+   "sel": ".field-control",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--field-control-duration)",
+   "clock": "var:--field-control-duration"
+  },
+  {
+   "file": "src/components/_shared/field/control.css",
+   "line": 138,
+   "sel": ".field-control",
+   "prop": "backdrop-filter",
+   "kind": "spatial",
+   "dur": "var(--field-control-duration)",
+   "clock": "var:--field-control-duration"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 37,
+   "sel": ".glass-menu-row",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 37,
+   "sel": ".glass-menu-row",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 37,
+   "sel": ".glass-menu-row",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 37,
+   "sel": ".glass-menu-row",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 37,
+   "sel": ".glass-menu-row",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 37,
+   "sel": ".glass-menu-row",
+   "prop": "translate",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 37,
+   "sel": ".glass-menu-row",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--transition-liquid-spatial-duration)",
+   "clock": "var:--transition-liquid-spatial-duration"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 56,
+   "sel": "highlighted]:not([data-disabled]), .glass-menu-row[data-state=\"open\"]:not([data-disabled])",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 56,
+   "sel": "highlighted]:not([data-disabled]), .glass-menu-row[data-state=\"open\"]:not([data-disabled])",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 56,
+   "sel": "highlighted]:not([data-disabled]), .glass-menu-row[data-state=\"open\"]:not([data-disabled])",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 56,
+   "sel": "highlighted]:not([data-disabled]), .glass-menu-row[data-state=\"open\"]:not([data-disabled])",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 56,
+   "sel": "highlighted]:not([data-disabled]), .glass-menu-row[data-state=\"open\"]:not([data-disabled])",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 56,
+   "sel": "highlighted]:not([data-disabled]), .glass-menu-row[data-state=\"open\"]:not([data-disabled])",
+   "prop": "translate",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 56,
+   "sel": "highlighted]:not([data-disabled]), .glass-menu-row[data-state=\"open\"]:not([data-disabled])",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--transition-liquid-spatial-duration)",
+   "clock": "var:--transition-liquid-spatial-duration"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 108,
+   "sel": ".glass-menu-row:hover:not([data-disabled])",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 108,
+   "sel": ".glass-menu-row:hover:not([data-disabled])",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 108,
+   "sel": ".glass-menu-row:hover:not([data-disabled])",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 108,
+   "sel": ".glass-menu-row:hover:not([data-disabled])",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 108,
+   "sel": ".glass-menu-row:hover:not([data-disabled])",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 108,
+   "sel": ".glass-menu-row:hover:not([data-disabled])",
+   "prop": "translate",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 108,
+   "sel": ".glass-menu-row:hover:not([data-disabled])",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--transition-liquid-spatial-duration)",
+   "clock": "var:--transition-liquid-spatial-duration"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 128,
+   "sel": ".glass-menu-row",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 128,
+   "sel": ".glass-menu-row",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 128,
+   "sel": ".glass-menu-row",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/_shared/menu/menu.css",
+   "line": 128,
+   "sel": ".glass-menu-row",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/aurora/Aurora.vue",
+   "line": 89,
+   "sel": ".aurora-canvas-layer",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-slow)",
+   "clock": "duration-slow"
+  },
+  {
+   "file": "src/components/blob/Blob.vue",
+   "line": 35,
+   "sel": ".goo-blob-wrapper",
+   "prop": "filter",
+   "kind": "spatial",
+   "dur": "var(--duration-slow, 0.45s)",
+   "clock": "duration-slow"
+  },
+  {
+   "file": "src/components/blob/Blob.vue",
+   "line": 97,
+   "sel": ".goo-blob-wrapper",
+   "prop": "none",
+   "kind": "other",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/button/styles.css",
+   "line": 112,
+   "sel": ".button",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/button/styles.css",
+   "line": 112,
+   "sel": ".button",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/button/styles.css",
+   "line": 112,
+   "sel": ".button",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/button/styles.css",
+   "line": 112,
+   "sel": ".button",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/button/styles.css",
+   "line": 112,
+   "sel": ".button",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/button/styles.css",
+   "line": 112,
+   "sel": ".button",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/button/styles.css",
+   "line": 112,
+   "sel": ".button",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--transition-liquid-spatial-duration)",
+   "clock": "var:--transition-liquid-spatial-duration"
+  },
+  {
+   "file": "src/components/button/styles.css",
+   "line": 161,
+   "sel": ".button > .button-mark",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--spring-dock-exit-duration)",
+   "clock": "spring-dock-exit-duration"
+  },
+  {
+   "file": "src/components/button/styles.css",
+   "line": 161,
+   "sel": ".button > .button-mark",
+   "prop": "inline-size",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/button/styles.css",
+   "line": 161,
+   "sel": ".button > .button-mark",
+   "prop": "margin-inline-end",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/button/styles.css",
+   "line": 179,
+   "sel": ".button > .button-mark.glass-dot-ring-leave-active",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--spring-dock-exit-duration)",
+   "clock": "spring-dock-exit-duration"
+  },
+  {
+   "file": "src/components/button/styles.css",
+   "line": 179,
+   "sel": ".button > .button-mark.glass-dot-ring-leave-active",
+   "prop": "inline-size",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-exit-duration)",
+   "clock": "spring-dock-exit-duration"
+  },
+  {
+   "file": "src/components/button/styles.css",
+   "line": 179,
+   "sel": ".button > .button-mark.glass-dot-ring-leave-active",
+   "prop": "margin-inline-end",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-exit-duration)",
+   "clock": "spring-dock-exit-duration"
+  },
+  {
+   "file": "src/components/card/scroll.css",
+   "line": 87,
+   "sel": ".card-header--shrink::before",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-normal)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/components/card/scroll.css",
+   "line": 163,
+   "sel": ".card-header--shrink > [data-slot=\"card-description\"]",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-normal)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/components/card/scroll.css",
+   "line": 163,
+   "sel": ".card-header--shrink > [data-slot=\"card-description\"]",
+   "prop": "visibility",
+   "kind": "effect",
+   "dur": "var(--duration-normal)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/components/card/scroll.css",
+   "line": 177,
+   "sel": ".card-header--shrink::before, .card-header--shrink > [data-slot=\"card-description\"]",
+   "prop": "(whole)",
+   "dur": "none",
+   "clock": "list-var"
+  },
+  {
+   "file": "src/components/card/styles.css",
+   "line": 94,
+   "sel": ".card",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/card/styles.css",
+   "line": 94,
+   "sel": ".card",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/card/styles.css",
+   "line": 124,
+   "sel": ".card[role=\"option\"]",
+   "prop": "--card-fill",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/card/styles.css",
+   "line": 124,
+   "sel": ".card[role=\"option\"]",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/card/styles.css",
+   "line": 124,
+   "sel": ".card[role=\"option\"]",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/card/styles.css",
+   "line": 124,
+   "sel": ".card[role=\"option\"]",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/card/styles.css",
+   "line": 124,
+   "sel": ".card[role=\"option\"]",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--transition-liquid-spatial-duration)",
+   "clock": "var:--transition-liquid-spatial-duration"
+  },
+  {
+   "file": "src/components/card/styles.css",
+   "line": 165,
+   "sel": ".card[role=\"option\"]:hover",
+   "prop": "--card-fill",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/card/styles.css",
+   "line": 165,
+   "sel": ".card[role=\"option\"]:hover",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/card/styles.css",
+   "line": 165,
+   "sel": ".card[role=\"option\"]:hover",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/card/styles.css",
+   "line": 165,
+   "sel": ".card[role=\"option\"]:hover",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--transition-liquid-spatial-duration)",
+   "clock": "var:--transition-liquid-spatial-duration"
+  },
+  {
+   "file": "src/components/carousel/styles.css",
+   "line": 44,
+   "sel": ".carousel-item",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/carousel/styles.css",
+   "line": 104,
+   "sel": ".carousel-item",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "0.15s",
+   "clock": "literal:0.15s"
+  },
+  {
+   "file": "src/components/command/styles.css",
+   "line": 88,
+   "sel": ".command__input-wrapper[data-register=\"palette\"]::after",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/configurator/ConfiguratorLayer.vue",
+   "line": 23,
+   "sel": ".configurator-layer-region",
+   "prop": "grid-template-rows",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/configurator/ConfiguratorLayer.vue",
+   "line": 27,
+   "sel": ".configurator-layer-region",
+   "prop": "grid-template-rows",
+   "kind": "spatial",
+   "dur": "0s",
+   "clock": "literal:0s"
+  },
+  {
+   "file": "src/components/configurator/ConfiguratorLayer.vue",
+   "line": 33,
+   "sel": ".configurator-layer-region > *",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-control)",
+   "clock": "duration-control"
+  },
+  {
+   "file": "src/components/constellation/Constellation.vue",
+   "line": 18,
+   "sel": ".constellation[role=\"button\"]",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/dark-mode-toggle/dark-mode-toggle.css",
+   "line": 21,
+   "sel": ".dark-mode-toggle-button",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/dark-mode-toggle/dark-mode-toggle.css",
+   "line": 21,
+   "sel": ".dark-mode-toggle-button",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/dark-mode-toggle/dark-mode-toggle.css",
+   "line": 21,
+   "sel": ".dark-mode-toggle-button",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/dark-mode-toggle/dark-mode-toggle.css",
+   "line": 21,
+   "sel": ".dark-mode-toggle-button",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/dark-mode-toggle/dark-mode-toggle.css",
+   "line": 115,
+   "sel": "ggle-button, .dark-mode-toggle-button .toggle-sun, .dark-mode-toggle-button .toggle-circle",
+   "prop": "(whole)",
+   "dur": "none",
+   "clock": "list-var"
+  },
+  {
+   "file": "src/components/data-table/styles.css",
+   "line": 48,
+   "sel": "able-viewport > table > thead th, .data-table-viewport > table > tbody > tr > :first-child",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/data-table/styles.css",
+   "line": 48,
+   "sel": "able-viewport > table > thead th, .data-table-viewport > table > tbody > tr > :first-child",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/data-table/styles.css",
+   "line": 289,
+   "sel": ".data-table-sort",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/data-table/styles.css",
+   "line": 289,
+   "sel": ".data-table-sort",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/data-table/styles.css",
+   "line": 289,
+   "sel": ".data-table-sort",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/data-table/styles.css",
+   "line": 335,
+   "sel": ".data-table-row-interactive",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/data-table/styles.css",
+   "line": 335,
+   "sel": ".data-table-row-interactive",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/data-table/styles.css",
+   "line": 343,
+   "sel": ".data-table-card.data-table-row-interactive",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/data-table/styles.css",
+   "line": 343,
+   "sel": ".data-table-card.data-table-row-interactive",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/data-table/styles.css",
+   "line": 343,
+   "sel": ".data-table-card.data-table-row-interactive",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/data-table/styles.css",
+   "line": 343,
+   "sel": ".data-table-card.data-table-row-interactive",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/deck/styles/capture.css",
+   "line": 56,
+   "sel": "ground, [data-deck-capture=\"export\"] .deck-slide, [data-deck-capture=\"freeze\"] .deck-slide",
+   "prop": "none",
+   "kind": "other",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/deck/styles/stage.css",
+   "line": 73,
+   "sel": ".deck-ground",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--spring-world-duration)",
+   "clock": "spring-world-duration"
+  },
+  {
+   "file": "src/components/deck/styles/turn.css",
+   "line": 97,
+   "sel": ".deck-stage[data-register=\"turn\"] .deck-slide",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/deck/styles/turn.css",
+   "line": 97,
+   "sel": ".deck-stage[data-register=\"turn\"] .deck-slide",
+   "prop": "visibility",
+   "kind": "effect",
+   "dur": "0s",
+   "clock": "literal:0s"
+  },
+  {
+   "file": "src/components/deck/styles/turn.css",
+   "line": 97,
+   "sel": ".deck-stage[data-register=\"turn\"] .deck-slide",
+   "prop": "transform",
+   "kind": "spatial",
+   "dur": "var(--turn-dur)",
+   "clock": "var:--turn-dur"
+  },
+  {
+   "file": "src/components/deck/styles/turn.css",
+   "line": 123,
+   "sel": ".deck-stage[data-register=\"turn\"] .deck-slide[data-state=\"active\"]",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/deck/styles/turn.css",
+   "line": 123,
+   "sel": ".deck-stage[data-register=\"turn\"] .deck-slide[data-state=\"active\"]",
+   "prop": "visibility",
+   "kind": "effect",
+   "dur": "0s",
+   "clock": "literal:0s"
+  },
+  {
+   "file": "src/components/deck/styles/turn.css",
+   "line": 123,
+   "sel": ".deck-stage[data-register=\"turn\"] .deck-slide[data-state=\"active\"]",
+   "prop": "transform",
+   "kind": "spatial",
+   "dur": "var(--turn-dur)",
+   "clock": "var:--turn-dur"
+  },
+  {
+   "file": "src/components/deck/styles/turn.css",
+   "line": 153,
+   "sel": ".deck-stage[data-register=\"turn\"] .deck-slide::after",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/deck/styles/turn.css",
+   "line": 200,
+   "sel": ".deck-stage[data-register=\"turn\"] .deck-slide[data-state]",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "150ms",
+   "clock": "literal:150ms"
+  },
+  {
+   "file": "src/components/deck/styles/turn.css",
+   "line": 200,
+   "sel": ".deck-stage[data-register=\"turn\"] .deck-slide[data-state]",
+   "prop": "visibility",
+   "kind": "effect",
+   "dur": "0s",
+   "clock": "literal:0s"
+  },
+  {
+   "file": "src/components/deck/styles/turn.css",
+   "line": 205,
+   "sel": ".deck-stage[data-register=\"turn\"] .deck-slide[data-state=\"active\"]",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "150ms",
+   "clock": "literal:150ms"
+  },
+  {
+   "file": "src/components/deck/styles/turn.css",
+   "line": 205,
+   "sel": ".deck-stage[data-register=\"turn\"] .deck-slide[data-state=\"active\"]",
+   "prop": "visibility",
+   "kind": "effect",
+   "dur": "0s",
+   "clock": "literal:0s"
+  },
+  {
+   "file": "src/components/dialog/styles.css",
+   "line": 140,
+   "sel": ":where([data-slot=\"modal-scrim\"])",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-normal)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/components/dialog/styles.css",
+   "line": 169,
+   "sel": "=\"dialog-content\"], [data-slot=\"sheet-content\"]):is( [data-motion=\"off\"], [data-detents] )",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/dialog/styles.css",
+   "line": 169,
+   "sel": "=\"dialog-content\"], [data-slot=\"sheet-content\"]):is( [data-motion=\"off\"], [data-detents] )",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/dialog/styles.css",
+   "line": 169,
+   "sel": "=\"dialog-content\"], [data-slot=\"sheet-content\"]):is( [data-motion=\"off\"], [data-detents] )",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/dialog/styles.css",
+   "line": 169,
+   "sel": "=\"dialog-content\"], [data-slot=\"sheet-content\"]):is( [data-motion=\"off\"], [data-detents] )",
+   "prop": "var(--_plate-fade)",
+   "kind": "other",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dialog/styles.css",
+   "line": 195,
+   "sel": ":where([data-slot=\"dialog-close\"])",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/dialog/styles.css",
+   "line": 205,
+   "sel": ":where([data-slot=\"dialog-close\"])::before",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/dialog/styles.css",
+   "line": 205,
+   "sel": ":where([data-slot=\"dialog-close\"])::before",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/dialog/styles.css",
+   "line": 354,
+   "sel": ":where([data-slot=\"dialog-content\"], [data-slot=\"sheet-content\"])",
+   "prop": "var(--_plate-fade)",
+   "kind": "other",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/icon-button.css",
+   "line": 72,
+   "sel": ".dock-icon-button",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/icon-button.css",
+   "line": 72,
+   "sel": ".dock-icon-button",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/icon-button.css",
+   "line": 72,
+   "sel": ".dock-icon-button",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/icon-button.css",
+   "line": 72,
+   "sel": ".dock-icon-button",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/icon-button.css",
+   "line": 72,
+   "sel": ".dock-icon-button",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/icon-button.css",
+   "line": 72,
+   "sel": ".dock-icon-button",
+   "prop": "inline-size",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/dock/styles/controls/icon-button.css",
+   "line": 72,
+   "sel": ".dock-icon-button",
+   "prop": "block-size",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/dock/styles/controls/tab-button.css",
+   "line": 69,
+   "sel": ".dock-tab-button",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/tab-button.css",
+   "line": 69,
+   "sel": ".dock-tab-button",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/tab-button.css",
+   "line": 69,
+   "sel": ".dock-tab-button",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/tab-button.css",
+   "line": 69,
+   "sel": ".dock-tab-button",
+   "prop": "inline-size",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/dock/styles/controls/tab-button.css",
+   "line": 69,
+   "sel": ".dock-tab-button",
+   "prop": "block-size",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/dock/styles/controls/triggers.css",
+   "line": 68,
+   "sel": ".dock-trigger, .dock-select-trigger, .dock-dropdown-trigger",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/triggers.css",
+   "line": 68,
+   "sel": ".dock-trigger, .dock-select-trigger, .dock-dropdown-trigger",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/triggers.css",
+   "line": 68,
+   "sel": ".dock-trigger, .dock-select-trigger, .dock-dropdown-trigger",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/triggers.css",
+   "line": 68,
+   "sel": ".dock-trigger, .dock-select-trigger, .dock-dropdown-trigger",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/triggers.css",
+   "line": 132,
+   "sel": "er:focus-visible, .dock-select-trigger:focus-visible, .dock-dropdown-trigger:focus-visible",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/triggers.css",
+   "line": 132,
+   "sel": "er:focus-visible, .dock-select-trigger:focus-visible, .dock-dropdown-trigger:focus-visible",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/triggers.css",
+   "line": 132,
+   "sel": "er:focus-visible, .dock-select-trigger:focus-visible, .dock-dropdown-trigger:focus-visible",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/triggers.css",
+   "line": 132,
+   "sel": "er:focus-visible, .dock-select-trigger:focus-visible, .dock-dropdown-trigger:focus-visible",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/triggers.css",
+   "line": 132,
+   "sel": "er:focus-visible, .dock-select-trigger:focus-visible, .dock-dropdown-trigger:focus-visible",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/controls/triggers.css",
+   "line": 176,
+   "sel": ".dock-select-trigger__chevron",
+   "prop": "rotate",
+   "kind": "spatial",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/cta-seat.css",
+   "line": 64,
+   "sel": "[data-cta-pending]",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--cta-seat-reveal-duration, calc(var(--duration-fast) * var(--motion-tempo)))",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/dock/styles/cta-seat.css",
+   "line": 74,
+   "sel": "[data-cta-pending] > *",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--cta-seat-reveal-duration, calc(var(--duration-fast) * var(--motion-tempo)))",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/dock/styles/cta-seat.css",
+   "line": 85,
+   "sel": "[data-cta-pending], [data-cta-pending] > *",
+   "prop": "(whole)",
+   "dur": "none",
+   "clock": "list-var"
+  },
+  {
+   "file": "src/components/dock/styles/layer-group.css",
+   "line": 261,
+   "sel": ":where(.glass-dock, .dock-layer-group) .dock-layer-switcher .dock-layer-tab",
+   "prop": "background",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/layer-group.css",
+   "line": 261,
+   "sel": ":where(.glass-dock, .dock-layer-group) .dock-layer-switcher .dock-layer-tab",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/layer-group.css",
+   "line": 358,
+   "sel": ":where(.glass-dock, .dock-layer-group) .dock-layer-switcher .dock-layer-tab-indicator",
+   "prop": "width",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/dock/styles/layer-group.css",
+   "line": 358,
+   "sel": ":where(.glass-dock, .dock-layer-group) .dock-layer-switcher .dock-layer-tab-indicator",
+   "prop": "height",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/dock/styles/layer-group.css",
+   "line": 358,
+   "sel": ":where(.glass-dock, .dock-layer-group) .dock-layer-switcher .dock-layer-tab-indicator",
+   "prop": "translate",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/dock/styles/layers.css",
+   "line": 148,
+   "sel": ":where(.glass-dock, .dock-layer-group) .dock-layer",
+   "prop": "visibility",
+   "kind": "effect",
+   "dur": "0s",
+   "clock": "literal:0s"
+  },
+  {
+   "file": "src/components/dock/styles/layers.css",
+   "line": 161,
+   "sel": ":where(.glass-dock, .dock-layer-group) .dock-layer",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/layers.css",
+   "line": 161,
+   "sel": ":where(.glass-dock, .dock-layer-group) .dock-layer",
+   "prop": "visibility",
+   "kind": "effect",
+   "dur": "0s",
+   "clock": "literal:0s"
+  },
+  {
+   "file": "src/components/dock/styles/layers.css",
+   "line": 167,
+   "sel": ":where(.glass-dock, .dock-layer-group) .dock-layer.is-active",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/layers.css",
+   "line": 167,
+   "sel": ":where(.glass-dock, .dock-layer-group) .dock-layer.is-active",
+   "prop": "visibility",
+   "kind": "effect",
+   "dur": "0s",
+   "clock": "literal:0s"
+  },
+  {
+   "file": "src/components/dock/styles/layers.css",
+   "line": 199,
+   "sel": ":where(.glass-dock, .dock-layer-group) .dock-layer.is-active",
+   "prop": "visibility",
+   "kind": "effect",
+   "dur": "0s",
+   "clock": "literal:0s"
+  },
+  {
+   "file": "src/components/dock/styles/morph.css",
+   "line": 415,
+   "sel": ".glass-dock[data-held] .dock-plate",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/dock/styles/run.css",
+   "line": 641,
+   "sel": ":where(.glass-dock:not(.vertical) .dock-layers > .dock-run > :not(.dock-run-mark))",
+   "prop": "inline-size",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/dock/styles/run.css",
+   "line": 644,
+   "sel": ":where(.glass-dock.vertical .dock-layers > .dock-run > :not(.dock-run-mark))",
+   "prop": "block-size",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/dock/styles/run.css",
+   "line": 1243,
+   "sel": ".glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat]",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/run.css",
+   "line": 1243,
+   "sel": ".glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat]",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/run.css",
+   "line": 1248,
+   "sel": ":where(.glass-dock .dock-layers > .dock-run) [data-glass-dock-seat] *",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/run.css",
+   "line": 1252,
+   "sel": ".glass-dock:not(.vertical) :where(.dock-layers) > .dock-run > :not(.dock-run-mark)",
+   "prop": "inline-size",
+   "kind": "spatial",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/run.css",
+   "line": 1252,
+   "sel": ".glass-dock:not(.vertical) :where(.dock-layers) > .dock-run > :not(.dock-run-mark)",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/run.css",
+   "line": 1252,
+   "sel": ".glass-dock:not(.vertical) :where(.dock-layers) > .dock-run > :not(.dock-run-mark)",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/run.css",
+   "line": 1259,
+   "sel": ".glass-dock.vertical :where(.dock-layers) > .dock-run > :not(.dock-run-mark)",
+   "prop": "block-size",
+   "kind": "spatial",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/run.css",
+   "line": 1259,
+   "sel": ".glass-dock.vertical :where(.dock-layers) > .dock-run > :not(.dock-run-mark)",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/run.css",
+   "line": 1259,
+   "sel": ".glass-dock.vertical :where(.dock-layers) > .dock-run > :not(.dock-run-mark)",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/shell.css",
+   "line": 423,
+   "sel": ".glass-dock.vertical",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/dock/styles/shell.css",
+   "line": 423,
+   "sel": ".glass-dock.vertical",
+   "prop": "transform",
+   "kind": "spatial",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/expandable-container/styles.css",
+   "line": 17,
+   "sel": ".expandable-container[data-state=\"expanded\"]",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "calc(0.21s * var(--motion-tempo))",
+   "clock": "var:--motion-tempo"
+  },
+  {
+   "file": "src/components/expandable-container/styles.css",
+   "line": 56,
+   "sel": ".expandable-container[data-state=\"expanded\"] > [data-part=\"panel\"]",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/expandable-container/styles.css",
+   "line": 56,
+   "sel": ".expandable-container[data-state=\"expanded\"] > [data-part=\"panel\"]",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "calc(0.21s * var(--motion-tempo))",
+   "clock": "var:--motion-tempo"
+  },
+  {
+   "file": "src/components/expandable-container/styles.css",
+   "line": 73,
+   "sel": ".expandable-container[data-state=\"expanded\"][data-origin] > [data-part=\"panel\"]",
+   "prop": "transform",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/expandable-container/styles.css",
+   "line": 73,
+   "sel": ".expandable-container[data-state=\"expanded\"][data-origin] > [data-part=\"panel\"]",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/expandable-container/styles.css",
+   "line": 95,
+   "sel": ".expandable-container[data-state=\"expanded\"][data-leaving]",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--spring-dock-exit-duration)",
+   "clock": "spring-dock-exit-duration"
+  },
+  {
+   "file": "src/components/expandable-container/styles.css",
+   "line": 101,
+   "sel": ".expandable-container[data-state=\"expanded\"][data-leaving] > [data-part=\"panel\"]",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-exit-duration)",
+   "clock": "spring-dock-exit-duration"
+  },
+  {
+   "file": "src/components/expandable-container/styles.css",
+   "line": 101,
+   "sel": ".expandable-container[data-state=\"expanded\"][data-leaving] > [data-part=\"panel\"]",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--spring-dock-exit-duration)",
+   "clock": "spring-dock-exit-duration"
+  },
+  {
+   "file": "src/components/expandable-container/styles.css",
+   "line": 109,
+   "sel": "pandable-container[data-state=\"expanded\"][data-origin][data-leaving] > [data-part=\"panel\"]",
+   "prop": "transform",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-exit-duration)",
+   "clock": "spring-dock-exit-duration"
+  },
+  {
+   "file": "src/components/expandable-container/styles.css",
+   "line": 109,
+   "sel": "pandable-container[data-state=\"expanded\"][data-origin][data-leaving] > [data-part=\"panel\"]",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--spring-dock-exit-duration)",
+   "clock": "spring-dock-exit-duration"
+  },
+  {
+   "file": "src/components/expandable-container/styles.css",
+   "line": 144,
+   "sel": ".expandable-container [data-part=\"trigger\"]",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/expandable-container/styles.css",
+   "line": 144,
+   "sel": ".expandable-container [data-part=\"trigger\"]",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/expandable-container/styles.css",
+   "line": 192,
+   "sel": "\"panel\"], .expandable-container[data-state=\"expanded\"][data-leaving] > [data-part=\"panel\"]",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "0.12s",
+   "clock": "literal:0.12s"
+  },
+  {
+   "file": "src/components/expandable-container/styles.css",
+   "line": 197,
+   "sel": "ntainer[data-state=\"expanded\"], .expandable-container[data-state=\"expanded\"][data-leaving]",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "0.12s",
+   "clock": "literal:0.12s"
+  },
+  {
+   "file": "src/components/music-staff/styles.css",
+   "line": 72,
+   "sel": ".music-staff__window",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/music-staff/styles.css",
+   "line": 162,
+   "sel": ".music-staff__playhead, .music-staff__clip-edge",
+   "prop": "transform",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/pager-dots/PagerDots.vue",
+   "line": 111,
+   "sel": ".goo-dot",
+   "prop": "translate",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/pager-dots/PagerDots.vue",
+   "line": 121,
+   "sel": ".goo-dot[data-flip]",
+   "prop": "(whole)",
+   "dur": "none",
+   "clock": "list-var"
+  },
+  {
+   "file": "src/components/pager-dots/PagerDots.vue",
+   "line": 129,
+   "sel": ".goo-dot::before",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/pager-dots/PagerDots.vue",
+   "line": 129,
+   "sel": ".goo-dot::before",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/pager-dots/PagerDots.vue",
+   "line": 246,
+   "sel": ".goo-dot",
+   "prop": "(whole)",
+   "dur": "none",
+   "clock": "list-var"
+  },
+  {
+   "file": "src/components/progress/Progress.vue",
+   "line": 76,
+   "sel": ".progress-value-fill",
+   "prop": "transform",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/progress/Progress.vue",
+   "line": 116,
+   "sel": ".progress-value-fill",
+   "prop": "(whole)",
+   "dur": "none",
+   "clock": "list-var"
+  },
+  {
+   "file": "src/components/sheet/styles.css",
+   "line": 372,
+   "sel": ":where([data-slot=\"sheet-detent-handle\"] > [data-slot=\"sheet-detent-grip\"])",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/sheet/styles.css",
+   "line": 372,
+   "sel": ":where([data-slot=\"sheet-detent-handle\"] > [data-slot=\"sheet-detent-grip\"])",
+   "prop": "inline-size",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/sheet/styles.css",
+   "line": 403,
+   "sel": ":where([data-slot=\"sheet-detent-grip\"])",
+   "prop": "(whole)",
+   "dur": "none",
+   "clock": "list-var"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 35,
+   "sel": ".glass-slider",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 197,
+   "sel": ".slider-track",
+   "prop": "background",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 197,
+   "sel": ".slider-track",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 197,
+   "sel": ".slider-track",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 314,
+   "sel": ".slider-thumb",
+   "prop": "transform",
+   "kind": "spatial",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 314,
+   "sel": ".slider-thumb",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 314,
+   "sel": ".slider-thumb",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 406,
+   "sel": ".glass-slider[data-held] .slider-range, .glass-slider:active .slider-range",
+   "prop": "--liquid-fill-paint",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 427,
+   "sel": ".glass-slider:not([data-variant=\"spectrum\"]) :is(.slider-range, .slider-thumb)::before",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 448,
+   "sel": ".glass-slider:not(:active):not([data-held]) .slider-range",
+   "prop": "--liquid-fill-strength",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 448,
+   "sel": ".glass-slider:not(:active):not([data-held]) .slider-range",
+   "prop": "--liquid-fill-paint",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 448,
+   "sel": ".glass-slider:not(:active):not([data-held]) .slider-range",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 620,
+   "sel": ".glass-loupe",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--spring-present-duration)",
+   "clock": "spring-present-duration"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 620,
+   "sel": ".glass-loupe",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "calc(var(--duration-fast) * var(--motion-tempo))",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 643,
+   "sel": ".glass-loupe:not([data-engaged])",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--spring-present-exit-duration)",
+   "clock": "spring-present-exit-duration"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 643,
+   "sel": ".glass-loupe:not([data-engaged])",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--spring-present-exit-duration)",
+   "clock": "spring-present-exit-duration"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 668,
+   "sel": ".glass-loupe-clone",
+   "prop": "filter",
+   "kind": "spatial",
+   "dur": "var(--duration-normal)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/components/slider/styles.css",
+   "line": 716,
+   "sel": ".slider-track, .slider-thumb",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 44,
+   "sel": ".sortable-list",
+   "prop": "min-block-size",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 44,
+   "sel": ".sortable-list",
+   "prop": "padding-block-end",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 44,
+   "sel": ".sortable-list",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 73,
+   "sel": ".sortable-item",
+   "prop": "transform",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 142,
+   "sel": ".sortable-item[data-sortable-lifted]",
+   "prop": "transform",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 142,
+   "sel": ".sortable-item[data-sortable-lifted]",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 142,
+   "sel": ".sortable-item[data-sortable-lifted]",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 159,
+   "sel": ".sortable-list[data-sortable-landing]",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 163,
+   "sel": ".sortable-list[data-sortable-landing] .sortable-item",
+   "prop": "(whole)",
+   "dur": "none",
+   "clock": "list-var"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 188,
+   "sel": ".sortable-handle",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 188,
+   "sel": ".sortable-handle",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 188,
+   "sel": ".sortable-handle",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 242,
+   "sel": ".sortable-ghost",
+   "prop": "border-radius",
+   "kind": "spatial",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 242,
+   "sel": ".sortable-ghost",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 242,
+   "sel": ".sortable-ghost",
+   "prop": "backdrop-filter",
+   "kind": "spatial",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 242,
+   "sel": ".sortable-ghost",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/sortable-list/styles.css",
+   "line": 264,
+   "sel": ".sortable-ghost__row",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/components/switch/styles.css",
+   "line": 50,
+   "sel": ".switch__thumb",
+   "prop": "translate",
+   "kind": "spatial",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/components/switch/styles.css",
+   "line": 50,
+   "sel": ".switch__thumb",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/switch/styles.css",
+   "line": 50,
+   "sel": ".switch__thumb",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/tabs/styles/segmented.css",
+   "line": 221,
+   "sel": ".segmented-indicator--js",
+   "prop": "translate",
+   "kind": "spatial",
+   "dur": "var(--tab-indicator-duration)",
+   "clock": "var:--tab-indicator-duration"
+  },
+  {
+   "file": "src/components/tabs/styles/segmented.css",
+   "line": 221,
+   "sel": ".segmented-indicator--js",
+   "prop": "width",
+   "kind": "spatial",
+   "dur": "var(--tab-indicator-duration)",
+   "clock": "var:--tab-indicator-duration"
+  },
+  {
+   "file": "src/components/tabs/styles/segmented.css",
+   "line": 221,
+   "sel": ".segmented-indicator--js",
+   "prop": "height",
+   "kind": "spatial",
+   "dur": "var(--tab-indicator-duration)",
+   "clock": "var:--tab-indicator-duration"
+  },
+  {
+   "file": "src/components/tabs/styles/segmented.css",
+   "line": 221,
+   "sel": ".segmented-indicator--js",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/tabs/styles/segmented.css",
+   "line": 271,
+   "sel": ".segmented-tab",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/tabs/styles/segmented.css",
+   "line": 271,
+   "sel": ".segmented-tab",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/tabs/styles/segmented.css",
+   "line": 360,
+   "sel": ".segmented-tabs--underline .segmented-tab",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/tabs/styles/segmented.css",
+   "line": 360,
+   "sel": ".segmented-tabs--underline .segmented-tab",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/timeline/Timeline.vue",
+   "line": 180,
+   "sel": ".tl__mark",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/components/timeline/Timeline.vue",
+   "line": 233,
+   "sel": ".tl__disc",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/timeline/Timeline.vue",
+   "line": 233,
+   "sel": ".tl__disc",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/components/timeline/Timeline.vue",
+   "line": 333,
+   "sel": ".tl__detail.tl-detail-leave-active",
+   "prop": "filter",
+   "kind": "spatial",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/components/timeline/Timeline.vue",
+   "line": 382,
+   "sel": ".tl__disc",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-control)",
+   "clock": "duration-control"
+  },
+  {
+   "file": "src/styles/animations.css",
+   "line": 349,
+   "sel": "dialog.glass-top-layer::backdrop",
+   "prop": "display",
+   "kind": "other",
+   "dur": "var(--duration-normal)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/styles/animations.css",
+   "line": 349,
+   "sel": "dialog.glass-top-layer::backdrop",
+   "prop": "overlay",
+   "kind": "other",
+   "dur": "var(--duration-normal)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/styles/animations.css",
+   "line": 349,
+   "sel": "dialog.glass-top-layer::backdrop",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-normal)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/styles/animations.css",
+   "line": 369,
+   "sel": "dialog.glass-top-layer[open]::backdrop",
+   "prop": "display",
+   "kind": "other",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/animations.css",
+   "line": 369,
+   "sel": "dialog.glass-top-layer[open]::backdrop",
+   "prop": "overlay",
+   "kind": "other",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/animations.css",
+   "line": 369,
+   "sel": "dialog.glass-top-layer[open]::backdrop",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/glass/control-bit.css",
+   "line": 297,
+   "sel": ".control-bit__face",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/control-bit.css",
+   "line": 297,
+   "sel": ".control-bit__face",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/control-bit.css",
+   "line": 297,
+   "sel": ".control-bit__face",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/control-bit.css",
+   "line": 297,
+   "sel": ".control-bit__face",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/control-bit.css",
+   "line": 377,
+   "sel": ".control-bit__mark",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--transition-liquid-spatial-duration)",
+   "clock": "var:--transition-liquid-spatial-duration"
+  },
+  {
+   "file": "src/styles/glass/control-bit.css",
+   "line": 377,
+   "sel": ".control-bit__mark",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/control-surfaces.css",
+   "line": 73,
+   "sel": ".input-pill",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/control-surfaces.css",
+   "line": 73,
+   "sel": ".input-pill",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/control-surfaces.css",
+   "line": 73,
+   "sel": ".input-pill",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/control-surfaces.css",
+   "line": 73,
+   "sel": ".input-pill",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/control-surfaces.css",
+   "line": 73,
+   "sel": ".input-pill",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/control-surfaces.css",
+   "line": 119,
+   "sel": ".control-surface",
+   "prop": "--control-surface-fill",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/glass/control-surfaces.css",
+   "line": 119,
+   "sel": ".control-surface",
+   "prop": "--control-surface-rim",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/glass/control-surfaces.css",
+   "line": 119,
+   "sel": ".control-surface",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/glass/control-surfaces.css",
+   "line": 119,
+   "sel": ".control-surface",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/glass/control-surfaces.css",
+   "line": 119,
+   "sel": ".control-surface",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/glass/focus-veil.css",
+   "line": 149,
+   "sel": ".glass-focus-veil",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/focus-veil.css",
+   "line": 155,
+   "sel": ".glass-focus-veil[data-engaged]",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-normal)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/styles/glass/glass-atom.css",
+   "line": 50,
+   "sel": ".cartoon-cast",
+   "prop": "translate",
+   "kind": "spatial",
+   "dur": "var(--spring-panel-duration)",
+   "clock": "spring-panel-duration"
+  },
+  {
+   "file": "src/styles/glass/glass-atom.css",
+   "line": 50,
+   "sel": ".cartoon-cast",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--spring-panel-duration)",
+   "clock": "spring-panel-duration"
+  },
+  {
+   "file": "src/styles/glass/glass-atom.css",
+   "line": 67,
+   "sel": ".glass-atom",
+   "prop": "background",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/glass-atom.css",
+   "line": 67,
+   "sel": ".glass-atom",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/glass-atom.css",
+   "line": 92,
+   "sel": ".cartoon-cast",
+   "prop": "(whole)",
+   "dur": "none",
+   "clock": "list-var"
+  },
+  {
+   "file": "src/styles/glass/glass-chip.css",
+   "line": 20,
+   "sel": ".glass-chip",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/glass-chip.css",
+   "line": 20,
+   "sel": ".glass-chip",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/glass-chip.css",
+   "line": 20,
+   "sel": ".glass-chip",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/glass-chip.css",
+   "line": 20,
+   "sel": ".glass-chip",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/glass/glass-chip.css",
+   "line": 94,
+   "sel": ".glass-chip[data-mode=\"selectable\"]::after",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-normal)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/styles/glass/grasp.css",
+   "line": 189,
+   "sel": "has(> .glass-grasp-carrier[data-grasp=\"grasp\"]) > .glass-grasp-carrier[data-grasp=\"grasp\"]",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "calc(0.21s * var(--motion-tempo))",
+   "clock": "var:--motion-tempo"
+  },
+  {
+   "file": "src/styles/glass/grasp.css",
+   "line": 193,
+   "sel": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+   "prop": "--glass-veil-rung",
+   "kind": "effect",
+   "dur": "calc(0.21s * var(--motion-tempo))",
+   "clock": "var:--motion-tempo"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 66,
+   "sel": ".glass-wash",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 66,
+   "sel": ".glass-wash",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 66,
+   "sel": ".glass-wash",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 93,
+   "sel": ".glass-quiet",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 93,
+   "sel": ".glass-quiet",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 93,
+   "sel": ".glass-quiet",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 110,
+   "sel": ".glass-resting",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 110,
+   "sel": ".glass-resting",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 110,
+   "sel": ".glass-resting",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 139,
+   "sel": ".glass-floating",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 139,
+   "sel": ".glass-floating",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 139,
+   "sel": ".glass-floating",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 159,
+   "sel": ".glass-overlay",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 159,
+   "sel": ".glass-overlay",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/styles/glass/ladder.css",
+   "line": 159,
+   "sel": ".glass-overlay",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/glass/liquid-fill.css",
+   "line": 82,
+   "sel": ".glass-liquid-fill",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/liquid-fill.css",
+   "line": 82,
+   "sel": ".glass-liquid-fill",
+   "prop": "--liquid-fill-paint",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/mark.css",
+   "line": 109,
+   "sel": ":where(.badge-atom, .feedback-mark)",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/mark.css",
+   "line": 109,
+   "sel": ":where(.badge-atom, .feedback-mark)",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/mark.css",
+   "line": 109,
+   "sel": ":where(.badge-atom, .feedback-mark)",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/mark.css",
+   "line": 109,
+   "sel": ":where(.badge-atom, .feedback-mark)",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/styles/glass/mark.css",
+   "line": 118,
+   "sel": ":where(.badge-atom, .feedback-mark)",
+   "prop": "(whole)",
+   "dur": "none",
+   "clock": "list-var"
+  },
+  {
+   "file": "src/styles/glass/material.css",
+   "line": 201,
+   "sel": "ton, .dock-select-trigger, .dock-dropdown-trigger, :where(.button.glass-capsule) )::before",
+   "prop": "--specular-intensity",
+   "kind": "effect",
+   "dur": "var(--duration-fast, 0.2s)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/material.css",
+   "line": 276,
+   "sel": ".glass-specular-track::before",
+   "prop": "--specular-x",
+   "kind": "effect",
+   "dur": "var(--duration-fast, 150ms)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/material.css",
+   "line": 276,
+   "sel": ".glass-specular-track::before",
+   "prop": "--specular-y",
+   "kind": "effect",
+   "dur": "var(--duration-fast, 150ms)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/material.css",
+   "line": 276,
+   "sel": ".glass-specular-track::before",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-normal, 240ms)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/styles/glass/overlay-plate.css",
+   "line": 176,
+   "sel": ":where(.menu__trigger)",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/glass/surfaces-pager.css",
+   "line": 51,
+   "sel": ".glass-pager-ring",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/surfaces-pager.css",
+   "line": 51,
+   "sel": ".glass-pager-ring",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/surfaces-pager.css",
+   "line": 51,
+   "sel": ".glass-pager-ring",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/surfaces.css",
+   "line": 42,
+   "sel": ".glass-card",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/surfaces.css",
+   "line": 42,
+   "sel": ".glass-card",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/glass/value-marks.css",
+   "line": 94,
+   "sel": ".glass-value-mark",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--spring-dock-duration)",
+   "clock": "spring-dock-duration"
+  },
+  {
+   "file": "src/styles/glass/value-marks.css",
+   "line": 99,
+   "sel": ".glass-value-mark",
+   "prop": "(whole)",
+   "dur": "none",
+   "clock": "list-var"
+  },
+  {
+   "file": "src/styles/print.css",
+   "line": 35,
+   "sel": "*, *::before, *::after",
+   "prop": "none",
+   "kind": "other",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/transitions.css",
+   "line": 17,
+   "sel": ".fade-enter-active, .fade-leave-active",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/transitions.css",
+   "line": 39,
+   "sel": ".tab-fade-enter-active, .tab-fade-leave-active",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/transitions.css",
+   "line": 48,
+   "sel": ".pane-swap-enter-active",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-normal)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/styles/transitions.css",
+   "line": 48,
+   "sel": ".pane-swap-enter-active",
+   "prop": "transform",
+   "kind": "spatial",
+   "dur": "var(--spring-present-duration)",
+   "clock": "spring-present-duration"
+  },
+  {
+   "file": "src/styles/transitions.css",
+   "line": 53,
+   "sel": ".pane-swap-leave-active",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-normal)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/styles/transitions.css",
+   "line": 53,
+   "sel": ".pane-swap-leave-active",
+   "prop": "transform",
+   "kind": "spatial",
+   "dur": "var(--duration-normal)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/styles/transitions.css",
+   "line": 68,
+   "sel": ".metric-swap-enter-active",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-normal)",
+   "clock": "duration-normal"
+  },
+  {
+   "file": "src/styles/transitions.css",
+   "line": 68,
+   "sel": ".metric-swap-enter-active",
+   "prop": "transform",
+   "kind": "spatial",
+   "dur": "var(--spring-present-duration)",
+   "clock": "spring-present-duration"
+  },
+  {
+   "file": "src/styles/transitions.css",
+   "line": 73,
+   "sel": ".metric-swap-leave-active",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/transitions.css",
+   "line": 73,
+   "sel": ".metric-swap-leave-active",
+   "prop": "transform",
+   "kind": "spatial",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/utilities/a11y-overrides.css",
+   "line": 92,
+   "sel": "[data-slot=\"disclosure-chevron\"] > [data-face]",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "var(--duration-control)",
+   "clock": "duration-control"
+  },
+  {
+   "file": "src/styles/utilities/a11y-overrides.css",
+   "line": 120,
+   "sel": "taff__window ), :where(:root:not([data-glass-scheme-flip])) .command__input-wrapper::after",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/utilities/a11y-overrides.css",
+   "line": 145,
+   "sel": "re(:root:not([data-glass-scheme-flip])) :where(.glass-chip[data-mode=\"selectable\"])::after",
+   "prop": "(whole)",
+   "dur": "var(--_transition-reduced)",
+   "clock": "list-var"
+  },
+  {
+   "file": "src/styles/utilities/base-misc.css",
+   "line": 114,
+   "sel": ".fading-scroll",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/utilities/base-misc.css",
+   "line": 114,
+   "sel": ".fading-scroll",
+   "prop": "mask-size",
+   "kind": "other",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 89,
+   "sel": ":where(.popover-content)",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 175,
+   "sel": ":where(.focus-ring)",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 239,
+   "sel": ".interactive-item",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 239,
+   "sel": ".interactive-item",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 239,
+   "sel": ".interactive-item",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 239,
+   "sel": ".interactive-item",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 239,
+   "sel": ".interactive-item",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 239,
+   "sel": ".interactive-item",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--transition-liquid-spatial-duration)",
+   "clock": "var:--transition-liquid-spatial-duration"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 267,
+   "sel": ".interactive-item:hover",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 267,
+   "sel": ".interactive-item:hover",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 267,
+   "sel": ".interactive-item:hover",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 267,
+   "sel": ".interactive-item:hover",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 267,
+   "sel": ".interactive-item:hover",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 267,
+   "sel": ".interactive-item:hover",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--transition-liquid-spatial-duration)",
+   "clock": "var:--transition-liquid-spatial-duration"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 349,
+   "sel": ".tap-squish",
+   "prop": "background-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 349,
+   "sel": ".tap-squish",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 349,
+   "sel": ".tap-squish",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 349,
+   "sel": ".tap-squish",
+   "prop": "color",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 349,
+   "sel": ".tap-squish",
+   "prop": "opacity",
+   "kind": "effect",
+   "dur": "",
+   "clock": "none"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 349,
+   "sel": ".tap-squish",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  },
+  {
+   "file": "src/styles/utilities/base.css",
+   "line": 349,
+   "sel": ".tap-squish",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--transition-liquid-spatial-duration)",
+   "clock": "var:--transition-liquid-spatial-duration"
+  },
+  {
+   "file": "src/styles/utilities/btn.css",
+   "line": 22,
+   "sel": "@utility scale-on-hover",
+   "prop": "scale",
+   "kind": "spatial",
+   "dur": "var(--spring-press-duration)",
+   "clock": "spring-press-duration"
+  },
+  {
+   "file": "src/styles/utilities/btn.css",
+   "line": 91,
+   "sel": "@utility transition-disclosure",
+   "prop": "rotate",
+   "kind": "spatial",
+   "dur": "var(--spring-present-duration)",
+   "clock": "spring-present-duration"
+  },
+  {
+   "file": "src/styles/utilities/components.css",
+   "line": 39,
+   "sel": ".input-bar",
+   "prop": "box-shadow",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/utilities/components.css",
+   "line": 39,
+   "sel": ".input-bar",
+   "prop": "border-color",
+   "kind": "effect",
+   "dur": "var(--duration-fast)",
+   "clock": "duration-fast"
+  },
+  {
+   "file": "src/styles/utilities/components.css",
+   "line": 39,
+   "sel": ".input-bar",
+   "prop": "outline-color",
+   "kind": "effect",
+   "dur": "var(--duration-instant)",
+   "clock": "duration-instant"
+  }
+ ]
+}

@@ -1,0 +1,3267 @@
+diff --git a/src/components/labeled-field/LabeledSlider.vue b/src/components/labeled-field/LabeledSlider.vue
+index 37cb332..e446de0 100644
+--- a/src/components/labeled-field/LabeledSlider.vue
++++ b/src/components/labeled-field/LabeledSlider.vue
+@@ -6,7 +6,12 @@ import type { LabeledSliderProps } from "./types";
+ 
+ defineOptions({ name: "LabeledSlider" });
+ 
+-const props = defineProps<LabeledSliderProps>();
++/* The Slider's own defaults, restated: a boolean the wrapper declares and leaves unset
++   reaches the Slider as `false`, so each one whose default is not `false` is given here. */
++const props = withDefaults(defineProps<LabeledSliderProps>(), {
++    knob: undefined,
++    expand: true,
++});
+ const emit = defineEmits<{ "update:modelValue": [value: number] }>();
+ 
+ const controlProps = computed(() => {
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 4bfcffb..d8e75b1 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -1,3 +1,27 @@
++<script lang="ts">
++/* The page's last input, a key or a pointer: one pair of listeners for every Slider, so a
++   focus a script hands over after a press (a dialog's first control, a window coming
++   forward) is not taken for Tab. */
++let lastInputWasKey = false;
++let inputWatchers = 0;
++const onAnyKey = (): void => void (lastInputWasKey = true);
++const onAnyPointer = (): void => void (lastInputWasKey = false);
++function watchInput(on: boolean): void {
++    if (typeof document === "undefined") return;
++    inputWatchers += on ? 1 : -1;
++    if (on && inputWatchers === 1) {
++        document.addEventListener("keydown", onAnyKey, true);
++        document.addEventListener("pointerdown", onAnyPointer, true);
++    } else if (!on && inputWatchers === 0) {
++        document.removeEventListener("keydown", onAnyKey, true);
++        document.removeEventListener("pointerdown", onAnyPointer, true);
++    }
++}
++
++/** Each Slider's anchor name, unique on the page: its floating body is anchored to its root. */
++let anchors = 0;
++</script>
++
+ <script setup lang="ts">
+ import {
+     computed,
+@@ -11,13 +35,11 @@ import {
+     watch,
+ } from "vue";
+ import {
+-    SliderRange,
+     SliderRoot,
+     SliderThumb,
+     SliderTrack,
+     useForwardPropsEmits,
+ } from "reka-ui";
+-import { useDragVelocity } from "../../composables/dom/useDragVelocity";
+ import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
+ import { frameStep } from "../../composables/motion/spring/exitClock";
+ import { useOptionalDockContext } from "../dock/composables/dockContext";
+@@ -33,6 +55,8 @@ const props = withDefaults(defineProps<SliderProps>(), {
+     size: "md",
+     invalid: false,
+     loupe: false,
++    knob: undefined,
++    expand: true,
+ });
+ const emits = defineEmits<{
+     "update:modelValue": [value: number[] | undefined];
+@@ -61,6 +85,8 @@ const delegatedProps = computed(() => {
+         modelValue: ________,
+         defaultValue: _________,
+         loupe: __________,
++        knob: ___________,
++        expand: ____________,
+         ...delegated
+     } = props;
+     // The containment law: reka's `contain` alignment clamps the thumb's value-follow
+@@ -217,8 +243,8 @@ const stopped = new Set<number>();
+  *  `touchstart` reaches the hold, which would show the hand for a page gesture. */
+ let leftToPage = false;
+ /** A finger on the slider is on its dock. While a press is held, the slider keeps its
+- *  dock open with a posture hold, which does not show the hand: `data-held`, the veil
+- *  and the lens wait for the slide, so a swipe opens nothing. The posture hold is
++ *  dock open with a posture hold, which does not show the hand: `data-held` waits for
++ *  the slide, so a swipe shows no press. The posture hold is
+  *  given back when the press moves across or wanders, ends as a tap, or hands over
+  *  to the hand's hold as the slide starts. A second finger leaves both fingers to
+  *  the page, and the dock stays open under them until the last of them lifts. */
+@@ -245,11 +271,29 @@ function onPress(event: PointerEvent): void {
+         event.stopPropagation();
+         return;
+     }
++    // The floating margin takes a press only where the root is the page's topmost element
++    // beside it, so a layer of the page over the slider keeps its own presses (THE
++    // EXPANDED VIEW, below).
++    if (!replaying && event.target === shellRef.value && !rootTopmost(event)) {
++        getRootEl()?.setAttribute("data-reach-off", "");
++        event.stopImmediatePropagation();
++        event.preventDefault();
++        return;
++    }
+     touched.value = event.pointerType === "touch";
+     stopped.delete(event.pointerId);
+     leftToPage = false;
+     const finger = event.pointerType === "touch" || event.pointerType === "pen";
+     if (replaying || !finger || props.disabled || !event.isTrusted) {
++        // A press that reached the root under a floating thumb is that thumb's, so the
++        // thumb is grabbed where it is.
++        const thumb = replaying || props.disabled ? null : nearestThumb(event);
++        if (thumb && !(event.target as Element).closest(".slider-thumb")) {
++            event.stopImmediatePropagation();
++            event.preventDefault();
++            replayPress(thumb, event, event);
++            return;
++        }
+         onGrab(event);
+         return;
+     }
+@@ -274,16 +318,26 @@ function onPress(event: PointerEvent): void {
+     };
+     listenForIntent(true);
+     pressHold.acquire();
++    fingerDown.value = true;
++    fingerId = event.pointerId;
+ }
+ 
+ /** On a thumb's target, the thumb nearest the press along the track. Under a coarse
+  *  pointer each thumb's target is the touch floor wide (styles.css), so two ends of a
+  *  range set close share some of it, and the later end's target lies over the earlier
+  *  end. The finger takes the end it is nearer. Anywhere else, nothing: the track's
+- *  press stays the track's. */
++ *  press stays the track's. A floating body takes no pointer, so a press under one of
++ *  its thumbs reaches the root, and the thumb is found under the press point. */
+ function nearestThumb(event: PointerEvent): Element | null {
+     const target = event.target;
+-    if (!(target instanceof Element) || !target.closest(".slider-thumb")) return null;
++    if (!(target instanceof Element)) return null;
++    const body = bodyRef.value;
++    const under =
++        target.closest(".slider-thumb") ??
++        (body?.matches(":popover-open") && !body.contains(target)
++            ? thumbUnder(event.clientX, event.clientY)
++            : null);
++    if (!under) return null;
+     const vertical = props.orientation === "vertical";
+     const at = vertical ? event.clientY : event.clientX;
+     let nearest: Element | null = null;
+@@ -303,6 +357,7 @@ function nearestThumb(event: PointerEvent): Element | null {
+ /** A second finger: it goes to the page, with the press it found still held. The two
+  *  rest on the dock, and the window hears each one's end (`onIntentEnd`). */
+ function leaveToPage(pointerId: number): void {
++    fingerDown.value = false;
+     stopped.add(pointerId);
+     leftToPage = true;
+     if (!intent) return;
+@@ -454,10 +509,17 @@ function takeHeldPress(at: PointerEvent): Element | null {
+     intent = null;
+     listenForIntent(false);
+     if (!held) return null;
+-    const { press } = held;
++    replayPress(held.target, held.press, at);
++    // After the hand's hold has taken the dock, so the dock is never left unheld.
++    pressHold.release();
++    return held.target;
++}
++
++/** Hands `press` on to `target` at `at`'s point. */
++function replayPress(target: Element, press: PointerEvent, at: PointerEvent): void {
+     replaying = true;
+     try {
+-        held.target.dispatchEvent(
++        target.dispatchEvent(
+             new PointerEvent("pointerdown", {
+                 bubbles: true,
+                 cancelable: true,
+@@ -479,9 +541,6 @@ function takeHeldPress(at: PointerEvent): Element | null {
+     } finally {
+         replaying = false;
+     }
+-    // After the hand's hold has taken the dock, so the dock is never left unheld.
+-    pressHold.release();
+-    return held.target;
+ }
+ 
+ function onIntentMove(event: PointerEvent): void {
+@@ -499,7 +558,10 @@ function onIntentMove(event: PointerEvent): void {
+         }
+         return;
+     }
+-    if (across >= INTENT_PX) held.across = true;
++    if (across >= INTENT_PX) {
++        held.across = true;
++        fingerDown.value = false;
++    }
+     if (Math.max(dx, dy) >= INTENT_PX) held.moved = true;
+ }
+ 
+@@ -512,13 +574,17 @@ function onIntentEnd(event: PointerEvent): void {
+     }
+     const held = intent;
+     if (!held || event.pointerId !== held.press.pointerId) return;
++    if (event.type !== "pointerup" || held.moved) fingerDown.value = false;
+     if (event.type === "pointerup" && !held.moved) {
+         const before = own.value.join();
+         const target = takeHeldPress(event);
+-        // Where no target holds the pointer at the release, reka ends no slide, and the
+-        // release may never pass the root: an element above the slider that took the
+-        // pointer at the press is its target. So the tap commits and lets go here.
+-        if (target && !target.hasPointerCapture(event.pointerId)) {
++        // reka ends a slide only on a release whose own target holds the pointer. Where it
++        // does not, the release may never pass the root (an element above the slider that
++        // took the pointer at the press is its target), or it is the root's (WebKit sends a
++        // finger's release to what lies under it, and the floating body takes no pointer).
++        // So the tap commits and lets go here.
++        const ends = event.target instanceof Element && event.target.hasPointerCapture(event.pointerId);
++        if (target && (!target.hasPointerCapture(event.pointerId) || !ends)) {
+             if (own.value.join() !== before) onRekaCommit([...own.value]);
+             onLetGo(event);
+         }
+@@ -534,11 +600,25 @@ onMounted(() => {
+     pressHost = getRootEl();
+     pressHost?.addEventListener("pointerdown", onPress, true);
+     for (const type of HELD_EVENTS) pressHost?.addEventListener(type, onHeldPointer, true);
++    // After the press's own listener, so a finger held for its axis marks nothing until
++    // its press is handed on.
++    pressHost?.addEventListener("pointerdown", onTravelPress, true);
++    pressHost?.addEventListener("pointermove", onTravelMove, { capture: true, passive: true });
++    pressHost?.addEventListener("transitionend", onTravelEnd);
++    pressHost?.addEventListener("transitioncancel", onTravelEnd);
++    window.addEventListener("pointerup", onTravelRelease, true);
++    window.addEventListener("pointercancel", onTravelRelease, true);
+ });
+ 
+ onBeforeUnmount(() => {
+     pressHost?.removeEventListener("pointerdown", onPress, true);
+     for (const type of HELD_EVENTS) pressHost?.removeEventListener(type, onHeldPointer, true);
++    pressHost?.removeEventListener("pointerdown", onTravelPress, true);
++    pressHost?.removeEventListener("pointermove", onTravelMove, true);
++    pressHost?.removeEventListener("transitionend", onTravelEnd);
++    pressHost?.removeEventListener("transitioncancel", onTravelEnd);
++    window.removeEventListener("pointerup", onTravelRelease, true);
++    window.removeEventListener("pointercancel", onTravelRelease, true);
+     pressHost = null;
+     intent = null;
+     listenForIntent(false);
+@@ -552,6 +632,524 @@ const { isHeld } = useDockHold(getRootEl, {
+     enabled: () => !props.disabled && intent === null && !leftToPage,
+ });
+ 
++/* THE EXPANDED VIEW (styles.css). While the slider is in use, its body (the track and the
++   thumbs) floats in the top layer over the root's content box, and its ground grows there.
++   In use means: held, a finger down on it before its axis shows (the ground grows on the
++   press, and a swipe across folds it), Tab on it, or a mouse resting on it (the sheet
++   waits 120 ms). Each is a mark on the root.
++   - WHERE IT FLOATS. Where the engine anchors (`anchor()`), the body is anchored to the
++     root's box as the page shows it, so the engine itself keeps it there through a
++     scroll, on the thread that scrolls. A frame loop reads the root's rectangle while the
++     body floats and writes the rest as the body's `translate` and `scale`: the root's
++     border and padding, since the body rests in the content box and floats there, and
++     the scale an ancestor's transform gives it. Where the engine does not anchor, and
++     while an ancestor's transform animates (`moving`), the loop writes the whole place.
++     It never reads the body's own rectangle, which an anchored layer reports a frame
++     behind a scroll. It reads every frame and writes only on a frame where something
++     changed.
++   - WHAT IT CARRIES. Out of the page the body composites through none of its ancestors,
++     so it carries what they did: the product of their opacity, their filters innermost
++     first, and their masks, each mask mapped from the masked element's box onto the
++     body's, so a feather feathers and a pass-through passes. A mask paints only inside
++     its element's border box, so a masked body takes a clear border as room for its
++     ground and its readout (styles.css). Outside the masked box the
++     mask is not a clip: a layer that does not change along an axis, and spans the box on
++     it, carries on past the box on that axis. A blend mixes with what lies under its
++     group in the page, which a layer in the top layer cannot reach, so a slider inside a
++     blended group does not float.
++   - WHO TAKES A PRESS. The floating body takes no pointer, so the page's own hit test
++     answers at the root's box, which keeps its place in the page: a layer of the page
++     over the slider (a sticky bar, a toast) takes its own presses. A press that reaches
++     the root under a floating thumb is handed to that thumb (`nearestThumb`). The grown
++     margin past the root takes a press and a drag while in use, and only where the root
++     is the page's topmost element beside it.
++   - Its two paths, the ring Reduce Motion shows (the ground with the band cut out) and
++     the margin's reach (the ground with the root's box cut out), are cut as it floats
++     and again on any frame its size changed.
++   - It returns to the page when its ground has folded: when the shell's last transition
++     ends, or at once where nothing is running (a mouse that left inside the dwell).
++   - A finger's tap leaves no hover mark: the mark is a mouse's `pointerenter`, never
++     `:hover`.
++   - Tab is the mark only when the last input before the focus was a key, or once a step
++     key is pressed. */
++const expandOn = computed(() => props.expand);
++const hovered = ref(false);
++const focusKey = ref(false);
++const fingerDown = ref(false);
++let fingerId: number | null = null;
++const inUse = computed(
++    () =>
++        expandOn.value &&
++        !props.disabled &&
++        (isHeld.value || fingerDown.value || focusKey.value || hovered.value),
++);
++const bodyRef = useTemplateRef<HTMLElement>("bodyRef");
++const shellRef = useTemplateRef<HTMLElement>("shellRef");
++
++/* THE PRESS'S COUNT. A press starts the ground's growth and the press sign in the fill's
++   ink; a knob's growth is one more, and the readout's appearance another. A slider whose
++   press runs more than two says how many on its root (`data-motion-count`). */
++const pressMotions = computed(
++    () =>
++        (expandOn.value ? 1 : 0) +
++        1 +
++        (expandOn.value && knobbed.value ? 1 : 0) +
++        (expandOn.value && props.valueText ? 1 : 0),
++);
++
++/** A capsule's outline as path commands: its long axis is its longer side. */
++function capsule(x: number, y: number, w: number, h: number): string {
++    const r = Math.min(w, h) / 2;
++    return w >= h
++        ? `M${x + r},${y} H${x + w - r} A${r},${r} 0 0 1 ${x + w - r},${y + h} H${x + r} A${r},${r} 0 0 1 ${x + r},${y} Z`
++        : `M${x},${y + r} A${r},${r} 0 0 1 ${x + w},${y + r} V${y + h - r} A${r},${r} 0 0 1 ${x},${y + h - r} Z`;
++}
++
++/** The element the page composites an element through: its slot, its parent, or its
++    shadow root's host. */
++function flatParent(el: Element): Element | null {
++    if (el.assignedSlot) return el.assignedSlot;
++    if (el.parentElement) return el.parentElement;
++    const node = el.getRootNode();
++    return node instanceof ShadowRoot ? node.host : null;
++}
++
++const px = (value: string): number => parseFloat(value) || 0;
++
++/** A list split at `sep` outside brackets: a property's layers, or a layer's words. */
++function split(value: string, sep: string): string[] {
++    const out: string[] = [];
++    let depth = 0;
++    let from = 0;
++    for (let i = 0; i < value.length; i++) {
++        const c = value[i];
++        if (c === "(") depth++;
++        else if (c === ")") depth--;
++        else if (c === sep && depth === 0) {
++            out.push(value.slice(from, i).trim());
++            from = i + 1;
++        }
++    }
++    out.push(value.slice(from).trim());
++    return out.filter(Boolean);
++}
++
++const KEYWORDS: Record<string, number> = { left: 0, top: 0, center: 50, right: 100, bottom: 100 };
++
++/** A computed length or percentage of `base`: `12px`, `50%`, a keyword, `calc(100% - 12px)`. */
++function lengthOf(token: string, base: number): number {
++    if (token in KEYWORDS) return (base * KEYWORDS[token]) / 100;
++    let sum = 0;
++    let sign = 1;
++    for (const part of token.replace(/calc\(|\)/g, " ").split(/\s+/)) {
++        if (part === "-" || part === "+") sign = part === "-" ? -1 : 1;
++        else if (part) sum += sign * (part.endsWith("%") ? (base * px(part)) / 100 : px(part));
++    }
++    return sum;
++}
++
++/** The axes a gradient does not change along: a vertical one is the same across x. */
++function flatAxes(image: string): [boolean, boolean] {
++    const args = /^(?:repeating-)?linear-gradient\((.*)\)$/.exec(image)?.[1];
++    if (args === undefined) return [false, false];
++    const first = split(args, ",")[0] ?? "";
++    const turn = /^(-?[\d.]+)deg$/.exec(first);
++    const deg = turn ? ((Number(turn[1]) % 360) + 360) % 360 : NaN;
++    if (/^to (top|bottom)$/.test(first) || deg % 180 === 0) return [true, false];
++    if (/^to (left|right)$/.test(first) || deg % 180 === 90) return [false, true];
++    return !/^to |deg$|turn$|rad$/.test(first) ? [true, false] : [false, false];
++}
++
++const SIDES = ["top", "right", "bottom", "left"] as const;
++const insetsOf = (style: CSSStyleDeclaration, padding: boolean): number[] =>
++    SIDES.map(
++        (side) =>
++            px(style.getPropertyValue(`border-${side}-width`)) +
++            (padding ? px(style.getPropertyValue(`padding-${side}`)) : 0),
++    );
++
++type Layer = { image: string; size: string; at: string; repeat: string; mode: string; op: string; empty: boolean };
++
++/** An ancestor's mask layers, mapped onto the floating body, whose top left is at (x, y)
++    in the viewport under `scale`. A layer with no area paints nothing and is dropped where
++    every layer only adds. */
++function maskLayers(el: Element, style: CSSStyleDeclaration, x: number, y: number, scale: number): Layer[] {
++    const read = (name: string): string[] =>
++        split(style.getPropertyValue(`mask-${name}`) || style.getPropertyValue(`-webkit-mask-${name}`), ",");
++    const images = read("image");
++    const [sizes, places, repeats, modes, ops, origins] = ["size", "position", "repeat", "mode", "composite", "origin"].map(read);
++    const box = el.getBoundingClientRect();
++    const w = el instanceof HTMLElement ? el.offsetWidth : box.width;
++    const h = el instanceof HTMLElement ? el.offsetHeight : box.height;
++    const k = w > 0 ? box.width / w : 1;
++    const layers: Layer[] = images.map((image, i) => {
++        const pick = (list: string[]): string => list[i % list.length] ?? "";
++        const origin = pick(origins);
++        const [t, r, b, l] = origin === "border-box" || !origin ? [0, 0, 0, 0] : insetsOf(style, origin === "content-box");
++        const aw = w - l - r;
++        const ah = h - t - b;
++        // A gradient has no size of its own: `auto`, `cover` and `contain` fill the area.
++        const [sx, sy] = split(pick(sizes), " ");
++        const fills = sx === "cover" || sx === "contain";
++        const sw = fills || !sx || sx === "auto" ? aw : lengthOf(sx, aw);
++        const sh = fills || !sy || sy === "auto" ? ah : lengthOf(sy, ah);
++        const place = split(pick(places), " ");
++        const [ox, oy] =
++            place.length === 4
++                ? [0, 2].map((j, n) => {
++                      const span = n ? ah - sh : aw - sw;
++                      const off = lengthOf(place[j + 1], span);
++                      return /right|bottom/.test(place[j]) ? span - off : off;
++                  })
++                : [lengthOf(place[0] ?? "0%", aw - sw), lengthOf(place[1] ?? "50%", ah - sh)];
++        const words = split(pick(repeats) || "repeat", " ");
++        const rep =
++            words[0] === "repeat-x" ? ["repeat", "no-repeat"] : words[0] === "repeat-y" ? ["no-repeat", "repeat"] : [words[0], words[1] ?? words[0]];
++        const flat = flatAxes(image);
++        if (flat[0] && Math.abs(sw - aw) < 0.5 && Math.abs(ox) < 0.5) rep[0] = "repeat";
++        if (flat[1] && Math.abs(sh - ah) < 0.5 && Math.abs(oy) < 0.5) rep[1] = "repeat";
++        const s = k / scale;
++        return {
++            image,
++            size: `${sw * s}px ${sh * s}px`,
++            at: `${(box.left + (l + ox) * k - x) / scale}px ${(box.top + (t + oy) * k - y) / scale}px`,
++            repeat: rep.join(" "),
++            mode: pick(modes) || "match-source",
++            op: pick(ops) || "add",
++            empty: sw <= 0 || sh <= 0,
++        };
++    });
++    const live = layers.every((layer) => layer.op === "add") ? layers.filter((layer) => !layer.empty) : layers;
++    // Nothing left to paint is a mask that hides the group: the body carries that too.
++    return live.length
++        ? live
++        : [{ image: "linear-gradient(#0000, #0000)", size: "1px 1px", at: "0px 0px", repeat: "no-repeat", mode: "alpha", op: "add", empty: false }];
++}
++
++/** The root and its ancestors (the flat tree) with their computed styles, read as the body
++    floats; the root's own is first. */
++let lineage: [Element, CSSStyleDeclaration][] = [];
++/** The body's last size, place and paint, so a frame where nothing changed writes nothing. */
++let sized = "";
++let placed = "";
++let painted = "";
++let following = 0;
++/** A masked body's clear border, in px (styles.css): the room its mask paints in. */
++let room = 0;
++/** Whether the engine anchors: the sheet then anchors the body to the root (styles.css). */
++const anchored = typeof CSS !== "undefined" && CSS.supports?.("anchor-name: --a") === true;
++const BOX_MOVES = new Set(["transform", "translate", "scale", "rotate"]);
++const movesBox = new WeakMap<Animation, boolean>();
++
++/** Whether an element of the lineage runs an animation of its transform. WebKit leaves an
++    anchored layer where such an animation started until it ends, so the body is placed by
++    script while one runs. */
++function moving(): boolean {
++    const els = new Set(lineage.map(([el]) => el));
++    for (const animation of document.getAnimations()) {
++        const effect = animation.effect as KeyframeEffect | null;
++        if (animation.playState !== "running" || !effect?.target || !els.has(effect.target)) continue;
++        let moves = movesBox.get(animation);
++        if (moves === undefined) {
++            const props =
++                animation instanceof CSSTransition
++                    ? [animation.transitionProperty]
++                    : effect.getKeyframes().flatMap((frame) => Object.keys(frame));
++            moves = props.some((prop) => BOX_MOVES.has(prop));
++            movesBox.set(animation, moves);
++        }
++        if (moves) return true;
++    }
++    return false;
++}
++
++const blends = (style: CSSStyleDeclaration): boolean => !["", "normal"].includes(style.mixBlendMode);
++const masked = (style: CSSStyleDeclaration): boolean =>
++    !["", "none"].includes(style.getPropertyValue("mask-image") || style.getPropertyValue("-webkit-mask-image"));
++const MASK_PROPS = ["image", "size", "position", "repeat", "mode", "composite", "origin", "clip"];
++
++function placeBody(): void {
++    const root = getRootEl();
++    const body = bodyRef.value;
++    const own = lineage[0]?.[1];
++    if (!root || !body || !own) return;
++    const box = root.getBoundingClientRect();
++    const w = root.offsetWidth;
++    const h = root.offsetHeight;
++    const scale = w > 0 ? box.width / w : 1;
++    const [t, r, b, l] = insetsOf(own, true);
++    // The content box, where the body rests.
++    const size = [Math.max(0, w - l - r), Math.max(0, h - t - b)];
++    const x = box.left + l * scale;
++    const y = box.top + t * scale;
++    if (size.join() !== sized) {
++        sized = size.join();
++        body.style.setProperty("--slider-body-w", `${size[0]}px`);
++        body.style.setProperty("--slider-body-h", `${size[1]}px`);
++        cutPaths(l, t, r, b);
++    }
++    let opacity = 1;
++    const filters: string[] = [];
++    const layers: Layer[][] = [];
++    for (const [el, style] of lineage) {
++        opacity *= Number(style.opacity) || 0;
++        if (style.filter && style.filter !== "none") filters.push(style.filter);
++        if (masked(style)) layers.push(maskLayers(el, style, x, y, scale));
++    }
++    // One group's layers composite among themselves; each further group meets the rest by
++    // `intersect`. The group with most layers goes at the bottom, so every other one has a
++    // single layer wherever the page has at most one masked group of several.
++    layers.sort((m, n) => m.length - n.length);
++    const flat = layers.flatMap((group, g) =>
++        group.map((layer, i) => (g < layers.length - 1 && i === group.length - 1 ? { ...layer, op: "intersect" } : layer)),
++    );
++    const paint = [opacity, filters.join(" ") || "none", JSON.stringify(flat)].join("|");
++    if (paint !== painted) {
++        painted = paint;
++        body.style.setProperty("--slider-body-opacity", String(opacity));
++        body.style.setProperty("--slider-body-filter", filters.join(" ") || "none");
++        const pick = (key: keyof Layer): string => flat.map((layer) => layer[key]).join(", ");
++        const values = [pick("image"), pick("size"), pick("at"), pick("repeat"), pick("mode"), pick("op"), "content-box", "border-box"];
++        MASK_PROPS.forEach((name, i) =>
++            flat.length ? body.style.setProperty(`mask-${name}`, values[i]) : body.style.removeProperty(`mask-${name}`),
++        );
++        if (body.hasAttribute("data-masked") !== flat.length > 0) {
++            body.toggleAttribute("data-masked", flat.length > 0);
++            room = flat.length ? px(getComputedStyle(body).borderTopWidth) : 0;
++        }
++    }
++    // Anchored, the sheet puts the body's border box on the root's as the page shows it, and
++    // the shift is the root's border and padding; otherwise the shift is the whole place. A
++    // masked body's own clear border (`room`) is taken off either way.
++    const byScript = !anchored || moving();
++    const shift = byScript ? [x - room * scale, y - room * scale] : [(l - room) * scale, (t - room) * scale];
++    const place = [...shift, scale, byScript].join("|");
++    if (place !== placed) {
++        placed = place;
++        body.toggleAttribute("data-placed", byScript);
++        body.style.setProperty("--slider-body-x", `${shift[0]}px`);
++        body.style.setProperty("--slider-body-y", `${shift[1]}px`);
++        body.style.setProperty("--slider-body-scale", String(scale));
++    }
++}
++
++/** Before the body floats: whether the ground is an image, which stays on the band's box. */
++function readGround(): void {
++    const root = getRootEl();
++    const track = root?.querySelector<HTMLElement>(".slider-track");
++    if (!root || !track) return;
++    root.toggleAttribute("data-image-ground", getComputedStyle(track).backgroundImage !== "none");
++}
++
++/** The body's two paths, cut on the grown ground's own box: the ring Reduce Motion shows
++    (the ground with the band cut out), and the margin's reach (the ground with the root's
++    box cut out). g is read from that box, g out from the band on every side, so no
++    registered property is needed (a shadow root's sheet does not register one). */
++function cutPaths(l: number, t: number, r: number, b: number): void {
++    const body = bodyRef.value;
++    const track = body?.querySelector<HTMLElement>(".slider-track");
++    const shell = shellRef.value;
++    if (!body || !track || !shell) return;
++    const tw = track.offsetWidth;
++    const th = track.offsetHeight;
++    const sw = shell.offsetWidth;
++    const sh = shell.offsetHeight;
++    const g = Math.max(0, (sw - tw) / 2);
++    const clamp = (v: number, max: number): number => Math.min(Math.max(v, 0), max);
++    // The root's border box, from the shell's corner.
++    const x0 = clamp(-l - shell.offsetLeft, sw);
++    const y0 = clamp(-t - shell.offsetTop, sh);
++    const x1 = clamp(body.clientWidth + r - shell.offsetLeft, sw);
++    const y1 = clamp(body.clientHeight + b - shell.offsetTop, sh);
++    shell.style.setProperty("--slider-ring", `path(evenodd, "${capsule(0, 0, sw, sh)} ${capsule(g, g, tw, th)}")`);
++    shell.style.setProperty(
++        "--slider-reach",
++        `path(evenodd, "${capsule(0, 0, sw, sh)} M${x0},${y0} H${x1} V${y1} H${x0} Z")`,
++    );
++}
++
++/** Whether the root is the page's topmost element beside the point of a press or a move on
++    the margin: the point is moved onto the root's box, where the page answers. */
++function rootTopmost(event: PointerEvent): boolean {
++    const root = getRootEl();
++    if (!root) return false;
++    const box = root.getBoundingClientRect();
++    const x = Math.min(Math.max(event.clientX, box.left + 1), box.right - 1);
++    const y = Math.min(Math.max(event.clientY, box.top + 1), box.bottom - 1);
++    const hit = (root.getRootNode() as Document | ShadowRoot).elementFromPoint(x, y);
++    return !!hit && root.contains(hit);
++}
++
++/** The floating thumb under a point, by the engine's own hit test, with the thumbs taking
++    the pointer for that one read. */
++function thumbUnder(x: number, y: number): Element | null {
++    const body = bodyRef.value;
++    const root = getRootEl();
++    if (!body || !root) return null;
++    body.setAttribute("data-probe", "");
++    try {
++        return (root.getRootNode() as Document | ShadowRoot).elementFromPoint(x, y)?.closest(".slider-thumb") ?? null;
++    } finally {
++        body.removeAttribute("data-probe");
++    }
++}
++
++/** A move on the margin where the root is not topmost turns the margin off, so the layer
++    over the slider takes the next press; a move on the root's own box turns it on. */
++function onReachMove(event: PointerEvent): void {
++    const root = getRootEl();
++    if (!root || !bodyRef.value?.matches(":popover-open")) return;
++    if (event.target === shellRef.value) {
++        if (!rootTopmost(event)) root.setAttribute("data-reach-off", "");
++    } else if (event.target === root) {
++        root.removeAttribute("data-reach-off");
++    }
++}
++
++function followRoot(on: boolean): void {
++    if (typeof window === "undefined") return;
++    cancelAnimationFrame(following);
++    following = 0;
++    if (!on) return;
++    const frame = (): void => {
++        placeBody();
++        following = requestAnimationFrame(frame);
++    };
++    following = requestAnimationFrame(frame);
++}
++
++function floatBody(): void {
++    const body = bodyRef.value;
++    const root = getRootEl();
++    if (!root || !body?.showPopover || body.matches(":popover-open")) return;
++    lineage = [];
++    for (let el: Element | null = root; el; el = flatParent(el)) {
++        lineage.push([el, getComputedStyle(el)]);
++    }
++    if (lineage.some(([, style]) => blends(style))) {
++        lineage = [];
++        return;
++    }
++    readGround();
++    sized = placed = painted = "";
++    body.showPopover();
++    placeBody();
++    followRoot(true);
++}
++
++function landBody(): void {
++    const body = bodyRef.value;
++    followRoot(false);
++    lineage = [];
++    getRootEl()?.removeAttribute("data-reach-off");
++    if (body?.matches(":popover-open")) body.hidePopover();
++    for (const name of MASK_PROPS) body?.style.removeProperty(`mask-${name}`);
++    body?.removeAttribute("data-masked");
++    room = 0;
++}
++
++function landWhenFolded(): void {
++    requestAnimationFrame(() => {
++        if (inUse.value) return;
++        if (!shellRef.value?.getAnimations().length) landBody();
++    });
++}
++
++/* A transition the next one replaces (a hover leaving as the press ends) is cancelled
++   with the fold still to run, so the body lands only once none is left running. */
++function onShellEnd(event: TransitionEvent): void {
++    const shell = shellRef.value;
++    if (event.target !== shell || inUse.value) return;
++    if (event.propertyName !== "clip-path" && event.propertyName !== "opacity") return;
++    if (!shell?.getAnimations().length) landBody();
++}
++
++watch(
++    inUse,
++    (on) => {
++        if (on) floatBody();
++        else landWhenFolded();
++    },
++    { flush: "post" },
++);
++
++function onRootEnter(event: PointerEvent): void {
++    if (event.pointerType === "mouse") hovered.value = true;
++}
++
++function onRootLeave(): void {
++    hovered.value = false;
++}
++
++function onRootFocusIn(event: FocusEvent): void {
++    const thumb = (event.target as Element | null)?.closest?.(".slider-thumb");
++    const index = thumb ? [...(getRootEl()?.querySelectorAll(".slider-thumb") ?? [])].indexOf(thumb) : -1;
++    if (index >= 0) activeIndex.value = index;
++    if (lastInputWasKey && !travelPressed) focusKey.value = true;
++}
++
++/* The readout's text, for the thumb being changed (the one focused last), and its width,
++   the widest text it has had to show, the ends' included. */
++const activeIndex = ref(0);
++const readoutText = computed(() => {
++    const values = own.value;
++    const index = Math.min(activeIndex.value, values.length - 1);
++    const value = values[index];
++    return value === undefined ? "" : (props.valueText?.(value, index) ?? "");
++});
++const readoutCh = ref(0);
++watch(
++    [readoutText, () => props.min, () => props.max, () => props.valueText],
++    () => {
++        const texts = [
++            readoutText.value,
++            props.valueText?.(props.min ?? 0, 0) ?? "",
++            props.valueText?.(props.max ?? 100, 0) ?? "",
++        ];
++        const widest = Math.max(...texts.map((text) => [...text].length));
++        if (widest > readoutCh.value) readoutCh.value = widest;
++    },
++    { immediate: true },
++);
++const readoutStyle = computed(() => ({
++    "--slider-readout-ch": String(readoutCh.value),
++    "--slider-pa": String(fractionOf(own.value[Math.min(activeIndex.value, own.value.length - 1)] ?? 0)),
++}));
++
++function onRootFocusOut(event: FocusEvent): void {
++    if (!getRootEl()?.contains(event.relatedTarget as Node | null)) focusKey.value = false;
++}
++
++function onRootPress(): void {
++    focusKey.value = false;
++}
++
++onMounted(() => {
++    watchInput(true);
++    const root = getRootEl();
++    const name = `--glass-slider-${++anchors}`;
++    root?.style.setProperty("anchor-name", name);
++    bodyRef.value?.style.setProperty("position-anchor", name);
++    root?.addEventListener("pointermove", onReachMove, { passive: true });
++    root?.addEventListener("pointerenter", onRootEnter);
++    root?.addEventListener("pointerleave", onRootLeave);
++    root?.addEventListener("focusin", onRootFocusIn);
++    root?.addEventListener("focusout", onRootFocusOut);
++    root?.addEventListener("pointerdown", onRootPress, true);
++});
++
++onBeforeUnmount(() => {
++    watchInput(false);
++    const root = getRootEl();
++    root?.removeEventListener("pointermove", onReachMove);
++    root?.removeEventListener("pointerenter", onRootEnter);
++    root?.removeEventListener("pointerleave", onRootLeave);
++    root?.removeEventListener("focusin", onRootFocusIn);
++    root?.removeEventListener("focusout", onRootFocusOut);
++    root?.removeEventListener("pointerdown", onRootPress, true);
++    landBody();
++});
++
+ /* A PRESS LEAVES NO RING. reka focuses a thumb from script on a press, and both engines
+    match a script focus as `:focus-visible` unless a mouse focused something just before
+    it, so a released mouse, pen or touch press left the keyboard ring on the track, and on
+@@ -587,6 +1185,10 @@ function onFocusIn(event: FocusEvent): void {
+ }
+ 
+ function onKeyDownCapture(event: KeyboardEvent): void {
++    if (STEP_KEYS.has(event.key)) {
++        markTravel();
++        focusKey.value = true;
++    }
+     const thumb = pressFocused;
+     if (!thumb || KEYS_WITHOUT_RING.has(event.key)) return;
+     pressFocused = null;
+@@ -619,86 +1221,7 @@ function onPointerDown(event: PointerEvent): void {
+     );
+ }
+ 
+-const loupeRef = useTemplateRef<HTMLElement>("loupeRef");
+-
+-/* The velocity bridge. The loupe reads its registered velocity term `--flex-vel` to
+-   back off during a fast throw. It writes on the resolved host during the drag window
+-   only, and its rAF tears down on release. The loupe is mirrored because it is
+-   teleported out of the host's inheritance. */
+ const motionAxis = useMotionAxis(() => props.motion);
+-useDragVelocity({
+-    host: () => (motionAxis.armed.value ? getRootEl() : null),
+-    mirror: () => loupeRef.value,
+-    axis: () => (props.orientation === "vertical" ? "y" : "x"),
+-});
+-
+-// ── The FOCUS VEIL mount (glass/focus-veil.css) ──────────────────────────────────
+-// With `loupe` set, while this slider is held the world behind it frosts and the
+-// slider stays crisp. Without it nothing outside the control changes on a grasp. The
+-// centre is VIEWPORT-space, so it is written whenever the control moves against the
+-// viewport — never per frame. A slider does not move under its OWN drag, so the drag
+-// loop stays layout-read-free; a PAGE SCROLL during a live hold does move it, and a
+-// centre taken once would leave the pool burning a hole where the control no longer
+-// is. The re-take rides a capture-phase `scroll` listener on `window` — `scroll` does
+-// not bubble from a scroller, capture still reaches it, so one listener covers every
+-// scroller.
+-//
+-// The veil and the lens open with the hold and stay through their own release fades,
+-// closing when those end (at once where motion is reduced and no fade runs). NOT ON
+-// THE SPECTRUM VARIANT: that recipe de-glasses its range on purpose, and its held read
+-// is its thumb halo.
+-const focusVeilRef = useTemplateRef<HTMLElement>("focusVeilRef");
+-const veiled = ref(false);
+-watch(isHeld, async (held) => {
+-    if (held) {
+-        if (props.loupe && v.value !== "spectrum") veiled.value = true;
+-        return;
+-    }
+-    if (!veiled.value) return;
+-    await nextTick();
+-    const fades = [focusVeilRef.value, loupeRef.value].flatMap(
+-        (el) => el?.getAnimations?.() ?? [],
+-    );
+-    await Promise.allSettled(fades.map((fade) => fade.finished));
+-    if (!isHeld.value) veiled.value = false;
+-});
+-
+-function writeVeilCentre(): void {
+-    const host = getRootEl();
+-    const veil = focusVeilRef.value;
+-    if (!host || !veil) return;
+-    const rect = host.getBoundingClientRect();
+-    veil.style.setProperty(
+-        "--veil-x",
+-        `${((rect.left + rect.width / 2) / window.innerWidth) * 100}%`,
+-    );
+-    veil.style.setProperty(
+-        "--veil-y",
+-        `${((rect.top + rect.height / 2) / window.innerHeight) * 100}%`,
+-    );
+-    veil.style.setProperty("--glass-focus-veil-core-x", `${rect.width / 2}px`);
+-    veil.style.setProperty("--glass-focus-veil-core-y", `${rect.height / 2}px`);
+-}
+-
+-// ── The LOUPE (slider/styles.css) ────────────────────────────────────────────────
+-// The lens organ over the scrub site. Its geometry is measured ONCE per grasp — the
+-// track's own box and the viewport point it hangs from — and the per-value write is
+-// two custom properties, no layout read. `--loupe-x` is the value point in TRACK
+-// coordinates, the thumb's centre on the lane (`d/2 + p·(track − d)`, styles.css THE
+-// LANE), and the lens fill ends at the thumb's trailing edge, as the real fill does
+-// (at `p·track` both would sit off the thumb): the clone is laid out at 3× and
+-// transformed down by k/3, so
+-// `LENS/2 − k·x` puts that point dead centre at every k (the two scales cancel).
+-// Horizontal only: a vertical scrubber's finger does not occlude its own value point.
+-// THE ONE PREDICATE. It opens only when the host sets `loupe`. Scrubber-only comes
+-// free, because `veiled` opens only for the scrubber, so the spectrum is excluded there
+-// and nowhere else; horizontal-only is the stated occlusion rule. Nothing downstream
+-// re-tests either.
+-const loupeTrackW = ref(0);
+-let loupeThumbD = 0;
+-const loupeShown = computed(
+-    () => veiled.value && props.orientation !== "vertical",
+-);
+ 
+ /** A value's place between min and max, from 0 to 1. */
+ function fractionOf(value: number): number {
+@@ -708,82 +1231,89 @@ function fractionOf(value: number): number {
+     return Math.min(1, Math.max(0, (value - min) / (max - min)));
+ }
+ 
+-function valueFraction(): number {
++const hostStyle = computed<Record<string, string>>(() => {
+     const values = own.value;
+-    return fractionOf(values[values.length - 1] ?? props.min ?? 0);
+-}
+-
+-function writeLoupeGeometry(): void {
+-    const host = getRootEl();
+-    const lens = loupeRef.value;
+-    if (!host || !lens) return;
+-    const track = host.querySelector<HTMLElement>(".slider-track");
+-    if (!track) return;
+-    const rect = track.getBoundingClientRect();
+-    // The thumb's layout diameter: `offsetWidth`, so the held press scale never reaches it.
+-    loupeThumbD = host.querySelector<HTMLElement>(".slider-thumb")?.offsetWidth ?? 0;
+-    loupeTrackW.value = rect.width;
+-    lens.style.setProperty("--loupe-track-w", `${rect.width}px`);
+-    lens.style.setProperty("--loupe-left", `${rect.left + rect.width / 2}px`);
+-    lens.style.setProperty("--loupe-top", `${rect.top}px`);
+-}
+-
+-function writeLoupeValue(): void {
+-    const lens = loupeRef.value;
+-    if (!lens || !loupeTrackW.value) return;
+-    const d = loupeThumbD;
+-    const x = d / 2 + valueFraction() * (loupeTrackW.value - d);
+-    lens.style.setProperty("--loupe-x", `${x}px`);
+-    lens.style.setProperty("--loupe-fill-w", `${(x + d / 2) * 3}px`);
+-}
+-
+-function trackViewport(on: boolean): void {
+-    if (typeof window === "undefined") return;
+-    // Remove-then-add is idempotent: a re-grab mid-release must not leave two.
+-    window.removeEventListener("scroll", onViewportMove, true);
+-    if (on)
+-        window.addEventListener("scroll", onViewportMove, {
+-            passive: true,
+-            capture: true,
+-        });
++    return {
++        ...(motionAxis.hostStyle.value ?? {}),
++        "--slider-p": String(fractionOf(values[values.length - 1] ?? props.min ?? 0)),
++        "--slider-p0": String(values.length > 1 ? fractionOf(values[0] ?? 0) : 0),
++    };
++});
++
++/* A STEP TRAVELS (styles.css). A key step, and a press on the track away from a thumb,
++   mark the root before the value they make reaches the DOM; the mark belongs to that one
++   value change and is dropped before any later value is written, when the travel ends,
++   and when the press turns into a drag. A step that moves nothing (a key at an end)
++   starts no travel, and its mark is dropped two frames on. So a playing scrubber, whose
++   clock writes a value every frame, never rides the travel's clock. */
++const STEP_KEYS = new Set([
++    "ArrowLeft",
++    "ArrowRight",
++    "ArrowUp",
++    "ArrowDown",
++    "PageUp",
++    "PageDown",
++    "Home",
++    "End",
++]);
++let travelOwed = 0;
++let travelPressed = false;
++
++function dropTravel(): void {
++    travelOwed = 0;
++    getRootEl()?.removeAttribute("data-travel");
+ }
+ 
+-function onViewportMove(): void {
+-    writeVeilCentre();
+-    writeLoupeGeometry();
++function travelRunning(root: HTMLElement): boolean {
++    return root
++        .getAnimations({ subtree: true })
++        .some((a) => (a as CSSTransition).transitionProperty === "translate");
++}
++
++function markTravel(): void {
++    const root = getRootEl();
++    if (!root || props.disabled) return;
++    travelOwed = 1;
++    root.setAttribute("data-travel", "");
++    requestAnimationFrame(() =>
++        requestAnimationFrame(() => {
++            if (travelOwed === 0 && !travelRunning(root)) dropTravel();
++        }),
++    );
+ }
+ 
+-watch(veiled, async (open) => {
+-    if (!open) {
+-        trackViewport(false);
+-        return;
+-    }
+-    await nextTick();
+-    writeVeilCentre();
+-    writeLoupeGeometry();
+-    writeLoupeValue();
+-    trackViewport(true);
+-});
+ watch(
+-    own,
+-    () => {
+-        if (veiled.value) writeLoupeValue();
++    () => own.value.join(),
++    (next, prev) => {
++        if (next === prev || !getRootEl()?.hasAttribute("data-travel")) return;
++        if (travelOwed > 0) travelOwed -= 1;
++        else dropTravel();
+     },
+-    { deep: true },
++    { flush: "sync" },
+ );
+-onBeforeUnmount(() => trackViewport(false));
+-
+-// The ENGAGED RAISE, inline. The veil is a `<body>` child, so the crisp control has to
+-// clear it in the ROOT stacking context: the root takes `--z-overlay` for exactly as
+-// long as the plate is mounted, one rung over the plate's own
+-// `calc(var(--z-overlay) - 1)`. It is INLINE and not a `[data-focus-veil]` rule
+-// because a scoped attribute selector ties on specificity with any single-class
+-// descendant rule a host writes over its own children, and source order then decides
+-// the raise away silently. Inline has no tie to lose.
+-const hostStyle = computed<Record<string, string> | undefined>(() => {
+-    if (!veiled.value) return motionAxis.hostStyle.value;
+-    return { ...(motionAxis.hostStyle.value ?? {}), zIndex: "var(--z-overlay)" };
+-});
++
++function onTravelPress(event: PointerEvent): void {
++    travelPressed = true;
++    if (event.button > 0) return;
++    if ((event.target as Element | null)?.closest?.(".slider-thumb")) return;
++    markTravel();
++}
++
++function onTravelMove(): void {
++    if (travelPressed && travelOwed === 0) dropTravel();
++}
++
++function onTravelRelease(event: PointerEvent): void {
++    travelPressed = false;
++    if (event.pointerId === fingerId) {
++        fingerDown.value = false;
++        fingerId = null;
++    }
++}
++
++function onTravelEnd(event: TransitionEvent): void {
++    if (event.propertyName === "translate" && travelOwed === 0) dropTravel();
++}
+ 
+ /* EACH END OF A RANGE IS NAMED. reka names an unlabelled range's thumbs "Minimum" and
+    "Maximum", and a labelled one's both after the group, so a drawer with two range
+@@ -793,6 +1323,9 @@ const hostStyle = computed<Record<string, string> | undefined>(() => {
+    composed by reference, so the visible label stays the one source; one named by
+    `aria-label` is composed as a string. A single thumb takes the group's name as given. */
+ const isRange = computed(() => own.value.length > 1);
++/** A knob at the fill's end: on each end of a range, and on a single value when the
++ *  site asks for one. The spectrum's ring is its own mark. */
++const knobbed = computed(() => v.value !== "spectrum" && (props.knob ?? isRange.value));
+ const endId = useId();
+ function thumbLabel(index: number): string | undefined {
+     const label = attrs["aria-label"] as string | undefined;
+@@ -842,11 +1375,16 @@ try {
+         :class="props.class"
+         :data-variant="v"
+         :data-range="isRange || undefined"
++        :data-thumbless="(v !== 'spectrum' && !knobbed) || undefined"
++        :data-expand="expandOn || undefined"
++        :data-hover="(expandOn && hovered) || undefined"
++        :data-focus-key="(expandOn && focusKey) || undefined"
++        :data-pressed="(expandOn && fingerDown) || undefined"
++        :data-motion-count="pressMotions > 2 ? pressMotions : undefined"
+         :data-size="s"
+         :data-invalid="props.invalid || undefined"
+         :data-held="isHeld || undefined"
+         :data-inverted="props.inverted || undefined"
+-        :data-focus-veil="veiled || undefined"
+         :data-motion="motionAxis.dataMotion.value"
+         :data-touch="touched || undefined"
+         :style="hostStyle"
+@@ -862,45 +1400,6 @@ try {
+         @focusin="onFocusIn"
+         @keydown.capture="onKeyDownCapture"
+     >
+-        <!--
+-            The focus veil — the world's half of the grasp, TELEPORTED to `<body>`.
+-            `position: fixed` resolves against the viewport only while no ancestor
+-            carries `backdrop-filter`/`transform`/`filter`/`contain: paint`, and a
+-            slider's ordinary home is a glass plate that carries exactly those — left
+-            nested, the plate collapses to that ancestor's box and frosts the slider's
+-            own siblings instead of the world.
+-        -->
+-        <Teleport to="body">
+-            <span
+-                v-if="veiled"
+-                ref="focusVeilRef"
+-                class="glass-focus-veil"
+-                :data-engaged="isHeld || undefined"
+-                aria-hidden="true"
+-            />
+-        </Teleport>
+-        <!--
+-            The loupe, teleported for the same reason and clipped by its own housing so
+-            the lens sits outside every glass stack. The clone is a SECOND RENDER of the
+-            track at `--s: 3`, laid out once; only its transform moves per value.
+-            Mounted only with `loupe` set, and SCRUBBER-ONLY: `loupeShown` reads `veiled`,
+-            which opens only for the scrubber, so a variant hook here would be a branch
+-            that never takes. The one place that decides is `loupeShown`.
+-        -->
+-        <Teleport to="body">
+-            <span
+-                v-if="loupeShown"
+-                ref="loupeRef"
+-                class="glass-loupe glass-plate"
+-                :data-engaged="isHeld || undefined"
+-                aria-hidden="true"
+-            >
+-                <span class="glass-loupe-clone">
+-                    <span class="glass-loupe-fill"></span>
+-                </span>
+-                <span class="glass-loupe-mark"></span>
+-            </span>
+-        </Teleport>
+         <!-- The two ends' names, referenced by each thumb's `aria-labelledby` after the
+              group's own label (hidden nodes still name: accname computes from the text of
+              a referenced node whether or not it renders). -->
+@@ -908,6 +1407,24 @@ try {
+             <span :id="`${endId}-0`" hidden>from</span>
+             <span :id="`${endId}-1`" hidden>to</span>
+         </template>
++        <!--
++            The body: the track and the thumbs. While the slider is in use it floats in
++            the top layer over the root's box, and the shell, the track's ground, grows
++            round the band there. At rest it is in the page's flow.
++        -->
++        <span
++            ref="bodyRef"
++            class="slider-body"
++            :popover.attr="expandOn ? 'manual' : undefined"
++        >
++        <span
++            v-if="expandOn"
++            ref="shellRef"
++            class="slider-shell"
++            aria-hidden="true"
++            @transitionend="onShellEnd"
++            @transitioncancel="onShellEnd"
++        />
+         <SliderTrack class="slider-track track-well">
+             <span
+                 v-if="marks.length"
+@@ -924,27 +1441,13 @@ try {
+                 />
+             </span>
+             <!--
+-                THE FILL CLASS IS CONDITIONAL. The spectrum range carries no glass at
+-                all rather than carrying it and cancelling it: the cancel was a
+-                `backdrop-filter: none` pair whose unprefixed half the build dropped,
+-                leaving the prefixed alias no target engine implements — so the ramp
+-                shipped `saturate(1.4)` over half its own colour and a hard seam at the
+-                handle. A class that is never applied cannot be un-applied wrongly.
+-            -->
+-            <!--
+-                THE LANE. reka places the range by percentages of its
+-                containing block and the thumb by `contain` alignment, whose leading edge
+-                travels `p·(track − thumb)`. The lane is the track less one thumb
+-                diameter, so the range's percentages land on the thumb's travel, and the
+-                range reaches one diameter past it (styles.css): the fill is exactly
+-                `thumb + p·(track − thumb)` wide, never narrower than the thumb at min,
+-                and the thumb sits inside its leading end at every value.
++                THE LANE AND THE FILL (styles.css). The fill is a capsule as long as the
++                track, moved inside the lane by the value's fraction so its end cap lands
++                on the thumb's centre; with two thumbs the lane moves by the lower one's.
++                A plain span: reka's range wrote two layout offsets on every value.
+             -->
+             <span class="slider-lane">
+-                <SliderRange
+-                    class="slider-range"
+-                    :class="v !== 'spectrum' && 'glass-liquid-fill'"
+-                />
++                <span class="slider-range" />
+             </span>
+         </SliderTrack>
+         <!--
+@@ -964,6 +1467,16 @@ try {
+             :aria-valuetext="props.valueText?.(value as number, key) ?? undefined"
+             :style="{ '--slider-p': fractionOf(value as number) }"
+             class="slider-thumb"
+-        />
++        >
++            <span v-if="knobbed" class="slider-knob" aria-hidden="true" />
++        </SliderThumb>
++        <span
++            v-if="expandOn && props.valueText"
++            class="slider-readout"
++            aria-hidden="true"
++            :style="readoutStyle"
++            >{{ readoutText }}</span
++        >
++        </span>
+     </SliderRoot>
+ </template>
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index e39942b..e46e731 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -1,13 +1,12 @@
+ /* slider/styles.css — THE ONE SLIDER LANE.
+  *
+- * The scrubber's geometry, its affordance and the loupe. The SFC ships no <style>
+- * block: one file authors every slider pixel.
++ * The scrubber's geometry, its affordance and its expanded view. The SFC ships no
++ * <style> block: one file authors every slider pixel.
+  *
+- * UNLAYERED ON PURPOSE. `track-well.css` and `liquid-fill.css` are `@layer
+- * components` registers this recipe composes; an unlayered rule outranks a layered
+- * one whatever the specificity, which is how the component's sizing and state legs
+- * win over the shared groove and fill without an `!important` anywhere. Keep this
+- * import outside every `@layer` block.
++ * UNLAYERED ON PURPOSE. `track-well.css` is an `@layer components` register this
++ * recipe composes; an unlayered rule outranks a layered one whatever the specificity,
++ * which is how the component's sizing and state legs win over the shared groove
++ * without an `!important` anywhere. Keep this import outside every `@layer` block.
+  */
+ 
+ /* The slider's ONE public paint input, DECLARED rather than described. It takes a full
+@@ -32,7 +31,7 @@
+        touch-action governs only touch and pen, so a mouse is unchanged. */
+     touch-action: pan-y;
+     user-select: none;
+-    transition: color var(--duration-fast) var(--ease-standard);
++    transition: color var(--slider-fade) var(--ease-standard);
+ }
+ 
+ .glass-slider[data-orientation="vertical"] {
+@@ -81,6 +80,13 @@
+     --slider-thumb-size: var(--slider-thumb-size-lg);
+ }
+ 
++/* THE ROOT HOLDS ITS BOX. Its body (the track and the thumbs) floats above the page while
++   the slider is in use (THE EXPANDED VIEW, below), and the root keeps the band's own
++   size meanwhile, so nothing beside it moves. */
++.glass-slider:not([data-orientation="vertical"]) {
++    min-block-size: var(--slider-track-height, 0.375rem);
++}
++
+ /* ONE RADIUS, derived: half the band's height, read by the track, the fill and the thumb,
+    so every end is a circle of the band's own height. `--radius-pill` (1rem) cannot draw
+    a capsule above 32px and reshapes a fill narrower than it is tall. */
+@@ -147,8 +153,7 @@
+     }
+ 
+     .glass-slider .slider-thumb::after {
+-        --slider-end-back: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop));
+-        --slider-end-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop));
++        --slider-end-shift: calc(var(--slider-p, 0) * var(--slider-end-slop));
+         content: "";
+         position: absolute;
+     }
+@@ -159,14 +164,16 @@
+ 
+     .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb::after,
+     .glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb::after {
+-        left: var(--slider-end-back);
+-        right: var(--slider-end-on);
++        left: 0;
++        right: calc(-1 * var(--slider-end-slop));
++        translate: calc(-1 * var(--slider-end-shift)) 0;
+     }
+ 
+     .glass-slider:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb::after,
+     .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb::after {
+-        right: var(--slider-end-back);
+-        left: var(--slider-end-on);
++        right: 0;
++        left: calc(-1 * var(--slider-end-slop));
++        translate: var(--slider-end-shift) 0;
+     }
+ 
+     .glass-slider[data-orientation="vertical"] .slider-thumb::after {
+@@ -174,13 +181,15 @@
+     }
+ 
+     .glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb::after {
+-        bottom: var(--slider-end-back);
+-        top: var(--slider-end-on);
++        bottom: 0;
++        top: calc(-1 * var(--slider-end-slop));
++        translate: 0 var(--slider-end-shift);
+     }
+ 
+     .glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb::after {
+-        top: var(--slider-end-back);
+-        bottom: var(--slider-end-on);
++        top: 0;
++        bottom: calc(-1 * var(--slider-end-slop));
++        translate: 0 calc(-1 * var(--slider-end-shift));
+     }
+ }
+ 
+@@ -193,67 +202,118 @@
+     width: 100%;
+     flex-grow: 1;
+     height: var(--slider-track-height, 0.375rem);
+-    background: var(--glass-slider-track-background, var(--muted-medium));
++    background: var(--slider-ground);
++    /* The groove's top inset line is not drawn: the band is one flat ground, and the
++       grown ground round it carries no seam. */
++    box-shadow: none;
+     transition:
+-        background var(--duration-fast) var(--ease-standard),
+-        border-color var(--duration-fast) var(--ease-standard),
++        border-color var(--slider-fade) var(--ease-standard),
+         outline-color var(--duration-instant) var(--ease-standard);
+ }
+ 
+-/* The fill COMPOSES `.glass-liquid-fill`; this bridges the slider's one consumer
+-   colour input onto the register's tint knob. `--slider-fill-ink` is the library's
+-   default under it, read by the fill and the loupe's fill alike.
+-   THE DARK DEFAULT IS A CALM INK. The warm capsule floor's dark peer
+-   (`oklch(0.42 0.06 75)`) is a floor, not a value: laid on a dark dock plate as a fill
+-   it read as a brown stain. On the dark canvas the fill is the foreground's own ink at a
+-   quiet strength, neutral and below the thumb's light, so the value reads without an
+-   over-lit colour. A consumer's `--slider-range-bg` still wins in both themes. */
+-.glass-slider,
+-.glass-loupe {
+-    --slider-fill-ink: var(--glass-capsule-warm);
++/* THE EMPTY TRACK READS. Its default ground is the slider's own ink, `currentColor`, at
++   the strength that holds 3:1 against a light warm ground (the page and the card), so
++   the track's extent is seen at the minimum, where the fill is one disc. In dark the
++   ink reads at a lower strength, which keeps the fill 3:1 against the track it rides.
++   A site's `--glass-slider-track-background` still wins, and the grown ground reads the
++   same value (`--slider-ground`). */
++.glass-slider {
++    --slider-track-ink: color-mix(in oklab, currentColor 50%, oklch(0 0 0 / 0));
++    --slider-ground: var(--glass-slider-track-background, var(--slider-track-ink));
+ }
+ 
+-.dark .glass-slider,
+-.dark .glass-loupe {
+-    --slider-fill-ink: color-mix(in oklab, var(--foreground) 22%, transparent);
++.dark .glass-slider {
++    --slider-track-ink: color-mix(in oklab, currentColor 16%, oklch(0 0 0 / 0));
++}
++
++/* THE FILL IS THE ACCENT. Its default colour is the library's control accent,
++   `--accent-color` (the colour native controls take), at full strength in both themes,
++   painted flat: no rim, no blur, no shadow. `--slider-range-bg` still wins, so a fill
++   that takes its subject's colour keeps it. `--slider-fill` is the one name the fill,
++   and its press plate read. */
++.glass-slider {
++    --slider-fill-ink: var(--accent-color);
++    --slider-fill: var(--slider-range-bg, var(--slider-fill-ink));
+ }
+ 
+ .slider-range {
+     position: absolute;
+     height: 100%;
+-    --liquid-fill-tint: var(--slider-range-bg, var(--slider-fill-ink));
+-}
+-
+-/* THE LANE — the range's containing block (Slider.vue). On the scrubber it is the track
+-   less one thumb diameter, anchored at the edge the fill grows from, and the range
+-   reaches one diameter past its far end with a negative margin on its leading edge. reka
+-   writes the range's two offsets as percentages of this box, so the fill is
+-   `d + p·(track − d)`: one thumb diameter at min, the whole track at max, and its
+-   leading end always the thumb's trailing edge (`contain` alignment puts the thumb at
+-   `p·(track − d)`). A fill of `p·track` with no thumb would paint a bare track at the
+-   minimum and an inert full bar at the maximum. The spectrum's range paints no fill,
+-   so its lane is the whole track.
+-   THE MARKS RIDE THE SAME LANE. A value mark is the thumb's CENTRE at that value,
+-   `d/2 + p·(track − d)`, so the marks register (`glass/value-marks.css`, `inset: 0`)
+-   is inset by half a diameter at both ends of the main axis: its `p·box` lands on that
+-   centre, inverted and RTL included (the inset is symmetric). The inset is the
+-   register's own `--value-mark-inset`, set here on the slider's own selector: a rule
+-   naming `.glass-value-marks` in this sheet would enrol the whole stylesheet into the
+-   component-only `./styles.css` entry (`scripts/gen-component-styles.mjs`). At
+-   `inset: 0` a mark would sit at `p·track`, up to half a diameter off the thumb, and a
+-   mark near min would already lie under the fill at min. */
+-.slider-lane {
+-    position: absolute;
+-    inset: 0;
++    background: var(--slider-fill);
++}
++
++/* THE VALUE NEVER REACHES LAYOUT. The template writes each value as a fraction:
++   `--slider-p` on each thumb and on the root (the upper end), `--slider-p0` on the root
++   (the lower end of a range, 0 with one thumb). The root is a size container on its
++   travel axis, so `100cqi` (`100cqb` vertical) is the track's length W, and
++   `--slider-travel` is W − H, the distance between the two end caps' centres. Every part
++   a value moves rides `translate`, so a playing scrubber writes no layout per frame.
++   - The thumb is held at the travel's start and moves by `p·(W − H)`. reka writes the
++     thumb's place as an inline offset; the rules below hold that offset at the start, and
++     reka's own centring transform is `none` through its variable.
++   - The fill is a capsule as long as the track, moved by `(p − p0 − 1)·(W − H)` inside
++     the lane, which clips it to its round ends, so its end cap lands on the thumb's
++     centre: the fill is `H + p·(W − H)` long, one disc at the minimum.
++   - The lane is the fill's window. It moves by `p0·(W − H)`, so with two thumbs the
++     fill's start is a cap on the lower thumb's centre.
++   - THE CAP IS DRAWN SHORT. A cap that is exactly the thumb's circle shares its
++     antialiased edge, and the fill's colour shows as a line round a thumb of another
++     colour, so each cap that ends under a thumb is drawn 0.25px short along the line.
++   - `--slider-sign` mirrors the start (inverted, RTL, and vertical from the bottom);
++     `--slider-axis-x` and `--slider-axis-y` pick the axis.
++   THE MARKS. A mark is the thumb's centre at that value, so the marks register
++   (`glass/value-marks.css`) is inset by H/2 at both ends, through its own
++   `--value-mark-inset`, set on the slider's own selector: a rule naming
++   `.glass-value-marks` in this sheet would enrol the whole stylesheet into the
++   component-only `./styles.css` entry (`scripts/gen-component-styles.mjs`).
++   A STEP TRAVELS. A value the slider changes in one step (an arrow, Page, Home or End,
++   a press on the track away from the thumb) travels on the present spring, which comes
++   to rest without passing it, so a step to an end never runs past the track (under
++   Reduce Motion, on the short clock with no spring); a dragged value, or one written
++   from outside (a playing clock), lands on the frame it arrives.
++   The component marks the root for exactly the one value change the step makes
++   (`data-travel`, Slider.vue). */
++.glass-slider {
++    container-type: inline-size;
++    --slider-sign: 1;
++    --slider-axis-x: 1;
++    --slider-axis-y: 0;
++    --slider-travel: calc(100cqi - var(--slider-track-height, 0.375rem));
++    --slider-step-duration: 0s;
++    --slider-step-curve: var(--spring-present);
++    --slider-fade: var(--duration-fast);
++    --slider-press-clock: var(--spring-press-duration) var(--spring-press);
++    --slider-tuck: 0.25px;
++    --slider-tuck0: 0px;
++    --value-mark-inset: var(--slider-radius);
++}
++
++.glass-slider[data-range] {
++    --slider-tuck0: var(--slider-tuck);
++}
++
++.glass-slider[data-inverted]:not(:dir(rtl)),
++.glass-slider:dir(rtl):not([data-inverted]) {
++    --slider-sign: -1;
++}
++
++.glass-slider[data-orientation="vertical"] {
++    container-type: size;
++    --slider-sign: -1;
++    --slider-axis-x: 0;
++    --slider-axis-y: 1;
++    --slider-travel: calc(100cqb - var(--slider-track-height, 0.375rem));
++}
++
++.glass-slider[data-orientation="vertical"][data-inverted] {
++    --slider-sign: 1;
++}
++
++.glass-slider[data-travel] {
++    --slider-step-duration: var(--spring-present-duration);
+ }
+ 
+ .glass-slider:not([data-variant="spectrum"]) {
+-    --slider-lane-cut: var(--slider-track-height, 0.375rem);
+-    /* THE FILL ENDS AS THE THUMB: its end cap is the thumb's circle, drawn 0.25px short
+-       along the line, inside the thumb, so the two antialiased edges never coincide and
+-       the fill's colour shows no line round a thumb of another colour. */
+-    --slider-cap-reach: calc(var(--slider-lane-cut) - 0.25px);
+-    --value-mark-inset: calc(var(--slider-lane-cut) / 2);
+     /* A mark is a graphic a hand aims at, so it owes 3:1 on the track: the shared 34 %
+        dot read 2.1:1 there in light and 2.7:1 in dark, and the full ink reads 13:1 and
+        up in both. It is the register's default here, so a site's `--value-mark-color`
+@@ -261,90 +321,104 @@
+     --_value-mark-default: var(--foreground);
+ }
+ 
+-.glass-slider:not([data-variant="spectrum"]):not([data-orientation="vertical"]) {
+-    & .slider-lane {
+-        inset-inline-end: var(--slider-lane-cut);
+-    }
+-    & .slider-range {
+-        margin-inline-end: calc(-1 * var(--slider-cap-reach));
+-    }
+-    &[data-inverted] .slider-lane {
+-        inset-inline: var(--slider-lane-cut) 0;
+-    }
+-    &[data-inverted] .slider-range {
+-        margin-inline: calc(-1 * var(--slider-cap-reach)) 0;
+-    }
++.slider-lane {
++    position: absolute;
++    inset: 0;
++    overflow: hidden;
++    border-radius: var(--slider-radius);
++    --slider-shift: calc(
++        var(--slider-sign) * (var(--slider-p0, 0) * var(--slider-travel) + var(--slider-tuck0))
++    );
++    translate: calc(var(--slider-axis-x) * var(--slider-shift))
++        calc(var(--slider-axis-y) * var(--slider-shift));
++    transition: translate var(--slider-step-duration) var(--slider-step-curve);
+ }
+ 
+-.glass-slider[data-orientation="vertical"]:not([data-variant="spectrum"]) {
+-    & .slider-lane {
+-        inset-block-start: var(--slider-lane-cut);
+-    }
+-    & .slider-range {
+-        margin-block-start: calc(-1 * var(--slider-cap-reach));
+-    }
+-    &[data-inverted] .slider-lane {
+-        inset-block: 0 var(--slider-lane-cut);
+-    }
+-    &[data-inverted] .slider-range {
+-        margin-block: 0 calc(-1 * var(--slider-cap-reach));
+-    }
++.glass-slider:not([data-variant="spectrum"]) .slider-range {
++    inset: 0;
++    width: 100%;
++    height: 100%;
++    --slider-shift: calc(
++        var(--slider-sign) *
++            (
++                (var(--slider-p, 0) - var(--slider-p0, 0) - 1) * var(--slider-travel) -
++                    var(--slider-tuck) - var(--slider-tuck0)
++            )
++    );
++    translate: calc(var(--slider-axis-x) * var(--slider-shift))
++        calc(var(--slider-axis-y) * var(--slider-shift));
++    /* A site that changes the fill colour (a range that leaves its bound under the hand)
++       sees it ease on the fast clock. */
++    transition:
++        translate var(--slider-step-duration) var(--slider-step-curve),
++        background-color var(--slider-fade) var(--ease-standard);
+ }
+ 
+-/* THE INTEGRATED THUMB. The scrubber is ONE continuous glass segment and its handle is
+-   the fill's leading end: a disc of the band's height on both axes, concentric with the
+-   fill's end cap and, at 0 and at 100, with the track's end, centred on the cross axis
+-   by the root's own `align-items: center`. It is the same object at
+-   min, mid and max, so the value's end is visible at both extremes. It paints the page's
+-   ink, `--foreground`, over `--shadow-sm`: a disc of the band's height covers the fill
+-   whole at the minimum, so the thumb itself is the value's mark there, and the ink is
+-   the one tone that stands apart from the light fill and the track in light and from
+-   the quiet fill and the track in dark. A site recolours it with `--slider-thumb-bg`, as
+-   it recolours the fill with `--slider-range-bg`. Keyboard
+-   focus does not ring it — it ribbons the TRACK, below. The thumb is always painted:
+-   without it, both extremes lose the handle. */
++/* THE THUMB IS THE GRAB BOX, AND THE FILL'S END IS THE GRIP. reka's thumb node is a box
++   of the band's height on both axes, concentric with the fill's end cap and, at 0 and at
++   100, with the track's end, centred on the cross axis by the root's own
++   `align-items: center`. On a slider with a fill it paints nothing: a single value is
++   thumbless by default, so the fill's capped end is what the hand takes, at the minimum
++   one disc of the band's height. Keyboard focus does not ring it: it rings the TRACK,
++   below. */
+ .slider-thumb {
+     display: block;
+     width: var(--slider-track-height, 0.375rem);
+     height: var(--slider-track-height, 0.375rem);
+     border: none;
+-    background: var(--slider-thumb-bg, var(--foreground));
+-    box-shadow: var(--shadow-sm);
+-    /* The ring a hover or a hold draws on the thumb tweens on the fast clock. */
++    background: none;
++    /* A step's travel rides the present spring; the ring a hover or a hold draws on the
++       thumb tweens on the fast clock. */
+     transition:
+-        transform var(--spring-press-duration) var(--spring-press),
+-        box-shadow var(--duration-fast) var(--ease-standard),
++        translate var(--slider-step-duration) var(--slider-step-curve),
++        box-shadow var(--slider-fade) var(--ease-standard),
+         outline-color var(--duration-instant) var(--ease-standard);
+ }
+ 
+-/* THE THUMB IS PLACED FROM ONE RECTANGLE, the root's. reka places it at `p%` of the
+-   root plus an offset from the thumb's own measured size, and the size is read after the
+-   first paint, so the thumb at either end moved on its second frame and the page logged
+-   a layout shift. Its start edge is set here instead, `p·(W − H)` from the root's start
+-   (`--slider-p` is the value's fraction, written per thumb; H is the thumb's own
+-   diameter), which is the place reka settles on, from the first frame. reka writes one
+-   edge, the start of the travel, so the same edge is the one set. */
++/* THE KNOB. A range draws one at each end, and a single value draws one when its site
++   sets `knob` (Slider.vue). It is a child of the thumb that takes no pointer, so a press
++   on it is the thumb's and reka's grab box never changes. It paints the page's colour,
++   `--background`, over `--shadow-sm`: the fill is the accent, so the page's colour reads
++   on it in both themes. A site recolours it with `--slider-thumb-bg`, as it recolours
++   the fill with `--slider-range-bg`. */
++.slider-knob {
++    position: absolute;
++    inset: 0;
++    border-radius: inherit;
++    background: var(--slider-thumb-bg, var(--background));
++    box-shadow: var(--shadow-sm);
++    pointer-events: none;
++}
++
++/* THE THUMB IS HELD AT THE TRAVEL'S START and moves by `translate` (above). reka places
++   it at `p%` of the root plus an offset from its own measured size, read after the first
++   paint, so a thumb left to reka moved on its second frame and wrote layout on every
++   value. Its offset is held at the start instead, in the edge reka writes. */
+ .glass-slider .slider-thumb {
+     --reka-slider-thumb-transform: none;
+-    --slider-thumb-at: calc(var(--slider-p, 0) * (100% - var(--slider-track-height, 0.375rem)));
++    --slider-shift: calc(var(--slider-sign) * var(--slider-p, 0) * var(--slider-travel));
++    translate: calc(var(--slider-axis-x) * var(--slider-shift))
++        calc(var(--slider-axis-y) * var(--slider-shift));
+ }
+ 
+-.glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb,
+-.glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb {
+-    left: var(--slider-thumb-at) !important;
++.glass-slider:not([data-orientation="vertical"]) .slider-thumb {
++    left: 0 !important;
++    right: auto !important;
+ }
+ 
+-.glass-slider:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb,
+-.glass-slider:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb {
+-    right: var(--slider-thumb-at) !important;
++.glass-slider:not([data-orientation="vertical"]):is([data-inverted]:not(:dir(rtl)), :dir(rtl):not([data-inverted])) .slider-thumb {
++    left: auto !important;
++    right: 0 !important;
+ }
+ 
+-.glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb {
+-    bottom: var(--slider-thumb-at) !important;
++.glass-slider[data-orientation="vertical"] .slider-thumb {
++    top: auto !important;
++    bottom: 0 !important;
+ }
+ 
+ .glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb {
+-    top: var(--slider-thumb-at) !important;
++    top: 0 !important;
++    bottom: auto !important;
+ }
+ 
+ /* The track carries the keyboard ring (below), so the UA outline is suppressed in the
+@@ -353,23 +427,6 @@
+     outline: none;
+ }
+ 
+-/* THE APPROACH AFFORDANCE. The warm glass DENSIFIES as the pointer nears it: the fill's
+-   tint strength walks 88% → 100%, a registered percentage (`liquid-fill.css`) that the
+-   fill's transition list below tweens. It declares no `box-shadow`, so the register's rim and
+-   under-shadow persist by construction rather than by remembering to re-inline a leg.
+-   STATE LEGS ON `.slider-range` RIDE TINT OR INSET SHADOW — an outer shadow here is a
+-   dead channel, clipped on three edges by the well's `overflow: hidden`.
+-   HOVER ONLY, where the pointer hovers. A mouse that holds the slider is over it, so its
+-   held fill keeps this strength. A touch has no approach, but a tap leaves the slider
+-   `:hover` until the next tap lands elsewhere, so on a screen that does not hover the
+-   rule is off and the fill stays at the rest strength; on one that does, a slider a finger
+-   pressed last (`data-touch`) waits for a mouse or pen to move over it. */
+-@media (hover: hover) {
+-    .glass-slider:not([data-variant="spectrum"]):not([data-touch]):hover .slider-range {
+-        --liquid-fill-strength: 100%;
+-    }
+-}
+-
+ /* Keyboard focus rings the TRACK, not the thumb. `:focus-visible` and not
+    `:focus-within`: the latter matches pointer focus too, so grabbing the track with a
+    mouse painted the keyboard ring. No `:focus-within` fallback pairs with it — that
+@@ -397,58 +454,51 @@
+     outline-offset: 2px;
+ }
+ 
+-/* THE FILL HOLDS ITS SHAPE UNDER THE HAND. Its end is the thumb's circle (the cap
+-   above), so the fill is never scaled: a held fill that widened and squashed ran its
+-   end past the thumb and off the finger. The tint rides along: a range that leaves its
+-   bound under the hand changes ink. */
+-.glass-slider[data-held] .slider-range,
+-.glass-slider:active .slider-range {
+-    transition: --liquid-fill-paint var(--duration-fast) var(--ease-standard);
+-}
+-
+-/* THE HAND SHOWS IN THE INK. While held, the fill and the thumb each take the press plate
+-   of a Dialog's close button, the page's ink at `--fill-selected`, laid over their paint on
+-   a `::before` and eased on the press clock both ways. The two plates move as one, so a
+-   thumb a site paints in the fill's colour stays the fill's end on every frame, and the
+-   thumb's own background is never touched. A thumb takes its plate where it paints its
+-   colour (the mask): glass's own thumb names none and is the ink already, and a
+-   translucent thumb takes a share, since the fill's plate shows through it. The fill's
+-   plate is masked whole, so both plates blend by the same path to the last bit. The plates
+-   follow `data-held`, which a mouse's main button sets at the press and a finger once its
+-   slide starts, and which a disabled slider never takes. Under forced colours the system
+-   colours stand, with no plate. */
++/* THE HAND SHOWS IN THE INK. While held, the fill and the thumb each take a press plate
++   of their own ink moved toward the middle of the lightness scale, laid over their paint
++   on a `::before` and eased on the press clock both ways: a dark fill (the accent in
++   light) lightens and a light one darkens, so the press shows on any fill a site gives,
++   in that fill's own hue. The shift is `--fill-selected` times 2.5 of the way to the
++   middle. The two plates move as one, so a knob a site paints in the fill's colour
++   stays the fill's end on every frame, and the knob's own background is never touched.
++   A knob takes its plate where it paints its colour (the mask): glass's own knob names
++   none, and a translucent knob takes a share, since the fill's plate shows through it. The fill's plate is masked whole, so both plates blend by the same path to
++   the last bit. The plates follow `data-held`, which a mouse's main button sets at the
++   press and a finger once its slide starts, and which a disabled slider never takes.
++   Under forced colours the system colours stand, with no plate. */
+ @media not (forced-colors: active) {
+-    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before {
++    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-knob)::before {
+         content: "";
+         position: absolute;
+         inset: 0;
+         border-radius: inherit;
+         mask-image: linear-gradient(#000, #000);
+-        transition: background-color var(--spring-press-duration) var(--spring-press);
++        transition: background-color var(--slider-press-clock);
+     }
+ 
+-    .glass-slider:not([data-variant="spectrum"]) .slider-thumb::before {
++    .glass-slider:not([data-variant="spectrum"]) .slider-knob::before {
+         mask-image: linear-gradient(
+             var(--slider-thumb-bg, transparent),
+             var(--slider-thumb-bg, transparent)
+         );
+     }
+ 
+-    .glass-slider[data-held]:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before {
+-        background-color: color-mix(
+-            in oklab,
+-            var(--foreground) calc(var(--fill-selected) * 100%),
+-            transparent
++    .glass-slider:not([data-variant="spectrum"]) {
++        --slider-press-shift: calc(var(--fill-selected) * 2.5);
++    }
++
++    .glass-slider[data-held]:not([data-variant="spectrum"]) .slider-range::before {
++        background-color: oklch(
++            from var(--slider-fill) calc(l + (0.5 - l) * var(--slider-press-shift)) c h
+         );
+     }
+-}
+ 
+-/* THE RELEASE. The approach strength and the tint ease home on the fast clock. */
+-.glass-slider:not(:active):not([data-held]) .slider-range {
+-    transition:
+-        --liquid-fill-strength var(--duration-fast) var(--ease-standard),
+-        --liquid-fill-paint var(--duration-fast) var(--ease-standard),
+-        box-shadow var(--duration-fast) var(--ease-standard);
++    .glass-slider[data-held]:not([data-variant="spectrum"]) .slider-knob::before {
++        background-color: oklch(
++            from var(--slider-thumb-bg, var(--slider-fill))
++                calc(l + (0.5 - l) * var(--slider-press-shift)) c h
++        );
++    }
+ }
+ 
+ /* The disabled register dims the scrubber's whole value: the fill and the disc
+@@ -473,12 +523,12 @@
+    The track's background is a consumer-supplied ramp, the range is transparent — the
+    gradient itself IS the fill — and the thumb is a slim squircle spanning the full
+    track height, a ring of the band's height under the same law as the scrubber's disc.
+-   Its fallback is `--secondary`, not the scrubber's `--muted-medium`.
++   Its fallback is `--secondary`, not the scrubber's ink.
+    The range carries NO fill class at all (bound conditionally in the template): it has
+    no glass to reset, so there is no `backdrop-filter` to cancel and no prefixed-only
+    reset the build can drop while the unprefixed one is emitted away. */
+-.glass-slider[data-variant="spectrum"] .slider-track {
+-    background: var(--glass-slider-track-background, var(--secondary));
++.glass-slider[data-variant="spectrum"] {
++    --slider-ground: var(--glass-slider-track-background, var(--secondary));
+ }
+ 
+ .glass-slider[data-variant="spectrum"] .slider-thumb {
+@@ -524,6 +574,378 @@
+     height: auto;
+ }
+ 
++/* ════════════════════════════════════════════════════════════════════════
++   THE EXPANDED VIEW (`expand`, on by default). While a slider is in use (a press, Tab,
++   or a resting mouse after 120 ms), its body, the track and the thumbs, floats above the
++   page in the top layer, on the root's content box (Slider.vue), and the
++   track's own ground grows out of the band around the fill: shell ⊃ fill ⊃ knob on one
++   centre line, nothing added and nothing stacked. Floating, it takes no layout space,
++   adds nothing to any scroller's scrollable width, and no ancestor's clip cuts it. The
++   root's box never changes, so no neighbour moves.
++   · g is `--slider-expand-outset` (0.5rem), never more than two thirds of the band.
++   · THE GROUND is the shell, one capsule g out from the track on every side, radius
++     H/2 + g, painting the track's ground (`--slider-ground`). It shows only while the
++     body floats, from the band's own capsule, and `--slider-open` says how far it is
++     open: g/2 under a resting mouse (a hover edge moves 4 px), g on a press or Tab. One
++     leg, `clip-path`, over `--duration-fast` (200 ms) on `--ease-out`, one clock both
++     ways: a page-thread clip is an effect of 200 ms at most, and a spring curve rides
++     only its own clock. While the shell paints the ground the track paints none, so the band's
++     ground never doubles.
++   · An image ground (a ramp, a checker) stays on the band's box, so a value keeps its
++     colour, and its ring is clear (`data-image-ground`, read when the body floats).
++   · THE FILL does not change.
++   · A KNOB grows by `scale` to the band plus g, concentric with the ground and g/2
++     inside its edge: every knob on a press, the focused end's under Tab, never on a
++     hover. A range's focused end rings outside its grown knob, so Tab still shows
++     which end the keys move.
++   · IT TAKES THE DRAG. While in use the margin past the root takes the pointer out to
++     the grown edge, so a press or a drag up to g past an end still steers the value;
++     when use ends it takes none at once, and the neighbours under it are reachable while
++     it folds. Over the root's own box the page's hit test answers, so a layer of the
++     page over the slider keeps its presses.
++   · THE FOCUS RING is the track's outline at offset g, the grown ground's edge, so as
++     Tab arrives and leaves it fades where it stands and never moves.
++   · A masked group's mask is carried onto the floating body, mapped from the group's
++     box, as its opacity and filters are. A blend cannot be carried, so a slider inside a
++     blended group stays in the page and its ground does not grow there.
++   · REDUCE MOTION: the ground does not grow. It shows at g by an opacity fade in place
++     and leaves the same way; the track keeps its own ground, and the shell is the ring
++     alone, its band cut out by an even-odd path, so the band's paint never changes. A
++     knob holds its size.
++   ════════════════════════════════════════════════════════════════════════ */
++.glass-slider[data-expand] {
++    --slider-g: min(
++        var(--slider-expand-outset, 0.5rem),
++        calc(var(--slider-track-height, 0.375rem) * 2 / 3)
++    );
++    --slider-open: 0px;
++    --slider-grow-delay: 0s;
++}
++
++.glass-slider[data-expand][data-hover] {
++    --slider-open: calc(var(--slider-g) / 2);
++    --slider-grow-delay: 120ms;
++}
++
++.glass-slider[data-expand]:is([data-held], [data-pressed], [data-focus-key]) {
++    --slider-open: var(--slider-g);
++    --slider-grow-delay: 0s;
++}
++
++/* The body: the track and the thumbs, in the root's box. The popover sheet's own rules
++   are undone in the page's flow, where it rests. */
++.slider-body {
++    position: relative;
++    display: flex;
++    flex: 1 1 auto;
++    align-self: stretch;
++    align-items: center;
++    min-inline-size: 0;
++    inset: auto;
++    inline-size: auto;
++    block-size: auto;
++    margin: 0;
++    border: 0;
++    padding: 0;
++    overflow: visible;
++    color: inherit;
++    background: none;
++}
++
++.glass-slider[data-orientation="vertical"] .slider-body {
++    flex-direction: column;
++}
++
++/* Floating, the body lies on the root's content box. Where the engine anchors, it is
++   anchored to the root, so the engine keeps it there through a scroll on the thread that
++   scrolls; the frame loop (Slider.vue) writes the rest of the way as `translate` and
++   `scale`, and where the engine does not anchor, the whole place. It carries what the page
++   composites the slider through: its ancestors' opacity, filters and masks, so a dimmed,
++   fading or feathered group dims, fades or feathers it as it did in the page, and
++   floating and landing change nothing on their own frame. It takes no pointer: the page's
++   hit test answers at the root's box, and the margin past it reaches out (below). */
++.slider-body:popover-open {
++    position: fixed;
++    inset: 0 auto auto 0;
++    inline-size: var(--slider-body-w);
++    block-size: var(--slider-body-h);
++    translate: var(--slider-body-x) var(--slider-body-y);
++    scale: var(--slider-body-scale, 1);
++    transform-origin: 0 0;
++    isolation: isolate;
++    opacity: var(--slider-body-opacity, 1);
++    filter: var(--slider-body-filter, none);
++    pointer-events: none;
++}
++
++@supports (anchor-name: --a) {
++    .slider-body:popover-open:not([data-placed]) {
++        inset: anchor(top) auto auto anchor(left);
++        position-visibility: always;
++    }
++}
++
++/* A mask paints only inside its element's border box (WebKit draws no `no-clip`), so a body
++   carrying its ancestors' masks takes a clear border round its content box, room for the
++   grown ground and the readout; Slider.vue places the content box where it was. Under
++   forced colours a clear border would be drawn, so the body keeps its own colours and its
++   children take the system's. */
++.slider-body:popover-open[data-masked] {
++    box-sizing: content-box;
++    border: 8rem solid transparent;
++    forced-color-adjust: none;
++}
++
++.slider-body:popover-open[data-masked] > * {
++    forced-color-adjust: auto;
++}
++
++/* For the one read that finds the thumb under a press that reached the root. */
++.slider-body:popover-open[data-probe] .slider-thumb {
++    pointer-events: auto;
++}
++
++.slider-shell {
++    display: none;
++}
++
++.slider-body:popover-open > .slider-shell {
++    display: block;
++    position: absolute;
++    z-index: -1;
++    inset-inline: calc(-1 * var(--slider-g));
++    inset-block: calc(50% - var(--slider-radius) - var(--slider-g));
++    padding: var(--slider-g);
++    border-radius: calc(var(--slider-radius) + var(--slider-g));
++    background: var(--slider-ground);
++    clip-path: inset(
++        calc(var(--slider-g) - var(--slider-open))
++        round calc(var(--slider-radius) + var(--slider-open))
++    );
++    transition: clip-path var(--duration-fast) var(--ease-out) var(--slider-grow-delay);
++}
++
++/* THE MARGIN'S REACH: the grown ground with the root's box cut out (`--slider-reach`,
++   Slider.vue), inside the ground's own clip. It takes the press and the drag while the
++   slider is in use, and none once use ends, or where the page has a layer over the root
++   beside it (`data-reach-off`). */
++.slider-body:popover-open > .slider-shell::before {
++    content: "";
++    position: absolute;
++    inset: 0;
++    clip-path: var(--slider-reach, inset(50%));
++}
++
++@starting-style {
++    .slider-body:popover-open > .slider-shell {
++        clip-path: inset(var(--slider-g) round var(--slider-radius));
++    }
++}
++
++.glass-slider[data-orientation="vertical"] .slider-body:popover-open > .slider-shell {
++    inset-inline: calc(50% - var(--slider-radius) - var(--slider-g));
++    inset-block: calc(-1 * var(--slider-g));
++}
++
++.glass-slider[data-image-ground] .slider-body:popover-open > .slider-shell {
++    background-origin: content-box;
++    background-clip: content-box;
++}
++
++.glass-slider[data-expand]:is([data-held], [data-pressed], [data-focus-key], [data-hover]):not([data-reach-off])
++    .slider-body:popover-open
++    > .slider-shell::before {
++    pointer-events: auto;
++}
++
++.slider-body:popover-open .slider-track {
++    background: none;
++}
++
++.glass-slider[data-expand] .slider-knob {
++    transition: scale var(--duration-fast) var(--ease-out);
++}
++
++.glass-slider[data-expand]:is([data-held], [data-pressed]) .slider-knob,
++.glass-slider[data-expand][data-focus-key] .slider-thumb:focus-visible > .slider-knob {
++    scale: calc(
++        (var(--slider-track-height, 0.375rem) + var(--slider-g)) /
++            var(--slider-track-height, 0.375rem)
++    );
++}
++
++/* At the focus rules' own weight, and after them, so each ring rests and shows where it
++   stands: the track's at g, the grown ground's edge, and a range end's 2 px clear of its
++   grown knob, which reaches g/2 past the thumb's box. */
++.glass-slider[data-expand]:not([data-variant="spectrum"]) .slider-track {
++    outline-offset: max(2px, var(--slider-g));
++}
++
++.glass-slider[data-expand][data-range]:not([data-variant="spectrum"]) .slider-thumb {
++    outline-offset: max(2px, calc(var(--slider-g) / 2 + 2px));
++}
++
++/* Reduce Motion, by the system or by `motion`: the ring fades in place at g. */
++@media (prefers-reduced-motion: reduce) {
++    .glass-slider[data-expand] .slider-body:popover-open > .slider-shell {
++        clip-path: var(--slider-ring) !important;
++        opacity: 0;
++        transition: opacity var(--duration-instant) var(--ease-standard) !important;
++    }
++    .glass-slider[data-expand]:is([data-held], [data-pressed], [data-focus-key], [data-hover])
++        .slider-body:popover-open
++        > .slider-shell {
++        opacity: 1;
++    }
++    .glass-slider[data-expand] .slider-body:popover-open .slider-track {
++        background: var(--slider-ground) !important;
++    }
++    .glass-slider[data-expand] .slider-knob {
++        scale: 1 !important;
++    }
++}
++
++.glass-slider[data-expand]:is([data-motion="reduced"], [data-motion="off"])
++    .slider-body:popover-open
++    > .slider-shell {
++    clip-path: var(--slider-ring) !important;
++    opacity: 0;
++    transition: opacity var(--duration-instant) var(--ease-standard) !important;
++}
++
++.glass-slider[data-expand]:is([data-motion="reduced"], [data-motion="off"]):is(
++        [data-held],
++        [data-pressed],
++        [data-focus-key],
++        [data-hover]
++    )
++    .slider-body:popover-open
++    > .slider-shell {
++    opacity: 1;
++}
++
++.glass-slider[data-expand]:is([data-motion="reduced"], [data-motion="off"])
++    .slider-body:popover-open
++    .slider-track {
++    background: var(--slider-ground) !important;
++}
++
++.glass-slider[data-expand]:is([data-motion="reduced"], [data-motion="off"]) .slider-knob {
++    scale: 1 !important;
++}
++
++/* The fade's start, at the in-use rule's own weight, so it is the one a shown shell
++   starts from. */
++@media (prefers-reduced-motion: reduce) {
++    @starting-style {
++        .glass-slider[data-expand]:is([data-held], [data-pressed], [data-focus-key], [data-hover])
++            .slider-body:popover-open
++            > .slider-shell {
++            opacity: 0;
++        }
++    }
++}
++
++@starting-style {
++    .glass-slider[data-expand]:is([data-motion="reduced"], [data-motion="off"]):is(
++            [data-held],
++            [data-pressed],
++            [data-focus-key],
++            [data-hover]
++        )
++        .slider-body:popover-open
++        > .slider-shell {
++        opacity: 0;
++    }
++}
++
++/* THE READOUT, the value said while held: when a site gives `valueText`, a small capsule
++   above the thumb being changed, riding it by the same fraction. It shows while held or
++   under Tab, never on a hover, and only while the body floats, so no plate's clip cuts
++   it. It enters from 0.9 with its fade and leaves by fading at scale 1; the scale is
++   reset only once it is clear. Its box is a fixed size in `ch`, the widest text it has
++   shown, and contained, so a text change is laid out inside it alone. It is
++   `aria-hidden`: the thumb already says the same string as `aria-valuetext`. */
++.slider-readout {
++    display: none;
++}
++
++.slider-body:popover-open > .slider-readout {
++    --slider-ride: calc(
++        var(--slider-sign) *
++            (var(--slider-radius) + var(--slider-pa, 0) * var(--slider-travel) - 50%)
++    );
++    display: block;
++    position: absolute;
++    left: 0;
++    bottom: calc(50% + var(--slider-radius) + var(--slider-g) * 1.5);
++    box-sizing: border-box;
++    inline-size: calc(var(--slider-readout-ch, 4) * 1ch + 1rem);
++    block-size: 1.5rem;
++    contain: layout size;
++    border-radius: var(--radius-pill);
++    background: color-mix(in oklab, currentColor 6%, var(--card));
++    color: var(--foreground);
++    box-shadow: var(--shadow-sm);
++    font: 500 0.75rem / 1.5rem var(--font-sans, system-ui);
++    font-variant-numeric: tabular-nums;
++    text-align: center;
++    white-space: nowrap;
++    pointer-events: none;
++    translate: calc(var(--slider-axis-x) * var(--slider-ride))
++        calc(var(--slider-axis-y) * var(--slider-ride));
++    transform-origin: 50% 100%;
++    opacity: 0;
++    scale: 0.9;
++    transition:
++        opacity var(--duration-fast) var(--ease-standard),
++        scale 0s linear var(--duration-fast),
++        translate var(--slider-step-duration) var(--slider-step-curve);
++}
++
++.glass-slider:not([data-orientation="vertical"]):is([data-inverted]:not(:dir(rtl)), :dir(rtl):not([data-inverted]))
++    .slider-body:popover-open
++    > .slider-readout {
++    left: auto;
++    right: 0;
++}
++
++.glass-slider[data-orientation="vertical"] .slider-body:popover-open > .slider-readout {
++    left: calc(50% + var(--slider-radius) + var(--slider-g) * 1.5);
++    bottom: 0;
++    transform-origin: 0 50%;
++}
++
++.glass-slider[data-orientation="vertical"][data-inverted] .slider-body:popover-open > .slider-readout {
++    top: 0;
++    bottom: auto;
++}
++
++.glass-slider[data-expand]:is([data-held], [data-focus-key]) .slider-body:popover-open > .slider-readout {
++    opacity: 1;
++    scale: 1;
++    transition:
++        opacity var(--duration-fast) var(--ease-standard),
++        scale var(--duration-fast) var(--ease-out),
++        translate var(--slider-step-duration) var(--slider-step-curve);
++}
++
++@media (prefers-reduced-motion: reduce) {
++    .slider-body:popover-open > .slider-readout {
++        scale: 1 !important;
++        transition:
++            opacity var(--duration-instant) var(--ease-standard),
++            translate var(--slider-step-duration) var(--slider-step-curve) !important;
++    }
++}
++
++.glass-slider:is([data-motion="reduced"], [data-motion="off"]) .slider-body:popover-open > .slider-readout {
++    scale: 1 !important;
++    transition:
++        opacity var(--duration-instant) var(--ease-standard),
++        translate var(--slider-step-duration) var(--slider-step-curve) !important;
++}
++
+ /* Forced colours: the material band flattens, so the value must survive in system ink
+    alone. The track becomes the system field, the fill the system highlight, and the
+    spectrum handle keeps a CanvasText edge — the binary-triad form. */
+@@ -535,7 +957,7 @@
+     .slider-range {
+         background: Highlight;
+     }
+-    .glass-slider:not([data-variant="spectrum"]) .slider-thumb {
++    .slider-knob {
+         forced-color-adjust: none;
+         background: Canvas;
+         border: 1px solid CanvasText;
+@@ -547,175 +969,43 @@
+     }
+     /* Under forced colours each ring is the system's `Highlight`: the focused track,
+        the focused spectrum thumb and a range's focused end. The thumbs opt out of
+-       forced colours, so their ink is not swapped for a system colour on its own. */
++       forced colours, so their ink is not swapped for a system colour on its own. Each
++       ring stands where the rules above place it, so a grown knob never covers one. */
+     .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track,
+     .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible,
+     .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
+         outline: var(--focus-ring-width) solid Highlight;
+-        outline-offset: 2px;
+     }
+-    .glass-loupe {
++    .slider-body:popover-open > :is(.slider-shell, .slider-readout) {
+         background: Canvas;
+         border: 1px solid CanvasText;
+     }
+ }
+ 
+-/* ════════════════════════════════════════════════════════════════════════
+-   THE LOUPE — the lens organ over the scrub site.
+-
+-   While the hand is on the control the value point is under the finger, which is
+-   exactly where it cannot be read. The loupe raises a magnified window of the track
+-   ABOVE the finger and keeps the point under it CENTRED.
+-
+-   THE CONSTRUCTION, and why each piece is the shape it is:
+-   · The lens content is laid out ONCE at `--s: 3` and transformed DOWN by `k / 3`.
+-     `k` never reaches 3, so the matrix is always a downscale — text and gradients
+-     resolve from a larger box instead of being interpolated up out of a smaller one,
+-     and no layout re-scale happens per frame.
+-   · REGISTRATION IS EXACT BY CONSTRUCTION, not by tuning. A content point at `x` in
+-     track coordinates sits at `3x` in the clone; the matrix takes it to `k·x`; the
+-     translate is `LENS/2 − k·x`. The two cancel and the point lands dead centre at
+-     every `k`.
+-   · `k` runs INVERSE to speed — magnified at rest where the precision read is wanted,
+-     backing off during a fast throw where it would only smear. It reads `--flex-vel`,
+-     the ONE registered velocity term (`writeVelocityWeight`), never a second pole.
+-   · The clone carries NO material rung: content is never frosted. The housing is the
+-     only glass, and it clips its content, so the lens sits outside every glass stack.
+-   ════════════════════════════════════════════════════════════════════════ */
+-
+-.glass-loupe {
+-    /* The k-band. K_MAX at rest, K_MIN at speed, both below the 3× layout scale. */
+-    --loupe-k-max: 2.6;
+-    --loupe-k-min: 1.15;
+-    --loupe-k: calc(
+-        var(--loupe-k-max) - (var(--loupe-k-max) - var(--loupe-k-min)) *
+-            var(--flex-vel, 0)
+-    );
+-    /* THE INHERITING MIRROR OF THE ONE TERM, and why it has to exist. `--flex-vel` is
+-       `@property`-registered `inherits: false` (property-regs.css §18) — load-bearing,
+-       because a per-frame write must invalidate ONE element and never a subtree. The
+-       velocity writer therefore reaches the LENS and nothing under it, so a descendant
+-       that writes `var(--flex-vel)` reads the registered INITIAL VALUE 0, not the live
+-       term, and not even its own fallback. `--loupe-k` above is safe by construction —
+-       an unregistered custom property substitutes its `var()`s on the element that
+-       DECLARES it, so the lens's live value is baked in before the clone inherits it —
+-       and this is that same substitution, published under a name, for the one channel
+-       the clone reads directly. Never a second velocity pole; the same measurement,
+-       carried one level down. */
+-    --loupe-vel: var(--flex-vel, 0);
+-    --loupe-span: calc(var(--slider-track-height, 1.25rem) * 6);
+-    position: fixed;
+-    z-index: calc(var(--z-overlay) - 1);
+-    inline-size: var(--loupe-span);
+-    block-size: calc(var(--slider-track-height, 1.25rem) * var(--loupe-k-max));
+-    inset-block-start: var(--loupe-top, 0);
+-    inset-inline-start: var(--loupe-left, 0);
+-    /* The raise: a `present` spring from a 0.13 seed anchored on the well's centre. The
+-       seed is a RATIFIED CONSTANT, written as one — nothing declares `--loupe-scale`
+-       anywhere, and this file's own opening law is that a knob whose only declaration is
+-       a fallback is a literal wearing a token's name. */
+-    translate: -50% -100%;
+-    scale: 0.13;
+-    transform-origin: 50% 100%;
+-    transition:
+-        scale var(--spring-present-duration) var(--spring-present),
+-        opacity calc(var(--duration-fast) * var(--motion-tempo)) var(--ease-standard);
+-    opacity: 0;
+-    overflow: hidden;
+-    border-radius: var(--radius-pill);
+-    pointer-events: none;
+-    /* The HOUSING is the only material here, and it is the ONE plate recipe composed
+-       at the element (`glass-plate`, on the template) — this rule authors geometry
+-       only. The rim reads the lens curvature; the fringe is its dispersion edge. */
+-    box-shadow:
+-        var(--glass-material-rim),
+-        var(--glass-under-shadow-quiet);
+-}
+-
+-.glass-loupe[data-engaged] {
+-    scale: 1;
+-    opacity: 1;
+-}
+-
+-/* The exit is the entry's own shorter rung — the library's ratified exit clock, not a
+-   second literal. */
+-.glass-loupe:not([data-engaged]) {
+-    transition:
+-        scale var(--spring-present-exit-duration) var(--ease-standard),
+-        opacity var(--spring-present-exit-duration) var(--ease-standard);
+-}
+-
+-.glass-loupe-clone {
+-    --s: 3;
+-    position: absolute;
+-    inset-block-start: 50%;
+-    inset-inline-start: 0;
+-    inline-size: calc(var(--loupe-track-w, 0px) * var(--s));
+-    block-size: calc(var(--slider-track-height, 1.25rem) * var(--s));
+-    border-radius: calc(var(--radius-pill) * var(--s));
+-    overflow: hidden;
+-    background: var(--glass-slider-track-background, var(--muted-medium));
+-    transform: translate(
+-            calc(var(--loupe-span) / 2 - var(--loupe-k) * var(--loupe-x, 0px)),
+-            -50%
+-        )
+-        scale(calc(var(--loupe-k) / var(--s)));
+-    transform-origin: 0 50%;
+-    /* The focus PULL: the lens resolves blur → sharp as the hand settles, coupled to
+-       the same velocity term the magnification reads — through the lens's inheriting
+-       mirror, because the registered term itself does not cross into this element. */
+-    filter: blur(calc(var(--loupe-vel, 0) * 0.75px));
+-    transition: filter var(--duration-normal) var(--ease-standard);
++/* Under Reduce Motion nothing lands in one frame and nothing slides past a short clock.
++   A step's travel is the value's own length, so it still tweens, over 100 ms on an
++   ease-out with no spring; every colour the slider changes (its ink, the press plate, a
++   site's fill colour, the spectrum's ring) fades on the same clock. Glass's
++   reduced-motion fallback (`utilities/a11y-overrides.css`) is a layered rule, and this
++   sheet is unlayered, so it cannot reach the transitions above: the clocks are set here,
++   by the system's setting or by `motion`. */
++@media (prefers-reduced-motion: reduce) {
++    .glass-slider {
++        --slider-step-curve: var(--ease-out);
++        --slider-fade: var(--duration-instant);
++        --slider-press-clock: var(--duration-instant) var(--ease-standard);
++    }
++    .glass-slider[data-travel] {
++        --slider-step-duration: var(--duration-instant);
++    }
+ }
+ 
+-/* THE LOUPE IS SCRUBBER-ONLY, and the code says so in ONE place: it mounts off
+-   `veiled`, which opens only for the scrubber, so the spectrum never raises a lens and
+-   this sheet carries no spectrum arm for it. */
+-
+-.glass-loupe-fill {
+-    position: absolute;
+-    inset-block: 0;
+-    inset-inline-start: 0;
+-    inline-size: var(--loupe-fill-w, 0px);
+-    background: var(--slider-range-bg, var(--slider-fill-ink));
++.glass-slider:is([data-motion="reduced"], [data-motion="off"]) {
++    --slider-step-curve: var(--ease-out);
++    --slider-fade: var(--duration-instant);
++    --slider-press-clock: var(--duration-instant) var(--ease-standard);
+ }
+ 
+-/* The value mark is PURE SIGNAL — full-strength ink on the housing's own axis, never
+-   clipped by its housing. */
+-.glass-loupe-mark {
+-    position: absolute;
+-    inset-block: 0;
+-    inset-inline-start: 50%;
+-    inline-size: 2px;
+-    translate: -50% 0;
+-    background: var(--foreground);
+-    opacity: 0.24;
+-}
+-
+-/* Under reduced motion the slider is still: every part changes on a zero clock, so the
+-   press, the release's follow-through and the loupe land at once. Glass's reduced-motion
+-   fallback (`utilities/a11y-overrides.css`) is a layered rule, and this sheet is
+-   unlayered, so it cannot reach the transitions above; each rule that sets one is named
+-   again here, after it and at its own specificity. */
+-@media (prefers-reduced-motion: reduce) {
+-    .glass-slider,
+-    .slider-track,
+-    .slider-thumb,
+-    .glass-slider[data-held] .slider-range,
+-    .glass-slider:active .slider-range,
+-    .glass-slider:not(:active):not([data-held]) .slider-range,
+-    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before,
+-    .glass-loupe,
+-    .glass-loupe:not([data-engaged]),
+-    .glass-loupe-clone {
+-        transition-duration: 0s;
+-    }
+-    /* A ring's ink still fades: it moves nothing. */
+-    .slider-track,
+-    .slider-thumb {
+-        transition: outline-color var(--duration-instant) var(--ease-standard);
+-    }
+-    .glass-loupe-clone {
+-        filter: none;
+-    }
++.glass-slider[data-travel]:is([data-motion="reduced"], [data-motion="off"]) {
++    --slider-step-duration: var(--duration-instant);
+ }
+diff --git a/src/components/slider/types.ts b/src/components/slider/types.ts
+index 961ff75..df5bb99 100644
+--- a/src/components/slider/types.ts
++++ b/src/components/slider/types.ts
+@@ -3,9 +3,9 @@ import type { Motion, Orientation } from "../_shared/axes";
+ import type { Direction, FormFieldProps } from "../_shared/primitive";
+ 
+ /**
+- * `scrubber` is the continuous-cylinder recipe — one glass segment with a disc thumb
+- * inscribed in its leading end, never narrower than that disc. `spectrum` is the gradient colour-picker
+- * recipe with a visible slim squircle handle.
++ * `scrubber` is a track with a fill whose capped end is the grip, one disc of the band's
++ * height at the minimum (a knob at the end when `knob` is set, and on each end of a range).
++ * `spectrum` is the gradient colour-picker recipe, whose ring marks the value on the ramp.
+  */
+ export type SliderVariant = "scrubber" | "spectrum";
+ export type SliderSize = "sm" | "md" | "lg";
+@@ -34,9 +34,20 @@ export interface SliderProps extends FormFieldProps {
+      */
+     valueText?: (value: number, index: number) => string;
+     /**
+-     * Raise the magnifying lens over a horizontal scrubber while it is held, and frost
+-     * the page around the held control. Off by default: without it a grasp changes
+-     * nothing outside the control.
++     * Draw a knob at the fill's end. A single value is thumbless by default (the fill's
++     * capped end is the grip), and a range draws a knob at each end unless this is
++     * `false`. The spectrum always shows its ring.
++     */
++    knob?: boolean;
++    /**
++     * While the slider is in use (a press, Tab, a resting mouse), its track floats above
++     * the page and its ground grows out of the band round the fill, and the grown ground
++     * takes the drag. On by default; `false` keeps the slider at its resting size.
++     */
++    expand?: boolean;
++    /**
++     * @deprecated Does nothing: the lens and the frost around a held slider are gone,
++     * and the expanded view (`expand`) is the held view. The name leaves in 12.0.0.
+      */
+     loupe?: boolean;
+ }
+diff --git a/src/styles/index.css b/src/styles/index.css
+index 4a3e2e9..175ffdd 100644
+--- a/src/styles/index.css
++++ b/src/styles/index.css
+@@ -189,9 +189,9 @@
+  *                             proportion, ✕ and rebuff, every space value a named rung
+  *                             so tokens/sizing.css §1.1 transposes the whole plate.
+  *  17c. components/slider/styles.css — THE ONE SLIDER LANE: the scrubber's size axis,
+- *                             coarse floor, approach affordance, weight-train and the
+- *                             loupe. UNLAYERED, so it outranks the `@layer components`
+- *                             track-well and liquid-fill registers it composes.
++ *                             coarse floor, approach affordance and expanded view.
++ *                             UNLAYERED, so it outranks the `@layer components`
++ *                             track-well register it composes.
+  *
+  *  18. accessibility.css     — terminal reduced-transparency/contrast/motion,
+  *                              forced-colors, and coarse-input adaptations.
+@@ -257,9 +257,9 @@
+ @import "../components/sheet/styles.css";
+ /* THE ONE DIALOG LANE — the centred plate's room, proportion, ✕ and rebuff. */
+ @import "../components/dialog/styles.css";
+-/* THE ONE SLIDER LANE — the scrubber's geometry, affordance, weight-train and loupe.
+-   UNLAYERED on purpose: it composes the `@layer components` well and fill registers
+-   and must outrank them without an `!important`. */
++/* THE ONE SLIDER LANE — the scrubber's geometry, affordance and expanded view.
++   UNLAYERED on purpose: it composes the `@layer components` well register and must
++   outrank it without an `!important`. */
+ @import "../components/slider/styles.css";
+ /* The thin, radius-following masked scroll-progress band. */
+ @import "../components/scroll-progress-rim/styles.css";
+diff --git a/tests-visual/release-11-1-1-reduce.spec.ts b/tests-visual/release-11-1-1-reduce.spec.ts
+index 89bd20f..a3d951e 100644
+--- a/tests-visual/release-11-1-1-reduce.spec.ts
++++ b/tests-visual/release-11-1-1-reduce.spec.ts
+@@ -25,10 +25,11 @@
+ //            keep scale 1 and their width on every frame of the hold, and the held
+ //            control's fill differs from its fill at rest, a quarter of its crop or more
+ //            changing colour
+-//   still    a Slider holds still: its root, track, fill, the fill's press plate and
+-//            thumb change on a zero clock, and with the mouse its fill takes no
+-//            transform through a held press and its release, and its press plate holds
+-//            three runs of one value, rest, pressed, rest, with no value between
++//   still    a Slider changes nothing in one frame and nothing past the short clock: each
++//            leg of its root, track, fill, the fill's press plate and thumb runs 150 ms
++//            or less, and with the mouse its fill takes no transform through a held
++//            press and its release, and its press plate's ink fades from rest to the
++//            press and back, through values between
+ import { expect, test, type CDPSession, type Page } from "@playwright/test";
+ import { PNG } from "pngjs";
+ import { firstFrame, gotoReady, isPhone, lastBefore, markFilm, press, pressOn, startFilm, stopFilm, type Film, type Frame } from "./release-11-1-1/film";
+@@ -479,13 +480,13 @@ test("press · a pressed control shows its press by colour, not by size, under r
+     }
+ });
+ 
+-test("still · a Slider holds still under reduced motion", async ({ page }, info) => {
++test("still · a Slider changes nothing in one frame under reduced motion", async ({ page }, info) => {
+     const project = info.project.name;
+     await open(page, REDUCE);
+     const root = '[data-testid="r-slider"] .glass-slider';
+-    // Each part's clock as its legs, property and duration. A focus ring's ink fades under
+-    // reduced motion as well, since a colour fade moves nothing, so the outline-color leg is
+-    // the one leg allowed a clock; every other leg changes on a zero clock.
++    // Each part's clock as its legs, property and duration. Under reduced motion every leg
++    // runs 150 ms or less: a colour fades, a step's travel is the value's own length on the
++    // short clock, and a value the hand or a clock writes lands with it (a zero clock).
+     const clocks = await page.locator(root).evaluate((el) => {
+         const read = (part: Element | null, pseudo?: string) => {
+             if (!part) return "absent";
+@@ -499,18 +500,18 @@ test("still · a Slider holds still under reduced motion", async ({ page }, info
+         const fill = el.querySelector(".slider-range");
+         return { root: read(el), track: read(el.querySelector(".slider-track")), fill: read(fill), plate: read(fill, "::before"), thumb: read(el.querySelector(".slider-thumb")) };
+     });
+-    const zero = (d: string) =>
++    const short = (d: string) =>
+         d !== "absent" &&
+         d.split(",").every((leg) => {
+-            const [property, duration] = leg.trim().split(" ");
+-            return property === "outline-color" || parseFloat(duration) === 0;
++            const duration = leg.trim().split(" ")[1] ?? "";
++            return parseFloat(duration) * (duration.endsWith("ms") ? 0.001 : 1) <= 0.15;
+         });
+     // A held press and its release, filmed on the fill from rest to rest. The fill keeps
+     // its shape, so its transform is none on every frame, and the press shows in its ink:
+     // the plate laid over it, its `::before`'s background colour. The ink is judged by the
+     // order of the values it holds, with no mark on the input: the frames fall into runs
+-    // of one value each, and a still press is three runs, rest, pressed, rest. A held
+-    // press needs a mouse; at the phone form the clocks are the read.
++    // of one value each, from rest to the press through values between, held, and back to
++    // rest. A held press needs a mouse; at the phone form the clocks are the read.
+     let runs: { value: string; frames: number }[] | null = null;
+     let transforms: string[] | null = null;
+     if (!isPhone(project)) {
+@@ -549,11 +550,16 @@ test("still · a Slider holds still under reduced motion", async ({ page }, info
+     }
+     const at = JSON.stringify({ clocks, transforms, runs });
+     await info.attach("still", { body: at, contentType: "application/json" });
+-    for (const [part, d] of Object.entries(clocks)) expect(zero(d), `the ${part} changes on a zero clock ${at}`).toBe(true);
++    for (const [part, d] of Object.entries(clocks)) expect(short(d), `the ${part} runs 150 ms or less ${at}`).toBe(true);
+     if (runs) {
+         expect(transforms, `the fill takes no transform on any frame ${at}`).toEqual(["none"]);
+-        expect(runs.length, `the fill's ink holds rest, then the press, then rest, and no value between ${at}`).toBe(3);
+-        expect(runs[1].value, `the press reached the fill's ink ${at}`).not.toBe(runs[0].value);
+-        expect(runs[2].value, `the release returned the fill's ink to rest ${at}`).toBe(runs[0].value);
++        const rest = runs[0].value;
++        const held = runs.reduce((a, b) => (b.value !== rest && b.frames > a.frames ? b : a), runs[0]);
++        const heldAt = runs.indexOf(held);
++        expect(runs.length, `the fill's ink passes through values between ${at}`).toBeGreaterThan(3);
++        expect(held.value, `the press reached the fill's ink and held there ${at}`).not.toBe(rest);
++        expect(heldAt, `the ink fades in before it holds ${at}`).toBeGreaterThan(1);
++        expect(runs.length - 1 - heldAt, `the ink fades out after it holds ${at}`).toBeGreaterThan(1);
++        expect(runs[runs.length - 1].value, `the release returned the fill's ink to rest ${at}`).toBe(rest);
+     }
+ });
+diff --git a/tests/components/a11y/coarse-target.test.ts b/tests/components/a11y/coarse-target.test.ts
+index d2f2857..8519599 100644
+--- a/tests/components/a11y/coarse-target.test.ts
++++ b/tests/components/a11y/coarse-target.test.ts
+@@ -135,7 +135,7 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
+         // A pseudo on the ROOT would sit over the thumb reka captures on; the thumb's own
+         // `::after` is the thumb, so a press on it grabs that thumb. It rides inside the
+         // box, reaching p·(floor − H) back and (1 − p)·(floor − H) on, so no slider runs
+-        // wider than its page.
++        // wider than its page; the value moves it by `translate`, never by an inset.
+         const media = live.match(
+             /@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/,
+         )![1];
+@@ -149,34 +149,42 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
+         }
+     });
+ 
+-    it("each target is the floor wide and centred on its thumb, inside the box", () => {
+-        // back + on = slop, so every target is H + slop = the floor wide; at p = 0 it
+-        // starts at the box's start and at p = 1 it ends at the box's end.
++    it("each target is the floor wide and centred on its thumb, inside the box, moved by translate", () => {
++        // One side at the thumb's edge and the other slop past it, so every target is
++        // H + slop = the floor wide; it moves back by p·slop, so at p = 0 it starts at the
++        // box's start and at p = 1 it ends at the box's end. The value reaches `translate`
++        // alone, so a playing slider lays out no target on a touch screen.
+         const media = live.match(
+             /@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/,
+         )![1];
+         const rule = media.match(/\.glass-slider \.slider-thumb::after\s*\{([^}]*)\}/);
+-        expect(rule![1]).toMatch(
+-            /--slider-end-back:\s*calc\(-1 \* var\(--slider-p, 0\) \* var\(--slider-end-slop\)\)/,
+-        );
+-        expect(rule![1]).toMatch(
+-            /--slider-end-on:\s*calc\(\(var\(--slider-p, 0\) - 1\) \* var\(--slider-end-slop\)\)/,
+-        );
+-        // Every placed side reads one of the two leads, so no target has a width of its own.
++        expect(rule![1]).toMatch(/--slider-end-shift:\s*calc\(var\(--slider-p, 0\) \* var\(--slider-end-slop\)\)/);
++        const placed = [...media.matchAll(/::after\s*\{([^}]*)\}/g)].map(([, body]) => body);
++        for (const body of placed) {
++            // No inset reads the value.
++            expect(body).not.toMatch(/(?:^|;|\s)(?:left|right|top|bottom|inset[\w-]*):[^;]*--slider-p/);
++        }
++        const moved = placed.filter((body) => /translate:/.test(body));
++        expect(moved).toHaveLength(4);
++        for (const body of moved) {
++            expect(body).toMatch(/:\s*0;/);
++            expect(body).toMatch(/:\s*calc\(-1 \* var\(--slider-end-slop\)\);/);
++            expect(body).toMatch(/translate:[^;]*var\(--slider-end-shift\)/);
++        }
+         expect(media).not.toMatch(/(?<![-\w])(inline|block)-size:\s*var\(--slider-target-floor\)/);
+     });
+ 
+     it("the standard thumb is the track's own height — the target is still the TRACK", () => {
+         // The premise the whole exoneration rests on. The scrubber's thumb paints so its
+         // value end shows at min and max: a disc of `--slider-track-height` on both axes,
+-        // which the lane's cut (the same height) keeps inside the track's length, so it
+-        // adds no region a pointer could acquire that the track does not already cover,
+-        // and the operable target is the track (reka binds the slide to the root).
++        // whose travel (the track's length less that height) keeps it inside the track,
++        // so it adds no region a pointer could acquire that the track does not already
++        // cover, and the operable target is the track (reka binds the slide to the root).
+         const thumb = live.match(/\n\.slider-thumb\s*\{([\s\S]*?)\}/);
+         expect(thumb).not.toBeNull();
+         expect(thumb![1]).toMatch(/width:\s*var\(--slider-track-height, 0\.375rem\);/);
+         expect(thumb![1]).toMatch(/height:\s*var\(--slider-track-height, 0\.375rem\);/);
+-        expect(live).toMatch(/--slider-lane-cut:\s*var\(--slider-track-height, 0\.375rem\);/);
++        expect(live).toMatch(/--slider-travel:\s*calc\(100cqi - var\(--slider-track-height, 0\.375rem\)\);/);
+     });
+ });
+ 
+diff --git a/tests/components/labeled-field.contract.test.ts b/tests/components/labeled-field.contract.test.ts
+index b93378b..7709319 100644
+--- a/tests/components/labeled-field.contract.test.ts
++++ b/tests/components/labeled-field.contract.test.ts
+@@ -197,6 +197,24 @@ describe("LabeledField contract", () => {
+         });
+     });
+ 
++    // A boolean the wrapper declares and leaves unset reaches the Slider as `false`, so
++    // the wrapper restates each Slider default that is not `false`.
++    it("gives the slider its own defaults: the expanded view on, no knob on one value", () => {
++        const plain = mount(LabeledSlider, { props: { label: "Level", modelValue: 40 } });
++        const root = plain.get('[data-slot="slider"]');
++        expect(root.attributes("data-expand")).toBe("true");
++        expect(root.attributes("data-thumbless")).toBe("true");
++        expect(plain.find(".slider-knob").exists()).toBe(false);
++        plain.unmount();
++
++        const set = mount(LabeledSlider, {
++            props: { label: "Level", modelValue: 40, expand: false, knob: true },
++        });
++        expect(set.get('[data-slot="slider"]').attributes("data-expand")).toBeUndefined();
++        expect(set.find(".slider-knob").exists()).toBe(true);
++        set.unmount();
++    });
++
+     // The uncontrolled switch field. `modelValue` was declared required and bound
+     // unconditionally onto `<Switch>`; with no own `default` key an ABSENT prop casts to
+     // `false`, so `default-value` never seeds. The type moves to the runtime truth in the
+diff --git a/tests/components/liquid-fill.tint-tween.browser.test.ts b/tests/components/liquid-fill.tint-tween.browser.test.ts
+index bb779f4..dfc57f6 100644
+--- a/tests/components/liquid-fill.tint-tween.browser.test.ts
++++ b/tests/components/liquid-fill.tint-tween.browser.test.ts
+@@ -1,3 +1,8 @@
++// A host's range colour change tweens on the fast clock. The slider's fill now paints
++// `--slider-range-bg` flat and transitions its own `background-color`; the cells below
++// keep the liquid fill's class on the element, and the slider's unlayered rule is the
++// one that paints. The register's own history follows.
++//
+ // A host's range colour reaches the liquid fill through `--liquid-fill-tint`, and a
+ // change to it tweens on the fast clock. The fill's background is a `color-mix()` over
+ // the tint, and the fill transitions only its box-shadow (a `transition: background`
+@@ -23,6 +28,7 @@ const CLOCK = `:root {
+     --duration-fast: 400ms; --duration-normal: 300ms; --ease-standard: linear;
+     --ease-cartoon-punch: linear; --motion-tempo: 1;
+     --spring-press-duration: 200ms; --spring-press: linear;
++    --spring-present-duration: 200ms; --spring-present: linear;
+ }`;
+ 
+ const BODY = `<div class="glass-slider" id="host" style="--slider-range-bg: oklch(0.6 0.2 25)">
+diff --git a/tests/components/slider.touch-target.browser.test.ts b/tests/components/slider.touch-target.browser.test.ts
+index b0a729b..e1ca9e1 100644
+--- a/tests/components/slider.touch-target.browser.test.ts
++++ b/tests/components/slider.touch-target.browser.test.ts
+@@ -4,8 +4,9 @@
+ // floor wide (44 px) and as tall as the box. It reaches `p·slop` before the thumb and
+ // `(1 − p)·slop` after it, so it stays inside the box at either end of the travel,
+ // and it paints nothing. A single thumb has one, and so has each end of a range. A REAL
+-// ENGINE, because the target is a media query and a pseudo-element's box. reka places a
+-// thumb at `p·(W − H)` along the track; the markup mirrors that.
++// ENGINE, because the target is a media query and a pseudo-element's box. The sheet moves
++// a thumb to `p·(W − H)` along the track and its target the `p·slop` back, each by
++// `translate`, so the target's box is read with its own shift.
+ 
+ import { readFileSync } from "node:fs";
+ import { chromium, webkit, type Browser, type Page } from "playwright";
+@@ -60,8 +61,10 @@ async function targets(id: string) {
+         return [...root.querySelectorAll(".slider-thumb")].map((t) => {
+             const b = t.getBoundingClientRect();
+             const a = getComputedStyle(t, "::after");
+-            const left = b.left + parseFloat(a.left);
+-            const right = b.right - parseFloat(a.right);
++            // The target's box, moved along the track by its own `translate`.
++            const shift = a.translate === "none" ? 0 : parseFloat(a.translate);
++            const left = b.left + parseFloat(a.left) + shift;
++            const right = b.right - parseFloat(a.right) + shift;
+             const cy = b.top + b.height / 2;
+             const at = (x: number) =>
+                 document.elementFromPoint(x, cy)?.closest(".slider-thumb") === t;
+diff --git a/tests/components/ui/slider/Slider.loupe.test.ts b/tests/components/ui/slider/Slider.loupe.test.ts
+index 698a132..bdcf53e 100644
+--- a/tests/components/ui/slider/Slider.loupe.test.ts
++++ b/tests/components/ui/slider/Slider.loupe.test.ts
+@@ -1,7 +1,7 @@
+ /**
+- * `loupe` gates the held lens and the frost around the held control. A default Slider
+- * mounts neither on a grasp and keeps its own stacking; with `loupe` set a horizontal
+- * scrubber mounts both, and a vertical one mounts the frost alone.
++ * A held Slider mounts no lens and no frost, with or without `loupe`, and is never
++ * raised over the page by an inline z-index. `loupe` does nothing: the expanded view is
++ * the held view, and its body floats in the top layer.
+  */
+ import { mount } from "@vue/test-utils";
+ import { nextTick } from "vue";
+@@ -28,43 +28,22 @@ afterEach(() => {
+     document.body.innerHTML = "";
+ });
+ 
+-describe("Slider · loupe", () => {
+-    it("a default Slider mounts no lens and no frost on a grasp, and is not raised", async () => {
+-        const { wrapper, root } = await grasp({});
+-        expect(root.getAttribute("data-held")).toBe("true");
+-        expect(count(".glass-loupe")).toBe(0);
+-        expect(count(".glass-focus-veil")).toBe(0);
+-        expect(root.hasAttribute("data-focus-veil")).toBe(false);
+-        expect(root.style.zIndex).toBe("");
+-        expect(root.hasAttribute("loupe")).toBe(false);
+-        wrapper.unmount();
+-    });
+-
+-    it("with loupe a horizontal scrubber mounts the lens and the frost on a grasp", async () => {
+-        const { wrapper, root } = await grasp({ loupe: true });
+-        expect(count(".glass-loupe")).toBe(1);
+-        expect(count(".glass-focus-veil")).toBe(1);
+-        expect(root.getAttribute("data-focus-veil")).toBe("true");
+-        expect(root.style.zIndex).toBe("var(--z-overlay)");
+-        wrapper.unmount();
+-        expect(count(".glass-loupe")).toBe(0);
+-    });
+-
+-    it("closes the lens and the frost once the hold ends and their fades are done", async () => {
+-        const { wrapper } = await grasp({ loupe: true });
+-        expect(count(".glass-focus-veil")).toBe(1);
+-        window.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 1 }));
+-        for (let i = 0; i < 4; i++) await nextTick();
+-        await new Promise((r) => setTimeout(r, 0));
+-        expect(count(".glass-loupe")).toBe(0);
+-        expect(count(".glass-focus-veil")).toBe(0);
+-        wrapper.unmount();
+-    });
+-
+-    it("with loupe a vertical scrubber mounts the frost and no lens", async () => {
+-        const { wrapper } = await grasp({ loupe: true, orientation: "vertical" });
+-        expect(count(".glass-loupe")).toBe(0);
+-        expect(count(".glass-focus-veil")).toBe(1);
+-        wrapper.unmount();
+-    });
++describe("Slider · no lens", () => {
++    for (const [name, props] of [
++        ["by default", {}],
++        ["with loupe", { loupe: true }],
++        ["with loupe, vertical", { loupe: true, orientation: "vertical" }],
++    ] as const) {
++        it(`${name}: a grasp mounts no lens and no frost, and the root is not raised`, async () => {
++            const { wrapper, root } = await grasp(props);
++            expect(root.getAttribute("data-held")).toBe("true");
++            expect(count(".glass-loupe")).toBe(0);
++            expect(count(".glass-focus-veil")).toBe(0);
++            expect(root.hasAttribute("data-focus-veil")).toBe(false);
++            expect(root.style.zIndex).toBe("");
++            expect(root.hasAttribute("loupe")).toBe(false);
++            expect(root.hasAttribute("data-expand")).toBe(true);
++            wrapper.unmount();
++        });
++    }
+ });
+diff --git a/tests/components/ui/slider/expand.test.ts b/tests/components/ui/slider/expand.test.ts
+new file mode 100644
+index 0000000..630292f
+--- /dev/null
++++ b/tests/components/ui/slider/expand.test.ts
+@@ -0,0 +1,115 @@
++// The expanded view is on by default. Its body (the track and the thumbs) is a manual
++// popover, so while the slider is in use it floats in the top layer over the root's box,
++// and the shell, the track's ground, grows round the band there. `expand` false keeps the
++// slider at rest with neither; `loupe` changes nothing. The root's box is the root's in
++// every case.
++import { readFileSync } from "node:fs";
++import { mount } from "@vue/test-utils";
++import { nextTick } from "vue";
++import { afterEach, describe, expect, it } from "vitest";
++import { Slider } from "@glass/components/slider";
++
++const css = readFileSync("src/components/slider/styles.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++
++describe("the expanded view", () => {
++    afterEach(() => {
++        document.body.innerHTML = "";
++    });
++
++    const cases: [string, Record<string, unknown>, boolean][] = [
++        ["by default", {}, true],
++        ["with expand false", { expand: false }, false],
++        ["with the loupe", { loupe: true }, true],
++    ];
++
++    for (const [name, props, on] of cases) {
++        it(`${name}: ${on ? "a floating body and a shell" : "neither"}`, async () => {
++            const wrapper = mount(Slider, {
++                props: { modelValue: [40], "aria-label": "Level", ...props },
++                attachTo: document.body,
++            });
++            await nextTick();
++            const root = wrapper.element as HTMLElement;
++            const body = root.querySelector(".slider-body");
++            expect(body).not.toBeNull();
++            expect(body?.getAttribute("popover") ?? null).toBe(on ? "manual" : null);
++            expect(root.querySelectorAll(".slider-shell")).toHaveLength(on ? 1 : 0);
++            expect(root.hasAttribute("data-expand")).toBe(on);
++            // The track and every thumb are the body's; reka's form input stays the root's.
++            expect(body?.querySelector(".slider-track")).not.toBeNull();
++            expect(body?.querySelectorAll(".slider-thumb")).toHaveLength(1);
++            wrapper.unmount();
++        });
++    }
++
++    it("says the value while held when the site gives valueText, inside the floating body", async () => {
++        const text = (value: number) => `${value}%`;
++        for (const [props, readouts] of [
++            [{ valueText: text }, 1],
++            [{}, 0],
++            [{ valueText: text, expand: false }, 0],
++        ] as const) {
++            const wrapper = mount(Slider, {
++                props: { modelValue: [40], "aria-label": "Level", ...props },
++                attachTo: document.body,
++            });
++            await nextTick();
++            const root = wrapper.element as HTMLElement;
++            const readout = root.querySelectorAll(".slider-body > .slider-readout");
++            expect(readout).toHaveLength(readouts);
++            // The readout's appearance is a third motion on a press: the root says so.
++            expect(root.getAttribute("data-motion-count")).toBe(readouts ? "3" : null);
++            if (readouts) {
++                expect(readout[0].textContent).toBe("40%");
++                expect(readout[0].getAttribute("aria-hidden")).toBe("true");
++            }
++            wrapper.unmount();
++        }
++    });
++
++    it("a resting mouse marks the root, and a finger does not", async () => {
++        const wrapper = mount(Slider, {
++            props: { modelValue: [40], "aria-label": "Level" },
++            attachTo: document.body,
++        });
++        await nextTick();
++        const root = wrapper.element as HTMLElement;
++        root.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "touch" }));
++        await nextTick();
++        expect(root.hasAttribute("data-hover")).toBe(false);
++        root.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
++        await nextTick();
++        expect(root.hasAttribute("data-hover")).toBe(true);
++        root.dispatchEvent(new PointerEvent("pointerleave", { pointerType: "mouse" }));
++        await nextTick();
++        expect(root.hasAttribute("data-hover")).toBe(false);
++        wrapper.unmount();
++    });
++
++    it("grows g/2 under a resting mouse after 120 ms, and g on a press or Tab, on one 200 ms clock", () => {
++        expect(css).toMatch(/\[data-hover\] \{[^}]*--slider-open: calc\(var\(--slider-g\) \/ 2\);[^}]*--slider-grow-delay: 120ms;/);
++        expect(css).toMatch(/:is\(\[data-held\], \[data-pressed\], \[data-focus-key\]\) \{[^}]*--slider-open: var\(--slider-g\);/);
++        expect(css).toMatch(/transition: clip-path var\(--duration-fast\) var\(--ease-out\) var\(--slider-grow-delay\);/);
++        // The floating body takes no pointer, so the page's hit test answers at the root's
++        // box; the margin past the root takes the drag while in use, unless the page has a
++        // layer over the root beside it, and nothing once use ends.
++        expect(css).toMatch(/\.slider-body:popover-open \{[^}]*pointer-events: none;/);
++        expect(css).toMatch(/\.slider-body:popover-open > \.slider-shell::before \{[^}]*clip-path: var\(--slider-reach, inset\(50%\)\);/);
++        expect(css).toMatch(/\[data-hover\]\):not\(\[data-reach-off\]\)\s*\.slider-body:popover-open\s*> \.slider-shell::before \{\s*pointer-events: auto;/);
++    });
++
++    it("anchors its body to its root where the engine anchors, with a name of its own", async () => {
++        expect(css).toMatch(/@supports \(anchor-name: --a\) \{\s*\.slider-body:popover-open:not\(\[data-placed\]\) \{\s*inset: anchor\(top\) auto auto anchor\(left\);/);
++        const a = mount(Slider, { props: { modelValue: [40], "aria-label": "A" }, attachTo: document.body });
++        const b = mount(Slider, { props: { modelValue: [40], "aria-label": "B" }, attachTo: document.body });
++        await nextTick();
++        const names = [a, b].map((w) => (w.element as HTMLElement).style.getPropertyValue("anchor-name"));
++        expect(names[0]).toMatch(/^--glass-slider-\d+$/);
++        expect(names[1]).not.toBe(names[0]);
++        for (const [i, w] of [a, b].entries()) {
++            const body = (w.element as HTMLElement).querySelector<HTMLElement>(".slider-body");
++            expect(body?.style.getPropertyValue("position-anchor")).toBe(names[i]);
++            w.unmount();
++        }
++    });
++});
+diff --git a/tests/components/ui/slider/hover.test.ts b/tests/components/ui/slider/hover.test.ts
+index c8bdf09..e483243 100644
+--- a/tests/components/ui/slider/hover.test.ts
++++ b/tests/components/ui/slider/hover.test.ts
+@@ -29,7 +29,8 @@ function split(css: string): { guarded: string; rest: string } {
+ describe("a slider's hover rules", () => {
+     it("sit under (hover: hover), so a tap leaves no hover look", () => {
+         const { guarded, rest } = split(live);
+-        expect(guarded).toContain(":hover .slider-range");
++        // The fill has no hover look of its own: a resting mouse grows the ground.
++        expect(guarded).not.toContain(":hover .slider-range");
+         expect(guarded).toContain(":hover .slider-thumb");
+         expect(rest).not.toContain(":hover");
+     });
+diff --git a/tests/components/ui/slider/knob.test.ts b/tests/components/ui/slider/knob.test.ts
+new file mode 100644
+index 0000000..8354ca7
+--- /dev/null
++++ b/tests/components/ui/slider/knob.test.ts
+@@ -0,0 +1,42 @@
++// A single value is thumbless by default: the fill's capped end is the grip, and no knob is
++// drawn. A site asks for a knob with `knob`; a range draws one at each end unless it sets
++// `knob` false; the spectrum keeps its ring and draws no knob. The knob is a child of the
++// thumb that takes no pointer, so reka's grab box is the thumb node in every case.
++import { mount } from "@vue/test-utils";
++import { nextTick } from "vue";
++import { afterEach, describe, expect, it } from "vitest";
++import { Slider } from "@glass/components/slider";
++
++const cases: [string, Record<string, unknown>, number, boolean][] = [
++    ["a single value", { modelValue: [40] }, 0, true],
++    ["a single value with `knob`", { modelValue: [40], knob: true }, 1, false],
++    ["a range", { modelValue: [20, 70] }, 2, false],
++    ["a range with `knob` false", { modelValue: [20, 70], knob: false }, 0, true],
++    ["the spectrum", { modelValue: [40], variant: "spectrum" }, 0, false],
++];
++
++describe("the knob", () => {
++    afterEach(() => {
++        document.body.innerHTML = "";
++    });
++
++    for (const [name, props, knobs, thumbless] of cases) {
++        it(`${name}: ${knobs} knob(s), ${thumbless ? "" : "not "}thumbless`, async () => {
++            const wrapper = mount(Slider, {
++                props: { "aria-label": "Level", ...props },
++                attachTo: document.body,
++            });
++            await nextTick();
++            const root = wrapper.element as HTMLElement;
++            expect(root.querySelectorAll(".slider-knob")).toHaveLength(knobs);
++            expect(root.hasAttribute("data-thumbless")).toBe(thumbless);
++            // A knob's growth is a third motion on a press: the root says so.
++            expect(root.getAttribute("data-motion-count")).toBe(knobs ? "3" : null);
++            for (const knob of root.querySelectorAll(".slider-knob")) {
++                expect(knob.parentElement?.classList.contains("slider-thumb")).toBe(true);
++                expect(knob.getAttribute("aria-hidden")).toBe("true");
++            }
++            wrapper.unmount();
++        });
++    }
++});
+diff --git a/tests/components/ui/slider/press-ink.test.ts b/tests/components/ui/slider/press-ink.test.ts
+index 5349766..285df5c 100644
+--- a/tests/components/ui/slider/press-ink.test.ts
++++ b/tests/components/ui/slider/press-ink.test.ts
+@@ -1,7 +1,8 @@
+ // A held slider shows the hand in its ink, never in its shape. While held, the fill and the
+-// thumb each take the press plate of a Dialog's close button, `--fill-selected` of the page's
+-// ink laid over them on a `::before`, eased in and out on the press clock. The thumb's own
+-// background stays as the site set it; its plate is masked by the thumb's colour, so a thumb
++// knob each take a press plate of their own ink moved toward the middle of the lightness
++// scale (`--fill-selected` times 2.5 of the way), laid over them on a `::before`, eased in
++// and out on the press clock, so a dark fill lightens and a light one darkens. The knob's own
++// background stays as the site set it; its plate is masked by the knob's colour, so a knob
+ // painted in the fill's colour stays one with the fill. The plates ride `data-held`, which a
+ // mouse's main button sets at the press and a finger once its slide starts, and which a
+ // disabled slider never takes; `:active` also matches a disabled press and a finger that has
+@@ -21,16 +22,23 @@ const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]
+     body: body.trim(),
+ }));
+ const SCRUBBER = '.glass-slider:not([data-variant="spectrum"])';
+-const PLATES = `${SCRUBBER} :is(.slider-range, .slider-thumb)::before`;
+-const HELD = '.glass-slider[data-held]:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before';
+-const PRESS_CLOCK = "var(--spring-press-duration) var(--spring-press)";
++const PLATES = `${SCRUBBER} :is(.slider-range, .slider-knob)::before`;
++const HELD_FILL = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-range::before';
++const HELD_KNOB = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-knob::before';
++const PRESS_CLOCK = "--slider-press-clock: var(--spring-press-duration) var(--spring-press)";
+ const bodyOf = (part: string) => rules.filter((r) => r.parts.includes(part)).map((r) => r.body).join(" ");
+ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+ 
+ describe("a held slider's ink", () => {
+-    it("lays the press plate, the page's ink at --fill-selected, over the fill and the thumb", () => {
+-        expect(bodyOf(HELD)).toMatch(
+-            /background-color: color-mix\( ?in oklab, var\(--foreground\) calc\(var\(--fill-selected\) \* 100%\), transparent ?\)/,
++    it("lays a press plate of the fill's own ink, moved toward the middle, over the fill and the thumb", () => {
++        expect(bodyOf(SCRUBBER)).toContain("--slider-press-shift: calc(var(--fill-selected) * 2.5)");
++        expect(bodyOf(HELD_FILL)).toMatch(
++            /background-color: oklch\( ?from var\(--slider-fill\) calc\(l \+ \(0\.5 - l\) \* var\(--slider-press-shift\)\) c h ?\)/,
++        );
++        // A knob a site paints takes the same step from its own colour, so a knob in the
++        // fill's colour stays one with the fill.
++        expect(bodyOf(HELD_KNOB)).toMatch(
++            /background-color: oklch\( ?from var\(--slider-thumb-bg, var\(--slider-fill\)\) calc\(l \+ \(0\.5 - l\) \* var\(--slider-press-shift\)\) c h ?\)/,
+         );
+         expect(bodyOf(PLATES)).toMatch(/content: ""; position: absolute; inset: 0; border-radius: inherit;/);
+         // The fill's plate is masked whole, as the thumb's is masked by its colour, so the
+@@ -46,25 +54,33 @@ describe("a held slider's ink", () => {
+         for (const r of painters) for (const part of r.parts) expect(part).not.toContain(":active");
+     });
+ 
+-    it("eases in and out on the press clock, and on a zero clock under reduced motion", () => {
+-        expect(bodyOf(PLATES)).toContain(`transition: background-color ${PRESS_CLOCK}`);
+-        const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+-        expect(reduced).toMatch(new RegExp(`${esc(PLATES)}[^{]*\\{ ?transition-duration: 0s`));
++    it("eases in and out on the press clock, and fades on the short clock under reduced motion", () => {
++        expect(bodyOf(PLATES)).toContain("transition: background-color var(--slider-press-clock)");
++        expect(css).toContain(PRESS_CLOCK);
++        const reduced = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
++        const SHORT = "--slider-press-clock: var(--duration-instant) var(--ease-standard)";
++        expect(reduced).toContain(SHORT);
++        expect(bodyOf('.glass-slider:is([data-motion="reduced"], [data-motion="off"])')).toContain(SHORT);
++        expect(reduced).not.toContain("transition-duration: 0s");
+     });
+ 
+-    it("keeps its shape: no rule on the fill moves it", () => {
++    it("keeps its shape: no state rule moves the fill, and its place comes from the value alone", () => {
+         for (const r of rules) {
+             if (!r.parts.some((part) => /\.slider-range(?:::before)?$/.test(part))) continue;
+-            expect(r.body).not.toMatch(/(?:^|;) ?(?:transform|scale|translate|rotate) ?:/);
++            const state = r.parts.some((part) => /\[data-held\]|:active|:hover|:focus/.test(part));
++            if (state) expect(r.body).not.toMatch(/(?:^|;) ?(?:transform|scale|translate|rotate) ?:/);
++            expect(r.body).not.toMatch(/(?:^|;) ?(?:transform|scale|rotate) ?:/);
++            const moved = r.body.match(/(?:^|;) ?translate ?:([^;]*)/);
++            if (moved) expect(r.body).toMatch(/--slider-shift: calc\( ?var\(--slider-sign\)/);
+         }
+     });
+ 
+-    it("leaves the thumb's own background as the site set it, and masks its plate by that colour", () => {
++    it("leaves the knob's own background as the site set it, and masks its plate by that colour", () => {
+         for (const r of rules)
+-            if (r.parts.some((part) => part.endsWith(".slider-thumb") && part.includes("[data-held]")))
++            if (r.parts.some((part) => /\.slider-(?:thumb|knob)$/.test(part) && part.includes("[data-held]")))
+                 expect(r.body).not.toMatch(/background/);
+-        expect(css).not.toMatch(/\.slider-thumb \{[^}]*background-image/);
+-        expect(bodyOf(`${SCRUBBER} .slider-thumb::before`)).toMatch(
++        expect(css).not.toMatch(/\.slider-(?:thumb|knob) \{[^}]*background-image/);
++        expect(bodyOf(`${SCRUBBER} .slider-knob::before`)).toMatch(
+             /mask-image: linear-gradient\( ?var\(--slider-thumb-bg, transparent\), var\(--slider-thumb-bg, transparent\) ?\)/,
+         );
+     });
+diff --git a/tests/components/ui/slider/travel.test.ts b/tests/components/ui/slider/travel.test.ts
+new file mode 100644
+index 0000000..22549d9
+--- /dev/null
++++ b/tests/components/ui/slider/travel.test.ts
+@@ -0,0 +1,62 @@
++// A step travels. A key step marks the root for the one value change it makes, and every
++// part a value moves rides `translate` on the step's clock and curve: the present spring,
++// and under Reduce Motion (the system's or `motion`'s) the short clock on an ease-out, so
++// nothing a step changes lands in one frame. A value written from outside rides no clock.
++import { readFileSync } from "node:fs";
++import { mount } from "@vue/test-utils";
++import { nextTick } from "vue";
++import { afterEach, describe, expect, it } from "vitest";
++import { Slider } from "@glass/components/slider";
++
++const css = readFileSync("src/components/slider/styles.css", "utf8")
++    .replace(/\/\*[\s\S]*?\*\//g, "")
++    .replace(/\s+/g, " ");
++const RIDE = "translate var(--slider-step-duration) var(--slider-step-curve)";
++
++describe("a step's travel", () => {
++    afterEach(() => {
++        document.body.innerHTML = "";
++    });
++
++    it("rides one clock and one curve on the lane, the fill, the thumb and the readout", () => {
++        expect(css.split(RIDE).length - 1).toBeGreaterThanOrEqual(5);
++        expect(css).not.toContain("var(--slider-step-duration) var(--spring-present)");
++        expect(css).toContain(".glass-slider[data-travel] { --slider-step-duration: var(--spring-present-duration); }");
++    });
++
++    it("tweens on the short clock under Reduce Motion, by the system or by motion", () => {
++        const reduced = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
++        for (const short of [
++            "--slider-step-curve: var(--ease-out);",
++            "--slider-fade: var(--duration-instant);",
++            ".glass-slider[data-travel] { --slider-step-duration: var(--duration-instant); }",
++        ]) {
++            expect(reduced).toContain(short);
++        }
++        expect(css).toContain(
++            '.glass-slider[data-travel]:is([data-motion="reduced"], [data-motion="off"]) { --slider-step-duration: var(--duration-instant); }',
++        );
++        expect(reduced).not.toContain("transition-duration: 0s");
++    });
++
++    it("fades every colour it changes on one clock the reduced form shortens", () => {
++        expect(css).toContain("--slider-fade: var(--duration-fast);");
++        expect(css.split("var(--slider-fade) var(--ease-standard)").length - 1).toBe(4);
++        expect(css).not.toMatch(/(?:color|box-shadow) var\(--duration-fast\)/);
++    });
++
++    it("marks the root for a key step and not for a value written from outside", async () => {
++        const wrapper = mount(Slider, {
++            props: { modelValue: [40], "aria-label": "Level" },
++            attachTo: document.body,
++        });
++        await nextTick();
++        const root = wrapper.element as HTMLElement;
++        await wrapper.setProps({ modelValue: [60] });
++        expect(root.hasAttribute("data-travel")).toBe(false);
++        const thumb = root.querySelector<HTMLElement>(".slider-thumb")!;
++        thumb.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
++        expect(root.hasAttribute("data-travel")).toBe(true);
++        wrapper.unmount();
++    });
++});
+diff --git a/tests/styles/focus-veil.test.ts b/tests/styles/focus-veil.test.ts
+index 6350cd0..d5b3950 100644
+--- a/tests/styles/focus-veil.test.ts
++++ b/tests/styles/focus-veil.test.ts
+@@ -14,9 +14,8 @@
+ // WHAT THE APPLIED ARM CAN AND CANNOT SEE. Its source scan reads the class STRING out of
+ // each consumer, so it proves composition-in-source and nothing more: a consumer that
+ // keeps the class on an element it never renders (`v-if="false"`) still reads as composed.
+-// The render-level detectors are named, not restated here — the Slider's own mounted arm
+-// below (which mounts, grasps, and requires the plate in the document), and, for the
+-// Dialog, `tests/components/dialog/ModalOverlay.test.ts`, whose three veil clauses mount
++// The render-level detector is named, not restated here: for the Dialog,
++// `tests/components/dialog/ModalOverlay.test.ts`, whose three veil clauses mount
+ // the scrim and require the class present for the centred plate and ABSENT by default
+ // (`tests/components/sheet/sheet-graded-edge.test.ts` holds the side-sheet half — the
+ // veil's core is fixed at the viewport centre, so it is a geometry the caller selects,
+@@ -41,12 +40,8 @@
+ 
+ import { existsSync, readFileSync } from "node:fs";
+ import { join } from "node:path";
+-import { mount } from "@vue/test-utils";
+-import { nextTick } from "vue";
+ import { describe, expect, it } from "vitest";
+ 
+-import { Slider } from "@glass/components/slider";
+-
+ const read = (rel: string): string => readFileSync(join(process.cwd(), rel), "utf8");
+ const stripComments = (css: string): string => css.replace(/\/\*[\s\S]*?\*\//g, "");
+ 
+@@ -64,16 +59,13 @@ const darkArm = stripComments(read("src/styles/tokens/dark-arm.css"));
+ const propertyRegs = stripComments(read("src/styles/tokens/property-regs.css"));
+ const glassCascade = stripComments(read("src/styles/glass.css"));
+ 
+-// The named consumers landing in THIS cut. §5 names four; the other two are owned by
+-// other rows' files (popover/menu → #89 W-OVERLAY, select/combobox → #81 W-PICKER,
+-// dock → #47 GF-DOCK), and one owner per file per cut is the standing law. §5's own
+-// floor is "≥2 required", which these two meet.
++// The named consumer. The modal scrim is the one composer left: the held Slider stopped
++// mounting the veil when its expanded view became the held view, so the register's
++// second composer, or its removal, is the veil register's own question.
+ const consumers: readonly [string, string][] = [
+-    // W-DIALOG made this one UNCONDITIONAL: the opt-in knob that used to gate it is
+-    // deleted, and a centred modal IS the definitional focus event — it sits at the
+-    // veil's own 50% rest, so the overlay composes the class and writes no centre.
++    // A centred modal IS the definitional focus event: it sits at the veil's own 50%
++    // rest, so the overlay composes the class and writes no centre.
+     ["src/components/dialog/ModalOverlay.vue", "the modal scrim's focus veil"],
+-    ["src/components/slider/Slider.vue", "the engaged Slider (F49/F50)"],
+ ];
+ 
+ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the focus-veil primitive exists", () => {
+@@ -185,11 +177,8 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — applied at its named consumers",
+         expect(read(path)).toContain("glass-focus-veil");
+     });
+ 
+-    it("the shared class has at least the two composers §5 requires", () => {
+-        const composers = consumers.filter(([path]) =>
+-            read(path).includes("glass-focus-veil"),
+-        );
+-        expect(composers.length).toBeGreaterThanOrEqual(2);
++    it("the held Slider no longer composes the veil", () => {
++        expect(read("src/components/slider/Slider.vue")).not.toContain("glass-focus-veil");
+     });
+ 
+     it("the Dialog BINDS the shared class instead of re-spelling the recipe", () => {
+@@ -207,89 +196,6 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — applied at its named consumers",
+         expect(overlay).not.toContain("--glass-halo-");
+         expect(overlay).not.toContain("mask-composite");
+     });
+-
+-    // THE RENDER-LEVEL DETECTOR. It mounts a real Slider, grasps it, and reads the
+-    // DOM — so it reds on a dead binding (a `v-if` that never opens), on a veil left
+-    // nested in the host's own subtree (where a `backdrop-filter` ancestor would
+-    // collapse the fixed plate to that ancestor's box), and on a raise that a host
+-    // rule can tie away. A source scan can see none of the three.
+-    it("the engaged Slider mounts the plate to <body> and clears it inline", async () => {
+-        const wrapper = mount(Slider, {
+-            props: { modelValue: [40], loupe: true, "aria-label": "Grasp" },
+-            attachTo: document.body,
+-            global: { stubs: { teleport: false } },
+-        });
+-        const root = wrapper.element as HTMLElement;
+-
+-        // At rest: no full-viewport backdrop sample anywhere, no raise on the host.
+-        expect(document.querySelectorAll(".glass-focus-veil")).toHaveLength(0);
+-        expect(root.style.zIndex).toBe("");
+-
+-        root.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+-        await nextTick();
+-        await nextTick();
+-
+-        const veil = document.querySelector<HTMLElement>(".glass-focus-veil");
+-        expect(veil, "the engaged Slider renders no focus veil").not.toBeNull();
+-        // PORTALLED, not nested — the plate is a body child and NOT inside the host.
+-        expect(veil!.parentElement).toBe(document.body);
+-        expect(root.contains(veil!)).toBe(false);
+-        expect(veil!.getAttribute("data-engaged")).toBe("true");
+-        // The centre is written from the host's own rect on the mount tick.
+-        expect(veil!.style.getPropertyValue("--veil-x")).not.toBe("");
+-        expect(veil!.style.getPropertyValue("--veil-y")).not.toBe("");
+-        // The raise is INLINE, so no host rule can tie it out of effect.
+-        expect(root.style.zIndex).toBe("var(--z-overlay)");
+-        expect(root.getAttribute("data-focus-veil")).toBe("true");
+-
+-        wrapper.unmount();
+-        expect(document.querySelectorAll(".glass-focus-veil")).toHaveLength(0);
+-    });
+-
+-    it("re-takes the centre when the page scrolls under a live grasp", async () => {
+-        const wrapper = mount(Slider, {
+-            props: { modelValue: [40], loupe: true, "aria-label": "Grasp" },
+-            attachTo: document.body,
+-            global: { stubs: { teleport: false } },
+-        });
+-        const root = wrapper.element as HTMLElement;
+-        // The rect is viewport-space, and the test environment paints nothing, so the
+-        // host's own rect is the thing to drive: the control holds still on the page
+-        // while the page moves under it.
+-        let top = 200;
+-        root.getBoundingClientRect = (() => ({
+-            x: 100,
+-            y: top,
+-            left: 100,
+-            top,
+-            right: 300,
+-            bottom: top + 20,
+-            width: 200,
+-            height: 20,
+-            toJSON: () => ({}),
+-        })) as HTMLElement["getBoundingClientRect"];
+-
+-        root.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+-        await nextTick();
+-        await nextTick();
+-
+-        const veil = document.querySelector<HTMLElement>(".glass-focus-veil")!;
+-        const atGrasp = veil.style.getPropertyValue("--veil-y");
+-        expect(atGrasp).not.toBe("");
+-
+-        top = -184;
+-        window.dispatchEvent(new Event("scroll"));
+-        expect(
+-            veil.style.getPropertyValue("--veil-y"),
+-            "the pool stranded at the grasp position after a scroll",
+-        ).not.toBe(atGrasp);
+-
+-        // The listener lives exactly as long as the grasp — nothing left on `window`.
+-        wrapper.unmount();
+-        top = 900;
+-        window.dispatchEvent(new Event("scroll"));
+-        expect(document.querySelectorAll(".glass-focus-veil")).toHaveLength(0);
+-    });
+ });
+ 
+ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — mutation bites", () => {
+diff --git a/tests/styles/slider-thumb-bg.test.ts b/tests/styles/slider-thumb-bg.test.ts
+index 2c988b9..bc8c073 100644
+--- a/tests/styles/slider-thumb-bg.test.ts
++++ b/tests/styles/slider-thumb-bg.test.ts
+@@ -1,7 +1,9 @@
+-// The scrubber thumb's colour hook. The base `.slider-thumb` rule paints
+-// `var(--slider-thumb-bg, var(--foreground))`, so a site recolours the thumb by token as
+-// it recolours the fill with `--slider-range-bg`, and with the token unset the paint is
+-// the page's ink. The forced-colors block keeps its own system colours.
++// The knob's colour hook. A scrubber's thumb node paints nothing (a single value is
++// thumbless by default); where a knob is drawn, `.slider-knob` paints
++// `var(--slider-thumb-bg, var(--background))`, so a site recolours the knob by token as it
++// recolours the fill with `--slider-range-bg`, and with the token unset the paint is the
++// page's colour, which reads on the accent fill. The forced-colors block keeps its own
++// system colours.
+ 
+ import { readFileSync } from "node:fs";
+ import { join } from "node:path";
+@@ -19,18 +21,18 @@ const body = (selector: string): string => {
+ };
+ 
+ describe("slider thumb colour token", () => {
+-    it("the base thumb reads --slider-thumb-bg over --foreground", () => {
+-        expect(body(".slider-thumb")).toMatch(/background:\s*var\(--slider-thumb-bg,\s*var\(--foreground\)\);/);
++    it("the thumb node paints nothing, and the knob reads --slider-thumb-bg over --background", () => {
++        expect(body(".slider-thumb")).toMatch(/background:\s*none;/);
++        expect(body(".slider-knob")).toMatch(/background:\s*var\(--slider-thumb-bg,\s*var\(--background\)\);/);
++        expect(body(".slider-knob")).toMatch(/pointer-events:\s*none;/);
+     });
+ 
+     it("no other thumb rule paints a bare --card", () => {
+         expect(css).not.toMatch(/background:\s*var\(--card\)\s*;/);
+     });
+ 
+-    it("forced colours still paint the scrubber thumb Canvas", () => {
++    it("forced colours still paint the knob Canvas", () => {
+         const forced = css.slice(css.indexOf("@media (forced-colors: active)"));
+-        expect(forced).toMatch(
+-            /\.glass-slider:not\(\[data-variant="spectrum"\]\) \.slider-thumb \{[^}]*background: Canvas;/,
+-        );
++        expect(forced).toMatch(/\.slider-knob \{[^}]*background: Canvas;/);
+     });
+ });
+diff --git a/tests/styles/typed-track-seam.test.ts b/tests/styles/typed-track-seam.test.ts
+index b39b65c..5fa657e 100644
+--- a/tests/styles/typed-track-seam.test.ts
++++ b/tests/styles/typed-track-seam.test.ts
+@@ -103,11 +103,15 @@ describe("W4 typed-seam — the two typed public inputs, split by grammar (§3.2
+         // The slider's paint left the SFC for THE ONE SLIDER LANE; the seam it reads is
+         // the same one, in the file that now authors every slider pixel.
+         const vue = src("components/slider/styles.css");
++        // The track and the grown ground read one name, `--slider-ground`, which takes
++        // the site's seam first: the scrubber's default is its own ink, the spectrum's
++        // `--secondary`.
++        expect(vue).toMatch(/background:\s*var\(--slider-ground\)/);
+         expect(vue).toMatch(
+-            /background:\s*var\(--glass-slider-track-background,\s*var\(--muted-medium\)\)/,
++            /--slider-ground:\s*var\(--glass-slider-track-background,\s*var\(--slider-track-ink\)\)/,
+         );
+         expect(vue).toMatch(
+-            /background:\s*var\(--glass-slider-track-background,\s*var\(--secondary\)\)/,
++            /--slider-ground:\s*var\(--glass-slider-track-background,\s*var\(--secondary\)\)/,
+         );
+         expect(vue).not.toMatch(/--glass-progress-track-background/);
+     });

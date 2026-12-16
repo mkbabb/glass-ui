@@ -1,0 +1,25 @@
+<!doctype html><html><head><style>
+html,body{margin:0}
+.wrap{padding:40px}
+.scroller{overflow:auto;height:200px;width:320px;border:1px solid #888}
+.root{position:relative;height:20px;margin:60px 20px;background:#ddd;padding:0 24px}
+.body{position:relative;display:block;height:20px;background:rgb(200,30,30)}
+.body:popover-open{position:fixed;margin:0;padding:0;border:0;inset:auto;
+  left:calc(anchor(left) + var(--l,0px));top:calc(anchor(top) + var(--t,0px));
+  width:calc(anchor-size(width) - var(--l,0px) - var(--r,0px));height:anchor-size(height);overflow:visible;background:rgb(30,30,200)}
+.tr{transform:translateX(30px) scale(1)}
+.card{contain:paint;overflow:hidden;width:300px}
+.masked{mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);}
+.mtest{mask-image:linear-gradient(to right,#000 50%,transparent);mask-clip:no-clip}
+</style></head><body><div class="wrap">
+<div class="scroller" id="sc"><div style="height:80px"></div><div class="root" id="r1"><span class="body" id="b1" popover="manual"></span></div><div style="height:600px"></div></div>
+<div class="tr"><div class="root" id="r2"><span class="body" id="b2" popover="manual"></span></div></div>
+<div class="card"><div class="root" id="r3"><span class="body" id="b3" popover="manual"></span></div></div>
+<div id="host"></div>
+</div>
+<script>
+for (const i of [1,2,3]) { document.getElementById('r'+i).style.setProperty('anchor-name','--a'+i); document.getElementById('b'+i).style.setProperty('position-anchor','--a'+i); }
+const host=document.getElementById('host'); const sr=host.attachShadow({mode:'open'});
+sr.innerHTML=`<style>.root{position:relative;height:20px;margin:20px;background:#ddd;width:200px}.body:popover-open{position:fixed;margin:0;inset:auto;left:anchor(left);top:anchor(top);width:anchor-size(width);height:anchor-size(height);background:blue}</style><div class=root id=r4 style="anchor-name:--a4"><span class=body id=b4 popover=manual style="position-anchor:--a4"></span></div>`;
+document.body.dataset.ready=1;
+</script></body></html>

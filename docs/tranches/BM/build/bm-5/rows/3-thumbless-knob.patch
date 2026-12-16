@@ -1,0 +1,342 @@
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 3cc05af..c0f8a53 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -32,6 +32,7 @@ const props = withDefaults(defineProps<SliderProps>(), {
+     size: "md",
+     invalid: false,
+     loupe: false,
++    knob: undefined,
+ });
+ const emits = defineEmits<{
+     "update:modelValue": [value: number[] | undefined];
+@@ -60,6 +61,7 @@ const delegatedProps = computed(() => {
+         modelValue: ________,
+         defaultValue: _________,
+         loupe: __________,
++        knob: ___________,
+         ...delegated
+     } = props;
+     // The containment law: reka's `contain` alignment clamps the thumb's value-follow
+@@ -884,6 +886,9 @@ function onTravelEnd(event: TransitionEvent): void {
+    composed by reference, so the visible label stays the one source; one named by
+    `aria-label` is composed as a string. A single thumb takes the group's name as given. */
+ const isRange = computed(() => own.value.length > 1);
++/** A knob at the fill's end: on each end of a range, and on a single value when the
++ *  site asks for one. The spectrum's ring is its own mark. */
++const knobbed = computed(() => v.value !== "spectrum" && (props.knob ?? isRange.value));
+ const endId = useId();
+ function thumbLabel(index: number): string | undefined {
+     const label = attrs["aria-label"] as string | undefined;
+@@ -933,6 +938,7 @@ try {
+         :class="props.class"
+         :data-variant="v"
+         :data-range="isRange || undefined"
++        :data-thumbless="(v !== 'spectrum' && !knobbed) || undefined"
+         :data-size="s"
+         :data-invalid="props.invalid || undefined"
+         :data-held="isHeld || undefined"
+@@ -1041,6 +1047,8 @@ try {
+             :aria-valuetext="props.valueText?.(value as number, key) ?? undefined"
+             :style="{ '--slider-p': fractionOf(value as number) }"
+             class="slider-thumb"
+-        />
++        >
++            <span v-if="knobbed" class="slider-knob" aria-hidden="true" />
++        </SliderThumb>
+     </SliderRoot>
+ </template>
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index a3b2562..ff1645e 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -344,25 +344,19 @@
+         background-color var(--duration-fast) var(--ease-standard);
+ }
+ 
+-/* THE INTEGRATED THUMB. The scrubber is ONE continuous glass segment and its handle is
+-   the fill's leading end: a disc of the band's height on both axes, concentric with the
+-   fill's end cap and, at 0 and at 100, with the track's end, centred on the cross axis
+-   by the root's own `align-items: center`. It is the same object at
+-   min, mid and max, so the value's end is visible at both extremes. It paints the page's
+-   ink, `--foreground`, over `--shadow-sm`: a disc of the band's height covers the fill
+-   whole at the minimum, so the thumb itself is the value's mark there, and the ink is
+-   the one tone that stands apart from the light fill and the track in light and from
+-   the quiet fill and the track in dark. A site recolours it with `--slider-thumb-bg`, as
+-   it recolours the fill with `--slider-range-bg`. Keyboard
+-   focus does not ring it — it ribbons the TRACK, below. The thumb is always painted:
+-   without it, both extremes lose the handle. */
++/* THE THUMB IS THE GRAB BOX, AND THE FILL'S END IS THE GRIP. reka's thumb node is a box
++   of the band's height on both axes, concentric with the fill's end cap and, at 0 and at
++   100, with the track's end, centred on the cross axis by the root's own
++   `align-items: center`. On a slider with a fill it paints nothing: a single value is
++   thumbless by default, so the fill's capped end is what the hand takes, at the minimum
++   one disc of the band's height. Keyboard focus does not ring it: it rings the TRACK,
++   below. */
+ .slider-thumb {
+     display: block;
+     width: var(--slider-track-height, 0.375rem);
+     height: var(--slider-track-height, 0.375rem);
+     border: none;
+-    background: var(--slider-thumb-bg, var(--foreground));
+-    box-shadow: var(--shadow-sm);
++    background: none;
+     /* A step's travel rides the present spring; the ring a hover or a hold draws on the
+        thumb tweens on the fast clock. */
+     transition:
+@@ -371,6 +365,21 @@
+         outline-color var(--duration-instant) var(--ease-standard);
+ }
+ 
++/* THE KNOB. A range draws one at each end, and a single value draws one when its site
++   sets `knob` (Slider.vue). It is a child of the thumb that takes no pointer, so a press
++   on it is the thumb's and reka's grab box never changes. It paints the page's colour,
++   `--background`, over `--shadow-sm`: the fill is the accent, so the page's colour reads
++   on it in both themes. A site recolours it with `--slider-thumb-bg`, as it recolours
++   the fill with `--slider-range-bg`. */
++.slider-knob {
++    position: absolute;
++    inset: 0;
++    border-radius: inherit;
++    background: var(--slider-thumb-bg, var(--background));
++    box-shadow: var(--shadow-sm);
++    pointer-events: none;
++}
++
+ /* THE THUMB IS HELD AT THE TRAVEL'S START and moves by `translate` (above). reka places
+    it at `p%` of the root plus an offset from its own measured size, read after the first
+    paint, so a thumb left to reka moved on its second frame and wrote layout on every
+@@ -440,16 +449,15 @@
+    on a `::before` and eased on the press clock both ways: a dark fill (the accent in
+    light) lightens and a light one darkens, so the press shows on any fill a site gives,
+    in that fill's own hue. The shift is `--fill-selected` times 2.5 of the way to the
+-   middle. The two plates move as one, so a thumb a site paints in the fill's colour
+-   stays the fill's end on every frame, and the thumb's own background is never touched.
+-   A thumb takes its plate where it paints its colour (the mask): glass's own thumb
+-   names none, and a translucent thumb takes a share, since the fill's plate shows
+-   through it. The fill's plate is masked whole, so both plates blend by the same path to
++   middle. The two plates move as one, so a knob a site paints in the fill's colour
++   stays the fill's end on every frame, and the knob's own background is never touched.
++   A knob takes its plate where it paints its colour (the mask): glass's own knob names
++   none, and a translucent knob takes a share, since the fill's plate shows through it. The fill's plate is masked whole, so both plates blend by the same path to
+    the last bit. The plates follow `data-held`, which a mouse's main button sets at the
+    press and a finger once its slide starts, and which a disabled slider never takes.
+    Under forced colours the system colours stand, with no plate. */
+ @media not (forced-colors: active) {
+-    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before {
++    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-knob)::before {
+         content: "";
+         position: absolute;
+         inset: 0;
+@@ -458,7 +466,7 @@
+         transition: background-color var(--spring-press-duration) var(--spring-press);
+     }
+ 
+-    .glass-slider:not([data-variant="spectrum"]) .slider-thumb::before {
++    .glass-slider:not([data-variant="spectrum"]) .slider-knob::before {
+         mask-image: linear-gradient(
+             var(--slider-thumb-bg, transparent),
+             var(--slider-thumb-bg, transparent)
+@@ -475,7 +483,7 @@
+         );
+     }
+ 
+-    .glass-slider[data-held]:not([data-variant="spectrum"]) .slider-thumb::before {
++    .glass-slider[data-held]:not([data-variant="spectrum"]) .slider-knob::before {
+         background-color: oklch(
+             from var(--slider-thumb-bg, var(--slider-fill))
+                 calc(l + (0.5 - l) * var(--slider-press-shift)) c h
+@@ -567,7 +575,7 @@
+     .slider-range {
+         background: Highlight;
+     }
+-    .glass-slider:not([data-variant="spectrum"]) .slider-thumb {
++    .slider-knob {
+         forced-color-adjust: none;
+         background: Canvas;
+         border: 1px solid CanvasText;
+@@ -735,7 +743,7 @@
+     .slider-thumb,
+     .slider-lane,
+     .glass-slider:not([data-variant="spectrum"]) .slider-range,
+-    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before,
++    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-knob)::before,
+     .glass-loupe,
+     .glass-loupe:not([data-engaged]),
+     .glass-loupe-clone {
+diff --git a/src/components/slider/types.ts b/src/components/slider/types.ts
+index 961ff75..bd4d4f1 100644
+--- a/src/components/slider/types.ts
++++ b/src/components/slider/types.ts
+@@ -3,9 +3,9 @@ import type { Motion, Orientation } from "../_shared/axes";
+ import type { Direction, FormFieldProps } from "../_shared/primitive";
+ 
+ /**
+- * `scrubber` is the continuous-cylinder recipe — one glass segment with a disc thumb
+- * inscribed in its leading end, never narrower than that disc. `spectrum` is the gradient colour-picker
+- * recipe with a visible slim squircle handle.
++ * `scrubber` is a track with a fill whose capped end is the grip, one disc of the band's
++ * height at the minimum (a knob at the end when `knob` is set, and on each end of a range).
++ * `spectrum` is the gradient colour-picker recipe, whose ring marks the value on the ramp.
+  */
+ export type SliderVariant = "scrubber" | "spectrum";
+ export type SliderSize = "sm" | "md" | "lg";
+@@ -33,6 +33,12 @@ export interface SliderProps extends FormFieldProps {
+      * the raw number. Authored per thumb onto `aria-valuetext`; reka mints none.
+      */
+     valueText?: (value: number, index: number) => string;
++    /**
++     * Draw a knob at the fill's end. A single value is thumbless by default (the fill's
++     * capped end is the grip), and a range draws a knob at each end unless this is
++     * `false`. The spectrum always shows its ring.
++     */
++    knob?: boolean;
+     /**
+      * Raise the magnifying lens over a horizontal scrubber while it is held, and frost
+      * the page around the held control. Off by default: without it a grasp changes
+diff --git a/tests/components/ui/slider/knob.test.ts b/tests/components/ui/slider/knob.test.ts
+new file mode 100644
+index 0000000..25bbe26
+--- /dev/null
++++ b/tests/components/ui/slider/knob.test.ts
+@@ -0,0 +1,40 @@
++// A single value is thumbless by default: the fill's capped end is the grip, and no knob is
++// drawn. A site asks for a knob with `knob`; a range draws one at each end unless it sets
++// `knob` false; the spectrum keeps its ring and draws no knob. The knob is a child of the
++// thumb that takes no pointer, so reka's grab box is the thumb node in every case.
++import { mount } from "@vue/test-utils";
++import { nextTick } from "vue";
++import { afterEach, describe, expect, it } from "vitest";
++import { Slider } from "@glass/components/slider";
++
++const cases: [string, Record<string, unknown>, number, boolean][] = [
++    ["a single value", { modelValue: [40] }, 0, true],
++    ["a single value with `knob`", { modelValue: [40], knob: true }, 1, false],
++    ["a range", { modelValue: [20, 70] }, 2, false],
++    ["a range with `knob` false", { modelValue: [20, 70], knob: false }, 0, true],
++    ["the spectrum", { modelValue: [40], variant: "spectrum" }, 0, false],
++];
++
++describe("the knob", () => {
++    afterEach(() => {
++        document.body.innerHTML = "";
++    });
++
++    for (const [name, props, knobs, thumbless] of cases) {
++        it(`${name}: ${knobs} knob(s), ${thumbless ? "" : "not "}thumbless`, async () => {
++            const wrapper = mount(Slider, {
++                props: { "aria-label": "Level", ...props },
++                attachTo: document.body,
++            });
++            await nextTick();
++            const root = wrapper.element as HTMLElement;
++            expect(root.querySelectorAll(".slider-knob")).toHaveLength(knobs);
++            expect(root.hasAttribute("data-thumbless")).toBe(thumbless);
++            for (const knob of root.querySelectorAll(".slider-knob")) {
++                expect(knob.parentElement?.classList.contains("slider-thumb")).toBe(true);
++                expect(knob.getAttribute("aria-hidden")).toBe("true");
++            }
++            wrapper.unmount();
++        });
++    }
++});
+diff --git a/tests/components/ui/slider/press-ink.test.ts b/tests/components/ui/slider/press-ink.test.ts
+index a257c19..e9725b4 100644
+--- a/tests/components/ui/slider/press-ink.test.ts
++++ b/tests/components/ui/slider/press-ink.test.ts
+@@ -1,8 +1,8 @@
+ // A held slider shows the hand in its ink, never in its shape. While held, the fill and the
+-// thumb each take a press plate of their own ink moved toward the middle of the lightness
++// knob each take a press plate of their own ink moved toward the middle of the lightness
+ // scale (`--fill-selected` times 2.5 of the way), laid over them on a `::before`, eased in
+-// and out on the press clock, so a dark fill lightens and a light one darkens. The thumb's own
+-// background stays as the site set it; its plate is masked by the thumb's colour, so a thumb
++// and out on the press clock, so a dark fill lightens and a light one darkens. The knob's own
++// background stays as the site set it; its plate is masked by the knob's colour, so a knob
+ // painted in the fill's colour stays one with the fill. The plates ride `data-held`, which a
+ // mouse's main button sets at the press and a finger once its slide starts, and which a
+ // disabled slider never takes; `:active` also matches a disabled press and a finger that has
+@@ -22,9 +22,9 @@ const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]
+     body: body.trim(),
+ }));
+ const SCRUBBER = '.glass-slider:not([data-variant="spectrum"])';
+-const PLATES = `${SCRUBBER} :is(.slider-range, .slider-thumb)::before`;
++const PLATES = `${SCRUBBER} :is(.slider-range, .slider-knob)::before`;
+ const HELD_FILL = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-range::before';
+-const HELD_THUMB = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-thumb::before';
++const HELD_KNOB = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-knob::before';
+ const PRESS_CLOCK = "var(--spring-press-duration) var(--spring-press)";
+ const bodyOf = (part: string) => rules.filter((r) => r.parts.includes(part)).map((r) => r.body).join(" ");
+ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+@@ -35,9 +35,9 @@ describe("a held slider's ink", () => {
+         expect(bodyOf(HELD_FILL)).toMatch(
+             /background-color: oklch\( ?from var\(--slider-fill\) calc\(l \+ \(0\.5 - l\) \* var\(--slider-press-shift\)\) c h ?\)/,
+         );
+-        // A thumb a site paints takes the same step from its own colour, so a thumb in the
++        // A knob a site paints takes the same step from its own colour, so a knob in the
+         // fill's colour stays one with the fill.
+-        expect(bodyOf(HELD_THUMB)).toMatch(
++        expect(bodyOf(HELD_KNOB)).toMatch(
+             /background-color: oklch\( ?from var\(--slider-thumb-bg, var\(--slider-fill\)\) calc\(l \+ \(0\.5 - l\) \* var\(--slider-press-shift\)\) c h ?\)/,
+         );
+         expect(bodyOf(PLATES)).toMatch(/content: ""; position: absolute; inset: 0; border-radius: inherit;/);
+@@ -71,12 +71,12 @@ describe("a held slider's ink", () => {
+         }
+     });
+ 
+-    it("leaves the thumb's own background as the site set it, and masks its plate by that colour", () => {
++    it("leaves the knob's own background as the site set it, and masks its plate by that colour", () => {
+         for (const r of rules)
+-            if (r.parts.some((part) => part.endsWith(".slider-thumb") && part.includes("[data-held]")))
++            if (r.parts.some((part) => /\.slider-(?:thumb|knob)$/.test(part) && part.includes("[data-held]")))
+                 expect(r.body).not.toMatch(/background/);
+-        expect(css).not.toMatch(/\.slider-thumb \{[^}]*background-image/);
+-        expect(bodyOf(`${SCRUBBER} .slider-thumb::before`)).toMatch(
++        expect(css).not.toMatch(/\.slider-(?:thumb|knob) \{[^}]*background-image/);
++        expect(bodyOf(`${SCRUBBER} .slider-knob::before`)).toMatch(
+             /mask-image: linear-gradient\( ?var\(--slider-thumb-bg, transparent\), var\(--slider-thumb-bg, transparent\) ?\)/,
+         );
+     });
+diff --git a/tests/styles/slider-thumb-bg.test.ts b/tests/styles/slider-thumb-bg.test.ts
+index 2c988b9..bc8c073 100644
+--- a/tests/styles/slider-thumb-bg.test.ts
++++ b/tests/styles/slider-thumb-bg.test.ts
+@@ -1,7 +1,9 @@
+-// The scrubber thumb's colour hook. The base `.slider-thumb` rule paints
+-// `var(--slider-thumb-bg, var(--foreground))`, so a site recolours the thumb by token as
+-// it recolours the fill with `--slider-range-bg`, and with the token unset the paint is
+-// the page's ink. The forced-colors block keeps its own system colours.
++// The knob's colour hook. A scrubber's thumb node paints nothing (a single value is
++// thumbless by default); where a knob is drawn, `.slider-knob` paints
++// `var(--slider-thumb-bg, var(--background))`, so a site recolours the knob by token as it
++// recolours the fill with `--slider-range-bg`, and with the token unset the paint is the
++// page's colour, which reads on the accent fill. The forced-colors block keeps its own
++// system colours.
+ 
+ import { readFileSync } from "node:fs";
+ import { join } from "node:path";
+@@ -19,18 +21,18 @@ const body = (selector: string): string => {
+ };
+ 
+ describe("slider thumb colour token", () => {
+-    it("the base thumb reads --slider-thumb-bg over --foreground", () => {
+-        expect(body(".slider-thumb")).toMatch(/background:\s*var\(--slider-thumb-bg,\s*var\(--foreground\)\);/);
++    it("the thumb node paints nothing, and the knob reads --slider-thumb-bg over --background", () => {
++        expect(body(".slider-thumb")).toMatch(/background:\s*none;/);
++        expect(body(".slider-knob")).toMatch(/background:\s*var\(--slider-thumb-bg,\s*var\(--background\)\);/);
++        expect(body(".slider-knob")).toMatch(/pointer-events:\s*none;/);
+     });
+ 
+     it("no other thumb rule paints a bare --card", () => {
+         expect(css).not.toMatch(/background:\s*var\(--card\)\s*;/);
+     });
+ 
+-    it("forced colours still paint the scrubber thumb Canvas", () => {
++    it("forced colours still paint the knob Canvas", () => {
+         const forced = css.slice(css.indexOf("@media (forced-colors: active)"));
+-        expect(forced).toMatch(
+-            /\.glass-slider:not\(\[data-variant="spectrum"\]\) \.slider-thumb \{[^}]*background: Canvas;/,
+-        );
++        expect(forced).toMatch(/\.slider-knob \{[^}]*background: Canvas;/);
+     });
+ });

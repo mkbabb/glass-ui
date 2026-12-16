@@ -1,0 +1,578 @@
+diff --git a/src/components/_shared/overlay/content.ts b/src/components/_shared/overlay/content.ts
+index 690bb03..19edd15 100644
+--- a/src/components/_shared/overlay/content.ts
++++ b/src/components/_shared/overlay/content.ts
+@@ -23,9 +23,9 @@ import type { DockPortalAttrs } from "./participation";
+ export type OverlayRole = "hint" | "menu" | "panel";
+ 
+ /**
+- * Role → the motion register it binds. `panel` reads `overlay` because that row
+- * IS the panel row (`--enter-overlay-*`, the `--spring-panel` arrival); the name
+- * on the attribute is the register's, the name in the API is the surface's.
++ * Role → the motion register it binds. `panel` reads `overlay`, the register a
++ * presented body enters on (`--enter-overlay-*`); the name on the attribute is the
++ * register's, the name in the API is the surface's.
+  */
+ const ROLE_REVEAL: Record<OverlayRole, "tooltip" | "menu" | "overlay"> = {
+     hint: "tooltip",
+diff --git a/src/components/_shared/overlay/origin.ts b/src/components/_shared/overlay/origin.ts
+index 8c36ee0..f8618d8 100644
+--- a/src/components/_shared/overlay/origin.ts
++++ b/src/components/_shared/overlay/origin.ts
+@@ -30,9 +30,13 @@ export function readOrigin(source: OriginSource | undefined): OriginBox | null {
+     return rect && rect.width >= 1 && rect.height >= 1 ? rect : null;
+ }
+ 
+-/** The transform that lays a surface resting at `rest` over `from`, `p` of the way (0 at
++/** The transform that lays a surface resting at `rest` over `from`, `position` of the way (0 at
+  *  rest, 1 on the origin), about the surface's centre (`transform-origin: 50% 50%`). */
+-export function originFrame(from: OriginBox, rest: OriginBox, p: number): string {
++export function originFrame(from: OriginBox, rest: OriginBox, position: number): string {
++    // The frame lerps between the two boxes and never past either: a spring that peaks
++    // beyond its rest (bloom's 0.15 %) would draw the surface larger than its own box. Held
++    // at the box, it meets it at the speed the spring crosses its rest at.
++    const p = Math.min(1, Math.max(0, position));
+     const x = (from.x + from.width / 2 - (rest.x + rest.width / 2)) * p;
+     const y = (from.y + from.height / 2 - (rest.y + rest.height / 2)) * p;
+     const sx = 1 - p + (from.width / rest.width) * p;
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index e5d45ad..a45bd96 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -174,22 +174,18 @@ watch(
+ );
+ 
+ // ONE mount spring per entrance. MOTION-CANON gives the MODAL a single row: the plate
+-// presents in place. Grown from an origin it is the fired deploy, the panel row, whose one
+-// rebound lands the grow; a plate that fills the room (half the viewport or more each way)
+-// grows on `bloom`, the room-sized growth, which lands dead, since a rebound that size reads
+-// as a wobble. The row is read at each open, from the rect the frame grows the plate from
+-// (an opener that had left the page by the open gives none; one that leaves later keeps the
+-// open's rect) and the box it grows into, never chosen by a consumer.
++// presents in place. Grown from an origin it rides `bloom`, at every size: an entrance
++// lands at its rest and never passes it, so the plate never grows past its own box. The
++// row is read at each open, from the rect the frame grows the plate from (an opener that
++// had left the page by the open gives none; one that leaves later keeps the open's rect),
++// never chosen by a consumer.
+ // Grown from an origin, the entrance waits at the opener until the plate has a box to grow
+ // into, so a plate whose body lays out late still grows from its opener; the scrim comes in
+ // meanwhile (the mount's lead), so the page shows that the press took.
+ const teleportTarget = useTeleportTarget();
+-const fillsRoom = (box: Box): boolean =>
+-    box.width * 2 >= window.innerWidth && box.height * 2 >= window.innerHeight;
+ const springMount = useSpringMount({
+     open: dialogRoot.open,
+-    preset: () =>
+-        !from.value ? "present" : rest.value && fillsRoom(rest.value) ? "bloom" : "panel",
++    preset: () => (from.value ? "bloom" : "present"),
+     hold: () => from.value !== null && rest.value === null,
+     // The plate, or before it renders the layer it is drawn in: a Dialog opened by its `open`
+     // with no trigger reads the clock there from its first open.
+diff --git a/src/components/music-staff/styles.css b/src/components/music-staff/styles.css
+index 811a470..67eb09a 100644
+--- a/src/components/music-staff/styles.css
++++ b/src/components/music-staff/styles.css
+@@ -233,9 +233,9 @@
+             transform-origin: center;
+         }
+ 
+-        /* A note kisses its line and settles; panel's overshoot is intrinsic. */
++        /* A note lands on its line and settles there, without passing it. */
+         .music-staff[data-mode="score"] .music-staff__note {
+-            animation: music-staff-note-land var(--spring-panel-duration) var(--spring-panel)
++            animation: music-staff-note-land var(--spring-bloom-duration) var(--spring-bloom)
+                 var(--_music-staff-delay) both;
+             transform-box: fill-box;
+             transform-origin: center;
+@@ -292,7 +292,7 @@
+         .music-staff[data-sealed] .music-staff__note { animation: none; }
+ 
+         .music-staff[data-sealed] .music-staff__transport {
+-            animation: music-staff-settle var(--spring-panel-duration) var(--spring-panel) both;
++            animation: music-staff-settle var(--spring-bloom-duration) var(--spring-bloom) both;
+         }
+ 
+         .music-staff[data-sealed] .music-staff__seal {
+diff --git a/src/composables/motion/reveal/entranceRegister.ts b/src/composables/motion/reveal/entranceRegister.ts
+index 8dca3a3..adb99c5 100644
+--- a/src/composables/motion/reveal/entranceRegister.ts
++++ b/src/composables/motion/reveal/entranceRegister.ts
+@@ -4,13 +4,13 @@
+ // `.viz-ripple` on `--spring-<row>`) and its JS twin through `springPreset(row)`.
+ //
+ //   mark    a point, a dot, a glyph landing in place          `present` (lands dead)
+-//   bar     a bar or area growing from its baseline           `panel`, revealed from the
+-//           baseline so the rebound never draws past the value
++//   bar     a bar or area growing from its baseline           `bloom`, revealed from the
++//           baseline, never drawn past its value
+ //   ripple  a radial field, a map pulse                       `bloom`
+ //
+ // THE STAGGER. One spacing, `--motion-stagger-default` (80 ms), capped so the whole
+-// cascade starts inside one `panel` duration: a series of n marks is spaced
+-// `min(80 ms, panel / n)`. Twelve bars cascade at 37.5 ms; three at 80.
++// cascade starts inside one `bloom` duration: a series of n marks is spaced
++// `min(80 ms, bloom / n)`. Twelve bars cascade at about 31 ms; three at 80.
+ 
+ import { springPreset, type SpringPresetName } from "../spring/springPresets";
+ import { motionTempo } from "../core/motionTempo";
+@@ -18,7 +18,7 @@ import { motionTempo } from "../core/motionTempo";
+ /** The register: a kind of chart entrance → the named spring that lands it. */
+ export const VIZ_ENTRANCE = {
+     mark: "present",
+-    bar: "panel",
++    bar: "bloom",
+     ripple: "bloom",
+ } as const satisfies Record<string, SpringPresetName>;
+ 
+@@ -54,14 +54,14 @@ function settleMs(name: SpringPresetName): number {
+     return Math.round(last * 100) * 10;
+ }
+ 
+-let panelSettleMs: number | null = null;
++let barSettleMs: number | null = null;
+ 
+ /**
+  * The spacing for a cascade of `count` items: the canonical stagger, tightened so the
+- * last item starts inside one `panel` duration (at the effective `--motion-tempo`).
++ * last item starts inside one bar duration (at the effective `--motion-tempo`).
+  */
+ export function cascadeStaggerMs(count: number): number {
+     if (count <= 1) return STAGGER_DEFAULT_MS;
+-    panelSettleMs ??= settleMs(VIZ_ENTRANCE.bar);
+-    return Math.min(STAGGER_DEFAULT_MS, (panelSettleMs * motionTempo()) / count);
++    barSettleMs ??= settleMs(VIZ_ENTRANCE.bar);
++    return Math.min(STAGGER_DEFAULT_MS, (barSettleMs * motionTempo()) / count);
+ }
+diff --git a/src/composables/motion/reveal/useStagger.ts b/src/composables/motion/reveal/useStagger.ts
+index 6d2799f..0db4a53 100644
+--- a/src/composables/motion/reveal/useStagger.ts
++++ b/src/composables/motion/reveal/useStagger.ts
+@@ -26,7 +26,7 @@ export interface UseStaggerOptions {
+      * Delay between consecutive reveals.
+      *
+      * Default: `cascadeStaggerMs(items)`, the 80ms `--motion-stagger-default`
+-     * tightened so the whole cascade starts inside one `panel` duration (a long
++     * tightened so the whole cascade starts inside one `bloom` duration (a long
+      * series spaces closer; three items keep 80ms). The CSS twin is the
+      * `.viz-*` entrance register's `--viz-stagger`, so a JS-driven cascade and a
+      * CSS-driven one on the same surface stay in lockstep.
+diff --git a/src/composables/motion/route/routeGrammar.ts b/src/composables/motion/route/routeGrammar.ts
+index 164c723..45ccf0b 100644
+--- a/src/composables/motion/route/routeGrammar.ts
++++ b/src/composables/motion/route/routeGrammar.ts
+@@ -23,11 +23,10 @@
+ //             GREENFIELD-TERMINAL R-D (:257) ruled for the case where nothing is
+ //             continuous between the two states.
+ //
+-//   zoom      `panel` — the extent morph, panel's stated ONE JOB, and the row's intrinsic
+-//             +4.2% mid-clock peak IS the codex's LANDING BLOOM ("the receiving icon
+-//             momentarily larger and crisper than final — the one sanctioned overshoot,
+-//             reserved for impact"). MOTION-CANON LAW 4 permits exactly one rebounding
+-//             row and this is it, so the bloom costs no second register and no literal.
++//   zoom      `bloom` — the room-sized growth: the window grows from the tapped cell to
++//             fill the page. It is an entrance, and an entrance lands without passing its
++//             rest, so it rides the patient row that does, not `panel`, whose rebound is
++//             kept for the spatial morphs the owner ruled.
+ //
+ //   lateral   `dock` — the coordinated travel. A sibling swap is a card travelling in
+ //             over the one it replaces, which is dock's job by name (BK ⊕⁴¹ made the
+@@ -37,7 +36,7 @@
+ //   collapse  NO SPRING. MOTION-CANON §7: an exit takes `--ease-in`, a bezier, always —
+ //             "an exit must not overshoot past gone" — and the codex measures the return
+ //             as a violent ease-in with the opacity HELD then CUT at the last tenth. Its
+-//             clock is the exit reader of the row it reverses (`panel`), so a recede can
++//             clock is the exit reader of the row it reverses (`bloom`), so a recede can
+ //             never outlast the arrival it undoes.
+ //
+ // ── THE WORLD, AND THE ONE DEVIATION THIS TABLE SHIPS ────────────────────────────────
+@@ -45,12 +44,11 @@
+ // translateY + blur + dim, all three together, for a world being REPLACED). The world
+ // binds `world` — the row whose ONE JOB is the world's recession — and the codex's
+ // "world at 1.7-2× the foreground clock" is therefore not a figure we set but a RATIO our
+-// table-fixed rows produce. Measured off the generated settles it is 1.267× for `zoom`
+-// (0.57 / 0.45) and exactly 2.000× for `collapse` (0.25 + 0.25, over 0.25): one class
+-// lands inside the codex's band and the other sits below it. `lateral` has no world: its
+-// card swap keeps the page where it is. Reaching the band in both would take either a
+-// route-only clock literal or a second row owning a job it does not own, and both are
+-// forbidden. What the band
++// table-fixed rows produce, measured off the generated settles by the route test rather
++// than restated here: `zoom` sits below the codex's band and `collapse` just above it.
++// `lateral` has no world: its card swap keeps the page where it is. Reaching the band in
++// both would take either a route-only clock literal or a second row owning a job it does
++// not own, and both are forbidden. What the band
+ // actually expresses — the world is strictly slower than the foreground and finishes
+ // LAST, in both directions — holds in every class, and that is what the gate arm checks
+ // against the generated tokens rather than against a remembered multiple.
+@@ -96,13 +94,13 @@ export const ROUTE_GRAMMAR: readonly RouteNavRow[] = [
+     },
+     {
+         nav: "zoom",
+-        foreground: "panel",
++        foreground: "bloom",
+         ease: null,
+         world: "world",
+         clock: "duration",
+         worldWaitsForForeground: false,
+         comment:
+-            "Forward, into the tapped cell — the window's extent morph carries the landing bloom in the one rebounding row, while the world it left recedes behind it.",
++            "Forward, into the tapped cell — the window grows to fill the page and lands without passing its rest, while the world it left recedes behind it.",
+     },
+     {
+         nav: "lateral",
+diff --git a/src/composables/motion/spring/useSpringMount.ts b/src/composables/motion/spring/useSpringMount.ts
+index a7da993..72a357b 100644
+--- a/src/composables/motion/spring/useSpringMount.ts
++++ b/src/composables/motion/spring/useSpringMount.ts
+@@ -85,7 +85,8 @@ export interface UseSpringMountOptions {
+      * `.value` is read-only here, so the Readonly satisfies the contract.
+      */
+     open: Readonly<Ref<boolean>>;
+-    /** The row the entrance rides, or a getter read at each open (default `panel`). */
++    /** The row the entrance rides, or a getter read at each open (default `bloom`, an
++     *  entrance that lands at its rest without passing it). */
+     preset?: MaybeRefOrGetter<SpringPreset>;
+     /**
+      * While true, an open waits at the dismissed end and its entrance starts from there
+@@ -164,7 +165,7 @@ const EXIT_EDGE = 1e-3;
+ const MOUNT_EXIT_STRETCH: Partial<Record<SpringPreset, number>> = { present: 1.5 };
+ 
+ export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
+-    const presetOf = (): SpringPreset => toValue(options.preset) ?? "panel";
++    const presetOf = (): SpringPreset => toValue(options.preset) ?? "bloom";
+     let presetName = presetOf();
+     // Always seat the spring AT the off-screen position (1) and let the
+     // mount watch drive the target → 0 transition on the first frame. This
+diff --git a/src/styles/animations.css b/src/styles/animations.css
+index 9c311c3..05866a8 100644
+--- a/src/styles/animations.css
++++ b/src/styles/animations.css
+@@ -303,16 +303,16 @@
+                @starting-style enter is FOLDED onto the `enter-overlay` register bundle (the
+                SAME register the reka portaled overlays ride via `.glass-reveal` — one enter
+                grammar, no fourth recipe). It gains the register CLOCK (`--enter-overlay-clock`)
+-               + spring (`--enter-overlay-spring`) — the fired-deploy row, read by name;
++               + spring (`--enter-overlay-spring`) — the `bloom` row, read by name;
+                the scale/blur re-point to the register via the `--top-layer-enter-*` tokens
+                (scroll-tokens.css). There is no independent celebration clock:
+                the native dialog/popover enter matches the reka Dialog enter. The blur
+                decongest keeps the no-overshoot `--ease-out` (EFFECTS), while scale uses the
+-               register spring (SPATIAL); being a bezier, it runs a length of its own, 0.45 s
+-               (the `panel` row's seen settle, scaled by `--motion-tempo`).
++               register spring (SPATIAL); being a bezier, it runs a length of its own, 0.3 s
++               (scaled by `--motion-tempo`), so it lands before the `bloom` row's 0.37 s.
+                Hover-triggered Popover inherits the folded recipe. */
+             transition-duration: var(--enter-overlay-clock),
+-                var(--enter-overlay-clock), calc(var(--duration-slow) * var(--motion-tempo)),
++                var(--enter-overlay-clock), calc(var(--duration-normal) * var(--motion-tempo)),
+                 var(--enter-overlay-clock), var(--enter-overlay-clock);
+             transition-timing-function: var(--enter-overlay-spring), var(--enter-overlay-spring),
+                 var(--ease-out), linear, linear;
+diff --git a/src/styles/glass/reveal.css b/src/styles/glass/reveal.css
+index 38ebf04..95739c4 100644
+--- a/src/styles/glass/reveal.css
++++ b/src/styles/glass/reveal.css
+@@ -19,8 +19,8 @@
+  *   (a) SCALE (the bloom — SPATIAL) rides the register's `--enter-*-spring` + its
+  *       paired `--enter-*-clock` (the dedicated per-spring clock, NOT the
+  *       generic `--duration-normal` that re-timed every spring to one wall clock).
+- *       The spring curve gives the canonical iOS
+- *       arrival. `transform-origin` anchors at the popper edge (`--reka-popper-
++ *       The register's row lands without passing its
++ *       rest. `transform-origin` anchors at the popper edge (`--reka-popper-
+  *       transform-origin`) so the surface blooms FROM its anchor, not center.
+  *   (b) OPACITY (the fade — EFFECTS) rides `--ease-out` (NO overshoot — a fade must
+  *       not bounce), coupled so scale+fade read as ONE continuous coalescing layer.
+@@ -51,12 +51,12 @@
+            the full settle clock. */
+         --reveal-spring: var(--enter-overlay-spring);
+         --reveal-clock: var(--enter-overlay-clock);
+-        /* The fade's curve on the way in, and its clock: the register row's seen settle
+-           (the overlay's `panel` row, 0.45 s, scaled by `--motion-tempo`). The fade and
+-           the blur are beziers, so they keep a length of their own and do not read the
+-           spring's clock. */
++        /* The fade's curve on the way in, and its clock: 0.3 s, scaled by
++           `--motion-tempo`, shorter than the overlay's `bloom` row (0.37 s), so the fade
++           lands before the movement does. The fade and the blur are beziers, so they keep
++           a length of their own and do not read the spring's clock. */
+         --reveal-fade: var(--ease-out);
+-        --reveal-fade-clock: calc(var(--duration-slow) * var(--motion-tempo));
++        --reveal-fade-clock: calc(var(--duration-normal) * var(--motion-tempo));
+         /* The named exit register: 0.6 × the ENTRY of the same job (bounded to a
+            legible band by the generator's clamp), derived from the entering row's own
+            settle, on `--exit-curve`. It owns a token instead of retuning
+diff --git a/src/styles/glass/viz-enter.css b/src/styles/glass/viz-enter.css
+index 7097f40..c9dc972 100644
+--- a/src/styles/glass/viz-enter.css
++++ b/src/styles/glass/viz-enter.css
+@@ -4,20 +4,18 @@
+    JS twin and the one record of which row lands which kind).
+ 
+      .viz-mark    a point, dot or glyph lands in place           --spring-present
+-     .viz-bar     a bar or area grows from its baseline           --spring-panel
++     .viz-bar     a bar or area grows from its baseline           --spring-bloom
+      .viz-ripple  a radial field or map pulse opens from a point  --spring-bloom
+ 
+-   THE BAR NEVER DRAWS PAST ITS VALUE. `panel` is the one row with an intrinsic
+-   rebound, and a bar that overshoots its value lies about the data. So the bar is not
+-   scaled: a clip uncovers it from its baseline. The rebound carries the clip past the
+-   bar's own box, where there is nothing to paint, so the bar arrives with the row's
+-   attack and rests at its value. The baseline is the bottom; `data-viz-from` names
++   THE BAR NEVER DRAWS PAST ITS VALUE. A bar that overshoots its value lies about the
++   data, so the bar is not scaled: a clip uncovers it from its baseline, on a row that
++   lands without passing its rest. The baseline is the bottom; `data-viz-from` names
+    another edge (`top` for a bar hanging from a baseline above it, `left` or `right`
+    for a horizontal bar).
+ 
+    THE CASCADE. Each item sets its index `--i`; the series sets its length `--viz-n`.
+    The spacing is the canonical stagger, tightened so the last item starts inside one
+-   `panel` duration: `min(--motion-stagger-default, panel / n)`. `useStagger` defaults
++   `bloom` duration: `min(--motion-stagger-default, bloom / n)`. `useStagger` defaults
+    to the same spacing in JS.
+ 
+    A mark lands by scale from its own centre (`transform-box: fill-box`, so an SVG
+@@ -30,7 +28,7 @@
+     .viz-mark,
+     .viz-bar,
+     .viz-ripple {
+-        --viz-stagger: min(var(--motion-stagger-default), var(--duration-slow) * var(--motion-tempo) / var(--viz-n, 1));
++        --viz-stagger: min(var(--motion-stagger-default), var(--spring-bloom-duration) / var(--viz-n, 1));
+     }
+ 
+     @media (prefers-reduced-motion: no-preference) {
+@@ -42,7 +40,7 @@
+         }
+ 
+         .viz-bar {
+-            animation: gl-viz-grow-up var(--spring-panel-duration) var(--spring-panel) backwards;
++            animation: gl-viz-grow-up var(--spring-bloom-duration) var(--spring-bloom) backwards;
+             animation-delay: calc(var(--viz-stagger) * var(--i, 0));
+         }
+         .viz-bar[data-viz-from="top"] {
+diff --git a/src/styles/tokens/motion-registers.css b/src/styles/tokens/motion-registers.css
+index b939903..5344519 100644
+--- a/src/styles/tokens/motion-registers.css
++++ b/src/styles/tokens/motion-registers.css
+@@ -20,7 +20,7 @@
+    stated nowhere here.
+    | register        | spring row | scale-from | blur  | rise  |
+    |-----------------|------------|------------|-------|-------|
+-   | enter-overlay   | panel      | 0.94       | 6px   | 0.5rem|  Dialog/Sheet/Popover — the .glass-reveal DEFAULT and the FIRED DEPLOY: the one row whose rebound is intrinsic. Blur is the dominant overlay channel.
++   | enter-overlay   | bloom      | 0.94       | 6px   | 0.5rem|  Dialog/Sheet/Popover — the .glass-reveal DEFAULT: an entrance, so it rides a row that lands without passing its rest. Blur is the dominant overlay channel.
+    | enter-menu      | present    | 0.96       | 2px   | 0.5rem|  dropdown/select/combobox/command — the anchored materialization, born from its anchor and landing dead.
+    | enter-tooltip   | (bezier)   | 0.97       | 0     | 0     |  tooltip/hover-card — an annotation has no mass, so it takes `--ease-out-expo`, not a spring.
+ 
+@@ -31,9 +31,9 @@
+    | register        | spring row | clock                  |
+    |-----------------|------------|------------------------|
+    | route           | present    | duration               |  the chrome-only cut: nothing is continuous, so the whole transition is the alpha-conserving root cross-fade.
+-   | zoom            | panel      | duration               |  forward into the tapped cell: the extent morph, whose intrinsic peak IS the landing bloom.
++   | zoom            | bloom      | duration               |  forward into the tapped cell: a room-sized growth that lands without passing its rest.
+    | lateral         | dock       | duration               |  sibling to sibling: an opaque card swap; the world does not move.
+-   | collapse        | (bezier)   | panel exit-duration    |  back out: `--ease-in`, never a spring, on the exit reader of the row it reverses.
++   | collapse        | (bezier)   | bloom exit-duration    |  back out: `--ease-in`, never a spring, on the exit reader of the row it reverses.
+ 
+    This block is a MIRROR of `composables/motion/route/routeGrammar.ts`, not a second
+    register — `tests/styles/route-motion.test.ts` derives it from the TS rows and reds
+@@ -65,9 +65,10 @@
+    two-consumer bar, and blessing a row for a job it does not own is exactly the
+    duplicate-job defect the six-row table exists to end. */
+ :root {
+-    /* ── enter-overlay — the .glass-reveal DEFAULT (Dialog / Sheet / Popover / Toast) ── */
+-    --enter-overlay-spring: var(--spring-panel);
+-    --enter-overlay-clock: var(--spring-panel-duration);
++    /* ── enter-overlay — the .glass-reveal DEFAULT (Dialog / Sheet / Popover / Toast) ──
++       An entrance never passes its rest, so it rides `bloom`, not `panel`. */
++    --enter-overlay-spring: var(--spring-bloom);
++    --enter-overlay-clock: var(--spring-bloom-duration);
+     --enter-overlay-scale: 0.94;
+     /* Blur is the dominant overlay channel — 4px → 6px. */
+     --enter-overlay-blur: 6px;
+@@ -94,14 +95,14 @@
+        here rather than per class. */
+     --route-route-spring: var(--spring-present);
+     --route-route-clock: var(--spring-present-duration);
+-    --route-zoom-spring: var(--spring-panel);
+-    --route-zoom-clock: var(--spring-panel-duration);
++    --route-zoom-spring: var(--spring-bloom);
++    --route-zoom-clock: var(--spring-bloom-duration);
+     --route-lateral-spring: var(--spring-dock);
+     --route-lateral-clock: var(--spring-dock-duration);
+     /* An exit is never a spring (§7), and it rides the exit reader of the row it
+        reverses — `zoom`'s — so a recede cannot outlast the arrival it undoes. */
+     --route-collapse-spring: var(--ease-in);
+-    --route-collapse-clock: var(--spring-panel-exit-duration);
++    --route-collapse-clock: var(--spring-bloom-exit-duration);
+     --route-world-spring: var(--spring-world);
+     --route-world-clock: var(--spring-world-duration);
+     --route-world-exit-clock: var(--spring-world-exit-duration);
+@@ -148,7 +149,7 @@
+        The overlay register's recede reads the exit clock DERIVED from the row it
+        enters on, so it stays proportionate to that arrival and states no figure of
+        its own. */
+-    --exit-overlay-duration: var(--spring-panel-exit-duration);
++    --exit-overlay-duration: var(--spring-bloom-exit-duration);
+     /* The exit curve. No overshoot, so it never passes gone, and no front-load: its
+        steepest stretch carries less than a fifth of the travel in one 60 Hz frame on the
+        shortest exit clock the table can emit (0.12s), so every exit stays visible to its
+diff --git a/src/styles/view-transition.css b/src/styles/view-transition.css
+index b773f32..f76b55c 100644
+--- a/src/styles/view-transition.css
++++ b/src/styles/view-transition.css
+@@ -155,8 +155,8 @@
+     }
+ 
+     /* ── The window — the ONE element that participates. The group carries the rect, so the
+-       extent morph is the group's animation and nothing else's; `panel`'s intrinsic mid-clock
+-       peak is what makes the arrival read as a landing bloom rather than as a slide.
++       extent morph is the group's animation and nothing else's. A zoom rides `bloom`, an
++       entrance's row, so the arrival lands on its rect without passing it.
+ 
+        REVEALED BY CLIP (§9.6, and §9.5's "stops at the content column's gutter"). A snapshot
+        is laid out at the group's inline size with its own natural aspect, so a tall page
+diff --git a/tests/components/dialog/dialog-spring.test.ts b/tests/components/dialog/dialog-spring.test.ts
+index 030e608..f94d770 100644
+--- a/tests/components/dialog/dialog-spring.test.ts
++++ b/tests/components/dialog/dialog-spring.test.ts
+@@ -62,7 +62,7 @@ describe("DialogContent — spring entrance", () => {
+             mounted.push(mountDialog());
+             expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("present");
+             mounted.push(mountDialog({}, { origin: new DOMRect(10, 10, 40, 40) }));
+-            expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("panel");
++            expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("bloom");
+             // An opener that has left the page gives no rect, so the plate presents in place.
+             mounted.push(mountDialog({}, { origin: document.createElement("button") }));
+             expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("present");
+@@ -72,9 +72,10 @@ describe("DialogContent — spring entrance", () => {
+         }
+     });
+ 
+-    it("grows a plate that fills the room on bloom, and a smaller one on the panel row", async () => {
++    it("grows a plate from its origin on bloom at every size, so it never passes its box", async () => {
+         const spy = vi.spyOn(springMountModule, "useSpringMount");
+-        // jsdom's viewport is 1024 × 768: the room is half of it or more each way.
++        // jsdom's viewport is 1024 × 768: a small plate, one that fills the room, and a wide
++        // short one.
+         let box = { x: 312, y: 234, width: 400, height: 300 };
+         vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+             this: HTMLElement,
+@@ -93,12 +94,11 @@ describe("DialogContent — spring entrance", () => {
+             return row;
+         };
+         try {
+-            expect(await rowOnce()).toBe("panel");
++            expect(await rowOnce()).toBe("bloom");
+             box = { x: 62, y: 34, width: 900, height: 700 };
+             expect(await rowOnce()).toBe("bloom");
+-            // Wide but short is not the room.
+             box = { x: 12, y: 234, width: 1000, height: 300 };
+-            expect(await rowOnce()).toBe("panel");
++            expect(await rowOnce()).toBe("bloom");
+         } finally {
+             vi.restoreAllMocks();
+         }
+diff --git a/tests/components/expandable-container/origin.test.ts b/tests/components/expandable-container/origin.test.ts
+index f4e8202..4e05854 100644
+--- a/tests/components/expandable-container/origin.test.ts
++++ b/tests/components/expandable-container/origin.test.ts
+@@ -58,6 +58,8 @@ describe("the shared origin rule", () => {
+         // Centres (200, 390) and (640, 360); sizes a quarter each way.
+         expect(originFrame(from, rest, 1)).toBe("translate(-440px, 30px) scale(0.25, 0.25)");
+         expect(originFrame(from, rest, 0.5)).toBe("translate(-220px, 15px) scale(0.625, 0.625)");
++        // A spring that peaks past its rest draws the surface at its own box, never larger.
++        expect(originFrame(from, rest, -0.0015)).toBe(originFrame(from, rest, 0));
+     });
+ });
+ 
+diff --git a/tests/composables/motion/entrance-register.test.ts b/tests/composables/motion/entrance-register.test.ts
+index f1d2edd..a087511 100644
+--- a/tests/composables/motion/entrance-register.test.ts
++++ b/tests/composables/motion/entrance-register.test.ts
+@@ -17,7 +17,7 @@ const css = readFileSync(
+ 
+ describe("the data-viz entrance register", () => {
+     it("names a row of SPRING_PRESETS for every entrance, and the CSS twin rides it", () => {
+-        expect(VIZ_ENTRANCE).toEqual({ mark: "present", bar: "panel", ripple: "bloom" });
++        expect(VIZ_ENTRANCE).toEqual({ mark: "present", bar: "bloom", ripple: "bloom" });
+         for (const [kind, row] of Object.entries(VIZ_ENTRANCE)) {
+             const rule = css.slice(css.lastIndexOf(`.viz-${kind} {`));
+             expect(rule.slice(0, rule.indexOf("}"))).toContain(`var(--spring-${row})`);
+@@ -32,20 +32,20 @@ describe("the data-viz entrance register", () => {
+         }
+     });
+ 
+-    it("spaces a cascade at the canonical stagger, capped inside the panel row's seen settle", () => {
+-        const panelMs = springBandSettleSeconds(springPreset("panel")) * 1000;
++    it("spaces a cascade at the canonical stagger, capped inside the bar row's seen settle", () => {
++        const barMs = springBandSettleSeconds(springPreset("bloom")) * 1000;
+         expect(cascadeStaggerMs(1)).toBe(STAGGER_DEFAULT_MS);
+         expect(cascadeStaggerMs(3)).toBe(STAGGER_DEFAULT_MS);
+         for (const n of [6, 12, 40]) {
+-            expect(cascadeStaggerMs(n) * n).toBeLessThanOrEqual(panelMs + 1e-9);
++            expect(cascadeStaggerMs(n) * n).toBeLessThanOrEqual(barMs + 1e-9);
+         }
+-        // The engine-free solve agrees with the engine's band settle for the panel row.
+-        expect(cascadeStaggerMs(1000) * 1000).toBeCloseTo(panelMs, 6);
++        // The engine-free solve agrees with the engine's band settle for the bar's row.
++        expect(cascadeStaggerMs(1000) * 1000).toBeCloseTo(barMs, 6);
+     });
+ 
+     it("keeps the CSS stagger on the same cap", () => {
+         expect(css).toMatch(
+-            /--viz-stagger:\s*min\(\s*var\(--motion-stagger-default\),\s*var\(--duration-slow\)\s*\*\s*var\(--motion-tempo\)\s*\/\s*var\(--viz-n, 1\)\s*\)/,
++            /--viz-stagger:\s*min\(\s*var\(--motion-stagger-default\),\s*var\(--spring-bloom-duration\)\s*\/\s*var\(--viz-n, 1\)\s*\)/,
+         );
+     });
+ });
+diff --git a/tests/composables/useSpringMount.test.ts b/tests/composables/useSpringMount.test.ts
+index 289be5c..c7a38e1 100644
+--- a/tests/composables/useSpringMount.test.ts
++++ b/tests/composables/useSpringMount.test.ts
+@@ -426,6 +426,23 @@ describe("useSpringMount — the row is read at each open", () => {
+         expect(spy).toHaveBeenCalledTimes(2);
+         wrapper.unmount();
+     });
++
++    it("rides bloom when no row is named, an entrance that never passes its rest", () => {
++        const spy = vi.spyOn(useSpringModule, "useSpring");
++        const Host = defineComponent({
++            setup() {
++                useSpringMount({ open: ref(false) });
++                return () => h("div");
++            },
++        });
++        const wrapper = vueMount(Host, { attachTo: document.body });
++        const bloom = springPreset("bloom");
++        expect(spy.mock.calls[0][1]).toMatchObject({
++            response: bloom.response,
++            dampingFraction: bloom.dampingFraction,
++        });
++        wrapper.unmount();
++    });
+ });
+ 
+ describe("useSpringMount — a held open", () => {
+diff --git a/tests/styles/route-motion.test.ts b/tests/styles/route-motion.test.ts
+index 9d39c81..b777825 100644
+--- a/tests/styles/route-motion.test.ts
++++ b/tests/styles/route-motion.test.ts
+@@ -473,16 +473,16 @@ describe("the route grammar — the world outlives the foreground", () => {
+     it("reports the shipped world:foreground multiples rather than asserting a band", () => {
+         // EXEMPLARS-CODEX I4 measures 1.7-2x on Apple's clocks. Ours are table-fixed by
+         // BK #26 and no row may own a second job, so the multiple is whatever the two
+-        // named rows produce — recorded here, never tuned to fit. `collapse` lands inside
+-        // the band; `zoom` sits below it. `lateral` has no world. Each entry clock is its
+-        // row's band settle, so `zoom` reads 0.57 s over 0.45 s.
++        // named rows produce — recorded here, never tuned to fit. `zoom` sits below the
++        // band and `collapse` just above it. `lateral` has no world. Each entry clock is
++        // its row's band settle, so `zoom` reads 0.57 s over bloom's 0.37 s.
+         const measured = Object.fromEntries(
+             ROUTE_GRAMMAR.filter((r) => r.world).map((r) => [
+                 r.nav,
+                 Number((worldEnd(r) / foregroundEnd(r)).toFixed(3)),
+             ]),
+         );
+-        expect(measured).toEqual({ zoom: 1.267, collapse: 2 });
++        expect(measured).toEqual({ zoom: 1.541, collapse: 2.126 });
+     });
+ });
+ 

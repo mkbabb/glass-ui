@@ -1,0 +1,77 @@
+diff --git a/src/styles/tokens/light-dark.css b/src/styles/tokens/light-dark.css
+index 05d1b83..60d5bfa 100644
+--- a/src/styles/tokens/light-dark.css
++++ b/src/styles/tokens/light-dark.css
+@@ -5,7 +5,7 @@
+ 
+ /* The GLOBAL coarse-pointer comfort amplification. The WHOLE library
+    — buttons, inputs, badges, toggles, the dock (a specialization that reads
+-   `--ui-scale`) — grows ~1.5× on touch from this ONE place, the dock-only 1.5×
++   `--ui-scale`) — grows 1.25× on touch from this ONE place, the dock-only touch scale
+    lifted to the master scalar so the touch scale is CONSISTENT across the library
+    (without this the dock grows but the buttons do not — a three-scale split). The
+    WCAG-2.5.5 44px touch floor is enforced HERE too: `--control-floor` lifts to
+@@ -16,11 +16,11 @@
+    retunes. */
+ @media (pointer: coarse) {
+     :root {
+-        --ui-scale: var(--ui-coarse-scale, 1.5);
++        --ui-scale: var(--ui-coarse-scale, 1.25);
+         --control-floor: var(--touch-target, 2.75rem);
+-        /* THE TYPE TAKES THE NO-ZOOM FLOOR, NOT THE COMFORT SCALE. The coarse 1.5×
+-           applied to the type would paint 21px field text in a 54px bar at 390, 1.72×
+-           its pane subtitle against 1.14× on desktop. A touch target is BOX — the heights above keep the 1.5× — and the one type law touch
++        /* THE TYPE TAKES THE NO-ZOOM FLOOR, NOT THE COMFORT SCALE. The coarse scale
++           applied to the type would set field text far above its pane subtitle at 390,
++           where desktop keeps 1.14×. A touch target is BOX — the heights above keep the coarse scale — and the one type law touch
+            adds is iOS Safari's: a focused field under 16px zooms the page. So the
+            default rung floors at 16px over its unscaled fluid base. The caption step
+            floors at 14px, and the `-sm` rung is the caption step, so menu
+diff --git a/src/styles/tokens/sizing.css b/src/styles/tokens/sizing.css
+index fa9a2b4..eb4e402 100644
+--- a/src/styles/tokens/sizing.css
++++ b/src/styles/tokens/sizing.css
+@@ -17,7 +17,7 @@
+     /* The coarse-pointer comfort default the `@media (pointer: coarse)` block lifts
+        `:root --ui-scale` to. Public library-default identity — consumers set their
+        own on `:root` or a scope. */
+-    --ui-coarse-scale: 1.5;
++    --ui-coarse-scale: 1.25;
+     /* Control-height cohort, 28/36/40/44px, each scaled by the master axis.
+        `--control-floor` is the WCAG-2.5.5 clamp seam: 0 at desktop, lifted to
+        `--touch-target` under coarse-pointer, so a sub-1 scale cannot drop a control
+@@ -31,7 +31,7 @@
+        base lives ONCE in `--type-small`/`--type-caption` (typography.css §scale, a
+        gentle `clamp(…vw…)`); the comfort scalar multiplies that fluid base exactly
+        ONCE, here. Do NOT inline a second clamp() and do NOT multiply the rung by
+-       `--ui-scale` at the rung — under coarse 1.5× that over-scales as vw×1.5. */
++       `--ui-scale` at the rung — under the coarse scale that over-scales the vw term. */
+     --control-text:    calc(var(--type-small) * var(--ui-scale));
+     --control-text-sm: calc(var(--type-caption) * var(--ui-scale));
+     /* PROPORTION §1.4 states this as an INVARIANT, not a value:
+diff --git a/src/styles/typography/scale.css b/src/styles/typography/scale.css
+index 887a938..fdea39a 100644
+--- a/src/styles/typography/scale.css
++++ b/src/styles/typography/scale.css
+@@ -88,7 +88,7 @@
+        a GENTLE clamp() viewport base so the control/body register grows ~1-2 steps
+        on a wide display (the 27" "font too small" the user flagged) WITHOUT a
+        media-query staircase. The <min> of every clamp is the rung's prior fixed rem
+-       — byte-identical at narrow/mobile (no shipped-narrow reflow; the coarse 1.5×
++       — byte-identical at narrow/mobile (no shipped-narrow reflow; the coarse
+        --ui-scale still lifts the comfort axis ON TOP). The vw slope is the body
+        register's GENTLE slope (not the φ-display ladder's aggressive vw) — the
+        "non-contrived" bar. The vw fluid term lives HERE (the typographic base),
+diff --git a/tests/styles/typography.test.ts b/tests/styles/typography.test.ts
+index 8db9fe7..5c94c72 100644
+--- a/tests/styles/typography.test.ts
++++ b/tests/styles/typography.test.ts
+@@ -31,7 +31,7 @@ describe("proportional headline and kicker", () => {
+    THE DEFECT IT LOCKS OUT is not a size, it is a token CLASS. The alert root bound
+    `--control-text` (= `--type-small` × `--ui-scale`, `tokens/sizing.css`) and the title
+    inherited it, while the description bound the bare `--type-small`. `--ui-scale` is the
+-   coarse-pointer comfort scalar (1 fine, 1.5 coarse), so the title:body ratio was 1.00 on
++   coarse-pointer comfort scalar (1 fine, 1.25 coarse), so the title:body ratio was 1.00 on
+    a mouse and 1.50 on a finger — the ladder inverted itself with the pointer class, and
+    the coarse title reached 24.6px, which is what made a `line-clamp-1` look necessary.
+    Reading BOTH steps off the content scale is what makes the ratio a constant:

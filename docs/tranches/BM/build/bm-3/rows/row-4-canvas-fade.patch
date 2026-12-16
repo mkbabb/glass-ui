@@ -1,0 +1,206 @@
+diff --git a/src/components/aurora/composables/runtime.ts b/src/components/aurora/composables/runtime.ts
+index d725146..beddf7a 100644
+--- a/src/components/aurora/composables/runtime.ts
++++ b/src/components/aurora/composables/runtime.ts
+@@ -119,18 +119,14 @@ export interface AuroraRuntimeOptions {
+     /**
+      * Reveal-bloom consumer door.
+      *
+-     * The one-shot cold-first-VISIBLE `filter`-bloom (`data-substrate-reveal` →
++     * The one-shot cold-first-VISIBLE opacity fade (`data-substrate-reveal` →
+      * `@keyframes substrate-reveal-bloom`, viz-reveal.css). It defaults `false` for
+      * the aurora: the aurora already materializes as the palette-derived GROUND
+      * (Aurora.vue's `auroraFallbackGround` placeholder) with the live canvas
+      * OPACITY cross-fading over it — a same-palette dissolve, the "defined bloom
+-     * choreography". Arming the `filter`-bloom ON TOP of that opacity cross-fade
+-     * was the gray stage: the bloom stamped at first-visible while the canvas
+-     * still sat at `opacity: 0`, so the visible arrival opened inside the
+-     * `brightness(0.54–0.83)` dim floor. The door is the opt-out (default) and
+-     * the arrival-sync seam: a consumer who wants the bloom passes `true` (the
+-     * keyframe is now palette-honest — brightness/saturate never dip below 1). The
+-     * palette-derived first paint is the floor either way.
++     * choreography", so a second fade on top would double the entrance. The door
++     * is the opt-out (default) and the arrival-sync seam: a consumer who wants the
++     * fade passes `true`. The palette-derived first paint is the floor either way.
+      */
+     revealBloom?: boolean;
+ }
+@@ -444,10 +440,9 @@ export function createAurora(
+         // the leaf owns backing-store measurement + sizing
+         // (round(gBCR × dprPolicy)); every viz `resize` is upload-only.
+         dprPolicy: resolveAuroraWashDpr,
+-        // Reveal bloom stays off for Aurora: the palette-derived ground + the canvas opacity
+-        // cross-fade IS the entrance (no `filter`-bloom veil over the chromatic
+-        // field). A consumer opts the filter-bloom back in via the door (pass a
+-        // truthy `revealBloom`); it defaults OFF here.
++        // The reveal stays off for Aurora: the palette-derived ground + the canvas opacity
++        // cross-fade IS the entrance. A consumer opts the reveal's fade back in via the
++        // door (pass a truthy `revealBloom`); it defaults OFF here.
+         revealBloom: options.revealBloom ?? false,
+         contextAttrs: {
+             antialias: false,
+diff --git a/src/components/blob/composables/useMetaballRenderer.ts b/src/components/blob/composables/useMetaballRenderer.ts
+index d947596..023b0fb 100644
+--- a/src/components/blob/composables/useMetaballRenderer.ts
++++ b/src/components/blob/composables/useMetaballRenderer.ts
+@@ -48,12 +48,10 @@ interface UseMetaballRendererOptions {
+     easeConfig?: (nowMs: number, easeMs: number) => boolean;
+     /**
+      * Reveal-bloom consumer door, paired with `AuroraRuntimeOptions.revealBloom`.
+-     * chromatic runtimes). The one-shot cold-first-VISIBLE `filter`-bloom
++     * chromatic runtimes). The one-shot cold-first-VISIBLE opacity fade
+      * (`data-substrate-reveal` → `@keyframes substrate-reveal-bloom`). Defaults
+-     * `true` — the blob keeps a materialize entrance, but the keyframe is now
+-     * PALETTE-HONEST (brightness/saturate never dip below 1, viz-reveal.css), so it
+-     * never transits a `brightness<1`/`saturate<1` gray veil over
+-     * the chromatic field. A consumer or arrival-sync host
++     * `true` — the blob keeps a materialize entrance, a fade alone, which never
++     * lifts or dims the chromatic field. A consumer or arrival-sync host
+      * opts out with `false`.
+      */
+     revealBloom?: boolean;
+@@ -168,10 +166,8 @@ export function useMetaballRenderer(
+             // One lifecycle owns the IO warm-band park.
+             composeIntersectionPark: true,
+             intersectionRootMargin: "200px",
+-            // Blob keeps reveal bloom enabled for its materialize entrance,
+-            // but the `substrate-reveal-bloom` keyframe is now PALETTE-HONEST (no
+-            // brightness<1/saturate<1 veil over the chromatic field — viz-reveal.css).
+-            // A consumer opts out via `revealBloom: false`.
++            // Blob keeps the reveal enabled for its materialize entrance, an opacity
++            // fade alone (viz-reveal.css). A consumer opts out via `revealBloom: false`.
+             revealBloom: options.revealBloom ?? true,
+             contextAttrs: {
+                 alpha: true,
+diff --git a/src/composables/glass/webgl/createCanvasLifecycle.ts b/src/composables/glass/webgl/createCanvasLifecycle.ts
+index 220e20f..b10f4fe 100644
+--- a/src/composables/glass/webgl/createCanvasLifecycle.ts
++++ b/src/composables/glass/webgl/createCanvasLifecycle.ts
+@@ -132,10 +132,8 @@ export interface CanvasLifecycleOptions {
+      * moment it FIRST becomes visible (a dedicated one-shot IntersectionObserver — NOT
+      * at `arm()`, which a content-skipped, below-fold viz would burn on an invisible
+      * paint). The CANVAS-targeted CSS `@keyframes substrate-reveal-bloom` (`viz-reveal.css`)
+-     * then lifts `filter: brightness()/saturate()` to the keyframe's lit peak (its 55%
+-     * stop, on a monotone `--ease-out` — opacity clamps at 1.0, only `filter:
+-     * brightness` can exceed the settle), and settles to the canvas's own no-resting-filter rest — a FIELD bloom
+-     * (the canvas rect stays `scale(1)`, no box-zoom gutter). The `revealFired` guard
++     * then fades the canvas in from transparent, `opacity` alone on a monotone
++     * `--ease-out` (the canvas rect stays `scale(1)`, no box-zoom gutter). The `revealFired` guard
+      * keeps it ONE-SHOT: an IO/CV re-reveal of an already-seen viz is a silent re-attach
+      * → ZERO second bloom on scroll-off-and-back. PRM → the leaf skips the attr AND the
+      * CSS animation sits inside `@media (prefers-reduced-motion: no-preference)`, so the
+diff --git a/src/composables/glass/webgl/visibility.ts b/src/composables/glass/webgl/visibility.ts
+index bdacc59..4e80bab 100644
+--- a/src/composables/glass/webgl/visibility.ts
++++ b/src/composables/glass/webgl/visibility.ts
+@@ -248,14 +248,11 @@ export function createCanvasVisibility(
+         bindIntersectionPark();
+     }
+ 
+-    // ── One-shot cold-first-visible entrance bloom ────────────────────
++    // ── One-shot cold-first-visible entrance ──────────────────────────
+     // A ONE-SHOT `data-substrate-reveal` ATTRIBUTE the CANVAS-targeted CSS
+-    // `@keyframes substrate-reveal-bloom` (viz-reveal.css) reads to ramp
+-    // `filter: brightness()/saturate()` up to the keyframe's lit peak (its 55% stop,
+-    // on a monotone `--ease-out`; opacity clamps at 1.0 — only filter: brightness CAN
+-    // rise past 1), then settle to the canvas's own no-resting-filter
+-    // rest (FIELD bloom, the canvas rect stays scale(1) — no box-zoom gutter).
+-    // Compositor-only (EFFECTS-channel,  P1). Fires at FIRST-VISIBLE (a
++    // `@keyframes substrate-reveal-bloom` (viz-reveal.css) reads to fade the canvas in
++    // from transparent: `opacity` alone, on a monotone `--ease-out`, on the compositor
++    // (the canvas rect stays scale(1) — no box-zoom gutter). Fires at FIRST-VISIBLE (a
+     // dedicated one-shot IntersectionObserver), NEVER at arm() — a viz arming while
+     // content-skipped, below-fold would burn its one-shot on an invisible paint and
+     // never materialize on scroll-in. The `revealFired` guard keeps it ONE-SHOT: an
+diff --git a/src/composables/glass/webgpu/useGpuSubstrate.ts b/src/composables/glass/webgpu/useGpuSubstrate.ts
+index 4f425fa..6f85202 100644
+--- a/src/composables/glass/webgpu/useGpuSubstrate.ts
++++ b/src/composables/glass/webgpu/useGpuSubstrate.ts
+@@ -76,8 +76,8 @@ export interface GpuSubstrateOptions {
+     /**
+      * fire the one-shot cold-first-VISIBLE entrance bloom (a
+      * one-shot `data-substrate-reveal` attr on the canvas the CSS `@keyframes
+-     * substrate-reveal-bloom` reads to lift `filter: brightness()` to the keyframe's
+-     * lit peak on a monotone `--ease-out`, then settle). Fires at first-visible,
++     * substrate-reveal-bloom` reads to fade the canvas in, `opacity` alone on a
++     * monotone `--ease-out`). Fires at first-visible,
+      * one-shot (zero second bloom), PRM-instant. Default `false` (opt-in per viz).
+      */
+     revealBloom?: boolean;
+diff --git a/src/styles/viz-reveal.css b/src/styles/viz-reveal.css
+index 766e760..ccb8121 100644
+--- a/src/styles/viz-reveal.css
++++ b/src/styles/viz-reveal.css
+@@ -1,57 +1,35 @@
+-/* (value.js T-60) — the PALETTE-HONEST one-shot
+- * cold-first-VISIBLE procedural-viz entrance.
++/* The one-shot cold-first-VISIBLE procedural-viz entrance.
+  *
+- * A procedural-viz CANVAS materializes: it fades in from transparent (`opacity`) with
+- * a gentle warm LIFT (`filter: brightness()/saturate()` PULSES up and settles). The
+- * whole ramp is PALETTE-HONEST — brightness and saturate NEVER dip below 1, so the
+- * entrance never transits a `brightness<1`/`saturate<1` GRAY VEIL over the chromatic
+- * field (the condemned form: a `from { brightness(0.4) saturate(0.7) }`
+- * dim floor, which — stamped while the canvas still sits at the consumer's `opacity:0`
+- * — would open the visible arrival INSIDE a `brightness 0.54–0.83` desaturated stage: the
+- * "pulses to gray" the owner named). The field's OWN colors carry the entrance; the
+- * bloom only lifts their light, it never dims or desaturates them.
++ * A procedural-viz CANVAS materializes by fading in from transparent: `opacity` alone,
++ * on the compositor, on a monotone `--ease-out`. The field's own colours carry the
++ * entrance; nothing lifts or dims their light on the way in. A motion animates
++ * `opacity` and transforms only, so the canvas's `filter` is never animated, and the
++ * canvas rect stays `scale(1)` (no box-zoom gutter).
+  *
+- * A FIELD bloom — the canvas rect stays scale(1) (no box-zoom gutter). Compositor-only
+- * (opacity + filter, the EFFECTS channel). The peak is EXPLICIT in
+- * the keyframe (the 55% stop), so the animation rides a monotone `--ease-out` (NOT the
+- * extrapolating `--ease-cartoon-punch`, whose overshoot would dip the settle segment
+- * BELOW 1 and re-introduce the condemned dim tail).
+- *
+- * THE DOOR (T-60): the aurora runtime opts OUT of this bloom by default
+- * (`revealBloom: false`) — the aurora materializes as its palette-derived GROUND with
+- * the canvas OPACITY cross-fade over it, so a second `filter`-bloom would double the
+- * entrance; it never sets `data-substrate-reveal`. The blob + the line-art vizzes keep
+- * it (now palette-honest). Both runtimes expose the `revealBloom` consumer door.
++ * THE DOOR: the aurora runtime opts OUT by default (`revealBloom: false`) — the aurora
++ * materializes as its palette-derived GROUND with the canvas OPACITY cross-fade over
++ * it, so it never sets `data-substrate-reveal`. The blob and the line-art vizzes keep
++ * the fade. Both runtimes expose the `revealBloom` consumer door.
+  *
+  * THE TARGET is the CANVAS ([data-substrate-reveal]) — NOT a `.viz-canvas-host`
+- * wrapper: the blob's resting `drop-shadow` filter lives on ITS wrapper, so targeting
+- * the canvas never collides with a resting wrapper filter. NO `animation-fill-mode`
+- * that PERMANENTLY holds a settle filter — the animation reverts to the canvas's own
+- * (no) filter post-settle (brightness(1) saturate(1) opacity(1) == no filter/full
+- * opacity, a seamless revert).
++ * wrapper, so the blob's resting `drop-shadow` filter on ITS wrapper is never touched.
++ * No `animation-fill-mode` holds the end: the animation reverts to the canvas's own
++ * full opacity, a seamless revert.
+  *
+  * THE LEAF (createCanvasLifecycle.ts) sets the one-shot `data-substrate-reveal` attr
+  * the moment the canvas FIRST becomes visible (a dedicated one-shot IntersectionObserver
+  * — never at arm(), which a content-skipped / below-fold viz would burn invisibly). The
+- * `revealFired` guard keeps it ONE-SHOT → ZERO second bloom on scroll-off-and-back.
++ * `revealFired` guard keeps it ONE-SHOT → no second entrance on scroll-off-and-back.
+  *
+  * PRM — the `animation:` line sits inside `@media (prefers-reduced-motion: no-preference)`
+- * AND the leaf skips the attr under reduce, so the field paints settled from frame 0
+- * (no fade, no luminance pulse — instant settled). The vestibular floor. */
++ * AND the leaf skips the attr under reduce, so the field paints settled from frame 0. */
+ 
+ @keyframes substrate-reveal-bloom {
+     from {
+         opacity: 0;
+-        filter: brightness(1) saturate(1);
+-    }
+-    55% {
+-        /* the lit bloom peak — a warm luminance + saturation LIFT, NEVER a dim
+-           veil: brightness and saturate stay ≥ 1 the whole way (palette-honest). */
+-        filter: brightness(1.08) saturate(1.05);
+     }
+     to {
+         opacity: 1;
+-        filter: brightness(1) saturate(1);
+     }
+ }
+ 

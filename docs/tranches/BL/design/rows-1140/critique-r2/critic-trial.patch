@@ -1,0 +1,20 @@
+diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/deck/composables/useDeckSnap.ts
+index fc3dfc8..7e520a6 100644
+--- a/src/components/deck/composables/useDeckSnap.ts
++++ b/src/components/deck/composables/useDeckSnap.ts
+@@ -231,7 +231,14 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+     // its first move decides: along the axis the press drops, across it (a page pan begun on
+     // the strip) it waits on, and a lift with no move drops it. A page pan cancels a pointer.
+     function onTouch(event: TouchEvent): void {
+-        const t = event.touches[0];
++        // `touches` lists every finger on the screen, so the strip follows its own finger by
++        // its identifier: the one that came down on it, and the lift is that finger's.
++        const lifting = event.type === "touchend" || event.type === "touchcancel";
++        const t = start
++            ? Array.from(event.touches).find((x) => x.identifier === start!.identifier)
++            : lifting
++              ? undefined
++              : (event.changedTouches?.[0] ?? event.touches[0]);
+         if (!t) {
+             if (!start) return;
+             start = undefined;

@@ -1,0 +1,72 @@
+# atlas: /Users/mkbabb/Programming/atlas @ u/lv-atlas d581ebb (2026-12-02)
+## package.json
+118:        "@mkbabb/glass-ui": "^10.1.0",
+119:        "@mkbabb/keyframes.js": "^6.1.0",
+121:        "@mkbabb/value.js": "^4.2.0",
+147:        "@mkbabb/glass-ui": "10.1.0",
+148:        "@mkbabb/keyframes.js": "6.1.0",
+150:        "@mkbabb/value.js": "4.2.0",
+## package-lock.json
+        "node_modules/@mkbabb/glass-ui": {	            "version": "10.1.0",
+        "node_modules/@mkbabb/keyframes.js": {	            "version": "6.1.0",
+        "node_modules/@mkbabb/value.js": {	            "version": "4.2.0",
+## readers
+MIGRATION.md:531:| `--ease-engrave`, `--ease-overshoot`, `--ease-morph` | deleted; use glass's `--ease-out-expo` and the glass spring rows (`--spring-press` on `--spring-press-duration`) | read the glass token |
+src/charts/frame/VizPlate.css:88:    transition: opacity var(--spring-present-duration) var(--ease-out);
+src/charts/frame/VizPlate.css:91:    transition: opacity var(--spring-present-exit-duration) var(--ease-out);
+src/charts/frame/VizPlate.css:94:    transition-duration: var(--spring-present-duration);
+src/charts/frame/VizPlate.css:97:    transition-duration: var(--spring-present-exit-duration);
+src/charts/geo/GeoChoropleth.css:22:        fill var(--spring-bloom-duration) var(--ease-standard),
+src/charts/geo/GeoChoropleth.css:23:        opacity var(--spring-bloom-duration) var(--ease-standard),
+src/charts/geo/GeoChoropleth.css:87:    transition: opacity var(--spring-press-exit-duration) var(--ease-out);
+src/charts/geo/GeoChoropleth.hover-trace.browser.spec.ts:29:    el.style.setProperty("--spring-press-exit-duration", "120ms");
+src/charts/glyph/EntityIcon.vue:366:        opacity var(--spring-present-duration) var(--ease-out),
+src/charts/glyph/EntityIcon.vue:367:        stroke-width var(--spring-press-duration) ease;
+src/charts/glyph/Glyph.vue:394:        opacity var(--spring-present-duration) var(--ease-out),
+src/charts/glyph/Glyph.vue:395:        stroke-width var(--spring-press-duration) ease;
+src/charts/legend/VizTextOverlay.vue:248:        opacity var(--spring-bloom-duration, 360ms) var(--ease-standard, ease),
+src/charts/legend/VizTextOverlay.vue:249:        visibility var(--spring-bloom-duration, 360ms) var(--ease-standard, ease);
+src/charts/scene/ChapterStage.vue:347:        opacity var(--spring-bloom-duration, 360ms) var(--ease-standard, ease),
+src/charts/scene/ChapterStage.vue:348:        visibility var(--spring-bloom-duration, 360ms) var(--ease-standard, ease);
+src/charts/scene/ScrollTimeline.vue:308:    transition: scale var(--spring-press-duration) var(--spring-press);
+src/charts/scene/ScrollTimeline.vue:350:        scale var(--spring-press-duration) var(--spring-press),
+src/charts/scene/ScrollTimeline.vue:384:            background var(--spring-press-duration) ease,
+src/charts/scene/ScrollTimeline.vue:385:            border-color var(--spring-press-duration) ease;
+src/design/recipes/affordance.css:55:        transition: scale var(--spring-press-exit-duration) var(--ease-out);
+src/design/recipes/affordance.css:59:        transition: scale var(--spring-press-duration) var(--spring-press);
+src/design/tokens/motion.css:17:   `.glass-reveal[data-reveal]` register (the panel row reads `--enter-overlay-spring`, the
+src/design/tokens/motion.css:18:   `--spring-panel` arrival), so the popover bloom is the library's and atlas re-points nothing. */
+src/design/tokens/motion.css:46:   (`--spring-press` on `--spring-press-duration`, the release on `--spring-press-exit-duration`), and
+src/design/tokens/motion.css:58:    --transition-control: var(--spring-press-duration) var(--ease-standard);
+src/editorial/AnimatedRule.vue:185:    transition: transform var(--spring-panel-duration) var(--spring-panel);
+src/editorial/DashboardEssay.vue:749:    animation: essay-reload-shown var(--spring-present-duration) var(--ease-out) both;
+src/editorial/StoryGround.vue:179:    transition: opacity var(--spring-present-duration) var(--ease-out);
+src/interaction/HoverCard.vue:1197:    transition: translate var(--spring-dock-duration) var(--spring-dock);
+src/platform/chrome/background/AuroraVeilStage.vue:120:    transition: border-color var(--spring-present-duration) var(--ease-out);
+src/platform/chrome/dock/Dock.css:310:    transition: opacity var(--spring-dock-exit-duration) linear;
+src/platform/chrome/dock/Dock.css:314:    animation: usf-dock-swap-in var(--spring-dock-duration) var(--ease-out) both;
+src/platform/chrome/dock/Dock.css:360:    transition: translate var(--spring-panel-duration) var(--spring-panel);
+src/platform/chrome/dock/Dock.ow-chrome.browser.spec.ts:5://          its clip on glass's dock spring (`--spring-dock-duration`, 210 ms at tempo 1, so not the
+src/platform/chrome/dock/Dock.ow-chrome.browser.spec.ts:126:        // glass's dock spring (`--spring-dock-duration`, 210 ms at tempo 1), within two frames.
+src/platform/chrome/dock/MembraneTitleLozenge.vue:85:        clip-path var(--spring-dock-duration) var(--spring-dock),
+src/platform/chrome/dock/components/DockNavItem.vue:98:    transition: scale var(--spring-press-duration) var(--spring-press);
+src/platform/chrome/dock/components/DockNavItem.vue:137:        animation: usf-dock-rung-rise var(--spring-dock-duration)
+src/platform/chrome/dock/components/DockNavItem.vue:139:        animation-delay: calc(min(var(--rivet-i, 0), 4) * var(--spring-press-duration) / 3);
+src/platform/chrome/dock/components/DockProgressRim.vue:27:    transition: opacity var(--spring-present-duration) var(--ease-out);
+src/platform/chrome/dock/components/DockRoster.vue:76:    transition: background-color var(--spring-press-duration) var(--ease-standard);
+src/platform/chrome/dock/components/DockRoster.vue:90:    transition: color var(--spring-press-duration) var(--ease-standard);
+src/platform/chrome/dock/components/DockSavedViews.vue:70:    transition: color var(--spring-press-duration) var(--ease-standard);
+src/platform/chrome/dock/components/DockSearch.vue:161:    transition: background-color var(--spring-press-duration) var(--ease-standard);
+src/platform/chrome/masthead/BrandMark.vue:149:    transition: scale var(--spring-press-duration) var(--spring-press);
+src/platform/chrome/shell/SiteShell.vue:195:    animation-duration: var(--spring-dock-duration);
+src/platform/chrome/shell/SiteShell.vue:198:    animation: site-leave var(--spring-dock-exit-duration) var(--ease-out) both;
+src/platform/chrome/shell/SiteShell.vue:201:    animation: site-arrive var(--spring-dock-duration) var(--spring-dock) both;
+tests/unit/dp3-dock-motion.spec.ts:15:        expect(sfc).toMatch(/animation-delay:\s*calc\(min\(var\(--rivet-i, 0\), 4\) \* var\(--spring-press-duration\) \/ 3\)/);
+tests/unit/dp5-motion-root.spec.ts:42:        expect(css).toMatch(/\[data-afd="click"\] \{\s*transition: scale var\(--spring-press-exit-duration\)/);
+tests/unit/spring-clock.spec.ts:17:        expect(shell).toMatch(/var\(--spring-dock-duration\) var\(--spring-dock\)/);
+## reduced motion: layered transition utilities and motion-reduce variants (counts per file)
+src/charts/geo/GeoPlate.vue:1
+## transition utilities
+files 9 occurrences 12
+## motion-reduce
+files 32 occurrences 40

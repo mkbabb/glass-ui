@@ -1,0 +1,984 @@
+{
+ "engine": "chromium",
+ "version": "149.0.7827.55",
+ "label": "cure",
+ "at": "2026-12-15T22:11:17.723Z",
+ "reduced": [
+  {
+   "view": "1440",
+   "theme": "light",
+   "part": "site-120ms",
+   "transitionDuration": "0.12s",
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "light",
+   "part": "popover",
+   "frames": 56,
+   "intermediateOpacityFrames": 17,
+   "framesOfTravel": 0,
+   "fadeMs": 149.7,
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "light",
+   "part": "sheet",
+   "frames": 46,
+   "intermediateOpacityFrames": 8,
+   "framesOfTravel": 0,
+   "fadeMs": 146.6,
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "light",
+   "part": "select",
+   "frames": 54,
+   "intermediateOpacityFrames": 15,
+   "framesOfTravel": 0,
+   "fadeMs": 158.1,
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "light",
+   "part": "dock-fold",
+   "unfold": {
+    "entering": "full",
+    "reached": 1,
+    "enteringFrames": 11,
+    "enteringMs": 140,
+    "leavingFrames": 11,
+    "leavingMs": 140,
+    "framesOfTravel": 0,
+    "boxFrom": [
+     677.64,
+     832,
+     164.73,
+     56
+    ],
+    "boxTo": [
+     300.5,
+     832,
+     919,
+     56
+    ]
+   },
+   "fold": {
+    "entering": "summary",
+    "reached": 1,
+    "enteringFrames": 10,
+    "enteringMs": 141.9,
+    "leavingFrames": 10,
+    "leavingMs": 141.9,
+    "framesOfTravel": 0,
+    "boxFrom": [
+     300.5,
+     832,
+     919,
+     56
+    ],
+    "boxTo": [
+     677.64,
+     832,
+     164.73,
+     56
+    ]
+   },
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "light",
+   "part": "dock-grasp-release",
+   "duration": "0.15s",
+   "property": "opacity",
+   "ended": true,
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "light",
+   "part": "native-view-transition",
+   "animations": [
+    {
+     "pseudo": "::view-transition-new(root)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(root)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-shell-rail)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-shell-rail)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(w-a)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(w-a)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(w-b)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(w-b)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-shell-footer)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-shell-footer)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    }
+   ],
+   "travelling": 0,
+   "fading": 10,
+   "longestFade": 150,
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "light",
+   "part": "route-view-transition",
+   "hasVT": true,
+   "animations": [
+    {
+     "pseudo": "::view-transition-new(root)",
+     "name": "gl-vt-route-in",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(root)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-shell-rail)",
+     "name": "gl-vt-route-in",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-shell-rail)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-route-window)",
+     "name": "gl-vt-route-in",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-route-window)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-route-label)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-shell-footer)",
+     "name": "gl-vt-route-in",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-shell-footer)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    }
+   ],
+   "travelling": 0,
+   "fading": 9,
+   "longestFade": 150,
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "dark",
+   "part": "site-120ms",
+   "transitionDuration": "0.12s",
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "dark",
+   "part": "popover",
+   "frames": 56,
+   "intermediateOpacityFrames": 17,
+   "framesOfTravel": 0,
+   "fadeMs": 150,
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "dark",
+   "part": "sheet",
+   "frames": 47,
+   "intermediateOpacityFrames": 8,
+   "framesOfTravel": 0,
+   "fadeMs": 135.6,
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "dark",
+   "part": "select",
+   "frames": 54,
+   "intermediateOpacityFrames": 15,
+   "framesOfTravel": 0,
+   "fadeMs": 155.1,
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "dark",
+   "part": "dock-fold",
+   "unfold": {
+    "entering": "full",
+    "reached": 1,
+    "enteringFrames": 10,
+    "enteringMs": 141.6,
+    "leavingFrames": 10,
+    "leavingMs": 141.6,
+    "framesOfTravel": 0,
+    "boxFrom": [
+     677.64,
+     832,
+     164.73,
+     56
+    ],
+    "boxTo": [
+     300.5,
+     832,
+     919,
+     56
+    ]
+   },
+   "fold": {
+    "entering": "summary",
+    "reached": 1,
+    "enteringFrames": 10,
+    "enteringMs": 141.4,
+    "leavingFrames": 10,
+    "leavingMs": 141.4,
+    "framesOfTravel": 0,
+    "boxFrom": [
+     300.5,
+     832,
+     919,
+     56
+    ],
+    "boxTo": [
+     677.64,
+     832,
+     164.73,
+     56
+    ]
+   },
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "dark",
+   "part": "dock-grasp-release",
+   "duration": "0.15s",
+   "property": "opacity",
+   "ended": true,
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "dark",
+   "part": "native-view-transition",
+   "animations": [
+    {
+     "pseudo": "::view-transition-new(root)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(root)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-shell-rail)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-shell-rail)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(w-a)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(w-a)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(w-b)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(w-b)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-shell-footer)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-shell-footer)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    }
+   ],
+   "travelling": 0,
+   "fading": 10,
+   "longestFade": 150,
+   "pass": true
+  },
+  {
+   "view": "1440",
+   "theme": "dark",
+   "part": "route-view-transition",
+   "hasVT": true,
+   "animations": [
+    {
+     "pseudo": "::view-transition-new(root)",
+     "name": "gl-vt-route-in",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(root)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-shell-rail)",
+     "name": "gl-vt-route-in",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-shell-rail)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-route-window)",
+     "name": "gl-vt-route-in",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-route-window)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-route-label)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-shell-footer)",
+     "name": "gl-vt-route-in",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-shell-footer)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    }
+   ],
+   "travelling": 0,
+   "fading": 9,
+   "longestFade": 150,
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "light",
+   "part": "site-120ms",
+   "transitionDuration": "0.12s",
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "light",
+   "part": "popover",
+   "frames": 56,
+   "intermediateOpacityFrames": 17,
+   "framesOfTravel": 0,
+   "fadeMs": 148.3,
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "light",
+   "part": "sheet",
+   "frames": 51,
+   "intermediateOpacityFrames": 11,
+   "framesOfTravel": 0,
+   "fadeMs": 143.5,
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "light",
+   "part": "select",
+   "frames": 56,
+   "intermediateOpacityFrames": 17,
+   "framesOfTravel": 0,
+   "fadeMs": 150.5,
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "light",
+   "part": "dock-fold",
+   "unfold": {
+    "entering": "full",
+    "reached": 1,
+    "enteringFrames": 16,
+    "enteringMs": 133.4,
+    "leavingFrames": 16,
+    "leavingMs": 133.4,
+    "framesOfTravel": 0,
+    "boxFrom": [
+     80.5,
+     772,
+     229,
+     60
+    ],
+    "boxTo": [
+     4,
+     772,
+     382,
+     60
+    ]
+   },
+   "fold": {
+    "entering": "summary",
+    "reached": 1,
+    "enteringFrames": 16,
+    "enteringMs": 133.3,
+    "leavingFrames": 16,
+    "leavingMs": 133.3,
+    "framesOfTravel": 0,
+    "boxFrom": [
+     4,
+     772,
+     382,
+     60
+    ],
+    "boxTo": [
+     80.5,
+     772,
+     229,
+     60
+    ]
+   },
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "light",
+   "part": "dock-grasp-release",
+   "duration": "0.15s",
+   "property": "opacity",
+   "ended": true,
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "light",
+   "part": "native-view-transition",
+   "animations": [
+    {
+     "pseudo": "::view-transition-new(root)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(root)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(w-a)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(w-a)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(w-b)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(w-b)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-shell-footer)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-shell-footer)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    }
+   ],
+   "travelling": 0,
+   "fading": 8,
+   "longestFade": 150,
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "light",
+   "part": "route-view-transition",
+   "hasVT": true,
+   "animations": [
+    {
+     "pseudo": "::view-transition-new(root)",
+     "name": "gl-vt-route-in",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(root)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-route-window)",
+     "name": "gl-vt-route-in",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-route-window)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-route-label)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-shell-footer)",
+     "name": "gl-vt-route-in",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-shell-footer)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    }
+   ],
+   "travelling": 0,
+   "fading": 7,
+   "longestFade": 150,
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "dark",
+   "part": "site-120ms",
+   "transitionDuration": "0.12s",
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "dark",
+   "part": "popover",
+   "frames": 55,
+   "intermediateOpacityFrames": 17,
+   "framesOfTravel": 0,
+   "fadeMs": 150.1,
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "dark",
+   "part": "sheet",
+   "frames": 50,
+   "intermediateOpacityFrames": 10,
+   "framesOfTravel": 0,
+   "fadeMs": 130.8,
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "dark",
+   "part": "select",
+   "frames": 57,
+   "intermediateOpacityFrames": 17,
+   "framesOfTravel": 0,
+   "fadeMs": 151.9,
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "dark",
+   "part": "dock-fold",
+   "unfold": {
+    "entering": "full",
+    "reached": 1,
+    "enteringFrames": 16,
+    "enteringMs": 132.9,
+    "leavingFrames": 16,
+    "leavingMs": 132.9,
+    "framesOfTravel": 0,
+    "boxFrom": [
+     80.5,
+     772,
+     229,
+     60
+    ],
+    "boxTo": [
+     4,
+     772,
+     382,
+     60
+    ]
+   },
+   "fold": {
+    "entering": "summary",
+    "reached": 1,
+    "enteringFrames": 16,
+    "enteringMs": 134.8,
+    "leavingFrames": 16,
+    "leavingMs": 134.8,
+    "framesOfTravel": 0,
+    "boxFrom": [
+     4,
+     772,
+     382,
+     60
+    ],
+    "boxTo": [
+     80.5,
+     772,
+     229,
+     60
+    ]
+   },
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "dark",
+   "part": "dock-grasp-release",
+   "duration": "0.15s",
+   "property": "opacity",
+   "ended": true,
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "dark",
+   "part": "native-view-transition",
+   "animations": [
+    {
+     "pseudo": "::view-transition-new(root)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(root)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(w-a)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(w-a)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(w-b)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(w-b)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-shell-footer)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-shell-footer)",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    }
+   ],
+   "travelling": 0,
+   "fading": 8,
+   "longestFade": 150,
+   "pass": true
+  },
+  {
+   "view": "390",
+   "theme": "dark",
+   "part": "route-view-transition",
+   "hasVT": true,
+   "animations": [
+    {
+     "pseudo": "::view-transition-new(root)",
+     "name": "gl-vt-route-in",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(root)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-route-window)",
+     "name": "gl-vt-route-in",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-route-window)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-route-label)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-new(gl-shell-footer)",
+     "name": "gl-vt-route-in",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    },
+    {
+     "pseudo": "::view-transition-old(gl-shell-footer)",
+     "name": "gl-vt-route-out",
+     "duration": 150,
+     "props": [
+      "opacity"
+     ]
+    }
+   ],
+   "travelling": 0,
+   "fading": 7,
+   "longestFade": 150,
+   "pass": true
+  }
+ ]
+}

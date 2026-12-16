@@ -1,0 +1,39 @@
+cure
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/rows-1140/trees/c3
+
+ ❯ tests/components/deck/critic-r3.test.ts (2 tests | 1 failed) 28ms
+     × commits nothing while a second finger on the strip carries it on after the first lifts 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/deck/critic-r3.test.ts > round 3 critic: the strip's fingers > commits nothing while a second finger on the strip carries it on after the first lifts
+AssertionError: expected [ +0, 1, 1 ] to deeply equal [ +0, +0, 1 ]
+
+- Expected
++ Received
+
+  [
+    0,
+-   0,
++   1,
+    1,
+  ]
+
+ ❯ tests/components/deck/critic-r3.test.ts:90:62
+     88|         fire(kid, "touchend", [], [finger(20, 100, 2)]);
+     89|         await nextTick();
+     90|         expect([atFirstLift, underSecond, deck.index.value]).toEqual([…
+       |                                                              ^
+     91|     });
+     92|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 54 passed (55)
+   Start at  19:09:15
+   Duration  4.66s (transform 3.59s, setup 1.27s, import 3.93s, tests 194ms, environment 1000ms)
+

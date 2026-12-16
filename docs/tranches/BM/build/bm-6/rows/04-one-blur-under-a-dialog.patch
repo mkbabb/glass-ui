@@ -1,0 +1,451 @@
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index 68e90f1bfc7c781a2cb54c287ee74b671939ddae..dbe480f26e70e601d5d54485cdd8f6da11d6a420 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -126,6 +126,10 @@ useOverlayOutside(
+ // the plate blooms in place. The rule and the frame are the ones every surface with an
+ // origin reads (`_shared/overlay/origin.ts`). The way out does not retrace it: the plate
+ // fades where it stands (`frameAt` below).
++//
++// THE RESTING BOX is read for every plate, origin or not: the focus veil under a modal
++// plate centres and sizes its frost on it, so the one blur covers the whole plate wherever
++// it is seated (the command palette hangs from a fixed top).
+ type Box = OriginBox;
+ const origin = inject(DIALOG_ORIGIN, () => null);
+ const from = shallowRef<Box | null>(null);
+@@ -133,12 +137,14 @@ const rest = shallowRef<Box | null>(null);
+ 
+ const readOrigin = (): Box | null => readOriginBox(origin());
+ 
+-/** The plate's own box, without the frame this component writes on `transform`. */
++/** The plate's own box, without the frame and the squish this component writes. */
+ function restRect(el: HTMLElement): Box | null {
+-    const written = el.style.transform;
++    const { transform, scale } = el.style;
+     el.style.transform = "none";
++    el.style.scale = "1";
+     const rect = el.getBoundingClientRect();
+-    el.style.transform = written;
++    el.style.transform = transform;
++    el.style.scale = scale;
+     return rect.width >= 1 && rect.height >= 1 ? rect : null;
+ }
+ 
+@@ -168,7 +174,7 @@ watch(
+         if (!open) return;
+         const el = resolveContentEl();
+         from.value = readOrigin();
+-        rest.value = from.value && el ? restRect(el) : null;
++        rest.value = el ? restRect(el) : null;
+     },
+     { flush: "pre", immediate: true },
+ );
+@@ -321,41 +327,30 @@ const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.valu
+ watch(
+     [() => dialogRoot.open.value, contentAnchorEl],
+     ([open]) => {
+-        if (!open || !from.value || rest.value) return;
++        if (!open || rest.value) return;
+         const el = resolveContentEl();
+         if (el) rest.value = restRect(el);
+     },
+     { flush: "post" },
+ );
+-// Content that arrives after the open (an async body) grows the plate. It stays centred,
+-// so its resting box keeps its centre and takes the new size from the observer's entry.
+-// A plate first laid out at under a pixel (a host's body not yet rendered) is measured
+-// here once it has a size, which lets its held entrance go. A box under a pixel is no box:
+-// a plate whose body goes (a loading state swapped in) holds again at its opener.
++// The resting box follows the plate's size, read again where the plate is seated: content
++// that arrives after the open (an async body) grows the plate, and the palette's list
++// shrinks under the reader's typing below its fixed top. A plate first laid out at under a
++// pixel (a host's body not yet rendered) is measured here once it has a size, which lets
++// its held entrance go. A box under a pixel is no box: a plate whose body goes (a loading
++// state swapped in) holds again at its opener.
+ const contentEl = computed(() => (contentAnchorEl.value ? resolveContentEl() : null));
+ useResizeObserver(
+     contentEl,
+     (_rect, entry) => {
+-        const box = rest.value;
+         const size = entry.borderBoxSize?.[0];
+         if (!size) return;
+         if (size.inlineSize < 1 || size.blockSize < 1) {
+-            if (box) rest.value = null;
+-            return;
+-        }
+-        if (!box) {
+-            const el = contentEl.value;
+-            if (dialogRoot.open.value && from.value && el) rest.value = restRect(el);
++            rest.value = null;
+             return;
+         }
+-        const cx = box.x + box.width / 2;
+-        const cy = box.y + box.height / 2;
+-        rest.value = {
+-            x: cx - size.inlineSize / 2,
+-            y: cy - size.blockSize / 2,
+-            width: size.inlineSize,
+-            height: size.blockSize,
+-        };
++        const el = contentEl.value;
++        if (dialogRoot.open.value && el) rest.value = restRect(el);
+     },
+     { box: "border-box", rafBatch: false },
+ );
+@@ -446,6 +441,11 @@ const contentStyle = computed<CSSProperties>(() => ({
+     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
+ }));
+ 
++// What a live open and a live leave run: the plate, and on a modal one its dim and its veil.
++const motionCount = computed(() =>
++    live.value ? (dialogRoot.modal.value ? 3 : 1) : undefined,
++);
++
+ // Geometry is authored ONCE, in `dialog/styles.css`, off named space rungs — there is
+ // no inline structural string left to disagree with it. What stays here is identity:
+ // position, layer, the surface tier and the room corner.
+@@ -461,11 +461,12 @@ const contentClass = computed(() =>
+ 
+ <template>
+     <RekaDialogPortal :force-mount="contentForceMount">
+-        <!-- `veil` is passed HERE and nowhere else: the centred plate sits inside the
+-             focus veil's own fixed core, which is the only geometry that mask is true
+-             for. `sheet/SheetContent.vue` composes the same scrim and passes none. -->
++        <!-- `veil` is passed HERE and nowhere else, with the plate's resting box: the
++             veil's frost is centred and sized on the plate, wherever it is seated.
++             `sheet/SheetContent.vue` composes the same scrim and passes none. -->
+         <ModalOverlay
+             veil
++            :veil-box="rest"
+             :weight="props.scrim"
+             :opacity="scrimAlpha"
+             :force-mount="scrimForceMount"
+@@ -486,6 +487,8 @@ const contentClass = computed(() =>
+             :data-surface="props.surface"
+             :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
+             data-slot="dialog-content"
++            :data-origin="from ? '' : undefined"
++            :data-motion-count="motionCount"
+             @close-auto-focus="onCloseAutoFocus"
+             :data-dismiss="props.dismiss"
+             :data-rebuff="rebuffRung"
+diff --git a/src/components/dialog/ModalOverlay.vue b/src/components/dialog/ModalOverlay.vue
+index 1d0060b21e3fb19e9929375168ecb7a500bf600e..dc738ae58c6d79f2802a0e7bb8e0be57024346c0 100644
+--- a/src/components/dialog/ModalOverlay.vue
++++ b/src/components/dialog/ModalOverlay.vue
+@@ -6,6 +6,7 @@ import { scrimZ } from "../_shared/overlay/modal-layers";
+ import ModalScrim from "./ModalScrim.vue";
+ import { useDialogRoot } from "../_shared/overlay/shadow-modal";
+ import type { DialogScrim } from "./DialogContent.vue";
++import type { OriginBox } from "../_shared/overlay/origin";
+ 
+ /**
+  * The modal scrim — DIM ONLY.
+@@ -21,13 +22,15 @@ import type { DialogScrim } from "./DialogContent.vue";
+  *
+  * THE FOCUS VEIL IS GEOMETRY, so it is a decision the CALLER makes, not a constant.
+  * `.glass-focus-veil` (styles/glass/focus-veil.css, MOTION-CANON §5) is a centre-weighted
+- * frost mask: a fixed `--glass-focus-veil-core-x/-y` 13rem core plus a 7rem bloom, sited
+- * at `--veil-x`/`--veil-y`'s 50% rest. A CENTRED plate sits inside that core and IS the
+- * definitional focus event. A SIDE SHEET does not: the engaged surface is anchored at an
+- * edge, so an unconditional veil paints a ~640×640 frost pool in the middle of the
+- * viewport with nothing engaged inside it — the pool measured against a 384-wide sheet at
+- * the far right of a 1440 viewport. Slide-gating cannot save it either, because the sheet
+- * drives `slideT` and the centre-path plate leaves it null.
++ * frost mask: a `--glass-focus-veil-core-x/-y` core plus a 7rem bloom, centred at
++ * `--veil-x`/`--veil-y`. The Dialog hands it the plate's resting box, and the core is
++ * that box, so the frost holds full under the whole plate wherever it is seated and eases
++ * off around it; with no box yet it keeps the 13rem core at the viewport's centre. A
++ * SIDE SHEET is not a centred plate: the engaged surface is anchored at an edge, so an
++ * unconditional veil paints a ~640×640 frost pool in the middle of the viewport with
++ * nothing engaged inside it — the pool measured against a 384-wide sheet at the far right
++ * of a 1440 viewport. Slide-gating cannot save it either, because the sheet drives
++ * `slideT` and the centre-path plate leaves it null.
+  *
+  * So the veil takes an explicit boolean and `DialogContent` is its ONE passer. This is not
+  * the retired graded-overlay opt-in coming back — that one gated a private brightening
+@@ -50,11 +53,13 @@ interface ModalOverlayProps {
+     /** Hold the scrim mounted through the spring exit (mirrors the content forceMount). */
+     forceMount?: boolean;
+     /**
+-     * Paint the centre-weighted focus veil. TRUE only where the engaged surface sits at
+-     * the veil's own centre — i.e. the centred modal. An edge-anchored surface passes
+-     * nothing and gets the dim alone.
++     * Paint the centre-weighted focus veil. TRUE only for the centred modal's plate. An
++     * edge-anchored surface passes nothing and gets the dim alone.
+      */
+     veil?: boolean;
++    /** The plate's resting box in viewport coordinates: the veil's frost is centred and
++     *  sized on it. */
++    veilBox?: OriginBox | null;
+     /**
+      * The surface's place in the modal order (`useModalLayer`). Above the first open
+      * layer the scrim rises with it, so it dims every plate that opened before it.
+@@ -68,6 +73,7 @@ interface ModalOverlayProps {
+ const props = withDefaults(defineProps<ModalOverlayProps>(), {
+     opacity: null,
+     veil: false,
++    veilBox: null,
+     layer: 0,
+     weight: "default",
+ });
+@@ -91,9 +97,38 @@ const scrimStyle = computed(() =>
+    force-mounted through the spring exit), shown while present. The element is
+    `ModalScrim`, which holds the page through the root lock rather than `body`. */
+ const root = useDialogRoot();
++
++/* The veil stands beside the scrim, not inside it, and takes the scrim's opacity as its
++   own. An ancestor below full opacity bounds what a `backdrop-filter` samples, so a veil
++   inside a fading scrim blurred nothing until the scrim landed, then all at once; on its
++   own opacity the blur fades in and out with the dim. It sits under the scrim's dim, on
++   the scrim's layer when one is raised. Its frost is seated on the plate's resting box:
++   the centre as a share of the viewport the veil covers, the core as the box's half
++   size. */
++const veilSeat = (box: OriginBox) => {
++    const { clientWidth, clientHeight } = document.documentElement;
++    return {
++        "--veil-x": `${((box.x + box.width / 2) / clientWidth) * 100}%`,
++        "--veil-y": `${((box.y + box.height / 2) / clientHeight) * 100}%`,
++        "--glass-focus-veil-core-x": `${box.width / 2}px`,
++        "--glass-focus-veil-core-y": `${box.height / 2}px`,
++    };
++};
++const veilStyle = computed(() => ({
++    ...(props.veilBox ? veilSeat(props.veilBox) : {}),
++    ...(props.opacity == null ? {} : { opacity: props.opacity, transition: "none" }),
++    ...(props.layer === 0 ? {} : { zIndex: scrimZ(props.layer) }),
++}));
+ </script>
+ 
+ <template>
++    <span
++        v-if="root.modal.value && props.veil && (props.forceMount || root.open.value)"
++        class="glass-focus-veil"
++        data-engaged
++        aria-hidden="true"
++        :style="veilStyle"
++    />
+     <Presence
+         v-if="root.modal.value"
+         v-slot="{ present }"
+@@ -112,7 +147,6 @@ const root = useDialogRoot();
+             "
+             :style="scrimStyle"
+         >
+-            <span v-if="props.veil" class="glass-focus-veil" data-engaged aria-hidden="true" />
+             <slot />
+         </ModalScrim>
+     </Presence>
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 017d4b8f4e7fd85f9314aa14a6beda083332e613..b548d49d6da8b70cad147dc174a10f59e20bc9ee 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -44,6 +44,15 @@
+         top: 50%;
+         translate: -50% -50%;
+     }
++    /* ONE BLUR UNDER A MODAL DIALOG. The focus veil's frost is seated on the plate's
++       resting box (DialogContent hands it over), so it is already the blur under every
++       part of the plate, and the plate samples nothing: its tint over the veil, one live
++       `backdrop-filter` per modal, not two. A plate with no veil under it (a dialog that
++       is not modal) keeps its own, and so does one grown from its opener, which crosses
++       the page outside the veil on its way in. */
++    [data-slot="dialog-content"][aria-modal="true"]:not([data-origin]) {
++        backdrop-filter: none;
++    }
+ 
+     /* Header: term ↔ value is the ATOM rung, and the alignment does not flip per viewport
+      * (a per-viewport alignment flip is on no series). */
+diff --git a/tests/components/presentations/veil.browser.test.ts b/tests/components/presentations/veil.browser.test.ts
+new file mode 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..0a0edc5b9b5431f0ba40457cc410ab218452538b 100644
+--- /dev/null
++++ b/tests/components/presentations/veil.browser.test.ts
+@@ -0,0 +1,187 @@
++// One blur under a modal dialog, and that blur under the whole plate. With a modal Dialog
++// open and settled, every element that paints a live `backdrop-filter` is counted: the focus
++// veil is the one blur, and the plate is a tint over it. Three plates: the default one, a
++// tall one whose head and foot reach past the veil's default core, and the command palette,
++// which hangs from a fixed top. Each must lie inside the veil's full-strength core, read
++// from the veil's own centre and core, unless it keeps its own blur; a Dialog grown from its
++// opener keeps its own, since it crosses the page outside the veil on its way in. A side
++// Sheet has no veil and is not this rule's; its count is read beside.
++//
++// In Chromium the page under the plate is read as well, over a full-viewport layer of
++// words: how sharp the words paint under the plate's edges, its head and its centre (its
++// content hidden, its tint and rim kept), against the same strips with no blur at all. The
++// words above the plate are read at rest, halfway through a fade and with no veil, so a blur
++// that stops under a fading ancestor shows. Screenshots of Playwright's WebKit do not paint
++// a backdrop blur, so the pixel readings are Chromium's. Light and dark, at 1440 and 390
++// (touch), with and without Reduce Motion, in the engine `GLASS_BROWSER` names.
++
++import { PNG } from "pngjs";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { Browser, Page } from "playwright";
++import { CELLS, buildPage, cellName, engineName, launch, openCell, press, record, type Built } from "./harness";
++
++let browser: Browser;
++let built: Built;
++const readings: Record<string, unknown> = {};
++
++beforeAll(async () => {
++    built = await buildPage();
++    browser = await launch();
++}, 180_000);
++
++afterAll(async () => {
++    await record("veil", readings);
++    await browser?.close();
++});
++
++const PLATE = '[data-slot="dialog-content"]';
++const SURFACE = '[data-testid="surface"]';
++
++/** Every element that paints a live backdrop blur: shown, with an effective opacity. */
++const liveBlurs = (page: Page) =>
++    page.evaluate(() =>
++        [...document.querySelectorAll<HTMLElement>("body *")]
++            .filter((el) => {
++                const cs = getComputedStyle(el) as CSSStyleDeclaration & { webkitBackdropFilter?: string };
++                const filter = cs.backdropFilter || cs.webkitBackdropFilter || "none";
++                if (filter === "none" || cs.visibility === "hidden" || el.getClientRects().length === 0) return false;
++                let opacity = 1;
++                for (let n: Element | null = el; n; n = n.parentElement) opacity *= Number(getComputedStyle(n).opacity);
++                return opacity > 0.01;
++            })
++            .map((el) => el.dataset.slot ?? el.className.toString().split(" ")[0]),
++    );
++
++/** The plate's box, whether it keeps its own blur, and the veil's full-strength core, read
++ *  from the veil's centre (`--veil-x/-y`, a share of its box) and half size
++ *  (`--glass-focus-veil-core-x/-y`). */
++const seat = (page: Page) =>
++    page.$eval(PLATE, (plate) => {
++        const cs = getComputedStyle(plate) as CSSStyleDeclaration & { webkitBackdropFilter?: string };
++        const own = (cs.backdropFilter || cs.webkitBackdropFilter || "none") !== "none";
++        const p = plate.getBoundingClientRect();
++        const veil = document.querySelector(".glass-focus-veil");
++        const box = [p.left, p.top, p.right, p.bottom].map((v) => Math.round(v));
++        if (!veil) return { own, plate: box, core: null, outside: null };
++        const v = getComputedStyle(veil);
++        const vr = veil.getBoundingClientRect();
++        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
++        const length = (text: string) => {
++            const t = text.trim();
++            return t.endsWith("rem") ? parseFloat(t) * rem : parseFloat(t);
++        };
++        const cx = vr.left + (parseFloat(v.getPropertyValue("--veil-x")) / 100) * vr.width;
++        const cy = vr.top + (parseFloat(v.getPropertyValue("--veil-y")) / 100) * vr.height;
++        const hx = length(v.getPropertyValue("--glass-focus-veil-core-x"));
++        const hy = length(v.getPropertyValue("--glass-focus-veil-core-y"));
++        const core = [cx - hx, cy - hy, cx + hx, cy + hy];
++        // How far the plate reaches past the core on its worst side, in px.
++        const outside = Math.max(core[0] - p.left, core[1] - p.top, p.right - core[2], p.bottom - core[3], 0);
++        return { own, plate: box, core: core.map((n) => Math.round(n)), outside: Number(outside.toFixed(1)) };
++    });
++
++/** A full-viewport layer of words under everything, so every part of a plate has words
++ *  behind it. */
++const wordLayer = (page: Page) =>
++    page.evaluate(() => {
++        const d = document.createElement("div");
++        d.style.cssText =
++            "position:fixed;inset:0;z-index:0;pointer-events:none;font:14px/18px sans-serif;overflow:hidden;color:currentColor;word-break:break-all";
++        d.textContent = "Wordsbehindtheplate ".repeat(2400);
++        document.body.prepend(d);
++    });
++
++/** How sharp a strip of the page paints: the mean step in luminance between neighbouring
++ *  pixels along each row. */
++async function sharpness(page: Page, clip: { x: number; y: number; width: number; height: number }) {
++    const png = PNG.sync.read(await page.screenshot({ clip }));
++    const l = (k: number) => 0.2126 * png.data[k] + 0.7152 * png.data[k + 1] + 0.0722 * png.data[k + 2];
++    let sum = 0;
++    let n = 0;
++    for (let y = 0; y < png.height; y++)
++        for (let x = 1; x < png.width; x++) {
++            const i = (y * png.width + x) * 4;
++            sum += Math.abs(l(i) - l(i - 4));
++            n++;
++        }
++    return Number((sum / n).toFixed(2));
++}
++
++/** The page under the plate, its content hidden: four 24 px strips (its left edge, its head,
++ *  its top-left corner and its centre), then the same with no blur anywhere. */
++async function underPlate(page: Page) {
++    await page.addStyleTag({ content: `${PLATE} * { visibility: hidden !important; }` });
++    await page.waitForTimeout(100);
++    const p = (await page.locator(PLATE).boundingBox())!;
++    const strip = (x: number, y: number) => ({ x: Math.round(x), y: Math.round(y), width: 24, height: 24 });
++    const strips = {
++        leftEdge: strip(p.x + 8, p.y + p.height / 2 - 12),
++        head: strip(p.x + p.width / 2 - 12, p.y + 8),
++        topLeft: strip(p.x + 8, p.y + 8),
++        centre: strip(p.x + p.width / 2 - 12, p.y + p.height / 2 - 12),
++    };
++    const read = async () =>
++        Object.fromEntries(
++            await Promise.all(Object.entries(strips).map(async ([k, c]) => [k, await sharpness(page, c)] as const)),
++        ) as Record<keyof typeof strips, number>;
++    const blurred = await read();
++    await page.addStyleTag({
++        content: `.glass-focus-veil { display: none !important; } ${PLATE} { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }`,
++    });
++    await page.waitForTimeout(100);
++    const bare = await read();
++    // The share of the bare page's sharpness that shows through, on the worst strip.
++    const worst = Math.max(...(Object.keys(strips) as (keyof typeof strips)[]).map((k) => blurred[k] / Math.max(bare[k], 1)));
++    return { blurred, bare, worst: Number(worst.toFixed(3)) };
++}
++
++describe("one blur under a modal dialog, and under the whole plate", () => {
++    for (const cell of CELLS)
++        for (const kind of ["dialog", "dialog-tall", "command", "dialog-origin", "sheet"] as const)
++            it(`${kind}, ${cellName(cell)}`, async () => {
++                const { context, page } = await openCell(browser, built, cell, kind);
++                try {
++                    await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector(kind === "command" ? PLATE : SURFACE);
++                    await page.waitForTimeout(1200);
++                    const blurs = await liveBlurs(page);
++                    const reading: Record<string, unknown> = { blurs };
++                    if (kind !== "sheet") Object.assign(reading, await seat(page));
++                    if (kind === "dialog") {
++                        const box = (await page.locator(SURFACE).boundingBox())!;
++                        const clip = { x: Math.round(box.x + 24), y: Math.round(box.y - 80), width: Math.round(box.width - 48), height: 56 };
++                        reading.sharpAbove = await sharpness(page, clip);
++                        const half = (value: string) =>
++                            page.evaluate((v) => {
++                                const scrim = document.querySelector<HTMLElement>('[data-slot="modal-scrim"]')!;
++                                scrim.style.opacity = v;
++                                const veil = document.querySelector<HTMLElement>(".glass-focus-veil");
++                                if (veil && !scrim.contains(veil)) veil.style.opacity = v;
++                            }, value);
++                        await half("0.5");
++                        await page.waitForTimeout(100);
++                        reading.sharpAboveAtHalf = await sharpness(page, clip);
++                        await half("1");
++                        await page.$$eval(".glass-focus-veil", (els) => els.forEach((el) => ((el as HTMLElement).style.display = "none")));
++                        await page.waitForTimeout(100);
++                        reading.sharpAboveWithoutVeil = await sharpness(page, clip);
++                        await page.$$eval(".glass-focus-veil", (els) => els.forEach((el) => ((el as HTMLElement).style.display = "")));
++                    }
++                    const underRead = engineName === "chromium" && kind !== "sheet";
++                    if (underRead) {
++                        await wordLayer(page);
++                        await page.waitForTimeout(100);
++                        reading.under = await underPlate(page);
++                    }
++                    readings[`${kind} ${cellName(cell)}`] = reading;
++                    if (kind === "sheet") return;
++                    // The plate is covered: it keeps its own blur, or it lies inside the veil's core.
++                    expect(reading.own || (reading.outside as number) <= 1).toBe(true);
++                    if (kind === "dialog-origin") expect(reading.own).toBe(true);
++                    else expect(blurs).toEqual(["glass-focus-veil"]);
++                    if (underRead) expect((reading.under as { worst: number }).worst).toBeLessThanOrEqual(0.1);
++                } finally {
++                    await context.close();
++                }
++            }, 40_000);
++});

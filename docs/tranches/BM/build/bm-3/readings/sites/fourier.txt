@@ -1,0 +1,36 @@
+# fourier: /Users/mkbabb/Programming/fourier-analysis @ origin/master 8fa4188 (2026-11-28)
+## package.json
+## packages/fourier/package.json
+## web/package.json
+22:        "@mkbabb/glass-ui": "11.1.0",
+23:        "@mkbabb/keyframes.js": "6.3.0",
+26:        "@mkbabb/value.js": "4.2.0",
+## package-lock.json
+## packages/fourier/package-lock.json
+## web/package-lock.json
+        "node_modules/@mkbabb/glass-ui": {	            "version": "11.1.0",
+        "node_modules/@mkbabb/keyframes.js": {	            "version": "6.3.0",
+        "node_modules/@mkbabb/value.js": {	            "version": "4.2.0",
+## readers
+web/src/components/layout/AppDock.vue:886:    transition: inline-size var(--spring-dock-duration) var(--spring-dock);
+web/src/components/paper/PaperTocDrawer.vue:352:    transition-duration: var(--spring-present-duration);
+web/src/components/shared/CoefficientsSpectrum.vue:241:        transform var(--spring-dock-duration) var(--spring-dock),
+web/src/components/shared/CoefficientsSpectrum.vue:248:    transition: opacity var(--spring-present-duration) var(--ease-out), transform var(--spring-present-duration) var(--spring-present);
+web/src/components/shared/CoefficientsSpectrum.vue:251:    transition: opacity var(--spring-present-exit-duration) var(--ease-out), transform var(--spring-present-exit-duration) var(--ease-out);
+web/src/components/shared/CoefficientsSpectrum.vue:262:    transition: transform var(--spring-dock-duration) var(--spring-dock);
+web/src/components/visualization/ContourSettings.vue:329:                    <ChevronRight class="transition-transform duration-(--spring-present-duration) ease-(--spring-present)" :class="{ 'rotate-90': advancedOpen }" 
+web/src/components/visualization/VisualizationView.vue:415: * content's translate enter together, on the glass `--spring-panel` pair) and
+web/src/components/visualization/VisualizationView.vue:788:                     with it (`viz-sidebar`, glass `--spring-panel`, PRM-honoured). -->
+web/src/components/visualization/VisualizationView.vue:1337:        grid-template-columns var(--spring-panel-duration) var(--spring-panel),
+web/src/components/visualization/VisualizationView.vue:1338:        gap var(--spring-panel-duration) var(--spring-panel);
+web/src/components/visualization/VisualizationView.vue:1354:    transition: opacity var(--spring-panel-duration) var(--ease-out);
+web/src/components/visualization/VisualizationView.vue:1363:    transition: opacity var(--spring-panel-duration) var(--ease-out),
+web/src/components/visualization/VisualizationView.vue:1364:                transform var(--spring-panel-duration) var(--spring-panel);
+web/src/components/visualization/VisualizationView.vue:1367:    transition: opacity var(--spring-panel-exit-duration) var(--ease-in),
+web/src/components/visualization/VisualizationView.vue:1368:                transform var(--spring-panel-exit-duration) var(--ease-in);
+web/src/components/visualization/VisualizationView.vue:1373:    transform: translateX(var(--enter-overlay-slide, 0.5rem));
+## reduced motion: layered transition utilities and motion-reduce variants (counts per file)
+## transition utilities
+files 7 occurrences 12
+## motion-reduce
+files 13 occurrences 24

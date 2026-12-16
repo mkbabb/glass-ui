@@ -1,0 +1,102 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/trees/base
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/veil.browser.test.ts (40 tests | 20 failed) 77676ms
+     × dialog, chromium light 1440 no-preference 2249ms
+     × dialog-tall, chromium light 1440 no-preference 1939ms
+     × command, chromium light 1440 no-preference 1974ms
+     × dialog, chromium light 1440 reduce 2180ms
+     × dialog-tall, chromium light 1440 reduce 2018ms
+     × command, chromium light 1440 reduce 1950ms
+     × dialog-tall, chromium light 390 no-preference 1936ms
+     × command, chromium light 390 no-preference 1999ms
+     × dialog-tall, chromium light 390 reduce 1925ms
+     × command, chromium light 390 reduce 1945ms
+     × dialog, chromium dark 1440 no-preference 2230ms
+     × dialog-tall, chromium dark 1440 no-preference 1966ms
+     × command, chromium dark 1440 no-preference 1932ms
+     × dialog, chromium dark 1440 reduce 2238ms
+     × dialog-tall, chromium dark 1440 reduce 1940ms
+     × command, chromium dark 1440 reduce 1960ms
+     × dialog-tall, chromium dark 390 no-preference 1950ms
+     × command, chromium dark 390 no-preference 1957ms
+     × dialog-tall, chromium dark 390 reduce 1965ms
+     × command, chromium dark 390 reduce 1958ms
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts (16 tests | 8 failed) 34297ms
+     × chromium light 1440 no-preference 2075ms
+     × chromium light 1440 reduce 2084ms
+     × chromium light 390 no-preference 2082ms
+     × chromium light 390 reduce 2079ms
+     × chromium dark 1440 no-preference 2076ms
+     × chromium dark 1440 reduce 2131ms
+     × chromium dark 390 no-preference 2092ms
+     × chromium dark 390 reduce 2077ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 28 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium light 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium light 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium light 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium light 390 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium dark 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium dark 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > chromium dark 390 reduce
+AssertionError: expected 48 to be less than or equal to 1
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:147:71
+    145|                 expect(reading.rowHeight).toBeCloseTo(48, 0);
+    146|                 expect(reading.rowOverFigure).toBeGreaterThanOrEqual(-…
+    147|                 expect(Math.abs(reading.footBelowViewport as number)).…
+       |                                                                       ^
+    148|                 expect(reading.aheadIn).toBeLessThanOrEqual(0.02);
+    149|                 expect(reading.aheadOut).toBeLessThanOrEqual(0.02);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/28]⎯
+
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium light 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium light 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium light 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium light 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium light 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium light 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium light 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium light 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium light 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium light 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium dark 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium dark 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium dark 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium dark 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium dark 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium dark 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium dark 390 reduce
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/veil.browser.test.ts:179:77
+    177|                     if (kind === "sheet") return;
+    178|                     // The plate is covered: it keeps its own blur, or…
+    179|                     expect(reading.own || (reading.outside as number) …
+       |                                                                             ^
+    180|                     if (kind === "dialog-origin") expect(reading.own).…
+    181|                     else expect(blurs).toEqual(["glass-focus-veil"]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/28]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  28 failed | 28 passed (56)
+   Start at  16:55:17
+   Duration  114.05s (transform 65ms, setup 142ms, import 802ms, tests 111.97s, environment 730ms)
+

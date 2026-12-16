@@ -1,0 +1,7 @@
+Chromium 149 (headless), 2026-12-15: a manual popover anchored to its own parent (rx/ry: the anchor's box; bx/by: the popover's), in a scroller, a translated group, a contained card, and a shadow root.
+anchor-name true, anchor-size true, mask-clip no-clip true, mask-composite intersect true (CSS.supports)
+f1 {"rx":61,"ry":181,"rw":280,"bx":61,"by":181,"bw":280,"bh":20}
+f2 {"rx":90,"ry":302,"rw":680,"bx":90,"by":302,"bw":680,"bh":20}
+f3 {"rx":60,"ry":442,"rw":260,"bx":60,"by":442,"bw":260,"bh":20}
+f4 (shadow root; its box is the browser's popover padding and border wider) {"rx":60,"ry":542,"rw":200,"bx":60,"by":542,"bw":214,"bh":34}
+after scrolling f1's scroller by 30 px in script, read at once {"ry":151,"by":181}: the popover's own rectangle trails a scroll until the next frame

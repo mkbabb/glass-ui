@@ -1,0 +1,236 @@
+diff --git a/src/components/carousel/CarouselItem.vue b/src/components/carousel/CarouselItem.vue
+index bc5c069..57c54e9 100644
+--- a/src/components/carousel/CarouselItem.vue
++++ b/src/components/carousel/CarouselItem.vue
+@@ -30,7 +30,7 @@ const props = defineProps<
+     } & WithClassAsProps
+ >();
+ 
+-const { deck, orientation, pattern } = useCarousel();
++const { deck, orientation, pattern, moving } = useCarousel();
+ 
+ const state = computed(() => deck.stateFor(props.index));
+ const active = computed(() => state.value === "active");
+@@ -59,7 +59,7 @@ provideSlideContext({
+     >
+         <!-- The content node — the travel scale lives HERE, never on the snap area. -->
+         <div class="carousel-item-content">
+-            <slot :index="index" :active="active" />
++            <slot :index="index" :active="active" :moving="moving" />
+         </div>
+     </div>
+ </template>
+diff --git a/src/components/carousel/types.ts b/src/components/carousel/types.ts
+index e7888de..a10dcaf 100644
+--- a/src/components/carousel/types.ts
++++ b/src/components/carousel/types.ts
+@@ -1,4 +1,4 @@
+-import type { HTMLAttributes } from "vue";
++import type { HTMLAttributes, Ref } from "vue";
+ import type { DeckAxis, DeckCore } from "../deck";
+ 
+ /* The carousel's own vocabulary. It is small now, because the carousel is a
+@@ -43,6 +43,8 @@ export interface CarouselContext {
+     deck: DeckCore;
+     /** The scroll container the travel arm drives. */
+     viewport: { value: HTMLElement | null };
++    /** The strip is moving (a gesture, a fling, a turn), until it rests. */
++    moving: Readonly<Ref<boolean>>;
+     /** Report the live member count (the content half owns the DOM). */
+     setCount: (n: number) => void;
+     /** The resolved props the register reads. */
+diff --git a/src/components/carousel/useCarousel.ts b/src/components/carousel/useCarousel.ts
+index 44e5905..9dd1195 100644
+--- a/src/components/carousel/useCarousel.ts
++++ b/src/components/carousel/useCarousel.ts
+@@ -51,11 +51,12 @@ export function useProvideCarousel(
+ 
+     // The inertial travel arm. It commits the settled index from the platform's
+     // own snap signal and feeds the continuous channel off the same scroll.
+-    useDeckSnap({ strip: viewport, deck });
++    const { moving } = useDeckSnap({ strip: viewport, deck });
+ 
+     const context: CarouselContext = {
+         deck,
+         viewport,
++        moving,
+         setCount: (n: number) => {
+             count.value = n;
+         },
+diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/deck/composables/useDeckSnap.ts
+index f1eee87..2543069 100644
+--- a/src/components/deck/composables/useDeckSnap.ts
++++ b/src/components/deck/composables/useDeckSnap.ts
+@@ -1,4 +1,4 @@
+-import { onBeforeUnmount, onMounted, watch, type Ref } from "vue";
++import { onBeforeUnmount, onMounted, ref, watch, type Ref } from "vue";
+ import { useReducedMotion } from "../../../composables/motion/core/useReducedMotion";
+ import type { DeckCore } from "./useDeck";
+ 
+@@ -53,6 +53,9 @@ export interface UseDeckSnap {
+     scrollTo(index: number, behavior?: ScrollBehavior): void;
+     /** Re-measure the member extent (a resize, a member count change). */
+     measure(): void;
++    /** The strip is moving: from its first scroll event, or a scroll call, until it
++        rests (its `scrollend`, or 150 ms with no scroll event). */
++    moving: Readonly<Ref<boolean>>;
+ }
+ 
+ interface SnapChangeEvent extends Event {
+@@ -81,8 +84,8 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+     const scrollEnds = typeof window === "undefined" || "onscrollend" in window;
+     const REST_IDLE_MS = 150;
+     let idle: ReturnType<typeof setTimeout> | undefined;
+-    /** The strip has scrolled since it last rested. */
+-    let moving = false;
++    /** The strip is moving: it has scrolled, or been sent, since it last rested. */
++    const moving = ref(false);
+     /** The finger on the strip as it came down, and whether the reader's last touch first
+         moved (past 10 px) along the axis: null until it moves, undefined after a wheel. */
+     let start: Touch | undefined;
+@@ -182,7 +185,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         a finger is down, the wheel's pause commits instead, and so does the lift: at once on
+         a still strip, else at the rest that follows. */
+     function rest(): void {
+-        moving = false;
++        moving.value = false;
+         lastTime = 0;
+         settle();
+         if (!wheeling && !start) commit(restingOn());
+@@ -195,7 +198,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         Dropped, it goes, and the strip commits where it is now and again where it rests. */
+     function settle(drop = false): void {
+         const el = strip.value;
+-        if (!waiting || !el || (!drop && (moving || wheeling || start))) return;
++        if (!waiting || !el || (!drop && (moving.value || wheeling || start))) return;
+         waiting = false;
+         if (!drop) return seat(el, heading, reduced.value ? "instant" : "smooth");
+         commit(restingOn());
+@@ -210,7 +213,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+             if (!start) return;
+             start = undefined;
+             settle(along === null);
+-            if (!moving) commit(restingOn());
++            if (!moving.value) commit(restingOn());
+         } else if (!start) {
+             start = t;
+             along = null;
+@@ -237,13 +240,13 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         clearTimeout(wheeling);
+         wheeling = setTimeout(() => {
+             wheeling = undefined;
+-            if (!moving) rest();
++            if (!moving.value) rest();
+         }, REST_IDLE_MS);
+         if (anew) settle(true);
+     }
+ 
+     function onScroll(): void {
+-        moving = true;
++        moving.value = true;
+         // Under reduced motion a waiting press drops once the reader's gesture carries the
+         // strip past the member pressed for (for the member it was nearest, once another is
+         // nearer), so the press never takes the strip back.
+@@ -294,7 +297,8 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         // never stops a settle), with motion allowed after a touch (its settle resumes when a
+         // smooth scroll ends). A wheel's coast gives way to a smooth scroll, and a scroll this
+         // arm sent is retargeted at once. Under reduced motion a press seats at once.
+-        if (programmatic === 0 && (reduced.value ? moving || wheeling : moving && along !== undefined)) waiting = true;
++        const settling = moving.value && (reduced.value || along !== undefined);
++        if (programmatic === 0 && (settling || (reduced.value && wheeling))) waiting = true;
+         else seat(el, index, reduced.value ? "instant" : behavior);
+     }
+ 
+@@ -303,6 +307,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         const to = offsetOf(index);
+         if (Math.abs(offset() - to) < 1) return;
+         programmatic += 1;
++        moving.value = true;
+         el.scrollTo(
+             deck.axis.value === "vertical" ? { top: to, behavior } : { left: to, behavior },
+         );
+@@ -319,14 +324,14 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         const release = (event?: Event): void => {
+             if (released || (event && wheeling)) return;
+             if (event && Math.abs(offset() - to) > 1) {
+-                setTimeout(() => moving || release(), REST_IDLE_MS);
++                setTimeout(() => moving.value || release(), REST_IDLE_MS);
+                 return;
+             }
+             released = true;
+             clearTimeout(floor);
+             el.removeEventListener("scrollend", release);
+             programmatic -= 1;
+-            if (programmatic === 0 && !moving) commit(restingOn());
++            if (programmatic === 0 && !moving.value) commit(restingOn());
+         };
+         const floor = setTimeout(release, 900);
+         el.addEventListener("scrollend", release);
+@@ -382,5 +387,5 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         clearTimeout(idle);
+     });
+ 
+-    return { scrollTo, measure };
++    return { scrollTo, measure, moving };
+ }
+diff --git a/tests/components/deck/snap-travel.test.ts b/tests/components/deck/snap-travel.test.ts
+index ae5aa49..2a1b727 100644
+--- a/tests/components/deck/snap-travel.test.ts
++++ b/tests/components/deck/snap-travel.test.ts
+@@ -630,6 +630,56 @@ describe("useDeckSnap — the strip at rest", () => {
+     });
+ });
+ 
++describe("useDeckSnap — moving", () => {
++    function movingHarness() {
++        const deck = useDeck(4);
++        const strip = ref<HTMLElement | null>(null);
++        let arm!: ReturnType<typeof useDeckSnap>;
++        const Host = defineComponent({
++            setup() {
++                arm = useDeckSnap({ strip, deck });
++                return { strip };
++            },
++            template: `<div ref="strip">${"<div />".repeat(4)}</div>`,
++        });
++        const wrapper = mount(Host, { attachTo: document.body });
++        return { deck, el: wrapper.element as HTMLElement, moving: arm.moving };
++    }
++
++    it("rises with the strip's first scroll and falls at its scrollend", () => {
++        const { el, moving } = movingHarness();
++        el.dispatchEvent(new Event("scrollend"));
++        expect(moving.value).toBe(false);
++        el.scrollLeft = 120;
++        el.dispatchEvent(new Event("scroll"));
++        expect(moving.value).toBe(true);
++        el.dispatchEvent(new Event("scrollend"));
++        expect(moving.value).toBe(false);
++    });
++
++    it("rises at a press and falls 150 ms after the last scroll where no scrollend comes", async () => {
++        const { deck, moving } = movingHarness();
++        vi.advanceTimersByTime(200);
++        deck.go(2);
++        await nextTick();
++        expect(moving.value).toBe(true);
++        vi.advanceTimersByTime(150);
++        expect(moving.value).toBe(false);
++    });
++
++    it("hands each slide the strip's moving beside active", async () => {
++        const seen: boolean[] = [];
++        const Host = defineComponent({
++            components: { Carousel, CarouselContent, CarouselItem },
++            setup: () => ({ seen }),
++            template: `<Carousel><CarouselContent><CarouselItem :index="0" v-slot="{ moving }">{{ seen.push(moving) && "" }}</CarouselItem></CarouselContent></Carousel>`,
++        });
++        mount(Host, { attachTo: document.body });
++        await nextTick();
++        expect(seen.at(-1)).toBe(false);
++    });
++});
++
+ describe("Carousel — v-model:active", () => {
+     function carousel(start: number) {
+         const active = ref(start);

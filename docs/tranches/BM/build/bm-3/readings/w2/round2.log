@@ -1,0 +1,52 @@
+== 17:00:37 build
+-rw-r--r--   1 mkbabb  staff   18344 Dec 15 17:00 player-cure.js
+-rw-r--r--   1 mkbabb  staff   16281 Dec 15 16:06 player-r1.js
+tree on cure at 72f3a10
+== 17:00:44 rows
+36fa542 row 4: a canvas's first appearance is a fade alone
+d74f54b row 3: the punch readers ride present
+d6fbdbe row 2: every entrance rides bloom
+6085e6c row 1: each --spring-* token is one cubic-bezier over its row's band settle
+   97200 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-3/rows/row-1-spring-curves.patch
+   34158 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-3/rows/row-2-entrances-on-bloom.patch
+    6266 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-3/rows/row-3-punch-readers-on-present.patch
+   13252 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-3/rows/row-4-canvas-fade.patch
+   21197 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-3/rows/row-5-settle-player.patch
+   51112 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-3/rows/row-6-reduced-motion-rule.patch
+  216033 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-3/cure.patch
+  439218 total
+== 17:00:46 apply
+base: 947a8ae v11.3.0 (f4f316d1d), docs/ left out
+cure.patch: applies on v11.3.0
+row-1-spring-curves.patch: applies in turn
+row-2-entrances-on-bloom.patch: applies in turn
+row-3-punch-readers-on-present.patch: applies in turn
+row-4-canvas-fade.patch: applies in turn
+row-5-settle-player.patch: applies in turn
+row-6-reduced-motion-rule.patch: applies in turn
+rows applied in turn == rows head
+tree left on rows, 0 changed paths
+== 17:00:47 chromium
+chromium base rc=0: chromium base 149.0.7827.55 tokens 0/8 entrance 12/16 running 0/4 canvas 0/4 cast 0/4 origin 4/8 player 8/16 cold 0/4 reduced 18/32 sweep 1440 light: 84 short, 77 off G-2, 15 travel, 3 long, 130 cut; 390 dark: 83 short, 77 off G-2, 16 travel, 3 long, 126 cut
+chromium cure rc=0: chromium cure 149.0.7827.55 tokens 8/8 entrance 16/16 running 4/4 canvas 4/4 cast 4/4 origin 8/8 player 24/24 cold 4/4 reduced 30/32 sweep 1440 light: 84 short, 34 off G-2, 16 travel, 0 long, 17 cut; 390 dark: 83 short, 34 off G-2, 17 travel, 0 long, 17 cut
+== 17:09:54 webkit
+[guarded] waiting for the 'webkit' lock
+webkit base rc=0: webkit base 26.5 tokens 0/8 entrance 12/16 running 0/4 canvas 0/4 cast 0/4 origin 4/8 player 4/16 cold 0/4 reduced 20/32 sweep 1440 light: 84 short, 77 off G-2, 15 travel, 3 long, 130 cut; 390 dark: 83 short, 77 off G-2, 16 travel, 3 long, 126 cut
+webkit cure rc=0: webkit cure 26.5 tokens 8/8 entrance 16/16 running 4/4 canvas 4/4 cast 4/4 origin 8/8 player 24/24 cold 4/4 reduced 32/32 sweep 1440 light: 84 short, 34 off G-2, 16 travel, 0 long, 17 cut; 390 dark: 83 short, 34 off G-2, 17 travel, 0 long, 17 cut
+== 17:29:09 r1-player-chromium
+chromium cure 149.0.7827.55 tokens - entrance - running - canvas - cast - origin - player 16/24 cold - reduced - sweep -
+== 17:29:47 r1-player-webkit
+webkit cure 26.5 tokens - entrance - running - canvas - cast - origin - player 15/24 cold - reduced - sweep -
+== 17:30:29 probe-chromium
+[{"tree":"base","reduced":false,"n":15,"path":"/containers/popover -> /containers/dropdown-menu"},{"tree":"base","reduced":true,"n":0,"path":"/containers/popover -> /containers/dropdown-menu"},{"tree":"cure","reduced":false,"n":15,"path":"/containers/popover -> /containers/dropdown-menu"},{"tree":"cure","reduced":true,"n":9,"path":"/containers/popover -> /containers/dropdown-menu"}]
+== 17:30:42 probe-webkit
+[{"tree":"base","reduced":false,"n":17,"path":"/containers/popover -> /containers/dropdown-menu"},{"tree":"base","reduced":true,"n":0,"path":"/containers/popover -> /containers/dropdown-menu"},{"tree":"cure","reduced":false,"n":17,"path":"/containers/popover -> /containers/dropdown-menu"},{"tree":"cure","reduced":true,"n":11,"path":"/containers/popover -> /containers/dropdown-menu"}]
+== 17:30:58 unit
+      Tests  40 failed | 3251 passed | 5 expected fail | 14 skipped (3310)
+   Start at  17:45:20
+   Duration  154.17s (transform 7.62s, setup 16.31s, import 59.00s, tests 100.74s, environment 74.28s)
+
+JSON report written to /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-3/readings/unit-cure-r2.json
+rc=1
+== 17:48:00 done
+exit=0

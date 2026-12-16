@@ -1,0 +1,1036 @@
+diff --git a/scripts/regen-spring-tokens.mjs b/scripts/regen-spring-tokens.mjs
+index 0c643df..f2df299 100644
+--- a/scripts/regen-spring-tokens.mjs
++++ b/scripts/regen-spring-tokens.mjs
+@@ -325,9 +325,8 @@ export function generateArrivalDurationBlock() {
+ // no-overshoot bezier; the EFFECTS legs keep their own `--ease-standard` (P1 split).
+ export const INTERACTIVE_SPATIAL_SPRING = "press";
+ 
+-// Its clock goes with it: `.motion-calm` and the PRM carve swap the curve for a bezier, and
+-// swap the clock for the press row's length before its curve ran to its 0.1 % horizon, so
+-// the bezier is not stretched over the spring's tail.
++// Its clock goes with it: `.motion-calm` swaps the curve for a bezier on the control clock,
++// and the reduced block sets the clock to 0s, so the press moves nothing under reduce.
+ export function generateInteractiveSpatialBlock() {
+     return (
+         `    --transition-liquid-spatial: var(--spring-${INTERACTIVE_SPATIAL_SPRING});\n` +
+@@ -335,6 +334,20 @@ export function generateInteractiveSpatialBlock() {
+     );
+ }
+ 
++// ── Reduce Motion ───────────────────────────────────────────────────────────────────
++// Under `prefers-reduced-motion: reduce` every row's clock is 0s, so a spatial leg that rides
++// its row's own clock stops at its end state, and the interactive-spatial default's clock is
++// 0s with it. An exit, written over `-settle`, keeps the clamp's floor, 0.12 s: an exit is a
++// fade. The effect clocks are held at 150 ms in scheme-motion.css. This is the clock half of
++// the reduced-motion rule; utilities/a11y-overrides.css holds the rest.
++export function generateReducedBlock() {
++    return [
++        "        --transition-liquid-spatial: var(--ease-standard);",
++        "        --transition-liquid-spatial-duration: 0s;",
++        ...PRESETS.map((preset) => `        --spring-${preset.name}-settle: 0s;`),
++    ].join("\n");
++}
++
+ // The §-number was dropped from the CSS header when scheme-motion.css's easing block
+ // was carved into this partial (BD.W-CUT) and it does not come back: this partial IS
+ // the easing scheme, so a section ordinal borrowed from the file it left is exactly the
+@@ -394,6 +407,13 @@ export const MIRROR_LINES_RE = /^( {9}[a-z][a-z-]*: +\([^)\n]*\)[^\n]*\n)+/m;
+ // gen WRITE + the drift-check READ both anchor on. It resolves to a `--spring-*`
+ // register (the interactive-spatial default is a spring alias — the gate asserts it is
+ // never a bare `--ease-*` bezier).
++// The reduced block: the spatial default's pair and every row's zero clock, eight spaces in.
++export const REDUCED_LINES_RE = new RegExp(
++    `(        --transition-liquid-spatial: var\\(--ease-standard\\);\\n)` +
++        `(        --transition-liquid-spatial-duration: [^;\\n]+;\\n)` +
++        `(        --spring-(?:${NAME_ALTERNATION})-settle: 0s;\\n?)*`,
++    "m",
++);
+ export const INTERACTIVE_SPATIAL_LINE_RE = new RegExp(
+     `    --transition-liquid-spatial: var\\(--spring-(?:${NAME_ALTERNATION})\\);\\n?` +
+         `(?:    --transition-liquid-spatial-duration: var\\(--spring-(?:${NAME_ALTERNATION})-duration\\);\\n?)?`,
+@@ -443,6 +463,12 @@ export function regenerate(source) {
+                 `mirror rows may have moved out of the EASING header.`,
+         );
+     }
++    if (!REDUCED_LINES_RE.test(source)) {
++        throw new Error(
++            `Reduced block matched nothing — the reduced-motion :root of scheme-spring.css ` +
++                `may have moved or lost its spatial default.`,
++        );
++    }
+     if (!INTERACTIVE_SPATIAL_LINE_RE.test(source)) {
+         throw new Error(
+             `--transition-liquid-spatial line matched nothing — the interactive-spatial ` +
+@@ -456,6 +482,7 @@ export function regenerate(source) {
+     const arrivalDurationBlock = generateArrivalDurationBlock() + "\n";
+     const mirrorBlock = generateMirrorBlock() + "\n";
+     const interactiveSpatialBlock = generateInteractiveSpatialBlock() + "\n";
++    const reducedBlock = generateReducedBlock() + "\n";
+     // The replacements are idempotent when the PRESETS table is unchanged — a
+     // no-op rewrite is correct (the regen is also a sync-verifier), so we do NOT
+     // throw on `next === source`; the match-presence checks above are the guard.
+@@ -465,7 +492,8 @@ export function regenerate(source) {
+         .replace(SPRING_EXIT_DURATION_LINES_RE, exitDurationBlock)
+         .replace(SPRING_ARRIVAL_DURATION_LINES_RE, arrivalDurationBlock)
+         .replace(SPRING_DURATION_LINES_RE, durationBlock)
+-        .replace(INTERACTIVE_SPATIAL_LINE_RE, interactiveSpatialBlock);
++        .replace(INTERACTIVE_SPATIAL_LINE_RE, interactiveSpatialBlock)
++        .replace(REDUCED_LINES_RE, reducedBlock);
+ }
+ 
+ export function main() {
+diff --git a/src/components/aurora/Aurora.vue b/src/components/aurora/Aurora.vue
+index d8dc575..364d840 100644
+--- a/src/components/aurora/Aurora.vue
++++ b/src/components/aurora/Aurora.vue
+@@ -401,7 +401,7 @@ defineExpose({
+ 
+     /* Under reduced motion the entrance, the field's arrival and a ground change fade over
+        150 ms, as nothing here travels. The clocks are `!important`: the reduced-motion
+-       layer (`utilities/a11y-overrides.css`) comes later and zeroes every normal one. */
++       layer (`utilities/a11y-overrides.css`) comes later and stops every animation. */
+     @media (prefers-reduced-motion: reduce) {
+         .aurora-root,
+         .aurora-placeholder[data-aurora-ground-fade] {
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index cc62f56..690b829 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -48,9 +48,11 @@
+            press below, which steps on from it. */
+         --button-hover-veil: calc(var(--glass-veil-resting) * 1.1);
+         /* Its colour legs under reduced motion (utilities/a11y-overrides.css): the fill,
+-           the words, the edge and the lift on the control clock and the ring on its own,
+-           so a hover, a press and a toggle fade there. No scale. */
++           the words, the edge, the lift and its opacity on the control clock and the ring
++           on its own, so a hover, a press, a toggle and a disabled state fade there. No
++           scale. */
+         --_transition-reduced:
++            opacity var(--duration-control) var(--ease-standard),
+             background-color var(--duration-control) var(--ease-standard),
+             color var(--duration-control) var(--ease-standard),
+             border-color var(--duration-control) var(--ease-standard),
+@@ -527,8 +529,8 @@
+ /* Under reduced motion the mark's slot still eases its width, so neither the label nor a
+    neighbour moves in one frame, and the ring fades in and out at its full size, open and
+    still. Both ways ride the ring's exit clock held to 150 ms, on `--exit-curve`. In the
+-   reduced-motion layer, whose zero clock these rules outweigh
+-   (utilities/a11y-overrides.css), so a site's own rule outside any layer still wins. */
++   reduced-motion layer (utilities/a11y-overrides.css), so a site's own rule outside any
++   layer still wins. */
+ @layer reduced-motion {
+     @media (prefers-reduced-motion: reduce) {
+         .button > .button-mark {
+diff --git a/src/components/carousel/styles.css b/src/components/carousel/styles.css
+index 912d6d8..ee5b913 100644
+--- a/src/components/carousel/styles.css
++++ b/src/components/carousel/styles.css
+@@ -97,8 +97,8 @@
+     }
+ 
+     /* Under reduced motion nothing travels or scales: a press seats the strip at once.
+-       The neighbours still dim, on a short fade carved past the universal reduced-motion
+-       layer, as glass's other kept fades are: reduced motion keeps a fade. */
++       The neighbours still dim, on a short fade of their own: their dim rides the dock
++       spring's clock, which reduced motion sets to 0s, and reduced motion keeps a fade. */
+     @media (prefers-reduced-motion: reduce) {
+         .carousel-item {
+             transition: opacity 0.15s var(--ease-out) !important;
+diff --git a/src/components/configurator/ConfiguratorLayer.vue b/src/components/configurator/ConfiguratorLayer.vue
+index 1dc89be..c6328b2 100644
+--- a/src/components/configurator/ConfiguratorLayer.vue
++++ b/src/components/configurator/ConfiguratorLayer.vue
+@@ -256,9 +256,8 @@ const showActions = computed(
+  * Under reduced motion the row does not travel and the body does not cut. Opening,
+  * the row takes its new height at once and the body fades in at it; closing, the body
+  * fades where it stands and the row gives up its height when the fade has run. The
+- * fade's clock is `!important` because the reduced-motion layer zeroes every normal
+- * clock; the row's change is a zero-length transition held by a delay, which that
+- * layer leaves alone.
++ * fade's clock is `!important`, so no other layered rule replaces it; the row's change
++ * is a zero-length transition held by a delay.
+  */
+ @layer components {
+     .configurator-layer-region {
+diff --git a/src/components/dark-mode-toggle/dark-mode-toggle.css b/src/components/dark-mode-toggle/dark-mode-toggle.css
+index d6daef8..69a6f0a 100644
+--- a/src/components/dark-mode-toggle/dark-mode-toggle.css
++++ b/src/components/dark-mode-toggle/dark-mode-toggle.css
+@@ -106,13 +106,3 @@
+         transform: translateX(-15%);
+     }
+ }
+-
+-@layer components {
+-    @media (prefers-reduced-motion: reduce) {
+-        .dark-mode-toggle-button,
+-        .dark-mode-toggle-button .toggle-sun,
+-        .dark-mode-toggle-button .toggle-circle {
+-            transition: none;
+-        }
+-    }
+-}
+diff --git a/src/components/deck/styles/stage.css b/src/components/deck/styles/stage.css
+index 228e44e..fb6b449 100644
+--- a/src/components/deck/styles/stage.css
++++ b/src/components/deck/styles/stage.css
+@@ -70,7 +70,9 @@
+         inset: 0;
+         z-index: var(--deck-z-ground);
+         pointer-events: none;
+-        transition: opacity var(--spring-world-duration) var(--spring-world);
++        /* A fade, on the effect clock beside the turn's world spring: 550 ms, and 150 ms
++           under Reduce Motion, where the turn's own clock is zero. */
++        transition: opacity var(--duration-panel) var(--ease-standard);
+     }
+ 
+     /* ── THE STRIP — the members' container, in one of two registers ────────── */
+diff --git a/src/components/deck/styles/turn.css b/src/components/deck/styles/turn.css
+index 66cfc52..7f29e3c 100644
+--- a/src/components/deck/styles/turn.css
++++ b/src/components/deck/styles/turn.css
+@@ -190,8 +190,8 @@
+ 
+     /* ── PRM — the turn becomes a cross-fade in place ─────────────────────────
+        Every slide holds its place, whatever its state, and the one that leaves keeps its
+-       visibility until its fade is done. The clocks are `!important` so the reduced-motion
+-       fallback, a later layer, does not zero them. */
++       visibility until its fade is done. The clocks are `!important`, so no other layered
++       rule replaces them. */
+     @media (prefers-reduced-motion: reduce) {
+         .deck-stage[data-register="turn"] .deck-slide[data-state] {
+             --turn-x: 0px;
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 6ba5de9..7efb751 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -134,8 +134,8 @@
+ 
+     /* The scrim's weight (`scrim`) changes in a fade: a host that moves it on an open modal
+      * cross-fades the fill on the normal clock. The scrim's opacity is its surface's,
+-     * written per frame, and is not transitioned here. Reduce Motion keeps the fade (the
+-     * carve below), since it moves nothing. */
++     * written per frame, and is not transitioned here. Reduce Motion keeps the fade, on
++     * the normal clock held to 150 ms (tokens/scheme-motion.css), since it moves nothing. */
+     :where([data-slot="modal-scrim"]) {
+         transition: background-color var(--duration-normal) var(--ease-standard);
+     }
+@@ -342,14 +342,8 @@
+             scale: 1;
+         }
+ 
+-        /* The scrim's cross-fade survives the reduced-motion layer's zero clock: a carve,
+-           as the reveal's and the Toast's fades are. */
+-        :where([data-slot="modal-scrim"]) {
+-            transition-duration: var(--duration-normal) !important;
+-        }
+-
+         /* The plate's legs keep the scrim's clock with it, whoever writes the list; the
+-           floating rung's own legs take the zero clock, as they would. */
++           floating rung's own legs take their reduced clocks, as they would. */
+         :where([data-slot="dialog-content"], [data-slot="sheet-content"]) {
+             transition: var(--_plate-fade) !important;
+         }
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index 982ff61..ef62f6b 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -184,8 +184,8 @@
+ 
+         /* The spatial leg drops; the arrival and the departure still read. A 0.12s
+          * opacity fade is the house's reduced rung, not a cut, which would have the room
+-         * appear and vanish with no event at all. The clocks are `!important` so the
+-         * reduced-motion fallback, a later layer, does not zero them. */
++         * appear and vanish with no event at all. The clocks are `!important`, so no other
++         * layered rule replaces them. */
+         .expandable-container[data-state="expanded"] > [data-part="panel"],
+         .expandable-container[data-state="expanded"][data-leaving] > [data-part="panel"] {
+             scale: none;
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index 3a1efd7..0c1e531 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -369,8 +369,10 @@
+            the two values this rule set already carries: engagement (hover / focus / drag)
+            keeps its full headroom at every rung, and nothing is minted to say so. */
+         opacity: calc(0.45 + ((0.85 - 0.45) / 2) * clamp(0, var(--detent-t), 1));
++        /* Its width rides the dock spring and holds still under Reduce Motion; its α is
++           an effect, on the effect clock, so it still fades there. */
+         transition:
+-            opacity var(--spring-dock-duration) var(--spring-dock),
++            opacity var(--duration-fast) var(--ease-standard),
+             inline-size var(--spring-dock-duration) var(--spring-dock);
+     }
+ 
+@@ -398,12 +400,6 @@
+         box-shadow: 0 0 0 3px var(--focus-ring-color);
+     }
+ 
+-    @media (prefers-reduced-motion: reduce) {
+-        :where([data-slot="sheet-detent-grip"]) {
+-            transition: none;
+-        }
+-    }
+-
+     /* ── THE SHARED ROW ────────────────────────────────────────────────────────────────
+      *
+      * A bottom sheet's header shares the ✕'s row: the title at the start, the ✕ at the end,
+diff --git a/src/composables/motion/core/useViewTransition.ts b/src/composables/motion/core/useViewTransition.ts
+index 9f6e7b1..96f3b1d 100644
+--- a/src/composables/motion/core/useViewTransition.ts
++++ b/src/composables/motion/core/useViewTransition.ts
+@@ -15,9 +15,10 @@
+ // `src/styles/view-transition.css`
+ // (the `.gl-list-item` group recipe + `--vt-*` tokens).
+ //
+-// Unsupported engines and reduced motion share one immediate state-update path;
+-// neither captures snapshots. The paired CSS PRM rule is a defensive floor for
+-// direct native callers outside this helper.
++// An engine with no API takes the immediate state-update path and captures no
++// snapshot. Reduced motion is not a reason to skip the transition: the paired CSS
++// rule turns every view transition into a cross-fade of 150 ms or less with
++// nothing travelling, so the swap still eases under Reduce Motion.
+ //
+ // Consumers performing re-rank and dialog reveal import `startViewTransition` from
+ // `@mkbabb/glass-ui/motion-core`, call `startViewTransition(() => render())`,
+@@ -76,17 +77,6 @@ export function supportsViewTransitions(): boolean {
+     );
+ }
+ 
+-/**
+- * `prefers-reduced-motion: reduce` matchMedia probe. SSR/no-matchMedia returns
+- * false because no reduced-motion preference is available.
+- */
+-function prefersReducedMotion(): boolean {
+-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+-        return false;
+-    }
+-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+-}
+-
+ /** The typed object overload and its matching selector arrived after the callback
+  *  API. Use the selector as the capability probe so callback-only Safari builds
+  *  never receive an object they reject. */
+@@ -134,18 +124,14 @@ export function startViewTransition(
+             ? undefined
+             : (document as DocumentWithViewTransition);
+ 
+-    // The single instant path covers no API and reduced motion. Run `mutate`
++    // The single instant path covers an engine with no API. Run `mutate`
+     // directly (awaited so an
+     // async navigation completes before `finished` resolves), NO snapshot. The
+     // `async` IIFE normalizes BOTH a sync-throwing AND an async-rejecting `mutate`
+     // into one settled promise (the function boundary catches the sync throw), so
+     // `finished` settles cleanly in every case — a `Promise.resolve(mutate())`
+     // alone would let a SYNCHRONOUS throw escape before the chain attaches.
+-    if (
+-        !doc ||
+-        typeof doc.startViewTransition !== "function" ||
+-        prefersReducedMotion()
+-    ) {
++    if (!doc || typeof doc.startViewTransition !== "function") {
+         return runInstant(mutate);
+     }
+ 
+diff --git a/src/composables/motion/route/useRouteTransition.ts b/src/composables/motion/route/useRouteTransition.ts
+index 2d4184b..521263c 100644
+--- a/src/composables/motion/route/useRouteTransition.ts
++++ b/src/composables/motion/route/useRouteTransition.ts
+@@ -81,6 +81,14 @@ function labelOf(source: HTMLElement | null | undefined): HTMLElement | null {
+     return source?.querySelector<HTMLElement>(`[${ROUTE_LABEL_ATTR}]`) ?? null;
+ }
+ 
++function prefersReducedMotion(): boolean {
++    return (
++        typeof window !== "undefined" &&
++        typeof window.matchMedia === "function" &&
++        window.matchMedia("(prefers-reduced-motion: reduce)").matches
++    );
++}
++
+ /**
+  * Run a route mutation under the typed grammar.
+  *
+@@ -107,7 +115,11 @@ export function routeTransition(options: RouteTransitionOptions): {
+ 
+     const named: NamedElement[] = [];
+     let sourceNamed = false;
+-    if (nav !== "route") {
++    // UNDER REDUCE MOTION NOTHING IS NAMED. The sheet's reduced rule holds every group at
++    // its new box, so a named window's old picture would be drawn at the destination's
++    // size while it fades. Unnamed, the window stays in the root pair, and the whole page
++    // cross-fades in place.
++    if (nav !== "route" && !prefersReducedMotion()) {
+         const sourceMark = nameElement(source, ROUTE_WINDOW_NAME);
+         sourceNamed = sourceMark.length > 0;
+         named.push(...sourceMark);
+diff --git a/src/styles/animations.css b/src/styles/animations.css
+index 05866a8..5b368c8 100644
+--- a/src/styles/animations.css
++++ b/src/styles/animations.css
+@@ -375,11 +375,13 @@
+         }
+     }
+ 
+-    /* Reduced-motion carve — flatten the scale to a fade, shorten the duration. */
++    /* Reduced motion — the scale and the blur hold still, so what is left is the fade, on
++       the effect clock (150 ms under reduce). */
+     @media (prefers-reduced-motion: reduce) {
+         .glass-top-layer[popover],
+         dialog.glass-top-layer {
+             scale: none;
++            --top-layer-enter-blur: 0px;
+             transition-duration: var(--duration-fast);
+         }
+     }
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index db3ddfb..68f6685 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -109,12 +109,15 @@
+         background-color: var(--control-surface-fill);
+         border: 1px solid var(--control-surface-border);
+         backdrop-filter: var(--control-surface-blur);
+-        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
++        /* Its colour legs under reduced motion (utilities/a11y-overrides.css), the edge's
++           and the lift's among them (glass/defined.css). */
+         --_transition-reduced:
+             --control-surface-fill var(--duration-control) var(--ease-standard),
+             --control-surface-rim var(--duration-control) var(--ease-standard),
+             background-color var(--duration-control) var(--ease-standard),
+             color var(--duration-control) var(--ease-standard),
++            border-color var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard),
+             outline-color var(--duration-instant) var(--ease-standard);
+         transition:
+             --control-surface-fill var(--engage-control-engage-release)
+diff --git a/src/styles/glass/grasp.css b/src/styles/glass/grasp.css
+index ce58daf..4d77c11 100644
+--- a/src/styles/glass/grasp.css
++++ b/src/styles/glass/grasp.css
+@@ -192,10 +192,17 @@
+         transition: --glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard);
+     }
+ 
+-    /* NO `prefers-reduced-motion` arm, and the omission is the ruling. The release is
+-       an opacity cross-fade of two filters in place — nothing translates, scales or
+-       parallaxes — which is the substitution reduced-motion ASKS FOR, not a thing it
+-       asks you to drop. And dropping it would strand the register: the carriers
+-       unmount on `transitionend` (never on a timer, clause 4), so a `transition: none`
+-       arm leaves a released plate flattened and held for the rest of the session. */
++    /* Under reduced motion the release keeps its cross-fade, on the effect clock (150 ms).
++       It is an opacity cross-fade of two filters in place — nothing translates, scales or
++       parallaxes — which is the substitution reduced motion ASKS FOR, not a thing it asks
++       you to drop. And dropping it would strand the register: the carriers unmount on
++       `transitionend` (never on a timer), so a fade on a zero clock leaves a released
++       plate flattened and held for the rest of the session. */
++    @media (prefers-reduced-motion: reduce) {
++        :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"])
++            > .glass-grasp-carrier[data-grasp="grasp"],
++        :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"]) {
++            transition-duration: var(--duration-fast);
++        }
++    }
+ }
+diff --git a/src/styles/glass/mark.css b/src/styles/glass/mark.css
+index 613c9d5..135997f 100644
+--- a/src/styles/glass/mark.css
++++ b/src/styles/glass/mark.css
+@@ -113,12 +113,6 @@
+             scale var(--spring-press-duration) var(--spring-press);
+     }
+ 
+-    @media (prefers-reduced-motion: reduce) {
+-        :where(.badge-atom, .feedback-mark) {
+-            transition: none;
+-        }
+-    }
+-
+     /* (6) LAW: a floor a pad can eat is not a floor (A-22). The badge is the one
+        member with a text box, so it is the one member that can eat its own
+        floor. The rung states its legs as REQUESTS (the size class sets
+diff --git a/src/styles/glass/material.css b/src/styles/glass/material.css
+index a2770d1..7a50c25 100644
+--- a/src/styles/glass/material.css
++++ b/src/styles/glass/material.css
+@@ -405,23 +405,6 @@
+     }
+ 
+     /* Under reduced motion the light still fades, centred and still, as it is an opacity:
+-       its clock is `!important`, since the reduced-motion layer comes later and zeroes
+-       every normal one. */
+-    @media (prefers-reduced-motion: reduce) {
+-        .glass-specular-track::before,
+-        :is(
+-                .glass-wash,
+-                .glass-quiet,
+-                .glass-resting,
+-                .glass-floating,
+-                .glass-overlay,
+-                .dock-icon-button,
+-                .dock-tab-button,
+-                .dock-select-trigger,
+-                .dock-dropdown-trigger,
+-                :where(.button.glass-capsule)
+-            )::before {
+-            transition-duration: 150ms !important;
+-        }
+-    }
++       its legs ride the fast and normal clocks, which reduced motion holds to 150 ms
++       (tokens/scheme-motion.css). */
+ }
+diff --git a/src/styles/glass/reveal.css b/src/styles/glass/reveal.css
+index 95739c4..2af4f00 100644
+--- a/src/styles/glass/reveal.css
++++ b/src/styles/glass/reveal.css
+@@ -344,8 +344,8 @@
+        [2026-09-22 · BK register wave 10-1 — the carve is in this layer at 10.0.0. It
+        still wins over `reduced` (disjoint properties: that arm swaps knobs only); the
+        `off` rows at (0,2,0) now outrank its (0,1,0) `.glass-reveal` row on the
+-       transition clock, and under PRM the universal instant fallback zeroes both clocks,
+-       so no motion returns. At rest two static rows now outrank the carve's `none`s: the
++       transition clock, and under PRM the reduced carve below sets both clocks, so no
++       motion returns. At rest two static rows now outrank the carve's `none`s: the
+        open row's `scale: 1 1` (identity) and a later `components` rule's static
+        `translate` (the `shadow-cartoon-*` stamp lift, 1-2px) — the same paint the surface
+        has without PRM.]
+@@ -386,10 +386,10 @@
+  * trigger; the surface fades, never flies, never disappears). The fade rides
+  * `--exit-curve` over at most 150 ms both ways: an exit whose
+  * register clock is shorter keeps it. The side slide does not travel either: a closing
+- * surface keeps its place under the fade. The clocks are
+- * `!important`: the reduced-motion fallback (utilities/a11y-overrides.css) is a later
+- * layer and zeroes every normal clock, so a fade that survives says so. The closed
+- * state restates its hold keyframe's duration for the same reason, or reka would unmount
++ * surface keeps its place under the fade. The clocks are `!important`, so the `off` rows,
++ * which outrank `.glass-reveal`, do not replace them, and the closed state restates its
++ * hold keyframe's duration the same way: the reduced-motion layer
++ * (utilities/a11y-overrides.css) stops every animation, and reka would otherwise unmount
+  * the surface at once. */
+ @layer components {
+     @media (prefers-reduced-motion: reduce) {
+diff --git a/src/styles/glass/value-marks.css b/src/styles/glass/value-marks.css
+index 2768cd4..aa91fef 100644
+--- a/src/styles/glass/value-marks.css
++++ b/src/styles/glass/value-marks.css
+@@ -85,19 +85,14 @@
+        the Progress fill carries `z-index: 1` over a z-indexless mark, so a
+        passed checkpoint under an opaque fill was already occluded, while the
+        liquid variant ghosted the same dot through its glass. One encoding, one
+-       declared crossfade, on the coordinated-travel pair. */
++       declared crossfade, on the effect clock: 200 ms beside the fill's 210 ms travel,
++       and 150 ms under Reduce Motion, where the fill's length tweens as long. */
+     .glass-value-mark[data-consumed] {
+         opacity: 0;
+     }
+ 
+     .glass-value-mark {
+-        transition: opacity var(--spring-dock-duration) var(--spring-dock);
+-    }
+-
+-    @media (prefers-reduced-motion: reduce) {
+-        .glass-value-mark {
+-            transition: none;
+-        }
++        transition: opacity var(--duration-fast) var(--ease-standard);
+     }
+ 
+     /* The dot — centred on the zero-thickness line, direction-agnostic. */
+diff --git a/src/styles/index.css b/src/styles/index.css
+index 4a3e2e9..88403d3 100644
+--- a/src/styles/index.css
++++ b/src/styles/index.css
+@@ -1,8 +1,8 @@
+ @layer theme, base, components, utilities, reduced-motion, print;
+ 
+-/* `reduced-motion` comes last: it holds only the reduced-motion fallback
+-   (utilities/a11y-overrides.css), which beats every layered rule and loses to a
+-   site's unlayered or `!important` one. */
++/* `reduced-motion` comes last: it holds the reduced-motion rules (utilities/a11y-overrides.css,
++   and a part's own rules in the layer), which beat every layered rule and lose to a site's
++   unlayered or `!important` one. */
+ 
+ /*
+  * @mkbabb/glass-ui — Unified design system styles
+diff --git a/src/styles/tokens/motion-registers.css b/src/styles/tokens/motion-registers.css
+index 5344519..f5e24a7 100644
+--- a/src/styles/tokens/motion-registers.css
++++ b/src/styles/tokens/motion-registers.css
+@@ -195,3 +195,14 @@
+     --engage-signal-decay-attack: 40ms;
+     --engage-signal-decay-release: 220ms;
+ }
++
++/* Under Reduce Motion a release is a fade like any other, so it runs 150 ms or less. The
++   attacks and the press drain are shorter already. A site's own unlayered `:root`
++   declaration still wins. */
++@media (prefers-reduced-motion: reduce) {
++    :root {
++        --engage-medium-exit-release: 150ms;
++        --engage-control-engage-release: 150ms;
++        --engage-signal-decay-release: 150ms;
++    }
++}
+diff --git a/src/styles/tokens/scheme-motion.css b/src/styles/tokens/scheme-motion.css
+index a2a94ff..15c362c 100644
+--- a/src/styles/tokens/scheme-motion.css
++++ b/src/styles/tokens/scheme-motion.css
+@@ -269,6 +269,13 @@
+     :root {
+         --motion-weight: 0;
+         --ease-cartoon-punch: var(--ease-standard);
++        /* The effect clocks: a fade or a colour change on one of these keeps running, on
++           150 ms or less. The spatial clocks are 0s (scheme-spring.css), so nothing on them
++           travels; the two below 150 ms keep their lengths. */
++        --duration-fast: 0.15s;
++        --duration-normal: 0.15s;
++        --duration-slow: 0.15s;
++        --duration-panel: 0.15s;
+         /* The interactive-spatial DEFAULT loses its
+            overshoot under reduce (the vestibular floor). The re-alias is homed in
+            scheme-spring.css BESIDE its base `--transition-liquid-spatial: var(--spring-*)`
+diff --git a/src/styles/tokens/scheme-spring.css b/src/styles/tokens/scheme-spring.css
+index f0d17d1..085a77b 100644
+--- a/src/styles/tokens/scheme-spring.css
++++ b/src/styles/tokens/scheme-spring.css
+@@ -135,9 +135,8 @@
+        The EFFECTS legs (color/opacity/box-shadow) KEEP the bezier `--ease-standard`
+        (the spatial/effects split: a colour cross-fade on a spring reads
+        as a wobble); this token is SPATIAL-only. `.motion-calm` (scheme-motion.css) is
+-       the EXPLICIT opt-out (→ var(--ease-standard)); the PRM carve re-aliases it the
+-       same way (no overshoot under reduce — the vestibular floor). Each swaps the clock
+-       with the curve: the bezier runs the press row's 0.12 s, not the spring's horizon. */
++       the EXPLICIT opt-out (→ var(--ease-standard) on the control clock); under reduce
++       its clock is 0s (the reduced block below), so a press moves nothing. */
+     --transition-liquid-spatial: var(--spring-press);
+     --transition-liquid-spatial-duration: var(--spring-press-duration);
+ 
+@@ -170,28 +169,29 @@
+ }
+ 
+ /* ═══════════════════════════════════════════════
+-   Reduced-motion re-alias of the interactive-spatial default.
+-
+-   Under `prefers-reduced-motion: reduce` the base interactive scale legs
+-   (`.interactive-item` / `.tap-squish`) lose their spring
+-   overshoot for the flat no-overshoot `--ease-standard` bezier — the vestibular floor. The
+-   springs keep their OWN `respectReducedMotion` endpoint-snap; this re-alias strips the
+-   overshoot CURVE from the CSS scale legs library-wide (the same belt-and-suspenders shape
+-   as `--ease-cartoon-punch`'s PRM re-alias + the `.motion-calm` opt-out).
+-
+-   It lives here because the base default
+-   `:root { --transition-liquid-spatial: var(--spring-press) }` (above) and this PRM
+-   re-alias both target `:root`, so they carry EQUAL specificity — at a MATCH (reduce
+-   active) the later source-order declaration wins. scheme-spring.css is imported last among
+-   the token partials (tokens.css, immediately after scheme-motion.css), so a PRM re-alias
+-   parked in scheme-motion.css (imported FIRST) LOSES to THIS file's base default and the
+-   overshoot survives under reduce. Homing the re-alias here, AFTER the base default, makes
+-   it the LAST `:root` declaration of the token — so under reduce it wins and the overshoot
+-   is stripped, exactly as required. Do NOT move it back to scheme-motion.css (it would lose
+-   the cascade). */
++   Reduce Motion: the clock half of the reduced-motion rule.
++
++   Generated from `scripts/regen-spring-tokens.mjs` — DO NOT hand-edit.
++   Under `prefers-reduced-motion: reduce` every row's `-settle` is 0s, so every spatial leg on
++   its row's own clock stops at its end state, and the interactive-spatial default loses its
++   spring and its clock. An exit keeps its clamp's floor, 0.12 s, since an exit is a fade.
++   The effect clocks are held at 150 ms or less in scheme-motion.css, so a fade on them still
++   runs; utilities/a11y-overrides.css stops every non-ambient animation. Nothing here is
++   `!important`: a site's own unlayered `:root` declaration of any of these wins.
++
++   It lives here, after the base declarations it overrides: both target `:root` at equal
++   specificity, so the later source-order declaration wins under reduce. scheme-spring.css is
++   imported after scheme-motion.css, so a block parked in scheme-motion.css would lose to the
++   base declarations here. */
+ @media (prefers-reduced-motion: reduce) {
+     :root {
+         --transition-liquid-spatial: var(--ease-standard);
+-        --transition-liquid-spatial-duration: calc(var(--duration-control) * var(--motion-tempo));
++        --transition-liquid-spatial-duration: 0s;
++        --spring-press-settle: 0s;
++        --spring-present-settle: 0s;
++        --spring-dock-settle: 0s;
++        --spring-panel-settle: 0s;
++        --spring-bloom-settle: 0s;
++        --spring-world-settle: 0s;
+     }
+ }
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 03007b3..436a285 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -3,33 +3,41 @@
+    LAST in cascade.
+    A partial of the utilities.css cascade; @import-ed by utilities.css in
+    cascade order. See docs/precepts/design-idioms.md §cohesion-aware partials. */
+-/* ── Reduced motion: the instant fallback, in its own last layer ───────────────
+-   Under `prefers-reduced-motion: reduce` every animation snaps to its end frame and
+-   every transition runs on a zero clock. It mints no `transition-property`, so an
+-   element that authored no transition gains none and `transition: none` stays none.
+-
+-   The rule is a normal declaration at zero specificity in `reduced-motion`, the layer
+-   declared after `utilities` (index.css). It beats every normal declaration glass
+-   ships, all of which are layered, and every utility class; it loses to anything
+-   unlayered or `!important`. So a site's own rule, such as `transition: opacity
+-   144ms` in its own stylesheet, keeps its clock under reduced motion with no
+-   `!important`, and a glass fade that must survive is a carve: an `!important`
+-   declaration in `components` (the reveal, glass/reveal.css; the Toast's dissolve,
+-   glass/dissolve.css; the Vue fade classes, transitions.css). `[data-allow-motion]` is
+-   not carved: a user who asks for reduced motion outranks a per-element allowance.
+-
+-   Three kinds of motion become fades in this layer itself, by rules that follow
+-   the fallback, so a still glyph or a utility class never cuts where a fade can stand:
++/* ── Reduced motion, in its own last layer ─────────────────────────────────────
++   Under `prefers-reduced-motion: reduce` opacity and colour transitions keep a clock of
++   150 ms or less, and transform, translate, scale, size and filter transitions and every
++   non-ambient animation stop at their end state.
++
++   The transitions follow from the clocks glass's own legs read, not from a rule here: under
++   reduce every spring row's clock is 0s (tokens/scheme-spring.css), so a spatial leg on its
++   row's own clock lands at once, and the effect clocks are held at 150 ms or less
++   (tokens/scheme-motion.css), so a fade still runs. This layer mints no
++   `transition-property` and sets no transition clock, so an element that authored no
++   transition gains none and a site's own clock is its own. Every animation snaps to its
++   end frame here.
++
++   The rules are normal declarations at zero specificity in `reduced-motion`, the layer
++   declared after `utilities` (index.css). They beat every normal declaration glass ships,
++   all of which are layered, and every utility class; they lose to anything unlayered or
++   `!important`. So a site's own rule, such as `transition: opacity 144ms` in its own
++   stylesheet, keeps its clock under reduced motion with no `!important`, and a glass
++   animation that must keep its fade is a carve: an `!important` declaration in
++   `components` (the reveal, glass/reveal.css; the Toast's dissolve, glass/dissolve.css;
++   the Vue fade classes, transitions.css). `[data-allow-motion]` is not carved: a user who
++   asks for reduced motion outranks a per-element allowance.
++
++   Kinds of motion this layer turns into fades, by rules that follow the animation stop, so
++   a still glyph or a utility class never cuts where a fade can stand:
+    - tw-animate's `animate-in` and `animate-out` (and `sheet-animate`, glass's pair of
+      them) keep their animation on its own clock, no longer than 150 ms. Their slide,
+      zoom and spin stay at rest, so what is left is the fade (and a blur, which does
+      not travel). A state variant (`data-[state=open]:animate-in`, the reka pattern)
+      is matched only while its state holds, so an element that runs another animation
+-     and carries the variant keeps the fallback until the variant is the one running.
++     and carries the variant keeps the stop until the variant is the one running.
+    - A disclosure chevron (`DisclosureChevron`) holds still and cross-fades its two
+      faces on the control clock instead of turning.
+-   - A focus ring's ink fades in and out on its own clock, as it does with motion on: a
+-     colour fade moves nothing.
++   - A focus ring's ink keeps the clock its element states, as every colour does: a colour
++     fade moves nothing, so no list here replaces it.
+    - A control (a control surface, a menu row, a dock control, a checkbox, radio or
+      switch face and mark, a switch's thumb, a field, a tab, a scroller, the enlarged
+      view's trigger, a Chip and a selectable Chip's flood)
+@@ -48,7 +56,6 @@
+         *::after {
+             animation-duration: 0.01ms;
+             animation-iteration-count: 1;
+-            transition-duration: 0s;
+         }
+ 
+         :is(
+@@ -98,28 +105,6 @@
+             opacity: 1;
+         }
+ 
+-        /* A ring's ink fades as well: it moves nothing. A ring whose control states its
+-           own reduced list (below, which comes later and wins) carries the leg there. */
+-        :where(:root:not([data-glass-scheme-flip]))
+-            :where(
+-                .focus-ring,
+-                .disclosure-trigger,
+-                .menu__trigger,
+-                .popover-content,
+-                .input-bar,
+-                .card[role="option"],
+-                .command__input-wrapper,
+-                [data-slot="dialog-close"],
+-                .dark-mode-toggle-button,
+-                .sortable-handle,
+-                .tl__mark,
+-                .constellation,
+-                .music-staff__window
+-            ),
+-        :where(:root:not([data-glass-scheme-flip])) .command__input-wrapper::after {
+-            transition: outline-color var(--duration-instant) var(--ease-standard);
+-        }
+-
+         :where(:root:not([data-glass-scheme-flip]))
+             :where(
+                 .control-surface,
+diff --git a/src/styles/utilities/components.css b/src/styles/utilities/components.css
+index 2a1cdad..4343846 100644
+--- a/src/styles/utilities/components.css
++++ b/src/styles/utilities/components.css
+@@ -87,6 +87,12 @@
+         transition-duration: var(--duration-normal);
+         transition-timing-function: var(--ease-standard);
+     }
++    /* Under reduced motion the lift lands at once and the shadow still fades. */
++    @media (prefers-reduced-motion: reduce) {
++        :where(.hover-lift, .hover-lift-md, .hover-lift-lg) {
++            transition-duration: 0s, var(--duration-normal);
++        }
++    }
+     .hover-lift:hover:not(:disabled):not([aria-disabled='true']) {
+         translate: 0 var(--lift-sm);
+         box-shadow: var(--shadow-md);
+diff --git a/src/styles/view-transition.css b/src/styles/view-transition.css
+index f76b55c..1e82300 100644
+--- a/src/styles/view-transition.css
++++ b/src/styles/view-transition.css
+@@ -20,18 +20,38 @@
+  * fallback — no CSS counterpart is needed because a non-supporting engine simply
+  * never generates the `::view-transition*` pseudo tree.
+  *
+- * Reduced-motion: `animation: none` on every VT pseudo. The native swap still
+- * runs (state mutates instantly), just without motion — the correct PRM degrade.
++ * Reduced motion: every view transition becomes a cross-fade. Each group lands where it
++ * ends, so nothing travels, and each pair of snapshots fades across on 150 ms or less with
++ * its alpha conserved, whatever the transition's type. `routeTransition()` names no window
++ * there, so a route change is the root pair alone and no picture is drawn at another
++ * box's size. The rule sits in the `reduced-motion` layer, after every rule here, so it
++ * needs no `!important` and a site's own unlayered rule still wins.
+  */
+ 
+-@layer components {
++@layer reduced-motion {
+     @media (prefers-reduced-motion: reduce) {
+-        ::view-transition-group(*),
++        ::view-transition-group(*) {
++            animation-name: none;
++        }
+         ::view-transition-old(*),
+         ::view-transition-new(*) {
+-            animation: none !important;
++            animation-duration: var(--duration-fast);
++            animation-timing-function: linear;
++            animation-delay: 0s;
++            animation-fill-mode: both;
++            mix-blend-mode: plus-lighter;
++            opacity: 1;
++        }
++        ::view-transition-old(*) {
++            animation-name: gl-vt-route-out;
++        }
++        ::view-transition-new(*) {
++            animation-name: gl-vt-route-in;
+         }
+     }
++}
++
++@layer components {
+ 
+     /* ONE CLOCK for every view transition the route grammar does not type: the root's
+      * cross-fade and each named group (a `gl-list-item` row's included) ride the same
+diff --git a/tests/components/dialog/ModalOverlay.test.ts b/tests/components/dialog/ModalOverlay.test.ts
+index 7603d04..cc1a18d 100644
+--- a/tests/components/dialog/ModalOverlay.test.ts
++++ b/tests/components/dialog/ModalOverlay.test.ts
+@@ -306,8 +306,14 @@ describe("ModalOverlay", () => {
+         expect(rule).toMatch(
+             /transition:\s*background-color var\(--duration-normal\) var\(--ease-standard\)/,
+         );
+-        // Reduce Motion keeps it: a carve past the reduced-motion layer's zero clock.
+-        const reduced = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*?:where\(\[data-slot="modal-scrim"\]\)\s*\{([^}]*)\}/)?.[1] ?? "";
+-        expect(reduced).toMatch(/transition-duration:\s*var\(--duration-normal\) !important/);
++        // Reduce Motion keeps it with no carve of its own: the normal clock is held to
++        // 150 ms there, so the fade runs and moves nothing.
++        expect(css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"))).not.toContain("modal-scrim");
++        const motion = readFileSync(
++            resolve(__dirname, "../../../src/styles/tokens/scheme-motion.css"),
++            "utf8",
++        ).replace(/\/\*[\s\S]*?\*\//g, "");
++        const reducedTokens = motion.slice(motion.indexOf("@media (prefers-reduced-motion: reduce)"));
++        expect(reducedTokens).toMatch(/--duration-normal:\s*0\.15s;/);
+     });
+ });
+diff --git a/tests/composables/motion/springTokenMirror.test.ts b/tests/composables/motion/springTokenMirror.test.ts
+index 24c7274..1330d87 100644
+--- a/tests/composables/motion/springTokenMirror.test.ts
++++ b/tests/composables/motion/springTokenMirror.test.ts
+@@ -70,6 +70,9 @@ describe("spring token regen", () => {
+         expect(() =>
+             regenerate(tokens.replace("--transition-liquid-spatial: var(--spring-", "--x: var(--y-")),
+         ).toThrow(/--transition-liquid-spatial/);
++        expect(() =>
++            regenerate(tokens.replace("        --transition-liquid-spatial-duration: 0s;", "        --x: 0s;")),
++        ).toThrow(/Reduced block/);
+     });
+ });
+ 
+diff --git a/tests/composables/useRouteTransition.test.ts b/tests/composables/useRouteTransition.test.ts
+index d6b5d4b..ab043c0 100644
+--- a/tests/composables/useRouteTransition.test.ts
++++ b/tests/composables/useRouteTransition.test.ts
+@@ -244,3 +244,39 @@ describe("routeTransition — the substrate's fallbacks still apply", () => {
+         expect(nameOf(source)).toBe("");
+     });
+ });
++
++describe("routeTransition — under Reduce Motion nothing is named", () => {
++    // The sheet's reduced rule holds every group at its new box. A named window's old
++    // picture would then be drawn at the destination's size while it fades, so the
++    // mechanism names nothing there and the root pair carries the cross-fade.
++    it("names neither the window nor its label, on either side, and still runs the transition", async () => {
++        stubNativeTransition();
++        const original = window.matchMedia;
++        window.matchMedia = ((query: string) => ({
++            matches: query.includes("prefers-reduced-motion"),
++            media: query,
++            addEventListener: () => {},
++            removeEventListener: () => {},
++        })) as unknown as typeof window.matchMedia;
++        try {
++            document.body.innerHTML = `<a id="cell"><span data-route-label>Forms</span></a><article id="page"></article>`;
++            const source = document.querySelector<HTMLElement>("#cell")!;
++            const label = document.querySelector<HTMLElement>("[data-route-label]")!;
++            const target = document.querySelector<HTMLElement>("#page")!;
++            const seen: string[] = [];
++            const mutate = vi.fn(() => {
++                seen.push(nameOf(source), nameOf(label));
++            });
++
++            const { finished } = routeTransition({ nav: "zoom", source, target: () => target, mutate });
++            await Promise.resolve();
++            seen.push(nameOf(target));
++            await finished;
++
++            expect(mutate).toHaveBeenCalledTimes(1);
++            expect(seen).toEqual(["", "", ""]);
++        } finally {
++            window.matchMedia = original;
++        }
++    });
++});
+diff --git a/tests/composables/useViewTransition.test.ts b/tests/composables/useViewTransition.test.ts
+index feb0d67..ac62d38 100644
+--- a/tests/composables/useViewTransition.test.ts
++++ b/tests/composables/useViewTransition.test.ts
+@@ -137,7 +137,7 @@ describe("startViewTransition — native path (API present)", () => {
+     });
+ });
+ 
+-// ── Async update + reduced-motion instant-path ────
++// ── Async update, and reduced motion ────
+ 
+ /** Override `window.matchMedia` so `prefers-reduced-motion: reduce` reads as the
+  *  given value (happy-dom defaults non-matching). Returns a restore fn. */
+@@ -193,8 +193,8 @@ describe("startViewTransition — async update (A-4b)", () => {
+     });
+ });
+ 
+-describe("startViewTransition — JS-level reduced-motion instant-path (A-4b)", () => {
+-    it("takes the only instant path under PRM without capturing a snapshot", async () => {
++describe("startViewTransition — reduced motion runs the native transition", () => {
++    it("hands the swap to the engine under PRM, so the sheet's cross-fade plays", async () => {
+         const restore = stubReducedMotion(true);
+         try {
+             const native = vi.fn((cb: () => void) => {
+@@ -207,13 +207,12 @@ describe("startViewTransition — JS-level reduced-motion instant-path (A-4b)",
+             const result = startViewTransition(mutate);
+             await result.finished;
+ 
+-            // The instant path ran mutate directly and NEVER called the native API.
++            // The native API ran the mutation once; the CSS reduced rule makes it a fade.
++            expect(native).toHaveBeenCalledTimes(1);
+             expect(mutate).toHaveBeenCalledTimes(1);
+-            expect(native).not.toHaveBeenCalled();
+-            expect(result.transitioned).toBe(false);
++            expect(result.transitioned).toBe(true);
+         } finally {
+             restore();
+         }
+     });
+-
+ });
+diff --git a/tests/styles/engage-ladder.test.ts b/tests/styles/engage-ladder.test.ts
+index ce3df13..00d727e 100644
+--- a/tests/styles/engage-ladder.test.ts
++++ b/tests/styles/engage-ladder.test.ts
+@@ -55,6 +55,8 @@ const SCALES = read("src/styles/tokens/scale-paper.css");
+ 
+ /** Strip CSS comments so prose quoting a retired clock never scores as a live one. */
+ const decomment = (css: string): string => css.replace(/\/\*[\s\S]*?\*\//g, "");
++/** Where the reduced-motion block starts: the mirror is the base block before it. */
++const REDUCED_AT = REGISTERS.search(/@media \(prefers-reduced-motion: reduce\)/);
+ 
+ /**
+  * The text from `open` through the `}` that closes the first `{` at or after it — real
+@@ -180,13 +182,23 @@ describe("G-ENGAGE-RUNG · mirror arm — the CSS light clocks ARE the table", (
+     });
+ 
+     it("emits exactly one pair per row and no orphan --engage-* token", () => {
+-        const emitted = [...decomment(REGISTERS).matchAll(/--engage-[a-z-]+:/g)].map(
++        const emitted = [...decomment(REGISTERS.slice(0, REDUCED_AT)).matchAll(/--engage-[a-z-]+:/g)].map(
+             (m) => m[0],
+         );
+         expect(emitted).toHaveLength(ENGAGE_ENVELOPES.length * 2);
+         expect(new Set(emitted).size).toBe(emitted.length);
+     });
+ 
++    it("under Reduce Motion holds every clock over 150 ms to 150 ms, and no other", () => {
++        const reduced = decomment(REGISTERS.slice(REDUCED_AT));
++        const held = [...reduced.matchAll(/(--engage-[a-z-]+):\s*(\d+)ms;/g)].map((m) => [m[1], Number(m[2])]);
++        const long = ENGAGE_ENVELOPES.flatMap((row) => [
++            [`--engage-${row.role}-attack`, row.attackMs],
++            [`--engage-${row.role}-release`, row.releaseMs],
++        ]).filter(([, ms]) => (ms as number) > 150);
++        expect(held).toEqual(long.map(([name]) => [name, 150]));
++    });
++
+     it("the mirror REDS on drift — a hand-edited clock cannot survive", () => {
+         // THE MUTATION BITE, and it must bite the MIRROR rather than the mutation. The
+         // shape `expect(text.replace(X, X')).not.toContain(X)` asserts a property of
+diff --git a/tests/styles/prm-no-resurrection.test.ts b/tests/styles/prm-no-resurrection.test.ts
+index c500359..0e813e6 100644
+--- a/tests/styles/prm-no-resurrection.test.ts
++++ b/tests/styles/prm-no-resurrection.test.ts
+@@ -11,8 +11,10 @@
+ //
+ // The producer contract: a global PRM fallback SUPPRESSES motion; it may not create
+ // transition eligibility, re-enable a de-animated receiver, or attach a nonzero clock
+-// to a receiver that authored none. The KISS safe default is an INSTANT wildcard —
+-// `transition-duration: 0s`, NO minted `transition-property` list. Any retained
++// to a receiver that authored none. The wildcard sets NO transition clock and mints NO
++// `transition-property` list: a receiver that authored no transition keeps the initial
++// zero clock, and the clocks glass's own legs read are zero (spatial) or held at 150 ms
++// (effects) under reduce, in the token sheets. Any retained
+ // nonzero PRM transition is a narrow, explicit, producer-owned authorization that
+ // outranks the fallback NOT by specificity (both are `!important`) but by cascade
+ // LAYER — it is `!important` inside `@layer components`, and per CSS Cascade L5 a
+@@ -139,15 +141,27 @@ describe("PRM no-resurrection — the global fallback is instant (FM W3 / Q-PRM-
+     });
+ 
+     // MUTATION 3 — ATTACH A CLOCK TO AN UN-AUTHORED HOVER/FOCUS COLOUR CHANGE.
+-    // The universal fallback's transition-duration must be a genuine ZERO clock (`0s`),
+-    // not a forensically-visible 0.01ms nor 0.1s — either would clock an un-authored
+-    // colour change on an element that authored no transition.
+-    it("mutation[unauthored-hover-focus-clock]: the universal transition-duration is exactly zero", () => {
++    // The universal rule declares no transition clock at all: any value it set (0.01ms,
++    // 0.1s, or a zero that cuts every authored fade) would reach every element. A receiver
++    // that authored no transition keeps the initial zero clock.
++    it("mutation[unauthored-hover-focus-clock]: the universal rule sets no transition clock", () => {
+         const durations = universalRules.flatMap((r) =>
+             declValues(r.body, "transition-duration"),
+         );
+-        expect(durations.length).toBeGreaterThan(0);
+-        for (const v of durations) expect(v).toMatch(/^0s?$/);
++        expect(universalRules.length).toBeGreaterThan(0);
++        expect(durations).toEqual([]);
++    });
++
++    it("zeroes every spring clock and holds every effect clock at 150 ms under reduce", () => {
++        const spring = prmBlock(read("src/styles/tokens/scheme-spring.css"));
++        for (const row of ["press", "present", "dock", "panel", "bloom", "world"]) {
++            expect(spring).toMatch(new RegExp(`--spring-${row}-settle:\\s*0s;`));
++        }
++        expect(spring).toMatch(/--transition-liquid-spatial-duration:\s*0s;/);
++        const motion = prmBlock(read("src/styles/tokens/scheme-motion.css"));
++        for (const clock of ["fast", "normal", "slow", "panel"]) {
++            expect(motion).toMatch(new RegExp(`--duration-${clock}:\\s*0\\.15s;`));
++        }
+     });
+ 
+     it("still snaps animation to a single endpoint frame (motion IS suppressed)", () => {

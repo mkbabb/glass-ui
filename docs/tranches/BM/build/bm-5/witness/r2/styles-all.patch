@@ -1,0 +1,107 @@
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 5e7b2bd..016c1a1 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -203,6 +203,9 @@
+     flex-grow: 1;
+     height: var(--slider-track-height, 0.375rem);
+     background: var(--slider-ground);
++    /* The groove's top inset line is not drawn: the band is one flat ground, and the
++       grown ground round it carries no seam. */
++    box-shadow: none;
+     transition:
+         border-color var(--slider-fade) var(--ease-standard),
+         outline-color var(--duration-instant) var(--ease-standard);
+@@ -574,7 +577,7 @@
+ /* ════════════════════════════════════════════════════════════════════════
+    THE EXPANDED VIEW (`expand`, on by default). While a slider is in use (a press, Tab,
+    or a resting mouse after 120 ms), its body, the track and the thumbs, floats above the
+-   page in the top layer, placed from one rectangle of the root (Slider.vue), and the
++   page in the top layer, placed on the root's box on every frame (Slider.vue), and the
+    track's own ground grows out of the band around the fill: shell ⊃ fill ⊃ knob on one
+    centre line, nothing added and nothing stacked. Floating, it takes no layout space,
+    adds nothing to any scroller's scrollable width, and no ancestor's clip cuts it. The
+@@ -591,14 +594,18 @@
+    · An image ground (a ramp, a checker) stays on the band's box, so a value keeps its
+      colour, and its ring is clear (`data-image-ground`, read when the body floats).
+    · THE FILL does not change.
+-   · A KNOB grows by `scale` to the band plus g on a press or Tab, never on a hover,
+-     concentric with the ground and g/2 inside its edge.
++   · A KNOB grows by `scale` to the band plus g, concentric with the ground and g/2
++     inside its edge: every knob on a press, the focused end's under Tab, never on a
++     hover. A range's focused end rings outside its grown knob, so Tab still shows
++     which end the keys move.
+    · IT TAKES THE DRAG. While in use the shell takes the pointer across its full grown
+      width, so a press or a drag up to g past an end still steers the value; when use
+      ends it takes none at once, and the neighbours under it are reachable while it
+      folds.
+    · THE FOCUS RING is the track's outline at offset g, the grown ground's edge, so as
+      Tab arrives and leaves it fades where it stands and never moves.
++   · A slider inside a masked or blended group stays in the page: a mask or a blend
++     cannot be carried onto a floating layer, so its ground does not grow there.
+    · REDUCE MOTION: the ground does not grow. It shows at g by an opacity fade in place
+      and leaves the same way; the track keeps its own ground, and the shell is the ring
+      alone, its band cut out by an even-odd path, so the band's paint never changes. A
+@@ -647,6 +654,10 @@
+     flex-direction: column;
+ }
+ 
++/* Floating, the body is placed on the root's box on every frame, and it carries what the
++   page composites the slider through: the product of its ancestors' opacity and their
++   filters (Slider.vue). A dimmed group or a fading sheet dims and fades it as it did in
++   the page, so floating and landing change nothing on their own frame. */
+ .slider-body:popover-open {
+     position: fixed;
+     inset: 0 auto auto 0;
+@@ -656,6 +667,8 @@
+     scale: var(--slider-body-scale, 1);
+     transform-origin: 0 0;
+     isolation: isolate;
++    opacity: var(--slider-body-opacity, 1);
++    filter: var(--slider-body-filter, none);
+ }
+ 
+ .slider-shell {
+@@ -709,18 +722,25 @@
+     transition: scale var(--duration-fast) var(--ease-out);
+ }
+ 
+-.glass-slider[data-expand]:is([data-held], [data-pressed], [data-focus-key]) .slider-knob {
++.glass-slider[data-expand]:is([data-held], [data-pressed]) .slider-knob,
++.glass-slider[data-expand][data-focus-key] .slider-thumb:focus-visible > .slider-knob {
+     scale: calc(
+         (var(--slider-track-height, 0.375rem) + var(--slider-g)) /
+             var(--slider-track-height, 0.375rem)
+     );
+ }
+ 
+-/* At the focus rule's own weight, and after it, so the ring rests and shows at g. */
++/* At the focus rules' own weight, and after them, so each ring rests and shows where it
++   stands: the track's at g, the grown ground's edge, and a range end's 2 px clear of its
++   grown knob, which reaches g/2 past the thumb's box. */
+ .glass-slider[data-expand]:not([data-variant="spectrum"]) .slider-track {
+     outline-offset: max(2px, var(--slider-g));
+ }
+ 
++.glass-slider[data-expand][data-range]:not([data-variant="spectrum"]) .slider-thumb {
++    outline-offset: max(2px, calc(var(--slider-g) / 2 + 2px));
++}
++
+ /* Reduce Motion, by the system or by `motion`: the ring fades in place at g. */
+ @media (prefers-reduced-motion: reduce) {
+     .glass-slider[data-expand] .slider-body:popover-open > .slider-shell {
+@@ -905,12 +925,12 @@
+     }
+     /* Under forced colours each ring is the system's `Highlight`: the focused track,
+        the focused spectrum thumb and a range's focused end. The thumbs opt out of
+-       forced colours, so their ink is not swapped for a system colour on its own. */
++       forced colours, so their ink is not swapped for a system colour on its own. Each
++       ring stands where the rules above place it, so a grown knob never covers one. */
+     .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track,
+     .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible,
+     .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
+         outline: var(--focus-ring-width) solid Highlight;
+-        outline-offset: 2px;
+     }
+     .slider-body:popover-open > :is(.slider-shell, .slider-readout) {
+         background: Canvas;

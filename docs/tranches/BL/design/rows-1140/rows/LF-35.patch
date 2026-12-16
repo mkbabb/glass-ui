@@ -1,0 +1,40 @@
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index e5d45ad..09f4a17 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -477,7 +477,7 @@ const contentClass = computed(() =>
+                  command palette, which sets `deliberate` and never renders a ✕ at all. -->
+             <RekaDialogClose v-if="closeVisible" data-slot="dialog-close">
+                 <svg
+-                    class="w-4 h-4"
++                    class="size-(--ui-glyph)"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 017d4b8..de7bd60 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -173,7 +173,8 @@
+             var(--_plate-fade);
+     }
+ 
+-    /* THE ✕. 44×44 hit box via the button's own padding, glyph 16, capsule on an inset
++    /* THE ✕. 44×44 hit box via the button's own padding, glyph `--ui-glyph` (16 at a 16 px
++     * root on a fine pointer, as a Button's glyph), capsule on an inset
+      * ::before. Rest ink is `--foreground` at ≥3:1 — the shipped `opacity-70` compounded
+      * every state into the same wash. */
+     :where([data-slot="dialog-close"]) {
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index a93b778..88d59b3 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -607,7 +607,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+                      DOM order and the family's one contract agree. -->
+                 <RekaDialogClose data-slot="dialog-close">
+                     <svg
+-                        class="w-4 h-4"
++                        class="size-(--ui-glyph)"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"

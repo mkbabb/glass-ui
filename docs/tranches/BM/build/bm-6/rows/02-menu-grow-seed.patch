@@ -1,0 +1,109 @@
+diff --git a/src/styles/glass/reveal.css b/src/styles/glass/reveal.css
+index 68231ec08c5f7bbbedb1fac9cee0b5db2418e848..4c9b2ddf480cf065f7e4e87f44f62dccc113c1af 100644
+--- a/src/styles/glass/reveal.css
++++ b/src/styles/glass/reveal.css
+@@ -276,10 +276,15 @@
+     .glass-reveal[data-reveal="menu"] {
+         --menu-grow-bleed: 2rem;
+         --menu-clip-open: inset(calc(-1 * var(--menu-grow-bleed)) round var(--radius-ctx));
++        /* The strip the grow starts from: at least one row's height, so a menu never grows
++           from nothing. The anchor's height is not known on the first frame (the popper
++           measures it after the mount), and a menu opened at a point (a context menu) has
++           an anchor with no height. */
++        --menu-grow-from: max(var(--reka-popper-anchor-height, 0px), var(--touch-target, 2.75rem));
+         --menu-clip-strip: inset(
+             calc(-1 * var(--menu-grow-bleed))
+                 calc(-1 * var(--menu-grow-bleed))
+-                calc(100% - var(--reka-popper-anchor-height, 0px))
++                calc(100% - var(--menu-grow-from))
+                 calc(-1 * var(--menu-grow-bleed))
+                 round var(--radius-ctx)
+         );
+@@ -287,7 +292,7 @@
+     /* A plate on the trigger's top side grows upward, so its travelling edge is the top. */
+     .glass-reveal[data-reveal="menu"][data-side="top"] {
+         --menu-clip-strip: inset(
+-            calc(100% - var(--reka-popper-anchor-height, 0px))
++            calc(100% - var(--menu-grow-from))
+                 calc(-1 * var(--menu-grow-bleed))
+                 calc(-1 * var(--menu-grow-bleed))
+                 calc(-1 * var(--menu-grow-bleed))
+diff --git a/tests/components/presentations/grow-seed.browser.test.ts b/tests/components/presentations/grow-seed.browser.test.ts
+new file mode 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..a89ebddc1c40d249d431928d7364c96fd702bd86 100644
+--- /dev/null
++++ b/tests/components/presentations/grow-seed.browser.test.ts
+@@ -0,0 +1,73 @@
++// A menu grows from a seed, never from nothing. A menu opened from its button, and a
++// context menu opened by a right press at a point, each show their first row on their
++// first frame (the transitions held at their start): the clip starts from a strip at least
++// one row high at the button or at the pointer. Light and dark, at 1440 and 390, with and
++// without Reduce Motion (where a menu has no clip and fades in whole), in the engine
++// `GLASS_BROWSER` names.
++
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { Browser, Page } from "playwright";
++import { CELLS, buildPage, cellName, launch, openCell, press, record, type Built } from "./harness";
++
++let browser: Browser;
++let built: Built;
++const readings: Record<string, unknown> = {};
++
++beforeAll(async () => {
++    built = await buildPage();
++    browser = await launch();
++}, 180_000);
++
++afterAll(async () => {
++    await record("grow-seed", readings);
++    await browser?.close();
++});
++
++const SURFACE = '[data-testid="surface"]';
++
++/** Holds the menu's transitions at their start and asks what the first row's centre hits;
++ *  then at 200 ms (value.js's reading of an opening "done by 200 ms"), how many of its rows
++ *  the grow shows. */
++const firstFrame = (page: Page) =>
++    page.$eval(SURFACE, (el) => {
++        const legs = el.getAnimations();
++        const shown = (at: number) => {
++            for (const a of legs) {
++                a.pause();
++                a.currentTime = at;
++            }
++            return [...el.querySelectorAll('[role="menuitem"]')].map((row) => {
++                const r = row.getBoundingClientRect();
++                const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
++                return !!hit && el.contains(hit);
++            });
++        };
++        const first = shown(0);
++        const clip = getComputedStyle(el).clipPath;
++        const at200 = shown(200);
++        const row = el.querySelector('[role="menuitem"]')!.getBoundingClientRect();
++        return {
++            firstRowShows: first[0],
++            clip,
++            rowHeight: row.height,
++            rowsShownAt200: `${at200.filter(Boolean).length}/${at200.length}`,
++        };
++    });
++
++describe("a menu grows from a seed, never from nothing", () => {
++    for (const cell of CELLS)
++        for (const kind of ["context", "menu"] as const)
++            it(`${kind}, ${cellName(cell)}`, async () => {
++                const { context, page } = await openCell(browser, built, cell, kind);
++                try {
++                    if (kind === "context") await page.mouse.click(180, 140, { button: "right" });
++                    else await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector(SURFACE);
++                    const reading = await firstFrame(page);
++                    readings[`${kind} ${cellName(cell)}`] = reading;
++                    expect(reading.firstRowShows).toBe(true);
++                } finally {
++                    await context.close();
++                }
++            }, 30_000);
++});

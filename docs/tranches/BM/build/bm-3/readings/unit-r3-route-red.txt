@@ -1,0 +1,40 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-3/trees/t
+
+ ❯ tests/composables/useRouteTransition.test.ts (11 tests | 1 failed) 25ms
+     × names neither the window nor its label, on either side, and still runs the transition 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/useRouteTransition.test.ts > routeTransition — under Reduce Motion nothing is named > names neither the window nor its label, on either side, and still runs the transition
+AssertionError: expected [ 'gl-route-window', …(2) ] to deeply equal [ '', '', '' ]
+
+- Expected
++ Received
+
+  [
+-   "",
+-   "",
+-   "",
++   "gl-route-window",
++   "gl-route-label",
++   "gl-route-window",
+  ]
+
+ ❯ tests/composables/useRouteTransition.test.ts:277:26
+    275|
+    276|             expect(mutate).toHaveBeenCalledTimes(1);
+    277|             expect(seen).toEqual(["", "", ""]);
+       |                          ^
+    278|         } finally {
+    279|             window.matchMedia = original;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  18:18:29
+   Duration  764ms (transform 195ms, setup 74ms, import 211ms, tests 25ms, environment 287ms)
+

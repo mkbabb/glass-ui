@@ -1,0 +1,569 @@
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 4bfcffb..7cbd982 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -11,7 +11,6 @@ import {
+     watch,
+ } from "vue";
+ import {
+-    SliderRange,
+     SliderRoot,
+     SliderThumb,
+     SliderTrack,
+@@ -534,11 +533,25 @@ onMounted(() => {
+     pressHost = getRootEl();
+     pressHost?.addEventListener("pointerdown", onPress, true);
+     for (const type of HELD_EVENTS) pressHost?.addEventListener(type, onHeldPointer, true);
++    // After the press's own listener, so a finger held for its axis marks nothing until
++    // its press is handed on.
++    pressHost?.addEventListener("pointerdown", onTravelPress, true);
++    pressHost?.addEventListener("pointermove", onTravelMove, { capture: true, passive: true });
++    pressHost?.addEventListener("transitionend", onTravelEnd);
++    pressHost?.addEventListener("transitioncancel", onTravelEnd);
++    window.addEventListener("pointerup", onTravelRelease, true);
++    window.addEventListener("pointercancel", onTravelRelease, true);
+ });
+ 
+ onBeforeUnmount(() => {
+     pressHost?.removeEventListener("pointerdown", onPress, true);
+     for (const type of HELD_EVENTS) pressHost?.removeEventListener(type, onHeldPointer, true);
++    pressHost?.removeEventListener("pointerdown", onTravelPress, true);
++    pressHost?.removeEventListener("pointermove", onTravelMove, true);
++    pressHost?.removeEventListener("transitionend", onTravelEnd);
++    pressHost?.removeEventListener("transitioncancel", onTravelEnd);
++    window.removeEventListener("pointerup", onTravelRelease, true);
++    window.removeEventListener("pointercancel", onTravelRelease, true);
+     pressHost = null;
+     intent = null;
+     listenForIntent(false);
+@@ -587,6 +600,7 @@ function onFocusIn(event: FocusEvent): void {
+ }
+ 
+ function onKeyDownCapture(event: KeyboardEvent): void {
++    if (STEP_KEYS.has(event.key)) markTravel();
+     const thumb = pressFocused;
+     if (!thumb || KEYS_WITHOUT_RING.has(event.key)) return;
+     pressFocused = null;
+@@ -780,11 +794,88 @@ onBeforeUnmount(() => trackViewport(false));
+ // because a scoped attribute selector ties on specificity with any single-class
+ // descendant rule a host writes over its own children, and source order then decides
+ // the raise away silently. Inline has no tie to lose.
+-const hostStyle = computed<Record<string, string> | undefined>(() => {
+-    if (!veiled.value) return motionAxis.hostStyle.value;
+-    return { ...(motionAxis.hostStyle.value ?? {}), zIndex: "var(--z-overlay)" };
++const hostStyle = computed<Record<string, string>>(() => {
++    const values = own.value;
++    const style: Record<string, string> = {
++        ...(motionAxis.hostStyle.value ?? {}),
++        "--slider-p": String(fractionOf(values[values.length - 1] ?? props.min ?? 0)),
++        "--slider-p0": String(values.length > 1 ? fractionOf(values[0] ?? 0) : 0),
++    };
++    if (veiled.value) style.zIndex = "var(--z-overlay)";
++    return style;
+ });
+ 
++/* A STEP TRAVELS (styles.css). A key step, and a press on the track away from a thumb,
++   mark the root before the value they make reaches the DOM; the mark belongs to that one
++   value change and is dropped before any later value is written, when the travel ends,
++   and when the press turns into a drag. A step that moves nothing (a key at an end)
++   starts no travel, and its mark is dropped two frames on. So a playing scrubber, whose
++   clock writes a value every frame, never rides the travel's clock. */
++const STEP_KEYS = new Set([
++    "ArrowLeft",
++    "ArrowRight",
++    "ArrowUp",
++    "ArrowDown",
++    "PageUp",
++    "PageDown",
++    "Home",
++    "End",
++]);
++let travelOwed = 0;
++let travelPressed = false;
++
++function dropTravel(): void {
++    travelOwed = 0;
++    getRootEl()?.removeAttribute("data-travel");
++}
++
++function travelRunning(root: HTMLElement): boolean {
++    return root
++        .getAnimations({ subtree: true })
++        .some((a) => (a as CSSTransition).transitionProperty === "translate");
++}
++
++function markTravel(): void {
++    const root = getRootEl();
++    if (!root || props.disabled) return;
++    travelOwed = 1;
++    root.setAttribute("data-travel", "");
++    requestAnimationFrame(() =>
++        requestAnimationFrame(() => {
++            if (travelOwed === 0 && !travelRunning(root)) dropTravel();
++        }),
++    );
++}
++
++watch(
++    () => own.value.join(),
++    (next, prev) => {
++        if (next === prev || !getRootEl()?.hasAttribute("data-travel")) return;
++        if (travelOwed > 0) travelOwed -= 1;
++        else dropTravel();
++    },
++    { flush: "sync" },
++);
++
++function onTravelPress(event: PointerEvent): void {
++    travelPressed = true;
++    if (event.button > 0) return;
++    if ((event.target as Element | null)?.closest?.(".slider-thumb")) return;
++    markTravel();
++}
++
++function onTravelMove(): void {
++    if (travelPressed && travelOwed === 0) dropTravel();
++}
++
++function onTravelRelease(): void {
++    travelPressed = false;
++}
++
++function onTravelEnd(event: TransitionEvent): void {
++    if (event.propertyName === "translate" && travelOwed === 0) dropTravel();
++}
++
+ /* EACH END OF A RANGE IS NAMED. reka names an unlabelled range's thumbs "Minimum" and
+    "Maximum", and a labelled one's both after the group, so a drawer with two range
+    sliders read "Minimum" twice and a screen reader could not say which control, or
+@@ -932,16 +1023,13 @@ try {
+                 handle. A class that is never applied cannot be un-applied wrongly.
+             -->
+             <!--
+-                THE LANE. reka places the range by percentages of its
+-                containing block and the thumb by `contain` alignment, whose leading edge
+-                travels `p·(track − thumb)`. The lane is the track less one thumb
+-                diameter, so the range's percentages land on the thumb's travel, and the
+-                range reaches one diameter past it (styles.css): the fill is exactly
+-                `thumb + p·(track − thumb)` wide, never narrower than the thumb at min,
+-                and the thumb sits inside its leading end at every value.
++                THE LANE AND THE FILL (styles.css). The fill is a capsule as long as the
++                track, moved inside the lane by the value's fraction so its end cap lands
++                on the thumb's centre; with two thumbs the lane moves by the lower one's.
++                A plain span: reka's range wrote two layout offsets on every value.
+             -->
+             <span class="slider-lane">
+-                <SliderRange
++                <span
+                     class="slider-range"
+                     :class="v !== 'spectrum' && 'glass-liquid-fill'"
+                 />
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index e39942b..ce4bc26 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -147,8 +147,7 @@
+     }
+ 
+     .glass-slider .slider-thumb::after {
+-        --slider-end-back: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop));
+-        --slider-end-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop));
++        --slider-end-shift: calc(var(--slider-p, 0) * var(--slider-end-slop));
+         content: "";
+         position: absolute;
+     }
+@@ -159,14 +158,16 @@
+ 
+     .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb::after,
+     .glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb::after {
+-        left: var(--slider-end-back);
+-        right: var(--slider-end-on);
++        left: 0;
++        right: calc(-1 * var(--slider-end-slop));
++        translate: calc(-1 * var(--slider-end-shift)) 0;
+     }
+ 
+     .glass-slider:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb::after,
+     .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb::after {
+-        right: var(--slider-end-back);
+-        left: var(--slider-end-on);
++        right: 0;
++        left: calc(-1 * var(--slider-end-slop));
++        translate: var(--slider-end-shift) 0;
+     }
+ 
+     .glass-slider[data-orientation="vertical"] .slider-thumb::after {
+@@ -174,13 +175,15 @@
+     }
+ 
+     .glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb::after {
+-        bottom: var(--slider-end-back);
+-        top: var(--slider-end-on);
++        bottom: 0;
++        top: calc(-1 * var(--slider-end-slop));
++        translate: 0 var(--slider-end-shift);
+     }
+ 
+     .glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb::after {
+-        top: var(--slider-end-back);
+-        bottom: var(--slider-end-on);
++        top: 0;
++        bottom: calc(-1 * var(--slider-end-slop));
++        translate: 0 calc(-1 * var(--slider-end-shift));
+     }
+ }
+ 
+@@ -224,36 +227,74 @@
+     --liquid-fill-tint: var(--slider-range-bg, var(--slider-fill-ink));
+ }
+ 
+-/* THE LANE — the range's containing block (Slider.vue). On the scrubber it is the track
+-   less one thumb diameter, anchored at the edge the fill grows from, and the range
+-   reaches one diameter past its far end with a negative margin on its leading edge. reka
+-   writes the range's two offsets as percentages of this box, so the fill is
+-   `d + p·(track − d)`: one thumb diameter at min, the whole track at max, and its
+-   leading end always the thumb's trailing edge (`contain` alignment puts the thumb at
+-   `p·(track − d)`). A fill of `p·track` with no thumb would paint a bare track at the
+-   minimum and an inert full bar at the maximum. The spectrum's range paints no fill,
+-   so its lane is the whole track.
+-   THE MARKS RIDE THE SAME LANE. A value mark is the thumb's CENTRE at that value,
+-   `d/2 + p·(track − d)`, so the marks register (`glass/value-marks.css`, `inset: 0`)
+-   is inset by half a diameter at both ends of the main axis: its `p·box` lands on that
+-   centre, inverted and RTL included (the inset is symmetric). The inset is the
+-   register's own `--value-mark-inset`, set here on the slider's own selector: a rule
+-   naming `.glass-value-marks` in this sheet would enrol the whole stylesheet into the
+-   component-only `./styles.css` entry (`scripts/gen-component-styles.mjs`). At
+-   `inset: 0` a mark would sit at `p·track`, up to half a diameter off the thumb, and a
+-   mark near min would already lie under the fill at min. */
+-.slider-lane {
+-    position: absolute;
+-    inset: 0;
++/* THE VALUE NEVER REACHES LAYOUT. The template writes each value as a fraction:
++   `--slider-p` on each thumb and on the root (the upper end), `--slider-p0` on the root
++   (the lower end of a range, 0 with one thumb). The root is a size container on its
++   travel axis, so `100cqi` (`100cqb` vertical) is the track's length W, and
++   `--slider-travel` is W − H, the distance between the two end caps' centres. Every part
++   a value moves rides `translate`, so a playing scrubber writes no layout per frame.
++   - The thumb is held at the travel's start and moves by `p·(W − H)`. reka writes the
++     thumb's place as an inline offset; the rules below hold that offset at the start, and
++     reka's own centring transform is `none` through its variable.
++   - The fill is a capsule as long as the track, moved by `(p − p0 − 1)·(W − H)` inside
++     the lane, which clips it to its round ends, so its end cap lands on the thumb's
++     centre: the fill is `H + p·(W − H)` long, one disc at the minimum.
++   - The lane is the fill's window. It moves by `p0·(W − H)`, so with two thumbs the
++     fill's start is a cap on the lower thumb's centre.
++   - THE CAP IS DRAWN SHORT. A cap that is exactly the thumb's circle shares its
++     antialiased edge, and the fill's colour shows as a line round a thumb of another
++     colour, so each cap that ends under a thumb is drawn 0.25px short along the line.
++   - `--slider-sign` mirrors the start (inverted, RTL, and vertical from the bottom);
++     `--slider-axis-x` and `--slider-axis-y` pick the axis.
++   THE MARKS. A mark is the thumb's centre at that value, so the marks register
++   (`glass/value-marks.css`) is inset by H/2 at both ends, through its own
++   `--value-mark-inset`, set on the slider's own selector: a rule naming
++   `.glass-value-marks` in this sheet would enrol the whole stylesheet into the
++   component-only `./styles.css` entry (`scripts/gen-component-styles.mjs`).
++   A STEP TRAVELS. A value the slider changes in one step (an arrow, Page, Home or End,
++   a press on the track away from the thumb) travels on the present spring, which comes
++   to rest without passing it, so a step to an end never runs past the track; a dragged
++   value, or one written from outside (a playing clock), lands on the frame it arrives.
++   The component marks the root for exactly the one value change the step makes
++   (`data-travel`, Slider.vue). */
++.glass-slider {
++    container-type: inline-size;
++    --slider-sign: 1;
++    --slider-axis-x: 1;
++    --slider-axis-y: 0;
++    --slider-travel: calc(100cqi - var(--slider-track-height, 0.375rem));
++    --slider-step-duration: 0s;
++    --slider-tuck: 0.25px;
++    --slider-tuck0: 0px;
++    --value-mark-inset: var(--slider-radius);
++}
++
++.glass-slider[data-range] {
++    --slider-tuck0: var(--slider-tuck);
++}
++
++.glass-slider[data-inverted]:not(:dir(rtl)),
++.glass-slider:dir(rtl):not([data-inverted]) {
++    --slider-sign: -1;
++}
++
++.glass-slider[data-orientation="vertical"] {
++    container-type: size;
++    --slider-sign: -1;
++    --slider-axis-x: 0;
++    --slider-axis-y: 1;
++    --slider-travel: calc(100cqb - var(--slider-track-height, 0.375rem));
++}
++
++.glass-slider[data-orientation="vertical"][data-inverted] {
++    --slider-sign: 1;
++}
++
++.glass-slider[data-travel] {
++    --slider-step-duration: var(--spring-present-duration);
+ }
+ 
+ .glass-slider:not([data-variant="spectrum"]) {
+-    --slider-lane-cut: var(--slider-track-height, 0.375rem);
+-    /* THE FILL ENDS AS THE THUMB: its end cap is the thumb's circle, drawn 0.25px short
+-       along the line, inside the thumb, so the two antialiased edges never coincide and
+-       the fill's colour shows no line round a thumb of another colour. */
+-    --slider-cap-reach: calc(var(--slider-lane-cut) - 0.25px);
+-    --value-mark-inset: calc(var(--slider-lane-cut) / 2);
+     /* A mark is a graphic a hand aims at, so it owes 3:1 on the track: the shared 34 %
+        dot read 2.1:1 there in light and 2.7:1 in dark, and the full ink reads 13:1 and
+        up in both. It is the register's default here, so a site's `--value-mark-color`
+@@ -261,34 +302,33 @@
+     --_value-mark-default: var(--foreground);
+ }
+ 
+-.glass-slider:not([data-variant="spectrum"]):not([data-orientation="vertical"]) {
+-    & .slider-lane {
+-        inset-inline-end: var(--slider-lane-cut);
+-    }
+-    & .slider-range {
+-        margin-inline-end: calc(-1 * var(--slider-cap-reach));
+-    }
+-    &[data-inverted] .slider-lane {
+-        inset-inline: var(--slider-lane-cut) 0;
+-    }
+-    &[data-inverted] .slider-range {
+-        margin-inline: calc(-1 * var(--slider-cap-reach)) 0;
+-    }
++.slider-lane {
++    position: absolute;
++    inset: 0;
++    overflow: hidden;
++    border-radius: var(--slider-radius);
++    --slider-shift: calc(
++        var(--slider-sign) * (var(--slider-p0, 0) * var(--slider-travel) + var(--slider-tuck0))
++    );
++    translate: calc(var(--slider-axis-x) * var(--slider-shift))
++        calc(var(--slider-axis-y) * var(--slider-shift));
++    transition: translate var(--slider-step-duration) var(--spring-present);
+ }
+ 
+-.glass-slider[data-orientation="vertical"]:not([data-variant="spectrum"]) {
+-    & .slider-lane {
+-        inset-block-start: var(--slider-lane-cut);
+-    }
+-    & .slider-range {
+-        margin-block-start: calc(-1 * var(--slider-cap-reach));
+-    }
+-    &[data-inverted] .slider-lane {
+-        inset-block: 0 var(--slider-lane-cut);
+-    }
+-    &[data-inverted] .slider-range {
+-        margin-block: 0 calc(-1 * var(--slider-cap-reach));
+-    }
++.glass-slider:not([data-variant="spectrum"]) .slider-range {
++    inset: 0;
++    width: 100%;
++    height: 100%;
++    --slider-shift: calc(
++        var(--slider-sign) *
++            (
++                (var(--slider-p, 0) - var(--slider-p0, 0) - 1) * var(--slider-travel) -
++                    var(--slider-tuck) - var(--slider-tuck0)
++            )
++    );
++    translate: calc(var(--slider-axis-x) * var(--slider-shift))
++        calc(var(--slider-axis-y) * var(--slider-shift));
++    transition: translate var(--slider-step-duration) var(--spring-present);
+ }
+ 
+ /* THE INTEGRATED THUMB. The scrubber is ONE continuous glass segment and its handle is
+@@ -310,41 +350,43 @@
+     border: none;
+     background: var(--slider-thumb-bg, var(--foreground));
+     box-shadow: var(--shadow-sm);
+-    /* The ring a hover or a hold draws on the thumb tweens on the fast clock. */
++    /* A step's travel rides the present spring; the ring a hover or a hold draws on the
++       thumb tweens on the fast clock. */
+     transition:
+-        transform var(--spring-press-duration) var(--spring-press),
++        translate var(--slider-step-duration) var(--spring-present),
+         box-shadow var(--duration-fast) var(--ease-standard),
+         outline-color var(--duration-instant) var(--ease-standard);
+ }
+ 
+-/* THE THUMB IS PLACED FROM ONE RECTANGLE, the root's. reka places it at `p%` of the
+-   root plus an offset from the thumb's own measured size, and the size is read after the
+-   first paint, so the thumb at either end moved on its second frame and the page logged
+-   a layout shift. Its start edge is set here instead, `p·(W − H)` from the root's start
+-   (`--slider-p` is the value's fraction, written per thumb; H is the thumb's own
+-   diameter), which is the place reka settles on, from the first frame. reka writes one
+-   edge, the start of the travel, so the same edge is the one set. */
++/* THE THUMB IS HELD AT THE TRAVEL'S START and moves by `translate` (above). reka places
++   it at `p%` of the root plus an offset from its own measured size, read after the first
++   paint, so a thumb left to reka moved on its second frame and wrote layout on every
++   value. Its offset is held at the start instead, in the edge reka writes. */
+ .glass-slider .slider-thumb {
+     --reka-slider-thumb-transform: none;
+-    --slider-thumb-at: calc(var(--slider-p, 0) * (100% - var(--slider-track-height, 0.375rem)));
++    --slider-shift: calc(var(--slider-sign) * var(--slider-p, 0) * var(--slider-travel));
++    translate: calc(var(--slider-axis-x) * var(--slider-shift))
++        calc(var(--slider-axis-y) * var(--slider-shift));
+ }
+ 
+-.glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb,
+-.glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb {
+-    left: var(--slider-thumb-at) !important;
++.glass-slider:not([data-orientation="vertical"]) .slider-thumb {
++    left: 0 !important;
++    right: auto !important;
+ }
+ 
+-.glass-slider:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb,
+-.glass-slider:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb {
+-    right: var(--slider-thumb-at) !important;
++.glass-slider:not([data-orientation="vertical"]):is([data-inverted]:not(:dir(rtl)), :dir(rtl):not([data-inverted])) .slider-thumb {
++    left: auto !important;
++    right: 0 !important;
+ }
+ 
+-.glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb {
+-    bottom: var(--slider-thumb-at) !important;
++.glass-slider[data-orientation="vertical"] .slider-thumb {
++    top: auto !important;
++    bottom: 0 !important;
+ }
+ 
+ .glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb {
+-    top: var(--slider-thumb-at) !important;
++    top: 0 !important;
++    bottom: auto !important;
+ }
+ 
+ /* The track carries the keyboard ring (below), so the UA outline is suppressed in the
+@@ -701,6 +743,8 @@
+     .glass-slider,
+     .slider-track,
+     .slider-thumb,
++    .slider-lane,
++    .glass-slider:not([data-variant="spectrum"]) .slider-range,
+     .glass-slider[data-held] .slider-range,
+     .glass-slider:active .slider-range,
+     .glass-slider:not(:active):not([data-held]) .slider-range,
+diff --git a/tests/components/a11y/coarse-target.test.ts b/tests/components/a11y/coarse-target.test.ts
+index d2f2857..8519599 100644
+--- a/tests/components/a11y/coarse-target.test.ts
++++ b/tests/components/a11y/coarse-target.test.ts
+@@ -135,7 +135,7 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
+         // A pseudo on the ROOT would sit over the thumb reka captures on; the thumb's own
+         // `::after` is the thumb, so a press on it grabs that thumb. It rides inside the
+         // box, reaching p·(floor − H) back and (1 − p)·(floor − H) on, so no slider runs
+-        // wider than its page.
++        // wider than its page; the value moves it by `translate`, never by an inset.
+         const media = live.match(
+             /@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/,
+         )![1];
+@@ -149,34 +149,42 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
+         }
+     });
+ 
+-    it("each target is the floor wide and centred on its thumb, inside the box", () => {
+-        // back + on = slop, so every target is H + slop = the floor wide; at p = 0 it
+-        // starts at the box's start and at p = 1 it ends at the box's end.
++    it("each target is the floor wide and centred on its thumb, inside the box, moved by translate", () => {
++        // One side at the thumb's edge and the other slop past it, so every target is
++        // H + slop = the floor wide; it moves back by p·slop, so at p = 0 it starts at the
++        // box's start and at p = 1 it ends at the box's end. The value reaches `translate`
++        // alone, so a playing slider lays out no target on a touch screen.
+         const media = live.match(
+             /@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/,
+         )![1];
+         const rule = media.match(/\.glass-slider \.slider-thumb::after\s*\{([^}]*)\}/);
+-        expect(rule![1]).toMatch(
+-            /--slider-end-back:\s*calc\(-1 \* var\(--slider-p, 0\) \* var\(--slider-end-slop\)\)/,
+-        );
+-        expect(rule![1]).toMatch(
+-            /--slider-end-on:\s*calc\(\(var\(--slider-p, 0\) - 1\) \* var\(--slider-end-slop\)\)/,
+-        );
+-        // Every placed side reads one of the two leads, so no target has a width of its own.
++        expect(rule![1]).toMatch(/--slider-end-shift:\s*calc\(var\(--slider-p, 0\) \* var\(--slider-end-slop\)\)/);
++        const placed = [...media.matchAll(/::after\s*\{([^}]*)\}/g)].map(([, body]) => body);
++        for (const body of placed) {
++            // No inset reads the value.
++            expect(body).not.toMatch(/(?:^|;|\s)(?:left|right|top|bottom|inset[\w-]*):[^;]*--slider-p/);
++        }
++        const moved = placed.filter((body) => /translate:/.test(body));
++        expect(moved).toHaveLength(4);
++        for (const body of moved) {
++            expect(body).toMatch(/:\s*0;/);
++            expect(body).toMatch(/:\s*calc\(-1 \* var\(--slider-end-slop\)\);/);
++            expect(body).toMatch(/translate:[^;]*var\(--slider-end-shift\)/);
++        }
+         expect(media).not.toMatch(/(?<![-\w])(inline|block)-size:\s*var\(--slider-target-floor\)/);
+     });
+ 
+     it("the standard thumb is the track's own height — the target is still the TRACK", () => {
+         // The premise the whole exoneration rests on. The scrubber's thumb paints so its
+         // value end shows at min and max: a disc of `--slider-track-height` on both axes,
+-        // which the lane's cut (the same height) keeps inside the track's length, so it
+-        // adds no region a pointer could acquire that the track does not already cover,
+-        // and the operable target is the track (reka binds the slide to the root).
++        // whose travel (the track's length less that height) keeps it inside the track,
++        // so it adds no region a pointer could acquire that the track does not already
++        // cover, and the operable target is the track (reka binds the slide to the root).
+         const thumb = live.match(/\n\.slider-thumb\s*\{([\s\S]*?)\}/);
+         expect(thumb).not.toBeNull();
+         expect(thumb![1]).toMatch(/width:\s*var\(--slider-track-height, 0\.375rem\);/);
+         expect(thumb![1]).toMatch(/height:\s*var\(--slider-track-height, 0\.375rem\);/);
+-        expect(live).toMatch(/--slider-lane-cut:\s*var\(--slider-track-height, 0\.375rem\);/);
++        expect(live).toMatch(/--slider-travel:\s*calc\(100cqi - var\(--slider-track-height, 0\.375rem\)\);/);
+     });
+ });
+ 
+diff --git a/tests/components/slider.touch-target.browser.test.ts b/tests/components/slider.touch-target.browser.test.ts
+index b0a729b..e1ca9e1 100644
+--- a/tests/components/slider.touch-target.browser.test.ts
++++ b/tests/components/slider.touch-target.browser.test.ts
+@@ -4,8 +4,9 @@
+ // floor wide (44 px) and as tall as the box. It reaches `p·slop` before the thumb and
+ // `(1 − p)·slop` after it, so it stays inside the box at either end of the travel,
+ // and it paints nothing. A single thumb has one, and so has each end of a range. A REAL
+-// ENGINE, because the target is a media query and a pseudo-element's box. reka places a
+-// thumb at `p·(W − H)` along the track; the markup mirrors that.
++// ENGINE, because the target is a media query and a pseudo-element's box. The sheet moves
++// a thumb to `p·(W − H)` along the track and its target the `p·slop` back, each by
++// `translate`, so the target's box is read with its own shift.
+ 
+ import { readFileSync } from "node:fs";
+ import { chromium, webkit, type Browser, type Page } from "playwright";
+@@ -60,8 +61,10 @@ async function targets(id: string) {
+         return [...root.querySelectorAll(".slider-thumb")].map((t) => {
+             const b = t.getBoundingClientRect();
+             const a = getComputedStyle(t, "::after");
+-            const left = b.left + parseFloat(a.left);
+-            const right = b.right - parseFloat(a.right);
++            // The target's box, moved along the track by its own `translate`.
++            const shift = a.translate === "none" ? 0 : parseFloat(a.translate);
++            const left = b.left + parseFloat(a.left) + shift;
++            const right = b.right - parseFloat(a.right) + shift;
+             const cy = b.top + b.height / 2;
+             const at = (x: number) =>
+                 document.elementFromPoint(x, cy)?.closest(".slider-thumb") === t;
+diff --git a/tests/components/ui/slider/press-ink.test.ts b/tests/components/ui/slider/press-ink.test.ts
+index 5349766..f0ca227 100644
+--- a/tests/components/ui/slider/press-ink.test.ts
++++ b/tests/components/ui/slider/press-ink.test.ts
+@@ -52,10 +52,14 @@ describe("a held slider's ink", () => {
+         expect(reduced).toMatch(new RegExp(`${esc(PLATES)}[^{]*\\{ ?transition-duration: 0s`));
+     });
+ 
+-    it("keeps its shape: no rule on the fill moves it", () => {
++    it("keeps its shape: no state rule moves the fill, and its place comes from the value alone", () => {
+         for (const r of rules) {
+             if (!r.parts.some((part) => /\.slider-range(?:::before)?$/.test(part))) continue;
+-            expect(r.body).not.toMatch(/(?:^|;) ?(?:transform|scale|translate|rotate) ?:/);
++            const state = r.parts.some((part) => /\[data-held\]|:active|:hover|:focus/.test(part));
++            if (state) expect(r.body).not.toMatch(/(?:^|;) ?(?:transform|scale|translate|rotate) ?:/);
++            expect(r.body).not.toMatch(/(?:^|;) ?(?:transform|scale|rotate) ?:/);
++            const moved = r.body.match(/(?:^|;) ?translate ?:([^;]*)/);
++            if (moved) expect(r.body).toMatch(/--slider-shift: calc\( ?var\(--slider-sign\)/);
+         }
+     });
+ 

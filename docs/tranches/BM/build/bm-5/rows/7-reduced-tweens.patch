@@ -1,0 +1,350 @@
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index c920456..e46e731 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -31,7 +31,7 @@
+        touch-action governs only touch and pen, so a mouse is unchanged. */
+     touch-action: pan-y;
+     user-select: none;
+-    transition: color var(--duration-fast) var(--ease-standard);
++    transition: color var(--slider-fade) var(--ease-standard);
+ }
+ 
+ .glass-slider[data-orientation="vertical"] {
+@@ -207,7 +207,7 @@
+        grown ground round it carries no seam. */
+     box-shadow: none;
+     transition:
+-        border-color var(--duration-fast) var(--ease-standard),
++        border-color var(--slider-fade) var(--ease-standard),
+         outline-color var(--duration-instant) var(--ease-standard);
+ }
+ 
+@@ -268,8 +268,9 @@
+    component-only `./styles.css` entry (`scripts/gen-component-styles.mjs`).
+    A STEP TRAVELS. A value the slider changes in one step (an arrow, Page, Home or End,
+    a press on the track away from the thumb) travels on the present spring, which comes
+-   to rest without passing it, so a step to an end never runs past the track; a dragged
+-   value, or one written from outside (a playing clock), lands on the frame it arrives.
++   to rest without passing it, so a step to an end never runs past the track (under
++   Reduce Motion, on the short clock with no spring); a dragged value, or one written
++   from outside (a playing clock), lands on the frame it arrives.
+    The component marks the root for exactly the one value change the step makes
+    (`data-travel`, Slider.vue). */
+ .glass-slider {
+@@ -279,6 +280,9 @@
+     --slider-axis-y: 0;
+     --slider-travel: calc(100cqi - var(--slider-track-height, 0.375rem));
+     --slider-step-duration: 0s;
++    --slider-step-curve: var(--spring-present);
++    --slider-fade: var(--duration-fast);
++    --slider-press-clock: var(--spring-press-duration) var(--spring-press);
+     --slider-tuck: 0.25px;
+     --slider-tuck0: 0px;
+     --value-mark-inset: var(--slider-radius);
+@@ -327,7 +331,7 @@
+     );
+     translate: calc(var(--slider-axis-x) * var(--slider-shift))
+         calc(var(--slider-axis-y) * var(--slider-shift));
+-    transition: translate var(--slider-step-duration) var(--spring-present);
++    transition: translate var(--slider-step-duration) var(--slider-step-curve);
+ }
+ 
+ .glass-slider:not([data-variant="spectrum"]) .slider-range {
+@@ -346,8 +350,8 @@
+     /* A site that changes the fill colour (a range that leaves its bound under the hand)
+        sees it ease on the fast clock. */
+     transition:
+-        translate var(--slider-step-duration) var(--spring-present),
+-        background-color var(--duration-fast) var(--ease-standard);
++        translate var(--slider-step-duration) var(--slider-step-curve),
++        background-color var(--slider-fade) var(--ease-standard);
+ }
+ 
+ /* THE THUMB IS THE GRAB BOX, AND THE FILL'S END IS THE GRIP. reka's thumb node is a box
+@@ -366,8 +370,8 @@
+     /* A step's travel rides the present spring; the ring a hover or a hold draws on the
+        thumb tweens on the fast clock. */
+     transition:
+-        translate var(--slider-step-duration) var(--spring-present),
+-        box-shadow var(--duration-fast) var(--ease-standard),
++        translate var(--slider-step-duration) var(--slider-step-curve),
++        box-shadow var(--slider-fade) var(--ease-standard),
+         outline-color var(--duration-instant) var(--ease-standard);
+ }
+ 
+@@ -469,7 +473,7 @@
+         inset: 0;
+         border-radius: inherit;
+         mask-image: linear-gradient(#000, #000);
+-        transition: background-color var(--spring-press-duration) var(--spring-press);
++        transition: background-color var(--slider-press-clock);
+     }
+ 
+     .glass-slider:not([data-variant="spectrum"]) .slider-knob::before {
+@@ -896,7 +900,7 @@
+     transition:
+         opacity var(--duration-fast) var(--ease-standard),
+         scale 0s linear var(--duration-fast),
+-        translate var(--slider-step-duration) var(--spring-present);
++        translate var(--slider-step-duration) var(--slider-step-curve);
+ }
+ 
+ .glass-slider:not([data-orientation="vertical"]):is([data-inverted]:not(:dir(rtl)), :dir(rtl):not([data-inverted]))
+@@ -923,19 +927,23 @@
+     transition:
+         opacity var(--duration-fast) var(--ease-standard),
+         scale var(--duration-fast) var(--ease-out),
+-        translate var(--slider-step-duration) var(--spring-present);
++        translate var(--slider-step-duration) var(--slider-step-curve);
+ }
+ 
+ @media (prefers-reduced-motion: reduce) {
+     .slider-body:popover-open > .slider-readout {
+         scale: 1 !important;
+-        transition: opacity var(--duration-instant) var(--ease-standard) !important;
++        transition:
++            opacity var(--duration-instant) var(--ease-standard),
++            translate var(--slider-step-duration) var(--slider-step-curve) !important;
+     }
+ }
+ 
+ .glass-slider:is([data-motion="reduced"], [data-motion="off"]) .slider-body:popover-open > .slider-readout {
+     scale: 1 !important;
+-    transition: opacity var(--duration-instant) var(--ease-standard) !important;
++    transition:
++        opacity var(--duration-instant) var(--ease-standard),
++        translate var(--slider-step-duration) var(--slider-step-curve) !important;
+ }
+ 
+ /* Forced colours: the material band flattens, so the value must survive in system ink
+@@ -974,23 +982,30 @@
+     }
+ }
+ 
+-/* Under reduced motion the slider is still: every part changes on a zero clock, so the
+-   press and the release's follow-through land at once. Glass's reduced-motion
+-   fallback (`utilities/a11y-overrides.css`) is a layered rule, and this sheet is
+-   unlayered, so it cannot reach the transitions above; each rule that sets one is named
+-   again here, after it and at its own specificity. */
++/* Under Reduce Motion nothing lands in one frame and nothing slides past a short clock.
++   A step's travel is the value's own length, so it still tweens, over 100 ms on an
++   ease-out with no spring; every colour the slider changes (its ink, the press plate, a
++   site's fill colour, the spectrum's ring) fades on the same clock. Glass's
++   reduced-motion fallback (`utilities/a11y-overrides.css`) is a layered rule, and this
++   sheet is unlayered, so it cannot reach the transitions above: the clocks are set here,
++   by the system's setting or by `motion`. */
+ @media (prefers-reduced-motion: reduce) {
+-    .glass-slider,
+-    .slider-track,
+-    .slider-thumb,
+-    .slider-lane,
+-    .glass-slider:not([data-variant="spectrum"]) .slider-range,
+-    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-knob)::before {
+-        transition-duration: 0s;
++    .glass-slider {
++        --slider-step-curve: var(--ease-out);
++        --slider-fade: var(--duration-instant);
++        --slider-press-clock: var(--duration-instant) var(--ease-standard);
+     }
+-    /* A ring's ink still fades: it moves nothing. */
+-    .slider-track,
+-    .slider-thumb {
+-        transition: outline-color var(--duration-instant) var(--ease-standard);
++    .glass-slider[data-travel] {
++        --slider-step-duration: var(--duration-instant);
+     }
+ }
++
++.glass-slider:is([data-motion="reduced"], [data-motion="off"]) {
++    --slider-step-curve: var(--ease-out);
++    --slider-fade: var(--duration-instant);
++    --slider-press-clock: var(--duration-instant) var(--ease-standard);
++}
++
++.glass-slider[data-travel]:is([data-motion="reduced"], [data-motion="off"]) {
++    --slider-step-duration: var(--duration-instant);
++}
+diff --git a/tests-visual/release-11-1-1-reduce.spec.ts b/tests-visual/release-11-1-1-reduce.spec.ts
+index 89bd20f..a3d951e 100644
+--- a/tests-visual/release-11-1-1-reduce.spec.ts
++++ b/tests-visual/release-11-1-1-reduce.spec.ts
+@@ -25,10 +25,11 @@
+ //            keep scale 1 and their width on every frame of the hold, and the held
+ //            control's fill differs from its fill at rest, a quarter of its crop or more
+ //            changing colour
+-//   still    a Slider holds still: its root, track, fill, the fill's press plate and
+-//            thumb change on a zero clock, and with the mouse its fill takes no
+-//            transform through a held press and its release, and its press plate holds
+-//            three runs of one value, rest, pressed, rest, with no value between
++//   still    a Slider changes nothing in one frame and nothing past the short clock: each
++//            leg of its root, track, fill, the fill's press plate and thumb runs 150 ms
++//            or less, and with the mouse its fill takes no transform through a held
++//            press and its release, and its press plate's ink fades from rest to the
++//            press and back, through values between
+ import { expect, test, type CDPSession, type Page } from "@playwright/test";
+ import { PNG } from "pngjs";
+ import { firstFrame, gotoReady, isPhone, lastBefore, markFilm, press, pressOn, startFilm, stopFilm, type Film, type Frame } from "./release-11-1-1/film";
+@@ -479,13 +480,13 @@ test("press · a pressed control shows its press by colour, not by size, under r
+     }
+ });
+ 
+-test("still · a Slider holds still under reduced motion", async ({ page }, info) => {
++test("still · a Slider changes nothing in one frame under reduced motion", async ({ page }, info) => {
+     const project = info.project.name;
+     await open(page, REDUCE);
+     const root = '[data-testid="r-slider"] .glass-slider';
+-    // Each part's clock as its legs, property and duration. A focus ring's ink fades under
+-    // reduced motion as well, since a colour fade moves nothing, so the outline-color leg is
+-    // the one leg allowed a clock; every other leg changes on a zero clock.
++    // Each part's clock as its legs, property and duration. Under reduced motion every leg
++    // runs 150 ms or less: a colour fades, a step's travel is the value's own length on the
++    // short clock, and a value the hand or a clock writes lands with it (a zero clock).
+     const clocks = await page.locator(root).evaluate((el) => {
+         const read = (part: Element | null, pseudo?: string) => {
+             if (!part) return "absent";
+@@ -499,18 +500,18 @@ test("still · a Slider holds still under reduced motion", async ({ page }, info
+         const fill = el.querySelector(".slider-range");
+         return { root: read(el), track: read(el.querySelector(".slider-track")), fill: read(fill), plate: read(fill, "::before"), thumb: read(el.querySelector(".slider-thumb")) };
+     });
+-    const zero = (d: string) =>
++    const short = (d: string) =>
+         d !== "absent" &&
+         d.split(",").every((leg) => {
+-            const [property, duration] = leg.trim().split(" ");
+-            return property === "outline-color" || parseFloat(duration) === 0;
++            const duration = leg.trim().split(" ")[1] ?? "";
++            return parseFloat(duration) * (duration.endsWith("ms") ? 0.001 : 1) <= 0.15;
+         });
+     // A held press and its release, filmed on the fill from rest to rest. The fill keeps
+     // its shape, so its transform is none on every frame, and the press shows in its ink:
+     // the plate laid over it, its `::before`'s background colour. The ink is judged by the
+     // order of the values it holds, with no mark on the input: the frames fall into runs
+-    // of one value each, and a still press is three runs, rest, pressed, rest. A held
+-    // press needs a mouse; at the phone form the clocks are the read.
++    // of one value each, from rest to the press through values between, held, and back to
++    // rest. A held press needs a mouse; at the phone form the clocks are the read.
+     let runs: { value: string; frames: number }[] | null = null;
+     let transforms: string[] | null = null;
+     if (!isPhone(project)) {
+@@ -549,11 +550,16 @@ test("still · a Slider holds still under reduced motion", async ({ page }, info
+     }
+     const at = JSON.stringify({ clocks, transforms, runs });
+     await info.attach("still", { body: at, contentType: "application/json" });
+-    for (const [part, d] of Object.entries(clocks)) expect(zero(d), `the ${part} changes on a zero clock ${at}`).toBe(true);
++    for (const [part, d] of Object.entries(clocks)) expect(short(d), `the ${part} runs 150 ms or less ${at}`).toBe(true);
+     if (runs) {
+         expect(transforms, `the fill takes no transform on any frame ${at}`).toEqual(["none"]);
+-        expect(runs.length, `the fill's ink holds rest, then the press, then rest, and no value between ${at}`).toBe(3);
+-        expect(runs[1].value, `the press reached the fill's ink ${at}`).not.toBe(runs[0].value);
+-        expect(runs[2].value, `the release returned the fill's ink to rest ${at}`).toBe(runs[0].value);
++        const rest = runs[0].value;
++        const held = runs.reduce((a, b) => (b.value !== rest && b.frames > a.frames ? b : a), runs[0]);
++        const heldAt = runs.indexOf(held);
++        expect(runs.length, `the fill's ink passes through values between ${at}`).toBeGreaterThan(3);
++        expect(held.value, `the press reached the fill's ink and held there ${at}`).not.toBe(rest);
++        expect(heldAt, `the ink fades in before it holds ${at}`).toBeGreaterThan(1);
++        expect(runs.length - 1 - heldAt, `the ink fades out after it holds ${at}`).toBeGreaterThan(1);
++        expect(runs[runs.length - 1].value, `the release returned the fill's ink to rest ${at}`).toBe(rest);
+     }
+ });
+diff --git a/tests/components/ui/slider/press-ink.test.ts b/tests/components/ui/slider/press-ink.test.ts
+index e9725b4..285df5c 100644
+--- a/tests/components/ui/slider/press-ink.test.ts
++++ b/tests/components/ui/slider/press-ink.test.ts
+@@ -25,7 +25,7 @@ const SCRUBBER = '.glass-slider:not([data-variant="spectrum"])';
+ const PLATES = `${SCRUBBER} :is(.slider-range, .slider-knob)::before`;
+ const HELD_FILL = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-range::before';
+ const HELD_KNOB = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-knob::before';
+-const PRESS_CLOCK = "var(--spring-press-duration) var(--spring-press)";
++const PRESS_CLOCK = "--slider-press-clock: var(--spring-press-duration) var(--spring-press)";
+ const bodyOf = (part: string) => rules.filter((r) => r.parts.includes(part)).map((r) => r.body).join(" ");
+ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+ 
+@@ -54,10 +54,14 @@ describe("a held slider's ink", () => {
+         for (const r of painters) for (const part of r.parts) expect(part).not.toContain(":active");
+     });
+ 
+-    it("eases in and out on the press clock, and on a zero clock under reduced motion", () => {
+-        expect(bodyOf(PLATES)).toContain(`transition: background-color ${PRESS_CLOCK}`);
+-        const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+-        expect(reduced).toMatch(new RegExp(`${esc(PLATES)}[^{]*\\{ ?transition-duration: 0s`));
++    it("eases in and out on the press clock, and fades on the short clock under reduced motion", () => {
++        expect(bodyOf(PLATES)).toContain("transition: background-color var(--slider-press-clock)");
++        expect(css).toContain(PRESS_CLOCK);
++        const reduced = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
++        const SHORT = "--slider-press-clock: var(--duration-instant) var(--ease-standard)";
++        expect(reduced).toContain(SHORT);
++        expect(bodyOf('.glass-slider:is([data-motion="reduced"], [data-motion="off"])')).toContain(SHORT);
++        expect(reduced).not.toContain("transition-duration: 0s");
+     });
+ 
+     it("keeps its shape: no state rule moves the fill, and its place comes from the value alone", () => {
+diff --git a/tests/components/ui/slider/travel.test.ts b/tests/components/ui/slider/travel.test.ts
+new file mode 100644
+index 0000000..22549d9
+--- /dev/null
++++ b/tests/components/ui/slider/travel.test.ts
+@@ -0,0 +1,62 @@
++// A step travels. A key step marks the root for the one value change it makes, and every
++// part a value moves rides `translate` on the step's clock and curve: the present spring,
++// and under Reduce Motion (the system's or `motion`'s) the short clock on an ease-out, so
++// nothing a step changes lands in one frame. A value written from outside rides no clock.
++import { readFileSync } from "node:fs";
++import { mount } from "@vue/test-utils";
++import { nextTick } from "vue";
++import { afterEach, describe, expect, it } from "vitest";
++import { Slider } from "@glass/components/slider";
++
++const css = readFileSync("src/components/slider/styles.css", "utf8")
++    .replace(/\/\*[\s\S]*?\*\//g, "")
++    .replace(/\s+/g, " ");
++const RIDE = "translate var(--slider-step-duration) var(--slider-step-curve)";
++
++describe("a step's travel", () => {
++    afterEach(() => {
++        document.body.innerHTML = "";
++    });
++
++    it("rides one clock and one curve on the lane, the fill, the thumb and the readout", () => {
++        expect(css.split(RIDE).length - 1).toBeGreaterThanOrEqual(5);
++        expect(css).not.toContain("var(--slider-step-duration) var(--spring-present)");
++        expect(css).toContain(".glass-slider[data-travel] { --slider-step-duration: var(--spring-present-duration); }");
++    });
++
++    it("tweens on the short clock under Reduce Motion, by the system or by motion", () => {
++        const reduced = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
++        for (const short of [
++            "--slider-step-curve: var(--ease-out);",
++            "--slider-fade: var(--duration-instant);",
++            ".glass-slider[data-travel] { --slider-step-duration: var(--duration-instant); }",
++        ]) {
++            expect(reduced).toContain(short);
++        }
++        expect(css).toContain(
++            '.glass-slider[data-travel]:is([data-motion="reduced"], [data-motion="off"]) { --slider-step-duration: var(--duration-instant); }',
++        );
++        expect(reduced).not.toContain("transition-duration: 0s");
++    });
++
++    it("fades every colour it changes on one clock the reduced form shortens", () => {
++        expect(css).toContain("--slider-fade: var(--duration-fast);");
++        expect(css.split("var(--slider-fade) var(--ease-standard)").length - 1).toBe(4);
++        expect(css).not.toMatch(/(?:color|box-shadow) var\(--duration-fast\)/);
++    });
++
++    it("marks the root for a key step and not for a value written from outside", async () => {
++        const wrapper = mount(Slider, {
++            props: { modelValue: [40], "aria-label": "Level" },
++            attachTo: document.body,
++        });
++        await nextTick();
++        const root = wrapper.element as HTMLElement;
++        await wrapper.setProps({ modelValue: [60] });
++        expect(root.hasAttribute("data-travel")).toBe(false);
++        const thumb = root.querySelector<HTMLElement>(".slider-thumb")!;
++        thumb.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
++        expect(root.hasAttribute("data-travel")).toBe(true);
++        wrapper.unmount();
++    });
++});

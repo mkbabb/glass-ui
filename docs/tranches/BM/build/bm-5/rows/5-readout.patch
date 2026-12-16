@@ -1,0 +1,218 @@
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 0393782..64c4040 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -688,10 +688,14 @@ const bodyRef = useTemplateRef<HTMLElement>("bodyRef");
+ const shellRef = useTemplateRef<HTMLElement>("shellRef");
+ 
+ /* THE PRESS'S COUNT. A press starts the ground's growth and the press sign in the fill's
+-   ink; a knob's growth is one more. A slider whose press runs more than two says how many
+-   on its root (`data-motion-count`). */
++   ink; a knob's growth is one more, and the readout's appearance another. A slider whose
++   press runs more than two says how many on its root (`data-motion-count`). */
+ const pressMotions = computed(
+-    () => (expandOn.value ? 1 : 0) + 1 + (expandOn.value && knobbed.value ? 1 : 0),
++    () =>
++        (expandOn.value ? 1 : 0) +
++        1 +
++        (expandOn.value && knobbed.value ? 1 : 0) +
++        (expandOn.value && props.valueText ? 1 : 0),
+ );
+ 
+ /** A capsule's outline as path commands: its long axis is its longer side. */
+@@ -1078,10 +1082,41 @@ function onRootLeave(): void {
+     hovered.value = false;
+ }
+ 
+-function onRootFocusIn(): void {
++function onRootFocusIn(event: FocusEvent): void {
++    const thumb = (event.target as Element | null)?.closest?.(".slider-thumb");
++    const index = thumb ? [...(getRootEl()?.querySelectorAll(".slider-thumb") ?? [])].indexOf(thumb) : -1;
++    if (index >= 0) activeIndex.value = index;
+     if (lastInputWasKey && !travelPressed) focusKey.value = true;
+ }
+ 
++/* The readout's text, for the thumb being changed (the one focused last), and its width,
++   the widest text it has had to show, the ends' included. */
++const activeIndex = ref(0);
++const readoutText = computed(() => {
++    const values = own.value;
++    const index = Math.min(activeIndex.value, values.length - 1);
++    const value = values[index];
++    return value === undefined ? "" : (props.valueText?.(value, index) ?? "");
++});
++const readoutCh = ref(0);
++watch(
++    [readoutText, () => props.min, () => props.max, () => props.valueText],
++    () => {
++        const texts = [
++            readoutText.value,
++            props.valueText?.(props.min ?? 0, 0) ?? "",
++            props.valueText?.(props.max ?? 100, 0) ?? "",
++        ];
++        const widest = Math.max(...texts.map((text) => [...text].length));
++        if (widest > readoutCh.value) readoutCh.value = widest;
++    },
++    { immediate: true },
++);
++const readoutStyle = computed(() => ({
++    "--slider-readout-ch": String(readoutCh.value),
++    "--slider-pa": String(fractionOf(own.value[Math.min(activeIndex.value, own.value.length - 1)] ?? 0)),
++}));
++
+ function onRootFocusOut(event: FocusEvent): void {
+     if (!getRootEl()?.contains(event.relatedTarget as Node | null)) focusKey.value = false;
+ }
+@@ -1629,6 +1664,13 @@ try {
+         >
+             <span v-if="knobbed" class="slider-knob" aria-hidden="true" />
+         </SliderThumb>
++        <span
++            v-if="expandOn && props.valueText"
++            class="slider-readout"
++            aria-hidden="true"
++            :style="readoutStyle"
++            >{{ readoutText }}</span
++        >
+         </span>
+     </SliderRoot>
+ </template>
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index b4eb1a3..bd95c98 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -856,6 +856,89 @@
+     }
+ }
+ 
++/* THE READOUT, the value said while held: when a site gives `valueText`, a small capsule
++   above the thumb being changed, riding it by the same fraction. It shows while held or
++   under Tab, never on a hover, and only while the body floats, so no plate's clip cuts
++   it. It enters from 0.9 with its fade and leaves by fading at scale 1; the scale is
++   reset only once it is clear. Its box is a fixed size in `ch`, the widest text it has
++   shown, and contained, so a text change is laid out inside it alone. It is
++   `aria-hidden`: the thumb already says the same string as `aria-valuetext`. */
++.slider-readout {
++    display: none;
++}
++
++.slider-body:popover-open > .slider-readout {
++    --slider-ride: calc(
++        var(--slider-sign) *
++            (var(--slider-radius) + var(--slider-pa, 0) * var(--slider-travel) - 50%)
++    );
++    display: block;
++    position: absolute;
++    left: 0;
++    bottom: calc(50% + var(--slider-radius) + var(--slider-g) * 1.5);
++    box-sizing: border-box;
++    inline-size: calc(var(--slider-readout-ch, 4) * 1ch + 1rem);
++    block-size: 1.5rem;
++    contain: layout size;
++    border-radius: var(--radius-pill);
++    background: color-mix(in oklab, currentColor 6%, var(--card));
++    color: var(--foreground);
++    box-shadow: var(--shadow-sm);
++    font: 500 0.75rem / 1.5rem var(--font-sans, system-ui);
++    font-variant-numeric: tabular-nums;
++    text-align: center;
++    white-space: nowrap;
++    pointer-events: none;
++    translate: calc(var(--slider-axis-x) * var(--slider-ride))
++        calc(var(--slider-axis-y) * var(--slider-ride));
++    transform-origin: 50% 100%;
++    opacity: 0;
++    scale: 0.9;
++    transition:
++        opacity var(--duration-fast) var(--ease-standard),
++        scale 0s linear var(--duration-fast),
++        translate var(--slider-step-duration) var(--spring-present);
++}
++
++.glass-slider:not([data-orientation="vertical"]):is([data-inverted]:not(:dir(rtl)), :dir(rtl):not([data-inverted]))
++    .slider-body:popover-open
++    > .slider-readout {
++    left: auto;
++    right: 0;
++}
++
++.glass-slider[data-orientation="vertical"] .slider-body:popover-open > .slider-readout {
++    left: calc(50% + var(--slider-radius) + var(--slider-g) * 1.5);
++    bottom: 0;
++    transform-origin: 0 50%;
++}
++
++.glass-slider[data-orientation="vertical"][data-inverted] .slider-body:popover-open > .slider-readout {
++    top: 0;
++    bottom: auto;
++}
++
++.glass-slider[data-expand]:is([data-held], [data-focus-key]) .slider-body:popover-open > .slider-readout {
++    opacity: 1;
++    scale: 1;
++    transition:
++        opacity var(--duration-fast) var(--ease-standard),
++        scale var(--duration-fast) var(--ease-out),
++        translate var(--slider-step-duration) var(--spring-present);
++}
++
++@media (prefers-reduced-motion: reduce) {
++    .slider-body:popover-open > .slider-readout {
++        scale: 1 !important;
++        transition: opacity var(--duration-instant) var(--ease-standard) !important;
++    }
++}
++
++.glass-slider:is([data-motion="reduced"], [data-motion="off"]) .slider-body:popover-open > .slider-readout {
++    scale: 1 !important;
++    transition: opacity var(--duration-instant) var(--ease-standard) !important;
++}
++
+ /* Forced colours: the material band flattens, so the value must survive in system ink
+    alone. The track becomes the system field, the fill the system highlight, and the
+    spectrum handle keeps a CanvasText edge — the binary-triad form. */
+@@ -890,7 +973,7 @@
+         background: Canvas;
+         border: 1px solid CanvasText;
+     }
+-    .slider-body:popover-open > .slider-shell {
++    .slider-body:popover-open > :is(.slider-shell, .slider-readout) {
+         background: Canvas;
+         border: 1px solid CanvasText;
+     }
+diff --git a/tests/components/ui/slider/expand.test.ts b/tests/components/ui/slider/expand.test.ts
+index 55d24d8..175c241 100644
+--- a/tests/components/ui/slider/expand.test.ts
++++ b/tests/components/ui/slider/expand.test.ts
+@@ -42,6 +42,31 @@ describe("the expanded view", () => {
+         });
+     }
+ 
++    it("says the value while held when the site gives valueText, inside the floating body", async () => {
++        const text = (value: number) => `${value}%`;
++        for (const [props, readouts] of [
++            [{ valueText: text }, 1],
++            [{}, 0],
++            [{ valueText: text, expand: false }, 0],
++        ] as const) {
++            const wrapper = mount(Slider, {
++                props: { modelValue: [40], "aria-label": "Level", ...props },
++                attachTo: document.body,
++            });
++            await nextTick();
++            const root = wrapper.element as HTMLElement;
++            const readout = root.querySelectorAll(".slider-body > .slider-readout");
++            expect(readout).toHaveLength(readouts);
++            // The readout's appearance is a third motion on a press: the root says so.
++            expect(root.getAttribute("data-motion-count")).toBe(readouts ? "3" : null);
++            if (readouts) {
++                expect(readout[0].textContent).toBe("40%");
++                expect(readout[0].getAttribute("aria-hidden")).toBe("true");
++            }
++            wrapper.unmount();
++        }
++    });
++
+     it("a resting mouse marks the root, and a finger does not", async () => {
+         const wrapper = mount(Slider, {
+             props: { modelValue: [40], "aria-label": "Level" },

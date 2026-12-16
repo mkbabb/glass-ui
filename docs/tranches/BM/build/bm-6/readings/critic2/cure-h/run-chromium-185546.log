@@ -1,0 +1,35 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/trees/critic
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/critic2.browser.test.ts (48 tests | 4 failed | 40 skipped) 131211ms
+     × expandable-flow, chromium light 390 no-preference 30004ms
+     × expandable-origin-flow, chromium light 390 no-preference 30003ms
+     × expandable-flow, chromium light 390 reduce 30004ms
+     × expandable-origin-flow, chromium light 390 reduce 30002ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/critic2.browser.test.ts > H: a head row in flow: the figure keeps its place in the panel through each edge > expandable-flow, chromium light 390 no-preference
+ FAIL  tests/components/presentations/critic2.browser.test.ts > H: a head row in flow: the figure keeps its place in the panel through each edge > expandable-origin-flow, chromium light 390 no-preference
+ FAIL  tests/components/presentations/critic2.browser.test.ts > H: a head row in flow: the figure keeps its place in the panel through each edge > expandable-flow, chromium light 390 reduce
+ FAIL  tests/components/presentations/critic2.browser.test.ts > H: a head row in flow: the figure keeps its place in the panel through each edge > expandable-origin-flow, chromium light 390 reduce
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/components/presentations/critic2.browser.test.ts:389:13
+    387|     for (const cell of CELLS.filter((c) => c.scheme === "light"))
+    388|         for (const kind of ["expandable-flow", "expandable-origin-flow…
+    389|             it(`${kind}, ${cellName(cell)}`, async () => {
+       |             ^
+    390|                 const { context, page } = await open(cell, kind);
+    391|                 try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed | 40 skipped (48)
+   Start at  18:55:47
+   Duration  131.71s (transform 34ms, setup 38ms, import 219ms, tests 131.21s, environment 112ms)
+

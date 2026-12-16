@@ -1,0 +1,283 @@
+diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/deck/composables/useDeckSnap.ts
+index f1eee87..aab28a0 100644
+--- a/src/components/deck/composables/useDeckSnap.ts
++++ b/src/components/deck/composables/useDeckSnap.ts
+@@ -20,7 +20,9 @@ import type { DeckCore } from "./useDeck";
+    the members' own offsets. The same reading commits each time the strip rests,
+    since a strip that shows part of a card can make its last crossing while it is
+    still nearer the member it is leaving, and after this arm's own scroll, whose
+-   reports were held back.
++   reports were held back. Under a finger nothing commits: a drag commits the member
++   the finger lifts over, at the lift, and the coast that follows a flick commits as a
++   wheel does, once the strip passes the middle of a member.
+ 
+    THE CONTINUOUS CHANNEL is fed from the same scroll the platform is already
+    dispatching — a fractional member position plus its derivative, zeroed at rest —
+@@ -83,11 +85,24 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+     let idle: ReturnType<typeof setTimeout> | undefined;
+     /** The strip has scrolled since it last rested. */
+     let moving = false;
+-    /** The finger on the strip as it came down, and whether the reader's last touch first
+-        moved (past 10 px) along the axis: null until it moves, undefined after a wheel. */
++    /** The finger that came down on the strip, as it came down, and whether the reader's
++        last touch first moved (past 10 px) along the axis: null until it moves, undefined
++        after a wheel. `touches` lists every finger on the screen, wherever it came down, so
++        the strip follows its own finger by its identifier, and the lift is the event in
++        which that finger leaves `touches`. */
+     let start: Touch | undefined;
+     let along: boolean | null | undefined;
+     const TOUCH = ["touchstart", "touchmove", "touchend", "touchcancel"] as const;
++    /** The node the finger came down on. Its touch events go to it even once the page has
++        taken it out of the strip (a slide that swaps its content as the strip moves), and
++        then they no longer reach the strip, so the lift is heard on the node as well. */
++    let touched: EventTarget | null = null;
++    const onLift = (event: Event): void => onTouch(event as TouchEvent);
++    function hear(target: EventTarget | null): void {
++        for (const type of TOUCH.slice(2)) touched?.removeEventListener(type, onLift);
++        touched = target;
++        for (const type of TOUCH.slice(2)) touched?.addEventListener(type, onLift, { passive: true });
++    }
+     /** Armed by each wheel event along the axis until the wheel pauses for the idle floor.
+         A wheel has no end of its own and the engine snaps once it pauses (WebKit about
+         115 ms after the last event), so a `scrollend` before then is the wheel's, not rest. */
+@@ -179,8 +194,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+ 
+     /** The strip is at rest: a waiting press goes, the strip commits the member it rests
+         on, and the continuous channel reads its position, still. While a wheel is armed or
+-        a finger is down, the wheel's pause commits instead, and so does the lift: at once on
+-        a still strip, else at the rest that follows. */
++        a finger is down, the wheel's pause commits instead, and so does the lift. */
+     function rest(): void {
+         moving = false;
+         lastTime = 0;
+@@ -205,18 +219,22 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+     // its first move decides: along the axis the press drops, across it (a page pan begun on
+     // the strip) it waits on, and a lift with no move drops it. A page pan cancels a pointer.
+     function onTouch(event: TouchEvent): void {
+-        const t = event.touches[0];
+-        if (!t) {
+-            if (!start) return;
++        const held = start && Array.from(event.touches).find((t) => t.identifier === start!.identifier);
++        if (start && !held) {
+             start = undefined;
++            hear(null);
+             settle(along === null);
+-            if (!moving) commit(restingOn());
+-        } else if (!start) {
++            commit(restingOn());
++        }
++        if (!start) {
++            const t = event.type === "touchstart" ? event.changedTouches[0] : undefined;
++            if (!t) return;
+             start = t;
+             along = null;
+-        } else if (along === null) {
+-            const dx = Math.abs(t.clientX - start.clientX);
+-            const dy = Math.abs(t.clientY - start.clientY);
++            hear(event.target);
++        } else if (held && along === null) {
++            const dx = Math.abs(held.clientX - start.clientX);
++            const dy = Math.abs(held.clientY - start.clientY);
+             if (dx < 10 && dy < 10) return;
+             along = deck.axis.value === "vertical" ? dy > dx : dx > dy;
+             if (along) settle(true);
+@@ -265,7 +283,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         const e = event as SnapChangeEvent;
+         const target =
+             deck.axis.value === "vertical" ? e.snapTargetBlock : e.snapTargetInline;
+-        if (!target) return;
++        if (!target || start) return;
+         const i = members().indexOf(target as HTMLElement);
+         if (i >= 0) commit(i);
+     }
+@@ -276,7 +294,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         observer?.disconnect();
+         observer = new IntersectionObserver(
+             (entries) => {
+-                if (entries.some((e) => e.intersectionRatio >= 0.55)) commit(restingOn());
++                if (!start && entries.some((e) => e.intersectionRatio >= 0.55)) commit(restingOn());
+             },
+             { root: el, threshold: [0.55, 0.75, 1] },
+         );
+@@ -373,6 +391,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         el?.removeEventListener("scroll", onScroll);
+         el?.removeEventListener("wheel", onWheel);
+         for (const type of TOUCH) el?.removeEventListener(type, onTouch);
++        hear(null);
+         el?.removeEventListener("scrollend", rest);
+         clearTimeout(wheeling);
+         observer?.disconnect();
+diff --git a/tests/components/deck/snap-travel.test.ts b/tests/components/deck/snap-travel.test.ts
+index ae5aa49..d6036d8 100644
+--- a/tests/components/deck/snap-travel.test.ts
++++ b/tests/components/deck/snap-travel.test.ts
+@@ -18,10 +18,18 @@ const PITCH = 400;
+ let calls: ScrollToOptions[] = [];
+ let report: ((entries: Partial<IntersectionObserverEntry>[]) => void) | null = null;
+ 
+-/** A finger on the strip at (x, y), or lifted. */
++/** A finger at (x, y) with its identifier, as a browser lists it. */
++const finger = (x: number, y = 100, identifier = 1): Touch => ({ clientX: x, clientY: y, identifier }) as Touch;
++
++/** A touch event on `node`: `touches` lists every finger on the screen, `changedTouches`
++    the ones that came down, moved or lifted, as a browser's do. */
++function fire(node: EventTarget, type: string, touches: Touch[], changedTouches: Touch[]): void {
++    node.dispatchEvent(new TouchEvent(type, { touches, changedTouches, bubbles: true }));
++}
++
++/** The one finger on the strip at (x, y), or lifted. */
+ function touchAt(el: HTMLElement, type: "touchstart" | "touchmove" | "touchend", x = 0, y = 0): void {
+-    const touches = type === "touchend" ? [] : [{ clientX: x, clientY: y } as Touch];
+-    el.dispatchEvent(new TouchEvent(type, { touches }));
++    fire(el, type, type === "touchend" ? [] : [finger(x, y)], [finger(x, y)]);
+ }
+ 
+ /** The strip reports member `i` as holding the viewport. */
+@@ -550,6 +558,147 @@ describe("useDeckSnap — the strip and the index", () => {
+         expect(deck.index.value).toBe(1);
+     });
+ 
++    it("commits nothing a drag carries the strip over, and at the lift the member under the finger", async () => {
++        const { deck, el } = harness();
++        touchAt(el, "touchstart", 300, 100);
++        touchAt(el, "touchmove", 40, 100);
++        el.scrollLeft = 260;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        await nextTick();
++        expect(deck.index.value).toBe(0);
++        // The lift commits the member the finger lifts over, before the strip settles.
++        touchAt(el, "touchend");
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++    });
++
++    it("commits a flick's coast once it passes the middle of a member, after the lift", async () => {
++        const { deck, el } = harness();
++        touchAt(el, "touchstart", 300, 100);
++        touchAt(el, "touchmove", 200, 100);
++        el.scrollLeft = 100;
++        el.dispatchEvent(new Event("scroll"));
++        touchAt(el, "touchend");
++        await nextTick();
++        expect(deck.index.value).toBe(0);
++        el.scrollLeft = 260;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++    });
++
++    it("hears the lift on the node the finger came down on once the page takes it out of the strip", async () => {
++        const { deck, el } = harness();
++        const kid = el.children[0] as HTMLElement;
++        fire(kid, "touchstart", [finger(300)], [finger(300)]);
++        fire(kid, "touchmove", [finger(40)], [finger(40)]);
++        el.scrollLeft = 260;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        // The page swaps the slide's content as the strip moves, so the lift goes to a node
++        // that is no longer in the strip.
++        el.replaceChild(kid.cloneNode() as HTMLElement, kid);
++        await nextTick();
++        expect(deck.index.value).toBe(0);
++        fire(kid, "touchend", [], [finger(40)]);
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++    });
++
++    it("commits a later wheel after a lift the strip never heard of its own", async () => {
++        const { deck, el } = harness();
++        const kid = el.children[0] as HTMLElement;
++        fire(kid, "touchstart", [finger(300)], [finger(300)]);
++        el.replaceChild(kid.cloneNode() as HTMLElement, kid);
++        fire(kid, "touchend", [], [finger(300)]);
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 800 }));
++        el.scrollLeft = 800;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 2);
++        vi.advanceTimersByTime(400);
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        expect(deck.index.value).toBe(2);
++    });
++
++    // `touches` lists every finger on the screen, so a second finger anywhere must not hide
++    // the lift of the finger on the strip.
++    it("follows its own finger past a thumb resting outside the strip: it commits where it rests, and a later wheel", async () => {
++        const { deck, el } = harness();
++        const outside = document.createElement("div");
++        document.body.append(outside);
++        const thumb = finger(5, 100, 2);
++        fire(outside, "touchstart", [thumb], [thumb]);
++        fire(el, "touchstart", [thumb, finger(300)], [finger(300)]);
++        fire(el, "touchmove", [thumb, finger(40)], [finger(40)]);
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        fire(el, "touchend", [thumb], [finger(40)]);
++        fire(outside, "touchend", [], [thumb]);
++        vi.advanceTimersByTime(400);
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        const lifted = deck.index.value;
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 400 }));
++        el.scrollLeft = 800;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 2);
++        vi.advanceTimersByTime(400);
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        expect([lifted, deck.index.value]).toEqual([1, 2]);
++    });
++
++    it("hears its finger's lift past a thumb put down outside the strip during the drag", async () => {
++        const { deck, el } = harness();
++        const outside = document.createElement("div");
++        document.body.append(outside);
++        const thumb = finger(5, 100, 2);
++        fire(el, "touchstart", [finger(300)], [finger(300)]);
++        fire(el, "touchmove", [finger(40)], [finger(40)]);
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        fire(outside, "touchstart", [finger(40), thumb], [thumb]);
++        fire(el, "touchend", [thumb], [finger(40)]);
++        fire(outside, "touchend", [], [thumb]);
++        vi.advanceTimersByTime(400);
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        const lifted = deck.index.value;
++        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 400 }));
++        el.scrollLeft = 800;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 2);
++        vi.advanceTimersByTime(400);
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        expect([lifted, deck.index.value]).toEqual([1, 2]);
++    });
++
++    it("hears its finger's lift with a second finger on another slide, both swapped out by the page", async () => {
++        const { deck, el } = harness();
++        const a = el.children[0] as HTMLElement;
++        const b = el.children[1] as HTMLElement;
++        fire(a, "touchstart", [finger(300)], [finger(300)]);
++        fire(b, "touchstart", [finger(300), finger(420, 100, 2)], [finger(420, 100, 2)]);
++        fire(a, "touchmove", [finger(40), finger(160, 100, 2)], [finger(40)]);
++        el.scrollLeft = 400;
++        el.dispatchEvent(new Event("scroll"));
++        reportMember(el, 1);
++        el.replaceChild(a.cloneNode() as HTMLElement, a);
++        el.replaceChild(b.cloneNode() as HTMLElement, b);
++        fire(a, "touchend", [finger(160, 100, 2)], [finger(40)]);
++        fire(b, "touchend", [], [finger(160, 100, 2)]);
++        vi.advanceTimersByTime(400);
++        el.dispatchEvent(new Event("scrollend"));
++        await nextTick();
++        expect(deck.index.value).toBe(1);
++    });
++
+     it("commits where the strip rests at a lift with no move, after a settle that ended under the finger", async () => {
+         const { deck, el } = harness(6);
+         touchAt(el, "touchstart", 300, 100);

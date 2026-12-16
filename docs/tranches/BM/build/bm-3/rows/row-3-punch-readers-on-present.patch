@@ -1,0 +1,107 @@
+diff --git a/src/styles/glass/glass-atom.css b/src/styles/glass/glass-atom.css
+index d5fe5ad..7e2e90b 100644
+--- a/src/styles/glass/glass-atom.css
++++ b/src/styles/glass/glass-atom.css
+@@ -46,10 +46,11 @@
+         translate: calc(-1 * var(--cast-travel) + var(--cartoon-cast-dx))
+             calc(var(--cast-travel) + var(--cartoon-cast-dy));
+         scale: var(--cast-spread);
+-        /* The loud register on the panel spring's own clock. */
++        /* The cast follows the press on the present spring's own clock, so it lands at
++           its rest and never passes it. */
+         transition:
+-            translate var(--spring-panel-duration) var(--ease-cartoon-punch),
+-            scale var(--spring-panel-duration) var(--ease-cartoon-punch);
++            translate var(--spring-present-duration) var(--spring-present),
++            scale var(--spring-present-duration) var(--spring-present);
+     }
+ 
+     /* Material changes cross-fade without creating a hover or press affordance. */
+diff --git a/src/styles/scroll-choreography.css b/src/styles/scroll-choreography.css
+index a8b993e..56d7d1d 100644
+--- a/src/styles/scroll-choreography.css
++++ b/src/styles/scroll-choreography.css
+@@ -42,9 +42,7 @@
+  * The liquid-weight scroll tokens.
+  *
+  * The `--ease-scroll-spring` is the compositor spring-scrub the cascade rides
+- * (ZERO JS), golden-proportioned (1/φ family). The cartoon-punch deps
+- * (`--motion-weight`/`--ease-cartoon-punch`/`--shadow-cartoon-md`) SHIP today and are
+- * consumed via `var(…, fallback)` so the recipes stay GREEN. */
++ * (ZERO JS), golden-proportioned (1/φ family). */
+ :root {
+     /* The spring-shaped compositor cascade ease — `--spring-world`, the row that
+        owns substrate travel and scroll choreography (a single cubic-bezier), which
+diff --git a/src/styles/tokens/scheme-motion.css b/src/styles/tokens/scheme-motion.css
+index 72cdc6f..a2a94ff 100644
+--- a/src/styles/tokens/scheme-motion.css
++++ b/src/styles/tokens/scheme-motion.css
+@@ -139,14 +139,14 @@
+     --motion-weight: 0.618;
+ 
+     /* ═══════════════════════════════════════════════
+-       §2.X — the loud register, capped at panel
++       §2.X — the loud register, which glass no longer reads
+ 
+-       `--ease-cartoon-punch` names the loud arrival (a selectable chip, the slider's
+-       release, the cartoon cast) but rides the panel spring: nothing in glass
+-       overshoots past panel (about 4%). The former hand-shaped linear() (a dip below
+-       zero, then a 1.22 peak) is cut. A line that plays it takes the panel's own
+-       clock, `--spring-panel-duration`: over a shorter length the curve runs faster
+-       than its spring. Under reduced motion it re-aliases to `--ease-standard`
++       `--ease-cartoon-punch` is the panel spring under another name, and it passes its
++       target. A control or an entrance never does, so glass reads it nowhere: what it
++       eased now rides the present spring. It stays declared for a site's own lines; a
++       site's own spatial morph that should keep the panel spring's overshoot reads
++       `--spring-panel` on `--spring-panel-duration`, and an entrance reads
++       `--spring-bloom`. Under reduced motion it re-aliases to `--ease-standard`
+        (below). */
+     --ease-cartoon-punch: var(--spring-panel);
+ 
+diff --git a/tests/styles/no-overshoot-past-panel.test.ts b/tests/styles/no-overshoot-past-panel.test.ts
+index 3d74e81..1e177e3 100644
+--- a/tests/styles/no-overshoot-past-panel.test.ts
++++ b/tests/styles/no-overshoot-past-panel.test.ts
+@@ -2,12 +2,11 @@ import { readdirSync, readFileSync } from "node:fs";
+ import { join } from "node:path";
+ import { describe, expect, it } from "vitest";
+ 
+-// Nothing overshoots past the panel spring. The loud register that a selectable chip,
+-// the slider's release and the cartoon cast ride is the panel spring itself, not a raw
+-// curve with a dip below zero and a 1.22 peak; every line that plays it takes the panel's
+-// own clock, since a spring curve over a shorter length runs faster than its spring. The
+-// disclosure caret turns on the present spring over its own settle clock, which lands
+-// without passing its rest.
++// Nothing overshoots past the panel spring, and no control or entrance passes its rest.
++// The loud register is the panel spring itself, not a raw curve with a dip below zero and
++// a 1.22 peak, and glass reads it nowhere: the cartoon cast follows its press on the
++// present spring. The disclosure caret turns on the present spring over its own settle
++// clock, which lands without passing its rest.
+ const strip = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, "");
+ const motion = strip(readFileSync("src/styles/tokens/scheme-motion.css", "utf8"));
+ const btn = strip(readFileSync("src/styles/utilities/btn.css", "utf8"));
+@@ -67,11 +66,19 @@ describe("no overshoot past panel", () => {
+         expect(motion).not.toMatch(/--ease-cartoon-punch:\s*linear\(/);
+     });
+ 
+-    it("every line that plays the loud register takes the panel's own clock", () => {
+-        const loud = motionItems().filter(({ item }) => item.includes("var(--ease-cartoon-punch"));
+-        // the cast's travel and spread
+-        expect(loud.length).toBeGreaterThanOrEqual(2);
+-        for (const { file, item } of loud) expect(`${file}: ${item}`).toContain("var(--spring-panel-duration)");
++    it("glass plays the loud register nowhere", () => {
++        const loud = motionItems().filter(({ item }) => item.includes("--ease-cartoon-punch"));
++        expect(loud.map(({ file, item }) => `${file}: ${item}`)).toEqual([]);
++    });
++
++    it("the cartoon cast follows its press on the present spring's own clock", () => {
++        const cast = motionItems().filter(({ file }) => file.endsWith("glass-atom.css"));
++        expect(cast.map(({ item }) => item)).toEqual(
++            expect.arrayContaining([
++                "translate var(--spring-present-duration) var(--spring-present)",
++                "scale var(--spring-present-duration) var(--spring-present)",
++            ]),
++        );
+     });
+ 
+     it("the cel entrance times its keyframe legs on a curve that is not a spring", () => {

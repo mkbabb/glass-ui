@@ -1,0 +1,102 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/trees/base
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts (16 tests | 16 failed) 37596ms
+     × webkit light 1440 no-preference 2480ms
+     × webkit light 1440 reduce 2239ms
+     × webkit light 390 no-preference 2317ms
+     × webkit light 390 reduce 2267ms
+     × webkit dark 1440 no-preference 2273ms
+     × webkit dark 1440 reduce 2245ms
+     × webkit dark 390 no-preference 2301ms
+     × webkit dark 390 reduce 2323ms
+     × webkit light 1440 no-preference 2267ms
+     × webkit light 1440 reduce 2301ms
+     × webkit light 390 no-preference 2175ms
+     × webkit light 390 reduce 2174ms
+     × webkit dark 1440 no-preference 2244ms
+     × webkit dark 1440 reduce 2206ms
+     × webkit dark 390 no-preference 2261ms
+     × webkit dark 390 reduce 2341ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit light 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit light 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit light 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit light 390 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit dark 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit dark 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit dark 390 reduce
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:97:41
+     95|                 reading.aheadOut = Number(ahead(close).toFixed(3));
+     96|                 readings[`button ${cellName(cell)}`] = reading;
+     97|                 expect(reading.inPanel).toBe(true);
+       |                                         ^
+     98|                 expect(reading.takesPress).toBe(true);
+     99|                 expect(reading.inView).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > webkit dark 390 no-preference
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:97:41
+     95|                 reading.aheadOut = Number(ahead(close).toFixed(3));
+     96|                 readings[`button ${cellName(cell)}`] = reading;
+     97|                 expect(reading.inPanel).toBe(true);
+       |                                         ^
+     98|                 expect(reading.takesPress).toBe(true);
+     99|                 expect(reading.inView).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit light 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit light 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit light 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit light 390 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit dark 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit dark 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit dark 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > a head row in flow sits in the panel above a figure that fills the rest > webkit dark 390 reduce
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:144:41
+    142|                 reading.aheadOut = Number(ahead(close).toFixed(3));
+    143|                 readings[`head row ${cellName(cell)}`] = reading;
+    144|                 expect(reading.inPanel).toBe(true);
+       |                                         ^
+    145|                 expect(reading.rowHeight).toBeCloseTo(48, 0);
+    146|                 expect(reading.rowOverFigure).toBeGreaterThanOrEqual(-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  16 failed (16)
+   Start at  17:47:31
+   Duration  38.39s (transform 46ms, setup 64ms, import 373ms, tests 37.60s, environment 197ms)
+

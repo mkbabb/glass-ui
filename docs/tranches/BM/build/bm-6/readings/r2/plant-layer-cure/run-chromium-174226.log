@@ -1,0 +1,49 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/trees/base
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts (16 tests | 8 failed) 34486ms
+     × chromium light 1440 no-preference 2101ms
+     × chromium light 1440 reduce 2089ms
+     × chromium light 390 no-preference 2115ms
+     × chromium light 390 reduce 2084ms
+     × chromium dark 1440 no-preference 2097ms
+     × chromium dark 1440 reduce 2116ms
+     × chromium dark 390 no-preference 2108ms
+     × chromium dark 390 reduce 2102ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium light 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium light 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium light 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium light 390 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium dark 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium dark 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > glass's collapse button sits in the panel, above the content > chromium dark 390 reduce
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:98:44
+     96|                 readings[`button ${cellName(cell)}`] = reading;
+     97|                 expect(reading.inPanel).toBe(true);
+     98|                 expect(reading.takesPress).toBe(true);
+       |                                            ^
+     99|                 expect(reading.inView).toBe(true);
+    100|                 expect(reading.aheadIn).toBeLessThanOrEqual(0.02);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 8 passed (16)
+   Start at  17:42:27
+   Duration  35.23s (transform 35ms, setup 45ms, import 299ms, tests 34.49s, environment 248ms)
+

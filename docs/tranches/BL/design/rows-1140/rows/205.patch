@@ -1,0 +1,99 @@
+diff --git a/src/components/card/README.md b/src/components/card/README.md
+index af574ee..ff7de20 100644
+--- a/src/components/card/README.md
++++ b/src/components/card/README.md
+@@ -23,12 +23,35 @@ at the Card's edge. The `tier="floating"` and `tier="overlay"` plates do not cli
+ `CardTitle` reads `--type-card-title`, √φ above the body (`calc(var(--type-body) * 1.272)`,
+ about 24 px at 1440). Set it on `:root` for every Card, or on one Card for its title alone.
+ 
++## The corner it publishes
++
++Every Card publishes its corner as `--radius-ctx` and its padding as `--radius-inset`, so
++whatever inside it reads that pair follows the Card, and not a Dialog or a Sheet the Card
++sits in, which publish their own. A box at the Card's padding takes the concentric corner
++with `max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))`.
++
++## A ruled Card
++
++An inner rule is the Card's `::after`, drawn a few pixels in. Its corner is the Card's less
++that inset, so the rule stays concentric with the Card at either size, at either corner, and
++inside a Dialog or a Sheet:
++
++```css
++.ruled::after {
++    content: "";
++    position: absolute;
++    inset: 6px;
++    border: 1px solid color-mix(in oklab, var(--foreground) 30%, transparent);
++    border-radius: max(var(--radius-floor), calc(var(--radius-ctx) - 6px));
++    pointer-events: none;
++}
++```
++
+ ## The room's corner
+ 
+ A Card that floats over the page, such as a tray at the screen's foot or a panel over a
+ canvas, sets `corner="room"`. Its corner is then 24 px (`--radius-3xl`), the corner a Dialog
+-and a Sheet have. The Card publishes it as `--radius-ctx`, with its padding as
+-`--radius-inset`, so whatever reads that pair inside it follows. `corner` sets the corner
++and a Sheet have, and it publishes that corner like any Card. `corner` sets the corner
+ only: the plate's material is still `tier`'s, so `tier="floating"` and `corner="room"` are
+ two choices, and a Card may take either or both.
+ 
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index fe32034..e137dbc 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -32,21 +32,23 @@
+        what puts a value off-series (0.86 × 12 = 10.32), which is why C13 ruled
+        "one rung down, all rungs" against the scalar. TYPE takes no part in
+        either: no type rung appears in sizing.css's arm and none appears below. */
++    /* Every card publishes its corner and its pad on the radius relay (theme/radius.css),
++       as a Dialog and a Sheet publish theirs, so the plate's clip, an inner rule drawn on
++       `::after` and a nested surface that derives its corner from `--radius-ctx` follow
++       this card's corner, never one inherited from a Dialog or a Sheet around it. */
+     .card {
+         --card-pad: var(--space-body); /* 12 */
+         --card-gap: var(--space-atom); /* 8 — intra-group */
+         --card-group-gap: var(--space-body); /* 12 — group ↔ group */
+-        border-radius: var(--radius-card); /* 16 */
++        --radius-ctx: var(--radius-card); /* 16 */
++        --radius-inset: var(--card-pad);
++        border-radius: var(--radius-ctx);
+         color: var(--card-foreground);
+     }
+ 
+-    /* The room's corner, the rung Dialog and Sheet read (theme/radius.css). It is
+-       published on the relay, as the Dialog publishes its own, so the plate's clip and a
+-       nested surface that derives its corner from `--radius-ctx` follow it. */
++    /* The room's corner, the rung Dialog and Sheet read. */
+     .card[data-corner="room"] {
+         --radius-ctx: var(--radius-3xl); /* 24 */
+-        --radius-inset: var(--card-pad);
+-        border-radius: var(--radius-ctx);
+     }
+ 
+     .card[data-size="sm"] {
+diff --git a/tests/components/card/card-corner.test.ts b/tests/components/card/card-corner.test.ts
+index 411e923..ee2e3eb 100644
+--- a/tests/components/card/card-corner.test.ts
++++ b/tests/components/card/card-corner.test.ts
+@@ -26,12 +26,11 @@ describe("Card corner", () => {
+         expect(mount(Card, { props: { corner: "room" } }).classes()).toContain("glass-resting");
+     });
+ 
+-    it("publishes the room's corner on the relay and draws its own from it", () => {
+-        expect(decls(".card")["border-radius"]).toBe("var(--radius-card)");
+-        expect(decls('.card[data-corner="room"]')).toEqual({
+-            "--radius-ctx": "var(--radius-3xl)",
+-            "--radius-inset": "var(--card-pad)",
+-            "border-radius": "var(--radius-ctx)",
+-        });
++    it("publishes its corner and its pad on the relay and draws its own corner from it", () => {
++        const card = decls(".card");
++        expect(card["--radius-ctx"]).toBe("var(--radius-card)");
++        expect(card["--radius-inset"]).toBe("var(--card-pad)");
++        expect(card["border-radius"]).toBe("var(--radius-ctx)");
++        expect(decls('.card[data-corner="room"]')).toEqual({ "--radius-ctx": "var(--radius-3xl)" });
+     });
+ });

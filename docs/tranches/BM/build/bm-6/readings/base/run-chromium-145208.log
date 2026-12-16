@@ -1,0 +1,476 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/trees/base
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/veil.browser.test.ts (16 tests | 16 failed) 27942ms
+     × dialog, chromium light 1440 no-preference 1881ms
+     × sheet, chromium light 1440 no-preference 1551ms
+     × dialog, chromium light 1440 reduce 1811ms
+     × sheet, chromium light 1440 reduce 1556ms
+     × dialog, chromium light 390 no-preference 1804ms
+     × sheet, chromium light 390 no-preference 1564ms
+     × dialog, chromium light 390 reduce 1817ms
+     × sheet, chromium light 390 reduce 1565ms
+     × dialog, chromium dark 1440 no-preference 1810ms
+     × sheet, chromium dark 1440 no-preference 1555ms
+     × dialog, chromium dark 1440 reduce 1819ms
+     × sheet, chromium dark 1440 reduce 1554ms
+     × dialog, chromium dark 390 no-preference 1804ms
+     × sheet, chromium dark 390 no-preference 1519ms
+     × dialog, chromium dark 390 reduce 1783ms
+     × sheet, chromium dark 390 reduce 1555ms
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts (48 tests | 24 failed) 87845ms
+     × dialog by escape, chromium light 1440 no-preference 1963ms
+     × dialog by scrim, chromium light 1440 no-preference 1958ms
+     × dialog by close, chromium light 1440 no-preference 1890ms
+     × dialog-origin by escape, chromium light 1440 no-preference 1997ms
+     × dialog-origin by scrim, chromium light 1440 no-preference 2084ms
+     × dialog-origin by close, chromium light 1440 no-preference 2140ms
+     × dialog by escape, chromium light 390 no-preference 1723ms
+     × dialog by scrim, chromium light 390 no-preference 1716ms
+     × dialog by close, chromium light 390 no-preference 1726ms
+     × dialog-origin by escape, chromium light 390 no-preference 1783ms
+     × dialog-origin by scrim, chromium light 390 no-preference 1777ms
+     × dialog-origin by close, chromium light 390 no-preference 1833ms
+     × dialog by escape, chromium dark 1440 no-preference 1780ms
+     × dialog by scrim, chromium dark 1440 no-preference 1826ms
+     × dialog by close, chromium dark 1440 no-preference 1833ms
+     × dialog-origin by escape, chromium dark 1440 no-preference 1929ms
+     × dialog-origin by scrim, chromium dark 1440 no-preference 1891ms
+     × dialog-origin by close, chromium dark 1440 no-preference 1917ms
+     × dialog by escape, chromium dark 390 no-preference 1722ms
+     × dialog by scrim, chromium dark 390 no-preference 1757ms
+     × dialog by close, chromium dark 390 no-preference 1758ms
+     × dialog-origin by escape, chromium dark 390 no-preference 1796ms
+     × dialog-origin by scrim, chromium dark 390 no-preference 1829ms
+     × dialog-origin by close, chromium dark 390 no-preference 1851ms
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts (8 tests | 8 failed) 12165ms
+     × chromium light 1440 no-preference 1408ms
+     × chromium light 1440 reduce 1445ms
+     × chromium light 390 no-preference 1454ms
+     × chromium light 390 reduce 1466ms
+     × chromium dark 1440 no-preference 1438ms
+     × chromium dark 1440 reduce 1432ms
+     × chromium dark 390 no-preference 1436ms
+     × chromium dark 390 reduce 1443ms
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/context-seed.browser.test.ts (16 tests | 8 failed) 6456ms
+     × context, chromium light 1440 no-preference 374ms
+     × menu, chromium light 1440 no-preference 367ms
+     × context, chromium light 390 no-preference 339ms
+     × menu, chromium light 390 no-preference 365ms
+     × context, chromium dark 1440 no-preference 311ms
+     × menu, chromium dark 1440 no-preference 345ms
+     × context, chromium dark 390 no-preference 326ms
+     × menu, chromium dark 390 no-preference 341ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 56 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > the fullscreen chrome sits inside the panel > chromium light 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > the fullscreen chrome sits inside the panel > chromium light 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > the fullscreen chrome sits inside the panel > chromium light 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > the fullscreen chrome sits inside the panel > chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > the fullscreen chrome sits inside the panel > chromium dark 1440 reduce
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > the fullscreen chrome sits inside the panel > chromium dark 390 no-preference
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > the fullscreen chrome sits inside the panel > chromium dark 390 reduce
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:50:41
+     48|                 expect(reading.takesPress).toBe(true);
+     49|                 expect(reading.inView).toBe(true);
+     50|                 expect(reading.inPanel).toBe(true);
+       |                                         ^
+     51|             } finally {
+     52|                 await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/56]⎯
+
+ FAIL  tests/components/presentations/chrome-in-panel.browser.test.ts > the fullscreen chrome sits inside the panel > chromium light 390 reduce
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/chrome-in-panel.browser.test.ts:50:41
+     48|                 expect(reading.takesPress).toBe(true);
+     49|                 expect(reading.inView).toBe(true);
+     50|                 expect(reading.inPanel).toBe(true);
+       |                                         ^
+     51|             } finally {
+     52|                 await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/56]⎯
+
+ FAIL  tests/components/presentations/context-seed.browser.test.ts > a context menu grows from a seed at the pointer > context, chromium light 1440 no-preference
+ FAIL  tests/components/presentations/context-seed.browser.test.ts > a context menu grows from a seed at the pointer > menu, chromium light 1440 no-preference
+ FAIL  tests/components/presentations/context-seed.browser.test.ts > a context menu grows from a seed at the pointer > context, chromium light 390 no-preference
+ FAIL  tests/components/presentations/context-seed.browser.test.ts > a context menu grows from a seed at the pointer > menu, chromium light 390 no-preference
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/context-seed.browser.test.ts:50:51
+     48|                     const reading = await firstFrame(page);
+     49|                     readings[`${kind} ${cellName(cell)}`] = reading;
+     50|                     expect(reading.firstRowShows).toBe(true);
+       |                                                   ^
+     51|                 } finally {
+     52|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/56]⎯
+
+ FAIL  tests/components/presentations/context-seed.browser.test.ts > a context menu grows from a seed at the pointer > context, chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/context-seed.browser.test.ts > a context menu grows from a seed at the pointer > menu, chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/context-seed.browser.test.ts > a context menu grows from a seed at the pointer > context, chromium dark 390 no-preference
+ FAIL  tests/components/presentations/context-seed.browser.test.ts > a context menu grows from a seed at the pointer > menu, chromium dark 390 no-preference
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/context-seed.browser.test.ts:50:51
+     48|                     const reading = await firstFrame(page);
+     49|                     readings[`${kind} ${cellName(cell)}`] = reading;
+     50|                     expect(reading.firstRowShows).toBe(true);
+       |                                                   ^
+     51|                 } finally {
+     52|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog by escape, chromium light 1440 no-preference
+AssertionError: expected 25.13 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog by scrim, chromium light 1440 no-preference
+AssertionError: expected 23.14 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog by close, chromium light 1440 no-preference
+AssertionError: expected 24.48 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog-origin by escape, chromium light 1440 no-preference
+AssertionError: expected 326.51 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog-origin by scrim, chromium light 1440 no-preference
+AssertionError: expected 334.54 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog-origin by close, chromium light 1440 no-preference
+AssertionError: expected 336.7 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog by escape, chromium light 390 no-preference
+AssertionError: expected 16.95 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog by scrim, chromium light 390 no-preference
+AssertionError: expected 17.03 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog by close, chromium light 390 no-preference
+AssertionError: expected 16.96 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog-origin by escape, chromium light 390 no-preference
+AssertionError: expected 277.44 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog-origin by scrim, chromium light 390 no-preference
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog-origin by close, chromium light 390 no-preference
+AssertionError: expected 272.67 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog by escape, chromium dark 1440 no-preference
+AssertionError: expected 23.12 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog by scrim, chromium dark 1440 no-preference
+AssertionError: expected 22.37 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog by close, chromium dark 1440 no-preference
+AssertionError: expected 23.5 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog-origin by escape, chromium dark 1440 no-preference
+AssertionError: expected 306.42 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog-origin by scrim, chromium dark 1440 no-preference
+AssertionError: expected 335.53 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog-origin by close, chromium dark 1440 no-preference
+AssertionError: expected 332.54 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog by escape, chromium dark 390 no-preference
+AssertionError: expected 16.93 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog by scrim, chromium dark 390 no-preference
+AssertionError: expected 17.02 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog by close, chromium dark 390 no-preference
+AssertionError: expected 16.82 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog-origin by escape, chromium dark 390 no-preference
+AssertionError: expected 277.2 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog-origin by scrim, chromium dark 390 no-preference
+AssertionError: expected 271.01 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/56]⎯
+
+ FAIL  tests/components/presentations/dialog-leave.browser.test.ts > a Dialog leaves by its fade where it stands > dialog-origin by close, chromium dark 390 no-preference
+AssertionError: expected 278.8 to be less than or equal to 0.5
+ ❯ tests/components/presentations/dialog-leave.browser.test.ts:67:47
+     65|                         readings[`${kind} ${route} ${cellName(cell)}`]…
+     66|                         expect(reading.gone).toBe(true);
+     67|                         expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                               ^
+     68|                     } finally {
+     69|                         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/56]⎯
+
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > dialog, chromium light 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > sheet, chromium light 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > dialog, chromium light 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > sheet, chromium light 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > dialog, chromium light 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > sheet, chromium light 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > dialog, chromium light 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > sheet, chromium light 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > dialog, chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > sheet, chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > dialog, chromium dark 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > sheet, chromium dark 1440 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > dialog, chromium dark 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > sheet, chromium dark 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > dialog, chromium dark 390 reduce
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a centred dialog > sheet, chromium dark 390 reduce
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/components/presentations/veil.browser.test.ts:89:42
+     87|                     }
+     88|                     readings[`${kind} ${cellName(cell)}`] = reading;
+     89|                     expect(blurs.length).toBe(1);
+       |                                          ^
+     90|                 } finally {
+     91|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/56]⎯
+
+
+ Test Files  4 failed | 1 passed (5)
+      Tests  56 failed | 40 passed (96)
+   Start at  14:52:10
+   Duration  154.99s (transform 84ms, setup 300ms, import 1.82s, tests 150.15s, environment 1.75s)
+

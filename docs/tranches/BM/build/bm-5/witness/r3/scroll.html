@@ -1,0 +1,25 @@
+<!doctype html><html><head><style>
+html,body{margin:0;background:#fff}
+.bar{height:6px;width:300px;margin-left:40px;background:rgb(0,160,0)}
+.root{position:relative;height:20px;margin:20px 0 0 40px;width:300px;background:#eee}
+.body{display:block;height:20px;background:rgb(30,30,200)}
+.body:popover-open{position:fixed;margin:0;padding:0;border:0;inset:auto;overflow:visible}
+.anchored .body:popover-open,.loop .body:popover-open{left:anchor(left);top:anchor(top);width:anchor-size(width);height:anchor-size(height)}
+.loop .body:popover-open{translate:var(--x,0px) var(--y,0px)}
+.js .body:popover-open{left:0;top:0;width:300px;height:20px;translate:var(--x) var(--y)}
+#sc{height:100vh;overflow:auto}
+</style></head><body>
+<div id="sc"><div style="height:300px"></div><div class="bar"></div><div class="root" id="r"><span class="body" id="b" popover="manual"></span></div><div style="height:4000px"></div></div>
+<script>
+const q=new URLSearchParams(location.search); const mode=q.get('mode')||'anchored';
+document.body.classList.add(mode);
+if (q.has('doc')) { document.getElementById('sc').style.height='auto'; document.getElementById('sc').style.overflow='visible'; }
+const r=document.getElementById('r'), b=document.getElementById('b');
+r.style.setProperty('anchor-name','--a'); b.style.setProperty('position-anchor','--a');
+b.showPopover();
+if (mode==='js'){ const f=()=>{const a=r.getBoundingClientRect(); b.style.setProperty('--x',a.left+'px'); b.style.setProperty('--y',a.top+'px'); requestAnimationFrame(f)}; f(); }
+window.__gaps=[];
+if (mode==='loop'){ let sh=[0,0]; const f=()=>{const a=r.getBoundingClientRect(); const at=b.getBoundingClientRect(); const nx=a.left-(at.left-sh[0]), ny=a.top-(at.top-sh[1]); if (Math.abs(nx-sh[0])>0.01||Math.abs(ny-sh[1])>0.01){sh=[nx,ny]; b.style.setProperty('--x',nx+'px'); b.style.setProperty('--y',ny+'px');} window.__gaps.push(Math.round((at.top-a.top)*10)/10+'/'+Math.round(ny*10)/10); requestAnimationFrame(f)}; f(); }
+if (q.has('busy')) setInterval(()=>{const t=performance.now(); while(performance.now()-t<24){}},32);
+document.body.dataset.ready=1;
+</script></body></html>

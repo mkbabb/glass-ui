@@ -539,3 +539,13 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - **18:55:** ORCH-LINES-11 item 8 holds the twelfth pass's corner work. INBOUND books the order.
   - **18:56, the owner-95 lane** (`bl-1215-owner95.js`, `wf_d176b03e-fa2`, folder `design/owner-95-1215/`; a ruling seat and a critic, up to 2 rounds) launched. It gives each of atlas's 26 relay rows and 6 WCAG rows a vehicle and a form, with one corner ruling, the lanes to launch (an 11.3.1 patch first for any published fault), the owner's questions and the reply to atlas. atlas's session was told the table comes before Friday.
 - Glass holds 7: the twelfth pass, BM-1, BM-3, BM-5, BM-6, the carousel rows and the owner-95 lane (the owner's "full boar").
+- **By 22:52 on 2026-12-15, the weekly limit had cut four seats** ("resets Dec 20 at 12pm"): BM-6's critic 2, the carousel rows' critic 3 and both owner-95 seats. Others ended on their own: BM-3 and BM-5 after three rounds, and the twelfth pass's harness, which returned `measured=false` with H1 to H5 partly built. BM-1 was still building round 2.
+  - The harness seat disclosed adding about two minutes of Chromium work to an admitted WebKit batch while the disk flag was refusing new runs. Its resume line forbids that.
+- **22:53, the owner: "Continue. Redeploy all workflows."** Resumed from their run ids:
+  - the owner-95 lane (`w4ed52eif`);
+  - the twelfth pass (`w6jzg1ndr`), with a harness line for the items not built, the disk rule and the corner hold;
+  - BM-5 (`wahtu89u0`), with a scoped fourth round: the floating body on its slot in every engine, the corner kept in one token for the corner ruling;
+  - BM-6 (`wv6gagd6i`);
+  - the carousel rows (`w9tpoutsi`).
+  - BM-3 closed with a ruling: its two settle-player items are built at the 11.4.0 landing. BM-1 goes on.
+- Glass holds 6: the owner-95 lane, the twelfth pass, BM-1, BM-5, BM-6 and the carousel rows.

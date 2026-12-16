@@ -1,0 +1,97 @@
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index c31f112..164d0db 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -70,10 +70,29 @@ const selectRoot = injectSelectRootContext(null);
+  * behind it holds still (`useOverlayOutside`).
+  * The reference reads the viewport on every call, so a resize or a URL-bar retraction
+  * re-anchors it through floating-ui's own update. */
+-const { sheet, layer: outsideLayer } = useOverlayOutside(
++const { sheet: narrow, layer: outsideLayer } = useOverlayOutside(
+     () => selectRoot?.open.value ?? false,
+ );
+ 
++/* A SHORT LIST OPENS AT ITS TRIGGER at any width: seven options or fewer sit beside the
++ * field they set, and the sheet form above is for a longer list. The count is read as the list opens
++ * and held, as the width is, so the list leaves in the form it opened in. A list whose
++ * options are not counted yet (one open from its first render) takes the sheet. The count
++ * is reka-ui's `optionsSet` on the Select root context, which is internal to reka-ui (2.10):
++ * a release that renames it throws here as the list opens. */
++const SHORT_LIST = 7;
++const long = shallowRef(true);
++watch(
++    () => selectRoot?.open.value ?? false,
++    (open) => {
++        if (!open) return;
++        const count = selectRoot?.optionsSet.value.size ?? 0;
++        long.value = count === 0 || count > SHORT_LIST;
++    },
++    { flush: "sync", immediate: true },
++);
++const sheet = computed(() => narrow.value && long.value);
++
+ /* THE SHEET OPENS CLEAR OF ITS TRIGGER. Its seat is read once as it opens and held while
+  * it is open and through its exit, as the form is: a trigger in the upper half of the
+  * screen keeps the sheet below it (the sheet rises from the foot and stops 8 px short of
+diff --git a/tests/components/select/sheet-name.test.ts b/tests/components/select/sheet-name.test.ts
+index fa7d27a..5f74050 100644
+--- a/tests/components/select/sheet-name.test.ts
++++ b/tests/components/select/sheet-name.test.ts
+@@ -37,6 +37,8 @@ async function openWith(trigger: () => VNode, before: () => VNode[] = () => [])
+             h(SelectContent, {}, () => [
+                 h(SelectItem, { value: "a" }, () => "Linear"),
+                 h(SelectItem, { value: "b" }, () => "Spring"),
++                // Eight options: a list of seven or fewer opens at its trigger.
++                ...["c", "d", "e", "f", "g", "h"].map((v) => h(SelectItem, { value: v }, () => v)),
+             ]),
+         ]),
+     ]);
+diff --git a/tests/components/select/sheet-plate.test.ts b/tests/components/select/sheet-plate.test.ts
+index 7032a0f..8cef382 100644
+--- a/tests/components/select/sheet-plate.test.ts
++++ b/tests/components/select/sheet-plate.test.ts
+@@ -48,15 +48,15 @@ function narrow(matches: boolean) {
+     );
+ }
+ 
+-async function openSelect() {
++/** `n` options: a list of seven or fewer opens at its trigger at any width. */
++const items = (n: number) => Array.from({ length: n }, (_, i) => h(SelectItem, { value: String.fromCharCode(97 + i) }, () => `Option ${i + 1}`));
++
++async function openSelect(n = 8) {
+     const open = ref(false);
+     const Host = defineComponent(() => () =>
+         h(Select, { modelValue: "a", open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
+             h(SelectTrigger, { "aria-label": "Pick" }, () => h(SelectValue)),
+-            h(SelectContent, {}, () => [
+-                h(SelectItem, { value: "a" }, () => "A"),
+-                h(SelectItem, { value: "b" }, () => "B"),
+-            ]),
++            h(SelectContent, {}, () => items(n)),
+         ]),
+     );
+     mounted.push(mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } }));
+@@ -75,6 +75,14 @@ describe("Select sheet form takes the firm plate", () => {
+         expect(plate!.hasAttribute("data-surface")).toBe(false);
+     });
+ 
++    it("below 30rem a short list, seven options or fewer, opens at its trigger on the glass rung", async () => {
++        narrow(true);
++        const plate = await openSelect(7);
++        expect(plate).not.toBeNull();
++        expect(plate!.hasAttribute("data-form")).toBe(false);
++        expect(plate!.hasAttribute("data-plate")).toBe(false);
++    });
++
+     it("above 30rem the anchored plate keeps the glass rung (no surface stamp)", async () => {
+         narrow(false);
+         const plate = await openSelect();
+@@ -133,7 +141,7 @@ describe("the Select sheet form opens without the hover scroll buttons", () => {
+         const Host = defineComponent(() => () =>
+             h(Select, { modelValue: "a", open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
+                 h(SelectTrigger, { "aria-label": "Pick" }, () => h(SelectValue)),
+-                h(SelectContent, {}, () => [h(SelectItem, { value: "a" }, () => "A")]),
++                h(SelectContent, {}, () => items(8)),
+             ]),
+         );
+         // A stub renders whether or not the list overflows, which jsdom cannot lay out.

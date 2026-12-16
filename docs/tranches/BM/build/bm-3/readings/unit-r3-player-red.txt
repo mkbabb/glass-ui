@@ -1,0 +1,84 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-3/trees/t
+
+ ❯ tests/composables/motion/playSpring.test.ts (9 tests | 3 failed) 26ms
+     × keeps its rest once the settle lands: it reads still there, and a retarget sets out from it 6ms
+     × holds where stop() left the body, still, and a retarget sets out from there 2ms
+     × holds where stop() left a dip, and a retarget dips from there 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/playSpring.test.ts > playSpring > keeps its rest once the settle lands: it reads still there, and a retarget sets out from it
+AssertionError: expected { value: +0, velocity: 900 } to deeply equal { value: 240, velocity: +0 }
+
+- Expected
++ Received
+
+  {
+-   "value": 240,
+-   "velocity": 0,
++   "value": 0,
++   "velocity": 900,
+  }
+
+ ❯ tests/composables/motion/playSpring.test.ts:117:29
+    115|         await Promise.resolve();
+    116|         expect(played[0]!.animation.currentTime).toBeNull();
+    117|         expect(run.state()).toEqual({ value: 240, velocity: 0 });
+       |                             ^
+    118|         run.retarget(100);
+    119|         const next = played[1]!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/composables/motion/playSpring.test.ts > playSpring > holds where stop() left the body, still, and a retarget sets out from there
+AssertionError: expected { value: +0, velocity: +0 } to deeply equal { value: 145.36910985505727, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "value": 145.36910985505727,
++   "value": 0,
+    "velocity": 0,
+  }
+
+ ❯ tests/composables/motion/playSpring.test.ts:146:29
+    144|         run.stop();
+    145|         expect(played[0]!.animation.currentTime).toBeNull();
+    146|         expect(run.state()).toEqual({ value: drawn, velocity: 0 });
+       |                             ^
+    147|         run.retarget(-40);
+    148|         expect(value(played[1]!.frames[0]!)).toBeCloseTo(drawn, 9);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/composables/motion/playSpring.test.ts > playSpring > holds where stop() left a dip, and a retarget dips from there
+AssertionError: expected { value: 120, velocity: +0 } to deeply equal { value: +0, velocity: +0 }
+
+- Expected
++ Received
+
+  {
+-   "value": 0,
++   "value": 120,
+    "velocity": 0,
+  }
+
+ ❯ tests/composables/motion/playSpring.test.ts:159:29
+    157|         run.stop();
+    158|         expect(el.style.getPropertyValue("translate")).toBe("0px 0");
+    159|         expect(run.state()).toEqual({ value: 0, velocity: 0 });
+       |                             ^
+    160|         run.retarget(200);
+    161|         const next = played.at(-1)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 6 passed (9)
+   Start at  18:15:35
+   Duration  488ms (transform 35ms, setup 46ms, import 32ms, tests 26ms, environment 266ms)
+

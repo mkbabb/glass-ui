@@ -1,0 +1,15 @@
+<!doctype html><html><head><style>
+html,body{margin:0}
+.root{position:relative;height:20px;width:200px;margin:30px 0 0 50px;background:#ddd}
+.body{display:block}
+.body:popover-open{position:fixed;margin:0;padding:0;border:0;inset:anchor(top) auto auto anchor(left);width:200px;height:20px;background:blue;overflow:visible}
+</style></head><body>
+<div id="w1" style="translate:30px 10px"><div class="root" id="r1"><span class="body" id="b1" popover="manual"></span></div></div>
+<div id="w2" style="scale:0.5;transform-origin:0 0"><div class="root" id="r2"><span class="body" id="b2" popover="manual"></span></div></div>
+<div id="w3" style="transform:rotate(10deg)"><div class="root" id="r3"><span class="body" id="b3" popover="manual"></span></div></div>
+<div id="w4" style="transition:translate 600ms linear"><div class="root" id="r4"><span class="body" id="b4" popover="manual"></span></div></div>
+<script>
+for (const i of [1,2,3,4]) { document.getElementById('r'+i).style.setProperty('anchor-name','--a'+i); document.getElementById('b'+i).style.setProperty('position-anchor','--a'+i); document.getElementById('b'+i).showPopover(); }
+window.read=()=>[1,2,3,4].map(i=>{const a=document.getElementById('r'+i).getBoundingClientRect(),b=document.getElementById('b'+i).getBoundingClientRect();return [Math.round(a.x),Math.round(a.y),Math.round(b.x),Math.round(b.y)].join(',')});
+document.body.dataset.ready=1;
+</script></body></html>

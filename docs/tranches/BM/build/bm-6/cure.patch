@@ -1,0 +1,1946 @@
+diff --git a/src/components/_shared/overlay/origin.ts b/src/components/_shared/overlay/origin.ts
+index 8c36ee09aa96e4dc548e77799ee85dcb2864a7db..f898d2dfaf4972607bf49263e054b68a2c7d339c 100644
+--- a/src/components/_shared/overlay/origin.ts
++++ b/src/components/_shared/overlay/origin.ts
+@@ -1,18 +1,20 @@
+ /**
+- * THE ORIGIN: where a surface grows from and returns to, by one rule and one frame, so
+- * every surface given an origin opens from its opener the same way. A surface that
+- * travels by it fades in as `1 − p` on the same `p` as its frame.
++ * THE ORIGIN: where a surface grows from, by one rule and one frame, so every surface
++ * given an origin opens from its opener the same way. A surface that travels by it fades
++ * in as `1 − p` on the same `p` as its frame. A Dialog leaves by its fade where it stands;
++ * an ExpandableContainer, whose content goes back to its place in the page, returns to its
++ * origin by the same frame.
+  *
+- * An element is read at each edge, the open and the close, so the surface returns to
+- * where its opener is at that moment; a rect is used as given. Either under a pixel is no
+- * origin, so a caller keeps the rect it read at the open when its opener has left the
+- * page. The frame lays the surface's resting box over the origin's rect: its centre moves
+- * by the gap between the two centres and its size scales about that centre, both linear in
+- * `p`, so a step in `p` moves every edge by a fixed share of its travel.
++ * An element is read at each edge the surface uses, so the surface meets its opener where
++ * it is at that moment; a rect is used as given. Either under a pixel is no origin, so a
++ * caller keeps the rect it read at the open when its opener has left the page. The frame
++ * lays the surface's resting box over the origin's rect: its centre moves by the gap
++ * between the two centres and its size scales about that centre, both linear in `p`, so a
++ * step in `p` moves every edge by a fixed share of its travel.
+  */
+ 
+-/** Where a surface grows from and returns to: the control that opened it, or a rect in
+- *  viewport coordinates. `null` when nothing on the page opened it. */
++/** Where a surface grows from: the control that opened it, or a rect in viewport
++ *  coordinates. `null` when nothing on the page opened it. */
+ export type OriginSource = Element | DOMRectReadOnly | null;
+ 
+ /** A rect in viewport coordinates. */
+diff --git a/src/components/dialog/Dialog.vue b/src/components/dialog/Dialog.vue
+index d8be7e25d059b53a264695d60d9672c327c312bf..e696b429b026b3437b49fe0f9b34d73b6e18e2ec 100644
+--- a/src/components/dialog/Dialog.vue
++++ b/src/components/dialog/Dialog.vue
+@@ -10,12 +10,11 @@ export interface DialogProps {
+     modal?: boolean;
+     unmountOnHide?: boolean;
+     /**
+-     * Where the content grows from and returns to: the control that opened it (the
+-     * button the reader pressed, taken from its click), or a rect in viewport
+-     * coordinates. Pass `null` when no control opened it (a link loaded with the dialog
+-     * open, a history step), and the plate blooms in place. A control is read as the
+-     * dialog opens and again as it closes, so the plate lands where the control is then;
+-     * one that has left the page keeps the rect read at the open.
++     * Where the content grows from: the control that opened it (the button the reader
++     * pressed, taken from its click), or a rect in viewport coordinates. Pass `null` when
++     * no control opened it (a link loaded with the dialog open, a history step), and the
++     * plate blooms in place. A control is read as the dialog opens. The plate leaves by
++     * its fade where it stands, as every surface does.
+      */
+     origin?: DialogOrigin;
+ }
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index e5d45ad320f9b80e25dff89449c7df1672435f2a..dbe480f26e70e601d5d54485cdd8f6da11d6a420 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -120,12 +120,16 @@ useOverlayOutside(
+     () => dialogRoot.modal.value,
+ );
+ 
+-// THE ORIGIN. With one, the plate grows out of its opener's rect and returns to it: the
+-// frame lerps the plate's centre and size between that rect and its own resting box on the
+-// mount position. Both rects are read at each edge, the opener's at the open and again at
+-// the close (it keeps the open's rect if it has left the page), the plate's own once it is
+-// laid out. Without one, the plate blooms in place. The rule and the frame are the ones
+-// every surface with an origin reads (`_shared/overlay/origin.ts`).
++// THE ORIGIN. With one, the plate grows out of its opener's rect: the frame lerps the
++// plate's centre and size between that rect and its own resting box on the mount position.
++// The opener's rect is read at the open, the plate's own once it is laid out. Without one,
++// the plate blooms in place. The rule and the frame are the ones every surface with an
++// origin reads (`_shared/overlay/origin.ts`). The way out does not retrace it: the plate
++// fades where it stands (`frameAt` below).
++//
++// THE RESTING BOX is read for every plate, origin or not: the focus veil under a modal
++// plate centres and sizes its frost on it, so the one blur covers the whole plate wherever
++// it is seated (the command palette hangs from a fixed top).
+ type Box = OriginBox;
+ const origin = inject(DIALOG_ORIGIN, () => null);
+ const from = shallowRef<Box | null>(null);
+@@ -133,12 +137,14 @@ const rest = shallowRef<Box | null>(null);
+ 
+ const readOrigin = (): Box | null => readOriginBox(origin());
+ 
+-/** The plate's own box, without the frame this component writes on `transform`. */
++/** The plate's own box, without the frame and the squish this component writes. */
+ function restRect(el: HTMLElement): Box | null {
+-    const written = el.style.transform;
++    const { transform, scale } = el.style;
+     el.style.transform = "none";
++    el.style.scale = "1";
+     const rect = el.getBoundingClientRect();
+-    el.style.transform = written;
++    el.style.transform = transform;
++    el.style.scale = scale;
+     return rect.width >= 1 && rect.height >= 1 ? rect : null;
+ }
+ 
+@@ -158,17 +164,17 @@ const resolveContentEl = (): HTMLElement | null =>
+         '[data-slot="dialog-content"]',
+     ) as HTMLElement | null) ?? null;
+ 
+-// Each edge is read in the flush the open changes in, before anything renders and before
+-// the mount spring sees the open: the opener while the page under the plate is as it was,
+-// the plate (on a close or a reopen) where its last frame stands.
++// The open is read in the flush it changes in, before anything renders and before the
++// mount spring sees it: the opener while the page under the plate is as it was, and on a
++// reopen the plate's resting box (it is still laid out). A close reads nothing: the plate
++// leaves where it is.
+ watch(
+     () => dialogRoot.open.value,
+-    (open, was) => {
+-        if (!open && was === undefined) return;
++    (open) => {
++        if (!open) return;
+         const el = resolveContentEl();
+-        const opener = readOrigin();
+-        if (open || opener) from.value = opener;
+-        rest.value = from.value && el ? restRect(el) : null;
++        from.value = readOrigin();
++        rest.value = el ? restRect(el) : null;
+     },
+     { flush: "pre", immediate: true },
+ );
+@@ -197,6 +203,38 @@ const springMount = useSpringMount({
+ });
+ const reducedMotion = useReducedMotion();
+ 
++// THE WAY OUT FADES WHERE IT STANDS. The frame (the plate's place and size) follows the
++// spring's position on a fresh entrance. A close holds it where it stands, and only the
++// opacity follows the exit, so the plate neither shrinks nor returns to its opener. A
++// reopen during the exit turns from that held frame and brings it home as the spring brings
++// the position home, in step and without the rebound, so a plate that never left its rest
++// does not pulse. A fresh open (the plate gone) grows from the opener again.
++const frameMode = shallowRef<"grow" | "held" | "turn">("grow");
++const heldFrame = shallowRef(0);
++const turnFrom = shallowRef(1);
++const frameAt = (p: number): number =>
++    frameMode.value === "grow"
++        ? p
++        : frameMode.value === "held"
++          ? heldFrame.value
++          : turnFrom.value > 0
++            ? heldFrame.value * Math.min(1, Math.max(0, p / turnFrom.value))
++            : 0;
++watch(
++    () => dialogRoot.open.value,
++    (open) => {
++        const p = springMount.position.value;
++        if (open && (!springMount.present.value || p >= 1)) {
++            frameMode.value = "grow";
++            return;
++        }
++        heldFrame.value = frameAt(p);
++        turnFrom.value = p;
++        frameMode.value = open ? "turn" : "held";
++    },
++    { flush: "sync" },
++);
++
+ // In place, the plate squishes into its size on `scale:`. The centring rides `translate:`
+ // (authored in styles.css so it survives motion="off"), each on its OWN longhand: a
+ // `transform: translate() scale()` holding the centring would re-derive the −50% offset
+@@ -214,6 +252,7 @@ const reducedMotion = useReducedMotion();
+ const springStyle = computed<CSSProperties | undefined>(() => {
+     if (!live.value) return undefined;
+     const p = springMount.position.value; // 0 = mounted, 1 = dismissed
++    const frame = frameAt(p);
+     // Under reduced motion the position is a fade's clock: the plate keeps its size and
+     // its place, origin or not.
+     if (reducedMotion.value)
+@@ -223,7 +262,7 @@ const springStyle = computed<CSSProperties | undefined>(() => {
+         if (!rest.value)
+             return { transform: "none", scale: "1", opacity: "0", transition: PLATE_FADE };
+         return {
+-            transform: originFrame(from.value, rest.value, p),
++            transform: originFrame(from.value, rest.value, frame),
+             transformOrigin: "50% 50%",
+             scale: "1",
+             opacity: String(1 - p),
+@@ -232,7 +271,7 @@ const springStyle = computed<CSSProperties | undefined>(() => {
+     }
+     return {
+         transform: "none",
+-        scale: String(1 - 0.05 * p),
++        scale: String(1 - 0.05 * frame),
+         opacity: String(1 - p),
+         transition: PLATE_FADE,
+     };
+@@ -288,41 +327,30 @@ const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.valu
+ watch(
+     [() => dialogRoot.open.value, contentAnchorEl],
+     ([open]) => {
+-        if (!open || !from.value || rest.value) return;
++        if (!open || rest.value) return;
+         const el = resolveContentEl();
+         if (el) rest.value = restRect(el);
+     },
+     { flush: "post" },
+ );
+-// Content that arrives after the open (an async body) grows the plate. It stays centred,
+-// so its resting box keeps its centre and takes the new size from the observer's entry.
+-// A plate first laid out at under a pixel (a host's body not yet rendered) is measured
+-// here once it has a size, which lets its held entrance go. A box under a pixel is no box:
+-// a plate whose body goes (a loading state swapped in) holds again at its opener.
++// The resting box follows the plate's size, read again where the plate is seated: content
++// that arrives after the open (an async body) grows the plate, and the palette's list
++// shrinks under the reader's typing below its fixed top. A plate first laid out at under a
++// pixel (a host's body not yet rendered) is measured here once it has a size, which lets
++// its held entrance go. A box under a pixel is no box: a plate whose body goes (a loading
++// state swapped in) holds again at its opener.
+ const contentEl = computed(() => (contentAnchorEl.value ? resolveContentEl() : null));
+ useResizeObserver(
+     contentEl,
+     (_rect, entry) => {
+-        const box = rest.value;
+         const size = entry.borderBoxSize?.[0];
+         if (!size) return;
+         if (size.inlineSize < 1 || size.blockSize < 1) {
+-            if (box) rest.value = null;
+-            return;
+-        }
+-        if (!box) {
+-            const el = contentEl.value;
+-            if (dialogRoot.open.value && from.value && el) rest.value = restRect(el);
++            rest.value = null;
+             return;
+         }
+-        const cx = box.x + box.width / 2;
+-        const cy = box.y + box.height / 2;
+-        rest.value = {
+-            x: cx - size.inlineSize / 2,
+-            y: cy - size.blockSize / 2,
+-            width: size.inlineSize,
+-            height: size.blockSize,
+-        };
++        const el = contentEl.value;
++        if (dialogRoot.open.value && el) rest.value = restRect(el);
+     },
+     { box: "border-box", rafBatch: false },
+ );
+@@ -413,6 +441,11 @@ const contentStyle = computed<CSSProperties>(() => ({
+     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
+ }));
+ 
++// What a live open and a live leave run: the plate, and on a modal one its dim and its veil.
++const motionCount = computed(() =>
++    live.value ? (dialogRoot.modal.value ? 3 : 1) : undefined,
++);
++
+ // Geometry is authored ONCE, in `dialog/styles.css`, off named space rungs — there is
+ // no inline structural string left to disagree with it. What stays here is identity:
+ // position, layer, the surface tier and the room corner.
+@@ -428,11 +461,12 @@ const contentClass = computed(() =>
+ 
+ <template>
+     <RekaDialogPortal :force-mount="contentForceMount">
+-        <!-- `veil` is passed HERE and nowhere else: the centred plate sits inside the
+-             focus veil's own fixed core, which is the only geometry that mask is true
+-             for. `sheet/SheetContent.vue` composes the same scrim and passes none. -->
++        <!-- `veil` is passed HERE and nowhere else, with the plate's resting box: the
++             veil's frost is centred and sized on the plate, wherever it is seated.
++             `sheet/SheetContent.vue` composes the same scrim and passes none. -->
+         <ModalOverlay
+             veil
++            :veil-box="rest"
+             :weight="props.scrim"
+             :opacity="scrimAlpha"
+             :force-mount="scrimForceMount"
+@@ -453,6 +487,8 @@ const contentClass = computed(() =>
+             :data-surface="props.surface"
+             :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
+             data-slot="dialog-content"
++            :data-origin="from ? '' : undefined"
++            :data-motion-count="motionCount"
+             @close-auto-focus="onCloseAutoFocus"
+             :data-dismiss="props.dismiss"
+             :data-rebuff="rebuffRung"
+diff --git a/src/components/dialog/ModalOverlay.vue b/src/components/dialog/ModalOverlay.vue
+index 1d0060b21e3fb19e9929375168ecb7a500bf600e..dc738ae58c6d79f2802a0e7bb8e0be57024346c0 100644
+--- a/src/components/dialog/ModalOverlay.vue
++++ b/src/components/dialog/ModalOverlay.vue
+@@ -6,6 +6,7 @@ import { scrimZ } from "../_shared/overlay/modal-layers";
+ import ModalScrim from "./ModalScrim.vue";
+ import { useDialogRoot } from "../_shared/overlay/shadow-modal";
+ import type { DialogScrim } from "./DialogContent.vue";
++import type { OriginBox } from "../_shared/overlay/origin";
+ 
+ /**
+  * The modal scrim — DIM ONLY.
+@@ -21,13 +22,15 @@ import type { DialogScrim } from "./DialogContent.vue";
+  *
+  * THE FOCUS VEIL IS GEOMETRY, so it is a decision the CALLER makes, not a constant.
+  * `.glass-focus-veil` (styles/glass/focus-veil.css, MOTION-CANON §5) is a centre-weighted
+- * frost mask: a fixed `--glass-focus-veil-core-x/-y` 13rem core plus a 7rem bloom, sited
+- * at `--veil-x`/`--veil-y`'s 50% rest. A CENTRED plate sits inside that core and IS the
+- * definitional focus event. A SIDE SHEET does not: the engaged surface is anchored at an
+- * edge, so an unconditional veil paints a ~640×640 frost pool in the middle of the
+- * viewport with nothing engaged inside it — the pool measured against a 384-wide sheet at
+- * the far right of a 1440 viewport. Slide-gating cannot save it either, because the sheet
+- * drives `slideT` and the centre-path plate leaves it null.
++ * frost mask: a `--glass-focus-veil-core-x/-y` core plus a 7rem bloom, centred at
++ * `--veil-x`/`--veil-y`. The Dialog hands it the plate's resting box, and the core is
++ * that box, so the frost holds full under the whole plate wherever it is seated and eases
++ * off around it; with no box yet it keeps the 13rem core at the viewport's centre. A
++ * SIDE SHEET is not a centred plate: the engaged surface is anchored at an edge, so an
++ * unconditional veil paints a ~640×640 frost pool in the middle of the viewport with
++ * nothing engaged inside it — the pool measured against a 384-wide sheet at the far right
++ * of a 1440 viewport. Slide-gating cannot save it either, because the sheet drives
++ * `slideT` and the centre-path plate leaves it null.
+  *
+  * So the veil takes an explicit boolean and `DialogContent` is its ONE passer. This is not
+  * the retired graded-overlay opt-in coming back — that one gated a private brightening
+@@ -50,11 +53,13 @@ interface ModalOverlayProps {
+     /** Hold the scrim mounted through the spring exit (mirrors the content forceMount). */
+     forceMount?: boolean;
+     /**
+-     * Paint the centre-weighted focus veil. TRUE only where the engaged surface sits at
+-     * the veil's own centre — i.e. the centred modal. An edge-anchored surface passes
+-     * nothing and gets the dim alone.
++     * Paint the centre-weighted focus veil. TRUE only for the centred modal's plate. An
++     * edge-anchored surface passes nothing and gets the dim alone.
+      */
+     veil?: boolean;
++    /** The plate's resting box in viewport coordinates: the veil's frost is centred and
++     *  sized on it. */
++    veilBox?: OriginBox | null;
+     /**
+      * The surface's place in the modal order (`useModalLayer`). Above the first open
+      * layer the scrim rises with it, so it dims every plate that opened before it.
+@@ -68,6 +73,7 @@ interface ModalOverlayProps {
+ const props = withDefaults(defineProps<ModalOverlayProps>(), {
+     opacity: null,
+     veil: false,
++    veilBox: null,
+     layer: 0,
+     weight: "default",
+ });
+@@ -91,9 +97,38 @@ const scrimStyle = computed(() =>
+    force-mounted through the spring exit), shown while present. The element is
+    `ModalScrim`, which holds the page through the root lock rather than `body`. */
+ const root = useDialogRoot();
++
++/* The veil stands beside the scrim, not inside it, and takes the scrim's opacity as its
++   own. An ancestor below full opacity bounds what a `backdrop-filter` samples, so a veil
++   inside a fading scrim blurred nothing until the scrim landed, then all at once; on its
++   own opacity the blur fades in and out with the dim. It sits under the scrim's dim, on
++   the scrim's layer when one is raised. Its frost is seated on the plate's resting box:
++   the centre as a share of the viewport the veil covers, the core as the box's half
++   size. */
++const veilSeat = (box: OriginBox) => {
++    const { clientWidth, clientHeight } = document.documentElement;
++    return {
++        "--veil-x": `${((box.x + box.width / 2) / clientWidth) * 100}%`,
++        "--veil-y": `${((box.y + box.height / 2) / clientHeight) * 100}%`,
++        "--glass-focus-veil-core-x": `${box.width / 2}px`,
++        "--glass-focus-veil-core-y": `${box.height / 2}px`,
++    };
++};
++const veilStyle = computed(() => ({
++    ...(props.veilBox ? veilSeat(props.veilBox) : {}),
++    ...(props.opacity == null ? {} : { opacity: props.opacity, transition: "none" }),
++    ...(props.layer === 0 ? {} : { zIndex: scrimZ(props.layer) }),
++}));
+ </script>
+ 
+ <template>
++    <span
++        v-if="root.modal.value && props.veil && (props.forceMount || root.open.value)"
++        class="glass-focus-veil"
++        data-engaged
++        aria-hidden="true"
++        :style="veilStyle"
++    />
+     <Presence
+         v-if="root.modal.value"
+         v-slot="{ present }"
+@@ -112,7 +147,6 @@ const root = useDialogRoot();
+             "
+             :style="scrimStyle"
+         >
+-            <span v-if="props.veil" class="glass-focus-veil" data-engaged aria-hidden="true" />
+             <slot />
+         </ModalScrim>
+     </Presence>
+diff --git a/src/components/dialog/origin.ts b/src/components/dialog/origin.ts
+index 4519bae034b8f6c9715f9fb5cddcdd7459fa3d6d..74df311fd7ae9147e2f353653cc8a07e9936073c 100644
+--- a/src/components/dialog/origin.ts
++++ b/src/components/dialog/origin.ts
+@@ -1,8 +1,8 @@
+ import type { InjectionKey } from "vue";
+ import type { OriginSource } from "../_shared/overlay/origin";
+ 
+-/** Where a dialog grows from and returns to: the control that opened it, or a rect in
+- *  viewport coordinates. `null` when nothing on the page opened it. The rule is the one
++/** Where a dialog grows from: the control that opened it, or a rect in viewport
++ *  coordinates. `null` when nothing on the page opened it. The rule is the one
+  *  every surface with an origin reads (`_shared/overlay/origin.ts`). */
+ export type DialogOrigin = OriginSource;
+ 
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 017d4b8f4e7fd85f9314aa14a6beda083332e613..b548d49d6da8b70cad147dc174a10f59e20bc9ee 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -44,6 +44,15 @@
+         top: 50%;
+         translate: -50% -50%;
+     }
++    /* ONE BLUR UNDER A MODAL DIALOG. The focus veil's frost is seated on the plate's
++       resting box (DialogContent hands it over), so it is already the blur under every
++       part of the plate, and the plate samples nothing: its tint over the veil, one live
++       `backdrop-filter` per modal, not two. A plate with no veil under it (a dialog that
++       is not modal) keeps its own, and so does one grown from its opener, which crosses
++       the page outside the veil on its way in. */
++    [data-slot="dialog-content"][aria-modal="true"]:not([data-origin]) {
++        backdrop-filter: none;
++    }
+ 
+     /* Header: term ↔ value is the ATOM rung, and the alignment does not flip per viewport
+      * (a per-viewport alignment flip is on no series). */
+diff --git a/src/components/expandable-container/ExpandableContainer.vue b/src/components/expandable-container/ExpandableContainer.vue
+index 3f3ce22c6f82792b118c62d66135399a2eb0e365..9394b1f358ed294ccc6b7bba4ddeb7ae625a8b80 100644
+--- a/src/components/expandable-container/ExpandableContainer.vue
++++ b/src/components/expandable-container/ExpandableContainer.vue
+@@ -42,28 +42,27 @@
+                     </slot>
+                 </div>
+ 
+-                <div class="expandable-container__chrome" :hidden="!placed">
+-                    <slot
+-                        name="fullscreen-chrome"
+-                        :collapse="collapse"
+-                        :label="collapseLabel"
+-                        :fullscreen="true"
+-                    >
+-                        <button
+-                            type="button"
+-                            data-part="trigger"
+-                            data-control-target
+-                            data-mode="collapse"
+-                            :data-position="buttonPosition"
+-                            :aria-label="collapseLabel"
+-                            @click="collapse"
+-                        >
+-                            <Minimize2 class="expandable-container__icon" aria-hidden="true" />
+-                        </button>
+-                    </slot>
+-                </div>
+-
+                 <div ref="panelEl" data-part="panel">
++                    <div class="expandable-container__chrome" :hidden="!placed">
++                        <slot
++                            name="fullscreen-chrome"
++                            :collapse="collapse"
++                            :label="collapseLabel"
++                            :fullscreen="true"
++                        >
++                            <button
++                                type="button"
++                                data-part="trigger"
++                                data-control-target
++                                data-mode="collapse"
++                                :data-position="buttonPosition"
++                                :aria-label="collapseLabel"
++                                @click="collapse"
++                            >
++                                <Minimize2 class="expandable-container__icon" aria-hidden="true" />
++                            </button>
++                        </slot>
++                    </div>
+                     <slot :fullscreen="placed" />
+                 </div>
+             </div>
+@@ -94,7 +93,10 @@ defineOptions({ inheritAttrs: false });
+  * (`configurator/styles.css` §0: "the stage remains outside every filtered
+  * ancestor"), and the scrim takes no rung on the glass ladder in any case. It paints
+  * `--overlay-scrim` and nothing else; a consumer's own plate paints INSIDE
+- * `[data-part="panel"]`, where it belongs.
++ * `[data-part="panel"]`, where it belongs. The fullscreen chrome sits inside the panel
++ * too, ahead of the content, so a plate on the panel holds a head row and the content
++ * together, and the chrome comes and goes with the panel; the expanded panel lays the
++ * two out as a column (`styles.css`).
+  *
+  * The template below is comment-free on purpose: `<FocusScope as-child>` merges a
+  * SINGLE child vnode, and a template comment is a vnode. One added comment cost this
+diff --git a/src/components/expandable-container/README.md b/src/components/expandable-container/README.md
+index 761a5e97c31abbd07e215cbfda520c428ffcdc2b..f8cc982cf0f1783b1bdd61577429676ed5ba1d9c 100644
+--- a/src/components/expandable-container/README.md
++++ b/src/components/expandable-container/README.md
+@@ -26,6 +26,12 @@ overlay through a disabled/enabled Teleport.
+ Use `data-part="trigger|panel"`, `data-mode="expand|collapse"`, and the
+ `#expand-trigger`/`#fullscreen-chrome` slots to repaint or replace chrome. These hooks
+ share the same `v-model:open`; Teleport, locking, Escape, and focus remain component-owned.
++The `#fullscreen-chrome` slot renders inside `[data-part="panel"]`, ahead of the content,
++so a plate painted on the panel holds the head row and the content as one, and the chrome
++enters and leaves with the panel. The expanded panel is a column: a head row in the slot
++keeps its own height, and content sized to the panel (`block-size: 100%`) takes the rest,
++its foot at the viewport's foot. The default collapse button is positioned over the
++panel's corner and stays above the content.
+ 
+ ## The origin, the settle and the phase
+ 
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index 982ff61ceb9440fbb8b2fff6a6250937614e5efa..2c56a3f66d5e8b4aa33eed5a471739b68172f55e 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -169,6 +169,25 @@
+         block-size: 100%;
+     }
+ 
++    /* THE EXPANDED PANEL is a column: the fullscreen chrome's row, then the content. A
++       head row a site puts in `#fullscreen-chrome` keeps its own height, and content
++       sized to the panel (`block-size: 100%`) gives up that height, so its foot stays at
++       the viewport's foot. Content sized to itself keeps its size. */
++    .expandable-container[data-state="expanded"] > [data-part="panel"] {
++        display: flex;
++        flex-direction: column;
++    }
++
++    .expandable-container[data-state="expanded"] > [data-part="panel"] > .expandable-container__chrome > * {
++        flex: none;
++    }
++
++    /* The collapse button stays above the content it sits in, as it stood above the panel
++       before the chrome moved inside it. */
++    .expandable-container[data-state="expanded"] > [data-part="panel"] > .expandable-container__chrome > [data-part="trigger"] {
++        z-index: var(--z-controls);
++    }
++
+     .expandable-container__icon {
+         inline-size: var(--icon-sm);
+         block-size: var(--icon-sm);
+diff --git a/src/styles/glass/reveal.css b/src/styles/glass/reveal.css
+index acac6784e3395f2dcfbf37e3095c0a40d3469d4a..4c9b2ddf480cf065f7e4e87f44f62dccc113c1af 100644
+--- a/src/styles/glass/reveal.css
++++ b/src/styles/glass/reveal.css
+@@ -171,7 +171,7 @@
+            top-layer grammar to the data-state recipe lets the entrance
+            interpolate FROM the closed values on the register's own clock (≥6 intermediate
+            frames). The from-state is the bloom; the exit below does not retrace it, it
+-           only fades and slides. The transition/timing is inherited
++           only fades where it is. The transition/timing is inherited
+            from the base `.glass-reveal` rule (the register spring on the SPATIAL legs,
+            ease-out on the EFFECTS legs); the
+            closed rule's fast un-sprung exit clock is NOT reached on enter. Under PRM
+@@ -189,9 +189,10 @@
+        `--exit-curve` (a bezier, NO overshoot — a closing surface must never overshoot
+        past gone); NO `--spring-*` token on the exit. */
+     .glass-reveal[data-state="closed"] {
+-        /* The exit is opacity and the side's few pixels of slide, nothing else: the
+-           surface keeps its size and its focus as it goes. The bloom (scale, squish and
+-           blur) belongs to the entrance alone, in the open rule's `@starting-style`. */
++        /* The exit is opacity alone: the surface fades where it is, keeping its place,
++           its size and its focus as it goes. The bloom (scale, squish and blur) and the
++           side's slide belong to the entrance alone, in the open rules' `@starting-style`.
++           A sheet leaves the way it came (the sheet form's rule below). */
+         scale: 1 1;
+         opacity: 0;
+         filter: blur(0);
+@@ -233,8 +234,8 @@
+     /* Each side-anchored open variant seats `translate: 0 0` (slid home) AND carries an
+        `@starting-style` translate from-state at its edge — so the enter SLIDES in from
+        the anchor edge (reka mounts already `open`, so without the from-state the side
+-       popover would pop in place). The from-state MIRRORS the matching closed exit-slide
+-       below (enter blooms from where the exit recedes to). */
++       popover would pop in place). The way out has no slide: a closing surface fades
++       where it stands, and one closed mid-entrance settles home as it fades. */
+     .glass-reveal[data-side="top"][data-state$="open"] {
+         translate: 0 0;
+         @starting-style {
+@@ -259,18 +260,6 @@
+             translate: calc(-1 * var(--glass-reveal-slide)) 0;
+         }
+     }
+-    .glass-reveal[data-state="closed"][data-side="top"] {
+-        translate: 0 var(--glass-reveal-slide);
+-    }
+-    .glass-reveal[data-state="closed"][data-side="bottom"] {
+-        translate: 0 calc(-1 * var(--glass-reveal-slide));
+-    }
+-    .glass-reveal[data-state="closed"][data-side="left"] {
+-        translate: var(--glass-reveal-slide) 0;
+-    }
+-    .glass-reveal[data-state="closed"][data-side="right"] {
+-        translate: calc(-1 * var(--glass-reveal-slide)) 0;
+-    }
+     .glass-reveal[data-form="sheet"][data-state="closed"] {
+         translate: 0 100%;
+     }
+@@ -280,17 +269,22 @@
+        plate from the edge facing the trigger, from a strip the trigger's height to the
+        whole plate, on the `bloom` spring. The rows are at their final size from the
+        first frame and only the plate's far edge travels. There is no blur and no fade
+-       in: opacity is 1 from the first frame. On close the clip runs back into the strip
+-       as the plate fades, on the exit clock. Both legs are transitions, so a menu
+-       reversed mid-way turns from the edge where it stands. The open clip reaches past
++       in: opacity is 1 from the first frame. On close the plate fades where it is, its
++       clip held open: nothing runs back into the strip. Both legs are transitions, so a
++       menu turned back mid-way goes on from where it stands. The open clip reaches past
+        the plate by `--menu-grow-bleed` on every side, so the plate's shadow is inside it. */
+     .glass-reveal[data-reveal="menu"] {
+         --menu-grow-bleed: 2rem;
+         --menu-clip-open: inset(calc(-1 * var(--menu-grow-bleed)) round var(--radius-ctx));
++        /* The strip the grow starts from: at least one row's height, so a menu never grows
++           from nothing. The anchor's height is not known on the first frame (the popper
++           measures it after the mount), and a menu opened at a point (a context menu) has
++           an anchor with no height. */
++        --menu-grow-from: max(var(--reka-popper-anchor-height, 0px), var(--touch-target, 2.75rem));
+         --menu-clip-strip: inset(
+             calc(-1 * var(--menu-grow-bleed))
+                 calc(-1 * var(--menu-grow-bleed))
+-                calc(100% - var(--reka-popper-anchor-height, 0px))
++                calc(100% - var(--menu-grow-from))
+                 calc(-1 * var(--menu-grow-bleed))
+                 round var(--radius-ctx)
+         );
+@@ -298,7 +292,7 @@
+     /* A plate on the trigger's top side grows upward, so its travelling edge is the top. */
+     .glass-reveal[data-reveal="menu"][data-side="top"] {
+         --menu-clip-strip: inset(
+-            calc(100% - var(--reka-popper-anchor-height, 0px))
++            calc(100% - var(--menu-grow-from))
+                 calc(-1 * var(--menu-grow-bleed))
+                 calc(-1 * var(--menu-grow-bleed))
+                 calc(-1 * var(--menu-grow-bleed))
+@@ -322,14 +316,11 @@
+             clip-path: var(--menu-clip-strip);
+         }
+     }
++    /* The way out is the fade alone, with the whole plate uncovered to the last frame.
++       The sheet form leaves the way a sheet does: it slides down past the foot of the
++       screen as it fades, on the exit clock, and keeps its full width and its material
++       (the closed state's `translate`, above). */
+     .glass-reveal[data-reveal="menu"][data-state="closed"] {
+-        clip-path: var(--menu-clip-strip);
+-    }
+-    /* The sheet form leaves the way a sheet does: it slides down past the foot of the
+-       screen as it fades, on the exit clock, and keeps its full width, its material and
+-       its whole plate to the last frame. The slide is the closed state's `translate`,
+-       after the side rules it replaces. */
+-    .glass-reveal[data-reveal="menu"][data-form="sheet"][data-state="closed"] {
+         clip-path: var(--menu-clip-open);
+     }
+ 
+@@ -415,9 +406,6 @@
+             transition-timing-function: var(--exit-curve) !important;
+             animation-duration: min(var(--reveal-exit-clock), 150ms) !important;
+         }
+-        .glass-reveal[data-state="closed"][data-side] {
+-            translate: none;
+-        }
+         /* The menu keeps no geometry under reduced motion: it fades in and out on the
+            same short clock as every reveal, its whole plate uncovered. */
+         .glass-reveal.glass-reveal.glass-reveal[data-reveal="menu"][data-state] {
+diff --git a/tests/components/presentations/chrome-in-panel.browser.test.ts b/tests/components/presentations/chrome-in-panel.browser.test.ts
+new file mode 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..85337b1e006204e9e46b5dc9ba0116261272b639 100644
+--- /dev/null
++++ b/tests/components/presentations/chrome-in-panel.browser.test.ts
+@@ -0,0 +1,154 @@
++// An ExpandableContainer's fullscreen chrome sits inside its panel, laid out above the
++// content, and comes and goes with it. Two pages:
++//
++// - glass's own collapse button over a figure with a raised tool in its corner (a figure's
++//   open dock at z-index 1): the button is inside `[data-part="panel"]`, it takes its own
++//   press at its centre, and that press collapses the container;
++// - a head row a site puts in `#fullscreen-chrome`, in flow, above a figure that fills the
++//   panel: the head row is inside the panel at its own height, and the figure's foot is at
++//   the viewport's foot.
++//
++// Through each expand and collapse every frame reads the chrome's opacity and the panel's
++// (each with its ancestors'): the chrome is never more opaque than the panel, so it neither
++// stands at full strength before the panel nor goes in one frame after it. Light and dark,
++// at 1440 and 390, with and without Reduce Motion, in the engine `GLASS_BROWSER` names.
++
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { Browser, Page } from "playwright";
++import { CELLS, buildPage, cellName, launch, openCell, press, record, type Built } from "./harness";
++
++let browser: Browser;
++let built: Built;
++const readings: Record<string, unknown> = {};
++
++beforeAll(async () => {
++    built = await buildPage();
++    browser = await launch();
++}, 180_000);
++
++afterAll(async () => {
++    await record("chrome-in-panel", readings);
++    await browser?.close();
++});
++
++const PANEL = '.expandable-container[data-state="expanded"] > [data-part="panel"]';
++
++/** Reads, every frame for `ms`, the effective opacity of the chrome (by selector) and of the
++ *  panel; null where either is not shown. */
++const sampleOpacity = (page: Page, chrome: string, ms: number) =>
++    page.evaluate(
++        ([sel, panel, max]) =>
++            new Promise<{ t: number; chrome: number | null; panel: number | null }[]>((done) => {
++                const out: { t: number; chrome: number | null; panel: number | null }[] = [];
++                const t0 = performance.now();
++                const eff = (el: Element | null) => {
++                    if (!el || !(el as HTMLElement).getClientRects().length) return null;
++                    let o = 1;
++                    for (let n: Element | null = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity);
++                    return Number(o.toFixed(3));
++                };
++                const read = () => {
++                    const t = performance.now() - t0;
++                    out.push({ t, chrome: eff(document.querySelector(sel as string)), panel: eff(document.querySelector(panel as string)) });
++                    if (t > (max as number)) return done(out);
++                    requestAnimationFrame(read);
++                };
++                read();
++            }),
++        [chrome, PANEL, ms] as const,
++    );
++
++/** The most the chrome shows over the panel on any frame it is shown. */
++const ahead = (frames: { chrome: number | null; panel: number | null }[]) =>
++    frames.reduce((most, f) => (f.chrome === null ? most : Math.max(most, f.chrome - (f.panel ?? 0))), 0);
++
++describe("glass's collapse button sits in the panel, above the content", () => {
++    for (const cell of CELLS)
++        it(cellName(cell), async () => {
++            const { context, page } = await openCell(browser, built, cell, "expandable");
++            try {
++                const BUTTON = '[data-mode="collapse"]';
++                const opening = sampleOpacity(page, BUTTON, 900);
++                await page.waitForTimeout(16);
++                await press(page, cell, '[data-mode="expand"]');
++                const open = await opening;
++                await page.waitForSelector('.expandable-container[data-state="expanded"]');
++                const reading: Record<string, unknown> = await page.evaluate((sel) => {
++                    const panel = document.querySelector('.expandable-container [data-part="panel"]')!;
++                    const button = document.querySelector(sel) as HTMLElement;
++                    const r = button.getBoundingClientRect();
++                    const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
++                    return {
++                        inPanel: panel.contains(button),
++                        takesPress: hit === button || button.contains(hit),
++                        button: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)],
++                        inView: r.x >= 0 && r.y >= 0 && r.right <= innerWidth && r.bottom <= innerHeight,
++                    };
++                }, BUTTON);
++                const closing = sampleOpacity(page, BUTTON, 900);
++                await page.waitForTimeout(16);
++                if (reading.takesPress) await press(page, cell, BUTTON);
++                else await page.keyboard.press("Escape");
++                const close = await closing;
++                await page.waitForSelector('.expandable-container[data-state="collapsed"]', { timeout: 3000 });
++                reading.aheadIn = Number(ahead(open).toFixed(3));
++                reading.aheadOut = Number(ahead(close).toFixed(3));
++                readings[`button ${cellName(cell)}`] = reading;
++                expect(reading.inPanel).toBe(true);
++                expect(reading.takesPress).toBe(true);
++                expect(reading.inView).toBe(true);
++                expect(reading.aheadIn).toBeLessThanOrEqual(0.02);
++                expect(reading.aheadOut).toBeLessThanOrEqual(0.02);
++            } finally {
++                await context.close();
++            }
++        }, 30_000);
++});
++
++describe("a head row in flow sits in the panel above a figure that fills the rest", () => {
++    for (const cell of CELLS)
++        it(cellName(cell), async () => {
++            const { context, page } = await openCell(browser, built, cell, "expandable-flow");
++            try {
++                const opening = sampleOpacity(page, '[data-testid="headrow"]', 900);
++                await page.waitForTimeout(16);
++                await press(page, cell, '[data-mode="expand"]');
++                const open = await opening;
++                await page.waitForSelector('.expandable-container[data-state="expanded"]');
++                const reading: Record<string, unknown> = await page.evaluate(() => {
++                    const panel = document.querySelector('.expandable-container [data-part="panel"]')!;
++                    const row = document.querySelector('[data-testid="headrow"]') as HTMLElement;
++                    const figure = document.querySelector('.expandable-container [data-testid="plate"]') as HTMLElement;
++                    const p = panel.getBoundingClientRect();
++                    const r = row.getBoundingClientRect();
++                    const f = figure.getBoundingClientRect();
++                    return {
++                        inPanel: panel.contains(row),
++                        row: [Math.round(r.y), Math.round(r.height)],
++                        figure: [Math.round(f.y), Math.round(f.bottom)],
++                        panel: [Math.round(p.y), Math.round(p.bottom)],
++                        viewport: innerHeight,
++                        rowHeight: Number(r.height.toFixed(1)),
++                        rowOverFigure: Number((f.y - r.bottom).toFixed(1)),
++                        footBelowViewport: Number((f.bottom - innerHeight).toFixed(1)),
++                    };
++                });
++                const closing = sampleOpacity(page, '[data-testid="headrow"]', 900);
++                await page.waitForTimeout(16);
++                await press(page, cell, '[data-testid="head"]');
++                const close = await closing;
++                await page.waitForSelector('.expandable-container[data-state="collapsed"]', { timeout: 3000 });
++                reading.aheadIn = Number(ahead(open).toFixed(3));
++                reading.aheadOut = Number(ahead(close).toFixed(3));
++                readings[`head row ${cellName(cell)}`] = reading;
++                expect(reading.inPanel).toBe(true);
++                expect(reading.rowHeight).toBeCloseTo(48, 0);
++                expect(reading.rowOverFigure).toBeGreaterThanOrEqual(-0.5);
++                expect(Math.abs(reading.footBelowViewport as number)).toBeLessThanOrEqual(1);
++                expect(reading.aheadIn).toBeLessThanOrEqual(0.02);
++                expect(reading.aheadOut).toBeLessThanOrEqual(0.02);
++            } finally {
++                await context.close();
++            }
++        }, 30_000);
++});
+diff --git a/tests/components/presentations/dialog-leave.browser.test.ts b/tests/components/presentations/dialog-leave.browser.test.ts
+new file mode 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..195c9e137a8b533c6066441ec83bdd5f033fe05c 100644
+--- /dev/null
++++ b/tests/components/presentations/dialog-leave.browser.test.ts
+@@ -0,0 +1,151 @@
++// A Dialog leaves by its fade where it stands. A centred dialog, and one grown from the
++// control that opened it, close by each route (Escape, a press on the scrim, its ✕), and
++// each frame of the leave is read: the plate keeps its place and its size (no shrink, no
++// drop, no return to its opener) while its opacity falls to nothing. Light and dark, at
++// 1440 and 390 (touch), with and without Reduce Motion, and at 1440 under forced colours
++// and more contrast, in the engine `GLASS_BROWSER` names.
++//
++// Two turns as well. A Dialog closed while it is still growing fades from where it stands:
++// from the close's first frame its box does not move. A Dialog opened again while it fades
++// from rest turns round where it stands: its box never moves from its rest, and it ends
++// whole.
++
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { Browser } from "playwright";
++import {
++    ACCESS_CELLS,
++    CELLS,
++    buildPage,
++    cellName,
++    collect,
++    drift,
++    largestStep,
++    largestStep60,
++    launch,
++    openCell,
++    press,
++    pressAt,
++    record,
++    startSampling,
++    type Built,
++    type Frame,
++} from "./harness";
++
++let browser: Browser;
++let built: Built;
++const readings: Record<string, unknown> = {};
++
++beforeAll(async () => {
++    built = await buildPage();
++    browser = await launch();
++}, 180_000);
++
++afterAll(async () => {
++    await record("dialog-leave", readings);
++    await browser?.close();
++});
++
++const SURFACE = '[data-testid="surface"]';
++type Route = "escape" | "scrim" | "close";
++
++describe("a Dialog leaves by its fade where it stands", () => {
++    for (const cell of [...CELLS, ...ACCESS_CELLS])
++        for (const kind of ["dialog", "dialog-origin"] as const)
++            for (const route of ["escape", "scrim", "close"] as Route[])
++                it(`${kind} by ${route}, ${cellName(cell)}`, async () => {
++                    const { context, page } = await openCell(browser, built, cell, kind);
++                    try {
++                        await press(page, cell, '[data-testid="trigger"]');
++                        await page.waitForSelector(SURFACE);
++                        await page.waitForTimeout(1200);
++                        await startSampling(page, SURFACE);
++                        if (route === "escape") await page.keyboard.press("Escape");
++                        else if (route === "scrim") await pressAt(page, cell, 8, cell.width === 390 ? 830 : 880);
++                        else await press(page, cell, `${SURFACE} [data-slot="dialog-close"]`);
++                        const frames = await collect(page);
++                        const reading = {
++                            frames: frames.length,
++                            drift: Number(drift(frames).toFixed(2)),
++                            largestStep: Number(largestStep(frames).toFixed(3)),
++                        largestStep60: Number(largestStep60(frames).toFixed(3)),
++                            gone: !frames[frames.length - 1].on,
++                            ms: Math.round(frames[frames.length - 1].t),
++                        };
++                        readings[`${kind} ${route} ${cellName(cell)}`] = reading;
++                        expect(reading.gone).toBe(true);
++                        expect(reading.drift).toBeLessThanOrEqual(0.5);
++                    } finally {
++                        await context.close();
++                    }
++                }, 30_000);
++});
++
++/** The largest move of the box over the frames from `k` on that still paint, from frame `k - 1`. */
++const moveFrom = (frames: Frame[], k: number) => {
++    let most = 0;
++    for (const f of frames.slice(k))
++        if (f.on && f.opacity > 0.01)
++            most = Math.max(most, Math.abs(f.x - frames[k - 1].x), Math.abs(f.y - frames[k - 1].y), Math.abs(f.w - frames[k - 1].w), Math.abs(f.h - frames[k - 1].h));
++    return most;
++};
++
++describe("a Dialog turns where it stands", () => {
++    for (const cell of CELLS)
++        for (const kind of ["dialog", "dialog-origin"] as const) {
++            it(`${kind} closed mid-grow, ${cellName(cell)}`, async () => {
++                const { context, page } = await openCell(browser, built, cell, kind);
++                try {
++                    await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector(SURFACE);
++                    await page.waitForTimeout(60);
++                    await startSampling(page, SURFACE, 1600);
++                    await page.waitForTimeout(40);
++                    await page.keyboard.press("Escape");
++                    const frames = await collect(page);
++                    // The close's first frame: the first whose opacity falls.
++                    const k = frames.findIndex((f, i) => i > 0 && f.on && frames[i - 1].on && f.opacity < frames[i - 1].opacity - 0.005);
++                    const reading = {
++                        closeFrame: k,
++                        opacityAtClose: k > 0 ? Number(frames[k - 1].opacity.toFixed(2)) : null,
++                        move: k > 0 ? Number(moveFrom(frames, k).toFixed(2)) : null,
++                        gone: !frames[frames.length - 1].on,
++                    };
++                    readings[`${kind} mid-grow ${cellName(cell)}`] = reading;
++                    expect(reading.gone).toBe(true);
++                    expect(k).toBeGreaterThan(0);
++                    expect(reading.move).toBeLessThanOrEqual(0.5);
++                } finally {
++                    await context.close();
++                }
++            }, 30_000);
++            it(`${kind} opened again mid-fade, ${cellName(cell)}`, async () => {
++                const { context, page } = await openCell(browser, built, cell, kind);
++                try {
++                    await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector(SURFACE);
++                    await page.waitForTimeout(1200);
++                    await startSampling(page, SURFACE, 1500);
++                    await page.waitForTimeout(30);
++                    await page.keyboard.press("Escape");
++                    await page.waitForTimeout(70);
++                    await press(page, cell, '[data-testid="trigger"]');
++                    const frames = await collect(page);
++                    const last = frames[frames.length - 1];
++                    const reading = {
++                        frames: frames.length,
++                        lowest: Number(Math.min(...frames.map((f) => f.opacity)).toFixed(2)),
++                        drift: Number(drift(frames).toFixed(2)),
++                        endOpacity: Number(last.opacity.toFixed(2)),
++                        stayed: frames.every((f) => f.on),
++                    };
++                    readings[`${kind} reopen ${cellName(cell)}`] = reading;
++                    expect(reading.stayed).toBe(true);
++                    expect(reading.lowest).toBeLessThan(0.98);
++                    expect(reading.endOpacity).toBeGreaterThan(0.98);
++                    expect(reading.drift).toBeLessThanOrEqual(0.5);
++                } finally {
++                    await context.close();
++                }
++            }, 30_000);
++        }
++});
+diff --git a/tests/components/presentations/exits.browser.test.ts b/tests/components/presentations/exits.browser.test.ts
+new file mode 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..b8b6d3bc717482f48ccc7b4bcdfaf3012f2d5fda 100644
+--- /dev/null
++++ b/tests/components/presentations/exits.browser.test.ts
+@@ -0,0 +1,97 @@
++// Every exit fades where it is. A popover, a menu and a Select close by each of their
++// routes, and each frame of the leave is read: the surface keeps its place and its size
++// (no slide toward its side), and a menu's clip stays open (it does not run back into a
++// strip). A Select in its sheet form on a phone still leaves the way a sheet came, down
++// past the foot, and keeps its whole plate. Light and dark, at 1440 and 390 (touch), with
++// and without Reduce Motion, and at 1440 under forced colours and more contrast, in the
++// engine `GLASS_BROWSER` names.
++
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { Browser, Page } from "playwright";
++import {
++    ACCESS_CELLS,
++    CELLS,
++    buildPage,
++    cellName,
++    collect,
++    drift,
++    largestStep,
++    largestStep60,
++    launch,
++    openCell,
++    press,
++    pressAt,
++    record,
++    startSampling,
++    type Built,
++    type Cell,
++} from "./harness";
++
++let browser: Browser;
++let built: Built;
++const readings: Record<string, unknown> = {};
++
++beforeAll(async () => {
++    built = await buildPage();
++    browser = await launch();
++}, 180_000);
++
++afterAll(async () => {
++    await record("exits", readings);
++    await browser?.close();
++});
++
++type Route = "escape" | "outside" | "pick";
++const SURFACE = '[data-testid="surface"]';
++
++async function leave(page: Page, cell: Cell, route: Route) {
++    await startSampling(page, SURFACE);
++    if (route === "escape") await page.keyboard.press("Escape");
++    else if (route === "outside") await pressAt(page, cell, cell.width - 30, 600);
++    else await press(page, cell, `${SURFACE} [role="menuitem"]:nth-child(2), ${SURFACE} [role="option"]:nth-child(2)`);
++    return collect(page);
++}
++
++const CASES: { kind: "popover" | "menu" | "select"; route: Route }[] = [
++    { kind: "popover", route: "escape" },
++    { kind: "popover", route: "outside" },
++    { kind: "menu", route: "escape" },
++    { kind: "menu", route: "pick" },
++    { kind: "select", route: "escape" },
++    { kind: "select", route: "pick" },
++];
++
++describe("every exit fades where it is", () => {
++    for (const cell of [...CELLS, ...ACCESS_CELLS])
++        for (const { kind, route } of CASES)
++            it(`${kind} by ${route}, ${cellName(cell)}`, async () => {
++                const { context, page } = await openCell(browser, built, cell, kind);
++                try {
++                    await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector(SURFACE);
++                    await page.waitForTimeout(900);
++                    const sheet = (await page.getAttribute(SURFACE, "data-form")) === "sheet";
++                    const frames = await leave(page, cell, route);
++                    const clips = new Set(frames.filter((f) => f.on && f.opacity > 0.01).map((f) => f.clip));
++                    const reading = {
++                        sheet,
++                        frames: frames.length,
++                        drift: Number(drift(frames).toFixed(2)),
++                        clips: [...clips],
++                        largestStep: Number(largestStep(frames).toFixed(3)),
++                        largestStep60: Number(largestStep60(frames).toFixed(3)),
++                        gone: !frames[frames.length - 1].on,
++                    };
++                    readings[`${kind} ${route} ${cellName(cell)}`] = reading;
++                    expect(reading.gone).toBe(true);
++                    // The plate's clip never runs back as it fades: one clip on every frame.
++                    expect(reading.clips.length).toBe(1);
++                    // The sheet form leaves the way it came (down past the foot) unless
++                    // Reduce Motion holds it; every other surface keeps its box.
++                    if (sheet && cell.motion === "no-preference") expect(reading.drift).toBeGreaterThan(20);
++                    else expect(reading.drift).toBeLessThanOrEqual(0.5);
++                } finally {
++                    await context.close();
++                }
++            }, 30_000);
++});
+diff --git a/tests/components/presentations/grow-seed.browser.test.ts b/tests/components/presentations/grow-seed.browser.test.ts
+new file mode 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..a89ebddc1c40d249d431928d7364c96fd702bd86 100644
+--- /dev/null
++++ b/tests/components/presentations/grow-seed.browser.test.ts
+@@ -0,0 +1,73 @@
++// A menu grows from a seed, never from nothing. A menu opened from its button, and a
++// context menu opened by a right press at a point, each show their first row on their
++// first frame (the transitions held at their start): the clip starts from a strip at least
++// one row high at the button or at the pointer. Light and dark, at 1440 and 390, with and
++// without Reduce Motion (where a menu has no clip and fades in whole), in the engine
++// `GLASS_BROWSER` names.
++
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { Browser, Page } from "playwright";
++import { CELLS, buildPage, cellName, launch, openCell, press, record, type Built } from "./harness";
++
++let browser: Browser;
++let built: Built;
++const readings: Record<string, unknown> = {};
++
++beforeAll(async () => {
++    built = await buildPage();
++    browser = await launch();
++}, 180_000);
++
++afterAll(async () => {
++    await record("grow-seed", readings);
++    await browser?.close();
++});
++
++const SURFACE = '[data-testid="surface"]';
++
++/** Holds the menu's transitions at their start and asks what the first row's centre hits;
++ *  then at 200 ms (value.js's reading of an opening "done by 200 ms"), how many of its rows
++ *  the grow shows. */
++const firstFrame = (page: Page) =>
++    page.$eval(SURFACE, (el) => {
++        const legs = el.getAnimations();
++        const shown = (at: number) => {
++            for (const a of legs) {
++                a.pause();
++                a.currentTime = at;
++            }
++            return [...el.querySelectorAll('[role="menuitem"]')].map((row) => {
++                const r = row.getBoundingClientRect();
++                const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
++                return !!hit && el.contains(hit);
++            });
++        };
++        const first = shown(0);
++        const clip = getComputedStyle(el).clipPath;
++        const at200 = shown(200);
++        const row = el.querySelector('[role="menuitem"]')!.getBoundingClientRect();
++        return {
++            firstRowShows: first[0],
++            clip,
++            rowHeight: row.height,
++            rowsShownAt200: `${at200.filter(Boolean).length}/${at200.length}`,
++        };
++    });
++
++describe("a menu grows from a seed, never from nothing", () => {
++    for (const cell of CELLS)
++        for (const kind of ["context", "menu"] as const)
++            it(`${kind}, ${cellName(cell)}`, async () => {
++                const { context, page } = await openCell(browser, built, cell, kind);
++                try {
++                    if (kind === "context") await page.mouse.click(180, 140, { button: "right" });
++                    else await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector(SURFACE);
++                    const reading = await firstFrame(page);
++                    readings[`${kind} ${cellName(cell)}`] = reading;
++                    expect(reading.firstRowShows).toBe(true);
++                } finally {
++                    await context.close();
++                }
++            }, 30_000);
++});
+diff --git a/tests/components/presentations/harness.ts b/tests/components/presentations/harness.ts
+new file mode 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..01a0bca0128def1ca4c972cc2a3c0acfc06ca310 100644
+--- /dev/null
++++ b/tests/components/presentations/harness.ts
+@@ -0,0 +1,221 @@
++// The presentations witnesses' shared harness. The page is built by Vite in memory from
++// `presentations.fixture.ts` with glass's sheet, and each cell opens it in a fresh context
++// of one browser: light and dark, at 1440 and 390 (390 with touch), with and without
++// Reduce Motion. `GLASS_BROWSER=webkit` runs Playwright's WebKit.
++
++import { fileURLToPath } from "node:url";
++import tailwindcss from "@tailwindcss/vite";
++import vue from "@vitejs/plugin-vue";
++import { chromium, webkit, type Browser, type BrowserContext, type Page } from "playwright";
++import { build } from "vite";
++import type { Kind } from "./presentations.fixture";
++
++export const engineName = process.env.GLASS_BROWSER === "webkit" ? "webkit" : "chromium";
++export const engine = engineName === "webkit" ? webkit : chromium;
++const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
++
++export interface Built {
++    bundle: string;
++    sheet: string;
++}
++
++export async function buildPage(minify = false): Promise<Built> {
++    const out = await build({
++        configFile: false,
++        logLevel: "silent",
++        plugins: [tailwindcss(), vue()],
++        resolve: { alias: { "@glass": at("../../../src") } },
++        define: { "process.env.NODE_ENV": JSON.stringify("production") },
++        build: {
++            write: false,
++            minify,
++            cssCodeSplit: false,
++            lib: { entry: at("./presentations.fixture.ts"), formats: ["iife"], name: "fixture" },
++            rollupOptions: { output: { inlineDynamicImports: true } },
++        },
++    });
++    let bundle = "";
++    let sheet = "";
++    for (const output of [out].flat())
++        if ("output" in output)
++            for (const file of output.output) {
++                if (file.type === "chunk") bundle += file.code;
++                else if (file.fileName.endsWith(".css")) sheet += String(file.source);
++            }
++    return { bundle, sheet };
++}
++
++export interface Cell {
++    scheme: "light" | "dark";
++    width: 1440 | 390;
++    motion: "no-preference" | "reduce";
++    /** Forced colours, or more contrast, on top of the cell. */
++    access?: "forced" | "more";
++}
++
++export const CELLS: Cell[] = (["light", "dark"] as const).flatMap((scheme) =>
++    ([1440, 390] as const).flatMap((width) =>
++        (["no-preference", "reduce"] as const).map((motion) => ({ scheme, width, motion })),
++    ),
++);
++
++/** Two more cells for the parts a key closes: forced colours and more contrast. */
++export const ACCESS_CELLS: Cell[] = (["forced", "more"] as const).map((access) => ({
++    scheme: "light",
++    width: 1440,
++    motion: "no-preference",
++    access,
++}));
++
++export const cellName = (c: Cell) =>
++    `${engineName} ${c.scheme} ${c.width} ${c.motion}${c.access ? ` ${c.access}` : ""}`;
++
++export async function openCell(
++    browser: Browser,
++    built: Built,
++    cell: Cell,
++    kind: Kind,
++): Promise<{ context: BrowserContext; page: Page }> {
++    const touch = cell.width === 390;
++    const context = await browser.newContext({
++        reducedMotion: cell.motion,
++        colorScheme: cell.scheme,
++        forcedColors: cell.access === "forced" ? "active" : "none",
++        contrast: cell.access === "more" ? "more" : "no-preference",
++        viewport: { width: cell.width, height: touch ? 844 : 900 },
++        hasTouch: touch,
++    });
++    const page = await context.newPage();
++    await page.setContent(`<!doctype html><html><head><style>${built.sheet}</style></head><body></body></html>`);
++    await page.addScriptTag({ content: built.bundle });
++    await page.evaluate(
++        ([k, d]) =>
++            (window as unknown as { fixture: { mount: (k: string, d: boolean) => void } }).fixture.mount(
++                k as string,
++                d as boolean,
++            ),
++        [kind, cell.scheme === "dark"] as const,
++    );
++    await page.waitForTimeout(150);
++    return { context, page };
++}
++
++/** Presses a point: a tap at 390 (touch), a click at 1440. */
++export async function press(page: Page, cell: Cell, selector: string): Promise<void> {
++    if (cell.width === 390) await page.tap(selector);
++    else await page.click(selector);
++}
++
++export async function pressAt(page: Page, cell: Cell, x: number, y: number): Promise<void> {
++    if (cell.width === 390) await page.touchscreen.tap(x, y);
++    else await page.mouse.click(x, y);
++}
++
++export interface Frame {
++    t: number;
++    on: boolean;
++    x: number;
++    y: number;
++    w: number;
++    h: number;
++    opacity: number;
++    clip: string;
++    translate: string;
++    scale: string;
++    transform: string;
++}
++
++/** Starts reading the surface each frame; `collect` returns the frames once it has left
++ *  the document (or after `maxMs`). The first frame is the surface at rest. */
++export async function startSampling(page: Page, selector: string, maxMs = 1600): Promise<void> {
++    await page.evaluate(
++        ([sel, max]) => {
++            const el = document.querySelector(sel as string) as HTMLElement;
++            const frames: unknown[] = [];
++            const t0 = performance.now();
++            (window as unknown as { __sample: Promise<unknown[]> }).__sample = new Promise((done) => {
++                const read = () => {
++                    const t = performance.now() - t0;
++                    const on = el.isConnected && el.getClientRects().length > 0;
++                    const r = el.getBoundingClientRect();
++                    const cs = getComputedStyle(el);
++                    frames.push({
++                        t,
++                        on,
++                        x: r.x,
++                        y: r.y,
++                        w: r.width,
++                        h: r.height,
++                        opacity: Number(cs.opacity),
++                        clip: cs.clipPath,
++                        translate: cs.translate,
++                        scale: cs.scale,
++                        transform: cs.transform,
++                    });
++                    if (!on || t > (max as number)) return done(frames);
++                    requestAnimationFrame(read);
++                };
++                read();
++            });
++        },
++        [selector, maxMs] as const,
++    );
++}
++
++export async function collect(page: Page): Promise<Frame[]> {
++    return (await page.evaluate(
++        () => (window as unknown as { __sample: Promise<unknown[]> }).__sample,
++    )) as Frame[];
++}
++
++/** The largest move of the surface's box from its rest (the first frame) over the frames
++ *  in which it still paints, in px: its place and its size. */
++export function drift(frames: Frame[]): number {
++    const rest = frames[0];
++    let most = 0;
++    for (const f of frames.slice(1)) {
++        if (!f.on || f.opacity <= 0.01) continue;
++        most = Math.max(
++            most,
++            Math.abs(f.x - rest.x),
++            Math.abs(f.y - rest.y),
++            Math.abs(f.w - rest.w),
++            Math.abs(f.h - rest.h),
++        );
++    }
++    return most;
++}
++
++/** The largest fall in opacity between two painted frames: the share of the fade one frame
++ *  shows. */
++export function largestStep(frames: Frame[]): number {
++    let most = 0;
++    for (let i = 1; i < frames.length; i++)
++        if (frames[i].on) most = Math.max(most, frames[i - 1].opacity - frames[i].opacity);
++    return most;
++}
++
++/** The same, scaled to a 60 Hz frame (16.7 ms), since a headless page under load paints
++ *  further apart: the share of the fade one display frame would show. */
++export function largestStep60(frames: Frame[]): number {
++    let most = 0;
++    for (let i = 1; i < frames.length; i++) {
++        const dt = frames[i].t - frames[i - 1].t;
++        if (frames[i].on && dt > 0) most = Math.max(most, ((frames[i - 1].opacity - frames[i].opacity) * 16.7) / dt);
++    }
++    return most;
++}
++
++export const launch = (): Promise<Browser> => engine.launch();
++
++/** Writes a witness's readings beside the record when `PRESENT_OUT` names a folder. */
++export async function record(row: string, readings: unknown): Promise<void> {
++    const dir = process.env.PRESENT_OUT;
++    if (!dir) return;
++    const { writeFile, mkdir } = await import("node:fs/promises");
++    await mkdir(dir, { recursive: true });
++    await writeFile(
++        `${dir}/${row}-${engineName}.json`,
++        JSON.stringify({ engine: engineName, at: new Date().toISOString(), readings }, null, 1),
++    );
++}
+diff --git a/tests/components/presentations/presence.browser.test.ts b/tests/components/presentations/presence.browser.test.ts
+new file mode 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..96e55f3ef660a4f43948c68330f67a98cf47667d 100644
+--- /dev/null
++++ b/tests/components/presentations/presence.browser.test.ts
+@@ -0,0 +1,71 @@
++// A busy ring inside a modal cannot hold the page hidden. A centred Dialog, and a bottom
++// Sheet (Home Assistant's form), each with a ring that spins without end, is opened and
++// closed by Escape; each frame reads whether any element outside it is still `aria-hidden`
++// or the plate is still in the document. Both are gone within a second (the exit's clock,
++// at most 250 ms, on a loaded headless page), so presence waits only on the plate's own
++// finite legs. Light and dark, at 1440 and 390, with and without Reduce Motion, in the
++// engine `GLASS_BROWSER` names.
++
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { Browser } from "playwright";
++import { CELLS, buildPage, cellName, launch, openCell, press, record, type Built } from "./harness";
++
++let browser: Browser;
++let built: Built;
++const readings: Record<string, unknown> = {};
++
++beforeAll(async () => {
++    built = await buildPage();
++    const { gzipSync } = await import("node:zlib");
++    const gz = (text: string) => gzipSync(text, { level: 9 }).length;
++    // The page's bytes, minified: every overlay part and glass's sheet. The cure's cost reads
++    // as the difference from the base's.
++    const small = await buildPage(true);
++    readings.bytes = { js: small.bundle.length, jsGz: gz(small.bundle), css: small.sheet.length, cssGz: gz(small.sheet) };
++    browser = await launch();
++}, 180_000);
++
++afterAll(async () => {
++    await record("presence", readings);
++    await browser?.close();
++});
++
++describe("a busy ring inside a modal does not hold the page hidden", () => {
++    for (const cell of CELLS)
++        for (const kind of ["dialog-ring", "sheet-ring"] as const)
++            it(`${kind}, ${cellName(cell)}`, async () => {
++                const { context, page } = await openCell(browser, built, cell, kind);
++                try {
++                    await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector('[data-testid="ring"]');
++                    await page.waitForTimeout(1200);
++                    const hiddenWhileOpen = await page.$$eval('[aria-hidden="true"]', (els) =>
++                        els.filter((el) => !el.closest('[role="dialog"]')).length,
++                    );
++                    const start = page.evaluate(
++                        () =>
++                            new Promise<number>((done) => {
++                                const t0 = performance.now();
++                                const read = () => {
++                                    const hidden = [...document.querySelectorAll('[aria-hidden="true"]')].filter(
++                                        (el) => !el.closest('[role="dialog"]') && !el.classList.contains("glass-focus-veil"),
++                                    ).length;
++                                    const plate = document.querySelector('[data-testid="surface"]');
++                                    if (!hidden && !plate) return done(performance.now() - t0);
++                                    if (performance.now() - t0 > 4000) return done(-1);
++                                    requestAnimationFrame(read);
++                                };
++                                requestAnimationFrame(read);
++                            }),
++                    );
++                    await page.keyboard.press("Escape");
++                    const ms = Math.round(await start);
++                    readings[`${kind} ${cellName(cell)}`] = { hiddenWhileOpen, releasedAfterMs: ms };
++                    expect(hiddenWhileOpen).toBeGreaterThan(0);
++                    expect(ms).toBeGreaterThan(0);
++                    expect(ms).toBeLessThan(1000);
++                } finally {
++                    await context.close();
++                }
++            }, 30_000);
++});
+diff --git a/tests/components/presentations/presentations.fixture.css b/tests/components/presentations/presentations.fixture.css
+new file mode 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..fd12405d11fcbc478ef0e0e54e58451261f1b2d7 100644
+--- /dev/null
++++ b/tests/components/presentations/presentations.fixture.css
+@@ -0,0 +1,6 @@
++/* glass's sheet for the page presentations.fixture.ts builds: Tailwind and tw-animate-css,
++   the overlay parts' sources, and glass's styles, as a site's sheet holds them. */
++@import "tailwindcss" source(none);
++@import "tw-animate-css";
++@source "../../../src/components";
++@import "../../../src/styles/index.css";
+diff --git a/tests/components/presentations/presentations.fixture.ts b/tests/components/presentations/presentations.fixture.ts
+new file mode 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..befba0167467e4f1745e84def72f7640aad3bde3 100644
+--- /dev/null
++++ b/tests/components/presentations/presentations.fixture.ts
+@@ -0,0 +1,273 @@
++// The page the presentations witnesses drive: one overlay part at a time, opened from a
++// trigger in the page, over a page of words so a blur has something to take. Each part is
++// opened and closed through its own routes (a press, a key, a pick); the witnesses read
++// what each frame paints.
++
++import "./presentations.fixture.css";
++import { createApp, h, ref } from "vue";
++import {
++    Dialog,
++    DialogContent,
++    DialogDescription,
++    DialogTitle,
++    DialogTrigger,
++} from "@glass/components/dialog";
++import { SheetContent } from "@glass/components/sheet";
++import { Popover, PopoverContent, PopoverTrigger } from "@glass/components/popover";
++import {
++    ContextMenu,
++    DropdownMenu,
++    DropdownMenuContent,
++    DropdownMenuItem,
++    DropdownMenuTrigger,
++} from "@glass/components/menu";
++import {
++    Select,
++    SelectContent,
++    SelectItem,
++    SelectTrigger,
++    SelectValue,
++} from "@glass/components/select";
++import { ExpandableContainer } from "@glass/components/expandable-container";
++import { CommandDialog, CommandInput, CommandItem, CommandList } from "@glass/components/command";
++
++export type Kind =
++    | "popover"
++    | "menu"
++    | "select"
++    | "context"
++    | "dialog"
++    | "dialog-origin"
++    | "dialog-ring"
++    | "dialog-tall"
++    | "command"
++    | "sheet"
++    | "sheet-ring"
++    | "expandable"
++    | "expandable-flow";
++
++const ROWS = ["Copy", "Paste", "Rename", "Move", "Delete"];
++
++/** What the last pick chose, read by the witnesses. */
++export const picked: string[] = [];
++
++const words = () =>
++    h(
++        "div",
++        { class: "p-8 grid gap-3", "aria-label": "page" },
++        Array.from({ length: 24 }, (_, i) =>
++            h("p", { class: "text-sm" }, `Line ${i + 1}: the page behind the surface, with words for a blur to take.`),
++        ),
++    );
++
++const trigger = (label: string) =>
++    h("button", { type: "button", "data-testid": "trigger", class: "border rounded px-3 py-2" }, label);
++
++/** A busy ring: an animation that never ends, inside the surface. */
++const ring = () =>
++    h("span", {
++        "data-testid": "ring",
++        style: "display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:fixture-spin 0.8s linear infinite",
++    });
++
++function part(kind: Kind) {
++    const open = ref(false);
++    const value = ref<string | undefined>(undefined);
++    const opener = ref<HTMLElement | null>(null);
++    const body = () => [
++        h(DialogTitle, null, () => "A dialog"),
++        h(DialogDescription, null, () => "Its plate sits over the page."),
++        kind === "dialog-ring" ? ring() : null,
++    ];
++    switch (kind) {
++        case "popover":
++            return () =>
++                h(Popover, null, () => [
++                    h(PopoverTrigger, { asChild: true }, () => trigger("Popover")),
++                    h(PopoverContent, { side: "bottom", "data-testid": "surface" }, () => [
++                        h("p", null, "A popover's panel."),
++                        h("p", null, "Its second line."),
++                    ]),
++                ]);
++        case "menu":
++            return () =>
++                h(DropdownMenu, null, () => [
++                    h(DropdownMenuTrigger, { asChild: true }, () => trigger("Menu")),
++                    h(DropdownMenuContent, { "data-testid": "surface" }, () =>
++                        ROWS.map((row) =>
++                            h(DropdownMenuItem, { onSelect: () => picked.push(row) }, () => row),
++                        ),
++                    ),
++                ]);
++        case "context":
++            return () =>
++                h(ContextMenu, null, () => [
++                    h(DropdownMenuTrigger, { asChild: true }, () =>
++                        h("div", { "data-testid": "region", class: "border rounded", style: "width:320px;height:200px" }, "Press here"),
++                    ),
++                    h(DropdownMenuContent, { "data-testid": "surface" }, () =>
++                        ROWS.map((row) =>
++                            h(DropdownMenuItem, { onSelect: () => picked.push(row) }, () => row),
++                        ),
++                    ),
++                ]);
++        case "select":
++            return () =>
++                h(
++                    Select,
++                    {
++                        modelValue: value.value,
++                        "onUpdate:modelValue": (v: unknown) => {
++                            value.value = v as string;
++                            picked.push(String(v));
++                        },
++                    },
++                    () => [
++                        h(SelectTrigger, { "data-testid": "trigger", class: "w-48" }, () =>
++                            h(SelectValue, { placeholder: "Choose" }),
++                        ),
++                        h(SelectContent, { "data-testid": "surface" }, () =>
++                            ROWS.map((row) => h(SelectItem, { value: row }, () => row)),
++                        ),
++                    ],
++                );
++        case "dialog":
++        case "dialog-ring":
++            return () =>
++                h(Dialog, null, () => [
++                    h(DialogTrigger, { asChild: true }, () => trigger("Dialog")),
++                    h(DialogContent, { "data-testid": "surface" }, body),
++                ]);
++        case "dialog-tall":
++            return () =>
++                h(Dialog, null, () => [
++                    h(DialogTrigger, { asChild: true }, () => trigger("Dialog")),
++                    h(DialogContent, { "data-testid": "surface" }, () => [
++                        h(DialogTitle, null, () => "A tall dialog"),
++                        h(DialogDescription, null, () => "A form with many rows."),
++                        ...Array.from({ length: 14 }, (_, i) => h("p", null, `Field ${i + 1}`)),
++                    ]),
++                ]);
++        case "command":
++            return () =>
++                h("div", null, [
++                    h(
++                        "button",
++                        { type: "button", "data-testid": "trigger", class: "border rounded px-3 py-2", onClick: () => (open.value = true) },
++                        "Palette",
++                    ),
++                    h(
++                        CommandDialog,
++                        { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v), "data-testid": "surface" },
++                        () => [
++                            h(CommandInput, { placeholder: "Search" }),
++                            h(CommandList, null, () => ROWS.map((row) => h(CommandItem, { value: row }, () => row))),
++                        ],
++                    ),
++                ]);
++        case "dialog-origin":
++            return () =>
++                h(
++                    Dialog,
++                    {
++                        open: open.value,
++                        origin: opener.value,
++                        "onUpdate:open": (v: boolean) => (open.value = v),
++                    },
++                    () => [
++                        h(
++                            "button",
++                            {
++                                ref: opener,
++                                type: "button",
++                                "data-testid": "trigger",
++                                class: "border rounded px-3 py-2",
++                                onClick: () => (open.value = true),
++                            },
++                            "Dialog from here",
++                        ),
++                        h(DialogContent, { "data-testid": "surface" }, body),
++                    ],
++                );
++        case "sheet":
++            return () =>
++                h(Dialog, null, () => [
++                    h(DialogTrigger, { asChild: true }, () => trigger("Sheet")),
++                    h(SheetContent, { side: "right", "data-testid": "surface" }, () => [
++                        h(DialogTitle, null, () => "A sheet"),
++                        h("p", null, "Its body."),
++                    ]),
++                ]);
++        case "sheet-ring":
++            return () =>
++                h(Dialog, null, () => [
++                    h(DialogTrigger, { asChild: true }, () => trigger("Sheet")),
++                    h(SheetContent, { side: "bottom", "data-testid": "surface" }, () => [
++                        h(DialogTitle, null, () => "A sheet"),
++                        ring(),
++                    ]),
++                ]);
++        case "expandable":
++            // glass's own collapse button, and over the panel's corner a raised tool beside
++            // the figure (a figure's open dock at z-index 1, as atlas lays one, in the
++            // panel's own stacking).
++            return () =>
++                h(
++                    "div",
++                    { style: "width:360px;height:220px" },
++                    h(
++                        ExpandableContainer,
++                        { "data-testid": "surface" },
++                        {
++                            default: ({ fullscreen }: { fullscreen: boolean }) => [
++                                h("div", { "data-testid": "plate", class: "glass-floating rounded-card p-4", style: "height:100%" }, "A figure"),
++                                fullscreen
++                                    ? h("div", {
++                                          "data-testid": "corner",
++                                          class: "bg-card border rounded",
++                                          style: "position:absolute;top:0;right:0;width:160px;height:72px;z-index:1",
++                                      })
++                                    : null,
++                            ],
++                        },
++                    ),
++                );
++        case "expandable-flow":
++            // A head row in flow above a figure that fills the panel.
++            return () =>
++                h(
++                    "div",
++                    { style: "width:360px;height:220px" },
++                    h(
++                        ExpandableContainer,
++                        { "data-testid": "surface" },
++                        {
++                            default: () =>
++                                h("div", { "data-testid": "plate", class: "glass-floating rounded-card p-4", style: "height:100%" }, "A figure"),
++                            "fullscreen-chrome": ({ collapse }: { collapse: () => void }) =>
++                                h("div", { "data-testid": "headrow", style: "height:48px;display:flex;align-items:center;padding-inline:16px" }, [
++                                    h("button", { type: "button", "data-testid": "head", onClick: collapse }, "Close"),
++                                ]),
++                        },
++                    ),
++                );
++    }
++}
++
++export function mount(kind: Kind, dark: boolean): void {
++    document.documentElement.classList.toggle("dark", dark);
++    document.documentElement.style.colorScheme = dark ? "dark" : "light";
++    const style = document.createElement("style");
++    style.textContent = "@keyframes fixture-spin { to { rotate: 1turn } }";
++    document.head.append(style);
++    const host = document.createElement("div");
++    document.body.append(host);
++    const render = part(kind);
++    createApp({
++        render: () =>
++            h("main", { style: "position:relative" }, [
++                h("div", { style: "position:absolute;top:96px;left:120px;z-index:1" }, render()),
++                words(),
++            ]),
++    }).mount(host);
++}
+diff --git a/tests/components/presentations/veil.browser.test.ts b/tests/components/presentations/veil.browser.test.ts
+new file mode 100644
+index e69de29bb2d1d6434b8b29ae775ad8c2e48c5391..0a0edc5b9b5431f0ba40457cc410ab218452538b 100644
+--- /dev/null
++++ b/tests/components/presentations/veil.browser.test.ts
+@@ -0,0 +1,187 @@
++// One blur under a modal dialog, and that blur under the whole plate. With a modal Dialog
++// open and settled, every element that paints a live `backdrop-filter` is counted: the focus
++// veil is the one blur, and the plate is a tint over it. Three plates: the default one, a
++// tall one whose head and foot reach past the veil's default core, and the command palette,
++// which hangs from a fixed top. Each must lie inside the veil's full-strength core, read
++// from the veil's own centre and core, unless it keeps its own blur; a Dialog grown from its
++// opener keeps its own, since it crosses the page outside the veil on its way in. A side
++// Sheet has no veil and is not this rule's; its count is read beside.
++//
++// In Chromium the page under the plate is read as well, over a full-viewport layer of
++// words: how sharp the words paint under the plate's edges, its head and its centre (its
++// content hidden, its tint and rim kept), against the same strips with no blur at all. The
++// words above the plate are read at rest, halfway through a fade and with no veil, so a blur
++// that stops under a fading ancestor shows. Screenshots of Playwright's WebKit do not paint
++// a backdrop blur, so the pixel readings are Chromium's. Light and dark, at 1440 and 390
++// (touch), with and without Reduce Motion, in the engine `GLASS_BROWSER` names.
++
++import { PNG } from "pngjs";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { Browser, Page } from "playwright";
++import { CELLS, buildPage, cellName, engineName, launch, openCell, press, record, type Built } from "./harness";
++
++let browser: Browser;
++let built: Built;
++const readings: Record<string, unknown> = {};
++
++beforeAll(async () => {
++    built = await buildPage();
++    browser = await launch();
++}, 180_000);
++
++afterAll(async () => {
++    await record("veil", readings);
++    await browser?.close();
++});
++
++const PLATE = '[data-slot="dialog-content"]';
++const SURFACE = '[data-testid="surface"]';
++
++/** Every element that paints a live backdrop blur: shown, with an effective opacity. */
++const liveBlurs = (page: Page) =>
++    page.evaluate(() =>
++        [...document.querySelectorAll<HTMLElement>("body *")]
++            .filter((el) => {
++                const cs = getComputedStyle(el) as CSSStyleDeclaration & { webkitBackdropFilter?: string };
++                const filter = cs.backdropFilter || cs.webkitBackdropFilter || "none";
++                if (filter === "none" || cs.visibility === "hidden" || el.getClientRects().length === 0) return false;
++                let opacity = 1;
++                for (let n: Element | null = el; n; n = n.parentElement) opacity *= Number(getComputedStyle(n).opacity);
++                return opacity > 0.01;
++            })
++            .map((el) => el.dataset.slot ?? el.className.toString().split(" ")[0]),
++    );
++
++/** The plate's box, whether it keeps its own blur, and the veil's full-strength core, read
++ *  from the veil's centre (`--veil-x/-y`, a share of its box) and half size
++ *  (`--glass-focus-veil-core-x/-y`). */
++const seat = (page: Page) =>
++    page.$eval(PLATE, (plate) => {
++        const cs = getComputedStyle(plate) as CSSStyleDeclaration & { webkitBackdropFilter?: string };
++        const own = (cs.backdropFilter || cs.webkitBackdropFilter || "none") !== "none";
++        const p = plate.getBoundingClientRect();
++        const veil = document.querySelector(".glass-focus-veil");
++        const box = [p.left, p.top, p.right, p.bottom].map((v) => Math.round(v));
++        if (!veil) return { own, plate: box, core: null, outside: null };
++        const v = getComputedStyle(veil);
++        const vr = veil.getBoundingClientRect();
++        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
++        const length = (text: string) => {
++            const t = text.trim();
++            return t.endsWith("rem") ? parseFloat(t) * rem : parseFloat(t);
++        };
++        const cx = vr.left + (parseFloat(v.getPropertyValue("--veil-x")) / 100) * vr.width;
++        const cy = vr.top + (parseFloat(v.getPropertyValue("--veil-y")) / 100) * vr.height;
++        const hx = length(v.getPropertyValue("--glass-focus-veil-core-x"));
++        const hy = length(v.getPropertyValue("--glass-focus-veil-core-y"));
++        const core = [cx - hx, cy - hy, cx + hx, cy + hy];
++        // How far the plate reaches past the core on its worst side, in px.
++        const outside = Math.max(core[0] - p.left, core[1] - p.top, p.right - core[2], p.bottom - core[3], 0);
++        return { own, plate: box, core: core.map((n) => Math.round(n)), outside: Number(outside.toFixed(1)) };
++    });
++
++/** A full-viewport layer of words under everything, so every part of a plate has words
++ *  behind it. */
++const wordLayer = (page: Page) =>
++    page.evaluate(() => {
++        const d = document.createElement("div");
++        d.style.cssText =
++            "position:fixed;inset:0;z-index:0;pointer-events:none;font:14px/18px sans-serif;overflow:hidden;color:currentColor;word-break:break-all";
++        d.textContent = "Wordsbehindtheplate ".repeat(2400);
++        document.body.prepend(d);
++    });
++
++/** How sharp a strip of the page paints: the mean step in luminance between neighbouring
++ *  pixels along each row. */
++async function sharpness(page: Page, clip: { x: number; y: number; width: number; height: number }) {
++    const png = PNG.sync.read(await page.screenshot({ clip }));
++    const l = (k: number) => 0.2126 * png.data[k] + 0.7152 * png.data[k + 1] + 0.0722 * png.data[k + 2];
++    let sum = 0;
++    let n = 0;
++    for (let y = 0; y < png.height; y++)
++        for (let x = 1; x < png.width; x++) {
++            const i = (y * png.width + x) * 4;
++            sum += Math.abs(l(i) - l(i - 4));
++            n++;
++        }
++    return Number((sum / n).toFixed(2));
++}
++
++/** The page under the plate, its content hidden: four 24 px strips (its left edge, its head,
++ *  its top-left corner and its centre), then the same with no blur anywhere. */
++async function underPlate(page: Page) {
++    await page.addStyleTag({ content: `${PLATE} * { visibility: hidden !important; }` });
++    await page.waitForTimeout(100);
++    const p = (await page.locator(PLATE).boundingBox())!;
++    const strip = (x: number, y: number) => ({ x: Math.round(x), y: Math.round(y), width: 24, height: 24 });
++    const strips = {
++        leftEdge: strip(p.x + 8, p.y + p.height / 2 - 12),
++        head: strip(p.x + p.width / 2 - 12, p.y + 8),
++        topLeft: strip(p.x + 8, p.y + 8),
++        centre: strip(p.x + p.width / 2 - 12, p.y + p.height / 2 - 12),
++    };
++    const read = async () =>
++        Object.fromEntries(
++            await Promise.all(Object.entries(strips).map(async ([k, c]) => [k, await sharpness(page, c)] as const)),
++        ) as Record<keyof typeof strips, number>;
++    const blurred = await read();
++    await page.addStyleTag({
++        content: `.glass-focus-veil { display: none !important; } ${PLATE} { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }`,
++    });
++    await page.waitForTimeout(100);
++    const bare = await read();
++    // The share of the bare page's sharpness that shows through, on the worst strip.
++    const worst = Math.max(...(Object.keys(strips) as (keyof typeof strips)[]).map((k) => blurred[k] / Math.max(bare[k], 1)));
++    return { blurred, bare, worst: Number(worst.toFixed(3)) };
++}
++
++describe("one blur under a modal dialog, and under the whole plate", () => {
++    for (const cell of CELLS)
++        for (const kind of ["dialog", "dialog-tall", "command", "dialog-origin", "sheet"] as const)
++            it(`${kind}, ${cellName(cell)}`, async () => {
++                const { context, page } = await openCell(browser, built, cell, kind);
++                try {
++                    await press(page, cell, '[data-testid="trigger"]');
++                    await page.waitForSelector(kind === "command" ? PLATE : SURFACE);
++                    await page.waitForTimeout(1200);
++                    const blurs = await liveBlurs(page);
++                    const reading: Record<string, unknown> = { blurs };
++                    if (kind !== "sheet") Object.assign(reading, await seat(page));
++                    if (kind === "dialog") {
++                        const box = (await page.locator(SURFACE).boundingBox())!;
++                        const clip = { x: Math.round(box.x + 24), y: Math.round(box.y - 80), width: Math.round(box.width - 48), height: 56 };
++                        reading.sharpAbove = await sharpness(page, clip);
++                        const half = (value: string) =>
++                            page.evaluate((v) => {
++                                const scrim = document.querySelector<HTMLElement>('[data-slot="modal-scrim"]')!;
++                                scrim.style.opacity = v;
++                                const veil = document.querySelector<HTMLElement>(".glass-focus-veil");
++                                if (veil && !scrim.contains(veil)) veil.style.opacity = v;
++                            }, value);
++                        await half("0.5");
++                        await page.waitForTimeout(100);
++                        reading.sharpAboveAtHalf = await sharpness(page, clip);
++                        await half("1");
++                        await page.$$eval(".glass-focus-veil", (els) => els.forEach((el) => ((el as HTMLElement).style.display = "none")));
++                        await page.waitForTimeout(100);
++                        reading.sharpAboveWithoutVeil = await sharpness(page, clip);
++                        await page.$$eval(".glass-focus-veil", (els) => els.forEach((el) => ((el as HTMLElement).style.display = "")));
++                    }
++                    const underRead = engineName === "chromium" && kind !== "sheet";
++                    if (underRead) {
++                        await wordLayer(page);
++                        await page.waitForTimeout(100);
++                        reading.under = await underPlate(page);
++                    }
++                    readings[`${kind} ${cellName(cell)}`] = reading;
++                    if (kind === "sheet") return;
++                    // The plate is covered: it keeps its own blur, or it lies inside the veil's core.
++                    expect(reading.own || (reading.outside as number) <= 1).toBe(true);
++                    if (kind === "dialog-origin") expect(reading.own).toBe(true);
++                    else expect(blurs).toEqual(["glass-focus-veil"]);
++                    if (underRead) expect((reading.under as { worst: number }).worst).toBeLessThanOrEqual(0.1);
++                } finally {
++                    await context.close();
++                }
++            }, 40_000);
++});

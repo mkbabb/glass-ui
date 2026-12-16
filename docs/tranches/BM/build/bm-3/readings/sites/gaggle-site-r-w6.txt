@@ -1,0 +1,49 @@
+# gaggle-site-r-w6: /Users/mkbabb/Programming/gaggle @ site-r-w6 3d65f12b (2026-12-14)
+## dashboard/package.json
+16:    "@mkbabb/glass-ui": "11.2.2",
+17:    "@mkbabb/keyframes.js": "6.5.0",
+18:    "@mkbabb/value.js": "4.3.0",
+## docs/site/tranches/S/analysis/R-W5-study/concept-canvas/proto/package.json
+15:    "@mkbabb/glass-ui": "11.1.0",
+16:    "@mkbabb/keyframes.js": "6.5.0",
+17:    "@mkbabb/value.js": "4.3.0",
+## docs/site/tranches/S/analysis/R-W5/study/concept-canvas/proto/package.json
+15:    "@mkbabb/glass-ui": "11.1.0",
+16:    "@mkbabb/keyframes.js": "6.5.0",
+17:    "@mkbabb/value.js": "4.3.0",
+## dashboard/package-lock.json
+    "node_modules/@mkbabb/glass-ui": {	      "version": "11.2.2",
+    "node_modules/@mkbabb/keyframes.js": {	      "version": "6.5.0",
+    "node_modules/@mkbabb/value.js": {	      "version": "4.3.0",
+## docs/site/tranches/S/analysis/R-W5-study/concept-canvas/proto/package-lock.json
+    "node_modules/@mkbabb/glass-ui": {	      "version": "11.1.0",
+    "node_modules/@mkbabb/keyframes.js": {	      "version": "6.5.0",
+    "node_modules/@mkbabb/value.js": {	      "version": "4.3.0",
+## docs/site/tranches/S/analysis/R-W5/study/concept-canvas/proto/package-lock.json
+    "node_modules/@mkbabb/glass-ui": {	      "version": "11.1.0",
+    "node_modules/@mkbabb/keyframes.js": {	      "version": "6.5.0",
+    "node_modules/@mkbabb/value.js": {	      "version": "4.3.0",
+## readers
+dashboard/proto/F2/style.css:196:        fill var(--spring-press-duration, 0.12s) var(--spring-press, ease-out);
+dashboard/proto/F3/style.css:115:    transition: height var(--spring-world-duration, 0.48s) var(--ease-standard);
+dashboard/proto/F4/motion.ts:29:        panel: read("--spring-panel", "--spring-panel-duration"),
+dashboard/proto/F4/motion.ts:30:        world: read("--spring-world", "--spring-world-duration"),
+dashboard/proto/F4/motion.ts:31:        present: read("--spring-present", "--spring-present-duration"),
+dashboard/proto/F4/motion.ts:32:        panelExit: read("--ease-standard", "--spring-panel-exit-duration"),
+dashboard/proto/F4/motion.ts:33:        presentExit: read("--ease-in", "--spring-present-exit-duration"),
+dashboard/proto/F4/style.css:105:    transition: opacity var(--spring-present-exit-duration) var(--ease-in);
+dashboard/proto/F4/style.css:227:        background-color var(--spring-press-duration) var(--spring-press);
+dashboard/proto/F4/style.css:342:        background-color var(--spring-press-duration) var(--spring-press);
+dashboard/proto/F4/style.css:395:    transition-duration: var(--spring-present-duration);
+dashboard/proto/F4/style.css:420:    transition: opacity var(--spring-present-exit-duration) var(--ease-in);
+dashboard/scripts/capture/timings-tsv.mjs:32:    if (/^(record|find|gloss)/.test(n)) return ["panels, sheets, popovers: --spring-panel (--duration-panel max)", 550, exit];
+dashboard/scripts/check/vendor.mjs:206:// `data-substrate-reveal-held` in its CSS, and its touch press hands a frame on with the browser's `MessageChannel` and
+dashboard/src/components/Mark.vue:38:        background-color var(--spring-present-duration, 0.2s) var(--spring-present, ease-out),
+dashboard/src/components/Mark.vue:39:        opacity var(--spring-present-duration, 0.2s);
+dashboard/src/components/SendTrack.vue:129:        opacity var(--spring-present-duration, 0.3s) var(--spring-present, ease-out),
+dashboard/src/components/SendTrack.vue:130:        scale var(--spring-present-duration, 0.3s) var(--spring-present, ease-out);
+## reduced motion: layered transition utilities and motion-reduce variants (counts per file)
+## transition utilities
+files 1 occurrences 2
+## motion-reduce
+files 3 occurrences 3

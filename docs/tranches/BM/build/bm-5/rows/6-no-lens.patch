@@ -1,0 +1,768 @@
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 64c4040..d8e75b1 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -40,7 +40,6 @@ import {
+     SliderTrack,
+     useForwardPropsEmits,
+ } from "reka-ui";
+-import { useDragVelocity } from "../../composables/dom/useDragVelocity";
+ import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
+ import { frameStep } from "../../composables/motion/spring/exitClock";
+ import { useOptionalDockContext } from "../dock/composables/dockContext";
+@@ -244,8 +243,8 @@ const stopped = new Set<number>();
+  *  `touchstart` reaches the hold, which would show the hand for a page gesture. */
+ let leftToPage = false;
+ /** A finger on the slider is on its dock. While a press is held, the slider keeps its
+- *  dock open with a posture hold, which does not show the hand: `data-held`, the veil
+- *  and the lens wait for the slide, so a swipe opens nothing. The posture hold is
++ *  dock open with a posture hold, which does not show the hand: `data-held` waits for
++ *  the slide, so a swipe shows no press. The posture hold is
+  *  given back when the press moves across or wanders, ends as a tap, or hands over
+  *  to the hand's hold as the slide starts. A second finger leaves both fingers to
+  *  the page, and the dock stays open under them until the last of them lifts. */
+@@ -673,7 +672,7 @@ const { isHeld } = useDockHold(getRootEl, {
+      `:hover`.
+    - Tab is the mark only when the last input before the focus was a key, or once a step
+      key is pressed. */
+-const expandOn = computed(() => props.expand && !props.loupe);
++const expandOn = computed(() => props.expand);
+ const hovered = ref(false);
+ const focusKey = ref(false);
+ const fingerDown = ref(false);
+@@ -1222,86 +1221,7 @@ function onPointerDown(event: PointerEvent): void {
+     );
+ }
+ 
+-const loupeRef = useTemplateRef<HTMLElement>("loupeRef");
+-
+-/* The velocity bridge. The loupe reads its registered velocity term `--flex-vel` to
+-   back off during a fast throw. It writes on the resolved host during the drag window
+-   only, and its rAF tears down on release. The loupe is mirrored because it is
+-   teleported out of the host's inheritance. */
+ const motionAxis = useMotionAxis(() => props.motion);
+-useDragVelocity({
+-    host: () => (motionAxis.armed.value ? getRootEl() : null),
+-    mirror: () => loupeRef.value,
+-    axis: () => (props.orientation === "vertical" ? "y" : "x"),
+-});
+-
+-// ── The FOCUS VEIL mount (glass/focus-veil.css) ──────────────────────────────────
+-// With `loupe` set, while this slider is held the world behind it frosts and the
+-// slider stays crisp. Without it nothing outside the control changes on a grasp. The
+-// centre is VIEWPORT-space, so it is written whenever the control moves against the
+-// viewport — never per frame. A slider does not move under its OWN drag, so the drag
+-// loop stays layout-read-free; a PAGE SCROLL during a live hold does move it, and a
+-// centre taken once would leave the pool burning a hole where the control no longer
+-// is. The re-take rides a capture-phase `scroll` listener on `window` — `scroll` does
+-// not bubble from a scroller, capture still reaches it, so one listener covers every
+-// scroller.
+-//
+-// The veil and the lens open with the hold and stay through their own release fades,
+-// closing when those end (at once where motion is reduced and no fade runs). NOT ON
+-// THE SPECTRUM VARIANT: that recipe de-glasses its range on purpose, and its held read
+-// is its thumb halo.
+-const focusVeilRef = useTemplateRef<HTMLElement>("focusVeilRef");
+-const veiled = ref(false);
+-watch(isHeld, async (held) => {
+-    if (held) {
+-        if (props.loupe && v.value !== "spectrum") veiled.value = true;
+-        return;
+-    }
+-    if (!veiled.value) return;
+-    await nextTick();
+-    const fades = [focusVeilRef.value, loupeRef.value].flatMap(
+-        (el) => el?.getAnimations?.() ?? [],
+-    );
+-    await Promise.allSettled(fades.map((fade) => fade.finished));
+-    if (!isHeld.value) veiled.value = false;
+-});
+-
+-function writeVeilCentre(): void {
+-    const host = getRootEl();
+-    const veil = focusVeilRef.value;
+-    if (!host || !veil) return;
+-    const rect = host.getBoundingClientRect();
+-    veil.style.setProperty(
+-        "--veil-x",
+-        `${((rect.left + rect.width / 2) / window.innerWidth) * 100}%`,
+-    );
+-    veil.style.setProperty(
+-        "--veil-y",
+-        `${((rect.top + rect.height / 2) / window.innerHeight) * 100}%`,
+-    );
+-    veil.style.setProperty("--glass-focus-veil-core-x", `${rect.width / 2}px`);
+-    veil.style.setProperty("--glass-focus-veil-core-y", `${rect.height / 2}px`);
+-}
+-
+-// ── The LOUPE (slider/styles.css) ────────────────────────────────────────────────
+-// The lens organ over the scrub site. Its geometry is measured ONCE per grasp — the
+-// track's own box and the viewport point it hangs from — and the per-value write is
+-// two custom properties, no layout read. `--loupe-x` is the value point in TRACK
+-// coordinates, the thumb's centre on the lane (`d/2 + p·(track − d)`, styles.css THE
+-// LANE), and the lens fill ends at the thumb's trailing edge, as the real fill does
+-// (at `p·track` both would sit off the thumb): the clone is laid out at 3× and
+-// transformed down by k/3, so
+-// `LENS/2 − k·x` puts that point dead centre at every k (the two scales cancel).
+-// Horizontal only: a vertical scrubber's finger does not occlude its own value point.
+-// THE ONE PREDICATE. It opens only when the host sets `loupe`. Scrubber-only comes
+-// free, because `veiled` opens only for the scrubber, so the spectrum is excluded there
+-// and nowhere else; horizontal-only is the stated occlusion rule. Nothing downstream
+-// re-tests either.
+-const loupeTrackW = ref(0);
+-let loupeThumbD = 0;
+-const loupeShown = computed(
+-    () => veiled.value && props.orientation !== "vertical",
+-);
+ 
+ /** A value's place between min and max, from 0 to 1. */
+ function fractionOf(value: number): number {
+@@ -1311,87 +1231,13 @@ function fractionOf(value: number): number {
+     return Math.min(1, Math.max(0, (value - min) / (max - min)));
+ }
+ 
+-function valueFraction(): number {
+-    const values = own.value;
+-    return fractionOf(values[values.length - 1] ?? props.min ?? 0);
+-}
+-
+-function writeLoupeGeometry(): void {
+-    const host = getRootEl();
+-    const lens = loupeRef.value;
+-    if (!host || !lens) return;
+-    const track = host.querySelector<HTMLElement>(".slider-track");
+-    if (!track) return;
+-    const rect = track.getBoundingClientRect();
+-    // The thumb's layout diameter: `offsetWidth`, so the held press scale never reaches it.
+-    loupeThumbD = host.querySelector<HTMLElement>(".slider-thumb")?.offsetWidth ?? 0;
+-    loupeTrackW.value = rect.width;
+-    lens.style.setProperty("--loupe-track-w", `${rect.width}px`);
+-    lens.style.setProperty("--loupe-left", `${rect.left + rect.width / 2}px`);
+-    lens.style.setProperty("--loupe-top", `${rect.top}px`);
+-}
+-
+-function writeLoupeValue(): void {
+-    const lens = loupeRef.value;
+-    if (!lens || !loupeTrackW.value) return;
+-    const d = loupeThumbD;
+-    const x = d / 2 + valueFraction() * (loupeTrackW.value - d);
+-    lens.style.setProperty("--loupe-x", `${x}px`);
+-    lens.style.setProperty("--loupe-fill-w", `${(x + d / 2) * 3}px`);
+-}
+-
+-function trackViewport(on: boolean): void {
+-    if (typeof window === "undefined") return;
+-    // Remove-then-add is idempotent: a re-grab mid-release must not leave two.
+-    window.removeEventListener("scroll", onViewportMove, true);
+-    if (on)
+-        window.addEventListener("scroll", onViewportMove, {
+-            passive: true,
+-            capture: true,
+-        });
+-}
+-
+-function onViewportMove(): void {
+-    writeVeilCentre();
+-    writeLoupeGeometry();
+-}
+-
+-watch(veiled, async (open) => {
+-    if (!open) {
+-        trackViewport(false);
+-        return;
+-    }
+-    await nextTick();
+-    writeVeilCentre();
+-    writeLoupeGeometry();
+-    writeLoupeValue();
+-    trackViewport(true);
+-});
+-watch(
+-    own,
+-    () => {
+-        if (veiled.value) writeLoupeValue();
+-    },
+-    { deep: true },
+-);
+-onBeforeUnmount(() => trackViewport(false));
+-
+-// The ENGAGED RAISE, inline. The veil is a `<body>` child, so the crisp control has to
+-// clear it in the ROOT stacking context: the root takes `--z-overlay` for exactly as
+-// long as the plate is mounted, one rung over the plate's own
+-// `calc(var(--z-overlay) - 1)`. It is INLINE and not a `[data-focus-veil]` rule
+-// because a scoped attribute selector ties on specificity with any single-class
+-// descendant rule a host writes over its own children, and source order then decides
+-// the raise away silently. Inline has no tie to lose.
+ const hostStyle = computed<Record<string, string>>(() => {
+     const values = own.value;
+-    const style: Record<string, string> = {
++    return {
+         ...(motionAxis.hostStyle.value ?? {}),
+         "--slider-p": String(fractionOf(values[values.length - 1] ?? props.min ?? 0)),
+         "--slider-p0": String(values.length > 1 ? fractionOf(values[0] ?? 0) : 0),
+     };
+-    if (veiled.value) style.zIndex = "var(--z-overlay)";
+-    return style;
+ });
+ 
+ /* A STEP TRAVELS (styles.css). A key step, and a press on the track away from a thumb,
+@@ -1539,7 +1385,6 @@ try {
+         :data-invalid="props.invalid || undefined"
+         :data-held="isHeld || undefined"
+         :data-inverted="props.inverted || undefined"
+-        :data-focus-veil="veiled || undefined"
+         :data-motion="motionAxis.dataMotion.value"
+         :data-touch="touched || undefined"
+         :style="hostStyle"
+@@ -1555,45 +1400,6 @@ try {
+         @focusin="onFocusIn"
+         @keydown.capture="onKeyDownCapture"
+     >
+-        <!--
+-            The focus veil — the world's half of the grasp, TELEPORTED to `<body>`.
+-            `position: fixed` resolves against the viewport only while no ancestor
+-            carries `backdrop-filter`/`transform`/`filter`/`contain: paint`, and a
+-            slider's ordinary home is a glass plate that carries exactly those — left
+-            nested, the plate collapses to that ancestor's box and frosts the slider's
+-            own siblings instead of the world.
+-        -->
+-        <Teleport to="body">
+-            <span
+-                v-if="veiled"
+-                ref="focusVeilRef"
+-                class="glass-focus-veil"
+-                :data-engaged="isHeld || undefined"
+-                aria-hidden="true"
+-            />
+-        </Teleport>
+-        <!--
+-            The loupe, teleported for the same reason and clipped by its own housing so
+-            the lens sits outside every glass stack. The clone is a SECOND RENDER of the
+-            track at `--s: 3`, laid out once; only its transform moves per value.
+-            Mounted only with `loupe` set, and SCRUBBER-ONLY: `loupeShown` reads `veiled`,
+-            which opens only for the scrubber, so a variant hook here would be a branch
+-            that never takes. The one place that decides is `loupeShown`.
+-        -->
+-        <Teleport to="body">
+-            <span
+-                v-if="loupeShown"
+-                ref="loupeRef"
+-                class="glass-loupe glass-plate"
+-                :data-engaged="isHeld || undefined"
+-                aria-hidden="true"
+-            >
+-                <span class="glass-loupe-clone">
+-                    <span class="glass-loupe-fill"></span>
+-                </span>
+-                <span class="glass-loupe-mark"></span>
+-            </span>
+-        </Teleport>
+         <!-- The two ends' names, referenced by each thumb's `aria-labelledby` after the
+              group's own label (hidden nodes still name: accname computes from the text of
+              a referenced node whether or not it renders). -->
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index bd95c98..c920456 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -1,7 +1,7 @@
+ /* slider/styles.css — THE ONE SLIDER LANE.
+  *
+- * The scrubber's geometry, its affordance and the loupe. The SFC ships no <style>
+- * block: one file authors every slider pixel.
++ * The scrubber's geometry, its affordance and its expanded view. The SFC ships no
++ * <style> block: one file authors every slider pixel.
+  *
+  * UNLAYERED ON PURPOSE. `track-well.css` is an `@layer components` register this
+  * recipe composes; an unlayered rule outranks a layered one whatever the specificity,
+@@ -230,9 +230,8 @@
+    `--accent-color` (the colour native controls take), at full strength in both themes,
+    painted flat: no rim, no blur, no shadow. `--slider-range-bg` still wins, so a fill
+    that takes its subject's colour keeps it. `--slider-fill` is the one name the fill,
+-   its press plate and the loupe's fill read. */
+-.glass-slider,
+-.glass-loupe {
++   and its press plate read. */
++.glass-slider {
+     --slider-fill-ink: var(--accent-color);
+     --slider-fill: var(--slider-range-bg, var(--slider-fill-ink));
+ }
+@@ -969,150 +968,14 @@
+     .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
+         outline: var(--focus-ring-width) solid Highlight;
+     }
+-    .glass-loupe {
+-        background: Canvas;
+-        border: 1px solid CanvasText;
+-    }
+     .slider-body:popover-open > :is(.slider-shell, .slider-readout) {
+         background: Canvas;
+         border: 1px solid CanvasText;
+     }
+ }
+ 
+-/* ════════════════════════════════════════════════════════════════════════
+-   THE LOUPE — the lens organ over the scrub site.
+-
+-   While the hand is on the control the value point is under the finger, which is
+-   exactly where it cannot be read. The loupe raises a magnified window of the track
+-   ABOVE the finger and keeps the point under it CENTRED.
+-
+-   THE CONSTRUCTION, and why each piece is the shape it is:
+-   · The lens content is laid out ONCE at `--s: 3` and transformed DOWN by `k / 3`.
+-     `k` never reaches 3, so the matrix is always a downscale — text and gradients
+-     resolve from a larger box instead of being interpolated up out of a smaller one,
+-     and no layout re-scale happens per frame.
+-   · REGISTRATION IS EXACT BY CONSTRUCTION, not by tuning. A content point at `x` in
+-     track coordinates sits at `3x` in the clone; the matrix takes it to `k·x`; the
+-     translate is `LENS/2 − k·x`. The two cancel and the point lands dead centre at
+-     every `k`.
+-   · `k` runs INVERSE to speed — magnified at rest where the precision read is wanted,
+-     backing off during a fast throw where it would only smear. It reads `--flex-vel`,
+-     the ONE registered velocity term (`writeVelocityWeight`), never a second pole.
+-   · The clone carries NO material rung: content is never frosted. The housing is the
+-     only glass, and it clips its content, so the lens sits outside every glass stack.
+-   ════════════════════════════════════════════════════════════════════════ */
+-
+-.glass-loupe {
+-    /* The k-band. K_MAX at rest, K_MIN at speed, both below the 3× layout scale. */
+-    --loupe-k-max: 2.6;
+-    --loupe-k-min: 1.15;
+-    --loupe-k: calc(
+-        var(--loupe-k-max) - (var(--loupe-k-max) - var(--loupe-k-min)) *
+-            var(--flex-vel, 0)
+-    );
+-    /* THE INHERITING MIRROR OF THE ONE TERM, and why it has to exist. `--flex-vel` is
+-       `@property`-registered `inherits: false` (property-regs.css §18) — load-bearing,
+-       because a per-frame write must invalidate ONE element and never a subtree. The
+-       velocity writer therefore reaches the LENS and nothing under it, so a descendant
+-       that writes `var(--flex-vel)` reads the registered INITIAL VALUE 0, not the live
+-       term, and not even its own fallback. `--loupe-k` above is safe by construction —
+-       an unregistered custom property substitutes its `var()`s on the element that
+-       DECLARES it, so the lens's live value is baked in before the clone inherits it —
+-       and this is that same substitution, published under a name, for the one channel
+-       the clone reads directly. Never a second velocity pole; the same measurement,
+-       carried one level down. */
+-    --loupe-vel: var(--flex-vel, 0);
+-    --loupe-span: calc(var(--slider-track-height, 1.25rem) * 6);
+-    position: fixed;
+-    z-index: calc(var(--z-overlay) - 1);
+-    inline-size: var(--loupe-span);
+-    block-size: calc(var(--slider-track-height, 1.25rem) * var(--loupe-k-max));
+-    inset-block-start: var(--loupe-top, 0);
+-    inset-inline-start: var(--loupe-left, 0);
+-    /* The raise: a `present` spring from a 0.13 seed anchored on the well's centre. The
+-       seed is a RATIFIED CONSTANT, written as one — nothing declares `--loupe-scale`
+-       anywhere, and this file's own opening law is that a knob whose only declaration is
+-       a fallback is a literal wearing a token's name. */
+-    translate: -50% -100%;
+-    scale: 0.13;
+-    transform-origin: 50% 100%;
+-    transition:
+-        scale var(--spring-present-duration) var(--spring-present),
+-        opacity calc(var(--duration-fast) * var(--motion-tempo)) var(--ease-standard);
+-    opacity: 0;
+-    overflow: hidden;
+-    border-radius: var(--radius-pill);
+-    pointer-events: none;
+-    /* The HOUSING is the only material here, and it is the ONE plate recipe composed
+-       at the element (`glass-plate`, on the template) — this rule authors geometry
+-       only. The rim reads the lens curvature; the fringe is its dispersion edge. */
+-    box-shadow:
+-        var(--glass-material-rim),
+-        var(--glass-under-shadow-quiet);
+-}
+-
+-.glass-loupe[data-engaged] {
+-    scale: 1;
+-    opacity: 1;
+-}
+-
+-/* The exit is the entry's own shorter rung — the library's ratified exit clock, not a
+-   second literal. */
+-.glass-loupe:not([data-engaged]) {
+-    transition:
+-        scale var(--spring-present-exit-duration) var(--ease-standard),
+-        opacity var(--spring-present-exit-duration) var(--ease-standard);
+-}
+-
+-.glass-loupe-clone {
+-    --s: 3;
+-    position: absolute;
+-    inset-block-start: 50%;
+-    inset-inline-start: 0;
+-    inline-size: calc(var(--loupe-track-w, 0px) * var(--s));
+-    block-size: calc(var(--slider-track-height, 1.25rem) * var(--s));
+-    border-radius: calc(var(--radius-pill) * var(--s));
+-    overflow: hidden;
+-    background: var(--glass-slider-track-background, var(--slider-track-ink));
+-    transform: translate(
+-            calc(var(--loupe-span) / 2 - var(--loupe-k) * var(--loupe-x, 0px)),
+-            -50%
+-        )
+-        scale(calc(var(--loupe-k) / var(--s)));
+-    transform-origin: 0 50%;
+-    /* The focus PULL: the lens resolves blur → sharp as the hand settles, coupled to
+-       the same velocity term the magnification reads — through the lens's inheriting
+-       mirror, because the registered term itself does not cross into this element. */
+-    filter: blur(calc(var(--loupe-vel, 0) * 0.75px));
+-    transition: filter var(--duration-normal) var(--ease-standard);
+-}
+-
+-/* THE LOUPE IS SCRUBBER-ONLY, and the code says so in ONE place: it mounts off
+-   `veiled`, which opens only for the scrubber, so the spectrum never raises a lens and
+-   this sheet carries no spectrum arm for it. */
+-
+-.glass-loupe-fill {
+-    position: absolute;
+-    inset-block: 0;
+-    inset-inline-start: 0;
+-    inline-size: var(--loupe-fill-w, 0px);
+-    background: var(--slider-fill);
+-}
+-
+-/* The value mark is PURE SIGNAL — full-strength ink on the housing's own axis, never
+-   clipped by its housing. */
+-.glass-loupe-mark {
+-    position: absolute;
+-    inset-block: 0;
+-    inset-inline-start: 50%;
+-    inline-size: 2px;
+-    translate: -50% 0;
+-    background: var(--foreground);
+-    opacity: 0.24;
+-}
+-
+ /* Under reduced motion the slider is still: every part changes on a zero clock, so the
+-   press, the release's follow-through and the loupe land at once. Glass's reduced-motion
++   press and the release's follow-through land at once. Glass's reduced-motion
+    fallback (`utilities/a11y-overrides.css`) is a layered rule, and this sheet is
+    unlayered, so it cannot reach the transitions above; each rule that sets one is named
+    again here, after it and at its own specificity. */
+@@ -1122,10 +985,7 @@
+     .slider-thumb,
+     .slider-lane,
+     .glass-slider:not([data-variant="spectrum"]) .slider-range,
+-    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-knob)::before,
+-    .glass-loupe,
+-    .glass-loupe:not([data-engaged]),
+-    .glass-loupe-clone {
++    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-knob)::before {
+         transition-duration: 0s;
+     }
+     /* A ring's ink still fades: it moves nothing. */
+@@ -1133,7 +993,4 @@
+     .slider-thumb {
+         transition: outline-color var(--duration-instant) var(--ease-standard);
+     }
+-    .glass-loupe-clone {
+-        filter: none;
+-    }
+ }
+diff --git a/src/components/slider/types.ts b/src/components/slider/types.ts
+index 9a98096..df5bb99 100644
+--- a/src/components/slider/types.ts
++++ b/src/components/slider/types.ts
+@@ -42,14 +42,12 @@ export interface SliderProps extends FormFieldProps {
+     /**
+      * While the slider is in use (a press, Tab, a resting mouse), its track floats above
+      * the page and its ground grows out of the band round the fill, and the grown ground
+-     * takes the drag. On by default; `false` keeps the slider at its resting size. Off
+-     * when `loupe` is set.
++     * takes the drag. On by default; `false` keeps the slider at its resting size.
+      */
+     expand?: boolean;
+     /**
+-     * Raise the magnifying lens over a horizontal scrubber while it is held, and frost
+-     * the page around the held control. Off by default: without it a grasp changes
+-     * nothing outside the control.
++     * @deprecated Does nothing: the lens and the frost around a held slider are gone,
++     * and the expanded view (`expand`) is the held view. The name leaves in 12.0.0.
+      */
+     loupe?: boolean;
+ }
+diff --git a/src/styles/index.css b/src/styles/index.css
+index 4a3e2e9..175ffdd 100644
+--- a/src/styles/index.css
++++ b/src/styles/index.css
+@@ -189,9 +189,9 @@
+  *                             proportion, ✕ and rebuff, every space value a named rung
+  *                             so tokens/sizing.css §1.1 transposes the whole plate.
+  *  17c. components/slider/styles.css — THE ONE SLIDER LANE: the scrubber's size axis,
+- *                             coarse floor, approach affordance, weight-train and the
+- *                             loupe. UNLAYERED, so it outranks the `@layer components`
+- *                             track-well and liquid-fill registers it composes.
++ *                             coarse floor, approach affordance and expanded view.
++ *                             UNLAYERED, so it outranks the `@layer components`
++ *                             track-well register it composes.
+  *
+  *  18. accessibility.css     — terminal reduced-transparency/contrast/motion,
+  *                              forced-colors, and coarse-input adaptations.
+@@ -257,9 +257,9 @@
+ @import "../components/sheet/styles.css";
+ /* THE ONE DIALOG LANE — the centred plate's room, proportion, ✕ and rebuff. */
+ @import "../components/dialog/styles.css";
+-/* THE ONE SLIDER LANE — the scrubber's geometry, affordance, weight-train and loupe.
+-   UNLAYERED on purpose: it composes the `@layer components` well and fill registers
+-   and must outrank them without an `!important`. */
++/* THE ONE SLIDER LANE — the scrubber's geometry, affordance and expanded view.
++   UNLAYERED on purpose: it composes the `@layer components` well register and must
++   outrank it without an `!important`. */
+ @import "../components/slider/styles.css";
+ /* The thin, radius-following masked scroll-progress band. */
+ @import "../components/scroll-progress-rim/styles.css";
+diff --git a/tests/components/ui/slider/Slider.loupe.test.ts b/tests/components/ui/slider/Slider.loupe.test.ts
+index 698a132..bdcf53e 100644
+--- a/tests/components/ui/slider/Slider.loupe.test.ts
++++ b/tests/components/ui/slider/Slider.loupe.test.ts
+@@ -1,7 +1,7 @@
+ /**
+- * `loupe` gates the held lens and the frost around the held control. A default Slider
+- * mounts neither on a grasp and keeps its own stacking; with `loupe` set a horizontal
+- * scrubber mounts both, and a vertical one mounts the frost alone.
++ * A held Slider mounts no lens and no frost, with or without `loupe`, and is never
++ * raised over the page by an inline z-index. `loupe` does nothing: the expanded view is
++ * the held view, and its body floats in the top layer.
+  */
+ import { mount } from "@vue/test-utils";
+ import { nextTick } from "vue";
+@@ -28,43 +28,22 @@ afterEach(() => {
+     document.body.innerHTML = "";
+ });
+ 
+-describe("Slider · loupe", () => {
+-    it("a default Slider mounts no lens and no frost on a grasp, and is not raised", async () => {
+-        const { wrapper, root } = await grasp({});
+-        expect(root.getAttribute("data-held")).toBe("true");
+-        expect(count(".glass-loupe")).toBe(0);
+-        expect(count(".glass-focus-veil")).toBe(0);
+-        expect(root.hasAttribute("data-focus-veil")).toBe(false);
+-        expect(root.style.zIndex).toBe("");
+-        expect(root.hasAttribute("loupe")).toBe(false);
+-        wrapper.unmount();
+-    });
+-
+-    it("with loupe a horizontal scrubber mounts the lens and the frost on a grasp", async () => {
+-        const { wrapper, root } = await grasp({ loupe: true });
+-        expect(count(".glass-loupe")).toBe(1);
+-        expect(count(".glass-focus-veil")).toBe(1);
+-        expect(root.getAttribute("data-focus-veil")).toBe("true");
+-        expect(root.style.zIndex).toBe("var(--z-overlay)");
+-        wrapper.unmount();
+-        expect(count(".glass-loupe")).toBe(0);
+-    });
+-
+-    it("closes the lens and the frost once the hold ends and their fades are done", async () => {
+-        const { wrapper } = await grasp({ loupe: true });
+-        expect(count(".glass-focus-veil")).toBe(1);
+-        window.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 1 }));
+-        for (let i = 0; i < 4; i++) await nextTick();
+-        await new Promise((r) => setTimeout(r, 0));
+-        expect(count(".glass-loupe")).toBe(0);
+-        expect(count(".glass-focus-veil")).toBe(0);
+-        wrapper.unmount();
+-    });
+-
+-    it("with loupe a vertical scrubber mounts the frost and no lens", async () => {
+-        const { wrapper } = await grasp({ loupe: true, orientation: "vertical" });
+-        expect(count(".glass-loupe")).toBe(0);
+-        expect(count(".glass-focus-veil")).toBe(1);
+-        wrapper.unmount();
+-    });
++describe("Slider · no lens", () => {
++    for (const [name, props] of [
++        ["by default", {}],
++        ["with loupe", { loupe: true }],
++        ["with loupe, vertical", { loupe: true, orientation: "vertical" }],
++    ] as const) {
++        it(`${name}: a grasp mounts no lens and no frost, and the root is not raised`, async () => {
++            const { wrapper, root } = await grasp(props);
++            expect(root.getAttribute("data-held")).toBe("true");
++            expect(count(".glass-loupe")).toBe(0);
++            expect(count(".glass-focus-veil")).toBe(0);
++            expect(root.hasAttribute("data-focus-veil")).toBe(false);
++            expect(root.style.zIndex).toBe("");
++            expect(root.hasAttribute("loupe")).toBe(false);
++            expect(root.hasAttribute("data-expand")).toBe(true);
++            wrapper.unmount();
++        });
++    }
+ });
+diff --git a/tests/components/ui/slider/expand.test.ts b/tests/components/ui/slider/expand.test.ts
+index 175c241..630292f 100644
+--- a/tests/components/ui/slider/expand.test.ts
++++ b/tests/components/ui/slider/expand.test.ts
+@@ -1,8 +1,8 @@
+ // The expanded view is on by default. Its body (the track and the thumbs) is a manual
+ // popover, so while the slider is in use it floats in the top layer over the root's box,
+ // and the shell, the track's ground, grows round the band there. `expand` false keeps the
+-// slider at rest with neither, and so does `loupe`, whose lens is the held view a site
+-// asked for. The root's box is the root's in every case.
++// slider at rest with neither; `loupe` changes nothing. The root's box is the root's in
++// every case.
+ import { readFileSync } from "node:fs";
+ import { mount } from "@vue/test-utils";
+ import { nextTick } from "vue";
+@@ -19,7 +19,7 @@ describe("the expanded view", () => {
+     const cases: [string, Record<string, unknown>, boolean][] = [
+         ["by default", {}, true],
+         ["with expand false", { expand: false }, false],
+-        ["with the loupe", { loupe: true }, false],
++        ["with the loupe", { loupe: true }, true],
+     ];
+ 
+     for (const [name, props, on] of cases) {
+diff --git a/tests/styles/focus-veil.test.ts b/tests/styles/focus-veil.test.ts
+index 6350cd0..d5b3950 100644
+--- a/tests/styles/focus-veil.test.ts
++++ b/tests/styles/focus-veil.test.ts
+@@ -14,9 +14,8 @@
+ // WHAT THE APPLIED ARM CAN AND CANNOT SEE. Its source scan reads the class STRING out of
+ // each consumer, so it proves composition-in-source and nothing more: a consumer that
+ // keeps the class on an element it never renders (`v-if="false"`) still reads as composed.
+-// The render-level detectors are named, not restated here — the Slider's own mounted arm
+-// below (which mounts, grasps, and requires the plate in the document), and, for the
+-// Dialog, `tests/components/dialog/ModalOverlay.test.ts`, whose three veil clauses mount
++// The render-level detector is named, not restated here: for the Dialog,
++// `tests/components/dialog/ModalOverlay.test.ts`, whose three veil clauses mount
+ // the scrim and require the class present for the centred plate and ABSENT by default
+ // (`tests/components/sheet/sheet-graded-edge.test.ts` holds the side-sheet half — the
+ // veil's core is fixed at the viewport centre, so it is a geometry the caller selects,
+@@ -41,12 +40,8 @@
+ 
+ import { existsSync, readFileSync } from "node:fs";
+ import { join } from "node:path";
+-import { mount } from "@vue/test-utils";
+-import { nextTick } from "vue";
+ import { describe, expect, it } from "vitest";
+ 
+-import { Slider } from "@glass/components/slider";
+-
+ const read = (rel: string): string => readFileSync(join(process.cwd(), rel), "utf8");
+ const stripComments = (css: string): string => css.replace(/\/\*[\s\S]*?\*\//g, "");
+ 
+@@ -64,16 +59,13 @@ const darkArm = stripComments(read("src/styles/tokens/dark-arm.css"));
+ const propertyRegs = stripComments(read("src/styles/tokens/property-regs.css"));
+ const glassCascade = stripComments(read("src/styles/glass.css"));
+ 
+-// The named consumers landing in THIS cut. §5 names four; the other two are owned by
+-// other rows' files (popover/menu → #89 W-OVERLAY, select/combobox → #81 W-PICKER,
+-// dock → #47 GF-DOCK), and one owner per file per cut is the standing law. §5's own
+-// floor is "≥2 required", which these two meet.
++// The named consumer. The modal scrim is the one composer left: the held Slider stopped
++// mounting the veil when its expanded view became the held view, so the register's
++// second composer, or its removal, is the veil register's own question.
+ const consumers: readonly [string, string][] = [
+-    // W-DIALOG made this one UNCONDITIONAL: the opt-in knob that used to gate it is
+-    // deleted, and a centred modal IS the definitional focus event — it sits at the
+-    // veil's own 50% rest, so the overlay composes the class and writes no centre.
++    // A centred modal IS the definitional focus event: it sits at the veil's own 50%
++    // rest, so the overlay composes the class and writes no centre.
+     ["src/components/dialog/ModalOverlay.vue", "the modal scrim's focus veil"],
+-    ["src/components/slider/Slider.vue", "the engaged Slider (F49/F50)"],
+ ];
+ 
+ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the focus-veil primitive exists", () => {
+@@ -185,11 +177,8 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — applied at its named consumers",
+         expect(read(path)).toContain("glass-focus-veil");
+     });
+ 
+-    it("the shared class has at least the two composers §5 requires", () => {
+-        const composers = consumers.filter(([path]) =>
+-            read(path).includes("glass-focus-veil"),
+-        );
+-        expect(composers.length).toBeGreaterThanOrEqual(2);
++    it("the held Slider no longer composes the veil", () => {
++        expect(read("src/components/slider/Slider.vue")).not.toContain("glass-focus-veil");
+     });
+ 
+     it("the Dialog BINDS the shared class instead of re-spelling the recipe", () => {
+@@ -207,89 +196,6 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — applied at its named consumers",
+         expect(overlay).not.toContain("--glass-halo-");
+         expect(overlay).not.toContain("mask-composite");
+     });
+-
+-    // THE RENDER-LEVEL DETECTOR. It mounts a real Slider, grasps it, and reads the
+-    // DOM — so it reds on a dead binding (a `v-if` that never opens), on a veil left
+-    // nested in the host's own subtree (where a `backdrop-filter` ancestor would
+-    // collapse the fixed plate to that ancestor's box), and on a raise that a host
+-    // rule can tie away. A source scan can see none of the three.
+-    it("the engaged Slider mounts the plate to <body> and clears it inline", async () => {
+-        const wrapper = mount(Slider, {
+-            props: { modelValue: [40], loupe: true, "aria-label": "Grasp" },
+-            attachTo: document.body,
+-            global: { stubs: { teleport: false } },
+-        });
+-        const root = wrapper.element as HTMLElement;
+-
+-        // At rest: no full-viewport backdrop sample anywhere, no raise on the host.
+-        expect(document.querySelectorAll(".glass-focus-veil")).toHaveLength(0);
+-        expect(root.style.zIndex).toBe("");
+-
+-        root.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+-        await nextTick();
+-        await nextTick();
+-
+-        const veil = document.querySelector<HTMLElement>(".glass-focus-veil");
+-        expect(veil, "the engaged Slider renders no focus veil").not.toBeNull();
+-        // PORTALLED, not nested — the plate is a body child and NOT inside the host.
+-        expect(veil!.parentElement).toBe(document.body);
+-        expect(root.contains(veil!)).toBe(false);
+-        expect(veil!.getAttribute("data-engaged")).toBe("true");
+-        // The centre is written from the host's own rect on the mount tick.
+-        expect(veil!.style.getPropertyValue("--veil-x")).not.toBe("");
+-        expect(veil!.style.getPropertyValue("--veil-y")).not.toBe("");
+-        // The raise is INLINE, so no host rule can tie it out of effect.
+-        expect(root.style.zIndex).toBe("var(--z-overlay)");
+-        expect(root.getAttribute("data-focus-veil")).toBe("true");
+-
+-        wrapper.unmount();
+-        expect(document.querySelectorAll(".glass-focus-veil")).toHaveLength(0);
+-    });
+-
+-    it("re-takes the centre when the page scrolls under a live grasp", async () => {
+-        const wrapper = mount(Slider, {
+-            props: { modelValue: [40], loupe: true, "aria-label": "Grasp" },
+-            attachTo: document.body,
+-            global: { stubs: { teleport: false } },
+-        });
+-        const root = wrapper.element as HTMLElement;
+-        // The rect is viewport-space, and the test environment paints nothing, so the
+-        // host's own rect is the thing to drive: the control holds still on the page
+-        // while the page moves under it.
+-        let top = 200;
+-        root.getBoundingClientRect = (() => ({
+-            x: 100,
+-            y: top,
+-            left: 100,
+-            top,
+-            right: 300,
+-            bottom: top + 20,
+-            width: 200,
+-            height: 20,
+-            toJSON: () => ({}),
+-        })) as HTMLElement["getBoundingClientRect"];
+-
+-        root.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+-        await nextTick();
+-        await nextTick();
+-
+-        const veil = document.querySelector<HTMLElement>(".glass-focus-veil")!;
+-        const atGrasp = veil.style.getPropertyValue("--veil-y");
+-        expect(atGrasp).not.toBe("");
+-
+-        top = -184;
+-        window.dispatchEvent(new Event("scroll"));
+-        expect(
+-            veil.style.getPropertyValue("--veil-y"),
+-            "the pool stranded at the grasp position after a scroll",
+-        ).not.toBe(atGrasp);
+-
+-        // The listener lives exactly as long as the grasp — nothing left on `window`.
+-        wrapper.unmount();
+-        top = 900;
+-        window.dispatchEvent(new Event("scroll"));
+-        expect(document.querySelectorAll(".glass-focus-veil")).toHaveLength(0);
+-    });
+ });
+ 
+ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — mutation bites", () => {

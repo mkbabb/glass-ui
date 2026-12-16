@@ -1,0 +1,188 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-6/trees/critic
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/critic2.browser.test.ts (48 tests | 15 failed) 200449ms
+     × chromium light 1440 reduce 1586ms
+     × chromium light 390 reduce 1553ms
+     × dialog-origin, chromium light 1440 no-preference 2224ms
+     × dialog-origin, chromium light 390 no-preference 2227ms
+     × dialog-origin, chromium dark 1440 no-preference 2207ms
+     × dialog-origin, chromium dark 390 no-preference 2226ms
+     × popover-top, chromium light 1440 no-preference 1511ms
+     × popover-left, chromium light 1440 no-preference 1521ms
+     × popover-right, chromium light 1440 no-preference 1536ms
+     × chromium light 1440 no-preference 375ms
+     × chromium dark 1440 no-preference 356ms
+     × expandable-flow, chromium light 390 no-preference 30003ms
+     × expandable-origin-flow, chromium light 390 no-preference 30002ms
+     × expandable-flow, chromium light 390 reduce 30003ms
+     × expandable-origin-flow, chromium light 390 reduce 30003ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/critic2.browser.test.ts > C: a Dialog with an origin under Reduce Motion (it fades in place, inside the veil) > chromium light 1440 reduce
+ FAIL  tests/components/presentations/critic2.browser.test.ts > C: a Dialog with an origin under Reduce Motion (it fades in place, inside the veil) > chromium light 390 reduce
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/components/presentations/critic2.browser.test.ts:221:38
+    219|                 const s = await seat(page);
+    220|                 readings[`C ${cellName(cell)}`] = { blurs, ...s };
+    221|                 expect(blurs.length).toBe(1);
+       |                                      ^
+    222|             } finally {
+    223|                 await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  tests/components/presentations/critic2.browser.test.ts > D: a Dialog closed mid-grow and opened again mid-fade > dialog-origin, chromium light 1440 no-preference
+AssertionError: expected 6.09 to be less than or equal to 0.5
+ ❯ tests/components/presentations/critic2.browser.test.ts:283:44
+    281|                     expect(reading.stayed).toBe(true);
+    282|                     expect(reading.reopen).toBeGreaterThan(0);
+    283|                     expect(reading.regrow).toBeLessThanOrEqual(0.5);
+       |                                            ^
+    284|                 } finally {
+    285|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  tests/components/presentations/critic2.browser.test.ts > D: a Dialog closed mid-grow and opened again mid-fade > dialog-origin, chromium light 390 no-preference
+AssertionError: expected 7.88 to be less than or equal to 0.5
+ ❯ tests/components/presentations/critic2.browser.test.ts:283:44
+    281|                     expect(reading.stayed).toBe(true);
+    282|                     expect(reading.reopen).toBeGreaterThan(0);
+    283|                     expect(reading.regrow).toBeLessThanOrEqual(0.5);
+       |                                            ^
+    284|                 } finally {
+    285|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  tests/components/presentations/critic2.browser.test.ts > D: a Dialog closed mid-grow and opened again mid-fade > dialog-origin, chromium dark 1440 no-preference
+AssertionError: expected 4.45 to be less than or equal to 0.5
+ ❯ tests/components/presentations/critic2.browser.test.ts:283:44
+    281|                     expect(reading.stayed).toBe(true);
+    282|                     expect(reading.reopen).toBeGreaterThan(0);
+    283|                     expect(reading.regrow).toBeLessThanOrEqual(0.5);
+       |                                            ^
+    284|                 } finally {
+    285|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  tests/components/presentations/critic2.browser.test.ts > D: a Dialog closed mid-grow and opened again mid-fade > dialog-origin, chromium dark 390 no-preference
+AssertionError: expected 7.46 to be less than or equal to 0.5
+ ❯ tests/components/presentations/critic2.browser.test.ts:283:44
+    281|                     expect(reading.stayed).toBe(true);
+    282|                     expect(reading.reopen).toBeGreaterThan(0);
+    283|                     expect(reading.regrow).toBeLessThanOrEqual(0.5);
+       |                                            ^
+    284|                 } finally {
+    285|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  tests/components/presentations/critic2.browser.test.ts > E: popovers on their other sides leave where they are > popover-top, chromium light 1440 no-preference
+AssertionError: expected 7.83 to be less than or equal to 0.5
+ ❯ tests/components/presentations/critic2.browser.test.ts:306:43
+    304|                     readings[`E ${kind} ${cellName(cell)}`] = reading;
+    305|                     expect(reading.gone).toBe(true);
+    306|                     expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                           ^
+    307|                 } finally {
+    308|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  tests/components/presentations/critic2.browser.test.ts > E: popovers on their other sides leave where they are > popover-left, chromium light 1440 no-preference
+AssertionError: expected 7.88 to be less than or equal to 0.5
+ ❯ tests/components/presentations/critic2.browser.test.ts:306:43
+    304|                     readings[`E ${kind} ${cellName(cell)}`] = reading;
+    305|                     expect(reading.gone).toBe(true);
+    306|                     expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                           ^
+    307|                 } finally {
+    308|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  tests/components/presentations/critic2.browser.test.ts > E: popovers on their other sides leave where they are > popover-right, chromium light 1440 no-preference
+AssertionError: expected 7.89 to be less than or equal to 0.5
+ ❯ tests/components/presentations/critic2.browser.test.ts:306:43
+    304|                     readings[`E ${kind} ${cellName(cell)}`] = reading;
+    305|                     expect(reading.gone).toBe(true);
+    306|                     expect(reading.drift).toBeLessThanOrEqual(0.5);
+       |                                           ^
+    307|                 } finally {
+    308|                     await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  tests/components/presentations/critic2.browser.test.ts > F: a Select shows its first row on its first frame > chromium light 1440 no-preference
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/critic2.browser.test.ts:334:65
+    332|                 });
+    333|                 readings[`F ${cellName(cell)}`] = r;
+    334|                 if (r.form !== "sheet") expect(r.firstRowShows).toBe(t…
+       |                                                                 ^
+    335|             } finally {
+    336|                 await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  tests/components/presentations/critic2.browser.test.ts > F: a Select shows its first row on its first frame > chromium dark 1440 no-preference
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/critic2.browser.test.ts:334:65
+    332|                 });
+    333|                 readings[`F ${cellName(cell)}`] = r;
+    334|                 if (r.form !== "sheet") expect(r.firstRowShows).toBe(t…
+       |                                                                 ^
+    335|             } finally {
+    336|                 await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  tests/components/presentations/critic2.browser.test.ts > H: a head row in flow: the figure keeps its place in the panel through each edge > expandable-flow, chromium light 390 no-preference
+ FAIL  tests/components/presentations/critic2.browser.test.ts > H: a head row in flow: the figure keeps its place in the panel through each edge > expandable-origin-flow, chromium light 390 no-preference
+ FAIL  tests/components/presentations/critic2.browser.test.ts > H: a head row in flow: the figure keeps its place in the panel through each edge > expandable-flow, chromium light 390 reduce
+ FAIL  tests/components/presentations/critic2.browser.test.ts > H: a head row in flow: the figure keeps its place in the panel through each edge > expandable-origin-flow, chromium light 390 reduce
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/components/presentations/critic2.browser.test.ts:389:13
+    387|     for (const cell of CELLS.filter((c) => c.scheme === "light"))
+    388|         for (const kind of ["expandable-flow", "expandable-origin-flow…
+    389|             it(`${kind}, ${cellName(cell)}`, async () => {
+       |             ^
+    390|                 const { context, page } = await open(cell, kind);
+    391|                 try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  15 failed | 33 passed (48)
+   Start at  18:58:04
+   Duration  201.51s (transform 178ms, setup 117ms, import 521ms, tests 200.45s, environment 273ms)
+

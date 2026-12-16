@@ -1,0 +1,8 @@
+{
+    "extends": "./tsconfig.cure.json",
+    "compilerOptions": {
+        "types": ["vite/client", "node", "vitest/globals"],
+        "noImplicitAny": false
+    },
+    "include": ["../trees/t/tests/", "../trees/t/src/", "../trees/t/tests/shims.d.ts"]
+}
