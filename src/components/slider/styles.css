@@ -1,7 +1,7 @@
 /* slider/styles.css — THE ONE SLIDER LANE.
  *
- * The scrubber's geometry, its affordance and the loupe. The SFC ships no <style>
- * block: one file authors every slider pixel.
+ * The scrubber's geometry, its affordance and its expanded view. The SFC ships no
+ * <style> block: one file authors every slider pixel.
  *
  * UNLAYERED ON PURPOSE. `track-well.css` is an `@layer components` register this
  * recipe composes; an unlayered rule outranks a layered one whatever the specificity,
@@ -234,9 +234,8 @@
    `--accent-color` (the colour native controls take), at full strength in both themes,
    painted flat: no rim, no blur, no shadow. `--slider-range-bg` still wins, so a fill
    that takes its subject's colour keeps it. `--slider-fill` is the one name the fill,
-   its press plate and the loupe's fill read. */
-.glass-slider,
-.glass-loupe {
+   and its press plate read. */
+.glass-slider {
     --slider-fill-ink: var(--accent-color);
     --slider-fill: var(--slider-range-bg, var(--slider-fill-ink));
 }
@@ -993,150 +992,14 @@
     .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
         outline: var(--focus-ring-width) solid Highlight;
     }
-    .glass-loupe {
-        background: Canvas;
-        border: 1px solid CanvasText;
-    }
     .slider-body:popover-open > :is(.slider-shell, .slider-readout) {
         background: Canvas;
         border: 1px solid CanvasText;
     }
 }
 
-/* ════════════════════════════════════════════════════════════════════════
-   THE LOUPE — the lens organ over the scrub site.
-
-   While the hand is on the control the value point is under the finger, which is
-   exactly where it cannot be read. The loupe raises a magnified window of the track
-   ABOVE the finger and keeps the point under it CENTRED.
-
-   THE CONSTRUCTION, and why each piece is the shape it is:
-   · The lens content is laid out ONCE at `--s: 3` and transformed DOWN by `k / 3`.
-     `k` never reaches 3, so the matrix is always a downscale — text and gradients
-     resolve from a larger box instead of being interpolated up out of a smaller one,
-     and no layout re-scale happens per frame.
-   · REGISTRATION IS EXACT BY CONSTRUCTION, not by tuning. A content point at `x` in
-     track coordinates sits at `3x` in the clone; the matrix takes it to `k·x`; the
-     translate is `LENS/2 − k·x`. The two cancel and the point lands dead centre at
-     every `k`.
-   · `k` runs INVERSE to speed — magnified at rest where the precision read is wanted,
-     backing off during a fast throw where it would only smear. It reads `--flex-vel`,
-     the ONE registered velocity term (`writeVelocityWeight`), never a second pole.
-   · The clone carries NO material rung: content is never frosted. The housing is the
-     only glass, and it clips its content, so the lens sits outside every glass stack.
-   ════════════════════════════════════════════════════════════════════════ */
-
-.glass-loupe {
-    /* The k-band. K_MAX at rest, K_MIN at speed, both below the 3× layout scale. */
-    --loupe-k-max: 2.6;
-    --loupe-k-min: 1.15;
-    --loupe-k: calc(
-        var(--loupe-k-max) - (var(--loupe-k-max) - var(--loupe-k-min)) *
-            var(--flex-vel, 0)
-    );
-    /* THE INHERITING MIRROR OF THE ONE TERM, and why it has to exist. `--flex-vel` is
-       `@property`-registered `inherits: false` (property-regs.css §18) — load-bearing,
-       because a per-frame write must invalidate ONE element and never a subtree. The
-       velocity writer therefore reaches the LENS and nothing under it, so a descendant
-       that writes `var(--flex-vel)` reads the registered INITIAL VALUE 0, not the live
-       term, and not even its own fallback. `--loupe-k` above is safe by construction —
-       an unregistered custom property substitutes its `var()`s on the element that
-       DECLARES it, so the lens's live value is baked in before the clone inherits it —
-       and this is that same substitution, published under a name, for the one channel
-       the clone reads directly. Never a second velocity pole; the same measurement,
-       carried one level down. */
-    --loupe-vel: var(--flex-vel, 0);
-    --loupe-span: calc(var(--slider-track-height, 1.25rem) * 6);
-    position: fixed;
-    z-index: calc(var(--z-overlay) - 1);
-    inline-size: var(--loupe-span);
-    block-size: calc(var(--slider-track-height, 1.25rem) * var(--loupe-k-max));
-    inset-block-start: var(--loupe-top, 0);
-    inset-inline-start: var(--loupe-left, 0);
-    /* The raise: a `present` spring from a 0.13 seed anchored on the well's centre. The
-       seed is a RATIFIED CONSTANT, written as one — nothing declares `--loupe-scale`
-       anywhere, and this file's own opening law is that a knob whose only declaration is
-       a fallback is a literal wearing a token's name. */
-    translate: -50% -100%;
-    scale: 0.13;
-    transform-origin: 50% 100%;
-    transition:
-        scale var(--spring-present-duration) var(--spring-present),
-        opacity calc(var(--duration-fast) * var(--motion-tempo)) var(--ease-standard);
-    opacity: 0;
-    overflow: hidden;
-    border-radius: var(--radius-pill);
-    pointer-events: none;
-    /* The HOUSING is the only material here, and it is the ONE plate recipe composed
-       at the element (`glass-plate`, on the template) — this rule authors geometry
-       only. The rim reads the lens curvature; the fringe is its dispersion edge. */
-    box-shadow:
-        var(--glass-material-rim),
-        var(--glass-under-shadow-quiet);
-}
-
-.glass-loupe[data-engaged] {
-    scale: 1;
-    opacity: 1;
-}
-
-/* The exit is the entry's own shorter rung — the library's ratified exit clock, not a
-   second literal. */
-.glass-loupe:not([data-engaged]) {
-    transition:
-        scale var(--spring-present-exit-duration) var(--ease-standard),
-        opacity var(--spring-present-exit-duration) var(--ease-standard);
-}
-
-.glass-loupe-clone {
-    --s: 3;
-    position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: 0;
-    inline-size: calc(var(--loupe-track-w, 0px) * var(--s));
-    block-size: calc(var(--slider-track-height, 1.25rem) * var(--s));
-    border-radius: calc(var(--radius-pill) * var(--s));
-    overflow: hidden;
-    background: var(--glass-slider-track-background, var(--slider-track-ink));
-    transform: translate(
-            calc(var(--loupe-span) / 2 - var(--loupe-k) * var(--loupe-x, 0px)),
-            -50%
-        )
-        scale(calc(var(--loupe-k) / var(--s)));
-    transform-origin: 0 50%;
-    /* The focus PULL: the lens resolves blur → sharp as the hand settles, coupled to
-       the same velocity term the magnification reads — through the lens's inheriting
-       mirror, because the registered term itself does not cross into this element. */
-    filter: blur(calc(var(--loupe-vel, 0) * 0.75px));
-    transition: filter var(--duration-normal) var(--ease-standard);
-}
-
-/* THE LOUPE IS SCRUBBER-ONLY, and the code says so in ONE place: it mounts off
-   `veiled`, which opens only for the scrubber, so the spectrum never raises a lens and
-   this sheet carries no spectrum arm for it. */
-
-.glass-loupe-fill {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    inline-size: var(--loupe-fill-w, 0px);
-    background: var(--slider-fill);
-}
-
-/* The value mark is PURE SIGNAL — full-strength ink on the housing's own axis, never
-   clipped by its housing. */
-.glass-loupe-mark {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 50%;
-    inline-size: 2px;
-    translate: -50% 0;
-    background: var(--foreground);
-    opacity: 0.24;
-}
-
 /* Under reduced motion the slider is still: every part changes on a zero clock, so the
-   press, the release's follow-through and the loupe land at once. Glass's reduced-motion
+   press and the release's follow-through land at once. Glass's reduced-motion
    fallback (`utilities/a11y-overrides.css`) is a layered rule, and this sheet is
    unlayered, so it cannot reach the transitions above; each rule that sets one is named
    again here, after it and at its own specificity. */
@@ -1146,18 +1009,12 @@
     .slider-thumb,
     .slider-lane,
     .glass-slider:not([data-variant="spectrum"]) .slider-range,
-    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-knob)::before,
-    .glass-loupe,
-    .glass-loupe:not([data-engaged]),
-    .glass-loupe-clone {
+    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-knob)::before {
         transition-duration: 0s;
     }
     /* A ring's ink still fades: it moves nothing. */
     .slider-track,
     .slider-thumb {
         transition: outline-color var(--duration-instant) var(--ease-standard);
-    }
-    .glass-loupe-clone {
-        filter: none;
     }
 }

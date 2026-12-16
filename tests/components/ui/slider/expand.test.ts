@@ -1,8 +1,8 @@
 // The expanded view is on by default. Its body (the track and the thumbs) is a manual
 // popover, so while the slider is in use it floats in the top layer over the root's box,
 // and the shell, the track's ground, grows round the band there. `expand` false keeps the
-// slider at rest with neither, and so does `loupe`, whose lens is the held view a site
-// asked for. The root's box is the root's in every case.
+// slider at rest with neither; `loupe` changes nothing. The root's box is the root's in
+// every case.
 import { readFileSync } from "node:fs";
 import { mount } from "@vue/test-utils";
 import { KeepAlive, defineComponent, h, nextTick, ref } from "vue";
@@ -19,7 +19,7 @@ describe("the expanded view", () => {
     const cases: [string, Record<string, unknown>, boolean][] = [
         ["by default", {}, true],
         ["with expand false", { expand: false }, false],
-        ["with the loupe", { loupe: true }, false],
+        ["with the loupe", { loupe: true }, true],
     ];
 
     for (const [name, props, on] of cases) {

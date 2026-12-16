@@ -42,14 +42,12 @@ export interface SliderProps extends FormFieldProps {
     /**
      * While the slider is in use (a press, Tab, a resting mouse), its track floats above
      * the page and its ground grows out of the band round the fill, and the grown ground
-     * takes the drag. On by default; `false` keeps the slider at its resting size. Off
-     * when `loupe` is set.
+     * takes the drag. On by default; `false` keeps the slider at its resting size.
      */
     expand?: boolean;
     /**
-     * Raise the magnifying lens over a horizontal scrubber while it is held, and frost
-     * the page around the held control. Off by default: without it a grasp changes
-     * nothing outside the control.
+     * @deprecated Does nothing: the lens and the frost around a held slider are gone,
+     * and the expanded view (`expand`) is the held view. The name leaves in 12.0.0.
      */
     loupe?: boolean;
 }

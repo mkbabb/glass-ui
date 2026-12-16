@@ -189,9 +189,9 @@
  *                             proportion, ✕ and rebuff, every space value a named rung
  *                             so tokens/sizing.css §1.1 transposes the whole plate.
  *  17c. components/slider/styles.css — THE ONE SLIDER LANE: the scrubber's size axis,
- *                             coarse floor, approach affordance, weight-train and the
- *                             loupe. UNLAYERED, so it outranks the `@layer components`
- *                             track-well and liquid-fill registers it composes.
+ *                             coarse floor, approach affordance and expanded view.
+ *                             UNLAYERED, so it outranks the `@layer components`
+ *                             track-well register it composes.
  *
  *  18. accessibility.css     — terminal reduced-transparency/contrast/motion,
  *                              forced-colors, and coarse-input adaptations.
@@ -257,9 +257,9 @@
 @import "../components/sheet/styles.css";
 /* THE ONE DIALOG LANE — the centred plate's room, proportion, ✕ and rebuff. */
 @import "../components/dialog/styles.css";
-/* THE ONE SLIDER LANE — the scrubber's geometry, affordance, weight-train and loupe.
-   UNLAYERED on purpose: it composes the `@layer components` well and fill registers
-   and must outrank them without an `!important`. */
+/* THE ONE SLIDER LANE — the scrubber's geometry, affordance and expanded view.
+   UNLAYERED on purpose: it composes the `@layer components` well register and must
+   outrank it without an `!important`. */
 @import "../components/slider/styles.css";
 /* The thin, radius-following masked scroll-progress band. */
 @import "../components/scroll-progress-rim/styles.css";

@@ -14,9 +14,8 @@
 // WHAT THE APPLIED ARM CAN AND CANNOT SEE. Its source scan reads the class STRING out of
 // each consumer, so it proves composition-in-source and nothing more: a consumer that
 // keeps the class on an element it never renders (`v-if="false"`) still reads as composed.
-// The render-level detectors are named, not restated here — the Slider's own mounted arm
-// below (which mounts, grasps, and requires the plate in the document), and, for the
-// Dialog, `tests/components/dialog/ModalOverlay.test.ts`, whose three veil clauses mount
+// The render-level detector is named, not restated here: for the Dialog,
+// `tests/components/dialog/ModalOverlay.test.ts`, whose three veil clauses mount
 // the scrim and require the class present for the centred plate and ABSENT by default
 // (`tests/components/sheet/sheet-graded-edge.test.ts` holds the side-sheet half — the
 // veil's core is fixed at the viewport centre, so it is a geometry the caller selects,
@@ -41,11 +40,7 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { mount } from "@vue/test-utils";
-import { nextTick } from "vue";
 import { describe, expect, it } from "vitest";
-
-import { Slider } from "@glass/components/slider";
 
 const read = (rel: string): string => readFileSync(join(process.cwd(), rel), "utf8");
 const stripComments = (css: string): string => css.replace(/\/\*[\s\S]*?\*\//g, "");
@@ -64,16 +59,13 @@ const darkArm = stripComments(read("src/styles/tokens/dark-arm.css"));
 const propertyRegs = stripComments(read("src/styles/tokens/property-regs.css"));
 const glassCascade = stripComments(read("src/styles/glass.css"));
 
-// The named consumers landing in THIS cut. §5 names four; the other two are owned by
-// other rows' files (popover/menu → #89 W-OVERLAY, select/combobox → #81 W-PICKER,
-// dock → #47 GF-DOCK), and one owner per file per cut is the standing law. §5's own
-// floor is "≥2 required", which these two meet.
+// The named consumer. The modal scrim is the one composer left: the held Slider stopped
+// mounting the veil when its expanded view became the held view, so the register's
+// second composer, or its removal, is the veil register's own question.
 const consumers: readonly [string, string][] = [
-    // W-DIALOG made this one UNCONDITIONAL: the opt-in knob that used to gate it is
-    // deleted, and a centred modal IS the definitional focus event — it sits at the
-    // veil's own 50% rest, so the overlay composes the class and writes no centre.
+    // A centred modal IS the definitional focus event: it sits at the veil's own 50%
+    // rest, so the overlay composes the class and writes no centre.
     ["src/components/dialog/ModalOverlay.vue", "the modal scrim's focus veil"],
-    ["src/components/slider/Slider.vue", "the engaged Slider (F49/F50)"],
 ];
 
 describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the focus-veil primitive exists", () => {
@@ -185,11 +177,8 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — applied at its named consumers", 
         expect(read(path)).toContain("glass-focus-veil");
     });
 
-    it("the shared class has at least the two composers §5 requires", () => {
-        const composers = consumers.filter(([path]) =>
-            read(path).includes("glass-focus-veil"),
-        );
-        expect(composers.length).toBeGreaterThanOrEqual(2);
+    it("the held Slider no longer composes the veil", () => {
+        expect(read("src/components/slider/Slider.vue")).not.toContain("glass-focus-veil");
     });
 
     it("the Dialog BINDS the shared class instead of re-spelling the recipe", () => {
@@ -206,89 +195,6 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — applied at its named consumers", 
         expect(overlay).toContain("glass-focus-veil");
         expect(overlay).not.toContain("--glass-halo-");
         expect(overlay).not.toContain("mask-composite");
-    });
-
-    // THE RENDER-LEVEL DETECTOR. It mounts a real Slider, grasps it, and reads the
-    // DOM — so it reds on a dead binding (a `v-if` that never opens), on a veil left
-    // nested in the host's own subtree (where a `backdrop-filter` ancestor would
-    // collapse the fixed plate to that ancestor's box), and on a raise that a host
-    // rule can tie away. A source scan can see none of the three.
-    it("the engaged Slider mounts the plate to <body> and clears it inline", async () => {
-        const wrapper = mount(Slider, {
-            props: { modelValue: [40], loupe: true, "aria-label": "Grasp" },
-            attachTo: document.body,
-            global: { stubs: { teleport: false } },
-        });
-        const root = wrapper.element as HTMLElement;
-
-        // At rest: no full-viewport backdrop sample anywhere, no raise on the host.
-        expect(document.querySelectorAll(".glass-focus-veil")).toHaveLength(0);
-        expect(root.style.zIndex).toBe("");
-
-        root.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
-        await nextTick();
-        await nextTick();
-
-        const veil = document.querySelector<HTMLElement>(".glass-focus-veil");
-        expect(veil, "the engaged Slider renders no focus veil").not.toBeNull();
-        // PORTALLED, not nested — the plate is a body child and NOT inside the host.
-        expect(veil!.parentElement).toBe(document.body);
-        expect(root.contains(veil!)).toBe(false);
-        expect(veil!.getAttribute("data-engaged")).toBe("true");
-        // The centre is written from the host's own rect on the mount tick.
-        expect(veil!.style.getPropertyValue("--veil-x")).not.toBe("");
-        expect(veil!.style.getPropertyValue("--veil-y")).not.toBe("");
-        // The raise is INLINE, so no host rule can tie it out of effect.
-        expect(root.style.zIndex).toBe("var(--z-overlay)");
-        expect(root.getAttribute("data-focus-veil")).toBe("true");
-
-        wrapper.unmount();
-        expect(document.querySelectorAll(".glass-focus-veil")).toHaveLength(0);
-    });
-
-    it("re-takes the centre when the page scrolls under a live grasp", async () => {
-        const wrapper = mount(Slider, {
-            props: { modelValue: [40], loupe: true, "aria-label": "Grasp" },
-            attachTo: document.body,
-            global: { stubs: { teleport: false } },
-        });
-        const root = wrapper.element as HTMLElement;
-        // The rect is viewport-space, and the test environment paints nothing, so the
-        // host's own rect is the thing to drive: the control holds still on the page
-        // while the page moves under it.
-        let top = 200;
-        root.getBoundingClientRect = (() => ({
-            x: 100,
-            y: top,
-            left: 100,
-            top,
-            right: 300,
-            bottom: top + 20,
-            width: 200,
-            height: 20,
-            toJSON: () => ({}),
-        })) as HTMLElement["getBoundingClientRect"];
-
-        root.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
-        await nextTick();
-        await nextTick();
-
-        const veil = document.querySelector<HTMLElement>(".glass-focus-veil")!;
-        const atGrasp = veil.style.getPropertyValue("--veil-y");
-        expect(atGrasp).not.toBe("");
-
-        top = -184;
-        window.dispatchEvent(new Event("scroll"));
-        expect(
-            veil.style.getPropertyValue("--veil-y"),
-            "the pool stranded at the grasp position after a scroll",
-        ).not.toBe(atGrasp);
-
-        // The listener lives exactly as long as the grasp — nothing left on `window`.
-        wrapper.unmount();
-        top = 900;
-        window.dispatchEvent(new Event("scroll"));
-        expect(document.querySelectorAll(".glass-focus-veil")).toHaveLength(0);
     });
 });
 
