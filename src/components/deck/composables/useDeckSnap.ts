@@ -1,4 +1,4 @@
-import { onBeforeUnmount, onMounted, watch, type Ref } from "vue";
+import { onBeforeUnmount, onMounted, ref, watch, type Ref } from "vue";
 import { useReducedMotion } from "../../../composables/motion/core/useReducedMotion";
 import type { DeckCore } from "./useDeck";
 
@@ -20,7 +20,9 @@ import type { DeckCore } from "./useDeck";
    the members' own offsets. The same reading commits each time the strip rests,
    since a strip that shows part of a card can make its last crossing while it is
    still nearer the member it is leaving, and after this arm's own scroll, whose
-   reports were held back.
+   reports were held back. Under a finger nothing commits: a drag commits the member
+   the finger lifts over, at the lift, and the coast that follows a flick commits as a
+   wheel does, once the strip passes the middle of a member.
 
    THE CONTINUOUS CHANNEL is fed from the same scroll the platform is already
    dispatching — a fractional member position plus its derivative, zeroed at rest —
@@ -48,11 +50,14 @@ export interface UseDeckSnapOptions {
 
 export interface UseDeckSnap {
     /** Scroll a member into view. `smooth` rides the platform's own inertia; under
-        reduced motion every press seats the strip at once. A press made while the
-        reader's gesture still settles waits for the strip to rest. */
+        reduced motion a press fades the strip out, seats it and fades it back in. A press
+        made while the reader's gesture still settles waits for the strip to rest. */
     scrollTo(index: number, behavior?: ScrollBehavior): void;
     /** Re-measure the member extent (a resize, a member count change). */
     measure(): void;
+    /** The strip is moving: from its first scroll event, or a scroll call, until it
+        rests (its `scrollend`, or 150 ms with no scroll event). */
+    moving: Readonly<Ref<boolean>>;
 }
 
 interface SnapChangeEvent extends Event {
@@ -81,13 +86,26 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
     const scrollEnds = typeof window === "undefined" || "onscrollend" in window;
     const REST_IDLE_MS = 150;
     let idle: ReturnType<typeof setTimeout> | undefined;
-    /** The strip has scrolled since it last rested. */
-    let moving = false;
-    /** The finger on the strip as it came down, and whether the reader's last touch first
-        moved (past 10 px) along the axis: null until it moves, undefined after a wheel. */
+    /** The strip is moving: it has scrolled, or been sent, since it last rested. */
+    const moving = ref(false);
+    /** The finger that came down on the strip, as it came down, and whether the reader's
+        last touch first moved (past 10 px) along the axis: null until it moves, undefined
+        after a wheel. `touches` lists every finger on the screen, wherever it came down, so
+        the strip follows its own finger by its identifier, and the lift is the event in
+        which that finger leaves `touches`. */
     let start: Touch | undefined;
     let along: boolean | null | undefined;
     const TOUCH = ["touchstart", "touchmove", "touchend", "touchcancel"] as const;
+    /** The node the finger came down on. Its touch events go to it even once the page has
+        taken it out of the strip (a slide that swaps its content as the strip moves), and
+        then they no longer reach the strip, so the lift is heard on the node as well. */
+    let touched: EventTarget | null = null;
+    const onLift = (event: Event): void => onTouch(event as TouchEvent);
+    function hear(target: EventTarget | null): void {
+        for (const type of TOUCH.slice(2)) touched?.removeEventListener(type, onLift);
+        touched = target;
+        for (const type of TOUCH.slice(2)) touched?.addEventListener(type, onLift, { passive: true });
+    }
     /** Armed by each wheel event along the axis until the wheel pauses for the idle floor.
         A wheel has no end of its own and the engine snaps once it pauses (WebKit about
         115 ms after the last event), so a `scrollend` before then is the wheel's, not rest. */
@@ -98,6 +116,12 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
     /** The side the member pressed for lay on when it was pressed, read from the member
         the strip was nearest: 1 ahead, -1 behind, 0 that member. */
     let side = 0;
+    /** Under reduced motion a press dips: the strip fades out where it is, seats while
+        hidden, and fades back in, each leg 100 ms (the canon's figure; no token names it).
+        `dip` is the out leg while it runs, `shown` the in leg. */
+    const DIP_MS = 100;
+    let dip: Animation | null = null;
+    let shown: Animation | null = null;
 
     const members = (): HTMLElement[] => {
         const el = strip.value;
@@ -179,10 +203,9 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
 
     /** The strip is at rest: a waiting press goes, the strip commits the member it rests
         on, and the continuous channel reads its position, still. While a wheel is armed or
-        a finger is down, the wheel's pause commits instead, and so does the lift: at once on
-        a still strip, else at the rest that follows. */
+        a finger is down, the wheel's pause commits instead, and so does the lift. */
     function rest(): void {
-        moving = false;
+        moving.value = false;
         lastTime = 0;
         settle();
         if (!wheeling && !start) commit(restingOn());
@@ -192,12 +215,18 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
     }
 
     /** A waiting press seats once the strip rests, no wheel coasts and no finger is down.
-        Dropped, it goes, and the strip commits where it is now and again where it rests. */
+        Dropped, it goes, and the strip commits where it is now and again where it rests.
+        A dip's out leg drops the same way, fading the strip back in from what it shows. */
     function settle(drop = false): void {
         const el = strip.value;
-        if (!waiting || !el || (!drop && (moving || wheeling || start))) return;
+        if (!el) return;
+        if (drop && dip) {
+            reveal(el);
+            return commit(restingOn());
+        }
+        if (!waiting || (!drop && (moving.value || wheeling || start))) return;
         waiting = false;
-        if (!drop) return seat(el, heading, reduced.value ? "instant" : "smooth");
+        if (!drop) return land(el, heading, "smooth");
         commit(restingOn());
     }
 
@@ -205,18 +234,23 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
     // its first move decides: along the axis the press drops, across it (a page pan begun on
     // the strip) it waits on, and a lift with no move drops it. A page pan cancels a pointer.
     function onTouch(event: TouchEvent): void {
-        const t = event.touches[0];
-        if (!t) {
-            if (!start) return;
+        const held = start && Array.from(event.touches).find((t) => t.identifier === start!.identifier);
+        if (start && !held) {
             start = undefined;
+            hear(null);
             settle(along === null);
-            if (!moving) commit(restingOn());
-        } else if (!start) {
+            commit(restingOn());
+        }
+        if (!start) {
+            const t = event.type === "touchstart" ? event.changedTouches[0] : undefined;
+            if (!t) return;
             start = t;
             along = null;
-        } else if (along === null) {
-            const dx = Math.abs(t.clientX - start.clientX);
-            const dy = Math.abs(t.clientY - start.clientY);
+            hear(event.target);
+            if (dip) settle(true);
+        } else if (held && along === null) {
+            const dx = Math.abs(held.clientX - start.clientX);
+            const dy = Math.abs(held.clientY - start.clientY);
             if (dx < 10 && dy < 10) return;
             along = deck.axis.value === "vertical" ? dy > dx : dx > dy;
             if (along) settle(true);
@@ -237,13 +271,13 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         clearTimeout(wheeling);
         wheeling = setTimeout(() => {
             wheeling = undefined;
-            if (!moving) rest();
+            if (!moving.value) rest();
         }, REST_IDLE_MS);
         if (anew) settle(true);
     }
 
     function onScroll(): void {
-        moving = true;
+        moving.value = true;
         // Under reduced motion a waiting press drops once the reader's gesture carries the
         // strip past the member pressed for (for the member it was nearest, once another is
         // nearer), so the press never takes the strip back.
@@ -265,7 +299,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         const e = event as SnapChangeEvent;
         const target =
             deck.axis.value === "vertical" ? e.snapTargetBlock : e.snapTargetInline;
-        if (!target) return;
+        if (!target || start) return;
         const i = members().indexOf(target as HTMLElement);
         if (i >= 0) commit(i);
     }
@@ -276,7 +310,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         observer?.disconnect();
         observer = new IntersectionObserver(
             (entries) => {
-                if (entries.some((e) => e.intersectionRatio >= 0.55)) commit(restingOn());
+                if (!start && entries.some((e) => e.intersectionRatio >= 0.55)) commit(restingOn());
             },
             { root: el, threshold: [0.55, 0.75, 1] },
         );
@@ -288,14 +322,65 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         if (!el || !members()[index]) return;
         heading = index;
         side = Math.sign(index - restingOn());
+        // During a dip's out leg a press moves only the seat; a press back to the member on
+        // show turns the strip round.
+        if (dip) {
+            if (Math.abs(offset() - offsetOf(index)) < 1) reveal(el);
+            return;
+        }
         if (waiting) return;
         // A strip settling from the reader carries itself back off a scroll sent into it, so
         // the press waits for rest: under reduced motion after any gesture (an instant seat
         // never stops a settle), with motion allowed after a touch (its settle resumes when a
         // smooth scroll ends). A wheel's coast gives way to a smooth scroll, and a scroll this
-        // arm sent is retargeted at once. Under reduced motion a press seats at once.
-        if (programmatic === 0 && (reduced.value ? moving || wheeling : moving && along !== undefined)) waiting = true;
-        else seat(el, index, reduced.value ? "instant" : behavior);
+        // arm sent is retargeted at once. Under reduced motion a press at rest dips.
+        const settling = moving.value && (reduced.value || along !== undefined);
+        if (programmatic === 0 && (settling || (reduced.value && wheeling))) waiting = true;
+        else land(el, index, behavior);
+    }
+
+    /** Send the strip to member `index`: a press under reduced motion dips, anything else
+        scrolls (at once under reduced motion). */
+    function land(el: HTMLElement, index: number, behavior: ScrollBehavior): void {
+        if (!reduced.value) return seat(el, index, behavior);
+        if (behavior === "smooth" && Math.abs(offset() - offsetOf(index)) >= 1) return dipTo(el);
+        seat(el, index, "instant");
+    }
+
+    const ease = (el: HTMLElement, token: string): string =>
+        getComputedStyle(el).getPropertyValue(token).trim();
+
+    /** The out leg, from the opacity on screen (an in leg turns round from where it is),
+        on `--ease-in`, whose steepest frame is its last. It holds the strip's reports from
+        the press; at its end the strip seats on the last member pressed for and fades in.
+        Each leg is made before the state it changes, so a curve that does not parse throws
+        with the strip live and on show. */
+    function dipTo(el: HTMLElement): void {
+        const from = Number(getComputedStyle(el).opacity);
+        const out = el.animate({ opacity: [from, 0] }, { duration: DIP_MS, easing: ease(el, "--ease-in"), fill: "forwards" });
+        shown?.cancel();
+        programmatic += 1;
+        dip = out;
+        out.finished.then(
+            () => {
+                if (dip !== out) return;
+                seat(el, heading, "instant");
+                reveal(el);
+            },
+            () => {},
+        );
+    }
+
+    /** The in leg, from the opacity on screen, on `--ease-apple`, which starts slowly
+        enough that no 60 Hz frame lands more than two fifths of it. */
+    function reveal(el: HTMLElement): void {
+        const out = dip;
+        if (!out) return;
+        dip = null;
+        programmatic -= 1;
+        const now = Number(getComputedStyle(el).opacity);
+        out.cancel();
+        shown = el.animate([{ opacity: now }, {}], { duration: DIP_MS, easing: ease(el, "--ease-apple") });
     }
 
     /** Scroll the strip to member `index`, holding its reports until it rests. */
@@ -303,6 +388,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         const to = offsetOf(index);
         if (Math.abs(offset() - to) < 1) return;
         programmatic += 1;
+        moving.value = true;
         el.scrollTo(
             deck.axis.value === "vertical" ? { top: to, behavior } : { left: to, behavior },
         );
@@ -319,14 +405,14 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         const release = (event?: Event): void => {
             if (released || (event && wheeling)) return;
             if (event && Math.abs(offset() - to) > 1) {
-                setTimeout(() => moving || release(), REST_IDLE_MS);
+                setTimeout(() => moving.value || release(), REST_IDLE_MS);
                 return;
             }
             released = true;
             clearTimeout(floor);
             el.removeEventListener("scrollend", release);
             programmatic -= 1;
-            if (programmatic === 0 && !moving) commit(restingOn());
+            if (programmatic === 0 && !moving.value) commit(restingOn());
         };
         const floor = setTimeout(release, 900);
         el.addEventListener("scrollend", release);
@@ -373,8 +459,11 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         el?.removeEventListener("scroll", onScroll);
         el?.removeEventListener("wheel", onWheel);
         for (const type of TOUCH) el?.removeEventListener(type, onTouch);
+        hear(null);
         el?.removeEventListener("scrollend", rest);
         clearTimeout(wheeling);
+        dip?.cancel();
+        shown?.cancel();
         observer?.disconnect();
         observer = null;
         resizer?.disconnect();
@@ -382,5 +471,5 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         clearTimeout(idle);
     });
 
-    return { scrollTo, measure };
+    return { scrollTo, measure, moving };
 }

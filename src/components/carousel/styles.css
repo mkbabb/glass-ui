@@ -96,8 +96,8 @@
         }
     }
 
-    /* Under reduced motion nothing travels or scales: a press seats the strip at once.
-       The neighbours still dim, on a short fade carved past the universal reduced-motion
+    /* Under reduced motion nothing travels or scales: a press fades the strip out, seats it
+       and fades it back in (useDeckSnap). The neighbours still dim, on a short fade carved past the universal reduced-motion
        layer, as glass's other kept fades are: reduced motion keeps a fade. */
     @media (prefers-reduced-motion: reduce) {
         .carousel-item {
