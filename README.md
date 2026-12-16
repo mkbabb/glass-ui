@@ -62,8 +62,8 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
 ```
 
 A Slider's colours have tokens of their own: `--slider-range-bg` paints the fill and
-`--slider-thumb-bg` the scrubber's thumb (`--foreground` when unset). Set either on the Slider
-or on any ancestor.
+`--slider-thumb-bg` the knob (`--background` when unset), which a range draws at each end and a
+single value draws only with `knob`. Set either on the Slider or on any ancestor.
 
 The fonts come in two optional entries. `styles/font-files` declares Plus
 Jakarta Sans, Fira Code and IBM Plex Sans with each face pointing at its WOFF2

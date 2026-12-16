@@ -583,9 +583,10 @@
    or a resting mouse after 120 ms), its body, the track and the thumbs, floats above the
    page in the top layer, on the root's content box (Slider.vue), and the
    track's own ground grows out of the band around the fill: shell ⊃ fill ⊃ knob on one
-   centre line, nothing added and nothing stacked. Floating, it takes no layout space,
-   adds nothing to any scroller's scrollable width, and no ancestor's clip cuts it. The
-   root's box never changes, so no neighbour moves.
+   centre line, nothing added and nothing stacked. Floating, it takes no layout space and
+   adds nothing to any scroller's scrollable width. It carries the clip of each scroll port
+   and clipping group it is drawn in, let out by its growth (`--slider-body-clip`,
+   Slider.vue). The root's box never changes, so no neighbour moves.
    · g is `--slider-expand-outset` (0.5rem), never more than two thirds of the band.
    · THE GROUND is the shell, g out from the track on every side, its corner
      `--slider-body-radius` (the band's corner plus g, concentric), painting the
