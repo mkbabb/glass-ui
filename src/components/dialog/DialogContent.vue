@@ -174,22 +174,18 @@ watch(
 );
 
 // ONE mount spring per entrance. MOTION-CANON gives the MODAL a single row: the plate
-// presents in place. Grown from an origin it is the fired deploy, the panel row, whose one
-// rebound lands the grow; a plate that fills the room (half the viewport or more each way)
-// grows on `bloom`, the room-sized growth, which lands dead, since a rebound that size reads
-// as a wobble. The row is read at each open, from the rect the frame grows the plate from
-// (an opener that had left the page by the open gives none; one that leaves later keeps the
-// open's rect) and the box it grows into, never chosen by a consumer.
+// presents in place. Grown from an origin it rides `bloom`, at every size: an entrance
+// lands at its rest and never passes it, so the plate never grows past its own box. The
+// row is read at each open, from the rect the frame grows the plate from (an opener that
+// had left the page by the open gives none; one that leaves later keeps the open's rect),
+// never chosen by a consumer.
 // Grown from an origin, the entrance waits at the opener until the plate has a box to grow
 // into, so a plate whose body lays out late still grows from its opener; the scrim comes in
 // meanwhile (the mount's lead), so the page shows that the press took.
 const teleportTarget = useTeleportTarget();
-const fillsRoom = (box: Box): boolean =>
-    box.width * 2 >= window.innerWidth && box.height * 2 >= window.innerHeight;
 const springMount = useSpringMount({
     open: dialogRoot.open,
-    preset: () =>
-        !from.value ? "present" : rest.value && fillsRoom(rest.value) ? "bloom" : "panel",
+    preset: () => (from.value ? "bloom" : "present"),
     hold: () => from.value !== null && rest.value === null,
     // The plate, or before it renders the layer it is drawn in: a Dialog opened by its `open`
     // with no trigger reads the clock there from its first open.

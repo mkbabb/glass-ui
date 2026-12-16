@@ -20,7 +20,7 @@
    stated nowhere here.
    | register        | spring row | scale-from | blur  | rise  |
    |-----------------|------------|------------|-------|-------|
-   | enter-overlay   | panel      | 0.94       | 6px   | 0.5rem|  Dialog/Sheet/Popover — the .glass-reveal DEFAULT and the FIRED DEPLOY: the one row whose rebound is intrinsic. Blur is the dominant overlay channel.
+   | enter-overlay   | bloom      | 0.94       | 6px   | 0.5rem|  Dialog/Sheet/Popover — the .glass-reveal DEFAULT: an entrance, so it rides a row that lands without passing its rest. Blur is the dominant overlay channel.
    | enter-menu      | present    | 0.96       | 2px   | 0.5rem|  dropdown/select/combobox/command — the anchored materialization, born from its anchor and landing dead.
    | enter-tooltip   | (bezier)   | 0.97       | 0     | 0     |  tooltip/hover-card — an annotation has no mass, so it takes `--ease-out-expo`, not a spring.
 
@@ -31,9 +31,9 @@
    | register        | spring row | clock                  |
    |-----------------|------------|------------------------|
    | route           | present    | duration               |  the chrome-only cut: nothing is continuous, so the whole transition is the alpha-conserving root cross-fade.
-   | zoom            | panel      | duration               |  forward into the tapped cell: the extent morph, whose intrinsic peak IS the landing bloom.
+   | zoom            | bloom      | duration               |  forward into the tapped cell: a room-sized growth that lands without passing its rest.
    | lateral         | dock       | duration               |  sibling to sibling: an opaque card swap; the world does not move.
-   | collapse        | (bezier)   | panel exit-duration    |  back out: `--ease-in`, never a spring, on the exit reader of the row it reverses.
+   | collapse        | (bezier)   | bloom exit-duration    |  back out: `--ease-in`, never a spring, on the exit reader of the row it reverses.
 
    This block is a MIRROR of `composables/motion/route/routeGrammar.ts`, not a second
    register — `tests/styles/route-motion.test.ts` derives it from the TS rows and reds
@@ -65,9 +65,10 @@
    two-consumer bar, and blessing a row for a job it does not own is exactly the
    duplicate-job defect the six-row table exists to end. */
 :root {
-    /* ── enter-overlay — the .glass-reveal DEFAULT (Dialog / Sheet / Popover / Toast) ── */
-    --enter-overlay-spring: var(--spring-panel);
-    --enter-overlay-clock: var(--spring-panel-duration);
+    /* ── enter-overlay — the .glass-reveal DEFAULT (Dialog / Sheet / Popover / Toast) ──
+       An entrance never passes its rest, so it rides `bloom`, not `panel`. */
+    --enter-overlay-spring: var(--spring-bloom);
+    --enter-overlay-clock: var(--spring-bloom-duration);
     --enter-overlay-scale: 0.94;
     /* Blur is the dominant overlay channel — 4px → 6px. */
     --enter-overlay-blur: 6px;
@@ -94,14 +95,14 @@
        here rather than per class. */
     --route-route-spring: var(--spring-present);
     --route-route-clock: var(--spring-present-duration);
-    --route-zoom-spring: var(--spring-panel);
-    --route-zoom-clock: var(--spring-panel-duration);
+    --route-zoom-spring: var(--spring-bloom);
+    --route-zoom-clock: var(--spring-bloom-duration);
     --route-lateral-spring: var(--spring-dock);
     --route-lateral-clock: var(--spring-dock-duration);
     /* An exit is never a spring (§7), and it rides the exit reader of the row it
        reverses — `zoom`'s — so a recede cannot outlast the arrival it undoes. */
     --route-collapse-spring: var(--ease-in);
-    --route-collapse-clock: var(--spring-panel-exit-duration);
+    --route-collapse-clock: var(--spring-bloom-exit-duration);
     --route-world-spring: var(--spring-world);
     --route-world-clock: var(--spring-world-duration);
     --route-world-exit-clock: var(--spring-world-exit-duration);
@@ -148,7 +149,7 @@
        The overlay register's recede reads the exit clock DERIVED from the row it
        enters on, so it stays proportionate to that arrival and states no figure of
        its own. */
-    --exit-overlay-duration: var(--spring-panel-exit-duration);
+    --exit-overlay-duration: var(--spring-bloom-exit-duration);
     /* The exit curve. No overshoot, so it never passes gone, and no front-load: its
        steepest stretch carries less than a fifth of the travel in one 60 Hz frame on the
        shortest exit clock the table can emit (0.12s), so every exit stays visible to its

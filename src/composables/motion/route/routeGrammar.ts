@@ -23,11 +23,10 @@
 //             GREENFIELD-TERMINAL R-D (:257) ruled for the case where nothing is
 //             continuous between the two states.
 //
-//   zoom      `panel` — the extent morph, panel's stated ONE JOB, and the row's intrinsic
-//             +4.2% mid-clock peak IS the codex's LANDING BLOOM ("the receiving icon
-//             momentarily larger and crisper than final — the one sanctioned overshoot,
-//             reserved for impact"). MOTION-CANON LAW 4 permits exactly one rebounding
-//             row and this is it, so the bloom costs no second register and no literal.
+//   zoom      `bloom` — the room-sized growth: the window grows from the tapped cell to
+//             fill the page. It is an entrance, and an entrance lands without passing its
+//             rest, so it rides the patient row that does, not `panel`, whose rebound is
+//             kept for the spatial morphs the owner ruled.
 //
 //   lateral   `dock` — the coordinated travel. A sibling swap is a card travelling in
 //             over the one it replaces, which is dock's job by name (BK ⊕⁴¹ made the
@@ -37,7 +36,7 @@
 //   collapse  NO SPRING. MOTION-CANON §7: an exit takes `--ease-in`, a bezier, always —
 //             "an exit must not overshoot past gone" — and the codex measures the return
 //             as a violent ease-in with the opacity HELD then CUT at the last tenth. Its
-//             clock is the exit reader of the row it reverses (`panel`), so a recede can
+//             clock is the exit reader of the row it reverses (`bloom`), so a recede can
 //             never outlast the arrival it undoes.
 //
 // ── THE WORLD, AND THE ONE DEVIATION THIS TABLE SHIPS ────────────────────────────────
@@ -45,12 +44,11 @@
 // translateY + blur + dim, all three together, for a world being REPLACED). The world
 // binds `world` — the row whose ONE JOB is the world's recession — and the codex's
 // "world at 1.7-2× the foreground clock" is therefore not a figure we set but a RATIO our
-// table-fixed rows produce. Measured off the generated settles it is 1.267× for `zoom`
-// (0.57 / 0.45) and exactly 2.000× for `collapse` (0.25 + 0.25, over 0.25): one class
-// lands inside the codex's band and the other sits below it. `lateral` has no world: its
-// card swap keeps the page where it is. Reaching the band in both would take either a
-// route-only clock literal or a second row owning a job it does not own, and both are
-// forbidden. What the band
+// table-fixed rows produce, measured off the generated settles by the route test rather
+// than restated here: `zoom` sits below the codex's band and `collapse` just above it.
+// `lateral` has no world: its card swap keeps the page where it is. Reaching the band in
+// both would take either a route-only clock literal or a second row owning a job it does
+// not own, and both are forbidden. What the band
 // actually expresses — the world is strictly slower than the foreground and finishes
 // LAST, in both directions — holds in every class, and that is what the gate arm checks
 // against the generated tokens rather than against a remembered multiple.
@@ -96,13 +94,13 @@ export const ROUTE_GRAMMAR: readonly RouteNavRow[] = [
     },
     {
         nav: "zoom",
-        foreground: "panel",
+        foreground: "bloom",
         ease: null,
         world: "world",
         clock: "duration",
         worldWaitsForForeground: false,
         comment:
-            "Forward, into the tapped cell — the window's extent morph carries the landing bloom in the one rebounding row, while the world it left recedes behind it.",
+            "Forward, into the tapped cell — the window grows to fill the page and lands without passing its rest, while the world it left recedes behind it.",
     },
     {
         nav: "lateral",

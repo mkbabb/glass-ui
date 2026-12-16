@@ -155,8 +155,8 @@
     }
 
     /* ── The window — the ONE element that participates. The group carries the rect, so the
-       extent morph is the group's animation and nothing else's; `panel`'s intrinsic mid-clock
-       peak is what makes the arrival read as a landing bloom rather than as a slide.
+       extent morph is the group's animation and nothing else's. A zoom rides `bloom`, an
+       entrance's row, so the arrival lands on its rect without passing it.
 
        REVEALED BY CLIP (§9.6, and §9.5's "stops at the content column's gutter"). A snapshot
        is laid out at the group's inline size with its own natural aspect, so a tall page

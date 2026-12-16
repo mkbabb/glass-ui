@@ -473,16 +473,16 @@ describe("the route grammar — the world outlives the foreground", () => {
     it("reports the shipped world:foreground multiples rather than asserting a band", () => {
         // EXEMPLARS-CODEX I4 measures 1.7-2x on Apple's clocks. Ours are table-fixed by
         // BK #26 and no row may own a second job, so the multiple is whatever the two
-        // named rows produce — recorded here, never tuned to fit. `collapse` lands inside
-        // the band; `zoom` sits below it. `lateral` has no world. Each entry clock is its
-        // row's band settle, so `zoom` reads 0.57 s over 0.45 s.
+        // named rows produce — recorded here, never tuned to fit. `zoom` sits below the
+        // band and `collapse` just above it. `lateral` has no world. Each entry clock is
+        // its row's band settle, so `zoom` reads 0.57 s over bloom's 0.37 s.
         const measured = Object.fromEntries(
             ROUTE_GRAMMAR.filter((r) => r.world).map((r) => [
                 r.nav,
                 Number((worldEnd(r) / foregroundEnd(r)).toFixed(3)),
             ]),
         );
-        expect(measured).toEqual({ zoom: 1.267, collapse: 2 });
+        expect(measured).toEqual({ zoom: 1.541, collapse: 2.126 });
     });
 });
 

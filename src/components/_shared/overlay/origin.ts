@@ -30,9 +30,13 @@ export function readOrigin(source: OriginSource | undefined): OriginBox | null {
     return rect && rect.width >= 1 && rect.height >= 1 ? rect : null;
 }
 
-/** The transform that lays a surface resting at `rest` over `from`, `p` of the way (0 at
+/** The transform that lays a surface resting at `rest` over `from`, `position` of the way (0 at
  *  rest, 1 on the origin), about the surface's centre (`transform-origin: 50% 50%`). */
-export function originFrame(from: OriginBox, rest: OriginBox, p: number): string {
+export function originFrame(from: OriginBox, rest: OriginBox, position: number): string {
+    // The frame lerps between the two boxes and never past either: a spring that peaks
+    // beyond its rest (bloom's 0.15 %) would draw the surface larger than its own box. Held
+    // at the box, it meets it at the speed the spring crosses its rest at.
+    const p = Math.min(1, Math.max(0, position));
     const x = (from.x + from.width / 2 - (rest.x + rest.width / 2)) * p;
     const y = (from.y + from.height / 2 - (rest.y + rest.height / 2)) * p;
     const sx = 1 - p + (from.width / rest.width) * p;

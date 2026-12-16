@@ -303,16 +303,16 @@
                @starting-style enter is FOLDED onto the `enter-overlay` register bundle (the
                SAME register the reka portaled overlays ride via `.glass-reveal` — one enter
                grammar, no fourth recipe). It gains the register CLOCK (`--enter-overlay-clock`)
-               + spring (`--enter-overlay-spring`) — the fired-deploy row, read by name;
+               + spring (`--enter-overlay-spring`) — the `bloom` row, read by name;
                the scale/blur re-point to the register via the `--top-layer-enter-*` tokens
                (scroll-tokens.css). There is no independent celebration clock:
                the native dialog/popover enter matches the reka Dialog enter. The blur
                decongest keeps the no-overshoot `--ease-out` (EFFECTS), while scale uses the
-               register spring (SPATIAL); being a bezier, it runs a length of its own, 0.45 s
-               (the `panel` row's seen settle, scaled by `--motion-tempo`).
+               register spring (SPATIAL); being a bezier, it runs a length of its own, 0.3 s
+               (scaled by `--motion-tempo`), so it lands before the `bloom` row's 0.37 s.
                Hover-triggered Popover inherits the folded recipe. */
             transition-duration: var(--enter-overlay-clock),
-                var(--enter-overlay-clock), calc(var(--duration-slow) * var(--motion-tempo)),
+                var(--enter-overlay-clock), calc(var(--duration-normal) * var(--motion-tempo)),
                 var(--enter-overlay-clock), var(--enter-overlay-clock);
             transition-timing-function: var(--enter-overlay-spring), var(--enter-overlay-spring),
                 var(--ease-out), linear, linear;

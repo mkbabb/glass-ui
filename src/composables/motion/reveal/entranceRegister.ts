@@ -4,13 +4,13 @@
 // `.viz-ripple` on `--spring-<row>`) and its JS twin through `springPreset(row)`.
 //
 //   mark    a point, a dot, a glyph landing in place          `present` (lands dead)
-//   bar     a bar or area growing from its baseline           `panel`, revealed from the
-//           baseline so the rebound never draws past the value
+//   bar     a bar or area growing from its baseline           `bloom`, revealed from the
+//           baseline, never drawn past its value
 //   ripple  a radial field, a map pulse                       `bloom`
 //
 // THE STAGGER. One spacing, `--motion-stagger-default` (80 ms), capped so the whole
-// cascade starts inside one `panel` duration: a series of n marks is spaced
-// `min(80 ms, panel / n)`. Twelve bars cascade at 37.5 ms; three at 80.
+// cascade starts inside one `bloom` duration: a series of n marks is spaced
+// `min(80 ms, bloom / n)`. Twelve bars cascade at about 31 ms; three at 80.
 
 import { springPreset, type SpringPresetName } from "../spring/springPresets";
 import { motionTempo } from "../core/motionTempo";
@@ -18,7 +18,7 @@ import { motionTempo } from "../core/motionTempo";
 /** The register: a kind of chart entrance → the named spring that lands it. */
 export const VIZ_ENTRANCE = {
     mark: "present",
-    bar: "panel",
+    bar: "bloom",
     ripple: "bloom",
 } as const satisfies Record<string, SpringPresetName>;
 
@@ -54,14 +54,14 @@ function settleMs(name: SpringPresetName): number {
     return Math.round(last * 100) * 10;
 }
 
-let panelSettleMs: number | null = null;
+let barSettleMs: number | null = null;
 
 /**
  * The spacing for a cascade of `count` items: the canonical stagger, tightened so the
- * last item starts inside one `panel` duration (at the effective `--motion-tempo`).
+ * last item starts inside one bar duration (at the effective `--motion-tempo`).
  */
 export function cascadeStaggerMs(count: number): number {
     if (count <= 1) return STAGGER_DEFAULT_MS;
-    panelSettleMs ??= settleMs(VIZ_ENTRANCE.bar);
-    return Math.min(STAGGER_DEFAULT_MS, (panelSettleMs * motionTempo()) / count);
+    barSettleMs ??= settleMs(VIZ_ENTRANCE.bar);
+    return Math.min(STAGGER_DEFAULT_MS, (barSettleMs * motionTempo()) / count);
 }

@@ -85,7 +85,8 @@ export interface UseSpringMountOptions {
      * `.value` is read-only here, so the Readonly satisfies the contract.
      */
     open: Readonly<Ref<boolean>>;
-    /** The row the entrance rides, or a getter read at each open (default `panel`). */
+    /** The row the entrance rides, or a getter read at each open (default `bloom`, an
+     *  entrance that lands at its rest without passing it). */
     preset?: MaybeRefOrGetter<SpringPreset>;
     /**
      * While true, an open waits at the dismissed end and its entrance starts from there
@@ -164,7 +165,7 @@ const EXIT_EDGE = 1e-3;
 const MOUNT_EXIT_STRETCH: Partial<Record<SpringPreset, number>> = { present: 1.5 };
 
 export function useSpringMount(options: UseSpringMountOptions): SpringMountRef {
-    const presetOf = (): SpringPreset => toValue(options.preset) ?? "panel";
+    const presetOf = (): SpringPreset => toValue(options.preset) ?? "bloom";
     let presetName = presetOf();
     // Always seat the spring AT the off-screen position (1) and let the
     // mount watch drive the target → 0 transition on the first frame. This

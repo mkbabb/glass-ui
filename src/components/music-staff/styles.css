@@ -233,9 +233,9 @@
             transform-origin: center;
         }
 
-        /* A note kisses its line and settles; panel's overshoot is intrinsic. */
+        /* A note lands on its line and settles there, without passing it. */
         .music-staff[data-mode="score"] .music-staff__note {
-            animation: music-staff-note-land var(--spring-panel-duration) var(--spring-panel)
+            animation: music-staff-note-land var(--spring-bloom-duration) var(--spring-bloom)
                 var(--_music-staff-delay) both;
             transform-box: fill-box;
             transform-origin: center;
@@ -292,7 +292,7 @@
         .music-staff[data-sealed] .music-staff__note { animation: none; }
 
         .music-staff[data-sealed] .music-staff__transport {
-            animation: music-staff-settle var(--spring-panel-duration) var(--spring-panel) both;
+            animation: music-staff-settle var(--spring-bloom-duration) var(--spring-bloom) both;
         }
 
         .music-staff[data-sealed] .music-staff__seal {
