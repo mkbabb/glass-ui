@@ -23,7 +23,7 @@
  * Each is a function of T alone, so a fold is the same function of the scalar as an
  * expand and a reversal continues from the paint on screen.
  *
- * THE CARRIER DRAWS THE TWO PLATES (W-I.8 RU-223). With K `--dock-capsule-px` (the
+ * THE CARRIER DRAWS THE TWO PLATES. With K `--dock-capsule-px` (the
  * capsule's length, which the carrier writes) and T `--dock-expand-t`, every frame of a
  * travel the carrier writes the capsule's plate as the bud b at the dock's painted trailing
  * edge and the dock's own plate stopping b + G part short of it, each a carried edge, with
@@ -208,11 +208,11 @@
         border-block-end-color: var(--_dock-capsule-edge);
     }
 
-    /* W-I.8 RU-223: mid-morph the carrier writes this plate's edges and corners from the
+    /* Mid-morph the carrier writes this plate's edges and corners from the
        law (useDockBody, THE CAPSULE'S TWO PLATES): it stops the bud and the opening gap
        short of the painted trailing edge, with no scale. */
 
-    /* W-I.8 R-1 (RU-13): the cut cap's writes to the dock's own plate beside a capsule
+    /* The cut cap's writes to the dock's own plate beside a capsule
        are deleted with the plate's cap (run.css); the carrier is the plate's only corner
        writer. */
 
@@ -272,7 +272,7 @@
         );
     }
 
-    /* W-I.8 RU-223: the run's trailing side mid-morph is clipped to its lane, the dock's own
+    /* The run's trailing side mid-morph is clipped to its lane, the dock's own
        plate's painted box (useDockBody's lanes), so its seats never show in the gap or on
        the capsule. */
 }

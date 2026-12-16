@@ -23,15 +23,14 @@ const props = withDefaults(
     { corner: "bottom-end", within: "viewport" },
 );
 // [W-I.8, RULINGS-6] `collapse`, `pinned` and `update:pinned` are deleted: no site passed
-// them. The preset decides its own fold: never with one control, at every width with more
-// (RU-79).
+// them. The preset decides its own fold: never with one control, at every width with more.
 const attrs = useAttrs();
-/* RU-18 (C2-11): a controls dock whose run holds one control is that control, at rest,
+/* A controls dock whose run holds one control is that control, at rest,
    and never folds: no folded face, no linger, no travel. A second control (an outlet's,
    say) grows it by R-5, and from then it folds.
    What counts is a control: any child of the run, a glass seat or not (a slider, a
    consumer's own element), a DockSeparator aside. Once the dock is mounted the count is
-   the run's own (GlassDock writes it to the internal channel, W-I.8 RU-205, and it includes
+   the run's own (GlassDock writes it to the internal channel, and it includes
    contributed controls);
    before that, on the server included, it is the authored slot's, so a one-control dock
    never paints its folded glyph first. Nothing is looked up in the DOM. */

@@ -328,7 +328,7 @@ export function useGlassBackdropLuminance(
     }
 
     let lastSampleAt = 0;
-    // RU-103: a sample asked for while the surface travels (a dock's `data-morphing`) is owed to its landing.
+    // A sample asked for while the surface travels (a dock's `data-morphing`) is owed to its landing.
     let owed = false;
 
     /**

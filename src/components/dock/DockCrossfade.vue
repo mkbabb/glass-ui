@@ -85,7 +85,7 @@ provideDockCrossfadeContext({ register, unregister, activeId, leavingId, faces }
 //    robust for the inactive absolute-stretched panes a `getBoundingClientRect` would
 //    read circularly). Only WIDENS (never shrinks below the tallest face seen). ──
 /* W-I.8 R-5: inside a dock, the faces fade on the carrier's travel; the reserve goes, and
-   RU-128: the peak is neither measured nor observed there. */
+   the peak is neither measured nor observed there. */
 const dockBody = useOptionalDockBody();
 const peak = ref(0);
 const reserveProp = computed(() =>

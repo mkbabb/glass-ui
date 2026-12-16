@@ -68,7 +68,7 @@
            layout-isolation contract above): the inline aperture morphs, the block
            axis is pinned so the outer height never changes → 0px container reflow. */
         padding-block: var(--dock-padding-block, 0.375rem);
-        /* W-I.8 R-1 (RU-9): rest geometry is keyed on the posture class, never on a
+        /* Rest geometry is keyed on the posture class, never on a
            scalar; the carrier reads the new rest after the class changes. */
         padding-inline: var(--dock-padding-inline, 0.5rem);
     }
@@ -129,7 +129,7 @@
        sits centred on both axes.
        W-I.8 (C2-1): a folded face that holds words is a stadium as wide as its words.
        The face is as wide as its content with a floor of its own height (the forced
-       1:1 cut a worded face to a 44 px circle). W-I.8 RU-140: it has no inline padding of
+       1:1 cut a worded face to a 44 px circle). It has no inline padding of
        its own, and its floor is the layer height on both axes, so one glyph is centred
        in a square face in either orientation and the folded pill is a circle; words keep
        their clearance through the plate's own inline padding. */
@@ -158,7 +158,7 @@
            (`--dock-cap-rest`, run.css), so its keyboard ring follows the pill. */
         border-radius: var(--dock-cap-rest);
     }
-    /* RU-140, read on S3's build: a vertical dock's layers take no inline floor and stretch
+    /* A vertical dock's layers take no inline floor and stretch
        (shell-regions.css), which left its one-glyph face 36 by 40 (w-vert folded 60 by 64). Its
        folded face keeps the floor on both axes and centres its glyph, so it is square there too. */
     .glass-dock.vertical .dock-layer--summary {
@@ -258,7 +258,7 @@
         min-width: 1rem;
         min-height: 1rem;
     }
-    /* RU-76: the folded face's own glyph (a direct svg, img or picture) takes the icon share, as a
+    /* The folded face's own glyph (a direct svg, img or picture) takes the icon share, as a
        seat's glyph does. A glyph the site sized with a class keeps its size. */
     .glass-dock .dock-layer--summary > :is(svg, img, picture) {
         width: var(--dock-control-glyph-size);

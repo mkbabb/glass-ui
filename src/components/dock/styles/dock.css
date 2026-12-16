@@ -169,7 +169,7 @@
             var(--_dock-edge-by-expanded, var(--_dock-edge-by-collapsed, var(--_dock-edge-lerp)));
     }
 
-    /* W-I.8 RU-12: the reading-progress rim drawn on the plate's border box, so its outline
+    /* The reading-progress rim drawn on the plate's border box, so its outline
        is the plate's outer edge in every frame (the rim's own `inset: 0` is the padding box). */
     .dock-plate > .scroll-progress-rim[data-edge="border"] {
         --scroll-progress-rim-outset: var(--dock-plate-border-width);
@@ -248,9 +248,9 @@
        from the first row of a travel, so it takes no pointer events; the plate (above)
        and the control run do, and the root's hover and focus listeners hear them as
        descendants. A pointer that returns onto the painted plate is inside the dock.
-       RU-93: the plate's level is the dock's token, 1 in light and 0.7 in dark (tokens/glass.css),
+       The plate's level is the dock's token, 1 in light and 0.7 in dark (tokens/glass.css),
        which the a11y brackets set; the static arm still wins.
-       W-I.8 RU-56: (RU-94) inside a dock the current seat's fill, a hovered seat's fill and a
+       Inside a dock the current seat's fill, a hovered seat's fill and a
        segmented control's selected mark are the dock's own ink over whatever the plate is, so they
        keep their distance from the plate at any level and in both schemes. The current step is the
        weakest of 10, 12 and 14 % whose current and pressed seats' words read 4.5 and whose marks read
@@ -264,9 +264,9 @@
         --glass-capsule-fill: var(--dock-control-active-bg);
     }
 
-    /* R7-6, RU-92: inside a dock a press is the seat's press scale and 2 % of the ink over its own
+    /* Inside a dock a press is the seat's press scale and 2 % of the ink over its own
        fill, and a seat that is not current is pressed over the hover step at every pointer, so a
-       press under a finger looks like one under a mouse. RU-179: a segment is a seat too. Its
+       press under a finger looks like one under a mouse. A segment is a seat too. Its
        selected one takes no pointer while the indicator can be dragged (tabs/drag.css), so the
        press lands on the indicator, its fill, and the layer goes there. */
     .glass-dock :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tab):active:not(:disabled):not([aria-disabled="true"]),
@@ -276,7 +276,7 @@
             color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) var(--_dock-press-step, 2%), transparent)
         );
     }
-    /* W-I.8 RU-214, RU-283: under reduced motion a press keeps its size, so its colour is all
+    /* Under reduced motion a press keeps its size, so its colour is all
        that shows; the dock's press layer takes 6 %, the weakest of 4, 6 and 8 % that stands
        1.1 off the hover step on the warm and dark grounds in both engines. */
     @media (prefers-reduced-motion: reduce) {
@@ -287,20 +287,20 @@
     .glass-dock :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tab):active:not(:disabled):not([aria-disabled="true"]):not(.is-active, .active, [aria-current="page"], [aria-pressed="true"], [aria-expanded="true"], [data-active]) {
         background-color: var(--dock-control-hover-bg);
     }
-    /* W-I.8 RU-283: a tab's hover writes the `background` shorthand (tab-button.css), which
+    /* A tab's hover writes the `background` shorthand (tab-button.css), which
        resets its inset clip, so a mouse presses a tab over its whole box. A finger has no
        hover: its press takes the same box, so the press is not cut to the content box. */
     .glass-dock .dock-tab-button:active:not(:disabled):not([aria-disabled="true"]):not(.is-active, .active, [aria-current="page"], [aria-pressed="true"], [aria-expanded="true"], [data-active]) {
         background-clip: border-box;
     }
 
-    /* W-I.8 RU-227 (R70-4): inside a dock a Select's trigger and a SegmentedTabs take a seat's
+    /* Inside a dock a Select's trigger and a SegmentedTabs take a seat's
        stadium, half their block size, as every dock seat does. */
     .glass-dock :is(button[role="combobox"].control-surface, .segmented-tabs:not(.segmented-tabs--underline) :is(.segmented-tab, .segmented-indicator), .glass-capsule-track) {
         border-radius: var(--radius-stadium);
     }
 
-    /* RU-95: inside a dock a segmented control has no channel of its own: the plate is its track
+    /* Inside a dock a segmented control has no channel of its own: the plate is its track
        and each segment a seat, at the seat's height, its selected mark the current step and its
        hover the hover step. Neither the track nor the indicator draws a shadow (its lens goes in
        adaptive-legibility.css). */
@@ -319,7 +319,7 @@
             background-color: var(--dock-control-hover-bg);
         }
     }
-    /* RU-56 end */
+    /* seat fills end */
 
     /* The dock's corner reaches a progress rim seated in a persistent region. The rim is
        out of flow and fills the dock box, so on its border edge it traces the dock's

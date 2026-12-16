@@ -59,7 +59,7 @@ export interface UseDockRunOptions {
      */
     capsuleEl?: Ref<HTMLElement | null>;
     /**
-     * W-I.8 S1 (RU-222): the run's offset has one writer, the dock's carrier, and the run
+     * The run's offset has one writer, the dock's carrier, and the run
      * says only where it goes and when it holds. `aim` carries the offset to `to` and calls
      * `land`; `halt` stops it where it paints; `seat` puts it at `to` with no travel. With
      * no carrier (the composable alone), the offset is written at its destination.
@@ -311,7 +311,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const [lo, hi] = rtl ? [-max, 0] : [0, max];
         const now = scrollPos(run);
         let to = now + offset / (k > 0 ? k : 1);
-        // W-I.8 RU-224: an even whole-seat window rests its seats at their starts (run.css), a
+        // An even whole-seat window rests its seats at their starts (run.css), a
         // pitch apart from the run's start, so the current seat rests in the nearer middle slot.
         if (run.dataset.runWindow === "even" && seat.parentElement === run) {
             const pitch = pitchOf(run);
@@ -365,8 +365,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return start < pos + reserve - slack || end > pos + port - reserve + slack;
     }
 
-    /** Where the offset rests after the seats change under an open run (the carrier's sync,
-     *  RU-222): the current seat centred, as 11.2.2's centring has it, unless the reader
+    /** Where the offset rests after the seats change under an open run (the carrier's sync):
+     *  the current seat centred, as 11.2.2's centring has it, unless the reader
      *  scrolled the run away from it; else `from`, clamped to the range. */
     function restingScroll(from: number): number | null {
         const run = runEl.value;
@@ -414,7 +414,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     let glideTo: number | null = null;
     /** The seat the running glide centres. */
     let glideSeat: HTMLElement | null = null;
-    /** The offset the run last saw at rest or in its own travel (RU-239, the engine's focus
+    /** The offset the run last saw at rest or in its own travel (the engine's focus
      *  scroll). */
     let seenPos = 0;
 
@@ -440,10 +440,10 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     }
 
     /**
-     * Carry the run until `seat` is centred. W-I.8 S1 (RU-222): the carrier writes the
+     * Carry the run until `seat` is centred. W-I.8 S1: the carrier writes the
      * offset on the dock spring from where it paints, a retarget keeping its velocity for
-     * one whole leg (RU-211), and under reduced motion on the dock's short reduced clock
-     * read in the run's own tree (RU-238). 11.2.2's own spring loop and clock are gone.
+     * one whole leg, and under reduced motion on the dock's short reduced clock
+     * read in the run's own tree. 11.2.2's own spring loop and clock are gone.
      */
     function glideTowards(run: HTMLElement, seat: HTMLElement): void {
         // A glide to a seat other than the current one (a key's, a press's, the settle's)
@@ -542,7 +542,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const run = runEl.value;
         if (!run) return;
         if (!quiet) announce(seat);
-        // W-I.8 RU-52: a run whose seats all show is not a scroll port (run.css), so it has
+        // A run whose seats all show is not a scroll port (run.css), so it has
         // nothing to reach. Only the announcement above is reach's on a fitting run.
         if (run.closest(".glass-dock")?.hasAttribute("data-run-fits")) {
             stopGlide();
@@ -716,7 +716,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             if (asked.always) settling = false;
             reach(asked.seat, asked.ring, asked.always, true);
         }
-        // W-I.8 RU-239: a hand that stopped a glide and lifted without moving the run rests
+        // A hand that stopped a glide and lifted without moving the run rests
         // it on the seat it reached (above) or on its current seat's rest, never on a third
         // seat; a swipe is the reader's scroll and settles on the nearest seat.
         if (settling && !glideSeat && !moved && currentSeatOf(run)) {
@@ -955,7 +955,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     }
 
     /**
-     * W-I.8 RU-239: THE ENGINE'S FOCUS SCROLL IS A RETARGET. A focus that moves onto a seat
+     * THE ENGINE'S FOCUS SCROLL IS A RETARGET. A focus that moves onto a seat
      * the port hides scrolls the run in the engine, in one frame, before script answers
      * (Chromium); that is a write the carrier did not make. Read at the focus and at the
      * scroll it sends, it is taken back to where the run stood, and the reach the focus

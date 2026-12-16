@@ -19,7 +19,7 @@ export interface UseDockStateOptions {
     rootEl: Ref<HTMLElement | null>;
     /** Disable collapse behavior and keep the dock expanded. */
     alwaysExpanded?: Ref<boolean> | boolean;
-    /** W-I.8 R-2 (RU-127): the dock rests open and its own writers stay quiet, while a
+    /** The dock rests open and its own writers stay quiet, while a
      *  host's `expand()` and `collapse()` still drive it. */
     restsOpen?: Ref<boolean>;
     /** What opens the dock: a hover dwell (default) or a press. Under `"press"` the
@@ -112,7 +112,7 @@ export interface UseDockStateReturn {
  * are treated as "inside the dock" for mouse/focus/click-away purposes.
  * ```
  */
-/* The page-wide last pointer position for RU-3's move test. The dock's own listeners run
+/* The page-wide last pointer position for the move test. The dock's own listeners run
    before this one (it sits on window, bubbling), so they compare against the previous
    event's coordinates.
    The record holds only while the page sees the pointer's moves (11.1.x), so it is lost
@@ -345,7 +345,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     let present = false;
     let leaveOwed = false;
     let expandOnPressEnd: "focus" | "hover" | null = null;
-    // RU-89: a leave after a persistent seat's press while the pointer is down folds at the lift.
+    // A leave after a persistent seat's press while the pointer is down folds at the lift.
     let foldOnPressEnd = false;
     let pressEndTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -643,7 +643,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     /* W-I.8 R-2 (C2-13): a dismissal (Escape, `collapse()`) made while the pointer was
        inside is not undone by that pointer's next move. It opens the dock again only
        after it leaves and returns, or presses, or focus arrives. A fold the linger
-       started is not a dismissal, and a return reverses it at once (RU-6). */
+       started is not a dismissal, and a return reverses it at once. */
     let dismissedUnderPointer = false;
     /* What holds the dock open when the linger runs out: an overlay (the keep-open
        count), the keyboard's focus in the dock or in a menu or popover of its own, an open
@@ -757,7 +757,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
        dock's whole cross extent, so the rim a pointer crosses to reach a seat is the
        seat's.
 
-       Where the pointer stands is read on each real move inside the dock (RU-3's move
+       Where the pointer stands is read on each real move inside the dock (the move
        test, `onPointerMoveInside`). From the first such move until the dock opens or the pointer leaves, the wait runs while the
        pointer is on the face, is dropped the moment it reaches a persistent region, and
        starts again from a move back onto the face. A pointer that pressed a seat and
@@ -800,7 +800,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
        (an enter). A mouse or pen press inside the dock is presence too, until such a move or
        a leave the pointer made: a linger that lapses meanwhile starts again rather than
        folding. A touch has no hover and takes neither. A dock with no box holds no pointer.
-       Where the pointer stood is RU-3's page-wide record. */
+       Where the pointer stood is the move test's page-wide record. */
     function onDockBox(x: number, y: number): boolean {
         const box = rootEl.value?.getBoundingClientRect();
         if (!box || box.width <= 0 || box.height <= 0) return false;
@@ -837,7 +837,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
 
     // --- Mouse handlers ---
 
-    /* W-I.8 R-2 (RU-3): a pointer event counts as a move only when its client coordinates
+    /* A pointer event counts as a move only when its client coordinates
        differ from the last pointer event seen. Both engines send an enter and a move with
        unchanged coordinates when a page scrolls a dock under a still pointer; neither
        opens a collapsed dock. The last position is read page-wide (one shared listener),
@@ -855,7 +855,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         if (e.pointerType === "touch" || isQuiet() || pressOnly()) return;
         if (!moved(e) || state.value !== "collapsed") return;
         if (dismissedUnderPointer) return;
-        // A return mid-fold reverses it at once, with no intent wait (R-2, RU-6).
+        // A return mid-fold reverses it at once, with no intent wait.
         if (isTransitioning?.value) {
             clearHoverIntent();
             onMouseEnter();
@@ -877,7 +877,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     function onMouseEnter() {
         if (isQuiet() || pressOnly()) return;
         // Any re-entry cancels a running linger, a scrolled one included. An enter alone
-        // arms nothing (RU-3): the intent and a reversal start from a real move.
+        // arms nothing: the intent and a reversal start from a real move.
         clearTimer();
         pointerInside = true;
     }
@@ -936,8 +936,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
                 // as on any leave, and an open menu or popover holds it (`portalOpen`).
                 if (isTeleportedTarget(e.relatedTarget, dockId)) return scheduleCollapse();
             }
-            // RU-89: 11.1.0's fold at once after a persistent seat's press, never while a pointer is down
-            // (RU-43): then it waits for the lift.
+            // 11.1.0's fold at once after a persistent seat's press, never while a pointer is down:
+            // then it waits for the lift.
             if (afterSeat && pressHolds()) foldOnPressEnd = true;
             else if (afterSeat) collapse();
             else scheduleCollapse();
@@ -951,7 +951,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         // The fold's own hand-off (`handFocus`) neither opens the dock nor cancels anything.
         if (handing || isQuiet() || pressOnly()) return;
         dismissedUnderPointer = false;
-        // W-I.8 RU-62, in 11.2.1's form: the pointer on the dock, or the keyboard's focus,
+        // In 11.2.1's form: the pointer on the dock, or the keyboard's focus,
         // cancels a running linger. The focus an overlay hands back to its trigger after a
         // mouse closed it does not: the pointer has gone, and nothing would start it again.
         if (pointerInside || focusRests()) clearTimer();
@@ -1041,7 +1041,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
 
     // --- Click-away listener ---
 
-    /* W-I.8 R-2 (RU-1): a press outside is a dismissal whatever is open. The holds answer
+    /* A press outside is a dismissal whatever is open. The holds answer
        the linger and nothing else, and a travel in progress does not suppress it (hit
        follows paint, so a press can no longer land on the root by accident). */
     function onPointerDownOutside(e: PointerEvent) {
@@ -1117,7 +1117,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
             setState("pinned");
             return;
         }
-        // W-I.8 R-12 (RU-18): a dock that stops being always open (a one-seat controls
+        // A dock that stops being always open (a one-seat controls
         // dock given a second seat) does not fold in that frame: it lingers like any
         // open dock, and folds as its collapse says.
         setState("hover");

@@ -1,13 +1,13 @@
 /* The dock's resting corner and its motion-weight pin. Every size and its travel are the
  * carrier's (useDockBody): the plate's insets and corner are written per frame, and nothing
- * in the dock is scaled mid-travel (W-I.8, RU-13).
+ * in the dock is scaled mid-travel.
  *
  * @import-ed by dock.css in cascade order, in the SAME `@layer components`. */
 
 @layer components {
     /* The shell's one resting-radius declaration (shell.css carries none): every shape rests
        at `--dock-cap-rest` (run.css), so a one-row pill is a capsule and a taller one a rounded
-       rectangle whose corners are the capsule's ends (W-I.8 RU-91). The plate's corner is
+       rectangle whose corners are the capsule's ends. The plate's corner is
        written by the carrier and, on a run that hides seats, cut by run.css. */
     .glass-dock {
         border-radius: var(--dock-cap-rest);

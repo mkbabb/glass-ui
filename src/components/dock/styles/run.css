@@ -111,7 +111,7 @@
            it — P is exact at whatever `--dock-control-size` resolves to. */
         --dock-run-gap: 0.5rem;
         --dock-pitch: calc(var(--dock-seat) + var(--dock-run-gap));
-        /* W-I.8 RU-28: declared and unread through 11.2.0 (no rule widens the current seat
+        /* Declared and unread through 11.2.0 (no rule widens the current seat
            any more), deleted in 12.0.0 with a MIGRATION row. */
         --dock-open-pitches: 3;
         --dock-open-seat: calc(
@@ -377,7 +377,7 @@
        on the first frame of the expand under an ancestor `zoom` in WebKit.
 
        THE RESERVE YIELDS TO THE ROOM LEFT WHEN EVERY SEAT SHOWS, and a run whose seats
-       all show is not a scroll port (W-I.8 RU-52). `--dock-run-yield` is the boxes' flex
+       all show is not a scroll port. `--dock-run-yield` is the boxes' flex
        shrink: 1 under `data-run-fits` (the seats' span is no longer than the run's client
        box, read by the carrier, useDockBody), 0 otherwise, so a run whose seats overflow
        keeps both reserves whole and scrolls them. The leading reserve is a box for this
@@ -423,7 +423,7 @@
        reading that sets the flag), so the flag and `scrollHeight = clientHeight` are one
        fact. With less than a ring's room at
        each end a focused end seat's ring paints past the padding, since the run is not a
-       scroll port (RU-52). */
+       scroll port. */
     .glass-dock.vertical[data-run-fits] :where(.dock-layers) > .dock-run {
         padding-block: min(var(--dock-run-reserve-block), var(--dock-run-room-block, 0px));
     }
@@ -444,7 +444,7 @@
         margin-inline: calc(-1 * var(--dock-run-gap)) calc(-1 * var(--dock-run-reserve-inline));
     }
 
-    /* W-I.8 RU-27, RU-224, RU-281: THE WINDOW IS WHOLE SEATS, AND THE GLASS SHEDS THE LEFTOVER.
+    /* THE WINDOW IS WHOLE SEATS, AND THE GLASS SHEDS THE LEFTOVER.
        When the seats do not fit, the run's window is a whole number of seats (an open,
        scrolling, horizontal run of seats of one size whose fit law fails: `data-run-whole`).
        The carrier reads the room uncapped on the deciding frame and writes the window's length,
@@ -576,7 +576,7 @@
            zero, and the whole 8px overflow the re-capture measured was here. */
     }
 
-    /* W-I.8 RU-52: A RUN WHOSE SEATS ALL SHOW IS NOT A SCROLL PORT (THE RESERVE YIELDS,
+    /* A RUN WHOSE SEATS ALL SHOW IS NOT A SCROLL PORT (THE RESERVE YIELDS,
        above). After the vertical run's rule, at its specificity, so it wins on both axes.
        The base rules' `min-inline-size: 0` and `min-block-size: 0` stay as they are, so a
        visible run still narrows with its room. */
@@ -595,7 +595,7 @@
         touch-action: pan-x pan-y;
     }
 
-    /* W-I.8 RU-28: every seat of a run is one seat wide, the current one included, at
+    /* Every seat of a run is one seat wide, the current one included, at
        every width. The rules that widened the current seat to `--dock-open-seat` (and its
        vertical pair) and the compact form that undid them are deleted: a named open seat
        moved every seat between the old page and the new by 96 px on each page change, and
@@ -692,7 +692,7 @@
        DOWN, never up. `styles/scroll-driven.css` documents that trap already.
 
        `from` IS A LENGTH: half the plate's cross extent, `--dock-cross / 2`, from the
-       density tokens the plate is laid out by (W-I.8 RU-35: `--dock-plate-cross-px` is
+       density tokens the plate is laid out by (`--dock-plate-cross-px` is
        an output the carrier writes on the root, read by no rule of glass). Never a percentage: a percentage radius resolves
        per axis, so on a 188x60 plate `50%` is a 94x30 px ellipse inside the ring. Never
        a length larger than the half extent either: `from: 9999px` is pinned by the
@@ -724,7 +724,7 @@
         --dock-cap-rest: min(var(--radius-dock), calc(var(--dock-cross) / 2));
     }
 
-    /* W-I.8 RU-213: a face that lays its content in one line is one row, and a pill rests as
+    /* A face that lays its content in one line is one row, and a pill rests as
        a capsule of its measured cross (`--dock-plate-cross-px`, the carrier's reading), bounded
        by `--radius-dock` as the one-row corner above is; a face of more than one line
        (`data-dock-lines`, read by the carrier on the frame a face changes) keeps that corner. */
@@ -784,8 +784,8 @@
        rest, and it paints, ring and fill, as it does on a run that fits, wider than the
        plate's rest arc or not. From the first pixel of travel the clip holds the
        plate's rest corner, mid-run included: the plate no longer cuts (R-1), so a clip
-       cut inside it painted seat ink past its arc (`release-10-1-5.spec.ts:849`, W-I.8
-       RU-126 on MEASURE-10 H2's cause). The square is a keyframe, not a gap in the
+       cut inside it painted seat ink past its arc (`release-10-1-5.spec.ts:849`). The
+       square is a keyframe, not a gap in the
        range: WebKit holds a scroll-driven animation's end value past its range end
        whatever its fill. */
     .glass-dock {
@@ -863,7 +863,7 @@
        axis. Outside its range each arm holds its own end value (`fill: both`). When
        there is NOTHING to scroll the animations are off (`data-run-fits`, below) and the
        plate paints its base corner. */
-    /* W-I.8 R-1 (RU-13): the cut cap's writes to the plate are deleted. The carrier is
+    /* The cut cap's writes to the plate are deleted. The carrier is
        the plate's only corner writer, in travel and at rest, so a pill is a stadium in
        every frame and at every scroll position. What tells the reader that a run scrolls
        is the run's to draw on its port (W-I.1), never the plate. */
@@ -1029,8 +1029,8 @@
      component's own rule in this layer keeps its fade there (the disclosure chevron's
      cross-fade, utilities/a11y-overrides.css).
    - Every child of the run takes the plates' fade, since which seat is current next is
-     not known before it is. A seat's size does not change with the destination (W-I.8
-     RU-28), so no extent eases here.
+     not known before it is. A seat's size does not change with the destination, so no
+     extent eases here.
    [2026-12-03 · 11.2.0] ~~`background-color` over `--duration-fast`, `!important`, on
    every child of a marked run~~: it took a site's own transition off the seat, and the
    exchange landed in one frame. ~~What a seat holds at the weight of three classes~~: it

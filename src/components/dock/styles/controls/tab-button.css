@@ -57,7 +57,7 @@
            components — so this declaration is a fallback, not a ceiling. */
         font-size: var(--type-small);
         line-height: 1;
-        color: var(--dock-fg-on-aurora); /* RU-44: every word in a dock is full ink */
+        color: var(--dock-fg-on-aurora); /* Every word in a dock is full ink */
         text-decoration: none;
         cursor: pointer;
         white-space: nowrap;
@@ -164,8 +164,8 @@
         }
     }
 
-    /* RU-45: a glyph beside a word is sized from the word, 1.5 em, not from the seat. RU-55
-       (RU-65, RU-87): in the three forms the icon seat sizes, a direct svg, img or picture. */
+    /* A glyph beside a word is sized from the word, 1.5 em, not from the seat: in the
+       three forms the icon seat sizes, a direct svg, img or picture. */
     .dock-tab-button > :is(svg, img, picture) {
         width: 1.5em;
         height: 1.5em;

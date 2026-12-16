@@ -131,7 +131,7 @@
         -webkit-backdrop-filter: none;
     }
 
-    /* No control in a dock samples the backdrop (RU-95 as amended for R8-1: never a blur inside
+    /* No control in a dock samples the backdrop (never a blur inside
        a blur). The capsule register (an active control's seat, a segmented control's track and
        indicator) carries its own `--glass-blur-*` lens, composed at `:root`, so the dock's level
        never reaches it. */
@@ -140,7 +140,7 @@
         -webkit-backdrop-filter: none;
     }
 
-    /* RU-44 with the orchestrator's clarification (2026-11-15): every word in a dock is the dock's full ink;
+    /* Every word in a dock is the dock's full ink;
        "not current" is the absence of the mark. An unselected segment's label is not mixed toward the
        capsule's warm inside a dock. */
     .glass-dock .segmented-tab:not([data-active]),

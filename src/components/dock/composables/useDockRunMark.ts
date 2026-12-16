@@ -209,7 +209,7 @@ export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMark
         }
         if (next === seat) {
             if (spring.live) return;
-            // W-I.8 RU-210: the current seat's own box changed (its word did): the mark
+            // The current seat's own box changed (its word did): the mark
             // carries its width and place on its spring, in step with the neighbours the
             // carrier glides, never written in one frame.
             const at = plate(run, next);
@@ -230,7 +230,7 @@ export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMark
             inheritVelocityScale: 0,
             onFrame: (p) => {
                 if (seat && from) paint(run, mix(from, plate(run, seat), Math.min(p, 1)));
-                // RU-188: the mark ends the first frame it reaches its seat, as the 11.1.2 morph
+                // The mark ends the first frame it reaches its seat, as the 11.1.2 morph
                 // does, and never passes it to come back.
                 if (p >= 1 && spring.live) spring.dispose();
             },
@@ -268,7 +268,7 @@ export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMark
         mutations = new MutationObserver((records) => {
             const seats = records.some((r) => r.type === "childList" && r.target === run);
             if (seats) observe(run);
-            // A run with no mark yet (a dock that mounts folded: its face has no box, RU-17)
+            // A run with no mark yet (a dock that mounts folded: its face has no box)
             // glides from the seat the destination leaves, so its first change of page
             // moves the plate as every later one does.
             if (!mark) {

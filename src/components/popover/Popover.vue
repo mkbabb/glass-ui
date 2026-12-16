@@ -99,7 +99,7 @@ providePopoverUnion({ usesHoverRoot, modal: computed(() => props.modal) });
    collapse owns the WHEN; the root owns the HOW, because the root is the one place
    that holds the open state for both arms, controlled and uncontrolled alike. */
 useDockParticipation({
-    // W-I.8 R-2 (RU-16, C2-10): every overlay opened from a dock is part of it and holds
+    // Every overlay opened from a dock is part of it and holds
     // it while open, by default. A prop a consumer has to know is the local knowledge
     // the controls dock removes.
     hold: () => resolvedOpen.value,

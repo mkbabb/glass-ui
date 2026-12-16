@@ -65,7 +65,7 @@ interface ModalOverlayProps {
     weight?: DialogScrim;
 }
 
-// W-I.8 RU-62: a surface's dock stamp (participation.ts) lands on the scrim element itself.
+// A surface's dock stamp (participation.ts) lands on the scrim element itself.
 defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(defineProps<ModalOverlayProps>(), {

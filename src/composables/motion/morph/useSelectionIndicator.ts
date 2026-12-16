@@ -203,7 +203,7 @@ export function useSelectionIndicator<O extends SelectionOption>(
             placed = inView;
             landing = true;
             singleSliderStyle.value = { ...next, transition: "none" };
-            // W-I.8 RU-207: the un-transitioned frame commits with no synchronous flush. The
+            // The un-transitioned frame commits with no synchronous flush. The
             // landing is written now and painted on the next frame; the transition returns on
             // the frame after, once that style has been computed (a frame's callbacks run
             // before its style is), so the landing reads no layout it did not cause.

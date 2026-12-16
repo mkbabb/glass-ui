@@ -121,7 +121,7 @@ useOverlayOutside(
     () => dialogRoot.modal.value,
 );
 
-// W-I.8 R-2 (RU-16): a dialog opened from a dock seat is part of that dock. While open it
+// A dialog opened from a dock seat is part of that dock. While open it
 // holds the dock and its content carries the dock's mark, so focus moving into it and a
 // press inside it are not leaving the dock, however the dock was opened, and on close
 // focus returns to a live seat. It closes with the dock's fold, by its own exit (R-9).

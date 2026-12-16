@@ -23,10 +23,10 @@ const ZETA = DOCK_SPRING.dampingFraction;
 const WD = OMEGA * Math.sqrt(Math.max(1e-6, 1 - ZETA * ZETA));
 const MAX_DT = 0.033;
 /** The hold build's trace marks (`dock:read`, `dock:reread`, `dock:write`), the frames G-11's trace
- *  reads (W-I.8 RU-103): a build constant, so every mark is dropped from the published bundle, and
+ *  reads: a build constant, so every mark is dropped from the published bundle, and
  *  G-12 scans the built script for them. */
 const MARKS = import.meta.env.VITE_DOCK_HOLD === "1";
-/** RU-211: a reach asked mid-glide runs one leg of at least law 7's page-thread floor (10
+/** A reach asked mid-glide runs one leg of at least law 7's page-thread floor (10
  *  frames at 60 Hz), from the current place and velocity. */
 const LEG_FLOOR_S = 0.167;
 /** The velocity a leg from displacement `d` may carry toward its rest and still land, within
@@ -43,14 +43,14 @@ function legFloor(d: number, v: number): number {
     return d > 0 ? Math.max(v, vMax) : Math.min(v, vMax);
 }
 
-/** R-3's one window: 1 at 0, 0 from 0.55 on (RU-2). Content of two sizes goes out, then
+/** R-3's one window: 1 at 0, 0 from 0.55 on. Content of two sizes goes out, then
  *  in (P0a rule 4): at the middle each face reads 0.09. 0.7 was built and read (C2-5): it
  *  closes the dip (each face 0.29 at the middle) and prints the two faces over each
  *  other for about three 60 Hz frames, which is v11.0.1's look and the fault the owner
  *  named (`fold-2.md`, the crop). 0.55 stands. */
 const W_END = 0.55;
 const w = (x: number) => (x <= 0 ? 1 : x >= W_END ? 0 : 1 - x / W_END);
-/** R-5 (RU-11): the entering face's travel along the dock's axis. */
+/** The entering face's travel along the dock's axis. */
 const ENTER_PX = 8;
 
 /** Closed-form step of the dock spring toward 0 (mass 1). */
@@ -82,10 +82,10 @@ interface FitPlan {
     fits: boolean;
     whole: boolean;
     room: string;
-    /** RU-36: the seats' span and count, so a change of room can be told from a change of seats. */
+    /** The seats' span and count, so a change of room can be told from a change of seats. */
     span: number;
     n: number;
-    /** RU-224: the whole-seat window's content length, written on the run, so the run (and the
+    /** The whole-seat window's content length, written on the run, so the run (and the
      *  plate with it) is as long as what it shows. */
     window: string;
     /** The leftover at each outer end, which the glass sheds, and the seats the window leaves out. */
@@ -149,9 +149,9 @@ export interface DockBody {
     /** Subscribes to the end of the current travel (or now, at rest). */
     onSettle(cb: () => void): void;
     readonly moving: Ref<boolean>;
-    /** W-I.8 S1 (RU-222): the run's offset has one writer, the carrier. `aimScroll` carries it
-     *  from where it paints to `to` (a retarget keeps its velocity, RU-211; under reduced
-     *  motion at rest it eases on the dock's reduced clock, RU-238), then calls `land`;
+    /** The run's offset has one writer, the carrier. `aimScroll` carries it
+     *  from where it paints to `to` (a retarget keeps its velocity; under reduced
+     *  motion at rest it eases on the dock's reduced clock), then calls `land`;
      *  `haltScroll` stops it where it paints; `seatScroll` puts it at `to` now, with no travel. */
     aimScroll(to: number, land?: () => void): void;
     haltScroll(): void;
@@ -172,7 +172,7 @@ export interface UseDockBodyOptions {
     expanded: () => boolean;
     vertical: () => boolean;
     reducedMotion: () => boolean;
-    /** `shape="pill"`: the corner is half the painted cross extent (R-1, RU-13). */
+    /** `shape="pill"`: the corner is half the painted cross extent. */
     pill: () => boolean;
     moving: Ref<boolean>;
     /** R-5: the run's scroll offset as one more quantity (the run composable's reads). */
@@ -182,7 +182,7 @@ export interface UseDockBodyOptions {
 /** The dock's effective CSS zoom (an ancestor's `zoom`): boxes are read in the viewport's
  *  px and written in the dock's own, so every read is divided by it (10.1.3 critique-7). */
 let Z = 1;
-/** O-268 (RU-90): the page's scroll, which a dock in a fixed layer does not move with: its boxes are read in the
+/** The page's scroll, which a dock in a fixed layer does not move with: its boxes are read in the
  *  viewport's coordinates, so a page scrolling under it is no change of its place. Set with Z at each sync. */
 let FIXED = false;
 const pageX = () => (FIXED ? 0 : scrollX / Z);
@@ -215,14 +215,14 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     };
     let rFrom = 0;
     let rTo = 0;
-    // R-1 (RU-13): the rest corner of each posture, each capped at half its cross extent.
+    // The rest corner of each posture, each capped at half its cross extent.
     const restR: [number, number] = [0, 0];
     const regions = new Map<string, RegionTrack>();
-    // R-5 (RU-8): each seat of the run, by its layout offset in the run; a seat whose place
+    // Each seat of the run, by its layout offset in the run; a seat whose place
     // changes carries a translate from where it painted to 0.
     // Each seat's layout box relative to the run's border box at scroll (sx, sy), so a
     // seat the host removes can be held where it painted (R-3, a control that leaves).
-    // RU-101: `lw` is the seat's layout extent on the dock's axis and `cw` its painted minus layout extent, held
+    // `lw` is the seat's layout extent on the dock's axis and `cw` its painted minus layout extent, held
     // under 0 while a seat that grew is cut to the extent it painted.
     const seats = new Map<HTMLElement, { lx: number; ly: number; x: Q; y: Q; rx: number; ry: number; sx: number; sy: number; w: number; h: number; ox: number; oy: number; lw: number; cw: Q }>();
     // Controls the host removed from the open run, held by glass until the landing.
@@ -242,10 +242,10 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     let openFace: HTMLElement | null = null;
     // R-5: the run's scroll offset, a quantity of the loop: it rests at `scrollRest` and
     // paints at `scrollRest + scrollQ.d`. `savedScroll` is the offset the open face had
-    // when it folded, restored when it opens (RU-17: a face with no box loses its offset).
+    // when it folded, restored when it opens (a face with no box loses its offset).
     const scrollQ: Q = { d: 0, v: 0 };
     let scrollRest: number | null = null;
-    /* RU-238, RU-276: under reduced motion the run's offset at rest and the plate's edges in
+    /* Under reduced motion the run's offset at rest and the plate's edges in
        every change ease on the dock's reduced clock, stepped by the loop in place of the
        spring: per quantity its displacement at the start, its clock and the time run. */
     const eases = new Map<Q, { d0: number; clock: ExitClock; ms: number; last: number | null }>();
@@ -263,11 +263,11 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         }
         return clock;
     }
-    /* W-I.8 RU-210: THE DIP. Under reduced motion every seat a seat-set change moves fades out
+    /* THE DIP. Under reduced motion every seat a seat-set change moves fades out
        where it painted, lands while hidden and fades in, 100 ms each way (choice 8 A), so no
        two inks cross in one frame. The seats, their held displacements and the time run. */
     let dip: { seats: Map<HTMLElement, { x: Q; y: Q }>; ms: number } | null = null;
-    /* W-I.8 RU-223: the capsule's plate, its length K and the gap G (read at a sync). */
+    /* The capsule's plate, its length K and the gap G (read at a sync). */
     let capPlate: HTMLElement | null = null;
     let capK = 0;
     let capG = 8;
@@ -328,7 +328,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     function restRadius(el: HTMLElement, w: number, h: number): number {
         const r = getComputedStyle(el).borderTopLeftRadius;
         cap = Number.isNaN(Number.parseFloat(r)) ? Infinity : pxOf(r, Math.min(w, h));
-        // RU-270: a one-line pill's corner is half the cross this sync writes later; read through
+        // A one-line pill's corner is half the cross this sync writes later; read through
         // the cross written before, its rest is the half of the box this sync holds.
         if (el.matches(".shape-pill:not([data-dock-lines])") && Math.abs(cap - Number.parseFloat(outputs["--dock-plate-cross-px"] ?? "NaN") / 2) < 0.01) cap = Infinity;
         return Math.min(Math.min(w, h) / 2, cap);
@@ -357,7 +357,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             return Number.isFinite(v) ? v : 1;
         };
         const next: FaceTrack[] = [];
-        // RU-17: the open face's run offset, kept for the unfold (its box goes at rest).
+        // The open face's run offset, kept for the unfold (its box goes at rest).
         if (leave && leave === openFace) {
             const r = runEl();
             if (r) savedScroll = scrollRest !== null ? scrollRest + scrollQ.d : readScroll(r);
@@ -422,7 +422,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             if (place) for (const p of ["inset", "inset-inline-start", "left", "top", "width", "height", "translate"]) enter.style.removeProperty(p);
             const known = faces.find((f) => f.el === enter);
             const from = known ? opOf(enter) : 0;
-            // RU-11: a later layer (later in the tree) arrives from the trailing side, an
+            // A later layer (later in the tree) arrives from the trailing side, an
             // earlier one from the leading side. A posture exchange has no direction.
             let dir: number | undefined;
             if (leave && enter !== openFace && enter !== closedFace) {
@@ -494,7 +494,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 if (anchorY) sy = anchorY;
             }
             if (t.w === 0 && t.h === 0 && layout) {
-                // O-262 (RU-90): a region with no box when the travel starts (a foot its host shows only
+                // A region with no box when the travel starts (a foot its host shows only
                 // open) painted nowhere to be carried from: it rides the root's anchored point, laid out
                 // where it rests, and the plate's moving edge uncovers it.
                 const at = (a: number, s: Q, e: Q) => (a < 0 ? s : a > 0 ? e : { d: (s.d + e.d) / 2, v: (s.v + e.v) / 2 });
@@ -526,7 +526,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const lane = regions.get("layers");
         const ox = rr.left + pageX() - (lane ? lane.tx : 0);
         const oy = rr.top + pageY() - (lane ? lane.ty : 0);
-        // A seat's place is in its region, not in the run: RU-27's whole-seat window centres
+        // A seat's place is in its region, not in the run: the whole-seat window centres
         // the run in the region, so when the flag comes or goes the run's own box moves and
         // every seat with it; that move is carried like any other change of place.
         const host = run.parentElement;
@@ -563,7 +563,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 t.y.d += t.ly - ly;
                 movedAny = true;
             }
-            // RU-101: a seat that grows is cut to the extent it painted, which glides to its new one with
+            // A seat that grows is cut to the extent it painted, which glides to its new one with
             // its neighbour's carried edge; a seat that shrinks has nothing painted past its box to hold.
             if (carry && Math.abs(t.lw - lw) > 0.01) {
                 t.cw.d = Math.min(0, t.cw.d + t.lw - lw);
@@ -583,14 +583,14 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         return movedAny;
     }
 
-    /** The open run's fit (RU-26, RU-27, RU-28, RU-39, RU-54): the seats' span in layout boxes
+    /** The open run's fit: the seats' span in layout boxes
      *  against the run's uncapped client box, in the integers layout reports, then the
      *  whole-seat flag. Every seat is one seat wide, the current one included, and nothing in
-     *  the run is sized by script. W-I.8 RU-191: decided on each trigger frame that reads the
-     *  open run; RU-54's fit memory (`d5d3f09b0`) goes, since the many-dock first frame holds
-     *  one layout without it (MEASURE-11 H5). */
+     *  the run is sized by script. It is decided on each trigger frame that reads the
+     *  open run, with no memory of an earlier fit: the many-dock first frame holds one layout
+     *  without one. */
     function fitRun(el: HTMLElement, run: HTMLElement, open: boolean): FitPlan | null {
-        // The fit is the open run's. A face with no box (RU-17), or a run leaving on a fold (its
+        // The fit is the open run's. A face with no box, or a run leaving on a fold (its
         // region already laid out at the folded size), keeps the reading it had when it was
         // laid out open.
         if (!open || run.offsetParent === null) return null;
@@ -601,7 +601,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         let size = -1;
         let same = true;
         let n = 0;
-        // The pitch, from the first two seats' starts (seats of one size, RU-27).
+        // The pitch, from the first two seats' starts (seats of one size).
         let pitch = 0;
         for (const c of run.children) {
             if (!(c instanceof HTMLElement) || ghosts.has(c) || c.offsetParent === null || !isRunSeat(c)) continue;
@@ -620,7 +620,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         delete run.dataset.runWindow;
         const port = v ? run.clientHeight : run.clientWidth;
         const fits = span > 0 && span <= port;
-        // RU-27: the seats do not fit, so the run scrolls and its window is a whole number of
+        // The seats do not fit, so the run scrolls and its window is a whole number of
         // seats (run.css); the carrier sets only the flag. Not on a plain run, a run of
         // seats of more than one size, or a vertical run (12.0.0).
         const reserve = Number.parseFloat(getComputedStyle(run).paddingInlineStart) || 0;
@@ -629,14 +629,14 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             : null;
         const whole = window !== null;
         const room = v && fits ? `${Math.floor(((port - span) / 2) * 100) / 100}px` : "";
-        // RU-281 (i): the root keeps the room it had with every seat in the run; what the window
+        // The root keeps the room it had with every seat in the run; what the window
         // leaves is shed at the two outer ends, half each.
         const len = whole ? Number.parseFloat(window) : 0;
         const shed = whole ? Math.max(0, Math.round(((port - 2 * reserve - len) / 2) * 100) / 100) : 0;
         return { run, fits, whole, room, span, n, window: window ?? "", shed, hidden: whole ? span + reserve - len : 0 };
     }
 
-    /** RU-224, RU-243, RU-310: the whole-seat window's content length. The run's content box,
+    /** The whole-seat window's content length. The run's content box,
      *  uncapped, holds `k` seats, k − 1 gaps and one reserve (run.css, THE WINDOW IS WHOLE
      *  SEATS); `k` is the largest odd number of whole seats that fits from three, two where
      *  three do not fit, and one, whole, where two do not. The glass then sheds what is left
@@ -662,9 +662,9 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
      *  open run's layout on the trigger frame, before the new layout is read, and held while
      *  the run has no box. */
     let fitPublished = "";
-    /** The open run's last fit reading (RU-30 reads it). */
+    /** The open run's last fit reading. */
     let runFits = true;
-    /** Writes the fit law and RU-27's flag from one reading; true when a box may move. */
+    /** Writes the fit law and the whole-seat flag from one reading; true when a box may move. */
     function writeFit(plan: FitPlan): boolean {
         const el = root();
         runFits = plan.fits;
@@ -673,13 +673,13 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             plan.run.toggleAttribute("data-run-whole", plan.whole);
             moved = true;
         }
-        // RU-224: the window's length, which the run (and so the plate) takes.
+        // The window's length, which the run (and so the plate) takes.
         if (plan.run.style.getPropertyValue("--_dock-run-window") !== plan.window) {
             if (plan.window) plan.run.style.setProperty("--_dock-run-window", plan.window);
             else plan.run.style.removeProperty("--_dock-run-window");
             moved = true;
         }
-        // RU-281 (i): the two ends' ghosts give the root its room (run.css); the glass sheds them.
+        // The two ends' ghosts give the root its room (run.css); the glass sheds them.
         const ends = [["--_dock-ghost", plan.whole ? `${plan.hidden / 2 + 1}px` : ""], ["--_dock-shed", plan.shed ? `${plan.shed}px` : ""]];
         for (const [k, val] of ends) {
             if (!el || el.style.getPropertyValue(k) === val) continue;
@@ -696,12 +696,12 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         return true;
     }
 
-    /** RU-35: master's names, kept as outputs through 11.2.0 (deleted in 12.0.0): the root's
+    /** Master's names, kept as outputs through 11.2.0 (deleted in 12.0.0): the root's
      *  layout extent on the dock's axis in the posture it rests in (`--dock-expanded-px` or
      *  `--dock-collapsed-px`) and its cross extent (`--dock-plate-cross-px`), in px, from the
      *  layout this sync has just read. Written on trigger frames only, read by no rule of
      *  glass. A posture the dock has never rested in has no name: the carrier never measures
-     *  a posture it is not in (RU-17), where master measured both at mount. */
+     *  a posture it is not in, where master measured both at mount. */
     const outputs: Record<string, string> = {};
     function writeOutputs(el: HTMLElement, box: Box, posture: boolean): void {
         const v = o.vertical();
@@ -717,7 +717,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         put("--dock-plate-cross-px", v ? w : h);
     }
 
-    /** W-I.8 RU-213: THE LINE SENTENCE. A face is more than one line when two leaf boxes it
+    /** THE LINE SENTENCE. A face is more than one line when two leaf boxes it
      *  shows (an element with no element child; an `svg`, `img` or `picture` is one leaf) lie
      *  wholly one above the other on the cross axis: the largest leaf start at or past the
      *  smallest leaf end, so a tall leaf beside two rows does not join them. One line: a pill
@@ -752,7 +752,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         else el.style.removeProperty("--dock-cross");
     }
 
-    /** W-I.8 RU-223: the capsule's plate, its length K (its region's laid length, the same
+    /** The capsule's plate, its length K (its region's laid length, the same
      *  folded and open) written on the root as `--dock-capsule-px`, and the gap G, read from
      *  the open capsule's margin less the root's pad. Read on a trigger frame. */
     function readCapsule(el: HTMLElement, open: boolean): void {
@@ -775,11 +775,11 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         if (m - pad > 0) capG = m - pad;
     }
 
-    /** RU-36: the open run's seats at the last reading, and whether this reading is a change of room. */
+    /** The open run's seats at the last reading, and whether this reading is a change of room. */
     let lastSeats: { span: number; n: number } | null = null;
     let roomChange = false;
     function sync(reason: string): void {
-        // RU-194: a content record or an observer's delivery after a resize at rest reads the
+        // A content record or an observer's delivery after a resize at rest reads the
         // stale box with its change, at layout with no travel.
         if (stale && reason !== "resize" && raf === null && !travelling) {
             stale = false;
@@ -797,8 +797,8 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         readLayer(el, reason === "resize");
         const reduce = o.reducedMotion();
         const prevPainted = painted();
-        // RU-29: the trigger frame reads the new layout once. The flags that change layout
-        // (the fit law, RU-27's whole-seat window) are decided from that one read and written
+        // The trigger frame reads the new layout once. The flags that change layout
+        // (the fit law, the whole-seat window) are decided from that one read and written
         // together; only when one changed is the layout read once more.
         if (MARKS) performance.mark("dock:read", { detail: { reason } });
         syncedSinceRo = true;
@@ -807,7 +807,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             const open = o.expanded();
             const run = runEl();
             const plan = run ? fitRun(el, run, open) : null;
-            // RU-36: a change of room made by the host: the observer's reading, the seats as they
+            // A change of room made by the host: the observer's reading, the seats as they
             // were, and the run not fitting before or after. Read before the fit is written.
             if (plan) {
                 const sameSeats = lastSeats !== null && lastSeats.span === plan.span && lastSeats.n === plan.n;
@@ -815,12 +815,12 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 lastSeats = { span: plan.span, n: plan.n };
             } else roomChange = false;
             const fitMoved = plan ? writeFit(plan) : false;
-            // RU-74: the named flag frame (RU-53's bound of four) is a frame whose flag moved; a deciding frame
+            // The named flag frame (at most four) is a frame whose flag moved; a deciding frame
             // that changed nothing is a plain trigger frame.
             if (MARKS && fitMoved) performance.mark("dock:reread", { detail: { fits: plan?.fits ?? null, whole: plan?.whole ?? null } });
         }
         const next = rectOf(el);
-        // RU-281 (i): the glass's box is the root's less the shed at each end.
+        // The glass's box is the root's less the shed at each end.
         const shed = o.expanded() && !o.vertical() && runEl()?.hasAttribute("data-run-whole") ? Number.parseFloat(el.style.getPropertyValue("--_dock-shed")) || 0 : 0;
         const glass = { ...next, l: next.l + shed, r: next.r - shed };
         if (layout) {
@@ -852,7 +852,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const painted0 = new Set(seats.keys());
         const seatsMoved = readSeats(!postureChanged && posture);
         if (!layout) {
-            // RU-271: the regions are read before the first layout is held, so a region laid out at
+            // The regions are read before the first layout is held, so a region laid out at
             // rest is not taken for one mounted in a travel.
             readRegions();
             layout = glass;
@@ -867,7 +867,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             return;
         }
 
-        // W-I.8 S1 (RU-222): the open seat moving in a scrolling run is the run composable's to
+        // The open seat moving in a scrolling run is the run composable's to
         // aim (11.2.2's centring, `aimScroll`); a sync carries the offset only with a change of
         // the seats or of the posture.
         if (changed || postureChanged || pendingLeaves.length || seatsMoved) {
@@ -892,7 +892,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             }
             readRegions();
             readCapsule(el, posture);
-            // RU-29: every read of this sync before its first write. The returned faces'
+            // Every read of this sync before its first write. The returned faces'
             // rectangles, the run's resting offset and the leaving faces' containing blocks
             // are read here; placeLeaves, the offset and write() come after.
             const retRects = new Map<HTMLElement, Box>();
@@ -927,7 +927,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 f.ret = undefined;
             }
             // R-5: the run's offset. On an unfold it is restored on this frame, with the
-            // open seat brought in (RU-17); on a content change in the open run it is one
+            // open seat brought in; on a content change in the open run it is one
             // more quantity, from where it painted to where it rests.
             if (r && o.runScroll && !runFits) {
                 if (postureChanged && posture) {
@@ -946,7 +946,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             // does a change before the dock's first frame: nothing has painted to glide from.
             // A resize that arrives while a travel runs is a retarget like any other: each
             // quantity already holds painted minus the new layout and glides on (C2-17).
-            // RU-36: a room the host changes is followed at layout, as a window resize is: no posture
+            // A room the host changes is followed at layout, as a window resize is: no posture
             // change, no pending leave, the seats as they were, the run not fitting before or after.
             // One that arrives while a travel runs is a retarget and glides on (C2-17).
             const room = roomChange && !postureChanged && !pendingLeaves.length;
@@ -1001,7 +1001,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         }
     }
 
-    /** The leaving faces' placements, all read before any is written (RU-29: with two faces
+    /** The leaving faces' placements, all read before any is written (with two faces
      *  leaving at once, a containing block read between two writes was a layout of its own). */
     interface LeavePlan {
         p: (typeof pendingLeaves)[number];
@@ -1144,7 +1144,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 if (dipped.has(q)) continue;
                 const d0 = q.d;
                 [q.d, q.v] = step(q.d, q.v, dt);
-                // RU-143: a quantity lands on the first frame its displacement reaches or crosses
+                // A quantity lands on the first frame its displacement reaches or crosses
                 // zero, so it never passes its rest and steps back. R-11: under reduced motion, the
                 // preference set mid-travel included, every quantity is at its rest in this frame.
                 if (reduce || q.d * d0 <= 0) q.d = q.v = 0;
@@ -1196,7 +1196,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const L = layout;
         const S = layoutShed;
         const insetOf = (b: Box) => `${b.t - L.t}px ${L.r + S - b.r}px ${L.b - b.b}px ${b.l - L.l + S}px`;
-        // W-I.8 RU-223: THE CAPSULE'S TWO PLATES, on capsule-fission's law with no scale. The
+        // THE CAPSULE'S TWO PLATES, on capsule-fission's law with no scale. The
         // capsule's plate is the bud b = r + (K − r)·T at the painted trailing edge (r the
         // dock's own corner, the folded plate's end cap at T 0), the dock's own plate stops b
         // and the gap G·part short of it, and the seam's corners take the neck, T over the
@@ -1239,7 +1239,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         // plate-side corners were less round than the plate and content painted past its curve.
         const clipTo = (t: RegionTrack, box: Box, rIn: number) => {
             const on = (a: number, b: number) => Math.abs(a - b) <= 0.5;
-            // RU-31: a lane that shares an end with the plate and is narrower on the dock's
+            // A lane that shares an end with the plate and is narrower on the dock's
             // axis than the radius it would round that end with is closed. CSS scales a
             // rounded inset narrower than its radius down on every corner, so such a band
             // paints up to 4.39 px outside the plate's curve (keyframes's transport under
@@ -1311,7 +1311,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         // it: the trailing region's start edge, else the leading region's end edge.
         // a paints before b on the axis. The run yields to its neighbour on either side, so
         // the boundary is the neighbour's facing edge: b's near edge when a is the run,
-        // a's far edge otherwise. RU-148: a region mounted in this travel has painted nothing
+        // a's far edge otherwise. A region mounted in this travel has painted nothing
         // to keep, so it yields where it overlaps the run's painted box: laid out at its new
         // place while the run is carried from its old one, it cut the run's last seat
         // (p3-region-fine, 15 px). It shows as the run moves off it.
@@ -1332,7 +1332,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             }
             clipTo(t, lane, Math.min(R, H / 2));
         });
-        // Content (R-3, RU-2): one window, w(x) = clamp(1 − x / 0.55). For a posture change
+        // Content: one window, w(x) = clamp(1 − x / 0.55). For a posture change
         // the summary reads w(e) and the run w(1 − e); for a content change the leaving
         // face reads w(f) and the entering face w(1 − f). Under reduced motion (R-11) the
         // coordinate is a linear 100 ms clock and each face fades across the whole of it.
@@ -1351,7 +1351,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 const inW = face.early && !reduce ? clamp01(f / W_END) : dip ? clamp01((dip.ms - 100) / 100) : win(1 - f);
                 op = clamp01(face.from + (1 - face.from) * inW);
                 if (face.q) face.el.style.translate = `${face.q.x.d.toFixed(3)}px ${face.q.y.d.toFixed(3)}px`;
-                // RU-11: the entering face arrives over 8 px from the side it lives on.
+                // The entering face arrives over 8 px from the side it lives on.
                 if (face.dir && !reduce) {
                     const off = face.dir * ENTER_PX * (1 - inW);
                     face.el.style.translate = o.vertical() ? `0 ${off.toFixed(3)}px` : `${off.toFixed(3)}px 0`;
@@ -1437,12 +1437,12 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         else settleCbs.push(cb);
     }
 
-    /** RU-38: an observer delivery after a sync has already read this layout (the posture watch syncs
+    /** An observer delivery after a sync has already read this layout (the posture watch syncs
      *  before the flush, the class change resizes the root, and the delivery lands in that frame) compares
      *  each entry's own border-box size, which the entry carries, with the box that sync holds, and
      *  returns when they are equal: no layout is read for it. */
     let syncedSinceRo = false;
-    /* RU-282: a region's size is held only when the last sync read it; a sync that moved no
+    /* A region's size is held only when the last sync read it; a sync that moved no
        box reads none, and a delivery that later restores the size it held then is a change of
        the run's room. */
     let regionsHeld = false;
@@ -1467,11 +1467,11 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     let resized = false;
     let shown = false;
     let resizeFrame: number | null = null;
-    /* W-I.8 RU-194 (11.1.3's toolbar-resize cure, in the carrier's form): at rest a window
+    /* 11.1.3's toolbar-resize cure, in the carrier's form: at rest a window
        resize reads nothing; it marks the box stale. A travel asked later reads the stale box
        once, before the posture changes (`exchange`), so it starts from where the dock now
        stands; through a travel a resize retargets as before (R-1, C2-17). A font that
-       loads reaches the carrier only as a change of box its observers see (RU-242). */
+       loads reaches the carrier only as a change of box its observers see. */
     let stale = false;
     function onWindowResize(): void {
         if (raf === null && !travelling) {
@@ -1498,7 +1498,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     }
     onMounted(() => {
         window.addEventListener("resize", onWindowResize);
-        // ORCH line 5 (RU-103): the mount's read is the first frame's, ahead of the `shown` frame.
+        // The mount's read is the first frame's, ahead of the `shown` frame.
         requestAnimationFrame(() => sync("mount"));
         requestAnimationFrame(() => {
             shown = true;
@@ -1595,7 +1595,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         closedFace = closed ?? null;
     }
 
-    /* W-I.8 S1 (RU-222, RU-211, RU-238): the run's offset, written by the carrier alone. The run
+    /* The run's offset, written by the carrier alone. The run
        composable reads where a seat rests and when a hand holds the run; it never writes. */
     function aimScroll(to: number, land?: () => void): void {
         const r = runEl();
@@ -1610,7 +1610,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         eases.delete(scrollQ);
         scrollRest = to;
         scrollQ.d = from - to;
-        // RU-211: from the current place and velocity, one whole leg.
+        // From the current place and velocity, one whole leg.
         scrollQ.v = legFloor(scrollQ.d, scrollQ.v);
         if (o.reducedMotion()) {
             scrollQ.v = 0;
@@ -1628,8 +1628,8 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         }
         // A glide of the offset alone is no travel of the dock (a fold, an open, a change of its
         // seats): it sets no `data-morphing`, so the click guard holds no click for it and a
-        // press the run carried to rest under the pointer chooses its seat (RU-211's press
-        // variant). The run composable holds the snap for it (`holdSnap`).
+        // press the run carried to rest under the pointer chooses its seat. The run composable
+        // holds the snap for it (`holdSnap`).
         start(false);
     }
     function haltScroll(): void {

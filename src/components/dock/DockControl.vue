@@ -80,7 +80,7 @@ const isTab = computed(() => props.shape === "tab");
 
 // The icon shape's selected seat composes `.glass-capsule`; the tab shape reads its own
 // hover register (`.dock-tab-button`, controls/tab-button.css). No dock control carries a
-// catch-light (W-I.8 RU-94 as amended for R8-9): the hover is one fill.
+// catch-light: the hover is one fill.
 const classes = computed(() =>
     isTab.value
         ? cn("dock-tab-button", props.class)

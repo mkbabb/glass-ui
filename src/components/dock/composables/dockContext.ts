@@ -80,7 +80,7 @@ const ctx = createStrictContext<DockContext>(
 export const { KEY: DOCK_CONTEXT_KEY } = ctx;
 
 /**
- * W-I.8 RU-205: the run's control count, handed to the controls preset that wraps a dock
+ * The run's control count, handed to the controls preset that wraps a dock
  * (`<ControlsDock>` provides the ref, `<GlassDock>` writes it). An internal channel: not
  * exported from the package, and no part of GlassDock's exposed surface.
  */

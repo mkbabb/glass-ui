@@ -91,7 +91,7 @@ const { startCollapsed, shape, orientation, alwaysExpanded, fitContent } =
    WebKit a tap does not focus a button, so the dock would never open (keyframes's
    transport). It rests open there, with its own writers quiet; a host that wants it folded
    on a phone gives it a `#collapsed` face, and a host's `expand()` and `collapse()` still
-   drive it (RU-127: atlas's vertical dock on a touch tablet). */
+   drive it (atlas's vertical dock on a touch tablet). */
 const slots = useSlots();
 const noHover = useMediaQuery("(hover: none)");
 const restsOpen = computed(() => noHover.value && !slots.collapsed);
@@ -280,7 +280,7 @@ const {
     statusEl,
     orientation,
     capsuleEl,
-    // W-I.8 S1 (RU-222): the carrier is the offset's one writer; the run aims it.
+    // The carrier is the offset's one writer; the run aims it.
     carry: {
         aim: (to, land) => body.aimScroll(to, land),
         halt: () => body.haltScroll(),
@@ -319,7 +319,7 @@ const backdrop = props.backdropMode !== "live" ? null : (() => {
 })();
 
 const isTransitioning = ref(false);
-// RU-103: the plate's ink is sampled where the dock lands, not at each frame of its travel.
+// The plate's ink is sampled where the dock lands, not at each frame of its travel.
 watch(isTransitioning, (moving) => moving || backdrop?.landed());
 const dockId = `glass-dock-${useId()}`;
 
@@ -414,10 +414,10 @@ const body = useDockBody({
 const outerCurrentLayer = ref<string>(visualExpanded.value ? "full" : "summary");
 const outerLeavingLayer = ref<string | null>(null);
 /* The faces swap pre-flush so the carrier reads where the leaving face painted, and
-   `[data-morphing]` is set after that read and before the posture class changes (RU-29):
+   `[data-morphing]` is set after that read and before the posture class changes:
    the attribute gives the hidden face its box, so a read after it ran on a layout the
    attribute had just dirtied, and the leaving face's rectangle does not depend on it. */
-// RU-272: the carrier reads the face that shows from mount (its line walk), not from the first posture change.
+// The carrier reads the face that shows from mount (its line walk), not from the first posture change.
 onMounted(() => body.postureFaces(fullEl.value, summaryEl.value));
 watch(
     visualExpanded,
@@ -587,7 +587,7 @@ function onFullKeydown(event: KeyboardEvent): void {
         OPEN_DISMISSABLE_LAYER_SELECTOR,
     );
     if (layer && (event.currentTarget as Element).contains(layer)) return;
-    // W-I.8 R-2 (RU-7): an overlay opened from the dock holds it, and while one is open
+    // An overlay opened from the dock holds it, and while one is open
     // Escape is that overlay's (it closes and focus returns to its trigger). Only with
     // nothing open does Escape fold the dock.
     if (isHeld.value) return;
@@ -681,7 +681,7 @@ function onGraspReleaseEnd(event: TransitionEvent): void {
     if (event.propertyName === "opacity" && !graspHeld.value) grasping.value = false;
 }
 
-/* W-I.8 RU-205: how many controls the run holds (R-12; `useDockRun`'s `controls`), written
+/* How many controls the run holds (R-12; `useDockRun`'s `controls`), written
    to the controls preset that wraps this dock through an internal channel, never exposed. */
 const controlCountOut = inject(DOCK_CONTROL_COUNT_KEY, null);
 if (controlCountOut) watch(controlCount, (n) => (controlCountOut.value = n), { immediate: true });
@@ -747,7 +747,7 @@ defineExpose({
             `graspHeld` (a pointer down on a descendant), never the posture count.
         -->
         <div ref="plateEl" class="dock-plate" aria-hidden="true" :data-held="graspHeld || undefined">
-            <!-- W-I.8 R-1 (RU-12): the reading-progress rim is the plate's child, so it has
+            <!-- The reading-progress rim is the plate's child, so it has
                  no geometry of its own and follows the plate's outline in every frame. -->
             <slot name="rim" />
             <template v-if="grasping">
