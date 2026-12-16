@@ -358,14 +358,12 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
     describe("§2 placeholder registers — one token, and that token computes", () => {
         const REGISTERS: Array<[string, string]> = [
             [".input-pill::placeholder", "src/styles/glass/control-surfaces.css"],
-            [
-                ".field-control::placeholder",
-                "src/components/_shared/field/control.css",
-            ],
             [".input-bar-field::placeholder", "src/styles/utilities/components.css"],
             // [2026-08-09 · BK #66 CLOSE · RT-18A] the `.tags-input__input::placeholder`
             // register left with its component. Three registers remain; the token law is
             // unchanged and still proved on every register that exists.
+            // [2026-12-16] `.field-control::placeholder` left this table: it sits on the
+            // field's own fill and reads the on-glass muted ink made for it (§8).
         ];
 
         function ruleBlock(source: string, selector: string): string | null {
@@ -763,14 +761,14 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             // outlive its arithmetic.
             {
                 file: LIGHT_TOKENS,
-                claim: "white ink 4.70",
+                claim: "white ink 6.95",
                 ink: "var(--destructive-foreground)",
                 surface: "var(--destructive)",
                 arm: "light",
             },
             {
                 file: LIGHT_TOKENS,
-                claim: "beats dark ink 3.58",
+                claim: "beats dark ink 2.42",
                 ink: WARM_INK,
                 surface: "var(--destructive)",
                 arm: "light",
@@ -837,28 +835,28 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             },
             {
                 file: LIGHT_DARK,
-                claim: "cream ink 4.70:1 on the plate",
+                claim: "Cream ink reads 6.95:1 on the plate",
                 ink: "var(--destructive-foreground)",
                 surface: "var(--destructive)",
                 arm: "light",
             },
             {
                 file: LIGHT_DARK,
-                claim: "that pair would read 4.89",
+                claim: "that pair would read 7.22",
                 ink: "hsl(0 0% 100%)",
                 surface: "var(--destructive)",
                 arm: "light",
             },
             {
                 file: LIGHT_DARK,
-                claim: "4.70 is the PAGE figure",
+                claim: "it reads 6.95 over the page",
                 ink: "var(--destructive)",
                 surface: "var(--background)",
                 arm: "light",
             },
             {
                 file: LIGHT_DARK,
-                claim: "4.53 over `--card`",
+                claim: "6.69 over `--card`",
                 ink: "var(--destructive)",
                 surface: "var(--card)",
                 arm: "light",
@@ -1220,6 +1218,63 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             expect(guard, "the guarded underline rule is declared").toBeGreaterThan(-1);
             expect(guard).toBeLessThan(hover);
         });
+
+        // The colour rows of 11.3.1. Their contrast is read by pixels on the drawn parts,
+        // since the plates under them sample a backdrop this arithmetic cannot see. These
+        // rows hold each form, and the one figure the token table moves.
+
+        // The selected pill's 1 px rim is an edge of `--foreground`, one mix deep, at the
+        // perimeter rung in dark and at its own share in light.
+        it("the selected pill's rim is an edge of --foreground, with a light share of its own", () => {
+            const css = stripComments(read(SEGMENTED)).replace(/\s+/g, " ");
+            expect(css).toContain(
+                ".segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator { box-shadow: inset 0 0 0 1px color-mix( in oklab, var(--foreground) calc(var(--_segmented-edge, var(--ink-perimeter)) * 100%), transparent ), inset 0 1px 2px var(--tab-track-recess-ink); }",
+            );
+            const light = css.match(
+                /\.segmented-tabs:not\(\.segmented-tabs--underline\):not\(\.dark \*\) \.segmented-indicator \{ --_segmented-edge: ([\d.]+); \}/,
+            );
+            expect(light, "light declares the edge's share").not.toBeNull();
+            expect(Number(light![1])).toBeGreaterThan(Number(lightScope["--ink-perimeter"]));
+        });
+
+        // A DataTable's header cells and its cards' field labels draw the strong muted rung.
+        it("the DataTable header cells and card labels read the strong muted rung", () => {
+            const css = stripComments(read("src/components/data-table/styles.css"));
+            expect(css).toMatch(
+                /\.data-table-card-label,\s*\.data-table-header-row\s*\{\s*color:\s*var\(--muted-foreground-strong\);\s*\}/,
+            );
+            expect(read("src/components/data-table/DataTable.vue")).toContain(
+                `:class="['text-muted-foreground-strong', col.headerClass]"`,
+            );
+        });
+
+        // A field's placeholder reads the on-glass muted ink made for the field's fill; a
+        // Command field's, on its translucent fill, the strong rung of the surface's ink.
+        it("the field placeholder reads --on-glass-muted and the Command field's the strong rung", () => {
+            const field = stripComments(read("src/components/_shared/field/control.css"));
+            expect(field).toMatch(/\.field-control::placeholder\s*\{\s*color:\s*var\(--on-glass-muted\);\s*\}/);
+            const command = stripComments(read("src/components/command/styles.css"));
+            expect(command).toMatch(
+                /\.command__input-wrapper\[data-register="field"\] \.command__input::placeholder\s*\{\s*color:\s*var\(--muted-foreground-strong\);\s*\}/,
+            );
+        });
+
+        // The error red as text on the resting glass card: the veil ink at the resting
+        // rung over the page, the ground a field's error line sits on in a Card.
+        for (const [arm, scope] of glassArms) {
+            it(`--destructive clears ${TEXT_FLOOR}:1 as ink on the resting plate over the page [${arm}]`, () => {
+                const level = Number(
+                    read("src/styles/tokens/property-regs.css").match(
+                        /@property --glass-level\s*\{[^}]*initial-value:\s*([\d.]+)/,
+                    )![1],
+                );
+                const resting = Number.parseFloat(scope["--glass-veil-base"]);
+                const ink = resolveColour(scope["--glass-veil-ink"], scope);
+                const ground = composite({ rgb: ink.rgb, a: resting * level }, resolveColour("var(--background)", scope));
+                const measured = contrast(composite(resolveColour("var(--destructive)", scope), ground), ground);
+                expect(measured, `--destructive on the resting plate [${arm}] computed ${round(measured)}:1`).toBeGreaterThanOrEqual(TEXT_FLOOR);
+            });
+        }
 
         // L-4 residue · alpha-muted `--muted-foreground` is not a text ink. Every text
         // element (`<span>`/`<p>`) in the two Configurator templates that paints the
