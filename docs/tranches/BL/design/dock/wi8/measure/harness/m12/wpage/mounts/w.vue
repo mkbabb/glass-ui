@@ -31,6 +31,9 @@
 // default stays the site's static one), and `q33=b` draws question 33's (B) in its narrow form as a picture: where the
 // dock fills #collapsed, the folded face shows it alone and the persistent seats appear as the dock opens (a page rule,
 // no source: RU-299 rules (B) with a cell before any source).
+// MEASURE-12 (harness-12, the resume): `capn=<1..6>` (RU-297's capsule cell: 1 is the toggle alone, 2 adds the song,
+// then plain seats), and `orient=v` stands the dock vertical at the window's start edge, centred on the block axis, with
+// `cap=<px>` capping its block size so its run scrolls (RU-260's vertical reopen).
 import { computed, onMounted, ref, useTemplateRef } from "vue";
 import { DockControl, DockSeparator, GlassDock } from "@glass/components/dock";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@glass/components/menu";
@@ -44,7 +47,8 @@ const inRun = q.get("toggle") === "run";
 const plain = q.get("plain") === "1";
 const compact = q.get("compact") !== "0";
 const cap = q.get("cap");
-const capn = Math.max(2, Math.min(4, Number(q.get("capn") ?? 2)));
+const capn = Math.max(1, Math.min(6, Number(q.get("capn") ?? 2)));
+const vert = q.get("orient") === "v";
 const sepInRun = q.get("sep") === "run";
 const seatPx = q.get("seat");
 const shape = (["pill", "rounded", "card"].includes(q.get("shape") ?? "") ? q.get("shape") : "pill") as "pill" | "rounded" | "card";
@@ -142,8 +146,8 @@ onMounted(() => {
     <main class="w-page" :class="{ 'w-vring': vRing, 'w-vanim': vAnim, 'w-q33b': q33b }" data-testid="page">
         <button type="button" data-testid="before" class="w-before">before</button>
         <p class="w-text">The witness page. The dock stands at the foot.</p>
-        <nav class="w-dock w-foot" aria-label="Site" @click.capture="onDockClick">
-            <span class="w-seat" :style="cap ? { maxInlineSize: `${cap}px` } : undefined">
+        <nav class="w-dock" :class="vert ? 'w-side' : 'w-foot'" aria-label="Site" @click.capture="onDockClick">
+            <span class="w-seat" :style="cap ? (vert ? { maxBlockSize: `${cap}px` } : { maxInlineSize: `${cap}px` }) : undefined">
                 <GlassDock
                     ref="dock"
                     :collapse="mount"
@@ -152,6 +156,7 @@ onMounted(() => {
                     :expand-on="coarse ? 'press' : 'hover'"
                     :backdrop-mode="backdrop"
                     :shape="shape"
+                    :orientation="vert ? 'vertical' : 'horizontal'"
                     aria-label="Pages, day and night, and the song"
                     :collapsed-label="`Open the dock. On top: ${pages[cur - 1]}`"
                     data-testid="dock"
@@ -166,15 +171,15 @@ onMounted(() => {
                         <DropdownMenu v-for="(word, i) in pages" :key="word">
                             <DropdownMenuTrigger as-child>
                                 <DockControl
-                                    :shape="wide ? 'tab' : 'icon'"
-                                    :compact="compact && !wide"
+                                    :shape="wide && !vert ? 'tab' : 'icon'"
+                                    :compact="compact && (!wide || vert)"
                                     :data-page="i + 1"
                                     data-menu-seat
-                                    :aria-label="wide ? undefined : word"
+                                    :aria-label="wide && !vert ? undefined : word"
                                     :aria-current="cur === i + 1 ? 'true' : undefined"
                                 >
                                     <span class="w-glyph" aria-hidden="true">{{ word[0] }}</span>
-                                    <span v-if="wide" class="w-word">{{ word }}</span>
+                                    <span v-if="wide && !vert" class="w-word">{{ word }}</span>
                                 </DockControl>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent :data-testid="`menu-${i + 1}`"><DropdownMenuItem>Open {{ word }}</DropdownMenuItem></DropdownMenuContent>
@@ -184,24 +189,24 @@ onMounted(() => {
                     <DockControl
                         v-for="(word, i) in pages"
                         :key="word"
-                        :shape="wide ? 'tab' : 'icon'"
-                        :compact="compact && !wide"
+                        :shape="wide && !vert ? 'tab' : 'icon'"
+                        :compact="compact && (!wide || vert)"
                         as="a"
                         :href="`#${word.toLowerCase()}`"
                         :data-page="i + 1"
-                        :aria-label="wide ? undefined : word"
+                        :aria-label="wide && !vert ? undefined : word"
                         :aria-current="cur === i + 1 ? 'true' : undefined"
                         @click.prevent="cur = i + 1"
                     >
                         <span class="w-glyph" aria-hidden="true">{{ word[0] }}</span>
-                        <span v-if="wide" class="w-word">{{ word }}</span>
+                        <span v-if="wide && !vert" class="w-word">{{ word }}</span>
                     </DockControl>
                     </template>
                     <DarkModeToggle v-if="inRun" data-glass-dock-seat size="dock" class="theme-seat" data-testid="theme" :aria-label="label" />
                     <template v-if="!inRun" #capsule>
                         <DarkModeToggle data-glass-dock-seat size="dock" class="theme-seat" data-testid="theme" :aria-label="label" />
-                        <DockControl data-testid="song" :aria-pressed="playing ? 'true' : 'false'" aria-label="The song" @click="playing = !playing">♪</DockControl>
-                        <DockControl v-for="k in capn - 2" :key="`x${k}`" :data-testid="`cap${k + 2}`" :aria-label="`Capsule seat ${k + 2}`">{{ k + 2 }}</DockControl>
+                        <DockControl v-if="capn >= 2" data-testid="song" :aria-pressed="playing ? 'true' : 'false'" aria-label="The song" @click="playing = !playing">♪</DockControl>
+                        <DockControl v-for="k in Math.max(0, capn - 2)" :key="`x${k}`" :data-testid="`cap${k + 2}`" :aria-label="`Capsule seat ${k + 2}`">{{ k + 2 }}</DockControl>
                     </template>
                     <template #collapsed>
                         <span class="w-face" data-testid="face">{{ pages[cur - 1] }}</span>
@@ -227,6 +232,20 @@ onMounted(() => {
 .w-foot {
     inset-inline: 1rem;
     inset-block-end: 1rem;
+}
+.w-side {
+    inset-inline-start: 1rem;
+    inset-block: 1rem;
+    flex-direction: column;
+}
+.w-side .w-seat {
+    flex-direction: column;
+    min-block-size: 0;
+}
+.w-dock.w-side .w-seat > .glass-dock {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    margin-block: 0;
 }
 @media (width < 620px) {
     .w-foot {

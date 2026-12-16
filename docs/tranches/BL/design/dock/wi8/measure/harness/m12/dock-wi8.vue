@@ -297,6 +297,104 @@ const stageGround = computed(() =>
           ? { background: dark.value ? "#20242c" : "#e9edf3" }
           : {},
 );
+
+// MEASURE-12 part H.3, the resume. RU-278 (C3): w-greggfig, one of gregg's figure docks as Figure.vue mounts it (gregg's
+// working tree, src/components/Figure.vue :1292-1340: a pill, collapse closed, expand-on press, anchor end, fit-content,
+// static; the figure's choice as worded tabs in the run, its summary in words with a chevron in #collapsed, the chart and
+// table pair after a separator in #persistent-end; gregg's comfortable density, block 4 px and inline 6 px) at the end of
+// its head row beside the title. `&branch=1` attaches gregg's reduce branch (dockFold.ts :334-440, `onFlip`, restated
+// here with its helpers from src/lib/motion.ts: `widthGlide` on the root's inline size, the leaving face pinned at its
+// resting width and end gap and faded out, the arriving one pinned and counter-translated and faded in, all on the
+// dock spring's exit clock read from glass's `--spring-dock-exit-duration`, glass's ease-out) and style.css's two rules
+// for it (:1172, :1178). RU-290 (C2): `&inset=0` holds w-arail11's insets at `--cp-inset` (Dock.css :44-49, the inset
+// ride, out); w-ahome12 is atlas's home rail (Dock.css :345-440's home posture, 311.59 px open, the crest and its field
+// in #persistent, six worded rows, the foot) with the width ride (:81-100) in and the home rail's ride (:101-117) in, or
+// out with `&homeride=0`; w-arows12 is the section rail open, taking a row and losing one (`window.__railRow(+1|-1)`),
+// with `&resize=1` re-expressing useRailResize (atlas u/o82-int5-atlas `composables/useRailResize.ts`: the rail laid out
+// at its new size at once and painted from the old height by `scale` from its top on the dock spring, each region
+// counter-scaled, with Dock.css :207-247's rules) and `&resize=0` without it.
+const greggBranch = q.get("branch") === "1";
+const greggChoice = ref("Week");
+const greggView = ref("chart");
+const railNoInset = q.get("inset") === "0";
+const homeRide = q.get("homeride") !== "0";
+const railResize = q.get("resize") === "1";
+const railRows = ref(5);
+onMounted(() => {
+    (window as unknown as { __railRow: (d: number) => void }).__railRow = (d: number) => (railRows.value = Math.max(1, railRows.value + d));
+    if (cell === "w-greggfig" && greggBranch) attachGreggReduce(() => document.querySelector<HTMLElement>("[data-testid=w-greggfig]"));
+    if (cell === "w-arows12" && railResize) attachRailResize(() => document.querySelector<HTMLElement>("[data-testid=w-arows12]"));
+});
+function cssMs(v: string): number { const n = parseFloat(v); return Number.isFinite(n) ? (v.trim().endsWith("ms") ? n : n * 1000) : 0; }
+function attachGreggReduce(el: () => HTMLElement | null): void {
+    const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const probe = document.createElement("i"); probe.hidden = true; probe.style.transitionDelay = "var(--spring-dock-exit-duration)"; document.body.append(probe);
+    const exitMs = cssMs(getComputedStyle(probe).transitionDelay) || 200; probe.remove();
+    const ease = getComputedStyle(document.documentElement).getPropertyValue("--motion-ease-out").trim() || "ease-out";
+    const LEAVING = "data-fold-leaving", EASING = "data-fold-easing";
+    let restW = 0; let wasCollapsed: boolean | null = null; let runs: Animation[] = []; let unpin: (() => void) | undefined;
+    const restLayer = new WeakMap<HTMLElement, { w: number; end: number }>();
+    const readRest = (d: HTMLElement) => { const act = d.querySelector<HTMLElement>(".dock-layer.is-active"); if (!act || d.hasAttribute(EASING) || d.hasAttribute("data-morphing")) return; const a = act.getBoundingClientRect(); restLayer.set(act, { w: a.width, end: d.getBoundingClientRect().right - a.right }); };
+    const startNow = (rs: Animation[]) => { const t = document.timeline.currentTime; if (t !== null) for (const r of rs) r.startTime = t; return rs; };
+    const onFlip = () => {
+        const d = el(); if (!d) return;
+        const now = d.classList.contains("collapsed"); const flipped = wasCollapsed !== null && now !== wasCollapsed; wasCollapsed = now;
+        if (!flipped || !restW || !d.isConnected) return;
+        const from = restW;
+        for (const r of runs) r.cancel(); runs = []; unpin?.();
+        if (!reduce()) return;
+        d.querySelectorAll(`[${LEAVING}]`).forEach((n) => n.removeAttribute(LEAVING));
+        const to = d.getBoundingClientRect().width;
+        const rs: Animation[] = [];
+        if (Math.abs(to - from) >= 1) { const w = d.animate([{ inlineSize: `${from}px` }, { inlineSize: `${to}px` }], { duration: exitMs, easing: ease }); w.startTime = document.timeline.currentTime; rs.push(w); }
+        const on = d.querySelector<HTMLElement>(now ? ".dock-layer--summary" : ".dock-layer--full");
+        const off = d.querySelector<HTMLElement>(now ? ".dock-layer--full" : ".dock-layer--summary");
+        const rest = off ? restLayer.get(off) : undefined; const onW = rest ? rest.w + (to - from) : 0;
+        if (rs.length && rest && off && on && onW > 0) {
+            d.setAttribute(EASING, "");
+            Object.assign(off.style, { insetInlineStart: "auto", insetInlineEnd: `${rest.end}px`, inlineSize: `${rest.w}px` });
+            Object.assign(on.style, { inlineSize: `${onW}px` });
+            const hold = on.animate([{ translate: `${from - to}px 0` }, { translate: "0 0" }], { duration: exitMs, easing: ease }); hold.startTime = rs[0].startTime; rs.push(hold);
+            const pinned = [on, off];
+            unpin = () => { unpin = undefined; d.removeAttribute(EASING); requestAnimationFrame(() => readRest(d)); for (const p of pinned) Object.assign(p.style, { insetInlineStart: "", insetInlineEnd: "", inlineSize: "" }); };
+            const ending = unpin; rs[0].finished.then(() => unpin === ending && ending(), () => {});
+        }
+        if (off) { off.setAttribute(LEAVING, ""); const r = off.animate([{ opacity: 1 }, { opacity: 0 }], { duration: exitMs, easing: ease, fill: "forwards" }); r.finished.then(() => { off.removeAttribute(LEAVING); r.cancel(); }, () => {}); rs.push(r); }
+        if (on) rs.push(on.animate([{ opacity: 0 }, { opacity: 1 }], { duration: exitMs, easing: ease, fill: "backwards" }));
+        runs = startNow(rs);
+    };
+    const go = () => {
+        const d = el(); if (!d) return requestAnimationFrame(go);
+        wasCollapsed = d.classList.contains("collapsed");
+        new MutationObserver(onFlip).observe(d, { attributes: true, attributeFilter: ["class", "data-morphing"] });
+        new ResizeObserver(() => { restW = d.getBoundingClientRect().width; readRest(d); }).observe(d);
+    };
+    go();
+}
+function attachRailResize(el: () => HTMLElement | null): void {
+    // the dock spring's step response (glass springPresets: response 0.3 s, damping 0.88)
+    const w0 = (2 * Math.PI) / 0.3, z = 0.88, wd = w0 * Math.sqrt(1 - z * z);
+    const step = (t: number) => 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + ((z * w0) / wd) * Math.sin(wd * t));
+    let painted = 0; let raf = 0;
+    const go = () => {
+        const d = el(); if (!d) return requestAnimationFrame(go);
+        painted = d.offsetHeight;
+        const regions = () => [...d.querySelectorAll<HTMLElement>(":scope > .dock-controls > :is(.dock-persistent, .dock-layers)")];
+        const end = () => { d.removeAttribute("data-rail-resize"); for (const k of ["--usf-rail-s", "--usf-rail-u", "--usf-rail-w0", "--usf-rail-w1"]) d.style.removeProperty(k); for (const r of regions()) { r.style.removeProperty("--usf-rail-origin"); r.style.removeProperty("--usf-rail-shift"); r.style.removeProperty("--usf-rail-rw"); } painted = d.offsetHeight; };
+        new MutationObserver(() => {
+            if (d.hasAttribute("data-morphing") || d.classList.contains("collapsed")) { cancelAnimationFrame(raf); end(); return; }
+            const from = painted; const to = d.offsetHeight; const w = d.offsetWidth;
+            if (Math.abs(to - from) < 0.5) return;
+            cancelAnimationFrame(raf);
+            d.setAttribute("data-rail-resize", ""); d.style.setProperty("--usf-rail-w0", `${w}px`); d.style.setProperty("--usf-rail-w1", `${w}px`);
+            for (const r of regions()) { r.style.setProperty("--usf-rail-origin", `${-r.offsetTop}px`); r.style.setProperty("--usf-rail-shift", "0px"); r.style.setProperty("--usf-rail-rw", `${r.offsetWidth}px`); }
+            const t0 = performance.now();
+            const tick = () => { const t = (performance.now() - t0) / 1000; const p = Math.min(1, step(t)); const h = from + (to - from) * p; d.style.setProperty("--usf-rail-s", String(h / to)); d.style.setProperty("--usf-rail-u", String(1 - p)); painted = h; if (t < 0.6 && Math.abs(1 - p) > 0.001) raf = requestAnimationFrame(tick); else end(); };
+            raf = requestAnimationFrame(tick);
+        }).observe(d.querySelector(".dock-run") ?? d, { childList: true, subtree: true });
+    };
+    go();
+}
 </script>
 
 <template>
@@ -1420,7 +1518,7 @@ const stageGround = computed(() =>
             </Dialog>
         </template>
         <!-- MEASURE-11, the second resume (RU-228, RU-241): w-arail11, atlas's rail with Dock.css's ride (see the script) -->
-        <GlassDock v-if="cell === 'w-arail11'" class="m11-usf" :class="{ 'm11-usf--ride': railRide, 'm11-usf--xlate': railXlate }" orientation="vertical" anchor="start" backdrop-mode="static" collapse="closed" aria-label="Site and sections" data-testid="w-arail11">
+        <GlassDock v-if="cell === 'w-arail11'" class="m11-usf" :class="{ 'm11-usf--ride': railRide, 'm11-usf--xlate': railXlate, 'm12-usf--noinset': railNoInset }" orientation="vertical" anchor="start" backdrop-mode="static" collapse="closed" aria-label="Site and sections" data-testid="w-arail11">
             <template #persistent>
                 <DockControl aria-label="Crest" data-testid="w-arail11-crest"><BookOpen /></DockControl>
             </template>
@@ -1491,6 +1589,47 @@ const stageGround = computed(() =>
                 </div>
                 <template #collapsed>
                     <BookOpen aria-hidden="true" />
+                </template>
+            </GlassDock>
+        </template>
+
+        <!-- MEASURE-12, the resume (RU-278 C3): w-greggfig, gregg's figure dock in its head row (see the script) -->
+        <div v-if="cell === 'w-greggfig'" class="m12-gfig" data-testid="w-greggfig-row">
+            <h3 class="m12-gfig__title" data-testid="w-greggfig-title">Visits per day, by week</h3>
+            <GlassDock class="figure__dock dock--folds m12-gfig__dock" shape="pill" collapse="closed" expand-on="press" anchor="end" fit-content backdrop-mode="static" :collapsed-label="`Open the controls, set to ${greggChoice}`" data-testid="w-greggfig">
+                <DockControl v-for="k in ['Day', 'Week', 'Weekday', 'Month']" :key="k" shape="tab" :active="greggChoice === k" :data-testid="`w-greggfig-${k}`" @click="greggChoice = k"><span class="dock-word">{{ k }}</span></DockControl>
+                <template #collapsed>
+                    <span class="dock-summary" data-testid="w-greggfig-face"><span class="dock-summary__words">{{ greggChoice }}</span><ChevronDown class="dock-summary__icon" aria-hidden="true" /></span>
+                </template>
+                <template #persistent-end>
+                    <DockSeparator />
+                    <div class="figure__views" role="group" aria-label="Visits: chart or table">
+                        <DockControl :active="greggView === 'chart'" aria-label="Chart" @click="greggView = 'chart'"><BarChart3 /></DockControl>
+                        <DockControl :active="greggView === 'table'" aria-label="Table" @click="greggView = 'table'"><Table2 /></DockControl>
+                    </div>
+                </template>
+            </GlassDock>
+        </div>
+        <!-- MEASURE-12, the resume (RU-290 C2): w-ahome12, atlas's home rail (see the script) -->
+        <GlassDock v-if="cell === 'w-ahome12'" class="m11-usf m12-home" :class="{ 'm11-usf--ride': true, 'm12-home--ride': homeRide }" orientation="vertical" anchor="start" backdrop-mode="static" collapse="closed" aria-label="Site" data-testid="w-ahome12">
+            <template #persistent>
+                <DockControl aria-label="Crest" data-testid="w-ahome12-crest"><BookOpen /></DockControl>
+                <div class="m12-home__field" data-testid="w-ahome12-field">Search the atlas</div>
+            </template>
+            <DockControl v-for="(k, i) in ['Overview', 'Rates', 'Counties', 'Trend', 'Map', 'Notes']" :key="k" shape="tab" :aria-current="i === 1 ? 'true' : undefined"><component :is="[Home, Search, Library, Bookmark, Layers, Filter][i]" /><span class="dock-word">{{ k }}</span></DockControl>
+            <template #persistent-end>
+                <div class="m12-home__foot"><DockControl shape="tab" aria-label="Glossary"><span class="dock-word">Glossary</span></DockControl><DockControl aria-label="Theme"><Sun /></DockControl></div>
+            </template>
+        </GlassDock>
+        <!-- MEASURE-12, the resume (RU-290 C2): w-arows12, the open section rail taking and losing a row (see the script) -->
+        <template v-if="cell === 'w-arows12'">
+            <GlassDock class="m11-usf m11-usf--ride m12-rows" :class="{ 'm12-rows--resize': railResize }" orientation="vertical" anchor="start" backdrop-mode="static" collapse="closed" aria-label="Sections" data-testid="w-arows12">
+                <template #persistent>
+                    <DockControl aria-label="Crest" data-testid="w-arows12-crest"><BookOpen /></DockControl>
+                </template>
+                <DockControl v-for="i in railRows" :key="i" :aria-label="`Section ${i}`" :aria-current="i === 1 ? 'true' : undefined" :data-testid="`w-arows12-${i}`"><component :is="[Home, Search, Library, Bookmark, Layers, Filter, Palette, Settings][(i - 1) % 8]" /></DockControl>
+                <template #persistent-end>
+                    <DockControl aria-label="Theme" data-testid="w-arows12-theme"><Sun /></DockControl>
                 </template>
             </GlassDock>
         </template>
@@ -1643,4 +1782,34 @@ const stageGround = computed(() =>
 .wi8-xfout-word { font: 13px/1.4 system-ui, sans-serif; }
 .wi8-kfedge { position: fixed; inset-block-end: 24px; inset-inline-start: calc(50% - 120px); display: flex; }
 .wi8-twoline { display: grid; grid-template-rows: auto auto; font-size: 16px; line-height: 1.4; padding-inline: 6px; }
+
+/* MEASURE-12, the resume (RU-278 C3): gregg's head row and its two reduce-branch rules (style.css :1172, :1178) */
+.m12-gfig { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; inline-size: 100%; align-self: stretch; box-sizing: border-box; }
+.m12-gfig__title { margin: 0; font-size: 1rem; }
+.m12-gfig__dock { --dock-padding-block: 0.25rem; --dock-padding-inline: 0.375rem; }
+.m12-gfig .glass-dock .dock-layer[data-fold-leaving] { visibility: visible; }
+.m12-gfig .glass-dock[data-fold-easing] { overflow-x: clip; }
+.m12-gfig .dock-summary { display: inline-flex; align-items: center; gap: 4px; padding-inline: 0.5rem; }
+.m12-gfig .dock-summary__icon { inline-size: 14px; block-size: 14px; }
+/* MEASURE-12, the resume (RU-290 C2): w-arail11's inset ride out (Dock.css :44-49) */
+.m11-usf.m12-usf--noinset { inset-block-start: var(--cp-inset); inset-inline-start: var(--cp-inset); }
+/* atlas's home rail, Dock.css at u/o82-int5-atlas 3a39df8 :345-440 (the home posture) and :101-117 (its ride), unscoped */
+.m11-usf.m12-home { font-size: 14px; --usf-rail-w: 311.59px; --dock-run-gap: 2px; }
+.m11-usf.m12-home:is(:not(.collapsed), [data-morphing]) { box-sizing: border-box; align-items: stretch; --dock-padding-block: 0.5rem; --dock-layer-gap: 0.75rem; --dock-persistent-gap: 0.5rem; --dock-seat: max(2.75rem, 44px); }
+.m11-usf.m12-home:not(.collapsed) { padding-block-start: var(--_rail-rest-shift); }
+.m12-home:is(:not(.collapsed), [data-morphing]) > .dock-controls > .dock-persistent:not(.dock-persistent-end) { display: flex; flex-direction: row; align-items: center; padding-inline: var(--_rail-rest-shift) 0.75rem; gap: 0.5rem; }
+.m12-home .m12-home__field { flex: 1 1 auto; min-inline-size: 0; block-size: 44px; display: flex; align-items: center; padding-inline: 12px; border-radius: 22px; background: color-mix(in oklab, currentColor 6%, transparent); white-space: nowrap; overflow: hidden; }
+.m12-home.collapsed:not([data-morphing]) .m12-home__field { display: none; }
+.m12-home .dock-layer--full { align-items: stretch; padding: 0 calc(0.5rem + var(--dock-ring-reserve, 0px)); }
+.m12-home .m12-home__foot { display: flex; justify-content: space-between; align-items: center; padding-inline: 0.5rem; }
+.m12-home.collapsed:not([data-morphing]) > .dock-controls > :is(.dock-layers, .dock-persistent-end) { display: none; }
+/* the width ride's region rules exclude the home rail in Dock.css (:88, :98: `:not(.usf-dock--home)`) */
+.m11-usf.m11-usf--ride.m12-home[data-morphing] .dock-layer--full { inline-size: calc(var(--usf-rail-w) + 2 * var(--dock-ring-reserve, 0px)); }
+.m11-usf.m11-usf--ride.m12-home[data-morphing] > .dock-controls > .dock-layers { inline-size: auto; }
+.m12-home.m12-home--ride[data-morphing] { overflow-x: clip; }
+.m12-home.m12-home--ride:is(:not(.collapsed), [data-morphing]) > .dock-controls > .dock-persistent { inline-size: var(--usf-rail-w); flex-shrink: 0; }
+.m12-home.m12-home--ride[data-morphing] > .dock-controls > * { margin-inline-start: calc(-1 * var(--_rail-rest-shift) * (1 - var(--dock-expand-t, 1))); }
+/* the open section rail's content tween, Dock.css :207-247 (with useRailResize re-expressed in the script) */
+.m12-rows.m12-rows--resize[data-rail-resize]:not([data-morphing]) { scale: 1 var(--usf-rail-s, 1); transform-origin: 50% 0; overflow-y: clip; inline-size: calc(var(--usf-rail-w1) + (var(--usf-rail-w0) - var(--usf-rail-w1)) * var(--usf-rail-u, 0)); overflow-x: clip; }
+.m12-rows.m12-rows--resize[data-rail-resize]:not([data-morphing]) > .dock-controls > :is(.dock-persistent, .dock-layers) { scale: 1 calc(1 / var(--usf-rail-s, 1)); transform-origin: 50% var(--usf-rail-origin, 0px); translate: 0 calc(var(--usf-rail-shift, 0px) * var(--usf-rail-u, 0) / var(--usf-rail-s, 1)); box-sizing: border-box; inline-size: var(--usf-rail-rw); flex-shrink: 0; align-self: flex-start; }
 </style>
