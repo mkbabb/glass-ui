@@ -44,6 +44,15 @@
         top: 50%;
         translate: -50% -50%;
     }
+    /* ONE BLUR UNDER A MODAL DIALOG. The focus veil's frost is seated on the plate's
+       resting box (DialogContent hands it over), so it is already the blur under every
+       part of the plate, and the plate samples nothing: its tint over the veil, one live
+       `backdrop-filter` per modal, not two. A plate with no veil under it (a dialog that
+       is not modal) keeps its own, and so does one grown from its opener, which crosses
+       the page outside the veil on its way in. */
+    [data-slot="dialog-content"][aria-modal="true"]:not([data-origin]) {
+        backdrop-filter: none;
+    }
 
     /* Header: term ↔ value is the ATOM rung, and the alignment does not flip per viewport
      * (a per-viewport alignment flip is on no series). */

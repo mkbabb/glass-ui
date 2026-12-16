@@ -126,6 +126,10 @@ useOverlayOutside(
 // the plate blooms in place. The rule and the frame are the ones every surface with an
 // origin reads (`_shared/overlay/origin.ts`). The way out does not retrace it: the plate
 // fades where it stands (`frameAt` below).
+//
+// THE RESTING BOX is read for every plate, origin or not: the focus veil under a modal
+// plate centres and sizes its frost on it, so the one blur covers the whole plate wherever
+// it is seated (the command palette hangs from a fixed top).
 type Box = OriginBox;
 const origin = inject(DIALOG_ORIGIN, () => null);
 const from = shallowRef<Box | null>(null);
@@ -133,12 +137,14 @@ const rest = shallowRef<Box | null>(null);
 
 const readOrigin = (): Box | null => readOriginBox(origin());
 
-/** The plate's own box, without the frame this component writes on `transform`. */
+/** The plate's own box, without the frame and the squish this component writes. */
 function restRect(el: HTMLElement): Box | null {
-    const written = el.style.transform;
+    const { transform, scale } = el.style;
     el.style.transform = "none";
+    el.style.scale = "1";
     const rect = el.getBoundingClientRect();
-    el.style.transform = written;
+    el.style.transform = transform;
+    el.style.scale = scale;
     return rect.width >= 1 && rect.height >= 1 ? rect : null;
 }
 
@@ -168,7 +174,7 @@ watch(
         if (!open) return;
         const el = resolveContentEl();
         from.value = readOrigin();
-        rest.value = from.value && el ? restRect(el) : null;
+        rest.value = el ? restRect(el) : null;
     },
     { flush: "pre", immediate: true },
 );
@@ -317,41 +323,30 @@ const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.valu
 watch(
     [() => dialogRoot.open.value, contentAnchorEl],
     ([open]) => {
-        if (!open || !from.value || rest.value) return;
+        if (!open || rest.value) return;
         const el = resolveContentEl();
         if (el) rest.value = restRect(el);
     },
     { flush: "post" },
 );
-// Content that arrives after the open (an async body) grows the plate. It stays centred,
-// so its resting box keeps its centre and takes the new size from the observer's entry.
-// A plate first laid out at under a pixel (a host's body not yet rendered) is measured
-// here once it has a size, which lets its held entrance go. A box under a pixel is no box:
-// a plate whose body goes (a loading state swapped in) holds again at its opener.
+// The resting box follows the plate's size, read again where the plate is seated: content
+// that arrives after the open (an async body) grows the plate, and the palette's list
+// shrinks under the reader's typing below its fixed top. A plate first laid out at under a
+// pixel (a host's body not yet rendered) is measured here once it has a size, which lets
+// its held entrance go. A box under a pixel is no box: a plate whose body goes (a loading
+// state swapped in) holds again at its opener.
 const contentEl = computed(() => (contentAnchorEl.value ? resolveContentEl() : null));
 useResizeObserver(
     contentEl,
     (_rect, entry) => {
-        const box = rest.value;
         const size = entry.borderBoxSize?.[0];
         if (!size) return;
         if (size.inlineSize < 1 || size.blockSize < 1) {
-            if (box) rest.value = null;
+            rest.value = null;
             return;
         }
-        if (!box) {
-            const el = contentEl.value;
-            if (dialogRoot.open.value && from.value && el) rest.value = restRect(el);
-            return;
-        }
-        const cx = box.x + box.width / 2;
-        const cy = box.y + box.height / 2;
-        rest.value = {
-            x: cx - size.inlineSize / 2,
-            y: cy - size.blockSize / 2,
-            width: size.inlineSize,
-            height: size.blockSize,
-        };
+        const el = contentEl.value;
+        if (dialogRoot.open.value && el) rest.value = restRect(el);
     },
     { box: "border-box", rafBatch: false },
 );
@@ -442,6 +437,11 @@ const contentStyle = computed<CSSProperties>(() => ({
     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
 }));
 
+// What a live open and a live leave run: the plate, and on a modal one its dim and its veil.
+const motionCount = computed(() =>
+    live.value ? (dialogRoot.modal.value ? 3 : 1) : undefined,
+);
+
 // Geometry is authored ONCE, in `dialog/styles.css`, off named space rungs — there is
 // no inline structural string left to disagree with it. What stays here is identity:
 // position, layer, the surface tier and the room corner.
@@ -457,11 +457,12 @@ const contentClass = computed(() =>
 
 <template>
     <RekaDialogPortal :force-mount="contentForceMount">
-        <!-- `veil` is passed HERE and nowhere else: the centred plate sits inside the
-             focus veil's own fixed core, which is the only geometry that mask is true
-             for. `sheet/SheetContent.vue` composes the same scrim and passes none. -->
+        <!-- `veil` is passed HERE and nowhere else, with the plate's resting box: the
+             veil's frost is centred and sized on the plate, wherever it is seated.
+             `sheet/SheetContent.vue` composes the same scrim and passes none. -->
         <ModalOverlay
             veil
+            :veil-box="rest"
             :weight="props.scrim"
             :opacity="scrimAlpha"
             :force-mount="scrimForceMount"
@@ -482,6 +483,8 @@ const contentClass = computed(() =>
             :data-surface="props.surface"
             :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
             data-slot="dialog-content"
+            :data-origin="from ? '' : undefined"
+            :data-motion-count="motionCount"
             @close-auto-focus="onCloseAutoFocus"
             :data-dismiss="props.dismiss"
             :data-rebuff="rebuffRung"
