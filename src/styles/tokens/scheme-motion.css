@@ -139,14 +139,14 @@
     --motion-weight: 0.618;
 
     /* ═══════════════════════════════════════════════
-       §2.X — the loud register, capped at panel
+       §2.X — the loud register, which glass no longer reads
 
-       `--ease-cartoon-punch` names the loud arrival (a selectable chip, the slider's
-       release, the cartoon cast) but rides the panel spring: nothing in glass
-       overshoots past panel (about 4%). The former hand-shaped linear() (a dip below
-       zero, then a 1.22 peak) is cut. A line that plays it takes the panel's own
-       clock, `--spring-panel-duration`: over a shorter length the curve runs faster
-       than its spring. Under reduced motion it re-aliases to `--ease-standard`
+       `--ease-cartoon-punch` is the panel spring under another name, and it passes its
+       target. A control or an entrance never does, so glass reads it nowhere: what it
+       eased now rides the present spring. It stays declared for a site's own lines; a
+       site's own spatial morph that should keep the panel spring's overshoot reads
+       `--spring-panel` on `--spring-panel-duration`, and an entrance reads
+       `--spring-bloom`. Under reduced motion it re-aliases to `--ease-standard`
        (below). */
     --ease-cartoon-punch: var(--spring-panel);
 
