@@ -192,3 +192,49 @@ describe("one blur under a modal dialog, and under the whole plate", () => {
                 }
             }, 40_000);
 });
+
+/** The page under the plate's foot over a layer of words, the plate's content hidden, as a
+ *  share of the same strip with no blur anywhere. */
+async function underFoot(page: Page) {
+    await wordLayer(page, 0);
+    const hide = await page.addStyleTag({ content: `${PLATE} * { visibility: hidden !important; }` });
+    await page.waitForTimeout(100);
+    const p = (await page.locator(PLATE).boundingBox())!;
+    const clip = { x: Math.round(p.x + p.width / 2 - 12), y: Math.round(p.y + p.height - 32), width: 24, height: 24 };
+    const blurred = await sharpness(page, clip);
+    const noBlur = await page.addStyleTag({
+        content: `.glass-focus-veil { display: none !important; } ${PLATE} { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }`,
+    });
+    await page.waitForTimeout(100);
+    const bare = await sharpness(page, clip);
+    for (const el of [hide, noBlur]) await el.evaluate((n) => (n as Element).remove());
+    await page.$$eval("[data-words]", (els) => els.forEach((el) => el.remove()));
+    return { blurred, bare, worst: Number((blurred / Math.max(bare, 1)).toFixed(3)) };
+}
+
+// The palette hangs from a fixed top and keeps its size while the room below allows, so a
+// window whose height alone changes moves it with no change of size. The veil's seat must
+// follow it there. The default plate is centred and keeps its share of the viewport.
+describe("the veil's seat after the window's height alone changes", () => {
+    for (const cell of CELLS)
+        for (const kind of ["command", "dialog"] as const)
+            it(`${kind}, ${cellName(cell)}`, async () => {
+                const { context, page } = await openCell(browser, built, cell, kind);
+                try {
+                    await press(page, cell, '[data-testid="trigger"]');
+                    await page.waitForSelector(PLATE);
+                    await page.waitForTimeout(1200);
+                    const reading: Record<string, unknown> = { rest: await seat(page) };
+                    await page.setViewportSize({ width: cell.width, height: cell.width === 1440 ? 680 : 624 });
+                    await page.waitForTimeout(600);
+                    const shorter = await seat(page);
+                    reading.shorter = shorter;
+                    if (engineName === "chromium") reading.foot = await underFoot(page);
+                    readings[`resize ${kind} ${cellName(cell)}`] = reading;
+                    expect(shorter.own || (shorter.outside as number) <= 1).toBe(true);
+                    if (reading.foot) expect((reading.foot as { worst: number }).worst).toBeLessThanOrEqual(0.1);
+                } finally {
+                    await context.close();
+                }
+            }, 40_000);
+});

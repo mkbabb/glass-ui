@@ -351,6 +351,22 @@ useResizeObserver(
     { box: "border-box", rafBatch: false },
 );
 
+// A plate seated from a fixed top (the palette) moves when the viewport changes height,
+// and keeps its size, so the observer above does not see it: its box is read again then.
+watch(
+    () => dialogRoot.open.value,
+    (open, _was, onCleanup) => {
+        if (!open || typeof window === "undefined") return;
+        const reread = () => {
+            const el = contentEl.value;
+            if (el) rest.value = restRect(el);
+        };
+        window.addEventListener("resize", reread);
+        onCleanup(() => window.removeEventListener("resize", reread));
+    },
+    { immediate: true },
+);
+
 // THE REBUFF. `locked` refuses Esc and outside-press, and the refusal is PERCEPTIBLE:
 // a monotonically-increasing count drives the rung the portaled node carries, so every
 // refusal starts a fresh run. There is no completion handshake to miss and therefore no
