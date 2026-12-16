@@ -1,0 +1,6 @@
+# MEASURE-12 part M, WebKit 2287 batch (m12m/wkbatch12m.py)
+cell-veil9 prev webkit 12 ../logs/m9-veil.m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-veil9.webkit sh -c "node m9/veil9.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-blur9 prev webkit 12 ../logs/m9-blur.m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-blur9.webkit sh -c "node m9/blur9.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-seg9 prev webkit 12 ../logs/s9-seg-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-seg9.webkit sh -c "node s9/seg9.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-trig9 prev webkit 12 ../logs/s9-trig-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-trig9.webkit sh -c "node s9/trig9.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-level9 prev webkit 12 ../logs/s8-level-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-level9.webkit sh -c "node s9/level9.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1

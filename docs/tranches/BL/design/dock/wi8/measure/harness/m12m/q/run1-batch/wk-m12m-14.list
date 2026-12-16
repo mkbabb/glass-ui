@@ -1,0 +1,6 @@
+# MEASURE-12 part M, WebKit 2287 batch (m12m/wkbatch12m.py)
+cell-marks9 prev webkit 25 ../logs/s9-marks-m12m.webkit.json ~/.claude/guard/guarded --timeout 25 -- ./m10/at10.sh m12m-marks9.webkit sh -c "node s9/marks9.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-nofill9 prev webkit 12 ../logs/m9-nofill.m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-nofill9.webkit sh -c "node m9/nofill9.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-nofill9-base base webkit 12 ../logs/m9-nofill.m12m-v11.0.2.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-nofill9-base.webkit sh -c "node m9/nofill9.mjs 5593 m12m-v11.0.2 --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-clock2 prev webkit 12 ../logs/clock2.m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-clock2.webkit sh -c "node clock2.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-g13 prev webkit 12 ../logs/g13-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-g13.webkit sh -c "env LOG_TAG=m12m node g13.mjs 5591 --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1

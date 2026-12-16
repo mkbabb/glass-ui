@@ -1,0 +1,7 @@
+# MEASURE-12 part M, WebKit 2287 batch (m12m/wkbatch12m.py)
+cell-trig8 prev webkit 12 ../logs/m8-trig-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-trig8.webkit sh -c "node m8/trig8.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-mark8 prev webkit 12 ../logs/s8-mark-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-mark8.webkit sh -c "node s8/mark8.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-cross8 prev webkit 15 ../logs/m8-cross-m12m.webkit.json ~/.claude/guard/guarded --timeout 15 -- ./m10/at10.sh m12m-cross8.webkit sh -c "node m8/cross8.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-fold8b prev webkit 12 ../logs/s8-fold-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-fold8b.webkit sh -c "node s8/fold8b.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-rail9 plant webkit 12 ../logs/m9-rail.m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-rail9.webkit sh -c "node m9/rail9.mjs 5594 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-atlashead plant webkit 12 ../logs/m9m-atlashead-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-atlashead.webkit sh -c "node m9m/atlashead.mjs 5594 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1

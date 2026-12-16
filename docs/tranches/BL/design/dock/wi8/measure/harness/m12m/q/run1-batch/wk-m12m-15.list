@@ -1,0 +1,7 @@
+# MEASURE-12 part M, WebKit 2287 batch (m12m/wkbatch12m.py)
+cell-g7 prev webkit 12 ../logs/g7-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-g7.webkit sh -c "env LOG_TAG=m12m node g7.mjs 5591 --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-g8 prev webkit 12 ../logs/g8-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-g8.webkit sh -c "env LOG_TAG=m12m node g8.mjs 5591 --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-c2 prev webkit 12 ../logs/c2.m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-c2.webkit sh -c "node c2.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-census8 prev webkit 12 ../logs/m8-census-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-census8.webkit sh -c "node m8/census8.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-comp58 prev webkit 15 ../logs/m7-comp58-m12m.webkit.json ~/.claude/guard/guarded --timeout 15 -- ./m10/at10.sh m12m-comp58.webkit sh -c "node m7/comp58.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-fit7 prev webkit 12 ../logs/m7-fit-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-fit7.webkit sh -c "node m7/fit7.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1

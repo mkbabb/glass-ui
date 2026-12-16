@@ -122,9 +122,18 @@
   },
   {
    "as": "glyph",
-   "sel": "[data-testid=w-xf] [data-glass-dock-seat] > :is(svg, img, picture)",
+   "sel": "[data-testid=w-xf] .dock-layer--full :is(svg, img, picture)",
    "all": true,
    "chain": true
+  },
+  {
+   "as": "paint",
+   "sel": "[data-testid=w-xf] .dock-layer--full :is([data-glass-dock-seat], button, .segmented-tab, .segmented-indicator, .dock-layer-tab-indicator)",
+   "all": true,
+   "chain": true,
+   "colors": [
+    "background-color"
+   ]
   }
  ],
  "cropAs": [

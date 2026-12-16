@@ -1,0 +1,7 @@
+# MEASURE-12 part M, WebKit 2287 batch (m12m/wkbatch12m.py)
+cell-adds10 prev webkit 12 ../logs/m10-adds-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-adds10.webkit sh -c "node m10/adds10.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-level10 prev webkit 12 ../logs/m10-level-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-level10.webkit sh -c "node m10/level10.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-mark10 prev webkit 12 ../logs/m10-mark-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-mark10.webkit sh -c "node m10/mark10.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-cause10 prev webkit 12 ../logs/m10-cause-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-cause10.webkit sh -c "node m10/cause10.mjs 5591 m12m --engine webkit --only ha,atlas,ring,seg" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-s1cells10 prev webkit 12 ../logs/s10-cells-m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-s1cells10.webkit sh -c "node s10/s1cells10.mjs 5591 m12m --engine webkit --only ring,pad,fit" >> ../logs/m12m-cells-webkit.log 2>&1
+cell-cells610 prev webkit 12 ../logs/m4-cells.m12m.webkit.json ~/.claude/guard/guarded --timeout 12 -- ./m10/at10.sh m12m-cells610.webkit sh -c "node m10/cells610.mjs 5591 m12m --engine webkit" >> ../logs/m12m-cells-webkit.log 2>&1
