@@ -273,10 +273,15 @@
    A STEP TRAVELS. A value the slider changes in one step (an arrow, Page, Home or End,
    a press on the track away from the thumb) travels on the present spring, which comes
    to rest without passing it, so a step to an end never runs past the track (under
-   Reduce Motion, on the short clock with no spring); a dragged value, or one written
-   from outside (a playing clock), lands on the frame it arrives.
-   The component marks the root for exactly the one value change the step makes
-   (`data-travel`, Slider.vue). */
+   Reduce Motion, on the short clock with no spring), and so does a value written from
+   outside after a moment's quiet (a preset, a reset, a typed number). A dragged value
+   lands on the frame it arrives. The component marks the root for exactly the one value
+   change the step makes (`data-travel`, Slider.vue).
+   A VALUE WRITTEN SOONER GLIDES at its own pace: the component writes the glide's
+   length and curve on the root with the value (`--slider-step-duration`,
+   `--slider-step-curve`). A site rule that sets `transition` on the thumb or the fill
+   replaces their lists below, so it keeps the travel and the glide only if it lists
+   `translate var(--slider-step-duration) var(--slider-step-curve)`. */
 .glass-slider {
     container-type: inline-size;
     --slider-sign: 1;

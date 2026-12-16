@@ -1,7 +1,8 @@
 // A step travels. A key step marks the root for the one value change it makes, and every
 // part a value moves rides `translate` on the step's clock and curve: the present spring,
 // and under Reduce Motion (the system's or `motion`'s) the short clock on an ease-out, so
-// nothing a step changes lands in one frame. A value written from outside rides no clock.
+// nothing a step changes lands in one frame. A value written from outside after a moment's
+// quiet travels the same way (pace.test.ts reads the rest of its pace).
 import { readFileSync } from "node:fs";
 import { mount } from "@vue/test-utils";
 import { nextTick } from "vue";
@@ -45,7 +46,7 @@ describe("a step's travel", () => {
         expect(css).not.toMatch(/(?:color|box-shadow) var\(--duration-fast\)/);
     });
 
-    it("marks the root for a key step and not for a value written from outside", async () => {
+    it("marks the root for a key step, and for a value written from outside after quiet", async () => {
         const wrapper = mount(Slider, {
             props: { modelValue: [40], "aria-label": "Level" },
             attachTo: document.body,
@@ -53,7 +54,9 @@ describe("a step's travel", () => {
         await nextTick();
         const root = wrapper.element as HTMLElement;
         await wrapper.setProps({ modelValue: [60] });
-        expect(root.hasAttribute("data-travel")).toBe(false);
+        expect(root.hasAttribute("data-travel")).toBe(true);
+        expect(root.style.getPropertyValue("--slider-step-duration")).toBe("");
+        root.removeAttribute("data-travel");
         const thumb = root.querySelector<HTMLElement>(".slider-thumb")!;
         thumb.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
         expect(root.hasAttribute("data-travel")).toBe(true);

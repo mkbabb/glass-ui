@@ -113,13 +113,17 @@ const forwarded = useForwardPropsEmits(delegatedProps);
    pointerup (its slide end and commit); the grab is capture-phase so the press's own
    value already streams. */
 const grabbed = ref(false);
-const own = ref<number[]>(
-    props.modelValue ?? props.defaultValue ?? [props.min ?? 0],
-);
+// `own` holds a copy, so a page that changes its array in place still writes a value.
+const own = ref<number[]>([
+    ...(props.modelValue ?? props.defaultValue ?? [props.min ?? 0]),
+]);
 watch(
     () => props.modelValue,
     (next) => {
-        if (!grabbed.value && next) own.value = next;
+        if (grabbed.value || !next) return;
+        // A value written from outside, not the echo of the slider's own: it glides.
+        if (next.join() !== own.value.join()) paceWrite();
+        own.value = [...next];
     },
     { deep: true },
 );
@@ -132,7 +136,7 @@ const stream = useFrameCoalesce<number[]>((value) =>
     carries it has run (the value just delivered, a declined step, or a clock's write). */
 function followModel(): void {
     void nextTick(() => {
-        if (!grabbed.value && props.modelValue) own.value = props.modelValue;
+        if (!grabbed.value && props.modelValue) own.value = [...props.modelValue];
     });
 }
 
@@ -159,6 +163,8 @@ let grabbedBy: number | null = null;
 
 function onGrab(event: PointerEvent): void {
     if (props.disabled || event.button !== 0 || grabbed.value) return;
+    // The hand's value lands under the finger, whatever a write from outside left gliding.
+    pace.value = null;
     grabbed.value = true;
     grabbedBy = typeof event.pointerId === "number" ? event.pointerId : null;
     emits("grab");
@@ -1336,6 +1342,7 @@ onDeactivated(() => {
     focusKey.value = false;
     fingerDown.value = false;
     fingerId = null;
+    pace.value = null;
     landBody();
 });
 
@@ -1387,7 +1394,7 @@ function onFocusIn(event: FocusEvent): void {
 
 function onKeyDownCapture(event: KeyboardEvent): void {
     if (STEP_KEYS.has(event.key)) {
-        markTravel();
+        if (!props.disabled) markTravel();
         focusKey.value = true;
     }
     const thumb = pressFocused;
@@ -1438,6 +1445,9 @@ const hostStyle = computed<Record<string, string>>(() => {
         ...(motionAxis.hostStyle.value ?? {}),
         "--slider-p": String(fractionOf(values[values.length - 1] ?? props.min ?? 0)),
         "--slider-p0": String(values.length > 1 ? fractionOf(values[0] ?? 0) : 0),
+        ...(pace.value
+            ? { "--slider-step-duration": `${pace.value.ms}ms`, "--slider-step-curve": pace.value.curve }
+            : {}),
     };
 });
 
@@ -1445,8 +1455,8 @@ const hostStyle = computed<Record<string, string>>(() => {
    mark the root before the value they make reaches the DOM; the mark belongs to that one
    value change and is dropped before any later value is written, when the travel ends,
    and when the press turns into a drag. A step that moves nothing (a key at an end)
-   starts no travel, and its mark is dropped two frames on. So a playing scrubber, whose
-   clock writes a value every frame, never rides the travel's clock. */
+   starts no travel, and its mark is dropped two frames on. A value written from outside
+   after a moment's quiet travels the same way (below). */
 const STEP_KEYS = new Set([
     "ArrowLeft",
     "ArrowRight",
@@ -1472,8 +1482,9 @@ function travelRunning(root: HTMLElement): boolean {
 }
 
 function markTravel(): void {
+    pace.value = null;
     const root = getRootEl();
-    if (!root || props.disabled) return;
+    if (!root) return;
     travelOwed = 1;
     root.setAttribute("data-travel", "");
     requestAnimationFrame(() =>
@@ -1495,7 +1506,7 @@ watch(
 
 function onTravelPress(event: PointerEvent): void {
     travelPressed = true;
-    if (event.button > 0) return;
+    if (event.button > 0 || props.disabled) return;
     if ((event.target as Element | null)?.closest?.(".slider-thumb")) return;
     markTravel();
 }
@@ -1512,8 +1523,136 @@ function onTravelRelease(event: PointerEvent): void {
     }
 }
 
+/** A glide's end, or its cancel: once no part's glide still runs, the root rests with no
+ *  pace and no mark. An earlier glide's end that comes as a new one is marked finds the
+ *  new one running (reading the animations brings the style up to date first). */
 function onTravelEnd(event: TransitionEvent): void {
-    if (event.propertyName === "translate" && travelOwed === 0) dropTravel();
+    if (event.propertyName !== "translate") return;
+    const root = getRootEl();
+    if (!root || (!pace.value && !root.hasAttribute("data-travel"))) return;
+    if (travelLeft(root) > 0) return;
+    pace.value = null;
+    if (travelOwed === 0) dropTravel();
+}
+
+/* A VALUE WRITTEN FROM OUTSIDE GLIDES. Glass tells a set value from a stream by the time
+   since the previous value written from outside, never by its source. A travel's length
+   (`setMs`) is the present spring's 200 ms at the default tempo and the short clock
+   under Reduce Motion, as the sheet resolves it.
+   - After a quiet of two travels' length or more, so the thumb has rested at least a
+     travel's length, it is a set: a preset, a reset, a typed number, a stream's first
+     value. It travels as a key step does, on the present spring, which comes to rest at
+     the value without passing it, so a set never runs past an end.
+   - Sooner, it is one value of a stream (a clock, a linked control under a drag). It
+     glides on a linear curve over one and a half times the stream's interval, up to a
+     travel's length. The stream's interval is the longest of its recent intervals: a
+     longer one raises it at once, a shorter one brings it an eighth of the way down. So
+     each glide outlasts the gaps of an uneven stream, and a value that comes a little
+     late meets a thumb still moving; a steady stream moves at its own speed, one and a
+     half intervals behind. A gap of more than three intervals, or of a travel's length,
+     is a pause, after which the interval is taken afresh. No value lands.
+   - A write while a glide runs turns it from where the thumb is drawn (a transition
+     retargets from its current value) and never ends sooner than it would have, save
+     a write back to the value the running glide set out from, which CSS returns at the
+     speed it went. When the glide in flight has longer left than the write's own glide
+     (a set's travel, the glide after a pause, a slower cadence's), the turn eases out,
+     starting at up to three times its mean speed and evening out as its time left
+     comes down to the write's glide. So a stream that starts while the thumb is still
+     is met by the time that glide would have ended, and a stream that speeds up is
+     followed without a jump.
+   Each glide starts on the frame the value was written after, so a value written
+   between frames does not cost a frame held still.
+   The component writes each glide's length and curve on the root with the value, and
+   takes them off once no part's glide runs: at a glide's end or cancel, and two frames
+   after a write that starts none (a hidden slider, a value past an end). A value equal
+   to the one shown is no write, so a parent that renders a stepped clock every frame
+   moves the thumb, and starts its interval, only when the step changes. */
+const pace = ref<{ ms: number; curve: string } | null>(null);
+let writtenAt = Number.NEGATIVE_INFINITY;
+/** The stream's interval, the longest of its recent intervals; 0 after a set or a pause,
+ *  so the next is taken afresh. */
+let intervalMs = 0;
+let setMs = 0;
+let paceToken = 0;
+
+/** The longest time a running glide of the slider's has left, in ms. */
+function travelLeft(root: HTMLElement): number {
+    if (typeof root.getAnimations !== "function") return 0;
+    let left = 0;
+    for (const a of root.getAnimations({ subtree: true })) {
+        if ((a as CSSTransition).transitionProperty !== "translate") continue;
+        const t = a.effect?.getComputedTiming();
+        if (typeof t?.endTime !== "number" || typeof t.localTime !== "number") continue;
+        left = Math.max(left, t.endTime - t.localTime);
+    }
+    return left;
+}
+
+/** A travel's length as the sheet resolves it under the root's motion, in ms: the
+ *  lane's one transition, read while the root is marked and no pace is written. */
+function readSetMs(root: HTMLElement): number {
+    const lane = root.querySelector(".slider-lane");
+    const d = lane ? getComputedStyle(lane).transitionDuration.split(",")[0].trim() : "";
+    const ms = d.endsWith("ms") ? parseFloat(d) : parseFloat(d) * 1000;
+    return Number.isFinite(ms) ? ms : 0;
+}
+
+/** Two frames after a write: takes the write's pace off the root if no glide runs and no
+ *  later write has come. */
+function settlePace(root: HTMLElement): void {
+    const token = ++paceToken;
+    requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+            if (token === paceToken && pace.value && travelLeft(root) === 0) pace.value = null;
+        }),
+    );
+}
+
+/** Starts the glides a write began at the document timeline's current time: the latest
+ *  frame's time in Chromium, and a time between that frame and the write in WebKit. A
+ *  glide sets out from where the thumb was last drawn; an engine that starts it only on
+ *  the next frame (WebKit, for a value written between frames) draws that next frame
+ *  where the last one was, a frame held still at each value a timer writes. */
+function startOnWriteFrame(root: HTMLElement): void {
+    const at = document.timeline?.currentTime;
+    if (typeof at !== "number" || typeof root.getAnimations !== "function") return;
+    for (const a of root.getAnimations({ subtree: true })) {
+        if ((a as CSSTransition).transitionProperty !== "translate") continue;
+        if (a.playState === "running" && a.startTime === null) a.startTime = at;
+    }
+}
+
+function paceWrite(): void {
+    const root = getRootEl();
+    const now = performance.now();
+    const since = now - writtenAt;
+    writtenAt = now;
+    if (!root) return;
+    if (since >= 2 * setMs) {
+        intervalMs = 0;
+        markTravel();
+        settlePace(root);
+        void nextTick(() => {
+            if (root.hasAttribute("data-travel") && !pace.value) setMs = readSetMs(root);
+            startOnWriteFrame(root);
+        });
+        return;
+    }
+    const pause = since >= setMs || (intervalMs > 0 && since > 3 * intervalMs);
+    if (pause) intervalMs = 0;
+    else if (since > intervalMs) intervalMs = since;
+    else intervalMs += (since - intervalMs) / 8;
+    const glide = Math.min(setMs, 1.5 * Math.max(since, intervalMs));
+    const left = travelLeft(root);
+    // A longer glide in flight is turned over the time it has left: a cubic ease-out when
+    // that is twice the write's glide or more, even as it comes down to the write's glide.
+    const a = left > glide ? Math.min(1, (left - glide) / glide) : 0;
+    const curve = a > 0
+        ? `cubic-bezier(0.333, ${((1 + 2 * a) / 3).toFixed(3)}, 0.667, ${((2 + a) / 3).toFixed(3)})`
+        : "linear";
+    pace.value = { ms: Math.round(Math.max(left, glide) * 10) / 10, curve };
+    settlePace(root);
+    void nextTick(() => startOnWriteFrame(root));
 }
 
 /* EACH END OF A RANGE IS NAMED. reka names an unlabelled range's thumbs "Minimum" and
