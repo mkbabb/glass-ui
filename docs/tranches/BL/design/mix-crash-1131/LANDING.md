@@ -168,3 +168,13 @@ The run (`wf_1781df92-0ef`) ended after three rounds, none clean. Every critic a
 5. **Owner question:** open `design/mix-crash-1131/safari-look.html` in Safari to read the shipping browser. *Default: not needed for 11.3.1.* Safari 26.4 is the line that draws, and the row changes no drawing.
 
 **Sites:** the wedding site's registered `--dock-line` stays harmless. Moving to Playwright 1.62 or later also clears the abort in its tests. No other site has a mix at both ends today.
+
+**Amended (2026-12-16 12:54), item 3.**
+- `playwright` is an exact devDependency pin (`"playwright": "1.61.1"`), and the release worktrees' `node_modules` is a symlink to the main checkout's, which the dock redesign's running pass also uses. Moving it inside the 11.4.0 landing would swap the WebKit build under a pass's measure. The move ships no byte.
+- It is therefore its own step on master, run while no glass run uses `node_modules` (between two dock passes):
+  - the pin and the lockfile go to the newest release;
+  - `node_modules` is reinstalled;
+  - the browsers are installed through guarded;
+  - the visual baselines are read again;
+  - release branches take it by merge.
+- 11.4.0's WebKit gates stay on build 2311, with any colour-mix abort read again in 2370 or 2388.
