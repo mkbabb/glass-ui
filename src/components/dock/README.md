@@ -142,8 +142,9 @@ on `.glass-dock` or an ancestor. A live dock that is held, with no open colour s
 Playwright 1.61.0 and 1.61.1 install (build 2311) crashes the page when both colours the
 edge mixes hold a `color-mix()` or `currentcolor`. A colour holds one when it is one, or
 when it is a relative colour, a registered `<color>` or a `light-dark()` made from one, so
-`rgb(from currentcolor r g b / 0.5)` holds `currentcolor`; a `light-dark()` of plain
-colours holds neither. The builds of Playwright 1.60 and of 1.62 to 1.66 draw it.
+`rgb(from currentcolor r g b / 0.5)` holds `currentcolor`, and a `light-dark()` holds one
+only in a scheme whose arm does; a `light-dark()` of plain colours holds neither. The
+builds of Playwright 1.60 and of 1.62 to 1.66 draw it.
 
 ## Slots
 
