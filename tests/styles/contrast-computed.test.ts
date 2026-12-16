@@ -1167,6 +1167,18 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
                 : "var(--muted-foreground)";
         };
 
+        // A destructive glass Button's words sit on the tone's own plate, read by pixels:
+        // in light the page's ink, in dark the quiet arm's engaged ink, 30% toward it.
+        it("a destructive glass Button's words take the ink set for its plate", () => {
+            const css = stripComments(read("src/components/button/styles.css")).replace(/\s+/g, " ");
+            expect(css).toContain("--button-ink: var(--_button-plate-ink, var(--button-tone));");
+            const tone = css.match(/\.button\[data-tone="destructive"\] \{([^}]*)\}/)![1];
+            expect(tone).toContain("--_button-plate-ink: var(--_button-tone-ink);");
+            expect(tone).toContain("--_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);");
+            const light = css.match(/\.button\[data-tone="destructive"\]:not\(\.dark \*\) \{([^}]*)\}/)![1];
+            expect(light).toContain("--_button-plate-ink: var(--foreground);");
+        });
+
         // A-1 · the inactive PILL label over its own quiet track, on --card.
         for (const [arm, scope] of glassArms) {
             it(`A-1 · the inactive pill label clears ${TEXT_FLOOR}:1 over the quiet track on --card [${arm}]`, () => {

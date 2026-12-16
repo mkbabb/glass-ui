@@ -11,11 +11,13 @@
    secondary-destructive that were pixel-identical modulo one font-weight.
 
    THE CHANNEL SEAMS, so the product above resolves without a matrix of compound
-   selectors. Four carry a HUE and belong to `[data-tone]`: `--button-tone` (the
+   selectors. Five carry a HUE and belong to `[data-tone]`: `--button-tone` (the
    command's hue at full strength, which the fills and the engaged ink read),
    `--button-accent` (the link-shaped hue the text arm rests on), `--button-quiet-ink`
-   (the receded hue the chromeless arms rest on) and the private `--_button-tone-ink`
-   (the quiet arm's words while hovered, held or on; unset, they take `--button-tone`).
+   (the receded hue the chromeless arms rest on), the private `--_button-tone-ink`
+   (the quiet arm's words while hovered, held or on; unset, they take `--button-tone`)
+   and the private `--_button-plate-ink` (the glass arms' words over the tone's plate;
+   unset, they take `--button-tone`).
    Two carry a ROLE and belong to `[data-emphasis]`: `--button-ink` (the label) and
    `--button-edge` (the perimeter). Tone re-points the hues; emphasis picks which hue
    each role reads; the cascade does the product, and no selector names two axes.
@@ -42,7 +44,7 @@
         --button-tone: var(--foreground);
         --button-accent: var(--primary);
         --button-quiet-ink: var(--muted-foreground);
-        --button-ink: var(--button-tone);
+        --button-ink: var(--_button-plate-ink, var(--button-tone));
         --button-edge: transparent;
         /* The glass plate's hover step, read by the hover and by the reduced-motion
            press below, which steps on from it. */
@@ -212,9 +214,10 @@
        destructive command carrying destructive chroma instead of cream.
 
        The edge takes the perimeter rung at the tone's own hue, in place of the fourth
-       boundary ink the HEAD form minted beside the capsule's rim; the label takes the
-       full-chroma tone; and `--shadow-sm` is gone, because the capsule's rim and lift
-       ARE the elevation channel and a second one beside it is a second owner. */
+       boundary ink the HEAD form minted beside the capsule's rim; the label takes an
+       ink set for the tone's plate (below); and `--shadow-sm` is gone, because the
+       capsule's rim and lift ARE the elevation channel and a second one beside it is a
+       second owner. */
     .button[data-tone="destructive"] {
         --button-tone: var(--destructive);
         --button-accent: var(--destructive);
@@ -225,6 +228,11 @@
            red; drawn 30% toward the page's ink, the words read 4.8:1 and up over it on a
            dark page or card. */
         --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
+        /* The glass arms' words sit on the tone's own plate, which is the red mixed into
+           the veil, so the red at full chroma read as low as 4.4:1 there at rest on a
+           dark paper and 3.6:1 hovered. They take the quiet arm's engaged ink, which
+           reads 4.6:1 and up at rest and hovered on a dark page, card or Dialog. */
+        --_button-plate-ink: var(--_button-tone-ink);
         --button-edge: color-mix(
             in oklab,
             var(--destructive) calc(var(--ink-perimeter) * 100%),
@@ -242,11 +250,16 @@
        arms' label. Drawn 30% toward the page's ink, they read 5.1:1 and up at rest on a
        page or a card. The fill a hover, a press or the on state lays under them darkens
        the ground, so there they step to 50%, which reads 4.9:1 and up on a light card
-       held while on. */
+       held while on. The glass arms' words take the page's ink: their plate mixes the red
+       into the veil, which over a light card darkens it so far that the red, even drawn
+       90% toward the ink, read 4.45:1 on a hovered plate over a card on a warm paper.
+       The ink reads 4.7:1 and up there, and 6.0:1 and up at rest; the plate and its edge
+       carry the red. */
     .button[data-tone="destructive"]:not(.dark *) {
         --button-quiet-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
         --button-accent: var(--button-quiet-ink);
         --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 50%);
+        --_button-plate-ink: var(--foreground);
     }
 
     /* ── The chromeless pair — a SUBTRACTION, so it lands after what it subtracts ──
