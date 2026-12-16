@@ -155,6 +155,15 @@
         color: var(--muted-foreground);
     }
 
+    /* A field's input sits on the field's quiet glass fill, which darkens whatever is
+       under it, so its placeholder takes the strong rung of that surface's muted ink: the
+       muted ink itself read 4.2:1 there on the light page. A plate that seats its own
+       muted ink, as the light glass Dialog does, seats the strong rung with it. The
+       palette's input sits on its plate, which sets the muted ink itself. */
+    .command__input-wrapper[data-register="field"] .command__input::placeholder {
+        color: var(--muted-foreground-strong);
+    }
+
     .command__input:disabled {
         cursor: not-allowed;
         opacity: var(--opacity-disabled);

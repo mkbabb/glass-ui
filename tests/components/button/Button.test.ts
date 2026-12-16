@@ -467,10 +467,11 @@ describe("Button §5 TONE — it tints, it never replaces", () => {
     it("the toned arm paints no background, border or shadow of its own", () => {
         const blocks =
             live(STYLES).match(
-                /\.button\[data-tone="destructive"\][^{]*\{([\s\S]*?)\n    \}/g,
+                /\.button\[data-tone="destructive"\][^{]*\{[^}]*\}/g,
             ) ?? [];
-        // The tone's block, and its light arm for the words' ink.
-        expect(blocks.length).toBe(2);
+        // The tone's block, its light arm for the words' ink, and under Reduce Motion
+        // the words' ink held down on the glass arms, dark and light.
+        expect(blocks.length).toBe(4);
         // Not `background:` — the fill rides the capsule's own knob; not `box-shadow:`
         // — the capsule's rim and lift ARE the elevation channel; not a fourth
         // boundary ink — the edge is the perimeter rung at the tone's hue.

@@ -257,7 +257,7 @@ test.describe("dark-semantic-contrast (π lane — the dark --destructive ink re
                 const lRatio = contrastRatio([lInk[0], lInk[1], lInk[2]], lBg);
                 expect(
                     lRatio,
-                    `the LIGHT destructive Alert title regressed to ${lRatio.toFixed(2)}:1 — the light arm must stay UNCHANGED (≥${INK_FLOOR}, ~4.70 at HEAD)`,
+                    `the LIGHT destructive Alert title reads ${lRatio.toFixed(2)}:1 — under the ${INK_FLOOR}:1 ink floor`,
                 ).toBeGreaterThanOrEqual(INK_FLOOR);
             }
         });
