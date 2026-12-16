@@ -1311,5 +1311,23 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
                 }
             });
         }
+
+        // The light Dialog's plate and the firm plate are darker grounds, and seat
+        // their own muted ink for it. The error red seated beside it is no lighter, so it
+        // holds wherever that seat's muted line holds.
+        it("the seated red is no lighter than the seated muted ink", () => {
+            const css = stripComments(read("src/styles/glass/surface-axis.css"));
+            const muted = css.match(
+                /\[data-slot="dialog-content"\]\[data-surface="glass"\]:not\(\.dark \*\)\)\s*\{\s*--muted-foreground:\s*([^;]+);/,
+            );
+            const red = css.match(
+                /:where\(\[data-plate="firm"\]:not\(\.dark \*\), \[data-slot="dialog-content"\]\[data-surface="glass"\]:not\(\.dark \*\)\)\s*\{\s*--destructive:\s*([^;]+);/,
+            );
+            expect(muted, "the light plate seats a muted ink").not.toBeNull();
+            expect(red, "the light plate seats a red").not.toBeNull();
+            const white = resolveColour("hsl(0 0% 100%)", {});
+            const lum = (c: string): number => contrast(white, resolveColour(c, {}));
+            expect(lum(red![1].trim())).toBeGreaterThanOrEqual(lum(muted![1].trim()));
+        });
     });
 });
