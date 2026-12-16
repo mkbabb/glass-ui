@@ -1,0 +1,19 @@
+== 2026-12-16 03:43:19 check s1 at 949a1c507 (+ worktree) load { 12.78 13.11 12.31 }
+typecheck:   32 demo/__anim/mounts/dock-wi8.vue 
+typecheck:    2 tests/components/fourier-field/FourierField.smoke.test.ts 
+typecheck done
+     × the expanded endpoint is never read from the collapsed box 3ms
+     × the measure reads the posture from the DOM and chrome only at rest 1ms
+     × the ring reserve is stated in the box model that lets it exist 9ms
+     × selection is aria-current, negated the same way in CSS and JS 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/custom/dock/g-dock-lattice.test.ts > G-DOCK-MORPH — a morph never starts against an unmeasured target > the expanded endpoint is never read from the collapsed box
+AssertionError: the output is written from the layout just read: expected '/**\n * W-I.8 prototype: the dock\'s …' to match /writeOutputs\(el, next, posture\)/
+ Test Files  1 failed | 60 passed (61)
+      Tests  4 failed | 557 passed | 2 expected fail | 1 skipped (564)
+ FAIL  tests/components/custom/dock/g-dock-lattice.test.ts > G-DOCK-MORPH — a morph never starts against an unmeasured target > the measure reads the posture from the DOM and chrome only at rest
+AssertionError: expected '/**\n * W-I.8 prototype: the dock\'s …' to match /performance\.mark\("dock:reread"[\s\…/\
+ FAIL  tests/components/custom/dock/g-dock-lattice.test.ts > G-DOCK-MATERIAL — the focus ring composes instead of competing > the ring reserve is stated in the box model that lets it exist
+AssertionError: expected [ …(7) ] to deeply equal [ …(6) ]
+ FAIL  tests/components/custom/dock/g-dock-lattice.test.ts > G-DOCK-STATE — one selected seat, carried on at least two channels > selection is aria-current, negated the same way in CSS and JS
+AssertionError: expected '// The dock RUN — reach, roving tabin…' to match /current != null && current !== "false"/

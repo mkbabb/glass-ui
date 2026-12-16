@@ -129,14 +129,17 @@ function seatsOf(run: HTMLElement): HTMLElement[] {
  * (`"page"`, `"true"`, `"step"`) counts.
  */
 function openIndexOf(seats: HTMLElement[]): number {
-    return seats.findIndex((seat) => {
-        const marked = seat.matches("[aria-current]")
-            ? seat
-            : seat.querySelector("[aria-current]:not([aria-current=\"false\"])");
-        const current = marked?.getAttribute("aria-current");
-        return current != null && current !== "false" && marked!.getClientRects().length > 0;
-    });
+    // A current element inside an inactive face of the seat (a `DockLayer` it marks `inert`)
+    // is not the seat's: the state the tree declares, with no box read.
+    return seats.findIndex((seat) =>
+        (seat.matches("[aria-current]") ? [seat] : [...seat.querySelectorAll("[aria-current]")]).some((el) => {
+            const current = el.getAttribute("aria-current");
+            return current != null && current !== "false" && !seat.contains(el.closest("[inert]"));
+        }),
+    );
 }
+
+const CURRENT = '[aria-current]:not([aria-current="false"])';
 
 /**
  * THE SEAT RULE: a seat is DECLARED (atlas G-4, arm b-ii; INBOUND O-102d). The run roves
@@ -568,12 +571,15 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         glideTowards(run, seat);
     }
 
-    /** The seat that holds the run's destination, or null. W-I.8 RU-239: one predicate,
-     *  `openIndexOf`'s (a child of the run that is or holds a rendered `aria-current`), read
-     *  by the tab stop and the centring as by the mark. */
+    /** The seat that holds the run's destination, or null: the first rendered `aria-current`,
+     *  read only when the run centres. A current element a page hides with its own CSS is
+     *  counted by the tab stop and skipped here, as in 11.2.2. */
     function currentSeatOf(run: HTMLElement): HTMLElement | null {
-        const seats = seatsOf(run);
-        return seats[openIndexOf(seats)] ?? null;
+        for (const el of run.querySelectorAll<HTMLElement>(CURRENT)) {
+            if (el.getClientRects().length === 0) continue;
+            return seatHolding(run, el) ?? null;
+        }
+        return null;
     }
 
     /** The current seat last brought to the centre, and the run's posture at its last read. */
@@ -689,11 +695,13 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      *  held, so the run neither fights the hand nor jumps to a snap under it, and a held
      *  press is never carried out from under its pointer. */
     function grip(run: HTMLElement): void {
-        if (!holding()) touchFrom = scrollPos(run);
+        const first = !holding();
         if (glideSeat) {
             stopGlide(false);
             settling = true;
         }
+        // Read after the halt is written: the hand's start is where the run then shows.
+        if (first) touchFrom = scrollPos(run);
     }
 
     /** The hand lifts: the platform takes the run's rest, and a reach asked meanwhile runs,

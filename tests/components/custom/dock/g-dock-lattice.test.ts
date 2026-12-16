@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, sep } from "node:path";
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { h, nextTick } from "vue";
 
 import GlassDock from "@glass/components/dock/GlassDock.vue";
@@ -531,6 +531,41 @@ describe("G-DOCK-REACH — the anchor is the seat's centred snap position", () =
         const tabbable = w.findAll("[data-seat]").filter((s) => s.attributes("tabindex") === "0");
         expect(tabbable).toHaveLength(1);
         expect(tabbable[0]!.attributes("data-seat")).toBe("2");
+        w.unmount();
+    });
+
+    /**
+     * The open seat is read from the state the tree declares, with no box read: a current
+     * element inside an inactive face of its seat (an `inert` layer) is not the seat's, and
+     * one a page hides with its own CSS is still the seat's tab stop, as in 11.2.2. The
+     * centring keeps 11.2.2's rendered test (`currentSeatOf`).
+     */
+    it("the tab stop reads the declared state, not a box", async () => {
+        // A browser gives an element hidden by `display: none` no client rects.
+        const real = Element.prototype.getClientRects;
+        const rects = vi.spyOn(Element.prototype, "getClientRects").mockImplementation(function (this: Element) {
+            return (this as HTMLElement).style?.display === "none" ? ([] as unknown as DOMRectList) : real.call(this);
+        });
+        const w = mount(GlassDock, {
+            props: { collapse: "open" as const },
+            slots: {
+                default: [
+                    '<div data-glass-dock-seat data-seat="0"><span inert><a aria-current="page">old</a></span><a>s0</a></div>',
+                    '<div data-glass-dock-seat data-seat="1"><a aria-current="page" style="display: none">s1</a></div>',
+                    '<button data-glass-dock-seat data-seat="2">s2</button>',
+                ].join(""),
+            },
+            attachTo: document.body,
+        });
+        await nextTick();
+        const tabbable = w.findAll("[data-seat]").filter((s) => s.attributes("tabindex") === "0");
+        expect(tabbable.map((s) => s.attributes("data-seat"))).toEqual(["1"]);
+        w.find('[data-seat="2"]').element.setAttribute("aria-current", "page");
+        w.find('[data-seat="1"] a').element.removeAttribute("aria-current");
+        await nextTick();
+        await nextTick();
+        expect(w.findAll("[data-seat]").filter((s) => s.attributes("tabindex") === "0").map((s) => s.attributes("data-seat"))).toEqual(["2"]);
+        rects.mockRestore();
         w.unmount();
     });
 

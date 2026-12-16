@@ -29,14 +29,16 @@ const MARKS = import.meta.env.VITE_DOCK_HOLD === "1";
 /** RU-211: a reach asked mid-glide runs one leg of at least law 7's page-thread floor (10
  *  frames at 60 Hz), from the current place and velocity. */
 const LEG_FLOOR_S = 0.167;
-/** The velocity a leg from displacement `d` may carry toward its rest and still cross it no
- *  sooner than `LEG_FLOOR_S`: x(T) = 0 on the underdamped step solved for v at T. */
+/** The velocity a leg from displacement `d` may carry toward its rest and still land, within
+ *  half a pixel of it, no sooner than `LEG_FLOOR_S`: x(T) = ±0.5 on the underdamped step
+ *  solved for v at T. */
 function legFloor(d: number, v: number): number {
-    if (d === 0) return v;
+    if (Math.abs(d) <= 0.5) return v;
     const c = Math.cos(WD * LEG_FLOOR_S);
     const sn = Math.sin(WD * LEG_FLOOR_S);
     if (sn <= 0) return v;
-    const vMax = WD * (-d * c / sn) - ZETA * OMEGA * d;
+    const band = Math.sign(d) * 0.5 * Math.exp(ZETA * OMEGA * LEG_FLOOR_S);
+    const vMax = WD * ((band - d * c) / sn) - ZETA * OMEGA * d;
     // Toward the rest is against the sign of d: a velocity past vMax that way lands sooner.
     return d > 0 ? Math.max(v, vMax) : Math.min(v, vMax);
 }
@@ -86,6 +88,9 @@ interface FitPlan {
     /** RU-224: the whole-seat window's content length, written on the run, so the run (and the
      *  plate with it) is as long as what it shows. */
     window: string;
+    /** The leftover at each outer end, which the glass sheds, and the seats the window leaves out. */
+    shed: number;
+    hidden: number;
 }
 interface RegionTrack {
     el: HTMLElement;
@@ -199,8 +204,9 @@ function pxOf(v: string, basis: number): number {
 }
 
 export function useDockBody(o: UseDockBodyOptions): DockBody {
-    // Layout of the row (the root's border box) and its painted deltas.
+    // Layout of the row (the root's border box less the shed at each end) and its painted deltas.
     let layout: Box | null = null;
+    let layoutShed = 0;
     const edge: Record<"l" | "t" | "r" | "b", Q> = {
         l: { d: 0, v: 0 },
         t: { d: 0, v: 0 },
@@ -436,6 +442,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     }
 
     function readRegions(): void {
+        regionsHeld = true;
         const seen = new Set<string>();
         for (const { key, el } of o.regions()) {
             if (!el || !el.isConnected) continue;
@@ -600,28 +607,32 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         // RU-27: the seats do not fit, so the run scrolls and its window is a whole number of
         // seats (run.css); the carrier sets only the flag. Not on a plain run, a run of
         // seats of more than one size, or a vertical run (12.0.0).
+        const reserve = Number.parseFloat(getComputedStyle(run).paddingInlineStart) || 0;
         const window = !v && !fits && same && n >= 2 && pitch > size && root()?.getAttribute("data-run") !== "plain"
-            ? windowOf(run, port, pitch, pitch - size)
+            ? windowOf(run, port, pitch, pitch - size, reserve)
             : null;
         const whole = window !== null;
         const room = v && fits ? `${Math.floor(((port - span) / 2) * 100) / 100}px` : "";
-        return { run, fits, whole, room, span, n, window: window ?? "" };
+        // RU-281 (i): the root keeps the room it had with every seat in the run; what the window
+        // leaves is shed at the two outer ends, half each.
+        const len = whole ? Number.parseFloat(window) : 0;
+        const shed = whole ? Math.max(0, Math.round(((port - 2 * reserve - len) / 2) * 100) / 100) : 0;
+        return { run, fits, whole, room, span, n, window: window ?? "", shed, hidden: whole ? span + reserve - len : 0 };
     }
 
-    /** RU-224, RU-243: the whole-seat window's content length. The run's content box, uncapped,
-     *  holds `k` seats, k − 1 gaps and one reserve (run.css, THE WINDOW IS WHOLE SEATS); on a
-     *  coarse pointer `k` is the largest odd number of whole seats that fits from three, two
-     *  where three do not fit, and one, whole, where two do not. The plate then sheds what is
-     *  left over, under one pitch: the dock is as long as what it shows. */
-    function windowOf(run: HTMLElement, port: number, pitch: number, gap: number): string | null {
-        const reserve = Number.parseFloat(getComputedStyle(run).paddingInlineStart) || 0;
+    /** RU-224, RU-243, RU-310: the whole-seat window's content length. The run's content box,
+     *  uncapped, holds `k` seats, k − 1 gaps and one reserve (run.css, THE WINDOW IS WHOLE
+     *  SEATS); `k` is the largest odd number of whole seats that fits from three, two where
+     *  three do not fit, and one, whole, where two do not. The glass then sheds what is left
+     *  over, under one pitch (two where the odd count dropped a seat): the glass is as long as
+     *  what it shows. */
+    function windowOf(run: HTMLElement, port: number, pitch: number, gap: number, reserve: number): string | null {
         const room = port - 2 * reserve;
         let k = Math.floor((room - reserve + gap + 0.5) / pitch);
         // Room for no whole seat: a window of one would push it past the plate, so the run
         // keeps today's scroll (MEASURE-11 part S, S1).
         if (k < 1) return null;
-        const coarse = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
-        if (coarse && k >= 3 && k % 2 === 0) k -= 1;
+        if (k >= 3 && k % 2 === 0) k -= 1;
         // An even window has no centred rest that cuts no seat: its rests are the seats' starts
         // (run.css), and the current seat rests in the nearer middle slot (useDockRun).
         run.dataset.runWindow = k % 2 === 0 ? "even" : "odd";
@@ -650,6 +661,14 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         if (plan.run.style.getPropertyValue("--_dock-run-window") !== plan.window) {
             if (plan.window) plan.run.style.setProperty("--_dock-run-window", plan.window);
             else plan.run.style.removeProperty("--_dock-run-window");
+            moved = true;
+        }
+        // RU-281 (i): the two ends' ghosts give the root its room (run.css); the glass sheds them.
+        const ends = [["--_dock-ghost", plan.whole ? `${plan.hidden / 2 + 1}px` : ""], ["--_dock-shed", plan.shed ? `${plan.shed}px` : ""]];
+        for (const [k, val] of ends) {
+            if (!el || el.style.getPropertyValue(k) === val) continue;
+            if (val) el.style.setProperty(k, val);
+            else el.style.removeProperty(k);
             moved = true;
         }
         const value = `${plan.fits ? 1 : 0} ${plan.room}`;
@@ -762,6 +781,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         // together; only when one changed is the layout read once more.
         if (MARKS) performance.mark("dock:read", { detail: { reason } });
         syncedSinceRo = true;
+        regionsHeld = false;
         {
             const open = o.expanded();
             const run = runEl();
@@ -779,13 +799,16 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             if (MARKS && fitMoved) performance.mark("dock:reread", { detail: { fits: plan?.fits ?? null, whole: plan?.whole ?? null } });
         }
         const next = rectOf(el);
+        // RU-281 (i): the glass's box is the root's less the shed at each end.
+        const shed = o.expanded() && !o.vertical() && runEl()?.hasAttribute("data-run-whole") ? Number.parseFloat(el.style.getPropertyValue("--_dock-shed")) || 0 : 0;
+        const glass = { ...next, l: next.l + shed, r: next.r - shed };
         if (layout) {
             const keep = (a0: number, a1: number, b0: number, b1: number) => {
                 const s0 = Math.abs(a0 - b0) <= 0.5, s1 = Math.abs(a1 - b1) <= 0.5;
                 return s1 && !s0 ? 1 : s0 && !s1 ? -1 : 0;
             };
-            anchorX = keep(layout.l, layout.r, next.l, next.r);
-            anchorY = keep(layout.t, layout.b, next.t, next.b);
+            anchorX = keep(layout.l, layout.r, glass.l, glass.r);
+            anchorY = keep(layout.t, layout.b, glass.t, glass.b);
         }
         const posture = o.expanded();
         const postureChanged = posture !== lastPosture;
@@ -793,21 +816,22 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         flip = !o.vertical() && getComputedStyle(el).direction === "rtl";
 
         // The rest corners, read from the root (the plate inherits it).
-        const w = next.r - next.l;
-        const h = next.b - next.t;
+        const w = glass.r - glass.l;
+        const h = glass.b - glass.t;
         if (postureChanged || !layout || pendingLeaves.length) readLines(el, posture);
         const rNext = restRadius(el, w, h);
         const changed =
             !layout ||
-            Math.abs(next.l - layout.l) > 0.01 ||
-            Math.abs(next.r - layout.r) > 0.01 ||
-            Math.abs(next.t - layout.t) > 0.01 ||
-            Math.abs(next.b - layout.b) > 0.01;
+            Math.abs(glass.l - layout.l) > 0.01 ||
+            Math.abs(glass.r - layout.r) > 0.01 ||
+            Math.abs(glass.t - layout.t) > 0.01 ||
+            Math.abs(glass.b - layout.b) > 0.01;
 
         // The seats carry only when the open face stays on screen (a content change).
         const seatsMoved = readSeats(!postureChanged && posture);
         if (!layout) {
-            layout = next;
+            layout = glass;
+            layoutShed = shed;
             rFrom = rTo = rNext;
             restR[posture ? 1 : 0] = rNext;
             restR[posture ? 0 : 1] = rNext;
@@ -825,15 +849,16 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         if (changed || postureChanged || pendingLeaves.length || seatsMoved) {
             if (prevPainted && changed) {
                 // Each edge holds painted minus layout, with the velocity it had.
-                edge.l.d = prevPainted.l - next.l;
-                edge.t.d = prevPainted.t - next.t;
-                edge.r.d = prevPainted.r - next.r;
-                edge.b.d = prevPainted.b - next.b;
+                edge.l.d = prevPainted.l - glass.l;
+                edge.t.d = prevPainted.t - glass.t;
+                edge.r.d = prevPainted.r - glass.r;
+                edge.b.d = prevPainted.b - glass.b;
                 const pw = prevPainted.r - prevPainted.l;
                 const ph = prevPainted.b - prevPainted.t;
                 rFrom = currentRadius(pw, ph);
                 rTo = rNext;
-                layout = next;
+                layout = glass;
+                layoutShed = shed;
             }
             restR[posture ? 1 : 0] = rNext;
             if (postureChanged) {
@@ -1133,7 +1158,8 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const H = P.b - P.t;
         const R = currentRadius(W, H);
         const L = layout;
-        const insetOf = (b: Box) => `${b.t - L.t}px ${L.r - b.r}px ${L.b - b.b}px ${b.l - L.l}px`;
+        const S = layoutShed;
+        const insetOf = (b: Box) => `${b.t - L.t}px ${L.r + S - b.r}px ${L.b - b.b}px ${b.l - L.l + S}px`;
         // W-I.8 RU-223: THE CAPSULE'S TWO PLATES, on capsule-fission's law with no scale. The
         // capsule's plate is the bud b = r + (K − r)·T at the painted trailing edge (r the
         // dock's own corner, the folded plate's end cap at T 0), the dock's own plate stops b
@@ -1378,9 +1404,13 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
      *  each entry's own border-box size, which the entry carries, with the box that sync holds, and
      *  returns when they are equal: no layout is read for it. */
     let syncedSinceRo = false;
+    /* RU-282: a region's size is held only when the last sync read it; a sync that moved no
+       box reads none, and a delivery that later restores the size it held then is a change of
+       the run's room. */
+    let regionsHeld = false;
     function heldOf(el: Element): { w: number; h: number } | null {
-        if (el === root() && layout) return { w: layout.r - layout.l, h: layout.b - layout.t };
-        for (const t of regions.values()) if (t.el === el) return { w: t.w, h: t.h };
+        if (el === root() && layout) return { w: layout.r - layout.l + 2 * layoutShed, h: layout.b - layout.t };
+        if (regionsHeld) for (const t of regions.values()) if (t.el === el) return { w: t.w, h: t.h };
         const st = seats.get(el as HTMLElement);
         return st ? { w: st.w, h: st.h } : null;
     }
@@ -1439,9 +1469,6 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         ro = new ResizeObserver(onResize);
         const el = root();
         if (el) ro.observe(el);
-        // RU-224: a run that sheds its leftover leaves the root as long as what it shows, so a
-        // host that gives it more room is read by its own box.
-        if (el?.parentElement) ro.observe(el.parentElement);
         for (const { el: r } of o.regions()) if (r) ro.observe(r);
         for (const seat of seats.keys()) ro.observe(seat);
         // The content observer (R-1's one trigger per fact): a seat's current mark or the
@@ -1580,7 +1607,8 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     function haltScroll(): void {
         const r = runEl();
         if (!r || scrollRest === null) return;
-        scrollRest += scrollQ.d;
+        // The offset the engine shows, which drops the loop's fraction: a halt moves nothing.
+        scrollRest = readScroll(r);
         scrollQ.d = scrollQ.v = 0;
         scrollEase = null;
         scrollLand = null;
