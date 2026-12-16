@@ -1,0 +1,61 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/trees/c2
+
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > drag off a button onto another
+READ webkit drag off a button onto another: [{"rest":"da:down","turn":"da:down","met":false,"crossed":true,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > drag off a button onto another 2450ms
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > drag off a button onto a link
+READ webkit drag off a button onto a link: [{"rest":"none","turn":"none","met":false,"crossed":true,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > drag off a button onto a link 2315ms
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a button in a shadow root
+READ webkit a button in a shadow root: [{"rest":"sh:down sh:click","turn":"sh:down sh:click","met":false,"crossed":true,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a button in a shadow root 2334ms
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a button in an iframe
+READ webkit a button in an iframe: [{"rest":"down click","turn":"down click","met":false,"crossed":true,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a button in an iframe 2295ms
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a right press on a target with its own menu
+READ webkit a right press on a target with its own menu: [{"rest":"cx:menu","turn":"cx:menu","met":false,"crossed":true,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a right press on a target with its own menu 2371ms
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > glass's Slider dragged 120 px
+READ webkit glass's Slider dragged 120 px: [{"rest":60,"turn":60,"met":false,"crossed":true,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > glass's Slider dragged 120 px 2860ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > a theme turn pressed in the open dock leaves it open, at 1440 px 4651ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > a theme turn pressed in the open dock leaves it open, at 390 px 4677ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > focus on a capsule seat goes to the folded face when the dock folds (shadow root, Escape) 1852ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > focus on a capsule seat goes to the folded face when the dock folds (shadow root, collapse()) 1757ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > focus on a capsule seat goes to the folded face when the dock folds (page root, Escape) 1746ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > focus on a capsule seat goes to the folded face when the dock folds (page root, collapse()) 1790ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > a theme turn pressed in the open dock leaves it open, at 1440 px 4584ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > a theme turn pressed in the open dock leaves it open, at 390 px 4703ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > focus on a capsule seat goes to the folded face when the dock folds (shadow root, Escape) 1776ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > focus on a capsule seat goes to the folded face when the dock folds (shadow root, collapse()) 1749ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > focus on a capsule seat goes to the folded face when the dock folds (page root, Escape) 1779ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > focus on a capsule seat goes to the folded face when the dock folds (page root, collapse()) 1781ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (page root) > opens flush on page 1 at its start 798ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (page root) > opens flush on page 6 at its end 829ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (page root) > rests a page between centred, and goes flush to each end as aria-current moves there 3432ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (shadow root) > opens flush on page 1 at its start 921ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (shadow root) > opens flush on page 6 at its end 810ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (shadow root) > rests a page between centred, and goes flush to each end as aria-current moves there 3412ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > the capsule fades in over frames as the dock opens (shadow root) 2031ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > the capsule fades in over frames as the dock opens (page root) 1957ms
+ ✓ tests/components/sheet/sheet-flip.browser.test.ts > motion no-preference > a right light glass Sheet's muted line reads as its resting ink does as the scheme turns to light 1719ms
+ ✓ tests/components/sheet/sheet-flip.browser.test.ts > motion no-preference > a right-strong light glass Sheet's muted line reads as its resting ink does as the scheme turns to light 1594ms
+ ✓ tests/components/sheet/sheet-flip.browser.test.ts > motion no-preference > a detented light glass Sheet's muted line reads as its resting ink does as the scheme turns to light 1582ms
+ ✓ tests/components/sheet/sheet-flip.browser.test.ts > motion reduce > a right light glass Sheet's muted line reads as its resting ink does as the scheme turns to light 1584ms
+ ✓ tests/components/sheet/sheet-flip.browser.test.ts > motion reduce > a right-strong light glass Sheet's muted line reads as its resting ink does as the scheme turns to light 1590ms
+ ✓ tests/components/sheet/sheet-flip.browser.test.ts > motion reduce > a detented light glass Sheet's muted line reads as its resting ink does as the scheme turns to light 1683ms
+
+ Test Files  3 passed (3)
+      Tests  32 passed (32)
+   Start at  03:33:51
+   Duration  75.32s (transform 40ms, setup 113ms, import 660ms, tests 73.49s, environment 681ms)
+

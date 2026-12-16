@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/trees/c2
+
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > drag off a button onto another
+READ chromium drag off a button onto another: [{"rest":"da:down","turn":"da:down","met":false,"crossed":false,"dark":true},{"rest":"da:down","turn":"da:down","met":false,"crossed":false,"dark":true},{"rest":"da:down","turn":"da:down","met":false,"crossed":false,"dark":true},{"rest":"da:down","turn":"da:down","met":false,"crossed":false,"dark":true},{"rest":"da:down","turn":"da:down","met":false,"crossed":false,"dark":true},{"rest":"da:down","turn":"da:down","met":false,"crossed":false,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > drag off a button onto another 12759ms
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > drag off a button onto a link
+READ chromium drag off a button onto a link: [{"rest":"none","turn":"none","met":false,"crossed":false,"dark":true},{"rest":"none","turn":"none","met":false,"crossed":false,"dark":true},{"rest":"none","turn":"none","met":false,"crossed":false,"dark":true},{"rest":"none","turn":"none","met":false,"crossed":false,"dark":true},{"rest":"none","turn":"none","met":false,"crossed":false,"dark":true},{"rest":"none","turn":"none","met":false,"crossed":false,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > drag off a button onto a link 12917ms
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a button in a shadow root
+READ chromium a button in a shadow root: [{"rest":"sh:down sh:click","turn":"sh:down sh:click","met":false,"crossed":false,"dark":true},{"rest":"sh:down sh:click","turn":"sh:down sh:click","met":false,"crossed":false,"dark":true},{"rest":"sh:down sh:click","turn":"sh:down sh:click","met":false,"crossed":false,"dark":true},{"rest":"sh:down sh:click","turn":"sh:down sh:click","met":false,"crossed":false,"dark":true},{"rest":"sh:down sh:click","turn":"sh:down sh:click","met":false,"crossed":false,"dark":true},{"rest":"sh:down sh:click","turn":"sh:down sh:click","met":false,"crossed":false,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a button in a shadow root 12330ms
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a button in an iframe
+READ chromium a button in an iframe: [{"rest":"down click","turn":"down click","met":false,"crossed":false,"dark":true},{"rest":"down click","turn":"down click","met":false,"crossed":false,"dark":true},{"rest":"down click","turn":"down click","met":false,"crossed":false,"dark":true},{"rest":"down click","turn":"down click","met":false,"crossed":false,"dark":true},{"rest":"down click","turn":"down click","met":false,"crossed":false,"dark":true},{"rest":"down click","turn":"down click","met":false,"crossed":false,"dark":true}]
+
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a right press on a target with its own menu
+READ chromium a right press on a target with its own menu: [{"rest":"cx:menu","turn":"cx:menu","met":false,"crossed":false,"dark":true},{"rest":"cx:menu","turn":"cx:menu","met":false,"crossed":false,"dark":true},{"rest":"cx:menu","turn":"cx:menu","met":false,"crossed":false,"dark":true},{"rest":"cx:menu","turn":"cx:menu","met":false,"crossed":false,"dark":true},{"rest":"cx:menu","turn":"cx:menu","met":false,"crossed":false,"dark":true},{"rest":"cx:menu","turn":"cx:menu","met":false,"crossed":false,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a button in an iframe 12488ms
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > glass's Slider dragged 120 px
+READ chromium glass's Slider dragged 120 px: [{"rest":60,"turn":60,"met":false,"crossed":false,"dark":true},{"rest":60,"turn":60,"met":false,"crossed":false,"dark":true},{"rest":60,"turn":60,"met":false,"crossed":false,"dark":true},{"rest":60,"turn":60,"met":false,"crossed":false,"dark":true},{"rest":60,"turn":60,"met":false,"crossed":false,"dark":true},{"rest":60,"turn":60,"met":false,"crossed":false,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a right press on a target with its own menu 12364ms
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > glass's Slider dragged 120 px 16148ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  03:25:53
+   Duration  80.11s (transform 23ms, setup 40ms, import 251ms, tests 79.54s, environment 182ms)
+

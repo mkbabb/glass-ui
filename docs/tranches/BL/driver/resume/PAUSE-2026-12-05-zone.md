@@ -568,3 +568,4 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - the WCAG lane's mixed-ink cell read in 2370 or 2388;
   - an optional Safari read for the owner.
   The wedding desk was told. **o95-latch-1140 launched** in its seat (`wf_c4dff4d1-413`, task `w63hcpjba`). Glide waits. Glass holds 6.
+- **2026-12-16 04:00, BM-1 closed** (`wf_683280a0-9e9`, about 03:59) after three rounds, each holding after fixes. Its close ruling at the end of `BM/build/bm-1/LANDING.md` sends one item to the dock-redesign minor: the held press goes to the element it went down on, the iframe case stated. **o95-glide-1140 launched** in its seat (`wf_14241f1c-39a`, task `wf4c57nsr`). All four owner-95 lanes for 11.4.0 are now running. Glass holds 6.

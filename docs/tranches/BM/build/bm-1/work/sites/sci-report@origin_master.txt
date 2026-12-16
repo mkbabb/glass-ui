@@ -1,0 +1,14 @@
+origin/master:dashboards/ecf/features/districts/DistrictChoropleth.vue:102:// `onFlipSettled` subscription, the folded `void mode.value` poke), off the critical flip frame.
+origin/master:dashboards/home/gallery/GalleryView.vue:18:import { DarkModeToggle } from "@mkbabb/glass-ui/dark-mode-toggle";
+origin/master:dashboards/home/gallery/GalleryView.vue:140:            <DarkModeToggle
+origin/master:dashboards/home/gallery/components/GalleryCard.vue:76:                    :style="{ viewTransitionName: `dash-${card.slug}-crest` }"
+origin/master:dashboards/home/gallery/components/GalleryCard.vue:87:                 viewTransitionName, so the A-38 crest-morph (on the pill) is untouched. -->
+origin/master:dashboards/home/gallery/composables/useGalleryReveal.ts:5://      `document.startViewTransition` (via glass-ui `startViewTransition`), so the gallery cross-fades into the
+origin/master:dashboards/home/gallery/composables/useGalleryReveal.ts:16:import { startViewTransition } from "@mkbabb/glass-ui/motion-core";
+origin/master:dashboards/home/gallery/composables/useGalleryReveal.ts:35:        void startViewTransition(async () => {
+origin/master:dashboards/main.ts:61:    // long task). glass-ui's useGlobalDark owns transition suppression (the 3.11.2
+origin/master:dashboards/main.ts:68:// runtime togglers (vueuse useColorMode, the ?dark/?light params, glass-ui's useGlobalDark)
+origin/master:dashboards/speedtest/features/hex-map/HexMapPlate.vue:78:// `onFlipSettled` subscription); the option builder keys its scale rebuild on this folded epoch.
+origin/master:dashboards/usf/features/normalization/NormalizationFlip.vue:63:// `void mode.value` poke); one engine-owned `onFlipSettled` subscription, off the critical flip frame.
+origin/master:dashboards/usf/features/retention/NetRetentionMap.vue:85:// is the engine-owned `onFlipSettled` subscription (one wire, the folded `void mode.value` poke), so
+origin/master:dashboards/usf/features/retention/NetRetentionMap.vue:87:// prior local `useGlobalDark().onFlipSettled` ref + the `void mode.value` poke are gone (folded).

@@ -1,0 +1,72 @@
+const PRESS = [
+    "pointerdown",
+    "mousedown",
+    "pointerup",
+    "mouseup",
+    "pointercancel",
+    "click",
+    "dblclick",
+];
+
+/** Focus as a press at a point does: the nearest element under it that takes focus, or none.
+ *  The ring shows, and the caret goes under the point, only in a field that takes typing. */
+function focusAt(el: Element | null, x: number, y: number): void {
+    for (; el; el = el.parentElement) {
+        const typed = el.matches(":read-write");
+        (el as HTMLElement).focus?.({ preventScroll: true, focusVisible: typed });
+        if (document.activeElement !== el) continue;
+        const at = typed && document.caretPositionFromPoint?.(x, y);
+        if (at && at.offsetNode === el)
+            (el as HTMLInputElement).setSelectionRange?.(at.offset, at.offset);
+        else if (at && el.contains(at.offsetNode))
+            getSelection()?.collapse(at.offsetNode, at.offset);
+        return;
+    }
+    (document.activeElement as HTMLElement | null)?.blur?.();
+}
+
+/** While the engine takes the old picture (a frame or so, longer on a slow device or while the
+ *  page's own work on the turn runs) it gives every press to `<html>`. A press that begins then
+ *  is held, and given whole to the control under it once the page is live: its down, the focus
+ *  the down moves, its up and its click, in order. The click of a press still held as the page
+ *  goes live comes to `<html>` too, and follows. */
+function handOn(live: Promise<unknown>): void {
+    const root = document.documentElement;
+    const held: MouseEvent[] = [];
+    let open = true;
+    let begun = false;
+    const stop = () => PRESS.forEach((k) => removeEventListener(k, take, true));
+    const give = (e: MouseEvent): [Element, boolean] => {
+        const to = document.elementFromPoint(e.clientX, e.clientY) ?? root;
+        return [to, to.dispatchEvent(new (e.constructor as typeof MouseEvent)(e.type, e))];
+    };
+    function take(e: Event): void {
+        const m = e as MouseEvent;
+        // The press ends: its click, if it has one, comes in the same task.
+        if (!open && (m.type === "pointerup" || m.type === "pointercancel")) setTimeout(stop);
+        if (m.target !== root || !m.isTrusted) return;
+        if (m.type === "pointerdown" ? !open : !begun || (!open && !m.type.endsWith("click")))
+            return;
+        begun = true;
+        m.stopImmediatePropagation();
+        // Focus moves once, when the press is given.
+        if (m.type === "mousedown") m.preventDefault();
+        if (open) held.push(m);
+        else give(m);
+    }
+    PRESS.forEach((k) => addEventListener(k, take, true));
+    void live.then(() => {
+        open = false;
+        // A down a control cancels sends no mouse events, as the engine's own does not.
+        let mouse = true;
+        for (const e of held) {
+            if (!mouse && e.type.startsWith("mouse")) continue;
+            const [to, ok] = give(e);
+            if (e.type === "pointerdown") mouse = ok;
+            if (e.type === "mousedown" && ok) focusAt(to, e.clientX, e.clientY);
+        }
+        if (!begun || held.some((e) => e.type === "pointerup" || e.type === "pointercancel"))
+            stop();
+    });
+}
+

@@ -1,0 +1,84 @@
+u/lv-atlas:src/charts/composables/useEChart.ts:13://     `useGlobalDark().onFlipSettled` — ONE coalesced post-flip task (a single rAF that
+u/lv-atlas:src/charts/composables/useEChart.ts:22://     class; one clock, this same `onFlipSettled` beat), so the canvas resolves from one
+u/lv-atlas:src/charts/composables/useEChart.ts:63:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+u/lv-atlas:src/charts/composables/useEChart.ts:343:    const dark = useGlobalDark(); // the flip arbiter — drives the settle-batched retint (E9b)
+u/lv-atlas:src/charts/composables/useEChart.ts:634:        // draining in the ONE `onFlipSettled` rAF — coalesce into a single render pass rather than
+u/lv-atlas:src/charts/composables/useEChart.ts:851:    // `onFlipSettled` coalesces EVERY live chart's callback into ONE post-flip task (a single rAF
+u/lv-atlas:src/charts/composables/useEChart.ts:859:    const unsubscribeSettle = dark.onFlipSettled(() => {
+u/lv-atlas:src/charts/composables/useGeoPaletteEpoch.ts:8:// POST-SETTLE re-fire via its live `onFlipSettled` settle wire (useVizPalette.ts:285-318), so a scalar
+u/lv-atlas:src/charts/composables/useThemeReactiveOption.ts:13:// ALREADY owns the POST-SETTLE re-fire via its live `onFlipSettled` settle wire (useVizPalette.ts:285-318)
+u/lv-atlas:src/charts/composables/useThemeReactiveOption.ts:34: * re-fires on the post-paint settle beat its `onFlipSettled` wire bumps (and tracks `mode` internally),
+u/lv-atlas:src/charts/composables/useThemeReactiveOption.ts:44:        // this computed on the settle bump the `onFlipSettled` wire drives, so a dark flip re-runs the
+u/lv-atlas:src/charts/composables/useVizPalette.ts:15:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+u/lv-atlas:src/charts/composables/useVizPalette.ts:265:// cache-bust the module wires to glass-ui's `onFlipSettled` (below) so the palette plane
+u/lv-atlas:src/charts/composables/useVizPalette.ts:293:// `onFlipSettled` busts the palette plane on the post-paint settle beat — the live caller that
+u/lv-atlas:src/charts/composables/useVizPalette.ts:297:// subscribes (useEChart `onFlipSettled`); the chart retint runs in its after-paint pump a frame
+u/lv-atlas:src/charts/composables/useVizPalette.ts:304:    useGlobalDark().onFlipSettled(() => bumpVizPaletteEpoch());
+u/lv-atlas:src/charts/composables/useVizPalette.ts:310: * ref the `onFlipSettled` wire bumps, so a consumer reading `palette.value` re-resolves after the
+u/lv-atlas:src/charts/geo/GeoPlate.vue:17://     the engine owns ONE settle-epoch subscription via `useVizPalette`'s live `onFlipSettled` wire,
+u/lv-atlas:src/charts/geo/GeoPlate.vue:105:// The engine owns ONE settle-epoch subscription via `useGeoPaletteEpoch` — the live `onFlipSettled`
+u/lv-atlas:src/charts/marks/Treemap.vue:355:        // is a CANVAS chart, so it uses ECharts' OWN transition engine — NO `view-transition-name`
+u/lv-atlas:src/charts/scale/colorRamp.ts:171:    palette plane invalidates as ONE beat on `onFlipSettled` (useVizPalette wires the settle
+u/lv-atlas:src/design/tokens/space.css:32:   The bridge was the C8.3 fallback for the in-dock `<DarkModeToggle size="dock">` glyph swelling
+u/lv-atlas:src/platform/chrome/dock/Dock.css:325:    view-transition-name: site-dock;
+u/lv-atlas:src/platform/chrome/dock/Dock.phone.browser.spec.ts:9:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+u/lv-atlas:src/platform/chrome/dock/Dock.phone.browser.spec.ts:161:            if (document.documentElement.classList.contains("dark") !== dark) useGlobalDark().toggleDark();
+u/lv-atlas:src/platform/chrome/dock/Dock.vue:96:        /** Wire glass-ui's no-transition fast path on the theme toggle (an instant re-print). */
+u/lv-atlas:src/platform/chrome/dock/Dock.vue:97:        disableTransitions?: boolean;
+u/lv-atlas:src/platform/chrome/dock/Dock.vue:105:        disableTransitions: true,
+u/lv-atlas:src/platform/chrome/dock/Dock.vue:647:                :disable-transitions="disableTransitions"
+u/lv-atlas:src/platform/chrome/dock/Dock.vue:659:                <DockThemeToggle hint="right" :disable-transitions="disableTransitions" />
+u/lv-atlas:src/platform/chrome/dock/Dock.vue:713:                    :theme="themeInList ? { disableTransitions } : undefined"
+u/lv-atlas:src/platform/chrome/dock/Dock.vue:746:            <DockThemeToggle v-if="!themeInList" data-dock-cell="theme" :disable-transitions="disableTransitions" />
+u/lv-atlas:src/platform/chrome/dock/components/DockFoot.vue:25:const { ctx, disableTransitions } = defineProps<{
+u/lv-atlas:src/platform/chrome/dock/components/DockFoot.vue:28:    /** Wire glass-ui's no-transition fast-path on the dark toggle (an INSTANT theme re-print). */
+u/lv-atlas:src/platform/chrome/dock/components/DockFoot.vue:29:    disableTransitions: boolean;
+u/lv-atlas:src/platform/chrome/dock/components/DockFoot.vue:58:            <DockThemeToggle hint="right" :disable-transitions="disableTransitions" />
+u/lv-atlas:src/platform/chrome/dock/components/DockSectionCell.vue:23:    theme?: { disableTransitions: boolean };
+u/lv-atlas:src/platform/chrome/dock/components/DockSectionSelect.vue:34:    theme?: { disableTransitions: boolean };
+u/lv-atlas:src/platform/chrome/dock/components/DockSectionSelect.vue:65:const themeSwitch = useThemeSwitch(() => theme?.disableTransitions ?? true);
+u/lv-atlas:src/platform/chrome/dock/components/DockThemeToggle.vue:2:// DockThemeToggle — glass's DarkModeToggle as a dock seat, named by what a press does ("Switch to
+u/lv-atlas:src/platform/chrome/dock/components/DockThemeToggle.vue:5:import { DarkModeToggle } from "@mkbabb/glass-ui/dark-mode-toggle";
+u/lv-atlas:src/platform/chrome/dock/components/DockThemeToggle.vue:11:const { hint, disableTransitions = true } = defineProps<{
+u/lv-atlas:src/platform/chrome/dock/components/DockThemeToggle.vue:14:    /** Wire glass-ui's no-transition fast path (an instant re-print). */
+u/lv-atlas:src/platform/chrome/dock/components/DockThemeToggle.vue:15:    disableTransitions?: boolean;
+u/lv-atlas:src/platform/chrome/dock/components/DockThemeToggle.vue:23:        <DarkModeToggle
+u/lv-atlas:src/platform/chrome/dock/components/DockThemeToggle.vue:29:            :disable-transitions="disableTransitions"
+u/lv-atlas:src/platform/chrome/dock/composables/useThemeSwitch.ts:5:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+u/lv-atlas:src/platform/chrome/dock/composables/useThemeSwitch.ts:11:    /** Flip the theme, on glass's no-transition fast path when `disableTransitions` holds. */
+u/lv-atlas:src/platform/chrome/dock/composables/useThemeSwitch.ts:15:export function useThemeSwitch(disableTransitions: () => boolean = () => true): ThemeSwitch {
+u/lv-atlas:src/platform/chrome/dock/composables/useThemeSwitch.ts:17:    const { toggleDark, setDisableTransitions } = useGlobalDark();
+u/lv-atlas:src/platform/chrome/dock/composables/useThemeSwitch.ts:24:        setDisableTransitions(disableTransitions());
+u/lv-atlas:src/platform/chrome/dock/composables/useThemeSwitch.ts:25:        toggleDark();
+u/lv-atlas:src/platform/chrome/dock/site-transition.ts:8:// - `beforeResolve` starts `document.startViewTransition` and resolves once the browser has captured
+u/lv-atlas:src/platform/chrome/dock/site-transition.ts:62:/** A view transition another caller started (glass's startViewTransition around a push) is left to
+u/lv-atlas:src/platform/chrome/dock/site-transition.ts:67:        return document.documentElement.matches(":active-view-transition");
+u/lv-atlas:src/platform/chrome/dock/site-transition.ts:168:        const start = (document as Document & { startViewTransition?: StartViewTransition }).startViewTransition;
+u/lv-atlas:src/platform/chrome/shell/SiteShell.vue:191:::view-transition {
+u/lv-atlas:src/platform/chrome/shell/SiteShell.vue:194:::view-transition-group(root) {
+u/lv-atlas:src/platform/chrome/shell/SiteShell.vue:197:::view-transition-old(root) {
+u/lv-atlas:src/platform/chrome/shell/SiteShell.vue:200:::view-transition-new(root) {
+u/lv-atlas:src/platform/chrome/shell/SiteShell.vue:203::root[data-site-direction="back"]::view-transition-new(root) {
+u/lv-atlas:src/platform/chrome/shell/SiteShell.vue:206:::view-transition-group(site-dock),
+u/lv-atlas:src/platform/chrome/shell/SiteShell.vue:207:::view-transition-old(site-dock),
+u/lv-atlas:src/platform/chrome/shell/SiteShell.vue:208:::view-transition-new(site-dock) {
+u/lv-atlas:src/platform/composables/useSavedViews.ts:134:    // false`, so a FOREIGN storage write (glass-ui's `useGlobalDark` stamping the theme key on a
+u/lv-atlas:src/platform/composables/useThemeKey.ts:18:// `onFlipSettled` settle hook — see `useEChart.ts`); this is the SVG-side equivalent, the one
+u/lv-atlas:src/platform/composables/useThemeKey.ts:31:// The full-page `document.startViewTransition` is GONE. The audit (R1–R3) proved it was the
+u/lv-atlas:src/platform/composables/useThemeKey.ts:32:// wrong engine for a chart-heavy palette swap: a page VT snapshots `::view-transition-old` of
+u/lv-atlas:src/platform/composables/useThemeKey.ts:34:// CANNOT capture `::view-transition-new` until the post-flip render paints — which on `/sci` is
+u/lv-atlas:src/platform/composables/useThemeKey.ts:41://   • THE CHROME flips INSTANT — the glass-ui `DarkModeToggle` already toggles `<html>.dark`
+u/lv-atlas:src/platform/composables/useThemeKey.ts:46://     into ONE post-flip task on glass-ui 3.11's `onFlipSettled` settle hook (consumed at
+u/lv-atlas:src/platform/composables/useThemeKey.ts:47://     `useEChart.ts`). No page snapshot, no `<canvas>` view-transition-name, the aurora excluded
+u/lv-atlas:src/platform/composables/useThemeKey.ts:53:// sequencing is a glass-ui concern, owned by `useGlobalDark`'s settle hook).
+u/lv-atlas:tests/unit/b7d-canvas-text-theme.spec.ts:11:vi.mock("@mkbabb/glass-ui/dark", () => ({ useGlobalDark: () => ({ onFlipSettled: vi.fn() }) }));
+u/lv-atlas:tests/unit/b8-echart-first-paint.spec.ts:26:        useGlobalDark: () => ({
+u/lv-atlas:tests/unit/b8-echart-first-paint.spec.ts:28:            onFlipSettled: () => () => undefined,
+u/lv-atlas:tests/unit/chart-font-bridge.spec.ts:10:    useGlobalDark: () => ({ onFlipSettled: vi.fn() }),
+u/lv-atlas:tests/unit/dp1-dock.spec.ts:35:        expect(read("src/platform/chrome/dock/Dock.vue")).not.toMatch(/<DarkModeToggle/);
+u/lv-atlas:tests/unit/end-label-ink.spec.ts:5:vi.mock("@mkbabb/glass-ui/dark", () => ({ useGlobalDark: () => ({ onFlipSettled: vi.fn() }) }));
+u/lv-atlas:tests/unit/geo-first-view.spec.ts:5:vi.mock("@mkbabb/glass-ui/dark", () => ({ useGlobalDark: () => ({ onFlipSettled: vi.fn() }) }));
+u/lv-atlas:tests/unit/npig-halo.spec.ts:6:vi.mock("@mkbabb/glass-ui/dark", () => ({ useGlobalDark: () => ({ onFlipSettled: vi.fn() }) }));
+u/lv-atlas:tests/unit/spring-clock.spec.ts:7:vi.mock("@mkbabb/glass-ui/dark", () => ({ useGlobalDark: () => ({ onFlipSettled: vi.fn() }) }));
+u/lv-atlas:tests/unit/stage-morph-echart.spec.ts:22:        useGlobalDark: () => ({
+u/lv-atlas:tests/unit/stage-morph-echart.spec.ts:24:            onFlipSettled: () => () => undefined,

@@ -1,0 +1,40 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/trees/t
+
+ ↓ tests/components/sheet/zz-debug-flip.browser.test.ts > motion no-preference > a right light glass Sheet's muted line reads as its resting ink does as the scheme turns to light
+ ↓ tests/components/sheet/zz-debug-flip.browser.test.ts > motion no-preference > a right-strong light glass Sheet's muted line reads as its resting ink does as the scheme turns to light
+stdout | tests/components/sheet/zz-debug-flip.browser.test.ts > motion no-preference > a detented light glass Sheet's muted line reads as its resting ink does as the scheme turns to light
+DBG detented no-preference [{"dark":true,"vt":true,"flip":false,"turn":"view","ink":"rgb(195, 185, 172)","plate":"color(srgb 0.0927547 0.0503523 0.00879371 / 0.236)","body":"rgba(0, 0, 0, 0)","cs":"dark"},{"dark":false,"vt":true,"flip":true,"turn":"view","ink":"rgb(112, 89, 66)","plate":"oklab(0.17 0.0102606 0.0281907 / 0.236)","body":"rgba(0, 0, 0, 0)","cs":"light"},{"dark":false,"vt":true,"flip":true,"turn":"view","ink":"rgb(112, 89, 66)","plate":"oklab(0.17 0.0102606 0.0281907 / 0.236)","body":"rgba(0, 0, 0, 0)","cs":"light"},{"dark":false,"vt":true,"flip":false,"turn":"view","ink":"rgb(112, 89, 66)","plate":"oklab(0.172585 0.0103008 0.0283011 / 0.234874)","body":"rgba(0, 0, 0, 0)","cs":"light"}]
+
+ × tests/components/sheet/zz-debug-flip.browser.test.ts > motion no-preference > a detented light glass Sheet's muted line reads as its resting ink does as the scheme turns to light 1649ms
+   → arguments is not defined
+ ↓ tests/components/sheet/zz-debug-flip.browser.test.ts > motion reduce > a right light glass Sheet's muted line reads as its resting ink does as the scheme turns to light
+ ↓ tests/components/sheet/zz-debug-flip.browser.test.ts > motion reduce > a right-strong light glass Sheet's muted line reads as its resting ink does as the scheme turns to light
+stdout | tests/components/sheet/zz-debug-flip.browser.test.ts > motion reduce > a detented light glass Sheet's muted line reads as its resting ink does as the scheme turns to light
+DBG detented reduce [{"dark":true,"vt":true,"flip":false,"turn":"view","ink":"rgb(195, 185, 172)","plate":"color(srgb 0.0927547 0.0503523 0.00879371 / 0.236)","body":"rgba(0, 0, 0, 0)","cs":"dark"},{"dark":false,"vt":true,"flip":true,"turn":"view","ink":"rgb(112, 89, 66)","plate":"color(srgb 0.20397 0.148263 0.0829736 / 0.196)","body":"rgba(0, 0, 0, 0)","cs":"light"},{"dark":false,"vt":true,"flip":true,"turn":"view","ink":"rgb(112, 89, 66)","plate":"color(srgb 0.20397 0.148263 0.0829736 / 0.196)","body":"rgba(0, 0, 0, 0)","cs":"light"},{"dark":false,"vt":true,"flip":false,"turn":"view","ink":"rgb(112, 89, 66)","plate":"color(srgb 0.20397 0.148263 0.0829736 / 0.196)","body":"rgba(0, 0, 0, 0)","cs":"light"}]
+
+ × tests/components/sheet/zz-debug-flip.browser.test.ts > motion reduce > a detented light glass Sheet's muted line reads as its resting ink does as the scheme turns to light 1544ms
+   → arguments is not defined
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/sheet/zz-debug-flip.browser.test.ts > motion no-preference > a detented light glass Sheet's muted line reads as its resting ink does as the scheme turns to light
+ FAIL  tests/components/sheet/zz-debug-flip.browser.test.ts > motion reduce > a detented light glass Sheet's muted line reads as its resting ink does as the scheme turns to light
+ReferenceError: arguments is not defined
+ ❯ tests/components/sheet/zz-debug-flip.browser.test.ts:155:40
+    153|             const { line, resting, debug } = (await turn(shape, motion…
+    154|             console.log("DBG", shape, motion, JSON.stringify(debug));
+    155|             const at = JSON.stringify((arguments as unknown as unknown…
+       |                                        ^
+    156|             // In no frame does the line read under what its resting i…
+    157|             // ground.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 skipped (6)
+   Start at  18:26:27
+   Duration  4.44s (transform 31ms, setup 62ms, import 280ms, tests 3.73s, environment 219ms)
+

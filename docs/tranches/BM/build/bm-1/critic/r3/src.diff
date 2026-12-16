@@ -1,0 +1,942 @@
+diff --git a/src/components/dark-mode-toggle/DarkModeToggle.vue b/src/components/dark-mode-toggle/DarkModeToggle.vue
+index c75f3b1..d33b573 100644
+--- a/src/components/dark-mode-toggle/DarkModeToggle.vue
++++ b/src/components/dark-mode-toggle/DarkModeToggle.vue
+@@ -1,7 +1,6 @@
+ <script setup lang="ts">
+-import { computed, mergeProps, ref, useAttrs, watchEffect } from "vue";
++import { computed, useAttrs, useId, watchEffect } from "vue";
+ import { useGlobalDark } from "../../composables/dark";
+-import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+ import { cn } from "../_shared/class-names";
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -10,7 +9,7 @@ export type DarkModeToggleSize = "sm" | "md" | "lg" | "control" | "dock";
+ 
+ export interface DarkModeToggleProps {
+     size?: DarkModeToggleSize;
+-    /** Suppress incidental page transitions during the theme flip. */
++    /** Keep the page's own transitions still while the theme crosses. */
+     disableTransitions?: boolean;
+ }
+ 
+@@ -19,12 +18,9 @@ const props = withDefaults(defineProps<DarkModeToggleProps>(), {
+     disableTransitions: false,
+ });
+ const attrs = useAttrs();
+-const button = ref<HTMLElement | null>(null);
+-const press = useLiquidPress({ el: button, squish: false });
++const night = `${useId().replace(/[^\w-]/g, "")}-night`;
+ const { isDark, toggleDark, setDisableTransitions } = useGlobalDark();
+ 
+-/* A wrapper's own pointer, key and blur handlers run first, then the press's: the two
+-   are chained, never one written over the other. */
+ const forwardedAttrs = computed(() => {
+     const { class: _class, type: _type, ...rest } = attrs;
+     return {
+@@ -40,24 +36,47 @@ watchEffect(() => setDisableTransitions(props.disableTransitions));
+ </script>
+ 
+ <template>
++    <!-- The glyph is the toggle's on-mark and its press's answer (`data-glyph-mark`): the
++         button holds no on fill and no press of its own. A tap runs three legs, the rays,
++         the night and the colour. -->
+     <button
+-        ref="button"
+         type="button"
+         :class="cn('dark-mode-toggle-button', attrs.class as string | undefined)"
+         :data-size="props.size"
+-        :data-press-armed="press.armed.value ? '' : undefined"
+-        :style="press.pressStyle.value"
+-        v-bind="mergeProps(forwardedAttrs, press.handlers)"
+-        @click="toggleDark"
++        data-glyph-mark
++        data-motion-count="3"
++        v-bind="forwardedAttrs"
++        @click="toggleDark()"
+     >
+-        <svg viewBox="0 0 472.39 472.39" aria-hidden="true">
+-            <g class="toggle-sun" data-allow-motion>
++        <!-- A sun: a disc and eight round rays. Going dark the rays draw in under the
++             disc and a night slides across inside the mask to carve the crescent. A
++             luminance mask cuts only under black, so the night is filled black. -->
++        <svg viewBox="0 0 24 24" aria-hidden="true" data-allow-motion>
++            <mask
++                :id="night"
++                maskUnits="userSpaceOnUse"
++                x="0"
++                y="0"
++                width="24"
++                height="24"
++            >
++                <rect width="24" height="24" fill="#fff" />
++                <circle
++                    class="toggle-night"
++                    data-allow-motion
++                    cx="15.5"
++                    cy="8.5"
++                    r="5.75"
++                    fill="#000"
++                />
++            </mask>
++            <g :mask="`url(#${night})`">
+                 <path
+-                    d="M403.21,167V69.18H305.38L236.2,0,167,69.18H69.18V167L0,236.2l69.18,69.18v97.83H167l69.18,69.18,69.18-69.18h97.83V305.38l69.18-69.18Zm-167,198.17a129,129,0,1,1,129-129A129,129,0,0,1,236.2,365.19Z"
++                    class="toggle-rays"
++                    data-allow-motion
++                    d="M20.5 12h2M18 18l1.4 1.4M12 20.5v2M6 18l-1.4 1.4M3.5 12h-2M6 6 4.6 4.6M12 3.5v-2M18 6l1.4-1.4"
+                 />
+-            </g>
+-            <g class="toggle-circle" data-allow-motion>
+-                <circle cx="236.2" cy="236.2" r="90" />
++                <circle cx="12" cy="12" r="6.5" />
+             </g>
+         </svg>
+     </button>
+diff --git a/src/components/dark-mode-toggle/README.md b/src/components/dark-mode-toggle/README.md
+index 1c5091d..712f901 100644
+--- a/src/components/dark-mode-toggle/README.md
++++ b/src/components/dark-mode-toggle/README.md
+@@ -7,5 +7,20 @@ One native pressed command for the shared application theme, exported from
+ <DarkModeToggle />
+ ```
+ 
+-The control owns no theme state. It reads and flips `useGlobalDark`, uses the shared
+-interruptible press response, and removes spatial motion under reduced motion.
++The control owns no theme state. It reads and turns `useGlobalDark`. Its name is
++"Dark mode" and `aria-pressed` states the theme.
++
++Its glyph is a sun of the palette's amber whose rays draw in under its disc as a night
++slides across to carve an indigo crescent. The rays, the night and the colour run on one
++200 ms clock. The glyph is the toggle's on-mark, so the button shows no on fill and no
++press: its plate answers hover and focus alone, growing from four fifths. Set
++`--toggle-tone` on an ancestor to draw both faces in one ink.
++
++The night carves the crescent through a mask whose id comes from Vue's `useId()`, which
++counts within one app. Where two Vue apps on one page each mount the toggle, give each app
++its own `app.config.idPrefix`; with the same ids, Chromium can draw the second app's
++crescent as a full disc.
++
++The page turns with it in one crossfade (`useGlobalDark`), and the glyph's motion shows
++through it. A site's own toggle whose glyph shows its state carries `data-glyph-mark`, so
++glass draws no second state mark on it under More Contrast or forced colours.
+diff --git a/src/components/dark-mode-toggle/dark-mode-toggle.css b/src/components/dark-mode-toggle/dark-mode-toggle.css
+index d6daef8..85c2740 100644
+--- a/src/components/dark-mode-toggle/dark-mode-toggle.css
++++ b/src/components/dark-mode-toggle/dark-mode-toggle.css
+@@ -2,6 +2,8 @@
+     .dark-mode-toggle-button {
+         --dark-mode-toggle-size: 2.25rem;
+         --dark-mode-toggle-padding: 0.375rem;
++        position: relative;
++        isolation: isolate;
+         appearance: none;
+         display: inline-grid;
+         place-items: center;
+@@ -13,36 +15,105 @@
+         border-radius: var(--radius-circle);
+         color: var(--foreground);
+         background: transparent;
+-        opacity: 0.8;
+         cursor: pointer;
+         /* The ring at rest (`.focus-ring`). */
+         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+         outline-offset: 2px;
++        transition: outline-color var(--duration-instant) var(--ease-standard);
++    }
++
++    /* The plate: one fill behind the glyph that answers hover and focus, fading in as it
++       grows from four fifths. The glyph marks the state, so the plate holds none. */
++    .dark-mode-toggle-button::before {
++        content: "";
++        position: absolute;
++        inset: 0;
++        z-index: -1;
++        border-radius: inherit;
++        background: var(--surface-tint-10);
++        opacity: 0;
++        scale: 0.8;
++        pointer-events: none;
+         transition:
+-            opacity var(--duration-fast) var(--ease-standard),
+-            background-color var(--duration-fast) var(--ease-standard),
+-            box-shadow var(--duration-fast) var(--ease-standard),
+-            outline-color var(--duration-instant) var(--ease-standard);
++            opacity var(--duration-control) var(--ease-standard),
++            scale var(--duration-fast) var(--ease-out);
+     }
+ 
+     @media (hover: hover) {
+-        .dark-mode-toggle-button:hover {
+-            background: var(--surface-tint-10);
++        .dark-mode-toggle-button:hover::before {
+             opacity: 1;
++            scale: 1;
+         }
+     }
+ 
+     .dark-mode-toggle-button:focus-visible {
+         outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
++    }
++
++    .dark-mode-toggle-button:focus-visible::before {
+         opacity: 1;
++        scale: 1;
+     }
+ 
++    /* The glyph's colour: a warm sun and a cool night, each the palette's section colour
++       for its theme. `--toggle-tone` on an ancestor draws both in one ink. It turns on the
++       glyph's clock and trails the shapes: the shapes leave rest on `--ease-out`, the
++       colour later on `--ease-standard`, and both land at 200 ms. The `svg` carries
++       `data-allow-motion`, so the colour still turns when a page keeps its own
++       transitions still. */
+     .dark-mode-toggle-button > svg {
+         display: block;
+         width: 100%;
+         height: 100%;
+         fill: currentColor;
++        color: var(--toggle-tone, var(--section-color-5));
++        transition: color var(--duration-fast) var(--ease-standard);
++    }
++
++    :where(.dark) .dark-mode-toggle-button > svg {
++        color: var(--toggle-tone, var(--section-color-2));
++    }
++
++    /* Under forced colours the glyph takes the button's system ink: an `svg` that sets
++       its own colour keeps it there, and the palette's colours need not stand off the
++       system's ground. The mask keeps its own white and black, so the night still carves. */
++    @media (forced-colors: active) {
++        .dark-mode-toggle-button > svg {
++            color: inherit;
++        }
++    }
++
++    .dark-mode-toggle-button mask {
++        forced-color-adjust: none;
++    }
++
++    .dark-mode-toggle-button .toggle-rays {
++        fill: none;
++        stroke: currentColor;
++        stroke-width: 2;
++        stroke-linecap: round;
++    }
++
++    .dark-mode-toggle-button .toggle-rays,
++    .dark-mode-toggle-button .toggle-night {
++        transform-box: view-box;
++        transform-origin: 12px 12px;
++        transition:
++            scale var(--duration-fast) var(--ease-out),
++            translate var(--duration-fast) var(--ease-out);
++    }
++
++    .dark-mode-toggle-button .toggle-night {
++        translate: 9px -9px;
++    }
++
++    :where(.dark) .dark-mode-toggle-button .toggle-rays {
++        scale: 0.5;
++    }
++
++    :where(.dark) .dark-mode-toggle-button .toggle-night {
++        translate: 0 0;
+     }
+ 
+     .dark-mode-toggle-button[data-size="sm"] {
+@@ -90,28 +161,17 @@
+         }
+     }
+ 
+-    .toggle-sun,
+-    .toggle-circle {
+-        transform-origin: center;
+-        transition-property: transform;
+-        transition-duration: var(--spring-dock-duration);
+-        transition-timing-function: var(--spring-dock);
+-    }
+-
+-    :where(.dark) .dark-mode-toggle-button .toggle-sun {
+-        transform: rotate(0.5turn);
+-    }
+-
+-    :where(.dark) .dark-mode-toggle-button .toggle-circle {
+-        transform: translateX(-15%);
+-    }
+-}
+-
+-@layer components {
++    /* Under Reduce Motion the plate fades where it stands, and the glyph's rays and night
++       land at once: its change rides the page's crossfade (view-transition.css). Stated
++       here, since a reduced clock may still run a transition. */
+     @media (prefers-reduced-motion: reduce) {
+-        .dark-mode-toggle-button,
+-        .dark-mode-toggle-button .toggle-sun,
+-        .dark-mode-toggle-button .toggle-circle {
++        .dark-mode-toggle-button::before {
++            scale: 1;
++            transition: opacity var(--duration-control) var(--ease-standard) !important;
++        }
++
++        .dark-mode-toggle-button .toggle-rays,
++        .dark-mode-toggle-button .toggle-night {
+             transition: none;
+         }
+     }
+diff --git a/src/composables/dark/installDarkModeSync.ts b/src/composables/dark/installDarkModeSync.ts
+index a16b021..272edd8 100644
+--- a/src/composables/dark/installDarkModeSync.ts
++++ b/src/composables/dark/installDarkModeSync.ts
+@@ -3,7 +3,8 @@
+  * variables after a dark-mode toggle.
+  *
+  * The contract:
+- * 1. nextTick() waits for Vue to apply or remove the `.dark` class.
++ * 1. `isDark` turns once the `.dark` class and `color-scheme` are written, and nextTick()
++ *    waits for Vue to render what reads it.
+  * 2. requestAnimationFrame() waits for the browser to repaint with updated
+  *    computed CSS variable values.
+  *
+diff --git a/src/composables/dark/useGlobalDark.ts b/src/composables/dark/useGlobalDark.ts
+index c098d79..0342dfb 100644
+--- a/src/composables/dark/useGlobalDark.ts
++++ b/src/composables/dark/useGlobalDark.ts
+@@ -1,7 +1,7 @@
+ // @mkbabb/glass-ui/composables/dark — vueuse-bearing dark-mode composable
+ //
+-// `useGlobalDark` wraps `createGlobalState` + `useDark` + `useToggle` from
+-// `@vueuse/core`. Pulled out as its own subpath so consumers that want to
++// `useGlobalDark` wraps `createGlobalState` + `useColorMode` from `@vueuse/core`.
++// Pulled out as its own subpath so consumers that want to
+ // apply a vueuse manualChunk can do so without the root barrel forcing
+ // vueuse into the eager critical path.
+ //
+@@ -14,8 +14,20 @@
+ // misconfiguration is loud, not silently swallowed). This pairs with
+ // `darkModeSyncScript()` — the parse-time `<head>` script that sets the theme
+ // before first paint — so the seed, the key and the FOUC eliminator agree.
+-import { createGlobalState, useColorMode, useToggle } from "@vueuse/core";
+-import { computed, ref, watch, type Ref, type WritableComputedRef } from "vue";
++//
++// THE THEME TURNS IN ONE CROSSFADE. Every change of the class after the first (a
++// toggle, a write to `isDark`, the system scheme under `"auto"`, another tab's stored
++// write) runs inside one view transition, typed `theme`, which captures the page's old
++// picture and nothing of the new page: the old picture fades over the live page
++// (view-transition.css), so the ground, the words and the glass change together, a
++// glyph's own motion shows through, and the page keeps the pointer. An engine skips a
++// captured element in hit testing, so capturing the new page would lose every press made
++// in the crossfade. Without view transitions the page's ground and text turn instead, on
++// the same clock. A write made while a site's own view transition runs applies at once,
++// and that transition carries it. `isDark` is written with the class on every path, after
++// it, so whatever watches it reads the new theme's colours.
++import { createGlobalState, useColorMode } from "@vueuse/core";
++import { computed, nextTick, ref, type Ref, type WritableComputedRef } from "vue";
+ 
+ /** Stable color-scheme seed accepted by the shared dark-mode controller. */
+ export type GlobalColorSchema = "auto" | "light" | "dark";
+@@ -29,32 +41,36 @@ export type DarkFlipSettledCallback = (isDark: boolean) => void;
+ /**
+  * The `useGlobalDark` return shape. The
+  * single shared dark-mode instance: the reactive `isDark` flag, a `toggleDark`
+- * that optionally suppresses transitions, the transition-suppression switch, and
++ * that turns the theme, the transition-suppression switch, and
+  * the post-flip settle hook.
+  */
+ export interface UseGlobalDarkReturn {
+-    /** Reactive dark-mode flag (writable; reads the resolved scheme). */
++    /**
++     * Reactive dark-mode flag (writable; reads the scheme the page shows). A write turns
++     * the theme in one crossfade where the engine has view transitions. The flag turns
++     * with `<html>`'s class and `color-scheme`, just after them, in the transition's
++     * update: a frame after the write, or after the system scheme changed.
++     */
+     isDark: WritableComputedRef<boolean>;
+-    /** Toggle dark mode (suppresses transitions when configured). */
++    /** Turn the theme. A turn made while one crosses turns it back from where it is. */
+     toggleDark: () => void;
+-    /** Whether transitions are suppressed during a toggle. */
++    /** Whether the page's own transitions sit out a turn. */
+     disableTransitions: Ref<boolean>;
+-    /** Configure transition suppression during the dark-mode toggle. */
++    /** Keep the page's own transitions still while the theme crosses. */
+     setDisableTransitions: (value: boolean) => void;
+     /**
+-     *  A-1 — the post-flip SETTLE hook. Register a callback
+-     * that runs in ONE coalesced task AFTER each dark↔light flip's instant chrome
++     * The post-flip settle hook. Register a callback
++     * that runs in ONE coalesced task AFTER each dark↔light flip's
+      * paint, so consumers BATCH N expensive re-theme operations (e.g. a consumer's
+      * palette memo + N-chart `merge-setOption` palette tween + aurora
+      * re-derivation) into a single beat instead of N watchers firing in N
+-     * sequential storms on the critical frame. The class toggle is synchronous
+-     * (chrome flips instantly); the batch drains one frame later via a single
+-     * `requestAnimationFrame` (an SSR/no-rAF env falls back to a macrotask).
+-     * EVERY registered callback shares that ONE task — no per-subscriber
+-     * scheduling. No View Transition is involved anywhere in this path (PRM-safe
+-     * by construction — a flip is a CSS-class swap, not a DOM mutation to
+-     * snapshot). Returns an unsubscribe function. Idempotent re-registration of
+-     * the same callback is a no-op.
++     * sequential storms on the critical frame. The batch drains one frame after the
++     * class lands, via a single `requestAnimationFrame` (an SSR/no-rAF env falls back
++     * to a macrotask). Where the theme crosses in a view transition, the class lands in
++     * the transition's update, a frame after the tap, so the batch drains a frame later
++     * than the tap's own. EVERY registered callback shares that ONE task — no
++     * per-subscriber scheduling. Returns an unsubscribe function. Idempotent
++     * re-registration of the same callback is a no-op.
+      */
+     onFlipSettled: (callback: DarkFlipSettledCallback) => () => void;
+ }
+@@ -91,7 +107,6 @@ export interface UseGlobalDarkOptions {
+ let seededInitialValue: GlobalColorSchema | undefined;
+ let seededStorageKey: string | undefined;
+ 
+-/** Single shared dark mode instance — avoids multiple useDark() watchers racing on classList. */
+ /* THE SCHEME FLIP IS MARKED for the frame it paints in: `data-glass-scheme-flip` on
+    `<html>`, set with the class change and removed two frames later. One frame would not
+    do: the class changes in Vue's post flush, and the next frame's animation callbacks
+@@ -101,7 +116,8 @@ let seededStorageKey: string | undefined;
+    included. */
+ let schemeFlipFrame = 0;
+ function markSchemeFlip(): void {
+-    if (typeof document === "undefined" || typeof requestAnimationFrame !== "function") return;
++    if (typeof document === "undefined" || typeof requestAnimationFrame !== "function")
++        return;
+     const root = document.documentElement;
+     root.setAttribute("data-glass-scheme-flip", "");
+     cancelAnimationFrame(schemeFlipFrame);
+@@ -112,70 +128,323 @@ function markSchemeFlip(): void {
+     });
+ }
+ 
++const TURN = "data-glass-theme-turn";
++
++type TurningDocument = Document & {
++    startViewTransition?: (
++        update:
++            | (() => Promise<void>)
++            | { update: () => Promise<void>; types: string[] },
++    ) => { ready: Promise<unknown>; finished: Promise<unknown> };
++};
++
++const selects = (selector: string): boolean =>
++    typeof CSS !== "undefined" && !!CSS.supports?.(`selector(${selector})`);
++
++/** One frame after the next style change: two animation frames, so the frame that
++ *  styles a change made before this frame's callbacks still sees it. */
++function afterNextStyle(run: () => void): void {
++    requestAnimationFrame(() => requestAnimationFrame(run));
++}
++
++/** A scheme asked for, and what writes it: a toggle stores its mode, a system or stored
++ *  change has nothing to store. */
++interface Scheme {
++    dark: boolean;
++    write: () => void;
++}
++
++/** A turn in flight: the scheme its update writes, the one wanted now (the other, after a
++ *  turn made inside it), the crossfade's animation once it runs, and whether the old scheme
++ *  has been written back. */
++interface Turn {
++    dark: boolean;
++    want: Scheme;
++    fade: Animation[] | null;
++    back: boolean;
++}
++
++const UNNAMED = "data-glass-unnamed";
++
++/** Take the name from every element that has one, so the page crosses as one picture; the
++ *  sheet drops it and the mark is removed as the turn ends. The named are looked for, since
++ *  a rule on every element would restyle the whole page twice more than the theme does. */
++function unname(): void {
++    for (const el of document.querySelectorAll("body, body :not(svg *)"))
++        if (getComputedStyle(el).viewTransitionName !== "none")
++            el.setAttribute(UNNAMED, "");
++}
++
++const PRESS = [
++    "pointerdown",
++    "mousedown",
++    "pointerup",
++    "mouseup",
++    "pointercancel",
++    "click",
++    "dblclick",
++];
++
++/** Focus as a press at a point does: the nearest element under it that takes focus, or none.
++ *  The ring shows, and the caret goes under the point, only in a field that takes typing. */
++function focusAt(el: Element | null, x: number, y: number): void {
++    for (; el; el = el.parentElement) {
++        const typed = el.matches(":read-write");
++        (el as HTMLElement).focus?.({ preventScroll: true, focusVisible: typed });
++        if (document.activeElement !== el) continue;
++        const at = typed && document.caretPositionFromPoint?.(x, y);
++        if (at && at.offsetNode === el)
++            (el as HTMLInputElement).setSelectionRange?.(at.offset, at.offset);
++        else if (at && el.contains(at.offsetNode))
++            getSelection()?.collapse(at.offsetNode, at.offset);
++        return;
++    }
++    (document.activeElement as HTMLElement | null)?.blur?.();
++}
++
++/** While the engine takes the old picture (a frame or so, longer on a slow device or while the
++ *  page's own work on the turn runs) it gives every press to `<html>`. A press that begins then
++ *  is held, and given whole to the control under it once the page is live: its down, the focus
++ *  the down moves, its up and its click, in order. The click of a press still held as the page
++ *  goes live comes to `<html>` too, and follows. */
++function handOn(live: Promise<unknown>): void {
++    const root = document.documentElement;
++    const held: MouseEvent[] = [];
++    let open = true;
++    let begun = false;
++    const stop = () => PRESS.forEach((k) => removeEventListener(k, take, true));
++    const give = (e: MouseEvent): [Element, boolean] => {
++        const to = document.elementFromPoint(e.clientX, e.clientY) ?? root;
++        return [to, to.dispatchEvent(new (e.constructor as typeof MouseEvent)(e.type, e))];
++    };
++    function take(e: Event): void {
++        const m = e as MouseEvent;
++        // The press ends: its click, if it has one, comes in the same task.
++        if (!open && (m.type === "pointerup" || m.type === "pointercancel")) setTimeout(stop);
++        if (m.target !== root || !m.isTrusted) return;
++        if (m.type === "pointerdown" ? !open : !begun || (!open && !m.type.endsWith("click")))
++            return;
++        begun = true;
++        m.stopImmediatePropagation();
++        // Focus moves once, when the press is given.
++        if (m.type === "mousedown") m.preventDefault();
++        if (open) held.push(m);
++        else give(m);
++    }
++    PRESS.forEach((k) => addEventListener(k, take, true));
++    void live.then(() => {
++        open = false;
++        // A down a control cancels sends no mouse events, as the engine's own does not.
++        let mouse = true;
++        for (const e of held) {
++            if (!mouse && e.type.startsWith("mouse")) continue;
++            const [to, ok] = give(e);
++            if (e.type === "pointerdown") mouse = ok;
++            if (e.type === "mousedown" && ok) focusAt(to, e.clientX, e.clientY);
++        }
++        if (!begun || held.some((e) => e.type === "pointerup" || e.type === "pointercancel"))
++            stop();
++    });
++}
++
+ const createGlobalDark = createGlobalState(() => {
++    const disableTransitions = ref(false);
++    // The scheme `<html>` shows; unset until the first apply, which never crosses.
++    const shown = ref<boolean>();
++    let turn: Turn | null = null;
++    let tintTimer = 0;
++    // A write before the page's first frame (a site seeding the scheme in its setup) is
++    // part of the first apply: it lands before anything paints, and crosses nothing.
++    let booting = typeof requestAnimationFrame === "function";
++    if (booting) requestAnimationFrame(() => (booting = false));
++
+     // The color mode `useDark` builds on, with `useDark`'s own modes: `.dark` on
+-    // `<html>` for dark, no class for light.
++    // `<html>` for dark, no class for light. A system or stored change crosses like a
++    // toggle.
+     const mode = useColorMode({
+         initialValue: seededInitialValue,
+         storageKey: seededStorageKey,
+-        disableTransition: false,
+-        modes: { dark: "dark", light: "" },
+-        onChanged: (next, apply) => {
+-            markSchemeFlip();
+-            apply(next);
++        onChanged: (next) => {
++            const dark = next === "dark";
++            if (shown.value === undefined || dark === shown.value) land(dark);
++            else head({ dark, write: () => land(dark) });
+         },
+     });
+-    // Reads the resolved scheme (a stored `"auto"` follows the system). A write
+-    // stores the concrete mode when the consumer seeded an `initialValue`; without
+-    // one, a write that lands on the system scheme stores `"auto"`, as `useDark`
+-    // does.
++    // A write stores the concrete mode when the consumer seeded an `initialValue`; without
++    // one, a write that lands on the system scheme stores `"auto"`, as `useDark` does.
+     const concreteWrites = seededInitialValue !== undefined;
+     const isDark = computed<boolean>({
+-        get: () => mode.state.value === "dark",
+-        set: (dark) => {
+-            const next = dark ? "dark" : "light";
+-            mode.value = !concreteWrites && mode.system.value === next ? "auto" : next;
+-        },
++        get: () => shown.value === true,
++        set: (dark) =>
++            head({
++                dark,
++                write: () => {
++                    const next = dark ? "dark" : "light";
++                    mode.value =
++                        !concreteWrites && mode.system.value === next ? "auto" : next;
++                    land(dark);
++                },
++            }),
+     });
+-    const _toggle = useToggle(isDark);
+-    const disableTransitions = ref(false);
+ 
+-    /**
+-     * Toggle dark mode. When `disableTransitions` is enabled (via
+-     * `setDisableTransitions`), CSS transitions are suppressed for the
+-     * duration of the toggle to avoid visual jank.
+-     */
+-    function toggleDark() {
+-        if (disableTransitions.value) {
+-            document.documentElement.classList.add("no-transition");
+-            //  B-2 — NO forced reflow.
+-            // The E9b.1 profile caught the removed `void offsetHeight` read at
+-            // ~40ms/flip on a dense page (a synchronous whole-document
+-            // style+layout flush). None is needed: the `.no-transition` class and
+-            // the scheme toggle land in the SAME style recalc, so the after-change
+-            // computed style already carries `transition: none` and no transition
+-            // can start (CSS Transitions §starting — transitions fire off the
+-            // after-change style's transition-property, not the before-change).
+-        }
++    /** Turn the theme, or turn a crossing turn back toward where it came from. */
++    function toggleDark(): void {
++        isDark.value = !(turn ? turn.want.dark : isDark.value);
++    }
++
++    /** Keep the page's own transitions still while the theme crosses. */
++    function setDisableTransitions(value: boolean) {
++        disableTransitions.value = value;
++    }
++
++    /** Write a scheme to `<html>`: its class and `color-scheme` together, then `isDark`, in
++     *  the frame the flip is marked, then the settle batch. `color-scheme` mirrored as an
++     *  inline style makes Safari recompute the custom properties an ancestor class change
++     *  leaves stale. `isDark` comes last, so a part that reads a token on it reads the
++     *  theme it names. */
++    function land(dark: boolean): void {
++        const root = document.documentElement;
++        const flipped = shown.value !== undefined && dark !== shown.value;
++        markSchemeFlip();
++        root.classList.toggle("dark", dark);
++        root.style.colorScheme = dark ? "dark" : "light";
++        shown.value = dark;
++        if (flipped) scheduleFlipSettle(dark);
++    }
+ 
+-        _toggle();
++    /** Keep the page's own transitions out of the next style change (`.no-transition`,
++     *  a11y-overrides.css). */
++    function still(): void {
++        const root = document.documentElement;
++        root.classList.add("no-transition");
++        afterNextStyle(() => root.classList.remove("no-transition"));
++    }
++
++    /** Head the page toward a scheme: turn it, or steer the turn already crossing. */
++    function head(want: Scheme): void {
++        if (turn) {
++            turn.want = want;
++            steer(turn);
++        } else if (booting || want.dark === shown.value) want.write();
++        else cross(want);
++    }
+ 
+-        if (disableTransitions.value) {
+-            requestAnimationFrame(() => {
+-                document.documentElement.classList.remove("no-transition");
+-            });
++    function cross(want: Scheme): void {
++        const doc = document as TurningDocument;
++        const root = document.documentElement;
++        // An engine that cannot say whether a transition runs would let this one skip a
++        // site's own, so it takes the colour form.
++        const crosses =
++            typeof doc.startViewTransition === "function" &&
++            selects(":active-view-transition");
++        // A page without glass's sheet (a dock in a shadow root, on another app's page) is not
++        // glass's to cross, and a site's own transition carries the write itself.
++        const ours = getComputedStyle(root).getPropertyValue("--_theme-turn") !== "";
++        if (!ours || (crosses && root.matches(":active-view-transition"))) {
++            if (disableTransitions.value) still();
++            return want.write();
+         }
++        if (!crosses) return tint(want.write);
++        const self: Turn = { dark: want.dark, want, fade: null, back: false };
++        turn = self;
++        root.setAttribute(TURN, "view");
++        // The root is named for the old picture and drops its name with the write, so the new
++        // page is never captured. Inline, so it outranks a site's own name on the root.
++        root.style.setProperty("view-transition-name", "root");
++        const update = async () => {
++            if (disableTransitions.value) still();
++            want.write();
++            root.style.setProperty("view-transition-name", "none");
++            await nextTick();
++            // What the new theme names, or has just drawn with a name.
++            unname();
++        };
++        const transition = selects(":active-view-transition-type(theme)")
++            ? doc.startViewTransition!({ update, types: ["theme"] })
++            : doc.startViewTransition!(update);
++        // Once it has started, so a name given only while a transition runs is found.
++        unname();
++        const live = transition.ready.then(
++            () => {
++                self.fade = document.getAnimations().filter((a) => {
++                    const effect = a.effect as KeyframeEffect | null;
++                    return (
++                        effect?.target === root &&
++                        !!effect.pseudoElement?.startsWith("::view-transition")
++                    );
++                });
++                steer(self);
++            },
++            () => {},
++        );
++        handOn(live);
++        // The turn may end short of the scheme wanted: a site's own transition skips it, or
++        // a turn was made in its last frame.
++        const end = () => {
++            turn = null;
++            root.removeAttribute(TURN);
++            for (const el of document.querySelectorAll(`[${UNNAMED}]`))
++                el.removeAttribute(UNNAMED);
++            root.style.removeProperty("view-transition-name");
++            if (self.want.dark !== shown.value) head(self.want);
++        };
++        transition.finished.then(end, end);
+     }
+ 
+-    /** Configure whether transitions are suppressed during dark mode toggle. */
+-    function setDisableTransitions(value: boolean) {
+-        disableTransitions.value = value;
++    /** Head a crossing turn toward the scheme wanted. Turned back, the crossfade runs
++     *  backwards from where it stands, and the old scheme is written back on the reversed
++     *  run's last frame, under the old picture before it is removed, with the page's own
++     *  transitions still. A second view transition would skip this one to its end. */
++    function steer(t: Turn): void {
++        // Not crossing yet, or over as its picture goes: `cross` steers it when it starts, and
++        // gives what is wanted when it ends.
++        if (!t.fade || t.back) return;
++        const back = t.want.dark !== t.dark;
++        // The direction is set, not flipped: a rate changed in this frame reads as the
++        // old one until the next, so a flip would undo a second turn made in the same frame.
++        for (const a of t.fade) a.updatePlaybackRate(back ? -1 : 1);
++        if (!back) return;
++        Promise.all(t.fade.map((a) => a.finished)).then(
++            () => {
++                if (turn !== t || t.back || t.want.dark === t.dark) return;
++                t.back = true;
++                still();
++                t.want.write();
++                // The page beneath must be the old picture as that goes: what the return
++                // starts in a part that keeps its motion through `.no-transition`
++                // (`data-allow-motion`, a glyph) ends at once. Nothing else is touched.
++                for (const a of document.getAnimations())
++                    if (
++                        a instanceof CSSTransition &&
++                        a.pending &&
++                        (a.effect as KeyframeEffect | null)?.target?.closest(
++                            "[data-allow-motion]",
++                        )
++                    )
++                        a.finish();
++            },
++            () => {},
++        );
+     }
+ 
+-    // ──  A-1 — the post-flip settle batch ────────────────
+-    // One shared subscriber set, drained in ONE coalesced task per flip. The
+-    // class toggle is already synchronous (the chrome flips instantly); this
+-    // schedules the consumers' expensive re-theme work AFTER that paint, batched.
++    /** Without view transitions, the page's ground and text turn on the crossfade's clock
++     *  while `<html>` carries the mark (view-transition.css), which goes once they land.
++     *  A turn made inside one reverses from where it stands. */
++    function tint(write: () => void): void {
++        const root = document.documentElement;
++        root.setAttribute(TURN, "color");
++        write();
++        clearTimeout(tintTimer);
++        const clock = parseFloat(getComputedStyle(root).transitionDuration) * 1000 || 0;
++        tintTimer = window.setTimeout(
++            () => afterNextStyle(() => root.removeAttribute(TURN)),
++            clock,
++        );
++    }
++
++    // ── The post-flip settle batch ──
++    // One shared subscriber set, drained in ONE coalesced task per flip, scheduled
++    // where the class is written, so it drains AFTER that paint, batched.
+     const flipSettledCallbacks = new Set<DarkFlipSettledCallback>();
+     let settleScheduled = false;
+     let pendingSettleValue = false;
+@@ -199,9 +468,9 @@ const createGlobalDark = createGlobalState(() => {
+             }
+         };
+ 
+-        // `requestAnimationFrame` runs AFTER the synchronous class flip's style
+-        // recalc/paint — the "instant chrome flip, then the batched re-theme"
+-        // ordering. No rAF (SSR, headless) → a macrotask. No View Transition.
++        // `requestAnimationFrame` runs AFTER the class flip's style recalc and paint —
++        // the "flip, then the batched re-theme" ordering. No rAF (SSR, headless) →
++        // a macrotask.
+         if (typeof requestAnimationFrame === "function") {
+             requestAnimationFrame(drain);
+         } else {
+@@ -217,26 +486,6 @@ const createGlobalDark = createGlobalState(() => {
+         };
+     }
+ 
+-    // Safari: force style recalculation after.dark class toggle.
+-    // WebKit doesn't always invalidate CSS custom properties when an ancestor
+-    // class changes. Mirroring color-scheme as an inline style on <html> forces
+-    // a full cascade recalculation.
+-    watch(
+-        isDark,
+-        (dark) => {
+-            document.documentElement.style.colorScheme = dark ? "dark" : "light";
+-        },
+-        { immediate: true },
+-    );
+-
+-    //  A-1 — the FLIP watch (non-immediate: the initial seed
+-    // is not a flip). On a genuine dark↔light change, schedule the ONE coalesced
+-    // post-flip settle task. Separate from the Safari color-scheme watch so the
+-    // settle fires ONLY on a real flip, never on construction.
+-    watch(isDark, (dark) => {
+-        scheduleFlipSettle(dark);
+-    });
+-
+     return {
+         isDark,
+         toggleDark,
+diff --git a/src/styles/accessibility.css b/src/styles/accessibility.css
+index 77f12f0..67d6cff 100644
+--- a/src/styles/accessibility.css
++++ b/src/styles/accessibility.css
+@@ -5,7 +5,10 @@
+ @import "./utilities/a11y-overrides.css";
+ 
+ /* Selection and validation keep a non-hue boundary when contrast is requested.
+-   The system-color arm yields fully to the user's forced palette. */
++   The system-color arm yields fully to the user's forced palette. A control whose glyph
++   is its on-mark (`data-glyph-mark`, the dark-mode toggle) already shows its state in
++   the glyph, so it takes no second mark and no border that would shrink the glyph in
++   the frame the state changes. */
+ @layer components {
+     @media (prefers-contrast: more) {
+         :is(
+@@ -15,7 +18,7 @@
+             [aria-checked="true"],
+             [data-state="checked"],
+             [data-state="on"]
+-        ) {
++        ):not([data-glyph-mark]) {
+             border-color: currentColor !important;
+             border-style: solid !important;
+             border-width: 2px !important;
+@@ -36,7 +39,7 @@
+             [aria-checked="true"],
+             [data-state="checked"],
+             [data-state="on"]
+-        ) {
++        ):not([data-glyph-mark]) {
+             border-color: Highlight !important;
+             border-style: solid !important;
+             border-width: 2px !important;
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 03007b3..a69e434 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -149,16 +149,17 @@
+ 
+ @layer components {
+     /* ── No-transition class (for theme switches, etc.) ──────────────────────────
+-       The theme-flip transition-suppression storm: `useGlobalDark.toggleDark()` adds
+-       `.no-transition` to `<html>` for the flip's single style recalc so the page's
+-       incidental transitions (colour cross-fades, glass surfaces) don't jank, then
+-       rAF-removes it. The kill is BLANKET by design — every descendant snaps.
++       With `disableTransitions` set, `useGlobalDark` adds `.no-transition` to `<html>`
++       for the style change that turns the theme, so the page's own transitions (colour
++       fades, glass surfaces) sit out while the page crosses, and removes it after that
++       change is styled. It adds it too when a turn made inside the crossfade writes the
++       old theme back. The kill is BLANKET by design — every descendant snaps.
+ 
+        — THE CARVE
+        (`*:not([data-allow-motion])`): an element may declare `data-allow-motion` to
+        keep its OWN authored transition through the flip — the suppression is for
+        INCIDENTAL motion, never a control whose whole purpose IS an animation (the
+-       DarkModeToggle's half-turn icon spring). This reuses the SAME carve attribute
++       DarkModeToggle's glyph and its colour). This reuses the SAME carve attribute
+        the reduced-motion block reads, generalized into a single
+        "motion-allowed-during-suppression" capability (any element may opt in; no
+        toggle-special-case, no `!important` re-enable arms race). Reduced-motion still
+diff --git a/src/styles/view-transition.css b/src/styles/view-transition.css
+index b773f32..4a74802 100644
+--- a/src/styles/view-transition.css
++++ b/src/styles/view-transition.css
+@@ -440,7 +440,57 @@
+     }
+ }
+ 
+-/* Keep the non-transitioned UI interactive while the snapshot animates. */
++/* Let a press through the pictures to whatever of the page the engine still hit-tests. An
++ * engine skips a captured element, and a captured root is the whole page, so an ordinary
++ * transition still takes every press to `<html>` while it runs; the theme's, below, captures
++ * nothing of the live page. For the frame or so in which it takes the old picture, Chromium
++ * gives every press to `<html>` all the same: `useGlobalDark` holds such a press and gives it
++ * whole to its control once the page is live. */
+ @layer components {
+     ::view-transition { pointer-events: none; }
+ }
++
++/* ═══ THE THEME'S ONE CROSSFADE ═════════════════════════════════════════════════════
++ * `useGlobalDark` turns the theme inside a view transition (typed `theme` where the engine
++ * takes a type) and marks `<html>` with `data-glass-theme-turn="view"` for its length. The
++ * whole page is one picture, so no element keeps a name of its own (`data-glass-unnamed`, on
++ * each that has one), and the root drops its name with the theme's write, so the new page is never captured: the old picture fades over
++ * the live page, which draws, moves and takes the pointer as it does at rest. Over an opaque
++ * ground that is a crossfade of every pixel on one clock. A site's own rules for its
++ * transitions would meet this one, so the fade is stated `!important`, which outranks an
++ * unlayered rule. `--_theme-turn` is its clock, shorter under Reduce Motion; a page without it
++ * does not hold this sheet, and its theme lands at once.
++ *
++ * Without view transitions the mark is `color`: the page's ground and text turn on the
++ * same clock. Only `<html>` and `<body>` take the transition; the text below inherits
++ * the turning colour, where a transition of its own would restart from the colour it
++ * inherits on every frame in WebKit and trail the page. */
++@layer components {
++    :root {
++        --_theme-turn: var(--duration-fast);
++    }
++    @media (prefers-reduced-motion: reduce) {
++        :root {
++            --_theme-turn: 150ms;
++        }
++    }
++
++    [data-glass-unnamed] {
++        view-transition-name: none !important;
++    }
++
++    :root[data-glass-theme-turn="view"]::view-transition-group(root) {
++        animation: none !important;
++    }
++    :root[data-glass-theme-turn="view"]::view-transition-old(root) {
++        animation: gl-vt-route-out var(--_theme-turn) var(--ease-standard) both !important;
++    }
++
++    :root[data-glass-theme-turn="color"],
++    :root[data-glass-theme-turn="color"] > body {
++        transition-property: color, background-color !important;
++        transition-duration: var(--_theme-turn) !important;
++        transition-timing-function: var(--ease-standard) !important;
++        transition-delay: 0s !important;
++    }
++}

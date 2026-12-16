@@ -1,0 +1,82 @@
+extras-1214:admin/App.vue:5:// glass-ui's DarkModeToggle wearing the invitation's star by day and its crescent by night, in gilt.
+extras-1214:admin/App.vue:8:import { DarkModeToggle } from "@mkbabb/glass-ui/dark-mode-toggle";
+extras-1214:admin/App.vue:54:                <DarkModeToggle size="md" :disable-transitions="false" class="theme" />
+extras-1214:admin/App.vue:180:   glass-ui's DarkModeToggle keeps its button, press, name and state; its stock drawing is hidden and two glyphs stand
+extras-1214:admin/main.ts:5:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+extras-1214:admin/main.ts:11:useGlobalDark({ storageKey: "wedding:theme", initialValue: "auto" });
+extras-1214:design/tools/fix-1146-quick.mjs:76:            const svt = document.startViewTransition?.bind(document);
+extras-1214:design/tools/fix-1146-quick.mjs:78:                document.startViewTransition = (cb) => {
+extras-1214:design/tools/fix-1838-3.mjs:165:  return [document.documentElement.classList.contains("dark") ? 1 : 0, cs.backgroundColor, s.hasAttribute("data-hover") || s.matches(":hover") ? 1 : 0, (() => { try { return document.documentElement.matches(":active-view-transition") ? 1 : 0; } catch { return -1; } })(),
+extras-1214:design/tools/fix-1838.mjs:142:const SEAT_READ = `() => { const cv = (window.__cv ??= new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true })); const rgb = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data.slice(0, 3)].join(","); }; const s = document.querySelector(".site-dock .theme-seat"); const g = document.querySelector(".site-dock .song-glyph"); const bg = getComputedStyle(s).backgroundColor; const m = bg.match(/\\/\\s*([\\d.]+)\\)|rgba\\([^)]*,\\s*([\\d.]+)\\)/); return [document.documentElement.classList.contains("dark") ? 1 : 0, m ? +(m[1] ?? m[2]) : (bg === "transparent" || bg === "rgba(0, 0, 0, 0)" ? 0 : 1), s.matches(":hover") ? 1 : 0, s.hasAttribute("data-hover") ? 1 : 0, g ? rgb(getComputedStyle(g).color) : null, document.querySelector(".song-seat")?.getAttribute("aria-pressed"), !!document.querySelector(":root:active-view-transition"), g ? getComputedStyle(g).transition : null]; }`;
+extras-1214:design/tools/fix-p2-dup.mjs:13://      css=<rules> (added after load: `.site-dock .theme-seat { view-transition-name: theme-seat }` is the rule before)
+extras-1214:design/tools/fix-p2-dup.mjs:59:            .map((e) => [getComputedStyle(e).viewTransitionName, e])
+extras-1214:design/tools/fix-p2-dup.mjs:62:    const svt = document.startViewTransition?.bind(document);
+extras-1214:design/tools/fix-p2-dup.mjs:64:    document.startViewTransition = (c) => {
+extras-1214:design/tools/fix-p2-turn.mjs:244:    const svt = document.startViewTransition?.bind(document);
+extras-1214:design/tools/fix-p2-turn.mjs:247:        document.startViewTransition = (c) => {
+extras-1214:design/tools/fix-p2-turn.mjs:302:                    const a = document.getAnimations().filter((x) => String(x.effect?.pseudoElement ?? "").startsWith("::view-transition"));
+extras-1214:design/tools/fix-p2-turn.mjs:312:            await page.evaluate(() => document.getAnimations().filter((x) => String(x.effect?.pseudoElement ?? "").startsWith("::view-transition")).forEach((x) => x.finish()));
+extras-1214:design/tools/night-2320-probe.mjs:424:            const tg = await page.evaluate(() => { const b = document.querySelector(".dark-mode-toggle-button")?.getBoundingClientRect(); return b && b.width ? [b.left + b.width / 2, b.top + b.height / 2] : null; });
+extras-1214:design/tools/night-2320-probe.mjs:427:            else await page.evaluate(() => document.querySelector(".dark-mode-toggle-button")?.click());
+extras-1214:design/tools/night-2320-probe.mjs:596:        return page.evaluate(() => [...document.querySelectorAll(".site-dock, .site-dock *, .lamp, .lamp *, .curtain, .tassel")].map((e) => { const s = getComputedStyle(e); return [String(e.className.baseVal ?? e.className).slice(0, 30), s.backdropFilter, s.viewTransitionName, s.filter]; }).filter(([, b, v, f]) => (b && b !== "none") || (v && v !== "none") || (f && f !== "none")));
+extras-1214:design/tools/night-2320-probe.mjs:741:.a{position:absolute;left:20px;top:20px;width:80px;height:80px;background:red;view-transition-name:a}
+extras-1214:design/tools/night-2320-probe.mjs:742:.b{position:absolute;left:200px;top:20px;width:80px;height:80px;background:blue;view-transition-name:b;z-index:5}
+extras-1214:design/tools/night-2320-probe.mjs:744:::view-transition-group(*){animation:none}
+extras-1214:design/tools/night-2320-probe.mjs:745:::view-transition-image-pair(*){isolation:isolate}
+extras-1214:design/tools/night-2320-probe.mjs:746:::view-transition-old(*),::view-transition-new(*){mix-blend-mode:plus-lighter;animation:1200ms ease-in-out both o}
+extras-1214:design/tools/night-2320-probe.mjs:747:::view-transition-new(*){animation-name:i}
+extras-1214:design/tools/night-2320-probe.mjs:748:::view-transition-old(a),::view-transition-old(b){display:none}
+extras-1214:design/tools/night-2320-probe.mjs:749:::view-transition-new(a),::view-transition-new(b){animation:none}
+extras-1214:design/tools/night-2320-probe.mjs:753:        await page.evaluate(() => { document.startViewTransition(() => document.documentElement.classList.toggle("dark")); });
+extras-1214:design/tools/p1146.mjs:102:        const vt = window.__webkit ? [] : document.getAnimations().filter((a) => String(a.effect?.pseudoElement ?? "").startsWith("::view-transition"));
+extras-1214:design/tools/p1146.mjs:478:                    const svt = document.startViewTransition?.bind(document);
+extras-1214:design/tools/p1146.mjs:479:                    if (svt) document.startViewTransition = (cb) => (log.push([Math.round(performance.now() - t0), "transition"]), svt(cb));
+extras-1214:design/tools/p1146.mjs:544:                        toggles: document.querySelectorAll(".dark-mode-toggle-button").length,
+extras-1214:src/main.ts:2:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+extras-1214:src/main.ts:36:    useGlobalDark({ storageKey: THEME_KEY });
+extras-1214:src/parts/tone.ts:14:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+extras-1214:src/parts/tone.ts:31:    const roles = toneRoles(t, useGlobalDark().isDark.value, sh);
+extras-1214:src/parts/tone.ts:51:    watch(useGlobalDark().isDark, () => tone.now && paint(tone.now), { flush: "sync" });
+extras-1214:src/styles.css:205:::view-transition {
+extras-1214:src/styles.css:208:::view-transition-group(*) {
+extras-1214:src/styles.css:211:::view-transition-image-pair(*) {
+extras-1214:src/styles.css:214:::view-transition-old(*),
+extras-1214:src/styles.css:215:::view-transition-new(*) {
+extras-1214:src/styles.css:219:::view-transition-new(*) {
+extras-1214:src/styles.css:255:    view-transition-name: sky;
+extras-1214:src/styles.css:258:    view-transition-name: theme-seat;
+extras-1214:src/styles.css:262:        view-transition-name: gold;
+extras-1214:src/styles.css:265:        view-transition-name: lamp;
+extras-1214:src/styles.css:268:        view-transition-name: curtain;
+extras-1214:src/styles.css:271:        view-transition-name: tassel;
+extras-1214:src/styles.css:275:    view-transition-name: dock;
+extras-1214:src/styles.css:284::root[data-motion]::view-transition-old(sky),
+extras-1214:src/styles.css:285::root[data-motion]::view-transition-old(theme-seat),
+extras-1214:src/styles.css:286::root[data-motion]::view-transition-old(gold),
+extras-1214:src/styles.css:287::root[data-motion]::view-transition-old(curtain),
+extras-1214:src/styles.css:288::root[data-motion]::view-transition-old(tassel),
+extras-1214:src/styles.css:289::root[data-motion]::view-transition-old(tone-back) {
+extras-1214:src/styles.css:292::root[data-motion]::view-transition-new(sky),
+extras-1214:src/styles.css:293::root[data-motion]::view-transition-new(theme-seat),
+extras-1214:src/styles.css:294::root[data-motion]::view-transition-new(gold),
+extras-1214:src/styles.css:295::root[data-motion]::view-transition-new(curtain),
+extras-1214:src/styles.css:296::root[data-motion]::view-transition-new(tassel),
+extras-1214:src/styles.css:297::root[data-motion]::view-transition-new(tone-back) {
+extras-1214:src/styles.css:1269:    view-transition-name: tone-back;
+extras-1214:src/theme.ts:5: * the device's own follows the device again (glass-ui's useGlobalDark, unseeded: the stored "auto"). The key is new on
+extras-1214:src/theme.ts:11: * crossing is the browser's own picture of the page before and after (`document.startViewTransition`, a 610 ms
+extras-1214:src/theme.ts:32:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+extras-1214:src/theme.ts:173:    const doc = document as Document & { startViewTransition?: (cb: () => unknown) => { finished: Promise<void> } };
+extras-1214:src/theme.ts:174:    if (!doc.startViewTransition) return veiled(run);
+extras-1214:src/theme.ts:175:    const t = doc.startViewTransition(() => {
+extras-1214:src/theme.ts:187:        useGlobalDark().toggleDark();
+extras-1214:src/theme.ts:290:    const dark = import.meta.env.SSR ? null : useGlobalDark();
+extras-1214:test/theme.test.ts:21:    (document as unknown as { startViewTransition: unknown }).startViewTransition = start;
+extras-1214:test/theme.test.ts:28:    delete (document as unknown as { startViewTransition?: unknown }).startViewTransition;
+extras-1214:test/tone.test.ts:11:// glass's dark flag, as useGlobalDark keeps it: the flag, the root's class and color-scheme, and the stored choice
+extras-1214:test/tone.test.ts:14:    useGlobalDark: () => ({
+extras-1214:test/tone.test.ts:16:        toggleDark: () => {
+extras-1214:test/tone.test.ts:27:const { useGlobalDark } = await import("@mkbabb/glass-ui/dark");
+extras-1214:test/tone.test.ts:68:        useGlobalDark().toggleDark();
+extras-1214:test/tone.test.ts:73:        useGlobalDark().toggleDark();
+extras-1214:test/tone.test.ts:85:            useGlobalDark().toggleDark();

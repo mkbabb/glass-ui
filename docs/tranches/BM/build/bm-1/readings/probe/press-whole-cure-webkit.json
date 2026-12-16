@@ -1,0 +1,71 @@
+{
+ "engine": "webkit",
+ "label": "cure",
+ "cases": {
+  "x1 pd gap=20 busy click key": {
+   "dark": true,
+   "pd": 1,
+   "clicks": 1,
+   "focused": "BODY",
+   "focusVisible": false,
+   "field": "",
+   "caret": 0,
+   "met": false,
+   "ev": [
+    "mousedown pd",
+    "pointerup pd",
+    "mouseup pd",
+    "click pd"
+   ]
+  },
+  "x1 field gap=20 busy click key": {
+   "dark": true,
+   "pd": 0,
+   "clicks": 0,
+   "focused": "field",
+   "focusVisible": true,
+   "field": "ab",
+   "caret": 2,
+   "met": false,
+   "ev": [
+    "mousedown field",
+    "focusin field",
+    "pointerup field",
+    "mouseup field",
+    "click field"
+   ]
+  },
+  "x1 field gap=20 busy click filled": {
+   "dark": true,
+   "pd": 0,
+   "clicks": 0,
+   "focused": "field",
+   "focusVisible": true,
+   "field": "aaaaab bbbb cccc dddd",
+   "caret": 6,
+   "met": false,
+   "ev": [
+    "mouseup circle",
+    "click circle",
+    "pointerdown field",
+    "mousedown field",
+    "focusin field",
+    "pointerup field",
+    "mouseup field",
+    "click field"
+   ]
+  }
+ },
+ "caretAt": {
+  "position": [
+   "INPUT",
+   "field",
+   4
+  ],
+  "range": [
+   "INPUT",
+   "field",
+   0
+  ]
+ }
+}

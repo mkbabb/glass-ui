@@ -1,0 +1,29 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/trees/t
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts (60 tests | 1 failed) 101958ms
+       × a tap runs three legs that start together and land by 200 ms, the colour behind the shapes 1162ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a tap runs three legs that start together and land by 200 ms, the colour behind the shapes
+AssertionError: the three legs start together: {"starts":{"rays":3,"night":3,"colour":5},"lands":{"rays":180,"night":180,"colour":160},"steps":{"rays":0.146,"night":0.146,"colour":0.135},"colourAhead":2.8051138911688867e-7,"named":["none","gl-theme-glyph-1"],"crossfade":[200],"frames":59}: expected 2 to be less than or equal to 1
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:561:98
+    559|                 }
+    560|                 const s = Object.values(out.starts);
+    561|                 expect(Math.max(...s) - Math.min(...s), `the three leg…
+       |                                                                                                  ^
+    562|                 for (const v of Object.values(out.lands)) expect(v, `e…
+    563|                 for (const v of Object.values(out.steps)) expect(v, `a…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:503:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 59 passed (60)
+   Start at  17:38:38
+   Duration  102.70s (transform 51ms, setup 61ms, import 314ms, tests 101.96s, environment 226ms)
+

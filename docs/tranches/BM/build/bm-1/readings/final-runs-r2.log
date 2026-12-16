@@ -1,0 +1,107 @@
+== witness cure chromium
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+ Test Files  1 passed (1)
+      Tests  89 passed (89)
+log: /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/readings/r2/cure/run-chromium-223242.log
+== witness cure webkit
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+ Test Files  1 passed (1)
+      Tests  89 passed (89)
+log: /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/readings/r2/cure/run-webkit-223526.log
+== witness base chromium
+⎯⎯⎯⎯⎯⎯ Failed Tests 78 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  78 failed | 11 passed (89)
+log: /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/readings/r2/base/run-chromium-223836.log
+== witness base webkit
+⎯⎯⎯⎯⎯⎯ Failed Tests 78 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  78 failed | 11 passed (89)
+log: /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/readings/r2/base/run-webkit-224120.log
+== dock-host and sheet-flip, cure chromium
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+ Test Files  2 passed (2)
+      Tests  26 passed (26)
+log: /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/readings/r2-final/cure/run-chromium-224425.log
+== dock-host and sheet-flip, cure webkit
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+ Test Files  2 passed (2)
+      Tests  26 passed (26)
+log: /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/readings/r2-final/cure/run-webkit-224524.log
+== each part taken out
+== without the presses handed on
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 19 passed | 69 skipped (89)
+  red: a mouse > pressed twice, at any time, turns the theme and turns it back 6363ms
+== without the root un-named
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  10 failed | 10 passed | 69 skipped (89)
+  red: a mouse > pressed 100 ms into a turn from dark reaches the control under it 1434ms
+  red: a mouse > pressed 100 ms into a turn from light reaches the control under it 1482ms
+  red: a mouse > pressed twice, at any time, turns the theme and turns it back 6356ms
+  red: a touch > pressed 100 ms into a turn from dark reaches the control under it 1451ms
+  red: a touch > pressed 100 ms into a turn from light reaches the control under it 1455ms
+  red: a touch > pressed twice, at any time, turns the theme and turns it back 6355ms
+  red: the plate under a resting hand holds through a press, motion no-preference, disableTransitions false 2718ms
+  red: the plate under a resting hand holds through a press, motion no-preference, disableTransitions true 2729ms
+  red: the plate under a resting hand holds through a press, motion reduce, disableTransitions false 2691ms
+  red: the plate under a resting hand holds through a press, motion reduce, disableTransitions true 2704ms
+== without isDark after the class
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed | 14 passed | 69 skipped (89)
+  red: what reads a token on a stored turn from dark reads the new theme's 1525ms
+  red: what reads a token on a stored turn from light reads the new theme's 1554ms
+  red: what reads a token on a system turn from dark reads the new theme's 1520ms
+  red: what reads a token on a system turn from light reads the new theme's 1511ms
+  red: what reads a token on a tap turn from dark reads the new theme's 1513ms
+  red: what reads a token on a tap turn from light reads the new theme's 1525ms
+== without the target given at the end
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 18 passed | 69 skipped (89)
+  red: a turn made as the old theme is written back crosses once the picture is gone 1999ms
+  red: a turn the engine ends early lands on the theme last asked for 6725ms
+== without the engine's word asked for
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 19 passed | 69 skipped (89)
+  red: an engine that cannot say a transition runs never ends a site's own 1418ms
+== without the sheet asked for
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 19 passed | 69 skipped (89)
+  red: a page that does not hold glass's sheet takes the theme at once 689ms
+== without the page's names dropped
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 85 skipped (89)
+ × tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > a page that names its own elements and styles its own transitions turns whole, motion no-preference 2085ms
+ × tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > a page that names its own elements and styles its own transitions turns whole, motion reduce 1515ms
+ × tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > a page that names its own elements and styles its own transitions turns whole, motion no-preference 2108ms
+ × tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > a page that names its own elements and styles its own transitions turns whole, motion reduce 1536ms
+== without the second look for names
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 2 passed | 85 skipped (89)
+ × tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > a page that names its own elements and styles its own transitions turns whole, motion no-preference 2333ms
+ × tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > a page that names its own elements and styles its own transitions turns whole, motion reduce 1951ms
+== browser suite, cure chromium
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+ Test Files  15 passed (15)
+      Tests  360 passed (360)
+log: /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/readings/r2-suite/cure/run-chromium-225236.log
+== browser suite, cure webkit
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 14 passed (15)
+      Tests  1 failed | 359 passed (360)
+log: /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/readings/r2-suite/cure/run-webkit-230309.log
+== bytes
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+     341
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+     341
+== unit suite, cure
+ Test Files  8 failed | 380 passed (388)
+      Tests  30 failed | 3298 passed | 5 expected fail (3333)
+== unit suite, base
+ Test Files  10 failed | 378 passed (388)
+      Tests  35 failed | 3293 passed | 5 expected fail (3333)
+== types, cure
+src exit 0
+tests exit 0
+== final runs done

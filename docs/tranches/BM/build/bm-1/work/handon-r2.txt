@@ -1,0 +1,21 @@
+/** While the engine takes the old picture, for a frame or so, it gives every press to
+ *  `<html>`. One that begins then is handed to the control under it once the page is live. */
+function handOn(live: Promise<unknown>): void {
+    const root = document.documentElement;
+    const give = (e: MouseEvent) => {
+        if (e.target !== root) return;
+        e.stopPropagation();
+        void live.then(() =>
+            (document.elementFromPoint(e.clientX, e.clientY) ?? root).dispatchEvent(
+                new MouseEvent("click", e),
+            ),
+        );
+    };
+    const down = (e: PointerEvent) => {
+        if (e.target === root)
+            addEventListener("click", give, { capture: true, once: true });
+    };
+    addEventListener("pointerdown", down, true);
+    void live.then(() => removeEventListener("pointerdown", down, true));
+}
+

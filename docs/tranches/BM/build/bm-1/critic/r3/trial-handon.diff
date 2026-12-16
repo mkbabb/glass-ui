@@ -1,0 +1,17 @@
+185a186
+>     "contextmenu",
+215a217
+>     let down: Element | null = null;
+217c219,224
+<         const to = document.elementFromPoint(e.clientX, e.clientY) ?? root;
+---
+>         let to: Element = document.elementFromPoint(e.clientX, e.clientY) ?? root;
+>         for (let inner; (inner = to.shadowRoot?.elementFromPoint(e.clientX, e.clientY)) && inner !== to; )
+>             to = inner;
+>         if (e.type === "pointerdown") down = to;
+>         else if (down && e.type.endsWith("click"))
+>             while (to !== root && !to.contains(down)) to = to.parentElement ?? root;
+230c237
+<         if (m.type === "mousedown") m.preventDefault();
+---
+>         if (m.type === "mousedown" || m.type === "contextmenu") m.preventDefault();

@@ -1,0 +1,277 @@
+origin/master:README.md:325:3. **Compile** — emit the result **back** to zero-runtime CSS. Three sibling emitters run the SAME parser _backward_ over the same data model (`format.ts` is `keyframes.ts` in reverse): [`compileToCSS`](#compile--the-parser-run-backward) (plain `@keyframes`), [`compileToViewTransition`](#compiletoviewtransition) (the `::view-transition-*` pseudo tree), and [`compileToEntry`](#compiletoentry) (`@starting-style`/`allow-discrete` entry-exit).
+origin/master:README.md:401:`compileToCSS` walks an orchestration graph — an [`AnimationGroup`](#animationgroup), a [`Sequence`](#sequence), or a bare child list (e.g. a [`stagger`](#stagger)-delayed cohort) — and emits a **pure, zero-runtime CSS** artifact: one `@keyframes` block + an `animation` shorthand per child, `replace`/`add` layering as `animation-composition`, springs as `linear()`, materialized stagger delays, and computed units (`vh`/`cqw`/`calc()`/`var()`) verbatim. A human pastes the result and ships with **zero kf bytes on the page**. Two siblings emit from the same substrate for two other target surfaces — [`compileToViewTransition`](#compiletoviewtransition) (the `::view-transition-*` pseudo tree) and [`compileToEntry`](#compiletoentry) (`@starting-style`/`allow-discrete` entry-exit) — both taught under [Beyond CSS](#beyond-css).
+origin/master:README.md:883:The LIGHT View-Transitions dispatch: mutate the DOM behind a native View Transition where the platform ships one, and fall back to a `flipShared` shared-element morph (or a bare immediate mutation) everywhere else — behind ONE normalized handle whose `backend` is queryable and whose promises never reject. Feature-detects `startViewTransition` (and its typed-`update` object overload); PRM routes through the ONE `withReducedMotion` gate (mutate directly, settle).
+origin/master:README.md:886:// Off-platform (no `document.startViewTransition`, no shared pairs) it degrades
+origin/master:README.md:899:The round-trip engine pointed at native View Transitions: compile a **name-keyed role spec** to a PURE, ZERO-RUNTIME CSS artifact over the `::view-transition-*` pseudo tree (HEAVY — reached via `loadAnimationEngine()`). Each name's `old`/`new` get a full kf `@keyframes` block + `animation` shorthand (springs → `linear()`); `::view-transition-group(name)` gets a **timing-only** override (duration + timing-function, never `animation-name` — the UA's rect-morph keyframes ARE the free zero-runtime FLIP), so the group stays temporally coherent with the tracks. Non-round-trippable shapes REFUSE with a named reason (the CC-3 four ∪ `vt-scroll-grammar` / `vt-element-scoped-computed` / `vt-snapshot-inapplicable` / `vt-name-collision`).
+origin/master:README.md:919:vt.css.includes("::view-transition-group(hero)"); // => true
+origin/master:README.md:923:Options: `types` (wraps rules in `:active-view-transition-type(...)`), `crossDocument` (prepend `@view-transition { navigation: auto }`), `reducedMotion` (append the PRM `animation: none` block, default `true`), plus every `CompileOptions` key. The consumer assigns `view-transition-name: <name>` to its elements from the returned `names`.
+origin/master:demo/app/App.vue:488:   `view-transition-name` on the scene host means exactly ONE element per VT
+origin/master:demo/app/App.vue:491:   (`::view-transition-* { animation: none }`) rides glass-ui's
+origin/master:demo/app/App.vue:514:   `view-transition-name` makes its element a BACKDROP ROOT (filter-effects-2),
+origin/master:demo/app/App.vue:519:   inside the square plate from 26.5 to 0). `:active-view-transition` matches
+origin/master:demo/app/App.vue:520:   from `startViewTransition()` until the transition ends, which covers the old
+origin/master:demo/app/App.vue:526::root:active-view-transition-type(kf-page) .scene-host {
+origin/master:demo/app/App.vue:527:    view-transition-name: gl-route-window;
+origin/master:demo/app/App.vue:536::global(:root:active-view-transition-type(kf-page)) {
+origin/master:demo/app/App.vue:546:    :global(:root:active-view-transition-type(kf-page) *) {
+origin/master:demo/app/App.vue:547:        view-transition-name: none !important;
+origin/master:demo/app/App.vue:552:    :global(:root:active-view-transition-type(kf-page)::view-transition-new(root)) {
+origin/master:demo/app/dock/ChromeDock.vue:11:import { DarkModeToggle } from "@mkbabb/glass-ui/dark-mode-toggle";
+origin/master:demo/app/dock/ChromeDock.vue:645:                                <DarkModeToggle size="dock" aria-label="Dark mode" data-dock-theme />
+origin/master:demo/app/dock/ChromeDock.vue:727::root:active-view-transition-type(kf-page) .dock-vt-group {
+origin/master:demo/app/dock/ChromeDock.vue:728:    view-transition-name: chrome-dock;
+origin/master:demo/app/dock/ChromeDock.vue:731::root:active-view-transition-type(kf-page) .dock-vt-group :deep(.glass-dock:not([data-morphing]) .dock-layer.is-active > :not(.dock-run-mark)) {
+origin/master:demo/app/dock/ChromeDock.vue:732:    view-transition-name: match-element;
+origin/master:demo/app/dock/ChromeDock.vue:740::root:active-view-transition-type(kf-page) .dock-vt-group :deep(.glass-dock:not([data-morphing]) .dock-layer.is-active > [data-dock-trade]:not(.dock-run-mark)) {
+origin/master:demo/app/dock/dockSwap.ts:205:        const at = getComputedStyle(root, `::view-transition-group(${name})`).transform;
+origin/master:demo/app/dock/menu/MbabbMenu.vue:110:                @update:model-value="(on: boolean) => on !== isDark && toggleDark()"
+origin/master:demo/app/dock/menu/MbabbMenu.vue:340:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+origin/master:demo/app/dock/menu/MbabbMenu.vue:438:const { isDark, toggleDark } = useGlobalDark();
+origin/master:demo/app/embed/EmbedApp.vue:24:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+origin/master:demo/app/embed/EmbedApp.vue:37:const { isDark } = useGlobalDark();
+origin/master:demo/app/embed/EmbedApp.vue:52:            startViewTransition?: (cb: () => Promise<void>) => ViewTransition;
+origin/master:demo/app/embed/EmbedApp.vue:55:        if (scheme() !== next && doc.startViewTransition && !reducedMotion) {
+origin/master:demo/app/embed/EmbedApp.vue:59:            const t = doc.startViewTransition(apply);
+origin/master:demo/app/embed/embed.css:23:::view-transition-group(root) {
+origin/master:demo/app/hero/HeroAurora.vue:64:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+origin/master:demo/app/hero/HeroAurora.vue:113:const { isDark } = useGlobalDark();
+origin/master:demo/app/transition/useSceneTransition.ts:13: * shared-element morph riding the `view-transition-name` on the scene host
+origin/master:demo/app/transition/useSceneTransition.ts:19: * DISPATCH. The demo carries NO `::view-transition-*` CSS of its own (S.G2 S11 /
+origin/master:demo/app/transition/useSceneTransition.ts:49: * Feature-detect is built into the dispatch: where `document.startViewTransition`
+origin/master:demo/app/transition/useSceneTransition.ts:162: * the reduced-motion fade) matches `:active-view-transition-type(kf-page)`,
+origin/master:demo/app/transition/useSceneTransition.ts:184:            pseudoElement: "::view-transition-new(root)",
+origin/master:demo/components/instrument/keyframes/CSSCodeEditor.vue:187:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+origin/master:demo/components/instrument/keyframes/CSSCodeEditor.vue:341:const { isDark, onFlipSettled } = useGlobalDark();
+origin/master:demo/components/instrument/keyframes/CSSCodeEditor.vue:620:// task (`onFlipSettled`), beside every other consumer's re-theme, rather
+origin/master:demo/components/instrument/keyframes/CSSCodeEditor.vue:623:const stopFlipSettled = onFlipSettled(setCodeTheme);
+origin/master:demo/components/instrument/pane/composables/useFoldLanding.ts:415:            return document.documentElement.matches(":active-view-transition");
+origin/master:demo/components/instrument/transport/TransportDock.vue:441::root:active-view-transition-type(kf-page) .dock-vt-group {
+origin/master:demo/components/instrument/transport/TransportDock.vue:442:    view-transition-name: transport-dock;
+origin/master:demo/components/instrument/transport/TransportDock.vue:445::root:active-view-transition-type(kf-page) .dock-vt-group :deep(.glass-dock .dock-persistent > *),
+origin/master:demo/components/instrument/transport/TransportDock.vue:446::root:active-view-transition-type(kf-page) .dock-vt-group :deep(.glass-dock:not([data-morphing]) .dock-layer.is-active > .transport-row > *) {
+origin/master:demo/components/instrument/transport/TransportDock.vue:447:    view-transition-name: match-element;
+origin/master:demo/components/instrument/transport/TransportDock.vue:452::root:active-view-transition-type(kf-page) .dock-vt-group :deep(.glass-dock .dock-persistent > [data-dock-trade]),
+origin/master:demo/components/instrument/transport/TransportDock.vue:453::root:active-view-transition-type(kf-page) .dock-vt-group :deep(.glass-dock:not([data-morphing]) .dock-layer.is-active > .transport-row > [data-dock-trade]) {
+origin/master:demo/components/instrument/transport/composables/useStageSlide.ts:72:        return document.documentElement.matches(":active-view-transition");
+origin/master:demo/scenes/amiga/useAmigaThree.ts:11:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+origin/master:demo/scenes/amiga/useAmigaThree.ts:165:        return document.documentElement.matches(":active-view-transition");
+origin/master:demo/scenes/amiga/useAmigaThree.ts:596:    const stopRetheme = useGlobalDark().onFlipSettled(retheme);
+origin/master:demo/scenes/cube/CubeTarget.css:60::root:active-view-transition-type(kf-page) .graph-camera {
+origin/master:demo/scenes/cube/CubeTarget.css:61:    view-transition-name: kf-subject;
+origin/master:demo/styles/dock-swap.css:5:   its own (`view-transition-name: match-element`, class `kf-dock-seat`; the
+origin/master:demo/styles/dock-swap.css:67:::view-transition-old(.kf-dock),
+origin/master:demo/styles/dock-swap.css:68:::view-transition-new(.kf-dock),
+origin/master:demo/styles/dock-swap.css:69:::view-transition-old(.kf-dock-seat),
+origin/master:demo/styles/dock-swap.css:70:::view-transition-new(.kf-dock-seat) {
+origin/master:demo/styles/dock-swap.css:78:html[data-dock-grows~="chrome-dock"]::view-transition-new(chrome-dock),
+origin/master:demo/styles/dock-swap.css:79:html[data-dock-shrinks~="chrome-dock"]::view-transition-old(chrome-dock),
+origin/master:demo/styles/dock-swap.css:80:html[data-dock-grows~="transport-dock"]::view-transition-new(transport-dock),
+origin/master:demo/styles/dock-swap.css:81:html[data-dock-shrinks~="transport-dock"]::view-transition-old(transport-dock) {
+origin/master:demo/styles/dock-swap.css:86:html[data-dock-grows~="chrome-dock"]::view-transition-old(chrome-dock),
+origin/master:demo/styles/dock-swap.css:87:html[data-dock-shrinks~="chrome-dock"]::view-transition-new(chrome-dock),
+origin/master:demo/styles/dock-swap.css:88:html[data-dock-grows~="transport-dock"]::view-transition-old(transport-dock),
+origin/master:demo/styles/dock-swap.css:89:html[data-dock-shrinks~="transport-dock"]::view-transition-new(transport-dock) {
+origin/master:demo/styles/dock-swap.css:94:::view-transition-old(.kf-dock-seat):only-child {
+origin/master:demo/styles/dock-swap.css:100:::view-transition-new(.kf-dock-seat):only-child {
+origin/master:demo/styles/dock-swap.css:107:::view-transition-old(.kf-dock-trade) {
+origin/master:demo/styles/dock-swap.css:111:::view-transition-new(.kf-dock-trade) {
+origin/master:demo/styles/dock-swap.css:115:html[data-dock-live~="chrome-dock"]::view-transition-old(chrome-dock),
+origin/master:demo/styles/dock-swap.css:116:html[data-dock-live~="transport-dock"]::view-transition-old(transport-dock) {
+origin/master:demo/styles/dock-swap.css:121:html[data-dock-live~="chrome-dock"]::view-transition-new(chrome-dock),
+origin/master:demo/styles/dock-swap.css:122:html[data-dock-live~="transport-dock"]::view-transition-new(transport-dock) {
+origin/master:demo/styles/dock-swap.css:133:html[data-dock-folds~="chrome-dock"]::view-transition-old(chrome-dock),
+origin/master:demo/styles/dock-swap.css:134:html[data-dock-folds~="transport-dock"]::view-transition-old(transport-dock) {
+origin/master:demo/styles/dock-swap.css:138:html[data-dock-folds~="chrome-dock"]::view-transition-new(chrome-dock),
+origin/master:demo/styles/dock-swap.css:139:html[data-dock-folds~="transport-dock"]::view-transition-new(transport-dock) {
+origin/master:demo/styles/dock-swap.css:169:html[data-dock-glides~="chrome-dock"]::view-transition-group(chrome-dock) {
+origin/master:demo/styles/dock-swap.css:180:html[data-dock-glides~="transport-dock"]::view-transition-group(transport-dock) {
+origin/master:demo/styles/dock-swap.css:197:html[data-dock-glides~="chrome-dock"]::view-transition-group(chrome-dock),
+origin/master:demo/styles/dock-swap.css:198:html[data-dock-glides~="transport-dock"]::view-transition-group(transport-dock) {
+origin/master:demo/styles/dock-swap.css:213:html[data-dock-pinned~="chrome-dock"]::view-transition-group(chrome-dock) {
+origin/master:demo/styles/dock-swap.css:217:html[data-dock-pinned~="transport-dock"]::view-transition-group(transport-dock) {
+origin/master:demo/styles/dock-swap.css:222:html[data-dock-glides~="chrome-dock"]::view-transition-image-pair(chrome-dock),
+origin/master:demo/styles/dock-swap.css:223:html[data-dock-glides~="transport-dock"]::view-transition-image-pair(transport-dock) {
+origin/master:demo/styles/dock-swap.css:233:html[data-dock-glides~="chrome-dock"]::view-transition-old(chrome-dock),
+origin/master:demo/styles/dock-swap.css:234:html[data-dock-glides~="chrome-dock"]::view-transition-new(chrome-dock),
+origin/master:demo/styles/dock-swap.css:235:html[data-dock-glides~="transport-dock"]::view-transition-old(transport-dock),
+origin/master:demo/styles/dock-swap.css:236:html[data-dock-glides~="transport-dock"]::view-transition-new(transport-dock) {
+origin/master:demo/styles/dock-swap.css:242:html[data-dock-folds~="chrome-dock"]::view-transition-old(chrome-dock),
+origin/master:demo/styles/dock-swap.css:243:html[data-dock-folds~="transport-dock"]::view-transition-old(transport-dock) {
+origin/master:demo/styles/dock-swap.css:249:html[data-dock-folds~="chrome-dock"]::view-transition-new(chrome-dock),
+origin/master:demo/styles/dock-swap.css:250:html[data-dock-folds~="transport-dock"]::view-transition-new(transport-dock) {
+origin/master:demo/styles/page-swap.css:4:   Glass's lateral route never draws the old page (`::view-transition-old(root)`
+origin/master:demo/styles/page-swap.css:26::root:active-view-transition-type(kf-page) .controls-pane-wrapper {
+origin/master:demo/styles/page-swap.css:27:    view-transition-name: kf-page-pane;
+origin/master:demo/styles/page-swap.css:39::root:active-view-transition-type(kf-page) .controls-drawer-content:not([data-awaiting]) {
+origin/master:demo/styles/page-swap.css:40:    view-transition-name: kf-page-sheet;
+origin/master:demo/styles/page-swap.css:44:::view-transition-group(kf-page-sheet) {
+origin/master:demo/styles/page-swap.css:48:::view-transition-old(kf-page-sheet),
+origin/master:demo/styles/page-swap.css:49:::view-transition-new(kf-page-sheet) {
+origin/master:demo/styles/page-swap.css:54::root:active-view-transition-type(kf-page) .start-screen {
+origin/master:demo/styles/page-swap.css:55:    view-transition-name: kf-page-start;
+origin/master:demo/styles/page-swap.css:59:::view-transition-group(.kf-page-part) {
+origin/master:demo/styles/page-swap.css:64:::view-transition-old(.kf-page-part) {
+origin/master:demo/styles/page-swap.css:68:::view-transition-new(.kf-page-part) {
+origin/master:demo/styles/page-swap.css:85:::view-transition-old(kf-subject):not(:only-child) {
+origin/master:demo/styles/page-swap.css:90:::view-transition-new(kf-subject):not(:only-child) {
+origin/master:demo/utils/viewTransition.ts:16:        return document.documentElement.matches(":active-view-transition");
+origin/master:docs/tranches/B/audit/plan-findings.txt:45:    →B: Two paths, pick per B scope. If B touches the demo: SHIP → a real B demo-polish wave (φ-ladder rungs via glass-ui .text-display-*; unify --font-display/--font-serif to Instrument; drive scene-swap through glass-ui startViewTransition) with an actual wave id. If B is engine-only: BOOK with a REAL owner+trigger — owner: glass-ui adoption (rungs/VT are glass-ui-owned per the audit), trigger: next demo-touching wave in any consumer. Either way the phantom 'A demo-polish' string must be replaced with a concrete destination. Record the cube dead-center as KILL (already correctly classified; aesthetic, no defect).
+origin/master:docs/tranches/C/audit/plan-findings.txt:182:**Source:** A grand-audit §3 (scene-swap bespoke cross-fade `App.vue:113,406-423`, BOOK→glass-ui `startViewTransition`) → A FINAL BOOK → B.W3 removed the `<Transition>` → B.W5 claimed-retired-but-didn't.
+origin/master:docs/tranches/C/audit/plan-findings.txt:184:**Disposition: SHIP (C) — at minimum KILL the dead CSS; ideally reinstate via VT.** **GESTALT fix:** the keyed `<Suspense>` cannot take a Vue `<Transition>` without breaking the async loader, so the idiomatic transposition is the **native View Transitions API** (`document.startViewTransition`) driven from the router/scene-key watcher — exactly the glass-ui `startViewTransition` adoption A booked. That gives a scene cross-fade with zero coupling to the Suspense boundary. If C declines the VT, **delete App.vue:407-424** — dead CSS contradicts the no-legacy mandate.
+origin/master:docs/tranches/C/audit/plan-findings.txt:340:6. **[medium] Dead scene-swap CSS orphaned in App.vue — no-legacy violation** — `demo/app/App.vue:407-424` still defines `.scene-enter-active`/`.scene-leave-active`/`.scene-enter-from`/`.scene-leave-to`, but B.W3 removed the wrapping `<Transition>` (it broke async `<Suspense>` scene loading — root-caused in DELTA.md). Verified: these classes are referenced nowhere in demo source. Scenes now HARD-CUT and the swap CSS is dead. — **SHIP** (delete the dead block) — GESTALT fix: either (a) delete the 4 orphaned rules outright (no-legacy), or (b) if a scene transition is wanted, drive it through glass-ui's `startViewTransition` (View Transitions API) which does NOT re-break the async `<Suspense>` loader the wrapping `<Transition>` broke. (b) is the gestalt restoration; (a) is the minimum no-legacy close.
+origin/master:docs/tranches/C/audit/plan-findings.txt:361:- **C.W-demo-polish:** delete dead scene-swap CSS or restore via `startViewTransition` (6); scope the EasingTarget `.glass-card` leak (7); CSSCodeEditor `.cartoon-surface` (8); SquareScene `color-mix` halo (9); KeyboardShortcutsModal blur (10); demo-owned dock a11y labels (12).
+origin/master:docs/tranches/E/wf-band2-demo.mjs:86:  'document.startViewTransition + degrades via the shipped view-transition.css.',
+origin/master:docs/tranches/E/wf-band2-demo.mjs:87:  'FEATURE-DETECT: where startViewTransition is absent, fall through to the EXISTING',
+origin/master:docs/tranches/E/wf-band2-demo.mjs:91:  'shared-element morph (view-transition-name on the active dock icon ↔ scene subject,',
+origin/master:docs/tranches/E/wf-sota.mjs:45:  lane('r-scroll-view-transitions', 'Scroll-Driven Animations + View Transitions SOTA', 'CSS scroll-driven animations (scroll()/view() timelines, animation-timeline, @property-driven), the View Transitions API (same-document + cross-document, view-transition-name, the JS startViewTransition). Baseline status. Where keyframes.js Timeline/ScrollTimeline + the demo scene-swap could adopt native timelines/VT (and where JS control is genuinely superior — the engine ARCH-killed native ScrollTimeline; re-examine with current baseline).', 'Research'),
+origin/master:docs/tranches/I/audit/investigate/probes/b8-dock-glassui-perf.mjs:165:            hasViewTransition: typeof document.startViewTransition === "function",
+origin/master:docs/tranches/I/audit/investigate/probes/b8-dock-morph-real.mjs:11: * startViewTransition), and records every per-frame inline `width` write the
+origin/master:docs/tranches/I/audit/investigate/probes/b8-dock-morph-real.mjs:57:        if (force) { try { Object.defineProperty(document, "startViewTransition", { value: undefined, configurable: true }); } catch {} }
+origin/master:docs/tranches/I/audit/investigate/probes/b8-dock-morph-real.mjs:64:    const vtPresent = await page.evaluate(() => typeof document.startViewTransition === "function");
+origin/master:docs/tranches/I/audit/investigate/probes/b8-dock-stress.mjs:6: * (`startViewTransition` present) and the morph drops ~4 frames. The user runs
+origin/master:docs/tranches/I/audit/investigate/probes/b8-dock-stress.mjs:8: * startViewTransition → the engine path). This probe:
+origin/master:docs/tranches/I/audit/investigate/probes/b8-dock-stress.mjs:9: *   1. NEUTERS document.startViewTransition (init script deletes it) so the dock
+origin/master:docs/tranches/I/audit/investigate/probes/b8-dock-stress.mjs:82:            // FORCE the SpringProgress FLIP path: remove startViewTransition so the
+origin/master:docs/tranches/I/audit/investigate/probes/b8-dock-stress.mjs:83:            // dock's `a = "startViewTransition" in document` check is false.
+origin/master:docs/tranches/I/audit/investigate/probes/b8-dock-stress.mjs:84:            try { delete document.startViewTransition; Object.defineProperty(document, "startViewTransition", { value: undefined, configurable: true }); } catch {}
+origin/master:docs/tranches/I/audit/investigate/probes/b8-dock-stress.mjs:92:    const vtPresent = await page.evaluate(() => typeof document.startViewTransition === "function");
+origin/master:docs/tranches/I/audit/investigate/probes/b8-spring-engine.mjs:58:        try { Object.defineProperty(document, "startViewTransition", { value: undefined, configurable: true }); } catch {}
+origin/master:docs/tranches/I/audit/investigate/probes/b8-spring-engine.mjs:65:    const vtNeutered = await page.evaluate(() => typeof document.startViewTransition !== "function");
+origin/master:docs/tranches/I/audit/investigate/probes/b8-webkit.mjs:4: * on macOS / Safari. WebKit has NO `startViewTransition` → the dock takes the
+origin/master:docs/tranches/I/audit/investigate/probes/b8-webkit.mjs:68:        hasViewTransition: typeof document.startViewTransition === "function",
+origin/master:docs/tranches/I/audit/investigate/probes/rc-gen-instrument.mjs:14: *  startViewTransition callback ordering. */
+origin/master:docs/tranches/L/audit/audit-32-skeleton.txt:241:✗ KILL VT-B (parse ::view-transition @keyframes) — architectural boundary, permanent
+origin/master:docs/tranches/L/audit/audit-32-skeleton.txt:253:✗ View-transition grammar (::view-transition, view-transition-name keyframes) absent — KILLed as value.js's job
+origin/master:scripts/observe/demo/home-swap.mjs:108:                                vt: document.documentElement.matches(":active-view-transition"),
+origin/master:scripts/observe/demo/route-load.mjs:61:    if (document.documentElement.matches(":active-view-transition")) return false;
+origin/master:scripts/probe/kf-load.mjs:162:    if (document.documentElement.matches(":active-view-transition")) return false;
+origin/master:scripts/probe/kf-load.mjs:268:            if (!pseudo || !pseudo.startsWith("::view-transition")) continue;
+origin/master:scripts/probe/kf-load.mjs:587:                    await page.waitForFunction(() => document.documentElement.matches(":active-view-transition"), undefined, { timeout: 5000, polling: "raf" });
+origin/master:scripts/probe/kf-load.mjs:592:                        document.getAnimations().map((a) => a.effect?.pseudoElement).filter((p) => p?.startsWith("::view-transition")),
+origin/master:scripts/probe/kf-swap-frames.mjs:118:        const vt = document.documentElement.matches(":active-view-transition");
+origin/master:scripts/probe/kf-swap-frames.mjs:127:    const start = document.startViewTransition?.bind(document);
+origin/master:scripts/probe/kf-swap-frames.mjs:129:        document.startViewTransition = (...a) => {
+origin/master:src/animation/compile/emit/backward/backward.ts:123: * SAME block+rule onto `::view-transition-old(name)` / `…new(name)` (optionally
+origin/master:src/animation/compile/emit/backward/backward.ts:124: * wrapped in `:active-view-transition-type(T)`) — the p09 "byte-reusable
+origin/master:src/animation/compile/emit/backward/backward.ts:329:    // re-targets the SAME block+rule onto the `::view-transition-*` pseudos.
+origin/master:src/animation/compile/emit/index.ts:11: * (`compileToViewTransition` — `::view-transition-*`) are the two sibling
+origin/master:src/animation/compile/emit/index.ts:40:// the SAME block+rule pipeline onto the `::view-transition-*` pseudos.
+origin/master:src/animation/compile/emit/view-transition.ts:5: * ZERO-RUNTIME CSS artifact over the `::view-transition-*` pseudo tree — the
+origin/master:src/animation/compile/emit/view-transition.ts:14: *      `::view-transition-old(name)` / `::view-transition-new(name)`.
+origin/master:src/animation/compile/emit/view-transition.ts:15: *   2. `::view-transition-group(name)` gets a TIMING-ONLY override — duration +
+origin/master:src/animation/compile/emit/view-transition.ts:21: *   3. a `class` cohort rides `::view-transition-*(.class)` for UNIFORM cohorts;
+origin/master:src/animation/compile/emit/view-transition.ts:75:    /** The outgoing snapshot's animation (`::view-transition-old(name)`). */
+origin/master:src/animation/compile/emit/view-transition.ts:77:    /** The incoming snapshot's animation (`::view-transition-new(name)`). */
+origin/master:src/animation/compile/emit/view-transition.ts:92:    /** Typed same-doc VT — wraps every rule in `:root:active-view-transition-type(...)`. */
+origin/master:src/animation/compile/emit/view-transition.ts:123:    /** The `view-transition-name` set the consumer assigns to its elements. */
+origin/master:src/animation/compile/emit/view-transition.ts:172: * — so that it cannot reach the `::view-transition` pseudo tree hanging off the
+origin/master:src/animation/compile/emit/view-transition.ts:245:                "time-driven ::view-transition pseudo (animation-timeline is undefined " +
+origin/master:src/animation/compile/emit/view-transition.ts:260:                    "— the ::view-transition pseudo tree hangs off the ROOT, so an " +
+origin/master:src/animation/compile/emit/view-transition.ts:270:                    `"${prop}" does not apply to a replaced-content ::view-transition-${role} ` +
+origin/master:src/animation/compile/emit/view-transition.ts:279:    const selector = `${typePrefix}::view-transition-${role}(${selectorArg})`;
+origin/master:src/animation/compile/emit/view-transition.ts:332: * to a zero-runtime `::view-transition-*` CSS artifact. Emits per name: the
+origin/master:src/animation/compile/emit/view-transition.ts:334: * optional class-cohort rule, wrapped in `:active-view-transition-type(...)` when
+origin/master:src/animation/compile/emit/view-transition.ts:352:            ? `:root:active-view-transition-type(${types.join(", ")})`
+origin/master:src/animation/compile/emit/view-transition.ts:375:                        "the ≤1-element-per-view-transition-name platform rule is violated; " +
+origin/master:src/animation/compile/emit/view-transition.ts:410:                    `${typePrefix}::view-transition-group(${selectorArg}) {\n` +
+origin/master:src/animation/compile/emit/view-transition.ts:427:                `  ::view-transition-group(*),\n` +
+origin/master:src/animation/compile/emit/view-transition.ts:428:                `  ::view-transition-old(*),\n` +
+origin/master:src/animation/compile/emit/view-transition.ts:429:                `  ::view-transition-new(*) {\n` +
+origin/master:src/animation/compile/index.ts:55:// name-keyed role spec → zero-runtime `::view-transition-*` CSS). Colocated in
+origin/master:src/animation/group/group.ts:65:     * organ `startViewTransition` defaulted `true`, so two organs of one engine
+origin/master:src/animation/index.ts:141:// gate; feature-detects `startViewTransition`; no parser/color edge —
+origin/master:src/animation/internal/reduced-motion.ts:99: *   (`AnimationGroup`, `Sequence`, `startViewTransition`), so honouring the
+origin/master:src/animation/orchestration/view-transition/index.ts:10: * detects `startViewTransition`. The HEAVY companion `compileToViewTransition`
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:12: * reads no value.js, and feature-detects the platform `startViewTransition` /
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:17: * which compiles a name-keyed role spec to zero-runtime `::view-transition-*` CSS
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:39:     * Typed same-doc View Transitions (`:active-view-transition-type(...)`).
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:54:     * the platform has no `startViewTransition`, each `from` morphs onto its
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:68:     * `startViewTransition` entirely. The platform's own degrade, WCAG-aligned.
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:99:/** The platform `startViewTransition`, feature-detected (SSR/older-browser safe). */
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:101:    startViewTransition?: (
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:116:    typeof (document as StartViewTransitionDocument).startViewTransition ===
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:234:            // native `startViewTransition` is receiver-checked: detached into a
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:238:            const start = doc.startViewTransition!.bind(doc);
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:252:                    // startViewTransition present but threw for both shapes —
+origin/master:test/compile/view-transition-roundtrip.test.ts:5: * native `document.startViewTransition`, and asserts VIA THE BROWSER's
+origin/master:test/compile/view-transition-roundtrip.test.ts:12: * no `::view-transition-*` pseudo tree, no `getAnimations()` over it — so "the
+origin/master:test/compile/view-transition-roundtrip.test.ts:65:            view-transition-name: scene;
+origin/master:test/compile/view-transition-roundtrip.test.ts:97:            /::view-transition-group\(scene\)\s*\{[^}]*animation-duration/,
+origin/master:test/compile/view-transition-roundtrip.test.ts:100:            /::view-transition-group\(scene\)\s*\{[^}]*animation-name/,
+origin/master:test/compile/view-transition-roundtrip.test.ts:110:                    startViewTransition: (arg: {
+origin/master:test/compile/view-transition-roundtrip.test.ts:118:                const vt = doc.startViewTransition({
+origin/master:test/compile/view-transition-roundtrip.test.ts:150:            const oldP = result.byPseudo["::view-transition-old(scene)"];
+origin/master:test/compile/view-transition-roundtrip.test.ts:151:            const newP = result.byPseudo["::view-transition-new(scene)"];
+origin/master:test/compile/view-transition-roundtrip.test.ts:152:            const groupP = result.byPseudo["::view-transition-group(scene)"];
+origin/master:test/compile/view-transition-roundtrip.test.ts:156:            expect(oldP, "no ::view-transition-old(scene) animation").toBeTruthy();
+origin/master:test/compile/view-transition-roundtrip.test.ts:157:            expect(newP, "no ::view-transition-new(scene) animation").toBeTruthy();
+origin/master:test/compile/view-transition-roundtrip.test.ts:168:            expect(groupP, "no ::view-transition-group(scene) animation").toBeTruthy();
+origin/master:test/compile/view-transition.test.ts:36:        expect(out.css).toMatch(/::view-transition-old\(scene\)\s*\{[^}]*animation:/);
+origin/master:test/compile/view-transition.test.ts:37:        expect(out.css).toMatch(/::view-transition-new\(scene\)\s*\{[^}]*animation:/);
+origin/master:test/compile/view-transition.test.ts:39:        const groupBlock = out.css.match(/::view-transition-group\(scene\)\s*\{([^}]*)\}/s)?.[1] ?? "";
+origin/master:test/compile/view-transition.test.ts:47:        expect(on.css).toMatch(/::view-transition-group\(scene\)/);
+origin/master:test/compile/view-transition.test.ts:52:        expect(off.css).not.toMatch(/::view-transition-group\(scene\)/);
+origin/master:test/compile/view-transition.test.ts:59:        expect(out.css).toMatch(/::view-transition-group\(scene\)\s*\{[^}]*animation-duration:\s*0\.5s/s);
+origin/master:test/compile/view-transition.test.ts:62:    it("types wrap every rule in :active-view-transition-type(); crossDocument prepends the preamble; PRM appends by default", async () => {
+origin/master:test/compile/view-transition.test.ts:69:        expect(out.css).toMatch(/:root:active-view-transition-type\(forward, backward\)::view-transition-old\(/);
+origin/master:test/compile/view-transition.test.ts:87:        expect(out.css).toMatch(/::view-transition-old\(\.kf-card\)/);
+origin/master:test/compile/view-transition.test.ts:88:        expect(out.css).toMatch(/::view-transition-group\(\.kf-card\)/);
+origin/master:test/compile/view-transition.test.ts:137:        expect(out.css).toMatch(/::view-transition-new\(good\)/);
+origin/master:test/demo/app/dock-swap-marks.test.ts:195:    /** The platform's place for each group (`::view-transition-group(name)`'s transform), and a running transition. */
+origin/master:test/demo/app/dock-swap-marks.test.ts:199:            const name = /^::view-transition-group\((.+)\)$/.exec(pseudo ?? "")?.[1];
+origin/master:test/demo/app/dock-swap-marks.test.ts:204:        vi.spyOn(root, "matches").mockImplementation((sel: string) => (sel === ":active-view-transition" ? true : matches(sel)));
+origin/master:test/demo/app/scene-swap-lateral.test.ts:20:        delete (document as unknown as { startViewTransition?: unknown }).startViewTransition;
+origin/master:test/demo/app/scene-swap-lateral.test.ts:33:        (document as unknown as { startViewTransition: unknown }).startViewTransition = vi.fn(
+origin/master:test/demo/app/scene-swap-w13x.test.ts:100:        (document as unknown as { startViewTransition: unknown }).startViewTransition = startVT;
+origin/master:test/demo/app/scene-swap-w13x.test.ts:123:        delete (document as unknown as { startViewTransition?: unknown }).startViewTransition;
+origin/master:test/demo/app/swap-arrivals.test.ts:23: * jsdom has no View Transitions: the platform call, `:active-view-transition`
+origin/master:test/demo/app/swap-arrivals.test.ts:49:        if (selector === ":active-view-transition") return this === document.documentElement && swapRunning;
+origin/master:test/demo/app/swap-arrivals.test.ts:60:    delete (document as unknown as { startViewTransition?: unknown }).startViewTransition;
+origin/master:test/demo/app/swap-arrivals.test.ts:117:    (document as unknown as { startViewTransition: unknown }).startViewTransition = vi.fn((arg: unknown) => {
+origin/master:test/demo/app/swap-arrivals.test.ts:210:        (document as unknown as { startViewTransition: unknown }).startViewTransition = vi.fn((arg: unknown) => {
+origin/master:test/demo/app/swap-arrivals.test.ts:242:        expect(options.pseudoElement).toBe("::view-transition-new(root)");
+origin/master:test/demo/instrument/apply-css-identity.test.ts:92:    return { useGlobalDark: () => ({ isDark, onFlipSettled: () => () => {} }) };
+origin/master:test/demo/instrument/css-code-editor-seam.test.ts:143:    useGlobalDark: () => ({
+origin/master:test/demo/instrument/css-code-editor-seam.test.ts:145:        onFlipSettled: () => () => {},
+origin/master:test/demo/instrument/fold-landing-swap-frame.test.ts:11: * While a transition runs (`:active-view-transition` matches), the landing
+origin/master:test/demo/instrument/fold-landing-swap-frame.test.ts:40:            selector === ":active-view-transition" ? swapping : own(selector)) as typeof root.matches);
+origin/master:test/demo/instrument/keyframes-buffer-name.test.ts:43:    return { useGlobalDark: () => ({ isDark, onFlipSettled: () => () => {} }) };
+origin/master:test/demo/instrument/keyframes-pane-header.test.ts:39:    return { useGlobalDark: () => ({ isDark, onFlipSettled: () => () => {} }) };
+origin/master:test/demo/scenes/amiga-init-after-paint.test.ts:180:            if (selector === ":active-view-transition") return transition;
+origin/master:test/demo/scenes/amiga-init-after-paint.test.ts:233:            if (selector === ":active-view-transition") return true;
+origin/master:test/e2e/cube-arrival.spec.mjs:68:            vt: document.documentElement.matches(":active-view-transition") ? 1 : 0,
+origin/master:test/e2e/dock-page.spec.mjs:112:        const group = getComputedStyle(root, `::view-transition-group(${name})`);
+origin/master:test/e2e/dock-page.spec.mjs:114:        if (root.matches(":active-view-transition") && Number.isFinite(w) && w > 0) {
+origin/master:test/e2e/dock-page.spec.mjs:115:            const o = (k) => Number(getComputedStyle(root, `::view-transition-${k}(${name})`).opacity);
+origin/master:test/e2e/dock-page.spec.mjs:116:            const pair = getComputedStyle(root, `::view-transition-image-pair(${name})`);
+origin/master:test/e2e/dock-page.spec.mjs:146:            const anims = document.getAnimations().filter((a) => a.effect?.pseudoElement?.startsWith("::view-transition"));
+origin/master:test/e2e/dock-page.spec.mjs:147:            if (!html().matches(":active-view-transition") || !anims.length) return requestAnimationFrame(look);
+origin/master:test/e2e/dock-page.spec.mjs:175:            const vt = root.matches(":active-view-transition");
+origin/master:test/e2e/dock-page.spec.mjs:178:            const image = vt ? getComputedStyle(root, "::view-transition-new(root)") : null;
+origin/master:test/e2e/dock-page.spec.mjs:396:                await page.waitForFunction(() => !document.documentElement.matches(":active-view-transition"), null, { timeout: 20_000 });
+origin/master:test/e2e/dock-page.spec.mjs:424:                document.documentElement.matches(":active-view-transition") &&
+origin/master:test/e2e/dock-page.spec.mjs:425:                document.getAnimations().some((a) => a.effect?.pseudoElement?.startsWith("::view-transition"));
+origin/master:test/e2e/dock-page.spec.mjs:444:    :root:active-view-transition [data-dock-tether="top"] .dock-plate { background: #000 !important; }
+origin/master:test/e2e/dock-page.spec.mjs:496:            await page.waitForFunction(() => !document.documentElement.matches(":active-view-transition"), null, { timeout: 20_000 });
+origin/master:test/e2e/dock-page.spec.mjs:569:                    const vt = root.matches(":active-view-transition");
+origin/master:test/e2e/dock-page.spec.mjs:587:            await page.waitForFunction(() => !document.documentElement.matches(":active-view-transition"), null, { timeout: 20_000 });
+origin/master:test/e2e/dock-page.spec.mjs:636:        await page.waitForFunction(() => !document.documentElement.matches(":active-view-transition"), null, { timeout: 20_000 });
+origin/master:test/e2e/dock-page.spec.mjs:690:                return el ? getComputedStyle(el).viewTransitionName : null;
+origin/master:test/e2e/dock-page.spec.mjs:693:                active: document.documentElement.matches(":active-view-transition"),
+origin/master:test/e2e/dock-page.spec.mjs:704:            const vt = document.startViewTransition(async () => {
+origin/master:test/e2e/dock-page.spec.mjs:716:            if (document.documentElement.matches(":active-view-transition")) return done(read());
+origin/master:test/e2e/page-swap.spec.mjs:76:        const group = parseFloat(getComputedStyle(root, `::view-transition-group(${name})`).width);
+origin/master:test/e2e/page-swap.spec.mjs:78:        return Number(getComputedStyle(root, `::view-transition-${which}(${name})`).opacity);
+origin/master:test/e2e/page-swap.spec.mjs:81:        const group = getComputedStyle(root, `::view-transition-group(${name})`);
+origin/master:test/e2e/page-swap.spec.mjs:83:        const old = getComputedStyle(root, `::view-transition-old(${name})`);
+origin/master:test/e2e/page-swap.spec.mjs:100:            const vt = root.matches(":active-view-transition");
+origin/master:test/e2e/page-swap.spec.mjs:106:                drawn: vt && document.getAnimations().some((a) => a.effect?.pseudoElement?.startsWith("::view-transition")),
+origin/master:test/e2e/page-swap.spec.mjs:162:        await page.waitForFunction(() => !document.documentElement.matches(":active-view-transition"), null, { timeout: 20_000 });
+origin/master:test/orchestration/view-transition.test.ts:4: * no `document.startViewTransition`, so this is exactly the off-platform surface
+origin/master:test/orchestration/view-transition.test.ts:28:    it("no startViewTransition + no shared pairs → backend 'immediate', mutate runs, handle settles", async () => {
+origin/master:test/orchestration/view-transition.test.ts:29:        expect((document as { startViewTransition?: unknown }).startViewTransition).toBeUndefined();
+origin/master:test/orchestration/view-transition.test.ts:116:    it("native path: a stubbed startViewTransition drives backend 'view-transition' and maps the promises", async () => {
+origin/master:test/orchestration/view-transition.test.ts:138:        (document as unknown as { startViewTransition: unknown }).startViewTransition = start;
+origin/master:test/orchestration/view-transition.test.ts:157:            delete (document as unknown as { startViewTransition?: unknown }).startViewTransition;
+origin/master:test/orchestration/view-transition.test.ts:173:        (document as unknown as { startViewTransition: unknown }).startViewTransition = start;
+origin/master:test/orchestration/view-transition.test.ts:182:            delete (document as unknown as { startViewTransition?: unknown }).startViewTransition;

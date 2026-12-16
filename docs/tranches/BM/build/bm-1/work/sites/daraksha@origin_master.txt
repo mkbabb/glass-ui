@@ -1,0 +1,57 @@
+origin/master:e2e/reader-tray.spec.ts:266:    await page.waitForFunction(() => !document.getAnimations().some((a) => /^::view-transition/.test((a.effect as KeyframeEffect | null)?.pseudoElement ?? "")));
+origin/master:e2e/smoke.spec.ts:138:// HELD on glass 11.0.1 (`useGlobalDark({ storageKey })`, O-223): at the bump one fresh key goes in
+origin/master:e2e/smoke.spec.ts:1163:    // The crossing is a View Transition: its clock is on the ::view-transition-* pseudo-elements, read as they start.
+origin/master:e2e/smoke.spec.ts:1167:        const start = Document.prototype.startViewTransition;
+origin/master:e2e/smoke.spec.ts:1169:        Document.prototype.startViewTransition = function (this: Document, arg?: never) {
+origin/master:e2e/smoke.spec.ts:1175:                rec.anims = document.getAnimations().filter((a) => (a.effect as KeyframeEffect | null)?.pseudoElement?.startsWith("::view-transition")).map((a) => ({ pe: (a.effect as KeyframeEffect).pseudoElement!, end: Number(a.effect!.getComputedTiming().endTime) }));
+origin/master:e2e/smoke.spec.ts:1195:        const leave = end(/::view-transition-old\(dk-page-out\)/);
+origin/master:e2e/smoke.spec.ts:1196:        const enter = end(/::view-transition-new\(dk-page-in\)/);
+origin/master:e2e/veil-cover.ts:18:            vt: typeof document.startViewTransition === "function",
+origin/master:e2e/veil-drape.spec.ts:239:                    const arriving = document.getAnimations().some((a) => (a.effect as KeyframeEffect | null)?.pseudoElement === "::view-transition-new(dk-page-in)");
+origin/master:e2e/veil-drape.spec.ts:241:                    const seen = html.matches(":active-view-transition") ? (arriving ? +getComputedStyle(html, "::view-transition-new(dk-page-in)").opacity : 0) : inPlace ? ink(inPlace, null) : 1;
+origin/master:e2e/veil-drape.spec.ts:250:                    const dx = arriving ? parseFloat(getComputedStyle(html, "::view-transition-new(dk-page-in)").translate) || 0 : 0;
+origin/master:e2e/veil-film.spec.ts:55:                    .filter((el) => getComputedStyle(el).viewTransitionName !== "none")
+origin/master:e2e/veil-film.spec.ts:56:                    .map((el) => [String((el.className as unknown as SVGAnimatedString)?.baseVal ?? el.className), getComputedStyle(el).viewTransitionName, !!el.closest("main")] as [string, string, boolean]);
+origin/master:src/App.vue:97:::view-transition-group(.site-dock) {
+origin/master:src/App.vue:106:::view-transition-old(.site-dock),
+origin/master:src/App.vue:107:::view-transition-new(.site-dock) {
+origin/master:src/App.vue:114:::view-transition-old(.site-dock) {
+origin/master:src/App.vue:118:::view-transition-new(.site-dock) {
+origin/master:src/embed/EmbedSlice.vue:10:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+origin/master:src/embed/EmbedSlice.vue:37:const { isDark } = useGlobalDark();
+origin/master:src/main.ts:6:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+origin/master:src/main.ts:16:    if (isClient) useGlobalDark({ initialValue: "dark" });
+origin/master:src/pages/ColourPage.vue:296:    view-transition-name: dk-ground-tint;
+origin/master:src/palette/HerGround.vue:38:    view-transition-name: dk-ground-field;
+origin/master:src/shell/SiteDock.vue:758:    view-transition-name: site-dock;
+origin/master:src/shell/ThemeControl.vue:13:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+origin/master:src/shell/ThemeControl.vue:19:const { isDark, toggleDark } = useGlobalDark();
+origin/master:src/shell/ThemeControl.vue:29:    toggleDark();
+origin/master:src/shell/pageTransition.ts:43:const pageEl = () => [...document.querySelectorAll<HTMLElement>("body main")].find((m) => m.style.getPropertyValue("view-transition-name") !== "dk-page-out") ?? null;
+origin/master:src/shell/pageTransition.ts:44:const name = (el: HTMLElement | null, n: string | null) => el && (n ? el.style.setProperty("view-transition-name", n) : el.style.removeProperty("view-transition-name"));
+origin/master:src/site.ts:28: *  glass 11.0.1 takes it on `useGlobalDark` too; at that bump it becomes a fresh key (O-223). */
+origin/master:src/styles.css:192:::view-transition-old(dk-page-out) {
+origin/master:src/styles.css:196:::view-transition-new(dk-page-in) {
+origin/master:src/styles.css:203:::view-transition-group(dk-ground-field),
+origin/master:src/styles.css:204:::view-transition-group(dk-ground-tint) {
+origin/master:src/styles.css:208:::view-transition-old(dk-ground-field),
+origin/master:src/styles.css:209:::view-transition-old(dk-ground-tint) {
+origin/master:src/styles.css:213:::view-transition-new(dk-ground-field),
+origin/master:src/styles.css:214:::view-transition-new(dk-ground-tint) {
+origin/master:src/veil/film/Layer.vue:21:import { startViewTransition, supportsViewTransitions } from "@mkbabb/glass-ui/motion-core";
+origin/master:src/veil/film/Layer.vue:544:    // REMOVE WHEN GLASS OFFERS A REDUCED CROSSING. Under reduced motion glass's startViewTransition runs the change at
+origin/master:src/veil/film/Layer.vue:547:    if (reduced()) await document.startViewTransition(change).finished.catch(() => {});
+origin/master:src/veil/film/Layer.vue:548:    else await startViewTransition(change).finished;
+origin/master:src/veil/film/film.css:12:    view-transition-name: film;
+origin/master:src/veil/film/film.css:36:    view-transition-name: none;
+origin/master:src/veil/film/film.css:41::root:active-view-transition-type(lateral)::view-transition-old(film) {
+origin/master:src/veil/film/film.css:44::root:active-view-transition-type(lateral)::view-transition-new(film) {
+origin/master:src/veil/film/film.css:49::root[data-veil-swap]::view-transition {
+origin/master:src/veil/film/film.css:55::root[data-veil-swap]::view-transition-group(*) {
+origin/master:src/veil/film/film.css:59::root[data-veil-swap]::view-transition-old(*) {
+origin/master:src/veil/film/film.css:62::root[data-veil-swap]::view-transition-new(*) {
+origin/master:src/veil/film/film.css:68::root[data-veil-swap="place"]::view-transition-image-pair(root) {
+origin/master:src/veil/film/film.css:71::root[data-veil-swap="place"]::view-transition-old(root) {
+origin/master:src/veil/film/film.css:76::root[data-veil-swap="place"]::view-transition-new(root) {
+origin/master:src/veil/film/film.css:86:        :root[data-veil-swap="place"]::view-transition-old(root) {
+origin/master:src/veil/film/film.css:89:        :root[data-veil-swap="place"]::view-transition-new(root) {

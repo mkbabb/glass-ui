@@ -1,0 +1,434 @@
+diff --git a/src/components/dark-mode-toggle/DarkModeToggle.vue b/src/components/dark-mode-toggle/DarkModeToggle.vue
+index c75f3b1..d33b573 100644
+--- a/src/components/dark-mode-toggle/DarkModeToggle.vue
++++ b/src/components/dark-mode-toggle/DarkModeToggle.vue
+@@ -1,7 +1,6 @@
+ <script setup lang="ts">
+-import { computed, mergeProps, ref, useAttrs, watchEffect } from "vue";
++import { computed, useAttrs, useId, watchEffect } from "vue";
+ import { useGlobalDark } from "../../composables/dark";
+-import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+ import { cn } from "../_shared/class-names";
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -10,7 +9,7 @@ export type DarkModeToggleSize = "sm" | "md" | "lg" | "control" | "dock";
+ 
+ export interface DarkModeToggleProps {
+     size?: DarkModeToggleSize;
+-    /** Suppress incidental page transitions during the theme flip. */
++    /** Keep the page's own transitions still while the theme crosses. */
+     disableTransitions?: boolean;
+ }
+ 
+@@ -19,12 +18,9 @@ const props = withDefaults(defineProps<DarkModeToggleProps>(), {
+     disableTransitions: false,
+ });
+ const attrs = useAttrs();
+-const button = ref<HTMLElement | null>(null);
+-const press = useLiquidPress({ el: button, squish: false });
++const night = `${useId().replace(/[^\w-]/g, "")}-night`;
+ const { isDark, toggleDark, setDisableTransitions } = useGlobalDark();
+ 
+-/* A wrapper's own pointer, key and blur handlers run first, then the press's: the two
+-   are chained, never one written over the other. */
+ const forwardedAttrs = computed(() => {
+     const { class: _class, type: _type, ...rest } = attrs;
+     return {
+@@ -40,24 +36,47 @@ watchEffect(() => setDisableTransitions(props.disableTransitions));
+ </script>
+ 
+ <template>
++    <!-- The glyph is the toggle's on-mark and its press's answer (`data-glyph-mark`): the
++         button holds no on fill and no press of its own. A tap runs three legs, the rays,
++         the night and the colour. -->
+     <button
+-        ref="button"
+         type="button"
+         :class="cn('dark-mode-toggle-button', attrs.class as string | undefined)"
+         :data-size="props.size"
+-        :data-press-armed="press.armed.value ? '' : undefined"
+-        :style="press.pressStyle.value"
+-        v-bind="mergeProps(forwardedAttrs, press.handlers)"
+-        @click="toggleDark"
++        data-glyph-mark
++        data-motion-count="3"
++        v-bind="forwardedAttrs"
++        @click="toggleDark()"
+     >
+-        <svg viewBox="0 0 472.39 472.39" aria-hidden="true">
+-            <g class="toggle-sun" data-allow-motion>
++        <!-- A sun: a disc and eight round rays. Going dark the rays draw in under the
++             disc and a night slides across inside the mask to carve the crescent. A
++             luminance mask cuts only under black, so the night is filled black. -->
++        <svg viewBox="0 0 24 24" aria-hidden="true" data-allow-motion>
++            <mask
++                :id="night"
++                maskUnits="userSpaceOnUse"
++                x="0"
++                y="0"
++                width="24"
++                height="24"
++            >
++                <rect width="24" height="24" fill="#fff" />
++                <circle
++                    class="toggle-night"
++                    data-allow-motion
++                    cx="15.5"
++                    cy="8.5"
++                    r="5.75"
++                    fill="#000"
++                />
++            </mask>
++            <g :mask="`url(#${night})`">
+                 <path
+-                    d="M403.21,167V69.18H305.38L236.2,0,167,69.18H69.18V167L0,236.2l69.18,69.18v97.83H167l69.18,69.18,69.18-69.18h97.83V305.38l69.18-69.18Zm-167,198.17a129,129,0,1,1,129-129A129,129,0,0,1,236.2,365.19Z"
++                    class="toggle-rays"
++                    data-allow-motion
++                    d="M20.5 12h2M18 18l1.4 1.4M12 20.5v2M6 18l-1.4 1.4M3.5 12h-2M6 6 4.6 4.6M12 3.5v-2M18 6l1.4-1.4"
+                 />
+-            </g>
+-            <g class="toggle-circle" data-allow-motion>
+-                <circle cx="236.2" cy="236.2" r="90" />
++                <circle cx="12" cy="12" r="6.5" />
+             </g>
+         </svg>
+     </button>
+diff --git a/src/components/dark-mode-toggle/README.md b/src/components/dark-mode-toggle/README.md
+index 1c5091d..712f901 100644
+--- a/src/components/dark-mode-toggle/README.md
++++ b/src/components/dark-mode-toggle/README.md
+@@ -7,5 +7,20 @@ One native pressed command for the shared application theme, exported from
+ <DarkModeToggle />
+ ```
+ 
+-The control owns no theme state. It reads and flips `useGlobalDark`, uses the shared
+-interruptible press response, and removes spatial motion under reduced motion.
++The control owns no theme state. It reads and turns `useGlobalDark`. Its name is
++"Dark mode" and `aria-pressed` states the theme.
++
++Its glyph is a sun of the palette's amber whose rays draw in under its disc as a night
++slides across to carve an indigo crescent. The rays, the night and the colour run on one
++200 ms clock. The glyph is the toggle's on-mark, so the button shows no on fill and no
++press: its plate answers hover and focus alone, growing from four fifths. Set
++`--toggle-tone` on an ancestor to draw both faces in one ink.
++
++The night carves the crescent through a mask whose id comes from Vue's `useId()`, which
++counts within one app. Where two Vue apps on one page each mount the toggle, give each app
++its own `app.config.idPrefix`; with the same ids, Chromium can draw the second app's
++crescent as a full disc.
++
++The page turns with it in one crossfade (`useGlobalDark`), and the glyph's motion shows
++through it. A site's own toggle whose glyph shows its state carries `data-glyph-mark`, so
++glass draws no second state mark on it under More Contrast or forced colours.
+diff --git a/src/components/dark-mode-toggle/dark-mode-toggle.css b/src/components/dark-mode-toggle/dark-mode-toggle.css
+index d6daef8..85c2740 100644
+--- a/src/components/dark-mode-toggle/dark-mode-toggle.css
++++ b/src/components/dark-mode-toggle/dark-mode-toggle.css
+@@ -2,6 +2,8 @@
+     .dark-mode-toggle-button {
+         --dark-mode-toggle-size: 2.25rem;
+         --dark-mode-toggle-padding: 0.375rem;
++        position: relative;
++        isolation: isolate;
+         appearance: none;
+         display: inline-grid;
+         place-items: center;
+@@ -13,36 +15,105 @@
+         border-radius: var(--radius-circle);
+         color: var(--foreground);
+         background: transparent;
+-        opacity: 0.8;
+         cursor: pointer;
+         /* The ring at rest (`.focus-ring`). */
+         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+         outline-offset: 2px;
++        transition: outline-color var(--duration-instant) var(--ease-standard);
++    }
++
++    /* The plate: one fill behind the glyph that answers hover and focus, fading in as it
++       grows from four fifths. The glyph marks the state, so the plate holds none. */
++    .dark-mode-toggle-button::before {
++        content: "";
++        position: absolute;
++        inset: 0;
++        z-index: -1;
++        border-radius: inherit;
++        background: var(--surface-tint-10);
++        opacity: 0;
++        scale: 0.8;
++        pointer-events: none;
+         transition:
+-            opacity var(--duration-fast) var(--ease-standard),
+-            background-color var(--duration-fast) var(--ease-standard),
+-            box-shadow var(--duration-fast) var(--ease-standard),
+-            outline-color var(--duration-instant) var(--ease-standard);
++            opacity var(--duration-control) var(--ease-standard),
++            scale var(--duration-fast) var(--ease-out);
+     }
+ 
+     @media (hover: hover) {
+-        .dark-mode-toggle-button:hover {
+-            background: var(--surface-tint-10);
++        .dark-mode-toggle-button:hover::before {
+             opacity: 1;
++            scale: 1;
+         }
+     }
+ 
+     .dark-mode-toggle-button:focus-visible {
+         outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
++    }
++
++    .dark-mode-toggle-button:focus-visible::before {
+         opacity: 1;
++        scale: 1;
+     }
+ 
++    /* The glyph's colour: a warm sun and a cool night, each the palette's section colour
++       for its theme. `--toggle-tone` on an ancestor draws both in one ink. It turns on the
++       glyph's clock and trails the shapes: the shapes leave rest on `--ease-out`, the
++       colour later on `--ease-standard`, and both land at 200 ms. The `svg` carries
++       `data-allow-motion`, so the colour still turns when a page keeps its own
++       transitions still. */
+     .dark-mode-toggle-button > svg {
+         display: block;
+         width: 100%;
+         height: 100%;
+         fill: currentColor;
++        color: var(--toggle-tone, var(--section-color-5));
++        transition: color var(--duration-fast) var(--ease-standard);
++    }
++
++    :where(.dark) .dark-mode-toggle-button > svg {
++        color: var(--toggle-tone, var(--section-color-2));
++    }
++
++    /* Under forced colours the glyph takes the button's system ink: an `svg` that sets
++       its own colour keeps it there, and the palette's colours need not stand off the
++       system's ground. The mask keeps its own white and black, so the night still carves. */
++    @media (forced-colors: active) {
++        .dark-mode-toggle-button > svg {
++            color: inherit;
++        }
++    }
++
++    .dark-mode-toggle-button mask {
++        forced-color-adjust: none;
++    }
++
++    .dark-mode-toggle-button .toggle-rays {
++        fill: none;
++        stroke: currentColor;
++        stroke-width: 2;
++        stroke-linecap: round;
++    }
++
++    .dark-mode-toggle-button .toggle-rays,
++    .dark-mode-toggle-button .toggle-night {
++        transform-box: view-box;
++        transform-origin: 12px 12px;
++        transition:
++            scale var(--duration-fast) var(--ease-out),
++            translate var(--duration-fast) var(--ease-out);
++    }
++
++    .dark-mode-toggle-button .toggle-night {
++        translate: 9px -9px;
++    }
++
++    :where(.dark) .dark-mode-toggle-button .toggle-rays {
++        scale: 0.5;
++    }
++
++    :where(.dark) .dark-mode-toggle-button .toggle-night {
++        translate: 0 0;
+     }
+ 
+     .dark-mode-toggle-button[data-size="sm"] {
+@@ -90,28 +161,17 @@
+         }
+     }
+ 
+-    .toggle-sun,
+-    .toggle-circle {
+-        transform-origin: center;
+-        transition-property: transform;
+-        transition-duration: var(--spring-dock-duration);
+-        transition-timing-function: var(--spring-dock);
+-    }
+-
+-    :where(.dark) .dark-mode-toggle-button .toggle-sun {
+-        transform: rotate(0.5turn);
+-    }
+-
+-    :where(.dark) .dark-mode-toggle-button .toggle-circle {
+-        transform: translateX(-15%);
+-    }
+-}
+-
+-@layer components {
++    /* Under Reduce Motion the plate fades where it stands, and the glyph's rays and night
++       land at once: its change rides the page's crossfade (view-transition.css). Stated
++       here, since a reduced clock may still run a transition. */
+     @media (prefers-reduced-motion: reduce) {
+-        .dark-mode-toggle-button,
+-        .dark-mode-toggle-button .toggle-sun,
+-        .dark-mode-toggle-button .toggle-circle {
++        .dark-mode-toggle-button::before {
++            scale: 1;
++            transition: opacity var(--duration-control) var(--ease-standard) !important;
++        }
++
++        .dark-mode-toggle-button .toggle-rays,
++        .dark-mode-toggle-button .toggle-night {
+             transition: none;
+         }
+     }
+diff --git a/tests-visual/atlas-flip.spec.ts b/tests-visual/atlas-flip.spec.ts
+index e1c7b3e..2aa5d06 100644
+--- a/tests-visual/atlas-flip.spec.ts
++++ b/tests-visual/atlas-flip.spec.ts
+@@ -7,18 +7,18 @@
+ // storm) is the binding truth, never the source diff alone.
+ //
+ // THE BINDING ARMS (the W3 readback). We read the REAL `<DarkModeToggle>` mounted on
+-// the `/display/atoms` story (its scoped `.toggle-sun[data-v-…]` rule +
++// the `/display/atoms` story (its scoped `.toggle-rays[data-v-…]` rule +
+ // the `data-allow-motion` carve attribute are the SHIPPED bytes — a hand-mounted
+ // node could not match the scope-hashed selector). The flip window is reproduced by
+ // the exact DOM sequence `toggleDark({disableTransitions})` runs (`.no-transition` +
+ // `.dark` on `<html>`), so the cascade we read is the genuine one:
+-//   (a) THE ICON MORPH RUNS — in the suppression window the real `.toggle-sun`
+-//       resolves its authored non-zero transition-duration (~750ms — the half-turn
+-//       spring is ALIVE, the "dark mode does not animate the icon" defect GONE).
++//   (a) THE ICON MORPH RUNS — in the suppression window the real `.toggle-rays`
++//       resolves its authored non-zero transition-duration (200ms — the rays'
++//       draw is ALIVE, the "dark mode does not animate the icon" defect GONE).
+ //   (b) THE SIBLING STORM IS DEAD — a sibling `.glass-card` carrying a plain
+ //       (data-allow-motion-FREE) transition resolves `0s` in the SAME window.
+ //   (c) THE PRM ABSOLUTE SNAP — under prefers-reduced-motion the carve is OVERRIDDEN
+-//       and the `.toggle-sun` snaps to a near-zero duration (accessibility absolute).
++//       and the `.toggle-rays` snaps to a near-zero duration (accessibility absolute).
+ //
+ // At ≥2 viewports. Fail-CLOSED: an icon morph 0s during the flip (gagged) OR a
+ // sibling NON-zero (storm leaked) reds.
+@@ -43,7 +43,7 @@ function toMs(raw: string): number {
+     return raw.includes("ms") ? Number(m[1]) : Number(m[1]) * 1000;
+ }
+ 
+-// Read the REAL toggle's `.toggle-sun` transition-duration in the genuine flip
++// Read the REAL toggle's `.toggle-rays` transition-duration in the genuine flip
+ // window, + a sibling glass card's. Returns the raw values for the assert + capture.
+ async function readFlipWindow(page: Page): Promise<{
+     iconMs: number;
+@@ -56,7 +56,7 @@ async function readFlipWindow(page: Page): Promise<{
+         document.documentElement.classList.remove("dark", "no-transition");
+ 
+         // The REAL component's glyph (scope-hashed selector + the shipped carve).
+-        const sun = document.querySelector(".dark-mode-toggle-button .toggle-sun") as
++        const sun = document.querySelector(".dark-mode-toggle-button .toggle-rays") as
+             | HTMLElement
+             | null;
+ 
+@@ -114,11 +114,11 @@ for (const vp of VIEWPORTS) {
+ 
+         const r = await readFlipWindow(page);
+ 
+-        expect(r.foundReal, "a real <DarkModeToggle> .toggle-sun is on the page").toBe(true);
++        expect(r.foundReal, "a real <DarkModeToggle> .toggle-rays is on the page").toBe(true);
+         expect(r.noTransitionUp, "the .no-transition suppression window is up").toBe(true);
+         expect(r.darkUp, ".dark landed in the window").toBe(true);
+ 
+-        // (a) THE ICON MORPH RUNS — non-zero, the authored ~750ms spring survives.
++        // (a) THE ICON MORPH RUNS — non-zero, the authored 200ms draw survives.
+         expect(
+             r.iconMs,
+             `the toggle icon morph is ALIVE during the flip (got ${r.iconMs}ms — the carve keeps it; the gag is gone)`,
+@@ -146,10 +146,10 @@ for (const vp of VIEWPORTS) {
+ 
+ // (c) THE PRM ABSOLUTE SNAP — under reduced motion the carve is OVERRIDDEN. The
+ // `@media (prefers-reduced-motion: reduce)` [data-allow-motion] override is an
+-// `!important` rule that beats even the scoped `.toggle-sun[data-v-…]`, so the icon
++// `!important` rule that beats even the scoped `.toggle-rays[data-v-…]`, so the icon
+ // snaps despite the carve. CONFIRMED PAINTED in a fresh reduced-motion context
+ // (a standalone `browser.newContext({reducedMotion:"reduce"})` reads the real
+-// `.toggle-sun` at `1e-05s` — the snap). The π here reads the LIVE rule from the
++// `.toggle-rays` at `1e-05s` — the snap). The π here reads the LIVE rule from the
+ // page's own stylesheets — Chromium-headless does NOT re-resolve already-parsed
+ // `@media` blocks for `getComputedStyle` after a post-load preference flip (the WebGL
+ // project pins no-preference), so a runtime computed-style read is unreliable; the
+diff --git a/tests/components/dark-mode-toggle.contract.test.ts b/tests/components/dark-mode-toggle.contract.test.ts
+index 034ee82..bae8cd8 100644
+--- a/tests/components/dark-mode-toggle.contract.test.ts
++++ b/tests/components/dark-mode-toggle.contract.test.ts
+@@ -37,12 +37,15 @@ describe("DarkModeToggle", () => {
+         wrapper.unmount();
+     });
+ 
+-    it("uses the shared cancellable press response without a second command path", async () => {
++    it("marks its state with its glyph alone and runs three legs on a tap", async () => {
+         const wrapper = mount(DarkModeToggle);
+         const button = wrapper.get("button");
+ 
+-        await nextTick();
+-        expect(button.attributes("data-press-armed")).toBe("");
++        expect(button.attributes("data-glyph-mark")).toBe("");
++        expect(button.attributes("data-motion-count")).toBe("3");
++        expect(button.attributes("data-press-armed")).toBeUndefined();
++        expect(button.attributes("style")).toBeUndefined();
++        expect(button.get("svg").attributes("data-allow-motion")).toBe("");
+ 
+         await button.trigger("pointerdown", { button: 0, pointerType: "touch" });
+         await button.trigger("pointercancel");
+@@ -51,37 +54,29 @@ describe("DarkModeToggle", () => {
+         wrapper.unmount();
+     });
+ 
+-    it("runs a wrapper's own pointer, key and blur handlers beside the press", async () => {
++    it("gives each toggle on a page its own night mask", () => {
++        const page = mount({ components: { DarkModeToggle }, template: "<div><DarkModeToggle /><DarkModeToggle /></div>" });
++        const masks = page.findAll("mask").map((m) => m.attributes("id"));
++        expect(new Set(masks).size).toBe(2);
++        expect(page.findAll("g").map((g) => g.attributes("mask"))).toEqual(masks.map((id) => `url(#${id})`));
++        page.unmount();
++    });
++
++    it("runs a wrapper's own handlers beside its click", async () => {
+         const calls: string[] = [];
+-        const names = [
+-            "onPointerdown",
+-            "onPointerup",
+-            "onPointercancel",
+-            "onPointerleave",
+-            "onPointerenter",
+-            "onKeydown",
+-            "onKeyup",
+-            "onBlur",
+-        ] as const;
++        const names = ["onPointerdown", "onPointerup", "onKeydown", "onBlur", "onClick"] as const;
+         const attrs = Object.fromEntries(names.map((n) => [n, () => calls.push(n)]));
+         const wrapper = mount(DarkModeToggle, { attrs, attachTo: document.body });
+         const button = wrapper.get("button");
+-        await nextTick();
+ 
+-        await button.trigger("pointerenter", { buttons: 0 });
+         await button.trigger("pointerdown", { button: 0, pointerType: "mouse" });
+-        // The press still answers: its drive climbs while the button is down.
+-        await new Promise((r) => setTimeout(r, 80));
+-        const drive = Number(/--press-t:\s*([\d.]+)/.exec(button.attributes("style") ?? "")?.[1]);
+-        expect(drive).toBeGreaterThan(0);
+         await button.trigger("pointerup");
+-        await button.trigger("pointercancel");
+-        await button.trigger("pointerleave");
+         await button.trigger("keydown", { key: "Enter" });
+-        await button.trigger("keyup", { key: "Enter" });
+         await button.trigger("blur");
++        await button.trigger("click");
+ 
+-        expect(calls).toEqual([...names.slice(4, 5), ...names.slice(0, 4), ...names.slice(5)]);
++        expect(calls).toEqual([...names]);
++        expect(dark.isDark.value).toBe(true);
+         wrapper.unmount();
+     });
+ });

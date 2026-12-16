@@ -1,0 +1,247 @@
+{
+ "side": "cure",
+ "eng": "chromium",
+ "turn, back at 80 ms, the site's transition at 110 ms": {
+  "want": "light",
+  "dark": true,
+  "isDark": true,
+  "mark": null,
+  "noTransition": false,
+  "vt": false
+ },
+ "two turns in one task": {
+  "want": "light",
+  "dark": false,
+  "isDark": false,
+  "mark": null,
+  "noTransition": false,
+  "vt": false
+ },
+ "two turns in one task, two elements of one name (the engine skips)": {
+  "want": "light",
+  "dark": true,
+  "isDark": true,
+  "mark": null,
+  "noTransition": false,
+  "vt": false
+ },
+ "a third turn as the old theme is written back": {
+  "want": "dark",
+  "at": {
+   "vt": true,
+   "darkAtOnce": true
+  },
+  "dark": true,
+  "isDark": true,
+  "mark": "view",
+  "noTransition": false,
+  "vt": false
+ },
+ "a third turn, swept 180 to 225 ms": {
+  "lost": [],
+  "stuckMark": []
+ },
+ "the toggle inside the site's update, as shipped": {
+  "transitionsStarted": 1,
+  "siteTransition": "ran",
+  "siteLasted": 322
+ },
+ "the toggle inside the site's update, no :active-view-transition": {
+  "transitionsStarted": 2,
+  "siteTransition": "Transition was skipped",
+  "siteLasted": 11
+ },
+ "a turn while a site's transition animates": {
+  "before": [
+   251,
+   251,
+   248
+  ],
+  "twoFramesAfter": [
+   83,
+   82,
+   80
+  ],
+  "later": [
+   83,
+   82,
+   80
+  ]
+ },
+ "a named element through the turn, no-preference": {
+  "before": [
+   [
+    28,
+    25,
+    23
+   ],
+   [
+    251,
+    250,
+    248
+   ]
+  ],
+  "at": {
+   "0": [
+    [
+     28,
+     25,
+     23
+    ],
+    [
+     251,
+     250,
+     248
+    ]
+   ],
+   "60": [
+    [
+     104,
+     101,
+     98
+    ],
+    [
+     162,
+     162,
+     160
+    ]
+   ],
+   "100": [
+    [
+     186,
+     184,
+     180
+    ],
+    [
+     64,
+     64,
+     62
+    ]
+   ],
+   "140": [
+    [
+     220,
+     217,
+     213
+    ],
+    [
+     25,
+     24,
+     23
+    ]
+   ],
+   "190": [
+    [
+     232,
+     229,
+     225
+    ],
+    [
+     11,
+     10,
+     9
+    ]
+   ]
+  },
+  "after": [
+   [
+    233,
+    230,
+    226
+   ],
+   [
+    11,
+    10,
+    9
+   ]
+  ]
+ },
+ "a named element through the turn, reduce": {
+  "before": [
+   [
+    28,
+    25,
+    23
+   ],
+   [
+    251,
+    250,
+    248
+   ]
+  ],
+  "at": {
+   "0": [
+    [
+     28,
+     25,
+     23
+    ],
+    [
+     251,
+     250,
+     248
+    ]
+   ],
+   "60": [
+    [
+     154,
+     151,
+     147
+    ],
+    [
+     103,
+     102,
+     101
+    ]
+   ],
+   "100": [
+    [
+     216,
+     213,
+     209
+    ],
+    [
+     30,
+     29,
+     27
+    ]
+   ],
+   "140": [
+    [
+     232,
+     229,
+     225
+    ],
+    [
+     11,
+     10,
+     9
+    ]
+   ],
+   "190": [
+    [
+     232,
+     229,
+     225
+    ],
+    [
+     11,
+     10,
+     9
+    ]
+   ]
+  },
+  "after": [
+   [
+    233,
+    230,
+    226
+   ],
+   [
+    11,
+    10,
+    9
+   ]
+  ]
+ }
+}

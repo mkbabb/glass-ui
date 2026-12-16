@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/trees/c2
+
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > drag off a button onto another
+READ chromium drag off a button onto another: [{"rest":"da:down","turn":"da:down db:click*","met":true,"crossed":true,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > drag off a button onto another 2131ms
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > drag off a button onto a link
+READ chromium drag off a button onto a link: [{"rest":"none","turn":"#landed","met":true,"crossed":true,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > drag off a button onto a link 2149ms
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a button in a shadow root
+READ chromium a button in a shadow root: [{"rest":"sh:down sh:click","turn":"","met":true,"crossed":true,"dark":true}]
+
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a button in an iframe
+READ chromium a button in an iframe: [{"rest":"down click","turn":"","met":true,"crossed":true,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a button in a shadow root 2068ms
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a right press on a target with its own menu
+READ chromium a right press on a target with its own menu: [{"rest":"cx:menu","turn":"","met":true,"crossed":true,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a button in an iframe 2058ms
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > a right press on a target with its own menu 2040ms
+stdout | tests/components/dark-mode-toggle/critic-r3.browser.test.ts > glass's Slider dragged 120 px
+READ chromium glass's Slider dragged 120 px: [{"rest":60,"turn":60,"met":true,"crossed":true,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/critic-r3.browser.test.ts > glass's Slider dragged 120 px 2671ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  03:25:16
+   Duration  14.25s (transform 27ms, setup 43ms, import 226ms, tests 13.63s, environment 224ms)
+

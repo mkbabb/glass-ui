@@ -1,0 +1,81 @@
+{
+ "engine": "chromium",
+ "label": "cure",
+ "cases": {
+  "x1 pd gap=20 busy click key": {
+   "dark": true,
+   "pd": 1,
+   "clicks": 1,
+   "focused": "pd",
+   "focusVisible": false,
+   "field": "",
+   "caret": 0,
+   "met": true,
+   "ev": [
+    "mousedown HTML",
+    "pointerdown given pd",
+    "mousedown given pd",
+    "focusin pd",
+    "pointerup pd",
+    "mouseup pd",
+    "click HTML",
+    "click given pd"
+   ]
+  },
+  "x1 field gap=20 busy click key": {
+   "dark": true,
+   "pd": 0,
+   "clicks": 0,
+   "focused": "field",
+   "focusVisible": true,
+   "field": "ab",
+   "caret": 2,
+   "met": false,
+   "ev": [
+    "mousedown field",
+    "focusin field",
+    "pointerup field",
+    "mouseup field",
+    "click field"
+   ]
+  },
+  "x1 field gap=20 busy click filled": {
+   "dark": true,
+   "pd": 0,
+   "clicks": 0,
+   "focused": "field",
+   "focusVisible": true,
+   "field": "aaaaab bbbb cccc dddd",
+   "caret": 6,
+   "met": true,
+   "ev": [
+    "pointerup circle",
+    "mouseup circle",
+    "click circle",
+    "pointerdown HTML",
+    "mousedown HTML",
+    "pointerup HTML",
+    "mouseup HTML",
+    "click HTML",
+    "pointerdown given field",
+    "mousedown given field",
+    "focusin field",
+    "pointerup given field",
+    "mouseup given field",
+    "click given field"
+   ]
+  }
+ },
+ "caretAt": {
+  "position": [
+   "INPUT",
+   "field",
+   4
+  ],
+  "range": [
+   "BODY",
+   "",
+   2
+  ]
+ }
+}

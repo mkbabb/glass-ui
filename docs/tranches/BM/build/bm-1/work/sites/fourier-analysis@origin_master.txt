@@ -1,0 +1,79 @@
+origin/master:docs/audits/runs/2026-06-16-M-deep-audit/findings-index.txt:73:  [low     ] A5-10 glass-ui 4.0 additive gains not yet adopted: HandMark, SegmentedTabs underline, onFlipSettled, useTextHighlight  (wave:J or M (post-bump adoption, not blocking) DEFERRED)
+origin/master:docs/audits/runs/2026-06-16-M-deep-audit/findings-index.txt:84:  [critical] CHR-06 e2e CI red on pre-existing glass-dock-1 duplicate view-transition-name — suite red since before J  (wave:M.W-bump (unblocks e2e) CHRONIC)
+origin/master:docs/audits/runs/2026-06-16-M-deep-audit/findings-index.txt:287:VERDICT: The math motif is half-built and unevenly applied: it is strong where it is content (KaTeX Σ equation card, the canvas epicycle render, the script-ℱ logo, NotationPills sin/eⁱ/Ae glyphs, the basis-icon set, the genuinely elegant DarkModeToggle that morphs a sun↔moon as a live Fourier epicycle path) but completely absent from the chrome that frames the app — empty states, loading spinners, dividers, section markers, and page-level ambient surface. The single largest gap is architectural, not cosmetic: five per-page Fourier-path assets (equation/gallery/morph/paper/visualize.json, ~270KB each) were pre-computed and shipped but wired into ZERO consumers, while the exact rendering machinery to display them (svg-fourier.ts + FourierMorphSvg + useFourierMorph) already ships and is proven by the toggle. Eight near-identical generic CSS border-spin spinners stand in where a partial-sum-convergence or epicycle-trace loader would be both signature and thematically literal. The remedy is a single M wave that builds one decorative epicycle/lattice chrome primitive, consumes the orphaned assets as per-route ambient signatures, and replaces the duplicated spinner — all WITHIN PROPORTION (one watermark per surface, PRM-gated, INP-safe), turning math from decoration-in-the-content into the app's quiet signature.
+origin/master:docs/audits/runs/2026-06-16-M-deep-audit/findings-index.txt:331:VERDICT: fourier's ^3.1.0 pin is two majors behind the shipped 4.0.0 (glass-ui), two majors behind 4.2.0 (keyframes), and two minors behind 0.12.0 (value.js). The RUN-BOARD's E1 gate ("glass-ui 3.2.0 on npm blocked") was cleared long ago — the real blocker is now a ^4.0.0 bump. Nine concrete 4.0.0 idioms have ZERO fourier adoption sites: Configurator asideSide left-flip, useTextHighlight (replaces v-html highlight injection in search), useId (two dock VT e2e breakages root-caused here), inert a11y on collapsed subtrees, useCanvas2D substrate (replaces the hand-rolled useCanvasSetup + ResizeObserver), the glass-top-layer @starting-style native popover grammar, startViewTransition from /motion-core (router calls document.startViewTransition raw), UnderlineTabs→SegmentedTabs variant="underline" rename (UnderlineTabs no longer exported), and MetricBadge :amount → :value (BA breaking rename across 11 call sites).
+origin/master:docs/audits/runs/2026-06-16-M-deep-audit/findings-index.txt:336:  [critical] D1-04 useId() not used for VT name uniqueness — two dock view-transition-name collisions break e2e  (wave:K.W4 CHRONIC)
+origin/master:docs/audits/runs/2026-06-16-M-deep-audit/findings-index.txt:341:  [medium  ] D1-09 startViewTransition called raw on document — should use glass-ui /motion-core substrate  (wave:M.W1)
+origin/master:docs/audits/runs/2026-06-16-M-deep-audit/findings-index.txt:464:  [medium  ] E4-F4 DarkModeToggle lerpColor uses raw sRGB channel arithmetic — perceptual mudding on warm-to-cool transition  (wave:M.W2 (colour system transposition))
+origin/master:web/e2e/contrast-pairs.ts:173:    // ── fr-DarkModeToggle DMT M-2, moved out of the awaiting-owner roster ──
+origin/master:web/e2e/f-w14-uia.spec.ts:865:        const toggle = page.locator(".dark-mode-toggle").first();
+origin/master:web/e2e/f-w14u-misc.spec.ts:67:/** Count `startViewTransition` calls and the transitions that were aborted before they finished. */
+origin/master:web/e2e/f-w14u-misc.spec.ts:72:        const start = document.startViewTransition?.bind(document);
+origin/master:web/e2e/f-w14u-misc.spec.ts:74:        document.startViewTransition = ((arg: unknown) => {
+origin/master:web/e2e/f-w14u-misc.spec.ts:82:        }) as typeof document.startViewTransition;
+origin/master:web/e2e/first-picture.spec.ts:304:                const start = document.startViewTransition?.bind(document);
+origin/master:web/e2e/first-picture.spec.ts:307:                document.startViewTransition = ((arg: unknown) => {
+origin/master:web/e2e/first-picture.spec.ts:310:                }) as typeof document.startViewTransition;
+origin/master:web/e2e/o41-shell-context.spec.ts:82:        expect(await header.evaluate((h) => getComputedStyle(h).viewTransitionName)).toBe("app-header");
+origin/master:web/e2e/o41-shell-context.spec.ts:95:                    if (pseudo.startsWith("::view-transition")) seen.transition = true;
+origin/master:web/e2e/o41-shell-context.spec.ts:118:                const vt = document.startViewTransition({ update: () => {}, types });
+origin/master:web/e2e/o41-shell-context.spec.ts:122:                    oldDisplay: getComputedStyle(html, "::view-transition-old(app-header)").display,
+origin/master:web/e2e/o41-shell-context.spec.ts:135:            expect.arrayContaining(["::view-transition-new(app-header)", "::view-transition-old(app-header)"]),
+origin/master:web/e2e/od19-p3-shell-motion-loading.spec.ts:39:    /** The `::view-transition-new(root)` animations at `ready`. */
+origin/master:web/e2e/od19-p3-shell-motion-loading.spec.ts:50: * `route`, it was not skipped, `::view-transition-new(root)` fades in from
+origin/master:web/e2e/od19-p3-shell-motion-loading.spec.ts:58:    const start = Document.prototype.startViewTransition;
+origin/master:web/e2e/od19-p3-shell-motion-loading.spec.ts:60:    Document.prototype.startViewTransition = function (this: Document, arg?: unknown) {
+origin/master:web/e2e/od19-p3-shell-motion-loading.spec.ts:74:                    .filter((a) => (a.effect as KeyframeEffect | null)?.pseudoElement === "::view-transition-new(root)")
+origin/master:web/e2e/od19-p3-shell-motion-loading.spec.ts:115:                        .find((x) => (x.effect as KeyframeEffect | null)?.pseudoElement === "::view-transition-new(root)" && x.playState === "running");
+origin/master:web/e2e/od19-p3-shell-motion-loading.spec.ts:118:                        const cs = parseFloat(getComputedStyle(document.documentElement, "::view-transition-new(root)").opacity);
+origin/master:web/e2e/paper-performance.spec.ts:345:        // X·F F.W9 `.b` — `G-F9-12`'s spec-side residue (`fr-DarkModeToggle`
+origin/master:web/e2e/shell-header.spec.ts:18: * `F-W9.md` §4a-12 carries the rider *"the DarkModeToggle a11y label change
+origin/master:web/e2e/shell-header.spec.ts:19: * lands in the SAME commit as the spec locator update"*, and `fr-DarkModeToggle`
+origin/master:web/e2e/shell-header.spec.ts:21: * half"*). The cure has landed: `DarkModeToggle.vue` now reads
+origin/master:web/e2e/shell-header.spec.ts:136:        // drag. `fr-DarkModeToggle K-1` / N-2's rider.
+origin/master:web/src/App.vue:6:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+origin/master:web/src/App.vue:32: * ⊘ WHY THE SEED IS HERE AND EXPLICIT. `useGlobalDark`'s `initialValue` is
+origin/master:web/src/App.vue:35: * — before every descendant's, so before `DarkModeToggle.vue`'s bare
+origin/master:web/src/App.vue:36: * `useGlobalDark()` — which is what stops a component becoming the seeder by
+origin/master:web/src/App.vue:42: * ⊘ WHY `onFlipSettled` AND NOT `installDarkModeSync`. Both live on the same
+origin/master:web/src/App.vue:44: * catches. They differ in exactly the respect `L-6` names: `installDarkModeSync`
+origin/master:web/src/App.vue:45: * returns `void`, `onFlipSettled` returns its own unsubscribe — and a composable
+origin/master:web/src/App.vue:65:const stopVizColorSync = useGlobalDark({ initialValue: "auto" }).onFlipSettled(() => {
+origin/master:web/src/components/layout/AppDock.vue:12: * `DockTrigger`; the dark-mode control wears `DockControl` (`DarkModeToggle.vue`).
+origin/master:web/src/components/layout/AppDock.vue:42:import DarkModeToggle from "./DarkModeToggle.vue";
+origin/master:web/src/components/layout/AppDock.vue:761:            <DarkModeToggle class="dark-mode-toggle" />
+origin/master:web/src/components/layout/AppDock.vue:917:    view-transition-name: app-header;
+origin/master:web/src/components/layout/AppDock.vue:1044:html:active-view-transition-type(route)::view-transition-group(app-header) {
+origin/master:web/src/components/layout/AppDock.vue:1047:html:active-view-transition-type(route)::view-transition-old(app-header) {
+origin/master:web/src/components/layout/AppDock.vue:1050:html:active-view-transition-type(route)::view-transition-new(app-header) {
+origin/master:web/src/components/layout/AppDock.vue:1053:@supports not selector(:active-view-transition-type(route)) {
+origin/master:web/src/components/layout/AppDock.vue:1054:    ::view-transition-group(app-header) {
+origin/master:web/src/components/layout/AppDock.vue:1057:    ::view-transition-old(app-header) {
+origin/master:web/src/components/layout/AppDock.vue:1060:    ::view-transition-new(app-header) {
+origin/master:web/src/components/layout/DarkModeToggle.vue:27:         its content. Glass's own DarkModeToggle still has no glyph seam (the
+origin/master:web/src/components/layout/DarkModeToggle.vue:54: * X.F.W3 `.e` / `fr-AppHeader FR-AH-1`'s F.W3 rider (⊕ `fr-DarkModeToggle I-2`
+origin/master:web/src/components/layout/DarkModeToggle.vue:59: * against 4.0.0's `./controls`, `SR-2` moved the target to `./dark-mode-toggle`
+origin/master:web/src/components/layout/DarkModeToggle.vue:64: * `cat node_modules/@mkbabb/glass-ui/dist/components/dark-mode-toggle/DarkModeToggle.vue.d.ts`:
+origin/master:web/src/components/layout/DarkModeToggle.vue:66: * "dock") and `disableTransitions`. That is the WHOLE surface — no slot, no
+origin/master:web/src/components/layout/DarkModeToggle.vue:72: *    `useGlobalDark()` since F.W4 and reads the shared singleton's `isDark`
+origin/master:web/src/components/layout/DarkModeToggle.vue:73: *    and `toggleDark` — it never duplicated the controller, which is the half
+origin/master:web/src/components/layout/DarkModeToggle.vue:95:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+origin/master:web/src/components/layout/DarkModeToggle.vue:106:const { isDark, toggleDark } = useGlobalDark();
+origin/master:web/src/components/layout/DarkModeToggle.vue:218: * `useGlobalDark()` is a global singleton with more than one live writer — the
+origin/master:web/src/components/layout/DarkModeToggle.vue:245:    toggleDark();
+origin/master:web/src/components/layout/DarkModeToggle.vue:261:        console.error("[DarkModeToggle] morph engine unavailable; snapped to the destination shape", err);
+origin/master:web/src/components/morph/FourierMorphDemo.vue:217:        /* FMD-9's consumer half — see DarkModeToggle for the reasoning. The
+origin/master:web/src/components/visualization/RestDrawing.vue:38:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+origin/master:web/src/components/visualization/RestDrawing.vue:79:const { isDark } = useGlobalDark();
+origin/master:web/src/components/visualization/VisualizationView.vue:897:   `view-transition.css` cascade additionally zeroes `::view-transition-*`
+origin/master:web/src/components/visualization/VisualizationView.vue:901:    @supports (view-transition-name: --x) {
+origin/master:web/src/components/visualization/VisualizationView.vue:903:            view-transition-name: viz-canvas-stage;
+origin/master:web/src/components/visualization/composables/useImageOverlay.ts:2:import { useGlobalDark } from "@mkbabb/glass-ui/dark";
+origin/master:web/src/components/visualization/composables/useImageOverlay.ts:174:    const { isDark } = useGlobalDark();
+origin/master:web/src/composables/useFourierMorph.ts:28: * `main.ts → App → AppDock (né AppHeader; X.F.W11.c) → DarkModeToggle → useFourierMorph → @/lib/easings
+origin/master:web/src/composables/useFourierMorph.ts:253:         * `DarkModeToggle` among *"10 components [that] do honour it"*. It did
+origin/master:web/src/lib/colors.ts:200: * `.dark` class flips are observed by the app root (`onFlipSettled`). Since
+origin/master:web/src/lib/sun-moon-shapes.ts:6: * by `DarkModeToggle` (mounted on every route), they were 375 kB of the 520 kB
+origin/master:web/src/router/index.ts:20:// This supersedes I.ε's local `document.startViewTransition` bracket (the
+origin/master:web/src/style.css:608:   re-pointed X.F.W12 `.a`, 2026-09-22, R-e-2) — and `DarkModeToggle.vue`. The remaining three are named, not written, because
+origin/master:web/vite.config.ts:117:                    // persistent header reaches it through DarkModeToggle →

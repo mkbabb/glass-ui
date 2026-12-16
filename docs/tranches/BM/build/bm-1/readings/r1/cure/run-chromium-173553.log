@@ -1,0 +1,313 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/trees/t
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts (60 tests | 21 failed) 102409ms
+       × a tap turns the page in one crossfade, at 1440 px, disableTransitions false 2463ms
+       × a tap turns the page in one crossfade, at 390 px, disableTransitions false 2024ms
+       × a tap turns the page in one crossfade, at 1440 px, disableTransitions true 2236ms
+       × a tap turns the page in one crossfade, at 390 px, disableTransitions true 1948ms
+       × a system scheme change under auto turns the page in one crossfade 2581ms
+       × a write to isDark turns the page in one crossfade 2609ms
+     × a second tap 100 ms in turns the turn back from where it stands 1955ms
+     × a second tap 100 ms in, in real time, never shows the new theme once the pictures go 1523ms
+     × the glyph's colour is its theme's, or the tone, at 3:1 on the page and the plate (tone true) 1256ms
+       × a tap runs three legs that start together and land by 200 ms, the colour behind the shapes 1177ms
+       × a tap turns the page in one crossfade, at 1440 px, disableTransitions false 2436ms
+       × a tap turns the page in one crossfade, at 390 px, disableTransitions false 2048ms
+       × a tap turns the page in one crossfade, at 1440 px, disableTransitions true 2421ms
+       × a tap turns the page in one crossfade, at 390 px, disableTransitions true 1893ms
+       × a system scheme change under auto turns the page in one crossfade 2448ms
+       × a write to isDark turns the page in one crossfade 2463ms
+     × a second tap 100 ms in turns the turn back from where it stands 1909ms
+     × a second tap 100 ms in, in real time, never shows the new theme once the pictures go 1537ms
+     × under forced colours with a light system theme the night carves 1431ms
+     × the glyph's colour is its theme's, or the tone, at 3:1 on the page and the plate (tone true) 1224ms
+       × a tap runs three legs that start together and land by 200 ms, the colour behind the shapes 1159ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a tap turns the page in one crossfade, at 1440 px, disableTransitions false
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a tap turns the page in one crossfade, at 390 px, disableTransitions false
+AssertionError: the glyph's colour never steps: {"caught":{"count":13,"span":280,"pseudo":5},"frames":18,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":243},"between":{"ground":7,"ink":7},"step":{"ground":0.22,"ink":0.222,"card":0.221,"crescent":0.206},"colourStep":1,"apart":0.006,"wordsOnGround":"1.33","p":{"ground":[0,0,0.021,0.086,0.239,0.459,0.647,0.777,0.864,0.922,0.958,0.983,1,1,1,1,1,1,1,1],"ink":[0,0,0.018,0.083,0.233,0.455,0.643,0.773,0.858,0.917,0.956,0.977,0.995,1,1,1,1,1,1,1],"card":[0,0,0.019,0.086,0.236,0.457,0.643,0.775,0.861,0.924,0.96,0.986,1,1,1,1,1,1,1,1],"crescent":[0,0,0.002,0.134,0.322,0.528,0.693,0.806,0.879,0.932,0.962,0.983,0.996,1,1,1,1,1,1,1]}}: expected 1 to be less than or equal to 0.4
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:279:85
+    277|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    278|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+    279|     if (glyphColour) expect(r.colourStep, `the glyph's colour never st…
+       |                                                                                     ^
+    280|     expect(r.apart, `the ground, the words and the card turn together:…
+    281| }
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:298:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:295:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a tap turns the page in one crossfade, at 1440 px, disableTransitions true
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a tap turns the page in one crossfade, at 390 px, disableTransitions true
+AssertionError: the glyph's colour never steps: {"caught":{"count":11,"span":200,"pseudo":5},"frames":14,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":243},"between":{"ground":7,"ink":7},"step":{"ground":0.22,"ink":0.222,"card":0.22,"crescent":0.206},"colourStep":1,"apart":0.006,"wordsOnGround":"1.33","p":{"ground":[0,0,0.021,0.086,0.239,0.459,0.647,0.777,0.864,0.922,0.958,0.983,1,1,1,1],"ink":[0,0,0.018,0.083,0.233,0.455,0.643,0.773,0.858,0.917,0.956,0.977,0.995,1,1,1],"card":[0,0,0.019,0.086,0.239,0.459,0.647,0.777,0.861,0.924,0.96,0.986,1,1,1,1],"crescent":[0,0,0.002,0.134,0.322,0.528,0.693,0.806,0.879,0.932,0.962,0.983,0.996,1,1,1]}}: expected 1 to be less than or equal to 0.4
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:279:85
+    277|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    278|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+    279|     if (glyphColour) expect(r.colourStep, `the glyph's colour never st…
+       |                                                                                     ^
+    280|     expect(r.apart, `the ground, the words and the card turn together:…
+    281| }
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:298:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:295:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a system scheme change under auto turns the page in one crossfade
+AssertionError: the glyph's colour never steps: {"caught":{"count":13,"span":280,"pseudo":5},"frames":18,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":243},"between":{"ground":7,"ink":7},"step":{"ground":0.22,"ink":0.222,"card":0.221,"crescent":0.206},"colourStep":1,"apart":0.006,"wordsOnGround":"1.33","p":{"ground":[0,0,0.021,0.086,0.239,0.459,0.647,0.777,0.864,0.922,0.958,0.983,1,1,1,1,1,1,1,1],"ink":[0,0,0.018,0.083,0.233,0.455,0.643,0.773,0.858,0.917,0.956,0.977,0.995,1,1,1,1,1,1,1],"card":[0,0,0.019,0.086,0.236,0.457,0.643,0.775,0.861,0.924,0.96,0.986,1,1,1,1,1,1,1,1],"crescent":[0,0,0.002,0.134,0.322,0.528,0.693,0.806,0.879,0.932,0.962,0.983,0.996,1,1,1,1,1,1,1]}}: expected 1 to be less than or equal to 0.4
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:279:85
+    277|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    278|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+    279|     if (glyphColour) expect(r.colourStep, `the glyph's colour never st…
+       |                                                                                     ^
+    280|     expect(r.apart, `the ground, the words and the card turn together:…
+    281| }
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:306:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:303:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a write to isDark turns the page in one crossfade
+AssertionError: the glyph's colour never steps: {"caught":{"count":13,"span":280,"pseudo":5},"frames":18,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":243},"between":{"ground":7,"ink":7},"step":{"ground":0.22,"ink":0.222,"card":0.221,"crescent":0.206},"colourStep":1,"apart":0.006,"wordsOnGround":"1.33","p":{"ground":[0,0,0.021,0.086,0.239,0.459,0.647,0.777,0.864,0.922,0.958,0.983,1,1,1,1,1,1,1,1],"ink":[0,0,0.018,0.083,0.233,0.455,0.643,0.773,0.858,0.917,0.956,0.977,0.995,1,1,1,1,1,1,1],"card":[0,0,0.019,0.086,0.236,0.457,0.643,0.775,0.861,0.924,0.96,0.986,1,1,1,1,1,1,1,1],"crescent":[0,0,0.002,0.134,0.322,0.528,0.693,0.806,0.879,0.932,0.962,0.983,0.996,1,1,1,1,1,1,1]}}: expected 1 to be less than or equal to 0.4
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:279:85
+    277|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    278|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+    279|     if (glyphColour) expect(r.colourStep, `the glyph's colour never st…
+       |                                                                                     ^
+    280|     expect(r.apart, `the ground, the words and the card turn together:…
+    281| }
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:319:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:311:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > a second tap 100 ms in turns the turn back from where it stands
+AssertionError: the old theme returns before the pictures go: {"p100":0.777,"back":[0.647,0.459,0.239,0.086,0.021],"final":0,"dark":false,"log":[{"dark":true,"crossing":true},{"dark":false,"crossing":true},{"dark":false,"crossing":false}]}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:394:135
+    392|             expect(r.dark, why).toBe(scheme === "dark");
+    393|             expect(log.length, why).toBeGreaterThan(0);
+    394|             expect((log as { crossing: boolean }[]).every((x) => x.cro…
+       |                                                                                                                                       ^
+    395|         });
+    396|     });
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:339:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > a second tap 100 ms in, in real time, never shows the new theme once the pictures go
+AssertionError: {"startDark":false,"flips":[{"dark":true,"crossing":true},{"dark":true,"crossing":true},{"dark":false,"crossing":true},{"dark":false,"crossing":false}],"settledWrong":0,"end":false}: expected 4 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 4
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:426:41
+    424|             expect(r.end, why).toBe(r.startDark);
+    425|             expect(r.settledWrong, why).toBe(0);
+    426|             expect(r.flips.length, why).toBe(2);
+       |                                         ^
+    427|             expect(r.flips.every((x) => x.crossing), `each class chang…
+    428|         });
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:399:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > the glyph's colour is its theme's, or the tone, at 3:1 on the page and the plate (tone true)
+AssertionError: {"colours":{"glyph":"oklab(0.430895 0.0306593 0.0811327)","amber":"oklch(0.53 0.124 69.6)","indigo":"oklch(0.484 0.163 265.5)","ink":"rgb(28, 25, 23)"},"onPage":9.39,"onPlate":13.63}: expected 0.22946905907316134 to be less than 0.01
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:489:97
+    487|             const why = JSON.stringify(r);
+    488|             const want = tone ? colours.ink : scheme === "light" ? col…
+    489|             expect(Math.hypot(...oklab(colours.glyph).map((v, i) => v …
+       |                                                                                                 ^
+    490|             expect(r.onPage, why).toBeGreaterThanOrEqual(3);
+    491|             expect(r.onPlate, why).toBeGreaterThanOrEqual(3);
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:467:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a tap runs three legs that start together and land by 200 ms, the colour behind the shapes
+AssertionError: the three legs start together: {"starts":{"rays":3,"night":3,"colour":0},"lands":{"rays":182,"night":182,"colour":1},"steps":{"rays":0.129,"night":0.129,"colour":0},"colourAhead":1,"named":["none","gl-theme-glyph-1"],"crossfade":[200],"frames":57}: expected 3 to be less than or equal to 1
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:555:98
+    553|                 }
+    554|                 const s = Object.values(out.starts);
+    555|                 expect(Math.max(...s) - Math.min(...s), `the three leg…
+       |                                                                                                  ^
+    556|                 for (const v of Object.values(out.lands)) expect(v, `e…
+    557|                 for (const v of Object.values(out.steps)) expect(v, `a…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:497:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a tap turns the page in one crossfade, at 1440 px, disableTransitions false
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a tap turns the page in one crossfade, at 390 px, disableTransitions false
+AssertionError: the glyph's colour never steps: {"caught":{"count":13,"span":280,"pseudo":5},"frames":18,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":243},"between":{"ground":7,"ink":7},"step":{"ground":0.22,"ink":0.222,"card":0.218,"crescent":0.191},"colourStep":1,"apart":0.008,"wordsOnGround":"1.25","p":{"ground":[0,0,0.021,0.086,0.239,0.459,0.647,0.776,0.864,0.922,0.958,0.983,1,1,1,1,1,1,1,1],"ink":[0,0,0.018,0.082,0.235,0.457,0.643,0.772,0.858,0.917,0.956,0.977,0.995,1,1,1,1,1,1,1],"card":[0,0,0.019,0.083,0.232,0.451,0.645,0.777,0.865,0.924,0.962,0.986,1,1,1,1,1,1,1,1],"crescent":[0,0,0.017,0.077,0.207,0.399,0.564,0.69,0.789,0.874,0.968,0.999,1,1,1,1,1,1,1,1]}}: expected 1 to be less than or equal to 0.4
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:279:85
+    277|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    278|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+    279|     if (glyphColour) expect(r.colourStep, `the glyph's colour never st…
+       |                                                                                     ^
+    280|     expect(r.apart, `the ground, the words and the card turn together:…
+    281| }
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:298:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:295:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a tap turns the page in one crossfade, at 1440 px, disableTransitions true
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a tap turns the page in one crossfade, at 390 px, disableTransitions true
+AssertionError: the glyph's colour never steps: {"caught":{"count":11,"span":200,"pseudo":5},"frames":14,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":243},"between":{"ground":7,"ink":7},"step":{"ground":0.22,"ink":0.222,"card":0.218,"crescent":0.191},"colourStep":1,"apart":0.006,"wordsOnGround":"1.25","p":{"ground":[0,0,0.021,0.086,0.239,0.459,0.647,0.776,0.864,0.922,0.958,0.983,1,1,1,1],"ink":[0,0,0.018,0.082,0.235,0.457,0.643,0.772,0.858,0.917,0.956,0.977,0.995,1,1,1],"card":[0,0,0.019,0.086,0.24,0.459,0.647,0.777,0.865,0.924,0.962,0.986,1,1,1,1],"crescent":[0,0,0.017,0.077,0.207,0.399,0.564,0.69,0.789,0.874,0.968,0.999,1,1,1,1]}}: expected 1 to be less than or equal to 0.4
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:279:85
+    277|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    278|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+    279|     if (glyphColour) expect(r.colourStep, `the glyph's colour never st…
+       |                                                                                     ^
+    280|     expect(r.apart, `the ground, the words and the card turn together:…
+    281| }
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:298:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:295:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a system scheme change under auto turns the page in one crossfade
+AssertionError: the glyph's colour never steps: {"caught":{"count":13,"span":280,"pseudo":5},"frames":18,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":243},"between":{"ground":7,"ink":7},"step":{"ground":0.22,"ink":0.222,"card":0.218,"crescent":0.191},"colourStep":1,"apart":0.008,"wordsOnGround":"1.25","p":{"ground":[0,0,0.021,0.086,0.239,0.459,0.647,0.776,0.864,0.922,0.958,0.983,1,1,1,1,1,1,1,1],"ink":[0,0,0.018,0.082,0.235,0.457,0.643,0.772,0.858,0.917,0.956,0.977,0.995,1,1,1,1,1,1,1],"card":[0,0,0.019,0.083,0.232,0.451,0.645,0.777,0.865,0.924,0.962,0.986,1,1,1,1,1,1,1,1],"crescent":[0,0,0.017,0.077,0.207,0.399,0.564,0.69,0.789,0.874,0.968,0.999,1,1,1,1,1,1,1,1]}}: expected 1 to be less than or equal to 0.4
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:279:85
+    277|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    278|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+    279|     if (glyphColour) expect(r.colourStep, `the glyph's colour never st…
+       |                                                                                     ^
+    280|     expect(r.apart, `the ground, the words and the card turn together:…
+    281| }
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:306:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:303:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a write to isDark turns the page in one crossfade
+AssertionError: the glyph's colour never steps: {"caught":{"count":13,"span":280,"pseudo":5},"frames":18,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":243},"between":{"ground":7,"ink":7},"step":{"ground":0.22,"ink":0.222,"card":0.218,"crescent":0.191},"colourStep":1,"apart":0.008,"wordsOnGround":"1.25","p":{"ground":[0,0,0.021,0.086,0.239,0.459,0.647,0.776,0.864,0.922,0.958,0.983,1,1,1,1,1,1,1,1],"ink":[0,0,0.018,0.082,0.235,0.457,0.643,0.772,0.858,0.917,0.956,0.977,0.995,1,1,1,1,1,1,1],"card":[0,0,0.019,0.083,0.232,0.451,0.645,0.777,0.865,0.924,0.962,0.986,1,1,1,1,1,1,1,1],"crescent":[0,0,0.017,0.077,0.207,0.399,0.564,0.69,0.789,0.874,0.968,0.999,1,1,1,1,1,1,1,1]}}: expected 1 to be less than or equal to 0.4
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:279:85
+    277|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    278|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+    279|     if (glyphColour) expect(r.colourStep, `the glyph's colour never st…
+       |                                                                                     ^
+    280|     expect(r.apart, `the ground, the words and the card turn together:…
+    281| }
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:319:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:311:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > a second tap 100 ms in turns the turn back from where it stands
+AssertionError: the old theme returns before the pictures go: {"p100":0.776,"back":[0.647,0.459,0.239,0.086,0.021],"final":0,"dark":true,"log":[{"dark":false,"crossing":true},{"dark":true,"crossing":true},{"dark":true,"crossing":false}]}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:394:135
+    392|             expect(r.dark, why).toBe(scheme === "dark");
+    393|             expect(log.length, why).toBeGreaterThan(0);
+    394|             expect((log as { crossing: boolean }[]).every((x) => x.cro…
+       |                                                                                                                                       ^
+    395|         });
+    396|     });
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:339:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > a second tap 100 ms in, in real time, never shows the new theme once the pictures go
+AssertionError: {"startDark":true,"flips":[{"dark":false,"crossing":true},{"dark":false,"crossing":true},{"dark":true,"crossing":true},{"dark":true,"crossing":false}],"settledWrong":0,"end":true}: expected 4 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 4
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:426:41
+    424|             expect(r.end, why).toBe(r.startDark);
+    425|             expect(r.settledWrong, why).toBe(0);
+    426|             expect(r.flips.length, why).toBe(2);
+       |                                         ^
+    427|             expect(r.flips.every((x) => x.crossing), `each class chang…
+    428|         });
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:399:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > under forced colours with a light system theme the night carves
+AssertionError: the glyph stands off the page: {"s":{"ground":[255,255,255],"ink":[255,255,255],"card":[255,255,255],"amber":[255,255,255],"indigo":[255,255,255],"centre":[255,255,255],"ray":[255,255,255],"bite":[255,255,255],"crescent":[136,161,232],"plate":[255,255,255]},"system":"light","scheme":"dark"}: expected 2.5270652408398444 to be greater than or equal to 3
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:457:93
+    455|             readings[`forced ${system} ${scheme}`] = r;
+    456|             const why = JSON.stringify(r);
+    457|             expect(contrast(s.crescent, s.ground), `the glyph stands o…
+       |                                                                                             ^
+    458|             if (scheme === "dark") {
+    459|                 for (const k of ["bite", "ray", "centre"] as const) ex…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:448:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > the glyph's colour is its theme's, or the tone, at 3:1 on the page and the plate (tone true)
+AssertionError: {"colours":{"glyph":"oklab(0.776861 -0.00168247 -0.0749851)","amber":"oklch(0.813 0.109 78.2)","indigo":"oklch(0.718 0.107 268.4)","ink":"rgb(233, 230, 226)"},"onPage":11.36,"onPlate":12.91}: expected 0.16991583717701372 to be less than 0.01
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:489:97
+    487|             const why = JSON.stringify(r);
+    488|             const want = tone ? colours.ink : scheme === "light" ? col…
+    489|             expect(Math.hypot(...oklab(colours.glyph).map((v, i) => v …
+       |                                                                                                 ^
+    490|             expect(r.onPage, why).toBeGreaterThanOrEqual(3);
+    491|             expect(r.onPlate, why).toBeGreaterThanOrEqual(3);
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:467:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/21]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a tap runs three legs that start together and land by 200 ms, the colour behind the shapes
+AssertionError: the three legs start together: {"starts":{"rays":3,"night":3,"colour":0},"lands":{"rays":179,"night":179,"colour":1},"steps":{"rays":0.148,"night":0.148,"colour":0},"colourAhead":1,"named":["none","gl-theme-glyph-1"],"crossfade":[200],"frames":61}: expected 3 to be less than or equal to 1
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:555:98
+    553|                 }
+    554|                 const s = Object.values(out.starts);
+    555|                 expect(Math.max(...s) - Math.min(...s), `the three leg…
+       |                                                                                                  ^
+    556|                 for (const v of Object.values(out.lands)) expect(v, `e…
+    557|                 for (const v of Object.values(out.steps)) expect(v, `a…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:497:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/21]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  21 failed | 39 passed (60)
+   Start at  17:35:54
+   Duration  103.31s (transform 52ms, setup 63ms, import 372ms, tests 102.41s, environment 311ms)
+

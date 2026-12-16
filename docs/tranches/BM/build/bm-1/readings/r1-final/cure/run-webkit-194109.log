@@ -1,0 +1,54 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/trees/t
+
+ × tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > a theme turn pressed in the open dock leaves it open, at 1440 px 5004ms
+   → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > a theme turn pressed in the open dock leaves it open, at 390 px 4583ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > focus on a capsule seat goes to the folded face when the dock folds (shadow root, Escape) 1903ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > focus on a capsule seat goes to the folded face when the dock folds (shadow root, collapse()) 1777ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > focus on a capsule seat goes to the folded face when the dock folds (page root, Escape) 1779ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > focus on a capsule seat goes to the folded face when the dock folds (page root, collapse()) 1719ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > a theme turn pressed in the open dock leaves it open, at 1440 px 4546ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > a theme turn pressed in the open dock leaves it open, at 390 px 4786ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > focus on a capsule seat goes to the folded face when the dock folds (shadow root, Escape) 1925ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > focus on a capsule seat goes to the folded face when the dock folds (shadow root, collapse()) 1786ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > focus on a capsule seat goes to the folded face when the dock folds (page root, Escape) 1738ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > focus on a capsule seat goes to the folded face when the dock folds (page root, collapse()) 1771ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (page root) > opens flush on page 1 at its start 784ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (page root) > opens flush on page 6 at its end 789ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (page root) > rests a page between centred, and goes flush to each end as aria-current moves there 3415ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (shadow root) > opens flush on page 1 at its start 879ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (shadow root) > opens flush on page 6 at its end 806ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > a run that scrolls, at its ends (shadow root) > rests a page between centred, and goes flush to each end as aria-current moves there 3434ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > the capsule fades in over frames as the dock opens (shadow root) 2038ms
+ ✓ tests/components/custom/dock/dock-host.browser.test.ts > motion reduce > the capsule fades in over frames as the dock opens (page root) 1980ms
+ ✓ tests/components/sheet/sheet-flip.browser.test.ts > motion no-preference > a right light glass Sheet's muted line reads as its resting ink does as the scheme turns to light 1680ms
+ ✓ tests/components/sheet/sheet-flip.browser.test.ts > motion no-preference > a right-strong light glass Sheet's muted line reads as its resting ink does as the scheme turns to light 1550ms
+ ✓ tests/components/sheet/sheet-flip.browser.test.ts > motion no-preference > a detented light glass Sheet's muted line reads as its resting ink does as the scheme turns to light 1550ms
+ ✓ tests/components/sheet/sheet-flip.browser.test.ts > motion reduce > a right light glass Sheet's muted line reads as its resting ink does as the scheme turns to light 1632ms
+ ✓ tests/components/sheet/sheet-flip.browser.test.ts > motion reduce > a right-strong light glass Sheet's muted line reads as its resting ink does as the scheme turns to light 1565ms
+ ✓ tests/components/sheet/sheet-flip.browser.test.ts > motion reduce > a detented light glass Sheet's muted line reads as its resting ink does as the scheme turns to light 1599ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/dock-host.browser.test.ts > motion no-preference > a theme turn pressed in the open dock leaves it open, at 1440 px
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/components/custom/dock/dock-host.browser.test.ts:138:25
+    136|
+    137| describe.each(["no-preference", "reduce"] as const)("motion %s", (moti…
+    138|     it.each([1440, 390])("a theme turn pressed in the open dock leaves…
+       |                         ^
+    139|         await onPage({ where: "page", collapse: "open", motion, width …
+    140|             await page.mouse.move(5, 5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 25 passed (26)
+   Start at  19:41:09
+   Duration  59.78s (transform 31ms, setup 74ms, import 423ms, tests 58.70s, environment 382ms)
+

@@ -1,0 +1,675 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BM/build/bm-1/trees/t
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts (60 tests | 56 failed) 99668ms
+       × a tap turns the page in one crossfade, at 1440 px, disableTransitions false 2726ms
+       × a tap turns the page in one crossfade, at 390 px, disableTransitions false 2269ms
+       × a tap turns the page in one crossfade, at 1440 px, disableTransitions true 2628ms
+       × a tap turns the page in one crossfade, at 390 px, disableTransitions true 2287ms
+       × a system scheme change under auto turns the page in one crossfade 2759ms
+       × a write to isDark turns the page in one crossfade 2533ms
+       × with no view transitions the colours turn on one clock 2707ms
+       × a tap turns the page in one crossfade, at 1440 px, disableTransitions false 1553ms
+       × a tap turns the page in one crossfade, at 390 px, disableTransitions false 1525ms
+       × a tap turns the page in one crossfade, at 1440 px, disableTransitions true 1578ms
+       × a tap turns the page in one crossfade, at 390 px, disableTransitions true 1506ms
+       × a system scheme change under auto turns the page in one crossfade 1565ms
+       × a write to isDark turns the page in one crossfade 1579ms
+       × with no view transitions the colours turn on one clock 1599ms
+     × a second tap 100 ms in turns the turn back from where it stands 1895ms
+     × a second tap 100 ms in, in real time, never shows the new theme once the pictures go 1547ms
+     × the face: a full amber sun in light and an indigo crescent in dark, at 1440 px 729ms
+     × the face: a full amber sun in light and an indigo crescent in dark, at 390 px 726ms
+     × under forced colours with a light system theme the night carves 740ms
+     × under forced colours with a dark system theme the night carves 1444ms
+     × the glyph's colour is its theme's, or the tone, at 3:1 on the page and the plate (tone false) 1605ms
+     × the glyph's colour is its theme's, or the tone, at 3:1 on the page and the plate (tone true) 1614ms
+       × a tap runs three legs that start together and land by 200 ms, the colour behind the shapes 716ms
+       × a hover runs the plate's fade and, with motion, its growth from four fifths 1173ms
+       × a tap runs three legs that start together and land by 200 ms, the colour behind the shapes 706ms
+       × a hover runs the plate's fade and, with motion, its growth from four fifths 1168ms
+       × a tap turns the page in one crossfade, at 1440 px, disableTransitions false 2577ms
+       × a tap turns the page in one crossfade, at 390 px, disableTransitions false 2275ms
+       × a tap turns the page in one crossfade, at 1440 px, disableTransitions true 2678ms
+       × a tap turns the page in one crossfade, at 390 px, disableTransitions true 2291ms
+       × a system scheme change under auto turns the page in one crossfade 2456ms
+       × a write to isDark turns the page in one crossfade 2460ms
+       × with no view transitions the colours turn on one clock 2498ms
+       × a tap turns the page in one crossfade, at 1440 px, disableTransitions false 1556ms
+       × a tap turns the page in one crossfade, at 390 px, disableTransitions false 1515ms
+       × a tap turns the page in one crossfade, at 1440 px, disableTransitions true 1572ms
+       × a tap turns the page in one crossfade, at 390 px, disableTransitions true 1558ms
+       × a system scheme change under auto turns the page in one crossfade 1632ms
+       × a write to isDark turns the page in one crossfade 1607ms
+       × with no view transitions the colours turn on one clock 1558ms
+     × a second tap 100 ms in turns the turn back from where it stands 1763ms
+     × a second tap 100 ms in, in real time, never shows the new theme once the pictures go 1517ms
+     × the face: a full amber sun in light and an indigo crescent in dark, at 1440 px 731ms
+     × the face: a full amber sun in light and an indigo crescent in dark, at 390 px 722ms
+     × under forced colours with a light system theme the night carves 1427ms
+     × under forced colours with a dark system theme the night carves 724ms
+     × the glyph's colour is its theme's, or the tone, at 3:1 on the page and the plate (tone false) 1568ms
+       × a tap runs three legs that start together and land by 200 ms, the colour behind the shapes 709ms
+       × a hover runs the plate's fade and, with motion, its growth from four fifths 1172ms
+       × a tap runs three legs that start together and land by 200 ms, the colour behind the shapes 748ms
+       × a hover runs the plate's fade and, with motion, its growth from four fifths 1208ms
+     × in light (More Contrast false, forced colours false) shows no on fill and no border 722ms
+     × in dark (More Contrast false, forced colours false) shows no on fill and no border 712ms
+     × in dark (More Contrast true, forced colours false) shows no on fill and no border 709ms
+     × in dark (More Contrast false, forced colours true) shows no on fill and no border 707ms
+     × two toggles on one page each draw live through the turn 896ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 56 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a tap turns the page in one crossfade, at 1440 px, disableTransitions false
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a tap turns the page in one crossfade, at 390 px, disableTransitions false
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a tap turns the page in one crossfade, at 1440 px, disableTransitions true
+AssertionError: three frames between for the ground: {"caught":{"count":6,"span":430,"pseudo":0},"frames":27,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":0.984,"crescent":3.724},"colourStep":1,"apart":0.016,"wordsOnGround":"15.90","p":{"ground":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"ink":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"card":[0,0.984,0.984,0.99,0.992,0.995,0.995,0.998,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"crescent":[0,3.724,3.724,2.094,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:277:77
+    275|     expect(r.turned, why).toBe(true);
+    276|     expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterTha…
+    277|     expect(r.between.ground, `three frames between for the ground: ${w…
+       |                                                                             ^
+    278|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    279|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:299:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:296:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a tap turns the page in one crossfade, at 390 px, disableTransitions true
+AssertionError: three frames between for the ground: {"caught":{"count":4,"span":430,"pseudo":0},"frames":27,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":1,"crescent":3.724},"colourStep":1,"apart":0,"wordsOnGround":"15.90","p":{"ground":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"ink":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"card":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"crescent":[0,3.724,3.724,2.094,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:277:77
+    275|     expect(r.turned, why).toBe(true);
+    276|     expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterTha…
+    277|     expect(r.between.ground, `three frames between for the ground: ${w…
+       |                                                                             ^
+    278|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    279|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:299:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:296:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a system scheme change under auto turns the page in one crossfade
+AssertionError: three frames between for the ground: {"caught":{"count":6,"span":430,"pseudo":0},"frames":27,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":0.984,"crescent":3.724},"colourStep":1,"apart":0.016,"wordsOnGround":"15.90","p":{"ground":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"ink":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"card":[0,0.984,0.984,0.99,0.992,0.995,0.995,0.998,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"crescent":[0,3.724,3.724,2.094,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:277:77
+    275|     expect(r.turned, why).toBe(true);
+    276|     expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterTha…
+    277|     expect(r.between.ground, `three frames between for the ground: ${w…
+       |                                                                             ^
+    278|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    279|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:307:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:304:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a write to isDark turns the page in one crossfade
+AssertionError: three frames between for the ground: {"caught":{"count":6,"span":430,"pseudo":0},"frames":27,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":0.984,"crescent":3.724},"colourStep":1,"apart":0.016,"wordsOnGround":"15.90","p":{"ground":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"ink":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"card":[0,0.984,0.984,0.99,0.992,0.995,0.995,0.998,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"crescent":[0,3.724,3.724,2.094,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:277:77
+    275|     expect(r.turned, why).toBe(true);
+    276|     expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterTha…
+    277|     expect(r.between.ground, `three frames between for the ground: ${w…
+       |                                                                             ^
+    278|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    279|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:320:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:312:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > with no view transitions the colours turn on one clock
+AssertionError: {"caught":{"count":6,"span":430,"pseudo":0},"frames":27,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":0.984,"crescent":3.724},"colourStep":1,"apart":0.016,"wordsOnGround":"15.90","p":{"ground":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"ink":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"card":[0,0.984,0.984,0.99,0.992,0.995,0.995,0.998,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"crescent":[0,3.724,3.724,2.094,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:331:61
+    329|                 // its colour and every other colour turn.
+    330|                 expect(r.turned).toBe(true);
+    331|                 expect(r.between.ground, JSON.stringify(r)).toBeGreate…
+       |                                                             ^
+    332|                 expect(r.between.ink, JSON.stringify(r)).toBeGreaterTh…
+    333|                 for (const k of ["ground", "ink", "card"] as const) ex…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:325:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion reduce > a tap turns the page in one crossfade, at 1440 px, disableTransitions false
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion reduce > a tap turns the page in one crossfade, at 390 px, disableTransitions false
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion reduce > a tap turns the page in one crossfade, at 1440 px, disableTransitions true
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion reduce > a tap turns the page in one crossfade, at 390 px, disableTransitions true
+AssertionError: three frames between for the ground: {"caught":{"count":0,"span":0,"pseudo":0},"frames":2,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":1,"crescent":1},"colourStep":1,"apart":0,"wordsOnGround":"15.90","p":{"ground":[0,1,1,1],"ink":[0,1,1,1],"card":[0,1,1,1],"crescent":[0,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:277:77
+    275|     expect(r.turned, why).toBe(true);
+    276|     expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterTha…
+    277|     expect(r.between.ground, `three frames between for the ground: ${w…
+       |                                                                             ^
+    278|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    279|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:299:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:296:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion reduce > a system scheme change under auto turns the page in one crossfade
+AssertionError: three frames between for the ground: {"caught":{"count":0,"span":0,"pseudo":0},"frames":2,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":1,"crescent":1},"colourStep":1,"apart":0,"wordsOnGround":"15.90","p":{"ground":[0,1,1,1],"ink":[0,1,1,1],"card":[0,1,1,1],"crescent":[0,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:277:77
+    275|     expect(r.turned, why).toBe(true);
+    276|     expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterTha…
+    277|     expect(r.between.ground, `three frames between for the ground: ${w…
+       |                                                                             ^
+    278|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    279|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:307:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:304:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion reduce > a write to isDark turns the page in one crossfade
+AssertionError: three frames between for the ground: {"caught":{"count":0,"span":0,"pseudo":0},"frames":2,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":1,"crescent":1},"colourStep":1,"apart":0,"wordsOnGround":"15.90","p":{"ground":[0,1,1,1],"ink":[0,1,1,1],"card":[0,1,1,1],"crescent":[0,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:277:77
+    275|     expect(r.turned, why).toBe(true);
+    276|     expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterTha…
+    277|     expect(r.between.ground, `three frames between for the ground: ${w…
+       |                                                                             ^
+    278|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    279|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:320:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:312:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion reduce > with no view transitions the colours turn on one clock
+AssertionError: {"caught":{"count":0,"span":0,"pseudo":0},"frames":2,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":1,"crescent":1},"colourStep":1,"apart":0,"wordsOnGround":"15.90","p":{"ground":[0,1,1,1],"ink":[0,1,1,1],"card":[0,1,1,1],"crescent":[0,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:331:61
+    329|                 // its colour and every other colour turn.
+    330|                 expect(r.turned).toBe(true);
+    331|                 expect(r.between.ground, JSON.stringify(r)).toBeGreate…
+       |                                                             ^
+    332|                 expect(r.between.ink, JSON.stringify(r)).toBeGreaterTh…
+    333|                 for (const k of ["ground", "ink", "card"] as const) ex…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:325:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > a second tap 100 ms in turns the turn back from where it stands
+AssertionError: {"p100":1,"back":[0,0,0,0,0],"final":0,"dark":false,"log":[{"dark":false,"crossing":false}]}: expected 1 to be less than 0.95
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:386:31
+    384|             const why = JSON.stringify(r);
+    385|             expect(p100, `100 ms in, the turn is under way: ${why}`).t…
+    386|             expect(p100, why).toBeLessThan(0.95);
+       |                               ^
+    387|             let last = p100;
+    388|             for (const x of back) {
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:340:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > a second tap 100 ms in, in real time, never shows the new theme once the pictures go
+AssertionError: each class change lands under the pictures: {"startDark":false,"flips":[{"dark":true,"crossing":false},{"dark":false,"crossing":false}],"settledWrong":0,"end":false}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:433:108
+    431|             expect(r.settledWrong, why).toBe(0);
+    432|             expect(r.flips.length, why).toBe(2);
+    433|             expect(r.flips.every((x) => x.crossing), `each class chang…
+       |                                                                                                            ^
+    434|         });
+    435|     });
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:401:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > the face: a full amber sun in light and an indigo crescent in dark, at 1440 px
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > the face: a full amber sun in light and an indigo crescent in dark, at 390 px
+AssertionError: centre is amber: {"s":{"ground":[251,250,248],"ink":[28,25,23],"card":[223,220,215],"amber":[152,92,0],"indigo":[49,86,185],"centre":[72,69,67],"ray":[72,69,67],"bite":[72,69,67],"crescent":[251,250,248],"plate":[251,250,248]},"scheme":"light"}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:445:134
+    443|             const why = JSON.stringify(r);
+    444|             if (scheme === "light") {
+    445|                 for (const k of ["centre", "ray", "bite", "crescent"] …
+       |                                                                                                                                      ^
+    446|             } else {
+    447|                 expect(near(s.crescent, s.indigo), `the crescent is in…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:438:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > under forced colours with a light system theme the night carves
+AssertionError: the glyph stands off the page: {"s":{"ground":[255,255,255],"ink":[255,255,255],"card":[255,255,255],"amber":[255,255,255],"indigo":[255,255,255],"centre":[50,50,50],"ray":[50,50,50],"bite":[50,50,50],"crescent":[255,255,255],"plate":[255,255,255]},"system":"light","scheme":"light"}: expected 1 to be greater than or equal to 3
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:463:93
+    461|             readings[`forced ${system} ${scheme}`] = r;
+    462|             const why = JSON.stringify(r);
+    463|             expect(contrast(s.crescent, s.ground), `the glyph stands o…
+       |                                                                                             ^
+    464|             if (scheme === "dark") {
+    465|                 for (const k of ["bite", "ray", "centre"] as const) ex…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:454:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > under forced colours with a dark system theme the night carves
+AssertionError: the glyph stands off the page: {"s":{"ground":[0,0,0],"ink":[0,0,0],"card":[0,0,0],"amber":[0,0,0],"indigo":[0,0,0],"centre":[204,204,204],"ray":[204,204,204],"bite":[204,204,204],"crescent":[0,0,0],"plate":[0,0,0]},"system":"dark","scheme":"light"}: expected 1 to be greater than or equal to 3
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:463:93
+    461|             readings[`forced ${system} ${scheme}`] = r;
+    462|             const why = JSON.stringify(r);
+    463|             expect(contrast(s.crescent, s.ground), `the glyph stands o…
+       |                                                                                             ^
+    464|             if (scheme === "dark") {
+    465|                 for (const k of ["bite", "ray", "centre"] as const) ex…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:454:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > the glyph's colour is its theme's, or the tone, at 3:1 on the page and the plate (tone false)
+AssertionError: {"colours":{"glyph":"rgb(28, 25, 23)","amber":"oklch(0.53 0.124 69.6)","indigo":"oklch(0.484 0.163 265.5)","ink":"rgb(28, 25, 23)"},"onPage":1,"onPlate":1}: expected 0.33535094006102056 to be less than 0.01
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:495:97
+    493|             const why = JSON.stringify(r);
+    494|             const want = tone ? colours.ink : scheme === "light" ? col…
+    495|             expect(Math.hypot(...oklab(colours.glyph).map((v, i) => v …
+       |                                                                                                 ^
+    496|             expect(r.onPage, why).toBeGreaterThanOrEqual(3);
+    497|             expect(r.onPlate, why).toBeGreaterThanOrEqual(3);
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:473:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > the glyph's colour is its theme's, or the tone, at 3:1 on the page and the plate (tone true)
+AssertionError: {"colours":{"glyph":"rgb(28, 25, 23)","amber":"oklch(0.53 0.124 69.6)","indigo":"oklch(0.484 0.163 265.5)","ink":"rgb(28, 25, 23)"},"onPage":1,"onPlate":1}: expected 1 to be greater than or equal to 3
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:496:35
+    494|             const want = tone ? colours.ink : scheme === "light" ? col…
+    495|             expect(Math.hypot(...oklab(colours.glyph).map((v, i) => v …
+    496|             expect(r.onPage, why).toBeGreaterThanOrEqual(3);
+       |                                   ^
+    497|             expect(r.onPlate, why).toBeGreaterThanOrEqual(3);
+    498|         });
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:473:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a tap runs three legs that start together and land by 200 ms, the colour behind the shapes
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion reduce > a tap runs three legs that start together and land by 200 ms, the colour behind the shapes
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a tap runs three legs that start together and land by 200 ms, the colour behind the shapes
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion reduce > a tap runs three legs that start together and land by 200 ms, the colour behind the shapes
+AssertionError: the glyph has rays and a night: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:531:73
+    529|                 if (r.missing) {
+    530|                     readings[`legs ${scheme} ${motion}`] = r;
+    531|                     expect(r.missing, "the glyph has rays and a night"…
+       |                                                                         ^
+    532|                     return;
+    533|                 }
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:503:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion no-preference > a hover runs the plate's fade and, with motion, its growth from four fifths
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from light > motion reduce > a hover runs the plate's fade and, with motion, its growth from four fifths
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a hover runs the plate's fade and, with motion, its growth from four fifths
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion reduce > a hover runs the plate's fade and, with motion, its growth from four fifths
+AssertionError: the plate exists: {"rest":["1","none","none"],"opacity":[1,1],"scale":[1,1],"between":{"opacity":0,"scale":0},"steps":{"opacity":0,"scale":0}}: expected 'none' not to be 'none' // Object.is equality
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:609:65
+    607|                 readings[`hover ${scheme} ${motion}`] = out;
+    608|                 const why = JSON.stringify(out);
+    609|                 expect(rest[2], `the plate exists: ${why}`).not.toBe("…
+       |                                                                 ^
+    610|                 expect(out.opacity[1], why).toBeCloseTo(1, 2);
+    611|                 expect(out.between.opacity, `the plate fades: ${why}`)…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:571:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a tap turns the page in one crossfade, at 1440 px, disableTransitions false
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a tap turns the page in one crossfade, at 390 px, disableTransitions false
+AssertionError: three frames between for the ground: {"caught":{"count":6,"span":430,"pseudo":0},"frames":27,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":0.938,"crescent":1.792},"colourStep":1,"apart":0.062,"wordsOnGround":"16.77","p":{"ground":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"ink":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"card":[0,0.938,0.947,0.957,0.97,0.981,0.994,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"crescent":[0,-1.792,-1.792,-1.792,-1.792,-1.792,-1.792,-1.792,-1.788,-1.072,0.432,0.951,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:277:77
+    275|     expect(r.turned, why).toBe(true);
+    276|     expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterTha…
+    277|     expect(r.between.ground, `three frames between for the ground: ${w…
+       |                                                                             ^
+    278|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    279|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:299:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:296:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a tap turns the page in one crossfade, at 1440 px, disableTransitions true
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a tap turns the page in one crossfade, at 390 px, disableTransitions true
+AssertionError: three frames between for the ground: {"caught":{"count":4,"span":430,"pseudo":0},"frames":27,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":1,"crescent":1.792},"colourStep":1,"apart":0,"wordsOnGround":"16.77","p":{"ground":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"ink":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"card":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"crescent":[0,-1.792,-1.792,-1.792,-1.792,-1.792,-1.792,-1.792,-1.788,-1.072,0.432,0.951,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:277:77
+    275|     expect(r.turned, why).toBe(true);
+    276|     expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterTha…
+    277|     expect(r.between.ground, `three frames between for the ground: ${w…
+       |                                                                             ^
+    278|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    279|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:299:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:296:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a system scheme change under auto turns the page in one crossfade
+AssertionError: three frames between for the ground: {"caught":{"count":6,"span":430,"pseudo":0},"frames":27,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":0.938,"crescent":1.792},"colourStep":1,"apart":0.062,"wordsOnGround":"16.77","p":{"ground":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"ink":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"card":[0,0.938,0.947,0.957,0.97,0.981,0.994,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"crescent":[0,-1.792,-1.792,-1.792,-1.792,-1.792,-1.792,-1.792,-1.788,-1.072,0.432,0.951,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:277:77
+    275|     expect(r.turned, why).toBe(true);
+    276|     expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterTha…
+    277|     expect(r.between.ground, `three frames between for the ground: ${w…
+       |                                                                             ^
+    278|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    279|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:307:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:304:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > a write to isDark turns the page in one crossfade
+AssertionError: three frames between for the ground: {"caught":{"count":6,"span":430,"pseudo":0},"frames":27,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":0.938,"crescent":1.792},"colourStep":1,"apart":0.062,"wordsOnGround":"16.77","p":{"ground":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"ink":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"card":[0,0.938,0.947,0.957,0.97,0.981,0.994,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"crescent":[0,-1.792,-1.792,-1.792,-1.792,-1.792,-1.792,-1.792,-1.788,-1.072,0.432,0.951,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:277:77
+    275|     expect(r.turned, why).toBe(true);
+    276|     expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterTha…
+    277|     expect(r.between.ground, `three frames between for the ground: ${w…
+       |                                                                             ^
+    278|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    279|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:320:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:312:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion no-preference > with no view transitions the colours turn on one clock
+AssertionError: {"caught":{"count":6,"span":430,"pseudo":0},"frames":27,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":0.938,"crescent":1.792},"colourStep":1,"apart":0.062,"wordsOnGround":"16.77","p":{"ground":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"ink":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"card":[0,0.938,0.947,0.957,0.97,0.981,0.994,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"crescent":[0,-1.792,-1.792,-1.792,-1.792,-1.792,-1.792,-1.792,-1.788,-1.072,0.432,0.951,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:331:61
+    329|                 // its colour and every other colour turn.
+    330|                 expect(r.turned).toBe(true);
+    331|                 expect(r.between.ground, JSON.stringify(r)).toBeGreate…
+       |                                                             ^
+    332|                 expect(r.between.ink, JSON.stringify(r)).toBeGreaterTh…
+    333|                 for (const k of ["ground", "ink", "card"] as const) ex…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:325:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion reduce > a tap turns the page in one crossfade, at 1440 px, disableTransitions false
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion reduce > a tap turns the page in one crossfade, at 390 px, disableTransitions false
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion reduce > a tap turns the page in one crossfade, at 1440 px, disableTransitions true
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion reduce > a tap turns the page in one crossfade, at 390 px, disableTransitions true
+AssertionError: three frames between for the ground: {"caught":{"count":0,"span":0,"pseudo":0},"frames":2,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":1,"crescent":1},"colourStep":1,"apart":0,"wordsOnGround":"16.77","p":{"ground":[0,1,1,1],"ink":[0,1,1,1],"card":[0,1,1,1],"crescent":[0,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:277:77
+    275|     expect(r.turned, why).toBe(true);
+    276|     expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterTha…
+    277|     expect(r.between.ground, `three frames between for the ground: ${w…
+       |                                                                             ^
+    278|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    279|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:299:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:296:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion reduce > a system scheme change under auto turns the page in one crossfade
+AssertionError: three frames between for the ground: {"caught":{"count":0,"span":0,"pseudo":0},"frames":2,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":1,"crescent":1},"colourStep":1,"apart":0,"wordsOnGround":"16.77","p":{"ground":[0,1,1,1],"ink":[0,1,1,1],"card":[0,1,1,1],"crescent":[0,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:277:77
+    275|     expect(r.turned, why).toBe(true);
+    276|     expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterTha…
+    277|     expect(r.between.ground, `three frames between for the ground: ${w…
+       |                                                                             ^
+    278|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    279|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:307:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:304:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion reduce > a write to isDark turns the page in one crossfade
+AssertionError: three frames between for the ground: {"caught":{"count":0,"span":0,"pseudo":0},"frames":2,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":1,"crescent":1},"colourStep":1,"apart":0,"wordsOnGround":"16.77","p":{"ground":[0,1,1,1],"ink":[0,1,1,1],"card":[0,1,1,1],"crescent":[0,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ expectCrossing tests/components/dark-mode-toggle/theme-turn.browser.test.ts:277:77
+    275|     expect(r.turned, why).toBe(true);
+    276|     expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterTha…
+    277|     expect(r.between.ground, `three frames between for the ground: ${w…
+       |                                                                             ^
+    278|     expect(r.between.ink, `three frames between for the words: ${why}`…
+    279|     for (const [k, v] of Object.entries(r.step)) expect(v, `${k} moves…
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:320:17
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:312:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > motion reduce > with no view transitions the colours turn on one clock
+AssertionError: {"caught":{"count":0,"span":0,"pseudo":0},"frames":2,"turned":true,"travel":{"ground":415,"ink":354,"card":363,"crescent":111},"between":{"ground":0,"ink":0},"step":{"ground":1,"ink":1,"card":1,"crescent":1},"colourStep":1,"apart":0,"wordsOnGround":"16.77","p":{"ground":[0,1,1,1],"ink":[0,1,1,1],"card":[0,1,1,1],"crescent":[0,1,1,1]}}: expected 0 to be greater than or equal to 3
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:331:61
+    329|                 // its colour and every other colour turn.
+    330|                 expect(r.turned).toBe(true);
+    331|                 expect(r.between.ground, JSON.stringify(r)).toBeGreate…
+       |                                                             ^
+    332|                 expect(r.between.ink, JSON.stringify(r)).toBeGreaterTh…
+    333|                 for (const k of ["ground", "ink", "card"] as const) ex…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:325:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > a second tap 100 ms in turns the turn back from where it stands
+AssertionError: {"p100":1,"back":[0,0,0,0,0],"final":0,"dark":true,"log":[{"dark":true,"crossing":false}]}: expected 1 to be less than 0.95
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:386:31
+    384|             const why = JSON.stringify(r);
+    385|             expect(p100, `100 ms in, the turn is under way: ${why}`).t…
+    386|             expect(p100, why).toBeLessThan(0.95);
+       |                               ^
+    387|             let last = p100;
+    388|             for (const x of back) {
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:340:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > a second tap 100 ms in, in real time, never shows the new theme once the pictures go
+AssertionError: each class change lands under the pictures: {"startDark":true,"flips":[{"dark":false,"crossing":false},{"dark":true,"crossing":false}],"settledWrong":0,"end":true}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:433:108
+    431|             expect(r.settledWrong, why).toBe(0);
+    432|             expect(r.flips.length, why).toBe(2);
+    433|             expect(r.flips.every((x) => x.crossing), `each class chang…
+       |                                                                                                            ^
+    434|         });
+    435|     });
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:401:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > the face: a full amber sun in light and an indigo crescent in dark, at 1440 px
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > the face: a full amber sun in light and an indigo crescent in dark, at 390 px
+AssertionError: the crescent is indigo: {"s":{"ground":[11,10,9],"ink":[233,230,226],"card":[13,10,7],"amber":[232,185,109],"indigo":[136,161,232],"centre":[188,186,182],"ray":[188,186,182],"bite":[11,10,9],"crescent":[188,186,182],"plate":[11,10,9]},"scheme":"dark"}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:447:86
+    445|                 for (const k of ["centre", "ray", "bite", "crescent"] …
+    446|             } else {
+    447|                 expect(near(s.crescent, s.indigo), `the crescent is in…
+       |                                                                                      ^
+    448|                 for (const k of ["centre", "ray", "bite"] as const) ex…
+    449|             }
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:438:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > under forced colours with a light system theme the night carves
+AssertionError: ray shows the page: {"s":{"ground":[255,255,255],"ink":[255,255,255],"card":[255,255,255],"amber":[255,255,255],"indigo":[255,255,255],"centre":[50,50,50],"ray":[50,50,50],"bite":[255,255,255],"crescent":[50,50,50],"plate":[255,255,255]},"system":"light","scheme":"dark"}: expected 355.0704155516198 to be less than 24
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:465:129
+    463|             expect(contrast(s.crescent, s.ground), `the glyph stands o…
+    464|             if (scheme === "dark") {
+    465|                 for (const k of ["bite", "ray", "centre"] as const) ex…
+       |                                                                                                                                 ^
+    466|             } else {
+    467|                 for (const k of ["bite", "centre"] as const) expect(co…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:454:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > under forced colours with a dark system theme the night carves
+AssertionError: ray shows the page: {"s":{"ground":[0,0,0],"ink":[0,0,0],"card":[0,0,0],"amber":[0,0,0],"indigo":[0,0,0],"centre":[204,204,204],"ray":[204,204,204],"bite":[0,0,0],"crescent":[204,204,204],"plate":[0,0,0]},"system":"dark","scheme":"dark"}: expected 353.3383647440509 to be less than 24
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:465:129
+    463|             expect(contrast(s.crescent, s.ground), `the glyph stands o…
+    464|             if (scheme === "dark") {
+    465|                 for (const k of ["bite", "ray", "centre"] as const) ex…
+       |                                                                                                                                 ^
+    466|             } else {
+    467|                 for (const k of ["bite", "centre"] as const) expect(co…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:454:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > from dark > the glyph's colour is its theme's, or the tone, at 3:1 on the page and the plate (tone false)
+AssertionError: {"colours":{"glyph":"rgb(233, 230, 226)","amber":"oklch(0.813 0.109 78.2)","indigo":"oklch(0.718 0.107 268.4)","ink":"rgb(233, 230, 226)"},"onPage":10.21,"onPlate":12.91}: expected 0.23691288844161357 to be less than 0.01
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:495:97
+    493|             const why = JSON.stringify(r);
+    494|             const want = tone ? colours.ink : scheme === "light" ? col…
+    495|             expect(Math.hypot(...oklab(colours.glyph).map((v, i) => v …
+       |                                                                                                 ^
+    496|             expect(r.onPage, why).toBeGreaterThanOrEqual(3);
+    497|             expect(r.onPlate, why).toBeGreaterThanOrEqual(3);
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:473:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > the toggle at rest > in light (More Contrast false, forced colours false) shows no on fill and no border
+AssertionError: no on fill: {"background":"rgba(0, 0, 0, 0)","border":"0px","plate":"1","shadow":"none","label":"Dark mode","pressed":"false","count":null}: expected '1' to be '0' // Object.is equality
+
+Expected: "0"
+Received: "1"
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:651:51
+    649|             const why = JSON.stringify(r);
+    650|             expect(r.border, `no selection border: ${why}`).toBe("0px"…
+    651|             expect(r.plate, `no on fill: ${why}`).toBe("0");
+       |                                                   ^
+    652|             expect(r.label, why).toBe("Dark mode");
+    653|             expect(r.pressed, why).toBe(String(scheme === "dark"));
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:633:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > the toggle at rest > in dark (More Contrast false, forced colours false) shows no on fill and no border
+AssertionError: no on fill: {"background":"rgba(0, 0, 0, 0)","border":"0px","plate":"1","shadow":"none","label":"Dark mode","pressed":"true","count":null}: expected '1' to be '0' // Object.is equality
+
+Expected: "0"
+Received: "1"
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:651:51
+    649|             const why = JSON.stringify(r);
+    650|             expect(r.border, `no selection border: ${why}`).toBe("0px"…
+    651|             expect(r.plate, `no on fill: ${why}`).toBe("0");
+       |                                                   ^
+    652|             expect(r.label, why).toBe("Dark mode");
+    653|             expect(r.pressed, why).toBe(String(scheme === "dark"));
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:633:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > the toggle at rest > in dark (More Contrast true, forced colours false) shows no on fill and no border
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > the toggle at rest > in dark (More Contrast false, forced colours true) shows no on fill and no border
+AssertionError: no selection border: {"background":"rgba(0, 0, 0, 0)","border":"2px","plate":"1","shadow":"none","label":"Dark mode","pressed":"true","count":null}: expected '2px' to be '0px' // Object.is equality
+
+Expected: "0px"
+Received: "2px"
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:650:61
+    648|             readings[`rest ${scheme} more=${more} forced=${forced}`] =…
+    649|             const why = JSON.stringify(r);
+    650|             expect(r.border, `no selection border: ${why}`).toBe("0px"…
+       |                                                             ^
+    651|             expect(r.plate, `no on fill: ${why}`).toBe("0");
+    652|             expect(r.label, why).toBe("Dark mode");
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:633:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/56]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > the toggle at rest > two toggles on one page each draw live through the turn
+AssertionError: {"names":["none","none"],"groups":[]}: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:676:39
+    674|             const why = JSON.stringify(r);
+    675|             const named = r.names.filter((n) => n !== "none");
+    676|             expect(named.length, why).toBe(2);
+       |                                       ^
+    677|             expect(new Set(named).size, `no two share a name: ${why}`)…
+    678|             expect(r.groups.length, `the transition ran: ${why}`).toBe…
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:112:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:659:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/56]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  56 failed | 4 passed (60)
+   Start at  17:42:39
+   Duration  100.53s (transform 53ms, setup 60ms, import 326ms, tests 99.67s, environment 303ms)
+
