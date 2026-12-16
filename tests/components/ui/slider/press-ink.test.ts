@@ -25,7 +25,7 @@ const SCRUBBER = '.glass-slider:not([data-variant="spectrum"])';
 const PLATES = `${SCRUBBER} :is(.slider-range, .slider-knob)::before`;
 const HELD_FILL = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-range::before';
 const HELD_KNOB = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-knob::before';
-const PRESS_CLOCK = "--slider-press-clock: var(--spring-press-duration) var(--spring-press)";
+const PRESS_CLOCK = "--slider-press-clock: var(--duration-fast) var(--ease-standard)";
 const bodyOf = (part: string) => rules.filter((r) => r.parts.includes(part)).map((r) => r.body).join(" ");
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

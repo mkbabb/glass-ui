@@ -286,7 +286,7 @@
     --slider-step-duration: 0s;
     --slider-step-curve: var(--spring-present);
     --slider-fade: var(--duration-fast);
-    --slider-press-clock: var(--spring-press-duration) var(--spring-press);
+    --slider-press-clock: var(--duration-fast) var(--ease-standard);
     --slider-tuck: 0.25px;
     --slider-tuck0: 0px;
     --value-mark-inset: var(--slider-half);
@@ -460,7 +460,8 @@
 
 /* THE HAND SHOWS IN THE INK. While held, the fill and the thumb each take a press plate
    of their own ink moved toward the middle of the lightness scale, laid over their paint
-   on a `::before` and eased on the press clock both ways: a dark fill (the accent in
+   on a `::before` and eased both ways on the press clock, `--duration-fast` (200 ms), a
+   page-thread fade's, not the press spring's 120 ms: a dark fill (the accent in
    light) lightens and a light one darkens, so the press shows on any fill a site gives,
    in that fill's own hue. The shift is `--fill-selected` times 2.5 of the way to the
    middle. The two plates move as one, so a knob a site paints in the fill's colour
