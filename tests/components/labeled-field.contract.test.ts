@@ -197,6 +197,24 @@ describe("LabeledField contract", () => {
         });
     });
 
+    // A boolean the wrapper declares and leaves unset reaches the Slider as `false`, so
+    // the wrapper restates each Slider default that is not `false`.
+    it("gives the slider its own defaults: the expanded view on, no knob on one value", () => {
+        const plain = mount(LabeledSlider, { props: { label: "Level", modelValue: 40 } });
+        const root = plain.get('[data-slot="slider"]');
+        expect(root.attributes("data-expand")).toBe("true");
+        expect(root.attributes("data-thumbless")).toBe("true");
+        expect(plain.find(".slider-knob").exists()).toBe(false);
+        plain.unmount();
+
+        const set = mount(LabeledSlider, {
+            props: { label: "Level", modelValue: 40, expand: false, knob: true },
+        });
+        expect(set.get('[data-slot="slider"]').attributes("data-expand")).toBeUndefined();
+        expect(set.find(".slider-knob").exists()).toBe(true);
+        set.unmount();
+    });
+
     // The uncontrolled switch field. `modelValue` was declared required and bound
     // unconditionally onto `<Switch>`; with no own `default` key an ABSENT prop casts to
     // `false`, so `default-value` never seeds. The type moves to the runtime truth in the

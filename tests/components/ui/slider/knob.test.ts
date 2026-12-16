@@ -30,6 +30,8 @@ describe("the knob", () => {
             const root = wrapper.element as HTMLElement;
             expect(root.querySelectorAll(".slider-knob")).toHaveLength(knobs);
             expect(root.hasAttribute("data-thumbless")).toBe(thumbless);
+            // A knob's growth is a third motion on a press: the root says so.
+            expect(root.getAttribute("data-motion-count")).toBe(knobs ? "3" : null);
             for (const knob of root.querySelectorAll(".slider-knob")) {
                 expect(knob.parentElement?.classList.contains("slider-thumb")).toBe(true);
                 expect(knob.getAttribute("aria-hidden")).toBe("true");
