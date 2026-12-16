@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>older dock edges</title>
+<!--
+  Copies of an older glass dock's plate on a plain box, nothing set by a site, picked by
+  the part after #. Each copies the release's own rings (tokens/glass.css) and its
+  horizontal morph rule (styles/dock/morph.css, later components/dock/styles/morph.css):
+    c3-edge  glass 3.10.0 to 5.0.0: border-color, a mix of the two rings
+             (--glass-border-dock 11%, --glass-border-floating 15%, as 3.13.0 writes them)
+    c3-bg    the same release's background, a mix of two oklab mixes, with no edge
+    c7-edge  glass 6.0.0 and 7.0.0: the plate's border-color, a mix of the two rings
+             (--glass-border-dock 8%, --glass-border-floating 5%)
+  The page prints the edge (or background) at t = 0, 0.5 and 1 under the box once it
+  has drawn.
+-->
+<script>
+  const cell = location.hash.slice(1) || "c3-edge";
+  document.documentElement.dataset.cell = cell;
+</script>
+<style>
+  :root {
+    --foreground: hsl(24 10% 10%);
+    --card: hsl(40 30% 98%);
+    --glass-level: 1;
+    --glass-opacity-wash: 0.5;
+    --glass-opacity-resting: 0.6;
+    --glass-opacity-dock: 0.72;
+    --glass-tint-source: var(--card);
+    --glass-tint-strength: 0%;
+    --glass-bg-wash: color-mix(in srgb, var(--card) calc((1 - (1 - var(--glass-opacity-wash)) * var(--glass-level)) * 100%), transparent);
+    --glass-bg-resting: color-mix(in srgb, var(--card) calc((1 - (1 - var(--glass-opacity-resting)) * var(--glass-level)) * 100%), transparent);
+    --glass-bg-dock: color-mix(in oklab, color-mix(in srgb, var(--card) calc((1 - (1 - var(--glass-opacity-dock)) * var(--glass-level)) * 100%), transparent), var(--glass-tint-source) var(--glass-tint-strength));
+    --glass-border-resting: color-mix(in srgb, var(--foreground) 12%, transparent);
+    font: 16px/1.5 system-ui, sans-serif;
+    color: var(--foreground);
+  }
+  :root[data-cell^="c3"] {
+    --glass-border-floating: color-mix(in srgb, var(--foreground) 15%, transparent);
+    --glass-border-dock: color-mix(in srgb, var(--foreground) 11%, transparent);
+  }
+  :root[data-cell^="c7"] {
+    --glass-border-floating: color-mix(in srgb, var(--foreground) 5%, transparent);
+    --glass-border-dock: color-mix(in srgb, var(--foreground) 8%, transparent);
+  }
+  body { margin: 3rem; }
+  .plate {
+    inline-size: 16rem;
+    block-size: 3rem;
+    border-radius: 1.5rem;
+    border: 4px solid transparent;
+  }
+  [data-cell="c3-edge"] .plate {
+    border-color: color-mix(
+        in srgb,
+        var(--glass-border-dock, var(--glass-border-resting)) calc(var(--dock-expand-t, 1) * 100%),
+        var(--glass-border-floating)
+    );
+  }
+  [data-cell="c3-bg"] .plate {
+    background: color-mix(
+        in srgb,
+        color-mix(in oklab, var(--glass-bg-dock, var(--glass-bg-resting)), var(--glass-tint-source) var(--glass-tint-strength))
+            calc(var(--dock-expand-t, 1) * 100%),
+        color-mix(in oklab, var(--glass-bg-wash), var(--glass-tint-source) var(--glass-tint-strength))
+    );
+  }
+  [data-cell="c7-edge"] .plate {
+    --dock-expand-t: 0;
+    border-color: color-mix(
+        in srgb,
+        var(--glass-border-dock, var(--glass-border-resting)) calc(var(--dock-expand-t) * 100%),
+        var(--glass-border-floating)
+    );
+  }
+</style>
+</head>
+<body>
+<div class="glass-dock"><div class="plate"></div></div>
+<p id="said">Not drawn yet.</p>
+<script>
+  const said = document.getElementById("said");
+  const plate = document.querySelector(".plate");
+  const prop = cell.endsWith("-bg") ? "backgroundColor" : "borderTopColor";
+  const at = (t) => {
+    plate.style.setProperty("--dock-expand-t", String(t));
+    return getComputedStyle(plate)[prop];
+  };
+  requestAnimationFrame(() => {
+    const edges = [0, 0.5, 1].map((t) => `t=${t} ${at(t)}`);
+    plate.style.removeProperty("--dock-expand-t");
+    said.textContent = `${cell}: drawn. ${edges.join(" ; ")}`;
+  });
+</script>
+</body>
+</html>

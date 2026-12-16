@@ -1,0 +1,15 @@
+alive | none | live | light | t0 color(srgb 0.109804 0.098039 0.090196 / 0.05) | t.5 color(srgb 0.109804 0.098039 0.090196 / 0.065) | t1 color(srgb 0.109804 0.098039 0.090196 / 0.08) | held color(srgb 0.109804 0.098039 0.090196 / 0.05) | warned 0
+CRASH | e+c mix | live | light | t0 - | t.5 - | t1 - | warned 0 | page.goto: Page crashed
+CRASH | e+c mix | live | dark | t0 - | t.5 - | t1 - | warned 0 | page.goto: Page crashed
+CRASH | e+c mix | static | light | t0 - | t.5 - | t1 - | warned 0 | page.goto: Page crashed
+CRASH | d+f mix | live | light | t0 - | t.5 - | t1 - | warned 0 | page.goto: Page crashed
+CRASH | site e=c calc mix | live | light | t0 - | t.5 - | t1 - | warned 0 | page.goto: Page crashed
+alive | e mix alone | live | light | t0 color(srgb 0.109804 0.098039 0.090196 / 0.05) | t.5 color(srgb 0.109804 0.098039 0.090196 / 0.3) | t1 color(srgb 0.109804 0.098039 0.090196 / 0.55) | held oklab(0.216115 0.003422 0.005081 / 0.05) | warned 0
+alive | e=c relative | live | light | t0 color(srgb 0.569743 0.415642 0.044655 / 0.618) | t.5 color(srgb 0.569743 0.415642 0.044655 / 0.618) | t1 color(srgb 0.569743 0.415642 0.044655 / 0.618) | held color(srgb 0.569743 0.415642 0.044655 / 0.618) | warned 0
+CRASH | fg mix, no knob | live | light | t0 - | t.5 - | t1 - | warned 0 | page.goto: Page crashed
+alive | fg mix, no knob | static | light | t0 color(srgb 0.135433 0.119151 0.106647 / 0.08) | t.5 color(srgb 0.135433 0.119151 0.106647 / 0.08) | t1 color(srgb 0.135433 0.119151 0.106647 / 0.08) | held color(srgb 0.135433 0.119151 0.106647 / 0.08) | warned 0
+alive | fg mix, no dock | live | light | t0 - | t.5 - | t1 - | warned 0
+CRASH | reg mix on both knobs | live | light | t0 - | t.5 - | t1 - | warned 0 | page.goto: Page crashed
+CRASH | e+c mix under .dark only, turned dark after mount | live | light | t0 color(srgb 0.109804 0.098039 0.090196 / 0.05) | t.5 color(srgb 0.109804 0.098039 0.090196 / 0.065) | t1 color(srgb 0.109804 0.098039 0.090196 / 0.08) | warned 0 | page.waitForTimeout: Page crashed
+CRASH | e currentcolor, c mix | live | light | t0 - | t.5 - | t1 - | warned 0 | page.goto: Page crashed
+CRASH | capsule d+f mix | live | light | t0 - | t.5 - | t1 - | warned 0 | page.goto: Page crashed

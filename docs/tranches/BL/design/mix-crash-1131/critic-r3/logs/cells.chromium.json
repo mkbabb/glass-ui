@@ -1,0 +1,804 @@
+{
+ "engine": "chromium",
+ "version": "149.0.7827.55",
+ "at": "2026-12-16T08:36:12.933Z",
+ "rows": [
+  {
+   "id": "rule: none | live | light",
+   "q": {},
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.05)"
+    ],
+    "t05": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.065)"
+    ],
+    "t1": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.08)"
+    ]
+   },
+   "open": {
+    "n": 176,
+    "mid": 26,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.759597",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.0727879)"
+    ],
+    "last": [
+     "1",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.08)"
+    ]
+   },
+   "fold": {
+    "n": 180,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.05)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.05)"
+    ],
+    "t1": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.05)"
+    ]
+   }
+  },
+  {
+   "id": "rule: e+c mix (control) | live | light",
+   "q": {
+    "e": "color-mix(in srgb, var(--foreground) 55%, transparent)",
+    "c": "color-mix(in oklab, rgb(0 0 200) 40%, rgb(0 160 0 / 0.5))"
+   },
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "color(srgb -0.206543 0.409715 0.579976 / 0.701176)"
+    ],
+    "t05": [
+     "color(srgb -0.0674812 0.272707 0.364675 / 0.625588)"
+    ],
+    "t1": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.55)"
+    ]
+   },
+   "open": {
+    "n": 179,
+    "mid": 27,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.728443",
+     "color(srgb 0.00789188 0.198447 0.24798 / 0.591053)"
+    ],
+    "last": [
+     "1",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.55)"
+    ]
+   },
+   "fold": {
+    "n": 180,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "color(srgb -0.206543 0.409715 0.579976 / 0.701176)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb -0.206543 0.409715 0.579976 / 0.701176)"
+    ],
+    "t1": [
+     "oklab(0.477383 -0.0863095 -0.0935845 / 0.701176)"
+    ]
+   }
+  },
+  {
+   "id": "rule: e+c light-dark() of plain colours | live | light",
+   "q": {
+    "e": "light-dark(rgb(28 25 23 / 0.3), rgb(240 230 220 / 0.3))",
+    "c": "light-dark(rgb(28 25 23 / 0.1), rgb(240 230 220 / 0.1))"
+   },
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.101961)"
+    ],
+    "t05": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.201961)"
+    ],
+    "t1": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.301961)"
+    ]
+   },
+   "open": {
+    "n": 178,
+    "mid": 26,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.730471",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.248055)"
+    ],
+    "last": [
+     "1",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.301961)"
+    ]
+   },
+   "fold": {
+    "n": 177,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.101961)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.101961)"
+    ],
+    "t1": [
+     "oklab(0.216114 0.00343137 0.00508516 / 0.101961)"
+    ]
+   }
+  },
+  {
+   "id": "rule: e+c light-dark() of plain colours | live | dark",
+   "q": {
+    "e": "light-dark(rgb(28 25 23 / 0.3), rgb(240 230 220 / 0.3))",
+    "c": "light-dark(rgb(28 25 23 / 0.1), rgb(240 230 220 / 0.1))",
+    "theme": "dark"
+   },
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "color(srgb 0.941177 0.901961 0.862745 / 0.101961)"
+    ],
+    "t05": [
+     "color(srgb 0.941176 0.901961 0.862745 / 0.201961)"
+    ],
+    "t1": [
+     "color(srgb 0.941176 0.901961 0.862745 / 0.301961)"
+    ]
+   },
+   "open": {
+    "n": 178,
+    "mid": 25,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.75159",
+     "color(srgb 0.941176 0.901961 0.862745 / 0.252279)"
+    ],
+    "last": [
+     "1",
+     "color(srgb 0.941176 0.901961 0.862745 / 0.301961)"
+    ]
+   },
+   "fold": {
+    "n": 182,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "color(srgb 0.941177 0.901961 0.862745 / 0.101961)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb 0.941177 0.901961 0.862745 / 0.101961)"
+    ],
+    "t1": [
+     "oklab(0.930085 0.00662574 0.0160012 / 0.101961)"
+    ]
+   }
+  },
+  {
+   "id": "rule: e+c relative colours of currentcolor | live | light",
+   "q": {
+    "e": "rgb(from currentcolor r g b / 0.3)",
+    "c": "rgb(from currentcolor r g b / 0.1)"
+   },
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.1)"
+    ],
+    "t05": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.2)"
+    ],
+    "t1": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.3)"
+    ]
+   },
+   "open": {
+    "n": 181,
+    "mid": 27,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.726915",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.245383)"
+    ],
+    "last": [
+     "1",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.3)"
+    ]
+   },
+   "fold": {
+    "n": 179,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.1)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.1)"
+    ],
+    "t1": [
+     "oklab(0.216114 0.00343136 0.00508516 / 0.1)"
+    ]
+   }
+  },
+  {
+   "id": "rule: e relative of currentcolor, c mix | live | light",
+   "q": {
+    "e": "rgb(from currentcolor r g b / 0.3)",
+    "c": "color-mix(in oklab, rgb(0 0 200) 40%, rgb(0 160 0 / 0.5))"
+   },
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "color(srgb -0.206543 0.409715 0.579976 / 0.701176)"
+    ],
+    "t05": [
+     "color(srgb -0.11175 0.316322 0.433214 / 0.500588)"
+    ],
+    "t1": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.3)"
+    ]
+   },
+   "open": {
+    "n": 183,
+    "mid": 26,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.747755",
+     "color(srgb -0.0296588 0.235443 0.306117 / 0.401195)"
+    ],
+    "last": [
+     "1",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.3)"
+    ]
+   },
+   "fold": {
+    "n": 182,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "color(srgb -0.206543 0.409715 0.579976 / 0.701176)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb -0.206543 0.409715 0.579976 / 0.701176)"
+    ],
+    "t1": [
+     "oklab(0.477383 -0.0863095 -0.0935845 / 0.701176)"
+    ]
+   }
+  },
+  {
+   "id": "rule: e+c light-dark() holding mixes | live | light",
+   "q": {
+    "e": "light-dark(color-mix(in srgb, var(--foreground) 55%, transparent), color-mix(in oklab, rgb(0 0 200) 40%, rgb(0 160 0 / 0.5)))",
+    "c": "light-dark(color-mix(in oklab, rgb(0 0 200) 40%, rgb(0 160 0 / 0.5)), color-mix(in srgb, var(--foreground) 55%, transparent))"
+   },
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "color(srgb -0.206543 0.409715 0.579976 / 0.701176)"
+    ],
+    "t05": [
+     "color(srgb -0.0674812 0.272707 0.364675 / 0.625588)"
+    ],
+    "t1": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.55)"
+    ]
+   },
+   "open": {
+    "n": 179,
+    "mid": 24,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.771475",
+     "color(srgb 0.0230868 0.183476 0.224455 / 0.584548)"
+    ],
+    "last": [
+     "1",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.55)"
+    ]
+   },
+   "fold": {
+    "n": 182,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "color(srgb -0.206543 0.409715 0.579976 / 0.701176)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb -0.206543 0.409715 0.579976 / 0.701176)"
+    ],
+    "t1": [
+     "oklab(0.477383 -0.0863095 -0.0935845 / 0.701176)"
+    ]
+   }
+  },
+  {
+   "id": "rule: e mix, c light-dark() of plain colours | live | light",
+   "q": {
+    "e": "color-mix(in srgb, var(--foreground) 55%, transparent)",
+    "c": "light-dark(rgb(28 25 23 / 0.1), rgb(240 230 220 / 0.1))"
+   },
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.101961)"
+    ],
+    "t05": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.32598)"
+    ],
+    "t1": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.55)"
+    ]
+   },
+   "open": {
+    "n": 182,
+    "mid": 27,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.734995",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.431267)"
+    ],
+    "last": [
+     "1",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.55)"
+    ]
+   },
+   "fold": {
+    "n": 182,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.101961)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb 0.109804 0.0980392 0.0901961 / 0.101961)"
+    ],
+    "t1": [
+     "oklab(0.216114 0.00343136 0.00508516 / 0.101961)"
+    ]
+   }
+  },
+  {
+   "id": "rule: e+c system colours | live | light",
+   "q": {
+    "e": "CanvasText",
+    "c": "GrayText"
+   },
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "color(srgb 0.501961 0.501961 0.501961)"
+    ],
+    "t05": [
+     "color(srgb 0.25098 0.25098 0.25098)"
+    ],
+    "t1": [
+     "color(srgb 0 0 0)"
+    ]
+   },
+   "open": {
+    "n": 184,
+    "mid": 26,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.722809",
+     "color(srgb 0.139139 0.139139 0.139139)"
+    ],
+    "last": [
+     "1",
+     "color(srgb 0 0 0)"
+    ]
+   },
+   "fold": {
+    "n": 183,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "color(srgb 0.501961 0.501961 0.501961)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb 0.501961 0.501961 0.501961)"
+    ],
+    "t1": [
+     "oklab(0.599867 0.0000273287 0.0000119805)"
+    ]
+   }
+  },
+  {
+   "id": "rule: root fg light-dark() of mixes, no knob | live | light",
+   "q": {
+    "fg": "light-dark(color-mix(in oklab, rgb(28 25 23) 92%, rgb(120 100 80)), color-mix(in oklab, rgb(240 230 220) 92%, rgb(120 100 80)))"
+   },
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "color(srgb 0.135433 0.119151 0.106647 / 0.05)"
+    ],
+    "t05": [
+     "color(srgb 0.135433 0.119151 0.106647 / 0.065)"
+    ],
+    "t1": [
+     "color(srgb 0.135433 0.119151 0.106647 / 0.08)"
+    ]
+   },
+   "open": {
+    "n": 188,
+    "mid": 28,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.737484",
+     "color(srgb 0.135433 0.119151 0.106647 / 0.0721245)"
+    ],
+    "last": [
+     "1",
+     "color(srgb 0.135433 0.119151 0.106647 / 0.08)"
+    ]
+   },
+   "fold": {
+    "n": 180,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "color(srgb 0.135433 0.119151 0.106647 / 0.05)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb 0.135433 0.119151 0.106647 / 0.05)"
+    ],
+    "t1": [
+     "color(srgb 0.135433 0.119151 0.106647 / 0.05)"
+    ]
+   }
+  },
+  {
+   "id": "state: d red, f blue | live | light",
+   "q": {
+    "d": "rgb(200 0 0)",
+    "f": "rgb(0 0 200)"
+   },
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "color(srgb 0 0 0.784314)"
+    ],
+    "t05": [
+     "color(srgb 0.392157 0 0.392157)"
+    ],
+    "t1": [
+     "color(srgb 0.784314 0 0)"
+    ]
+   },
+   "open": {
+    "n": 186,
+    "mid": 27,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.724354",
+     "color(srgb 0.568121 0 0.216193)"
+    ],
+    "last": [
+     "1",
+     "color(srgb 0.784314 0 0)"
+    ]
+   },
+   "fold": {
+    "n": 186,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "color(srgb 0 0 0.784314)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "rgb(0, 0, 200)"
+    ],
+    "t1": [
+     "rgb(0, 0, 200)"
+    ]
+   }
+  },
+  {
+   "id": "state: d red, f blue | static | light",
+   "q": {
+    "d": "rgb(200 0 0)",
+    "f": "rgb(0 0 200)",
+    "mode": "static"
+   },
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "rgb(200, 0, 0)"
+    ],
+    "t05": [
+     "rgb(200, 0, 0)"
+    ],
+    "t1": [
+     "rgb(200, 0, 0)"
+    ]
+   },
+   "open": {
+    "n": 187,
+    "mid": 27,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.727934",
+     "rgb(200, 0, 0)"
+    ],
+    "last": [
+     "1",
+     "rgb(200, 0, 0)"
+    ]
+   },
+   "fold": {
+    "n": 188,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "rgb(200, 0, 0)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "rgb(200, 0, 0)"
+    ],
+    "t1": [
+     "rgb(200, 0, 0)"
+    ]
+   }
+  },
+  {
+   "id": "state: d red, f blue, c green | live | light",
+   "q": {
+    "d": "rgb(200 0 0)",
+    "f": "rgb(0 0 200)",
+    "c": "rgb(0 160 0)"
+   },
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "color(srgb 0 0.627451 0)"
+    ],
+    "t05": [
+     "color(srgb 0.392157 0.313726 0)"
+    ],
+    "t1": [
+     "color(srgb 0.784314 0 0)"
+    ]
+   },
+   "open": {
+    "n": 184,
+    "mid": 27,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.72538",
+     "color(srgb 0.568925 0.172311 0)"
+    ],
+    "last": [
+     "1",
+     "color(srgb 0.784314 0 0)"
+    ]
+   },
+   "fold": {
+    "n": 185,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "color(srgb 0 0.627451 0)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb 0 0.627451 0)"
+    ],
+    "t1": [
+     "oklab(0.611492 -0.165034 0.126685)"
+    ]
+   }
+  },
+  {
+   "id": "state: d red, f blue, e yellow | live | light",
+   "q": {
+    "d": "rgb(200 0 0)",
+    "f": "rgb(0 0 200)",
+    "e": "rgb(200 200 0)"
+   },
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "color(srgb 0 0 0.784314)"
+    ],
+    "t05": [
+     "color(srgb 0.392157 0.392157 0.392157)"
+    ],
+    "t1": [
+     "color(srgb 0.784314 0.784314 0)"
+    ]
+   },
+   "open": {
+    "n": 183,
+    "mid": 27,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.731481",
+     "color(srgb 0.573711 0.573711 0.210603)"
+    ],
+    "last": [
+     "1",
+     "color(srgb 0.784314 0.784314 0)"
+    ]
+   },
+   "fold": {
+    "n": 188,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "color(srgb 0 0 0.784314)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb 0 0 0.784314)"
+    ],
+    "t1": [
+     "oklab(0.376407 -0.0270345 -0.259434)"
+    ]
+   }
+  },
+  {
+   "id": "state: d red, f blue, e yellow | static | light",
+   "q": {
+    "d": "rgb(200 0 0)",
+    "f": "rgb(0 0 200)",
+    "e": "rgb(200 200 0)",
+    "mode": "static"
+   },
+   "crashed": false,
+   "error": null,
+   "at": {
+    "t0": [
+     "color(srgb 0 0 0.784314)"
+    ],
+    "t05": [
+     "color(srgb 0.392157 0.392157 0.392157)"
+    ],
+    "t1": [
+     "color(srgb 0.784314 0.784314 0)"
+    ]
+   },
+   "open": {
+    "n": 188,
+    "mid": 28,
+    "tMin": 0,
+    "tMax": 1,
+    "midEdge": [
+     "0.72538",
+     "color(srgb 0.568925 0.568925 0.215388)"
+    ],
+    "last": [
+     "1",
+     "color(srgb 0.784314 0.784314 0)"
+    ]
+   },
+   "fold": {
+    "n": 188,
+    "mid": 0,
+    "tMin": 0,
+    "tMax": 0,
+    "midEdge": null,
+    "last": [
+     "0",
+     "color(srgb 0 0 0.784314)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb 0 0 0.784314)"
+    ],
+    "t1": [
+     "oklab(0.376407 -0.0270345 -0.259434)"
+    ]
+   }
+  }
+ ]
+}

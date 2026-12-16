@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dock edge look</title>
+<!--
+  The dock's edge from glass-ui 11.3.0, copied as it ships (dock.css, the three edge mixes and
+  the border; tokens/glass.css, the two rings), on a plain box at mid-fold. The part after #
+  picks what the host gives it:
+    #none   nothing (the edge is glass's own two rings)
+    #one    the open end alone a color-mix()
+    #knobs  both ends one color-mix() with a calc() share, as the wedding site wrote it
+    #ink    no knob, and --foreground a color-mix()
+    #dark   both ends a color-mix() only under .dark, turned dark a second after load
+  A page that the browser ends never shows the line under the box.
+-->
+<script>
+  const cell = location.hash.slice(1) || "none";
+  document.documentElement.dataset.cell = cell;
+</script>
+<style>
+  :root {
+    --foreground: hsl(24 10% 10%);
+    --glass-edge-floating: 5%;
+    --glass-edge-dock: 8%;
+    --glass-border-floating: rgb(from var(--foreground) r g b / var(--glass-edge-floating));
+    --glass-border-dock: rgb(from var(--foreground) r g b / var(--glass-edge-dock));
+    font: 16px/1.5 system-ui, sans-serif;
+    color: var(--foreground);
+  }
+  :root[data-cell="ink"] {
+    --foreground: color-mix(in oklab, rgb(28 25 23) 92%, rgb(120 100 80));
+  }
+  body { margin: 3rem; }
+  .dock { --mix-share: 0.55; }
+  [data-cell="one"] .dock {
+    --dock-plate-expanded-border: color-mix(in srgb, var(--foreground) 55%, transparent);
+  }
+  [data-cell="knobs"] .dock {
+    --dock-plate-expanded-border: color-mix(in oklab, oklch(55% 0.11 82) calc(var(--mix-share) * 100%), oklch(from oklch(55% 0.11 82) l c h / 0.5));
+    --dock-plate-collapsed-border: color-mix(in oklab, oklch(55% 0.11 82) calc(var(--mix-share) * 100%), oklch(from oklch(55% 0.11 82) l c h / 0.5));
+  }
+  [data-cell="dark"].dark .dock {
+    --dock-plate-expanded-border: color-mix(in srgb, var(--foreground) 55%, transparent);
+    --dock-plate-collapsed-border: color-mix(in oklab, rgb(0 0 200) 40%, rgb(0 160 0 / 0.5));
+  }
+  .plate {
+    --dock-expand-t: 0.5;
+    --dock-plate-border-width: 4px;
+    --_dock-edge-expanded-ink: var(--glass-border-dock);
+    --_dock-edge-lerp: color-mix(
+        in srgb,
+        var(--_dock-edge-expanded-ink) calc(var(--dock-expand-t) * 100%),
+        var(--glass-border-floating)
+    );
+    --_dock-edge-by-expanded: color-mix(
+        in srgb,
+        var(--dock-plate-expanded-border) calc(var(--dock-expand-t) * 100%),
+        var(--dock-plate-collapsed-border, var(--glass-border-floating))
+    );
+    --_dock-edge-by-collapsed: color-mix(
+        in srgb,
+        var(--_dock-edge-expanded-ink) calc(var(--dock-expand-t) * 100%),
+        var(--dock-plate-collapsed-border)
+    );
+    border: var(--dock-plate-border-width) solid
+        var(--_dock-edge-by-expanded, var(--_dock-edge-by-collapsed, var(--_dock-edge-lerp)));
+    inline-size: 16rem;
+    block-size: 3rem;
+    border-radius: 1.5rem;
+  }
+</style>
+</head>
+<body>
+<div class="dock"><div class="plate"></div></div>
+<p id="said">Not drawn yet.</p>
+<script>
+  const said = document.getElementById("said");
+  const plate = document.querySelector(".plate");
+  const report = (when) => {
+    said.textContent = `${cell}: drawn ${when}. The edge is ${getComputedStyle(plate).borderTopColor}.`;
+  };
+  requestAnimationFrame(() => report("on load"));
+  if (cell === "dark") {
+    setTimeout(() => {
+      document.documentElement.classList.add("dark");
+      requestAnimationFrame(() => report("after the turn to dark"));
+    }, 1000);
+  }
+</script>
+</body>
+</html>

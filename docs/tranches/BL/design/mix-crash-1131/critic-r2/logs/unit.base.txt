@@ -1,0 +1,42 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/trees/c2
+
+ ❯ tests/docs/consumer-prose.test.ts (6 tests | 2 failed) 12ms
+     × docs/design/tunable-anim.md 2ms
+     × docs/design/affordance-map.md 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/docs/consumer-prose.test.ts > the live design docs describe 11.0.0's tunables > docs/design/tunable-anim.md
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/trees/c2/docs/design/tunable-anim.md'
+ ❯ read tests/docs/consumer-prose.test.ts:12:32
+     10| import { describe, expect, it } from "vitest";
+     11|
+     12| const read = (path: string) => readFileSync(resolve(process.cwd(), pat…
+       |                                ^
+     13|
+     14| // Each pattern names one family of internal id. A hit prints the file…
+ ❯ tests/docs/consumer-prose.test.ts:80:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/docs/consumer-prose.test.ts > the live design docs describe 11.0.0's tunables > docs/design/affordance-map.md
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/trees/c2/docs/design/affordance-map.md'
+ ❯ read tests/docs/consumer-prose.test.ts:12:32
+     10| import { describe, expect, it } from "vitest";
+     11|
+     12| const read = (path: string) => readFileSync(resolve(process.cwd(), pat…
+       |                                ^
+     13|
+     14| // Each pattern names one family of internal id. A hit prints the file…
+ ❯ tests/docs/consumer-prose.test.ts:80:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 11 passed (13)
+   Start at  02:31:41
+   Duration  494ms (transform 106ms, setup 114ms, import 90ms, tests 133ms, environment 290ms)
+

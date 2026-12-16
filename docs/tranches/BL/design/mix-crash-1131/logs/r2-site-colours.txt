@@ -1,0 +1,147 @@
+== atlas @ origin/master e46ec71 2026-07-16
+src/design/tokens/color.css:300:    --foreground: oklch(
+src/design/tokens/color.css:366:    --foreground: oklch(
+== atlas @ u/o95-c-atlas ea06af4 2026-12-15
+src/design/tokens/color.css:298:    --foreground: oklch(
+src/design/tokens/color.css:364:    --foreground: oklch(
+src/design/tokens/elevation.css:144:    --glass-border-dock: rgb(from var(--foreground) r g b / 18%);
+src/design/tokens/elevation.css:162:    --dock-plate-expanded-border: var(--glass-border-dock);
+src/design/tokens/elevation.css:163:    --dock-plate-collapsed-border: var(--glass-border-dock);
+src/platform/chrome/dock/Dock.css:155:    --dock-plate-collapsed-border: transparent;
+src/platform/chrome/dock/Dock.css:156:    --dock-plate-expanded-border: transparent;
+tests/browser/charts/marks/TimeSeries.blur.browser.spec.ts:87:        :root{--foreground:${foreground};--background:${background};--ease-out:cubic-bezier(0.2,0,0,1);
+tests/browser/charts/marks/TimeSeries.card.browser.spec.ts:67:        :root{--foreground:${foreground};--background:${background};--card:${background}}`;
+tests/browser/charts/marks/TimeSeries.provisional.browser.spec.ts:38:    style.textContent = `.chart-h-lg{height:320px}.w-full{width:100%}:root{--foreground:${foreground};--background:${background}}`;
+tests/browser/charts/marks/TimeSeries.vertices.browser.spec.ts:58:        :root{--foreground:${foreground};--background:${background};--ease-out:cubic-bezier(0.2,0,0,1);
+tests/browser/mount-site.ts:152:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}";
+tests/browser/platform/chrome/dock/Dock.sheet-plate.browser.spec.ts:95:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}";
+tests/browser/platform/chrome/dock/Dock.zrung.browser.spec.ts:110:        (dark ? ":root.dark{--card:#27201a;--background:#1b1510;--foreground:#e9e4da}" : "");
+tests/browser/platform/chrome/dock/components/DockSearchPalette.browser.spec.ts:56:    el.textContent = dark ? ":root.dark{--card:#27201a;--background:#1b1510;--foreground:#e9e4da}" : "";
+tests/browser/platform/chrome/surfaces/page-hold.coarse.browser.spec.ts:117:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}";
+tests/browser/platform/chrome/surfaces/surface-seat.browser.spec.ts:110:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}";
+tests/browser/platform/chrome/surfaces/view-wheel.browser.spec.ts:102:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}.drilldown-dock .drilldown{pointer-events:auto
+tests/component/editorial/fold-a1.spec.ts:100:        expect(css).toMatch(/--dock-plate-collapsed-border: transparent;/);
+tests/unit/design/tokens/rc1-dock-rim.spec.ts:28:        expect(paged.slice(0, paged.indexOf("}"))).toMatch(/--dock-plate-collapsed-border: transparent;[\s\S]*--dock-plate-expanded-border: transparent;/);
+tests/unit/laws/dp6-dock-paper.spec.ts:21:    const pct = Number(css.match(/--glass-border-dock:\s*rgb\(from var\(--foreground\) r g b \/ (\d+)%\)/)?.[1]);
+== atlas @ u/o95-w-atlas 567a772 2026-12-15
+src/design/tokens/color.css:298:    --foreground: oklch(
+src/design/tokens/color.css:364:    --foreground: oklch(
+src/design/tokens/elevation.css:144:    --glass-border-dock: rgb(from var(--foreground) r g b / 18%);
+src/design/tokens/elevation.css:162:    --dock-plate-expanded-border: var(--glass-border-dock);
+src/design/tokens/elevation.css:163:    --dock-plate-collapsed-border: var(--glass-border-dock);
+src/platform/chrome/dock/Dock.css:155:    --dock-plate-collapsed-border: transparent;
+src/platform/chrome/dock/Dock.css:156:    --dock-plate-expanded-border: transparent;
+tests/browser/charts/marks/TimeSeries.blur.browser.spec.ts:87:        :root{--foreground:${foreground};--background:${background};--ease-out:cubic-bezier(0.2,0,0,1);
+tests/browser/charts/marks/TimeSeries.card.browser.spec.ts:67:        :root{--foreground:${foreground};--background:${background};--card:${background}}`;
+tests/browser/charts/marks/TimeSeries.provisional.browser.spec.ts:38:    style.textContent = `.chart-h-lg{height:320px}.w-full{width:100%}:root{--foreground:${foreground};--background:${background}}`;
+tests/browser/charts/marks/TimeSeries.vertices.browser.spec.ts:58:        :root{--foreground:${foreground};--background:${background};--ease-out:cubic-bezier(0.2,0,0,1);
+tests/browser/mount-site.ts:152:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}";
+tests/browser/platform/chrome/dock/Dock.sheet-plate.browser.spec.ts:95:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}";
+tests/browser/platform/chrome/dock/Dock.zrung.browser.spec.ts:110:        (dark ? ":root.dark{--card:#27201a;--background:#1b1510;--foreground:#e9e4da}" : "");
+tests/browser/platform/chrome/dock/components/DockSearchPalette.browser.spec.ts:56:    el.textContent = dark ? ":root.dark{--card:#27201a;--background:#1b1510;--foreground:#e9e4da}" : "";
+tests/browser/platform/chrome/surfaces/page-hold.coarse.browser.spec.ts:117:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}";
+tests/browser/platform/chrome/surfaces/surface-seat.browser.spec.ts:110:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}";
+tests/browser/platform/chrome/surfaces/view-wheel.browser.spec.ts:102:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}.drilldown-dock .drilldown{pointer-events:auto
+tests/component/editorial/fold-a1.spec.ts:100:        expect(css).toMatch(/--dock-plate-collapsed-border: transparent;/);
+tests/unit/design/tokens/rc1-dock-rim.spec.ts:28:        expect(paged.slice(0, paged.indexOf("}"))).toMatch(/--dock-plate-collapsed-border: transparent;[\s\S]*--dock-plate-expanded-border: transparent;/);
+tests/unit/laws/dp6-dock-paper.spec.ts:21:    const pct = Number(css.match(/--glass-border-dock:\s*rgb\(from var\(--foreground\) r g b \/ (\d+)%\)/)?.[1]);
+== atlas @ u/o82-int5-atlas 3a39df8 2026-12-15
+src/design/tokens/color.css:298:    --foreground: oklch(
+src/design/tokens/color.css:364:    --foreground: oklch(
+src/design/tokens/elevation.css:144:    --glass-border-dock: rgb(from var(--foreground) r g b / 18%);
+src/design/tokens/elevation.css:162:    --dock-plate-expanded-border: var(--glass-border-dock);
+src/design/tokens/elevation.css:163:    --dock-plate-collapsed-border: var(--glass-border-dock);
+src/platform/chrome/dock/Dock.css:155:    --dock-plate-collapsed-border: transparent;
+src/platform/chrome/dock/Dock.css:156:    --dock-plate-expanded-border: transparent;
+tests/browser/charts/marks/TimeSeries.blur.browser.spec.ts:87:        :root{--foreground:${foreground};--background:${background};--ease-out:cubic-bezier(0.2,0,0,1);
+tests/browser/charts/marks/TimeSeries.card.browser.spec.ts:67:        :root{--foreground:${foreground};--background:${background};--card:${background}}`;
+tests/browser/charts/marks/TimeSeries.provisional.browser.spec.ts:38:    style.textContent = `.chart-h-lg{height:320px}.w-full{width:100%}:root{--foreground:${foreground};--background:${background}}`;
+tests/browser/charts/marks/TimeSeries.vertices.browser.spec.ts:58:        :root{--foreground:${foreground};--background:${background};--ease-out:cubic-bezier(0.2,0,0,1);
+tests/browser/mount-site.ts:152:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}";
+tests/browser/platform/chrome/dock/Dock.sheet-plate.browser.spec.ts:95:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}";
+tests/browser/platform/chrome/dock/Dock.zrung.browser.spec.ts:110:        (dark ? ":root.dark{--card:#27201a;--background:#1b1510;--foreground:#e9e4da}" : "");
+tests/browser/platform/chrome/dock/components/DockSearchPalette.browser.spec.ts:56:    el.textContent = dark ? ":root.dark{--card:#27201a;--background:#1b1510;--foreground:#e9e4da}" : "";
+tests/browser/platform/chrome/surfaces/page-hold.coarse.browser.spec.ts:117:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}";
+tests/browser/platform/chrome/surfaces/surface-seat.browser.spec.ts:110:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}";
+tests/browser/platform/chrome/surfaces/view-wheel.browser.spec.ts:102:    tokens.textContent = ":root{--z-content:10;--card:#fffdf8;--background:#faf7f0;--foreground:#1b1b1b}.drilldown-dock .drilldown{pointer-events:auto
+tests/component/editorial/fold-a1.spec.ts:100:        expect(css).toMatch(/--dock-plate-collapsed-border: transparent;/);
+tests/unit/design/tokens/rc1-dock-rim.spec.ts:28:        expect(paged.slice(0, paged.indexOf("}"))).toMatch(/--dock-plate-collapsed-border: transparent;[\s\S]*--dock-plate-expanded-border: transparent;/);
+tests/unit/laws/dp6-dock-paper.spec.ts:21:    const pct = Number(css.match(/--glass-border-dock:\s*rgb\(from var\(--foreground\) r g b \/ (\d+)%\)/)?.[1]);
+== sci-report @ origin/master bbcbd503 2026-09-23
+atlas/docs/tranches/F/audit-f/evidence/design-palette-identity/swatch-sheet.html:13:    --background:#fff1e9; --card:#fffaf6; --foreground:#2d1f16; --muted:#6f6056;
+atlas/docs/tranches/F/audit-f/evidence/design-typography/specimen-figures.html:20:  --foreground: oklch(0.255 0.028 55);
+atlas/docs/tranches/F/audit-f/evidence/design-typography/specimen-figures.html:40:  --foreground: oklch(0.92 0.014 80);
+atlas/docs/tranches/F/audit-f/evidence/design-typography/specimen-titles.html:25:  --foreground: oklch(0.255 0.028 55);
+atlas/docs/tranches/F/audit-f/evidence/design-typography/specimen-titles.html:47:  --foreground: oklch(0.92 0.014 80);
+atlas/docs/tranches/I/prototypes/geo-glyph-pipeline.vue:480:    --foreground: #2c2117;
+atlas/docs/tranches/I/prototypes/geo-glyph-pipeline.vue:499:    --foreground: #f1e7d6;
+atlas/docs/tranches/I/prototypes/glowing-veil-stage.html:29:  --foreground: oklch(0.255 0.028 55);    /* #2d1f16 warm espresso-black ink */
+atlas/docs/tranches/I/prototypes/glowing-veil-stage.html:107:  --foreground: oklch(0.92 0.014 80);
+atlas/docs/tranches/I/prototypes/svg-icon-facility.html:37:  --foreground: oklch(0.30 0.022 55);      /* espresso ink */
+atlas/docs/tranches/I/prototypes/svg-icon-facility.html:112:  --foreground: oklch(0.92 0.014 80);      /* #e9e4da — warm IVORY ink */
+atlas/docs/tranches/O/exec/evidence/O-A12/impl/entity-icon-sheet.html:22:<body><div class="wrap"><section class="panel" style="--background:#ffffff;--foreground:#141719;--muted-foreground:#6b7280;--primary:#2563eb;--tier
+atlas/docs/tranches/O/exec/evidence/O-A12/impl/entity-icon-sheet.html:98:    </section><section class="panel" style="--background:#0b0f14;--foreground:#e8eaed;--muted-foreground:#9aa0a6;--primary:#60a5fa;--tier:#4ade80;-
+atlas/docs/tranches/P/loop/pass7/harness/nd24-type-register.html:38:    --foreground: oklch(0.255 0.028 55);     /* warm espresso-black INK */
+atlas/docs/tranches/P/loop/pass7/harness/nd24-type-register.html:47:    --foreground: oklch(0.92 0.014 80);      /* warm IVORY ink */
+atlas/docs/tranches/P/loop/pass7/harness/nd25-aurora-floor.html:35:    --foreground: oklch(0.255 0.028 55);
+atlas/docs/tranches/P/loop/pass7/harness/nd25-aurora-floor.html:49:    --foreground: oklch(0.92 0.014 80);
+atlas/docs/tranches/P/loop/pass8/harness/nd14-title-align.html:46:    --foreground: oklch(0.255 0.028 55);
+atlas/docs/tranches/P/loop/pass8/harness/nd14-title-align.html:55:    --foreground: oklch(0.92 0.014 80);
+atlas/docs/tranches/P/loop/pass8/harness/nd24-c4-worstcase.html:43:    --foreground: oklch(0.255 0.028 55);
+atlas/docs/tranches/P/loop/pass8/harness/nd24-c4-worstcase.html:59:    --foreground: oklch(0.92 0.014 80);
+atlas/docs/tranches/P/loop/pass8/harness/nd25-a3-degenerate.html:45:    --foreground: oklch(0.255 0.028 55); --muted-foreground: oklch(0.5 0.024 55);
+atlas/docs/tranches/P/loop/pass8/harness/nd25-a3-degenerate.html:52:    --foreground: oklch(0.92 0.014 80); --muted-foreground: oklch(0.7 0.018 78);
+dashboards/vft-germination/styles/vft-tokens.css:39:  --foreground:            var(--vft-ink);
+dashboards/vft-germination/styles/vft-tokens.css:134:    --vft-ink: CanvasText; --vft-ink-muted: CanvasText; --foreground: CanvasText;
+reports/vft-germination/design/paper-tokens.css:41:  --foreground:            var(--vft-ink);            /* canvas axis ink reads this */
+reports/vft-germination/design/paper-tokens.css:119:    --vft-ink: CanvasText; --vft-ink-muted: CanvasText; --foreground: CanvasText;
+== value.js @ origin/master b447e4304 2026-11-29
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-d
+demo/styles/shell.css:337:    --foreground: var(--ink-primary);
+demo/styles/shell.css:386:    --foreground: var(--ink-floating-primary, var(--ink-primary));
+demo/styles/shell.css:420:    --foreground: var(--ink-modal-primary, var(--ink-floating-primary));
+demo/styles/utils.css:64:    --foreground: var(--background);
+docs/tranches/V/megatranche/audit/components/wb-gradient-easingeditor/frames/repro.html:8:  --foreground: oklch(0.30 0.02 60);
+== keyframes.js @ origin/master fae4b7c4 2026-12-04
+docs/tranches/N/prototype/switcher-prototype.html:26:    --foreground: hsl(28 18% 16%);     /* deep warm ink on paper (light) */
+docs/tranches/N/prototype/switcher-prototype.html:63:    --foreground: hsl(40 36% 90%);     /* light warm ink on dark */
+scripts/build/vite/critical-css.ts:52:    --foreground: hsl(222.2 84% 4.9%);
+scripts/build/vite/critical-css.ts:67:    --foreground: hsl(210 40% 98%);
+== fourier-analysis @ origin/master 8fa4188 2026-11-28
+== daraksha @ origin/master 33b37e7 2026-12-14
+occasion/dress.css:122:    --dock-plate-expanded-border: oklch(from var(--gilt-body) l c h / 0.618);
+occasion/dress.css:123:    --dock-plate-collapsed-border: oklch(from var(--gilt-body) l c h / 0.618);
+occasion/tools/specimen.html:20:    :root { --foreground: oklch(24% 0.03 356); }
+occasion/tools/specimen.html:21:    :root.dark { --foreground: oklch(93% 0.015 85); }
+src/scripture/HeadDock.vue:182:    --dock-plate-expanded-border: transparent;
+src/scripture/HeadDock.vue:183:    --dock-plate-collapsed-border: transparent;
+src/scripture/PhraseTray.vue:381:    --dock-plate-expanded-border: transparent;
+src/scripture/PhraseTray.vue:382:    --dock-plate-collapsed-border: transparent;
+== gaggle @ origin/master 648b2b05 2026-05-03
+== hassio-config @ origin/master a820751bb 2026-07-05
+== hassio-config @ HEAD bb4dbe8a6 2026-12-15
+frontend/src/styles/tokens.css:9:    --foreground: var(--l-color-foreground);
+== slides @ origin/main a171266 2026-06-11
+src/styles/deck.css:175:    --glass-border-floating:color-mix(in srgb, var(--foreground) 32%, transparent);
+src/styles/deck.css:816:    --foreground: var(--cream-on-ink);
+src/styles/deck.css:831:    --glass-border-floating: color-mix(in srgb, var(--cream-on-ink) 28%, transparent);
+== slides @ main 7dcbb3b 2026-09-24
+src/styles/deck.css:175:    --glass-border-floating:color-mix(in srgb, var(--foreground) 32%, transparent);
+src/styles/deck.css:901:    --foreground: var(--cream-on-ink);
+src/styles/deck.css:916:    --glass-border-floating: color-mix(in srgb, var(--cream-on-ink) 28%, transparent);
+== parkway @ HEAD cc8e18a 2026-11-06
+src/style.css:153:    --foreground: var(--ink);
+== speedtest @ origin/master 70b66790 2026-06-12
+docs/audits/2026-05-27-AN-W0-design/B3-survey/prototype.html:20:    --foreground: #20201c;
+docs/audits/2026-05-27-AN-design-v2/admin/language-reference.html:41:  --foreground: hsl(24 10% 10%);
+docs/audits/2026-05-27-AN-design-v2/survey/prototype.html:45:    --foreground: hsl(24 10% 10%);
+docs/tranches/O/artefacts/W2_7/prototype/chassis.html:27:    --foreground: hsl(48 10% 90%);
+== wedding @ refine c7fa8a1 2026-12-15
+admin/style.css:90:    --foreground: var(--ink);
+src/styles.css:121:    --foreground: var(--ink);
+src/styles.css:2545:        --dock-plate-expanded-border: var(--dock-line);
+src/styles.css:2546:        --dock-plate-collapsed-border: var(--dock-line);
+src/styles.css:2627:        --dock-plate-expanded-border: initial;
+src/styles.css:2628:        --dock-plate-collapsed-border: initial;
+test/extras.test.ts:129:        expect(css).toMatch(/--dock-plate-expanded-border: var\(--dock-line\)/);

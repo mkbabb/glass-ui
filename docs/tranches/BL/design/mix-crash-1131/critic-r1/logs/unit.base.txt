@@ -1,0 +1,59 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/trees/c1
+
+ ❯ tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts (5 tests | 3 failed) 37ms
+     × names the two knobs when both are mixes 24ms
+     × names the two rings on a live dock with neither knob set 3ms
+     × names the floating ring with a collapsed knob on a live dock, the pair a hold mixes 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts > GlassDock names an edge mix of two mixes in a development build > names the two knobs when both are mixes
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts:32:22
+     30|     it("names the two knobs when both are mixes", () => {
+     31|         const said = warned({ "--dock-plate-expanded-border": MIX, "--…
+     32|         expect(said).toHaveLength(1);
+       |                      ^
+     33|         expect(said[0]).toContain("--dock-plate-expanded-border with -…
+     34|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts > GlassDock names an edge mix of two mixes in a development build > names the two rings on a live dock with neither knob set
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts:42:25
+     40|     it("names the two rings on a live dock with neither knob set", () …
+     41|         const said = warned({ "--glass-border-dock": MIX, "--glass-bor…
+     42|         expect(said[0]).toContain("--glass-border-dock with --glass-bo…
+       |                         ^
+     43|     });
+     44|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts > GlassDock names an edge mix of two mixes in a development build > names the floating ring with a collapsed knob on a live dock, the pair a hold mixes
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts:51:25
+     49|     it("names the floating ring with a collapsed knob on a live dock, …
+     50|         const said = warned({ "--dock-plate-collapsed-border": MIX, "-…
+     51|         expect(said[0]).toContain("--glass-border-floating with --dock…
+       |                         ^
+     52|     });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  00:54:28
+   Duration  3.61s (transform 1.36s, setup 84ms, import 2.81s, tests 37ms, environment 438ms)
+

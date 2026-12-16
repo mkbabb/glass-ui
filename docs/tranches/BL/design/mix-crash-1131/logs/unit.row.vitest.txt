@@ -1,0 +1,44 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/trees/t
+
+ ❯ tests/docs/consumer-prose.test.ts (6 tests | 2 failed) 14ms
+     × docs/design/tunable-anim.md 2ms
+     × docs/design/affordance-map.md 0ms
+(node:57150) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/docs/consumer-prose.test.ts > the live design docs describe 11.0.0's tunables > docs/design/tunable-anim.md
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/trees/t/docs/design/tunable-anim.md'
+ ❯ read tests/docs/consumer-prose.test.ts:12:32
+     10| import { describe, expect, it } from "vitest";
+     11|
+     12| const read = (path: string) => readFileSync(resolve(process.cwd(), pat…
+       |                                ^
+     13|
+     14| // Each pattern names one family of internal id. A hit prints the file…
+ ❯ tests/docs/consumer-prose.test.ts:80:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/docs/consumer-prose.test.ts > the live design docs describe 11.0.0's tunables > docs/design/affordance-map.md
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/trees/t/docs/design/affordance-map.md'
+ ❯ read tests/docs/consumer-prose.test.ts:12:32
+     10| import { describe, expect, it } from "vitest";
+     11|
+     12| const read = (path: string) => readFileSync(resolve(process.cwd(), pat…
+       |                                ^
+     13|
+     14| // Each pattern names one family of internal id. A hit prints the file…
+ ❯ tests/docs/consumer-prose.test.ts:80:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 47 passed (48)
+      Tests  2 failed | 464 passed | 1 expected fail (467)
+   Start at  23:48:24
+   Duration  22.55s (transform 2.23s, setup 2.31s, import 12.20s, tests 11.51s, environment 10.66s)
+
+vitest rc=1

@@ -1,0 +1,260 @@
+{
+ "engine": "chromium",
+ "version": "149.0.7827.55",
+ "at": "2026-12-16T04:32:47.358Z",
+ "rows": [
+  {
+   "name": "K1: paused animation, alone, at first style",
+   "crashed": false,
+   "reads": [
+    [
+     "load",
+     {
+      "border": "color(srgb -0.0674814 0.272707 0.364675 / 0.625588)",
+      "ink": "oklab(0.216114 0.00343135 0.00508514 / 0.55)",
+      "anims": 1
+     }
+    ]
+   ],
+   "error": null
+  },
+  {
+   "name": "K2: as K1, the element inserted after load",
+   "crashed": false,
+   "reads": [
+    [
+     "load",
+     {
+      "border": "color(srgb -0.0674814 0.272707 0.364675 / 0.625588)",
+      "ink": "oklab(0.216114 0.00343135 0.00508514 / 0.55)",
+      "anims": 1
+     }
+    ]
+   ],
+   "error": null
+  },
+  {
+   "name": "K3: as K1, the host mix changed after load",
+   "crashed": false,
+   "reads": [
+    [
+     "load",
+     {
+      "border": "color(srgb -0.0674814 0.272707 0.364675 / 0.625588)",
+      "ink": "oklab(0.216114 0.00343135 0.00508514 / 0.55)",
+      "anims": 1
+     }
+    ],
+    [
+     "flip",
+     {
+      "border": "color(srgb 0.271358 0.283372 0.398187 / 0.760588)",
+      "ink": "oklab(0.501519 0.155915 0.0515102 / 0.82)",
+      "anims": 1
+     }
+    ]
+   ],
+   "error": null
+  },
+  {
+   "name": "K4: as K1, a colour inside the host mix changed after load (a theme)",
+   "crashed": false,
+   "reads": [
+    [
+     "load",
+     {
+      "border": "color(srgb -0.0674814 0.272707 0.364675 / 0.625588)",
+      "ink": "oklab(0.216114 0.00343135 0.00508514 / 0.55)",
+      "anims": 1
+     }
+    ],
+    [
+     "night",
+     {
+      "border": "color(srgb 0.297979 0.634719 0.712897 / 0.625588)",
+      "ink": "oklab(0.941215 0.00140068 0.0143367 / 0.55)",
+      "anims": 1
+     }
+    ]
+   ],
+   "error": null
+  },
+  {
+   "name": "K5: as K1, the host mix fed by a registered colour that transitions (the site's form)",
+   "crashed": false,
+   "reads": [
+    [
+     "load",
+     {
+      "border": "color(srgb 0.470588 0.352941 0.156863 / 0.501961)",
+      "ink": "rgba(120, 90, 40, 0.5)",
+      "anims": 1
+     }
+    ],
+    [
+     "flip",
+     {
+      "border": "color(srgb 0.317647 0.294118 0.384314 / 0.611765)",
+      "ink": "rgba(81, 75, 98, 0.61)",
+      "anims": 2
+     }
+    ],
+    [
+     "mid",
+     {
+      "border": "color(srgb 0.211765 0.254902 0.545098 / 0.72549)",
+      "ink": "rgba(54, 65, 139, 0.725)",
+      "anims": 2
+     }
+    ],
+    [
+     "end",
+     {
+      "border": "color(srgb 0.156863 0.235294 0.627451 / 0.8)",
+      "ink": "rgba(40, 60, 160, 0.8)",
+      "anims": 1
+     }
+    ]
+   ],
+   "error": null
+  },
+  {
+   "name": "K6: as K1 under a reset to animation: none",
+   "crashed": false,
+   "reads": [
+    [
+     "load",
+     {
+      "border": "color(srgb -0.206543 0.409715 0.579976 / 0.350588)",
+      "ink": "rgba(0, 0, 0, 0)",
+      "anims": 0
+     }
+    ]
+   ],
+   "error": null
+  },
+  {
+   "name": "K7: as K1 under a reset to animation-duration: 0.01ms",
+   "crashed": false,
+   "reads": [
+    [
+     "load",
+     {
+      "border": "color(srgb -0.0674814 0.272707 0.364675 / 0.625588)",
+      "ink": "oklab(0.216114 0.00343135 0.00508514 / 0.55)",
+      "anims": 1
+     }
+    ]
+   ],
+   "error": null
+  },
+  {
+   "name": "K8: as K1, each animation finished (a test's animations: disabled)",
+   "crashed": false,
+   "reads": [
+    [
+     "load",
+     {
+      "border": "color(srgb -0.0674814 0.272707 0.364675 / 0.625588)",
+      "ink": "oklab(0.216114 0.00343135 0.00508514 / 0.55)",
+      "anims": 1
+     }
+    ],
+    [
+     "finish",
+     {
+      "border": "color(srgb -0.0674814 0.272707 0.364675 / 0.625588)",
+      "ink": "oklab(0.216114 0.00343135 0.00508514 / 0.55)",
+      "anims": 1
+     }
+    ],
+    [
+     "flip",
+     {
+      "border": "color(srgb 0.271358 0.283372 0.398187 / 0.760588)",
+      "ink": "oklab(0.501519 0.155915 0.0515102 / 0.82)",
+      "anims": 1
+     }
+    ]
+   ],
+   "error": null
+  },
+  {
+   "name": "K9: as K1, each animation cancelled",
+   "crashed": false,
+   "reads": [
+    [
+     "load",
+     {
+      "border": "color(srgb -0.0674814 0.272707 0.364675 / 0.625588)",
+      "ink": "oklab(0.216114 0.00343135 0.00508514 / 0.55)",
+      "anims": 1
+     }
+    ],
+    [
+     "cancel",
+     {
+      "border": "color(srgb -0.206543 0.409715 0.579976 / 0.350588)",
+      "ink": "rgba(0, 0, 0, 0)",
+      "anims": 0
+     }
+    ]
+   ],
+   "error": null
+  },
+  {
+   "name": "K10: a zero-length animation that fills, alone",
+   "crashed": false,
+   "reads": [
+    [
+     "load",
+     {
+      "border": "color(srgb -0.0674814 0.272707 0.364675 / 0.625588)",
+      "ink": "oklab(0.216114 0.00343135 0.00508514 / 0.55)",
+      "anims": 1
+     }
+    ],
+    [
+     "flip",
+     {
+      "border": "color(srgb 0.271358 0.283372 0.398187 / 0.760588)",
+      "ink": "oklab(0.501519 0.155915 0.0515102 / 0.82)",
+      "anims": 1
+     }
+    ]
+   ],
+   "error": null
+  },
+  {
+   "name": "K11: as K1, the play state set running by a host",
+   "crashed": false,
+   "reads": [
+    [
+     "load",
+     {
+      "border": "color(srgb -0.0674814 0.272707 0.364675 / 0.625588)",
+      "ink": "oklab(0.216114 0.00343135 0.00508514 / 0.55)",
+      "anims": 1
+     }
+    ],
+    [
+     "later",
+     {
+      "border": "color(srgb -0.0674814 0.272707 0.364675 / 0.625588)",
+      "ink": "oklab(0.216114 0.00343135 0.00508514 / 0.55)",
+      "anims": 1
+     }
+    ],
+    [
+     "flip",
+     {
+      "border": "color(srgb 0.271358 0.283372 0.398187 / 0.760588)",
+      "ink": "oklab(0.501519 0.155915 0.0515102 / 0.82)",
+      "anims": 1
+     }
+    ]
+   ],
+   "error": null
+  }
+ ]
+}

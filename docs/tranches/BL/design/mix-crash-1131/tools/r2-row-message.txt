@@ -1,0 +1,13 @@
+The dock's edge mixes its open colour into its folded colour as it folds.
+The WebKit that Playwright 1.61 installs (WebKit 26.5) crashes the page
+when both colours hold a color-mix() or currentcolor: on load, or at a
+theme turn that makes them so. Glass writes its two rings as relative
+colours of --foreground, so a site whose --foreground is a mix crashes a
+live dock's page there with no knob set. Chromium, Playwright 1.60's
+WebKit 26.4 and Playwright 1.64's WebKit 27.2 draw the same pages. In
+that WebKit a registered colour that holds the mix crashes the page too,
+so the edge stays as it is.
+
+The dock's README names the colours the edge mixes in each state, and
+the form that keeps a site's tests alive on Playwright 1.61. The
+changelog says what a site sees.

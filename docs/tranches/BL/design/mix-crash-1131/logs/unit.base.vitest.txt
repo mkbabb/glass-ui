@@ -1,0 +1,91 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/trees/t
+
+ ❯ tests/docs/consumer-prose.test.ts (6 tests | 2 failed) 10ms
+     × docs/design/tunable-anim.md 2ms
+     × docs/design/affordance-map.md 0ms
+(node:67542) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts (5 tests | 3 failed) 27ms
+     × names the two knobs when both are mixes 19ms
+     × names the two rings on a live dock with neither knob set 2ms
+     × names the floating ring with a collapsed knob on a live dock, the pair a hold mixes 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/docs/consumer-prose.test.ts > the live design docs describe 11.0.0's tunables > docs/design/tunable-anim.md
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/trees/t/docs/design/tunable-anim.md'
+ ❯ read tests/docs/consumer-prose.test.ts:12:32
+     10| import { describe, expect, it } from "vitest";
+     11|
+     12| const read = (path: string) => readFileSync(resolve(process.cwd(), pat…
+       |                                ^
+     13|
+     14| // Each pattern names one family of internal id. A hit prints the file…
+ ❯ tests/docs/consumer-prose.test.ts:80:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/docs/consumer-prose.test.ts > the live design docs describe 11.0.0's tunables > docs/design/affordance-map.md
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/trees/t/docs/design/affordance-map.md'
+ ❯ read tests/docs/consumer-prose.test.ts:12:32
+     10| import { describe, expect, it } from "vitest";
+     11|
+     12| const read = (path: string) => readFileSync(resolve(process.cwd(), pat…
+       |                                ^
+     13|
+     14| // Each pattern names one family of internal id. A hit prints the file…
+ ❯ tests/docs/consumer-prose.test.ts:80:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts > GlassDock names an edge mix of two mixes in a development build > names the two knobs when both are mixes
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts:32:22
+     30|     it("names the two knobs when both are mixes", () => {
+     31|         const said = warned({ "--dock-plate-expanded-border": MIX, "--…
+     32|         expect(said).toHaveLength(1);
+       |                      ^
+     33|         expect(said[0]).toContain("--dock-plate-expanded-border with -…
+     34|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts > GlassDock names an edge mix of two mixes in a development build > names the two rings on a live dock with neither knob set
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts:42:25
+     40|     it("names the two rings on a live dock with neither knob set", () …
+     41|         const said = warned({ "--glass-border-dock": MIX, "--glass-bor…
+     42|         expect(said[0]).toContain("--glass-border-dock with --glass-bo…
+       |                         ^
+     43|     });
+     44|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts > GlassDock names an edge mix of two mixes in a development build > names the floating ring with a collapsed knob on a live dock, the pair a hold mixes
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts:51:25
+     49|     it("names the floating ring with a collapsed knob on a live dock, …
+     50|         const said = warned({ "--dock-plate-collapsed-border": MIX, "-…
+     51|         expect(said[0]).toContain("--glass-border-floating with --dock…
+       |                         ^
+     52|     });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed | 46 passed (48)
+      Tests  5 failed | 461 passed | 1 expected fail (467)
+   Start at  23:53:05
+   Duration  13.64s (transform 901ms, setup 1.40s, import 5.92s, tests 8.74s, environment 6.12s)
+
+vitest rc=1

@@ -1,0 +1,106 @@
+{
+ "engine": "webkit",
+ "version": "26.5",
+ "at": "2026-12-16T04:30:34.257Z",
+ "rows": [
+  {
+   "name": "K1: paused animation, with a plain declaration beside it, at first style",
+   "crashed": true,
+   "reads": [],
+   "error": "page.setContent: Page crashed"
+  },
+  {
+   "name": "K2: as K1, the element inserted after load",
+   "crashed": true,
+   "reads": [],
+   "error": "page.waitForTimeout: Page crashed"
+  },
+  {
+   "name": "K3: as K1, the host mix changed after load",
+   "crashed": true,
+   "reads": [],
+   "error": "page.setContent: Page crashed"
+  },
+  {
+   "name": "K4: as K1, a colour inside the host mix changed after load (a theme)",
+   "crashed": true,
+   "reads": [],
+   "error": "page.setContent: Page crashed"
+  },
+  {
+   "name": "K5: as K1, the host mix fed by a registered colour that transitions (the site's form)",
+   "crashed": false,
+   "reads": [
+    [
+     "load",
+     {
+      "border": "color(srgb 0.470588 0.352941 0.156863 / 0.5)",
+      "ink": "rgba(120, 90, 40, 0.5)",
+      "anims": 1
+     }
+    ],
+    [
+     "flip",
+     {
+      "border": "color(srgb 0.388695 0.32277 0.279703 / 0.555)",
+      "ink": "rgba(120, 90, 40, 0.5)",
+      "anims": 2
+     }
+    ],
+    [
+     "mid",
+     {
+      "border": "color(srgb 0.317407 0.294918 0.386635 / 0.6125)",
+      "ink": "rgba(120, 90, 40, 0.5)",
+      "anims": 2
+     }
+    ],
+    [
+     "end",
+     {
+      "border": "color(srgb 0.277526 0.280543 0.446456 / 0.65)",
+      "ink": "rgba(120, 90, 40, 0.5)",
+      "anims": 1
+     }
+    ]
+   ],
+   "error": null
+  },
+  {
+   "name": "K6: as K1 under a reset to animation: none",
+   "crashed": true,
+   "reads": [],
+   "error": "page.setContent: Page crashed"
+  },
+  {
+   "name": "K7: as K1 under a reset to animation-duration: 0.01ms",
+   "crashed": true,
+   "reads": [],
+   "error": "page.setContent: Page crashed"
+  },
+  {
+   "name": "K8: as K1, each animation finished (a test's animations: disabled)",
+   "crashed": true,
+   "reads": [],
+   "error": "page.setContent: Page crashed"
+  },
+  {
+   "name": "K9: as K1, each animation cancelled",
+   "crashed": true,
+   "reads": [],
+   "error": "page.setContent: Page crashed"
+  },
+  {
+   "name": "K10: a zero-length animation that fills, with a plain declaration beside it",
+   "crashed": true,
+   "reads": [],
+   "error": "page.setContent: Page crashed"
+  },
+  {
+   "name": "K11: as K1, the play state set running by a host",
+   "crashed": true,
+   "reads": [],
+   "error": "page.setContent: Page crashed"
+  }
+ ]
+}

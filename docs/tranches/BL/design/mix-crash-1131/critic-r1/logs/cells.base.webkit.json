@@ -1,0 +1,243 @@
+{
+ "engine": "webkit",
+ "version": "26.5",
+ "label": "base",
+ "at": "2026-12-16T06:11:24.918Z",
+ "rows": [
+  {
+   "id": "none | live | light",
+   "q": {},
+   "crashed": false,
+   "error": null,
+   "warnings": [],
+   "at": {
+    "t0": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.05)"
+    ],
+    "t05": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.065)"
+    ],
+    "t1": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.08)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.05)"
+    ],
+    "t1": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.05)"
+    ]
+   }
+  },
+  {
+   "id": "e+c mix | live | light",
+   "q": {
+    "e": "color-mix(in srgb, var(--foreground) 55%, transparent)",
+    "c": "color-mix(in oklab, rgb(0 0 200) 40%, rgb(0 160 0 / 0.5))"
+   },
+   "crashed": true,
+   "error": "page.goto: Page crashed",
+   "warnings": []
+  },
+  {
+   "id": "e+c mix | live | dark",
+   "q": {
+    "e": "color-mix(in srgb, var(--foreground) 55%, transparent)",
+    "c": "color-mix(in oklab, rgb(0 0 200) 40%, rgb(0 160 0 / 0.5))",
+    "theme": "dark"
+   },
+   "crashed": true,
+   "error": "page.goto: Page crashed",
+   "warnings": []
+  },
+  {
+   "id": "e+c mix | static | light",
+   "q": {
+    "e": "color-mix(in srgb, var(--foreground) 55%, transparent)",
+    "c": "color-mix(in oklab, rgb(0 0 200) 40%, rgb(0 160 0 / 0.5))",
+    "mode": "static"
+   },
+   "crashed": true,
+   "error": "page.goto: Page crashed",
+   "warnings": []
+  },
+  {
+   "id": "d+f mix | live | light",
+   "q": {
+    "d": "color-mix(in srgb, var(--foreground) 55%, transparent)",
+    "f": "color-mix(in oklab, rgb(0 0 200) 40%, rgb(0 160 0 / 0.5))"
+   },
+   "crashed": true,
+   "error": "page.goto: Page crashed",
+   "warnings": []
+  },
+  {
+   "id": "site e=c calc mix | live | light",
+   "q": {
+    "e": "color-mix(in oklab, oklch(55% 0.11 82) calc(var(--mix-share) * 100%), oklch(from oklch(55% 0.11 82) l c h / 0.5))",
+    "c": "color-mix(in oklab, oklch(55% 0.11 82) calc(var(--mix-share) * 100%), oklch(from oklch(55% 0.11 82) l c h / 0.5))"
+   },
+   "crashed": true,
+   "error": "page.goto: Page crashed",
+   "warnings": []
+  },
+  {
+   "id": "e mix alone | live | light",
+   "q": {
+    "e": "color-mix(in srgb, var(--foreground) 55%, transparent)"
+   },
+   "crashed": false,
+   "error": null,
+   "warnings": [],
+   "at": {
+    "t0": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.05)"
+    ],
+    "t05": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.3)"
+    ],
+    "t1": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.55)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.05)"
+    ],
+    "t1": [
+     "oklab(0.216115 0.003422 0.005081 / 0.05)"
+    ]
+   }
+  },
+  {
+   "id": "e=c relative | live | light",
+   "q": {
+    "e": "oklch(from oklch(55% 0.11 82) l c h / 0.618)",
+    "c": "oklch(from oklch(55% 0.11 82) l c h / 0.618)"
+   },
+   "crashed": false,
+   "error": null,
+   "warnings": [],
+   "at": {
+    "t0": [
+     "color(srgb 0.569743 0.415642 0.044655 / 0.618)"
+    ],
+    "t05": [
+     "color(srgb 0.569743 0.415642 0.044655 / 0.618)"
+    ],
+    "t1": [
+     "color(srgb 0.569743 0.415642 0.044655 / 0.618)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb 0.569743 0.415642 0.044655 / 0.618)"
+    ],
+    "t1": [
+     "color(srgb 0.569743 0.415642 0.044655 / 0.618)"
+    ]
+   }
+  },
+  {
+   "id": "fg mix, no knob | live | light",
+   "q": {
+    "fg": "color-mix(in oklab, rgb(28 25 23) 92%, rgb(120 100 80))"
+   },
+   "crashed": true,
+   "error": "page.goto: Page crashed",
+   "warnings": []
+  },
+  {
+   "id": "fg mix, no knob | static | light",
+   "q": {
+    "fg": "color-mix(in oklab, rgb(28 25 23) 92%, rgb(120 100 80))",
+    "mode": "static"
+   },
+   "crashed": false,
+   "error": null,
+   "warnings": [],
+   "at": {
+    "t0": [
+     "color(srgb 0.135433 0.119151 0.106647 / 0.08)"
+    ],
+    "t05": [
+     "color(srgb 0.135433 0.119151 0.106647 / 0.08)"
+    ],
+    "t1": [
+     "color(srgb 0.135433 0.119151 0.106647 / 0.08)"
+    ]
+   },
+   "held": {
+    "t0": [
+     "color(srgb 0.135433 0.119151 0.106647 / 0.08)"
+    ],
+    "t1": [
+     "color(srgb 0.135433 0.119151 0.106647 / 0.08)"
+    ]
+   }
+  },
+  {
+   "id": "fg mix, no dock | live | light",
+   "q": {
+    "fg": "color-mix(in oklab, rgb(28 25 23) 92%, rgb(120 100 80))",
+    "nodock": "1"
+   },
+   "crashed": false,
+   "error": null,
+   "warnings": []
+  },
+  {
+   "id": "reg mix on both knobs | live | light",
+   "q": {
+    "reg": "color-mix(in srgb, var(--foreground) 55%, transparent)"
+   },
+   "crashed": true,
+   "error": "page.goto: Page crashed",
+   "warnings": []
+  },
+  {
+   "id": "e+c mix under .dark only, turned dark after mount | live | light",
+   "q": {
+    "e": "color-mix(in srgb, var(--foreground) 55%, transparent)",
+    "c": "color-mix(in oklab, rgb(0 0 200) 40%, rgb(0 160 0 / 0.5))",
+    "darkonly": "1"
+   },
+   "crashed": true,
+   "error": "page.waitForTimeout: Page crashed",
+   "warnings": [],
+   "at": {
+    "t0": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.05)"
+    ],
+    "t05": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.065)"
+    ],
+    "t1": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.08)"
+    ]
+   }
+  },
+  {
+   "id": "e currentcolor, c mix | live | light",
+   "q": {
+    "e": "currentcolor",
+    "c": "color-mix(in oklab, rgb(0 0 200) 40%, rgb(0 160 0 / 0.5))"
+   },
+   "crashed": true,
+   "error": "page.goto: Page crashed",
+   "warnings": []
+  },
+  {
+   "id": "capsule d+f mix | live | light",
+   "q": {
+    "d": "color-mix(in srgb, var(--foreground) 55%, transparent)",
+    "f": "color-mix(in oklab, rgb(0 0 200) 40%, rgb(0 160 0 / 0.5))",
+    "capsule": "1"
+   },
+   "crashed": true,
+   "error": "page.goto: Page crashed",
+   "warnings": []
+  }
+ ]
+}

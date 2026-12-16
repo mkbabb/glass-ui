@@ -1,0 +1,34 @@
+2026-12-16 00:54:28 apply --check
+2026-12-16 00:54:28 apply --check rc=0
+2026-12-16 00:54:28 unit test alone on v11.3.0
+2026-12-16 00:54:32 unit base: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 3 failed | 2 passed (5)
+2026-12-16 00:54:32 harness build base
+2026-12-16 00:54:34 dist-base 608K
+2026-12-16 00:54:34 apply the rest of the row
+2026-12-16 00:54:34 harness build row, development
+2026-12-16 00:54:35 dist-rowdev carries the warning
+2026-12-16 00:54:35 dist-rowdev 656K
+2026-12-16 00:54:35 library build (row)
+2026-12-16 00:54:46 library build rc=0, dist 5.4M
+2026-12-16 00:54:46 unit on the row
+2026-12-16 00:55:11 unit row:  Test Files 45 passed (45)  Tests 456 passed | 1 expected fail (457) 
+2026-12-16 00:56:00 queued webkit leg
+2026-12-16 01:07:40 webkit leg stopped while queued (the lock held by another session's run until up to 02:25); chromium leg first, webkit requeued after
+2026-12-16 01:07:44 cells base chromium start
+2026-12-16 01:07:58 cells base chromium done: 0 crash, 15 alive
+2026-12-16 01:07:59 cells rowdev chromium start
+2026-12-16 01:08:13 cells rowdev chromium done: 0 crash, 15 alive
+2026-12-16 01:08:21 queued webkit leg again
+2026-12-16 01:11:15 cells base webkit start
+2026-12-16 01:11:24 cells base webkit done: 10 crash, 5 alive
+2026-12-16 01:11:24 cells base webkit-2388 start
+2026-12-16 01:22:16 cells base webkit-2388 under Playwright 1.61.1 hung 10 min at the first cell (no output); its node and browser killed; cells.mjs now drives 2370 and 2388 with the playwright-core that installed each
+2026-12-16 01:22:19 cells base webkit-2388 done: 0 crash, 0 alive
+2026-12-16 01:22:19 cells base webkit-2370 start
+2026-12-16 01:22:37 cells base webkit-2370 done: 0 crash, 15 alive
+2026-12-16 01:22:38 cells rowdev webkit start
+2026-12-16 01:22:47 cells rowdev webkit done: 10 crash, 5 alive
+2026-12-16 01:22:56 spec rowdev webkit-2311:  1 skipped  5 passed (7.4s) 
+2026-12-16 01:23:07 queued webkit-2388 rerun (playwright-core 1.65.0)
+2026-12-16 01:23:24 webkit-2388 rerun REFUSED by the guard (disk low, free 39G, set below 40G); stopped, not retried

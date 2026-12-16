@@ -1,0 +1,77 @@
+diff --git a/src/components/dock/styles/dock.css b/src/components/dock/styles/dock.css
+index 0984171..a9b844c 100644
+--- a/src/components/dock/styles/dock.css
++++ b/src/components/dock/styles/dock.css
+@@ -130,20 +130,26 @@
+         --glass-grasp-radius: var(--glass-blur-resting-radius);
+         /* The edge mixes the expanded end's colour (`--_dock-edge-expanded-ink`,
+            shell.css: `--glass-border-dock` at rest) toward the collapsed end's,
+-           `--glass-border-floating`, by t (`--_dock-edge-lerp`). The library writes
+-           both tokens as relative colours of `--foreground` (tokens/glass.css), since
+-           a mix whose two arms are both translucent mixes kills the page in
+-           Playwright WebKit. A held dock paints both ends in `--glass-border-floating`
+-           (morph.css) and a static one in `--glass-border-dock`
+-           (adaptive-legibility.css), each setting the lerp to that token alone, so a
+-           host's translucent mix there is never mixed with itself.
++           `--glass-border-floating`, by t (`--_dock-edge-lerp`). A held dock paints
++           both ends in `--glass-border-floating` (morph.css) and a static one in
++           `--glass-border-dock` (adaptive-legibility.css), each setting the lerp to that
++           token alone.
+ 
+            A host colours either end with `--dock-plate-expanded-border` or
+            `--dock-plate-collapsed-border`. The library declares neither, so with
+            neither set both `--_dock-edge-by-*` below hold an unset reference, are
+            invalid at computed-value time, and the edge is the lerp of the two library
+            ends. With one set, the edge mixes the host's colour toward the other end's
+-           library colour by t. */
++           library colour by t.
++
++           Each mix takes at most one colour a host wrote. Its other arm is one of the
++           two registered inks (index.css), which hold a colour, never a mix. A host
++           may write any of the four as a `color-mix()`, and Playwright WebKit 26.5 ends
++           the page on a mix whose two arms each hold a mix. */
++        --_dock-edge-collapsed-ink: var(
++            --dock-plate-collapsed-border,
++            var(--glass-border-floating)
++        );
+         --_dock-edge-lerp: color-mix(
+             in srgb,
+             var(--_dock-edge-expanded-ink) calc(var(--dock-expand-t) * 100%),
+@@ -152,7 +158,7 @@
+         --_dock-edge-by-expanded: color-mix(
+             in srgb,
+             var(--dock-plate-expanded-border) calc(var(--dock-expand-t) * 100%),
+-            var(--dock-plate-collapsed-border, var(--glass-border-floating))
++            var(--_dock-edge-collapsed-ink)
+         );
+         --_dock-edge-by-collapsed: color-mix(
+             in srgb,
+diff --git a/src/components/dock/styles/index.css b/src/components/dock/styles/index.css
+index 9c928c1..87078b8 100644
+--- a/src/components/dock/styles/index.css
++++ b/src/components/dock/styles/index.css
+@@ -219,6 +219,24 @@
+     initial-value: 3;
+ }
+ 
++/* The edge's two library inks (dock.css), registered as colours. A registered colour
++   computes to one colour, so a host value that is itself a `color-mix()` resolves here,
++   once, and the edge mix that reads the ink takes a colour, never a second mix. The
++   expanded ink inherits: the root writes it (shell.css) and a held or static plate
++   writes its own. The collapsed ink is the plate's alone. The initial values are never
++   painted. */
++@property --_dock-edge-expanded-ink {
++    syntax: "<color>";
++    inherits: true;
++    initial-value: transparent;
++}
++
++@property --_dock-edge-collapsed-ink {
++    syntax: "<color>";
++    inherits: false;
++    initial-value: transparent;
++}
++
+ @layer components {
+     :where(
+         .glass-dock,

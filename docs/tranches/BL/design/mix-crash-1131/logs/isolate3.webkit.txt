@@ -1,0 +1,11 @@
+CRASH | S0: control, two mixes, no var() and no calc() | null | null | page.setContent: Page crashed
+CRASH | S1: color plain, currentcolor in both arms | null | null | page.setContent: Page crashed
+CRASH | S2: color plain, currentcolor and a host mix | null | null | page.setContent: Page crashed
+alive | S3: color a host mix, currentcolor and a plain colour | color(srgb 0.700822 0.041746 0.02783 / 0.775) | color color(srgb 0.156863 0.117647 0.078431 / 0.55)
+alive | S4: a registered carrier holding a plain colour, and a host mix | color(srgb 0.503234 0.168521 0.239019 / 0.85) | color rgb(0, 0, 0)
+alive | S5: a registered carrier holding a relative colour of a plain colour, and a host mix | color(srgb -0.173998 0.377345 0.530189 / 0.39) | color rgb(0, 0, 0)
+alive | S6: a relative colour of a plain colour (the library token), and a host mix | color(srgb -0.173998 0.377345 0.530189 / 0.39) | color rgb(0, 0, 0)
+alive | S7: a registered carrier held by a paused animation on a host mix, and a host mix | color(srgb -0.046583 0.280953 0.359575 / 0.625) | color rgb(0, 0, 0)
+alive | S8: light-dark() of plain colours, and a host mix | color(srgb 0.503234 0.168521 0.239019 / 0.85) | color rgb(0, 0, 0)
+CRASH | S9: a registered carrier holding a relative colour of a host mix, and a host mix | null | null | page.setContent: Page crashed
+alive | S10: transparent and a host mix (a fade of one end) | color(srgb -0.206433 0.409265 0.580474 / 0.35) | color rgb(0, 0, 0)

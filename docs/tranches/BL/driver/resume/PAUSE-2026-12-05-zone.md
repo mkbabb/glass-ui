@@ -562,3 +562,9 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - Glass holds 6.
 - **2026-12-16 01:30, BM-5 closed** (`wf_046fc070-422`, about 01:28) after four rounds. Round 4 held after fixes. Its close ruling at the end of `BM/build/bm-5/LANDING.md` sends two items to the 11.4.0 landing: three stale texts, and a readout wider than its slider. **o95-shape-1140 launched** in its seat (`wf_339bcd7e-8ba`, task `wfkxnwbak`). Its driver comes from the new generic `driver/tools/gen_lane.py`, with the brief in `driver/briefs/`. The hint-strip, latch and glide drivers are generated and dry-run green. They launch as seats free. Glass holds 6.
 - **2026-12-16 02:46, BM-6 closed** (`wf_eeb73c20-b2e`, about 02:45) after three rounds. Round 3 held after fixes. Its close ruling at the end of `BM/build/bm-6/LANDING.md` sends one item to the 11.4.0 landing: the veil seat, read again on the window's resize. **o95-hint-strip-1140 launched** in its seat (`wf_3bbcd19e-ed6`, task `wcpls5pn5`). Every 11.4.0 BM lane is now closed (BM-3, BM-5, BM-6, the carousel rows). Latch and glide wait for seats. Glass holds 6.
+- **2026-12-16 03:46, the mix-crash lane closed** (`wf_1781df92-0ef`, about 03:44) after three rounds, none clean. The abort belongs to WebKit build 2311 (Playwright 1.61.0 and 1.61.1). Builds 2287 and 2336 to 2405 draw every cell. Its close ruling in its LANDING:
+  - a docs-only row for 11.3.1;
+  - glass's own Playwright off 1.61.1 at the 11.4.0 landing;
+  - the WCAG lane's mixed-ink cell read in 2370 or 2388;
+  - an optional Safari read for the owner.
+  The wedding desk was told. **o95-latch-1140 launched** in its seat (`wf_c4dff4d1-413`, task `w63hcpjba`). Glide waits. Glass holds 6.

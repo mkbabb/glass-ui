@@ -1,0 +1,13 @@
+A dock's edge mixes its open end into its folded end by the fold, and
+Playwright's WebKit 26.5 ends the page on a color-mix() whose two colours
+each hold a color-mix() or currentcolor. A site that gives both ends a
+color-mix() (the two knobs, or with neither set, --glass-border-dock and
+--glass-border-floating on a live dock) loses every page the dock is on
+there. A registered colour does not settle a mix before the edge reads
+it in that WebKit, and neither does currentcolor, so the dock cannot keep
+that shape alive and draw the edge it publishes.
+
+A site's development build now names the two colours, gated as Button's
+warning is. The README says which colour stands at each end and that at
+most one may be a mix. The changelog says what a site sees. Production
+builds draw and behave as they did.

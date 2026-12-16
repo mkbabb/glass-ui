@@ -1,0 +1,84 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Wed, 16 Dec 2026 01:34:32 -0500
+Subject: [PATCH] docs(dock): name the colours the edge mixes, and the WebKit
+ build that crashes on two mixes
+
+The dock's edge mixes its open colour into its folded colour as it folds.
+The WebKit that Playwright 1.61 installs (WebKit 26.5) crashes the page
+when both colours hold a color-mix() or currentcolor: on load, or at a
+theme turn that makes them so. Glass writes its two rings as relative
+colours of --foreground, so a site whose --foreground is a mix crashes a
+live dock's page there with no knob set. Chromium, Playwright 1.60's
+WebKit 26.4 and Playwright 1.64's WebKit 27.2 draw the same pages. In
+that WebKit a registered colour that holds the mix crashes the page too,
+so the edge stays as it is.
+
+The dock's README names the colours the edge mixes in each state, and
+the form that keeps a site's tests alive on Playwright 1.61. The
+changelog says what a site sees.
+---
+ CHANGELOG.md                  | 22 ++++++++++++++++++++++
+ src/components/dock/README.md | 14 ++++++++++++++
+ 2 files changed, 36 insertions(+)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 3e813f4..86bb530 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,27 @@
+ # Changelog
+ 
++## 11.3.1 — unreleased
++
++A patch on 11.3.0. Nothing is removed or renamed.
++
++### Dock
++
++- **The WebKit in Playwright 1.61 crashes a page whose dock edge mixes two mixes.** The
++  dock's edge mixes its open colour (`--dock-plate-expanded-border`, or
++  `--glass-border-dock`) into its folded colour (`--dock-plate-collapsed-border`, or
++  `--glass-border-floating`) as it folds. In the WebKit that Playwright 1.61 installs
++  (WebKit 26.5), the page crashes when both colours hold a `color-mix()` or
++  `currentcolor`, on load or at a theme turn that makes them so. Glass writes its two
++  rings as relative colours of `--foreground`, so with neither knob set a `--foreground`
++  that is a `color-mix()` crashes a live dock's page there too, and a registered `<color>`
++  that holds a mix counts as a mix. Chromium, Playwright 1.60's WebKit 26.4 and
++  Playwright 1.64's WebKit 27.2 draw these pages; Safari itself has not been tried. The
++  edge is unchanged: in that WebKit a registered colour that holds your mix crashes the
++  page as well, so glass cannot settle the mix first. If your tests run on Playwright
++  1.61, run them on 1.64 or later, or keep `--foreground` free of a mix and at most one
++  of the four colours a mix or `currentcolor`. The dock's README names the colours the
++  edge mixes in each state.
++
+ ## 11.3.0 — 2026-12-09
+ 
+ A minor on 11.2.2: TextMark and the depth sheet, new props, slots, events, tokens,
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index e29e5c9..79e49f6 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -131,6 +131,20 @@ into view when it takes focus, so give such a dock seats that fit.
+ `backdropMode="static"` paints an opaque plate from the dock's veil ink with no backdrop
+ sampling or filtering (a `"live"` dock samples the painted backdrop by default).
+ 
++The plate's edge mixes two colours by how far the dock is open. The open colour is
++`--dock-plate-expanded-border`, or with it unset `--glass-border-dock`; the folded colour
++is `--dock-plate-collapsed-border`, or with it unset `--glass-border-floating`. Set them
++on `.glass-dock` or an ancestor. A live dock that is held, with no open colour set, takes
++`--glass-border-floating` as its open colour, and a static dock with neither set draws
++`--glass-border-dock` alone. Glass writes both rings as relative colours of
++`--foreground`. In the WebKit that Playwright 1.61 installs (WebKit 26.5), the page
++crashes when both colours the edge mixes hold a `color-mix()` or `currentcolor`: on load,
++or at a theme turn that makes them so. A relative colour or a registered `<color>` made
++from a mix holds one, and both rings hold one when `--foreground` is a `color-mix()`.
++Chromium, Playwright 1.60's WebKit 26.4 and Playwright 1.64's WebKit 27.2 draw these
++pages. If your tests run on Playwright 1.61, run them on 1.64 or later, or keep
++`--foreground` free of a mix and at most one of the four colours a mix or `currentcolor`.
++
+ ## Slots
+ 
+ - `default`: the expanded controls (the run).
+-- 
+2.0
+

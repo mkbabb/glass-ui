@@ -1,0 +1,11 @@
+CRASH | K1: paused animation, with a plain declaration beside it, at first style |  | page.setContent: Page crashed
+CRASH | K2: as K1, the element inserted after load |  | page.waitForTimeout: Page crashed
+CRASH | K3: as K1, the host mix changed after load |  | page.setContent: Page crashed
+CRASH | K4: as K1, a colour inside the host mix changed after load (a theme) |  | page.setContent: Page crashed
+alive | K5: as K1, the host mix fed by a registered colour that transitions (the site's form) | load: color(srgb 0.470588 0.352941 0.156863 / 0.5) [rgba(120, 90, 40, 0.5)] n=1 ; flip: color(srgb 0.388695 0.32277 0.279703 / 0.555) [rgba(120, 90, 40, 0.5)] n=2 ; mid: color(srgb 0.317407 0.294918 0.386635 / 0.6125) [rgba(120, 90, 40, 0.5)] n=2 ; end: color(srgb 0.277526 0.280543 0.446456 / 0.65) [rgba(120, 90, 40, 0.5)] n=1
+CRASH | K6: as K1 under a reset to animation: none |  | page.setContent: Page crashed
+CRASH | K7: as K1 under a reset to animation-duration: 0.01ms |  | page.setContent: Page crashed
+CRASH | K8: as K1, each animation finished (a test's animations: disabled) |  | page.setContent: Page crashed
+CRASH | K9: as K1, each animation cancelled |  | page.setContent: Page crashed
+CRASH | K10: a zero-length animation that fills, with a plain declaration beside it |  | page.setContent: Page crashed
+CRASH | K11: as K1, the play state set running by a host |  | page.setContent: Page crashed

@@ -1,0 +1,77 @@
+{
+  "engine": "chromium",
+  "version": "149.0.7827.55",
+  "at": "2026-12-16T04:19:57.423Z",
+  "rows": [
+    {
+      "name": "control: two unregistered host mixes in one mix",
+      "crashed": false,
+      "border": "color(srgb -0.0467948 0.281326 0.359504 / 0.625588)",
+      "carriers": "color rgb(0, 0, 0)",
+      "error": null
+    },
+    {
+      "name": "R1: color takes one host mix, the edge mixes currentcolor with the other",
+      "crashed": false,
+      "border": "color(srgb -0.0467948 0.281326 0.359504 / 0.625588)",
+      "carriers": "color color(srgb 0.156863 0.117647 0.0784314 / 0.55)",
+      "error": null
+    },
+    {
+      "name": "R1b: as R1, the other arm first",
+      "crashed": false,
+      "border": "color(srgb -0.0467948 0.281326 0.359504 / 0.625588)",
+      "carriers": "color color(srgb 0.156863 0.117647 0.0784314 / 0.55)",
+      "error": null
+    },
+    {
+      "name": "R2: color inherited from the parent",
+      "crashed": false,
+      "border": "color(srgb -0.0467948 0.281326 0.359504 / 0.625588)",
+      "carriers": "color color(srgb 0.156863 0.117647 0.0784314 / 0.55)",
+      "error": null
+    },
+    {
+      "name": "R3: the site's calc() mix on both",
+      "crashed": false,
+      "border": "color(srgb 0.56969 0.415667 0.0447308 / 0.7)",
+      "carriers": "color oklab(0.55 0.015309 0.108929 / 0.7)",
+      "error": null
+    },
+    {
+      "name": "R4: R1 wrapped in a relative colour (the capsule seam)",
+      "crashed": false,
+      "border": "color(srgb -0.0467948 0.281326 0.359504 / 0.312794)",
+      "carriers": "color color(srgb 0.156863 0.117647 0.0784314 / 0.55)",
+      "error": null
+    },
+    {
+      "name": "R5: color through a registered carrier holding a mix",
+      "crashed": false,
+      "border": "color(srgb -0.0467947 0.281326 0.359504 / 0.625588)",
+      "carriers": "color color(srgb 0.156863 0.117647 0.0784314 / 0.55)",
+      "error": null
+    },
+    {
+      "name": "R6: color a host mix that holds currentcolor",
+      "crashed": false,
+      "border": "color(srgb -0.117272 0.289377 0.412036 / 0.550588)",
+      "carriers": "color color(srgb 0.0392157 0.0784314 0.117647 / 0.4)",
+      "error": null
+    },
+    {
+      "name": "R7: R1 with a translucent host mix of var(--foreground) (the spec's form)",
+      "crashed": false,
+      "border": "color(srgb 0.109804 0.0980392 0.0901961 / 0.425)",
+      "carriers": "color color(srgb 0.109804 0.0980392 0.0901961 / 0.55)",
+      "error": null
+    },
+    {
+      "name": "R8: currentcolor in both arms, color a host mix",
+      "crashed": false,
+      "border": "color(srgb 0.156863 0.117647 0.0784314 / 0.55)",
+      "carriers": "color color(srgb 0.156863 0.117647 0.0784314 / 0.55)",
+      "error": null
+    }
+  ]
+}

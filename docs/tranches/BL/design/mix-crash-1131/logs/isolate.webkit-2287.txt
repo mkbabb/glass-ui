@@ -1,0 +1,14 @@
+alive | control: plain colours in both arms | color(srgb 0.5 0 0.5) |  | 
+alive | control: one host mix, other plain | color(srgb 0.055661 0.041746 0.672992 / 0.775) |  | 
+alive | A: two unregistered host mixes on the parent | color(srgb -0.046583 0.280953 0.359575 / 0.625) |  | 
+alive | A2: the same mix in both arms (the site's pair) | color(srgb 0.156863 0.117647 0.078431 / 0.55) |  | 
+alive | A3: the site's calc() mix in both arms | color(srgb 0.569743 0.415642 0.044654 / 0.7) |  | 
+alive | B: registered carriers set on the parent to the host mixes | color(srgb -0.046582 0.280953 0.359575 / 0.625) | color(srgb 0.156863 0.117647 0.078431 / 0.55) | oklab(0.477175 -0.086189 -0.093958 / 0.7)
+alive | B2: registered carriers on the parent, read from unregistered host vars on the grandparent | color(srgb -0.046582 0.280953 0.359575 / 0.625) | color(srgb 0.156863 0.117647 0.078431 / 0.55) | oklab(0.477175 -0.086189 -0.093958 / 0.7)
+alive | B3: as B2 with the site's calc() mix in both | color(srgb 0.569742 0.415642 0.044661 / 0.7) | oklab(0.55 0.015309 0.108929 / 0.7) | oklab(0.55 0.015309 0.108929 / 0.7)
+alive | C: registered carriers set on the same element that mixes them | color(srgb -0.046582 0.280953 0.359575 / 0.625) | color(srgb 0.156863 0.117647 0.078431 / 0.55) | oklab(0.477175 -0.086189 -0.093958 / 0.7)
+alive | D: as C with inherits: false | color(srgb -0.046582 0.280953 0.359575 / 0.625) | color(srgb 0.156863 0.117647 0.078431 / 0.55) | oklab(0.477175 -0.086189 -0.093958 / 0.7)
+alive | E: as B2 with a transition on the carriers | color(srgb -0.046582 0.280953 0.359575 / 0.625) | color(srgb 0.156863 0.117647 0.078431 / 0.55) | oklab(0.477175 -0.086189 -0.093958 / 0.7)
+alive | F: registered carriers holding a currentcolor mix | color(srgb -0.117106 0.288962 0.412173 / 0.55) | color(srgb 0.039216 0.078431 0.117647 / 0.4) | oklab(0.477175 -0.086189 -0.093958 / 0.7)
+alive | G: registered carriers, the mix wrapped in a relative colour (the capsule seam) | color(srgb -0.046582 0.280953 0.359575 / 0.3125) | color(srgb 0.156863 0.117647 0.078431 / 0.55) | oklab(0.477175 -0.086189 -0.093958 / 0.7)
+alive | H: unregistered, the mix wrapped in a relative colour (the capsule seam) | color(srgb -0.046583 0.280953 0.359575 / 0.3125) |  | 

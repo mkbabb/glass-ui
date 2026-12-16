@@ -1,0 +1,14 @@
+alive | control: plain colours in both arms | color(srgb 0.5 0 0.5) |  | 
+alive | control: one host mix, other plain | color(srgb 0.055661 0.041746 0.672992 / 0.775) |  | 
+CRASH | A: two unregistered host mixes on the parent | null | null | page.setContent: Page crashed
+CRASH | A2: the same mix in both arms (the site's pair) | null | null | page.setContent: Page crashed
+CRASH | A3: the site's calc() mix in both arms | null | null | page.setContent: Page crashed
+CRASH | B: registered carriers set on the parent to the host mixes | null | null | page.setContent: Page crashed
+CRASH | B2: registered carriers on the parent, read from unregistered host vars on the grandparent | null | null | page.setContent: Page crashed
+CRASH | B3: as B2 with the site's calc() mix in both | null | null | page.setContent: Page crashed
+CRASH | C: registered carriers set on the same element that mixes them | null | null | page.setContent: Page crashed
+CRASH | D: as C with inherits: false | null | null | page.setContent: Page crashed
+CRASH | E: as B2 with a transition on the carriers | null | null | page.setContent: Page crashed
+CRASH | F: registered carriers holding a currentcolor mix | null | null | page.setContent: Page crashed
+CRASH | G: registered carriers, the mix wrapped in a relative colour (the capsule seam) | null | null | page.setContent: Page crashed
+CRASH | H: unregistered, the mix wrapped in a relative colour (the capsule seam) | null | null | page.setContent: Page crashed

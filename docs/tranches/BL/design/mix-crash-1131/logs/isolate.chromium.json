@@ -1,0 +1,105 @@
+{
+  "engine": "chromium",
+  "version": "149.0.7827.55",
+  "at": "2026-12-16T04:13:24.926Z",
+  "rows": [
+    {
+      "name": "control: plain colours in both arms",
+      "crashed": false,
+      "border": "color(srgb 0.5 0 0.5)",
+      "carriers": " | ",
+      "error": null
+    },
+    {
+      "name": "control: one host mix, other plain",
+      "crashed": false,
+      "border": "color(srgb 0.055661 0.0417457 0.672992 / 0.775)",
+      "carriers": " | ",
+      "error": null
+    },
+    {
+      "name": "A: two unregistered host mixes on the parent",
+      "crashed": false,
+      "border": "color(srgb -0.0467948 0.281326 0.359504 / 0.625588)",
+      "carriers": " | ",
+      "error": null
+    },
+    {
+      "name": "A2: the same mix in both arms (the site's pair)",
+      "crashed": false,
+      "border": "color(srgb 0.156863 0.117647 0.0784314 / 0.55)",
+      "carriers": " | ",
+      "error": null
+    },
+    {
+      "name": "A3: the site's calc() mix in both arms",
+      "crashed": false,
+      "border": "color(srgb 0.56969 0.415667 0.0447308 / 0.7)",
+      "carriers": " | ",
+      "error": null
+    },
+    {
+      "name": "B: registered carriers set on the parent to the host mixes",
+      "crashed": false,
+      "border": "color(srgb -0.0467946 0.281326 0.359503 / 0.625588)",
+      "carriers": "color(srgb 0.156863 0.117647 0.0784314 / 0.55) | oklab(0.477383 -0.0863096 -0.0935845 / 0.701176)",
+      "error": null
+    },
+    {
+      "name": "B2: registered carriers on the parent, read from unregistered host vars on the grandparent",
+      "crashed": false,
+      "border": "color(srgb -0.0467946 0.281326 0.359503 / 0.625588)",
+      "carriers": "color(srgb 0.156863 0.117647 0.0784314 / 0.55) | oklab(0.477383 -0.0863096 -0.0935845 / 0.701176)",
+      "error": null
+    },
+    {
+      "name": "B3: as B2 with the site's calc() mix in both",
+      "crashed": false,
+      "border": "color(srgb 0.569689 0.415667 0.0447368 / 0.7)",
+      "carriers": "oklab(0.55 0.015309 0.108929 / 0.7) | oklab(0.55 0.015309 0.108929 / 0.7)",
+      "error": null
+    },
+    {
+      "name": "C: registered carriers set on the same element that mixes them",
+      "crashed": false,
+      "border": "color(srgb -0.0467946 0.281326 0.359503 / 0.625588)",
+      "carriers": "color(srgb 0.156863 0.117647 0.0784314 / 0.55) | oklab(0.477383 -0.0863096 -0.0935845 / 0.701176)",
+      "error": null
+    },
+    {
+      "name": "D: as C with inherits: false",
+      "crashed": false,
+      "border": "color(srgb -0.0467946 0.281326 0.359503 / 0.625588)",
+      "carriers": "color(srgb 0.156863 0.117647 0.0784314 / 0.55) | oklab(0.477383 -0.0863096 -0.0935845 / 0.701176)",
+      "error": null
+    },
+    {
+      "name": "E: as B2 with a transition on the carriers",
+      "crashed": false,
+      "border": "color(srgb -0.0467946 0.281326 0.359503 / 0.625588)",
+      "carriers": "color(srgb 0.156863 0.117647 0.0784314 / 0.55) | oklab(0.477383 -0.0863096 -0.0935845 / 0.701176)",
+      "error": null
+    },
+    {
+      "name": "F: registered carriers holding a currentcolor mix",
+      "crashed": false,
+      "border": "color(srgb -0.117272 0.289377 0.412035 / 0.550588)",
+      "carriers": "color-mix(in srgb, currentcolor 40%, rgba(0, 0, 0, 0)) | oklab(0.477383 -0.0863096 -0.0935845 / 0.701176)",
+      "error": null
+    },
+    {
+      "name": "G: registered carriers, the mix wrapped in a relative colour (the capsule seam)",
+      "crashed": false,
+      "border": "color(srgb -0.0467946 0.281326 0.359503 / 0.312794)",
+      "carriers": "color(srgb 0.156863 0.117647 0.0784314 / 0.55) | oklab(0.477383 -0.0863096 -0.0935845 / 0.701176)",
+      "error": null
+    },
+    {
+      "name": "H: unregistered, the mix wrapped in a relative colour (the capsule seam)",
+      "crashed": false,
+      "border": "color(srgb -0.0467948 0.281326 0.359504 / 0.312794)",
+      "carriers": " | ",
+      "error": null
+    }
+  ]
+}

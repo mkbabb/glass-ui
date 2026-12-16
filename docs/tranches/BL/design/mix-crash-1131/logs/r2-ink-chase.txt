@@ -1,0 +1,115 @@
+== value.js @ origin/master: (--ink-primary|--ink-floating-primary|--ink-modal-primary)\s*:
+demo/styles/foundation.css:294:    --ink-primary: oklch(0.152 0.0062 56);
+demo/styles/foundation.css:819:    --ink-primary: oklch(1 0 67.7);
+== value.js @ origin/master: ^\s*--background\s*:
+== hassio-config @ HEAD: --l-color-foreground\s*:
+== slides @ origin/main: --cream-on-ink\s*:
+src/styles/deck.css:54:    --cream-on-ink: hsl(45 30% 92%);
+== parkway @ HEAD: ^\s*--ink\s*:
+== wedding @ refine: (^\s*--ink\s*:|--dock-line|@property --ink)
+admin/style.css:56:@property --ink { syntax: "<color>"; inherits: true; initial-value: oklch(24% 0.03 356); }
+admin/style.css:57:@property --ink-quiet { syntax: "<color>"; inherits: true; initial-value: oklch(44% 0.026 356); }
+src/fluid/demo/demo.css:13:@property --ink { syntax: "<color>"; inherits: true; initial-value: oklch(24% 0.03 356); }
+src/fluid/demo/demo.css:14:@property --ink-quiet { syntax: "<color>"; inherits: true; initial-value: oklch(44.3% 0.0255 356); }
+src/styles.css:42:@property --ink { syntax: "<color>"; inherits: true; initial-value: oklch(24% 0.03 356); }
+src/styles.css:43:@property --ink-quiet { syntax: "<color>"; inherits: true; initial-value: oklch(44.3% 0.0255 356); }
+src/styles.css:2494:@property --dock-line { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.11 82 / 0.55); }
+src/styles.css:2545:        --dock-plate-expanded-border: var(--dock-line);
+src/styles.css:2546:        --dock-plate-collapsed-border: var(--dock-line);
+src/styles.css:2548:        --dock-hairline: var(--dock-line);
+src/styles.css:2593:    --dock-line: var(--rule);
+src/styles.css:2594:    transition: --dock-line var(--t-out) ease-out;
+src/styles.css:2599:        --dock-line: var(--gilt-body);
+src/styles.css:2629:        --dock-line: initial;
+test/extras.test.ts:129:        expect(css).toMatch(/--dock-plate-expanded-border: var\(--dock-line\)/);
+== sci-report @ origin/master: --vft-ink\s*:
+dashboards/vft-germination/styles/vft-tokens.css:17:  --vft-ink:          oklch(0.285 0.035 55);
+dashboards/vft-germination/styles/vft-tokens.css:109:  --vft-ink:          oklch(0.91 0.018 82);
+dashboards/vft-germination/styles/vft-tokens.css:134:    --vft-ink: CanvasText; --vft-ink-muted: CanvasText; --foreground: CanvasText;
+reports/vft-germination/design/paper-tokens.css:19:  --vft-ink:          oklch(0.285 0.035 55);   /* #382519  bistre body ink (NOT black)       */
+reports/vft-germination/design/paper-tokens.css:91:  --vft-ink:          oklch(0.91 0.018 82);    /* #e7e0d4 */
+reports/vft-germination/design/paper-tokens.css:119:    --vft-ink: CanvasText; --vft-ink-muted: CanvasText; --foreground: CanvasText;
+== fourier-analysis @ origin/master: (--foreground|--glass-border-(dock|floating)|--dock-plate-(expanded|collapsed)-border)\s*:
+== gaggle @ origin/master: (--foreground|GlassDock|glass-ui)
+== keyframes.js @ origin/master: (GlassDock|--glass-border|--dock-plate)
+demo/app/App.vue:480:// ChromeDock's `<GlassDock>`, so it injects that dock's context and takes the
+demo/app/dock/ChromeDock.vue:8:import { GlassDock, DockControl, DockSeparator } from "@mkbabb/glass-ui/dock";
+demo/app/dock/ChromeDock.vue:277:const dockRef = useTemplateRef<InstanceType<typeof GlassDock>>("dockRef");
+demo/app/dock/ChromeDock.vue:293:// chain, so slot content authored in App.vue resolves THIS `<GlassDock>`'s
+demo/app/dock/ChromeDock.vue:314:// inside it: the plate (the GlassDock's own root element, through this file's
+demo/app/dock/ChromeDock.vue:440:                 the items mount directly in the GlassDock default slot. -->
+demo/app/dock/ChromeDock.vue:449:                 GlassDock props fold onto `collapse`) the over-cap recipe is
+demo/app/dock/ChromeDock.vue:455:            <GlassDock
+demo/app/dock/ChromeDock.vue:678:                     fit (no GlassDock patch) — the slot content shrinks to what the
+demo/app/dock/ChromeDock.vue:707:            </GlassDock>
+demo/app/dock/menu/MbabbMenu.vue:324:// `useOptionalDockContext()` resolves the `<GlassDock>` that RENDERS this slot
+demo/app/dock/menu/MbabbMenu.vue:367:// The dock context is injected from the `<GlassDock>` that RENDERS this
+demo/app/main.ts:58:// is lazy-on-first-use: GlassDock measures its expanded layer width at MOUNT,
+demo/components/instrument/pane/RibbonBar.vue:76:                <GlassDock fit-content :collapse="false">
+demo/components/instrument/pane/RibbonBar.vue:133:                </GlassDock>
+demo/components/instrument/pane/RibbonBar.vue:159:import { DockControl, DockSeparator, GlassDock } from "@mkbabb/glass-ui/dock";
+demo/components/instrument/pane/RibbonBar.vue:166:// owner-1112 [42] — the verbs are glass DockControls in a GlassDock: the
+demo/components/instrument/timeline/KeyframeTimeline.vue:76:                <GlassDock fit-content :collapse="false">
+demo/components/instrument/timeline/KeyframeTimeline.vue:120:                </GlassDock>
+demo/components/instrument/timeline/KeyframeTimeline.vue:132:import { DockControl, DockSeparator, GlassDock } from "@mkbabb/glass-ui/dock";
+demo/components/instrument/transport/AnimationControlsGroup.css:179:           which oscillates ±8px as the bottom sheet toggles (the GlassDock
+demo/components/instrument/transport/TransportDock.vue:15:            The transport rides GlassDock's own collapse: Play is the dock's
+demo/components/instrument/transport/TransportDock.vue:39:            <GlassDock ref="dockRef" :collapse="phoneDock ? false : 'closed'" :fit-content="true">
+demo/components/instrument/transport/TransportDock.vue:63:                     both the #default and #collapsed slots" (GlassDock.vue docblock);
+demo/components/instrument/transport/TransportDock.vue:247:            </GlassDock>
+demo/components/instrument/transport/TransportDock.vue:282:import { GlassDock } from "@mkbabb/glass-ui/dock";
+demo/components/instrument/transport/TransportDock.vue:294:const dockRef = useTemplateRef<InstanceType<typeof GlassDock>>("dockRef");
+demo/components/instrument/transport/TransportDock.vue:397:// measured when the list opens; the plate is the GlassDock's own root through
+demo/composables/dockEdge.ts:16: * The plate is the GlassDock's own root element, reached through ChromeDock's
+scripts/build/vite/critical-css.ts:60:    --glass-border-subtle: color-mix(in srgb, var(--foreground) 8%, transparent);
+test/demo/app/chrome-dock-containment.test.ts:14: *  (2) the over-cap strategy. GlassDock's default `overflow` is "grow"
+test/demo/app/chrome-dock-containment.test.ts:18: *      [X.KF.W13R.m, glass 10.0.1] glass 9.0.0 folded GlassDock's props onto
+test/demo/app/chrome-dock-triggers.test.ts:19:import { GlassDock } from "@mkbabb/glass-ui/dock";
+test/demo/app/chrome-dock-triggers.test.ts:128:        // the plate is the GlassDock's own root element (its wrapper div runs past it)
+test/demo/app/chrome-dock-triggers.test.ts:129:        const plate = w.findComponent(GlassDock).element as HTMLElement;
+test/demo/app/dock-context-slot-resolution.test.ts:8: * `#items` slot) still resolves the provider that RENDERS it (`<GlassDock>`,
+test/demo/app/dock-context-slot-resolution.test.ts:16: * `GlassDock`, its real `provideDockContext`, its real `useDockState` collapse
+test/demo/app/dock-context-slot-resolution.test.ts:28:    GlassDock,
+test/demo/app/dock-context-slot-resolution.test.ts:62: * lexically outside `<GlassDock>` and only the runtime parent chain can resolve
+test/demo/app/dock-context-slot-resolution.test.ts:79:    components: { GlassDock, SlotProbe },
+== keyframes.js @ origin/master: (--foreground|dockEdge|borderColor|border-color)
+demo/app/dock/ChromeDock.vue:18:import { provideDockPlate, useDockEdgeOffset } from "@composables/dockEdge";
+demo/app/dock/menu/MbabbMenu.vue:350:import { useDockEdgeOffset } from "@composables/dockEdge";
+demo/app/hero/EditorStartScreen.vue:24:             weight ink (weight 400, --foreground, no depth-text costume — the
+demo/app/hero/EditorStartScreen.vue:99:             deck steps down by ALPHA (`opacity: 0.85` on `--foreground`) and
+demo/app/hero/EditorStartScreen.vue:227:   override manifest at the INSTALLED bytes: `--foreground` and `--type-title`
+demo/app/hero/EditorStartScreen.vue:260:   gone). Color is --foreground — the depth-text lilac recolor + 4-step shadow
+demo/app/hero/EditorStartScreen.vue:276:    color: var(--foreground);
+demo/app/hero/EditorStartScreen.vue:296:    color: var(--muted-foreground, var(--foreground));
+demo/components/EasingCatalogue/EasingCatalogue.vue:1439:    color: var(--foreground);
+demo/components/EasingCatalogue/EasingCatalogue.vue:1445:    outline: 1.5px solid var(--foreground);
+demo/components/EasingCatalogue/EasingCatalogue.vue:1449:    stroke: var(--foreground);
+demo/components/EasingCatalogue/EasingCatalogue.vue:1461:    stroke: var(--foreground);
+demo/components/EasingCatalogue/EasingCatalogue.vue:1465:    color: var(--foreground);
+demo/components/instrument/keyframes/CSSCodeEditor.vue:204:// is `--muted`, the highlight a quiet `--foreground` step over it. Monaco takes
+demo/components/instrument/keyframes/CSSCodeEditor.vue:240:            "color-mix(in srgb, var(--foreground) 6%, var(--muted))",
+demo/components/instrument/keyframes/utils/codeTokens.ts:30:    structure: "var(--foreground)",
+demo/components/instrument/keyframes/utils/codeTokens.ts:41:    stop: "color-mix(in oklab, var(--section-color-5) 70%, var(--foreground))",
+demo/components/instrument/pane/RibbonBar.vue:250:    border-color: transparent;
+demo/components/instrument/pane/channel-controls/ChannelOptions.vue:134:                                class="layer-entry justify-between gap-2 ps-3 pe-6 text-[length:var(--control-label)] [--button-
+demo/components/instrument/timeline/KeyframeTimeline.vue:577:    border: 2px solid color-mix(in oklab, var(--foreground) 50%, transparent);
+demo/components/instrument/timeline/KeyframeTimeline.vue:582:        border-color var(--duration-fast) var(--ease-standard);
+demo/components/instrument/timeline/KeyframeTimeline.vue:585:    border-color: var(--primary);
+demo/components/instrument/timeline/KeyframeTimeline.vue:598:    border: 2px solid color-mix(in oklab, var(--foreground) 50%, transparent);
+demo/components/instrument/timeline/KeyframeTimeline.vue:605:    border-color: var(--primary);
+demo/components/instrument/timeline/KeyframeTimeline.vue:626:    border-color: var(--primary);
+demo/components/instrument/transport/TransportDock.vue:283:import { DOCK_POPUP_GAP } from "@composables/dockEdge";
+demo/components/instrument/transport/TransportDock.vue:396:// (dockEdge.ts, the top dock's bottom edge) for the bottom dock's top edge,
+demo/scenes/amiga/useAmigaThree.ts:235: * (`--foreground`), and the ink's lightness says which ground it is written on
+demo/scenes/amiga/useAmigaThree.ts:243:    const ink = new THREE.Color(resolveColor("var(--foreground)"));
+demo/scenes/cube/CubeTarget.css:365:    --die-seam: color-mix(in oklab, var(--foreground) 80%, var(--background));
+demo/scenes/cube/CubeTarget.vue:351:// undeclared, so `color` falls back to inheritance (--foreground), exactly as
+demo/scenes/cube/matrix-editor/MatrixEditor.vue:290:    --matrix-bracket: color-mix(in oklab, var(--foreground) 55%, transparent);
+demo/scenes/cube/matrix-editor/MatrixEditor.vue:345:    background-color: color-mix(in oklab, var(--foreground) 4%, transparent);
+demo/scenes/cube/matrix-editor/MatrixEditor.vue:348:    background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+demo/scenes/cube/matrix-editor/MatrixEditor.vue:353:    background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+demo/scenes/cube/matrix-editor/MatrixEditor.vue:362:    color: var(--foreground);
+demo/scenes/cube/matrix-editor/MatrixEditor.vue:372:   aware INK mixed from the axis colour toward --foreground (it must read as
+demo/scenes/cube/matrix-editor/MatrixEditor.vue:379:    color: color-mix(in oklab, var(--color) 55%, var(--foreground));
+demo/scenes/spring/SpringHeatmap.vue:837:    border-top: 1px solid color-mix(in srgb, var(--foreground) 40%, transparent);
+demo/scenes/spring/SpringHeatmap.vue:840:    border-top: 1px dotted color-mix(in srgb, var(--foreground) 22%, transparent);

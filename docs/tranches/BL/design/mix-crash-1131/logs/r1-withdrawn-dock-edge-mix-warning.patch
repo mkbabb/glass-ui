@@ -1,0 +1,201 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Wed, 16 Dec 2026 00:40:30 -0500
+Subject: [PATCH] fix(dock): a development build names an edge that mixes two
+ colour mixes
+
+A dock's edge mixes its open end into its folded end by the fold, and
+Playwright's WebKit 26.5 ends the page on a color-mix() whose two colours
+each hold a color-mix() or currentcolor. A site that gives both ends a
+color-mix() (the two knobs, or with neither set, --glass-border-dock and
+--glass-border-floating on a live dock) loses every page the dock is on
+there. A registered colour does not settle a mix before the edge reads
+it in that WebKit, and neither does currentcolor, so the dock cannot keep
+that shape alive and draw the edge it publishes.
+
+A site's development build now names the two colours, gated as Button's
+warning is. The README says which colour stands at each end and that at
+most one may be a mix. The changelog says what a site sees. Production
+builds draw and behave as they did.
+---
+ CHANGELOG.md                      | 22 +++++++++++++++++
+ src/components/dock/GlassDock.vue | 39 +++++++++++++++++++++++++++++++
+ src/components/dock/README.md     |  7 ++++++
+ tests/gates/dev-warnings.test.ts  |  1 +
+ .../dock/GlassDock.edge-mix-warning.test.ts   | 53 +++++++++++++++++++
+ 5 files changed, 122 insertions(+)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 3e813f4..7e4140e 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,27 @@
+ # Changelog
+ 
++## 11.3.1 — unreleased
++
++A patch on 11.3.0. Nothing is removed or renamed, and the package exports no new name. Your
++production build draws and behaves as it did.
++
++### Dock
++
++- **A dock whose edge would end a WebKit page says so in your development build.** A dock's
++  edge mixes its open end into its folded end as it folds: `--dock-plate-expanded-border`,
++  or with it unset `--glass-border-dock`, into `--dock-plate-collapsed-border`, or
++  `--glass-border-floating`. When both of those colours are a `color-mix()`, Playwright's
++  WebKit 26.5 ends the page as it draws the dock, on load and on every page the dock is on.
++  Chromium and Playwright's WebKit 26.4 draw it; Safari itself has not been tried. One
++  `color-mix()` at either end is fine, and so is a static dock with neither knob set, which
++  draws `--glass-border-dock` at both ends unmixed. Glass cannot settle your mix to one
++  colour before the edge mixes it: in that WebKit a registered colour that holds a
++  `color-mix()` ends the page too. So give at least one end a plain colour, a relative
++  colour of one, or a registered colour that holds one, which can also transition between
++  two such colours. Your development build now names the two colours when both are mixes,
++  in Chrome or any browser that draws the page (that WebKit ends it before the warning
++  reaches the console), and the dock's README says which colour stands at each end.
++
+ ## 11.3.0 — 2026-12-09
+ 
+ A minor on 11.2.2: TextMark and the depth sheet, new props, slots, events, tokens,
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index 66d36e0..36942cf 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -280,6 +280,45 @@ onBeforeUnmount(() => {
+     summaryObserver?.disconnect();
+ });
+ 
++/* The edge mixes its two ends by t (dock.css), and Playwright's WebKit 26.5 ends the page
++   on a `color-mix()` whose two colours each hold a `color-mix()` or `currentcolor`. A
++   registered colour does not settle a mix there before the edge reads it, so the dock
++   cannot keep that shape alive. A site's development build names the two colours, gated
++   as Button's warning is. The pairs are the ones the edge mixes: an expanded knob with
++   the collapsed knob or the floating ring; a collapsed knob alone with the dock hairline,
++   and on a live dock held, with the floating ring; neither knob, on a live dock, the two
++   rings. They are read on the root, where a host sets them. */
++const warnEdgeMix = () => {
++    if (!dockEl.value) return;
++    const style = getComputedStyle(dockEl.value);
++    const read = (name: string): [string, string] => [name, style.getPropertyValue(name).trim()];
++    const expanded = read("--dock-plate-expanded-border");
++    const collapsed = read("--dock-plate-collapsed-border");
++    const hairline = read("--glass-border-dock");
++    const floating = read("--glass-border-floating");
++    const live = props.backdropMode !== "static";
++    const pairs = expanded[1]
++        ? [[expanded, collapsed[1] ? collapsed : floating]]
++        : collapsed[1]
++          ? [[hairline, collapsed], ...(live ? [[floating, collapsed]] : [])]
++          : live
++            ? [[hairline, floating]]
++            : [];
++    const mixed = ([, value]: [string, string]) => /color-mix\(|currentcolor/i.test(value);
++    const pair = pairs.find(([a, b]) => mixed(a) && mixed(b));
++    if (pair)
++        console.warn(
++            `[GlassDock] the edge mixes ${pair[0][0]} with ${pair[1][0]}, and each holds a ` +
++                "color-mix() or currentcolor. WebKit 26.5 ends the page on a color-mix() of two " +
++                "such colours. Give one of them as a plain colour or a relative colour of one.",
++        );
++};
++try {
++    if (process.env.NODE_ENV !== "production") onMounted(warnEdgeMix);
++} catch {
++    // No replacement: no warning.
++}
++
+ /* THE RUN. The full face IS the run — the box whose children are the seats, the box
+    the port scrolls, and the common ancestor the cut-cap timeline scopes to. Reach,
+    roving tabindex and the announcement all read the SAME seat list, so they live in
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index e29e5c9..91ff1ed 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -185,6 +185,13 @@ not the dock's to close: hold the dock open while it is up (`keepOpen()` on its
+   opens and out as it folds. A `border` or `border-color` on `.dock-plate` overrides
+   that fade, and the seam shows as a line at full strength from the first frame of an
+   expand to the last frame of a fold.
++- The edge mixes its open end into its folded end by the fold. The open end is
++  `--dock-plate-expanded-border`, or with it unset `--glass-border-dock`; the folded end
++  is `--dock-plate-collapsed-border`, or `--glass-border-floating`. (A static dock with
++  neither knob set draws `--glass-border-dock` at both ends, unmixed.) At most one end
++  may be a `color-mix()`: give the other a plain colour, a relative colour of one, or a
++  registered colour that holds one. With both ends a `color-mix()`, Playwright's WebKit
++  26.5 ends the page, and the dock warns in your development build.
+ - The root casts one shadow for the pair, so a host's `box-shadow` goes on
+   `.glass-dock`.
+ - Where the pair sits is your CSS. Centred, the folded dock and the open pair share one
+diff --git a/tests/gates/dev-warnings.test.ts b/tests/gates/dev-warnings.test.ts
+index 9c8ed3a..e763fd6 100644
+--- a/tests/gates/dev-warnings.test.ts
++++ b/tests/gates/dev-warnings.test.ts
+@@ -30,6 +30,7 @@ const WARNINGS: [text: string, gatedAt: RegExp][] = [
+     ["[Timeline] non-monotone", new RegExp(GATE)],
+     ["MusicStaff: `clef` does not apply in loading mode", new RegExp(GATE)],
+     ["[TextMark] the host is not an inline box", new RegExp(GATE)],
++    ["[GlassDock] the edge mixes ", new RegExp(GATE)],
+ ];
+ 
+ const SRC = resolve(__dirname, "../../src");
+diff --git a/tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts b/tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts
+new file mode 100644
+index 0000000..5860a51
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.edge-mix-warning.test.ts
+@@ -0,0 +1,53 @@
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++
++import { GlassDock } from "@glass/components/dock";
++
++// The dock's edge mixes its open end into its folded end (dock.css), and Playwright's
++// WebKit 26.5 ends the page on a color-mix() whose two colours each hold a color-mix() or
++// currentcolor. A site's development build is told which two colours it gave; one mix
++// beside a plain or relative colour, and a static dock's unmixed rings, are not named.
++const MIX = "color-mix(in srgb, rgb(28 25 23) 55%, transparent)";
++const OTHER = "color-mix(in oklab, rgb(0 0 200) 40%, rgb(0 160 0 / 0.5))";
++const RELATIVE = "oklch(from oklch(55% 0.11 82) l c h / 0.618)";
++
++const warned = (style: Record<string, string>, backdropMode: "live" | "static" = "live") => {
++    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
++    const wrapper = mount(GlassDock, {
++        props: { backdropMode },
++        attrs: { style: Object.entries(style).map(([k, v]) => `${k}: ${v}`).join("; ") },
++        attachTo: document.body,
++    });
++    const said = warn.mock.calls.map((c) => String(c[0])).filter((s) => s.startsWith("[GlassDock] the edge mixes "));
++    wrapper.unmount();
++    warn.mockRestore();
++    return said;
++};
++
++describe("GlassDock names an edge mix of two mixes in a development build", () => {
++    afterEach(() => vi.restoreAllMocks());
++
++    it("names the two knobs when both are mixes", () => {
++        const said = warned({ "--dock-plate-expanded-border": MIX, "--dock-plate-collapsed-border": OTHER });
++        expect(said).toHaveLength(1);
++        expect(said[0]).toContain("--dock-plate-expanded-border with --dock-plate-collapsed-border");
++    });
++
++    it("names nothing when one knob is a mix and the other a relative colour", () => {
++        expect(warned({ "--dock-plate-expanded-border": MIX, "--dock-plate-collapsed-border": RELATIVE })).toEqual([]);
++    });
++
++    it("names the two rings on a live dock with neither knob set", () => {
++        const said = warned({ "--glass-border-dock": MIX, "--glass-border-floating": OTHER });
++        expect(said[0]).toContain("--glass-border-dock with --glass-border-floating");
++    });
++
++    it("names nothing on a static dock, whose edge is the dock hairline alone", () => {
++        expect(warned({ "--glass-border-dock": MIX, "--glass-border-floating": OTHER }, "static")).toEqual([]);
++    });
++
++    it("names the floating ring with a collapsed knob on a live dock, the pair a hold mixes", () => {
++        const said = warned({ "--dock-plate-collapsed-border": MIX, "--glass-border-floating": OTHER });
++        expect(said[0]).toContain("--glass-border-floating with --dock-plate-collapsed-border");
++    });
++});
+-- 
+2.0
+
