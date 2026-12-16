@@ -1,0 +1,51 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+2026-12-16 06:39:47 apply checks
+mix-crash patch: 2026-12-16 03:18:52, 4411 B, sha256 c99cdaeb67624364
+v11.3.0 + 1-pill-edge alone: applies
+v11.3.0 + 2-table-ink alone: applies
+v11.3.0 + 3-placeholder alone: applies
+v11.3.0 + 4-error-red alone: applies
+v11.3.0 + 5-dialog-red alone: applies
+v11.3.0 + 6-unit-rows alone: applies
+v11.3.0 + 7-unit-dialog-red alone: applies
+v11.3.0 + 8-button-ink alone: applies
+v11.3.0 + 9-ratchet alone: applies
+v11.3.0 + cure.patch: applies
+the unit rows on v11.3.0's source (rows 6 and 7, and row 8's test alone): the rows they add are red there
+       × "white ink 6.95" (color-radius.css, light) 6ms
+       × "beats dark ink 2.42" (color-radius.css, light) 1ms
+       × "Cream ink reads 6.95:1 on the plate" (light-dark.css, light) 4ms
+       × "that pair would read 7.22" (light-dark.css, light) 2ms
+       × "it reads 6.95 over the page" (light-dark.css, light) 2ms
+       × "6.69 over `--card`" (light-dark.css, light) 2ms
+       × a destructive glass Button's words take the ink set for its plate 2ms
+       × the selected pill's rim is an edge of --foreground, with a light share of its own 10ms
+       × the DataTable header cells and card labels read the strong muted rung 1ms
+       × the field placeholder reads --on-glass-muted and the Command field's the strong rung 1ms
+       × --destructive clears 4.5:1 as ink on the resting plate over the page [light] 0ms
+       × the seated red is no lighter than the seated muted ink 1ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  12 failed | 95 passed (107)
+every row but 5 and 7 (the Dialog's red and its test left out): the two unit files
+      Tests  106 passed (106)
+rows 1-9 in order == cure.patch: identical diff
+mix-crash latest + cure.patch --check: applies
+Applied patch to '.bundle-ratchet' cleanly.
+Applied patch to 'DESIGN.md' cleanly.
+Applied patch to 'src/components/_shared/field/control.css' cleanly.
+Applied patch to 'src/components/button/styles.css' cleanly.
+Applied patch to 'src/components/command/styles.css' cleanly.
+Applied patch to 'src/components/data-table/DataTable.vue' cleanly.
+Applied patch to 'src/components/data-table/styles.css' cleanly.
+Applied patch to 'src/components/tabs/styles/segmented.css' cleanly.
+Applied patch to 'src/styles/glass/surface-axis.css' cleanly.
+Applied patch to 'src/styles/tokens/color-radius.css' cleanly.
+Applied patch to 'src/styles/tokens/dark-arm.css' cleanly.
+Applied patch to 'src/styles/tokens/light-dark.css' cleanly.
+Applied patch to 'tests-visual/dark-semantic-contrast.spec.ts' cleanly.
+Applied patch to 'tests/styles/contrast-computed.test.ts' cleanly.
+mix-crash latest + cure.patch --3way: applied, no conflict
+ 16 files changed, 216 insertions(+), 39 deletions(-)
+the two unit files on the stack:
+      Tests  107 passed (107)
+tree ends at v11.3.0 + cure.patch

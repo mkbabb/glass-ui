@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Wed, 16 Dec 2026 05:30:00 -0500
+Subject: [PATCH] fix(dialog): seat the error red beside the light plate's muted ink
+
+The light glass Dialog's plate sits over the scrim, so it is darker than
+the page, and the firm plate is set for the darkest ground it takes.
+Both already seat a deeper muted ink. They now seat the error red beside
+it, oklch(0.36 0.13 27.5), no lighter than that ink: a field's error
+line in a light glass Dialog reads 5.4:1 to 6.3:1, from 2.3:1 to 2.7:1.
+It is seated on the element, so it also stands over a red a site sets
+at its root.
+---
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index 5c1c949..d50ca94 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -160,6 +160,13 @@
+     :where(.dark [data-plate="firm"]) {
+         --muted-foreground: var(--on-glass-muted-strong);
+     }
++    /* The firm plate and the light glass Dialog seat the error red beside their muted ink,
++       no lighter than it, so a field's error line and a quiet destructive Button's words
++       hold 4.5:1 wherever the muted line does. The page's red reads under 3.5:1 on the
++       light Dialog's plate. In dark the page's red holds as it stands. */
++    :where([data-plate="firm"]:not(.dark *), [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
++        --destructive: oklch(0.36 0.13 27.5);
++    }
+     @media (prefers-contrast: more) {
+         [data-plate="firm"] {
+             --glass-level: 0.1;
+-- 
+2.50.0
+

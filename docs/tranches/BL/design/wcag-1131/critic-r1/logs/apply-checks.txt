@@ -1,0 +1,40 @@
+# apply checks, 2026-12-16 02:48:46
+1-pill-edge.patch alone: ok
+2-table-ink.patch alone: ok
+3-placeholder.patch alone: ok
+4-error-red.patch alone: ok
+5-dialog-red.patch alone: ok
+6-unit-rows.patch alone: ok
+7-unit-dialog-red.patch alone: ok
+rows 1-7 in order == cure.patch byte for byte
+ 8 files changed, 182 insertions(+), 22 deletions(-)
+reversed to base:        0 changed lines in stat
+mix-crash row sha: 89a827fa9629427a, mtime Dec 16 01:34:32 2026
+mix-crash row --check ok
+mix-crash row applied
+cure on mix-crash: --check ok
+Applied patch to 'src/components/_shared/field/control.css' cleanly.
+Applied patch to 'src/components/command/styles.css' cleanly.
+Applied patch to 'src/components/data-table/styles.css' cleanly.
+Applied patch to 'src/components/tabs/styles/segmented.css' cleanly.
+Applied patch to 'src/styles/glass/surface-axis.css' cleanly.
+Applied patch to 'src/styles/tokens/color-radius.css' cleanly.
+Applied patch to 'src/styles/tokens/light-dark.css' cleanly.
+Applied patch to 'tests/styles/contrast-computed.test.ts' cleanly.
+cure on mix-crash: --3way ok (no conflict)
+ 2 files changed, 36 insertions(+)
+# re-stack on the mix-crash row of 03:18 (c99cdaeb67624364), 2026-12-16 03:43:12
+tree back to v11.3.0: 0 stat lines
+mix-crash row 03:18 applied
+cure.patch --check on the 03:18 row: ok
+Applied patch to 'src/components/_shared/field/control.css' cleanly.
+Applied patch to 'src/components/command/styles.css' cleanly.
+Applied patch to 'src/components/data-table/styles.css' cleanly.
+Applied patch to 'src/components/tabs/styles/segmented.css' cleanly.
+Applied patch to 'src/styles/glass/surface-axis.css' cleanly.
+Applied patch to 'src/styles/tokens/color-radius.css' cleanly.
+Applied patch to 'src/styles/tokens/light-dark.css' cleanly.
+Applied patch to 'tests/styles/contrast-computed.test.ts' cleanly.
+cure.patch --3way on the 03:18 row: ok, no conflict
+index back to base
+ 10 files changed, 217 insertions(+), 22 deletions(-)

@@ -1,0 +1,36 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/trees/c1
+
+ ❯ tests/styles/token-graph.test.ts (2 tests | 1 failed) 7ms
+     × contains no custom-property alias cycle 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/token-graph.test.ts > semantic token graph > contains no custom-property alias cycle
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "--muted-foreground -> --muted-foreground-strong -> --muted-foreground -> --muted-foreground",
++ ]
+
+ ❯ tests/styles/token-graph.test.ts:62:24
+     60|
+     61|         for (const token of declarations.keys()) visit(token, [token]);
+     62|         expect(cycles).toEqual([]);
+       |                        ^
+     63|     });
+     64| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  03:47:12
+   Duration  538ms (transform 87ms, setup 112ms, import 67ms, tests 7ms, environment 198ms)
+

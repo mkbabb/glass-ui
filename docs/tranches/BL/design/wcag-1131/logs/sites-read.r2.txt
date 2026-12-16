@@ -1,0 +1,393 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== atlas (live line) (/Users/mkbabb/Programming/.u-build/o95-w-atlas @ HEAD 567a772 2026-12-15)
+   glass-ui dep:  "@mkbabb/glass-ui": "^11.3.0",  "@mkbabb/glass-ui": "11.3.0", 
+   [SegmentedTabs] 3
+      HEAD:src/filter/ui/components/YearScrubber.vue:14:import { SegmentedTabs } from "@mkbabb/glass-ui/tabs";
+      HEAD:src/filter/ui/components/YearScrubber.vue:213:            <SegmentedTabs
+      HEAD:src/filter/ui/components/YearScrubber.vue:350:/* The head: the row name, then the one scope control (glass SegmentedTabs owns its capsule, its
+   [LabeledField] 3
+      HEAD:src/filter/ui/VizOptionsBand.vue:22:import { LabeledField } from "@mkbabb/glass-ui/labeled-field";
+      HEAD:src/filter/ui/VizOptionsBand.vue:68:            <LabeledField
+      HEAD:src/filter/ui/VizOptionsBand.vue:112:            </LabeledField>
+   [CommandInput] 2
+      HEAD:src/platform/chrome/dock/components/DockSearchPalette.vue:13:    CommandInput,
+      HEAD:src/platform/chrome/dock/components/DockSearchPalette.vue:102:        <CommandInput
+   [<Dialog\b|DialogContent] 4
+      HEAD:src/filter/ui/DataDialog.vue:19:import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@mkbabb/glass-ui/dialog";
+      HEAD:src/filter/ui/DataDialog.vue:160:            :is="phone ? SheetContent : DialogContent"
+      HEAD:src/interaction/GlossaryDialog.vue:18:import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@mkbabb/glass-ui/dialog";
+      HEAD:src/interaction/GlossaryDialog.vue:132:            :is="phone ? SheetContent : DialogContent"
+   [SheetContent] 26
+      HEAD:CHANGELOG.md:1294:  is opaque at the glass root, u/b7-glass 87494c6d4; no `surface` prop), `SheetContent :surface` on the phone register, and `CommandDialog surface="opaque"`.
+      HEAD:CHANGELOG.md:1657:- Drawers compose glass `Dialog` + `SheetContent` (glass 8 folded `Drawer` into Sheet): the readout
+      HEAD:MIGRATION.md:268:| `@mkbabb/glass-ui/drawer` in your own templates | removed by glass 8 | `<Dialog>` + `<SheetContent side :detents v-model:detent>` from `/dialog` and `/sheet`; a live-behind dra
+      HEAD:MIGRATION.md:357:| `containWheel` on a glass `SheetContent` | glass keeps the wheel itself | delete the binding; keep `containWheel` (still in `@mkbabb/atlas/chrome`) only on a view that is not a
+      HEAD:src/filter/ui/DataDialog.vue:20:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+      HEAD:src/filter/ui/DataDialog.vue:160:            :is="phone ? SheetContent : DialogContent"
+   [data-plate="firm"|plate="firm"] 2
+      HEAD:CHANGELOG.md:514:- **The Sections and Dashboards lists sit on a firm plate.** Glass's `data-plate="firm"` glass under the
+      HEAD:src/design/tokens/elevation.css:154::is(.glass-floating, .glass-overlay):not([data-plate="firm"]) {
+   [var\(--destructive\)|tone="destructive"|variant="destructive"|destructive] 1
+      HEAD:src/contract/theme.ts:182:    "--accent-foreground", "--destructive", "--destructive-foreground", "--border",
+   [--muted-foreground\s*:] 2
+      HEAD:src/design/tokens/color.css:301:    --muted-foreground: oklch(
+      HEAD:src/design/tokens/color.css:367:    --muted-foreground: oklch(
+== atlas (origin/master) (/Users/mkbabb/Programming/sci-report @ origin/master bbcbd503 2026-09-23)
+   glass-ui dep:  "@mkbabb/glass-ui": "4.2.0",  "@mkbabb/glass-ui": "4.2.0",  "@mkbabb/glass-ui": "7.0.0", 
+   [SegmentedTabs] 9
+      origin/master:dashboards/home/gallery/GalleryView.vue:20:import { SegmentedTabs, type SegmentedTabOption } from "@mkbabb/glass-ui/tabs";
+      origin/master:dashboards/home/gallery/GalleryView.vue:39:// A glass `SegmentedTabs` option carrying the subject's count for the badge in the option slot.
+      origin/master:dashboards/home/gallery/GalleryView.vue:167:                <!-- Glass `SegmentedTabs` (pill material, honest `toggle` semantics — a pressed-button
+      origin/master:dashboards/home/gallery/GalleryView.vue:173:                <SegmentedTabs
+      origin/master:dashboards/home/gallery/GalleryView.vue:194:                </SegmentedTabs>
+      origin/master:dashboards/vft-germination/story/points/03-the-conditions/Point.vue:14:import { SegmentedTabs, type SegmentedTabOption } from "@mkbabb/glass-ui/tabs";
+   [--destructive\s*:] 2
+      origin/master:dashboards/vft-germination/styles/vft-tokens.css:52:  --destructive:           var(--vft-viz-low);
+      origin/master:reports/vft-germination/design/paper-tokens.css:54:  --destructive:           var(--vft-viz-low);
+   [var\(--destructive\)|tone="destructive"|variant="destructive"|destructive] 9
+      origin/master:dashboards/home/gallery/GalleryView.vue:622:    color: var(--destructive, var(--foreground));
+      origin/master:dashboards/home/gallery/GalleryView.vue:623:    background: color-mix(in srgb, var(--destructive, var(--foreground)) 6%, transparent);
+      origin/master:dashboards/vft-germination/styles/vft-tokens.css:52:  --destructive:           var(--vft-viz-low);
+      origin/master:dashboards/vft-germination/styles/vft-tokens.css:53:  --destructive-foreground:var(--vft-paper);
+      origin/master:reports/vft-germination/design/paper-tokens.css:54:  --destructive:           var(--vft-viz-low);
+      origin/master:reports/vft-germination/design/paper-tokens.css:55:  --destructive-foreground:var(--vft-paper);
+   [--muted-foreground\s*:] 2
+      origin/master:dashboards/vft-germination/styles/vft-tokens.css:49:  --muted-foreground:      var(--vft-ink-muted);
+      origin/master:reports/vft-germination/design/paper-tokens.css:51:  --muted-foreground:      var(--vft-ink-muted);      /* canvas axis sub-label reads this */
+== value.js (/Users/mkbabb/Programming/value.js @ origin/master b447e4304 2026-11-29)
+   glass-ui dep:  "@mkbabb/glass-ui": "11.1.0", 
+   [SegmentedTabs] 7
+      origin/master:demo/palettes/admin/panels/AdminNamesPanel.vue:3:         moderation core consumes the glass-ui SegmentedTabs strip (the
+      origin/master:demo/palettes/admin/panels/AdminNamesPanel.vue:28:        <SegmentedTabs
+      origin/master:demo/palettes/admin/panels/AdminNamesPanel.vue:221:import { SegmentedTabs } from "@mkbabb/glass-ui/tabs";
+      origin/master:demo/workbenches/gradient/GradientVisualizer/GradientVisualizer.vue:4:import { SegmentedTabs } from "@mkbabb/glass-ui/tabs";
+      origin/master:demo/workbenches/gradient/GradientVisualizer/GradientVisualizer.vue:298:                <SegmentedTabs
+      origin/master:demo/workbenches/mix/MixSourceSelector.vue:4:import { SegmentedTabs } from "@mkbabb/glass-ui/tabs";
+   [LabeledField] 14
+      origin/master:demo/shared/ui/InterpolationFields.vue:20: * X-W4 · X.W4.b (CC-047): glass's LabeledField with `controlLabelable: false`
+      origin/master:demo/shared/ui/InterpolationFields.vue:32:import { LabeledField } from "@mkbabb/glass-ui/labeled-field";
+      origin/master:demo/shared/ui/InterpolationFields.vue:73:        <LabeledField class="min-w-0" label="Color space" :control-labelable="false" v-slot="{ labelledBy }">
+      origin/master:demo/shared/ui/InterpolationFields.vue:97:        </LabeledField>
+      origin/master:demo/shared/ui/InterpolationFields.vue:99:        <LabeledField class="min-w-0" label="Hue method" :control-labelable="false" v-slot="{ labelledBy }">
+      origin/master:demo/shared/ui/InterpolationFields.vue:122:        </LabeledField>
+   [<Dialog\b|DialogContent] 29
+      origin/master:demo/palettes/BrowsePane.vue:201:        <DialogContent surface="glass" dismiss="deliberate">
+      origin/master:demo/palettes/BrowsePane.vue:217:        </DialogContent>
+      origin/master:demo/palettes/BrowsePane.vue:226:    DialogContent,
+      origin/master:demo/palettes/PalettesPane.vue:189:                    <DialogContent surface="glass" dismiss="deliberate">
+      origin/master:demo/palettes/PalettesPane.vue:205:                    </DialogContent>
+      origin/master:demo/palettes/PalettesPane.vue:210:                    <DialogContent surface="glass" dismiss="deliberate">
+   [SheetContent] 5
+      origin/master:demo/palettes/browser/dialog/VersionHistoryDrawer.vue:5:        <SheetContent
+      origin/master:demo/palettes/browser/dialog/VersionHistoryDrawer.vue:13:                 (SheetContent `position`) is glass's half, O-74c G-1. -->
+      origin/master:demo/palettes/browser/dialog/VersionHistoryDrawer.vue:19:                     `<SheetContent side>` (the Drawer/Sheet fold). -->
+      origin/master:demo/palettes/browser/dialog/VersionHistoryDrawer.vue:120:        </SheetContent>
+      origin/master:demo/palettes/browser/dialog/VersionHistoryDrawer.vue:126:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+   [--destructive\s*:] 3
+      origin/master:demo/scenes/about/katex/engine.ts:73:            // this plate (shell.css `--destructive: var(--ink-destructive)`).
+      origin/master:demo/styles/shell.css:351:    --destructive: var(--ink-destructive);
+      origin/master:demo/styles/shell.css:422:    --destructive: var(--ink-modal-destructive);
+   [var\(--destructive\)|tone="destructive"|variant="destructive"|destructive] 98
+      origin/master:demo/app/composables/boot/useAtmosphereBoot.ts:198:    // all of them on every colour frame: the plate, muted, modal, destructive
+      origin/master:demo/app/composables/boot/useAtmosphereBoot.ts:253:        destructiveInkCss,
+      origin/master:demo/app/composables/boot/useAtmosphereBoot.ts:297:        stampRootToken("--ink-modal-destructive", modalDestructiveInkCss);
+      origin/master:demo/app/composables/boot/useAtmosphereBoot.ts:298:        // X-DS pass 18 (V18C-02): the resting plate's destructive red.
+      origin/master:demo/app/composables/boot/useAtmosphereBoot.ts:299:        stampRootToken("--ink-destructive", destructiveInkCss);
+      origin/master:demo/color-session/useContrastSafeColor.ts:513:    // destructive red and the gold keep their hue on it).
+   [--muted-foreground\s*:] 7
+      origin/master:demo/styles/foundation.css:1074:        --muted-foreground: color-mix(in oklab, var(--foreground) 88%, var(--background));
+      origin/master:demo/styles/foundation.css:1083:        --muted-foreground: color-mix(in oklab, var(--ink-muted), var(--ink-primary) 61.8%);
+      origin/master:demo/styles/shell.css:341:    --muted-foreground: var(--ink-muted);
+      origin/master:demo/styles/shell.css:344:     * (`:where(.glass-resting, …) { --muted-foreground: var(--on-glass-muted) }`),
+      origin/master:demo/styles/shell.css:390:    --muted-foreground: var(--ink-floating-muted, var(--ink-muted));
+      origin/master:demo/styles/shell.css:429:    --muted-foreground: var(--ink-modal-muted, var(--ink-floating-muted));
+   [--muted-foreground-strong\s*:] 3
+      origin/master:demo/styles/shell.css:342:    --muted-foreground-strong: color-mix(in oklab, var(--ink-muted), var(--ink-primary) 38.2%);
+      origin/master:demo/styles/shell.css:391:    --muted-foreground-strong: color-mix(
+      origin/master:demo/styles/shell.css:430:    --muted-foreground-strong: color-mix(
+   [--on-glass-muted(-strong)?\s*:] 7
+      origin/master:demo/styles/foundation.css:1084:        --on-glass-muted: color-mix(in oklab, var(--ink-muted), var(--ink-primary) 61.8%);
+      origin/master:demo/styles/shell.css:346:    --on-glass-muted: var(--ink-muted);
+      origin/master:demo/styles/shell.css:347:    --on-glass-muted-strong: color-mix(in oklab, var(--ink-muted), var(--ink-primary) 38.2%);
+      origin/master:demo/styles/shell.css:396:    --on-glass-muted: var(--ink-floating-muted, var(--ink-muted));
+      origin/master:demo/styles/shell.css:397:    --on-glass-muted-strong: color-mix(
+      origin/master:demo/styles/shell.css:435:    --on-glass-muted: var(--ink-modal-muted, var(--ink-floating-muted));
+   [--input-on-glass\s*:] 2
+      origin/master:demo/styles/shell.css:367:    --input-on-glass: var(--well-bg);
+      origin/master:demo/workbenches/generate/GenerateControls.vue:449:    --input-on-glass: transparent;
+   [::placeholder] 1
+      origin/master:demo/shell/dock/ColorInput.vue:547:.color-input::placeholder {
+== keyframes.js (/Users/mkbabb/Programming/keyframes.js @ origin/master fae4b7c4 2026-12-04)
+   glass-ui dep:  "@mkbabb/glass-ui": "11.1.0", 
+   [SegmentedTabs] 4
+      origin/master:demo/components/EasingCatalogue/EasingCatalogue.vue:6:           1. the family filter — ONE glass segmented control (`SegmentedTabs`,
+      origin/master:demo/components/EasingCatalogue/EasingCatalogue.vue:64:            <SegmentedTabs
+      origin/master:demo/components/EasingCatalogue/EasingCatalogue.vue:213:import { SegmentedTabs, type SegmentedTabOption } from "@mkbabb/glass-ui/tabs";
+      origin/master:demo/components/instrument/pane/channel-controls/composables/useSelectedControlSurface.ts:30: * The `<SegmentedTabs> :model-value` is a MACHINE-PROJECTED, synchronously-correct
+   [LabeledField] 30
+      origin/master:demo/app/dock/menu/SharePopover.vue:70:                <LabeledField
+      origin/master:demo/app/dock/menu/SharePopover.vue:86:                </LabeledField>
+      origin/master:demo/app/dock/menu/SharePopover.vue:101:import { LabeledField } from "@mkbabb/glass-ui/labeled-field";
+      origin/master:demo/components/instrument/pane/channel-controls/ChannelOptionsForm.vue:77:        <LabeledField
+      origin/master:demo/components/instrument/pane/channel-controls/ChannelOptionsForm.vue:138:        </LabeledField>
+      origin/master:demo/components/instrument/pane/channel-controls/ChannelOptionsForm.vue:156:import { LabeledField, LabeledInput } from "@mkbabb/glass-ui/labeled-field";
+   [<Dialog\b|DialogContent] 10
+      origin/master:demo/app/dock/menu/KeyboardShortcutsModal.vue:10:             · `scroll` on `DialogContent` — the CONTENT is the viewport-bound
+      origin/master:demo/app/dock/menu/KeyboardShortcutsModal.vue:42:             KSM M7 (INFO) — EVALUATED, DECLINED IN WRITING. `DialogContent`
+      origin/master:demo/app/dock/menu/KeyboardShortcutsModal.vue:90:        <DialogContent
+      origin/master:demo/app/dock/menu/KeyboardShortcutsModal.vue:130:                 twins. Without it their containing block was DialogContent, so
+      origin/master:demo/app/dock/menu/KeyboardShortcutsModal.vue:310:        </DialogContent>
+      origin/master:demo/app/dock/menu/KeyboardShortcutsModal.vue:318:    DialogContent,
+   [SheetContent] 11
+      origin/master:demo/components/instrument/pane/ControlsPaneWrapper.css:29: * `<Dialog :modal="false">` + `<SheetContent side="bottom" :detents scroll>`,
+      origin/master:demo/components/instrument/pane/ControlsPaneWrapper.css:31: * the scroller; the menubar lift is a `bottom` style on `<SheetContent>`.
+      origin/master:demo/components/instrument/pane/ControlsPaneWrapper.vue:4:         the mobile sheet is `<Dialog :modal="false">` + `<SheetContent
+      origin/master:demo/components/instrument/pane/ControlsPaneWrapper.vue:12:         `bottom` lift set on `<SheetContent>`. ──
+      origin/master:demo/components/instrument/pane/ControlsPaneWrapper.vue:252:        <SheetContent
+      origin/master:demo/components/instrument/pane/ControlsPaneWrapper.vue:307:        </SheetContent>
+   [var\(--destructive\)|tone="destructive"|variant="destructive"|destructive] 29
+      origin/master:demo/app/dock/menu/MbabbMenu.vue:233:                 destructive storage reset is a settings action). Confirm-guarded —
+      origin/master:demo/app/dock/menu/MbabbMenu.vue:240:                 it opens paints the glass `tone="destructive"` Button: two reds
+      origin/master:demo/app/dock/menu/MbabbMenu.vue:243:                 `--destructive` (`text-destructive`), the token the confirm
+      origin/master:demo/app/dock/menu/MbabbMenu.vue:245:            <DropdownMenuItem text-value="Clear all" class="gap-2.5 px-1.5 py-1 cursor-pointer text-destructive" @select="confirmClearOpen = true">
+      origin/master:demo/app/dock/menu/MbabbMenu.vue:286:    <!-- MM-13 — the destructive command's confirmation, in the design system's
+      origin/master:demo/app/dock/menu/MbabbMenu.vue:295:        <!-- X.KF.W13X.dock · UIA-KF-149 — a destructive confirm takes the canon's
+   [--muted-foreground\s*:] 2
+      origin/master:scripts/build/vite/critical-css.ts:55:    --muted-foreground: hsl(215.4 16.3% 46.9%);
+      origin/master:scripts/build/vite/critical-css.ts:70:    --muted-foreground: hsl(215 20.2% 65.1%);
+== fourier (/Users/mkbabb/Programming/fourier-analysis @ origin/master 8fa4188 2026-11-28)
+   glass-ui dep:  "@mkbabb/glass-ui": "11.1.0", 
+   [SegmentedTabs] 8
+      origin/master:web/src/components/equation/EquationModeToggle.vue:5: * EIGHTY-TWO LINES BELOW its own parent's import and mount of `SegmentedTabs`
+      origin/master:web/src/components/equation/EquationModeToggle.vue:40:import { SegmentedTabs } from "@mkbabb/glass-ui/tabs";
+      origin/master:web/src/components/equation/EquationModeToggle.vue:59:    <SegmentedTabs
+      origin/master:web/src/components/equation/EquationModeToggle.vue:76:    </SegmentedTabs>
+      origin/master:web/src/components/equation/EquationModeToggle.vue:82:   paint, the hover, the focus ring — is glass SegmentedTabs'.
+      origin/master:web/src/components/gallery/GalleryView.vue:16:import { SegmentedTabs, type SegmentedTabOption } from "@mkbabb/glass-ui/tabs";
+   [LabeledField] 12
+      origin/master:web/src/components/equation/FunctionInput.vue:5:import { LabeledField } from "@mkbabb/glass-ui/labeled-field";
+      origin/master:web/src/components/equation/FunctionInput.vue:119:                 `LabeledField`'s `invalid` + error slot (aria-invalid, the detail
+      origin/master:web/src/components/equation/FunctionInput.vue:123:            <LabeledField label="Expression" :invalid="!!expressionError">
+      origin/master:web/src/components/equation/FunctionInput.vue:140:            </LabeledField>
+      origin/master:web/src/components/equation/FunctionInput.vue:144:            <LabeledField label="Domain">
+      origin/master:web/src/components/equation/FunctionInput.vue:169:            </LabeledField>
+   [CommandInput] 5
+      origin/master:web/src/components/paper/search/PaperSearchModal.vue:8: * an inline-style plate geometry; it is now glass `Command`: `CommandInput`
+      origin/master:web/src/components/paper/search/PaperSearchModal.vue:46:    CommandInput,
+      origin/master:web/src/components/paper/search/PaperSearchModal.vue:61:const inputRef = ref<InstanceType<typeof CommandInput> | null>(null);
+      origin/master:web/src/components/paper/search/PaperSearchModal.vue:96:                    <CommandInput
+      origin/master:web/src/components/shared/SearchField.vue:9: * (The ⌘K palette is glass `CommandInput`, which draws its own glyph.)
+   [<Dialog\b|DialogContent] 29
+      origin/master:web/e2e/contrast-pairs.ts:220:    // empty state and the field are the producer's `DialogContent`/`Command*`.
+      origin/master:web/src/components/admin/AdminTokens.vue:15:    DialogContent,
+      origin/master:web/src/components/admin/AdminTokens.vue:150:            <DialogContent>
+      origin/master:web/src/components/admin/AdminTokens.vue:163:            </DialogContent>
+      origin/master:web/src/components/gallery/GalleryCardModal.vue:7:    DialogContent,
+      origin/master:web/src/components/gallery/GalleryCardModal.vue:119:        <DialogContent
+   [var\(--destructive\)|tone="destructive"|variant="destructive"|destructive] 57
+      origin/master:api/scripts/migrate_visualization_forks.py:10:    no destructive op;
+      origin/master:api/services/janitor.py:65:    """Write one ``admin_audit`` row for a destructive janitor sweep.
+      origin/master:api/services/janitor.py:250:        # non-``delete_many`` destructive op; it gates on ``modified_count``.
+      origin/master:web/e2e/contrast-pairs.ts:323:    // action as `<Badge>`: a destructive verb is `variant="secondary"
+      origin/master:web/e2e/contrast-pairs.ts:324:    // tone="destructive"` (glass `badge`: `bg-destructive
+      origin/master:web/e2e/contrast-pairs.ts:325:    // text-destructive-foreground`), every other action `variant="outline"
+   [::placeholder] 1
+      origin/master:web/src/components/gallery/GallerySearchBar.vue:244:   producer's (`.field-control::placeholder` → `--muted-foreground`). The
+== Home Assistant (/Users/mkbabb/Programming/hassio-config @ HEAD bb4dbe8a6 2026-12-15)
+   glass-ui dep:  "@mkbabb/glass-ui": "11.2.1", 
+   [SegmentedTabs] 7
+      HEAD:frontend/scripts/gates/bundle_budget.ts:259:     * on glass-ui's `SegmentedTabs` with reka's roving focus, its segmented and drag styles in the
+      HEAD:frontend/src/tiles/schedule/figure.ts:4: * opens in rings; the choice is glass-ui's `SegmentedTabs` (`pill`, `toggle`), "Rings" and "Lines"
+      HEAD:frontend/src/tiles/schedule/figure.ts:27:import { SegmentedTabs } from "@mkbabb/glass-ui/tabs";
+      HEAD:frontend/src/tiles/schedule/figure.ts:272:                      SegmentedTabs as Component,
+      HEAD:www/glass/chunks/GlassSchedule.BZ2TxsH1.js:2685:	__name: "SegmentedTabs",
+      HEAD:www/glass/chunks/GlassSchedule.C8jyZBwv.js:2532:	__name: "SegmentedTabs",
+   [LabeledField] 5
+      HEAD:frontend/src/cards/glass-automatic/setting_rows.ts:8: * The switch carries the field's wiring glass-ui's `LabeledField` gave it: labelled by the bold
+      HEAD:www/glass/chunks/doors_sheet.CPxSiw1E.js:450:	name: "LabeledField",
+      HEAD:www/glass/chunks/doors_sheet.CPxSiw1E.js:451:	__name: "LabeledField",
+      HEAD:www/glass/chunks/doors_sheet.WavGu_wS.js:450:	name: "LabeledField",
+      HEAD:www/glass/chunks/doors_sheet.WavGu_wS.js:451:	__name: "LabeledField",
+   [<Dialog\b|DialogContent] 19
+      HEAD:frontend/src/core/sheet.css:68:@source "../../node_modules/@mkbabb/glass-ui/dist/DialogContent-BkJlv0-k.js";
+      HEAD:frontend/src/tiles/css/sheet.css:5:/* The plate is glass-ui's own: its `DialogContent` (tier floating, its lens, the dialog veil, its
+      HEAD:frontend/src/tiles/sheet.ts:3: * `DialogContent` (the library's floating plate, its lens, veil, width, padding and corner) wider
+      HEAD:frontend/src/tiles/sheet.ts:49:    DialogContent,
+      HEAD:frontend/src/tiles/sheet.ts:463:                DialogContent as Component,
+      HEAD:www/glass/chunks/engine_status.BpX3OReZ.js:436://#region node_modules/reka-ui/dist/Dialog/DialogContentImpl.js
+   [SheetContent] 9
+      HEAD:frontend/scripts/gates/bundle_budget.ts:352: * Dialog and SheetContent, reka's focus scope and dialog root, aria-hidden, the keyboard's inset)
+      HEAD:frontend/scripts/gates/bundle_budget.ts:364: * chunk (its Dialog and SheetContent, the menu's parts) from 73.7 to 81.9 kB gz alone, 81.5 after
+      HEAD:frontend/src/tiles/css/sheet.css:6:   width, padding and corner), or on a phone its `SheetContent` on the bottom edge with its detents
+      HEAD:frontend/src/tiles/people_host.ts:4: * `SheetContent` on a phone), titled "People", from every page. Its body is R13's People block,
+      HEAD:frontend/src/tiles/sheet.ts:4: * than a phone and for every confirm sheet, or on a phone its `SheetContent` on the screen's
+      HEAD:frontend/src/tiles/sheet.ts:54:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+   [data-plate="firm"|plate="firm"] 1
+      HEAD:frontend/src/tiles/css/day_lines.css:290:   library gives a menu in the dock (`surface-axis.css` `[data-plate="firm"]`, which the menu sets
+   [--destructive\s*:] 4
+      HEAD:frontend/src/styles/tokens.css:23:    --destructive: var(--l-color-destructive);
+      HEAD:www/glass/glass-ha.BIeEOndQ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+      HEAD:www/glass/glass-ha.DAXl5fqZ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+      HEAD:www/glass/glass-ha.DGyWfA-7.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+   [var\(--destructive\)|tone="destructive"|variant="destructive"|destructive] 68
+      HEAD:frontend/scripts/codegen-theme.ts:107:    ["destructive", "destructive"],
+      HEAD:frontend/scripts/codegen-theme.ts:108:    ["destructive-foreground", "destructive-foreground"],
+      HEAD:frontend/scripts/theme_ha.ts:81:    "error-color": "var(--destructive)",
+      HEAD:frontend/scripts/theme_ha.ts:144:    "state-lock-unlocked-color": "var(--destructive)",
+      HEAD:frontend/scripts/theme_ha.ts:145:    "state-lock-open-color": "var(--destructive)",
+      HEAD:frontend/scripts/theme_ha.ts:146:    "state-lock-jammed-color": "var(--destructive)",
+   [--muted-foreground\s*:] 4
+      HEAD:frontend/src/styles/tokens.css:14:    --muted-foreground: var(--l-color-muted-foreground);
+      HEAD:www/glass/glass-ha.BIeEOndQ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+      HEAD:www/glass/glass-ha.DAXl5fqZ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+      HEAD:www/glass/glass-ha.DGyWfA-7.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+   [--muted-foreground-strong\s*:] 3
+      HEAD:www/glass/glass-ha.BIeEOndQ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+      HEAD:www/glass/glass-ha.DAXl5fqZ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+      HEAD:www/glass/glass-ha.DGyWfA-7.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+   [--on-glass-muted(-strong)?\s*:] 5
+      HEAD:frontend/src/styles/tokens.css:15:    --on-glass-muted: var(--l-color-on-glass-muted);
+      HEAD:frontend/src/styles/tokens.css:16:    --on-glass-muted-strong: var(--l-color-on-glass-muted-strong);
+      HEAD:www/glass/glass-ha.BIeEOndQ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+      HEAD:www/glass/glass-ha.DAXl5fqZ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+      HEAD:www/glass/glass-ha.DGyWfA-7.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+   [--input-on-glass\s*:] 4
+      HEAD:frontend/src/styles/tokens.css:27:    --input-on-glass: var(--l-color-input-on-glass);
+      HEAD:www/glass/glass-ha.BIeEOndQ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+      HEAD:www/glass/glass-ha.DAXl5fqZ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+      HEAD:www/glass/glass-ha.DGyWfA-7.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+   [::placeholder] 3
+      HEAD:www/glass/glass-ha.BIeEOndQ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+      HEAD:www/glass/glass-ha.DAXl5fqZ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+      HEAD:www/glass/glass-ha.DGyWfA-7.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+   [--ink-perimeter\s*:] 3
+      HEAD:www/glass/glass-ha.BIeEOndQ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+      HEAD:www/glass/glass-ha.DAXl5fqZ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+      HEAD:www/glass/glass-ha.DGyWfA-7.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--
+== daraksha (/Users/mkbabb/Programming/daraksha @ origin/master 33b37e7 2026-12-14)
+   glass-ui dep:  "@mkbabb/glass-ui": "11.1.4", 
+   [CommandInput] 2
+      origin/master:src/scripture/Contents.vue:9:import { CommandDialog, CommandInput, CommandItem, CommandList } from "@mkbabb/glass-ui/command";
+      origin/master:src/scripture/Contents.vue:62:        <CommandInput v-model="term" aria-label="Find a surah or a verse" placeholder="Surah or verse" :display-value="() => term" :inputmode="coarse && !ty
+   [<Dialog\b|DialogContent] 5
+      origin/master:src/portraits/PortraitsGallery.vue:19:import { Dialog, DialogContent, DialogTitle } from "@mkbabb/glass-ui/dialog";
+      origin/master:src/portraits/PortraitsGallery.vue:92:        <DialogContent surface="opaque" scroll class="portraits-gallery" :aria-describedby="undefined" @open-auto-focus="onOpen" @close-auto-focus="
+      origin/master:src/portraits/PortraitsGallery.vue:126:        </DialogContent>
+      origin/master:src/veil/pages/Leaf.vue:18:import { Dialog, DialogContent, DialogTitle } from "@mkbabb/glass-ui/dialog";
+      origin/master:src/veil/pages/Leaf.vue:70:        <component :is="wide ? DialogContent : SheetContent" v-bind="wide ? { scroll: true, surface: 'opaque' } : { side: 'bottom', surface: 'opaque' }" class=
+   [SheetContent] 5
+      origin/master:src/palette/PickerDrawer.vue:18:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+      origin/master:src/palette/PickerDrawer.vue:95:        <SheetContent :side="wide ? 'right' : 'bottom'" surface="opaque" scroll class="picker-drawer" :aria-describedby="undefined" @close-auto-focus="giv
+      origin/master:src/palette/PickerDrawer.vue:107:        </SheetContent>
+      origin/master:src/veil/pages/Leaf.vue:19:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+      origin/master:src/veil/pages/Leaf.vue:70:        <component :is="wide ? DialogContent : SheetContent" v-bind="wide ? { scroll: true, surface: 'opaque' } : { side: 'bottom', surface: 'opaque' }" class=
+   [--muted-foreground\s*:] 1
+      origin/master:src/scripture/PhraseTray.vue:396:    --muted-foreground: var(--foreground);
+== gaggle (/Users/mkbabb/Programming/gaggle @ HEAD 19d16e05 2026-12-16)
+   glass-ui dep:  "@mkbabb/glass-ui": "11.0.0", 
+   [SheetContent] 3
+      HEAD:dashboard/src/views/gaggle/SendsDrawer.vue:11:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+      HEAD:dashboard/src/views/gaggle/SendsDrawer.vue:108:        <SheetContent side="right" scroll class="sends-drawer">
+      HEAD:dashboard/src/views/gaggle/SendsDrawer.vue:121:        </SheetContent>
+   [var\(--destructive\)|tone="destructive"|variant="destructive"|destructive] 4
+      HEAD:scripts/audit_content_state.py:295:            "(non-destructive) keyed by the same `body_hash` mapping used here.\n"
+      HEAD:src/gaggle/simulate/config.py:584:        dry_run: Enable dry run mode (no destructive operations)
+      HEAD:src/gaggle/simulate/config.py:600:        description="Enable dry run mode (no destructive operations, for testing only)",
+      HEAD:src/gaggle/simulate/config.simulation.toml:179:# Dry run mode - no destructive operations (provisioning, sheets sync, content creation)
+== wedding (/Users/mkbabb/Programming/wedding @ HEAD 5f77d43 2026-12-02)
+   glass-ui dep: 
+   [SegmentedTabs] 12
+      HEAD:admin/App.vue:9:import { SegmentedTabs, type SegmentedTabOption } from "@mkbabb/glass-ui/tabs";
+      HEAD:admin/App.vue:46:                <SegmentedTabs v-model="page" :options="PAGES" aria-label="Pages" semantics="tabs" class="tabs">
+      HEAD:admin/App.vue:53:                </SegmentedTabs>
+      HEAD:admin/pages/MessagesPage.vue:12:import { SegmentedTabs, type SegmentedTabOption } from "@mkbabb/glass-ui/tabs";
+      HEAD:admin/pages/MessagesPage.vue:95:                <SegmentedTabs v-model="show" :options="SHOW" aria-label="Show" />
+      HEAD:admin/pages/RepliesPage.vue:11:import { SegmentedTabs, type SegmentedTabOption } from "@mkbabb/glass-ui/tabs";
+   [LabeledField] 9
+      HEAD:admin/parts/ReplyEditor.vue:6:import { LabeledField, LabeledInput } from "@mkbabb/glass-ui/labeled-field";
+      HEAD:admin/parts/ReplyEditor.vue:74:                <LabeledField label="Answer" :control-labelable="false">
+      HEAD:admin/parts/ReplyEditor.vue:78:                </LabeledField>
+      HEAD:admin/parts/ReplyEditor.vue:81:                <LabeledField v-if="form.attending === 'yes'" label="Names of everyone coming">
+      HEAD:admin/parts/ReplyEditor.vue:85:                </LabeledField>
+      HEAD:admin/parts/ReplyEditor.vue:86:                <LabeledField v-if="form.attending === 'yes'" label="Dietary needs">
+   [<Dialog\b|DialogContent] 6
+      HEAD:admin/parts/RemoveReply.vue:6:import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@mkbabb/glass-ui/dialog";
+      HEAD:admin/parts/RemoveReply.vue:47:        <DialogContent class="confirm" dismiss="deliberate">
+      HEAD:admin/parts/RemoveReply.vue:57:        </DialogContent>
+      HEAD:admin/parts/ReplyEditor.vue:5:import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@mkbabb/glass-ui/dialog";
+      HEAD:admin/parts/ReplyEditor.vue:67:        <DialogContent class="editor" scroll>
+      HEAD:admin/parts/ReplyEditor.vue:102:        </DialogContent>
+   [--destructive\s*:] 1
+      HEAD:admin/style.css:99:    --destructive: var(--alert);
+   [var\(--destructive\)|tone="destructive"|variant="destructive"|destructive] 13
+      HEAD:admin/pages/MessagesPage.vue:85:        <Alert v-if="failed" tone="destructive" announce="assertive">
+      HEAD:admin/pages/RepliesPage.vue:86:        toast({ tone: "destructive", title: "Not taken", description: err instanceof Error ? err.message : String(err) });
+      HEAD:admin/pages/RepliesPage.vue:108:        <Alert v-if="failed" tone="destructive" announce="assertive">
+      HEAD:admin/parts/DraftsCard.vue:54:        toast({ tone: "destructive", title: "Not saved", description: e instanceof Error ? e.message : String(e) });
+      HEAD:admin/parts/MessageCard.vue:86:        toast({ tone: "destructive", title: "Not saved", description: e instanceof Error ? e.message : String(e) });
+      HEAD:admin/parts/MessageCard.vue:109:    toast(ok ? { title: what === "words" ? "Message copied" : what === "link" ? "Link copied" : "Numbers copied" } : { tone: "destructive", title: "Could not copy"
+   [--muted-foreground\s*:] 1
+      HEAD:admin/style.css:95:    --muted-foreground: var(--ink-quiet);
+   [--muted-foreground-strong\s*:] 1
+      HEAD:admin/style.css:96:    --muted-foreground-strong: var(--ink-quiet);
+== slides (/Users/mkbabb/Programming/slides @ HEAD 3cec2cb 2026-11-09)
+   glass-ui dep:  "@mkbabb/glass-ui": "10.1.4", 
+   [<Dialog\b|DialogContent] 7
+      HEAD:src/styles/deck.css:1048:   DialogContent, not by DeckGate's template, so it carries no scoped hash and a
+      HEAD:src/styles/deck.css:1056:   prop on DialogContent that skips rendering DialogClose entirely (AT-gated). */
+      HEAD:src/views/DeckGate.vue:3:import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@mkbabb/glass-ui/dialog";
+      HEAD:src/views/DeckGate.vue:44:        <DialogContent
+      HEAD:src/views/DeckGate.vue:72:        </DialogContent>
+      HEAD:src/views/DeckGate.vue:80:     DialogContent, NOT by this template, so it carries no data-v hash. The
+   [var\(--destructive\)|tone="destructive"|variant="destructive"|destructive] 5
+      HEAD:src/views/DeckGate.vue:112:   not the raw --destructive fill — so small red text clears AA on the glass in both
+      HEAD:src/views/DeckGate.vue:113:   modes (the --destructive token is reserved for the field's invalid ring/border). */
+      HEAD:src/views/DeckGate.vue:116:/* aria-invalid → a visible destructive ring on the field (the shake settles, this
+      HEAD:src/views/DeckGate.vue:119:    border-color: var(--destructive);
+      HEAD:src/views/DeckGate.vue:120:    box-shadow: 0 0 0 2px color-mix(in srgb, var(--destructive) 22%, transparent);
+   [--muted-foreground\s*:] 8
+      HEAD:src/decks/feedback-coder/theme.css:215:    --muted-foreground: oklch(0.74 0.02 280);
+      HEAD:src/decks/feedback-coder/theme.css:223:    --muted-foreground: oklch(0.74 0.02 280);
+      HEAD:src/decks/parkway-lab/theme.css:55:    --muted-foreground: light-dark(oklch(0.45 0.035 240), oklch(0.74 0.025 90));
+      HEAD:src/decks/parkway-lab/theme.css:85:    --muted-foreground: oklch(0.80 0.025 90);
+      HEAD:src/styles/deck.css:80:    --muted-foreground: light-dark(hsl(24 6% 44%), hsl(45 12% 64%));
+      HEAD:src/styles/deck.css:793:    --muted-foreground: hsl(45 12% 64%);
+   [--muted-foreground-strong\s*:] 5
+      HEAD:src/decks/feedback-coder/theme.css:216:    --muted-foreground-strong: oklch(0.86 0.02 280);
+      HEAD:src/decks/feedback-coder/theme.css:224:    --muted-foreground-strong: oklch(0.86 0.02 280);
+      HEAD:src/styles/deck.css:81:    --muted-foreground-strong: light-dark(hsl(24 8% 34%), hsl(45 14% 78%));
+      HEAD:src/styles/deck.css:794:    --muted-foreground-strong: hsl(45 14% 78%);
+      HEAD:src/styles/deck.css:918:    --muted-foreground-strong: inherit;
+   [--on-glass-muted(-strong)?\s*:] 1
+      HEAD:src/decks/parkway-lab/theme.css:56:    --on-glass-muted: var(--muted-foreground);
+== reddit (/Users/mkbabb/Programming/reddit @ HEAD 26907ac 2026-11-03)
+   glass-ui dep:  "@mkbabb/glass-ui": "10.1.3", 
+   [SegmentedTabs] 6
+      HEAD:src/components/PostFeed.vue:6:import { SegmentedTabs } from "@mkbabb/glass-ui/tabs";
+      HEAD:src/components/PostFeed.vue:56:            <SegmentedTabs v-model="sort" :options="SORTS" semantics="toggle" aria-label="Sort posts" />
+      HEAD:src/views/NewCommunityView.vue:8:import { SegmentedTabs } from "@mkbabb/glass-ui/tabs";
+      HEAD:src/views/NewCommunityView.vue:96:                    <SegmentedTabs v-model="audience" :options="AUDIENCES" semantics="toggle" aria-label="Who can see it" />
+      HEAD:src/views/ProfileView.vue:4:import { SegmentedTabs } from "@mkbabb/glass-ui/tabs";
+      HEAD:src/views/ProfileView.vue:72:        <SegmentedTabs v-model="tab" :options="TABS" semantics="toggle" aria-label="Show" class="self-start" />
+   [LabeledField] 18
+      HEAD:src/components/NewPostDialog.vue:7:import { LabeledField } from "@mkbabb/glass-ui/labeled-field";
+      HEAD:src/components/NewPostDialog.vue:72:                <LabeledField label="Community" requirement="required" :invalid="tried && !community" :control-labelable="false">
+      HEAD:src/components/NewPostDialog.vue:91:                </LabeledField>
+      HEAD:src/components/NewPostDialog.vue:92:                <LabeledField label="Title" requirement="required" :invalid="tried && titleBad">
+      HEAD:src/components/NewPostDialog.vue:97:                </LabeledField>
+      HEAD:src/components/NewPostDialog.vue:98:                <LabeledField label="Link" description="A page, a doc, a video: anything worth sharing." requirement="optional" :invalid="urlBad">
+   [<Dialog\b|DialogContent] 3
+      HEAD:src/components/NewPostDialog.vue:5:import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@mkbabb/glass-ui/dialog";
+      HEAD:src/components/NewPostDialog.vue:66:        <DialogContent surface="opaque" class="compose">
+      HEAD:src/components/NewPostDialog.vue:114:        </DialogContent>
+   [SheetContent] 3
+      HEAD:src/components/AppHeader.vue:16:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+      HEAD:src/components/AppHeader.vue:75:        <SheetContent side="left" surface="opaque" class="app-header__sheet">
+      HEAD:src/components/AppHeader.vue:78:        </SheetContent>
+   [var\(--destructive\)|tone="destructive"|variant="destructive"|destructive] 13
+      HEAD:src/api.ts:88:        toast({ title: "Can't reach Packboard", description: "Check your connection and try again.", tone: "destructive" });
+      HEAD:src/api.ts:95:        if (!quiet) toast({ title: err.message, tone: "destructive" });
+      HEAD:src/components/CommentNode.vue:93:                    <Button v-if="!node.c.removed && (moderator || own)" emphasis="text" size="xs" tone="destructive" @click="moderate('remove')">Remove</Button>
+      HEAD:src/components/CommentNode.vue:173:    color: var(--destructive);
+      HEAD:src/components/PostRow.vue:99:    color: var(--destructive);
+      HEAD:src/style.css:43:.button[data-emphasis="primary"]:not([data-tone="destructive"]) {

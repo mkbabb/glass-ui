@@ -1,0 +1,39 @@
+2026-12-16 02:50:37 lib build+pack base (v11.3.0 + mix-crash row) start
+2026-12-16 03:00:19 lib build+pack base done
+2026-12-16 03:00:24 state: v11.3.0 + mix-crash row + cure.patch
+2026-12-16 03:07:49 lib build+pack cure done
+2026-12-16 03:15:52 state: v11.3.0 + mix-crash row
+2026-12-16 03:15:53 state: v11.3.0 + mix-crash row + cure
+2026-12-16 03:15:54 built dist-cbase and dist-ccure
+2026-12-16 03:22:14 state: v11.3.0 + mix-crash row
+2026-12-16 03:22:15 state: v11.3.0 + mix-crash row + cure
+2026-12-16 03:22:16 built dist-cbase and dist-ccure
+2026-12-16 03:23:02 WebKit probe queued on the exclusive lock (cbase, ccure)
+2026-12-16 03:23:02 probe webkit cbase start
+2026-12-16 03:23:36 probe webkit cbase done: 14 alive, 0 crash, 0 error
+2026-12-16 03:23:36 probe webkit ccure start
+2026-12-16 03:24:10 probe webkit ccure done: 14 alive, 0 crash, 0 error
+2026-12-16 03:28:15 state: v11.3.0 + mix-crash row
+2026-12-16 03:28:16 state: v11.3.0 + mix-crash row + cure
+2026-12-16 03:28:17 built dist-cbase and dist-ccure
+2026-12-16 03:28:21 Chromium probe (all, round 2 harness) start
+2026-12-16 03:28:22 probe chromium cbase start
+2026-12-16 03:29:23 probe chromium cbase done: 24 alive, 0 crash, 0 error
+2026-12-16 03:29:23 probe chromium ccure start
+2026-12-16 03:30:23 probe chromium ccure done: 24 alive, 0 crash, 0 error
+2026-12-16 03:30:29 WebKit probe (all, round 2 harness) queued on the exclusive lock
+2026-12-16 03:31:13 unit subset (styles, gates, command, data-table, tabs, dialog, field, button, badge, labeled-field, input, textarea, a11y, sheet, table, number-field) on the cure start
+2026-12-16 03:31:44 probe webkit cbase start
+2026-12-16 03:32:45 probe webkit cbase done: 24 alive, 0 crash, 0 error
+2026-12-16 03:32:45 probe webkit ccure start
+2026-12-16 03:33:46 probe webkit ccure done: 24 alive, 0 crash, 0 error
+2026-12-16 03:43:14 state: v11.3.0 + mix-crash row (03:18, c99cdaeb) + cure
+2026-12-16 03:45:20 unit subset done
+2026-12-16 03:45:50 unit subset: queued at 03:31 behind the machine's heavy slots while the WebKit probe was also queued; it started after the WebKit run ended and finished at about 03:45: 1,083 pass, 29 fail, all from the tree's makeup (no docs/, no HEAD commit, no dist-demo), none from the cure
+2026-12-16 03:45:50 the permission check refused rm -r on dist, dist-cbase, dist-ccure and .cache in trees/c1, by variable and then by literal path; they remain, listed in critique.md
+2026-12-16 03:47:05 state: v11.3.0 + mix-crash row (03:18)
+2026-12-16 03:47:12 state: v11.3.0 + mix-crash row + row 2 alone
+2026-12-16 03:47:16 state: v11.3.0 + mix-crash row + cure
+2026-12-16 03:47:33 full unit suite (vitest run, --maxWorkers=2) on the cure start
+2026-12-16 03:50:21 full unit suite done
+2026-12-16 03:51:03 vue-tsc -p tsconfig.test.json on the cure: 0 errors

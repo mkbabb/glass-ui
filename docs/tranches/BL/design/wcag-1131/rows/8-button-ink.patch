@@ -1,0 +1,117 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Wed, 16 Dec 2026 05:30:00 -0500
+Subject: [PATCH] fix(button): the destructive glass arms' words take an ink set for the plate
+
+A destructive Button in a glass emphasis (secondary, the default, and
+primary) drew its words in the red at full chroma over the red-tinted
+plate: 1.4:1 to 3.1:1 in light and 3.6:1 to 5.6:1 in dark, at rest and
+hovered, on the page and a glass Card. The words now take an ink of their
+own through a private seam beside the quiet arm's. In light it is the
+page's ink, since the red drawn even 90% toward it read under 4.5:1 on a
+hovered plate over a card; in dark it is the quiet arm's engaged ink, 30%
+toward the page's ink. They read 4.7:1 and up in light (6.0:1 and up at
+rest) and 4.6:1 and up in dark, at rest and hovered, on the page, a card
+and a glass Dialog. The plate and its edge keep the red; the quiet, text
+and chromeless arms are unchanged.
+---
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index cc62f56..eb0e55e 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -11,11 +11,13 @@
+    secondary-destructive that were pixel-identical modulo one font-weight.
+ 
+    THE CHANNEL SEAMS, so the product above resolves without a matrix of compound
+-   selectors. Four carry a HUE and belong to `[data-tone]`: `--button-tone` (the
++   selectors. Five carry a HUE and belong to `[data-tone]`: `--button-tone` (the
+    command's hue at full strength, which the fills and the engaged ink read),
+    `--button-accent` (the link-shaped hue the text arm rests on), `--button-quiet-ink`
+-   (the receded hue the chromeless arms rest on) and the private `--_button-tone-ink`
+-   (the quiet arm's words while hovered, held or on; unset, they take `--button-tone`).
++   (the receded hue the chromeless arms rest on), the private `--_button-tone-ink`
++   (the quiet arm's words while hovered, held or on; unset, they take `--button-tone`)
++   and the private `--_button-plate-ink` (the glass arms' words over the tone's plate;
++   unset, they take `--button-tone`).
+    Two carry a ROLE and belong to `[data-emphasis]`: `--button-ink` (the label) and
+    `--button-edge` (the perimeter). Tone re-points the hues; emphasis picks which hue
+    each role reads; the cascade does the product, and no selector names two axes.
+@@ -42,7 +44,7 @@
+         --button-tone: var(--foreground);
+         --button-accent: var(--primary);
+         --button-quiet-ink: var(--muted-foreground);
+-        --button-ink: var(--button-tone);
++        --button-ink: var(--_button-plate-ink, var(--button-tone));
+         --button-edge: transparent;
+         /* The glass plate's hover step, read by the hover and by the reduced-motion
+            press below, which steps on from it. */
+@@ -212,9 +214,10 @@
+        destructive command carrying destructive chroma instead of cream.
+ 
+        The edge takes the perimeter rung at the tone's own hue, in place of the fourth
+-       boundary ink the HEAD form minted beside the capsule's rim; the label takes the
+-       full-chroma tone; and `--shadow-sm` is gone, because the capsule's rim and lift
+-       ARE the elevation channel and a second one beside it is a second owner. */
++       boundary ink the HEAD form minted beside the capsule's rim; the label takes an
++       ink set for the tone's plate (below); and `--shadow-sm` is gone, because the
++       capsule's rim and lift ARE the elevation channel and a second one beside it is a
++       second owner. */
+     .button[data-tone="destructive"] {
+         --button-tone: var(--destructive);
+         --button-accent: var(--destructive);
+@@ -225,6 +228,11 @@
+            red; drawn 30% toward the page's ink, the words read 4.8:1 and up over it on a
+            dark page or card. */
+         --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
++        /* The glass arms' words sit on the tone's own plate, which is the red mixed into
++           the veil, so the red at full chroma read as low as 4.4:1 there at rest on a
++           dark paper and 3.6:1 hovered. They take the quiet arm's engaged ink, which
++           reads 4.6:1 and up at rest and hovered on a dark page, card or Dialog. */
++        --_button-plate-ink: var(--_button-tone-ink);
+         --button-edge: color-mix(
+             in oklab,
+             var(--destructive) calc(var(--ink-perimeter) * 100%),
+@@ -242,11 +250,16 @@
+        arms' label. Drawn 30% toward the page's ink, they read 5.1:1 and up at rest on a
+        page or a card. The fill a hover, a press or the on state lays under them darkens
+        the ground, so there they step to 50%, which reads 4.9:1 and up on a light card
+-       held while on. */
++       held while on. The glass arms' words take the page's ink: their plate mixes the red
++       into the veil, which over a light card darkens it so far that the red, even drawn
++       90% toward the ink, read 4.45:1 on a hovered plate over a card on a warm paper.
++       The ink reads 4.7:1 and up there, and 6.0:1 and up at rest; the plate and its edge
++       carry the red. */
+     .button[data-tone="destructive"]:not(.dark *) {
+         --button-quiet-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
+         --button-accent: var(--button-quiet-ink);
+         --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 50%);
++        --_button-plate-ink: var(--foreground);
+     }
+ 
+     /* ── The chromeless pair — a SUBTRACTION, so it lands after what it subtracts ──
+diff --git a/tests/styles/contrast-computed.test.ts b/tests/styles/contrast-computed.test.ts
+index 0520575..bb0465e 100644
+--- a/tests/styles/contrast-computed.test.ts
++++ b/tests/styles/contrast-computed.test.ts
+@@ -1169,6 +1167,18 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+                 : "var(--muted-foreground)";
+         };
+ 
++        // A destructive glass Button's words sit on the tone's own plate, read by pixels:
++        // in light the page's ink, in dark the quiet arm's engaged ink, 30% toward it.
++        it("a destructive glass Button's words take the ink set for its plate", () => {
++            const css = stripComments(read("src/components/button/styles.css")).replace(/\s+/g, " ");
++            expect(css).toContain("--button-ink: var(--_button-plate-ink, var(--button-tone));");
++            const tone = css.match(/\.button\[data-tone="destructive"\] \{([^}]*)\}/)![1];
++            expect(tone).toContain("--_button-plate-ink: var(--_button-tone-ink);");
++            expect(tone).toContain("--_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);");
++            const light = css.match(/\.button\[data-tone="destructive"\]:not\(\.dark \*\) \{([^}]*)\}/)![1];
++            expect(light).toContain("--_button-plate-ink: var(--foreground);");
++        });
++
+         // A-1 · the inactive PILL label over its own quiet track, on --card.
+         for (const [arm, scope] of glassArms) {
+             it(`A-1 · the inactive pill label clears ${TEXT_FLOOR}:1 over the quiet track on --card [${arm}]`, () => {
+-- 
+2.50.0
+

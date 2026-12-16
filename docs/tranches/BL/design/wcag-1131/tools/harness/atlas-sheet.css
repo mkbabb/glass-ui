@@ -1,0 +1,293 @@
+/* atlas as it recolours glass, on its live line (u/o95-w-atlas, 567a772): color.css 279-399 (its
+   ground, card, ink and muted ink, light and dark) and elevation.css whole (its veil, blur and
+   chrome paper), unchanged. */
+:root {
+    /* THE color-scheme DECLARATION (I8 REVISE FIX-1) — the load-bearing seam that makes EVERY
+       platform `light-dark()` resolve correctly. CSS `light-dark()` keys off the COMPUTED
+       `color-scheme`, NOT the `.dark` CLASS — and color-scheme was declared NOWHERE (a src-wide
+       grep returned zero), so the UA default (`normal` ⇒ light) pinned every `light-dark()` to its
+       LIGHT branch even on the dark theme (the dark plate-grid resolving 0.5 not 0.35, --red-text
+       resolving #cc0000 not the AA-lifted hsl on dark stock). Declared HERE on the §D ground root
+       (light) + the .dark ground root (dark) — co-located with the warm grounds — so the espresso
+       theme computes `color-scheme: dark` and every `light-dark()` (the grid opacity/ink, --red-text,
+       --color-red-text) resolves its DARK branch platform-wide. The app paints its OWN --background,
+       so this introduces NO flash/regression on the flip; native scrollbars/form controls going
+       dark on the espresso stock is CORRECT (they were light-on-dark before). */
+    color-scheme: light;
+    --background: oklch(
+        0.97 0.016 64
+    ); /* #fdf3ea — warm neutral report PAPER (was #fff1e9, peach; HF-12) */
+    --card: oklch(
+        0.99 0.009 64
+    ); /* #fffbf6 — the brighter printed PLATE (was #fffaf6; HF-12) */
+    --foreground: oklch(
+        0.255 0.028 55
+    ); /* #2d1f16 — warm espresso-black INK (re-hued off cool 260) */
+    --muted-foreground: oklch(
+        0.5 0.024 55
+    ); /* #6f6056 — captions/labels (ctr 5.46 on --card) */
+    --engrave: oklch(
+        0.255 0.028 55 / 0.16
+    ); /* FD1 §1.1 — the engraved-frame hairline (warm 55°) */
+    /* §SILVER — THE STRUCTURE-METAL QUAD (H.W4.b · the F5 SILVER obligation, finally built).
+       Zero silver tokens lived at any root before this; the structure (hairlines/rules/rivets)
+       wore the bare --engrave ink. Silver is NOT a new ink rung — it is the refined METAL FINISH
+       the structural elements wear ON TOP of their existing ink: a subtle brushed-metal tint + a
+       specular catch-light edge, the engraved-instrument register the atlas already speaks in its
+       glass rims (--cp-glass-rim). NOT a loud chrome — a near-neutral steel at the perceptual
+       edge, low chroma, so it reads as "machined metal" without out-shouting the data (rung ④,
+       the margin). It is NEUTRAL STRUCTURE: hue ~250 at C 0.012 is the cool-steel whisper that
+       does NOT collide with any route tritone (USF red 28° · SCI green 155° · ECF teal 250° — the
+       silver chroma is an order below the accents, so it never reads as a fourth hue; it tints,
+       never competes). The QUAD: one BASE metal + three element bindings (hairline/rule/rivet)
+       the structural consumers color-mix INTO their --engrave ink (an ADDITIVE finish, never a
+       replacement — the structure still reads at its ink rung if a consumer ignores silver).
+
+         --silver-base       the brushed steel itself — a cool-neutral the bindings derive from.
+         --silver-hairline   the finish the engraved-frame HAIRLINE wears (ChartFrame bezel, the
+                             census/figure rules) — silver mixed faintly into the hairline ink.
+         --silver-rule       the finish the section RULE wears (AnimatedRule short/figure rule) —
+                             a touch more metal than the hairline (the rule is a wider cut).
+         --silver-rivet      the finish the RIVET wears (the ScrollTimeline rail stops, the dock
+                             rivets) — the most metal of the three (a rivet IS a fastener; it reads
+                             as struck metal, the brightest structural finish).
+         --silver-specular   the lit EDGE — the specular catch-light a metal surface throws at its
+                             top rim (the same ivory whisper --cp-glass-rim carries). A near-white
+                             low-alpha highlight a consumer lays on the lit edge of a rivet/rule. */
+    --silver-base: oklch(
+        0.78 0.012 250
+    ); /* the brushed cool-steel base (neutral, low-C) */
+    --silver-hairline: oklch(
+        0.78 0.012 250 / 0.22
+    ); /* the hairline finish — a faint metal tint over --engrave */
+    --silver-rule: oklch(
+        0.8 0.014 250 / 0.34
+    ); /* the section-rule finish — a touch brighter than the hairline */
+    --silver-rivet: oklch(
+        0.84 0.016 250 / 0.5
+    ); /* the rivet finish — struck metal, the brightest structural finish */
+    --silver-specular: oklch(
+        1 0 0 / 0.55
+    ); /* the specular catch-light edge (mirrors --cp-glass-rim's lit rim) */
+    /* The dimmed-basemap county wash (FD5 §3.1) — a faint WARM-PAPER tier just off --card
+       so counties separate from the plate. Single-sourced here (the phantom-token fix,
+       map-animation-dark §6.2): GeoPointLayer's color-mix fallback is now dead. */
+    --viz-basemap-dim: oklch(0.94 0.01 85 / 0.55);
+}
+
+.dark {
+    /* color-scheme: dark (I8 REVISE FIX-1) — the dark ground root declares the dark color-scheme so
+       every `light-dark()` resolves its DARK branch under the espresso theme (the grid 0.35, the
+       --red-text AA-lift). Mirrors the :root `color-scheme: light` on the §D light ground above. */
+    color-scheme: dark;
+    --background: oklch(
+        0.203 0.014 64
+    ); /* #1b1510 — warm graphite stock (was #1e150f, red-leaning; HF-12) */
+    --card: oklch(
+        0.251 0.016 64
+    ); /* #27201a — the plate on dark stock (was #2a2019; HF-12) */
+    --foreground: oklch(
+        0.92 0.014 80
+    ); /* #e9e4da — warm IVORY ink, hue 80 = shares the ground warmth */
+    --muted-foreground: oklch(
+        0.7 0.018 78
+    ); /* #a59d92 — dark-arm captions (ctr 6.70 on bg) */
+    /* The dark-stock hairline (warm ivory) — alpha LIFTED 0.14 → 0.22 so the engraved
+       coastline reads on the warm-graphite ground (the county strokes were a near-black
+       ~5.6% smear after the 0.4 stroke-opacity multiplier; map-animation-dark §6.1). The
+       GeoPointLayer base-shape drops its 0.4 stroke-opacity in lockstep — ONE token locus,
+       no per-component dark CSS. */
+    --engrave: oklch(0.92 0.014 80 / 0.22);
+    /* §SILVER.dark — THE DARK-STOCK STRUCTURE-METAL (H.W4.b). On the espresso ground the
+       cool-steel base flips to a brighter IVORY-metal whisper (the same inversion --cp-glass-rim
+       makes: a lit metal edge on dark stock is ivory, not slate). L is lifted to clear the
+       graphite ground; the hue stays near-neutral (250 cool whisper) so the finish reads as
+       "machined metal on dark stock," never a competing ivory ink. The alphas track the light
+       arm's hairline→rule→rivet escalation (the rivet still the brightest struck-metal finish).
+       The specular edge is the dark-stock ivory rim (mirrors --cp-glass-rim.dark). Authored once,
+       at the source — the consumers read ONE token name, theme-resolved by this cascade. */
+    --silver-base: oklch(0.74 0.012 250); /* the brushed metal base on dark stock */
+    --silver-hairline: oklch(
+        0.8 0.012 250 / 0.2
+    ); /* dark-arm hairline finish — ivory metal whisper over --engrave */
+    --silver-rule: oklch(0.84 0.014 250 / 0.3); /* dark-arm section-rule finish */
+    --silver-rivet: oklch(
+        0.88 0.016 250 / 0.46
+    ); /* dark-arm rivet finish — the brightest struck-metal edge */
+    --silver-specular: oklch(
+        0.92 0.01 70 / 0.16
+    ); /* dark-arm specular — the ivory lit rim (matches --cp-glass-rim.dark) */
+    /* The dimmed-basemap county wash on dark stock — a WARM-GRAPHITE tier at L 0.30, ABOVE
+       the L 0.205 ground, so the dimmed counties read as a distinct (recessive) tier, never
+       dark-on-dark. Hue 85 shares the warm ground + the ivory stroke (map-animation-dark §6.2). */
+    --viz-basemap-dim: oklch(0.3 0.012 85 / 0.5);
+}
+/* @mkbabb/atlas · design/tokens/elevation.css — the ELEVATION family, split byte-for-byte from
+   tokens.css at O-B2. Holds the §Z-LADDER paint order (--z-*) and the §HIERARCHY z-of-attention
+   weight ladder (--attn-*) — the two strata axes. */
+
+/* §Z-LADDER — the four-rung elevation order (S2 §1.4, CQ5-3.5), replacing the
+   uncoordinated z-index literals (the old z-20 rail / z-30 mobile nav / z-50 skip).
+   These nest WITHIN glass-ui's published stacking order: the library names the
+   bottom rung (--z-content = 10, flat content) and the teleported top
+   (--z-popover = 130); the chrome's own rungs (dock/panel/overlay/hovercard) seat
+   between them. --z-content is glass-ui's already (we do not redeclare it). */
+:root {
+    /* THE DOCK PAPER (P3-dock-38): the one plate the dock wears in every register: the desktop disc
+       and rail, the section pager beside the disc, and the phone bar. Opaque card ink and no
+       backdrop blur, so the disc reads as the pager's leading cap rather than a second material.
+       The rim is glass's own dock border (18% ink, about 1.4:1 over --card: P6-dock-3); it is drawn
+       here only on the surfaces glass does not border, the section pager plate and the figure
+       dock's options popover (U/FOLD A1/3). The rail wears glass's border alone. Every static
+       glass dock takes the paper as its veil ink (the rule after this block). */
+    --dock-paper: var(--card);
+    --dock-paper-rim: 0 0 0 1px var(--glass-border-dock);
+    --dock-paper-shadow: var(--dock-paper-rim), var(--shadow-dock-collapsed);
+    --z-dock: 40; /* the left dock — glass-dock surface, samples Aurora */
+    --z-panel: 45; /* the floating filter / explain panel — peer of dock */
+    --z-overlay: 50; /* transient overlays (the brush lens, the skip-link) */
+    --z-preview: 55;
+    /* the I5 SelectionPreview stage — above resting panels, BELOW the live
+                        hover card + modals (the §7/Hard-Gate-2 rung: a parked workbench card,
+                        not a cursor-chasing readout) */
+    --z-hovercard: 60; /* the body-teleported hover card — above the panels + the preview */
+}
+/* THE DOCK PAPER ON GLASS'S STATIC PLATE (O70 D70-1). Glass paints a static dock's plate as its veil
+   over --card (dock/styles/adaptive-legibility.css, since glass 10.1.5), and the veil is the dock's
+   --glass-veil-ink at the plate's rung. Inked with the paper, the veil is the paper: the rail and its
+   disc, the home pager, every figure dock and a dashboard's own docks paint --card, one step above
+   the page in both schemes. Before, each read as a grey well below the page (#e2ddd6 open and #eae5df
+   folded on the #fdf3ea page in light). The wells inside a dock (a segmented track, a trigger) keep
+   glass's own veil, which glass composes at :root (relay R70-2). */
+.glass-dock[data-backdrop-mode="static"] {
+    --glass-veil-ink: var(--dock-paper);
+}
+/* While a figure is enlarged (glass's fixed layer at --z-modal) the hover card rides one rung above
+   it, so hovering a mark inside the enlarged figure shows its card (U/B7 F-05). */
+:root:has([data-frame-fullscreen]) {
+    --z-hovercard: calc(var(--z-modal, 140) + 1);
+}
+
+/* §HIERARCHY — THE Z-OF-ATTENTION (the platform strata law + the --attn-* vocabulary).
+   d-hierarchy M1/M2 · C-AESTHETIC §0 spine row 7 / CO-7 · DESIGN §0.
+   A DIFFERENT axis from §Z-LADDER: --z-* orders PAINT (who's on top); --attn-* orders
+   ATTENTION (who's loudest). The §Z-LADDER answers stacking; this answers VISUAL WEIGHT —
+   the law every plate, mark, legend, and chrome surface is measured against, so a future
+   mark can never out-shout the figure it points at (the s6 inversion the audit caught).
+
+   THE Z-OF-ATTENTION (descending visual weight — the strata law):
+     ① THESIS FIGURE   the audacious count (43% · $8.92B · $721.91) — the plate's ARGUMENT.
+                       the single loudest mark on its fold. NOTHING out-weighs it.
+     ② DATA            the chart marks (bands, bars, dots, geo fills) — the evidence.
+                       loud, saturated, INSIDE the plate. the data does the talking.
+     ③ LEGEND / AXIS   the key + the ticks — consulted AFTER the figure, ADJACENT to the data.
+                       quiet, below the figure, beside the viz it explains. never top-rung.
+     ④ CHROME          the dock, the filter, the eyebrow, the section rule, the editorial MARK
+                       (ring/underline) — the MARGIN. recedes. a mark POINTS, never SHOUTS.
+     ⑤ ATMOSPHERE      aurora · grain · constellation · ghost numeral — FELT, never seen.
+                       every opacity at the perceptual floor. never wins a contrast fight.
+
+   THE INVERSION LAW: for any element E annotating a referent R, weight(E) < weight(R).
+     (a ring on a figure; a legend on its data; an eyebrow on its title.) The E0 ring-weight
+     gate (ring ≤ 0.15 × its figure's height) is this law's runtime enforcement.
+
+   A surface DECLARES its rung; the rung is a recession multiplier the surface applies to its
+   ink/alpha/contrast — so "one rung quieter than data" is a TOKEN, not a per-component alpha
+   guess (the IC-5 escape-hatch close). The editorial-mark/legend/eyebrow consumers read these
+   instead of a raw alpha literal; the radius-tier gate's sibling — no new raw mark/legend alpha
+   where an --attn-* token exists. Scalars are W-calibrated against the cream-law floor: a
+   surface at --attn-legend must still clear its legibility floor (recession multiplies ink
+   presence, never crosses below AA for text); --attn-atmosphere is PINNED to the §1 aurora
+   0.06 perceptual floor so the two systems agree. */
+:root {
+    /* ⓪ THE PAGE HERO — the dashboard cover figures (the page thesis). Equal in VALUE to
+       --attn-thesis (both full ink) but DISTINCT in NAME, so the no-double-thesis law is
+       gate-checkable: the page hero and a plate cluster may not BOTH bind the 1.00 rung on
+       one fold (DESIGN §13 / design-hierarchy §4 FIC-2). The two-tier law's top rung. */
+    --attn-hero: 1; /* ⓪ the page cover figures — the page thesis (DESIGN §13) */
+    --attn-thesis: 1; /* ① the audacious figure — full ink, the argument */
+    --attn-data: 0.92; /* ② chart marks — saturated, inside the plate */
+    /* ③½ THE PULL-ELEMENT — the between-plate interstitial figure (the page river). It
+       RECEDES one rung from a PLATE thesis figure even at the same type size (the
+       river-never-out-weighs-the-chapter law, DESIGN §13 / design-hierarchy §4 FIC-3): a
+       foreshadow is not the chapter. Sits between --attn-data and --attn-legend. */
+    --attn-pull: 0.8; /* ③½ the interstitial pull-figure — recedes from a PLATE thesis */
+    --attn-legend: 0.64; /* ③ key + axis — present, recessive, adjacent */
+    /* ④ is a NON-TEXT rung (N5 design consult · G-N9, 2026-07): muted TEXT tolerates ≤ ~7% alpha
+       recession before crossing the 4.5:1 AA floor (the covenant above), so no --attn-* below
+       ~0.93 may bind text ink — text at the margin wears the MUTED ink at FULL alpha (the mute
+       IS the recession). Live-audited: the ④-on-muted-text stacks read 1.94:1 (/usf light) and
+       2.41:1 (/sci dark) before the consumer fixes (DashboardHero relation · AxisNameLockup). */
+    --attn-chrome: 0.46; /* ④ dock/filter/eyebrow/editorial mark — the margin (non-text) */
+    /* U/B7 · PLAN §5.1 (scroll-free: no text below opacity 1): TEXT takes its rung as ink, not
+       opacity — `color: color-mix(in oklab, <ink> calc(var(--attn-*) * 100%), var(--background))`.
+       Marks, rules and glyphs keep the opacity form. */
+    /* ④½ THE VERSAL — the flank watermark rung (dial 1, RULED: the versal is RESTORED at
+       section/chapter openers ONLY, the quiet fallback everywhere else). It sits BETWEEN ④ and
+       ⑤ on purpose: OF-22 was right that a ~287px illuminated cap at reading ink is a SECOND
+       numeral competing with the eyebrow (④), and wrong that the only cure is the ⑤ perceptual
+       floor — at 0.06 the platform's one unforgettable signature was a ghost on every beat. At
+       0.16 an opener's cap reads as a felt watermark the eyebrow still out-weighs (the INVERSION
+       LAW holds: 0.16 < 0.46), and it is DECORATION, never text, so the ④ non-text clause covers
+       it. A non-opener keeps the ⑤ floor — that recession is what makes the opener legible. */
+    --attn-versal: 0.16; /* ④½ the section-opener flank watermark — decoration, never text */
+    --attn-atmosphere: 0.06; /* ⑤ aurora/grain — the perceptual floor (matches §GRAIN/§1) */
+
+    /* THE VERSAL INK — the ONE token `FigureInitial` binds its recession to, so the cap carries no
+       alpha of its own (the IC-5 escape-hatch close, applied to the signature glyph). The ROUTE
+       rung is written by the platform shell off its theme's `ATMOSPHERE_PRESETS[intensity].versalInk`
+       (quiet ⇒ ⑤ · data ⇒ ④½ · hero ⇒ ③); a BEAT that is not its section's opener re-points it to
+       the ⑤ floor. This `:root` value is the undeclared-route rung and MUST equal the table's
+       `data` row — `DEFAULT_INTENSITY` is `data`, and the versal-ladder spec asserts the two agree
+       against the shipped sheet. */
+    --versal-ink: var(--attn-versal);
+}
+
+/* §BLUR-REGISTER — the glass register atlas draws, kept on its own root until glass 12.0.0 (glass's
+   item 1 for atlas, GLASS-11.2-REPIN-NOTES.md §2; RC1-P6). These are the values the planted line
+   (u/sp-integ-glass 8b4d8f82b) drew and glass 11's library defaults do not: a short blur ladder with
+   the floating rung zeroed, a flat saturation, a firmer veil, and the dock's 18 % rim (about 1.4:1
+   over --card: P6-dock-3; glass's own dock edge is 8 %). A zeroed rung is `none`, since
+   `blur(0) saturate(1)` still makes a backdrop layer. Colours are relative colours, never a
+   `color-mix()`: glass mixes the rim tokens again (dock.css), and a mix of two mixed colours aborts
+   the page in Playwright's WebKit 26.5. The block is deleted at glass 12.0.0.
+   The overlay rung keeps glass's blur (REPAIR-1, CHECK-1 fault 2): its one reader here is glass's firm
+   plate, the narrow Select and dock menu D-6 ratified as glass's firm glass, a 0.25-level plate that
+   needs the rung's blur to hide the page. Every other surface on the rung stands on the paper below. */
+:root {
+    --glass-blur-wash-radius: 4px;
+    --glass-blur-quiet-radius: 6px;
+    --glass-blur-resting-radius: 8px;
+    --glass-blur-floating-radius: 0px;
+    --glass-blur-floating: none;
+    --glass-saturate: 1;
+    --glass-saturate-grasp: 1.1;
+    --control-surface-blur: none;
+    --liquid-fill-blur: none;
+    --glass-veil-base: 0.18;
+    --glass-border-dock: rgb(from var(--foreground) r g b / 18%);
+}
+/* §CHROME-PAPER — the other half of the planted register (REPAIR-1, CHECK-1 faults 1 and 2). The planted
+   line drew its chrome band, the floating and overlay rungs (lists, menus, popovers, tooltips, the hover
+   card, dialogs and sheets), as paper: `--card` under the rung's ink at `--glass-chrome-paper` 100 %,
+   with no frost. Glass 11 dropped the paper and buys the band's occlusion with a 20 to 22 px blur
+   instead, so the zeroed rung above left each surface the bare veil (0.22 to 0.26 ink, no blur), and the
+   page read through every list. The paper keeps production's chrome until glass lands its own paper
+   (PLAN-2026-11-18 D-67, which recommends it). Glass's firm plate is not paper: D-6 ratified it as
+   glass's firm glass. Deleted with the register. */
+:is(.glass-floating, .glass-overlay):not([data-plate="firm"]) {
+    background-color: var(--card);
+    backdrop-filter: none;
+}
+/* §DOCK-RIM — the rail's rim in both postures (glass's item 3 for atlas, RC1-P7). Glass 11 declares
+   neither end and mixes the two through the morph (dock.css), so each is the register's relative
+   colour; the paged disc keeps both transparent (Dock.css). Deleted with the register at 12.0.0. */
+:root {
+    --dock-plate-expanded-border: var(--glass-border-dock);
+    --dock-plate-collapsed-border: var(--glass-border-dock);
+}
+/* The dark veil stays one step above the light, as on the planted line (glass's own dark rule, read
+   before this block in the same layer, would otherwise lose to the root above). */
+.dark {
+    --glass-veil-base: 0.22;
+}

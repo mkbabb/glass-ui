@@ -1,0 +1,48 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Wed, 16 Dec 2026 05:30:00 -0500
+Subject: [PATCH] fix(data-table): the card labels and the header cells take the strong muted ink
+
+A DataTable card's field labels and the header cells read the muted ink,
+under 4.5:1 in the header on glass's own page and in the labels over a
+tinted page. The labels and the header row now read the strong muted
+rung, and DataTable hands its header cells the strong rung's colour
+utility, which replaces the cells' own muted one; a column's headerClass
+still wins. The header row is the desktop table's too, so desktop table
+headers darken slightly.
+---
+diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
+index eab1e9e..382728e 100644
+--- a/src/components/data-table/styles.css
++++ b/src/components/data-table/styles.css
+@@ -217,9 +217,13 @@
+         grid-template-columns: subgrid;
+     }
+ 
++    /* A card's field labels and the header row take the strong muted ink. The muted
++       ink read under 4.5:1 in the header row on glass's own page and in a card's labels
++       over a tinted page; the strong one holds 4.5:1 on both, light and dark. The header
++       cells carry their own colour utility, so DataTable hands them the strong one too. */
+     .data-table-card-label,
+     .data-table-header-row {
+-        color: var(--muted-foreground);
++        color: var(--muted-foreground-strong);
+     }
+ 
+     .data-table-actions,
+diff --git a/src/components/data-table/DataTable.vue b/src/components/data-table/DataTable.vue
+index d9b5662..d656ad1 100644
+--- a/src/components/data-table/DataTable.vue
++++ b/src/components/data-table/DataTable.vue
+@@ -513,7 +513,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                         <TableHead
+                             v-for="col in tableColumns"
+                             :key="col.key"
+-                            :class="col.headerClass"
++                            :class="['text-muted-foreground-strong', col.headerClass]"
+                             :style="foldStyle(col, 'head') ?? cellWidth(col)"
+                             :data-fold="foldSlot(col)"
+                             :data-align="col.align ?? 'left'"
+-- 
+2.50.0
+

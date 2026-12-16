@@ -1,0 +1,111 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Wed, 16 Dec 2026 05:30:00 -0500
+Subject: [PATCH] fix(tokens): darken the light error red so it reads at 4.5:1 on glass
+
+The light --destructive, hsl(0 72% 50%), read 3.6:1 as a field's error
+line on a resting glass card and 3.3:1 in a popover. It is now
+oklch(0.48 0.19 27.5), the same hue a step darker, in both declaring
+files: 4.6:1 or more on the page, the card and the popover, on glass's
+paper and on a warm cream one. The cream label on the destructive
+Badge's red fill goes from 4.7:1 to 6.9:1. The dark arm is unchanged.
+DESIGN.md's token table, a dark-arm comment and a visual test's message
+that quoted the old red follow.
+---
+diff --git a/src/styles/tokens/color-radius.css b/src/styles/tokens/color-radius.css
+index 356edda..1ec9165 100644
+--- a/src/styles/tokens/color-radius.css
++++ b/src/styles/tokens/color-radius.css
+@@ -164,7 +164,13 @@
+ 
+     --primary: hsl(24 10% 10%);
+     --primary-foreground: var(--neutral-0);
+-    --destructive: hsl(0 72% 50%);
++    /* The error red is text as well as a plate: a field's error line and a quiet
++       destructive Button's words. A glass card darkens the page under it, and at
++       `hsl(0 72% 50%)` the error line read 3.6:1 on the resting card and under 4.5:1
++       on a warm cream page. A step darker at the same hue holds 4.5:1 on the page, the
++       card and the popover, and the cream label on the plate gains. Lockstep with
++       light-dark.css. */
++    --destructive: oklch(0.48 0.19 27.5);
+     --destructive-foreground: var(--neutral-0);
+     /* The house focus-accent register, off the shadcn
+        `--ring` token (clean break, no alias — the de-shadcn break). Every
+@@ -376,8 +382,8 @@
+          info     dark ink 4.82  ·  white ink 3.49   ← the tranche's thinnest pair
+        So all three take dark ink and NO HUE MOVES: the plates are the library's
+        identity ~~and a contrast defect is not a licence to retune them~~. Destructive
+-       keeps white ink because red is the one dark-ceiling hue here — white ink 4.70
+-       beats dark ink 3.58 at `hsl(0 72% 50%)`. Every figure re-derivable by
++       keeps white ink because red is the one dark-ceiling hue here — white ink 6.95
++       beats dark ink 2.42 at `oklch(0.48 0.19 27.5)`. Every figure re-derivable by
+        `tests/styles/contrast-computed.test.ts`, which reads THESE bytes.
+        [2026-09-22 · register-wave N-2: the hue still does not move; L does. A labelled
+        StatusDot is painted wholly in its tone, so the tone owes WCAG 1.4.11's 3:1
+diff --git a/src/styles/tokens/light-dark.css b/src/styles/tokens/light-dark.css
+index 05d1b83..4ace01e 100644
+--- a/src/styles/tokens/light-dark.css
++++ b/src/styles/tokens/light-dark.css
+@@ -169,12 +169,12 @@
+            `--card`/`--popover`, **6.88:1** as ink over the page, **6.08:1** as a plate
+            under the warm ink. The ink flips off-white → warm with the other three
+            tones (ink polarity is derived from the plate, never chosen). The light arm
+-           is UNCHANGED: cream ink 4.70:1 on the plate (the ink is `--neutral-0`, not
+-           pure white — that pair would read 4.89), and as ink it reads 4.70 over the
+-           page / 4.53 over `--card` [2026-08-05: the old cell quoted 4.70 as the CARD
+-           figure; 4.70 is the PAGE figure and 4.53 is the card one — both stated now].
+-           Lockstep with the `.dark` fallback floor below (§2c). */
+-        --destructive:             light-dark(hsl(0 72% 50%), oklch(0.702 0.184 27.5));
++           is a step darker than `hsl(0 72% 50%)` [2026-12-16], which read under 4.5:1
++           as an error line on a resting glass card. Cream ink reads 6.95:1 on the plate
++           (the ink is `--neutral-0`, not pure white — that pair would read 7.22), and
++           as ink it reads 6.95 over the page / 6.69 over `--card`. Lockstep with the
++           `.dark` fallback floor below (§2c) and with color-radius.css. */
++        --destructive:             light-dark(oklch(0.48 0.19 27.5), oklch(0.702 0.184 27.5));
+         --destructive-foreground:  light-dark(var(--neutral-0), hsl(24 10% 10%));
+         /* The light-dark() arm of the house focus-accent
+            register (off the shadcn `--ring`; both halves byte-identical). */
+diff --git a/src/styles/tokens/dark-arm.css b/src/styles/tokens/dark-arm.css
+index d37ff90..056ae08 100644
+--- a/src/styles/tokens/dark-arm.css
++++ b/src/styles/tokens/dark-arm.css
+@@ -135,8 +135,8 @@
+        and the false figure sat in the record on both arms for the whole interval.
+        No other tone carries two jobs, which is why this is the only tone that MOVES
+        while the other three are cured by ink polarity alone. Measured at
+-       `oklch(0.702 0.184 27.5)` — the light arm's own hue (`hsl(0 72% 50%)` is
+-       oklch h 27.5), at the chroma the dark success rung already speaks:
++       `oklch(0.702 0.184 27.5)` — the light arm's own hue (oklch h 27.5), at the
++       chroma the dark success rung already speaks:
+          as ink over --card / --popover  4.85   (floor 4.5, was 3.67)
+          as ink over the page            6.88
+          as a plate under the warm ink   6.08   (floor 4.5, was 3.07 under off-white)
+diff --git a/DESIGN.md b/DESIGN.md
+index 7fefd27..427586a 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -1792,7 +1792,7 @@ carries the shipped values now.]
+ --muted:               var(--neutral-1)               (same)
+ --muted-foreground:    var(--neutral-5)               (same)
+                        = hsl(30 22% 40%)              = hsl(34 14% 62%)
+---destructive:         hsl(0 72% 50%)                 oklch(0.702 0.184 27.5)
++--destructive:         oklch(0.48 0.19 27.5)          oklch(0.702 0.184 27.5)
+ --border, --input:     var(--neutral-4)               (same)
+ --focus-ring-color:    hsl(24 10% 10%)                hsl(48 10% 70%)
+ ```
+diff --git a/tests-visual/dark-semantic-contrast.spec.ts b/tests-visual/dark-semantic-contrast.spec.ts
+index 4594403..cda5ad5 100644
+--- a/tests-visual/dark-semantic-contrast.spec.ts
++++ b/tests-visual/dark-semantic-contrast.spec.ts
+@@ -257,7 +257,7 @@ test.describe("dark-semantic-contrast (π lane — the dark --destructive ink re
+                 const lRatio = contrastRatio([lInk[0], lInk[1], lInk[2]], lBg);
+                 expect(
+                     lRatio,
+-                    `the LIGHT destructive Alert title regressed to ${lRatio.toFixed(2)}:1 — the light arm must stay UNCHANGED (≥${INK_FLOOR}, ~4.70 at HEAD)`,
++                    `the LIGHT destructive Alert title reads ${lRatio.toFixed(2)}:1 — under the ${INK_FLOOR}:1 ink floor`,
+                 ).toBeGreaterThanOrEqual(INK_FLOOR);
+             }
+         });
+-- 
+2.50.0
+

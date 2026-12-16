@@ -1,0 +1,224 @@
+2026-12-16 01:09:11 state: v11.3.0
+2026-12-16 01:09:12 built dist-base (), 784K
+2026-12-16 01:09:12 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/logs/cure.wip.patch
+2026-12-16 01:09:13 built dist-cure (cure.wip.patch ), 784K
+2026-12-16 01:09:22 cells base.all.chromium start
+2026-12-16 01:10:24 cells base.all.chromium done: 15 alive, 0 crash, 0 error
+2026-12-16 01:10:25 cells cure.all.chromium start
+2026-12-16 01:11:26 cells cure.all.chromium done: 15 alive, 0 crash, 0 error
+2026-12-16 01:15:23 state: v11.3.0
+2026-12-16 01:15:24 built dist-base (), 804K
+2026-12-16 01:15:29 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/logs/cure.wip.patch
+2026-12-16 01:15:34 built dist-cure (cure.wip.patch ), 804K
+2026-12-16 01:15:34 cells base.all.chromium start
+2026-12-16 01:16:04 cells base.all.chromium done: 10 alive, 0 crash, 15 error
+2026-12-16 01:16:05 cells cure.all.chromium start
+2026-12-16 01:16:35 cells cure.all.chromium done: 10 alive, 0 crash, 15 error
+2026-12-16 01:17:07 REFUSED by the guard: disk low (free 39G, under 40G; clears above 60G). The Chromium re-run of base and cure (popover settle) did not start; stopped, not retried in a loop.
+2026-12-16 01:26:18 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/logs/tests-only.patch
+2026-12-16 01:26:27 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/logs/cure.wip.patch
+2026-12-16 01:26:36 state: v11.3.0
+2026-12-16 01:26:37 built dist-base (), 824K
+2026-12-16 01:26:37 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/logs/cure.wip.patch
+2026-12-16 01:26:40 built dist-cure (cure.wip.patch ), 824K
+2026-12-16 01:26:44 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/logs/cure.wip.patch
+2026-12-16 01:26:46 built dist-mix (01-dock-edge-mix-warning.patch cure.wip.patch ), 824K
+2026-12-16 01:27:20 cells base.all.chromium start
+2026-12-16 01:28:49 cells base.all.chromium done: 32 alive, 0 crash, 15 error
+2026-12-16 01:28:49 cells cure.all.chromium start
+2026-12-16 01:30:18 cells cure.all.chromium done: 32 alive, 0 crash, 15 error
+2026-12-16 01:30:46 cells cure.all.chromium start
+2026-12-16 01:33:52 cells cure.all.chromium done: 47 alive, 0 crash, 0 error
+2026-12-16 01:34:02 cells base.all.chromium start
+2026-12-16 01:34:46 the base Chromium re-run (01:34) was started detached from its shell and the guard stopped it when the shell exited (KILLED: caller died); no server left on 4611; re-run in the foreground
+2026-12-16 01:34:54 cells base.all.chromium start
+2026-12-16 01:38:20 cells base.all.chromium done: 47 alive, 0 crash, 0 error
+2026-12-16 01:38:22 cells cure.all.chromium start
+2026-12-16 01:41:43 cells cure.all.chromium done: 47 alive, 0 crash, 0 error
+2026-12-16 01:53:46 the queued WebKit base run (waiting since 01:42 on the WebKit lock, held by another session's run) was stopped before it started, to queue base, cure and mix as one run on the final bytes
+2026-12-16 01:59:04 a re-cut of the cure patch came out empty (a zsh list not split) and the next build stopped at the state step, before any change to the tree; re-cut from the tree, which held every edit
+2026-12-16 02:00:22 the mix-crash lane re-cut its patch at 01:34 (4,397 B, sha256 89a827fa…, docs only: CHANGELOG.md and the dock README); the old one (10,605 B, 66b30a80…) could not be reversed by file, so its five files were reset to v11.3.0 in this tree by git -C on the tree; the tree is v11.3.0 again
+2026-12-16 02:00:28 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/logs/cure.wip.patch
+2026-12-16 02:00:29 built dist-cure (cure.wip.patch ), 824K
+2026-12-16 02:00:29 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/logs/mix-crash.0134.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/logs/cure.wip.patch
+2026-12-16 02:00:30 built dist-mix (mix-crash.0134.patch cure.wip.patch ), 824K
+2026-12-16 02:00:41 cells cure.all.chromium start
+2026-12-16 02:04:00 cells cure.all.chromium done: 47 alive, 0 crash, 0 error
+2026-12-16 02:04:00 cells mix.mix.chromium start
+2026-12-16 02:04:05 cells mix.mix.chromium done: 4 alive, 0 crash, 0 error
+2026-12-16 02:04:13 WebKit run queued on the exclusive lock: base all, cure all, mix mix
+2026-12-16 02:05:12 state: v11.3.0
+2026-12-16 02:05:12 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/1-pill-edge.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/2-table-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/3-placeholder.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/4-error-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/5-unit-rows.patch
+2026-12-16 02:05:12 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch
+2026-12-16 02:05:29 state: v11.3.0
+2026-12-16 02:05:29 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/1-pill-edge.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/2-table-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/3-placeholder.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/4-error-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/5-unit-rows.patch
+2026-12-16 02:05:30 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch
+2026-12-16 02:05:30 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 02:10:25 state: v11.3.0
+2026-12-16 02:10:25 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/1-pill-edge.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/2-table-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/3-placeholder.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/4-error-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/6-unit-rows.patch
+2026-12-16 02:10:26 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/1-pill-edge.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/2-table-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/3-placeholder.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/4-error-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/5-dialog-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/6-unit-rows.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/7-unit-dialog-red.patch
+2026-12-16 02:10:26 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch
+2026-12-16 02:10:26 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 02:12:16 built dist-cure2 (cure.patch ), 824K
+2026-12-16 02:12:22 a 2 s rebuild (dist-cure2, to show the comment-only edit leaves the build byte-identical) ran outside the guard by mistake; it was identical and is deleted
+2026-12-16 02:15:05 the Command field's placeholder moves from --on-glass-muted to --muted-foreground-strong: its fill is translucent, and in a light glass Dialog the on-glass ink would lose the Dialog's seated muted ink; the harness gains a Command field in the overlay cells; base, cure and mix rebuilt
+2026-12-16 02:19:30 state: v11.3.0
+2026-12-16 02:19:31 built dist-base (), 824K
+2026-12-16 02:19:31 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 02:19:32 built dist-cure (cure.patch ), 824K
+2026-12-16 02:19:32 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/logs/mix-crash.0134.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 02:19:33 built dist-mix (mix-crash.0134.patch cure.patch ), 824K
+2026-12-16 02:19:55 the queued WebKit run (waiting on the lock since 02:04) stopped before it started, so the Chromium re-run on the new builds does not overlap it; WebKit re-queued after
+2026-12-16 02:19:58 cells base.all.chromium start
+2026-12-16 02:23:33 cells base.all.chromium done: 47 alive, 0 crash, 0 error
+2026-12-16 02:23:33 cells cure.all.chromium start
+2026-12-16 02:27:05 cells cure.all.chromium done: 47 alive, 0 crash, 0 error
+2026-12-16 02:27:05 cells mix.mix.chromium start
+2026-12-16 02:27:10 cells mix.mix.chromium done: 4 alive, 0 crash, 0 error
+2026-12-16 02:27:20 WebKit run re-queued on the exclusive lock: base all, cure all, mix mix
+2026-12-16 02:29:24 state: v11.3.0
+2026-12-16 02:29:25 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/6-unit-rows.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/7-unit-dialog-red.patch
+2026-12-16 02:29:26 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/1-pill-edge.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/2-table-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/3-placeholder.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/4-error-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/6-unit-rows.patch
+2026-12-16 02:29:26 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/1-pill-edge.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/2-table-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/3-placeholder.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/4-error-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/5-dialog-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/6-unit-rows.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/7-unit-dialog-red.patch
+2026-12-16 02:29:26 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch
+2026-12-16 02:29:27 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 02:30:08 state: v11.3.0
+2026-12-16 02:30:16 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 02:32:43 cells base.all.webkit start
+2026-12-16 02:36:21 cells base.all.webkit done: 47 alive, 0 crash, 0 error
+2026-12-16 02:36:21 cells cure.all.webkit start
+2026-12-16 02:39:58 cells cure.all.webkit done: 47 alive, 0 crash, 0 error
+2026-12-16 02:39:58 cells mix.mix.webkit start
+2026-12-16 02:40:03 cells mix.mix.webkit done: 4 alive, 0 crash, 0 error
+2026-12-16 02:41:48 removal of dist-base, dist-cure, dist-mix refused by the permission check; they remain (ROOT.md)
+2026-12-16 02:41:52 state: v11.3.0
+2026-12-16 02:41:52 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/6-unit-rows.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/7-unit-dialog-red.patch
+2026-12-16 02:41:53 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/1-pill-edge.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/2-table-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/3-placeholder.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/4-error-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/6-unit-rows.patch
+2026-12-16 02:41:54 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/1-pill-edge.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/2-table-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/3-placeholder.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/4-error-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/5-dialog-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/6-unit-rows.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/7-unit-dialog-red.patch
+2026-12-16 02:41:54 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch
+2026-12-16 02:41:54 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+
+2026-12-16 03:57:59 ROUND 2 (build seat, claude-opus-5-5): the critic's B1 to B5; the tree stands at v11.3.0 + cure.patch; the harness gains page=sweep, a pill in a Card and in the overlays, and the destructive Button in each emphasis
+2026-12-16 04:02:30 built dist-cure (cure.patch ), 828K
+2026-12-16 04:02:37 sweep cure.webkit start
+2026-12-16 04:02:39 sweep cure.chromium start
+2026-12-16 04:08:12 sweep cure.chromium done: 30 alive, 0 crash, 0 error
+2026-12-16 04:08:19 sweep cure.webkit done: 30 alive, 0 crash, 0 error
+2026-12-16 04:15:42 built dist-cure (cure.patch ), 828K
+2026-12-16 04:15:51 sweep cure.chromium.s2 start
+2026-12-16 04:19:31 sweep cure.chromium.s2 done: 18 alive, 0 crash, 0 error
+2026-12-16 04:19:51 sweep cure.webkit.s2 start
+2026-12-16 04:23:31 unit: contrast-computed, token-graph, button and data-table files on the round-2 cure
+2026-12-16 04:23:33 sweep cure.webkit.s2 done: 18 alive, 0 crash, 0 error
+2026-12-16 04:24:45 round 1's cure.patch kept as logs/r1-cure.patch; the tree's diff over v11.3.0 is round 2's working cure (logs/cure2.wip.patch), copied to cure.patch; the state file names it
+2026-12-16 04:24:50 mix-crash row read: 2026-12-16 03:18:52, 4411 B, sha256 c99cdaeb67624364, copied to logs/mix-crash.0318.patch
+2026-12-16 04:31:35 state: v11.3.0
+2026-12-16 04:31:36 built dist-base (), 828K
+2026-12-16 04:31:36 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 04:31:37 built dist-mix (01-dock-edge-mix-warning.patch cure.patch ), 828K
+2026-12-16 04:31:37 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 04:31:37 built dist-cure (cure.patch ), 828K
+2026-12-16 04:31:52 witness run queued: WebKit (exclusive) base all, cure all, mix mix
+2026-12-16 04:31:55 cells base.all.chromium start
+2026-12-16 04:32:13 cells base.all.webkit start
+2026-12-16 04:37:55 cells base.all.chromium done: 47 alive, 0 crash, 0 error
+2026-12-16 04:37:56 cells cure.all.chromium start
+2026-12-16 04:38:14 cells base.all.webkit done: 47 alive, 0 crash, 0 error
+2026-12-16 04:38:14 cells cure.all.webkit start
+2026-12-16 04:42:06 note: the Chromium and WebKit witness runs, queued together, overlap from 04:32 (WebKit took its lock at once); two browser runs at a time for this seat, about 12 minutes; later runs go one at a time
+2026-12-16 04:43:37 both witness runs stopped by this seat (cure all mid-run in each engine): the Card cell's slot dropped its error line (the button row became a second child argument); the harness is fixed and every state is rebuilt and read again, one engine at a time
+2026-12-16 05:00:01 state: v11.3.0
+2026-12-16 05:00:02 built dist-base (), 828K
+2026-12-16 05:00:02 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 05:00:03 built dist-mix (01-dock-edge-mix-warning.patch cure.patch ), 828K
+2026-12-16 05:00:03 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 05:00:04 built dist-cure (cure.patch ), 828K
+dist-mix == dist-cure
+2026-12-16 05:00:23 witness r2: Chromium chain queued
+2026-12-16 05:00:24 cells base.all.chromium start
+2026-12-16 05:00:28 typecheck: vue-tsc src and test on the round-2 cure (light)
+2026-12-16 05:06:29 cells base.all.chromium done: 47 alive, 0 crash, 0 error
+2026-12-16 05:06:29 cells cure.all.chromium start
+2026-12-16 05:12:37 cells cure.all.chromium done: 47 alive, 0 crash, 0 error
+2026-12-16 05:12:37 cells mix.mix.chromium start
+2026-12-16 05:12:54 cells mix.mix.chromium done: 8 alive, 0 crash, 0 error
+2026-12-16 05:12:57 witness r2: Chromium chain ended; WebKit chain queued on the exclusive lock
+2026-12-16 05:16:01 cells base.all.webkit start
+2026-12-16 05:22:12 cells base.all.webkit done: 47 alive, 0 crash, 0 error
+2026-12-16 05:22:12 cells cure.all.webkit start
+2026-12-16 05:28:22 cells cure.all.webkit done: 47 alive, 0 crash, 0 error
+2026-12-16 05:28:22 cells mix.mix.webkit start
+2026-12-16 05:28:40 cells mix.mix.webkit done: 8 alive, 0 crash, 0 error
+2026-12-16 05:28:44 witness r2: WebKit chain ended (R2-WITNESS-END)
+2026-12-16 05:28:47 packs: library build and npm pack on v11.3.0, then on the cure (heavy)
+2026-12-16 05:28:47 state: v11.3.0
+2026-12-16 05:28:54 packed base: base unpacked 3350697 files 954 css 559060 ratchet 3350697
+2026-12-16 05:28:54 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 05:28:59 packed cure: cure unpacked 3351397 files 954 css 559726 ratchet 3350697
+2026-12-16 05:30:11 ratchet: .bundle-ratchet 3350697 -> 3351397 (+700 B) in the tree; comment figures restated to the readings; rows 1-9 and cure.patch cut
+2026-12-16 05:33:50 state: v11.3.0
+2026-12-16 05:33:50 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/6-unit-rows.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/7-unit-dialog-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/logs/unit-button.diff
+2026-12-16 05:33:51 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/1-pill-edge.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/2-table-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/3-placeholder.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/4-error-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/6-unit-rows.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/8-button-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/9-ratchet.patch
+2026-12-16 05:33:52 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/1-pill-edge.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/2-table-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/3-placeholder.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/4-error-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/5-dialog-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/6-unit-rows.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/7-unit-dialog-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/8-button-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/9-ratchet.patch
+2026-12-16 05:33:52 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch
+2026-12-16 05:33:53 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 05:34:21 suite cure2 start (cure.patch )
+2026-12-16 05:36:09 suite cure2 done:  Test Files 8 failed | 380 passed (388); Tests 30 failed | 3299 passed | 5 expected fail (3334);
+2026-12-16 05:36:09 state: v11.3.0
+2026-12-16 05:36:09 suite base2 start ()
+2026-12-16 05:37:51 suite base2 done:  Test Files 8 failed | 380 passed (388); Tests 30 failed | 3293 passed | 5 expected fail (3328);
+2026-12-16 05:37:51 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 05:38:24 the permission check refused rm -r on trees/t/dist (the library build, 5.4 MB, its pack read); not retried; it and dist-base, dist-cure and dist-mix remain (ROOT.md)
+2026-12-16 05:38:24 suites: cure 3299 pass, 30 fail, 5 expected fail (3334); v11.3.0 3293 pass, 30 fail, 5 expected fail (3328); the same 30 tests and 2 files fail on both, every one on the tree's missing docs/ or dist-demo
+2026-12-16 05:39:44 ratchet: glass's verifier (ratchetEvidence over unpackedContentBytes of a real npm pack of the cure) reads 3351397 = .bundle-ratchet, equal; the 1.2 MB tarball, in the session scratchpad, deleted and logged in DELETED.tsv
+2026-12-16 05:41:49 round 2 done: rows 1-9 and cure.patch (14 files, +181 -39, 27,593 B, sha256 9bb9dabe); LANDING, CHANGELOG-11.3.1, SITES and ROOT rewritten and linted; the tree stands at v11.3.0 + cure.patch; no server or browser left
+2026-12-16 06:39:47 round 3 (build seat, claude-opus-5-5): apply checks queued (heavy); mix-crash row unchanged since 03:18:52
+2026-12-16 06:39:47 state: v11.3.0
+2026-12-16 06:39:48 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/6-unit-rows.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/7-unit-dialog-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/logs/unit-button.diff
+2026-12-16 06:39:49 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/1-pill-edge.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/2-table-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/3-placeholder.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/4-error-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/6-unit-rows.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/8-button-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/9-ratchet.patch
+2026-12-16 06:39:50 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/1-pill-edge.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/2-table-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/3-placeholder.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/4-error-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/5-dialog-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/6-unit-rows.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/7-unit-dialog-red.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/8-button-ink.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/rows/9-ratchet.patch
+2026-12-16 06:39:50 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch
+2026-12-16 06:39:51 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 06:39:57 witness r3: builds queued (heavy)
+2026-12-16 06:39:57 state: v11.3.0
+2026-12-16 06:39:58 built dist-base (), 840K
+2026-12-16 06:39:58 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 06:39:59 built dist-mix (01-dock-edge-mix-warning.patch cure.patch ), 840K
+2026-12-16 06:39:59 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 06:40:00 built dist-cure (cure.patch ), 840K
+2026-12-16 06:40:04 witness r3: builds ended; dist-mix and dist-cure: identical, file by file; Chromium chain queued
+2026-12-16 06:40:04 cells base.wedding.chromium start
+2026-12-16 06:40:33 cells base.wedding.chromium done: 12 alive, 0 crash, 0 error
+2026-12-16 06:40:33 cells cure.wedding.chromium start
+2026-12-16 06:41:02 cells cure.wedding.chromium done: 12 alive, 0 crash, 0 error
+2026-12-16 06:41:02 cells mix.wedding.chromium start
+2026-12-16 06:41:31 cells mix.wedding.chromium done: 12 alive, 0 crash, 0 error
+2026-12-16 06:41:35 witness r3: Chromium chain ended; WebKit chain queued on the exclusive lock
+2026-12-16 06:49:53 cells base.wedding.webkit start
+2026-12-16 06:50:22 cells base.wedding.webkit done: 12 alive, 0 crash, 0 error
+2026-12-16 06:50:23 cells cure.wedding.webkit start
+2026-12-16 06:50:51 cells cure.wedding.webkit done: 12 alive, 0 crash, 0 error
+2026-12-16 06:50:52 cells mix.wedding.webkit start
+2026-12-16 06:51:21 cells mix.wedding.webkit done: 12 alive, 0 crash, 0 error
+2026-12-16 06:51:26 witness r3: WebKit chain ended (R3-WITNESS-END)
+2026-12-16 06:51:36 witness r3 atlas: builds queued (heavy)
+2026-12-16 06:54:38 state: v11.3.0
+2026-12-16 06:54:39 built dist-base (), 860K
+2026-12-16 06:54:39 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 06:54:40 built dist-mix (01-dock-edge-mix-warning.patch cure.patch ), 860K
+2026-12-16 06:54:40 state: v11.3.0 + /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+2026-12-16 06:54:41 built dist-cure (cure.patch ), 860K
+2026-12-16 06:54:44 witness r3 atlas: builds ended; dist-mix and dist-cure: identical, file by file; Chromium chain queued
+2026-12-16 06:54:45 cells base.atlas.chromium start
+2026-12-16 06:56:17 cells base.atlas.chromium done: 10 alive, 0 crash, 0 error
+2026-12-16 06:56:18 cells cure.atlas.chromium start
+2026-12-16 06:57:50 cells cure.atlas.chromium done: 10 alive, 0 crash, 0 error
+2026-12-16 06:57:55 witness r3 atlas: Chromium chain ended; WebKit chain queued on the exclusive lock
+2026-12-16 07:03:59 cells base.atlas.webkit start
+2026-12-16 07:05:34 cells base.atlas.webkit done: 10 alive, 0 crash, 0 error
+2026-12-16 07:05:34 cells cure.atlas.webkit start
+2026-12-16 07:07:09 cells cure.atlas.webkit done: 10 alive, 0 crash, 0 error
+2026-12-16 07:07:14 witness r3 atlas: WebKit chain ended (R3A-WITNESS-END)
+2026-12-16 07:10:08 round 3: rm -r of trees/t/dist-base, dist-mix and dist-cure (860 KB each, readings taken) refused by the permission check; not retried, nothing logged in DELETED.tsv
+2026-12-16 07:10:15 round 3 note: two guarded --light syntax checks of the harness at about 06:46 did not start (no top-level esbuild in the tree's node_modules); the harness was read by eye and built at 06:54
+2026-12-16 07:10:47 round 3 done: the critic's B1 cured at its root (sites drawn with their own sheets: the wedding admin and atlas); SITES (wedding and atlas paragraphs, the Dialog and Button bullets), LANDING (round 3 section, finding 1, finding 7, tables, record), CHANGELOG (dark words 4.5:1, the veil clause) and ROOT rewritten and linted; rows and cure.patch unchanged (9bb9dabe); the tree stands at v11.3.0 + cure.patch; no server or browser of this lane left

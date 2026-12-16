@@ -1,0 +1,2605 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/trees/t
+
+ ❯ tests/styles/contrast-computed.test.ts (110 tests | 13 failed) 66ms
+       × "white ink 6.95" (color-radius.css, light) 6ms
+       × "beats dark ink 2.42" (color-radius.css, light) 1ms
+       × "cream ink 6.95:1 on the plate" (light-dark.css, light) 2ms
+       × "that pair would read 7.22" (light-dark.css, light) 1ms
+       × "it reads 6.95 over the page" (light-dark.css, light) 2ms
+       × "6.69 over `--card`" (light-dark.css, light) 3ms
+       × G-1 · the pill's edge is the perimeter rung of --foreground, one mix deep 1ms
+       × G-1 · the selected pill's edge stands at 3:1 against the quiet track on --card [light] 1ms
+       × G-1 · the selected pill's edge stands at 3:1 against the quiet track on --card [dark] 1ms
+       × G-2 · the card label and the header row read the strong muted rung 1ms
+       × G-3 · the field and the Command field placeholders read --on-glass-muted 1ms
+       × G-6 · --destructive clears 4.5:1 as ink on the resting plate over the page [light] 0ms
+       × G-6 · the seated red is no lighter than the seated muted ink 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/contrast-computed.test.ts > G-CONTRAST-COMPUTED — authored token pairs clear their floors, by computation > §5 every contrast figure a token comment claims is TRUE of the bytes > "white ink 6.95" (color-radius.css, light)
+AssertionError: the claim string is still in src/styles/tokens/color-radius.css: expected '/* tokens/color-radius.css\n   §4 rad…' to contain 'white ink 6.95'
+
+- Expected
++ Received
+
+- white ink 6.95
++ /* tokens/color-radius.css
++    §4 radius reference · §5 warm-cream/muted-black palette · §5c constellation · §6 section palette · §6b viz basis.
++    A partial of the tokens.css cascade; @import-ed by tokens.css in
++    cascade order. Same :root cascade context as its siblings. */
++ :root {
++     /* §4  BORDER RADIUS — authored ONCE in theme.css's leading plain @theme
++        block. A plain @theme mints each `--radius-*` as a global
++        :root var, so the `var(--radius-card)` recipe reads across this file
++        resolve from that source. No §4 twin is declared here — a twin would double
++        the override surface (the @theme-inline anti-pattern). Retune the
++        scale at theme.css. */
++
++     /* ═══════════════════════════════════════════════
++        §5  COLOR PALETTE — Warm cream / muted black
++
++        Neutral scale: perceptually-uniform L* steps at hue 48 (warm paper).
++        Each pair visibly distinct at 20px viewing distance.
++            0 → 1  : 3 L   (page → soft field)
++            1 → 2  : 5 L   (soft field → chip / tab-inactive)
++            2 → 3  : 8 L   (chip → hover / highlight)
++            3 → 4  : 12 L  (highlight → subtle border)
++            4 → 5  : 25 L  (border → muted text, contrast jump)
++            5 → 6  : 10 L  (muted text → strong-muted text, secondary register)
++
++        Semantic aliases re-point into the scale — no back-compat shims.
++
++        THE WARM-CHROMA FLOOR ("No gray."). The ladder was
++        SPECIFIED warm (hue 48) but RESOLVED achromatic — at 6-10% sat across
++        L40-95 the painted OKLab chroma landed C 0.0055-0.0155 (below the ~0.020
++        perceptual gray floor) AND at hsl-48 the OKLab hue mapped to ~95° (a
++        yellow-green), NOT the warm-amber the --foreground ink carries (hsl-24 →
++        OKLab H≈56°). The fix is CHROMA-ONLY at constant L: warm the hue toward
++        the foreground register (hsl 28-34 → OKLab H 62-72°, warm MATERIAL not a
++        cast) AND lift the saturation off the gray floor. The L is unchanged (the
++        contrast contract — AA holds). The mid/low-L rungs
++        clear the strong floor C≥0.020; the L90 chip is gamut-bound (it cannot
++        carry 0.020 at L90 without a visible cast — the triumvirate "tinted not
++        warm" trigger), so it lifts to a materially-warm C≈0.013.
++        Machine-locked by proof:no-gray + tests-visual/no-gray.spec.ts. */
++     --neutral-0: hsl(40 30% 98%);   /* L 98 — page surface (warm-cream, KEEP-NEUTRAL surface) */
++     --neutral-1: hsl(38 26% 95%);   /* L 95 — soft field bg */
++     --neutral-2: hsl(34 28% 90%);   /* L 90 — chip / tab-inactive bg (warm, gamut-bound C≈0.013) */
++     --neutral-3: hsl(33 30% 82%);   /* L 82 — hover / highlight bg (warm, C≈0.025) */
++     --neutral-4: hsl(32 26% 70%);   /* L 70 — subtle border (warm, C≈0.036) */
++     --neutral-5: hsl(30 22% 40%);   /* L 40 — muted text (warm, C≈0.043; WCAG AA: 5.21:1 vs page / ~~4.90:1~~ 4.89:1 vs muted [2026-08-05: re-derived]) */
++     /* Strong-muted text rung. One principled ladder step
++        (10 L darker, the 5→6 cadence above) past muted text toward
++        --foreground (L10). Sits at the 1/3 point of the L40→L10 muted→primary
++        gap: legible secondary text that reads less-faint than muted but not as
++        assertive as primary. By-COLOUR per the canon (a neutral step, not an
++        alpha mute). — re-saturated onto the warm identity in
++        lockstep with the ladder (hsl 28 24% — OKLab H 62°, C≈0.038, the warm
++        register; L held at 30). WCAG AA: ~~7.88:1~~ 7.89:1 vs L98 page /
++        ~~7.43:1~~ 7.41:1 vs L95 muted [2026-08-05: both re-derived] (cf.
++        neutral-5's 5.21:1) — comfortably above the 4.5:1 body floor. */
++     --neutral-6: hsl(28 24% 30%);   /* L 30 — strong-muted text (secondary register, warm) */
++
++     --background: var(--neutral-0);
++     --foreground: hsl(24 10% 10%);
++     /* The warm-bias glass PLATE. --card was `var(--neutral-0)`
++        (the near-achromatic L98 page, OKLab C 0.0017) — so every glass plate
++        (Card/Button/Toast/Popover/Dialog/Sheet, all --card-derived) composited a
++        flat gray slab over a flat backdrop (the G1/G8 defect, the user's "no gray
++        ... for cards, buttons"). Glass is TRANSMISSIVE — over a flat page there
++        is nothing behind to modulate, so the plate is its own near-neutral cream.
++        --card DECOUPLES from the page to a warm-cream value carrying a real OKLab
++        chroma (~~hsl 36 48% 97% → OKLab C 0.0062 at warm H 75°, L kept ~98~~
++        [2026-09-22 · O-32 §2.2: the bytes are hsl(30 85% 96%) → OKLab C 0.0148 at
++        warm H 67.7°, L 0.974 held within 0.013 of the page's L 0.987 (C 0.0029) —
++        split by warmth, not lightness; a plate is set off by its edge rung and cast
++        (card/styles.css), not its fill] so the page-card SURFACE read is
++        byte-stable), so the plate reads WARM over ANY
++        backdrop — the plate floor (composited C ≥ 0.0035) the gamut
++        allows a near-white translucent surface. The DARK --card is the
++        lifted ~~hsl(24 8% 16%)~~ [2026-09-22 · O-32 §2.2: hsl(26 22% 17%), dark-arm.css]
++        (NOT re-warmed here — the dark register is its work).
++        Bounded: the cream family, never a tinted cast (the triumvirate bar). */
++     --card: hsl(30 85% 96%);
++     --card-foreground: var(--foreground);
++     --popover: var(--card);
++     --popover-foreground: var(--foreground);
++
++     /* Warm-neutral public-data panel surface. One warmth step
++        off --card (hue 44 vs 48, +4 sat, −2 L) so a consumer's aurora-OFF
++        /dashboard/* surfaces read with the admin canon's warm-neutral chrome
++        instead of the colder bare card. Opaque surface (the --card family), not
++        a --surface-tint-* overlay. Consumer applies on /dashboard/* only. */
++     --surface-public-data-panel: hsl(44 16% 96%);
++
++     --muted: var(--neutral-1);
++     --muted-foreground: var(--neutral-5);
++     /* One rung less-faint than --muted-foreground for
++        secondary text that reads too-faint at the muted rung over resting
++        glass (CardDescription). By-colour neutral step, not alpha. */
++     --muted-foreground-strong: var(--neutral-6);
++     --secondary: var(--neutral-2);
++     --secondary-foreground: var(--foreground);
++     --accent: var(--neutral-3);
++     --accent-foreground: var(--foreground);
++
++     --border: var(--neutral-4);
++     --input: var(--neutral-4);
++
++     /* ═══════════════════════════════════════════════
++        §1.2 / §1.3  THE INK REGISTER — one ink, three stroke alphas, two fill alphas
++
++        PROPORTION §1.2: the divider ink is the warm `rgb(28,25,23)` (== --foreground,
++        `hsl(24 10% 10%)`) at EVERY rung. 1px always — 277 of 277 borders in one
++        category are already 1px; no second weight is minted. What varies is α, and it
++        varies on ONE ratio: seam : edge : perimeter = 1 : 2 : 6.
++
++        These are BARE α SCALARS (<number>), never pre-composed colors. §1.2 names one
++        ink at three alphas, so composition is the reader's job —
++        `color-mix(in oklab, var(--foreground) calc(var(--ink-edge) * 100%), transparent)`
++        or `oklch(from var(--foreground) l c h / var(--ink-edge))`. A colour-valued token
++        here would FORK the ink, which is the exact failure the one-ink register exists
++        to prevent.
++
++        THE GAP LAW — a boundary is drawn only where the gap cannot carry the rank:
++          gap ≥ 32 (--space-section) → NO line, ever
++          gap   20 (--space-family)  → seam
++          gap ≤ 12 (--space-body)    → edge
++        Control perimeter and focus ring are GAP-INDEPENDENT — always 0.48, because
++        WCAG 1.4.11 does not care what is beside them.
++
++        DERIVATIONS, NOT MEMBERS (do NOT mint a token for either — §6 is 6 net):
++          · the "both" fill rung = --fill-hover + --fill-selected = 0.17
++          · the *indicator* = 2px @ 0.24 — the perimeter rung spread over 2px: same ink
++            mass (2 × 0.24 == 0.48), twice the height, because it must be findable
++            along a 1288px run.
++
++        `--border` RETIRES as a divider ink (it stays a SURFACE token above). Tan at
++        α1.0 computes dip 47.5 / ~~contrast 1.28:1~~ [2026-09-22 · O-32 §2.2: that
++        figure reproduces on no token ground; as a token pair `--border`
++        computes 1.87:1 on --card and 1.94:1 on --background] — it fails 3:1 for a
++        control perimeter and is 1.43× the plate edge for a grouping line. It sits
++        between two rungs and belongs to neither; two inks is a second colour system.
++
++        DARK ARM OWED, NOT INVENTED. Every α below is a light-arm Chromium dpr1
++        measurement (§7b item 5: the census is "a light dpr1 floor"), and §7b item 1
++        — "dark mode across `forms` entirely" — is the named owed cell, routed to
++        #10's paired capture. The dark arm therefore INHERITS these scalars rather
++        than carrying a guessed twin: a fabricated dark α would be a value minted
++        against no measurement. */
++     --ink-seam: 0.08;      /* in-content rule · group ↔ group · a FLUSH plate's own edge (break-even 0.0705) */
++     --ink-edge: 0.16;      /* a FLOATING plate's boundary — where a drop shadow sits outside it */
++     --ink-perimeter: 0.48; /* a control's own edge · the selection indicator — 3.0:1 */
++
++     /* §1.3 FILL — the channel the stroke ladder does not cover. Same ink.
++        Where a glyph or a stroke CO-carries the state, these two rungs suffice. Where
++        the fill is the SOLE carrier (segmented indicator, dock active member, toggle
++        on-state) the requirement is not a rung at all: ≥3:1 against the unselected
++        sibling, or it is a lie. Measured before this register: selected tab 1.032:1
++        — BELOW the divider beside it at 1.140:1; selected table row `ink/0.08`,
++        byte-equal to hover. */
++     --fill-hover: 0.05;    /* transient pointer answer */
++     --fill-selected: 0.12; /* persistent state — hover cannot mint it */
++     /* The colour-only hover. An inactive label or row moves from
++        `--muted-foreground` toward `--foreground` by this weight on hover, with no
++        scale or lift: `color-mix(in oklab, var(--muted-foreground), var(--foreground)
++        var(--hover-ink-mix))`. It is a weight, not a colour, so the mix resolves on
++        the element and follows any surface that rebinds `--muted-foreground`. */
++     --hover-ink-mix: 45%;
++
++     --primary: hsl(24 10% 10%);
++     --primary-foreground: var(--neutral-0);
++     --destructive: hsl(0 72% 50%);
++     --destructive-foreground: var(--neutral-0);
++     /* The house focus-accent register, off the shadcn
++        `--ring` token (clean break, no alias — the de-shadcn break). Every
++        `.focus-ring`/`--focus-ring-shadow` reader + the input-fold + the
++        configurator crown resolve THIS token; the theme-bridge `--color-ring`
++        (the shadcn `ring`/`outline-ring` utility surface) is DELETED. */
++     --focus-ring-color: hsl(24 10% 10%);
++     --shadow: hsl(24 10% 10%);
++     --shadow-color: var(--foreground);
++
++     /* Native-control accent. `accent-color` is an inherited
++        built-in <color>, so per the §2b resolve-late discipline it reads a
++        dedicated UNREGISTERED token set per-mode (NOT light-dark()) and is
++        re-specified inside `.dark` — otherwise the accent freezes to the
++        light shade at the cascade root. Light: muted-black checkmarks /
++        sliders on warm cream. Dark arm (`.dark`) reads `--focus-ring-color`
++        (mid-tone), not the near-white dark `--primary`, so a checkbox's white
++        checkmark keeps contrast headroom (accent-color.md §5). */
++     --accent-color: var(--primary);
++
++     /* Border hairline at whisper alpha — the canonical rung for
++        section-spine / panel-edge hairlines a consumer wants to read as an
++        iOS-26 whisper rather than a hard rule. Consumers compose this named
++        rung instead of hand-mixing `color-mix(... var(--border) ...)`
++        per-site (token-first). 45% is the canonical whisper. Auto-dark via
++        `--border` (which is `var(--neutral-4)`, light-dark()-resolved). */
++     --border-soft: color-mix(in srgb, var(--border) 45%, transparent);
++
++     /* `--separator-ink` (0.22) DIED at BK #87 W-MARKS. It was the fifth divider
++        ink on a library that had already published a three-rung ladder, and its
++        22% was chosen by adjective ("visible-but-whisper") rather than derived —
++        the exact defect class the §ink block above exists to end. A separator is
++        an IN-CONTENT rule between subjects, so it reads `--ink-seam` (0.08) like
++        every other in-content seam; a flush plate edge reads `--ink-edge` (0.16).
++        Zero external consumers at the strike (re-verified at the wave). */
++
++     /* Tokenized scrollbar thumb + track. Minted in the color
++        block so the `scrollbar-color` / `::-webkit-scrollbar-thumb` rungs read a
++        single source. Auto-dark via `--muted-foreground` (light-dark()-resolved) — the OS scrollbar chrome also honors `color-scheme: dark`, so the
++        custom thumb tracks the dark surface without an explicit dark mirror. The
++        thumb α (25%) matches the `.scrollbar-thin` thumb value byte-for-
++        byte; `transparent` track keeps the scroll-pane glass reading through. */
++     --scrollbar-thumb: color-mix(in srgb, var(--muted-foreground) 25%, transparent);
++     --scrollbar-track: transparent;
++
++     /* Foreground-tint rungs — canonical handles for the 36+ raw
++        `color-mix(in srgb, var(--foreground) N%, transparent)` sites.
++        Each rung's α is named in its key (4 → 4%, 22 → 22%).
++        Auto-dark via --foreground; no explicit dark mirrors needed. */
++     --surface-tint-4:  color-mix(in srgb, var(--foreground)  4%, transparent);
++     --surface-tint-6:  color-mix(in srgb, var(--foreground)  6%, transparent);
++     --surface-tint-8:  color-mix(in srgb, var(--foreground)  8%, transparent);
++     --surface-tint-10: color-mix(in srgb, var(--foreground) 10%, transparent);
++     --surface-tint-12: color-mix(in srgb, var(--foreground) 12%, transparent);
++     --surface-tint-15: color-mix(in srgb, var(--foreground) 15%, transparent);
++     --surface-tint-18: color-mix(in srgb, var(--foreground) 18%, transparent);
++     --surface-tint-22: color-mix(in srgb, var(--foreground) 22%, transparent);
++     --surface-tint-25: color-mix(in srgb, var(--foreground) 25%, transparent);
++     /* Higher-α rungs — the literal `color-mix(in srgb, var(--foreground) {40,70}%,
++        transparent)` expressions that bypassed the canonical token family, folded in. */
++     --surface-tint-40: color-mix(in srgb, var(--foreground) 40%, transparent);
++     --surface-tint-70: color-mix(in srgb, var(--foreground) 70%, transparent);
++
++     /* Muted-tinted surface rungs — canonical handles for the 9 raw
++        `color-mix(in srgb, var(--muted) N%, transparent)` sites in
++        FuzzySearch / SegmentedTabs / Slider scoped CSS. (the
++        ProgressiveSidebar consumer is gone; the canonical token
++        rung lives on for the remaining consumers.) Auto-dark via --muted. */
++     --muted-soft:   color-mix(in srgb, var(--muted) 30%, transparent);
++     --muted-medium: color-mix(in srgb, var(--muted) 50%, transparent);
++
++     /* ═══════════════════════════════════════════════
++        §5c CONSTELLATION — Canvas2D proximity-graph lattice
++
++        The legibility intelligence promoted from the slides deck to
++        LIBRARY identity: the node tones, the edge hairline color, the per-mode
++        edge-alpha multipliers, and the field-yields-to-type translucency knob.
++        Only `--constellation-accent` (the anomaly tint) stays a CONSUMER preset
++        (slides aliases it to `--ncsu-red`); the library ships a neutral default.
++
++        PLAIN-hsl LITERALS, per arm — NEVER `light-dark()` and NEVER a
++        `var(--neutral-*)`/`var(--foreground)`/`var(--border)`/`var(--card)`
++        alias. Canvas2D silently REJECTS a `light-dark()` value into
++        `strokeStyle`/`fillStyle` (the 86.3%-red-splatter cardinal defect),
++        and the rejection is identical whether the value is a literal
++        `light-dark(…)` OR a `var()` that RESOLVES to one — so the constellation
++        tokens are plain-hsl LEAVES, the `:root` vs `.dark` cascade carrying two
++        literals. `proof:constellation-tokens` clause (c) machine-locks this
++        (the no-`light-dark(`-substring NOR transitive-`var()` static assertion).
++        ═══════════════════════════════════════════════ */
++     /* Node tones — readable on the warm-cream ground. The two-tone split (the
++        `dim` half rides `-node-dim`). Warm-grey ink, NOT a neutral-ladder alias. */
++     --constellation-node:      hsl(36 8% 46%);
++     --constellation-node-dim:  hsl(36 8% 60%);
++     /* Edge hairline stroke — warm near-black on cream (the plain-hsl complement
++        the slides deck reads to fix the `--foreground` light-dark() leak). */
++     --constellation-line:      hsl(24 14% 14%);
++     /* Anomaly tint — NEUTRAL library default (a desaturated warm accent). The
++        consumer overrides this (slides → `--ncsu-red`); the library does NOT
++        bake a brand hue. This is the single consumer-preset boundary. */
++     --constellation-accent:    hsl(18 58% 46%);
++     /* Edge-alpha multipliers — replace the magic `0.17` hairline / pointer-web
++        literals. The cream ground lifts the node tones, so the field can recede;
++        the focus-proximity edge reads a touch stronger. */
++     --constellation-edge-alpha:          0.22;
++     --constellation-edge-focus-alpha:  0.34;
++     /* §7 field-yields-to-type translucency knob — the legible-but-RECESSIVE
++        MIDPOINT, NOT max-legibility. On cream the node tones already read, so the
++        field recedes further: BELOW the slides 0.92 max-legibility reference. */
++     --constellation-alpha:               0.80;
++     /* ACCENT-edge skin weights — the flagged-node EDGE legibility
++        set the optional `drawEdges(…, accentIndex)` pass reads. `--constellation-accent`
++        (above) is the edge TINT; `-edge-floor` is the neutral-edge alpha MINIMUM so a
++        distance-faded hairline clears the perceptual floor on a bright ground (default
++        0 → byte-identical, the consumer lifts it on a very-light backdrop);
++        `-edge-accent-alpha` is the accent-incident edge multiplier (the flagged-node
++        tether reads a touch louder than the neutral lattice). Mode-arm where they
++        differ — the dark arm carries its own (dark-arm.css §5c). */
++     --constellation-edge-floor:          0;
++     --constellation-edge-accent-alpha:   0.30;
++
++     /* §interaction — the warp spring + the gravity-well tunings (NUMERIC, NOT
++        colors — read ONCE on mount via parseFloat, never reach a Canvas2D
++        fillStyle, so immune to the light-dark()/Canvas2D leak).
++        Mode-INVARIANT, declared ONCE in :root (the .dark arm needs no numeric
++        re-declare — a per-mode value SPLIT is what proof:constellation-tokens
++        clause (c) flags, and these tunings are identical in both modes).
++        `--constellation-warp-response` is the keyframes.js ANGULAR PERIOD (the
++        SwiftUI .spring(response:) axis), NOT a settle-duration — at ζ=1 the 2%
++        settle lands at t₂ ≈ 5.83/ω₀ ≈ 0.93·response (the engine keeps the
++        keyframes.js ω₀ = 2π/response convention, mints no second ω). */
++     --constellation-warp-response:    0.55;   /* s — keyframes.js angular period (NOT a settle) */
++     --constellation-warp-zeta:        1.0;    /* critically damped — a focal mark must NOT ring */
++     --constellation-well-gain:        19000;  /* inverse-square force scale (the held-pull gain). Lifted 14000→19000: the GPU substrate's high-refresh frame loop ramps the held strength to only ~0.70 within the egg-live π perturb window, so the weaker effective force (fought by the |v|→speed ease-back) fell under the gate's ≥20% perturb floor — a stronger pull restores the heat. Held-physics only; rest is byte-untouched. Mirrors DEFAULT_WELL_CONFIG.gain. */
++     --constellation-well-reach:       340;    /* base-width px — the well's reach (k-scaled at step) */
++     --constellation-well-ramp:        8.0;    /* 1/s — the ARM rate. Doubled 4→8 so the strength reaches near-full power within the gate's 40-frame perturb window at the GPU substrate's high refresh (~0.12s bloom); release is the fixed brisk WELL_RELEASE_RAMP — the field-cools invariant, not consumer-tunable. Mirrors DEFAULT_WELL_CONFIG.ramp. */
++     --constellation-well-max-speed:   4.0;    /* base-width px/frame cap — the no-slingshot clamp */
++     --constellation-well-hold-ms:     140;    /* ms hold before the well arms */
++     --constellation-wander-idle:      8000;   /* ms — min idle between auto re-targets (the drift cadence) */
++     --constellation-wander-jitter:    8000;   /* ms — random extra idle per cadence (so the rhythm is not metronomic) */
++
++     /* ═══════════════════════════════════════════════
++        §6  SECTION PALETTE — 13-stop jewel tones (light)
++        ═══════════════════════════════════════════════ */
++     /* Oklch ramp (perceptually-even L; hue preserved from the
++        prior hsl() cadence). Categorical jewel tones — distinct hues, not a
++        monotone scale. Authored as oklch pairs with the .dark mirror.
++
++        THE RAMP IS OFFERED AS TEXT, so every rung owes 4.5:1 on `--card`. Four did not:
++        stops 4 (4.27), 6 (4.39), 10 (4.24) and 11 (3.51) had shipped under the floor
++        since the ladder was authored, and stop 11 — the worst — had never been measured
++        at all. The cure is the one stop 5 already took: drop L, leave hue and chroma
++        alone, so the set stays the same thirteen jewel tones and only their legibility
++        moves. `G-CONTRAST-COMPUTED` §6 holds all thirteen now, and §6c holds this file
++        against `light-dark.css`, which declares the same ramp a second time.
++
++        NO LIVE FIGURES BELOW. §6 is the source of record for what each rung measures;
++        a figure copied here is derived data that rots the moment a value or `--card`
++        moves. The rungs carry hue names, the L deltas the cure applied, and the
++        under-floor figures they were cured FROM — history, not a claim about bytes. */
++     --section-color-0:  oklch(0.552 0.192 359.8);  /* rose */
++     --section-color-1:  oklch(0.502 0.165 305.9);  /* purple */
++     --section-color-2:  oklch(0.484 0.163 265.5);  /* indigo */
++     --section-color-3:  oklch(0.542 0.089 222.8);  /* teal-cyan  — the thinnest rung over the floor; untouched */
++     --section-color-4:  oklch(0.521 0.088 171.1);  /* forest     — L 0.551 → 0.521 (was 4.27). --viz-green tracks it. */
++     --section-color-5:  oklch(0.530 0.124 69.6);   /* amber — #13: the safeAccentColor-derived value (~~5.11:1~~ [2026-09-17 · O-20 B-7: 5.02:1 — the retune landed the value, the figure beside it was never re-derived] vs the warm-cream card; the dark arm already clears ~~8.07:1~~ [2026-09-17 · O-20 residue: 7.72:1 — the figure was never derived; §5 holds it now] so it stays). --viz-amber auto-tracks; fourier's :root override deletes on adopt. */
++     --section-color-6:  oklch(0.549 0.201 30.4);   /* tomato-red — L 0.579 → 0.549 (was 4.39) */
++     --section-color-7:  oklch(0.532 0.180 317.5);  /* violet     — the tinted eyebrow's default rung */
++     --section-color-8:  oklch(0.520 0.176 8.4);    /* ruby */
++     --section-color-9:  oklch(0.492 0.038 239.6);  /* slate-blue */
++     --section-color-10: oklch(0.526 0.103 128.8);  /* olive      — L 0.556 → 0.526 (was 4.24) */
++     --section-color-11: oklch(0.511 0.092 208.0);  /* ocean      — L 0.601 → 0.511 (was 3.51, the worst rung of the thirteen) */
++     --section-color-12: oklch(0.513 0.163 291.9);  /* periwinkle */
++
++     /* Accent colors */
++     --accent-pink: oklch(0.613 0.197 353.8);
++     --section-heading: oklch(0.545 0.189 352.8);
++     --accent-red: oklch(0.574 0.216 27.5);
++
++     /* ═══════════════════════════════════════════════
++        §6b VIZ BASIS — core brand hues
++        ═══════════════════════════════════════════════ */
++     --viz-fourier:   oklch(0.579 0.201 30.4);
++     --viz-chebyshev: oklch(0.484 0.163 265.5);
++     --viz-legendre:  oklch(0.532 0.180 317.5);
++     --viz-amber:     var(--section-color-5);
++     --viz-green:     var(--section-color-4);
++
++     /* Semantic UI accents */
++     --tier-featured: oklch(0.841 0.173 84.2);
++     --tier-saved:    oklch(0.676 0.176 252.3);
++     --like:          oklch(0.633 0.200 24.9);
++     --success:       oklch(0.600 0.192 149.5);
++     --warning:       oklch(0.635 0.165 70.6);
++     --info:          oklch(0.626 0.186 259.6);
++     --delete:        oklch(0.597 0.198 25.5);
++
++     /* Semantic foregrounds — text/glyph atop --success/--warning/--info plates.
++        INK POLARITY IS DERIVED, NEVER CHOSEN (A11Y W3-A). For each tone the ink is
++        whichever polarity computes the HIGHER WCAG ratio against that tone's own
++        authored value; the tone itself moves only when neither polarity clears 4.5.
++        Warning was the only pair already obeying it; success and info shipped white
++        ink on plates too luminous to carry it and computed 2.21 and 3.49 — both under
++        the 4.5 body floor, on solid opaque fills. Measured at the authored values,
++        the warm-ink `hsl(24 10% 10%)` (the same literal warning and the dark
++        `--primary-foreground` already speak — no new ink minted):
++          success  dark ink ~~7.60~~  ·  white ink ~~2.21~~
++          warning  dark ink ~~8.19~~  ·  white ink ~~2.05~~
++          info     dark ink 4.82  ·  white ink 3.49   ← the tranche's thinnest pair
++        So all three take dark ink and NO HUE MOVES: the plates are the library's
++        identity ~~and a contrast defect is not a licence to retune them~~. Destructive
++        keeps white ink because red is the one dark-ceiling hue here — white ink 4.70
++        beats dark ink 3.58 at `hsl(0 72% 50%)`. Every figure re-derivable by
++        `tests/styles/contrast-computed.test.ts`, which reads THESE bytes.
++        [2026-09-22 · register-wave N-2: the hue still does not move; L does. A labelled
++        StatusDot is painted wholly in its tone, so the tone owes WCAG 1.4.11's 3:1
++        against the card, and the light success and warning plates missed it. Both drop
++        L on the B-7 recipe, hue and chroma kept (success 0.720 → 0.600, warning 0.770 →
++        0.635); the dark arm already clears and does not move. The struck rows, re-derived:
++          success  dark ink 4.91  ·  white ink 3.42  ·  over --card 3.30
++          warning  dark ink 4.96  ·  white ink 3.39  ·  over --card 3.27
++        The dark ink still wins both, so the polarity holds.] */
++     --success-foreground: hsl(24 10% 10%);
++     --warning-foreground: hsl(24 10% 10%);
++     --info-foreground:    hsl(24 10% 10%);
++
++ }
++
+
+ ❯ tests/styles/contrast-computed.test.ts:911:72
+    909|             it(`"${claim}" (${file.split("/").pop()}, ${arm})`, () => {
+    910|                 const source = read(file);
+    911|                 expect(source, `the claim string is still in ${file}`)…
+       |                                                                        ^
+    912|                 const stated = claim.match(/(\d+\.\d+)/);
+    913|                 expect(stated, `"${claim}" states a figure`).not.toBeN…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  tests/styles/contrast-computed.test.ts > G-CONTRAST-COMPUTED — authored token pairs clear their floors, by computation > §5 every contrast figure a token comment claims is TRUE of the bytes > "beats dark ink 2.42" (color-radius.css, light)
+AssertionError: the claim string is still in src/styles/tokens/color-radius.css: expected '/* tokens/color-radius.css\n   §4 rad…' to contain 'beats dark ink 2.42'
+
+- Expected
++ Received
+
+- beats dark ink 2.42
++ /* tokens/color-radius.css
++    §4 radius reference · §5 warm-cream/muted-black palette · §5c constellation · §6 section palette · §6b viz basis.
++    A partial of the tokens.css cascade; @import-ed by tokens.css in
++    cascade order. Same :root cascade context as its siblings. */
++ :root {
++     /* §4  BORDER RADIUS — authored ONCE in theme.css's leading plain @theme
++        block. A plain @theme mints each `--radius-*` as a global
++        :root var, so the `var(--radius-card)` recipe reads across this file
++        resolve from that source. No §4 twin is declared here — a twin would double
++        the override surface (the @theme-inline anti-pattern). Retune the
++        scale at theme.css. */
++
++     /* ═══════════════════════════════════════════════
++        §5  COLOR PALETTE — Warm cream / muted black
++
++        Neutral scale: perceptually-uniform L* steps at hue 48 (warm paper).
++        Each pair visibly distinct at 20px viewing distance.
++            0 → 1  : 3 L   (page → soft field)
++            1 → 2  : 5 L   (soft field → chip / tab-inactive)
++            2 → 3  : 8 L   (chip → hover / highlight)
++            3 → 4  : 12 L  (highlight → subtle border)
++            4 → 5  : 25 L  (border → muted text, contrast jump)
++            5 → 6  : 10 L  (muted text → strong-muted text, secondary register)
++
++        Semantic aliases re-point into the scale — no back-compat shims.
++
++        THE WARM-CHROMA FLOOR ("No gray."). The ladder was
++        SPECIFIED warm (hue 48) but RESOLVED achromatic — at 6-10% sat across
++        L40-95 the painted OKLab chroma landed C 0.0055-0.0155 (below the ~0.020
++        perceptual gray floor) AND at hsl-48 the OKLab hue mapped to ~95° (a
++        yellow-green), NOT the warm-amber the --foreground ink carries (hsl-24 →
++        OKLab H≈56°). The fix is CHROMA-ONLY at constant L: warm the hue toward
++        the foreground register (hsl 28-34 → OKLab H 62-72°, warm MATERIAL not a
++        cast) AND lift the saturation off the gray floor. The L is unchanged (the
++        contrast contract — AA holds). The mid/low-L rungs
++        clear the strong floor C≥0.020; the L90 chip is gamut-bound (it cannot
++        carry 0.020 at L90 without a visible cast — the triumvirate "tinted not
++        warm" trigger), so it lifts to a materially-warm C≈0.013.
++        Machine-locked by proof:no-gray + tests-visual/no-gray.spec.ts. */
++     --neutral-0: hsl(40 30% 98%);   /* L 98 — page surface (warm-cream, KEEP-NEUTRAL surface) */
++     --neutral-1: hsl(38 26% 95%);   /* L 95 — soft field bg */
++     --neutral-2: hsl(34 28% 90%);   /* L 90 — chip / tab-inactive bg (warm, gamut-bound C≈0.013) */
++     --neutral-3: hsl(33 30% 82%);   /* L 82 — hover / highlight bg (warm, C≈0.025) */
++     --neutral-4: hsl(32 26% 70%);   /* L 70 — subtle border (warm, C≈0.036) */
++     --neutral-5: hsl(30 22% 40%);   /* L 40 — muted text (warm, C≈0.043; WCAG AA: 5.21:1 vs page / ~~4.90:1~~ 4.89:1 vs muted [2026-08-05: re-derived]) */
++     /* Strong-muted text rung. One principled ladder step
++        (10 L darker, the 5→6 cadence above) past muted text toward
++        --foreground (L10). Sits at the 1/3 point of the L40→L10 muted→primary
++        gap: legible secondary text that reads less-faint than muted but not as
++        assertive as primary. By-COLOUR per the canon (a neutral step, not an
++        alpha mute). — re-saturated onto the warm identity in
++        lockstep with the ladder (hsl 28 24% — OKLab H 62°, C≈0.038, the warm
++        register; L held at 30). WCAG AA: ~~7.88:1~~ 7.89:1 vs L98 page /
++        ~~7.43:1~~ 7.41:1 vs L95 muted [2026-08-05: both re-derived] (cf.
++        neutral-5's 5.21:1) — comfortably above the 4.5:1 body floor. */
++     --neutral-6: hsl(28 24% 30%);   /* L 30 — strong-muted text (secondary register, warm) */
++
++     --background: var(--neutral-0);
++     --foreground: hsl(24 10% 10%);
++     /* The warm-bias glass PLATE. --card was `var(--neutral-0)`
++        (the near-achromatic L98 page, OKLab C 0.0017) — so every glass plate
++        (Card/Button/Toast/Popover/Dialog/Sheet, all --card-derived) composited a
++        flat gray slab over a flat backdrop (the G1/G8 defect, the user's "no gray
++        ... for cards, buttons"). Glass is TRANSMISSIVE — over a flat page there
++        is nothing behind to modulate, so the plate is its own near-neutral cream.
++        --card DECOUPLES from the page to a warm-cream value carrying a real OKLab
++        chroma (~~hsl 36 48% 97% → OKLab C 0.0062 at warm H 75°, L kept ~98~~
++        [2026-09-22 · O-32 §2.2: the bytes are hsl(30 85% 96%) → OKLab C 0.0148 at
++        warm H 67.7°, L 0.974 held within 0.013 of the page's L 0.987 (C 0.0029) —
++        split by warmth, not lightness; a plate is set off by its edge rung and cast
++        (card/styles.css), not its fill] so the page-card SURFACE read is
++        byte-stable), so the plate reads WARM over ANY
++        backdrop — the plate floor (composited C ≥ 0.0035) the gamut
++        allows a near-white translucent surface. The DARK --card is the
++        lifted ~~hsl(24 8% 16%)~~ [2026-09-22 · O-32 §2.2: hsl(26 22% 17%), dark-arm.css]
++        (NOT re-warmed here — the dark register is its work).
++        Bounded: the cream family, never a tinted cast (the triumvirate bar). */
++     --card: hsl(30 85% 96%);
++     --card-foreground: var(--foreground);
++     --popover: var(--card);
++     --popover-foreground: var(--foreground);
++
++     /* Warm-neutral public-data panel surface. One warmth step
++        off --card (hue 44 vs 48, +4 sat, −2 L) so a consumer's aurora-OFF
++        /dashboard/* surfaces read with the admin canon's warm-neutral chrome
++        instead of the colder bare card. Opaque surface (the --card family), not
++        a --surface-tint-* overlay. Consumer applies on /dashboard/* only. */
++     --surface-public-data-panel: hsl(44 16% 96%);
++
++     --muted: var(--neutral-1);
++     --muted-foreground: var(--neutral-5);
++     /* One rung less-faint than --muted-foreground for
++        secondary text that reads too-faint at the muted rung over resting
++        glass (CardDescription). By-colour neutral step, not alpha. */
++     --muted-foreground-strong: var(--neutral-6);
++     --secondary: var(--neutral-2);
++     --secondary-foreground: var(--foreground);
++     --accent: var(--neutral-3);
++     --accent-foreground: var(--foreground);
++
++     --border: var(--neutral-4);
++     --input: var(--neutral-4);
++
++     /* ═══════════════════════════════════════════════
++        §1.2 / §1.3  THE INK REGISTER — one ink, three stroke alphas, two fill alphas
++
++        PROPORTION §1.2: the divider ink is the warm `rgb(28,25,23)` (== --foreground,
++        `hsl(24 10% 10%)`) at EVERY rung. 1px always — 277 of 277 borders in one
++        category are already 1px; no second weight is minted. What varies is α, and it
++        varies on ONE ratio: seam : edge : perimeter = 1 : 2 : 6.
++
++        These are BARE α SCALARS (<number>), never pre-composed colors. §1.2 names one
++        ink at three alphas, so composition is the reader's job —
++        `color-mix(in oklab, var(--foreground) calc(var(--ink-edge) * 100%), transparent)`
++        or `oklch(from var(--foreground) l c h / var(--ink-edge))`. A colour-valued token
++        here would FORK the ink, which is the exact failure the one-ink register exists
++        to prevent.
++
++        THE GAP LAW — a boundary is drawn only where the gap cannot carry the rank:
++          gap ≥ 32 (--space-section) → NO line, ever
++          gap   20 (--space-family)  → seam
++          gap ≤ 12 (--space-body)    → edge
++        Control perimeter and focus ring are GAP-INDEPENDENT — always 0.48, because
++        WCAG 1.4.11 does not care what is beside them.
++
++        DERIVATIONS, NOT MEMBERS (do NOT mint a token for either — §6 is 6 net):
++          · the "both" fill rung = --fill-hover + --fill-selected = 0.17
++          · the *indicator* = 2px @ 0.24 — the perimeter rung spread over 2px: same ink
++            mass (2 × 0.24 == 0.48), twice the height, because it must be findable
++            along a 1288px run.
++
++        `--border` RETIRES as a divider ink (it stays a SURFACE token above). Tan at
++        α1.0 computes dip 47.5 / ~~contrast 1.28:1~~ [2026-09-22 · O-32 §2.2: that
++        figure reproduces on no token ground; as a token pair `--border`
++        computes 1.87:1 on --card and 1.94:1 on --background] — it fails 3:1 for a
++        control perimeter and is 1.43× the plate edge for a grouping line. It sits
++        between two rungs and belongs to neither; two inks is a second colour system.
++
++        DARK ARM OWED, NOT INVENTED. Every α below is a light-arm Chromium dpr1
++        measurement (§7b item 5: the census is "a light dpr1 floor"), and §7b item 1
++        — "dark mode across `forms` entirely" — is the named owed cell, routed to
++        #10's paired capture. The dark arm therefore INHERITS these scalars rather
++        than carrying a guessed twin: a fabricated dark α would be a value minted
++        against no measurement. */
++     --ink-seam: 0.08;      /* in-content rule · group ↔ group · a FLUSH plate's own edge (break-even 0.0705) */
++     --ink-edge: 0.16;      /* a FLOATING plate's boundary — where a drop shadow sits outside it */
++     --ink-perimeter: 0.48; /* a control's own edge · the selection indicator — 3.0:1 */
++
++     /* §1.3 FILL — the channel the stroke ladder does not cover. Same ink.
++        Where a glyph or a stroke CO-carries the state, these two rungs suffice. Where
++        the fill is the SOLE carrier (segmented indicator, dock active member, toggle
++        on-state) the requirement is not a rung at all: ≥3:1 against the unselected
++        sibling, or it is a lie. Measured before this register: selected tab 1.032:1
++        — BELOW the divider beside it at 1.140:1; selected table row `ink/0.08`,
++        byte-equal to hover. */
++     --fill-hover: 0.05;    /* transient pointer answer */
++     --fill-selected: 0.12; /* persistent state — hover cannot mint it */
++     /* The colour-only hover. An inactive label or row moves from
++        `--muted-foreground` toward `--foreground` by this weight on hover, with no
++        scale or lift: `color-mix(in oklab, var(--muted-foreground), var(--foreground)
++        var(--hover-ink-mix))`. It is a weight, not a colour, so the mix resolves on
++        the element and follows any surface that rebinds `--muted-foreground`. */
++     --hover-ink-mix: 45%;
++
++     --primary: hsl(24 10% 10%);
++     --primary-foreground: var(--neutral-0);
++     --destructive: hsl(0 72% 50%);
++     --destructive-foreground: var(--neutral-0);
++     /* The house focus-accent register, off the shadcn
++        `--ring` token (clean break, no alias — the de-shadcn break). Every
++        `.focus-ring`/`--focus-ring-shadow` reader + the input-fold + the
++        configurator crown resolve THIS token; the theme-bridge `--color-ring`
++        (the shadcn `ring`/`outline-ring` utility surface) is DELETED. */
++     --focus-ring-color: hsl(24 10% 10%);
++     --shadow: hsl(24 10% 10%);
++     --shadow-color: var(--foreground);
++
++     /* Native-control accent. `accent-color` is an inherited
++        built-in <color>, so per the §2b resolve-late discipline it reads a
++        dedicated UNREGISTERED token set per-mode (NOT light-dark()) and is
++        re-specified inside `.dark` — otherwise the accent freezes to the
++        light shade at the cascade root. Light: muted-black checkmarks /
++        sliders on warm cream. Dark arm (`.dark`) reads `--focus-ring-color`
++        (mid-tone), not the near-white dark `--primary`, so a checkbox's white
++        checkmark keeps contrast headroom (accent-color.md §5). */
++     --accent-color: var(--primary);
++
++     /* Border hairline at whisper alpha — the canonical rung for
++        section-spine / panel-edge hairlines a consumer wants to read as an
++        iOS-26 whisper rather than a hard rule. Consumers compose this named
++        rung instead of hand-mixing `color-mix(... var(--border) ...)`
++        per-site (token-first). 45% is the canonical whisper. Auto-dark via
++        `--border` (which is `var(--neutral-4)`, light-dark()-resolved). */
++     --border-soft: color-mix(in srgb, var(--border) 45%, transparent);
++
++     /* `--separator-ink` (0.22) DIED at BK #87 W-MARKS. It was the fifth divider
++        ink on a library that had already published a three-rung ladder, and its
++        22% was chosen by adjective ("visible-but-whisper") rather than derived —
++        the exact defect class the §ink block above exists to end. A separator is
++        an IN-CONTENT rule between subjects, so it reads `--ink-seam` (0.08) like
++        every other in-content seam; a flush plate edge reads `--ink-edge` (0.16).
++        Zero external consumers at the strike (re-verified at the wave). */
++
++     /* Tokenized scrollbar thumb + track. Minted in the color
++        block so the `scrollbar-color` / `::-webkit-scrollbar-thumb` rungs read a
++        single source. Auto-dark via `--muted-foreground` (light-dark()-resolved) — the OS scrollbar chrome also honors `color-scheme: dark`, so the
++        custom thumb tracks the dark surface without an explicit dark mirror. The
++        thumb α (25%) matches the `.scrollbar-thin` thumb value byte-for-
++        byte; `transparent` track keeps the scroll-pane glass reading through. */
++     --scrollbar-thumb: color-mix(in srgb, var(--muted-foreground) 25%, transparent);
++     --scrollbar-track: transparent;
++
++     /* Foreground-tint rungs — canonical handles for the 36+ raw
++        `color-mix(in srgb, var(--foreground) N%, transparent)` sites.
++        Each rung's α is named in its key (4 → 4%, 22 → 22%).
++        Auto-dark via --foreground; no explicit dark mirrors needed. */
++     --surface-tint-4:  color-mix(in srgb, var(--foreground)  4%, transparent);
++     --surface-tint-6:  color-mix(in srgb, var(--foreground)  6%, transparent);
++     --surface-tint-8:  color-mix(in srgb, var(--foreground)  8%, transparent);
++     --surface-tint-10: color-mix(in srgb, var(--foreground) 10%, transparent);
++     --surface-tint-12: color-mix(in srgb, var(--foreground) 12%, transparent);
++     --surface-tint-15: color-mix(in srgb, var(--foreground) 15%, transparent);
++     --surface-tint-18: color-mix(in srgb, var(--foreground) 18%, transparent);
++     --surface-tint-22: color-mix(in srgb, var(--foreground) 22%, transparent);
++     --surface-tint-25: color-mix(in srgb, var(--foreground) 25%, transparent);
++     /* Higher-α rungs — the literal `color-mix(in srgb, var(--foreground) {40,70}%,
++        transparent)` expressions that bypassed the canonical token family, folded in. */
++     --surface-tint-40: color-mix(in srgb, var(--foreground) 40%, transparent);
++     --surface-tint-70: color-mix(in srgb, var(--foreground) 70%, transparent);
++
++     /* Muted-tinted surface rungs — canonical handles for the 9 raw
++        `color-mix(in srgb, var(--muted) N%, transparent)` sites in
++        FuzzySearch / SegmentedTabs / Slider scoped CSS. (the
++        ProgressiveSidebar consumer is gone; the canonical token
++        rung lives on for the remaining consumers.) Auto-dark via --muted. */
++     --muted-soft:   color-mix(in srgb, var(--muted) 30%, transparent);
++     --muted-medium: color-mix(in srgb, var(--muted) 50%, transparent);
++
++     /* ═══════════════════════════════════════════════
++        §5c CONSTELLATION — Canvas2D proximity-graph lattice
++
++        The legibility intelligence promoted from the slides deck to
++        LIBRARY identity: the node tones, the edge hairline color, the per-mode
++        edge-alpha multipliers, and the field-yields-to-type translucency knob.
++        Only `--constellation-accent` (the anomaly tint) stays a CONSUMER preset
++        (slides aliases it to `--ncsu-red`); the library ships a neutral default.
++
++        PLAIN-hsl LITERALS, per arm — NEVER `light-dark()` and NEVER a
++        `var(--neutral-*)`/`var(--foreground)`/`var(--border)`/`var(--card)`
++        alias. Canvas2D silently REJECTS a `light-dark()` value into
++        `strokeStyle`/`fillStyle` (the 86.3%-red-splatter cardinal defect),
++        and the rejection is identical whether the value is a literal
++        `light-dark(…)` OR a `var()` that RESOLVES to one — so the constellation
++        tokens are plain-hsl LEAVES, the `:root` vs `.dark` cascade carrying two
++        literals. `proof:constellation-tokens` clause (c) machine-locks this
++        (the no-`light-dark(`-substring NOR transitive-`var()` static assertion).
++        ═══════════════════════════════════════════════ */
++     /* Node tones — readable on the warm-cream ground. The two-tone split (the
++        `dim` half rides `-node-dim`). Warm-grey ink, NOT a neutral-ladder alias. */
++     --constellation-node:      hsl(36 8% 46%);
++     --constellation-node-dim:  hsl(36 8% 60%);
++     /* Edge hairline stroke — warm near-black on cream (the plain-hsl complement
++        the slides deck reads to fix the `--foreground` light-dark() leak). */
++     --constellation-line:      hsl(24 14% 14%);
++     /* Anomaly tint — NEUTRAL library default (a desaturated warm accent). The
++        consumer overrides this (slides → `--ncsu-red`); the library does NOT
++        bake a brand hue. This is the single consumer-preset boundary. */
++     --constellation-accent:    hsl(18 58% 46%);
++     /* Edge-alpha multipliers — replace the magic `0.17` hairline / pointer-web
++        literals. The cream ground lifts the node tones, so the field can recede;
++        the focus-proximity edge reads a touch stronger. */
++     --constellation-edge-alpha:          0.22;
++     --constellation-edge-focus-alpha:  0.34;
++     /* §7 field-yields-to-type translucency knob — the legible-but-RECESSIVE
++        MIDPOINT, NOT max-legibility. On cream the node tones already read, so the
++        field recedes further: BELOW the slides 0.92 max-legibility reference. */
++     --constellation-alpha:               0.80;
++     /* ACCENT-edge skin weights — the flagged-node EDGE legibility
++        set the optional `drawEdges(…, accentIndex)` pass reads. `--constellation-accent`
++        (above) is the edge TINT; `-edge-floor` is the neutral-edge alpha MINIMUM so a
++        distance-faded hairline clears the perceptual floor on a bright ground (default
++        0 → byte-identical, the consumer lifts it on a very-light backdrop);
++        `-edge-accent-alpha` is the accent-incident edge multiplier (the flagged-node
++        tether reads a touch louder than the neutral lattice). Mode-arm where they
++        differ — the dark arm carries its own (dark-arm.css §5c). */
++     --constellation-edge-floor:          0;
++     --constellation-edge-accent-alpha:   0.30;
++
++     /* §interaction — the warp spring + the gravity-well tunings (NUMERIC, NOT
++        colors — read ONCE on mount via parseFloat, never reach a Canvas2D
++        fillStyle, so immune to the light-dark()/Canvas2D leak).
++        Mode-INVARIANT, declared ONCE in :root (the .dark arm needs no numeric
++        re-declare — a per-mode value SPLIT is what proof:constellation-tokens
++        clause (c) flags, and these tunings are identical in both modes).
++        `--constellation-warp-response` is the keyframes.js ANGULAR PERIOD (the
++        SwiftUI .spring(response:) axis), NOT a settle-duration — at ζ=1 the 2%
++        settle lands at t₂ ≈ 5.83/ω₀ ≈ 0.93·response (the engine keeps the
++        keyframes.js ω₀ = 2π/response convention, mints no second ω). */
++     --constellation-warp-response:    0.55;   /* s — keyframes.js angular period (NOT a settle) */
++     --constellation-warp-zeta:        1.0;    /* critically damped — a focal mark must NOT ring */
++     --constellation-well-gain:        19000;  /* inverse-square force scale (the held-pull gain). Lifted 14000→19000: the GPU substrate's high-refresh frame loop ramps the held strength to only ~0.70 within the egg-live π perturb window, so the weaker effective force (fought by the |v|→speed ease-back) fell under the gate's ≥20% perturb floor — a stronger pull restores the heat. Held-physics only; rest is byte-untouched. Mirrors DEFAULT_WELL_CONFIG.gain. */
++     --constellation-well-reach:       340;    /* base-width px — the well's reach (k-scaled at step) */
++     --constellation-well-ramp:        8.0;    /* 1/s — the ARM rate. Doubled 4→8 so the strength reaches near-full power within the gate's 40-frame perturb window at the GPU substrate's high refresh (~0.12s bloom); release is the fixed brisk WELL_RELEASE_RAMP — the field-cools invariant, not consumer-tunable. Mirrors DEFAULT_WELL_CONFIG.ramp. */
++     --constellation-well-max-speed:   4.0;    /* base-width px/frame cap — the no-slingshot clamp */
++     --constellation-well-hold-ms:     140;    /* ms hold before the well arms */
++     --constellation-wander-idle:      8000;   /* ms — min idle between auto re-targets (the drift cadence) */
++     --constellation-wander-jitter:    8000;   /* ms — random extra idle per cadence (so the rhythm is not metronomic) */
++
++     /* ═══════════════════════════════════════════════
++        §6  SECTION PALETTE — 13-stop jewel tones (light)
++        ═══════════════════════════════════════════════ */
++     /* Oklch ramp (perceptually-even L; hue preserved from the
++        prior hsl() cadence). Categorical jewel tones — distinct hues, not a
++        monotone scale. Authored as oklch pairs with the .dark mirror.
++
++        THE RAMP IS OFFERED AS TEXT, so every rung owes 4.5:1 on `--card`. Four did not:
++        stops 4 (4.27), 6 (4.39), 10 (4.24) and 11 (3.51) had shipped under the floor
++        since the ladder was authored, and stop 11 — the worst — had never been measured
++        at all. The cure is the one stop 5 already took: drop L, leave hue and chroma
++        alone, so the set stays the same thirteen jewel tones and only their legibility
++        moves. `G-CONTRAST-COMPUTED` §6 holds all thirteen now, and §6c holds this file
++        against `light-dark.css`, which declares the same ramp a second time.
++
++        NO LIVE FIGURES BELOW. §6 is the source of record for what each rung measures;
++        a figure copied here is derived data that rots the moment a value or `--card`
++        moves. The rungs carry hue names, the L deltas the cure applied, and the
++        under-floor figures they were cured FROM — history, not a claim about bytes. */
++     --section-color-0:  oklch(0.552 0.192 359.8);  /* rose */
++     --section-color-1:  oklch(0.502 0.165 305.9);  /* purple */
++     --section-color-2:  oklch(0.484 0.163 265.5);  /* indigo */
++     --section-color-3:  oklch(0.542 0.089 222.8);  /* teal-cyan  — the thinnest rung over the floor; untouched */
++     --section-color-4:  oklch(0.521 0.088 171.1);  /* forest     — L 0.551 → 0.521 (was 4.27). --viz-green tracks it. */
++     --section-color-5:  oklch(0.530 0.124 69.6);   /* amber — #13: the safeAccentColor-derived value (~~5.11:1~~ [2026-09-17 · O-20 B-7: 5.02:1 — the retune landed the value, the figure beside it was never re-derived] vs the warm-cream card; the dark arm already clears ~~8.07:1~~ [2026-09-17 · O-20 residue: 7.72:1 — the figure was never derived; §5 holds it now] so it stays). --viz-amber auto-tracks; fourier's :root override deletes on adopt. */
++     --section-color-6:  oklch(0.549 0.201 30.4);   /* tomato-red — L 0.579 → 0.549 (was 4.39) */
++     --section-color-7:  oklch(0.532 0.180 317.5);  /* violet     — the tinted eyebrow's default rung */
++     --section-color-8:  oklch(0.520 0.176 8.4);    /* ruby */
++     --section-color-9:  oklch(0.492 0.038 239.6);  /* slate-blue */
++     --section-color-10: oklch(0.526 0.103 128.8);  /* olive      — L 0.556 → 0.526 (was 4.24) */
++     --section-color-11: oklch(0.511 0.092 208.0);  /* ocean      — L 0.601 → 0.511 (was 3.51, the worst rung of the thirteen) */
++     --section-color-12: oklch(0.513 0.163 291.9);  /* periwinkle */
++
++     /* Accent colors */
++     --accent-pink: oklch(0.613 0.197 353.8);
++     --section-heading: oklch(0.545 0.189 352.8);
++     --accent-red: oklch(0.574 0.216 27.5);
++
++     /* ═══════════════════════════════════════════════
++        §6b VIZ BASIS — core brand hues
++        ═══════════════════════════════════════════════ */
++     --viz-fourier:   oklch(0.579 0.201 30.4);
++     --viz-chebyshev: oklch(0.484 0.163 265.5);
++     --viz-legendre:  oklch(0.532 0.180 317.5);
++     --viz-amber:     var(--section-color-5);
++     --viz-green:     var(--section-color-4);
++
++     /* Semantic UI accents */
++     --tier-featured: oklch(0.841 0.173 84.2);
++     --tier-saved:    oklch(0.676 0.176 252.3);
++     --like:          oklch(0.633 0.200 24.9);
++     --success:       oklch(0.600 0.192 149.5);
++     --warning:       oklch(0.635 0.165 70.6);
++     --info:          oklch(0.626 0.186 259.6);
++     --delete:        oklch(0.597 0.198 25.5);
++
++     /* Semantic foregrounds — text/glyph atop --success/--warning/--info plates.
++        INK POLARITY IS DERIVED, NEVER CHOSEN (A11Y W3-A). For each tone the ink is
++        whichever polarity computes the HIGHER WCAG ratio against that tone's own
++        authored value; the tone itself moves only when neither polarity clears 4.5.
++        Warning was the only pair already obeying it; success and info shipped white
++        ink on plates too luminous to carry it and computed 2.21 and 3.49 — both under
++        the 4.5 body floor, on solid opaque fills. Measured at the authored values,
++        the warm-ink `hsl(24 10% 10%)` (the same literal warning and the dark
++        `--primary-foreground` already speak — no new ink minted):
++          success  dark ink ~~7.60~~  ·  white ink ~~2.21~~
++          warning  dark ink ~~8.19~~  ·  white ink ~~2.05~~
++          info     dark ink 4.82  ·  white ink 3.49   ← the tranche's thinnest pair
++        So all three take dark ink and NO HUE MOVES: the plates are the library's
++        identity ~~and a contrast defect is not a licence to retune them~~. Destructive
++        keeps white ink because red is the one dark-ceiling hue here — white ink 4.70
++        beats dark ink 3.58 at `hsl(0 72% 50%)`. Every figure re-derivable by
++        `tests/styles/contrast-computed.test.ts`, which reads THESE bytes.
++        [2026-09-22 · register-wave N-2: the hue still does not move; L does. A labelled
++        StatusDot is painted wholly in its tone, so the tone owes WCAG 1.4.11's 3:1
++        against the card, and the light success and warning plates missed it. Both drop
++        L on the B-7 recipe, hue and chroma kept (success 0.720 → 0.600, warning 0.770 →
++        0.635); the dark arm already clears and does not move. The struck rows, re-derived:
++          success  dark ink 4.91  ·  white ink 3.42  ·  over --card 3.30
++          warning  dark ink 4.96  ·  white ink 3.39  ·  over --card 3.27
++        The dark ink still wins both, so the polarity holds.] */
++     --success-foreground: hsl(24 10% 10%);
++     --warning-foreground: hsl(24 10% 10%);
++     --info-foreground:    hsl(24 10% 10%);
++
++ }
++
+
+ ❯ tests/styles/contrast-computed.test.ts:911:72
+    909|             it(`"${claim}" (${file.split("/").pop()}, ${arm})`, () => {
+    910|                 const source = read(file);
+    911|                 expect(source, `the claim string is still in ${file}`)…
+       |                                                                        ^
+    912|                 const stated = claim.match(/(\d+\.\d+)/);
+    913|                 expect(stated, `"${claim}" states a figure`).not.toBeN…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  tests/styles/contrast-computed.test.ts > G-CONTRAST-COMPUTED — authored token pairs clear their floors, by computation > §5 every contrast figure a token comment claims is TRUE of the bytes > "cream ink 6.95:1 on the plate" (light-dark.css, light)
+AssertionError: the claim string is still in src/styles/tokens/light-dark.css: expected '/* tokens/light-dark.css\n   §-1a coa…' to contain 'cream ink 6.95:1 on the plate'
+
+- Expected
++ Received
+
+- cream ink 6.95:1 on the plate
++ /* tokens/light-dark.css
++    §-1a coarse-pointer comfort + §-1b light-dark() color architecture — the @media (pointer:coarse) / @supports (light-dark()) overrides. After the master token partials (overrides them). (No device-DPR blur arm: the 2dppx overlay writer is KILLED, §-1a below.)
++    A partial of the tokens.css cascade; @import-ed by tokens.css in
++    cascade order. Same :root cascade context as its siblings. */
++
++ /* The GLOBAL coarse-pointer comfort amplification. The WHOLE library
++    — buttons, inputs, badges, toggles, the dock (a specialization that reads
++    `--ui-scale`) — grows ~1.5× on touch from this ONE place, the dock-only 1.5×
++    lifted to the master scalar so the touch scale is CONSISTENT across the library
++    (without this the dock grows but the buttons do not — a three-scale split). The
++    WCAG-2.5.5 44px touch floor is enforced HERE too: `--control-floor` lifts to
++    `--touch-target`, so every scaled control-height `max(scaled, floor)` clamps at
++    ≥ 44px regardless of the scalar (a consumer dialing `--ui-scale` below 1 still
++    cannot drop a control under the target). Fine-pointer is byte-identical
++    (`--ui-scale` stays 1). `--ui-coarse-scale` is the public default a consumer
++    retunes. */
++ @media (pointer: coarse) {
++     :root {
++         --ui-scale: var(--ui-coarse-scale, 1.5);
++         --control-floor: var(--touch-target, 2.75rem);
++         /* THE TYPE TAKES THE NO-ZOOM FLOOR, NOT THE COMFORT SCALE. The coarse 1.5×
++            applied to the type would paint 21px field text in a 54px bar at 390, 1.72×
++            its pane subtitle against 1.14× on desktop. A touch target is BOX — the heights above keep the 1.5× — and the one type law touch
++            adds is iOS Safari's: a focused field under 16px zooms the page. So the
++            default rung floors at 16px over its unscaled fluid base. The caption step
++            floors at 14px, and the `-sm` rung is the caption step, so menu
++            secondaries, shortcuts, group headings, captions and sm buttons all read 14px
++            at the least: still the quieter rung on touch (0.875 of the default, as
++            0.86-0.88 on desktop), where a 1rem `-sm` floor would flatten them onto the
++            primary 16px. Touch, not width, carries the 16px default: a desktop window
++            keeps its fluid default at every width, and a tablet held in the hand takes
++            the floor. The no-zoom law binds FIELDS only, so the field recipes floor there:
++            `--field-text-floor` below, read by `.input-pill`, `.input-bar-field` and
++            `.field-control`, lifts a field to 16px and nothing else. */
++         --control-text: max(var(--type-small), 1rem);
++         --type-caption-floor: 0.875rem;
++         --control-text-sm: var(--type-caption);
++         --field-text-floor: 1rem;
++     }
++ }
++
++ /* THE CAPTION STEP FLOORS AT 14PX on touch at every width (the coarse block above), and
++    below 768px whatever the pointer (here): its fluid rung reads 12.0px at 320, 12.2px at 390
++    and 13.0px at 767, and nothing readable goes under 14px on a phone or in a narrow window.
++    A mouse window 768px or wider keeps the fluid step. The `-sm` rung is the caption step
++    (times `--ui-scale`, 1 under a mouse), so it floors with it; the micro step under it keeps
++    its 11px. The touch floor stays inside the coarse block so that a page which inlines that
++    block ahead of the sheet (a critical-CSS slice) carries every touch token with it. */
++ @media (width < 768px) {
++     :root {
++         --type-caption-floor: 0.875rem;
++     }
++ }
++
++ /* NO device-conditional overlay-blur rung. The overlay role resolves 11px at EVERY
++    DPR (the `:root` budget radius in glass.css). The former `@media (min-resolution:
++    2dppx)` writer that lifted overlay to 17px is KILLED (BJ.W-BLUR-LADDER C2): it broke
++    the owner's uniform-subtlety direction, inverted the hierarchy (a calm overlay
++    outgrew the 16px deep ceiling), and carried no perceptual/performance warrant — a
++    CSS blur radius maps over MORE device pixels at higher DPR, so the claimed
++    "amortization" is physically incomplete. Reintroduction is a later born-RED proposal
++    that must demonstrate a role benefit over a real receiver in current Chromium+Safari
++    at DPR 1 and 2, not a defer. `glass-subtlety.test.ts` REDs on any restored writer. */
++
++ /* ═══════════════════════════════════════════════
++    §-1b LIGHT-DARK() COLOR ARCHITECTURE
++
++    Every PAIRED color token (a token whose `:root` and `.dark` values are
++    BOTH a <color> and differ) folds onto one `light-dark(light, dark)`
++    declaration, keyed off the element's `color-scheme` (§-1). This is the
++    single-source-of-truth collapse of the `.dark` mirror AND the dynamism
++    win: an unregistered custom property holding a `light-dark()` expression
++    re-resolves under a descendant `color-scheme` override (a `.dark`
++    code-block embedded in a light page, or vice-versa).
++
++    DISCIPLINE (§2b — BINDING): these tokens MUST stay UNREGISTERED (no
++    `@property … syntax:"<color>"`). A registered <color> would resolve ONCE
++    at the declaring element and inherit the RESOLVED color, freezing the
++    descendant re-resolution. glass-ui's only `@property` registrations (§18)
++    are non-color (percentage/length), so the discipline holds — adds NO
++    color `@property`.
++
++    The semantic `var()`-aliases (`--background`, `--muted`, `--border`,
++    `--secondary`, `--accent`, `--card-foreground`, …) do NOT appear here:
++    they point at the SAME source name in both modes and auto-track once the
++    `--neutral-*` ladder + `--foreground` resolve via `light-dark()`. Their
++    redundant `.dark` re-declarations DELETE below.
++
++    FALLBACK (§2c): this whole block is `@supports`-gated, so an engine
++    WITHOUT `light-dark()` skips it and the retained `.dark` class block (the
++    fallback floor) drives dark identically. `light-dark()` is the
++    enhancement OVER the class — not a parallel alias. Baseline Newly
++    Available; the fallback floor is the pre-existing class block (net-zero
++    new fallback LOC).
++
++    IDIOM-REVERSAL — the CANONICAL single source for COLOR
++    colors → `light-dark()` only is
++    now the CANON: this block is the single source of truth for every paired
++    COLOR token. The `.dark {}` color re-declarations (dark-arm.css) are the
++    fallback-floor LOCKSTEP WITNESSES only — they MUST byte-agree with the dark
++    arg here, never a second value (two arms painting two different dark colors
++    is the bug; `proof:glass` clause DA1 reds a divergence). SHADOWS and INSETS
++    go the OTHER way: `.dark {}` plain arms ONLY, NEVER folded into
++    `light-dark()` — a `light-dark()` wrapping shadow fragments computes the
++    WHOLE box-shadow to `none` (the inset-shadow trap; `proof:glass` DA2 reds a
++    shadow-valued light-dark()). One mechanism per token TYPE. This SUPERSEDES
++    the plain per-mode pair idiom for COLOR tokens (the reversal is INTENTIONAL,
++    recorded here).
++    ═══════════════════════════════════════════════ */
++ @supports (color: light-dark(white, black)) {
++     :root {
++         /* Neutral ladder — the source the var()-aliases track. scope 1:
++            the dark --neutral-0 page floor DEEPENS L6→L4 (LOCKSTEP dark-arm.css ~~:32~~
++            --neutral-0 [2026-09-22 · O-32 CT2: twin by token name]) so the
++            lifted ~~L16 --card sits ~5× its relL~~ [2026-09-22 · O-32 CT2: L17 --card,
++            hsl(26 22% 17%), sits ≈8× its relL (measured)] — a real dark elevation step.
++            THE WARM-CHROMA FLOOR, BOTH ARMS in lockstep. The LIGHT arm warms
++            off the achromatic hsl-48 yellow-green onto the warm identity (hsl 28-40, OKLab
++            H 62-85°, C off the gray floor; LOCKSTEP color-radius.css). The DARK arm warms in
++            lockstep on the base (hsl 28-36, the dark neutrals carry chroma on
++            the NEW dark page/card — secondary→border C 0.0138-0.0286, muted-fg C 0.0255). The
++            dark page --neutral-0 hsl(24 9% 4%) is the (KEEP — its luminance floor).
++            Chroma-only at constant L — the AA contract preserved. */
++         --neutral-0: light-dark(hsl(40 30% 98%), hsl(24 9% 4%));
++         --neutral-1: light-dark(hsl(38 26% 95%), hsl(28 12% 11%));
++         --neutral-2: light-dark(hsl(34 28% 90%), hsl(28 14% 16%));
++         --neutral-3: light-dark(hsl(33 30% 82%), hsl(30 18% 22%));
++         --neutral-4: light-dark(hsl(32 26% 70%), hsl(30 16% 34%));
++         --neutral-5: light-dark(hsl(30 22% 40%), hsl(34 14% 62%));
++         --neutral-6: light-dark(hsl(28 24% 30%), hsl(36 14% 72%));
++
++         /* Core surfaces + ink. The DARK arg warmed off the H95.1°
++            yellow-green hsl(48 10% 90%) onto the no-gray identity hsl(30 14% 90%) (OKLab
++            H75.4°, L held) in LOCKSTEP with the .dark fallback floor (dark-arm.css ~~:60~~
++            --foreground [2026-09-22 · O-32 CT2: twin by token name]). The
++            LIGHT arg hsl(24 10% 10%) is already the warm-amber identity (H56°) — untouched. */
++         --foreground:                 light-dark(hsl(24 10% 10%), hsl(30 14% 90%));
++         /* The dark --card plate LIFTS L10→~~L16~~
++            [2026-09-22 · O-32 CT2: L17, hsl(26 22% 17%)] (LOCKSTEP
++            dark-arm.css ~~:51~~ --card [2026-09-22 · O-32 CT2: twin by token name]); the
++            public-data panel re-anchors L12→L18 to stay above it.
++            The LIGHT arm DECOUPLES off the near-achromatic page onto the
++            warm-cream plate ~~hsl(36 48% 97%)~~ [2026-09-22 · O-32 CT2: hsl(30 85% 96%),
++            the light arm of the `--card` declaration below and color-radius.css]
++            (LOCKSTEP color-radius.css --card) so the light glass plate reads
++            warm-not-gray; the dark arm is UNCHANGED. */
++         --card:                       light-dark(hsl(30 85% 96%), hsl(26 22% 17%));
++         --popover:                    light-dark(hsl(30 85% 96%), hsl(26 22% 17%));
++         --surface-public-data-panel:  light-dark(hsl(44 16% 96%), hsl(36 9% 18%));
++
++         /* The chromatic dark --primary (legendre-violet house
++            hue, oklab chroma 0.134; decoupled from the achromatic cream). LOCKSTEP dark-arm.css
++            ~~:59~~ --primary [2026-09-22 · O-32 CT2: twin by token name]. */
++         --primary:                 light-dark(hsl(24 10% 10%), oklch(0.739 0.134 318.1));
++         --primary-foreground:      light-dark(var(--neutral-0), hsl(24 10% 10%));
++         /* Dark-arm lift, SECOND CUT (A11Y W3-A). The stock shadcn dark
++            `hsl(0 62.8% 30.6%)` (L≈30.6) was a saturated-PLATE value used AS INK over
++            `--card` by the Alert destructive variant — ~~1.75:1~~ **1.39:1** over card
++            (illegible either way) [2026-08-05: re-derived against these bytes; the
++            1.75 figure is not true of the pair it names].
++            ~~Lifted to `hsl(0 80% 60%)`: 4.60:1 as text over `--card` (clears the 4.5
++            body floor) AND 5.03:1 as a plate vs the dark page.~~ [2026-08-05 · both
++            figures re-derived and STRUCK: `hsl(0 80% 60%)` computes **3.67:1** over
++            `--card`, not 4.60 — 4.60 is the ratio of the dark ink OVER that red, the
++            reciprocal pair — and **5.20:1** vs the page, not 5.03. The first lift was
++            sized against a transposed pair, so the ink job it was made for never
++            cleared.] Lifted again to `oklch(0.702 0.184 27.5)` — the light arm's own
++            hue — which clears BOTH of this token's jobs at once: **4.85:1** as ink over
++            `--card`/`--popover`, **6.88:1** as ink over the page, **6.08:1** as a plate
++            under the warm ink. The ink flips off-white → warm with the other three
++            tones (ink polarity is derived from the plate, never chosen). The light arm
++            is UNCHANGED: cream ink 4.70:1 on the plate (the ink is `--neutral-0`, not
++            pure white — that pair would read 4.89), and as ink it reads 4.70 over the
++            page / 4.53 over `--card` [2026-08-05: the old cell quoted 4.70 as the CARD
++            figure; 4.70 is the PAGE figure and 4.53 is the card one — both stated now].
++            Lockstep with the `.dark` fallback floor below (§2c). */
++         --destructive:             light-dark(hsl(0 72% 50%), oklch(0.702 0.184 27.5));
++         --destructive-foreground:  light-dark(var(--neutral-0), hsl(24 10% 10%));
++         /* The light-dark() arm of the house focus-accent
++            register (off the shadcn `--ring`; both halves byte-identical). */
++         --focus-ring-color:        light-dark(hsl(24 10% 10%), hsl(48 10% 70%));
++         --shadow:                  light-dark(hsl(24 10% 10%), hsl(0 0% 5%));
++
++         /* §4 native-control accent — the per-mode arms (dark reads the
++            mid-tone focus accent for checkmark-glyph contrast headroom, NOT the
++            near-white dark primary). Joins the light-dark() collapse; still
++            re-specified as `accent-color` inside `.dark` per §2b. */
++         --accent-color:            light-dark(var(--primary), var(--focus-ring-color));
++
++         /* Section palette — jewel tones brightened L for dark (oklch pairs;
++            Hue preserved, L evened).
++
++            ONE RAMP, TWO FILES. The light arm here must equal `color-radius.css`
++            declaration for declaration — this is the arm a @supports-split engine
++            actually paints, so a retune applied there and not here forks the light arm
++            and nothing downstream can see it. The B-7 retune (light stops 4/6/10/11, to
++            clear 4.5:1 as text on `--card`) is carried on both, and
++            `G-CONTRAST-COMPUTED` §6c holds the pair. Dark is byte-untouched by the cure
++            and is not held by §6; the light pair is. */
++         --section-color-0:   light-dark(oklch(0.552 0.192 359.8), oklch(0.721 0.145 354.0));
++         --section-color-1:   light-dark(oklch(0.502 0.165 305.9), oklch(0.733 0.113 308.2));
++         --section-color-2:   light-dark(oklch(0.484 0.163 265.5), oklch(0.718 0.107 268.4));
++         --section-color-3:   light-dark(oklch(0.542 0.089 222.8), oklch(0.767 0.091 219.9));
++         --section-color-4:   light-dark(oklch(0.521 0.088 171.1), oklch(0.776 0.105 172.6));
++         --section-color-5:   light-dark(oklch(0.530 0.124 69.6),  oklch(0.813 0.109 78.2));
++         --section-color-6:   light-dark(oklch(0.549 0.201 30.4),  oklch(0.693 0.151 28.1));
++         --section-color-7:   light-dark(oklch(0.532 0.180 317.5), oklch(0.739 0.134 318.1));
++         --section-color-8:   light-dark(oklch(0.520 0.176 8.4),   oklch(0.709 0.142 2.3));
++         --section-color-9:   light-dark(oklch(0.492 0.038 239.6), oklch(0.763 0.032 239.0));
++         --section-color-10:  light-dark(oklch(0.526 0.103 128.8), oklch(0.794 0.116 127.9));
++         --section-color-11:  light-dark(oklch(0.511 0.092 208.0), oklch(0.805 0.095 206.7));
++         --section-color-12:  light-dark(oklch(0.513 0.163 291.9), oklch(0.719 0.115 295.6));
++
++         --accent-pink:     light-dark(oklch(0.613 0.197 353.8), oklch(0.683 0.131 354.7));
++         --section-heading: light-dark(oklch(0.545 0.189 352.8), oklch(0.711 0.123 349.3));
++         --accent-red:      light-dark(oklch(0.574 0.216 27.5),  oklch(0.644 0.165 22.9));
++
++         /* Viz basis (amber/green stay var()-aliases → auto-track) */
++         --viz-fourier:   light-dark(oklch(0.579 0.201 30.4),  oklch(0.693 0.151 28.1));
++         --viz-chebyshev: light-dark(oklch(0.484 0.163 265.5), oklch(0.718 0.107 268.4));
++         --viz-legendre:  light-dark(oklch(0.532 0.180 317.5), oklch(0.739 0.134 318.1));
++
++         /* Semantic UI accents */
++         --tier-featured: light-dark(oklch(0.841 0.173 84.2),  oklch(0.867 0.165 88.7));
++         --tier-saved:    light-dark(oklch(0.676 0.176 252.3), oklch(0.748 0.135 250.1));
++         --like:          light-dark(oklch(0.633 0.200 24.9),  oklch(0.690 0.162 22.2));
++         --success:       light-dark(oklch(0.600 0.192 149.5), oklch(0.805 0.186 151.6));
++         --warning:       light-dark(oklch(0.635 0.165 70.6),  oklch(0.809 0.150 76.6));
++         --info:          light-dark(oklch(0.626 0.186 259.6), oklch(0.713 0.138 259.5));
++         --delete:        light-dark(oklch(0.597 0.198 25.5),  oklch(0.644 0.170 23.1));
++
++         /* Semantic foregrounds. ~~success/info split the arms; warning-foreground is
++            identical both modes → stays a single light-mode declaration.~~
++            [2026-08-05 · A11Y W3-A: all three now resolve to the SAME warm ink in both
++            arms — ink polarity is derived from the plate, and both arms' plates are
++            luminous — so the split collapses and success/info join warning as single
++            light-mode declarations (`color-radius.css` §semantic-foregrounds). Nothing
++            is declared here that a `light-dark()` would not paint identically; a
++            re-fork would be an indirection with no arm behind it.] */
++
++         /* Gold family */
++         --gold:       light-dark(oklch(0.751 0.147 84.2), oklch(0.784 0.143 86.0));
++         --gold-light: light-dark(oklch(0.890 0.183 96.1), oklch(0.898 0.182 97.4));
++         --gold-dark:  light-dark(oklch(0.599 0.132 64.2), oklch(0.678 0.150 63.8));
++
++         /* Silver family — the `light-dark()` arm
++            mirroring gold's exact shape: light value, dark-lifted value. The cool
++            near-achromatic structure metal (the named exception).
++            `--silver-deep` is mode-invariant — not a `light-dark()` pair, exactly as
++            `--gold-deep` is omitted from this block. */
++         --silver:       light-dark(oklch(0.760 0.012 255), oklch(0.792 0.012 255));
++         --silver-light: light-dark(oklch(0.902 0.010 255), oklch(0.912 0.010 255));
++         --silver-dark:  light-dark(oklch(0.582 0.014 255), oklch(0.648 0.014 255));
++
++         /* Bronze family — the `light-dark()` arm mirroring
++            gold's exact shape: light value, dark-lifted value (~+0.03 L so the warm
++            metal reads on the deep canvas). The third brand metal (warm-brown ~54°,
++            chroma above the floor). `--bronze-deep` is mode-invariant —
++            not a `light-dark()` pair, exactly as `--gold-deep`/`--silver-deep` are
++            omitted from this block. */
++         --bronze:       light-dark(oklch(0.620 0.092 54.0), oklch(0.650 0.090 54.0));
++         --bronze-light: light-dark(oklch(0.760 0.112 60.0), oklch(0.790 0.110 60.0));
++         --bronze-dark:  light-dark(oklch(0.500 0.082 50.0), oklch(0.560 0.085 50.0));
++     }
++ }
++
+
+ ❯ tests/styles/contrast-computed.test.ts:911:72
+    909|             it(`"${claim}" (${file.split("/").pop()}, ${arm})`, () => {
+    910|                 const source = read(file);
+    911|                 expect(source, `the claim string is still in ${file}`)…
+       |                                                                        ^
+    912|                 const stated = claim.match(/(\d+\.\d+)/);
+    913|                 expect(stated, `"${claim}" states a figure`).not.toBeN…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  tests/styles/contrast-computed.test.ts > G-CONTRAST-COMPUTED — authored token pairs clear their floors, by computation > §5 every contrast figure a token comment claims is TRUE of the bytes > "that pair would read 7.22" (light-dark.css, light)
+AssertionError: the claim string is still in src/styles/tokens/light-dark.css: expected '/* tokens/light-dark.css\n   §-1a coa…' to contain 'that pair would read 7.22'
+
+- Expected
++ Received
+
+- that pair would read 7.22
++ /* tokens/light-dark.css
++    §-1a coarse-pointer comfort + §-1b light-dark() color architecture — the @media (pointer:coarse) / @supports (light-dark()) overrides. After the master token partials (overrides them). (No device-DPR blur arm: the 2dppx overlay writer is KILLED, §-1a below.)
++    A partial of the tokens.css cascade; @import-ed by tokens.css in
++    cascade order. Same :root cascade context as its siblings. */
++
++ /* The GLOBAL coarse-pointer comfort amplification. The WHOLE library
++    — buttons, inputs, badges, toggles, the dock (a specialization that reads
++    `--ui-scale`) — grows ~1.5× on touch from this ONE place, the dock-only 1.5×
++    lifted to the master scalar so the touch scale is CONSISTENT across the library
++    (without this the dock grows but the buttons do not — a three-scale split). The
++    WCAG-2.5.5 44px touch floor is enforced HERE too: `--control-floor` lifts to
++    `--touch-target`, so every scaled control-height `max(scaled, floor)` clamps at
++    ≥ 44px regardless of the scalar (a consumer dialing `--ui-scale` below 1 still
++    cannot drop a control under the target). Fine-pointer is byte-identical
++    (`--ui-scale` stays 1). `--ui-coarse-scale` is the public default a consumer
++    retunes. */
++ @media (pointer: coarse) {
++     :root {
++         --ui-scale: var(--ui-coarse-scale, 1.5);
++         --control-floor: var(--touch-target, 2.75rem);
++         /* THE TYPE TAKES THE NO-ZOOM FLOOR, NOT THE COMFORT SCALE. The coarse 1.5×
++            applied to the type would paint 21px field text in a 54px bar at 390, 1.72×
++            its pane subtitle against 1.14× on desktop. A touch target is BOX — the heights above keep the 1.5× — and the one type law touch
++            adds is iOS Safari's: a focused field under 16px zooms the page. So the
++            default rung floors at 16px over its unscaled fluid base. The caption step
++            floors at 14px, and the `-sm` rung is the caption step, so menu
++            secondaries, shortcuts, group headings, captions and sm buttons all read 14px
++            at the least: still the quieter rung on touch (0.875 of the default, as
++            0.86-0.88 on desktop), where a 1rem `-sm` floor would flatten them onto the
++            primary 16px. Touch, not width, carries the 16px default: a desktop window
++            keeps its fluid default at every width, and a tablet held in the hand takes
++            the floor. The no-zoom law binds FIELDS only, so the field recipes floor there:
++            `--field-text-floor` below, read by `.input-pill`, `.input-bar-field` and
++            `.field-control`, lifts a field to 16px and nothing else. */
++         --control-text: max(var(--type-small), 1rem);
++         --type-caption-floor: 0.875rem;
++         --control-text-sm: var(--type-caption);
++         --field-text-floor: 1rem;
++     }
++ }
++
++ /* THE CAPTION STEP FLOORS AT 14PX on touch at every width (the coarse block above), and
++    below 768px whatever the pointer (here): its fluid rung reads 12.0px at 320, 12.2px at 390
++    and 13.0px at 767, and nothing readable goes under 14px on a phone or in a narrow window.
++    A mouse window 768px or wider keeps the fluid step. The `-sm` rung is the caption step
++    (times `--ui-scale`, 1 under a mouse), so it floors with it; the micro step under it keeps
++    its 11px. The touch floor stays inside the coarse block so that a page which inlines that
++    block ahead of the sheet (a critical-CSS slice) carries every touch token with it. */
++ @media (width < 768px) {
++     :root {
++         --type-caption-floor: 0.875rem;
++     }
++ }
++
++ /* NO device-conditional overlay-blur rung. The overlay role resolves 11px at EVERY
++    DPR (the `:root` budget radius in glass.css). The former `@media (min-resolution:
++    2dppx)` writer that lifted overlay to 17px is KILLED (BJ.W-BLUR-LADDER C2): it broke
++    the owner's uniform-subtlety direction, inverted the hierarchy (a calm overlay
++    outgrew the 16px deep ceiling), and carried no perceptual/performance warrant — a
++    CSS blur radius maps over MORE device pixels at higher DPR, so the claimed
++    "amortization" is physically incomplete. Reintroduction is a later born-RED proposal
++    that must demonstrate a role benefit over a real receiver in current Chromium+Safari
++    at DPR 1 and 2, not a defer. `glass-subtlety.test.ts` REDs on any restored writer. */
++
++ /* ═══════════════════════════════════════════════
++    §-1b LIGHT-DARK() COLOR ARCHITECTURE
++
++    Every PAIRED color token (a token whose `:root` and `.dark` values are
++    BOTH a <color> and differ) folds onto one `light-dark(light, dark)`
++    declaration, keyed off the element's `color-scheme` (§-1). This is the
++    single-source-of-truth collapse of the `.dark` mirror AND the dynamism
++    win: an unregistered custom property holding a `light-dark()` expression
++    re-resolves under a descendant `color-scheme` override (a `.dark`
++    code-block embedded in a light page, or vice-versa).
++
++    DISCIPLINE (§2b — BINDING): these tokens MUST stay UNREGISTERED (no
++    `@property … syntax:"<color>"`). A registered <color> would resolve ONCE
++    at the declaring element and inherit the RESOLVED color, freezing the
++    descendant re-resolution. glass-ui's only `@property` registrations (§18)
++    are non-color (percentage/length), so the discipline holds — adds NO
++    color `@property`.
++
++    The semantic `var()`-aliases (`--background`, `--muted`, `--border`,
++    `--secondary`, `--accent`, `--card-foreground`, …) do NOT appear here:
++    they point at the SAME source name in both modes and auto-track once the
++    `--neutral-*` ladder + `--foreground` resolve via `light-dark()`. Their
++    redundant `.dark` re-declarations DELETE below.
++
++    FALLBACK (§2c): this whole block is `@supports`-gated, so an engine
++    WITHOUT `light-dark()` skips it and the retained `.dark` class block (the
++    fallback floor) drives dark identically. `light-dark()` is the
++    enhancement OVER the class — not a parallel alias. Baseline Newly
++    Available; the fallback floor is the pre-existing class block (net-zero
++    new fallback LOC).
++
++    IDIOM-REVERSAL — the CANONICAL single source for COLOR
++    colors → `light-dark()` only is
++    now the CANON: this block is the single source of truth for every paired
++    COLOR token. The `.dark {}` color re-declarations (dark-arm.css) are the
++    fallback-floor LOCKSTEP WITNESSES only — they MUST byte-agree with the dark
++    arg here, never a second value (two arms painting two different dark colors
++    is the bug; `proof:glass` clause DA1 reds a divergence). SHADOWS and INSETS
++    go the OTHER way: `.dark {}` plain arms ONLY, NEVER folded into
++    `light-dark()` — a `light-dark()` wrapping shadow fragments computes the
++    WHOLE box-shadow to `none` (the inset-shadow trap; `proof:glass` DA2 reds a
++    shadow-valued light-dark()). One mechanism per token TYPE. This SUPERSEDES
++    the plain per-mode pair idiom for COLOR tokens (the reversal is INTENTIONAL,
++    recorded here).
++    ═══════════════════════════════════════════════ */
++ @supports (color: light-dark(white, black)) {
++     :root {
++         /* Neutral ladder — the source the var()-aliases track. scope 1:
++            the dark --neutral-0 page floor DEEPENS L6→L4 (LOCKSTEP dark-arm.css ~~:32~~
++            --neutral-0 [2026-09-22 · O-32 CT2: twin by token name]) so the
++            lifted ~~L16 --card sits ~5× its relL~~ [2026-09-22 · O-32 CT2: L17 --card,
++            hsl(26 22% 17%), sits ≈8× its relL (measured)] — a real dark elevation step.
++            THE WARM-CHROMA FLOOR, BOTH ARMS in lockstep. The LIGHT arm warms
++            off the achromatic hsl-48 yellow-green onto the warm identity (hsl 28-40, OKLab
++            H 62-85°, C off the gray floor; LOCKSTEP color-radius.css). The DARK arm warms in
++            lockstep on the base (hsl 28-36, the dark neutrals carry chroma on
++            the NEW dark page/card — secondary→border C 0.0138-0.0286, muted-fg C 0.0255). The
++            dark page --neutral-0 hsl(24 9% 4%) is the (KEEP — its luminance floor).
++            Chroma-only at constant L — the AA contract preserved. */
++         --neutral-0: light-dark(hsl(40 30% 98%), hsl(24 9% 4%));
++         --neutral-1: light-dark(hsl(38 26% 95%), hsl(28 12% 11%));
++         --neutral-2: light-dark(hsl(34 28% 90%), hsl(28 14% 16%));
++         --neutral-3: light-dark(hsl(33 30% 82%), hsl(30 18% 22%));
++         --neutral-4: light-dark(hsl(32 26% 70%), hsl(30 16% 34%));
++         --neutral-5: light-dark(hsl(30 22% 40%), hsl(34 14% 62%));
++         --neutral-6: light-dark(hsl(28 24% 30%), hsl(36 14% 72%));
++
++         /* Core surfaces + ink. The DARK arg warmed off the H95.1°
++            yellow-green hsl(48 10% 90%) onto the no-gray identity hsl(30 14% 90%) (OKLab
++            H75.4°, L held) in LOCKSTEP with the .dark fallback floor (dark-arm.css ~~:60~~
++            --foreground [2026-09-22 · O-32 CT2: twin by token name]). The
++            LIGHT arg hsl(24 10% 10%) is already the warm-amber identity (H56°) — untouched. */
++         --foreground:                 light-dark(hsl(24 10% 10%), hsl(30 14% 90%));
++         /* The dark --card plate LIFTS L10→~~L16~~
++            [2026-09-22 · O-32 CT2: L17, hsl(26 22% 17%)] (LOCKSTEP
++            dark-arm.css ~~:51~~ --card [2026-09-22 · O-32 CT2: twin by token name]); the
++            public-data panel re-anchors L12→L18 to stay above it.
++            The LIGHT arm DECOUPLES off the near-achromatic page onto the
++            warm-cream plate ~~hsl(36 48% 97%)~~ [2026-09-22 · O-32 CT2: hsl(30 85% 96%),
++            the light arm of the `--card` declaration below and color-radius.css]
++            (LOCKSTEP color-radius.css --card) so the light glass plate reads
++            warm-not-gray; the dark arm is UNCHANGED. */
++         --card:                       light-dark(hsl(30 85% 96%), hsl(26 22% 17%));
++         --popover:                    light-dark(hsl(30 85% 96%), hsl(26 22% 17%));
++         --surface-public-data-panel:  light-dark(hsl(44 16% 96%), hsl(36 9% 18%));
++
++         /* The chromatic dark --primary (legendre-violet house
++            hue, oklab chroma 0.134; decoupled from the achromatic cream). LOCKSTEP dark-arm.css
++            ~~:59~~ --primary [2026-09-22 · O-32 CT2: twin by token name]. */
++         --primary:                 light-dark(hsl(24 10% 10%), oklch(0.739 0.134 318.1));
++         --primary-foreground:      light-dark(var(--neutral-0), hsl(24 10% 10%));
++         /* Dark-arm lift, SECOND CUT (A11Y W3-A). The stock shadcn dark
++            `hsl(0 62.8% 30.6%)` (L≈30.6) was a saturated-PLATE value used AS INK over
++            `--card` by the Alert destructive variant — ~~1.75:1~~ **1.39:1** over card
++            (illegible either way) [2026-08-05: re-derived against these bytes; the
++            1.75 figure is not true of the pair it names].
++            ~~Lifted to `hsl(0 80% 60%)`: 4.60:1 as text over `--card` (clears the 4.5
++            body floor) AND 5.03:1 as a plate vs the dark page.~~ [2026-08-05 · both
++            figures re-derived and STRUCK: `hsl(0 80% 60%)` computes **3.67:1** over
++            `--card`, not 4.60 — 4.60 is the ratio of the dark ink OVER that red, the
++            reciprocal pair — and **5.20:1** vs the page, not 5.03. The first lift was
++            sized against a transposed pair, so the ink job it was made for never
++            cleared.] Lifted again to `oklch(0.702 0.184 27.5)` — the light arm's own
++            hue — which clears BOTH of this token's jobs at once: **4.85:1** as ink over
++            `--card`/`--popover`, **6.88:1** as ink over the page, **6.08:1** as a plate
++            under the warm ink. The ink flips off-white → warm with the other three
++            tones (ink polarity is derived from the plate, never chosen). The light arm
++            is UNCHANGED: cream ink 4.70:1 on the plate (the ink is `--neutral-0`, not
++            pure white — that pair would read 4.89), and as ink it reads 4.70 over the
++            page / 4.53 over `--card` [2026-08-05: the old cell quoted 4.70 as the CARD
++            figure; 4.70 is the PAGE figure and 4.53 is the card one — both stated now].
++            Lockstep with the `.dark` fallback floor below (§2c). */
++         --destructive:             light-dark(hsl(0 72% 50%), oklch(0.702 0.184 27.5));
++         --destructive-foreground:  light-dark(var(--neutral-0), hsl(24 10% 10%));
++         /* The light-dark() arm of the house focus-accent
++            register (off the shadcn `--ring`; both halves byte-identical). */
++         --focus-ring-color:        light-dark(hsl(24 10% 10%), hsl(48 10% 70%));
++         --shadow:                  light-dark(hsl(24 10% 10%), hsl(0 0% 5%));
++
++         /* §4 native-control accent — the per-mode arms (dark reads the
++            mid-tone focus accent for checkmark-glyph contrast headroom, NOT the
++            near-white dark primary). Joins the light-dark() collapse; still
++            re-specified as `accent-color` inside `.dark` per §2b. */
++         --accent-color:            light-dark(var(--primary), var(--focus-ring-color));
++
++         /* Section palette — jewel tones brightened L for dark (oklch pairs;
++            Hue preserved, L evened).
++
++            ONE RAMP, TWO FILES. The light arm here must equal `color-radius.css`
++            declaration for declaration — this is the arm a @supports-split engine
++            actually paints, so a retune applied there and not here forks the light arm
++            and nothing downstream can see it. The B-7 retune (light stops 4/6/10/11, to
++            clear 4.5:1 as text on `--card`) is carried on both, and
++            `G-CONTRAST-COMPUTED` §6c holds the pair. Dark is byte-untouched by the cure
++            and is not held by §6; the light pair is. */
++         --section-color-0:   light-dark(oklch(0.552 0.192 359.8), oklch(0.721 0.145 354.0));
++         --section-color-1:   light-dark(oklch(0.502 0.165 305.9), oklch(0.733 0.113 308.2));
++         --section-color-2:   light-dark(oklch(0.484 0.163 265.5), oklch(0.718 0.107 268.4));
++         --section-color-3:   light-dark(oklch(0.542 0.089 222.8), oklch(0.767 0.091 219.9));
++         --section-color-4:   light-dark(oklch(0.521 0.088 171.1), oklch(0.776 0.105 172.6));
++         --section-color-5:   light-dark(oklch(0.530 0.124 69.6),  oklch(0.813 0.109 78.2));
++         --section-color-6:   light-dark(oklch(0.549 0.201 30.4),  oklch(0.693 0.151 28.1));
++         --section-color-7:   light-dark(oklch(0.532 0.180 317.5), oklch(0.739 0.134 318.1));
++         --section-color-8:   light-dark(oklch(0.520 0.176 8.4),   oklch(0.709 0.142 2.3));
++         --section-color-9:   light-dark(oklch(0.492 0.038 239.6), oklch(0.763 0.032 239.0));
++         --section-color-10:  light-dark(oklch(0.526 0.103 128.8), oklch(0.794 0.116 127.9));
++         --section-color-11:  light-dark(oklch(0.511 0.092 208.0), oklch(0.805 0.095 206.7));
++         --section-color-12:  light-dark(oklch(0.513 0.163 291.9), oklch(0.719 0.115 295.6));
++
++         --accent-pink:     light-dark(oklch(0.613 0.197 353.8), oklch(0.683 0.131 354.7));
++         --section-heading: light-dark(oklch(0.545 0.189 352.8), oklch(0.711 0.123 349.3));
++         --accent-red:      light-dark(oklch(0.574 0.216 27.5),  oklch(0.644 0.165 22.9));
++
++         /* Viz basis (amber/green stay var()-aliases → auto-track) */
++         --viz-fourier:   light-dark(oklch(0.579 0.201 30.4),  oklch(0.693 0.151 28.1));
++         --viz-chebyshev: light-dark(oklch(0.484 0.163 265.5), oklch(0.718 0.107 268.4));
++         --viz-legendre:  light-dark(oklch(0.532 0.180 317.5), oklch(0.739 0.134 318.1));
++
++         /* Semantic UI accents */
++         --tier-featured: light-dark(oklch(0.841 0.173 84.2),  oklch(0.867 0.165 88.7));
++         --tier-saved:    light-dark(oklch(0.676 0.176 252.3), oklch(0.748 0.135 250.1));
++         --like:          light-dark(oklch(0.633 0.200 24.9),  oklch(0.690 0.162 22.2));
++         --success:       light-dark(oklch(0.600 0.192 149.5), oklch(0.805 0.186 151.6));
++         --warning:       light-dark(oklch(0.635 0.165 70.6),  oklch(0.809 0.150 76.6));
++         --info:          light-dark(oklch(0.626 0.186 259.6), oklch(0.713 0.138 259.5));
++         --delete:        light-dark(oklch(0.597 0.198 25.5),  oklch(0.644 0.170 23.1));
++
++         /* Semantic foregrounds. ~~success/info split the arms; warning-foreground is
++            identical both modes → stays a single light-mode declaration.~~
++            [2026-08-05 · A11Y W3-A: all three now resolve to the SAME warm ink in both
++            arms — ink polarity is derived from the plate, and both arms' plates are
++            luminous — so the split collapses and success/info join warning as single
++            light-mode declarations (`color-radius.css` §semantic-foregrounds). Nothing
++            is declared here that a `light-dark()` would not paint identically; a
++            re-fork would be an indirection with no arm behind it.] */
++
++         /* Gold family */
++         --gold:       light-dark(oklch(0.751 0.147 84.2), oklch(0.784 0.143 86.0));
++         --gold-light: light-dark(oklch(0.890 0.183 96.1), oklch(0.898 0.182 97.4));
++         --gold-dark:  light-dark(oklch(0.599 0.132 64.2), oklch(0.678 0.150 63.8));
++
++         /* Silver family — the `light-dark()` arm
++            mirroring gold's exact shape: light value, dark-lifted value. The cool
++            near-achromatic structure metal (the named exception).
++            `--silver-deep` is mode-invariant — not a `light-dark()` pair, exactly as
++            `--gold-deep` is omitted from this block. */
++         --silver:       light-dark(oklch(0.760 0.012 255), oklch(0.792 0.012 255));
++         --silver-light: light-dark(oklch(0.902 0.010 255), oklch(0.912 0.010 255));
++         --silver-dark:  light-dark(oklch(0.582 0.014 255), oklch(0.648 0.014 255));
++
++         /* Bronze family — the `light-dark()` arm mirroring
++            gold's exact shape: light value, dark-lifted value (~+0.03 L so the warm
++            metal reads on the deep canvas). The third brand metal (warm-brown ~54°,
++            chroma above the floor). `--bronze-deep` is mode-invariant —
++            not a `light-dark()` pair, exactly as `--gold-deep`/`--silver-deep` are
++            omitted from this block. */
++         --bronze:       light-dark(oklch(0.620 0.092 54.0), oklch(0.650 0.090 54.0));
++         --bronze-light: light-dark(oklch(0.760 0.112 60.0), oklch(0.790 0.110 60.0));
++         --bronze-dark:  light-dark(oklch(0.500 0.082 50.0), oklch(0.560 0.085 50.0));
++     }
++ }
++
+
+ ❯ tests/styles/contrast-computed.test.ts:911:72
+    909|             it(`"${claim}" (${file.split("/").pop()}, ${arm})`, () => {
+    910|                 const source = read(file);
+    911|                 expect(source, `the claim string is still in ${file}`)…
+       |                                                                        ^
+    912|                 const stated = claim.match(/(\d+\.\d+)/);
+    913|                 expect(stated, `"${claim}" states a figure`).not.toBeN…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  tests/styles/contrast-computed.test.ts > G-CONTRAST-COMPUTED — authored token pairs clear their floors, by computation > §5 every contrast figure a token comment claims is TRUE of the bytes > "it reads 6.95 over the page" (light-dark.css, light)
+AssertionError: the claim string is still in src/styles/tokens/light-dark.css: expected '/* tokens/light-dark.css\n   §-1a coa…' to contain 'it reads 6.95 over the page'
+
+- Expected
++ Received
+
+- it reads 6.95 over the page
++ /* tokens/light-dark.css
++    §-1a coarse-pointer comfort + §-1b light-dark() color architecture — the @media (pointer:coarse) / @supports (light-dark()) overrides. After the master token partials (overrides them). (No device-DPR blur arm: the 2dppx overlay writer is KILLED, §-1a below.)
++    A partial of the tokens.css cascade; @import-ed by tokens.css in
++    cascade order. Same :root cascade context as its siblings. */
++
++ /* The GLOBAL coarse-pointer comfort amplification. The WHOLE library
++    — buttons, inputs, badges, toggles, the dock (a specialization that reads
++    `--ui-scale`) — grows ~1.5× on touch from this ONE place, the dock-only 1.5×
++    lifted to the master scalar so the touch scale is CONSISTENT across the library
++    (without this the dock grows but the buttons do not — a three-scale split). The
++    WCAG-2.5.5 44px touch floor is enforced HERE too: `--control-floor` lifts to
++    `--touch-target`, so every scaled control-height `max(scaled, floor)` clamps at
++    ≥ 44px regardless of the scalar (a consumer dialing `--ui-scale` below 1 still
++    cannot drop a control under the target). Fine-pointer is byte-identical
++    (`--ui-scale` stays 1). `--ui-coarse-scale` is the public default a consumer
++    retunes. */
++ @media (pointer: coarse) {
++     :root {
++         --ui-scale: var(--ui-coarse-scale, 1.5);
++         --control-floor: var(--touch-target, 2.75rem);
++         /* THE TYPE TAKES THE NO-ZOOM FLOOR, NOT THE COMFORT SCALE. The coarse 1.5×
++            applied to the type would paint 21px field text in a 54px bar at 390, 1.72×
++            its pane subtitle against 1.14× on desktop. A touch target is BOX — the heights above keep the 1.5× — and the one type law touch
++            adds is iOS Safari's: a focused field under 16px zooms the page. So the
++            default rung floors at 16px over its unscaled fluid base. The caption step
++            floors at 14px, and the `-sm` rung is the caption step, so menu
++            secondaries, shortcuts, group headings, captions and sm buttons all read 14px
++            at the least: still the quieter rung on touch (0.875 of the default, as
++            0.86-0.88 on desktop), where a 1rem `-sm` floor would flatten them onto the
++            primary 16px. Touch, not width, carries the 16px default: a desktop window
++            keeps its fluid default at every width, and a tablet held in the hand takes
++            the floor. The no-zoom law binds FIELDS only, so the field recipes floor there:
++            `--field-text-floor` below, read by `.input-pill`, `.input-bar-field` and
++            `.field-control`, lifts a field to 16px and nothing else. */
++         --control-text: max(var(--type-small), 1rem);
++         --type-caption-floor: 0.875rem;
++         --control-text-sm: var(--type-caption);
++         --field-text-floor: 1rem;
++     }
++ }
++
++ /* THE CAPTION STEP FLOORS AT 14PX on touch at every width (the coarse block above), and
++    below 768px whatever the pointer (here): its fluid rung reads 12.0px at 320, 12.2px at 390
++    and 13.0px at 767, and nothing readable goes under 14px on a phone or in a narrow window.
++    A mouse window 768px or wider keeps the fluid step. The `-sm` rung is the caption step
++    (times `--ui-scale`, 1 under a mouse), so it floors with it; the micro step under it keeps
++    its 11px. The touch floor stays inside the coarse block so that a page which inlines that
++    block ahead of the sheet (a critical-CSS slice) carries every touch token with it. */
++ @media (width < 768px) {
++     :root {
++         --type-caption-floor: 0.875rem;
++     }
++ }
++
++ /* NO device-conditional overlay-blur rung. The overlay role resolves 11px at EVERY
++    DPR (the `:root` budget radius in glass.css). The former `@media (min-resolution:
++    2dppx)` writer that lifted overlay to 17px is KILLED (BJ.W-BLUR-LADDER C2): it broke
++    the owner's uniform-subtlety direction, inverted the hierarchy (a calm overlay
++    outgrew the 16px deep ceiling), and carried no perceptual/performance warrant — a
++    CSS blur radius maps over MORE device pixels at higher DPR, so the claimed
++    "amortization" is physically incomplete. Reintroduction is a later born-RED proposal
++    that must demonstrate a role benefit over a real receiver in current Chromium+Safari
++    at DPR 1 and 2, not a defer. `glass-subtlety.test.ts` REDs on any restored writer. */
++
++ /* ═══════════════════════════════════════════════
++    §-1b LIGHT-DARK() COLOR ARCHITECTURE
++
++    Every PAIRED color token (a token whose `:root` and `.dark` values are
++    BOTH a <color> and differ) folds onto one `light-dark(light, dark)`
++    declaration, keyed off the element's `color-scheme` (§-1). This is the
++    single-source-of-truth collapse of the `.dark` mirror AND the dynamism
++    win: an unregistered custom property holding a `light-dark()` expression
++    re-resolves under a descendant `color-scheme` override (a `.dark`
++    code-block embedded in a light page, or vice-versa).
++
++    DISCIPLINE (§2b — BINDING): these tokens MUST stay UNREGISTERED (no
++    `@property … syntax:"<color>"`). A registered <color> would resolve ONCE
++    at the declaring element and inherit the RESOLVED color, freezing the
++    descendant re-resolution. glass-ui's only `@property` registrations (§18)
++    are non-color (percentage/length), so the discipline holds — adds NO
++    color `@property`.
++
++    The semantic `var()`-aliases (`--background`, `--muted`, `--border`,
++    `--secondary`, `--accent`, `--card-foreground`, …) do NOT appear here:
++    they point at the SAME source name in both modes and auto-track once the
++    `--neutral-*` ladder + `--foreground` resolve via `light-dark()`. Their
++    redundant `.dark` re-declarations DELETE below.
++
++    FALLBACK (§2c): this whole block is `@supports`-gated, so an engine
++    WITHOUT `light-dark()` skips it and the retained `.dark` class block (the
++    fallback floor) drives dark identically. `light-dark()` is the
++    enhancement OVER the class — not a parallel alias. Baseline Newly
++    Available; the fallback floor is the pre-existing class block (net-zero
++    new fallback LOC).
++
++    IDIOM-REVERSAL — the CANONICAL single source for COLOR
++    colors → `light-dark()` only is
++    now the CANON: this block is the single source of truth for every paired
++    COLOR token. The `.dark {}` color re-declarations (dark-arm.css) are the
++    fallback-floor LOCKSTEP WITNESSES only — they MUST byte-agree with the dark
++    arg here, never a second value (two arms painting two different dark colors
++    is the bug; `proof:glass` clause DA1 reds a divergence). SHADOWS and INSETS
++    go the OTHER way: `.dark {}` plain arms ONLY, NEVER folded into
++    `light-dark()` — a `light-dark()` wrapping shadow fragments computes the
++    WHOLE box-shadow to `none` (the inset-shadow trap; `proof:glass` DA2 reds a
++    shadow-valued light-dark()). One mechanism per token TYPE. This SUPERSEDES
++    the plain per-mode pair idiom for COLOR tokens (the reversal is INTENTIONAL,
++    recorded here).
++    ═══════════════════════════════════════════════ */
++ @supports (color: light-dark(white, black)) {
++     :root {
++         /* Neutral ladder — the source the var()-aliases track. scope 1:
++            the dark --neutral-0 page floor DEEPENS L6→L4 (LOCKSTEP dark-arm.css ~~:32~~
++            --neutral-0 [2026-09-22 · O-32 CT2: twin by token name]) so the
++            lifted ~~L16 --card sits ~5× its relL~~ [2026-09-22 · O-32 CT2: L17 --card,
++            hsl(26 22% 17%), sits ≈8× its relL (measured)] — a real dark elevation step.
++            THE WARM-CHROMA FLOOR, BOTH ARMS in lockstep. The LIGHT arm warms
++            off the achromatic hsl-48 yellow-green onto the warm identity (hsl 28-40, OKLab
++            H 62-85°, C off the gray floor; LOCKSTEP color-radius.css). The DARK arm warms in
++            lockstep on the base (hsl 28-36, the dark neutrals carry chroma on
++            the NEW dark page/card — secondary→border C 0.0138-0.0286, muted-fg C 0.0255). The
++            dark page --neutral-0 hsl(24 9% 4%) is the (KEEP — its luminance floor).
++            Chroma-only at constant L — the AA contract preserved. */
++         --neutral-0: light-dark(hsl(40 30% 98%), hsl(24 9% 4%));
++         --neutral-1: light-dark(hsl(38 26% 95%), hsl(28 12% 11%));
++         --neutral-2: light-dark(hsl(34 28% 90%), hsl(28 14% 16%));
++         --neutral-3: light-dark(hsl(33 30% 82%), hsl(30 18% 22%));
++         --neutral-4: light-dark(hsl(32 26% 70%), hsl(30 16% 34%));
++         --neutral-5: light-dark(hsl(30 22% 40%), hsl(34 14% 62%));
++         --neutral-6: light-dark(hsl(28 24% 30%), hsl(36 14% 72%));
++
++         /* Core surfaces + ink. The DARK arg warmed off the H95.1°
++            yellow-green hsl(48 10% 90%) onto the no-gray identity hsl(30 14% 90%) (OKLab
++            H75.4°, L held) in LOCKSTEP with the .dark fallback floor (dark-arm.css ~~:60~~
++            --foreground [2026-09-22 · O-32 CT2: twin by token name]). The
++            LIGHT arg hsl(24 10% 10%) is already the warm-amber identity (H56°) — untouched. */
++         --foreground:                 light-dark(hsl(24 10% 10%), hsl(30 14% 90%));
++         /* The dark --card plate LIFTS L10→~~L16~~
++            [2026-09-22 · O-32 CT2: L17, hsl(26 22% 17%)] (LOCKSTEP
++            dark-arm.css ~~:51~~ --card [2026-09-22 · O-32 CT2: twin by token name]); the
++            public-data panel re-anchors L12→L18 to stay above it.
++            The LIGHT arm DECOUPLES off the near-achromatic page onto the
++            warm-cream plate ~~hsl(36 48% 97%)~~ [2026-09-22 · O-32 CT2: hsl(30 85% 96%),
++            the light arm of the `--card` declaration below and color-radius.css]
++            (LOCKSTEP color-radius.css --card) so the light glass plate reads
++            warm-not-gray; the dark arm is UNCHANGED. */
++         --card:                       light-dark(hsl(30 85% 96%), hsl(26 22% 17%));
++         --popover:                    light-dark(hsl(30 85% 96%), hsl(26 22% 17%));
++         --surface-public-data-panel:  light-dark(hsl(44 16% 96%), hsl(36 9% 18%));
++
++         /* The chromatic dark --primary (legendre-violet house
++            hue, oklab chroma 0.134; decoupled from the achromatic cream). LOCKSTEP dark-arm.css
++            ~~:59~~ --primary [2026-09-22 · O-32 CT2: twin by token name]. */
++         --primary:                 light-dark(hsl(24 10% 10%), oklch(0.739 0.134 318.1));
++         --primary-foreground:      light-dark(var(--neutral-0), hsl(24 10% 10%));
++         /* Dark-arm lift, SECOND CUT (A11Y W3-A). The stock shadcn dark
++            `hsl(0 62.8% 30.6%)` (L≈30.6) was a saturated-PLATE value used AS INK over
++            `--card` by the Alert destructive variant — ~~1.75:1~~ **1.39:1** over card
++            (illegible either way) [2026-08-05: re-derived against these bytes; the
++            1.75 figure is not true of the pair it names].
++            ~~Lifted to `hsl(0 80% 60%)`: 4.60:1 as text over `--card` (clears the 4.5
++            body floor) AND 5.03:1 as a plate vs the dark page.~~ [2026-08-05 · both
++            figures re-derived and STRUCK: `hsl(0 80% 60%)` computes **3.67:1** over
++            `--card`, not 4.60 — 4.60 is the ratio of the dark ink OVER that red, the
++            reciprocal pair — and **5.20:1** vs the page, not 5.03. The first lift was
++            sized against a transposed pair, so the ink job it was made for never
++            cleared.] Lifted again to `oklch(0.702 0.184 27.5)` — the light arm's own
++            hue — which clears BOTH of this token's jobs at once: **4.85:1** as ink over
++            `--card`/`--popover`, **6.88:1** as ink over the page, **6.08:1** as a plate
++            under the warm ink. The ink flips off-white → warm with the other three
++            tones (ink polarity is derived from the plate, never chosen). The light arm
++            is UNCHANGED: cream ink 4.70:1 on the plate (the ink is `--neutral-0`, not
++            pure white — that pair would read 4.89), and as ink it reads 4.70 over the
++            page / 4.53 over `--card` [2026-08-05: the old cell quoted 4.70 as the CARD
++            figure; 4.70 is the PAGE figure and 4.53 is the card one — both stated now].
++            Lockstep with the `.dark` fallback floor below (§2c). */
++         --destructive:             light-dark(hsl(0 72% 50%), oklch(0.702 0.184 27.5));
++         --destructive-foreground:  light-dark(var(--neutral-0), hsl(24 10% 10%));
++         /* The light-dark() arm of the house focus-accent
++            register (off the shadcn `--ring`; both halves byte-identical). */
++         --focus-ring-color:        light-dark(hsl(24 10% 10%), hsl(48 10% 70%));
++         --shadow:                  light-dark(hsl(24 10% 10%), hsl(0 0% 5%));
++
++         /* §4 native-control accent — the per-mode arms (dark reads the
++            mid-tone focus accent for checkmark-glyph contrast headroom, NOT the
++            near-white dark primary). Joins the light-dark() collapse; still
++            re-specified as `accent-color` inside `.dark` per §2b. */
++         --accent-color:            light-dark(var(--primary), var(--focus-ring-color));
++
++         /* Section palette — jewel tones brightened L for dark (oklch pairs;
++            Hue preserved, L evened).
++
++            ONE RAMP, TWO FILES. The light arm here must equal `color-radius.css`
++            declaration for declaration — this is the arm a @supports-split engine
++            actually paints, so a retune applied there and not here forks the light arm
++            and nothing downstream can see it. The B-7 retune (light stops 4/6/10/11, to
++            clear 4.5:1 as text on `--card`) is carried on both, and
++            `G-CONTRAST-COMPUTED` §6c holds the pair. Dark is byte-untouched by the cure
++            and is not held by §6; the light pair is. */
++         --section-color-0:   light-dark(oklch(0.552 0.192 359.8), oklch(0.721 0.145 354.0));
++         --section-color-1:   light-dark(oklch(0.502 0.165 305.9), oklch(0.733 0.113 308.2));
++         --section-color-2:   light-dark(oklch(0.484 0.163 265.5), oklch(0.718 0.107 268.4));
++         --section-color-3:   light-dark(oklch(0.542 0.089 222.8), oklch(0.767 0.091 219.9));
++         --section-color-4:   light-dark(oklch(0.521 0.088 171.1), oklch(0.776 0.105 172.6));
++         --section-color-5:   light-dark(oklch(0.530 0.124 69.6),  oklch(0.813 0.109 78.2));
++         --section-color-6:   light-dark(oklch(0.549 0.201 30.4),  oklch(0.693 0.151 28.1));
++         --section-color-7:   light-dark(oklch(0.532 0.180 317.5), oklch(0.739 0.134 318.1));
++         --section-color-8:   light-dark(oklch(0.520 0.176 8.4),   oklch(0.709 0.142 2.3));
++         --section-color-9:   light-dark(oklch(0.492 0.038 239.6), oklch(0.763 0.032 239.0));
++         --section-color-10:  light-dark(oklch(0.526 0.103 128.8), oklch(0.794 0.116 127.9));
++         --section-color-11:  light-dark(oklch(0.511 0.092 208.0), oklch(0.805 0.095 206.7));
++         --section-color-12:  light-dark(oklch(0.513 0.163 291.9), oklch(0.719 0.115 295.6));
++
++         --accent-pink:     light-dark(oklch(0.613 0.197 353.8), oklch(0.683 0.131 354.7));
++         --section-heading: light-dark(oklch(0.545 0.189 352.8), oklch(0.711 0.123 349.3));
++         --accent-red:      light-dark(oklch(0.574 0.216 27.5),  oklch(0.644 0.165 22.9));
++
++         /* Viz basis (amber/green stay var()-aliases → auto-track) */
++         --viz-fourier:   light-dark(oklch(0.579 0.201 30.4),  oklch(0.693 0.151 28.1));
++         --viz-chebyshev: light-dark(oklch(0.484 0.163 265.5), oklch(0.718 0.107 268.4));
++         --viz-legendre:  light-dark(oklch(0.532 0.180 317.5), oklch(0.739 0.134 318.1));
++
++         /* Semantic UI accents */
++         --tier-featured: light-dark(oklch(0.841 0.173 84.2),  oklch(0.867 0.165 88.7));
++         --tier-saved:    light-dark(oklch(0.676 0.176 252.3), oklch(0.748 0.135 250.1));
++         --like:          light-dark(oklch(0.633 0.200 24.9),  oklch(0.690 0.162 22.2));
++         --success:       light-dark(oklch(0.600 0.192 149.5), oklch(0.805 0.186 151.6));
++         --warning:       light-dark(oklch(0.635 0.165 70.6),  oklch(0.809 0.150 76.6));
++         --info:          light-dark(oklch(0.626 0.186 259.6), oklch(0.713 0.138 259.5));
++         --delete:        light-dark(oklch(0.597 0.198 25.5),  oklch(0.644 0.170 23.1));
++
++         /* Semantic foregrounds. ~~success/info split the arms; warning-foreground is
++            identical both modes → stays a single light-mode declaration.~~
++            [2026-08-05 · A11Y W3-A: all three now resolve to the SAME warm ink in both
++            arms — ink polarity is derived from the plate, and both arms' plates are
++            luminous — so the split collapses and success/info join warning as single
++            light-mode declarations (`color-radius.css` §semantic-foregrounds). Nothing
++            is declared here that a `light-dark()` would not paint identically; a
++            re-fork would be an indirection with no arm behind it.] */
++
++         /* Gold family */
++         --gold:       light-dark(oklch(0.751 0.147 84.2), oklch(0.784 0.143 86.0));
++         --gold-light: light-dark(oklch(0.890 0.183 96.1), oklch(0.898 0.182 97.4));
++         --gold-dark:  light-dark(oklch(0.599 0.132 64.2), oklch(0.678 0.150 63.8));
++
++         /* Silver family — the `light-dark()` arm
++            mirroring gold's exact shape: light value, dark-lifted value. The cool
++            near-achromatic structure metal (the named exception).
++            `--silver-deep` is mode-invariant — not a `light-dark()` pair, exactly as
++            `--gold-deep` is omitted from this block. */
++         --silver:       light-dark(oklch(0.760 0.012 255), oklch(0.792 0.012 255));
++         --silver-light: light-dark(oklch(0.902 0.010 255), oklch(0.912 0.010 255));
++         --silver-dark:  light-dark(oklch(0.582 0.014 255), oklch(0.648 0.014 255));
++
++         /* Bronze family — the `light-dark()` arm mirroring
++            gold's exact shape: light value, dark-lifted value (~+0.03 L so the warm
++            metal reads on the deep canvas). The third brand metal (warm-brown ~54°,
++            chroma above the floor). `--bronze-deep` is mode-invariant —
++            not a `light-dark()` pair, exactly as `--gold-deep`/`--silver-deep` are
++            omitted from this block. */
++         --bronze:       light-dark(oklch(0.620 0.092 54.0), oklch(0.650 0.090 54.0));
++         --bronze-light: light-dark(oklch(0.760 0.112 60.0), oklch(0.790 0.110 60.0));
++         --bronze-dark:  light-dark(oklch(0.500 0.082 50.0), oklch(0.560 0.085 50.0));
++     }
++ }
++
+
+ ❯ tests/styles/contrast-computed.test.ts:911:72
+    909|             it(`"${claim}" (${file.split("/").pop()}, ${arm})`, () => {
+    910|                 const source = read(file);
+    911|                 expect(source, `the claim string is still in ${file}`)…
+       |                                                                        ^
+    912|                 const stated = claim.match(/(\d+\.\d+)/);
+    913|                 expect(stated, `"${claim}" states a figure`).not.toBeN…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  tests/styles/contrast-computed.test.ts > G-CONTRAST-COMPUTED — authored token pairs clear their floors, by computation > §5 every contrast figure a token comment claims is TRUE of the bytes > "6.69 over `--card`" (light-dark.css, light)
+AssertionError: the claim string is still in src/styles/tokens/light-dark.css: expected '/* tokens/light-dark.css\n   §-1a coa…' to contain '6.69 over `--card`'
+
+- Expected
++ Received
+
+- 6.69 over `--card`
++ /* tokens/light-dark.css
++    §-1a coarse-pointer comfort + §-1b light-dark() color architecture — the @media (pointer:coarse) / @supports (light-dark()) overrides. After the master token partials (overrides them). (No device-DPR blur arm: the 2dppx overlay writer is KILLED, §-1a below.)
++    A partial of the tokens.css cascade; @import-ed by tokens.css in
++    cascade order. Same :root cascade context as its siblings. */
++
++ /* The GLOBAL coarse-pointer comfort amplification. The WHOLE library
++    — buttons, inputs, badges, toggles, the dock (a specialization that reads
++    `--ui-scale`) — grows ~1.5× on touch from this ONE place, the dock-only 1.5×
++    lifted to the master scalar so the touch scale is CONSISTENT across the library
++    (without this the dock grows but the buttons do not — a three-scale split). The
++    WCAG-2.5.5 44px touch floor is enforced HERE too: `--control-floor` lifts to
++    `--touch-target`, so every scaled control-height `max(scaled, floor)` clamps at
++    ≥ 44px regardless of the scalar (a consumer dialing `--ui-scale` below 1 still
++    cannot drop a control under the target). Fine-pointer is byte-identical
++    (`--ui-scale` stays 1). `--ui-coarse-scale` is the public default a consumer
++    retunes. */
++ @media (pointer: coarse) {
++     :root {
++         --ui-scale: var(--ui-coarse-scale, 1.5);
++         --control-floor: var(--touch-target, 2.75rem);
++         /* THE TYPE TAKES THE NO-ZOOM FLOOR, NOT THE COMFORT SCALE. The coarse 1.5×
++            applied to the type would paint 21px field text in a 54px bar at 390, 1.72×
++            its pane subtitle against 1.14× on desktop. A touch target is BOX — the heights above keep the 1.5× — and the one type law touch
++            adds is iOS Safari's: a focused field under 16px zooms the page. So the
++            default rung floors at 16px over its unscaled fluid base. The caption step
++            floors at 14px, and the `-sm` rung is the caption step, so menu
++            secondaries, shortcuts, group headings, captions and sm buttons all read 14px
++            at the least: still the quieter rung on touch (0.875 of the default, as
++            0.86-0.88 on desktop), where a 1rem `-sm` floor would flatten them onto the
++            primary 16px. Touch, not width, carries the 16px default: a desktop window
++            keeps its fluid default at every width, and a tablet held in the hand takes
++            the floor. The no-zoom law binds FIELDS only, so the field recipes floor there:
++            `--field-text-floor` below, read by `.input-pill`, `.input-bar-field` and
++            `.field-control`, lifts a field to 16px and nothing else. */
++         --control-text: max(var(--type-small), 1rem);
++         --type-caption-floor: 0.875rem;
++         --control-text-sm: var(--type-caption);
++         --field-text-floor: 1rem;
++     }
++ }
++
++ /* THE CAPTION STEP FLOORS AT 14PX on touch at every width (the coarse block above), and
++    below 768px whatever the pointer (here): its fluid rung reads 12.0px at 320, 12.2px at 390
++    and 13.0px at 767, and nothing readable goes under 14px on a phone or in a narrow window.
++    A mouse window 768px or wider keeps the fluid step. The `-sm` rung is the caption step
++    (times `--ui-scale`, 1 under a mouse), so it floors with it; the micro step under it keeps
++    its 11px. The touch floor stays inside the coarse block so that a page which inlines that
++    block ahead of the sheet (a critical-CSS slice) carries every touch token with it. */
++ @media (width < 768px) {
++     :root {
++         --type-caption-floor: 0.875rem;
++     }
++ }
++
++ /* NO device-conditional overlay-blur rung. The overlay role resolves 11px at EVERY
++    DPR (the `:root` budget radius in glass.css). The former `@media (min-resolution:
++    2dppx)` writer that lifted overlay to 17px is KILLED (BJ.W-BLUR-LADDER C2): it broke
++    the owner's uniform-subtlety direction, inverted the hierarchy (a calm overlay
++    outgrew the 16px deep ceiling), and carried no perceptual/performance warrant — a
++    CSS blur radius maps over MORE device pixels at higher DPR, so the claimed
++    "amortization" is physically incomplete. Reintroduction is a later born-RED proposal
++    that must demonstrate a role benefit over a real receiver in current Chromium+Safari
++    at DPR 1 and 2, not a defer. `glass-subtlety.test.ts` REDs on any restored writer. */
++
++ /* ═══════════════════════════════════════════════
++    §-1b LIGHT-DARK() COLOR ARCHITECTURE
++
++    Every PAIRED color token (a token whose `:root` and `.dark` values are
++    BOTH a <color> and differ) folds onto one `light-dark(light, dark)`
++    declaration, keyed off the element's `color-scheme` (§-1). This is the
++    single-source-of-truth collapse of the `.dark` mirror AND the dynamism
++    win: an unregistered custom property holding a `light-dark()` expression
++    re-resolves under a descendant `color-scheme` override (a `.dark`
++    code-block embedded in a light page, or vice-versa).
++
++    DISCIPLINE (§2b — BINDING): these tokens MUST stay UNREGISTERED (no
++    `@property … syntax:"<color>"`). A registered <color> would resolve ONCE
++    at the declaring element and inherit the RESOLVED color, freezing the
++    descendant re-resolution. glass-ui's only `@property` registrations (§18)
++    are non-color (percentage/length), so the discipline holds — adds NO
++    color `@property`.
++
++    The semantic `var()`-aliases (`--background`, `--muted`, `--border`,
++    `--secondary`, `--accent`, `--card-foreground`, …) do NOT appear here:
++    they point at the SAME source name in both modes and auto-track once the
++    `--neutral-*` ladder + `--foreground` resolve via `light-dark()`. Their
++    redundant `.dark` re-declarations DELETE below.
++
++    FALLBACK (§2c): this whole block is `@supports`-gated, so an engine
++    WITHOUT `light-dark()` skips it and the retained `.dark` class block (the
++    fallback floor) drives dark identically. `light-dark()` is the
++    enhancement OVER the class — not a parallel alias. Baseline Newly
++    Available; the fallback floor is the pre-existing class block (net-zero
++    new fallback LOC).
++
++    IDIOM-REVERSAL — the CANONICAL single source for COLOR
++    colors → `light-dark()` only is
++    now the CANON: this block is the single source of truth for every paired
++    COLOR token. The `.dark {}` color re-declarations (dark-arm.css) are the
++    fallback-floor LOCKSTEP WITNESSES only — they MUST byte-agree with the dark
++    arg here, never a second value (two arms painting two different dark colors
++    is the bug; `proof:glass` clause DA1 reds a divergence). SHADOWS and INSETS
++    go the OTHER way: `.dark {}` plain arms ONLY, NEVER folded into
++    `light-dark()` — a `light-dark()` wrapping shadow fragments computes the
++    WHOLE box-shadow to `none` (the inset-shadow trap; `proof:glass` DA2 reds a
++    shadow-valued light-dark()). One mechanism per token TYPE. This SUPERSEDES
++    the plain per-mode pair idiom for COLOR tokens (the reversal is INTENTIONAL,
++    recorded here).
++    ═══════════════════════════════════════════════ */
++ @supports (color: light-dark(white, black)) {
++     :root {
++         /* Neutral ladder — the source the var()-aliases track. scope 1:
++            the dark --neutral-0 page floor DEEPENS L6→L4 (LOCKSTEP dark-arm.css ~~:32~~
++            --neutral-0 [2026-09-22 · O-32 CT2: twin by token name]) so the
++            lifted ~~L16 --card sits ~5× its relL~~ [2026-09-22 · O-32 CT2: L17 --card,
++            hsl(26 22% 17%), sits ≈8× its relL (measured)] — a real dark elevation step.
++            THE WARM-CHROMA FLOOR, BOTH ARMS in lockstep. The LIGHT arm warms
++            off the achromatic hsl-48 yellow-green onto the warm identity (hsl 28-40, OKLab
++            H 62-85°, C off the gray floor; LOCKSTEP color-radius.css). The DARK arm warms in
++            lockstep on the base (hsl 28-36, the dark neutrals carry chroma on
++            the NEW dark page/card — secondary→border C 0.0138-0.0286, muted-fg C 0.0255). The
++            dark page --neutral-0 hsl(24 9% 4%) is the (KEEP — its luminance floor).
++            Chroma-only at constant L — the AA contract preserved. */
++         --neutral-0: light-dark(hsl(40 30% 98%), hsl(24 9% 4%));
++         --neutral-1: light-dark(hsl(38 26% 95%), hsl(28 12% 11%));
++         --neutral-2: light-dark(hsl(34 28% 90%), hsl(28 14% 16%));
++         --neutral-3: light-dark(hsl(33 30% 82%), hsl(30 18% 22%));
++         --neutral-4: light-dark(hsl(32 26% 70%), hsl(30 16% 34%));
++         --neutral-5: light-dark(hsl(30 22% 40%), hsl(34 14% 62%));
++         --neutral-6: light-dark(hsl(28 24% 30%), hsl(36 14% 72%));
++
++         /* Core surfaces + ink. The DARK arg warmed off the H95.1°
++            yellow-green hsl(48 10% 90%) onto the no-gray identity hsl(30 14% 90%) (OKLab
++            H75.4°, L held) in LOCKSTEP with the .dark fallback floor (dark-arm.css ~~:60~~
++            --foreground [2026-09-22 · O-32 CT2: twin by token name]). The
++            LIGHT arg hsl(24 10% 10%) is already the warm-amber identity (H56°) — untouched. */
++         --foreground:                 light-dark(hsl(24 10% 10%), hsl(30 14% 90%));
++         /* The dark --card plate LIFTS L10→~~L16~~
++            [2026-09-22 · O-32 CT2: L17, hsl(26 22% 17%)] (LOCKSTEP
++            dark-arm.css ~~:51~~ --card [2026-09-22 · O-32 CT2: twin by token name]); the
++            public-data panel re-anchors L12→L18 to stay above it.
++            The LIGHT arm DECOUPLES off the near-achromatic page onto the
++            warm-cream plate ~~hsl(36 48% 97%)~~ [2026-09-22 · O-32 CT2: hsl(30 85% 96%),
++            the light arm of the `--card` declaration below and color-radius.css]
++            (LOCKSTEP color-radius.css --card) so the light glass plate reads
++            warm-not-gray; the dark arm is UNCHANGED. */
++         --card:                       light-dark(hsl(30 85% 96%), hsl(26 22% 17%));
++         --popover:                    light-dark(hsl(30 85% 96%), hsl(26 22% 17%));
++         --surface-public-data-panel:  light-dark(hsl(44 16% 96%), hsl(36 9% 18%));
++
++         /* The chromatic dark --primary (legendre-violet house
++            hue, oklab chroma 0.134; decoupled from the achromatic cream). LOCKSTEP dark-arm.css
++            ~~:59~~ --primary [2026-09-22 · O-32 CT2: twin by token name]. */
++         --primary:                 light-dark(hsl(24 10% 10%), oklch(0.739 0.134 318.1));
++         --primary-foreground:      light-dark(var(--neutral-0), hsl(24 10% 10%));
++         /* Dark-arm lift, SECOND CUT (A11Y W3-A). The stock shadcn dark
++            `hsl(0 62.8% 30.6%)` (L≈30.6) was a saturated-PLATE value used AS INK over
++            `--card` by the Alert destructive variant — ~~1.75:1~~ **1.39:1** over card
++            (illegible either way) [2026-08-05: re-derived against these bytes; the
++            1.75 figure is not true of the pair it names].
++            ~~Lifted to `hsl(0 80% 60%)`: 4.60:1 as text over `--card` (clears the 4.5
++            body floor) AND 5.03:1 as a plate vs the dark page.~~ [2026-08-05 · both
++            figures re-derived and STRUCK: `hsl(0 80% 60%)` computes **3.67:1** over
++            `--card`, not 4.60 — 4.60 is the ratio of the dark ink OVER that red, the
++            reciprocal pair — and **5.20:1** vs the page, not 5.03. The first lift was
++            sized against a transposed pair, so the ink job it was made for never
++            cleared.] Lifted again to `oklch(0.702 0.184 27.5)` — the light arm's own
++            hue — which clears BOTH of this token's jobs at once: **4.85:1** as ink over
++            `--card`/`--popover`, **6.88:1** as ink over the page, **6.08:1** as a plate
++            under the warm ink. The ink flips off-white → warm with the other three
++            tones (ink polarity is derived from the plate, never chosen). The light arm
++            is UNCHANGED: cream ink 4.70:1 on the plate (the ink is `--neutral-0`, not
++            pure white — that pair would read 4.89), and as ink it reads 4.70 over the
++            page / 4.53 over `--card` [2026-08-05: the old cell quoted 4.70 as the CARD
++            figure; 4.70 is the PAGE figure and 4.53 is the card one — both stated now].
++            Lockstep with the `.dark` fallback floor below (§2c). */
++         --destructive:             light-dark(hsl(0 72% 50%), oklch(0.702 0.184 27.5));
++         --destructive-foreground:  light-dark(var(--neutral-0), hsl(24 10% 10%));
++         /* The light-dark() arm of the house focus-accent
++            register (off the shadcn `--ring`; both halves byte-identical). */
++         --focus-ring-color:        light-dark(hsl(24 10% 10%), hsl(48 10% 70%));
++         --shadow:                  light-dark(hsl(24 10% 10%), hsl(0 0% 5%));
++
++         /* §4 native-control accent — the per-mode arms (dark reads the
++            mid-tone focus accent for checkmark-glyph contrast headroom, NOT the
++            near-white dark primary). Joins the light-dark() collapse; still
++            re-specified as `accent-color` inside `.dark` per §2b. */
++         --accent-color:            light-dark(var(--primary), var(--focus-ring-color));
++
++         /* Section palette — jewel tones brightened L for dark (oklch pairs;
++            Hue preserved, L evened).
++
++            ONE RAMP, TWO FILES. The light arm here must equal `color-radius.css`
++            declaration for declaration — this is the arm a @supports-split engine
++            actually paints, so a retune applied there and not here forks the light arm
++            and nothing downstream can see it. The B-7 retune (light stops 4/6/10/11, to
++            clear 4.5:1 as text on `--card`) is carried on both, and
++            `G-CONTRAST-COMPUTED` §6c holds the pair. Dark is byte-untouched by the cure
++            and is not held by §6; the light pair is. */
++         --section-color-0:   light-dark(oklch(0.552 0.192 359.8), oklch(0.721 0.145 354.0));
++         --section-color-1:   light-dark(oklch(0.502 0.165 305.9), oklch(0.733 0.113 308.2));
++         --section-color-2:   light-dark(oklch(0.484 0.163 265.5), oklch(0.718 0.107 268.4));
++         --section-color-3:   light-dark(oklch(0.542 0.089 222.8), oklch(0.767 0.091 219.9));
++         --section-color-4:   light-dark(oklch(0.521 0.088 171.1), oklch(0.776 0.105 172.6));
++         --section-color-5:   light-dark(oklch(0.530 0.124 69.6),  oklch(0.813 0.109 78.2));
++         --section-color-6:   light-dark(oklch(0.549 0.201 30.4),  oklch(0.693 0.151 28.1));
++         --section-color-7:   light-dark(oklch(0.532 0.180 317.5), oklch(0.739 0.134 318.1));
++         --section-color-8:   light-dark(oklch(0.520 0.176 8.4),   oklch(0.709 0.142 2.3));
++         --section-color-9:   light-dark(oklch(0.492 0.038 239.6), oklch(0.763 0.032 239.0));
++         --section-color-10:  light-dark(oklch(0.526 0.103 128.8), oklch(0.794 0.116 127.9));
++         --section-color-11:  light-dark(oklch(0.511 0.092 208.0), oklch(0.805 0.095 206.7));
++         --section-color-12:  light-dark(oklch(0.513 0.163 291.9), oklch(0.719 0.115 295.6));
++
++         --accent-pink:     light-dark(oklch(0.613 0.197 353.8), oklch(0.683 0.131 354.7));
++         --section-heading: light-dark(oklch(0.545 0.189 352.8), oklch(0.711 0.123 349.3));
++         --accent-red:      light-dark(oklch(0.574 0.216 27.5),  oklch(0.644 0.165 22.9));
++
++         /* Viz basis (amber/green stay var()-aliases → auto-track) */
++         --viz-fourier:   light-dark(oklch(0.579 0.201 30.4),  oklch(0.693 0.151 28.1));
++         --viz-chebyshev: light-dark(oklch(0.484 0.163 265.5), oklch(0.718 0.107 268.4));
++         --viz-legendre:  light-dark(oklch(0.532 0.180 317.5), oklch(0.739 0.134 318.1));
++
++         /* Semantic UI accents */
++         --tier-featured: light-dark(oklch(0.841 0.173 84.2),  oklch(0.867 0.165 88.7));
++         --tier-saved:    light-dark(oklch(0.676 0.176 252.3), oklch(0.748 0.135 250.1));
++         --like:          light-dark(oklch(0.633 0.200 24.9),  oklch(0.690 0.162 22.2));
++         --success:       light-dark(oklch(0.600 0.192 149.5), oklch(0.805 0.186 151.6));
++         --warning:       light-dark(oklch(0.635 0.165 70.6),  oklch(0.809 0.150 76.6));
++         --info:          light-dark(oklch(0.626 0.186 259.6), oklch(0.713 0.138 259.5));
++         --delete:        light-dark(oklch(0.597 0.198 25.5),  oklch(0.644 0.170 23.1));
++
++         /* Semantic foregrounds. ~~success/info split the arms; warning-foreground is
++            identical both modes → stays a single light-mode declaration.~~
++            [2026-08-05 · A11Y W3-A: all three now resolve to the SAME warm ink in both
++            arms — ink polarity is derived from the plate, and both arms' plates are
++            luminous — so the split collapses and success/info join warning as single
++            light-mode declarations (`color-radius.css` §semantic-foregrounds). Nothing
++            is declared here that a `light-dark()` would not paint identically; a
++            re-fork would be an indirection with no arm behind it.] */
++
++         /* Gold family */
++         --gold:       light-dark(oklch(0.751 0.147 84.2), oklch(0.784 0.143 86.0));
++         --gold-light: light-dark(oklch(0.890 0.183 96.1), oklch(0.898 0.182 97.4));
++         --gold-dark:  light-dark(oklch(0.599 0.132 64.2), oklch(0.678 0.150 63.8));
++
++         /* Silver family — the `light-dark()` arm
++            mirroring gold's exact shape: light value, dark-lifted value. The cool
++            near-achromatic structure metal (the named exception).
++            `--silver-deep` is mode-invariant — not a `light-dark()` pair, exactly as
++            `--gold-deep` is omitted from this block. */
++         --silver:       light-dark(oklch(0.760 0.012 255), oklch(0.792 0.012 255));
++         --silver-light: light-dark(oklch(0.902 0.010 255), oklch(0.912 0.010 255));
++         --silver-dark:  light-dark(oklch(0.582 0.014 255), oklch(0.648 0.014 255));
++
++         /* Bronze family — the `light-dark()` arm mirroring
++            gold's exact shape: light value, dark-lifted value (~+0.03 L so the warm
++            metal reads on the deep canvas). The third brand metal (warm-brown ~54°,
++            chroma above the floor). `--bronze-deep` is mode-invariant —
++            not a `light-dark()` pair, exactly as `--gold-deep`/`--silver-deep` are
++            omitted from this block. */
++         --bronze:       light-dark(oklch(0.620 0.092 54.0), oklch(0.650 0.090 54.0));
++         --bronze-light: light-dark(oklch(0.760 0.112 60.0), oklch(0.790 0.110 60.0));
++         --bronze-dark:  light-dark(oklch(0.500 0.082 50.0), oklch(0.560 0.085 50.0));
++     }
++ }
++
+
+ ❯ tests/styles/contrast-computed.test.ts:911:72
+    909|             it(`"${claim}" (${file.split("/").pop()}, ${arm})`, () => {
+    910|                 const source = read(file);
+    911|                 expect(source, `the claim string is still in ${file}`)…
+       |                                                                        ^
+    912|                 const stated = claim.match(/(\d+\.\d+)/);
+    913|                 expect(stated, `"${claim}" states a figure`).not.toBeN…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  tests/styles/contrast-computed.test.ts > G-CONTRAST-COMPUTED — authored token pairs clear their floors, by computation > §8 the library's own text inks read on the grounds they paint over > G-1 · the pill's edge is the perimeter rung of --foreground, one mix deep
+Error: the pill's rest paint starts with no 1px inset edge
+ ❯ pillEdge tests/styles/contrast-computed.test.ts:1231:31
+    1229|                 /\.segmented-tabs:not\(\.segmented-tabs--underline\) \…
+    1230|             );
+    1231|             if (!block) throw new Error("the pill's rest paint starts …
+       |                               ^
+    1232|             return block[1].replace(/\s+/g, " ");
+    1233|         };
+ ❯ tests/styles/contrast-computed.test.ts:1235:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  tests/styles/contrast-computed.test.ts > G-CONTRAST-COMPUTED — authored token pairs clear their floors, by computation > §8 the library's own text inks read on the grounds they paint over > G-1 · the selected pill's edge stands at 3:1 against the quiet track on --card [light]
+ FAIL  tests/styles/contrast-computed.test.ts > G-CONTRAST-COMPUTED — authored token pairs clear their floors, by computation > §8 the library's own text inks read on the grounds they paint over > G-1 · the selected pill's edge stands at 3:1 against the quiet track on --card [dark]
+Error: the pill's rest paint starts with no 1px inset edge
+ ❯ pillEdge tests/styles/contrast-computed.test.ts:1231:31
+    1229|                 /\.segmented-tabs:not\(\.segmented-tabs--underline\) \…
+    1230|             );
+    1231|             if (!block) throw new Error("the pill's rest paint starts …
+       |                               ^
+    1232|             return block[1].replace(/\s+/g, " ");
+    1233|         };
+ ❯ tests/styles/contrast-computed.test.ts:1258:67
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  tests/styles/contrast-computed.test.ts > G-CONTRAST-COMPUTED — authored token pairs clear their floors, by computation > §8 the library's own text inks read on the grounds they paint over > G-2 · the card label and the header row read the strong muted rung
+AssertionError: expected '@layer components {\n    \n    .data-…' to match /\.data-table-card-label,\s*\.data-tab…/
+
+- Expected:
+/\.data-table-card-label,\s*\.data-table-header-row\s*\{\s*--muted-foreground:\s*var\(--muted-foreground-strong\);\s*color:\s*var\(--muted-foreground\);\s*\}/
+
++ Received:
+"@layer components {
+    
+    .data-table {
+        display: flex;
+        flex-direction: column;
+        max-block-size: 100%;
+        min-block-size: 0;
+        min-inline-size: 0;
+    }
+
+    .data-table-viewport {
+        flex: 1 1 auto;
+        min-block-size: 0;
+    }
+
+    
+    .data-table[data-fit] .data-table-viewport {
+        scrollbar-gutter: stable;
+    }
+
+    
+    .data-table-viewport > table > thead th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+    }
+
+    .data-table-viewport > table > :is(thead, tbody) > tr > :first-child {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+    }
+
+    .data-table-viewport > table > thead > tr > th:first-child {
+        z-index: 3;
+    }
+
+    .data-table-viewport > table > thead th,
+    .data-table-viewport > table > tbody > tr > :first-child {
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard);
+    }
+
+    
+    .data-table-viewport > table > thead th {
+        --data-table-head-rule: transparent;
+        box-shadow: inset 0 -1px var(--data-table-head-rule);
+    }
+
+    .data-table-viewport > table > :is(thead, tbody) > tr > :first-child {
+        --data-table-stuck-rule: transparent;
+        --data-table-stuck-tint: transparent;
+    }
+
+    .data-table-viewport > table > thead > tr > th:first-child {
+        box-shadow:
+            inset 0 -1px var(--data-table-head-rule),
+            inset -1px 0 var(--data-table-stuck-rule);
+    }
+
+    .data-table-viewport:dir(rtl) > table > thead > tr > th:first-child {
+        box-shadow:
+            inset 0 -1px var(--data-table-head-rule),
+            inset 1px 0 var(--data-table-stuck-rule);
+    }
+
+    .data-table-viewport > table > tbody > tr > :first-child {
+        box-shadow:
+            inset -1px 0 var(--data-table-stuck-rule),
+            inset 0 0 0 100vmax var(--data-table-stuck-tint);
+    }
+
+    .data-table-viewport:dir(rtl) > table > tbody > tr > :first-child {
+        box-shadow:
+            inset 1px 0 var(--data-table-stuck-rule),
+            inset 0 0 0 100vmax var(--data-table-stuck-tint);
+    }
+
+    .data-table-viewport[data-scrolled-block] > table > thead th {
+        --data-table-head-rule: var(--border);
+        background-color: var(--card);
+    }
+
+    .data-table-viewport[data-scrolled-inline] > table > :is(thead, tbody) > tr > :first-child {
+        --data-table-stuck-rule: var(--border);
+        background-color: var(--card);
+    }
+
+    .data-table-viewport[data-scrolled-inline]
+        > table
+        > tbody
+        > .data-table-row-interactive:is(:hover, [data-state=\"selected\"])
+        > :first-child {
+        --data-table-stuck-tint: var(--surface-tint-8);
+    }
+
+    
+    .data-table-row-header {
+        font-weight: inherit;
+        text-align: start;
+    }
+
+    
+    .data-table-caption {
+        padding: 0.75rem var(--table-head-px, 1rem) 0.25rem;
+        text-align: start;
+    }
+
+    .data-table-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    
+    .data-table-cards.data-table-viewport {
+        overflow-y: auto;
+        padding: 0.25rem;
+    }
+
+    
+    .data-table-card-list {
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .data-table-card,
+    .data-table-state {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        padding: 0.75rem;
+    }
+
+    .data-table-state {
+        padding-block: var(--space-phi-5);
+        color: var(--muted-foreground);
+        text-align: center;
+    }
+
+    .data-table-card-skeleton-title {
+        width: 50%;
+        height: 1rem;
+        margin-block-end: 0.5rem;
+    }
+
+    .data-table-cell-skeleton {
+        width: 75%;
+        height: 1rem;
+    }
+
+    .data-table-action-skeleton {
+        width: 1.5rem;
+        height: 1rem;
+    }
+
+    
+    .data-table-card[role=\"row\"] {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 0.5rem;
+        align-items: start;
+    }
+
+    .data-table-card > .data-table-card-title {
+        grid-area: 1 / 1;
+    }
+
+    .data-table-card > .data-table-actions {
+        grid-area: 1 / 2;
+    }
+
+    .data-table-card-title,
+    .data-table-card-value {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .data-table-card-title {
+        font-weight: 600;
+    }
+
+    .data-table-card-fields {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 0.25rem 0.75rem;
+        margin-block-start: 0.5rem;
+    }
+
+    
+    .data-table-card-field {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+    }
+
+    .data-table-card-label,
+    .data-table-header-row {
+        color: var(--muted-foreground);
+    }
+
+    .data-table-actions,
+    .data-table-actions-cell {
+        width: 2.5rem;
+        flex: none;
+    }
+
+    
+    .data-table-ruler {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline: 0;
+        display: flex;
+        block-size: 0;
+        overflow: hidden;
+        visibility: hidden;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+
+    .data-table-ruler > * {
+        flex: none;
+    }
+
+    
+    .data-table-fold {
+        display: flex;
+        inline-size: 0;
+        min-inline-size: 100%;
+        overflow: hidden;
+    }
+
+    [data-align=\"right\"] > .data-table-fold {
+        justify-content: flex-end;
+    }
+
+    [data-align=\"center\"] > .data-table-fold {
+        justify-content: center;
+    }
+
+    .data-table-fold-content {
+        flex: none;
+    }
+
+    
+    .data-table-sort {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-block-size: max(2.25rem, var(--control-floor));
+        border: 0;
+        border-radius: var(--radius-sm);
+        padding: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: inherit;
+        cursor: pointer;
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            color var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
+    }
+
+    
+    @media (hover: hover) {
+        .data-table-sort:hover {
+            color: var(--foreground);
+            background-color: color-mix(
+                in oklab,
+                var(--foreground) calc(var(--fill-hover) * 100%),
+                transparent
+            );
+        }
+    }
+
+    .data-table-sort > span {
+        flex: 1 1 auto;
+    }
+
+    
+    .data-table-sort > span > span {
+        margin-inline-start: 0.25rem;
+    }
+
+    .data-table .data-table-sort,
+    .data-table .data-table-sort:focus-visible {
+        outline-offset: calc(-1 * var(--focus-ring-width));
+    }
+
+    
+    .data-table [data-align=\"center\"] {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .data-table [data-align=\"right\"] {
+        justify-content: flex-end;
+        text-align: right;
+    }
+
+    .data-table-row-interactive {
+        cursor: pointer;
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
+    }
+
+    
+    .data-table-card.data-table-row-interactive {
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
+    }
+
+    .data-table-row-interactive:hover,
+    .data-table-row-interactive[data-state=\"selected\"] {
+        background: var(--surface-tint-8);
+    }
+
+    
+    .data-table-card.data-table-row-interactive[data-state=\"selected\"] {
+        border-color: var(--focus-ring-color);
+        box-shadow: inset 0 0 0 2px
+            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+    }
+}
+"
+
+ ❯ tests/styles/contrast-computed.test.ts:1271:25
+    1269|         it("G-2 · the card label and the header row read the strong mu…
+    1270|             const css = stripComments(read("src/components/data-table/…
+    1271|             expect(css).toMatch(
+       |                         ^
+    1272|                 /\.data-table-card-label,\s*\.data-table-header-row\s*…
+    1273|             );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  tests/styles/contrast-computed.test.ts > G-CONTRAST-COMPUTED — authored token pairs clear their floors, by computation > §8 the library's own text inks read on the grounds they paint over > G-3 · the field and the Command field placeholders read --on-glass-muted
+AssertionError: expected '\n@layer components {\n    .field-con…' to match /\.field-control::placeholder\s*\{\s*c…/
+
+- Expected:
+/\.field-control::placeholder\s*\{\s*color:\s*var\(--on-glass-muted\);\s*\}/
+
++ Received:
+"
+@layer components {
+    .field-control {
+        
+        --field-control-height: var(--control-h-md);
+
+        
+        --field-control-ink: color-mix(
+            in oklab,
+            var(--foreground) calc(var(--ink-perimeter) * 100%),
+            transparent
+        );
+
+        
+        --field-control-well: var(--ink-seam);
+        --control-edge-inner: inset 0 1px 2px
+            color-mix(
+                in oklab,
+                var(--foreground) calc(var(--field-control-well) * 100%),
+                transparent
+            );
+
+        
+        --control-surface-bg: var(--input-on-glass);
+
+        
+        --field-control-duration: var(--spring-press-duration);
+        --field-control-ease: var(--spring-press);
+
+        display: block;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        min-inline-size: 0;
+
+        border-width: 1px;
+        border-style: solid;
+        border-color: var(--field-control-ink);
+        background-color: var(--control-surface-bg);
+        backdrop-filter: var(--control-surface-blur);
+
+        
+        padding-inline: calc(0.75rem * var(--ui-scale));
+        color: var(--foreground);
+        caret-color: currentColor;
+
+        
+        font: inherit;
+        font-size: max(var(--type-small), var(--field-text-floor));
+
+        
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+
+        transition:
+            background-color var(--field-control-duration)
+                var(--field-control-ease),
+            border-color var(--field-control-duration) var(--field-control-ease),
+            box-shadow var(--field-control-duration) var(--field-control-ease),
+            outline-color var(--field-control-duration) var(--field-control-ease),
+            backdrop-filter var(--field-control-duration)
+                var(--field-control-ease);
+    }
+
+    
+    .field-control[data-kind=\"input\"] {
+        block-size: var(--field-control-height);
+        border-radius: var(--radius-pill);
+    }
+
+    .field-control[data-kind=\"textarea\"] {
+        
+        field-sizing: content;
+        min-block-size: calc(
+            var(--field-rows, 2) * 1lh + 2 * (0.75rem * var(--ui-scale)) + 2px
+        );
+        max-block-size: var(--textarea-content-max);
+        border-radius: var(--radius-field);
+        padding-block: calc(0.75rem * var(--ui-scale));
+        line-height: var(--type-leading-body);
+        overflow: auto;
+    }
+
+    .field-control[data-size=\"sm\"] {
+        --field-control-height: var(--control-h-sm);
+    }
+
+    .field-control[data-size=\"lg\"] {
+        --field-control-height: var(--control-h-lg);
+    }
+
+    .field-control::placeholder {
+        color: var(--muted-foreground);
+    }
+
+    
+    @media (hover: hover) {
+        .field-control:hover:not(
+                [data-state=\"disabled\"],
+                [data-state=\"readonly\"]
+            ) {
+            --field-control-well: var(--ink-edge);
+            --control-surface-blur: var(--glass-blur-floating);
+        }
+    }
+
+    
+    .field-control:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: 2px;
+        --control-edge-ring: 0 0 8px
+            color-mix(in srgb, var(--focus-ring-color) 15%, transparent);
+    }
+
+    
+    .field-control:is(:user-invalid, [data-state=\"invalid\"]) {
+        --field-control-duration: var(--duration-fast);
+        --field-control-ease: var(--ease-out);
+        --control-surface-bg: color-mix(
+            in srgb,
+            var(--destructive) 8%,
+            var(--input-on-glass)
+        );
+        --control-edge-ring: var(--invalid-ring);
+        border-color: var(--destructive);
+    }
+
+    .field-control:is(:user-invalid, [data-state=\"invalid\"]):focus-visible {
+        outline-color: var(--destructive);
+        --control-edge-ring:
+            var(--invalid-ring),
+            0 0 8px color-mix(in srgb, var(--destructive) 15%, transparent);
+    }
+
+    
+    .field-control[data-state=\"readonly\"] {
+        --control-surface-bg: color-mix(
+            in oklab,
+            var(--input-on-glass),
+            var(--muted) 18%
+        );
+        caret-color: transparent;
+        cursor: text;
+    }
+
+    
+    .field-control[data-state=\"disabled\"] {
+        --field-control-ink: color-mix(
+            in oklab,
+            var(--foreground) calc(var(--ink-perimeter) * 45%),
+            transparent
+        );
+        --control-surface-bg: color-mix(
+            in oklab,
+            var(--input-on-glass),
+            var(--muted) 40%
+        );
+        color: color-mix(in oklab, var(--foreground) 45%, transparent);
+        cursor: not-allowed;
+    }
+
+    
+    .field-control[data-kind=\"textarea\"][data-resize=\"none\"] {
+        resize: none;
+    }
+
+    .field-control[data-kind=\"textarea\"][data-resize=\"horizontal\"] {
+        resize: horizontal;
+    }
+
+    .field-control[data-kind=\"textarea\"][data-resize=\"both\"] {
+        resize: both;
+    }
+
+    .field-control[data-kind=\"textarea\"][data-resize=\"vertical\"] {
+        resize: vertical;
+    }
+
+    
+    @media (width <= 768px) {
+        .field-control {
+            padding-inline: calc(0.5rem * var(--ui-scale));
+        }
+    }
+
+    
+    @media (prefers-reduced-motion: reduce) {
+        .field-control {
+            --_transition-reduced:
+                background-color var(--duration-control) var(--ease-standard),
+                border-color var(--duration-control) var(--ease-standard),
+                box-shadow var(--duration-control) var(--ease-standard),
+                outline-color var(--duration-control) var(--ease-standard);
+        }
+    }
+}
+"
+
+ ❯ tests/styles/contrast-computed.test.ts:1294:27
+    1292|         it("G-3 · the field and the Command field placeholders read --…
+    1293|             const field = stripComments(read("src/components/_shared/f…
+    1294|             expect(field).toMatch(/\.field-control::placeholder\s*\{\s…
+       |                           ^
+    1295|             const command = stripComments(read("src/components/command…
+    1296|             expect(command).toMatch(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  tests/styles/contrast-computed.test.ts > G-CONTRAST-COMPUTED — authored token pairs clear their floors, by computation > §8 the library's own text inks read on the grounds they paint over > G-6 · --destructive clears 4.5:1 as ink on the resting plate over the page [light]
+AssertionError: --destructive on the resting plate [light] computed 3.6:1: expected 3.598556967232944 to be greater than or equal to 4.5
+ ❯ tests/styles/contrast-computed.test.ts:1323:111
+    1321|                 const ground = composite({ rgb: ink.rgb, a: resting * …
+    1322|                 const measured = contrast(composite(resolveColour("var…
+    1323|                 expect(measured, `--destructive on the resting plate […
+       |                                                                                                               ^
+    1324|             });
+    1325|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  tests/styles/contrast-computed.test.ts > G-CONTRAST-COMPUTED — authored token pairs clear their floors, by computation > §8 the library's own text inks read on the grounds they paint over > G-6 · the seated red is no lighter than the seated muted ink
+AssertionError: the light plate seats a red: expected null not to be null
+ ❯ tests/styles/contrast-computed.test.ts:1339:60
+    1337|             );
+    1338|             expect(muted, "the light plate seats a muted ink").not.toB…
+    1339|             expect(red, "the light plate seats a red").not.toBeNull();
+       |                                                            ^
+    1340|             const white = resolveColour("hsl(0 0% 100%)", {});
+    1341|             const lum = (c: string): number => contrast(white, resolve…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 97 passed (110)
+   Start at  01:26:19
+   Duration  750ms (transform 52ms, setup 68ms, import 49ms, tests 66ms, environment 376ms)
+

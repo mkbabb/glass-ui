@@ -1,0 +1,291 @@
+/* The wedding admin's own sheet (admin/style.css at its refine line, c7fa8a1), from its colour
+   registrations to its end: everything after its imports and font faces, unchanged. */
+@property --ground { syntax: "<color>"; inherits: true; initial-value: oklch(96.5% 0.014 84); }
+@property --plate { syntax: "<color>"; inherits: true; initial-value: oklch(98.5% 0.008 84); }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: oklch(24% 0.03 356); }
+@property --ink-quiet { syntax: "<color>"; inherits: true; initial-value: oklch(44% 0.026 356); }
+@property --wine { syntax: "<color>"; inherits: true; initial-value: oklch(28.7% 0.104 1); }
+@property --head { syntax: "<color>"; inherits: true; initial-value: oklch(28.7% 0.104 1); }
+@property --gold { syntax: "<color>"; inherits: true; initial-value: oklch(72% 0.12 88); }
+@property --gilt { syntax: "<color>"; inherits: true; initial-value: oklch(48% 0.095 76); }
+@property --gilt-body { syntax: "<color>"; inherits: true; initial-value: oklch(55% 0.11 82); }
+@property --gilt-warm { syntax: "<color>"; inherits: true; initial-value: oklch(62% 0.13 76); }
+@property --emerald { syntax: "<color>"; inherits: true; initial-value: oklch(40% 0.085 160); }
+@property --alert { syntax: "<color>"; inherits: true; initial-value: oklch(45% 0.16 2); }
+@property --on-solid { syntax: "<color>"; inherits: true; initial-value: oklch(98.5% 0.008 84); }
+@property --wash-a { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+:root {
+    color-scheme: light;
+    /* the day */
+    --ground: oklch(96.5% 0.014 84);
+    --plate: oklch(98.5% 0.008 84);
+    --ink: oklch(24% 0.03 356);
+    --ink-quiet: oklch(44% 0.026 356);
+    --wine: oklch(28.7% 0.104 1);
+    --head: oklch(28.7% 0.104 1);
+    --gold: oklch(72% 0.12 88);
+    --gilt: oklch(48% 0.095 76);
+    /* the invitation's gilt (and daraksha.babb.dev's): the mark and the ampersand */
+    --gilt-body: oklch(55% 0.11 82);
+    --gilt-warm: oklch(62% 0.13 76);
+    --emerald: oklch(40% 0.085 160);
+    --alert: oklch(45% 0.16 2);
+    --on-solid: oklch(98.5% 0.008 84);
+    --wash-a: 1;
+
+    /* glass-ui's theming contract, mapped once */
+    --background: var(--ground);
+    --foreground: var(--ink);
+    --card: var(--plate);
+    --card-foreground: var(--ink);
+    --popover: var(--plate);
+    --popover-foreground: var(--ink);
+    --muted-foreground: var(--ink-quiet);
+    --muted-foreground-strong: var(--ink-quiet);
+    --primary: var(--head);
+    --primary-foreground: var(--on-solid);
+    --destructive: var(--alert);
+    --destructive-foreground: var(--on-solid);
+    --success: var(--emerald);
+    --success-foreground: var(--on-solid);
+    --warning: var(--gold);
+    --warning-foreground: oklch(24% 0.03 356);
+    --info: var(--emerald);
+    --info-foreground: var(--on-solid);
+    --focus-ring-color: var(--gilt);
+    --accent-color: var(--head);
+    --border: oklch(from var(--gilt) l c h / 0.4);
+    --input: oklch(from var(--gilt) l c h / 0.45);
+    --font-stack-display: "Bona Nova", ui-serif, Georgia, serif;
+
+    /* glass-ui's glass, frosted white by day (its veil is a dark ink by default, which muddies a cream page) */
+    --glass-veil-ink: oklch(99% 0.006 84);
+    --glass-veil-base: 0.5;
+    --glass-capsule-warm: oklch(86% 0.09 84);
+
+    /* round plates */
+    --radius: 0.875rem;
+    --radius-card: 1.75rem;
+    --radius-dialog: 1.75rem;
+    --radius-field: 1.125rem;
+
+    /* nothing under 15px */
+    --type-micro: 0.9375rem;
+    --type-caption: 0.9375rem;
+    --type-small: 1rem;
+    --control-label: max(0.9375rem, calc(var(--control-text) * 0.886653));
+    --control-text-sm: 0.9375rem;
+
+    --gutter: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    --cross: 610ms;
+    --ease-cross: cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        --ground var(--cross) var(--ease-cross),
+        --plate var(--cross) var(--ease-cross),
+        --ink var(--cross) var(--ease-cross),
+        --ink-quiet var(--cross) var(--ease-cross),
+        --wine var(--cross) var(--ease-cross),
+        --head var(--cross) var(--ease-cross),
+        --gold var(--cross) var(--ease-cross),
+        --gilt var(--cross) var(--ease-cross),
+        --gilt-body var(--cross) var(--ease-cross),
+        --gilt-warm var(--cross) var(--ease-cross),
+        --emerald var(--cross) var(--ease-cross),
+        --alert var(--cross) var(--ease-cross),
+        --on-solid var(--cross) var(--ease-cross),
+        --wash-a var(--cross) var(--ease-cross);
+}
+
+/* the night: the wine-black ground, gold heads, the emerald lifted for its ink */
+:root.dark {
+    color-scheme: dark;
+    --ground: oklch(17.5% 0.022 356);
+    --plate: oklch(22.5% 0.045 356);
+    --ink: oklch(93% 0.018 84);
+    --ink-quiet: oklch(75% 0.02 356);
+    --wine: oklch(28.7% 0.104 1);
+    --head: oklch(78% 0.12 86);
+    --gold: oklch(78% 0.12 86);
+    --gilt: oklch(72% 0.12 86);
+    --gilt-body: oklch(72% 0.12 88);
+    --gilt-warm: oklch(82% 0.145 76);
+    --emerald: oklch(78% 0.1 160);
+    --alert: oklch(74% 0.16 2);
+    --on-solid: oklch(18% 0.03 356);
+    --wash-a: 0.75;
+    --glass-veil-ink: oklch(23% 0.05 356);
+    --glass-veil-base: 0.55;
+    --glass-capsule-warm: oklch(36% 0.08 1);
+}
+
+/* The chosen tab: a gold plate by day; by night a wine plate with a gold rim and a gold label. */
+.segmented-indicator {
+    --glass-capsule-fill: oklch(from var(--gold) l c h / 0.36);
+}
+:root.dark .segmented-indicator {
+    --glass-capsule-fill: var(--wine);
+    outline: 1px solid oklch(from var(--gold) l c h / 0.55);
+    outline-offset: -1px;
+}
+:root.dark .segmented-tab[data-active] {
+    color: var(--gold);
+}
+
+/* The one press that matters on a plate is solid: wine by day, gold by night; a removal in the alert colour. A
+   disabled one keeps glass-ui's own clear glass and faded ink, so it never looks like it would work. */
+.button[data-emphasis="primary"]:not(:disabled, [aria-disabled="true"]) {
+    --glass-capsule-fill: var(--head);
+    --button-ink: var(--on-solid);
+}
+.button[data-emphasis="primary"][data-tone="destructive"]:not(:disabled, [aria-disabled="true"]) {
+    --glass-capsule-fill: var(--alert);
+}
+@media (hover: hover) {
+    .button[data-emphasis="primary"]:hover:not(:disabled, [aria-disabled="true"], [data-loading]) {
+        background-color: oklch(from var(--glass-capsule-fill) calc(l + 0.06) c h);
+    }
+}
+
+/* A message's words as a text message: a gold bubble by day, a wine one with a gold rim by night. */
+.bubble {
+    margin: 0;
+    padding: 0.875rem 1.125rem;
+    border-radius: 1.375rem 1.375rem 0.375rem 1.375rem;
+    background: oklch(from var(--gold) l c h / 0.17);
+    box-shadow: inset 0 0 0 1px oklch(from var(--gold) l c h / 0.3);
+    color: var(--ink);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+    transition:
+        background-color var(--cross) var(--ease-cross),
+        box-shadow var(--cross) var(--ease-cross);
+}
+:root.dark .bubble {
+    background: oklch(32% 0.09 1);
+    box-shadow: inset 0 0 0 1px oklch(from var(--gold) l c h / 0.45);
+}
+
+/* The counts' numerals, in the invitation's face. */
+.metric.count .metric__value {
+    font-family: var(--font-stack-display);
+    font-weight: 400;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+.metric.count .metric__label {
+    color: inherit;
+}
+.metric.count .metric__value {
+    min-inline-size: 0;
+}
+
+/* glass-ui's disclosures, in the admin's size: a larger trigger, the content in the page's ink. */
+.disclosure-group-trigger {
+    min-inline-size: 0;
+    gap: 0.75rem;
+    font-weight: 550;
+    border-radius: 1rem;
+    padding-inline: 0.5rem;
+}
+.disclosure-content {
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+}
+.disclosure-item:last-child {
+    border-block-end: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --cross: 233ms;
+    }
+}
+
+html {
+    background: var(--ground);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    margin: 0;
+    min-height: 100dvh;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    overflow-x: clip;
+}
+/* Light behind the glass: gold from the top, wine from the right, emerald from below. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(50rem 34rem at 8% -6%, oklch(from var(--gold) l c h / calc(0.34 * var(--wash-a))), transparent 70%),
+        radial-gradient(44rem 36rem at 104% 18%, oklch(from var(--alert) l c h / calc(0.16 * var(--wash-a))), transparent 70%),
+        radial-gradient(56rem 40rem at 40% 112%, oklch(from var(--emerald) l c h / calc(0.2 * var(--wash-a))), transparent 70%),
+        var(--ground);
+}
+
+.display {
+    font-family: var(--font-stack-display);
+    font-weight: 400;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Lists that rise in and settle, and leave by fading down. */
+.rise-move,
+.rise-enter-active,
+.rise-leave-active {
+    transition:
+        opacity 420ms var(--ease-cross),
+        translate var(--spring-panel-duration, 520ms) var(--spring-panel, var(--ease-cross)),
+        scale var(--spring-panel-duration, 520ms) var(--spring-panel, var(--ease-cross));
+}
+.rise-enter-from,
+.rise-leave-to {
+    opacity: 0;
+    translate: 0 0.75rem;
+    scale: 0.985;
+}
+
+/* A page that swaps: the old fades down, the new rises. */
+.page-enter-active,
+.page-leave-active {
+    transition:
+        opacity 320ms var(--ease-cross),
+        translate 420ms var(--ease-cross);
+}
+.page-enter-from {
+    opacity: 0;
+    translate: 0 0.75rem;
+}
+.page-leave-to {
+    opacity: 0;
+    translate: 0 -0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rise-enter-from,
+    .rise-leave-to,
+    .page-enter-from,
+    .page-leave-to {
+        translate: 0 0;
+        scale: 1;
+    }
+}

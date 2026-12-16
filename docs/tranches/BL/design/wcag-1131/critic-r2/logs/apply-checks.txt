@@ -1,0 +1,43 @@
+== 05:45:37 sha256
+f1b9202c9625c3fe8e7a1b513d2e9aca6a9d70ee89e7ef66b424512c575dd0bc  rows/1-pill-edge.patch
+ef19aa9d42e7e6e54df94862a40da7f5f8f364796e2a4fcd3bde5de1ed75b5a3  rows/2-table-ink.patch
+90b2a673415d10697ee3aa6c8b0ff25d35a4b04a660344edec2cfa605a4a7501  rows/3-placeholder.patch
+858216de6a454c4738d6317065b4045e6932277643755d9acc662d645413a76e  rows/4-error-red.patch
+99c9b8402beb2e74e481c26571478016d8b80690bf86a0ab1f9ee567ea0f6e1b  rows/5-dialog-red.patch
+3489a5323dff32ef7657b4d7c8f7f94a6ca2c7f08d0173facbb880291230d047  rows/6-unit-rows.patch
+9abb129f117e5b044107a507da7d6aff42ee995d837d61e1996feca1d48e7045  rows/7-unit-dialog-red.patch
+dbd728e343fe46d2fd0b93db7fea9b6922df7b6966511f3ad361fc2ba56fa32d  rows/8-button-ink.patch
+286a44dd3236dc5366be9390b161aa3019e8db65b3e0d7ab09a76030fd5309dc  rows/9-ratchet.patch
+9bb9dabe40edbc4d94cf089a651c727ea34c914182b2c3bac43b6818ebffba97  cure.patch
+c99cdaeb67624364a6c7718a479817e4841e10f8e4780fbc0b48141c3bc728e1  mix/01-dock-edge-mix-warning.patch
+1-pill-edge.patch alone: ok
+2-table-ink.patch alone: ok
+3-placeholder.patch alone: ok
+4-error-red.patch alone: ok
+5-dialog-red.patch alone: ok
+6-unit-rows.patch alone: ok
+7-unit-dialog-red.patch alone: ok
+8-button-ink.patch alone: ok
+9-ratchet.patch alone: ok
+rows 1-9 in order == cure.patch applied
+git diff == cure.patch byte for byte
+14 files +181 -39
+== on the mix-crash row
+check-ok
+Applied patch to '.bundle-ratchet' cleanly.
+Applied patch to 'DESIGN.md' cleanly.
+Applied patch to 'src/components/_shared/field/control.css' cleanly.
+Applied patch to 'src/components/button/styles.css' cleanly.
+Applied patch to 'src/components/command/styles.css' cleanly.
+Applied patch to 'src/components/data-table/DataTable.vue' cleanly.
+Applied patch to 'src/components/data-table/styles.css' cleanly.
+Applied patch to 'src/components/tabs/styles/segmented.css' cleanly.
+Applied patch to 'src/styles/glass/surface-axis.css' cleanly.
+Applied patch to 'src/styles/tokens/color-radius.css' cleanly.
+Applied patch to 'src/styles/tokens/dark-arm.css' cleanly.
+Applied patch to 'src/styles/tokens/light-dark.css' cleanly.
+Applied patch to 'tests-visual/dark-semantic-contrast.spec.ts' cleanly.
+Applied patch to 'tests/styles/contrast-computed.test.ts' cleanly.
+3way-ok
+AM CHANGELOG.md
+AM src/components/dock/README.md

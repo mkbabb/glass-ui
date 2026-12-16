@@ -1,0 +1,60 @@
+2026-12-16 05:45:28 reset c1 working tree to its index (v11.3.0) by git -C checkout -- .
+2026-12-16 05:45:58 c1: git reset -q on the unborn branch emptied the tree's index after the --3way check; reverse-applied cure.patch and the mix-crash row, re-added the tree (its own git only)
+2026-12-16 05:51:03 queue builds (heavy, --timeout 15)
+2026-12-16 05:51:30 state: v11.3.0 + mix-crash row (03:18:52, c99cdaeb)
+2026-12-16 05:51:30 state: v11.3.0 + mix-crash row + cure.patch (9bb9dabe)
+2026-12-16 05:51:31 built dist-cbase and dist-ccure (756 KB, 756 KB)
+2026-12-16 05:51:50 queue webkit mix (--exclusive webkit, --timeout 15)
+2026-12-16 05:54:08 probe webkit mix cbase start
+2026-12-16 05:55:27 probe webkit mix cbase done: 2 alive, 7 crash, 0 error
+2026-12-16 05:55:27 probe webkit mix ccure start
+2026-12-16 05:56:45 probe webkit mix ccure done: 2 alive, 7 crash, 0 error
+2026-12-16 05:57:17 queue webkit main then mix (--exclusive webkit, --timeout 30)
+2026-12-16 06:00:57 probe webkit main cbase start
+2026-12-16 06:02:08 probe webkit main cbase done: 10 alive, 0 crash, 0 error
+2026-12-16 06:02:09 probe webkit main ccure start
+2026-12-16 06:03:20 probe webkit main ccure done: 10 alive, 0 crash, 0 error
+2026-12-16 06:03:20 probe webkit mix cbase start
+2026-12-16 06:04:38 probe webkit mix cbase done: 2 alive, 7 crash, 0 error
+2026-12-16 06:04:39 probe webkit mix ccure start
+2026-12-16 06:05:57 probe webkit mix ccure done: 2 alive, 7 crash, 0 error
+2026-12-16 06:06:06 queue chromium main then mix (browser pool, --timeout 30)
+2026-12-16 06:06:06 probe chromium main cbase start
+2026-12-16 06:07:18 probe chromium main cbase done: 10 alive, 0 crash, 0 error
+2026-12-16 06:07:18 probe chromium main ccure start
+2026-12-16 06:08:29 probe chromium main ccure done: 10 alive, 0 crash, 0 error
+2026-12-16 06:08:30 probe chromium mix cbase start
+2026-12-16 06:09:11 probe chromium mix cbase done: 9 alive, 0 crash, 0 error
+2026-12-16 06:09:12 probe chromium mix ccure start
+2026-12-16 06:09:52 probe chromium mix ccure done: 9 alive, 0 crash, 0 error
+2026-12-16 06:10:14 queue webkit pop (--exclusive webkit, --timeout 15)
+2026-12-16 06:20:22 probe webkit pop cbase start
+2026-12-16 06:20:42 probe webkit pop cbase done: 0 alive, 0 crash, 10 error
+2026-12-16 06:20:43 probe webkit pop ccure start
+2026-12-16 06:21:03 probe webkit pop ccure done: 0 alive, 0 crash, 10 error
+2026-12-16 06:21:09 queue chromium pop (browser pool, --timeout 15)
+2026-12-16 06:21:09 probe chromium pop cbase start
+2026-12-16 06:21:28 probe chromium pop cbase done: 0 alive, 0 crash, 10 error
+2026-12-16 06:21:28 probe chromium pop ccure start
+2026-12-16 06:21:47 probe chromium pop ccure done: 0 alive, 0 crash, 10 error
+2026-12-16 06:22:10 queue chromium pop r1 (browser pool, --timeout 10)
+2026-12-16 06:22:11 probe chromium pop cbase start
+2026-12-16 06:22:43 probe chromium pop cbase done: 10 alive, 0 crash, 0 error
+2026-12-16 06:22:43 probe chromium pop ccure start
+2026-12-16 06:23:15 probe chromium pop ccure done: 10 alive, 0 crash, 0 error
+2026-12-16 06:23:26 queue webkit pop r1 (--exclusive webkit, --timeout 10)
+2026-12-16 06:25:26 probe webkit pop cbase start
+2026-12-16 06:25:59 probe webkit pop cbase done: 10 alive, 0 crash, 0 error
+2026-12-16 06:26:00 probe webkit pop ccure start
+2026-12-16 06:26:33 probe webkit pop ccure done: 10 alive, 0 crash, 0 error
+2026-12-16 06:26:38 queue pack (heavy, --timeout 20)
+2026-12-16 06:27:17 library build (cure)
+2026-12-16 06:27:23 verify:package (cure)
+2026-12-16 06:27:46 pack read: verify rc=0
+2026-12-16 06:28:00 queue suite (heavy, --timeout 40)
+2026-12-16 06:28:10 vitest run --maxWorkers=2 (cure)
+2026-12-16 06:30:21 vitest done:       Tests  31 failed | 3298 passed | 5 expected fail (3334)
+2026-12-16 06:30:21 vue-tsc -p tsconfig.src.json (cure)
+2026-12-16 06:30:25 tsc: tsc rc=0
+2026-12-16 06:31:12 removal of dist-cbase, dist-ccure, dist refused by the permission check (by variable, then by literal path); not retried. Tree c1 put back to v11.3.0 by git -C apply -R
+2026-12-16 06:34:07 round 2 appended to critique.md

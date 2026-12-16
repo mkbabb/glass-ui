@@ -1,0 +1,359 @@
+diff --git a/src/components/_shared/field/control.css b/src/components/_shared/field/control.css
+index 638d9e0..f971c9a 100644
+--- a/src/components/_shared/field/control.css
++++ b/src/components/_shared/field/control.css
+@@ -201,8 +201,11 @@
+         --field-control-height: var(--control-h-lg);
+     }
+ 
++    /* The placeholder sits on the field's own fill, `--input-on-glass`, so it takes the
++       muted ink made for that fill rather than the muted ink of whatever surface holds
++       the field: 4.5:1 or more on the resting, hovered and focused fill, light and dark. */
+     .field-control::placeholder {
+-        color: var(--muted-foreground);
++        color: var(--on-glass-muted);
+     }
+ 
+     /* ── HOVER — the well deepens by one ink rung, the blur by one radius rung.
+diff --git a/src/components/command/styles.css b/src/components/command/styles.css
+index 7114903..5ca4d3d 100644
+--- a/src/components/command/styles.css
++++ b/src/components/command/styles.css
+@@ -155,6 +155,15 @@
+         color: var(--muted-foreground);
+     }
+ 
++    /* A field's input sits on the field's quiet glass fill, which darkens whatever is
++       under it, so its placeholder takes the strong rung of that surface's muted ink: the
++       muted ink itself read 4.2:1 there on the light page. A plate that seats its own
++       muted ink, as the light glass Dialog does, seats the strong rung with it. The
++       palette's input sits on its plate, which sets the muted ink itself. */
++    .command__input-wrapper[data-register="field"] .command__input::placeholder {
++        color: var(--muted-foreground-strong);
++    }
++
+     .command__input:disabled {
+         cursor: not-allowed;
+         opacity: var(--opacity-disabled);
+diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
+index eab1e9e..d873751 100644
+--- a/src/components/data-table/styles.css
++++ b/src/components/data-table/styles.css
+@@ -217,8 +217,14 @@
+         grid-template-columns: subgrid;
+     }
+ 
++    /* A card's field labels and the header row take the strong muted ink. The muted
++       ink read under 4.5:1 in the header row on glass's own page and in a card's labels
++       over a tinted page; the strong one holds 4.5:1 on both, light and dark. The header
++       cells set their own muted colour, so the row re-points the token they read rather
++       than its own colour. */
+     .data-table-card-label,
+     .data-table-header-row {
++        --muted-foreground: var(--muted-foreground-strong);
+         color: var(--muted-foreground);
+     }
+ 
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index da6e4d6..fb4142c 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -198,10 +198,17 @@
+         border-inline-start: var(--paper-ink-mark-weight) solid var(--paper-ink-mark-color);
+     }
+ 
+-    /* The pill's rest paint: the capsule rim over the inset recess it sits in. It is
+-       one paint, never transitioned, in both themes. */
++    /* The pill's rest paint: a 1 px edge in the perimeter ink, then the capsule rim over
++       the inset recess it sits in. It is one paint, never transitioned, in both themes.
++       The fill alone sets the pill off its track by 1.6:1 at most, so the edge is what
++       shows the choice without colour (WCAG 1.4.11 and 1.4.1): drawn, it stands at
++       3:1 or more against the track in light and dark. It is an inset ring, so the pill
++       keeps its size, and the ink is one `color-mix()` of `--foreground`, as a
++       checkbox's edge is. */
+     .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator {
+         box-shadow:
++            inset 0 0 0 1px
++                color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent),
+             var(--glass-rim-top),
+             var(--glass-rim-bottom),
+             inset 0 1px 2px var(--tab-track-recess-ink);
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index 5c1c949..d50ca94 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -160,6 +160,13 @@
+     :where(.dark [data-plate="firm"]) {
+         --muted-foreground: var(--on-glass-muted-strong);
+     }
++    /* The firm plate and the light glass Dialog seat the error red beside their muted ink,
++       no lighter than it, so a field's error line and a quiet destructive Button's words
++       hold 4.5:1 wherever the muted line does. The page's red reads under 3.5:1 on the
++       light Dialog's plate. In dark the page's red holds as it stands. */
++    :where([data-plate="firm"]:not(.dark *), [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
++        --destructive: oklch(0.36 0.13 27.5);
++    }
+     @media (prefers-contrast: more) {
+         [data-plate="firm"] {
+             --glass-level: 0.1;
+diff --git a/src/styles/tokens/color-radius.css b/src/styles/tokens/color-radius.css
+index 356edda..1ec9165 100644
+--- a/src/styles/tokens/color-radius.css
++++ b/src/styles/tokens/color-radius.css
+@@ -164,7 +164,13 @@
+ 
+     --primary: hsl(24 10% 10%);
+     --primary-foreground: var(--neutral-0);
+-    --destructive: hsl(0 72% 50%);
++    /* The error red is text as well as a plate: a field's error line and a quiet
++       destructive Button's words. A glass card darkens the page under it, and at
++       `hsl(0 72% 50%)` the error line read 3.6:1 on the resting card and under 4.5:1
++       on a warm cream page. A step darker at the same hue holds 4.5:1 on the page, the
++       card and the popover, and the cream label on the plate gains. Lockstep with
++       light-dark.css. */
++    --destructive: oklch(0.48 0.19 27.5);
+     --destructive-foreground: var(--neutral-0);
+     /* The house focus-accent register, off the shadcn
+        `--ring` token (clean break, no alias — the de-shadcn break). Every
+@@ -376,8 +382,8 @@
+          info     dark ink 4.82  ·  white ink 3.49   ← the tranche's thinnest pair
+        So all three take dark ink and NO HUE MOVES: the plates are the library's
+        identity ~~and a contrast defect is not a licence to retune them~~. Destructive
+-       keeps white ink because red is the one dark-ceiling hue here — white ink 4.70
+-       beats dark ink 3.58 at `hsl(0 72% 50%)`. Every figure re-derivable by
++       keeps white ink because red is the one dark-ceiling hue here — white ink 6.95
++       beats dark ink 2.42 at `oklch(0.48 0.19 27.5)`. Every figure re-derivable by
+        `tests/styles/contrast-computed.test.ts`, which reads THESE bytes.
+        [2026-09-22 · register-wave N-2: the hue still does not move; L does. A labelled
+        StatusDot is painted wholly in its tone, so the tone owes WCAG 1.4.11's 3:1
+diff --git a/src/styles/tokens/light-dark.css b/src/styles/tokens/light-dark.css
+index 05d1b83..4ace01e 100644
+--- a/src/styles/tokens/light-dark.css
++++ b/src/styles/tokens/light-dark.css
+@@ -169,12 +169,12 @@
+            `--card`/`--popover`, **6.88:1** as ink over the page, **6.08:1** as a plate
+            under the warm ink. The ink flips off-white → warm with the other three
+            tones (ink polarity is derived from the plate, never chosen). The light arm
+-           is UNCHANGED: cream ink 4.70:1 on the plate (the ink is `--neutral-0`, not
+-           pure white — that pair would read 4.89), and as ink it reads 4.70 over the
+-           page / 4.53 over `--card` [2026-08-05: the old cell quoted 4.70 as the CARD
+-           figure; 4.70 is the PAGE figure and 4.53 is the card one — both stated now].
+-           Lockstep with the `.dark` fallback floor below (§2c). */
+-        --destructive:             light-dark(hsl(0 72% 50%), oklch(0.702 0.184 27.5));
++           is a step darker than `hsl(0 72% 50%)` [2026-12-16], which read under 4.5:1
++           as an error line on a resting glass card. Cream ink reads 6.95:1 on the plate
++           (the ink is `--neutral-0`, not pure white — that pair would read 7.22), and
++           as ink it reads 6.95 over the page / 6.69 over `--card`. Lockstep with the
++           `.dark` fallback floor below (§2c) and with color-radius.css. */
++        --destructive:             light-dark(oklch(0.48 0.19 27.5), oklch(0.702 0.184 27.5));
+         --destructive-foreground:  light-dark(var(--neutral-0), hsl(24 10% 10%));
+         /* The light-dark() arm of the house focus-accent
+            register (off the shadcn `--ring`; both halves byte-identical). */
+diff --git a/tests/styles/contrast-computed.test.ts b/tests/styles/contrast-computed.test.ts
+index 0520575..6e4c0c8 100644
+--- a/tests/styles/contrast-computed.test.ts
++++ b/tests/styles/contrast-computed.test.ts
+@@ -358,14 +358,12 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+     describe("§2 placeholder registers — one token, and that token computes", () => {
+         const REGISTERS: Array<[string, string]> = [
+             [".input-pill::placeholder", "src/styles/glass/control-surfaces.css"],
+-            [
+-                ".field-control::placeholder",
+-                "src/components/_shared/field/control.css",
+-            ],
+             [".input-bar-field::placeholder", "src/styles/utilities/components.css"],
+             // [2026-08-09 · BK #66 CLOSE · RT-18A] the `.tags-input__input::placeholder`
+             // register left with its component. Three registers remain; the token law is
+             // unchanged and still proved on every register that exists.
++            // [2026-12-16] `.field-control::placeholder` left this table: it sits on the
++            // field's own fill and reads the on-glass muted ink made for it (§8, G-3).
+         ];
+ 
+         function ruleBlock(source: string, selector: string): string | null {
+@@ -763,14 +761,14 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+             // outlive its arithmetic.
+             {
+                 file: LIGHT_TOKENS,
+-                claim: "white ink 4.70",
++                claim: "white ink 6.95",
+                 ink: "var(--destructive-foreground)",
+                 surface: "var(--destructive)",
+                 arm: "light",
+             },
+             {
+                 file: LIGHT_TOKENS,
+-                claim: "beats dark ink 3.58",
++                claim: "beats dark ink 2.42",
+                 ink: WARM_INK,
+                 surface: "var(--destructive)",
+                 arm: "light",
+@@ -837,28 +835,28 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+             },
+             {
+                 file: LIGHT_DARK,
+-                claim: "cream ink 4.70:1 on the plate",
++                claim: "Cream ink reads 6.95:1 on the plate",
+                 ink: "var(--destructive-foreground)",
+                 surface: "var(--destructive)",
+                 arm: "light",
+             },
+             {
+                 file: LIGHT_DARK,
+-                claim: "that pair would read 4.89",
++                claim: "that pair would read 7.22",
+                 ink: "hsl(0 0% 100%)",
+                 surface: "var(--destructive)",
+                 arm: "light",
+             },
+             {
+                 file: LIGHT_DARK,
+-                claim: "4.70 is the PAGE figure",
++                claim: "it reads 6.95 over the page",
+                 ink: "var(--destructive)",
+                 surface: "var(--background)",
+                 arm: "light",
+             },
+             {
+                 file: LIGHT_DARK,
+-                claim: "4.53 over `--card`",
++                claim: "6.69 over `--card`",
+                 ink: "var(--destructive)",
+                 surface: "var(--card)",
+                 arm: "light",
+@@ -1221,6 +1219,112 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+             expect(guard).toBeLessThan(hover);
+         });
+ 
++        // G-1 · the selected pill's edge. The fill alone sets the pill off its quiet track
++        // by 1.6:1 at most, so a 1 px edge in the perimeter rung carries the choice (WCAG
++        // 1.4.11, 1.4.1). The edge is read off the pill's rest paint and drawn where it
++        // paints: over the pill's own fill (the floating rung's veil with the capsule's
++        // warm floor, glass/glass-capsule.css), which lies over the quiet track on --card.
++        const pillEdge = (): string => {
++            const block = stripComments(read(SEGMENTED)).match(
++                /\.segmented-tabs:not\(\.segmented-tabs--underline\) \.segmented-indicator\s*\{\s*box-shadow:\s*inset 0 0 0 1px\s+(color-mix\([^;]*?transparent\))\s*,/,
++            );
++            if (!block) throw new Error("the pill's rest paint starts with no 1px inset edge");
++            return block[1].replace(/\s+/g, " ");
++        };
++        it("G-1 · the pill's edge is the perimeter rung of --foreground, one mix deep", () => {
++            expect(pillEdge()).toBe(
++                "color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent)",
++            );
++        });
++        for (const [arm, scope] of glassArms) {
++            it(`G-1 · the selected pill's edge stands at ${NON_TEXT_FLOOR}:1 against the quiet track on --card [${arm}]`, () => {
++                const ground = quietTrackOverCard(scope);
++                const level = Number(
++                    read("src/styles/tokens/property-regs.css").match(
++                        /@property --glass-level\s*\{[^}]*initial-value:\s*([\d.]+)/,
++                    )![1],
++                );
++                const floating =
++                    Number.parseFloat(scope["--glass-veil-base"]) +
++                    Number.parseFloat(scope["--glass-veil-step"]);
++                const veil = scope["--glass-veil-ink"].replace(/\)$/, ` / ${floating * level})`);
++                const fill = composite(
++                    resolveColour(
++                        `color-mix(in oklab, ${veil}, var(--glass-capsule-warm) ${scope["--glass-capsule-warm-floor"]})`,
++                        scope,
++                    ),
++                    ground,
++                );
++                const measured = contrast(composite(resolveColour(pillEdge(), scope), fill), ground);
++                expect(
++                    measured,
++                    `pill edge over the quiet track on --card [${arm}] computed ${round(measured)}:1`,
++                ).toBeGreaterThanOrEqual(NON_TEXT_FLOOR);
++            });
++        }
++
++        // G-2 · a DataTable card's field labels and the header row re-point the muted
++        // token to the strong rung, so the header cells' own muted utility reads it too;
++        // on a quiet card that is the on-glass strong rung, in both schemes.
++        it("G-2 · the card label and the header row read the strong muted rung", () => {
++            const css = stripComments(read("src/components/data-table/styles.css"));
++            expect(css).toMatch(
++                /\.data-table-card-label,\s*\.data-table-header-row\s*\{\s*--muted-foreground:\s*var\(--muted-foreground-strong\);\s*color:\s*var\(--muted-foreground\);\s*\}/,
++            );
++            expect(stripComments(read(LADDER))).toMatch(
++                /\.glass-quiet,[\s\S]*?\)\s*\{\s*--muted-foreground:\s*var\(--on-glass-muted\);\s*--muted-foreground-strong:\s*var\(--on-glass-muted-strong\);/,
++            );
++        });
++        for (const [arm, scope] of glassArms) {
++            it(`G-2 · the strong on-glass rung clears ${TEXT_FLOOR}:1 over a quiet plate on --card [${arm}]`, () => {
++                const ground = quietTrackOverCard(scope);
++                const measured = contrast(
++                    composite(resolveColour("var(--on-glass-muted-strong)", scope), ground),
++                    ground,
++                );
++                expect(measured, `-strong over the quiet plate [${arm}] computed ${round(measured)}:1`).toBeGreaterThanOrEqual(TEXT_FLOOR);
++            });
++        }
++
++        // G-3 · a field's placeholder sits on the field's own fill. The Input, Textarea and
++        // NumberField well is `--input-on-glass`, opaque, and its placeholder reads the
++        // on-glass muted ink made for it. The Command field's fill is the quiet glass fill,
++        // translucent, and its placeholder reads the strong rung of the surface's muted ink.
++        it("G-3 · the field reads --on-glass-muted and the Command field the strong muted rung", () => {
++            const field = stripComments(read("src/components/_shared/field/control.css"));
++            expect(field).toMatch(/\.field-control::placeholder\s*\{\s*color:\s*var\(--on-glass-muted\);\s*\}/);
++            const command = stripComments(read("src/components/command/styles.css"));
++            expect(command).toMatch(
++                /\.command__input-wrapper\[data-register="field"\] \.command__input::placeholder\s*\{\s*color:\s*var\(--muted-foreground-strong\);\s*\}/,
++            );
++        });
++        for (const [arm, scope] of glassArms) {
++            it(`G-3 · each placeholder clears ${TEXT_FLOOR}:1 on its fill [${arm}]`, () => {
++                const well = ratio("var(--on-glass-muted)", "var(--input-on-glass)", scope);
++                expect(well, `placeholder over --input-on-glass [${arm}] computed ${round(well)}:1`).toBeGreaterThanOrEqual(TEXT_FLOOR);
++                const ground = quietTrackOverCard(scope);
++                const quiet = contrast(composite(resolveColour("var(--muted-foreground-strong)", scope), ground), ground);
++                expect(quiet, `Command placeholder over the quiet fill [${arm}] computed ${round(quiet)}:1`).toBeGreaterThanOrEqual(TEXT_FLOOR);
++            });
++        }
++
++        // G-6 · the error red as text on the resting glass card: the veil ink at the
++        // resting rung over the page, the ground a field's error line sits on in a Card.
++        for (const [arm, scope] of glassArms) {
++            it(`G-6 · --destructive clears ${TEXT_FLOOR}:1 as ink on the resting plate over the page [${arm}]`, () => {
++                const level = Number(
++                    read("src/styles/tokens/property-regs.css").match(
++                        /@property --glass-level\s*\{[^}]*initial-value:\s*([\d.]+)/,
++                    )![1],
++                );
++                const resting = Number.parseFloat(scope["--glass-veil-base"]);
++                const ink = resolveColour(scope["--glass-veil-ink"], scope);
++                const ground = composite({ rgb: ink.rgb, a: resting * level }, resolveColour("var(--background)", scope));
++                const measured = contrast(composite(resolveColour("var(--destructive)", scope), ground), ground);
++                expect(measured, `--destructive on the resting plate [${arm}] computed ${round(measured)}:1`).toBeGreaterThanOrEqual(TEXT_FLOOR);
++            });
++        }
++
+         // L-4 residue · alpha-muted `--muted-foreground` is not a text ink. Every text
+         // element (`<span>`/`<p>`) in the two Configurator templates that paints the
+         // muted register is measured with the alpha it carries; the /60 reset BUTTON
+@@ -1256,5 +1360,23 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+                 }
+             });
+         }
++
++        // G-6 · the light Dialog's plate and the firm plate are darker grounds, and seat
++        // their own muted ink for it. The error red seated beside it is no lighter, so it
++        // holds wherever that seat's muted line holds.
++        it("G-6 · the seated red is no lighter than the seated muted ink", () => {
++            const css = stripComments(read("src/styles/glass/surface-axis.css"));
++            const muted = css.match(
++                /\[data-slot="dialog-content"\]\[data-surface="glass"\]:not\(\.dark \*\)\)\s*\{\s*--muted-foreground:\s*([^;]+);/,
++            );
++            const red = css.match(
++                /:where\(\[data-plate="firm"\]:not\(\.dark \*\), \[data-slot="dialog-content"\]\[data-surface="glass"\]:not\(\.dark \*\)\)\s*\{\s*--destructive:\s*([^;]+);/,
++            );
++            expect(muted, "the light plate seats a muted ink").not.toBeNull();
++            expect(red, "the light plate seats a red").not.toBeNull();
++            const white = resolveColour("hsl(0 0% 100%)", {});
++            const lum = (c: string): number => contrast(white, resolveColour(c, {}));
++            expect(lum(red![1].trim())).toBeGreaterThanOrEqual(lum(muted![1].trim()));
++        });
+     });
+ });

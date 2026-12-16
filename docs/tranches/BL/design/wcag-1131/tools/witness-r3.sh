@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# witness-r3.sh: round 3's witness, the wedding admin's own sheet over glass (harness
+# site=wedding). One heavy build of v11.3.0, of the mix-crash row with the cure on it, and of
+# the cure; the mix page compared file by file with the cure's; then Chromium (browser pool)
+# reads the three, then WebKit (--exclusive webkit) the same. Each guarded call starts only
+# after the one before it has ended. Run from a shell, not inside guarded.
+set -euo pipefail
+D=/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131
+T=$D/trees/t
+G=~/.claude/guard/guarded
+MX=/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch
+[ -d "$T/.git" ] || { echo "no tree at $T"; exit 1; }
+log() { echo "$(date '+%F %T') witness r3: $*" >> "$D/logs/runs.log"; }
+log "builds queued (heavy)"
+$G --timeout 20 -- bash "$D/tools/builds.sh" base: "mix:$MX,$D/cure.patch" "cure:$D/cure.patch" > "$D/logs/guard.builds.r3.txt" 2>&1 || { log "builds rc=$?"; exit 1; }
+if diff -r -q "$T/dist-mix" "$T/dist-cure" > "$D/logs/dist-mix-vs-cure.r3.txt" 2>&1; then
+  echo "dist-mix and dist-cure: identical, file by file" >> "$D/logs/dist-mix-vs-cure.r3.txt"
+fi
+log "builds ended; $(tail -1 "$D/logs/dist-mix-vs-cure.r3.txt"); Chromium chain queued"
+$G --timeout 30 -- bash -c "set -e; bash $D/tools/cells.sh base 4671 wedding chromium; bash $D/tools/cells.sh cure 4672 wedding chromium; bash $D/tools/cells.sh mix 4673 wedding chromium" > "$D/logs/guard.chromium.r3.txt" 2>&1 || log "Chromium chain rc=$?"
+log "Chromium chain ended; WebKit chain queued on the exclusive lock"
+$G --timeout 30 --exclusive webkit -- bash -c "set -e; bash $D/tools/cells.sh base 4681 wedding webkit; bash $D/tools/cells.sh cure 4682 wedding webkit; bash $D/tools/cells.sh mix 4683 wedding webkit" > "$D/logs/guard.webkit.r3.txt" 2>&1 || log "WebKit chain rc=$?"
+log "WebKit chain ended (R3-WITNESS-END)"
