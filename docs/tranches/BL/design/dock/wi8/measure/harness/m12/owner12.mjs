@@ -9,6 +9,7 @@
 //   q23z  RU-317: one frame, Layers hovered beside Grid current on canvas tools, light, at 6.5 % and at 5 %; each label
 //         prints the hover's and the current's steps against each other and against the dock, from the frame's pixels.
 //   q23zpair RU-317: one frame, Layers hovered beside Grid current at 6.5 % and 5 %, labels from the frame's pixels.
+//   q23   RU-305 (the resume): the set adds nav on the white grid page in light, its label from the frame's pixels.
 //   q29   RU-265: the films' composition (`w-films`, atlas's production header with its lift) folded, open, 1 s after
 //         the pointer leaves and folded by a press outside, light and dark; q14's set is the pair's first half.
 // The other sets the twelfth's order names (q23's grid-light frame, q24's toggle strip, q31's capn=4 frames and
@@ -268,10 +269,12 @@ try {
     k = 0;
     if (want("q23") && LABEL === "build") {
         // RU-132: 5 % beside 6.5 % in light, per dock, on the warm field
-        for (const page of ["nav", "action-row", "canvas-tools", "dials"]) for (const [name, pct] of [["5 %", 5], ["6.5 % (this build's in light)", 6.5]]) {
+        // RU-305 (R2, M9): the grid-light frame joins the set (nav on the white grid page, light), so the owner sees any
+        // figure he is told; its label is read from the frame's pixels as the others are
+        for (const [page, gr] of [["nav", "field"], ["action-row", "field"], ["canvas-tools", "field"], ["dials", "field"], ["nav", "grid"]]) for (const [name, pct] of [["5 %", 5], ["6.5 % (this build's in light)", 6.5]]) {
             const file = `${out}/q23.${LABEL}.${engine}.${k++}.png`;
             const css = `.glass-dock { --dock-control-hover-bg: color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) ${pct}%, transparent); }`;
-            await cell({ w: 1440, scheme: "light", url: `?c=dock-comp&page=${page}&ground=field`, css }, async (p) => {
+            await cell({ w: 1440, scheme: "light", url: `?c=dock-comp&page=${page}&ground=${gr}`, css }, async (p) => {
                 await openDock(p, DOCK, false);
                 // RU-201: canvas tools' Grid and Draw are toggles, both on; Draw is pressed off so one seat is current
                 if (page === "canvas-tools") { await p.evaluate(() => { const b = document.querySelector("[data-story-stage] .glass-dock [aria-label=Draw][aria-pressed=true]"); if (b) b.click(); }); await sleep(500); }
@@ -281,7 +284,7 @@ try {
                 await p.mouse.move(hb.x, hb.y - 40); await p.mouse.move(hb.x, hb.y, { steps: 3 }); await sleep(700);
                 const r = await fillsOf(p, "[data-owner-hover]", "[data-owner-current]");
                 await crop(p, DOCK, file);
-                await push({ set: "q23", file, dock: DOCK, wanted: "open", pct, page, readings: r, label: `${page}: the pointer rests on ${hb.hov}; ${hb.cur} is current. Hover at ${name}: it stands ${r?.againstCurrent ?? "?"}:1 from the current highlight and ${r?.againstGround ?? "?"}:1 from the dock behind it; light` });
+                await push({ set: "q23", file, dock: DOCK, wanted: "open", pct, page, readings: r, ground: gr, label: `${page}${gr === "grid" ? " on the white grid page" : ""}: the pointer rests on ${hb.hov}; ${hb.cur} is current. Hover at ${name}: it stands ${r?.againstCurrent ?? "?"}:1 from the current highlight and ${r?.againstGround ?? "?"}:1 from the dock behind it; light` });
             });
         }
     }
