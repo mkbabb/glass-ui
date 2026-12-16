@@ -96,15 +96,28 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
     let start: Touch | undefined;
     let along: boolean | null | undefined;
     const TOUCH = ["touchstart", "touchmove", "touchend", "touchcancel"] as const;
-    /** The node the finger came down on. Its touch events go to it even once the page has
-        taken it out of the strip (a slide that swaps its content as the strip moves), and
-        then they no longer reach the strip, so the lift is heard on the node as well. */
+    /** The node the finger came down on, the first node of the touch's own path: inside a
+        shadow root the strip's listener sees the host. Its touch events go to it even once
+        the page has taken it out of the strip (a slide that swaps its content as the strip
+        moves), and then they no longer reach the strip, so the lift is heard on the node as
+        well. While the finger is down the window hears the lift too, in its capture phase,
+        before any node on the way can stop it. A closed shadow root keeps its nodes out of
+        the path, so a lift on a node the page has swapped out inside one is read at the
+        next touch on the strip. */
     let touched: EventTarget | null = null;
     const onLift = (event: Event): void => onTouch(event as TouchEvent);
     function hear(target: EventTarget | null): void {
-        for (const type of TOUCH.slice(2)) touched?.removeEventListener(type, onLift);
+        for (const type of TOUCH.slice(2)) {
+            if (!touched) break;
+            touched.removeEventListener(type, onLift);
+            window.removeEventListener(type, onLift, true);
+        }
         touched = target;
-        for (const type of TOUCH.slice(2)) touched?.addEventListener(type, onLift, { passive: true });
+        for (const type of TOUCH.slice(2)) {
+            if (!touched) break;
+            touched.addEventListener(type, onLift, { passive: true });
+            window.addEventListener(type, onLift, { capture: true, passive: true });
+        }
     }
     /** Armed by each wheel event along the axis until the wheel pauses for the idle floor.
         A wheel has no end of its own and the engine snaps once it pauses (WebKit about
@@ -246,7 +259,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
             if (!t) return;
             start = t;
             along = null;
-            hear(event.target);
+            hear(event.composedPath()[0] ?? event.target);
             if (dip) settle(true);
         } else if (held && along === null) {
             const dx = Math.abs(held.clientX - start.clientX);

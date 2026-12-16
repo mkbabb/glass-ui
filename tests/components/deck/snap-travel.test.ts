@@ -734,6 +734,40 @@ describe("useDeckSnap — the strip and the index", () => {
         expect(deck.index.value).toBe(1);
     });
 
+    it("hears the lift on the window when the node the finger came down on stops it there", async () => {
+        const { deck, el } = harness();
+        const kid = el.children[0] as HTMLElement;
+        // The slide's own handler, added before any touch, ends the lift at its node.
+        kid.addEventListener("touchend", (e) => e.stopImmediatePropagation());
+        fire(kid, "touchstart", [finger(300)], [finger(300)]);
+        fire(kid, "touchmove", [finger(40)], [finger(40)]);
+        el.scrollLeft = 400;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 1);
+        await nextTick();
+        expect(deck.index.value).toBe(0);
+        fire(kid, "touchend", [], [finger(40)]);
+        await nextTick();
+        expect(deck.index.value).toBe(1);
+        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 400 }));
+        el.scrollLeft = 800;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 2);
+        vi.advanceTimersByTime(400);
+        el.dispatchEvent(new Event("scrollend"));
+        await nextTick();
+        expect(deck.index.value).toBe(2);
+    });
+
+    it("stops hearing the window once its finger has lifted", async () => {
+        const { el } = harness();
+        const removed = vi.spyOn(window, "removeEventListener");
+        touchAt(el, "touchstart", 300, 100);
+        touchAt(el, "touchend", 300, 100);
+        expect(removed.mock.calls.filter(([type, , capture]) => type === "touchend" && capture === true)).toHaveLength(1);
+        removed.mockRestore();
+    });
+
     it("commits where the strip rests at a lift with no move, after a settle that ended under the finger", async () => {
         const { deck, el } = harness(6);
         touchAt(el, "touchstart", 300, 100);
