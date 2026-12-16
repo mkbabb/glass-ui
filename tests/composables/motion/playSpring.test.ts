@@ -6,11 +6,15 @@ import { springPreset } from "@glass/composables/motion/spring/springPresets";
 // The settle player hands the browser keyframes keyframes.js samples from the row's closed
 // form. Here the browser's player is a stand-in that records what it was given and lets the
 // test set its clock, so the keyframes, the state and a retarget are read exactly. As in a
-// browser, a cancelled animation's clock reads nothing.
+// browser, a cancelled animation's clock reads nothing. `own` stands in for the node's own CSS
+// transitions, which a write of the property starts.
 type Frame = { offset: number; [property: string]: number | string };
+type OwnTransition = { transitionProperty: string; cancel: ReturnType<typeof vi.fn> };
 function stage(finishes = false) {
     const played: { frames: Frame[]; options: KeyframeAnimationOptions; animation: { currentTime: number | null } }[] = [];
+    const own: OwnTransition[] = [];
     const el = document.createElement("div");
+    el.getAnimations = (() => own) as unknown as HTMLElement["getAnimations"];
     el.animate = ((frames: Frame[], options: KeyframeAnimationOptions) => {
         const animation: { currentTime: number | null; [key: string]: unknown } = {
             currentTime: 0,
@@ -24,7 +28,7 @@ function stage(finishes = false) {
         played.push({ frames, options, animation });
         return animation;
     }) as unknown as HTMLElement["animate"];
-    return { el, played };
+    return { el, played, own };
 }
 const px = (x: number) => `${x}px 0`;
 const value = (frame: Frame) => Number.parseFloat(String(frame.translate ?? frame.scale ?? frame.opacity));
@@ -161,6 +165,35 @@ describe("playSpring", () => {
         const next = played.at(-1)!;
         expect(next.frames[0]!.translate).toBe("0px 0");
         expect(next.frames.at(-1)!.translate).toBe("200px 0");
+    });
+
+    // commitStyles() throws on a node that is not rendered, so the player writes the value.
+    it("writes the rest it lands on to the node's own style, whether or not the node is rendered", async () => {
+        const { el, played } = stage(true);
+        const run = playSpring(el, { property: "translate", format: px, row: "dock", from: 0, to: 240, velocity: 900 });
+        await Promise.resolve();
+        await Promise.resolve();
+        expect(el.style.getPropertyValue("translate")).toBe("240px 0");
+        expect(played[0]!.animation.currentTime).toBeNull();
+        expect(run.state()).toEqual({ value: 240, velocity: 0 });
+    });
+
+    it("writes the place stop() held the body to the node's own style", () => {
+        const { el, played } = stage();
+        const run = playSpring(el, { property: "translate", format: px, row: "dock", from: 0, to: 240 });
+        played[0]!.animation.currentTime = 90;
+        const drawn = run.state().value;
+        run.stop();
+        expect(el.style.getPropertyValue("translate")).toBe(px(drawn));
+    });
+
+    it("writes a reduced fade's end to the node's own opacity", async () => {
+        vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("reduce") }));
+        const { el } = stage(true);
+        playSpring(el, { property: "opacity", format: String, row: "present", from: 0, to: 1 });
+        await Promise.resolve();
+        await Promise.resolve();
+        expect(el.style.getPropertyValue("opacity")).toBe("1");
     });
 
     it("reads a control held at its rest as still", () => {

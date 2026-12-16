@@ -43,7 +43,7 @@ export interface SpringPlayback {
     state(): { value: number; velocity: number };
     /** Send the body to a new rest from where it is drawn now, at the speed it has. */
     retarget(to: number): SpringPlayback;
-    /** Hold the body where it is drawn now (a press that starts a follow): commit and end. */
+    /** Hold the body where it is drawn now (a press that starts a follow): write it and end. */
     stop(): void;
 }
 
@@ -77,19 +77,20 @@ function sample(options: PlaySpringOptions): SpringKeyframes {
     });
 }
 
-function commit(animation: Animation): void {
-    try {
-        animation.commitStyles();
-    } catch {
-        // A detached node has nothing on screen to keep.
-    }
+/**
+ * End a playback where it left the body: the value is written to the node's own style, so
+ * it holds whether or not the node is rendered (`display: none`, a page a `KeepAlive` has
+ * put away), and then the animation is dropped.
+ */
+function keep(el: HTMLElement, property: SpringPlayProperty, value: string, animation: Animation): void {
+    el.style.setProperty(property, value);
     animation.cancel();
 }
 
 /**
  * Play `row`'s spring on `el` from `from` to `to`, leaving at `velocity`. The animation
- * starts in this frame; when it finishes, its end value is committed to the node's own
- * style and the animation is dropped, so it holds nothing and hides no later transition.
+ * starts in this frame; when it finishes, its end value is written to the node's own style
+ * and the animation is dropped, so it holds nothing and hides no later transition.
  * Under Reduce Motion the movement is dropped and a fade kept: an opacity change fades over
  * 150 ms, and a `translate` or `scale` change dips, fading out where it is, landing while
  * hidden and fading back in, 100 ms each way.
@@ -111,12 +112,12 @@ export function playSpring(el: HTMLElement, options: PlaySpringOptions): SpringP
     });
     // Start in this frame, so `currentTime` reads the body's own time from the first call.
     if (document.timeline) animation.startTime = document.timeline.currentTime;
-    // The animation is dropped once its value is committed, so from then on its clock reads
+    // The animation is dropped once its value is written, so from then on its clock reads
     // nothing. The handle keeps where it left the body, still, and reads that instead.
     let left: number | null = null;
     const end = (value: number): void => {
         left = value;
-        commit(animation);
+        keep(el, property, format(value), animation);
     };
     void animation.finished.then(
         () => end(held(kf.values[kf.values.length - 1]!)),
@@ -157,7 +158,7 @@ function fadeReduced(el: HTMLElement, options: PlaySpringOptions): SpringPlaybac
         fill: "forwards",
     });
     void animation.finished.then(
-        () => commit(animation),
+        () => keep(el, "opacity", format(to), animation),
         () => {},
     );
     const drawn = (): number => Number(getComputedStyle(el).opacity);
@@ -169,7 +170,7 @@ function fadeReduced(el: HTMLElement, options: PlaySpringOptions): SpringPlaybac
             animation.cancel();
             return fadeReduced(el, { ...options, from: now, to: next });
         },
-        stop: () => commit(animation),
+        stop: () => keep(el, "opacity", format(drawn()), animation),
     };
 }
 
@@ -177,7 +178,7 @@ function fadeReduced(el: HTMLElement, options: PlaySpringOptions): SpringPlaybac
  * A move dips: the body fades out where it is, lands while hidden and fades back in, 100 ms
  * each way. The node's own opacity is never written: the dip fades out from the opacity
  * drawn as it starts and back in to the node's own, whatever a class has made it by then,
- * and its end commits the moved property alone. A dip that takes over mid-dip fades out
+ * and its end writes the moved property alone. A dip that takes over mid-dip fades out
  * from where the last one is drawn, at the place it is drawn, over the share of a half that
  * is left.
  */
@@ -207,8 +208,7 @@ function dipReduced(
     void animation.finished.then(
         () => {
             left = to;
-            el.style.setProperty(property, format(to));
-            animation.cancel();
+            keep(el, property, format(to), animation);
         },
         () => {},
     );
@@ -233,7 +233,7 @@ function dipReduced(
             if (left !== null) return;
             const { at, drawn, own } = now();
             left = at;
-            el.style.setProperty(property, format(at));
+            keep(el, property, format(at), animation);
             if (own > 0 && drawn < own)
                 back = el.animate([{ offset: 0, opacity: String(drawn), easing: "ease-in-out" }], {
                     duration: REDUCED_HALF_MS * (1 - drawn / own),
