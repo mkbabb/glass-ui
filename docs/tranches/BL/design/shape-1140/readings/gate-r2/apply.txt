@@ -1,0 +1,33 @@
+# gate, round 2, 2026-12-16 04:50:01
+Dec 16 04:24:45 27211 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+Dec 16 03:18:52 4411 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch
+Dec 16 04:40:19 128491 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/shape-1140/cure.patch
+ecc1b0407a035c295a37804958195cdd6886855f4c8e04cc9731ebad95f8dc5d  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+c99cdaeb67624364a6c7718a479817e4841e10f8e4780fbc0b48141c3bc728e1  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/mix-crash-1131/rows/01-dock-edge-mix-warning.patch
+28fda79ec0f40633268031e2dfb664540a0e385240550077d5f265a9cd845f46  /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/shape-1140/cure.patch
+== wcag --check on stack
+ok
+== mix-crash --check on stack
+ok
+== gate base 64bd3b3
+== this lane's cure.patch --check on the gate base
+ok
+== gate 1c08112; applied clean, no --3way
+== this lane's changed lines on the gate equal git diff stack cure:
+identical
+
+# gate, round 2, again at 2026-12-16 05:44:57: the WCAG lane's patch moved
+Dec 16 05:30:11 27593 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/wcag-1131/cure.patch
+9bb9dabe40edbc4d94cf089a651c727ea34c914182b2c3bac43b6818ebffba97  (the copy applied, read at 05:45)
+Dec 16 03:18:52 mix-crash row, unchanged (c99cdaeb…)
+Dec 16 04:40:19 this lane's cure.patch, unchanged (28fda79e…)
+Dec 16 00:22:16 bm-6, 00:44:09 bm-5, Dec 15 18:22:40 bm-3, 18:07:54 rows-1140: unchanged
+== wcag --check on stack: ok; applied. mix-crash --check: ok; applied. Base f80d94a (branch gate3^).
+== against round 2's first gate base (64bd3b3) the new base differs in .bundle-ratchet (one line) and
+   in comment text only: four comments in button/styles.css and segmented.css, no declaration.
+== cure.patch --check on f80d94a: ok; applied without --3way (gate3, 4595705). Its changed lines
+   there are identical to git diff stack cure.
+== src gate2 -> gate3: comment lines only, so the built CSS carries the same rules; the gate is
+   built and its cells run again anyway (round-r2d.sh).
+
+# re-read 2026-12-16 05:54:26: every file time above unchanged (wcag 05:30:11 9bb9dabe…, mix-crash 03:18:52, bm-6 00:22:16, bm-5 00:44:09, bm-3 18:22:40, rows-1140 18:07:54)

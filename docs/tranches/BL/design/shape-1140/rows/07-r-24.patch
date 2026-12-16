@@ -1,0 +1,69 @@
+R-24: the media tile reads --radius-surface; the overlay family, the hint included, has one corner
+
+ 3 files changed, 9 insertions(+), 16 deletions(-)
+
+diff --git a/src/components/command/styles.css b/src/components/command/styles.css
+index 3bbcc92..7bd198b 100644
+--- a/src/components/command/styles.css
++++ b/src/components/command/styles.css
+@@ -5,10 +5,8 @@
+         height: 100%;
+         flex-direction: column;
+         overflow: hidden;
+-        /* The palette is a PLATE, so it takes the plate rung — the same
+-           `--radius-card` 16 the Select listbox and the menu family read. It used to
+-           take `--radius-panel` 12, which made the one corner a consumer sees at the
+-           same time as a dropdown disagree with it by 4px. */
++        /* The palette is a PLATE, so it takes the surface role through `--radius-card`,
++           the corner the Select listbox and the menu family read. */
+         border-radius: var(--radius-card);
+         color: var(--popover-foreground);
+         /* It publishes that corner and its list's pad to the relay, so a row inside it
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index a7af600..fa47344 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -116,11 +116,10 @@
+        `[--overlay-pad-inline:…]` mints and every √φ block multiplier that rode
+        them are gone (block = inline per role — the ~20px popover pad and the ~5px
+        hint pad they produced were sub-pixel theatre). The corner is
+-       `--radius-panel`; the `--radius-tooltip → --radius-lg → --radius`
+-       0.625rem shadcn chain died with it. [2026-09-22 · O-23 L-6: the type is the
+-       caption rung, size AND leading—`--tooltip-text` with `--type-leading-caption`,
+-       the pairing `@utility text-caption` applies; the size alone let the chip ride
+-       body's 1.5.]
++       `--radius-panel`, the surface role, so the overlay family has one corner. The
++       type is the caption rung, size and leading: `--tooltip-text` with
++       `--type-leading-caption`, the pairing `@utility text-caption` applies; the size
++       alone let the chip ride body's 1.5.
+ 
+        THE BLOCK CEILING is the menu arm's, verbatim, and for the same reason: a hint
+        long enough to outgrow the viewport had nothing stopping it, because the base
+@@ -342,7 +341,7 @@
+ 
+         /* THE INSET IS THE LAW'S ONE INPUT. A rounded box inside a rounded box is
+            concentric only when outer = inner + inset — so the option corner is not
+-           a taste, it is `--radius-card` (16) minus the inset the viewport actually
++           a taste, it is `--radius-card` minus the inset the viewport actually
+            pads by (4), and it is written as that subtraction so retuning either end
+            keeps the two concentric instead of silently breaking them. The former
+            hand-set 10 implied an inset of 6 the same listbox never had. */
+diff --git a/src/styles/theme/radius.css b/src/styles/theme/radius.css
+index 06425b5..76e72cb 100644
+--- a/src/styles/theme/radius.css
++++ b/src/styles/theme/radius.css
+@@ -142,12 +142,8 @@
+     --radius-bar:     var(--radius-control);
+     /* The dialog's corner follows the card's. */
+     --radius-dialog:  var(--radius-card);
+-    /* Media-tile corner rung (Skeleton / Avatar-square / Command input). This is
+-       the true role of the rung formerly misnamed `--radius-input`: its consumers
+-       are media/tile surfaces, NOT the Input — which reads `--radius-pill` (the
+-       stadium) per `_shared/field/control.css`. Renamed clean-break (no
+-       legacy alias) so retuning tile rounding never silently reshapes the Input. */
+-    --radius-media:   var(--radius);
++    /* The media tile's corner (Skeleton, Avatar `shape="square"`): the surface role. */
++    --radius-media:   var(--radius-surface);
+     --radius-button:  var(--radius-control);
+     /* The multi-line field (Textarea) reads the control corner, as a single-line field
+        does. */

@@ -1,0 +1,32 @@
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index aa4927f..ebb2b04 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -346,8 +346,12 @@
+            keeps the two concentric instead of silently breaking them. The former
+            hand-set 10 implied an inset of 6 the same listbox never had. */
+         --overlay-viewport-inset: 4px;
+-        --overlay-option-radius: calc(
+-            var(--radius-card) - var(--overlay-viewport-inset)
++        --overlay-option-radius: min(
++            var(--radius-control),
++            max(
++                var(--radius-floor),
++                calc(var(--radius-card) - var(--overlay-viewport-inset))
++            )
+         );
+         background-image: linear-gradient(
+             color-mix(
+diff --git a/tests/components/select/picker-lane.test.ts b/tests/components/select/picker-lane.test.ts
+index a58fd80..0f6a3f5 100644
+--- a/tests/components/select/picker-lane.test.ts
++++ b/tests/components/select/picker-lane.test.ts
+@@ -239,7 +239,7 @@ describe("W-PICKER lane battery", () => {
+         // keeps the corners concentric instead of silently breaking them.
+         const plate = read("src/styles/glass/overlay-plate.css");
+         expect(plate).toMatch(
+-            /--overlay-option-radius:\s*calc\(\s*var\(--radius-card\)\s*-\s*var\(--overlay-viewport-inset\)\s*\)/,
++            /--overlay-option-radius:\s*min\(\s*var\(--radius-control\),\s*max\(\s*var\(--radius-floor\),\s*calc\(\s*var\(--radius-card\)\s*-\s*var\(--overlay-viewport-inset\)\s*\)\s*\)\s*\)/,
+         );
+         expect(plate).toContain("--overlay-viewport-inset: 4px");
+     });

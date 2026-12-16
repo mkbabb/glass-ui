@@ -1,0 +1,150 @@
+R-25 and G-4: the seated context (data-seats; the Popover and the GlassDock seat their controls); a seat carries the perimeter rung at 0.55, and a seated field or Select trigger is one edge in it
+
+ 6 files changed, 72 insertions(+), 3 deletions(-)
+
+diff --git a/README.md b/README.md
+index cbbeac3..71701f1 100644
+--- a/README.md
++++ b/README.md
+@@ -221,6 +221,8 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
+ | Floating | `.glass-floating` | Popovers, tooltips, dropdowns                 |
+ | Overlay  | `.glass-overlay`  | Dialogs, command palette, modals              |
+ 
++**Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab stands by a 1px edge in the same ink, and a selected toggle item keeps its fill and its edge. The seat carries the perimeter rung at 0.55 where the page carries 0.48, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
++
+ **The opaque tier.** `data-glass="opaque"` on `<html>` (`document.documentElement`) turns every glass surface outside a dock solid, with no backdrop blur and no under-shadow, through the rules a reader's reduced-transparency setting uses; the deep rung and the veil, which that setting leaves a zero-radius blur, lose their backdrop filter too. A GlassDock's plate is left as it is until the dock redesign. It sets custom properties only, so the page's own background stays as it is. Set it on the root element: the plate tokens are declared there, and on any other element the attribute does nothing. It differs from `data-surface="opaque"`, which paints the one element that carries it as a card.
+ 
+ Convenience classes bundle a tier with a shape: `.glass-card` (resting + `--radius-card` + offset card shadow) and `.glass-pill` (resting + pill radius + press feedback). Commands use `<Button>` so geometry, semantics, focus, and press behavior retain one owner. See [`docs/canon/glass-system.md`](./docs/canon/glass-system.md) for the adaptive-legibility axes (`--glass-tint-*`, `--glass-accent`, the dark transmissive-material arm).
+diff --git a/src/components/_shared/field/control.css b/src/components/_shared/field/control.css
+index bdd04ee..2a8573a 100644
+--- a/src/components/_shared/field/control.css
++++ b/src/components/_shared/field/control.css
+@@ -186,6 +186,19 @@
+         overflow: auto;
+     }
+ 
++    /* SEATED (glass/glass-capsule.css): a field in a plate is one edge and no fill, rim,
++       well or backdrop. The edge is its own perimeter ink, at the rung the seat carries,
++       3:1 against the plate. The state rules below (invalid, read-only, disabled) come
++       later and keep their inks. A field shown with neither a placeholder nor an icon
++       relies on this edge to be seen. */
++    :is([data-seats], .glass-dock) .field-control {
++        --control-surface-bg: transparent;
++        --glass-rim-top: 0 0 #0000;
++        --glass-rim-bottom: 0 0 #0000;
++        --control-edge-inner: 0 0 #0000;
++        backdrop-filter: none;
++    }
++
+     .field-control[data-size="sm"] {
+         --field-control-height: var(--control-h-sm);
+     }
+diff --git a/src/components/popover/PopoverContent.vue b/src/components/popover/PopoverContent.vue
+index 29d57a5..515e9f1 100644
+--- a/src/components/popover/PopoverContent.vue
++++ b/src/components/popover/PopoverContent.vue
+@@ -199,14 +199,17 @@ const ownTrigger = computed<Element | undefined>(() => {
+ });
+ 
+ const dock = useDockParticipation();
+-const contentAttrs = computed(() =>
+-    overlayContentAttrs({
++/* The plate seats the controls it hosts (`data-seats`, glass/glass-capsule.css): a
++   track, a field or a toggle item inside draws no plate of its own. */
++const contentAttrs = computed(() => ({
++    ...overlayContentAttrs({
+         role: "panel",
+         slot: "popover-content",
+         dock: dock.portalAttrs.value,
+         class: props.class,
+     }),
+-);
++    "data-seats": "",
++}));
+ 
+ /* A MODAL POPOVER HOLDS THE PAGE WHILE IT IS OPEN, AND ONLY THEN (reka's modal arm held
+    it until the unmount). The root renders reka's non-modal arm (`Popover.vue`); here the
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 43a2b39..7df24c0 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -175,6 +175,15 @@
+        `.segmented-indicator` (0,1,0) wherever it sits, but it TIES the vertical arm
+        directly above; coming after, it wins on order, which leaves that arm carrying
+        only its genuine deltas instead of having to restate these. */
++    /* SEATED (glass/glass-capsule.css): the selected tab stands by a 1 px edge in the
++       perimeter ink, 3:1 against the plate, with no rim, recess or backdrop of its own.
++       The fill stays, as the mark under the label. */
++    :is([data-seats], .glass-dock) .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator {
++        backdrop-filter: none;
++        box-shadow: inset 0 0 0 1px
++            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
++    }
++
+     .segmented-tabs--underline .segmented-indicator {
+         background: none;
+         border-radius: 0;
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 9730313..4eacd7d 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -136,6 +136,26 @@
+         --control-surface-fill: var(--control-surface-bg-hover);
+     }
+ 
++    /* SEATED (glass/glass-capsule.css): a control surface in a plate draws no fill, rim
++       or backdrop of its own, and its hover still steps the fill. Its edge is the
++       perimeter ink at the rung the seat carries, 3:1 against the plate: a Select
++       trigger's always, a toggle item's while on (it keeps its fill), none while off. */
++    :is([data-seats], .glass-dock) .control-surface {
++        --control-surface-bg: transparent;
++        --glass-floor-fill: transparent;
++        --control-surface-rim: color-mix(
++            in oklab,
++            var(--foreground) calc(var(--ink-perimeter) * 100%),
++            transparent
++        );
++        --glass-rim-top: 0 0 #0000;
++        --glass-rim-bottom: 0 0 #0000;
++        backdrop-filter: none;
++    }
++    :is([data-seats], .glass-dock) .control-surface[data-state="off"] {
++        --control-surface-rim: transparent;
++    }
++
+     /* Keyboard-focus ring only. Was bare `:focus` (showed the
+        accent ring on a mouse click); `:focus-visible` matches the
+        `.focus-ring` / Button / dock-control discipline. Ordered BEFORE
+diff --git a/src/styles/glass/glass-capsule.css b/src/styles/glass/glass-capsule.css
+index 9d6e896..80a97b2 100644
+--- a/src/styles/glass/glass-capsule.css
++++ b/src/styles/glass/glass-capsule.css
+@@ -89,6 +89,28 @@
+             inset 0 1px 2px var(--tab-track-recess-ink);
+     }
+ 
++    /* ── SEATED: a control in a plate draws no plate of its own ──
++       A plate that hosts controls as its chrome publishes the seated context with
++       `data-seats` (the Popover's content does; a site puts it on a plate of its own),
++       and the published GlassDock's root is one until its redesign publishes the
++       attribute. Seated, a track draws no fill, rim, recess or backdrop: the plate
++       around it is the one plate drawn. Each seated control answers the same context
++       in its own sheet (the field, the control surface, the toggle item, the strip's
++       indicator). */
++    :is([data-seats], .glass-dock) .glass-capsule-track {
++        background: transparent;
++        backdrop-filter: none;
++        box-shadow: none;
++    }
++    /* The seat moves the perimeter rung (tokens/color-radius.css): 0.48 holds 3:1 on
++       the page and reads under it against a light glass plate, so a seat carries 0.55,
++       and every edge in it that reads the rung moves with it: a field's, a Select
++       trigger's, a selected tab's or toggle item's, a checkbox's, a radio's, a
++       switch's. */
++    :is([data-seats], .glass-dock) {
++        --ink-perimeter: 0.55;
++    }
++
+     /* ── The folded dock-control safe-inset (the face token) ──
+        The `--dock-control-safe-inset` 10% band-aid the user rejected FOLDS into the
+        FACE: the painted plate insets (`background-clip: content-box` over the inset

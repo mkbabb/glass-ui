@@ -1,0 +1,601 @@
+Canon: DESIGN.md radius table and the tests that pin corners follow the three roles
+
+ 9 files changed, 150 insertions(+), 134 deletions(-)
+
+diff --git a/DESIGN.md b/DESIGN.md
+index 7fefd27..d0f95f0 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -359,18 +359,36 @@ this table must agree). Five classes: **primitive** (the numeric ladder), **sema
+ (what a surface IS), **context relay** (the concentric-nesting channel), **shape axis** (the
+ `corner-shape` superellipse), and **public-only override seam**.
+ 
++### The three roles
++
++Every corner reads one of three role tokens. A theme sets these three and reaches every
++corner except a value named for the round shape.
++
++| Role    | Token              | Reads          | Pixel | On                                                         |
++| ------- | ------------------ | -------------- | ----- | ---------------------------------------------------------- |
++| mark    | `--radius-mark`    | var(--radius-sm) | 4 px | A badge, the keycap, the checkbox's box, the Metric's loading bar, the Slider's readout, the relay's floor |
++| control | `--radius-control` | var(--radius-md) | 6 px | Button (its icon arm too), ToggleGroup item, a SegmentedTabs tab and indicator, Input, Textarea, SelectTrigger, the Command field, the Chip's `rounded` and `icon` shapes, `.glass-capsule`, `.input-pill`; a menu row, bounded by the relay so it never rounds past its plate (4 px in a menu) |
++| surface | `--radius-surface` | var(--radius)  | 10 px | Card, the room card, Dialog, Sheet, Popover, menu, Select listbox, hint, Toast, a table's card, panel, a media tile, the Chip's `cell` shape |
++
++A site that wants rounder controls sets `--radius-control: var(--radius-pill)` at its root:
++every control rounds to 16 px, a full pill up to 32 px tall and a rounded rectangle on a taller
++one (the 40 px Button, a 44 px touch Button), and a menu row stays within its plate. Round stays round where the shape is the meaning: `--radius-pill`,
++`--radius-circle` and `--radius-stadium` keep their values for true capsules (the Slider's band,
++pager dots, the status dot, scrollbars, a sheet's grip, avatars with `shape="circle"`, the
++Chip's `shape="pill"`, the dock's `shape="pill"`).
++
+ ### Primitives — the numeric ladder
+ 
+ | Token           | Value    | Pixel (16px base) | Note                          |
+ | --------------- | -------- | ----------------- | ----------------------------- |
+-| `--radius`      | 0.625rem | 10 px             | Base (`= --radius-media`)     |
++| `--radius`      | 0.625rem | 10 px             | Base; the surface role reads it |
+ | `--radius-xs`   | 4px      | 4 px              | Floor rung                    |
+-| `--radius-sm`   | 4px      | 4 px              | Tight corners (kbd)           |
+-| `--radius-md`   | 6px      | 6 px              | Medium                        |
+-| `--radius-lg`   | var(--radius)   | 10 px      | Interactive alias of base     |
+-| `--radius-xl`   | 12px     | 12 px             | Panel rung                    |
+-| `--radius-2xl`  | 1rem     | 16 px             | Large-card rung               |
+-| `--radius-3xl`  | 1.5rem   | 24 px             | The room: Dialog, Sheet, a Card with `corner="room"`, the big dock |
++| `--radius-sm`   | 4px      | 4 px              | The mark role reads it        |
++| `--radius-md`   | 6px      | 6 px              | The control role reads it     |
++| `--radius-lg`   | var(--radius)   | 10 px      | Alias of base                 |
++| `--radius-xl`   | 12px     | 12 px             | Ladder rung, no role          |
++| `--radius-2xl`  | 1rem     | 16 px             | Ladder rung, no role          |
++| `--radius-3xl`  | 1.5rem   | 24 px             | The big dock's card shell     |
+ | `--radius-pill` | 1rem     | 16 px             | Pill rung: a stadium up to 32 px tall, a 16 px corner above (U/B7) |
+ | `--radius-circle` | 50%    | circle            | Icons, dots, thumbs, avatars (U/B7) |
+ | `--radius-stadium` | unbounded | stadium        | Round ends at any width, a circle on a square box |
+@@ -379,19 +397,20 @@ this table must agree). Five classes: **primitive** (the numeric ladder), **sema
+ 
+ | Token               | Resolves to        | Pixel | Role                                                        |
+ | ------------------- | ------------------ | ----- | ---------------------------------------------------------- |
+-| `--radius-media`    | var(--radius)      | 10 px | Media tile — Skeleton default, Avatar square. NOT the Input |
+-| `--radius-control`  | var(--radius-pill) | 16 px | Control/field/mode/action pill (a stadium up to 32 px tall) |
+-| `--radius-field`    | var(--radius-2xl)  | 16 px | Multi-line field / stepper / dialog-nested input, TagsInput container |
+-| `--radius-card`     | var(--radius-2xl)  | 16 px | Content card / popover                                     |
+-| `--radius-dialog`   | var(--radius-card) | 16 px | Dialog (matches the card — F48)                            |
+-| `--radius-panel`    | var(--radius-xl)   | 12 px | Panel / configurator / Command panel                      |
+-| `--radius-bar`      | var(--radius-panel) | 12 px | Button, ToggleGroupItem, SegmentedTabs past their rung (`data-shape="bar"`, U/B7) |
+-| `--radius-strip`    | 0.75rem            | 12 px | Bounded column-stack segmented track (vertical)            |
+-| `--radius-tab`      | var(--radius-pill) | 16 px | Segmented control (horizontal; a stadium up to 32 px tall) |
+-| `--radius-badge`    | var(--radius-pill) | 16 px | Badge (a stadium at badge height)                          |
++| `--radius-mark`     | var(--radius-sm)   | 4 px  | The mark role                                              |
++| `--radius-control`  | var(--radius-md)   | 6 px  | The control role                                           |
++| `--radius-surface`  | var(--radius)      | 10 px | The surface role                                           |
++| `--radius-media`    | var(--radius-surface) | 10 px | Media tile — Skeleton default, Avatar square             |
++| `--radius-field`    | var(--radius-control) | 6 px | Input, Textarea, a dialog-nested field                    |
++| `--radius-card`     | var(--radius-surface) | 10 px | Content card, the room card                              |
++| `--radius-dialog`   | var(--radius-card) | 10 px | Follows the card; no part reads it (the Dialog reads `--radius-surface`) |
++| `--radius-panel`    | var(--radius-surface) | 10 px | Panel, configurator, Command panel, the hint            |
++| `--radius-bar`      | var(--radius-control) | 6 px | Button, ToggleGroupItem, SegmentedTabs past their rung (`data-shape="bar"`) |
++| `--radius-strip`    | var(--radius-control) | 6 px | The vertical segmented track                             |
++| `--radius-tab`      | var(--radius-control) | 6 px | Segmented control (horizontal)                           |
++| `--radius-badge`    | var(--radius-mark) | 4 px  | Badge                                                      |
+ | `--radius-dock`     | var(--radius-stadium) | half the cross extent | Dock container: a capsule in every posture (a host sets `1rem` for the bar) |
+ | `--radius-dock-card`| var(--radius-3xl)  | 24 px | Big-dock card shell (density-scaled)                       |
+-| `--radius-tooltip`  | var(--radius-lg)   | 10 px | Tooltip                                                    |
+ 
+ ### Context relay — the concentric-nesting channel (law 1)
+ 
+@@ -399,7 +418,7 @@ this table must agree). Five classes: **primitive** (the numeric ladder), **sema
+ | ---------------- | ------------------ | -------------------------------------------------------- |
+ | `--radius-ctx`   | var(--radius-card) | A container publishes its resolved outer corner here     |
+ | `--radius-inset` | 0px                | …and its inner pad here                                  |
+-| `--radius-floor` | var(--radius-xs)   | Minimum a nested corner never rounds below (4px)         |
++| `--radius-floor` | var(--radius-mark) | Minimum a nested corner never rounds below (4px)         |
+ 
+ A nested card-class surface derives `max(--radius-floor, calc(--radius-ctx − --radius-inset))`.
+ 
+@@ -417,9 +436,9 @@ A nested card-class surface derives `max(--radius-floor, calc(--radius-ctx − -
+ 
+ | Token             | Value         | Pixel | Note                                                          |
+ | ----------------- | ------------- | ----- | ------------------------------------------------------------ |
+-| `--radius-button` | var(--radius) | 10 px | The explicit utility-button corner override seam. Consumers retune it — clean Atlas sets it to a private 6px plate register (`atlas src/design/tokens/radius.css`). **Documented public exception; never silently repointed or retired.** |
++| `--radius-button` | var(--radius-control) | 6 px | The explicit utility-button corner override seam. Consumers retune it. **Documented public exception; never silently repointed or retired.** |
+ 
+-**φ-derivation + the concentric rule (§L6).** The primitive ladder is the √φ family, not arbitrary px: read `sm` (4px) as the base, `md` ≈ base·√φ, `--radius`/`lg` ≈ base·φ (the 10px default), `xl` ≈ base·φ·√φ (12px), `2xl` ≈ base·φ² (16px). **Nested surfaces share a boundary concentrically** via the relay above — an inner corner is `max(floor, ctx − inset)` so a plate inside a card stays parallel to the card's (`BD.W-CONCENTRIC-RADIUS`). This is the **boundary-sharing** law, not an absolute silhouette ban: a discrete child control (a pill `<Chip>`) strictly inset inside a near-rect field is a legitimate role composition, not a defect. A new free radius earns a √φ-indexed rung, never a magic number.
++**φ-derivation + the concentric rule.** The primitive ladder is the √φ family, not arbitrary px: read `sm` (4px) as the base, `md` ≈ base·√φ (6px, the control role), `--radius`/`lg` ≈ base·φ (10px, the surface role), `xl` ≈ base·φ·√φ (12px), `2xl` ≈ base·φ² (16px). **Nested surfaces share a boundary concentrically** via the relay above — an inner corner is `max(floor, ctx − inset)` so a plate inside a card stays parallel to the card's. This is the **boundary-sharing** law, not an absolute silhouette ban: a discrete child control (a pill `<Chip>`) strictly inset inside a near-rect field is a legitimate role composition, not a defect. A new free radius earns a √φ-indexed rung, never a magic number.
+ 
+ ### 8.0 CSS-token ledger — the radius delta (clean break, no alias)
+ 
+diff --git a/tests/components/button/Button.test.ts b/tests/components/button/Button.test.ts
+index 0528c4a..38116a6 100644
+--- a/tests/components/button/Button.test.ts
++++ b/tests/components/button/Button.test.ts
+@@ -395,8 +395,8 @@ describe("Button §5 RUNG — four boxes, one derived pad, one gap pair, three f
+             expect(decl).not.toMatch(/calc\(/);
+             expect(decl).toMatch(/var\(--space-(residue|atom|body)\)/);
+         }
+-        // (d) the corner and the pad read the SAME rung token.
+-        expect(base![1]).toMatch(/border-radius:\s*calc\(var\(--button-size\)\s*\/\s*2\)/);
++        // (d) the corner reads the control role; the pad reads the rung token.
++        expect(base![1]).toMatch(/border-radius:\s*var\(--radius-control\)/);
+         expect(base![1].match(/padding-inline:\s*([^;]+);/)![1]).toContain("var(--button-size)");
+     });
+ 
+diff --git a/tests/components/card/card-corner.test.ts b/tests/components/card/card-corner.test.ts
+index 33670e9..28b0b45 100644
+--- a/tests/components/card/card-corner.test.ts
++++ b/tests/components/card/card-corner.test.ts
+@@ -31,10 +31,11 @@ describe("Card corner", () => {
+         expect(card["--radius-ctx"]).toBe("var(--radius-card)");
+         expect(card["--radius-inset"]).toBe("var(--card-pad)");
+         expect(card["border-radius"]).toBe("var(--radius-ctx)");
+-        expect(decls('.card[data-corner="room"]')["--radius-ctx"]).toBe("var(--radius-3xl)");
++        // The room draws the card's corner and keeps only its pad.
++        expect(decls('.card[data-corner="room"]')["--radius-ctx"]).toBeUndefined();
+     });
+ 
+-    it("pads the room one step under its corner, and a small room one rung down", () => {
++    it("pads the room one rung wider than the card, and a small room one rung down", () => {
+         expect(decls('.card[data-corner="room"]')["--card-pad"]).toBe("var(--space-family)");
+         expect(decls('.card[data-corner="room"][data-size="sm"]')["--card-pad"]).toBe("var(--space-body)");
+     });
+diff --git a/tests/components/control-bit/binary-triad.test.ts b/tests/components/control-bit/binary-triad.test.ts
+index 5d31d65..32b58a0 100644
+--- a/tests/components/control-bit/binary-triad.test.ts
++++ b/tests/components/control-bit/binary-triad.test.ts
+@@ -173,7 +173,7 @@ describe("W-CONTROL-BIT — the binary triad", () => {
+          * not a disc) rode bundler ordering rather than the cascade. The register's own
+          * fallback idiom removes the tie: the ROLE declares or it does not, and the
+          * face's `var()` fallback is the disc every non-declaring member wears. */
+-        expect(checkbox).toContain("--control-bit-radius: var(--radius-md)"); // 6 = 0.30 × 20
++        expect(checkbox).toContain("--control-bit-radius: var(--radius-mark)"); // 4, the mark role
+         expect(register).toContain(
+             "border-radius: var(--control-bit-radius, var(--radius-pill))",
+         );
+diff --git a/tests/components/dialog/dialog-room.test.ts b/tests/components/dialog/dialog-room.test.ts
+index d77bc52..acd7834 100644
+--- a/tests/components/dialog/dialog-room.test.ts
++++ b/tests/components/dialog/dialog-room.test.ts
+@@ -11,7 +11,8 @@
+ // gate, no minted multiplier.
+ //
+ // BORN-RED at HEAD, every clause, measured on a pristine `git archive HEAD` tree:
+-//   radius        `rounded-dialog` → --radius-card → 16, not the room rung
++//   radius        `rounded-dialog` → --radius-card → 16, not the room rung (11.4.0: the
++//                 room readers and the card share the surface role, 10)
+ //   padding       `[--overlay-pad-inline:--spacing(6)]` + a `*1.272` block multiplier
+ //                 → 30.528 / 24, block ≠ inline, and 1.272 is on no series
+ //   gutter        none at all — x 0, w 393, innerWidth 393 at the mobile capture
+@@ -21,7 +22,7 @@
+ //   alignment     `text-center sm:text-left` → a per-viewport alignment flip
+ //
+ // MUTATIONS THAT BITE: drop the inline gutter clamp → RED · restore any `sm:`-gated gap
+-// or alignment → RED · re-mint `*1.272` → RED · put the plate back on the card rung → RED.
++// or alignment → RED · re-mint `*1.272` → RED · take the plate off the surface role → RED.
+ 
+ import { readFileSync } from "node:fs";
+ import { describe, expect, it } from "vitest";
+@@ -62,8 +63,8 @@ const close = () =>
+     blockOf(dialogCss(), /:where\(\[data-slot="dialog-close"\]\)\s*\{([^}]*)\}/);
+ 
+ describe("G-DLG-ROOM · the plate is a room", () => {
+-    it("rounds on the room rung, not the card", () => {
+-        expect(declOf(plate(), "border-radius")).toBe("var(--radius-3xl)");
++    it("rounds on the surface role, the card's corner", () => {
++        expect(declOf(plate(), "border-radius")).toBe("var(--radius-surface)");
+     });
+ 
+     it("pads block === inline on ONE named rung, with no minted multiplier", () => {
+@@ -158,10 +159,10 @@ describe("G-DLG-ROOM · the type pair is one derived interval", () => {
+ });
+ 
+ describe("G-DLG-ROOM · the ✕ is a real target with real states", () => {
+-    it("carries the 44px touch floor and the circle", () => {
++    it("carries the 44px touch floor and the control corner", () => {
+         expect(declOf(close(), "inline-size")).toBe("var(--touch-target)");
+         expect(declOf(close(), "block-size")).toBe("var(--touch-target)");
+-        expect(declOf(close(), "border-radius")).toBe("var(--radius-circle)");
++        expect(declOf(close(), "border-radius")).toBe("var(--radius-control)");
+         expect(declOf(close(), "cursor")).toBe("pointer");
+     });
+ 
+diff --git a/tests/components/ui/toggle-group/ToggleGroup.test.ts b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+index f83e4f6..5a15dc9 100644
+--- a/tests/components/ui/toggle-group/ToggleGroup.test.ts
++++ b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+@@ -370,9 +370,8 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+         expect(css).not.toContain("scroll-padding-inline");
+         expect(css).not.toContain("overscroll-behavior-inline");
+         expect(css).not.toContain("safe center");
+-        // The ONE spelling of the stadium that survives is half the item's rung (U/B7
+-        // G1-7, the Button's bound).
+-        expect(css).toContain("border-radius: calc(var(--toggle-group-item-size) / 2)");
++        // The item reads the control role, the Button's corner.
++        expect(css).toContain("border-radius: var(--radius-control)");
+         // Rules whose selector ENDS at the group host — a descendant rule
+         // (`.toggle-group[data-size="sm"] .toggle-group__item`) paints the item and
+         // is not the group's silhouette.
+diff --git a/tests/styles/proportion-register.test.ts b/tests/styles/proportion-register.test.ts
+index 2dd6fc7..5a86da2 100644
+--- a/tests/styles/proportion-register.test.ts
++++ b/tests/styles/proportion-register.test.ts
+@@ -387,14 +387,17 @@ describe("the CWT-2:1533 tranche-wide register — per-component rows", () => {
+         expect(rem * 16).toBe(px);
+     });
+ 
+-    it("sortable · the PAIRING LAW holds — pad = r − 4, residue exactly one rung", () => {
+-        // §1.1:51's "list-row inset": pad 12 ↔ card 16. Computed from the two
+-        // declarations, so it reds if either moves without the other.
++    it("sortable · a corner inside the plate reads the relay's floor — card 10, pad 12", () => {
++        // The card is the surface role (11.4.0) and the row pad `--space-body`, so the
++        // relay's `max(floor, card − pad)` lands on the floor, the residue rung. Computed
++        // from the declarations, so it reds if either moves without the other.
++        const radiusCss = read("src/styles/theme/radius.css");
+         const pad = num(decl(desktopArm, "--space-body")) * 16;
+-        const cardRef = decl(read("src/styles/theme/radius.css"), "--radius-card")!;
+-        expect(cardRef).toContain("--radius-2xl");
+-        const card = num(decl(read("src/styles/theme/radius.css"), "--radius-2xl")) * 16;
+-        expect(card - pad).toBe(num(decl(desktopArm, "--space-residue")) * 16);
++        expect(decl(radiusCss, "--radius-card")).toBe("var(--radius-surface)");
++        expect(decl(radiusCss, "--radius-surface")).toBe("var(--radius)");
++        const card = num(decl(radiusCss, "--radius")) * 16;
++        const floor = num(decl(desktopArm, "--space-residue")) * 16;
++        expect(Math.max(floor, card - pad)).toBe(floor);
+     });
+ 
+     it("sortable · the state fills are the FILL pair, and hover ≠ selected", () => {
+diff --git a/tests/styles/radius-dialog-bind.test.ts b/tests/styles/radius-dialog-bind.test.ts
+index c30edf2..0774c1c 100644
+--- a/tests/styles/radius-dialog-bind.test.ts
++++ b/tests/styles/radius-dialog-bind.test.ts
+@@ -6,15 +6,10 @@ import { describe, expect, it } from "vitest";
+ // follow each `var(--x)` chain to its terminal literal. The assertions read the alias
+ // GRAPH, not a repainted pixel.
+ //
+-// SCOPE NOTE (W-DIALOG). The dialog SURFACE is a ROOM (24) now — `dialog/styles.css` and
+-// `sheet/styles.css` read `--radius-3xl` directly, per PROPORTION:233, which binds room
+-// to "dialog, sheet, drawer" BY NAME. The `--radius-dialog` ALIAS still binds card and
+-// still governs its other readers (the configurator relay, the demo preset knob, the
+-// radii story), so the two register seats below (`radius.dialog.card-bind`,
+-// `radius.context.card-relay`) remain TRUE of the token graph they were authored for.
+-// Retiring this file and re-pointing the alias is ONE act, it costs the batched roster
+-// pin reserved to band close, and it is routed to W-GATE-COLLAPSE with its grounds —
+-// spending that pin here would falsify the pinned roster sha for one file.
++// SCOPE NOTE. The dialog and sheet plates read `--radius-surface` directly, the role the
++// card reads too (11.4.0), so the dialog's corner and the card's are one value. The
++// `--radius-dialog` alias still binds the card and governs its other readers (the
++// configurator relay, the demo preset knob, the radii story).
+ 
+ const read = (rel: string): string => readFileSync(join(process.cwd(), rel), "utf8");
+ 
+@@ -69,7 +64,7 @@ describe("dialog-corner harmony — the card bind", () => {
+ 
+     it("resolves the dialog corner to the same terminal as the card (default)", () => {
+         expect(resolve(radius, "--radius-dialog")).toBe(resolve(radius, "--radius-card"));
+-        expect(resolve(radius, "--radius-dialog")).toBe("1rem");
++        expect(resolve(radius, "--radius-dialog")).toBe("0.625rem");
+     });
+ 
+     it("stays value-equal under the demo neutral preset (both --radius-xl)", () => {
+@@ -114,18 +109,19 @@ describe("dialog inner controls — the concentric inversion, cured by subtracti
+         expect(modal).toBeUndefined();
+     });
+ 
+-    it("keeps the stadium pill on the single-line input at every scope", () => {
++    it("keeps the control corner on the single-line input at every scope", () => {
+         const base = borderRadiusIn(
+             fieldControl,
+             /(?:^|\n)\s*\.field-control\[data-kind="input"\]\s*\{([^}]*)\}/,
+         );
+-        expect(base).toBe("var(--radius-pill)");
++        expect(base).toBe("var(--radius-control)");
+     });
+ 
+     it("keeps the plate strictly rounder than the control it contains", () => {
+-        // The plate takes the ROOM rung (24) and the control the pill; the inversion is
+-        // impossible by construction once the override is gone.
+-        expect(resolve(radius, "--radius-3xl")).toBe("1.5rem");
+-        expect(resolve(radius, "--radius-card")).toBe("1rem");
++        // The plate takes the surface role (10) and the control its own role (6); the
++        // inversion is impossible by construction once the override is gone.
++        expect(resolve(radius, "--radius-surface")).toBe("0.625rem");
++        expect(resolve(radius, "--radius-card")).toBe("0.625rem");
++        expect(resolve(radius, "--radius-control")).toBe("6px");
+     });
+ });
+diff --git a/tests/styles/radius-role-canon.test.ts b/tests/styles/radius-role-canon.test.ts
+index 1f3443a..f236dd6 100644
+--- a/tests/styles/radius-role-canon.test.ts
++++ b/tests/styles/radius-role-canon.test.ts
+@@ -67,7 +67,9 @@ const RADIUS_ROLE_INVENTORY: Readonly<Record<string, RadiusClass>> = Object.free
+     "--radius-pill": "primitive",
+     "--radius-circle": "primitive",
+     "--radius-stadium": "primitive",
+-    // semantic-role — what the surface IS
++    // semantic-role — what the surface IS; the three roles first
++    "--radius-mark": "semantic-role",
++    "--radius-surface": "semantic-role",
+     "--radius-media": "semantic-role",
+     "--radius-control": "semantic-role",
+     "--radius-field": "semantic-role",
+@@ -134,7 +136,7 @@ describe("G-RADIUS-ROLE 1. vocabulary — every rung is classified (executable i
+ describe("2. clean break — dead names absent from source/manifest/live docs; ledger names the delta", () => {
+     it("purges --radius-input and both dead k-tokens from radius.css (no alias)", () => {
+         const bare = strip(radius);
+-        expect(decl(radius, "--radius-media")).toBe("var(--radius)");
++        expect(decl(radius, "--radius-media")).toBe("var(--radius-surface)");
+         for (const dead of DEAD_NAMES) expect(bare).not.toContain(dead);
+     });
+ 
+@@ -205,11 +207,12 @@ describe("3. exact W1 bindings", () => {
+     // now, so there is no insertion mark to give a corner to. What survives of the case
+     // is the role binding it was really testing — the GRIP is a stadium (§4 binds the
+     // "grip" role to the pill) and the plate is the card rung — so the assertion moves
+-    // to the two live corners rather than being deleted outright.
+-    it("Sortable grip → --radius-pill and the list plate → --radius-card, no literals", () => {
++    // to the two live corners rather than being deleted outright. (11.4.0: the grip is a
++    // control and reads the control role.)
++    it("Sortable grip → --radius-control and the list plate → --radius-card, no literals", () => {
+         const s = strip(read("src/components/sortable-list/styles.css"));
+         expect(rule(s, "\\.sortable-handle")).toContain(
+-            "border-radius: var(--radius-pill)",
++            "border-radius: var(--radius-control)",
+         );
+         expect(rule(s, "\\.sortable-list")).toContain(
+             "border-radius: var(--radius-card)",
+@@ -229,10 +232,10 @@ describe("3. exact W1 bindings", () => {
+         // the raw literals are gone
+         expect(seg).not.toContain("border-radius: 0.3125rem");
+         expect(seg).not.toContain("border-radius: 0.25rem");
+-        // the seam resolves orientation-aware: horizontal → tab stadium (half the touch
+-        // floor under a coarse pointer, so a 44px tab stays a capsule), vertical → strip
++        // the seam resolves orientation-aware: horizontal → the tab corner (the control
++        // role, the same at every pointer), vertical → strip
+         expect(rule(seg, "\\.segmented-tabs")).toContain(
+-            "--bouncy-slider-radius: max(var(--radius-tab), calc(var(--control-floor) / 2))",
++            "--bouncy-slider-radius: var(--radius-tab)",
+         );
+         expect(seg).toMatch(
+             /\.segmented-tabs--vertical\s*\{[^}]*--bouncy-slider-radius:\s*var\(--radius-strip\)/,
+@@ -260,10 +263,10 @@ describe("3. exact W1 bindings", () => {
+     // the component is deleted, so there is no field container left to assert a role
+     // radius on. Not a rostered seat (C20 carries no row for this file), so seats +0.
+ 
+-    it("keeps the real Input on the stadium pill, never on the tile rung", () => {
++    it("keeps the real Input on the control role, never on the tile rung", () => {
+         const field = strip(read("src/components/_shared/field/control.css"));
+         expect(field).toMatch(
+-            /\.field-control\[data-kind="input"\]\s*\{[^}]*border-radius:\s*var\(--radius-pill\)/,
++            /\.field-control\[data-kind="input"\]\s*\{[^}]*border-radius:\s*var\(--radius-control\)/,
+         );
+         expect(field).not.toContain("--radius-media");
+     });
+@@ -302,15 +305,14 @@ describe("5. residue flip — the two segmented raw radii are gone", () => {
+ });
+ 
+ // ═════════════════════════════════════════════════════════════════════════════
+-// W-RADIUS-ROLE — the ROLE SPINE and this wave's bindings.
++// THE ROLE SPINE (11.4.0) — three roles a theme sets, and the round values.
+ //
+-// The proportion settlement's terminal table collapses the radius vocabulary to
+-// SEVEN roles (cell 0 · floor 4 · tick 6 · control 10 · card 16 · room 24 · pill
+-// h/2) plus TWO relay channels. This suite enforces the collapse's INVARIANT —
+-// every live rung belongs to exactly one role, and every member of a role
+-// resolves to that role's ONE value — WITHOUT performing the rename, which is a
+-// joint act of five roster rows and is refused here with grounds (see §7).
+-// A rung that drifts off its role's value fails; a new rung with no role fails.
++// Every corner reads one of three roles: mark 4 · control 6 · surface 10. The round
++// values stay apart (the pill rung 16, the circle, the stadium), and the ladder keeps
++// three rungs no role reads (12, 16, 24) for a site's own use and the big dock's card.
++// This suite enforces the invariant: every live rung belongs to exactly one role, a
++// ladder seat or a round value, and every member of a role resolves to that role's ONE
++// value. A rung that drifts off its role's value fails; a new rung with no seat fails.
+ // ═════════════════════════════════════════════════════════════════════════════
+ 
+ /** Every `--token: value;` in a sheet, comments stripped. */
+@@ -346,29 +348,31 @@ const px = (value: string): number => {
+ 
+ const RADIUS_DECLS = declMap(radius);
+ 
+-type RadiusRole = "floor" | "tick" | "control" | "card" | "room" | "pill" | "relay";
++type RadiusRole = "mark" | "control" | "surface" | "pill" | "relay";
+ 
+-/** §4's role spine, keyed to the names that carry each role ON DISK. `cell` (0)
+- *  has no token by construction — it is the absence of a silhouette. */
++/** The role spine, keyed to the names that carry each role ON DISK. `cell` (0) has no
++ *  token by construction — it is the absence of a silhouette. */
+ const ROLE_OF: Readonly<Record<string, RadiusRole>> = Object.freeze({
+-    "--radius-xs": "floor",
+-    "--radius-sm": "floor",
+-    "--radius-floor": "floor",
+-    "--radius-md": "tick",
+-    "--radius": "control",
+-    "--radius-lg": "control",
+-    "--radius-media": "control",
++    "--radius-xs": "mark",
++    "--radius-sm": "mark",
++    "--radius-mark": "mark",
++    "--radius-badge": "mark",
++    "--radius-floor": "mark",
++    "--radius-md": "control",
++    "--radius-control": "control",
+     "--radius-button": "control",
+-    "--radius-2xl": "card",
+-    "--radius-card": "card",
+-    "--radius-dialog": "card",
+-    "--radius-field": "card",
+-    "--radius-3xl": "room",
+-    "--radius-dock-card": "room",
++    "--radius-field": "control",
++    "--radius-tab": "control",
++    "--radius-bar": "control",
++    "--radius-strip": "control",
++    "--radius": "surface",
++    "--radius-lg": "surface",
++    "--radius-surface": "surface",
++    "--radius-card": "surface",
++    "--radius-dialog": "surface",
++    "--radius-panel": "surface",
++    "--radius-media": "surface",
+     "--radius-pill": "pill",
+-    "--radius-control": "pill",
+-    "--radius-badge": "pill",
+-    "--radius-tab": "pill",
+     "--radius-ctx": "relay",
+     "--radius-inset": "relay",
+ });
+@@ -384,19 +388,18 @@ const STADIUM_ALIASES = ["--radius-dock"] as const;
+ 
+ /** The role values, verbatim from the settlement's terminal table. */
+ const ROLE_PX: Readonly<Record<Exclude<RadiusRole, "relay">, number>> = Object.freeze({
+-    floor: 4,
+-    tick: 6,
+-    control: 10,
+-    card: 16,
+-    room: 24,
++    mark: 4,
++    control: 6,
++    surface: 10,
+     // U/B7: the pill rung is 1rem — a stadium on a box up to 32px tall, a 16px
+     // corner above (the owner's order of 2026-10-19, "this pill is too rounded to be
+     // that large").
+     pill: 16,
+ });
+ 
+-/** The 12px rung the role spine has no seat for. Named, not hidden. */
+-const OFF_ROLE_12 = ["--radius-xl", "--radius-panel", "--radius-strip", "--radius-bar"] as const;
++/** The ladder rungs no role reads (12, 16, 24), kept for a site's own use, and the big
++ *  dock's card shell, which reads the 24 rung until the dock redesign. Named, not hidden. */
++const LADDER_ONLY = ["--radius-xl", "--radius-2xl", "--radius-3xl", "--radius-dock-card"] as const;
+ 
+ /** Every paintable source file under `src/`, repo-relative. A census, not a list —
+  *  a fourth squircle fork added anywhere is found without editing this suite. */
+@@ -427,14 +430,14 @@ const supportsRanges = (src: string): Array<[number, number]> => {
+     return ranges;
+ };
+ 
+-describe("6. the role spine — 7 roles, and every member of a role is ONE value", () => {
++describe("6. the role spine — 3 roles, and every member of a role is ONE value", () => {
+     const radiusRungs = declaredRungs().filter((t) => t.startsWith("--radius"));
+ 
+     it("assigns every live radius rung to a role (a new rung with no role fails)", () => {
+         const roleless = radiusRungs.filter(
+             (t) =>
+                 !(t in ROLE_OF) &&
+-                !OFF_ROLE_12.includes(t as never) &&
++                !LADDER_ONLY.includes(t as never) &&
+                 !STADIUM_ALIASES.includes(t as never) &&
+                 t !== CIRCLE &&
+                 t !== STADIUM,
+@@ -472,18 +475,17 @@ describe("6. the role spine — 7 roles, and every member of a role is ONE value
+     }
+ 
+     it("keeps the relay channels at their identity defaults (ctx = card, inset = 0)", () => {
+-        expect(px(resolveAlias(RADIUS_DECLS, "--radius-ctx"))).toBe(ROLE_PX.card);
++        expect(px(resolveAlias(RADIUS_DECLS, "--radius-ctx"))).toBe(ROLE_PX.surface);
+         expect(px(resolveAlias(RADIUS_DECLS, "--radius-inset"))).toBe(0);
+     });
+ 
+-    // BORN-RED. The role spine has no 12px rung: the settlement rules `--radius-strip`
+-    // and annotation-`--radius-panel` down to control 10 and plate-`--radius-panel` up
+-    // to card 16 — one name, two values, so it cannot land at the token. The rename is
+-    // the joint act refused at §7; this latch is the residual, and it flips to an
+-    // ordinary `it` when the last 12px rung is re-seated by its owning row.
+-    it.fails("has no off-role 12px rung left (OWED — the panel/strip re-seat)", () => {
+-        const live = OFF_ROLE_12.filter((t) => RADIUS_DECLS.has(t));
+-        expect(live).toEqual([]);
++    it("seats no role on a ladder-only rung", () => {
++        const ladder = new Set(LADDER_ONLY.map((t) => px(resolveAlias(RADIUS_DECLS, t))));
++        const onLadder = Object.entries(ROLE_OF)
++            .filter(([, r]) => r !== "relay" && r !== "pill")
++            .filter(([t]) => ladder.has(px(resolveAlias(RADIUS_DECLS, t))))
++            .map(([t]) => t);
++        expect(onLadder).toEqual([]);
+     });
+ });
+ 
+@@ -507,32 +509,28 @@ describe("7. this wave's role bindings", () => {
+         expect(toast).not.toMatch(/[\s'"]rounded-panel[\s'"]/);
+     });
+ 
+-    it("Dialog close ✕ is a circle (U/B7: a square tap target is a circle, not the pill rung)", () => {
+-        // The bind is unchanged; only its ADDRESS moved. W-DIALOG folded the dialog's
+-        // five CSS lanes into one partial, so the ✕'s corner is a declaration in
+-        // `dialog/styles.css` rather than a utility on the SFC's class string. The role
+-        // claim — pill, never the 4px floor — is what this pins, and it still bites.
++    it("Dialog close ✕ reads the control role, like every icon button", () => {
++        // The ✕'s corner is a declaration in `dialog/styles.css`. It is a control, so it
++        // reads the control role, never the 4px floor.
+         const close = strip(read("src/components/dialog/styles.css")).match(
+             /:where\(\[data-slot="dialog-close"\]\)\s*\{([^}]*)\}/,
+         );
+         expect(close, "the ✕ rule exists").not.toBeNull();
+-        expect(close![1]).toMatch(/border-radius:\s*var\(--radius-circle\);/);
++        expect(close![1]).toMatch(/border-radius:\s*var\(--radius-control\);/);
+         expect(close![1]).not.toMatch(/--radius-(?:xs|sm)\b/);
+     });
+ 
+-    it("Dialog plate wears the ROOM role, and the pad leaves the 4px residue", () => {
+-        // PROPORTION:233 binds room to "dialog, sheet, drawer" BY NAME; the pairing law
+-        // is `pad(role) = r(role) − 4`, so room 24 pads 20 — which is `--space-family`,
+-        // exactly. Both surfaces read the rung, not the `--radius-dialog` alias, whose
+-        // re-point is the batched roster cut's byte.
++    it("Dialog plate wears the surface role, and pads on the family rung", () => {
++        // The dialog and the sheet read the surface role (10), the card's corner, and pad
++        // on `--space-family` (20); a card inside reads the relay's floor.
+         const plate = strip(read("src/components/dialog/styles.css")).match(
+             /:where\(\[data-slot="dialog-content"\]\)\s*\{([^}]*)\}/,
+         );
+         expect(plate, "the plate rule exists").not.toBeNull();
+-        expect(plate![1]).toMatch(/border-radius:\s*var\(--radius-3xl\);/);
++        expect(plate![1]).toMatch(/border-radius:\s*var\(--radius-surface\);/);
+         expect(plate![1]).toMatch(/padding-inline:\s*var\(--space-family\);/);
+         expect(plate![1]).toMatch(/padding-block:\s*var\(--space-family\);/);
+-        expect(px(resolveAlias(RADIUS_DECLS, "--radius-3xl"))).toBe(ROLE_PX.room);
++        expect(px(resolveAlias(RADIUS_DECLS, "--radius-surface"))).toBe(ROLE_PX.surface);
+     });
+ 
+     it("dock shape=rounded is the CARD role, never the off-series 12px rung", () => {
+@@ -552,11 +550,10 @@ describe("7. this wave's role bindings", () => {
+         expect(props).not.toContain("`--radius-xl`");
+     });
+ 
+-    it("Button resolves its stadium against the control rung, and refuses min()", () => {
++    it("Button reads the control role, and refuses min()", () => {
+         const body = rule(read("src/components/button/styles.css"), "\\.button");
+         expect(body).toBeDefined();
+-        // half the CONTROL rung, not half the box
+-        expect(body).toContain("border-radius: calc(var(--button-size) / 2)");
++        expect(body).toContain("border-radius: var(--radius-control)");
+         expect(body).not.toContain("border-radius: var(--radius-pill)");
+         // --button-size IS the control cohort, so the bound tracks the size arms
+         expect(body).toContain("--button-size: var(--control-h-md)");
+@@ -578,7 +575,7 @@ describe("7. this wave's role bindings", () => {
+        rider by subtraction: `--radius-concentric` was never minted, so there is
+        nothing to retire. The relay form itself is unharmed — it is asserted at its
+        live consumers elsewhere in this suite.] */
+-    it("ToggleGroup keeps ONE stadium spelling and no concentric relay on a dead surface", () => {
++    it("ToggleGroup keeps ONE corner spelling and no concentric relay on a dead surface", () => {
+         const sheet = read("src/components/toggle-group/styles.css");
+         const strippedSheet = strip(sheet);
+         // The track that carried the pair is gone, both spellings with it.
+@@ -588,10 +585,10 @@ describe("7. this wave's role bindings", () => {
+         // …and the sentinel-producing calc goes with it, in EITHER spelling: the
+         // literal D-5 recorded and the relay #23 re-expressed it as.
+         expect(strippedSheet).not.toMatch(/var\(--radius-pill\)\s*\+/);
+-        // One stadium, one spelling: half the item's rung, the Button's bound (U/B7
+-        // G1-7). Past the rung the item is a bar.
++        // One corner, one spelling: the control role, the Button's. Past the rung the
++        // item is a bar.
+         const item = rule(sheet, "\\.toggle-group__item");
+-        expect(item).toContain("border-radius: calc(var(--toggle-group-item-size) / 2)");
++        expect(item).toContain("border-radius: var(--radius-control)");
+         expect(strippedSheet).toMatch(
+             /\.toggle-group__item\[data-shape="bar"\]\s*\{\s*border-radius:\s*var\(--radius-bar\);/,
+         );
+@@ -603,7 +600,7 @@ describe("7. this wave's role bindings", () => {
+         const inventoried = Object.keys(RADIUS_ROLE_INVENTORY).filter((t) =>
+             t.startsWith("--radius"),
+         );
+-        const spined = [...Object.keys(ROLE_OF), ...OFF_ROLE_12, ...STADIUM_ALIASES, CIRCLE, STADIUM];
++        const spined = [...Object.keys(ROLE_OF), ...LADDER_ONLY, ...STADIUM_ALIASES, CIRCLE, STADIUM];
+         expect([...spined].sort()).toEqual([...inventoried].sort());
+     });
+ });

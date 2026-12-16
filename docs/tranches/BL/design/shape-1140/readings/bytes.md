@@ -1,0 +1,44 @@
+| file | raw stack | raw cure | Δ raw | gzip stack | gzip cure | Δ gzip |
+|---|---|---|---|---|---|---|
+| `src/components/_shared/field/control.css` | 17081 | 17491 | +410 | 6194 | 6263 | +69 |
+| `src/components/button/styles.css` | 27628 | 26769 | -859 | 8317 | 8011 | -306 |
+| `src/components/card/styles.css` | 13406 | 12768 | -638 | 4784 | 4561 | -223 |
+| `src/components/checkbox/styles.css` | 1270 | 618 | -652 | 749 | 393 | -356 |
+| `src/components/chip/Chip.vue` | 4905 | 4908 | +3 | 1711 | 1711 | +0 |
+| `src/components/chip/chipVariants.ts` | 1614 | 1650 | +36 | 714 | 724 | +10 |
+| `src/components/command/styles.css` | 11806 | 11658 | -148 | 4121 | 4064 | -57 |
+| `src/components/configurator/Configurator.vue` | 25351 | 25355 | +4 | 8467 | 8470 | +3 |
+| `src/components/configurator/ConfiguratorRow.vue` | 11468 | 11471 | +3 | 4369 | 4369 | +0 |
+| `src/components/configurator/styles.css` | 33094 | 33097 | +3 | 11179 | 11179 | +0 |
+| `src/components/dark-mode-toggle/dark-mode-toggle.css` | 3604 | 3605 | +1 | 946 | 945 | -1 |
+| `src/components/data-table/styles.css` | 12157 | 12162 | +5 | 3263 | 3263 | +0 |
+| `src/components/dialog/DialogContent.vue` | 23673 | 23650 | -23 | 8471 | 8458 | -13 |
+| `src/components/dialog/styles.css` | 17121 | 17257 | +136 | 6197 | 6177 | -20 |
+| `src/components/expandable-container/styles.css` | 9770 | 9584 | -186 | 2990 | 2904 | -86 |
+| `src/components/metric/styles.css` | 6767 | 6769 | +2 | 2203 | 2204 | +1 |
+| `src/components/popover/PopoverContent.vue` | 14023 | 14209 | +186 | 5222 | 5303 | +81 |
+| `src/components/select/SelectTrigger.vue` | 4797 | 4800 | +3 | 2082 | 2082 | +0 |
+| `src/components/sheet/SheetContent.vue` | 34052 | 34056 | +4 | 11892 | 11891 | -1 |
+| `src/components/sheet/styles.css` | 45822 | 46225 | +403 | 13807 | 13880 | +73 |
+| `src/components/slider/styles.css` | 44646 | 44646 | +0 | 12311 | 12309 | -2 |
+| `src/components/sortable-list/styles.css` | 13660 | 13651 | -9 | 4473 | 4465 | -8 |
+| `src/components/tabs/styles/segmented.css` | 22714 | 22097 | -617 | 7763 | 7531 | -232 |
+| `src/components/toast/Toast.vue` | 8993 | 8825 | -168 | 3686 | 3592 | -94 |
+| `src/components/toggle-group/styles.css` | 7518 | 7275 | -243 | 3119 | 3024 | -95 |
+| `src/styles/glass/a11y-fallback.css` | 7260 | 8562 | +1302 | 3131 | 3572 | +441 |
+| `src/styles/glass/control-surfaces.css` | 12241 | 13207 | +966 | 4186 | 4406 | +220 |
+| `src/styles/glass/focus-veil.css` | 8864 | 8952 | +88 | 3018 | 3049 | +31 |
+| `src/styles/glass/glass-capsule.css` | 8088 | 8853 | +765 | 3139 | 3398 | +259 |
+| `src/styles/glass/glass-chip.css` | 6940 | 7403 | +463 | 2090 | 2245 | +155 |
+| `src/styles/glass/ladder-undershadow.css` | 3962 | 3202 | -760 | 1574 | 1293 | -281 |
+| `src/styles/glass/ladder.css` | 18799 | 18045 | -754 | 6457 | 6240 | -217 |
+| `src/styles/glass/overlay-plate.css` | 26135 | 26023 | -112 | 8738 | 8696 | -42 |
+| `src/styles/glass/surface-axis.css` | 13169 | 13445 | +276 | 4888 | 4973 | +85 |
+| `src/styles/theme/radius.css` | 20786 | 16781 | -4005 | 7611 | 6273 | -1338 |
+| `src/styles/tokens/color-radius.css` | 27464 | 27663 | +199 | 10517 | 10577 | +60 |
+| `src/styles/tokens/glass-fx.css` | 14856 | 14793 | -63 | 6079 | 6101 | +22 |
+| `src/styles/tokens/manifest.ts` | 2145 | 2210 | +65 | 750 | 765 | +15 |
+| `src/styles/tokens/shadow.css` | 11227 | 11238 | +11 | 4141 | 4148 | +7 |
+| `src/styles/utilities/base-misc.css` | 14753 | 14755 | +2 | 4828 | 4829 | +1 |
+| `src/styles/utilities/base.css` | 21706 | 21977 | +271 | 7633 | 7737 | +104 |
+| **total, 41 files** | 635335 | 631705 | -3630 | 217810 | 216075 | -1735 |

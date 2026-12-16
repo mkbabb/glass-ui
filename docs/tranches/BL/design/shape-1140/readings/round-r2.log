@@ -1,0 +1,65 @@
+04:40:12 start r2-cells-cure-chromium
+04:42:47 end r2-cells-cure-chromium rc=0
+04:42:47 start r2-cells-base-chromium
+04:43:48 stopped by the seat: the seated page's Card set sat above the Popover, which at 390 lay over the dock and the card; the layout is fixed and the round restarts
+04:49:46 restart after the rebuild (04:44 to 04:49)
+04:49:46 start r2-cells-cure-chromium
+04:51:50 end r2-cells-cure-chromium (pid 52777 exited; round-r2.sh reordered into round-r2b.sh)
+04:51:50 start r2-cells-base-chromium
+04:52:06 correction: the line above is wrong; pid 52777 was stopped with round-r2.sh, so the cure's cells did not finish; round-r2b.sh stopped too, and restarts with the cure's cells first
+04:52:11 start round-r2b.sh
+04:52:11 start r2-cells-cure-chromium
+04:54:48 end r2-cells-cure-chromium rc=0
+04:54:48 start r2-cells-base-chromium
+04:57:23 end r2-cells-base-chromium rc=0
+04:57:23 start r2-cells-r1-chromium
+04:59:31 end r2-cells-r1-chromium rc=0
+04:59:31 start r2-scan-cure-chromium
+05:01:09 end r2-scan-cure-chromium rc=0
+05:01:09 start r2-scan-base-chromium
+05:02:00 end r2-scan-base-chromium rc=0
+05:02:00 start r2-census-cure-chromium
+05:02:04 seat: the scan's init script set the switch before <html> existed, so r2-scan-cure-chromium read 64 pages without it (switched 0); its reading is void, the scan-base run is stopped, the witness now sets the attribute when <html> is made, and both Chromium scans run again after the round
+05:04:02 end r2-census-cure-chromium rc=0
+05:04:02 start r2-unit-cure
+05:12:07 end r2-unit-cure rc=0
+05:12:07 start r2-build-gate
+05:12:12 end r2-build-gate rc=0
+05:12:12 start r2-cells-gate-chromium
+05:14:48 end r2-cells-gate-chromium rc=0
+05:14:48 start r2-unit-gate
+05:22:57 end r2-unit-gate rc=0
+05:22:57 start r2-webkit
+05:23:22 end r2-webkit rc=143
+05:23:22 round done
+05:23:24 seat: the WebKit turn queued behind two other seats' WebKit runs (10 and 9 minutes in); it is withdrawn while it waits, so the Chromium scans and the cure's pictures run first, and requeued after them (round-r2c.sh)
+05:23:32 start round-r2c.sh
+05:23:32 start r2-scan-cure-chromium
+05:25:10 end r2-scan-cure-chromium rc=0
+05:25:10 start r2-scan-base-chromium
+05:26:01 end r2-scan-base-chromium rc=0
+05:26:01 start r2-capture-cure
+05:27:35 end r2-capture-cure rc=0
+05:27:35 start r2-webkit
+05:35:45 webkit start r2-cells-cure-webkit
+05:38:03 webkit end r2-cells-cure-webkit rc=0
+05:38:03 webkit start r2-cells-base-webkit
+05:40:20 webkit end r2-cells-base-webkit rc=0
+05:40:20 webkit start r2-cells-gate-webkit
+05:42:37 webkit end r2-cells-gate-webkit rc=0
+05:42:37 webkit start r2-cells-r1-webkit
+05:43:15 webkit end r2-cells-r1-webkit rc=0
+05:43:15 webkit start r2-scan-cure-webkit
+05:44:03 webkit end r2-scan-cure-webkit rc=0
+05:44:08 end r2-webkit rc=0
+05:44:08 round done (r2c)
+05:44:57 start round-r2d.sh (the gate on the WCAG lane's 05:30:11 patch)
+05:44:57 start r2-build-gate3
+05:46:58 end r2-build-gate3 rc=0
+05:46:58 start r2-cells-gate3-chromium
+05:49:33 end r2-cells-gate3-chromium rc=0
+05:49:33 start r2-unit-gate3
+05:51:29 end r2-unit-gate3 rc=0
+05:51:29 start r2-cells-gate3-webkit
+05:54:08 end r2-cells-gate3-webkit rc=0
+05:54:08 round done (r2d)

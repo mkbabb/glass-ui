@@ -1,0 +1,409 @@
+## atlas  /Users/mkbabb/Programming/atlas u/lv-atlas d581ebb85
+### radius tokens set (5)
+src/design/tokens/radius.css:14:    --radius-plate: var(--radius-md); /* the engraved data plate — Glass's 6px md (the atlas tell) */
+src/design/tokens/radius.css:15:    --radius-plate-control: var(--radius-md); /* the atlas control corner (toggle/chip/segment/panel/dial) — the flat plate register, NOT 
+src/design/tokens/radius.css:16:    --radius-mark: var(--radius-sm); /* the crisp micro-mark — Glass's 4px floor (tick/swatch/playhead) */
+src/design/tokens/radius.css:22:    --radius-button: var(--radius-plate-control); /* the button corner — Glass's rounded-button role token, on the atlas control register 
+src/platform/chrome/dock/Dock.css:110:    --radius-dock: 1.5rem;
+### shadow tokens set (0)
+
+### Chip shapes (0)
+
+### Avatar square (0)
+
+### role utilities (3)
+src/design/tokens/radius.css:17:    /* OF-24 — Glass's `.rounded-button` utility reads `var(--radius-button)`, but Glass ships NO
+src/design/tokens/radius.css:19:       value → `border-radius: 0` → SQUARE corners on every `.rounded-button` consumer (the
+src/design/tokens/radius.css:22:    --radius-button: var(--radius-plate-control); /* the button corner — Glass's rounded-button role token, on the atlas control register 
+### glass-capsule (0)
+
+### opaque or seated (9)
+src/platform/chrome/dock/Dock.home.browser.spec.ts:104:    // glass 10.1.2 roves a run child only when it carries `data-glass-dock-seat`, and claims the
+src/platform/chrome/dock/Dock.home.browser.spec.ts:114:        expect(seats.filter((el) => !el.hasAttribute("data-glass-dock-seat")).map((el) => el.dataset.testid)).toEqu
+src/platform/chrome/dock/components/DockNavItem.vue:45:            data-glass-dock-seat
+src/platform/chrome/dock/components/DockNavItem.vue:60:            data-glass-dock-seat
+src/platform/chrome/dock/components/DockRoster.vue:38:        data-glass-dock-seat
+src/platform/chrome/dock/components/DockSelectSeat.vue:96:            data-glass-dock-seat
+src/platform/chrome/dock/components/DockStepperRender.vue:11:// `data-glass-dock-seat` (glass 10.1.2 roves only declared seats; DockNavItem sets it). Nothing else may be 
+src/platform/chrome/dock/components/DockThemeToggle.vue:27:            data-glass-dock-seat
+tests/unit/glass-contract.spec.ts:299:    // or a part it re-cuts (`.hm__svg`, `.status-dot__dot`, `[data-glass-drawer]`) leaves an atlas
+### relay reads (0)
+
+## sci-report  /Users/mkbabb/Programming/sci-report origin/master bbcbd503d
+### radius tokens set (10)
+atlas/docs/tranches/I/prototypes/glowing-veil-stage.html:66:  --radius-card:    16px;
+atlas/docs/tranches/I/prototypes/glowing-veil-stage.html:67:  --radius-plate:   6px;
+atlas/docs/tranches/I/prototypes/glowing-veil-stage.html:68:  --radius-control: 0.4rem;
+atlas/docs/tranches/I/prototypes/glowing-veil-stage.html:69:  --radius-pill:    9999px;
+atlas/docs/tranches/I/prototypes/glowing-veil-stage.html:70:  --radius-mark:    2px;
+atlas/docs/tranches/I/prototypes/svg-icon-facility.html:70:  --radius-plate: 6px;
+atlas/docs/tranches/I/prototypes/svg-icon-facility.html:71:  --radius-control: 0.4rem;
+atlas/docs/tranches/I/prototypes/svg-icon-facility.html:72:  --radius-pill: 9999px;
+atlas/docs/tranches/J/audit-j/j4-research-raw.json:346:        "asBuilt": "LIVE: each card is a `<RouterLink class=\"dash-card dash-card--zone\">` — a hand-built flat pla
+atlas/docs/tranches/J/audit-j/j4-research-raw.json:347:        "prototype": "CONSUME `<Card surface=\"glass\" tier=\"resting\">` per route card; the square is a CSS `aspe
+### shadow tokens set (6)
+dashboards/vft-germination/styles/vft-tokens.css:89:  --glass-under-shadow-quiet:   var(--vft-plate-cast);
+dashboards/vft-germination/styles/vft-tokens.css:90:  --glass-under-shadow-default: var(--vft-plate-cast);
+dashboards/vft-germination/styles/vft-tokens.css:91:  --glass-under-shadow-vivid:   var(--vft-plate-cast);
+reports/vft-germination/design/paper-tokens.css:81:  --glass-under-shadow-quiet:   var(--vft-plate-cast);
+reports/vft-germination/design/paper-tokens.css:82:  --glass-under-shadow-default: var(--vft-plate-cast);
+reports/vft-germination/design/paper-tokens.css:83:  --glass-under-shadow-vivid:   var(--vft-plate-cast);
+### Chip shapes (0)
+
+### Avatar square (0)
+
+### role utilities (17)
+atlas/docs/tranches/I/audit-i/_evidence/i0-red-baseline.log:398:PROBE dock-controls /usf [{"testid":"dock-year-range","ariaLabel":"Compare years (range mode)","hasSvg":tr
+atlas/docs/tranches/I/audit-i/_evidence/i0-red-baseline.log:2709:PROBE dock-controls /usf [{"testid":"dock-year-range","ariaLabel":"Compare years (range mode)","hasSvg":t
+atlas/docs/tranches/J/audit-j/j4-research-raw.json:347:        "prototype": "CONSUME `<Card surface=\"glass\" tier=\"resting\">` per route card; the square is a CSS `aspe
+atlas/docs/tranches/J/audit-j/j4-research-raw.json:349:        "glassUiDetail": "CONSUME the shipped `<Card surface=\"glass\" tier=\"resting\" pressable>` family (Card.vu
+atlas/docs/tranches/J/audit-j/j4-research-raw.json:379:        "prototype": "A · MASTHEAD DIVIDER. Two concrete options, conservative bridge preferred:\n(A-consume, block
+atlas/docs/tranches/J/audit-j/j4-research-raw.json:574:        "prototype": "THE CONSUME MAP (atlas-ad-hoc → glass-ui primitive), per surface:\n\nA. SELECTION FILTER-VIEW
+atlas/docs/tranches/J/audit-j/j5-research-partial-raw.json:53:        "prototype": "VizDock — ONE small glass-ui control cluster per viz, composed in VizPlate's `#actions
+atlas/docs/tranches/O/exec/evidence/O-C7/impl/contrast-ledger.txt:60:  / light  --viz-sequential-high  "Pandemic-era E-rate"  div.badge-atom < div.dash-card__head < a.rou
+atlas/docs/tranches/O/exec/evidence/O-C7/impl/contrast-ledger.txt:62:  / dark  --viz-sequential-high  "Pandemic-era E-rate"  div.badge-atom < div.dash-card__head < a.roun
+atlas/docs/tranches/O/exec/evidence/O-LIB-CARRY/impl2/verify/ex67v-livecheck2.json:15:        "class": "btn-pill tap-squish focus-ring whitespace-nowrap text-[length:var(
+atlas/docs/tranches/O/exec/evidence/O-LIB-CARRY/impl2/verify/ex67v-livecheck2.json:280:    "scrubberHTML": "<div data-v-cf2d1674=\"\" data-v-bd4b8a5a=\"\" class=\"cp-draw
+atlas/docs/tranches/Q/audit/2026-08-03-codex-dev-audit/rounds/R2-data.json:2946:    "evidence": "Measured on `.story-card.glass-quiet.card.rounded-card`: DARK \u2192 bord
+atlas/docs/tranches/Q/audit/2026-08-03-codex-dev-audit/rounds/R2-data.json:3361:    "evidence": "/Users/mkbabb/.../visual/bead/10-mobile-mapplate.png \u2014 the US map oc
+atlas/docs/tranches/Q/audit/2026-08-03-codex-dev-audit/rounds/R2-visual.json:848:    "evidence": "Measured on `.story-card.glass-quiet.card.rounded-card`: DARK \u2192 bor
+### glass-capsule (6)
+atlas/docs/tranches/O/exec/evidence/O-LIB-CARRY/impl2/verify/ex67v-livecheck2.json:15:        "class": "btn-pill tap-squish focus-ring whitespace-nowrap text-[length:var(
+atlas/docs/tranches/O/exec/evidence/O-LIB-CARRY/impl2/verify/ex67v-livecheck2.json:280:    "scrubberHTML": "<div data-v-cf2d1674=\"\" data-v-bd4b8a5a=\"\" class=\"cp-draw
+atlas/docs/tranches/Q/audit/2026-08-03-codex-dev-audit/rounds/R2-data.json:2688:    "evidence": "DOM census at 1440x900: 28 nodes match /glass/i on className, 9 nodes hav
+atlas/docs/tranches/Q/audit/2026-08-03-codex-dev-audit/rounds/R2-data.json:3403:    "evidence": "/Users/mkbabb/.../visual/bead/09-mobile-map.png \u2014 the capsule occupi
+atlas/docs/tranches/Q/audit/2026-08-03-codex-dev-audit/rounds/R2-visual.json:590:    "evidence": "DOM census at 1440x900: 28 nodes match /glass/i on className, 9 nodes ha
+atlas/docs/tranches/Q/audit/2026-08-03-codex-dev-audit/rounds/R2-visual.json:1305:    "evidence": "/Users/mkbabb/.../visual/bead/09-mobile-map.png \u2014 the capsule occu
+### opaque or seated (17)
+atlas/docs/tranches/I/audit-i/_evidence/i0-red-baseline.log:1611:[365/1251] [desktop] › tests/e2e/h0-a11y-media.spec.ts:44:10 › GAP-5 · prefers-reduced-transparency → opa
+atlas/docs/tranches/I/audit-i/_evidence/i0-red-baseline.log:1612:[366/1251] [desktop] › tests/e2e/h0-a11y-media.spec.ts:112:5 › GAP-5 · prefers-reduced-transparency → opa
+atlas/docs/tranches/I/audit-i/_evidence/i0-red-baseline.log:3749:[826/1251] [mobile] › tests/e2e/h0-a11y-media.spec.ts:44:10 › GAP-5 · prefers-reduced-transparency → opaq
+atlas/docs/tranches/I/audit-i/_evidence/i0-red-baseline.log:3751:[828/1251] [mobile] › tests/e2e/h0-a11y-media.spec.ts:112:5 › GAP-5 · prefers-reduced-transparency → opaq
+atlas/docs/tranches/J/audit-j/j4-research-raw.json:29:        "evidence": "/Users/mkbabb/Programming/glass-ui/src/styles/utilities/metal.css:115-144 — .metal-{gold,silver
+atlas/docs/tranches/J/audit-j/j4-research-raw.json:256:            "risk": "SAFE-AREA INSETS — glass-ui drawer.css carries NO env(safe-area-inset-bottom) (verified zero h
+atlas/docs/tranches/J/audit-j/j5-design-partial-raw.json:125:        "reading": "glass-ui PUBLISHED 4.1.0 src read directly: PaperGrid.vue (/Users/mkbabb/Programming/glas
+atlas/docs/tranches/J/audit-j/j5-design-partial-raw.json:158:        "proposal": "VERDICT: the user's brief (\"glass-ui should be PAPER AND GLASS, warm-cream + black, NO 
+atlas/docs/tranches/J/audit-j/j5-design-partial-raw.json:176:            "answer": "Correct, and this is WHY I propose NO root update for (2): glass-ui already ships grai
+atlas/docs/tranches/J/audit-j/j5-design-partial-raw.json:189:        "reading": "REF-visual-capitalist-median-income.png (the design north-star: script-over-serif masthea
+atlas/docs/tranches/J/audit-j/j5-design-partial-raw.json:190:        "proposal": "VERDICT PER CANDIDATE (default leverage/compose; prove the gap):\n\n1) PAPER-GRAIN-ON-EV
+atlas/docs/tranches/J/audit-j/j5-design-partial-raw.json:235:            "answer": "paper-underpaint is a SINGLE fixed full-bleed layer (z:-1, one compositor-cached SVG r
+atlas/docs/tranches/J/audit-j/j5-design-partial-raw.json:327:        "reading": "THESIS-VERDICT: SUSTAINED, with one carve-out. The addendum's design DNA is ~90% ALREADY-
+atlas/docs/tranches/J/audit-j/j5-design-partial-raw.json:383:            "answer": "The grain is a static SVG turbulence data-URI (paper.css:17,39) gated by --glass-grain
+### relay reads (0)
+
+## value.js  /Users/mkbabb/Programming/value.js origin/master b447e4304
+### radius tokens set (2)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-im
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration
+### shadow tokens set (6)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-im
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration
+demo/app/embed/EmbedPicker.vue:111:    --glass-under-shadow-default: none;
+demo/app/embed/EmbedPicker.vue:112:    --card-cast-rung: none;
+demo/app/embed/EmbedPicker.vue:113:    --shadow-card: var(--shadow-sm);
+demo/styles/foundation.css:544:    --shadow-card: var(--shadow-cartoon);
+### Chip shapes (5)
+bench/css-equivalence/keyframes-sheets.json:12:  "\n/* The hero's motion registers, in ONE place (KF-AT-16 — five raw constants\n   bypassed the producer's shipped regist
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-im
+demo/shared/ui/api-status/ApiStatusChip.vue:7:         `StatusDot`; the pill is glass `chipVariants()`. The ROOT is the
+demo/shared/ui/api-status/ApiStatusChip.vue:14:            chipVariants({
+demo/shared/ui/api-status/api-status.ts:9: * component, `ApiStatusChip.vue` beside this file (glass `chipVariants()` +
+### Avatar square (0)
+
+### role utilities (23)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-im
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration
+demo/app/embed/EmbedGradient.vue:11:            class="embed-gradient-ribbon rounded-card border border-card-edge"
+demo/palettes/admin/panels/AdminUsersPanel.vue:221:                            class="admin-palette rounded-card bg-well"
+demo/palettes/browser/dialog/VersionHistoryDrawer.vue:32:                    <Skeleton v-for="i in 3" :key="i" class="h-[4.5rem] w-full rounded-card" />
+demo/palettes/browser/dialog/VersionHistoryDrawer.vue:54:                    class="relative rounded-card border border-border bg-well p-3"
+demo/palettes/inspector/PaletteInspector.vue:4:        class="palette-card group rounded-card border border-card-edge bg-well cursor-pointer focus-ring"
+demo/picker/ColorPicker.vue:12:            class="picker-plate relative flex flex-col rounded-card min-w-0 flex-none lg:flex-1 min-h-0 max-h-full overflow-hidden lg:overf
+demo/picker/controls/ComponentSliders/ComponentSliders.vue:9:         radius stays the in-plate panel rung (`rounded-panel` over the
+demo/picker/controls/ComponentSliders/ComponentSliders.vue:10:         Card's `rounded-card` stamp); grain/shadow OFF — an instrument
+demo/picker/controls/ComponentSliders/ComponentSliders.vue:29:        class="sliders-console rounded-panel"
+demo/shared/ui/ActionFeedback.vue:8:                'feedback-chip flex items-center gap-2 px-3 py-1.5 rounded-panel text-caption font-mono',
+demo/shared/ui/PaletteCardSkeleton.vue:4:        class="skeleton-ink-register rounded-card border border-card-edge overflow-hidden bg-well"
+demo/test/extract/image-drop-zone.test.ts:77:        expect(w.get("img").classes()).toContain("rounded-panel");
+### glass-capsule (2)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-im
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration
+### opaque or seated (18)
+bench/css-equivalence/keyframes-sheets.json:15:  "\n/* KF-HA-12 — the two-line consumer stopgap, on THIS wrapper's own class and\n   copying no producer selector: the aur
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-im
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration
+demo/app/App.vue:14:             `data-glass-field-canvas` stamp threads the live field to samplers —
+demo/app/App.vue:42:            data-glass-field-canvas
+demo/app/composables/boot/useAtmosphereBoot.ts:41: *      field-canvas convention stamp `data-glass-field-canvas` (declared in
+demo/shared/ui/watercolor-dot/WatercolorDot.vue:248:/* Under prefers-reduced-transparency the low-alpha ghost fill firms up so the dashed
+demo/shared/ui/watercolor-dot/WatercolorDot.vue:250:@media (prefers-reduced-transparency: reduce) {
+demo/shell/dock/Dock.vue:150:// `data-glass-field-canvas` convention). Unbound, GlassDock hands its sampler a
+demo/shell/dock/Dock.vue:153:    document.querySelector<HTMLCanvasElement>("canvas[data-glass-field-canvas]");
+demo/styles/foundation.css:965: * prefers-reduced-transparency / @media print rules existed before this block
+demo/styles/foundation.css:1004:    [data-glass-field-canvas],
+demo/styles/foundation.css:1098:/* ── U-F57 · @media (prefers-reduced-transparency: reduce) — opaque fallback (BR-7)
+demo/styles/foundation.css:1110:@media (prefers-reduced-transparency: reduce) {
+### relay reads (2)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-im
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration
+## keyframes.js  /Users/mkbabb/Programming/keyframes.js origin/master fae4b7c45
+### radius tokens set (2)
+scripts/build/vite/critical-css.ts:57:    --radius-pill: 1rem;
+scripts/build/vite/critical-css.ts:58:    --radius-card: 1rem;
+### shadow tokens set (0)
+
+### Chip shapes (1)
+demo/app/hero/AnimatedText.vue:134:              `.cartoon-cast` and `.glass-chip--interactive` use). Setting
+### Avatar square (0)
+
+### role utilities (6)
+demo/components/instrument/keyframes/CSSCodeEditor.vue:7:         plate's hairline is the Card's own and its radius is `rounded-card`
+demo/components/instrument/keyframes/CSSCodeEditor.vue:9:         cartoon-stamped surface nested inside a `rounded-card` Card on a
+demo/components/instrument/pane/channel-controls/EasingField.vue:40:                    class="control-surface glass-control-edge glass-capsule-hover tap-squish focus-rin
+demo/scenes/amiga/AmigaTarget.vue:13:             `rounded-card` radius (a content-card role) and the inset hairline
+demo/scenes/spring/SpringTarget.vue:4:         `tier="resting" surface="glass"`, rounded-card by construction → I4 for
+demo/scenes/square/SquareScene.vue:7:         `rounded-card` resolves SQ-4 for free. `grid place-items-center` on the
+### glass-capsule (0)
+
+### opaque or seated (5)
+demo/app/dock/ChromeDock.vue:372:// already hold-guarded and portal-stamp exempt (`data-glass-dock-portal`), so a
+demo/app/hero/HeroAurora.vue:262:   `forced-colors` sweep nor its `prefers-reduced-transparency` sweep at 7.0.0
+demo/app/hero/HeroAurora.vue:281:@media (prefers-reduced-transparency: reduce) {
+demo/components/instrument/pane/ControlsPaneWrapper.vue:34:         + `.glass-drawer[data-glass-drawer-snap-points="true"]
+demo/components/instrument/pane/ControlsPaneWrapper.vue:35:         [data-glass-drawer-direction="bottom"] { bottom: var(…); height:
+### relay reads (0)
+
+## fourier  /Users/mkbabb/Programming/fourier-analysis origin/master 8fa418825
+### radius tokens set (8)
+web/e2e/od19-p3-shell-motion-loading.spec.ts:14: * its inset while the shell still published `--radius-inset: 1.25rem`), and a
+web/src/components/equation/EquationView.vue:886:    --radius-inset: 1px;
+web/src/components/morph/FourierMorphDemo.vue:259:        --radius-card: var(--radius-3xl);
+web/src/components/morph/MorphShapePreview.vue:146:    --radius-ctx: var(--radius-card);
+web/src/components/paper/PaperTocDrawer.vue:333:    --radius-ctx: var(--radius-panel);
+web/src/components/paper/PaperView.vue:612:        --radius-card: var(--radius-3xl);
+web/src/components/visualization/VisualizationView.vue:1011:    --radius-inset: 1px;
+web/src/styles/workspace.css:114:        --radius-card: var(--radius-3xl);
+### shadow tokens set (0)
+
+### Chip shapes (0)
+
+### Avatar square (0)
+
+### role utilities (4)
+web/src/components/admin/AdminFlaggedPanel.vue:316:            <Skeleton v-for="i in 3" :key="i" class="h-16 rounded-card" />
+web/src/components/admin/AdminUserList.vue:532:            <Skeleton v-for="i in 3" :key="i" class="h-12 rounded-card" />
+web/src/components/gallery/GalleryInfiniteGrid.vue:49:                        <Skeleton class="aspect-[4/3] rounded-media" />
+web/src/components/gallery/GalleryInfiniteGrid.vue:84:                    <Skeleton v-for="i in 3" :key="i" class="aspect-[4/3] rounded-card" />
+### glass-capsule (1)
+web/src/components/morph/HarmonicLevelGrid.vue:252:   (it replaced the `glass-capsule` plate `emphasis="secondary"` selects).
+### opaque or seated (2)
+web/e2e/home-seat.spec.ts:19:        [...d.querySelectorAll<HTMLElement>("[data-glass-dock-seat], button, a[href]")]
+web/e2e/home-seat.spec.ts:21:            .filter((e) => !e.parentElement?.closest("[data-glass-dock-seat]"))
+### relay reads (3)
+web/src/components/equation/EquationView.vue:929:    border-radius: var(--radius-floor);
+web/src/components/equation/EquationView.vue:954:    border-radius: var(--radius-floor);
+web/src/components/paper/search/PaperSearchResultRow.vue:95:    border-radius: var(--radius-floor);
+## daraksha  /Users/mkbabb/Programming/daraksha origin/master 33b37e70c
+### radius tokens set (1)
+src/portraits/frames.css:26:    --radius-xl: var(--radius-card, 1rem);
+### shadow tokens set (5)
+src/styles.css:37:    --shadow-card: none;
+src/styles.css:38:    --glass-shadow-resting: none;
+src/styles.css:39:    --glass-shadow-floating: var(--shadow-sm);
+src/styles.css:40:    --glass-under-shadow-default: none;
+src/styles.css:41:    --glass-under-shadow-quiet: none;
+### Chip shapes (0)
+
+### Avatar square (0)
+
+### role utilities (0)
+
+### glass-capsule (1)
+e2e/dock.spec.ts:173:    const ring = await page.locator(".site-dock .dock-face.is-active .pages .page.glass-capsule").evaluate((e) => getComputedStyle(e).boxShadow);
+### opaque or seated (19)
+e2e/dock.spec.ts:414:            [...document.querySelectorAll(".controls-seat .dock-layer.is-active [data-glass-dock-seat]")]
+e2e/dock.spec.ts:432:            await dock.locator("[data-glass-dock-seat]").first().focus();
+e2e/dock.spec.ts:528:            site = await iconsIn(".site-dock .dock-face.is-active [data-glass-dock-seat][aria-label]");
+e2e/dock.spec.ts:537:            const head = await iconsIn("[data-testid=head-dock] [data-glass-dock-seat][aria-label]");
+e2e/dock.spec.ts:569:        const g = await iconsIn(".controls-seat .dock-layer.is-active [data-glass-dock-seat]");
+e2e/dock.spec.ts:586:            const said = await page.evaluate(() => [...document.querySelectorAll(".controls-seat .dock-layer.is-active [data-glass-dock-seat]")].map(
+e2e/dock.spec.ts:593:            await dock.locator("[data-glass-dock-seat]").first().focus();
+e2e/dock.spec.ts:606:            await dock.locator("[data-glass-dock-seat]").first().focus();
+e2e/dock.spec.ts:655:                const seats = [...document.querySelectorAll(".theme-seat [data-glass-dock-seat]")].map((e) => ({ name: e.getAttribute("aria-label"), 
+e2e/folio.spec.ts:3018:    await expect(page.getByTestId("head-dock").locator("[data-glass-dock-seat]")).toHaveCount(5);
+e2e/folio.spec.ts:3021:        .locator("[data-glass-dock-seat]")
+e2e/motion-dice.spec.ts:117:                ".site-dock .dock-face.is-active [data-glass-dock-seat], .site-dock #dock-persistent-end button, .site-dock .theme-seat button
+e2e/portraits.spec.ts:1411:                [...document.querySelectorAll(".controls-seat .dock-layer.is-active [data-glass-dock-seat]")]
+e2e/portraits.spec.ts:1484:                [...document.querySelectorAll(".controls-seat .dock-layer.is-active [data-glass-dock-seat]")]
+### relay reads (0)
+
+## gaggle  /Users/mkbabb/Programming/gaggle origin/site-redesign 15780887e
+### radius tokens set (1)
+dashboard/proto/R/page/style.css:11:    --radius-dock: 9999px;
+### shadow tokens set (0)
+
+### Chip shapes (0)
+
+### Avatar square (3)
+dashboard/src/components/Mark.vue:47:.mark[data-shape="square"] {
+dashboard/src/views/gaggle/AlertsView.vue:99:                <span><Mark shape="square" fill="solid" :size="7" class="quiet" /> Doc</span>
+dashboard/src/views/gaggle/CalendarView.vue:76:            <span><Mark shape="circle" fill="solid" :size="9" /><Mark shape="square" fill="solid" :size="9" /> sent</span>
+### role utilities (0)
+
+### glass-capsule (0)
+
+### opaque or seated (8)
+dashboard/proto/M/capture.mjs:298:            const dockEl = document.querySelector(".kit-dock-seat [data-glass-dock], .kit-dock-seat > *");
+dashboard/proto/R/kit/film/film.mjs:947:            const EXEMPT = (el) => !!el.closest("nav.kit-dock-seat, [data-radix-popper-content-wrapper], [role='dialog'], [data-gl
+dashboard/proto/kit/film/film.mjs:947:            const EXEMPT = (el) => !!el.closest("nav.kit-dock-seat, [data-radix-popper-content-wrapper], [role='dialog'], [data-glas
+dashboard/scripts/probe.mjs:71:        const tabs = await page.locator("nav [data-glass-dock-seat]").allInnerTexts();
+dashboard/scripts/probe.mjs:74:        const folded = await page.evaluate(() => !!document.querySelector("[data-glass-dock-seat]")?.closest("[data-state=collapsed], [data
+dashboard/scripts/probe.mjs:77:        await page.locator("nav [data-glass-dock-seat]", { hasText: "Items" }).click();
+dashboard/scripts/probe.mjs:137:        const afterEsc = await page.evaluate(() => document.querySelectorAll("nav [data-glass-dock-seat]").length && document.querySelecto
+dashboard/scripts/probe.mjs:157:        await page.locator("nav [data-glass-dock-seat][aria-current=page]").focus();
+### relay reads (0)
+
+## Home Assistant  /Users/mkbabb/Programming/hassio-config hassos/master 0ffb9a396
+### radius tokens set (22)
+frontend/src/styles/scale.css:125:    --radius: 10px;
+frontend/src/styles/scale.css:126:    --radius-2xl: 16px;
+frontend/src/styles/scale.css:127:    --radius-3xl: 24px;
+frontend/src/styles/scale.css:128:    --radius-pill: 16px;
+frontend/src/styles/scale.css:129:    --radius-strip: 12px;
+frontend/src/tiles/css/plate.css:18:    --radius-card: var(--radius-3xl);
+frontend/src/tiles/css/plate.css:20:    --radius-ctx: var(--radius-card);
+frontend/src/tiles/css/plate.css:21:    --radius-inset: var(--card-pad);
+frontend/src/tiles/css/sheet.css:20:    --radius-ctx: var(--radius-3xl);
+tests/frontend/unit/gates/fixtures/corner_literal/clean.css:3:    --radius-card: var(--radius-3xl);
+tests/frontend/unit/gates/scale_drift.test.ts:120:        writeFileSync(file, generated.replace("--radius-3xl: 24px", "--radius-3xl: 20px"));
+tests/frontend/unit/r13/library_parts.test.ts:81:        expect(plates).toMatch(/--radius-ctx: var\(--radius-card\);/);
+tests/frontend/unit/r13/library_parts.test.ts:82:        expect(plates).toMatch(/--radius-inset: var\(--card-pad\);/);
+tests/frontend/unit/r13/library_parts.test.ts:94:            /--radius-card: var\(--radius-3xl\);\n {4}--card-pad: var\(--space-family\);/
+### shadow tokens set (6)
+frontend/src/tiles/css/slide.css:188:    --glass-shadow-capsule: var(--shadow-sm);
+www/glass/chunks/sheet.CxWDqzMQ.js:22:	".slide{--slide-h:var(--control-h-lg);--slide-inset:var(--space-residue);--slide-from:var(--fill-secured);--slide-to:var(--slide-fr
+www/glass/chunks/sheet.DhU3AfLK.js:22:	".slide{--slide-h:var(--control-h-lg);--slide-inset:var(--space-residue);--slide-from:var(--fill-secured);--slide-to:var(--slide-fr
+www/glass/glass-ha.BIeEOndQ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l
+www/glass/glass-ha.DAXl5fqZ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l
+www/glass/glass-ha.DGyWfA-7.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l
+### Chip shapes (19)
+frontend/src/tiles/capsule.ts:57:            const chip = chipAttrs("pill", on.value, control.value?.glow);
+frontend/src/tiles/car.ts:118:            const chip = chipAttrs("icon", running, "var(--l-color-air-bright)");
+frontend/src/tiles/chip.ts:34:        class: `${chipVariants({ interactive: true, shape, size: "lg" })} tap-squish chip-form`,
+frontend/src/tiles/sheet_head.ts:140:                    ? chipAttrs("icon", lit, askedGlow(control.control.value?.glow))
+frontend/src/tiles/tile.ts:156:            const chip = chipAttrs("icon", on.value, control.value?.glow);
+frontend/src/tiles/tile.ts:191:            const lit = chipAttrs("icon", companionOn.value, LIT);
+tests/frontend/e2e/witness/r13/board/u2_marks.ts:51:    const chip = chipAttrs("icon", on, kind.tone);
+tests/frontend/e2e/witness/r13/board/u2_marks.ts:71:    const chip = chipAttrs("pill", on, kind.tone);
+tests/frontend/unit/r13/library_parts.test.ts:219:        const off = chipAttrs("pill", false, "var(--l-color-lit-bright)");
+tests/frontend/unit/r13/library_parts.test.ts:220:        const on = chipAttrs("pill", true, "var(--l-color-lit-bright)");
+www/glass/chunks/engine_status.BpX3OReZ.js:8108:var rm = "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans select-none", im = "glass
+www/glass/chunks/engine_status.BpX3OReZ.js:8115:	cell: "glass-chip--cell flex-col gap-1.5 px-2 py-2.5 text-micro",
+www/glass/chunks/engine_status.BpX3OReZ.js:8116:	icon: "glass-chip--icon aspect-square p-0"
+www/glass/chunks/engine_status.CzN6kE7d.js:7944:var Fp = "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans text-muted-foreground sel
+### Avatar square (0)
+
+### role utilities (22)
+frontend/src/cards/glass-house/Resident.ts:48:    "rounded-card px-1 py-1 text-card-foreground select-none focus-visible:outline-2 " +
+frontend/src/cards/glass-room/GlassRoom.ts:29:    "room group flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-card px-4 " +
+tests/frontend/e2e/gates/fixtures/tap_probe.ts:29:                    class: "min-h-11 min-w-11 rounded-button px-4",
+www/glass/chunks/GlassRoom.GGqJA7lg.js:38:var d = "room-place", f = "room group flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-card px-4 text-card-foregro
+www/glass/chunks/GlassSchedule.BZ2TxsH1.js:1781:			class: V(Pe)("control-surface glass-control-edge glass-capsule-hover h-(--control-h-md)", "tap-squish focus-ring flex w
+www/glass/chunks/GlassSchedule.BZ2TxsH1.js:1924:				class: V(Pe)("relative z-popover overflow-hidden text-popover-foreground glass-reveal", V(l) && !d.value?.seated ? "ro
+www/glass/chunks/GlassSchedule.BZ2TxsH1.js:2005:				default: q(() => [...t[0] ||= [E("span", { class: "inline-block w-2 h-2 rounded-pill bg-current" }, null, -1)]]),
+www/glass/chunks/GlassSchedule.C8jyZBwv.js:1779:			class: B(Z)("control-surface glass-control-edge glass-capsule-hover h-(--control-h-md)", "tap-squish focus-ring flex w-
+www/glass/chunks/GlassSchedule.C8jyZBwv.js:1887:				class: B(Z)("relative z-popover overflow-hidden text-popover-foreground glass-reveal", B(c) ? "rounded-t-card" : "roun
+www/glass/chunks/GlassSchedule.C8jyZBwv.js:1952:				default: G(() => [...t[0] ||= [E("span", { class: "inline-block w-2 h-2 rounded-pill bg-current" }, null, -1)]]),
+www/glass/chunks/GlassSchedule.CGeMX6Oc.js:1781:			class: V(Pe)("control-surface glass-control-edge glass-capsule-hover h-(--control-h-md)", "tap-squish focus-ring flex w
+www/glass/chunks/GlassSchedule.CGeMX6Oc.js:1924:				class: V(Pe)("relative z-popover overflow-hidden text-popover-foreground glass-reveal", V(l) && !d.value?.seated ? "ro
+www/glass/chunks/GlassSchedule.CGeMX6Oc.js:2005:				default: q(() => [...t[0] ||= [E("span", { class: "inline-block w-2 h-2 rounded-pill bg-current" }, null, -1)]]),
+www/glass/glass-ha.BIeEOndQ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l
+### glass-capsule (20)
+frontend/scripts/gates/library_reach_rows.ts:205:        selector: ".glass-capsule, .field-control, .control-surface",
+frontend/src/styles/tokens.css:80:.glass-capsule,
+frontend/src/tiles/slide.ts:197:                            { class: "slide-thumb glass-capsule", "data-surface": "opaque" },
+tests/frontend/component/core/blur_block.component.ts:107:            ".glass-capsule",
+tests/frontend/unit/tiles/u3_stages.test.ts:128:        expect(track.querySelectorAll(".slide-thumb.glass-capsule")).toHaveLength(1);
+www/glass/chunks/GlassSchedule.BZ2TxsH1.js:2792:				l.value ? "paper-ink-mark" : "glass-capsule",
+www/glass/chunks/GlassSchedule.C8jyZBwv.js:2639:				c.value ? "paper-ink-mark" : "glass-capsule",
+www/glass/chunks/GlassSchedule.CGeMX6Oc.js:2792:				l.value ? "paper-ink-mark" : "glass-capsule",
+www/glass/chunks/engine_status.BpX3OReZ.js:8108:var rm = "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans select-none", im = "glass
+www/glass/chunks/engine_status.BpX3OReZ.js:8923:					class: "slide-thumb glass-capsule",
+www/glass/chunks/engine_status.CzN6kE7d.js:7944:var Fp = "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans text-muted-foreground sel
+www/glass/chunks/engine_status.CzN6kE7d.js:8695:					class: "slide-thumb glass-capsule",
+www/glass/chunks/glyphs.B9CiKv5m.js:2187:		}), _ = A(() => g.pressStyle.value), v = A(() => Wn("button tap-squish focus-ring", u.value && "glass-capsule", t.emphasis === 
+www/glass/chunks/glyphs.DTKLLPoK.js:1217:		}), _ = x(() => g.pressStyle.value), v = x(() => ce("button tap-squish focus-ring", o.value && "glass-capsule", t.emphasis === 
+### opaque or seated (75)
+frontend/scripts/theme_arms.ts:6: *   no `prefers-reduced-transparency`, so it is a theme a person picks).
+frontend/scripts/theme_arms.ts:32:/** iOS has no `prefers-reduced-transparency`, so the arm is a theme the user selects. */
+frontend/src/core/sheet.ts:13: * theme layer does; and its reduced-motion fades on `:where(:root:not([data-glass-scheme-flip]))`,
+frontend/src/core/sheet.ts:37:const FLIP_ROOT = /:where\(:root:not\(\[data-glass-scheme-flip\]\)\)/g;
+frontend/src/core/sheet.ts:38:const FLIP_PAIRED = ":where(:root:not([data-glass-scheme-flip]), :host)";
+frontend/src/tiles/css/day_lines.css:301:@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+frontend/src/tiles/dock_keys.ts:14: * declared seat (`data-glass-dock-seat`), as each face, the stack and the gear are (R17-D59), so its
+frontend/src/tiles/dock_keys.ts:25:const SEATS = ".dock-run > [data-glass-dock-seat], .dock-capsule > [data-glass-dock-seat]";
+frontend/src/tiles/sheet.ts:120:    /** `prefers-reduced-transparency: reduce`. */
+frontend/src/tiles/sheet.ts:150:    lessTransparency: window.matchMedia("(prefers-reduced-transparency: reduce)").matches,
+tests/frontend/e2e/witness/r12/dock_measure.ts:72:        (e): e is HTMLElement => e instanceof HTMLElement && e.hasAttribute("data-glass-dock-seat")
+tests/frontend/unit/core/sheet.test.ts:72:    const FLIP = ":where(:root:not([data-glass-scheme-flip]))";
+tests/frontend/unit/core/sheet.test.ts:73:    const PAIRED = ":where(:root:not([data-glass-scheme-flip]), :host)";
+tests/frontend/unit/r17/dock_seats.test.ts:175:                expect(seat.hasAttribute("data-glass-dock-seat"), `${width}`).toBe(true);
+### relay reads (10)
+frontend/scripts/gates/corner_literal.ts:6: * - the relay, `max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))`, so a
+frontend/src/tiles/css/plants.css:53:    border-radius: max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)));
+tests/frontend/e2e/witness/r12/board/rooms.ts:96:const RELAY = "max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))";
+tests/frontend/e2e/witness/r13/board/u2_rooms.ts:64:const RELAY = "max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))";
+tests/frontend/unit/gates/fixtures/corner_literal/clean.css:8:    border-radius: max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)));
+www/glass/chunks/sheet.CxWDqzMQ.js:23:	".glass-plant{flex-direction:column;display:flex}.today-rows{gap:var(--space-family);flex-direction:column;margin:0;padding:0;list-
+www/glass/chunks/sheet.DhU3AfLK.js:23:	".glass-plant{flex-direction:column;display:flex}.today-rows{gap:var(--space-family);flex-direction:column;margin:0;padding:0;list-
+www/glass/glass-ha.BIeEOndQ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l
+www/glass/glass-ha.DAXl5fqZ.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l
+www/glass/glass-ha.DGyWfA-7.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l
+## slides  /Users/mkbabb/Programming/slides origin/main a1712668c
+### radius tokens set (4)
+src/styles/deck.css:89:    --radius-sm: 0.375rem;              /* the deck rounds softer than glass-ui's tighter scale */
+src/styles/deck.css:90:    --radius-lg: 0.875rem;
+src/styles/deck.css:91:    --radius-xl: 1.125rem;
+src/styles/deck.css:92:    --radius-2xl: 1.5rem;
+### shadow tokens set (3)
+src/styles/deck.css:190:    --glass-shadow-quiet:    var(--glass-deck-lift), var(--glass-highlight);
+src/styles/deck.css:191:    --glass-shadow-resting:  var(--glass-deck-lift), var(--glass-highlight);
+src/styles/deck.css:192:    --glass-shadow-floating: var(--glass-deck-lift), var(--glass-highlight);
+### Chip shapes (0)
+
+### Avatar square (0)
+
+### role utilities (3)
+src/deck/DeckSettings.vue:20:   rounded-panel border` (a frosted plate), so this surface reads as a sibling
+src/deck/DeckSettings.vue:143:   The DropdownMenuContent ships `glass-floating rounded-panel border p-1`; this
+src/styles/deck.css:549:    /* match the slide's rounded-card silhouette + export square-off, so the ground
+### glass-capsule (0)
+
+### opaque or seated (5)
+src/decks/feedback-coder/theme.css:545:@media (prefers-reduced-transparency: reduce) {
+src/decks/til-briefing/slides/SlideIntro.vue:175:    @media (prefers-reduced-transparency: reduce) {
+src/decks/til-briefing/slides/SlideIntro.vue:230:    @media (prefers-reduced-transparency: reduce) {
+src/styles/deck.css:911:@media (prefers-reduced-transparency: reduce) {
+src/views/HomeView.vue:151:@media (prefers-reduced-transparency: reduce) {
+### relay reads (0)
+
+## the invitation  /Users/mkbabb/Programming/wedding master 5f77d4399
+### radius tokens set (4)
+admin/style.css:119:    --radius: 0.875rem;
+admin/style.css:120:    --radius-card: 1.75rem;
+admin/style.css:121:    --radius-dialog: 1.75rem;
+admin/style.css:122:    --radius-field: 1.125rem;
+### shadow tokens set (0)
+
+### Chip shapes (0)
+
+### Avatar square (0)
+
+### role utilities (0)
+
+### glass-capsule (0)
+
+### opaque or seated (0)
+
+### relay reads (0)
+

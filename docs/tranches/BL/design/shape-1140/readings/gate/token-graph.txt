@@ -1,0 +1,46 @@
+token-graph.test.ts on the gate base 2d1ed73 (the stack with wcag-1131 and mix-crash-1131, none of this lane), 2026-12-16 03:11:23
+     × contains no custom-property alias cycle 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/styles/token-graph.test.ts > semantic token graph > contains no custom-property alias cycle
+AssertionError: expected [ Array(1) ] to deeply equal []
++   "--muted-foreground -> --muted-foreground-strong -> --muted-foreground -> --muted-foreground",
+     62|         expect(cycles).toEqual([]);
+      Tests  1 failed | 1 passed (2)
+
+
+the definitions at 2d1ed73:
+src/components/data-table/styles.css:227:        --muted-foreground: var(--muted-foreground-strong);
+src/components/dock/styles/adaptive-legibility.css:48:        --muted-foreground: var(--foreground);
+src/components/dock/styles/adaptive-legibility.css:72:            --muted-foreground: contrast-color(var(--card));
+src/styles/glass/ladder.css:195:            --muted-foreground: var(--foreground);
+src/styles/glass/ladder.css:213:        --muted-foreground: var(--on-glass-muted);
+src/styles/glass/ladder.css:214:        --muted-foreground-strong: var(--on-glass-muted-strong);
+src/styles/glass/ladder.css:245:        --muted-foreground: var(--on-glass-muted-strong);
+src/styles/glass/ladder.css:246:        --muted-foreground-strong: var(--on-glass-muted-strong);
+src/styles/glass/ladder.css:270:           with --muted-foreground: now an active register reading --foreground resolves the
+src/styles/glass/ladder.css:284:                --muted-foreground: contrast-color(var(--card));
+src/styles/glass/surface-axis.css:138:        --muted-foreground: hsl(28 25% 22%);
+src/styles/glass/surface-axis.css:139:        --muted-foreground-strong: var(--muted-foreground);
+src/styles/glass/surface-axis.css:153:        --muted-foreground: var(--_plate-muted);
+src/styles/glass/surface-axis.css:154:        --muted-foreground-strong: var(--_plate-muted-strong);
+src/styles/glass/surface-axis.css:161:        --muted-foreground: var(--on-glass-muted-strong);
+src/styles/tokens/color-radius.css:91:    --muted-foreground: var(--neutral-5);
+src/styles/tokens/color-radius.css:95:    --muted-foreground-strong: var(--neutral-6);
+
+at the stack (before wcag-1131):
+src/components/dock/styles/adaptive-legibility.css:48:        --muted-foreground: var(--foreground);
+src/components/dock/styles/adaptive-legibility.css:72:            --muted-foreground: contrast-color(var(--card));
+src/styles/glass/ladder.css:195:            --muted-foreground: var(--foreground);
+src/styles/glass/ladder.css:213:        --muted-foreground: var(--on-glass-muted);
+src/styles/glass/ladder.css:214:        --muted-foreground-strong: var(--on-glass-muted-strong);
+src/styles/glass/ladder.css:245:        --muted-foreground: var(--on-glass-muted-strong);
+src/styles/glass/ladder.css:246:        --muted-foreground-strong: var(--on-glass-muted-strong);
+src/styles/glass/ladder.css:270:           with --muted-foreground: now an active register reading --foreground resolves the
+src/styles/glass/ladder.css:284:                --muted-foreground: contrast-color(var(--card));
+src/styles/glass/surface-axis.css:138:        --muted-foreground: hsl(28 25% 22%);
+src/styles/glass/surface-axis.css:139:        --muted-foreground-strong: var(--muted-foreground);
+src/styles/glass/surface-axis.css:153:        --muted-foreground: var(--_plate-muted);
+src/styles/glass/surface-axis.css:154:        --muted-foreground-strong: var(--_plate-muted-strong);
+src/styles/glass/surface-axis.css:161:        --muted-foreground: var(--on-glass-muted-strong);
+src/styles/tokens/color-radius.css:91:    --muted-foreground: var(--neutral-5);
+src/styles/tokens/color-radius.css:95:    --muted-foreground-strong: var(--neutral-6);

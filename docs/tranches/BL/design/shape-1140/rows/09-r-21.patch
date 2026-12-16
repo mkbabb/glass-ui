@@ -1,0 +1,174 @@
+R-21: data-glass=opaque on :root, the site's reduced-transparency path, with twins of the five per-surface brackets; the deep rung and the veil read it at their own element
+
+ 8 files changed, 69 insertions(+), 2 deletions(-)
+
+diff --git a/README.md b/README.md
+index 4f5ca87..7609a6b 100644
+--- a/README.md
++++ b/README.md
+@@ -221,6 +221,8 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
+ | Floating | `.glass-floating` | Popovers, tooltips, dropdowns                 |
+ | Overlay  | `.glass-overlay`  | Dialogs, command palette, modals              |
+ 
++**The opaque tier.** `data-glass="opaque"` on `<html>` (`document.documentElement`) turns every glass surface outside a dock solid, with no backdrop blur and no under-shadow, through the rules a reader's reduced-transparency setting uses; the deep rung and the veil, which that setting leaves a zero-radius blur, lose their backdrop filter too. A GlassDock's plate is left as it is until the dock redesign. It sets custom properties only, so the page's own background stays as it is. Set it on the root element: the plate tokens are declared there, and on any other element the attribute does nothing. It differs from `data-surface="opaque"`, which paints the one element that carries it as a card.
++
+ Convenience classes bundle a tier with a shape: `.glass-card` (resting + `--radius-card` + offset card shadow) and `.glass-pill` (resting + pill radius + press feedback). Commands use `<Button>` so geometry, semantics, focus, and press behavior retain one owner. See [`docs/canon/glass-system.md`](./docs/canon/glass-system.md) for the adaptive-legibility axes (`--glass-tint-*`, `--glass-accent`, the dark transmissive-material arm).
+ 
+ ## Design Tokens
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index aead9a9..70f468d 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -129,6 +129,10 @@
+             --glass-level: 0;
+         }
+     }
++    /* The site's opaque tier (glass/a11y-fallback.css), at the same weight. */
++    :where(:root[data-glass="opaque"] [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
++        --glass-level: 0;
++    }
+ 
+     /* Footer: peer ↔ peer is the BODY rung, a row at EVERY viewport. The reversed column
+      * put the destructive action topmost, full-width and flush (gap 0.00); Cancel precedes
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index 7d5df98..0967b9c 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -545,6 +545,10 @@
+             --glass-level: 0;
+         }
+     }
++    /* The site's opaque tier (glass/a11y-fallback.css), at the same weight. */
++    :where(:root[data-glass="opaque"] [data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
++        --glass-level: 0;
++    }
+ 
+     :where([data-slot="glass-graded-halo"]) {
+         position: fixed;
+@@ -648,6 +652,9 @@
+             display: none;
+         }
+     }
++    :where(:root[data-glass="opaque"] [data-slot="glass-graded-halo"]) {
++        display: none;
++    }
+ 
+     /* Top/bottom sheets span the full width and anchor to their edge. */
+     :where([data-slot="sheet-content"][data-side="top"]) {
+diff --git a/src/styles/glass/a11y-fallback.css b/src/styles/glass/a11y-fallback.css
+index b730b33..c8728d9 100644
+--- a/src/styles/glass/a11y-fallback.css
++++ b/src/styles/glass/a11y-fallback.css
+@@ -23,6 +23,30 @@
+         --glass-grain-opacity: 0;
+     }
+ }
++/* ── The opaque tier, chosen by the site ──────────
++   `data-glass="opaque"` on `<html>` is the reduced-transparency path a site chooses for
++   every reader. It sets what the bracket above sets, and also the five blur tokens to
++   `none`, as `.glass-opaque` does, so no plate samples a backdrop at level 0, and the
++   three under-shadow tokens to a clear zero layer (each is read inside a shadow list,
++   where `none` would void the list). It sets custom properties only, so the root paints
++   what it painted. The rule sits on `:root`, where the plate tokens are declared, so they
++   re-resolve at level 0; on any other element the attribute does nothing. The surfaces
++   that answer the media query with a bracket of their own answer the attribute with a
++   twin of it, and the deep rung and the veil, which hold their blur at their own
++   element, read it there (glass/deep.css). `data-surface="opaque"` is a different
++   thing: it paints the one element that carries it as a card. */
++:root[data-glass="opaque"] {
++    --glass-level: 0;
++    --glass-grain-opacity: 0;
++    --glass-blur-wash: none;
++    --glass-blur-quiet: none;
++    --glass-blur-resting: none;
++    --glass-blur-floating: none;
++    --glass-blur-overlay: none;
++    --glass-under-shadow-quiet: 0 0 0 0 transparent;
++    --glass-under-shadow-default: 0 0 0 0 transparent;
++    --glass-under-shadow-vivid: 0 0 0 0 transparent;
++}
+ 
+ /* ── Accessibility: high contrast ─────────────────
+    A single bounded `--glass-level: 0.3` (mostly-solid, not fully flat)
+diff --git a/src/styles/glass/deep.css b/src/styles/glass/deep.css
+index 25f8f1c..08efd77 100644
+--- a/src/styles/glass/deep.css
++++ b/src/styles/glass/deep.css
+@@ -110,6 +110,20 @@
+         --glass-blur-overlay: var(--glass-blur-deep);
+     }
+ 
++    /* The site's opaque tier (glass/a11y-fallback.css) sets the five blur tokens to
++       `none` at the root, which two plates never read: the deep rung re-declares them
++       here, and the veil computes its own (glass/surface-axis.css). So the switch
++       reaches both at the element. The root qualifier adds no weight, and the rule
++       comes after both, in either scheme. */
++    :where(:root[data-glass="opaque"]) :is(.glass-deep, [data-surface="veil"]) {
++        --glass-blur-wash: none;
++        --glass-blur-quiet: none;
++        --glass-blur-resting: none;
++        --glass-blur-floating: none;
++        --glass-blur-overlay: none;
++        --veil-clarity: none;
++    }
++
+     /* ── The tier-ladder MAP ────────────────────────────
+        Each rung publishes TWO things the deep decoration reads off the same element:
+        its named depth GRADE, and its OWN blur radius. The grade makes thickness track
+diff --git a/src/styles/glass/focus-veil.css b/src/styles/glass/focus-veil.css
+index 07c5262..548d661 100644
+--- a/src/styles/glass/focus-veil.css
++++ b/src/styles/glass/focus-veil.css
+@@ -172,4 +172,7 @@
+             display: none;
+         }
+     }
++    :where(:root[data-glass="opaque"]) .glass-focus-veil {
++        display: none;
++    }
+ }
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index 18204ed..e741daf 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -171,6 +171,12 @@
+             backdrop-filter: none;
+         }
+     }
++    /* The site's opaque tier (glass/a11y-fallback.css): the root qualifier adds no
++       weight, so the twin ranks as the bracket above does. */
++    :where(:root[data-glass="opaque"]) [data-plate="firm"] {
++        --glass-level: 0;
++        backdrop-filter: none;
++    }
+ 
+     /* ── static — the plate that samples no backdrop (the `backdropMode` axis) ──
+        A plate in the page flow over a still field: nothing passes behind it but the
+diff --git a/tests/gates/orphan-css-partial.test.ts b/tests/gates/orphan-css-partial.test.ts
+index 0093967..a05ec38 100644
+--- a/tests/gates/orphan-css-partial.test.ts
++++ b/tests/gates/orphan-css-partial.test.ts
+@@ -221,8 +221,10 @@ const ALLOWED_AT_RULE = /^@(?:utility|theme|property|font-face|keyframes)\b/;
+ // content-defined: the prelude is the pair and every declaration is a custom property.
+ // `color-scheme` and `accent-color` ride the `:root`/`.dark` pair as named exceptions — the scheme
+ // switch must share the token pair's rank (layering one half inverts it) and its `.dark` half sits
+-// inside `tokens/dark-arm.css`'s token block.
+-const SCHEME_ROOT = /^(?::root|\.dark)(?:\s*,\s*(?::root|\.dark))*$/;
++// inside `tokens/dark-arm.css`'s token block. A `:root` attribute switch (`:root[data-glass="opaque"]`,
++// glass/a11y-fallback.css) is the same element and overrides the same unlayered token pair, so it
++// stays unlayered with them.
++const SCHEME_ROOT = /^(?::root(?:\[[\w-]+(?:="[^"]*")?\])?|\.dark)(?:\s*,\s*(?::root(?:\[[\w-]+(?:="[^"]*")?\])?|\.dark))*$/;
+ const TOKEN_ROOT_DECLARATION = /^(?:--|(?:color-scheme|accent-color)\s*:)/;
+ 
+ /** The declarations of a rule body, split on `;` at paren depth 0, nested blocks stripped. */
+@@ -493,5 +495,10 @@ describe("gate:orphan-CSS-partial — every src/ partial is reachable from a pub
+         expect(
+             unlayeredRules(":root, .dark { --x: 1; color-scheme: light dark; accent-color: var(--x); }"),
+         ).toEqual([]);
++        // A `:root` attribute switch of tokens is admitted; one that paints is reported.
++        expect(unlayeredRules(':root[data-glass="opaque"] { --x: 0; }')).toEqual([]);
++        expect(unlayeredRules(':root[data-glass="opaque"] { color: red; }')).toEqual([
++            ':root[data-glass="opaque"]',
++        ]);
+     });
+ });

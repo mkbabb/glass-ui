@@ -1,0 +1,407 @@
+R-2: every control reads --radius-control; the Chip gains shape=rounded as its default, pill keeps --radius-pill, icon takes the control corner; a menu row is bounded by its plate's relay
+
+ 20 files changed, 66 insertions(+), 61 deletions(-)
+
+diff --git a/src/components/_shared/field/control.css b/src/components/_shared/field/control.css
+index 375d980..bdd04ee 100644
+--- a/src/components/_shared/field/control.css
++++ b/src/components/_shared/field/control.css
+@@ -144,17 +144,12 @@
+     }
+ 
+     /* ── GEOMETRY, per kind ──
+-       Two geometries, four shells, and the radius rungs are #23 W-RADIUS-ROLE's
+-       to name: a single-line field keeps the stadium (`--radius-pill`, clamped by
+-       the engine to half its own block-size), a multi-line box does not (a box is
+-       not a stadium — `--radius-field`). This lane's spec drafted "10px
+-       everywhere"; the landed 7-role spine — which §9 routes this exact question
+-       to — ruled otherwise and deleted the third fork (a dialog-ancestry override
+-       with a nine-line apologia) on the way. The spine wins; nothing here
+-       re-litigates it. */
++       A single-line field and a multi-line box both read the control role: the
++       Input through `--radius-control`, the Textarea through `--radius-field`, its
++       alias. */
+     .field-control[data-kind="input"] {
+         block-size: var(--field-control-height);
+-        border-radius: var(--radius-pill);
++        border-radius: var(--radius-control);
+     }
+ 
+     .field-control[data-kind="textarea"] {
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 690b829..72b98f9 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -73,23 +73,11 @@
+            toned arm makes the toned box 2px narrower in its content than the neutral
+            box beside it, at the same `size`. */
+         border: 1px solid var(--button-edge);
+-        /* The stadium bound, resolved against the CONTROL RUNG rather than the
+-           box. A radius above half the box is clamped by the engine to half the
+-           ACTUAL block-size, so a button whose label wraps to two lines grows a
+-           balloon: the curvature tracks the content instead of the control. The
+-           corner is half the control rung `--button-size` (which the size arms
+-           re-point to `--control-h-xs/sm/lg`), so a single-line button is
+-           byte-identical to the stadium it was, and a wrapped or multi-line button
+-           keeps single-line curvature until it is past its rung. Past the rung (a
+-           wrapped label, a box taller than `--button-size`, or wider than 20rem) the
+-           button carries `data-shape="bar"` and takes `--radius-bar` (U/B7 G1-7). A
+-           narrower-than-tall box (the icon arm)
+-           still reads a circle: the engine's own radius scaling clamps the corner
+-           to half the short edge, which is the resolved-corner precedent — and it is
+-           the `icon / single tap-target → 50%` row of the radius role spine, so the
+-           icon arm mints no corner of its own.
+-           */
+-        border-radius: calc(var(--button-size) / 2);
++        /* The control role, at every size and on the icon arm: an icon-only button is
++           a rounded square. Past its rung (a wrapped label, a box taller than
++           `--button-size`, or wider than 20rem) the button carries `data-shape="bar"`
++           and reads `--radius-bar`, which is the control corner by default. */
++        border-radius: var(--radius-control);
+         color: var(--button-ink);
+         font: inherit;
+         font-size: var(--control-text);
+diff --git a/src/components/chip/Chip.vue b/src/components/chip/Chip.vue
+index a71e4ce..7673229 100644
+--- a/src/components/chip/Chip.vue
++++ b/src/components/chip/Chip.vue
+@@ -32,7 +32,7 @@ const emit = defineEmits<{
+ 
+ const attrs = useAttrs();
+ const mode = computed<ChipMode>(() => props.mode ?? "static");
+-const shape = computed(() => props.shape ?? "pill");
++const shape = computed(() => props.shape ?? "rounded");
+ const size = computed(() => props.size ?? "md");
+ const controlAttrs = computed(() =>
+     Object.fromEntries(
+diff --git a/src/components/chip/README.md b/src/components/chip/README.md
+index 3d7a122..01f2dd0 100644
+--- a/src/components/chip/README.md
++++ b/src/components/chip/README.md
+@@ -16,8 +16,11 @@ independent from geometry:
+ - `mode: static | selectable | action | removable` — `static` is the noninteractive
+   default; selectable uses Toggle and `aria-pressed`; action is a native button;
+   removable is static content with one separately named remove button.
+-- `shape: pill | cell | icon` — geometry only. It never changes role, focus, state,
+-  or events.
++- `shape: rounded | pill | cell | icon` — geometry only. It never changes role, focus,
++  state, or events. `rounded`, the default, takes the control corner
++  (`--radius-control`); `pill` keeps `--radius-pill`, 16 px, round ends up to 32 px
++  tall; `icon` is a square box sized to its glyph, on the control corner; `cell` is a
++  column chip on the card corner (`--radius-card`).
+ - `size: xs | sm | md | lg`, `tone`, and `surface` remain orthogonal visual axes.
+   `xs` is the static micro-pill rung (4/2px pads, fixed 11px roman type); `md` is the
+   default. On a coarse pointer an INTERACTIVE chip still takes the 44px touch floor
+diff --git a/src/components/chip/chipVariants.ts b/src/components/chip/chipVariants.ts
+index 9b44933..7a3e80c 100644
+--- a/src/components/chip/chipVariants.ts
++++ b/src/components/chip/chipVariants.ts
+@@ -11,7 +11,8 @@ const SIZE = {
+     lg: "gap-2 px-5 py-2 text-base",
+ } as const;
+ const SHAPE = {
+-    pill: "",
++    rounded: "",
++    pill: "glass-chip--pill",
+     cell: "glass-chip--cell flex-col gap-1.5 px-2 py-2.5 text-micro",
+     icon: "glass-chip--icon aspect-square p-0",
+ } as const;
+@@ -34,7 +35,7 @@ export interface ChipVariants {
+ 
+ export function chipVariants(options: ChipVariants = {}): string {
+     const size = options.size ?? "md";
+-    const shape = options.shape ?? "pill";
++    const shape = options.shape ?? "rounded";
+     return joinClassValues(
+         BASE,
+         options.interactive && INTERACTIVE,
+diff --git a/src/components/command/styles.css b/src/components/command/styles.css
+index 7114903..3bbcc92 100644
+--- a/src/components/command/styles.css
++++ b/src/components/command/styles.css
+@@ -11,6 +11,10 @@
+            same time as a dropdown disagree with it by 4px. */
+         border-radius: var(--radius-card);
+         color: var(--popover-foreground);
++        /* It publishes that corner and its list's pad to the relay, so a row inside it
++           stays concentric with it, as a row in a menu does. */
++        --radius-ctx: var(--radius-card);
++        --radius-inset: var(--overlay-pad);
+     }
+ 
+     /* THE PALETTE HANGS FROM A FIXED TOP. Centred on its own height, the field moved as
+@@ -37,14 +41,14 @@
+         padding-inline: 0.75rem;
+     }
+ 
+-    /* THE TWO ROWS (register.ts). A field takes the Select trigger's height and stadium
++    /* THE TWO ROWS (register.ts). A field takes the Select trigger's height and control
+        corner beside the paper and rim it composes (CommandInput.vue), so a finder and a
+        select in one drawer are one field style, flush with the column. It does not shrink:
+        a height-bounded command column took the row below `--control-h-md`. */
+     .command__input-wrapper[data-register="field"] {
+         flex: none;
+         block-size: var(--control-h-md);
+-        border-radius: var(--radius-pill);
++        border-radius: var(--radius-control);
+         /* The ring at rest (`.focus-ring`). Its tween rides the control surface's list. */
+         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+         outline-offset: 2px;
+diff --git a/src/components/configurator/ConfiguratorRow.vue b/src/components/configurator/ConfiguratorRow.vue
+index 4c26c35..45cb18e 100644
+--- a/src/components/configurator/ConfiguratorRow.vue
++++ b/src/components/configurator/ConfiguratorRow.vue
+@@ -156,7 +156,7 @@ const resolvedSize = computed<ConfiguratorSize | undefined>(
+                 v-if="canReset"
+                 type="button"
+                 data-slot="configurator-reset"
+-                class="tap-squish transition-control focus-ring inline-flex h-6 w-6 items-center justify-center rounded-pill text-muted-foreground/60"
++                class="tap-squish transition-control focus-ring inline-flex h-6 w-6 items-center justify-center rounded-control text-muted-foreground/60"
+                 :aria-label="`Reset ${label}`"
+                 @click="emit('reset')"
+             >
+diff --git a/src/components/configurator/styles.css b/src/components/configurator/styles.css
+index de5bbed..3fc2783 100644
+--- a/src/components/configurator/styles.css
++++ b/src/components/configurator/styles.css
+@@ -524,7 +524,7 @@
+      * radius the capsule already ships, and the active chip reads a selected fill via
+      * the `--glass-capsule-fill` override hook (no fork). */
+     .configurator-preset-chip {
+-        border-radius: var(--radius-pill);
++        border-radius: var(--radius-control);
+     }
+     .configurator-preset-chip.is-active {
+         /* the selected rung — re-point the capsule fill toward the quiet glass-tint
+diff --git a/src/components/dark-mode-toggle/dark-mode-toggle.css b/src/components/dark-mode-toggle/dark-mode-toggle.css
+index 69a6f0a..e49fb69 100644
+--- a/src/components/dark-mode-toggle/dark-mode-toggle.css
++++ b/src/components/dark-mode-toggle/dark-mode-toggle.css
+@@ -10,7 +10,7 @@
+         height: var(--dark-mode-toggle-size);
+         padding: var(--dark-mode-toggle-padding);
+         border: 0;
+-        border-radius: var(--radius-circle);
++        border-radius: var(--radius-control);
+         color: var(--foreground);
+         background: transparent;
+         opacity: 0.8;
+diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
+index eab1e9e..956cd01 100644
+--- a/src/components/data-table/styles.css
++++ b/src/components/data-table/styles.css
+@@ -279,7 +279,7 @@
+         width: 100%;
+         min-block-size: max(2.25rem, var(--control-floor));
+         border: 0;
+-        border-radius: var(--radius-sm);
++        border-radius: var(--radius-control);
+         padding: 0;
+         background: none;
+         color: inherit;
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 682ca43..fc5d6fc 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -183,7 +183,7 @@
+     }
+ 
+     /* THE ✕. 44×44 hit box via the button's own padding, glyph `--ui-glyph` (16 at a 16 px
+-     * root on a fine pointer, as a Button's glyph), capsule on an inset
++     * root on a fine pointer, as a Button's glyph), the control corner on an inset
+      * ::before. Rest ink is `--foreground` at ≥3:1 — the shipped `opacity-70` compounded
+      * every state into the same wash. */
+     :where([data-slot="dialog-close"]) {
+@@ -195,7 +195,7 @@
+         justify-content: center;
+         inline-size: var(--touch-target);
+         block-size: var(--touch-target);
+-        border-radius: var(--radius-circle);
++        border-radius: var(--radius-control);
+         color: var(--foreground);
+         cursor: pointer;
+         isolation: isolate;
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index 4ffed72..f740374 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -128,12 +128,10 @@
+         min-block-size: var(--control-h-md);
+         place-items: center;
+         border: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+-        /* A single square-ish glyph target on a floating plate is the pill's case, not
+-         * the button rung's — the same reading `--radius-button`'s own one-consumer
+-         * standing was struck on. The box is already ≥44px under a coarse pointer via
+-         * the shared `[data-control-target]` floor (`utilities/responsive.css`), so no
+-         * second hit-area mechanism is minted here to say the same thing twice. */
+-        border-radius: var(--radius-circle);
++        /* A glyph target on a floating plate reads the control role, as an icon-only
++         * Button does. The box is already ≥44px under a coarse pointer via the shared
++         * `[data-control-target]` floor (`utilities/responsive.css`). */
++        border-radius: var(--radius-control);
+         background: color-mix(in srgb, var(--card) 70%, transparent);
+         color: var(--muted-foreground);
+         box-shadow: var(--shadow-sm);
+diff --git a/src/components/select/SelectTrigger.vue b/src/components/select/SelectTrigger.vue
+index 0bbd3db..8cdeea1 100644
+--- a/src/components/select/SelectTrigger.vue
++++ b/src/components/select/SelectTrigger.vue
+@@ -68,7 +68,7 @@ const forwardedAttrs = computed(() => {
+                 // no inline re-spell. The FOCUS ring itself is `.focus-ring`'s
+                 // outline (base.css), which coexists with the rim rather than
+                 // replacing it the way a box-shadow ring did.
+-                'tap-squish focus-ring flex w-full cursor-pointer items-center justify-between rounded-pill px-3 py-2 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled [&>span]:line-clamp-1 transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
++                'tap-squish focus-ring flex w-full cursor-pointer items-center justify-between rounded-control px-3 py-2 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled [&>span]:line-clamp-1 transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
+                 props.class,
+             )
+         "
+diff --git a/src/components/sortable-list/styles.css b/src/components/sortable-list/styles.css
+index 3653fca..d156450 100644
+--- a/src/components/sortable-list/styles.css
++++ b/src/components/sortable-list/styles.css
+@@ -170,8 +170,8 @@
+     }
+ 
+     /* ── the grip ───────────────────────────────────────────────────────────────
+-       32 = the glyph plus its own padding on both sides, a pill because §4 binds the
+-       "grip" role to the stadium. The coarse floor arrives through the existing
++       32 = the glyph plus its own padding on both sides, on the control role, as an
++       icon-only Button. The coarse floor arrives through the existing
+        `[data-control-target]` responsive block (44), which is why no 44 appears here. */
+     .sortable-handle {
+         --sortable-grip-glyph: var(--icon-md);
+@@ -180,7 +180,7 @@
+         justify-content: center;
+         inline-size: calc(var(--sortable-grip-glyph) + var(--space-atom) * 2);
+         block-size: calc(var(--sortable-grip-glyph) + var(--space-atom) * 2);
+-        border-radius: var(--radius-pill);
++        border-radius: var(--radius-control);
+         color: oklch(from var(--foreground) l c h / var(--ink-perimeter));
+         /* The ring at rest (`.focus-ring`). */
+         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+diff --git a/src/components/toggle-group/styles.css b/src/components/toggle-group/styles.css
+index ebae969..cdb95a1 100644
+--- a/src/components/toggle-group/styles.css
++++ b/src/components/toggle-group/styles.css
+@@ -62,11 +62,8 @@
+         justify-content: center;
+         gap: 0.5rem;
+         padding-inline: 0.75rem;
+-        /* ONE spelling of the stadium: half the item's rung, the Button's bound. A
+-           single-line item on its rung is a stadium at every size; past the rung it
+-           is a bar (below). The old `calc(var(--radius-pill) + 0.25rem)` pair was the
+-           sole author of the ×32 `10003px` census. */
+-        border-radius: calc(var(--toggle-group-item-size) / 2);
++        /* The control role at every size; past the rung the item is a bar (below). */
++        border-radius: var(--radius-control);
+         color: var(--muted-foreground);
+         font: inherit;
+         font-size: var(--control-text);
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 68f6685..9730313 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -39,7 +39,7 @@
+            the field height WITHOUT a recipe fork — ONE substitution rung, the
+            cohort is still the source. */
+         height: var(--control-pill-h, var(--control-h-md));
+-        border-radius: var(--radius-pill);
++        border-radius: var(--radius-control);
+         /* The resting field edge reads as an enclosed control at rest
+            (~15%α — ~2× an 8% glass-wash floor, which vanishes on cream). The
+            `:focus-visible` accent ring + the `:user-invalid`/`[aria-invalid]`
+diff --git a/src/styles/glass/glass-capsule.css b/src/styles/glass/glass-capsule.css
+index e193b17..9d6e896 100644
+--- a/src/styles/glass/glass-capsule.css
++++ b/src/styles/glass/glass-capsule.css
+@@ -71,7 +71,7 @@
+             var(--glass-rim-top),
+             var(--glass-rim-bottom),
+             var(--glass-shadow-capsule);
+-        border-radius: var(--radius-pill);
++        border-radius: var(--radius-control);
+     }
+ 
+     /* ── .glass-capsule-track — the recessed warm channel (the iOS-27 sunken well) ──
+diff --git a/src/styles/glass/glass-chip.css b/src/styles/glass/glass-chip.css
+index f531832..0a5fc30 100644
+--- a/src/styles/glass/glass-chip.css
++++ b/src/styles/glass/glass-chip.css
+@@ -100,6 +100,14 @@
+         inset: 0;
+     }
+ 
++    /* The shape axis. `rounded` (the default) takes `.glass-capsule`'s control corner;
++       `pill` keeps the pill rung, 16 px, round ends up to 32 px tall; `cell` reads the
++       card corner; `icon` is a square box on the control corner. */
++    .glass-chip--pill,
++    .glass-chip--pill.glass-capsule {
++        border-radius: var(--radius-pill);
++    }
++
+     .glass-chip--cell,
+     .glass-chip--cell.glass-capsule {
+         border-radius: var(--radius-card);
+@@ -107,7 +115,7 @@
+ 
+     .glass-chip--icon,
+     .glass-chip--icon.glass-capsule {
+-        border-radius: var(--radius-circle);
++        border-radius: var(--radius-control);
+     }
+ 
+     /* An icon Chip's glyph takes the glyph rung, as a Button's does. */
+@@ -129,7 +137,9 @@
+         block-size: 1.25rem;
+         padding: 0;
+         border: 0;
+-        border-radius: var(--radius-circle);
++        /* The remove button takes its Chip's corner, clamped by its own box: a disc on a
++           `pill` Chip, the control corner on a `rounded` one. */
++        border-radius: inherit;
+         color: currentColor;
+         background: color-mix(in srgb, currentColor 10%, oklch(0.9 0.05 75 / 0));
+         cursor: pointer;
+@@ -170,7 +180,7 @@
+             inline-size: 1.25rem;
+             block-size: 1.25rem;
+             place-items: center;
+-            border-radius: var(--radius-circle);
++            border-radius: inherit;
+             background: color-mix(in srgb, currentColor 10%, oklch(0.9 0.05 75 / 0));
+         }
+     }
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index 5c1c949..18204ed 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -227,6 +227,6 @@
+         );
+         box-shadow: inset 0 1px 2px
+             color-mix(in srgb, var(--foreground) 8%, transparent);
+-        border-radius: var(--radius-md);
++        border-radius: var(--radius-control);
+     }
+ }
+diff --git a/src/styles/utilities/base.css b/src/styles/utilities/base.css
+index b6ea1c9..0f604a3 100644
+--- a/src/styles/utilities/base.css
++++ b/src/styles/utilities/base.css
+@@ -224,7 +224,16 @@
+     .interactive-item {
+         /* identity base */
+         scale: 1;
+-        border-radius: var(--radius-lg);
++        /* A row is pressed like a control, so it reads the control role, bounded by the
++           relay (theme/radius.css): never rounder than the plate that holds it less that
++           plate's pad, so a theme that rounds its controls cannot round a row past its
++           menu. In a menu (10 px, a 12 px pad) that is the 4 px floor; with no plate it is
++           the control corner. The Select's options read their plate's corner less the
++           viewport's inset (glass/overlay-plate.css). */
++        border-radius: min(
++            var(--radius-control),
++            max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))
++        );
+         user-select: none;
+         /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+         --_transition-reduced:
