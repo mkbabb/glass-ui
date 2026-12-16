@@ -169,6 +169,29 @@
         block-size: 100%;
     }
 
+    /* A HEAD ROW. When a site puts a row in flow in `#fullscreen-chrome` (anything there
+       but a positioned `data-part="trigger"`), the expanded panel is a column: the head
+       row at its own height, then the content, and content sized to the panel
+       (`block-size: 100%`) gives up the row's height, so its foot stays at the viewport's
+       foot. The panel's direct children are then the column's items: one with no width of
+       its own spans the panel, and their margins do not collapse. glass's own button, or a
+       site's own `data-part="trigger"`, takes no row, and the panel stays a block. */
+    .expandable-container[data-state="expanded"]
+        > [data-part="panel"]:has(> .expandable-container__chrome > :not([data-part="trigger"])) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .expandable-container[data-state="expanded"] > [data-part="panel"] > .expandable-container__chrome > * {
+        flex: none;
+    }
+
+    /* The collapse button stays above the content it sits in, as it stood above the panel
+       before the chrome moved inside it. */
+    .expandable-container[data-state="expanded"] > [data-part="panel"] > .expandable-container__chrome > [data-part="trigger"] {
+        z-index: var(--z-controls);
+    }
+
     .expandable-container__icon {
         inline-size: var(--icon-sm);
         block-size: var(--icon-sm);
