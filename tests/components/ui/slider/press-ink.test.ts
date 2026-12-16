@@ -1,6 +1,7 @@
 // A held slider shows the hand in its ink, never in its shape. While held, the fill and the
-// thumb each take the press plate of a Dialog's close button, `--fill-selected` of the page's
-// ink laid over them on a `::before`, eased in and out on the press clock. The thumb's own
+// thumb each take a press plate of their own ink moved toward the middle of the lightness
+// scale (`--fill-selected` times 2.5 of the way), laid over them on a `::before`, eased in
+// and out on the press clock, so a dark fill lightens and a light one darkens. The thumb's own
 // background stays as the site set it; its plate is masked by the thumb's colour, so a thumb
 // painted in the fill's colour stays one with the fill. The plates ride `data-held`, which a
 // mouse's main button sets at the press and a finger once its slide starts, and which a
@@ -22,15 +23,22 @@ const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]
 }));
 const SCRUBBER = '.glass-slider:not([data-variant="spectrum"])';
 const PLATES = `${SCRUBBER} :is(.slider-range, .slider-thumb)::before`;
-const HELD = '.glass-slider[data-held]:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before';
+const HELD_FILL = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-range::before';
+const HELD_THUMB = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-thumb::before';
 const PRESS_CLOCK = "var(--spring-press-duration) var(--spring-press)";
 const bodyOf = (part: string) => rules.filter((r) => r.parts.includes(part)).map((r) => r.body).join(" ");
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 describe("a held slider's ink", () => {
-    it("lays the press plate, the page's ink at --fill-selected, over the fill and the thumb", () => {
-        expect(bodyOf(HELD)).toMatch(
-            /background-color: color-mix\( ?in oklab, var\(--foreground\) calc\(var\(--fill-selected\) \* 100%\), transparent ?\)/,
+    it("lays a press plate of the fill's own ink, moved toward the middle, over the fill and the thumb", () => {
+        expect(bodyOf(SCRUBBER)).toContain("--slider-press-shift: calc(var(--fill-selected) * 2.5)");
+        expect(bodyOf(HELD_FILL)).toMatch(
+            /background-color: oklch\( ?from var\(--slider-fill\) calc\(l \+ \(0\.5 - l\) \* var\(--slider-press-shift\)\) c h ?\)/,
+        );
+        // A thumb a site paints takes the same step from its own colour, so a thumb in the
+        // fill's colour stays one with the fill.
+        expect(bodyOf(HELD_THUMB)).toMatch(
+            /background-color: oklch\( ?from var\(--slider-thumb-bg, var\(--slider-fill\)\) calc\(l \+ \(0\.5 - l\) \* var\(--slider-press-shift\)\) c h ?\)/,
         );
         expect(bodyOf(PLATES)).toMatch(/content: ""; position: absolute; inset: 0; border-radius: inherit;/);
         // The fill's plate is masked whole, as the thumb's is masked by its colour, so the

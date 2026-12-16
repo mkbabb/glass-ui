@@ -1015,24 +1015,13 @@ try {
                 />
             </span>
             <!--
-                THE FILL CLASS IS CONDITIONAL. The spectrum range carries no glass at
-                all rather than carrying it and cancelling it: the cancel was a
-                `backdrop-filter: none` pair whose unprefixed half the build dropped,
-                leaving the prefixed alias no target engine implements — so the ramp
-                shipped `saturate(1.4)` over half its own colour and a hard seam at the
-                handle. A class that is never applied cannot be un-applied wrongly.
-            -->
-            <!--
                 THE LANE AND THE FILL (styles.css). The fill is a capsule as long as the
                 track, moved inside the lane by the value's fraction so its end cap lands
                 on the thumb's centre; with two thumbs the lane moves by the lower one's.
                 A plain span: reka's range wrote two layout offsets on every value.
             -->
             <span class="slider-lane">
-                <span
-                    class="slider-range"
-                    :class="v !== 'spectrum' && 'glass-liquid-fill'"
-                />
+                <span class="slider-range" />
             </span>
         </SliderTrack>
         <!--

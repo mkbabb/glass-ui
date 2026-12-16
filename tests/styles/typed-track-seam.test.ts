@@ -103,11 +103,15 @@ describe("W4 typed-seam — the two typed public inputs, split by grammar (§3.2
         // The slider's paint left the SFC for THE ONE SLIDER LANE; the seam it reads is
         // the same one, in the file that now authors every slider pixel.
         const vue = src("components/slider/styles.css");
+        // The track and the grown ground read one name, `--slider-ground`, which takes
+        // the site's seam first: the scrubber's default is its own ink, the spectrum's
+        // `--secondary`.
+        expect(vue).toMatch(/background:\s*var\(--slider-ground\)/);
         expect(vue).toMatch(
-            /background:\s*var\(--glass-slider-track-background,\s*var\(--muted-medium\)\)/,
+            /--slider-ground:\s*var\(--glass-slider-track-background,\s*var\(--slider-track-ink\)\)/,
         );
         expect(vue).toMatch(
-            /background:\s*var\(--glass-slider-track-background,\s*var\(--secondary\)\)/,
+            /--slider-ground:\s*var\(--glass-slider-track-background,\s*var\(--secondary\)\)/,
         );
         expect(vue).not.toMatch(/--glass-progress-track-background/);
     });
