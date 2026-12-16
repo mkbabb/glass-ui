@@ -1,0 +1,18 @@
+== g2-clock [webkit] page demo 2026-12-16 17:59:13 (load { 9.32 17.57 21.07 })
+OK   g2-clock
+-- webkit 17:59:13 (load { 9.32 17.57 21.07 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":172,"firstChange":237,"lastChange":1340,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+-- judge8 chromium
+p3-fold-pill-fine | wi8 | chromium | 1440-fine-light | load 13.5/13.5 | f27-f56 242ms | L 72px first 16% max 16% last 0.09px; R 72px first 16% max 16% last 0.1px | op60 0.42 | out 0px | first row: summary leaving 0.00 px | FAIL: L from rest 16.0% > 1.3% at 7.5 ms; L step 16.0% > 7.2% (f28, 7.5 ms); R from rest 16.0% > 1.3% at 7.5 ms; R step 16.0% > 7.2% (f28, 7.5 ms); opacity 0.42 in 60 Hz at summary f27; summary fade lasts 55.1 ms interpolated (bound 66.7 ms)
+p3-fold-pill-fine | wi8 | chromium | 1440-fine-light | load 13.5/13.5 | f118-f147 242ms | L 72px first 16% max 16% last 0.11px; R 72px first 16% max 16% last 0.11px | op60 0.41 | out 0px | first row: full leaving 0.00 px | FAIL: L from rest 16.0% > 1.6% at 8.4 ms; L step 16.0% > 8.1% (f119, 8.4 ms); R from rest 16.0% > 1.6% at 8.4 ms; R step 16.0% > 8.1% (f119, 8.4 ms); opacity 0.41 in 60 Hz at full f118; full fade lasts 56.1 ms interpolated (bound 66.7 ms) (+4)
+-- judge8 webkit
+p3-fold-pill-fine | wi8 | webkit | 1440-fine-light | load 9.32/8.73 | f22-f46 245ms | L 72px first 16% max 16% last 0.09px; R 72px first 16% max 16% last 0.1px | op60 0.29 | out 0px | first row: summary leaving 0.00 px | FAIL: L from rest 16.0% > 2.2% at 10.0 ms; L step 16.0% > 9.6% (f23, 10.0 ms); R from rest 16.0% > 2.2% at 10.0 ms; R step 16.0% > 9.6% (f23, 10.0 ms); summary fade lasts 59.2 ms interpolated (bound 66.7 ms)
+p3-fold-pill-fine | wi8 | webkit | 1440-fine-light | load 9.32/8.73 | f96-f120 245ms | L 72px first 16% max 16% last 0.12px; R 72px first 16% max 16% last 0.13px | op60 0.29 | out 0px | first row: full leaving 0.00 px | FAIL: L from rest 16.0% > 2.7% at 11.0 ms; L step 16.0% > 10.6% (f97, 11.0 ms); R from rest 16.0% > 2.7% at 11.0 ms; R step 16.0% > 10.6% (f97, 11.0 ms); full fade lasts 58.6 ms interpolated (bound 66.7 ms); seat#0 fade lasts 58.6 ms interpolated (bound 66.7 ms) (+3)
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json           webkit   rows  172  interval median 10 p90 11 max 13 ms  load 9.32,8.73  counts
+clock10: 1 cells, 0 void
+== done 2026-12-16 17:59:21

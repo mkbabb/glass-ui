@@ -1,0 +1,34 @@
+== g2-curve [webkit] page demo 2026-12-16 17:59:42 (load { 7.60 16.36 20.50 })
+OK   g2-curve
+-- webkit 17:59:42 (load { 7.60 16.36 20.50 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p9-tall-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":182,"firstChange":237,"lastChange":1432,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-dark","rows":"p9-tall-dark.wi8.webkit.1440-fine-dark.rows.json","strips":[],"frames":178,"firstChange":229,"lastChange":1404,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-swap-layers-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":273,"firstChange":219,"lastChange":2267,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-fold-flow-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":181,"firstChange":229,"lastChange":1425,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+p3-fold-flow-fine | chromium | 1440-fine-light | curve 0.02 | held 0 | pass
+p3-fold-flow-fine | webkit | 1440-fine-light | curve 0.01 | held 0 | pass
+p3-swap-layers-fine | chromium | 1440-fine-light | curve 0 | held 0 | pass
+p3-swap-layers-fine | webkit | 1440-fine-light | curve 0.01 | held 0 | pass
+p9-tall-dark | chromium | 1440-fine-dark | curve 0.02 | held 0 | pass
+p9-tall-dark | webkit | 1440-fine-dark | curve 0.02 | held 0 | pass
+p9-tall-fine | chromium | 1440-fine-light | curve 0.01 | held 0 | pass
+p9-tall-fine | webkit | 1440-fine-light | curve 0.01 | held 0 | pass
+p3-fold-flow-fine chromium 1440-fine-light: folded {"w":56,"h":56,"computed":16,"used":16,"halfCross":28,"short":12} open {"w":137.72,"h":108,"computed":16,"used":16,"halfCross":54,"short":38} shape rounded: recorded
+p3-fold-flow-fine webkit 1440-fine-light: folded {"w":56,"h":56,"computed":16,"used":16,"halfCross":28,"short":12} open {"w":137.72,"h":108,"computed":16,"used":16,"halfCross":54,"short":38} shape rounded: recorded
+p3-swap-layers-fine chromium 1440-fine-light: folded {"w":56,"h":56,"computed":16,"used":16,"halfCross":28,"short":12} open {"w":267.23,"h":108,"computed":16,"used":16,"halfCross":54,"short":38} shape rounded: recorded
+p3-swap-layers-fine webkit 1440-fine-light: folded {"w":56,"h":56,"computed":16,"used":16,"halfCross":28,"short":12} open {"w":267.23,"h":108,"computed":16,"used":16,"halfCross":54,"short":38} shape rounded: recorded
+p9-tall-dark chromium 1440-fine-dark: folded {"w":56,"h":56,"computed":16,"used":16,"halfCross":28,"short":12} open {"w":255.06,"h":108,"computed":16,"used":16,"halfCross":54,"short":38} shape rounded: recorded
+p9-tall-dark webkit 1440-fine-dark: folded {"w":56,"h":56,"computed":16,"used":16,"halfCross":28,"short":12} open {"w":255.06,"h":108,"computed":16,"used":16,"halfCross":54,"short":38} shape rounded: recorded
+p9-tall-fine chromium 1440-fine-light: folded {"w":56,"h":56,"computed":16,"used":16,"halfCross":28,"short":12} open {"w":255.06,"h":108,"computed":16,"used":16,"halfCross":54,"short":38} shape rounded: recorded
+p9-tall-fine webkit 1440-fine-light: folded {"w":56,"h":56,"computed":16,"used":16,"halfCross":28,"short":12} open {"w":255.06,"h":108,"computed":16,"used":16,"halfCross":54,"short":38} shape rounded: recorded
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-flow-fine.wi8.webkit.1440-fine-light.rows.json           webkit   rows  181  interval median 10 p90 12 max 15 ms  load 6.59,6.59  counts
+p3-swap-layers-fine.wi8.webkit.1440-fine-light.rows.json         webkit   rows  273  interval median 10 p90 12 max 20 ms  load 6.82,6.82  counts
+p9-tall-dark.wi8.webkit.1440-fine-dark.rows.json                 webkit   rows  178  interval median 10 p90 12 max 14 ms  load 7.15,7.15  counts
+p9-tall-fine.wi8.webkit.1440-fine-light.rows.json                webkit   rows  182  interval median 10 p90 12 max 14 ms  load 7.6,7.15  counts
+clock10: 4 cells, 0 void
+== done 2026-12-16 18:00:03

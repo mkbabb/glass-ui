@@ -1,0 +1,25 @@
+== ru275-late [chromium] page demo 2026-12-16 18:10:20 (load { 13.70 12.29 15.65 })
+OK   ru275-late
+applied ru275-late - RU-275 plant: a placed leaving face's displacement read a frame late (the region's translate from the frame before)
+build rc=0
+reverted ru275-late
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 18:10:27 (load { 13.36 12.27 15.60 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-rev-fold-50-ptr.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":247,"firstChange":217,"lastChange":1524.4,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-unfold-50-out.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":133,"firstChange":218.1,"lastChange":602.5,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-fold-25-press.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":225,"firstChange":214.3,"lastChange":1372.7,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+-- judge12 chromium
+p3-rev-fold-25-press | wi8 | chromium | 1440-fine-light | load 13.17/12.43 | f25-f57 267ms | L 72px first 1.4% max 7.5% last 0.11px; R 72px first 1.4% max 7.5% last 0.11px | op60 0.26 | out 0px | first row: summary leaving 0.98 px | FAIL: leaving face summary moves 0.98 px in the first row (plate 0.99 px)
+p3-rev-fold-25-press | wi8 | chromium | 1440-fine-light | load 13.17/12.43 | f121-f162 342ms | L 28.8px first 1.4% max 7.5% last 0.06px; R 28.8px first 1.4% max 7.5% last 0.06px | op60 0.24 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-rev-fold-50-ptr | wi8 | chromium | 1440-fine-light | load 13.36/13.36 | f26-f58 267ms | L 72px first 1.4% max 6.9% last 0.09px; R 72px first 1.4% max 6.9% last 0.1px | op60 0.25 | out 0px | first row: summary leaving 0.98 px | FAIL: leaving face summary moves 0.98 px in the first row (plate 0.99 px)
+p3-rev-fold-50-ptr | wi8 | chromium | 1440-fine-light | load 13.36/13.36 | f121-f165 367ms | L 44px first 1.3% max 7.6% last 0.06px; R 44px first 1.3% max 7.6% last 0.06px | op60 0.24 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-rev-unfold-50-out | wi8 | chromium | 1440-fine-light | load 13.17/13.17 | f26-f70 368ms | L 44.9px first 2% max 7% last 0.08px; R 44.9px first 2% max 7% last 0.08px | op60 0.25 | out 0px | first row: summary stays, 0.020 px off the plate's step | pass
+-- judge12 webkit
+p3-rev-fold-25-press | chromium | 1440-fine-light | curve 0.01 | held 0 | whole {"row":224,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":true} | pass
+p3-rev-fold-50-ptr | chromium | 1440-fine-light | curve 0.02 | held 0 | whole {"row":246,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":false} | pass
+p3-rev-unfold-50-out | chromium | 1440-fine-light | curve 0.02 | held 0 | pass
+== done 2026-12-16 18:10:43

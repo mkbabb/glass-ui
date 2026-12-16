@@ -1,0 +1,158 @@
+RU-268 (c), the coverage table over src/components/dock (code lines by s8/codelines.mjs's rule; .ts and .vue; styles by selector use)
+units: 463 dock modules seen in Node's coverage, 463 with a source map (463 through Vitest's module cache, 0 with no cached code of the run's length); harness tour: 0 bundles holding dock code, 0 cell loads, 0 states sampled for selectors
+in all: 4683 code lines, 4159 with mapped code, run by the units 3623, by the tour 0, by neither 536
+     60 code    47 mapped    46 units     0 tour    1 neither  ControlsDock.vue
+     87 code    61 mapped    61 units     0 tour    0 neither  DockControl.vue
+    184 code   171 mapped   118 units     0 tour   53 neither  DockCrossfade.vue
+     65 code    56 mapped    45 units     0 tour   11 neither  DockLayer.vue
+    114 code    98 mapped    94 units     0 tour    4 neither  DockLayerGroup.vue
+     36 code    30 mapped    30 units     0 tour    0 neither  DockOutlet.vue
+     18 code    15 mapped    15 units     0 tour    0 neither  DockSeparator.vue
+    107 code    87 mapped    79 units     0 tour    8 neither  DockTrigger.vue
+    539 code   497 mapped   453 units     0 tour   44 neither  GlassDock.vue
+     44 code    26 mapped    26 units     0 tour    0 neither  composables/dockContext.ts
+     27 code    12 mapped    12 units     0 tour    0 neither  composables/dockCrossfadeContext.ts
+     18 code    11 mapped    11 units     0 tour    0 neither  composables/dockRegistry.ts
+     13 code     8 mapped     8 units     0 tour    0 neither  composables/dockSwitcherContext.ts
+     21 code     0 mapped     0 units     0 tour    0 neither  composables/index.ts
+   1262 code  1175 mapped   933 units     0 tour  242 neither  composables/useDockBody.ts
+    194 code   183 mapped   182 units     0 tour    1 neither  composables/useDockClickIntegrity.ts
+     81 code     0 mapped     0 units     0 tour    0 neither  composables/useDockHold.ts
+    685 code   666 mapped   549 units     0 tour  117 neither  composables/useDockRun.ts
+    206 code   193 mapped   170 units     0 tour   23 neither  composables/useDockRunMark.ts
+     46 code    17 mapped    17 units     0 tour    0 neither  composables/useDockShellProps.ts
+     93 code    78 mapped    73 units     0 tour    5 neither  composables/useDockSpring.ts
+    733 code   695 mapped   668 units     0 tour   27 neither  composables/useDockState.ts
+     23 code    23 mapped    23 units     0 tour    0 neither  constants.ts
+     26 code     9 mapped     9 units     0 tour    0 neither  index.ts
+      1 code     1 mapped     1 units     0 tour    0 neither  trigger.ts
+CSS: 0 rules, 0 matched in some state of the tour, 0 never matched:
+code lines run by neither (the candidates; each is read for its asker before it goes):
+  ControlsDock.vue:61  }
+  DockCrossfade.vue:92  props.reserve === "inline" ? "min-inline-size" : "min-block-size",
+  DockCrossfade.vue:107-110  ? {
+  DockCrossfade.vue:130-132  function writeT(id: string | null, t: number): void {
+  DockCrossfade.vue:134-136  function clearT(id: string | null): void {
+  DockCrossfade.vue:138-140  function clamp01(v: number): number {
+  DockCrossfade.vue:162-164  if (!reduced) return;
+  DockCrossfade.vue:197  measurePeak();
+  DockCrossfade.vue:199-200  const enterHost = faceEl(next);
+  DockCrossfade.vue:204-209  if (!enterHost || !leaveHost) {
+  DockCrossfade.vue:213-217  const stale = leavingId.value;
+  DockCrossfade.vue:221  leavingId.value = prev;
+  DockCrossfade.vue:226-227  writeT(next, enterStart);
+  DockCrossfade.vue:229  void transferFocusOnDissolve(prev, next);
+  DockCrossfade.vue:236-242  clearT(next);
+  DockCrossfade.vue:248-250  settle();
+  DockCrossfade.vue:252-253  const inheritedVelocityScale =
+  DockCrossfade.vue:262-267  writeT(
+  DockLayer.vue:45-55  (next, prev) => {
+  DockLayerGroup.vue:166  <component
+  DockLayerGroup.vue:168-170  :is="layer.icon"
+  DockTrigger.vue:96-103  function onSelectPointerdown(event: PointerEvent): void {
+  GlassDock.vue:151  return value.trim().endsWith("ms") ? n / 1000 : n;
+  GlassDock.vue:185-186  continue;
+  GlassDock.vue:194-196  if (!filled(parent)) continue;
+  GlassDock.vue:202-203  if (found.has(up)) return false;
+  GlassDock.vue:210-217  function entersByTransition(style: CSSStyleDeclaration): boolean {
+  GlassDock.vue:220-223  function entersByAnimation(run: Animation): boolean {
+  GlassDock.vue:237-239  for (const child of el.children) fade(child);
+  GlassDock.vue:313  ? bc()
+  GlassDock.vue:315  ? bc
+  GlassDock.vue:520  return null;
+  GlassDock.vue:678  if (held) grasping.value = true;
+  GlassDock.vue:680-682  function onGraspReleaseEnd(event: TransitionEvent): void {
+  GlassDock.vue:754-760  <span class="glass-grasp-carrier" data-grasp="rest"></span>
+  GlassDock.vue:924-930  <span class="glass-grasp-carrier" data-grasp="rest"></span>
+  composables/useDockBody.ts:35-41  function legFloor(d: number, v: number): number {
+  composables/useDockBody.ts:43-44  return d > 0 ? Math.max(v, vMax) : Math.min(v, vMax);
+  composables/useDockBody.ts:193  return { left: r.left / Z, top: r.top / Z, right: r.right / Z, bottom: r.bottom / Z, width: r.width / Z, heigh
+  composables/useDockBody.ts:201-204  function pxOf(v: string, basis: number): number {
+  composables/useDockBody.ts:254-265  function reducedClock(at: HTMLElement): ExitClock | null {
+  composables/useDockBody.ts:399  : f,
+  composables/useDockBody.ts:411-413  next.push({ el: f.el, from: op, role: f.role, placed: f.placed });
+  composables/useDockBody.ts:415  else clearFace(f);
+  composables/useDockBody.ts:450-453  ghosts.delete(f.el);
+  composables/useDockBody.ts:562-565  t.x.d += t.lx - lx;
+  composables/useDockBody.ts:569-572  t.cw.d = Math.min(0, t.cw.d + t.lw - lw);
+  composables/useDockBody.ts:579-582  el.style.removeProperty("translate");
+  composables/useDockBody.ts:628  ? windowOf(run, port, pitch, pitch - size, reserve)
+  composables/useDockBody.ts:645-647  function windowOf(run: HTMLElement, port: number, pitch: number, gap: number, reserve: number): string | null 
+  composables/useDockBody.ts:650-651  if (k < 1) return null;
+  composables/useDockBody.ts:654-656  run.dataset.runWindow = k % 2 === 0 ? "even" : "odd";
+  composables/useDockBody.ts:673-675  plan.run.toggleAttribute("data-run-whole", plan.whole);
+  composables/useDockBody.ts:678-681  if (plan.window) plan.run.style.setProperty("--_dock-run-window", plan.window);
+  composables/useDockBody.ts:686-689  if (val) el.style.setProperty(k, val);
+  composables/useDockBody.ts:767  else el.style.removeProperty("--dock-capsule-px");
+  composables/useDockBody.ts:785-793  stale = false;
+  composables/useDockBody.ts:906-909  restFrom = scrollRest !== null ? scrollRest + scrollQ.d : readScroll(r);
+  composables/useDockBody.ts:938-943  const to = restTo ?? null;
+  composables/useDockBody.ts:958-965  const g = regions.get("layers");
+  composables/useDockBody.ts:981-989  if (dip) for (const s of dip.seats.keys()) s.style.removeProperty("opacity");
+  composables/useDockBody.ts:992-994  u = 1;
+  composables/useDockBody.ts:1118-1124  ease.ms += ease.last === null ? dt * 1000 : frameStep(now, ease.last);
+  composables/useDockBody.ts:1127-1141  dip.ms += dt * 1000;
+  composables/useDockBody.ts:1213  ? { ...P, t: P.b - bud }
+  composables/useDockBody.ts:1219  ? [[R, R, s, s], [s, s, R, R]]
+  composables/useDockBody.ts:1289-1294  const target = scrollRest + scrollQ.d;
+  composables/useDockBody.ts:1371-1379  const mb = edge.b.d;
+  composables/useDockBody.ts:1406-1408  for (const s of dip.seats.keys()) s.style.removeProperty("opacity");
+  composables/useDockBody.ts:1425-1427  el?.style.removeProperty("margin-block-end");
+  composables/useDockBody.ts:1449-1466  function heldOf(el: Element): { w: number; h: number } | null {
+  composables/useDockBody.ts:1476-1490  function onWindowResize(): void {
+  composables/useDockBody.ts:1494-1497  stale = false;
+  composables/useDockBody.ts:1546-1547  const t = seats.get(n);
+  composables/useDockBody.ts:1550  const lane = regions.get("layers");
+  composables/useDockBody.ts:1573-1574  joined.push(n);
+  composables/useDockBody.ts:1579-1583  n.style.transition = "none";
+  composables/useDockBody.ts:1585-1590  if (!travelling) {
+  composables/useDockBody.ts:1600-1607  function aimScroll(to: number, land?: () => void): void {
+  composables/useDockBody.ts:1609-1612  scrollLand = land ?? null;
+  composables/useDockBody.ts:1614-1616  scrollQ.v = legFloor(scrollQ.d, scrollQ.v);
+  composables/useDockBody.ts:1618-1628  const clock = postureTravel ? null : reducedClock(r);
+  composables/useDockBody.ts:1633-1637  start(false);
+  composables/useDockBody.ts:1639-1644  scrollRest = readScroll(r);
+  composables/useDockClickIntegrity.ts:250  : Date.now();
+  composables/useDockRun.ts:250-253  function writeScroll(run: HTMLElement, value: number): void {
+  composables/useDockRun.ts:317-323  const pitch = pitchOf(run);
+  composables/useDockRun.ts:328-332  function pitchOf(run: HTMLElement): number {
+  composables/useDockRun.ts:376  const rtl = !vertical() && getComputedStyle(run).direction === "rtl";
+  composables/useDockRun.ts:424  else writeScroll(run, to);
+  composables/useDockRun.ts:448  function glideTowards(run: HTMLElement, seat: HTMLElement): void {
+  composables/useDockRun.ts:451-469  strayed = seat !== currentSeatOf(run);
+  composables/useDockRun.ts:493-506  function nearestSeat(run: HTMLElement): HTMLElement | null {
+  composables/useDockRun.ts:508-515  function settle(): void {
+  composables/useDockRun.ts:517-521  function settleSoon(): void {
+  composables/useDockRun.ts:523-530  function onScroll(): void {
+  composables/useDockRun.ts:532-534  if (run) seenPos = scrollPos(run);
+  composables/useDockRun.ts:548-550  stopGlide();
+  composables/useDockRun.ts:552-554  deferred = { seat, ring, always };
+  composables/useDockRun.ts:571  glideTowards(run, seat);
+  composables/useDockRun.ts:620-625  if (!glides) {
+  composables/useDockRun.ts:700-702  stopGlide(false);
+  composables/useDockRun.ts:716-718  if (asked.always) settling = false;
+  composables/useDockRun.ts:723-725  settling = false;
+  composables/useDockRun.ts:820-822  row.removeAttribute("role");
+  composables/useDockRun.ts:909-913  else {
+  composables/useDockRun.ts:970-971  seatAt(run, seenPos);
+  composables/useDockRun.ts:1000-1002  stopGlide(false);
+  composables/useDockRun.ts:1101-1106  if (sized) {
+  composables/useDockRunMark.ts:120-122  left += parent.clientLeft;
+  composables/useDockRunMark.ts:144  ? (px(style.borderTopLeftRadius) / 100) * rect.width
+  composables/useDockRunMark.ts:149  ? run.clientWidth - (rect.left + rect.width) + right
+  composables/useDockRunMark.ts:161-166  x: a.x + (b.x - a.x) * t,
+  composables/useDockRunMark.ts:228-232  from = start;
+  composables/useDockRunMark.ts:235-240  if (p >= 1 && spring.live) spring.dispose();
+  composables/useDockRunMark.ts:304  if (!spring.live) sync();
+  composables/useDockSpring.ts:156  options.onSettle?.();
+  composables/useDockSpring.ts:160  return false;
+  composables/useDockSpring.ts:167-169  emit();
+  composables/useDockState.ts:458-460  foldOnPressEnd = false;
+  composables/useDockState.ts:489-491  fireLongPress();
+  composables/useDockState.ts:604-605  onStateChange(state.value, prevState);
+  composables/useDockState.ts:638-640  const n = Number.parseFloat(raw);
+  composables/useDockState.ts:743-745  setState("pinned");
+  composables/useDockState.ts:822-824  const owed = leaveOwed;
+  composables/useDockState.ts:828-833  function onPointerLeave(e: PointerEvent) {
+  composables/useDockState.ts:899-901  expandOnPressEnd ??= "hover";
+  composables/useDockState.ts:934  return;

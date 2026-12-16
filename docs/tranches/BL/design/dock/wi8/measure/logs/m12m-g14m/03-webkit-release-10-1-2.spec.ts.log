@@ -1,0 +1,56 @@
+== master (v11.3.0) webkit webkit-2287.config.ts release-10-1-2.spec.ts ['webkit'] load 4.1
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 5 tests using 1 worker
+
+  ✓  1 [webkit] › tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · collapsed (1440->390) (2.2s)
+  ✓  2 [webkit] › tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · reversal (1440->390) (1.4s)
+  ✓  3 [webkit] › tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · mid-expand (1440->390) (836ms)
+  ✘  4 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.8s)
+  ✘  5 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.9s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: .pw-out/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: .pw-out/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit/error-context.md
+
+  2 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+  3 passed (9.7s)

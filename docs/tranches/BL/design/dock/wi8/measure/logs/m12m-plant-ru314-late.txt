@@ -1,0 +1,20 @@
+== ru314-late [chromium] page demo 2026-12-16 18:10:57 (load { 11.39 11.89 15.35 })
+OK   ru314-late
+applied ru314-late - RU-314 plant: the new target taken one frame after the content record (the content sync deferred a frame)
+build rc=0
+reverted ru314-late
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 18:11:03 (load { 10.80 11.76 15.28 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"390-coarse-light","rows":"p3-swap-xf-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":297,"firstChange":94.3,"lastChange":1963.2,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-swap-xf-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":286,"firstChange":62.2,"lastChange":1852.5,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+p3-swap-xf-coarse | wi8 | chromium | 390-coarse-light | load 10.8/10.49 | f11-f43 268ms | T 17.8px first 1.8% max 7.3% last 0.02px; B 17.7px first 1.9% max 7.2% last 0.01px | op60 0.25 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-swap-xf-coarse | wi8 | chromium | 390-coarse-light | load 10.8/10.49 | f99-f131 268ms | L 6.7px first 1.6% max 6.9% last 0.02px; R 6.7px first 1.6% max 7% last 0.01px; T 26.6px first 1.7% max 7% last 0.03px; B 26.6px first 1.6% max 7% last 0.04px | op60 0.25 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-swap-xf-coarse | wi8 | chromium | 390-coarse-light | load 10.8/10.49 | f186-f234 399ms | L 6.3px first 1% max 4.6% last 0.02px; R 6.3px first 0.9% max 4.8% last 0.01px; T 14.2px first 0.9% max 4.7% last 0.01px; B 14.2px first 0.9% max 4.7% last 0.03px | op60 0.25 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-swap-xf-fine | wi8 | chromium | 1440-fine-light | load 10.49/9.97 | f7-f39 267ms | T 17.8px first 1.4% max 7.5% last 0.01px; B 17.8px first 1.4% max 7.6% last 0.02px | op60 0.26 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-swap-xf-fine | wi8 | chromium | 1440-fine-light | load 10.49/9.97 | f91-f123 267ms | L 6.6px first 1.7% max 7.5% last 0.02px; R 6.6px first 1.7% max 7.5% last 0.01px; T 26.6px first 1.5% max 7.6% last 0.03px; B 26.6px first 1.5% max 7.7% last 0.03px | op60 0.26 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-swap-xf-fine | wi8 | chromium | 1440-fine-light | load 10.49/9.97 | f174-f220 384ms | L 7.4px first 1.1% max 4.9% last 0.02px; R 7.4px first 1.1% max 4.9% last 0.01px; T 12.6px first 0.9% max 4.7% last 0.02px; B 12.6px first 0.9% max 4.7% last 0.01px | op60 0.25 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+== done 2026-12-16 18:11:16

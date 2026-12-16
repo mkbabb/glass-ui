@@ -1,0 +1,43 @@
+== master (v11.3.0) chromium playwright.config.ts release-10-1-2.spec.ts ['chromium-headless-new', 'coarse-touch'] load 3.9
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @mkbabb/glass-ui/metric (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/data/metric.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/status-dot (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/feedback/alert.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/badge (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/display/badge.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/card (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/foundations/shadows.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/surface (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/display/surface.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/button (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/music-staff (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/display/music-staff.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/toast (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/checkbox (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/label (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/input (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/progress (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/feedback/progress.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/pager-dots (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/tabs (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/navigation/tabs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/sidebar (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/navigation/toc-tracking.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/deck (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/motion/deck.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/handmark (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/motion/handmark.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/textarea (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/forms/textarea.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/scroll-progress-rim (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/typewriter (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/carousel (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/slider (imported by /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m12-1130/demo/stories/forms/slider.vue?id=0)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:31452:33
+[WebServer]     at async file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:33703:15
+
+Running 6 tests using 1 worker
+
+  ✓  1 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · collapsed (1440->390) (2.2s)
+  ✓  2 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · reversal (1440->390) (1.2s)
+  ✓  3 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · mid-expand (1440->390) (639ms)
+  ✓  4 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · collapsed (1440->390) (1.8s)
+  ✓  5 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · reversal (1440->390) (1.2s)
+  ✓  6 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · mid-expand (1440->390) (629ms)
+
+  6 passed (9.6s)

@@ -1,0 +1,63 @@
+== m12m-pill-10-1-5 [diag-pill] webkit release-11-0-1.config.ts webkit release-10-1-5.spec.ts:217 release-10-1-5.spec.ts:294 release-10-1-5.spec.ts:318 release-10-1-5.spec.ts:336 release-10-1-5.spec.ts:647 release-10-1-5.spec.ts:849 release-10-1-5.spec.ts:999 release-10-1-5.spec.ts:1228 release-10-1-5.spec.ts:1319 release-10-1-5.spec.ts:1336 release-10-1-5.spec.ts:1352 release-10-1-5.spec.ts:1424 release-10-1-5.spec.ts:1453 release-10-1-5.spec.ts:1474 release-10-1-5.spec.ts:2081 release-10-1-5.spec.ts:2275 release-10-1-5.spec.ts:2384 release-10-1-5.spec.ts:2424  2026-12-16 17:42:20 load { 19.58 22.93 21.53 }
+plant up on 5594 (55 min)
+applied diag-pill - diagnostic: the default shape back to pill (v11.3.0's), to read the published specs on the pill
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 49 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 390: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (2.5s)
+  ✓   2 [webkit] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 844: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (2.2s)
+  ✓   3 [webkit] › tests-visual/release-10-1-5.spec.ts:217:5 › g1 rest dock at 1280: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (2.1s)
+  ✓   4 [webkit] › tests-visual/release-10-1-5.spec.ts:294:1 › g1 an overflowing run at scroll 0: the leading cap rests at half the block extent, a length; the trailing cap is cut (1.6s)
+  ✓   5 [webkit] › tests-visual/release-10-1-5.spec.ts:318:1 › g2 collapsed: the plate is a circle, half its extent on both axes (1.8s)
+  ✓   6 [webkit] › tests-visual/release-10-1-5.spec.ts:336:1 › g2 expanded (collapsible), each layer and input mode hold g1 (3.8s)
+  ✓   7 [webkit] › tests-visual/release-10-1-5.spec.ts:647:5 › critique 2, coarse phone › e1 at 390: a label-wide tab under the pointer gives the run no reach and cuts no corner (2.0s)
+  ✓   8 [webkit] › tests-visual/release-10-1-5.spec.ts:647:5 › critique 2, coarse phone › e1 at 844: a label-wide tab under the pointer gives the run no reach and cuts no corner (2.0s)
+  ✓   9 [webkit] › tests-visual/release-10-1-5.spec.ts:647:5 › e1 at 390: a label-wide tab under the pointer gives the run no reach and cuts no corner (2.0s)
+  ✓  10 [webkit] › tests-visual/release-10-1-5.spec.ts:647:5 › e1 at 1440: a label-wide tab under the pointer gives the run no reach and cuts no corner (2.0s)
+  ✓  11 [webkit] › tests-visual/release-10-1-5.spec.ts:849:9 › h1 at 2x › h1 house at 390: a seat cut by the trailing clip paints nothing past the plate's corner arc (3.4s)
+  ✓  12 [webkit] › tests-visual/release-10-1-5.spec.ts:849:9 › h1 at 2x › h1 cockpit at 390: a seat cut by the trailing clip paints nothing past the plate's corner arc (3.3s)
+  ✓  13 [webkit] › tests-visual/release-10-1-5.spec.ts:999:1 › h4 with no ResizeObserver the plate rests at half its block extent (1.3s)
+  ✓  14 [webkit] › tests-visual/release-10-1-5.spec.ts:1228:5 › critique 5, coarse phone › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (2.3s)
+  ✓  15 [webkit] › tests-visual/release-10-1-5.spec.ts:1228:5 › critique 5, coarse phone › k3 at 306, unsized tab glyphs: a capped dock whose seats all show holds the fit law and rests round (1.8s)
+  ✓  16 [webkit] › tests-visual/release-10-1-5.spec.ts:1228:5 › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (2.2s)
+  ✓  17 [webkit] › tests-visual/release-10-1-5.spec.ts:1228:5 › k3 at 306, unsized tab glyphs: a capped dock whose seats all show holds the fit law and rests round (2.2s)
+  ✓  18 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.3s)
+  ✓  19 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.3s)
+  ✓  20 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (3.3s)
+  ✓  21 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › critique 6, coarse phone › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (3.4s)
+  ✓  22 [webkit] › tests-visual/release-10-1-5.spec.ts:1336:5 › critique 6, coarse phone › l1 a viewport resize 390 → 844 under a run scrolled to its end rests round (3.7s)
+  ✓  23 [webkit] › tests-visual/release-10-1-5.spec.ts:1352:5 › critique 6, coarse phone › l1 a vertical run's stage grown under a run scrolled to its end rests round (3.3s)
+  ✓  24 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (tab:Home,icon,icon,icon,tab:Settings) (3.5s)
+  ✓  25 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (tab:Home,icon,icon,icon,tab:Settings) (3.4s)
+  ✓  26 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its end rests round (icon,icon,icon,icon,icon,icon) (3.4s)
+  ✓  27 [webkit] › tests-visual/release-10-1-5.spec.ts:1319:13 › l1 a cap lifted under a run scrolled to its mid rests round (icon,icon,icon,icon,icon,icon) (3.5s)
+  ✓  28 [webkit] › tests-visual/release-10-1-5.spec.ts:1336:5 › l1 a viewport resize 390 → 844 under a run scrolled to its end rests round (3.9s)
+  ✓  29 [webkit] › tests-visual/release-10-1-5.spec.ts:1352:5 › l1 a vertical run's stage grown under a run scrolled to its end rests round (3.5s)
+  ✓  30 [webkit] › tests-visual/release-10-1-5.spec.ts:1424:9 › critique 7, coarse phone › m1 at 390: a collapse from a run scrolled to its mid seals round (7.7s)
+  ✓  31 [webkit] › tests-visual/release-10-1-5.spec.ts:1424:9 › critique 7, coarse phone › m1 at 390: a collapse from a run scrolled to its end seals round (7.7s)
+  ✓  32 [webkit] › tests-visual/release-10-1-5.spec.ts:1424:9 › critique 7, coarse phone › m1 at 1440: a collapse from a run scrolled to its end seals round (7.7s)
+  ✓  33 [webkit] › tests-visual/release-10-1-5.spec.ts:1453:5 › critique 7, coarse phone › m2 a vertical run whose seats fit scrolls at most the ring floor's shortfall, across the fit edge (16.6s)
+  ✓  34 [webkit] › tests-visual/release-10-1-5.spec.ts:1474:9 › critique 7, coarse phone › m4 at 390: a layered overflowing run rests at its start, the leading corner round (1.8s)
+  ✓  35 [webkit] › tests-visual/release-10-1-5.spec.ts:1474:9 › critique 7, coarse phone › m4 at 1440: a layered overflowing run rests at its start, the leading corner round (1.7s)
+  ✓  36 [webkit] › tests-visual/release-10-1-5.spec.ts:1424:9 › m1 at 390: a collapse from a run scrolled to its mid seals round (7.5s)
+  ✓  37 [webkit] › tests-visual/release-10-1-5.spec.ts:1424:9 › m1 at 390: a collapse from a run scrolled to its end seals round (8.3s)
+  ✓  38 [webkit] › tests-visual/release-10-1-5.spec.ts:1424:9 › m1 at 1440: a collapse from a run scrolled to its end seals round (7.6s)
+  ✓  39 [webkit] › tests-visual/release-10-1-5.spec.ts:1453:5 › m2 a vertical run whose seats fit scrolls at most the ring floor's shortfall, across the fit edge (16.0s)
+  ✓  40 [webkit] › tests-visual/release-10-1-5.spec.ts:1474:9 › m4 at 390: a layered overflowing run rests at its start, the leading corner round (1.8s)
+  ✓  41 [webkit] › tests-visual/release-10-1-5.spec.ts:1474:9 › m4 at 1440: a layered overflowing run rests at its start, the leading corner round (1.8s)
+  ✓  42 [webkit] › tests-visual/release-10-1-5.spec.ts:2081:5 › q1 O-186 at 1440: a fit-content static dock under hover on every control keeps one rest corner, half its cross extent, no percentage (12.8s)
+  ✓  43 [webkit] › tests-visual/release-10-1-5.spec.ts:2081:5 › q1 O-186 at 390: a fit-content static dock under hover on every control keeps one rest corner, half its cross extent, no percentage (9.3s)
+  ✓  44 [webkit] › tests-visual/release-10-1-5.spec.ts:2275:5 › s1 O-205 at 1440: no collapsed dock has a scrolling run, and a hidden wider face adds nothing to a fitting run (5.9s)
+  ✓  45 [webkit] › tests-visual/release-10-1-5.spec.ts:2384:5 › s2 O-201 at 1440: at every cap through the fit edge the first and end seats keep their whole ring, and a run that hides nothing rests round (45.2s)
+  ✓  46 [webkit] › tests-visual/release-10-1-5.spec.ts:2275:5 › fix 11, coarse phone › s1 O-205 at 390: no collapsed dock has a scrolling run, and a hidden wider face adds nothing to a fitting run (5.2s)
+  ✓  47 [webkit] › tests-visual/release-10-1-5.spec.ts:2384:5 › fix 11, coarse phone › s2 O-201 at 390: at every cap through the fit edge the first and end seats keep their whole ring, and a run that hides nothing rests round (45.0s)
+  ✓  48 [webkit] › tests-visual/release-10-1-5.spec.ts:2424:5 › fix 12, desktop › t1 O-201 vertical: through the fit edge the end seats keep their whole ring, bounded in the yield band (46.1s)
+  ✓  49 [webkit] › tests-visual/release-10-1-5.spec.ts:2424:5 › fix 12, coarse phone › t1 O-201 vertical: through the fit edge the end seats keep their whole ring, bounded in the yield band (47.2s)
+
+  Slow test file: [webkit] › tests-visual/release-10-1-5.spec.ts (6.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  49 passed (6.4m)
+rc=0 2026-12-16 17:48:51 | m12m-pill-10-1-5.diag-pill.webkit#1 start load 20 (guard 4611508a6b) counts
+reverted diag-pill
+tree clean: 715 src files equal 01bbb68e7

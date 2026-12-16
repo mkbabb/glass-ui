@@ -1,0 +1,28 @@
+== m12m-pill-11-0-1 [diag-pill] webkit release-11-0-1.config.ts webkit release-11-0-1.spec.ts:105 release-11-0-1.spec.ts:115 release-11-0-1.spec.ts:126 release-11-0-1.spec.ts:142  2026-12-16 17:50:50 load { 18.49 22.83 23.09 }
+plant stopped
+plant up on 5594
+applied diag-pill - diagnostic: the default shape back to pill (v11.3.0's), to read the published specs on the pill
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 7 tests using 1 worker
+
+o2 open house tokens plate {"radii":["28px","28px","28px","28px"],"w":248,"h":56} root {"radii":["28px","28px","28px","28px"],"w":248,"h":56}
+  ✓  1 [webkit] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, house tokens › o2 house tokens: open at rest, the plate and the box are round (1.5s)
+o2 collapsed house tokens plate {"radii":["28px","28px","28px","28px"],"w":102,"h":56} root {"radii":["28px","28px","28px","28px"],"w":102,"h":56}
+  ✓  2 [webkit] › tests-visual/release-11-0-1.spec.ts:115:9 › o2 the dock's end, house tokens › o2 house tokens: collapsed with a persistent seat beside the summary, the plate and the box are round (967ms)
+o2 narrow house tokens plate {"radii":["28px","28px","28px","28px"],"w":156,"h":56} root {"radii":["28px","28px","28px","28px"],"w":156,"h":56} run {"scroll":0}
+  ✓  3 [webkit] › tests-visual/release-11-0-1.spec.ts:126:9 › o2 the dock's end, house tokens › o2 house tokens: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round (943ms)
+o2 open radius-dock 1.875rem plate {"radii":["28px","28px","28px","28px"],"w":248,"h":56} root {"radii":["28px","28px","28px","28px"],"w":248,"h":56}
+  ✓  4 [webkit] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open at rest, the plate and the box are round (900ms)
+o2 collapsed radius-dock 1.875rem plate {"radii":["28px","28px","28px","28px"],"w":102,"h":56} root {"radii":["28px","28px","28px","28px"],"w":102,"h":56}
+  ✓  5 [webkit] › tests-visual/release-11-0-1.spec.ts:115:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: collapsed with a persistent seat beside the summary, the plate and the box are round (979ms)
+o2 narrow radius-dock 1.875rem plate {"radii":["28px","28px","28px","28px"],"w":156,"h":56} root {"radii":["28px","28px","28px","28px"],"w":156,"h":56} run {"scroll":0}
+  ✓  6 [webkit] › tests-visual/release-11-0-1.spec.ts:126:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round (911ms)
+o3 expand {"frames":141,"morphing":39,"bad":[]}
+o3 collapse {"frames":138,"morphing":38,"bad":[]}
+  ✓  7 [webkit] › tests-visual/release-11-0-1.spec.ts:142:1 › o3 every frame of the expand and of the collapse paints a round end (3.8s)
+
+  7 passed (11.0s)
+rc=0 2026-12-16 17:51:12 | m12m-pill-11-0-1.diag-pill.webkit#1 start load 18 (guard 4ccba64de8) counts
+reverted diag-pill
+tree clean: 715 src files equal 01bbb68e7

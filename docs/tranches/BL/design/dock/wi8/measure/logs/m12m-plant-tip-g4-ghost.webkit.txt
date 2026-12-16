@@ -1,0 +1,21 @@
+== tip-g4-ghost [webkit] page demo 2026-12-16 18:00:48 (load { 6.09 14.19 19.38 })
+-- webkit 18:00:48 (load { 6.09 14.19 19.38 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":364,"firstChange":218,"lastChange":3305,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":239,"firstChange":64,"lastChange":2021,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+p3-seatset-coarse.wi8.chromium.390-coarse-light | ink overlap 0.00 GREEN [911 glyph readings] | carriage held 0.00 GREEN over 3 windows
+p3-seatset-coarse.wi8.webkit.390-coarse-light | ink overlap 0.00 GREEN [762 glyph readings] | carriage held 0.00 GREEN over 3 windows
+p3-seatset-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1152 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [1014 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-coarse | chromium | 390-coarse-light | curve 0.01 | held 0 | overlap 3.35 | ghost {"rows":9,"hidden":0} | join {"step":0.26,"cuts":0,"fades":"in 184ms out 83ms"} | whole {"row":290,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":216,"over":0,"room":374,"offset":0,"focused":false} | touch true | FAIL: two seats overlap by 3.35 px (seat#3 over seat#4 row 218)
+p3-seatset-coarse | webkit | 390-coarse-light | curve 0.01 | held 0 | overlap 4.01 | ghost {"rows":8,"hidden":0} | join {"step":0.31,"cuts":0,"fades":"in 184ms out 89ms"} | whole {"row":238,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":216,"over":0,"room":374,"offset":0,"focused":false} | touch true | FAIL: two seats overlap by 4.01 px (seat#3 over seat#4 row 177)
+p3-seatset-fine | chromium | 1440-fine-light | curve 0.02 | held 0 | overlap 2.46 | ghost {"rows":36,"hidden":0} | join {"step":0.25,"cuts":0,"fades":"in 183ms out 83ms"} | whole {"row":418,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 2.46 px (seat#0 over seat#1 row 319)
+p3-seatset-fine | webkit | 1440-fine-light | curve 0.02 | held 0 | overlap 3.08 | ghost {"rows":32,"hidden":0} | join {"step":0.31,"cuts":0,"fades":"in 181ms out 82ms"} | whole {"row":363,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 3.08 px (seat#3 over seat#4 row 216)
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json          webkit   rows  239  interval median 10 p90 12 max 18 ms  load 8.29,8.29  counts
+p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  364  interval median 10 p90 12 max 18 ms  load 6.09,7.45  counts
+clock10: 2 cells, 0 void
+== done 2026-12-16 18:01:05

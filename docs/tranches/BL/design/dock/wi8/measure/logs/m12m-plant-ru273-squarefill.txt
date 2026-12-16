@@ -1,0 +1,20 @@
+== ru273-squarefill [chromium] page demo 2026-12-16 18:09:39 (load { 12.14 11.91 15.68 })
+OK   ru273-squarefill
+applied ru273-squarefill - RU-273 plant (M15): every seat, button and tab in the run a filled square (its own background at 10 % ink, no corner)
+build rc=0
+reverted ru273-squarefill
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 18:09:45 (load { 12.13 11.91 15.66 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"390-coarse-light","rows":"p3-fold-flow-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":202,"firstChange":95.6,"lastChange":1277.8,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-fold-layers-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":201,"firstChange":81.2,"lastChange":1246.3,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-swap-color-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":174,"firstChange":76.9,"lastChange":1042.9,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-fold-seat-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":200,"firstChange":74.9,"lastChange":1260,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+p3-fold-flow-coarse | chromium | 390-coarse-light | curve 0.02 | held 0 | touch true | pass
+p3-fold-layers-coarse | chromium | 390-coarse-light | curve 0.02 | held 0 | touch true | pass
+p3-fold-seat-coarse | chromium | 390-coarse-light | curve 0.02 | held 0 | whole {"row":105,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":343,"over":0,"room":374,"offset":0,"focused":false} | touch true | pass
+p3-swap-color-coarse | chromium | 390-coarse-light | curve 0.01 | held 0 | touch true | pass
+== done 2026-12-16 18:10:04
