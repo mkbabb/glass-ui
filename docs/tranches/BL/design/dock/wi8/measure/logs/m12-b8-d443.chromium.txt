@@ -1,0 +1,52 @@
+
+Running 2 tests using 1 worker
+
+  ✘  1 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:443:1 › press · a pressed control shows its press by colour, not by size, under reduced motion (14.0s)
+  ✓  2 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:443:1 › press · a pressed control shows its press by colour, not by size, under reduced motion (9.6s)
+
+
+  1) [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:443:1 › press · a pressed control shows its press by colour, not by size, under reduced motion 
+
+    Error: the tab seat's press is painted: a quarter of its crop changes colour {"Button":{"rest":88.53,"active":15,"scales":["1"],"transforms":["none"],"widths":[88.53],"fill":["oklab(0.673443 0.0210928 0.0746619 / 0.244) none","oklab(0.497904 0.0170229 0.0560246 / 0.44056) none"],"painted":0.754},"icon seat":{"rest":44,"active":19,"scales":["1"],"transforms":["none"],"widths":[44],"fill":["rgba(0, 0, 0, 0) none","oklab(0 0 0 / 0.065) linear-gradient(oklab(0 0 0 / 0.08), oklab(0 0 0 / 0.08))"],"painted":0.662},"tab seat":{"rest":47.69,"active":19,"scales":["1"],"transforms":["none"],"widths":[47.69],"fill":["rgba(0, 0, 0, 0) none","oklab(0 0 0 / 0.065) linear-gradient(oklab(0 0 0 / 0.08), oklab(0 0 0 / 0.08))"],"painted":0.212},"pressable Card":{"rest":73.73,"active":19,"scales":["1"],"transforms":["none"],"widths":[73.73],"fill":["color(srgb 0.20397 0.148263 0.0829736 / 0.14) linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))","color(srgb 0.20397 0.148263 0.0829736 / 0.14) linear-gradient(oklch(0.216128 0.00625756 55.9827 / 0.1), oklch(0.216128 0.00625756 55.9827 / 0.1))"],"painted":0.828},"SortableList handle":{"rest":44,"active":18,"scales":["none","1"],"transforms":["none"],"widths":[44],"fill":["rgba(0, 0, 0, 0) none","oklch(0.216128 0.00625756 55.9827 / 0.12) none"],"painted":0.749},"menu row":{"rest":102,"active":19,"scales":["1"],"transforms":["none"],"widths":[102],"fill":["rgba(0, 0, 0, 0) none","color(srgb 0.20397 0.148263 0.0829736 / 0.14) none"],"painted":0.832},"Dialog close plate":{"rest":44,"active":17,"scales":["none","1"],"transforms":["none"],"widths":[44],"fill":["rgba(0, 0, 0, 0) none","oklab(0.216128 0.00350075 0.00518669 / 0.12) none"],"painted":0.652}}
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.25
+    Received:    0.212
+
+      476 |         expect(Math.max(...r.widths.map((w) => Math.abs(w - r.rest))), `the ${name} keeps its width ${at}`).toBeLessThanOrEqual(0.5);
+      477 |         expect(r.fill[1], `the ${name}'s fill steps while it is held ${at}`).not.toBe(r.fill[0]);
+    > 478 |         expect(r.painted, `the ${name}'s press is painted: a quarter of its crop changes colour ${at}`).toBeGreaterThanOrEqual(0.25);
+          |                                                                                                         ^
+      479 |     }
+      480 | });
+      481 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-1-1-reduce.spec.ts:478:105
+
+    Error Context: .pw-out-m12/release-11-1-1-reduce-pres-c2d8b-y-size-under-reduced-motion-chromium-phone/error-context.md
+
+  1 failed
+    [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:443:1 › press · a pressed control shows its press by colour, not by size, under reduced motion 
+  1 passed (24.5s)
+p443 chromium-phone Button: painted 0.755 (the spec asks 0.25), per pixel summed RGB median 116, 90th 117, largest 118; share by band 0-12/13-24/25-48/49-96/>96 0.245/0.003/0.003/0.009/0.74; the box 88.53x44, background clip border-box, padding 0px 26px 0px 26px, radius 30px, its fill area 0.877 of the crop; :active on 19 frames; fill rest oklab(0.673443 0.0210928 0.0746619 / 0.244) none -> held oklab(0.497904 0.0170229 0.0560246 / 0.44056) none -> pass
+p443 chromium-phone icon seat: painted 0.661 (the spec asks 0.25), per pixel summed RGB median 84, 90th 85, largest 86; share by band 0-12/13-24/25-48/49-96/>96 0.339/0.009/0.008/0.645/0; the box 44x44, background clip content-box, padding 0px 0px 0px 0px, radius 22px, its fill area 0.84 of the crop; :active on 23 frames; fill rest rgba(0, 0, 0, 0) none -> held oklab(0 0 0 / 0.065) linear-gradient(oklab(0 0 0 / 0.08), oklab(0 0 0 / 0.08)) -> pass
+p443 chromium-phone tab seat: painted 0.21 (the spec asks 0.25), per pixel summed RGB median 0, 90th 84, largest 84; share by band 0-12/13-24/25-48/49-96/>96 0.79/0.004/0.006/0.2/0; the box 47.69x44, background clip content-box, padding 7px 12px 7px 12px, radius 22px, its fill area 0.286 of the crop; :active on 23 frames; fill rest rgba(0, 0, 0, 0) none -> held oklab(0 0 0 / 0.065) linear-gradient(oklab(0 0 0 / 0.08), oklab(0 0 0 / 0.08)) -> FAIL
+p443 chromium-phone pressable Card: painted 0.827 (the spec asks 0.25), per pixel summed RGB median 52, 90th 55, largest 56; share by band 0-12/13-24/25-48/49-96/>96 0.173/0.004/0.066/0.758/0; the box 73.73x58, background clip border-box, padding 16px 20px 16px 20px, radius 16px, its fill area 0.887 of the crop; :active on 18 frames; fill rest color(srgb 0.20397 0.148263 0.0829736 / 0.14) linear-gradient(rgba(0,  -> held color(srgb 0.20397 0.148263 0.0829736 / 0.14) linear-gradient(oklch(0.216128 0.00625756 55.9827 / 0.1), oklch( -> pass
+p443 chromium-phone SortableList handle: painted 0.749 (the spec asks 0.25), per pixel summed RGB median 74, 90th 74, largest 74; share by band 0-12/13-24/25-48/49-96/>96 0.251/0.003/0.017/0.729/0; the box 44x44, background clip border-box, padding 0px 0px 0px 0px, radius 16px, its fill area 0.84 of the crop; :active on 19 frames; fill rest rgba(0, 0, 0, 0) none -> held oklch(0.216128 0.00625756 55.9827 / 0.12) none -> pass
+p443 chromium-phone menu row: painted 0.832 (the spec asks 0.25), per pixel summed RGB median 84, 90th 84, largest 86; share by band 0-12/13-24/25-48/49-96/>96 0.168/0.002/0.006/0.824/0; the box 102x44, background clip border-box, padding 6px 8px 6px 8px, radius 10px, its fill area 0.882 of the crop; :active on 21 frames; fill rest rgba(0, 0, 0, 0) none -> held color(srgb 0.20397 0.148263 0.0829736 / 0.14) none -> pass
+p443 chromium-phone Dialog close plate: painted 0.652 (the spec asks 0.25), per pixel summed RGB median 54, 90th 54, largest 55; share by band 0-12/13-24/25-48/49-96/>96 0.348/0.004/0.013/0.635/0; the box 44x44, background clip border-box, padding 0px 0px 0px 0px, radius 50%, its fill area 0.84 of the crop; :active on 21 frames; fill rest rgba(0, 0, 0, 0) none -> held oklab(0.216128 0.00350075 0.00518669 / 0.12) none -> pass
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.evaluate: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="x-item-Share"]').first()[22m
+
+    at holdPress (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m12/p443.mjs:60:49)
+    at async file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m12/p443.mjs:84:37 {
+  log: [ `  - waiting for locator('[data-testid="x-item-Share"]').first()` ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.0.0

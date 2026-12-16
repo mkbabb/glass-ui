@@ -1,0 +1,253 @@
+RU-268 (c), the coverage table over src/components/dock (code lines by s8/codelines.mjs's rule; .ts and .vue; styles by selector use)
+units: 463 dock modules seen in Node's coverage, 463 with a source map (463 through Vitest's module cache, 0 with no cached code of the run's length); harness tour: 900 bundles holding dock code, 100 cell loads, 779 states sampled for selectors
+in all: 4641 code lines, 4189 with mapped code, run by the units 3588, by the tour 3184, by neither 356
+     58 code    45 mapped    45 units    32 tour    0 neither  ControlsDock.vue
+     85 code    60 mapped    60 units    52 tour    0 neither  DockControl.vue
+    184 code   171 mapped   118 units    61 tour   49 neither  DockCrossfade.vue
+     65 code    56 mapped    45 units    40 tour   11 neither  DockLayer.vue
+    114 code    98 mapped    94 units    90 tour    0 neither  DockLayerGroup.vue
+     36 code    30 mapped    30 units     0 tour    0 neither  DockOutlet.vue
+     18 code    15 mapped    15 units    12 tour    0 neither  DockSeparator.vue
+    107 code    87 mapped    79 units    74 tour    0 neither  DockTrigger.vue
+    538 code   496 mapped   452 units   378 tour   28 neither  GlassDock.vue
+     44 code    26 mapped    26 units    23 tour    0 neither  composables/dockContext.ts
+     27 code    12 mapped    12 units     9 tour    0 neither  composables/dockCrossfadeContext.ts
+     18 code    11 mapped    11 units     5 tour    0 neither  composables/dockRegistry.ts
+     13 code     8 mapped     8 units     6 tour    0 neither  composables/dockSwitcherContext.ts
+     21 code     0 mapped     0 units     0 tour    0 neither  composables/index.ts
+   1229 code  1144 mapped   905 units   958 tour   97 neither  composables/useDockBody.ts
+    194 code   183 mapped   182 units   132 tour    1 neither  composables/useDockClickIntegrity.ts
+     81 code    69 mapped     0 units     0 tour   69 neither  composables/useDockHold.ts
+    681 code   662 mapped   545 units   510 tour   78 neither  composables/useDockRun.ts
+    206 code   193 mapped   170 units   175 tour    5 neither  composables/useDockRunMark.ts
+     46 code    17 mapped    17 units    15 tour    0 neither  composables/useDockShellProps.ts
+     93 code    78 mapped    73 units    72 tour    0 neither  composables/useDockSpring.ts
+    733 code   695 mapped   668 units   522 tour   18 neither  composables/useDockState.ts
+     23 code    23 mapped    23 units    18 tour    0 neither  constants.ts
+     26 code     9 mapped     9 units     0 tour    0 neither  index.ts
+      1 code     1 mapped     1 units     0 tour    0 neither  trigger.ts
+CSS: 285 rules, 189 matched in some state of the tour, 96 never matched:
+  src/components/dock/styles/adaptive-legibility.css:146  .glass-dock .segmented-tab:not([data-active]), .glass-dock .segmented-tabs:not(.segmented-tabs--underline) .segmented-tab:not([data-active])
+  src/components/dock/styles/capsule.css:42  .glass-dock[data-capsule]
+  src/components/dock/styles/capsule.css:79  .glass-dock[data-capsule]
+  src/components/dock/styles/capsule.css:82  .glass-dock[data-capsule].shape-card
+  src/components/dock/styles/capsule.css:91  .glass-dock[data-capsule] .dock-plate
+  src/components/dock/styles/capsule.css:110  .glass-dock[data-capsule]:not(.vertical):not(.collapsed)
+  src/components/dock/styles/capsule.css:113  .glass-dock[data-capsule].vertical:not(.collapsed)
+  src/components/dock/styles/capsule.css:117  .glass-dock[data-capsule]:not(.vertical) > .dock-controls > .dock-capsule
+  src/components/dock/styles/capsule.css:120  .glass-dock[data-capsule].vertical > .dock-controls > .dock-capsule
+  src/components/dock/styles/capsule.css:124  .glass-dock[data-capsule]:not(.vertical):not(.collapsed) > .dock-controls > .dock-capsule
+  src/components/dock/styles/capsule.css:127  .glass-dock[data-capsule].vertical:not(.collapsed) > .dock-controls > .dock-capsule
+  src/components/dock/styles/capsule.css:131  .glass-dock[data-capsule].collapsed:not(.vertical) > .dock-controls > .dock-capsule
+  src/components/dock/styles/capsule.css:135  .glass-dock[data-capsule].collapsed.vertical > .dock-controls > .dock-capsule
+  src/components/dock/styles/capsule.css:143  .glass-dock[data-capsule].collapsed[data-summary="empty"] > .dock-controls > .dock-capsule
+  src/components/dock/styles/capsule.css:150  .glass-dock[data-capsule].collapsed:not([data-morphing]) > .dock-controls > .dock-capsule:not([data-copy])
+  src/components/dock/styles/capsule.css:160  .glass-dock[data-capsule][data-press-race]:is([data-morphing], [data-fading])
+        > .dock-controls
+        > .dock-capsule
+  src/components/dock/styles/capsule.css:167  .glass-dock[data-capsule].collapsed:not([data-morphing]):not(.vertical):not(.shape-pill)
+  src/components/dock/styles/capsule.css:175  .glass-dock[data-capsule]:not(.collapsed)
+  src/components/dock/styles/capsule.css:188  .glass-dock[data-capsule]:not(.vertical) > .dock-plate
+  src/components/dock/styles/capsule.css:191  .glass-dock[data-capsule].vertical > .dock-plate
+  src/components/dock/styles/capsule.css:194  .glass-dock[data-capsule]:not(.vertical):is(.expanded, .always-expanded, [data-morphing]) > .dock-plate
+  src/components/dock/styles/capsule.css:206  .glass-dock[data-capsule].vertical:is(.expanded, .always-expanded, [data-morphing]) > .dock-plate
+  src/components/dock/styles/capsule.css:231  .glass-dock[data-capsule] > .dock-controls > .dock-capsule-plate
+  src/components/dock/styles/capsule.css:235  .glass-dock[data-capsule]:not(.vertical) > .dock-controls > .dock-capsule-plate
+  src/components/dock/styles/capsule.css:243  .glass-dock[data-capsule].vertical > .dock-controls > .dock-capsule-plate
+  src/components/dock/styles/capsule.css:254  .glass-dock[data-capsule].collapsed:not([data-morphing])
+        > .dock-controls
+        > .dock-capsule-plate:not([data-copy])
+  src/components/dock/styles/capsule.css:262  .glass-dock[data-capsule][data-morphing] > .dock-controls > .dock-capsule
+  src/components/dock/styles/capsule.css:265  .glass-dock[data-capsule][data-morphing]:not(.vertical) > .dock-controls > .dock-capsule
+  src/components/dock/styles/capsule.css:270  .glass-dock[data-capsule][data-morphing].vertical > .dock-controls > .dock-capsule
+  src/components/dock/styles/capsule.css:275  .glass-dock[data-capsule][data-morphing]:not(.vertical):dir(rtl) > .dock-controls > .dock-capsule
+  src/components/dock/styles/controls/icon-button.css:130  :is(.dock-icon-button):active:not(:disabled):not([aria-disabled="true"]):where(:not(.glass-dock *))
+  src/components/dock/styles/controls/icon-button.css:134  :is(.dock-icon-button):active:not(:disabled):not([data-press-armed]):not([aria-disabled="true"])
+  src/components/dock/styles/controls/icon-button.css:142  :is(.dock-icon-button):active:not(:disabled):not([data-press-armed]):not([aria-disabled="true"])
+  src/components/dock/styles/controls/icon-button.css:157  :is(.dock-icon-button):disabled, :is(.dock-icon-button)[aria-disabled="true"]
+  src/components/dock/styles/controls/icon-button.css:165  :is(.dock-icon-button):focus:not(:focus-visible)
+  src/components/dock/styles/controls/icon-button.css:247  .dock-icon-button:has(> :not(svg, img, picture)) > :is(svg, img, picture)
+  src/components/dock/styles/controls/tab-button.css:91  :is(.dock-tab-button):active:not(:disabled):not([aria-disabled="true"]):where(:not(.glass-dock *))
+  src/components/dock/styles/controls/tab-button.css:127  .dock-tab-button[data-tier="primary"]
+  src/components/dock/styles/controls/tab-button.css:147  .dock-tab-button[data-tier="secondary"], .dock-icon-button[data-tier="secondary"]
+  src/components/dock/styles/controls/tab-button.css:155  .dock-tab-button[data-tier="secondary"]:hover:not(:disabled):not([aria-disabled="true"]), .dock-icon-button[data-tier="secondary"]:hover:not
+  src/components/dock/styles/controls/touch-floor.css:25  .dock-icon-button:not(.dock-icon-button--compact):not(:where(.glass-dock *))
+  src/components/dock/styles/controls/touch-floor.css:31  .dock-tab-button:not(:where(.glass-dock *))
+  src/components/dock/styles/controls/touch-floor.css:113  .glass-dock.vertical
+        .dock-icon-button:is(.is-active, [aria-current="page"], [aria-pressed="true"])
+  src/components/dock/styles/controls/touch-floor.css:135  .glass-dock.vertical
+        .dock-icon-button:is(
+            .is-active,
+            [aria-current="page"],
+            [aria-pressed="tru
+  src/components/dock/styles/controls/triggers.css:137  .dock-trigger:active:not([aria-disabled="true"]):where(:not(.glass-dock *))
+  src/components/dock/styles/controls/triggers.css:152  .dock-trigger:focus:not(:focus-visible), .dock-select-trigger:focus:not(:focus-visible), .dock-dropdown-trigger:focus:not(:focus-visible)
+  src/components/dock/styles/crossfade.css:68  .dock-crossfade > .dock-face.is-leaving
+  src/components/dock/styles/crossfade.css:83  .dock-crossfade[data-crossfading] > .dock-face.is-active
+  src/components/dock/styles/crossfade.css:87  .dock-crossfade[data-crossfading] > .dock-face.is-leaving
+  src/components/dock/styles/crossfade.css:105  :where(.glass-dock, .dock-layer-group).vertical
+        .dock-crossfade
+        > .dock-face
+        > .dock-face-content
+  src/components/dock/styles/crossfade.css:113  :where(.glass-dock, .dock-layer-group).vertical
+        .dock-crossfade
+        > .dock-face.is-active
+  src/components/dock/styles/cta-seat.css:47  [data-cta-pending]
+  src/components/dock/styles/cta-seat.css:72  [data-cta-pending] > *
+  src/components/dock/styles/cta-seat.css:84  [data-cta-pending], [data-cta-pending] > *
+  src/components/dock/styles/density.css:319  .glass-dock[data-preset="controls"][data-within="parent"]
+  src/components/dock/styles/density.css:333  .glass-dock[data-preset="controls"][data-within="viewport"]:dir(rtl)
+  src/components/dock/styles/density.css:340  .glass-dock[data-preset="controls"][data-corner^="top"]
+  src/components/dock/styles/density.css:346  .glass-dock[data-preset="controls"][data-corner$="start"]
+  src/components/dock/styles/dock.css:173  .dock-plate > .scroll-progress-rim[data-edge="border"]
+  src/components/dock/styles/dock.css:193  .dock-plate:has(> .glass-grasp-carrier[data-grasp="grasp"])
+  src/components/dock/styles/dock.css:196  .dock-plate:has(> .glass-grasp-carrier[data-grasp="grasp"])::after
+  src/components/dock/styles/dock.css:293  .glass-dock :is(button[role="combobox"].control-surface, .segmented-tabs:not(.segmented-tabs--underline) :is(.segmented-tab, .segmented-indi
+  src/components/dock/styles/dock.css:301  .glass-dock .glass-capsule-track
+  src/components/dock/styles/dock.css:305  .glass-dock .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator
+  src/components/dock/styles/dock.css:308  .glass-dock .segmented-tab
+  src/components/dock/styles/dock.css:312  .glass-dock .segmented-tabs:not(.segmented-tabs--underline) .segmented-tab:not([data-active]):hover
+  src/components/dock/styles/dock.css:345  [data-reserve]:has(.glass-dock)
+  src/components/dock/styles/dock.css:351  [data-reserve] > .glass-dock, [data-reserve] .dock-plate, [data-reserve] .dock-controls
+  src/components/dock/styles/dock.css:364  .glass-dock.fixed
+  src/components/dock/styles/index.css:253  :root[data-glass-scheme-flip]
+        :where(
+            .glass-dock,
+            .dock-layer-tab,
+            .dock-icon-button,
+         
+  src/components/dock/styles/index.css:274  .glass-dock [data-ring-yield]:focus-visible
+  src/components/dock/styles/index.css:282  .dock-icon-button:disabled, .dock-tab-button:disabled, .dock-icon-button[aria-disabled="true"], .dock-tab-button[aria-disabled="true"], .doc
+  src/components/dock/styles/layer-group.css:47  .glass-dock.vertical .dock-separator, .dock-layer-group.vertical .dock-separator, .dock-separator[data-orientation="vertical"]
+  src/components/dock/styles/layer-group.css:56  .dock-spacer
+  src/components/dock/styles/layer-group.css:72  .dock-layer-group.vertical
+  src/components/dock/styles/layer-group.css:118  .dock-layer-group.vertical .dock-layer-switcher
+  src/components/dock/styles/layer-group.css:259  .dock-layer-group.vertical .dock-layer-switcher .dock-layer-tab-indicator
+  src/components/dock/styles/layers.css:58  .glass-dock[data-fading]
+  src/components/dock/styles/layers.css:94  .glass-dock .dock-layer.is-leaving.is-press-keepalive
+  src/components/dock/styles/layers.css:100  .glass-dock .dock-layer.is-leaving.is-press-keepalive [inert]
+  src/components/dock/styles/layers.css:106  .glass-dock
+        .dock-layer.is-leaving.is-press-keepalive
+        [data-dock-press-origin]
+  src/components/dock/styles/morph.css:143  .glass-dock.collapsed:not(.vertical):not(.shape-pill)[data-persistent][data-summary][data-summary="filled"]
+  src/components/dock/styles/morph.css:248  .glass-dock.collapsed:not(.vertical)[data-summary][data-summary="empty"]
+        .dock-persistent-start
+        ~ .dock-persistent-end
+  src/components/dock/styles/morph.css:277  .glass-dock.collapsed[data-summary][data-summary="empty"] .dock-persistent > .scroll-progress-rim
+  src/components/dock/styles/morph.css:316  .glass-dock[data-held] .dock-plate
+  src/components/dock/styles/run.css:467  .glass-dock.expanded:not(.vertical) :where(.dock-layers) > .dock-run[data-run-whole][data-run-window="even"] > :not(.dock-run-mark)
+  src/components/dock/styles/run.css:715  .glass-dock.shape-card
+  src/components/dock/styles/run.css:852  .glass-dock.vertical:not([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run.is-active
+  src/components/dock/styles/run.css:870  .glass-dock.vertical:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active
+  src/components/dock/styles/shell.css:17  .glass-dock :is(input, textarea, [contenteditable])
+  src/components/dock/styles/shell.css:341  .glass-dock.vertical.shape-rounded
+  src/components/dock/styles/shell.css:353  .glass-dock.vertical.shape-card
+  src/components/dock/styles/shell.css:359  .glass-dock.vertical.shape-card.collapsed
+  src/components/dock/styles/shell.css:381  .glass-dock:not(.vertical).shape-card
+  src/components/dock/styles/shell.css:385  .glass-dock:not(.vertical).shape-card.collapsed
+  src/components/dock/styles/shell.css:401  .glass-dock:not(.vertical).shape-card
+code lines run by neither (the candidates; each is read for its asker before it goes):
+  DockCrossfade.vue:92  props.reserve === "inline" ? "min-inline-size" : "min-block-size",
+  DockCrossfade.vue:130-132  function writeT(id: string | null, t: number): void {
+  DockCrossfade.vue:134-136  function clearT(id: string | null): void {
+  DockCrossfade.vue:138-140  function clamp01(v: number): number {
+  DockCrossfade.vue:162-164  if (!reduced) return;
+  DockCrossfade.vue:197  measurePeak();
+  DockCrossfade.vue:199-200  const enterHost = faceEl(next);
+  DockCrossfade.vue:204-209  if (!enterHost || !leaveHost) {
+  DockCrossfade.vue:213-217  const stale = leavingId.value;
+  DockCrossfade.vue:221  leavingId.value = prev;
+  DockCrossfade.vue:226-227  writeT(next, enterStart);
+  DockCrossfade.vue:229  void transferFocusOnDissolve(prev, next);
+  DockCrossfade.vue:236-242  clearT(next);
+  DockCrossfade.vue:248-250  settle();
+  DockCrossfade.vue:252-253  const inheritedVelocityScale =
+  DockCrossfade.vue:262-267  writeT(
+  DockLayer.vue:45-55  (next, prev) => {
+  GlassDock.vue:151  return value.trim().endsWith("ms") ? n / 1000 : n;
+  GlassDock.vue:185-186  continue;
+  GlassDock.vue:194-196  if (!filled(parent)) continue;
+  GlassDock.vue:202-203  if (found.has(up)) return false;
+  GlassDock.vue:210-217  function entersByTransition(style: CSSStyleDeclaration): boolean {
+  GlassDock.vue:220-223  function entersByAnimation(run: Animation): boolean {
+  GlassDock.vue:237-239  for (const child of el.children) fade(child);
+  GlassDock.vue:518  return null;
+  GlassDock.vue:676  if (held) grasping.value = true;
+  GlassDock.vue:678-680  function onGraspReleaseEnd(event: TransitionEvent): void {
+  composables/useDockBody.ts:377  : f,
+  composables/useDockBody.ts:389-391  next.push({ el: f.el, from: op, role: f.role, placed: f.placed });
+  composables/useDockBody.ts:393  else clearFace(f);
+  composables/useDockBody.ts:542  }
+  composables/useDockBody.ts:549  }
+  composables/useDockBody.ts:559  }
+  composables/useDockBody.ts:648  }
+  composables/useDockBody.ts:652  else plan.run.style.removeProperty("--_dock-run-window");
+  composables/useDockBody.ts:654  }
+  composables/useDockBody.ts:860  }
+  composables/useDockBody.ts:893  }
+  composables/useDockBody.ts:908  }
+  composables/useDockBody.ts:929  }
+  composables/useDockBody.ts:1053-1063  const ease = scrollEase;
+  composables/useDockBody.ts:1066-1080  dip.ms += dt * 1000;
+  composables/useDockBody.ts:1151  ? { ...P, t: P.b - bud }
+  composables/useDockBody.ts:1157  ? [[R, R, s, s], [s, s, R, R]]
+  composables/useDockBody.ts:1309-1310  el.style.marginBlockEnd = `${mb}px`;
+  composables/useDockBody.ts:1314  }
+  composables/useDockBody.ts:1342-1344  for (const s of dip.seats.keys()) s.style.removeProperty("opacity");
+  composables/useDockBody.ts:1363  }
+  composables/useDockBody.ts:1408-1422  function onWindowResize(): void {
+  composables/useDockBody.ts:1426-1429  stale = false;
+  composables/useDockBody.ts:1509  }
+  composables/useDockBody.ts:1518  }
+  composables/useDockBody.ts:1523  }
+  composables/useDockBody.ts:1525  }
+  composables/useDockBody.ts:1539-1541  land?.();
+  composables/useDockBody.ts:1551  scrollQ.v = 0;
+  composables/useDockBody.ts:1553-1566  const clock = postureTravel ? null : readExitClock("dock", true, 1, r);
+  composables/useDockBody.ts:1568-1573  writeScroll(r, to);
+  composables/useDockClickIntegrity.ts:250  : Date.now();
+  composables/useDockHold.ts:87-92  export function useDockHold(
+  composables/useDockHold.ts:105-106  const token = useHoldToken(() => dock, "grasp");
+  composables/useDockHold.ts:108-111  function acquire(): void {
+  composables/useDockHold.ts:113  const release = token.release;
+  composables/useDockHold.ts:117-121  let owner: number | null = null;
+  composables/useDockHold.ts:127-137  function onWindowRelease(event: Event): void {
+  composables/useDockHold.ts:143-147  function onWindowMenu(event: Event): void {
+  composables/useDockHold.ts:149  function onPress(event: Event): void {
+  composables/useDockHold.ts:152-156  if (((event as Partial<PointerEvent>).button ?? 0) !== 0) return;
+  composables/useDockHold.ts:159-167  window.removeEventListener("pointerup", onWindowRelease);
+  composables/useDockHold.ts:169  let host: HTMLElement | null = null;
+  composables/useDockHold.ts:171-173  onMounted(() => {
+  composables/useDockHold.ts:176-178  host.addEventListener("pointerdown", onPress);
+  composables/useDockHold.ts:180  onBeforeUnmount(() => {
+  composables/useDockHold.ts:184-186  if (host) {
+  composables/useDockHold.ts:188-192  if (typeof window !== "undefined") {
+  composables/useDockHold.ts:194-195  release();
+  composables/useDockHold.ts:197-198  return { isHeld: held };
+  composables/useDockRun.ts:247-250  function writeScroll(run: HTMLElement, value: number): void {
+  composables/useDockRun.ts:314-320  const pitch = pitchOf(run);
+  composables/useDockRun.ts:325-329  function pitchOf(run: HTMLElement): number {
+  composables/useDockRun.ts:421  else writeScroll(run, to);
+  composables/useDockRun.ts:462-465  else {
+  composables/useDockRun.ts:490-503  function nearestSeat(run: HTMLElement): HTMLElement | null {
+  composables/useDockRun.ts:505-512  function settle(): void {
+  composables/useDockRun.ts:514-518  function settleSoon(): void {
+  composables/useDockRun.ts:523-527  const seat = focusSeat;
+  composables/useDockRun.ts:614-619  if (!glides) {
+  composables/useDockRun.ts:694-696  stopGlide(false);
+  composables/useDockRun.ts:710  }
+  composables/useDockRun.ts:715-717  settling = false;
+  composables/useDockRun.ts:812-814  row.removeAttribute("role");
+  composables/useDockRun.ts:901-905  else {
+  composables/useDockRun.ts:962  seatAt(run, seenPos);
+  composables/useDockRun.ts:992-994  stopGlide(false);
+  composables/useDockRunMark.ts:120-122  left += parent.clientLeft;
+  composables/useDockRunMark.ts:144  ? (px(style.borderTopLeftRadius) / 100) * rect.width
+  composables/useDockRunMark.ts:149  ? run.clientWidth - (rect.left + rect.width) + right
+  composables/useDockState.ts:458-460  foldOnPressEnd = false;
+  composables/useDockState.ts:489-491  fireLongPress();
+  composables/useDockState.ts:604-605  onStateChange(state.value, prevState);
+  composables/useDockState.ts:743-745  setState("pinned");
+  composables/useDockState.ts:822-824  const owed = leaveOwed;
+  composables/useDockState.ts:899-901  expandOnPressEnd ??= "hover";
+  composables/useDockState.ts:934  return;
