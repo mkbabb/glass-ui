@@ -136,7 +136,7 @@ describe("the expanded view", () => {
         let open = false;
         Object.assign(body, { showPopover: () => void (open = true), hidePopover: () => void (open = false) });
         const matches = body.matches.bind(body);
-        body.matches = (selector: string) => (selector === ":popover-open" ? open : matches(selector));
+        body.matches = ((selector: string) => (selector === ":popover-open" ? open : matches(selector))) as typeof body.matches;
         const frames = vi.spyOn(window, "requestAnimationFrame");
         const settle = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
         root.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
@@ -161,7 +161,7 @@ describe("the expanded view", () => {
         expect(root.hasAttribute("data-hover")).toBe(true);
         expect(open).toBe(true);
         frames.mockRestore();
-        if (!listed) delete page.getAnimations;
+        if (!listed) delete (page as { getAnimations?: () => Animation[] }).getAnimations;
         wrapper.unmount();
     });
 
