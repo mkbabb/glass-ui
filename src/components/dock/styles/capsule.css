@@ -79,12 +79,6 @@
     .glass-dock[data-capsule] {
         --_dock-capsule-lead: var(--dock-cap-rest);
     }
-    .glass-dock[data-capsule].shape-card {
-        --_dock-capsule-lead: calc(
-            var(--radius-pill) + (var(--dock-card-radius) - var(--radius-pill)) *
-                var(--dock-expand-t, 1)
-        );
-    }
 
     /* The seam's two edges: the plate's edge ink as dock.css composes it on the plate,
        its alpha taken by the seam factor. Declared on each plate, where that ink is. */

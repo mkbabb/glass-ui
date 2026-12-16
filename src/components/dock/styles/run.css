@@ -725,11 +725,11 @@
     }
 
     /* W-I.8 RU-213: a face that lays its content in one line is one row, and a pill rests as
-       a capsule of its measured cross (`--dock-plate-cross-px`, the carrier's reading); a face
-       of more than one line (`data-dock-lines`, read by the carrier on the frame a face
-       changes) keeps the one-row corner above. */
+       a capsule of its measured cross (`--dock-plate-cross-px`, the carrier's reading), bounded
+       by `--radius-dock` as the one-row corner above is; a face of more than one line
+       (`data-dock-lines`, read by the carrier on the frame a face changes) keeps that corner. */
     .glass-dock.shape-pill:not([data-dock-lines]) {
-        --dock-cap-rest: calc(var(--dock-plate-cross-px, var(--dock-cross)) / 2);
+        --dock-cap-rest: min(var(--radius-dock), calc(var(--dock-plate-cross-px, var(--dock-cross)) / 2));
     }
 
     /* A vertical dock's cross extent is its width: a control and the inline padding

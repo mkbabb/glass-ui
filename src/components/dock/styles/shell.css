@@ -342,22 +342,9 @@
         border-radius: var(--radius-card);
     }
 
-    /* The VERTICAL big-dock CARD radius MORPHS on the
-       SAME `--dock-expand-t` scalar the horizontal `.shape-card` rides (the radius
-       arm of the vertical chrome un-gate; it lives in shell.css beside the horizontal
-       arm, not morph.css). `--radius-pill` at expand-t 0 (collapsed), the finite
-       `--dock-card-radius` at expand-t 1 (expanded) — the radius follows the box-size
-       block morph, no discrete snap. The static `.shape-pill`/`.shape-rounded` rest
-       radii above are the rest endpoints for those shapes; this is the card shape's
-       interpolated radius (mirroring the horizontal `:not(.vertical).shape-card`). */
+    /* The VERTICAL big-dock CARD radius: the finite `--dock-card-radius`, folded and open. */
     .glass-dock.vertical.shape-card {
         border-radius: var(--dock-card-radius);
-    }
-
-    /* W-I.8 R-1 (RU-9): the card's two rests on the posture class; the carrier lerps
-       between them on e and writes the plate. */
-    .glass-dock.vertical.shape-card.collapsed {
-        border-radius: var(--radius-pill);
     }
 
     /* Horizontal-root shape rules. The `shape-*` class once bound ONLY under
@@ -370,20 +357,10 @@
         border-radius: var(--radius-card);
     }
 
-    /* The big-dock CARD shell — a FINITE concentric radius above 2xl, below pill.
-       It does NOT collapse to a stadium. Collapsed it returns to a pill (the morph
-       target); the pill↔card radius now MORPHS on the SAME `--dock-expand-t` scalar
-       the box + chrome ride (ONE clock, no discrete snap) — `--radius-pill` at
-       expand-t 0 (collapsed), `--dock-card-radius` at expand-t 1 (expanded). The
-       prior two discrete `.shape-card` / `.shape-card.collapsed` rules + their
-       reliance on the deleted `border-radius var(--dock-motion-resize)` transition
-       are RETIRED for this single interpolation. */
+    /* The big-dock CARD shell — a FINITE concentric radius above 2xl, below pill. It
+       rests at that corner folded and open (the owner's order of 2026-12-15). */
     .glass-dock:not(.vertical).shape-card {
         border-radius: var(--dock-card-radius);
-    }
-
-    .glass-dock:not(.vertical).shape-card.collapsed {
-        border-radius: var(--radius-pill);
     }
 
     /* The big-dock IS the one squircle surface (the rounded-vs-squircle

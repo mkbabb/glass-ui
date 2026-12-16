@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
     computed,
+    useAttrs,
     type ButtonHTMLAttributes,
     type CSSProperties,
     type HTMLAttributes,
@@ -112,7 +113,10 @@ const stateAttrs = computed(() => ({
     ...(props.disabled ? { "aria-disabled": "true" } : {}),
 }));
 
-const hostAttrs = computed(() => ({ type: props.type }));
+// `type` is a <button>-only attribute: a seat whose host tag comes through its attributes
+// (`as="a"` with an `href`) keeps its anchor and takes none.
+const attrs = useAttrs();
+const hostAttrs = computed(() => (attrs.as === undefined || attrs.as === "button" ? { type: props.type } : {}));
 
 // The ONE interruptible spring-press (the icon shape). `useLiquidPress` composes
 // its private spring driver reaches kf `SpringProgress`, so a rapid re-press

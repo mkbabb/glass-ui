@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+- **A dock rests on a finite corner by default.** `GlassDock`'s `shape` defaults to
+  `rounded`, which rests at `--radius-card`; a dock that wants the stadium asks for
+  `shape="pill"`. `rounded` and `card` now rest folded at the corner they rest at open:
+  the folded circle and the two-cell bar corner are gone, and a card no longer returns to
+  a pill as it folds. A one-row pill's capsule is bounded by `--radius-dock` again, as its
+  taller rows are.
+- **A static dock's folded edge, with one knob set.** A static dock
+  (`backdropMode="static"`) that sets `--dock-plate-expanded-border` alone draws its
+  folded end in the dock's own hairline, `--glass-border-dock`, as its open end rests
+  without the knob. A live dock's folded end stays `--glass-border-floating`.
+- **A press inside a dock under reduced motion** darkens the seat by 6 % (was 8 %), the
+  weakest step that still stands apart from the hover. A finger's press on a dock tab
+  fills the tab's whole box, as a mouse's does.
+- **A dock seat passed `as="a"`** keeps its anchor host and takes no `type`; a seat with
+  no `as` stays a `button` with `type="button"`.
+
 ## 11.3.0 — 2026-12-09
 
 A minor on 11.2.2: TextMark and the depth sheet, new props, slots, events, tokens,

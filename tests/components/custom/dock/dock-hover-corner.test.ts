@@ -8,7 +8,7 @@
 // I-3: a collapsed horizontal dock was always drawn as `--radius-circle` (50%). A dock
 // whose `#persistent` control sits beside the summary is two cells wide, so 50% drew an
 // oval lozenge over 40 px (atlas F-20). A stadium dock takes half its cross extent there,
-// a capsule; a finite shape keeps a 16 px bar corner (`--radius-pill`).
+// a capsule; a finite shape rests folded at its own corner (the owner's order of 2026-12-15).
 //
 // jsdom has no cascade, so these are source detectors on comment-stripped CSS. The
 // engine half is atlas's `PlateDock.browser.spec.ts` (computed `scale` under hover and
@@ -53,20 +53,13 @@ describe("U/B8r I-3: the two-cell collapsed dock is not drawn as a circle", () =
     const morph = decomment(read("src/components/dock/styles/morph.css"));
     const run = decomment(read("src/components/dock/styles/run.css"));
 
-    it("the circle stays for the square collapsed dock of a finite shape", () => {
-        expect(morph).toMatch(
-            // W-I.8 R-1 (RU-9), restated: the rest corner is keyed on the posture class alone;
-            // the carrier reads it after the class changes and writes the plate in travel.
-            /\.glass-dock\.collapsed:not\(\.vertical\):not\(\.shape-pill\)\s*\{\s*border-radius:\s*var\(--radius-circle\);/,
-        );
-    });
-
-    it("a finite-shape collapsed dock with a persistent control beside a summary keeps the bar corner", () => {
-        expect(morph).toMatch(
-            // W-I.8 R-1 (RU-9), restated: keyed on the posture class alone; the 16 px bar
-            // corner is 6dc977fe2's (`--radius-pill`), on 11.1.2's root attributes.
-            /\.glass-dock\.collapsed:not\(\.vertical\):not\(\.shape-pill\)\[data-persistent\]\[data-summary\]\[data-summary="filled"\]\s*\{\s*border-radius:\s*var\(--radius-pill\);/,
-        );
+    it("a finite shape rests folded at its own corner: no circle and no bar corner override it", () => {
+        // The owner's order of 2026-12-15 (ORCH-LINES-11 item 8, VEHICLES §1.2): `rounded` and
+        // `card` rest folded at the corner they rest at open, so neither the circle nor the
+        // two-cell bar corner is drawn over them, and the card's shell keeps one corner.
+        expect(morph).not.toMatch(/\.glass-dock\.collapsed:not\(\.vertical\):not\(\.shape-pill\)/);
+        const shell = decomment(read("src/components/dock/styles/shell.css"));
+        expect(shell).not.toMatch(/\.shape-card\.collapsed\s*\{/);
     });
 
     it("the stadium's corner is half its cross extent in every posture: a circle on one cell, a capsule on two", () => {
@@ -87,7 +80,7 @@ describe("U/B8r I-3: the two-cell collapsed dock is not drawn as a circle", () =
         // W-I.8 RU-213: one rule reads it again: a pill whose face lays its content in one
         // line rests as a capsule of its measured cross, as v11.1.0's did.
         expect(run.match(/var\(\s*--dock-plate-cross-px/g) ?? []).toHaveLength(1);
-        expect(run).toMatch(/\.glass-dock\.shape-pill:not\(\[data-dock-lines\]\)\s*\{\s*--dock-cap-rest:\s*calc\(var\(--dock-plate-cross-px, var\(--dock-cross\)\) \/ 2\);/);
+        expect(run).toMatch(/\.glass-dock\.shape-pill:not\(\[data-dock-lines\]\)\s*\{\s*--dock-cap-rest:\s*min\(var\(--radius-dock\), calc\(var\(--dock-plate-cross-px, var\(--dock-cross\)\) \/ 2\)\);/);
         // W-I.8 R-1 (RU-13), restated: mid-travel nothing is scaled, so no counter-scaled
         // corner exists; the carrier writes the plate's corner, bounded by the root's.
         expect(run).not.toMatch(/--dock-size-scale/);

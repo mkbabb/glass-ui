@@ -55,15 +55,15 @@ export interface DockProps {
     backdropMode?: BackdropMode;
     /**
      * Corner treatment.
-     *   `"pill"`    — the stadium silhouette (default).
-     *   `"rounded"` — the finite CARD-role corner (`--radius-card`): a plate
-     *                 silhouette, distinct from both the stadium and the big-dock
-     *                 shell. Bound to the role, never to a literal rung.
+     *   `"rounded"` — the finite CARD-role corner (`--radius-card`), folded and
+     *                 open (default): a plate silhouette, distinct from both the
+     *                 stadium and the big-dock shell. Bound to the role, never to a
+     *                 literal rung.
+     *   `"pill"`    — the stadium silhouette, bounded by `--radius-dock`.
      *   `"card"`    — a finite concentric big-dock shell
      *                 radius (`--dock-card-radius`, default `--radius-3xl`)
      *                 ABOVE 2xl, below pill — does NOT collapse to a stadium.
-     *                 Collapsed it returns to a pill; the pill↔card swap
-     *                 morphs on the `--dock-motion-resize` spring. The
+     *                 Folded it rests at the same corner. The
      *                 squircle policy applies `corner-shape:
      *                 var(--corner-shape-bigdock)` here under `@supports
      *                 (corner-shape: superellipse(2))` — the big-dock is the ONE
@@ -169,7 +169,7 @@ export interface DockShellProps {
  * resolution point — the one-path precept).
  */
 export function useDockShellProps(props: DockProps): DockShellProps {
-    const shape = computed(() => props.shape ?? "pill");
+    const shape = computed(() => props.shape ?? "rounded");
     /* The single layout axis. */
     const orientation = computed(() => props.orientation ?? "horizontal");
     /* `collapse: false` is the ONE force-pinned pole. */

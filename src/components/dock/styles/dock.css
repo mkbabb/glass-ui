@@ -148,7 +148,8 @@
            neither set both `--_dock-edge-by-*` below hold an unset reference, are
            invalid at computed-value time, and the edge is the lerp of the two library
            ends. With one set, the edge mixes the host's colour toward the other end's
-           library colour by t. */
+           library colour by t: the folded end is `--glass-border-floating`, a static
+           dock's its hairline (`--_dock-edge-collapsed-ink`, adaptive-legibility.css). */
         --_dock-edge-lerp: color-mix(
             in srgb,
             var(--_dock-edge-expanded-ink) calc(var(--dock-expand-t) * 100%),
@@ -157,7 +158,7 @@
         --_dock-edge-by-expanded: color-mix(
             in srgb,
             var(--dock-plate-expanded-border) calc(var(--dock-expand-t) * 100%),
-            var(--dock-plate-collapsed-border, var(--glass-border-floating))
+            var(--dock-plate-collapsed-border, var(--_dock-edge-collapsed-ink, var(--glass-border-floating)))
         );
         --_dock-edge-by-collapsed: color-mix(
             in srgb,
@@ -275,17 +276,22 @@
             color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) var(--_dock-press-step, 2%), transparent)
         );
     }
-    /* W-I.8 RU-214: under reduced motion a press keeps its size, so its colour is all that
-       shows; the dock's press layer takes the weakest of 4, 6 and 8 % that stands 1.1 off the
-       hover step on the warm and dark grounds. Until that reading, 8 % (the ruling's form
-       where none of the three reaches 1.1), with `:443` the published check. */
+    /* W-I.8 RU-214, RU-283: under reduced motion a press keeps its size, so its colour is all
+       that shows; the dock's press layer takes 6 %, the weakest of 4, 6 and 8 % that stands
+       1.1 off the hover step on the warm and dark grounds in both engines. */
     @media (prefers-reduced-motion: reduce) {
         .glass-dock {
-            --_dock-press-step: 8%;
+            --_dock-press-step: 6%;
         }
     }
     .glass-dock :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tab):active:not(:disabled):not([aria-disabled="true"]):not(.is-active, .active, [aria-current="page"], [aria-pressed="true"], [aria-expanded="true"], [data-active]) {
         background-color: var(--dock-control-hover-bg);
+    }
+    /* W-I.8 RU-283: a tab's hover writes the `background` shorthand (tab-button.css), which
+       resets its inset clip, so a mouse presses a tab over its whole box. A finger has no
+       hover: its press takes the same box, so the press is not cut to the content box. */
+    .glass-dock .dock-tab-button:active:not(:disabled):not([aria-disabled="true"]):not(.is-active, .active, [aria-current="page"], [aria-pressed="true"], [aria-expanded="true"], [data-active]) {
+        background-clip: border-box;
     }
 
     /* W-I.8 RU-227 (R70-4): inside a dock a Select's trigger and a SegmentedTabs take a seat's
