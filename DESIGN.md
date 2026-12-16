@@ -370,7 +370,7 @@ this table must agree). Five classes: **primitive** (the numeric ladder), **sema
 | `--radius-lg`   | var(--radius)   | 10 px      | Interactive alias of base     |
 | `--radius-xl`   | 12px     | 12 px             | Panel rung                    |
 | `--radius-2xl`  | 1rem     | 16 px             | Large-card rung               |
-| `--radius-3xl`  | 1.5rem   | 24 px             | Big-dock/sheet rung           |
+| `--radius-3xl`  | 1.5rem   | 24 px             | The room: Dialog, Sheet, a Card with `corner="room"`, the big dock |
 | `--radius-pill` | 1rem     | 16 px             | Pill rung: a stadium up to 32 px tall, a 16 px corner above (U/B7) |
 | `--radius-circle` | 50%    | circle            | Icons, dots, thumbs, avatars (U/B7) |
 | `--radius-stadium` | unbounded | stadium        | Round ends at any width, a circle on a square box |

@@ -5,6 +5,7 @@ import { cn } from "../_shared/class-names";
 import { scrimZ } from "../_shared/overlay/modal-layers";
 import ModalScrim from "./ModalScrim.vue";
 import { useDialogRoot } from "../_shared/overlay/shadow-modal";
+import type { DialogScrim } from "./DialogContent.vue";
 
 /**
  * The modal scrim — DIM ONLY.
@@ -59,6 +60,9 @@ interface ModalOverlayProps {
      * layer the scrim rises with it, so it dims every plate that opened before it.
      */
     layer?: number;
+    /** The dim's weight, one of the three scrim tokens (`--overlay-scrim-subtle`,
+     *  `--overlay-scrim`, `--overlay-scrim-strong`). */
+    weight?: DialogScrim;
 }
 
 // W-I.8 RU-62: a surface's dock stamp (participation.ts) lands on the scrim element itself.
@@ -68,7 +72,14 @@ const props = withDefaults(defineProps<ModalOverlayProps>(), {
     opacity: null,
     veil: false,
     layer: 0,
+    weight: "default",
 });
+
+const SCRIM_FILL: Record<DialogScrim, string> = {
+    subtle: "bg-overlay-scrim-subtle",
+    default: "bg-overlay-scrim",
+    strong: "bg-overlay-scrim-strong",
+};
 
 const scrimStyle = computed(() =>
     props.opacity == null && props.layer === 0
@@ -98,7 +109,8 @@ const root = useDialogRoot();
             :present="root.unmountOnHide.value || present"
             :class="
                 cn(
-                    'fixed inset-0 z-overlay bg-overlay-scrim',
+                    'fixed inset-0 z-overlay',
+                    SCRIM_FILL[props.weight],
                     props.class,
                 )
             "

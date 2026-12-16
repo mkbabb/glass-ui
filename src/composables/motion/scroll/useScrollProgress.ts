@@ -1,10 +1,13 @@
-// Scroll-driven 0..1 progress for an element entering/exiting the viewport.
+// Scroll-driven 0..1 progress: an element passing through the viewport, or a scroller's
+// own scroll from its top to its end.
 import { onBeforeUnmount, onMounted, ref, unref, watch } from "vue";
 import type { MaybeRef, Ref } from "vue";
+import { createScrollReader, type ScrollReader } from "./scrollReader";
 
-interface ScrollProgressConfig {
+interface ViewportProgressConfig {
     /** Element whose vertical position maps to 0..1. */
     target: MaybeRef<HTMLElement | null>;
+    scroller?: never;
     /** Pixel offset added to the mapped start. Negative values start earlier. */
     offset?: number;
     /**
@@ -16,6 +19,21 @@ interface ScrollProgressConfig {
     /** Attach the reader only while this source is truthy. */
     enabled?: MaybeRef<boolean>;
 }
+
+interface ScrollerProgressConfig {
+    /**
+     * An element with its own scroll port. Progress is its block scroll over its
+     * scrollable extent: 0 at the top, 1 at the end, and 0 while it does not overflow.
+     */
+    scroller: MaybeRef<HTMLElement | null>;
+    target?: never;
+    offset?: never;
+    trackExit?: never;
+    /** Attach the reader only while this source is truthy. */
+    enabled?: MaybeRef<boolean>;
+}
+
+type ScrollProgressConfig = ViewportProgressConfig | ScrollerProgressConfig;
 
 /**
  * Map a target element's scroll position in the viewport to a reactive
@@ -29,10 +47,16 @@ interface ScrollProgressConfig {
  * `reactive: true`, which is how the arm survived untested in both directions).
  * A CSS-authored axis belongs in the `.scroll-progress` recipe and never calls
  * this composable at all; a caller who wants the NUMBER gets the number.
+ *
+ * With `scroller` in place of `target`, the number is that element's own scroll: its
+ * `scrollTop` over `scrollHeight − clientHeight`, read once per scroll frame and again
+ * when the scroller or a child of it changes size, or a child is added or removed
+ * (`ScrollProgressRim`'s input, say).
  */
 export function useScrollProgress(
     options: ScrollProgressConfig,
 ): Ref<number> {
+    if (options.scroller !== undefined) return scrollerProgress(options);
     const { offset = 0, trackExit = false } = options;
     const progress = ref(0);
 
@@ -115,6 +139,81 @@ export function useScrollProgress(
         },
     );
 
+    onBeforeUnmount(() => {
+        mounted = false;
+        stop();
+    });
+
+    return progress;
+}
+
+/**
+ * A scroller's own 0..1: one coalesced scroll listener on it, a size observer on it and
+ * each child, and a child-list observer that hands a child added later to the size
+ * observer (a row appended at a column's end grows the extent with no scroll).
+ */
+function scrollerProgress(options: ScrollerProgressConfig): Ref<number> {
+    const progress = ref(0);
+    let reader: ScrollReader | null = null;
+    let sizes: ResizeObserver | null = null;
+    let children: MutationObserver | null = null;
+    let mounted = false;
+
+    const isEnabled = (): boolean => unref(options.enabled ?? true);
+    const read = (r: ScrollReader): void => {
+        const extent = r.extent();
+        progress.value = extent > 0 ? Math.max(0, Math.min(1, r.position() / extent)) : 0;
+    };
+
+    function start(): void {
+        const el = unref(options.scroller);
+        if (!mounted || reader || !el || !isEnabled()) return;
+        reader = createScrollReader(el, read);
+        read(reader);
+        if (typeof ResizeObserver !== "undefined") {
+            const r = reader;
+            const observed = new ResizeObserver(() => r.schedule());
+            sizes = observed;
+            observed.observe(el);
+            for (const child of Array.from(el.children)) observed.observe(child);
+            if (typeof MutationObserver !== "undefined") {
+                children = new MutationObserver((records) => {
+                    for (const record of records) {
+                        for (const node of Array.from(record.addedNodes)) {
+                            if (node.nodeType === 1) observed.observe(node as Element);
+                        }
+                        for (const node of Array.from(record.removedNodes)) {
+                            if (node.nodeType === 1) observed.unobserve(node as Element);
+                        }
+                    }
+                    // A text node added or removed changes the extent too.
+                    r.schedule();
+                });
+                children.observe(el, { childList: true });
+            }
+        }
+    }
+
+    function stop(): void {
+        reader?.stop();
+        reader = null;
+        sizes?.disconnect();
+        sizes = null;
+        children?.disconnect();
+        children = null;
+    }
+
+    onMounted(() => {
+        mounted = true;
+        start();
+    });
+    watch(
+        () => [unref(options.scroller), isEnabled()] as const,
+        () => {
+            stop();
+            start();
+        },
+    );
     onBeforeUnmount(() => {
         mounted = false;
         stop();

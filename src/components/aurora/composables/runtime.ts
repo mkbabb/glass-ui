@@ -30,6 +30,12 @@ import type { AuroraCursorScalars } from "./frameLoop";
 import type { createAuroraGLSetup } from "./glSetup";
 import type { createAuroraWGPUSetup } from "./wgpuSetup";
 import { usePointerVelocityField } from "../../../composables/motion/pointer/usePointerVelocityField";
+import { frameStep } from "../../../composables/motion/spring/exitClock";
+import {
+    CONFIG_EASE_MS,
+    CONFIG_EASE_REDUCED_MS,
+    createConfigEase,
+} from "../../../composables/glass/configEase";
 
 export type AuroraRuntimeMode = "live" | "capture";
 
@@ -161,6 +167,41 @@ export function resolveAuroraPresentation(mode: AuroraRuntimeMode = "live") {
 
 const clampAlpha = (alpha: number): number => Math.min(1, Math.max(0, alpha));
 
+// The counts the shader's loops run to change whole, never by blending.
+const WHOLE = new Set(["noiseOctaves", "strokeLayers"]);
+// Whether two configs paint on the same shader branch, with the same stop and nucleus counts.
+const sameBranch = (a: AuroraConfig, b: AuroraConfig): boolean =>
+    a.medium === b.medium &&
+    a.warpMode === b.warpMode &&
+    a.noiseOctaves === b.noiseOctaves &&
+    a.strokeMode === b.strokeMode &&
+    a.strokeLayers === b.strokeLayers &&
+    a.flow.pattern === b.flow.pattern &&
+    a.source === b.source &&
+    a.src === b.src &&
+    a.huePath === b.huePath &&
+    a.strokeOrient === b.strokeOrient &&
+    a.palette.length === b.palette.length &&
+    a.nuclei.length === b.nuclei.length;
+// `to` held on the branch `at` paints, for the frames that fade the field down.
+const onBranch = (to: AuroraConfig, at: AuroraConfig): AuroraConfig => ({
+    ...to,
+    medium: at.medium,
+    warpMode: at.warpMode,
+    noiseOctaves: at.noiseOctaves,
+    strokeMode: at.strokeMode,
+    strokeLayers: at.strokeLayers,
+    flow: { ...to.flow, pattern: at.flow.pattern },
+    source: at.source,
+    src: at.src,
+    huePath: at.huePath,
+    strokeOrient: at.strokeOrient,
+    palette: to.palette.length === at.palette.length ? to.palette : at.palette,
+    nuclei: to.nuclei.length === at.nuclei.length ? to.nuclei : at.nuclei,
+});
+// The field's share at the bottom of that fade, where the new branch is taken.
+const PRESENCE_FLOOR = 0.02;
+
 /**
  * The concrete `createAurora` return shape. It IS an {@link AuroraInstance}
  * (structurally assignable — every member matches) but widens `pause`/`resume` to
@@ -256,7 +297,18 @@ export function createAurora(
     // GL path arms. The substrate's `setup(gl)` folds them into the live program
     // (via `setConfig`); until then the imperative setters mutate them harmlessly
     // and `setup` picks up the latest values.
+    // `config` is the last config set; `drawn` is the one the frames paint, which reaches it
+    // on an ease. Numbers ease. A change of branch (a medium, a mode, a count) fades the
+    // field down to its ground, which crossfades to the new config's own, takes the new
+    // branch there and fades back up. Until the first frame, and in a capture, `drawn` is
+    // the config set.
     let config: AuroraConfig = initial;
+    const ease = createConfigEase<AuroraConfig>(WHOLE);
+    let drawn = ease.snap(initial);
+    let presence = 1;
+    let easing = false;
+    let framed = false;
+    let lastStepMs = 0;
     let scrollProgress = 0;
     // The substrate owns and live-monitors reduced motion. Aurora reads its live
     // getter so runtime preference changes freeze or wake the surface immediately.
@@ -293,6 +345,36 @@ export function createAurora(
     // a context-loss/restore window) it is null and `update()` only stashes
     // `config` for the next `setup` to upload.
     let setConfig: ((cfg: AuroraConfig) => void) | null = null;
+
+    // One frame of the ease, run before the frame draws. The fade runs on half the
+    // ease's clock, so the field is back before its numbers settle.
+    function advanceConfig(): void {
+        if (!easing) return;
+        const now = performance.now();
+        const easeMs = canvasHandle.reducedMotion ? CONFIG_EASE_REDUCED_MS : CONFIG_EASE_MS;
+        const k = 1 - Math.exp(-frameStep(now, lastStepMs) / (easeMs / 2));
+        lastStepMs = now;
+        const swap = !sameBranch(config, drawn);
+        const down = swap && presence > PRESENCE_FLOOR;
+        drawn = ease.step(down ? onBranch(config, drawn) : config, now, easeMs);
+        // The frame that takes the new branch draws it at the bottom; the next ones rise.
+        if (down) presence *= 1 - k;
+        else if (!swap) presence += (1 - presence) * k;
+        if (presence > 0.999) presence = 1;
+        syncPresentationAlpha(drawn.alpha * presence);
+        setConfig?.(drawn);
+        easing = swap || presence < 1 || !ease.settled;
+    }
+    // Both engines' frame hooks, with the ease run before each frame.
+    const eased = <F extends { frame: (timeSec: number) => void }>(hooks: F) => ({
+        ...hooks,
+        frame: (timeSec: number) => {
+            framed = true;
+            advanceConfig();
+            hooks.frame(timeSec);
+        },
+        settling: () => easing,
+    });
 
     // the `source:"image"` decode/upload coordination leaf (`wake`
     // is deferred over `canvasHandle` below, only fired post-construction).
@@ -389,11 +471,11 @@ export function createAurora(
                 canvas,
                 opaquePresentation: presentation.opaque,
                 getCursorScalars,
-                getConfig: () => config,
+                getConfig: () => drawn,
                 getReducedMotion: () => canvasHandle.reducedMotion,
                 getRenderTime: (elapsedSec) =>
                     resolveAuroraRenderTime(
-                        config,
+                        drawn,
                         elapsedSec,
                         scrollProgress,
                         canvasHandle.reducedMotion,
@@ -405,16 +487,16 @@ export function createAurora(
                 getDecodedImage: () => imageCoord.getDecodedImage(),
                 registerImageUploader: (fn) => imageCoord.setImageUploader(fn),
             });
-            return wgpuSetup(device, context, format);
+            return eased(wgpuSetup(device, context, format));
         },
         setupGL: (gl) => {
             glSetup ??= loaded(glModule, "WebGL 2").createAuroraGLSetup({
                 opaquePresentation: presentation.opaque,
-                getConfig: () => config,
+                getConfig: () => drawn,
                 getReducedMotion: () => canvasHandle.reducedMotion,
                 getRenderTime: (elapsedSec) =>
                     resolveAuroraRenderTime(
-                        config,
+                        drawn,
                         elapsedSec,
                         scrollProgress,
                         canvasHandle.reducedMotion,
@@ -426,7 +508,7 @@ export function createAurora(
                     setConfig = upload;
                 },
             });
-            return glSetup(gl);
+            return eased(glSetup(gl));
         },
         onInitError: options.onInitError
             ? (error) => options.onInitError?.(error instanceof Error ? error : new Error(String(error)))
@@ -511,15 +593,22 @@ export function createAurora(
         arm: () => armRuntime(),
         armAsync: () => armRuntimeAsync(),
         update: (cfg) => {
-            // Pre-arm: stash the config so the next `setup` uploads the latest.
-            // Post-arm: upload immediately. Either way the next drawn frame is
-            // correct.
+            // Before the first frame, and in a capture, the config is drawn as set and
+            // the next `setup` uploads it. After it, the frames ease to it.
             config = cfg;
-            syncPresentationAlpha(cfg.alpha);
+            if (options.mode === "capture" || !framed) {
+                drawn = ease.snap(cfg);
+                presence = 1;
+                easing = false;
+                syncPresentationAlpha(cfg.alpha);
+                setConfig?.(drawn);
+            } else {
+                easing = true;
+                lastStepMs = performance.now();
+            }
             if (!isAuroraPointerEnabled(cfg)) {
                 pointerField.setActive(false);
             }
-            setConfig?.(cfg);
             imageCoord.ensureDecoded(cfg); //  — a `src` swap re-decodes
             // A config change may raise a drift uniform (slider drag) — re-arm a
             // parked loop so the new motion is rendered. wake() re-parks
@@ -536,6 +625,9 @@ export function createAurora(
         // early-outs on it; the field's setPointer is PRM-gated too).
         get reducedMotion() {
             return canvasHandle.reducedMotion;
+        },
+        get settling() {
+            return easing;
         },
         // Public pause/resume key on the `"manual"` reason by default. The Vue
         // wrapper passes `"off-screen"` for the intersection seam so the two

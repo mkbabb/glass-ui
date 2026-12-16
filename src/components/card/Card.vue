@@ -6,6 +6,8 @@ import Surface, { type SurfaceProps } from "../surface/Surface.vue";
 defineOptions({ inheritAttrs: false });
 
 export type CardSize = "sm" | "md";
+/** A Card's corner: the page card's 16 px, or the room's 24 px that a Dialog and a Sheet have. */
+export type CardCorner = "card" | "room";
 
 /**
  * A semantic content group. Material concerns are forwarded to Surface; the card
@@ -35,6 +37,12 @@ export interface CardProps extends SurfaceProps {
     shadow?: boolean;
     /** Presence makes the card an option: role, tabindex, aria-selected, states. */
     selected?: boolean;
+    /**
+     * `"room"` gives a card that floats over the page (a tray, a panel over a canvas) the
+     * room's corner, 24 px, as a Dialog and a Sheet have. Default `"card"`, 16 px. The
+     * corner only: the material stays `tier`'s.
+     */
+    corner?: CardCorner;
 }
 
 const props = withDefaults(defineProps<CardProps>(), {
@@ -63,6 +71,7 @@ const selectable = computed(() => props.selected !== undefined);
         :as="as"
         :data-shadow="shadow || undefined"
         :data-size="size"
+        :data-corner="corner === 'room' ? 'room' : undefined"
         :data-selected="selected ? 'true' : undefined"
         :role="selectable ? 'option' : undefined"
         :tabindex="selectable ? 0 : undefined"

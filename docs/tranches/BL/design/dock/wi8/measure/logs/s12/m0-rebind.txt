@@ -1,0 +1,6 @@
+== 2026-12-16 03:25 M0's rebind readings, on .s12-tree (git archive of d212781f8, node_modules linked)
+library: vite build (guarded --light), npm pack: mkbabb-glass-ui-11.3.0.tgz 1,198,400 B; unpacked content (tar -xOzf | wc -c) 3,325,446 B
+  v11.3.0's .bundle-ratchet 3,350,697 B: the merged tree is 25,251 B smaller (the dock's script and styles as the redesign has them, useDockSearch out)
+dev-warnings gate (tests/gates/dev-warnings.test.ts) on that dist: 2 of 2 pass (ControlsDock's warning in dist behind process.env.NODE_ENV, in a try; no import.meta.env in dist)
+boot-graph gate: with the branch's demo/main.ts (eeda4cc64's harness boot: a dynamic import of __anim/entry or main.demo) the build arm reads 0 modulepreloads and fails its floor;
+  with v11.3.0's demo/main.ts in the tree only: 14 of 14 pass; the eager graph 59 modulepreloads + 1 entry = 516,800 B, 1,344 B under 506 KiB (518,144 B), 9 under 68 preloads. The ceilings stay.

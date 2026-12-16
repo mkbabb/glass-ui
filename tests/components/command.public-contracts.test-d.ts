@@ -1,5 +1,6 @@
 import type {
     Command,
+    CommandDialogEmits,
     CommandDialogProps,
     CommandListProps,
     CommandProps,
@@ -23,6 +24,7 @@ const command = { modelValue: "open", open: true } satisfies CommandProps;
 const multipleCommand = { multiple: true } satisfies CommandProps;
 
 type CommandContracts = [
+    Assert<Equal<CommandDialogEmits["leaveFinished"], []>>,
     Assert<Equal<CommandProps["modelValue"], ComboboxValue | undefined>>,
     Assert<Has<"surface", CommandProps>>,
     Assert<Lacks<"multiple", CommandProps>>,

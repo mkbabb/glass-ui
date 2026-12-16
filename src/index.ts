@@ -121,6 +121,7 @@ export {
     CardFooter,
     CardHeader,
     CardTitle,
+    type CardCorner,
     type CardProps,
     type CardSize,
 } from "./components/card";
@@ -144,6 +145,7 @@ export {
     CommandList,
     CommandSeparator,
     CommandShortcut,
+    fuzzyMatch,
     type ComboboxEmptyProps,
     type ComboboxGroupProps,
     type ComboboxInputEmits,
@@ -185,8 +187,11 @@ export {
     type DialogDescriptionProps,
     type DialogDismiss,
     type DialogProps,
+    type DialogScrim,
     type DialogTitleProps,
 } from "./components/dialog";
+// The work-in-flight mark (no props; a host says the state in text).
+export { DotRing } from "./components/dot-ring";
 export {
     DropdownMenu,
     DropdownMenuCheckboxItem,
@@ -580,6 +585,10 @@ export type {
     Surface,
     SurfaceTier,
 } from "./components/_shared/axes";
+
+// The end-of-leave announcement every overlay makes (`leave-finished`, the Vue emit and the
+// DOM event): the surface kinds `detail.kind` names, and the event's detail. Types only.
+export type { LeaveFinishedDetail, LeaveKind } from "./components/_shared/overlay/leave-finished";
 
 // Component foundations
 export { cn } from "./components/_shared/class-names";

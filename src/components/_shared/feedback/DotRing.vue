@@ -23,10 +23,9 @@
 // so the rule is stated once, here, rather than left to a prop each caller must
 // remember to suppress.
 //
-// AN INTERNAL SHARED RECIPE, DELIBERATELY. Not exported, no seat in the public barrel:
-// both consumers are library-internal, and both already expose a `loading` slot or an
-// explicit trigger for a caller who wants their own mark. Growing the public surface
-// for an indicator nobody asked for is the overfit class #19 spent a row cutting.
+// PUBLIC, on `./dot-ring` and the root. A host shows it where its own work is in flight
+// and says the state in text itself. It leaves under `<Transition name="glass-dot-ring">`
+// either way: wrapping the row that holds it, or wrapping the ring directly.
 
 const BEAD_SEATS = [0, 1, 2, 3, 4, 5, 6] as const;
 </script>

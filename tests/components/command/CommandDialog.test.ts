@@ -1,4 +1,5 @@
 import { mount } from "@vue/test-utils";
+import { vi } from "vitest";
 import { defineComponent, nextTick, ref, type ComponentPublicInstance } from "vue";
 import { ComboboxRoot, DialogRoot } from "reka-ui";
 import {
@@ -97,6 +98,38 @@ describe("CommandDialog", () => {
         await nextTick();
         expect(wrapper.vm.picked).toEqual(["wake"]);
         wrapper.unmount();
+    });
+
+    it("says when its exit has finished, once per close", async () => {
+        const left = vi.fn();
+        const Host = defineComponent({
+            components: { CommandDialog, CommandInput, CommandItem, CommandList, DialogDescription, DialogTitle },
+            setup() {
+                return { open: ref(true), left };
+            },
+            template: `
+                <CommandDialog v-model:open="open" @leave-finished="left">
+                    <DialogTitle class="sr-only">Places</DialogTitle>
+                    <DialogDescription class="sr-only">Find a place.</DialogDescription>
+                    <CommandInput />
+                    <CommandList>
+                        <CommandItem value="wake">Wake County</CommandItem>
+                    </CommandList>
+                </CommandDialog>
+            `,
+        });
+        const wrapper = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
+        // Unmounted however it ends, so a failure here does not fail the next test.
+        try {
+            await nextTick();
+            await new Promise((resolve) => setTimeout(resolve, 250));
+            (wrapper.vm as unknown as { open: boolean }).open = false;
+            await vi.waitFor(() => expect(left).toHaveBeenCalledTimes(1), { timeout: 3000 });
+            await new Promise((resolve) => setTimeout(resolve, 100));
+            expect(left).toHaveBeenCalledTimes(1);
+        } finally {
+            wrapper.unmount();
+        }
     });
 
     /* THE UNCONTROLLED ARM — the one the component always claimed to have and the

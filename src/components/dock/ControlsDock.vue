@@ -49,12 +49,16 @@ function authored(nodes: VNode[]): number {
 /* R-12 (O-358, C2-15): a plain run does not scroll or wrap, so what fits is a number:
    six 44 px seats with the preset's gaps and padding are 312 px, inside a 360 px window
    less its corner insets. A seventh is a development warning; a page with more groups
-   them behind one seat's menu. */
-if (import.meta.env.DEV) {
-    watchEffect(() => {
-        const n = controlCount.value;
-        if (n > 6) console.warn(`[glass-ui] ControlsDock "${props.label}" holds ${n} controls; it holds six. Group the rest behind one seat's menu.`);
-    });
+   them behind one seat's menu. The site's bundler replaces `process.env.NODE_ENV`, as it
+   does for Vue's own warnings; the try keeps a page built with no replacement from throwing. */
+try {
+    if (process.env.NODE_ENV !== "production")
+        watchEffect(() => {
+            const n = controlCount.value;
+            if (n > 6) console.warn(`[glass-ui] ControlsDock "${props.label}" holds ${n} controls; it holds six. Group the rest behind one seat's menu.`);
+        });
+} catch {
+    // No replacement: no warning.
 }
 /* Called from the template, so the slot is read inside render. */
 function collapseFor(slots: Slots): DockCollapse {

@@ -4,12 +4,15 @@ import {
     DialogClose as RekaDialogClose,
     DialogContent as RekaDialogContent,
     DialogPortal as RekaDialogPortal,
+    DialogTitle as RekaDialogTitle,
     useForwardPropsEmits,
 } from "reka-ui";
 import { cn } from "../_shared/class-names";
+import { deepActive } from "../_shared/focus";
 import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
 import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import ModalOverlay from "../dialog/ModalOverlay.vue";
+import type { DialogScrim } from "../dialog/DialogContent.vue";
 import type { Motion, Surface } from "../_shared/axes";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import { surfaceClass } from "../_shared/surface/resolve";
@@ -23,8 +26,10 @@ import {
     useOverlayOutside,
 } from "../_shared/overlay";
 import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
-import { useDialogRoot, useShadowModal } from "../_shared/overlay/shadow-modal";
+import { warnTitleBeside } from "../_shared/overlay/title";
+import { useDialogRoot, useShadowModal, useTeleportTarget } from "../_shared/overlay/shadow-modal";
 import {
+    PLATE_FADE,
     scrimDetentRamp,
     scrimOpacity,
     sheetEdgeGap,
@@ -57,6 +62,13 @@ export interface SheetContentProps {
     detent?: number | null;
     motion?: Motion;
     scroll?: boolean;
+    /** How heavily the scrim dims the page behind a modal sheet. */
+    scrim?: DialogScrim;
+    /**
+     * A title for screen readers only: the surface's accessible name when it shows no
+     * `DialogTitle` of its own. Render one or the other, never both.
+     */
+    ariaLabel?: string;
 }
 
 defineOptions({ inheritAttrs: false });
@@ -67,6 +79,7 @@ const props = withDefaults(defineProps<SheetContentProps>(), {
     scroll: false,
     detents: undefined,
     detent: undefined,
+    scrim: "default",
 });
 const emits = defineEmits<
     DismissableContentEmits & { "update:detent": [value: number | null]; leaveFinished: [] }
@@ -81,6 +94,8 @@ const delegatedProps = computed(() => {
         scroll: _sl,
         detents: _dt,
         detent: _dv,
+        scrim: _sc,
+        ariaLabel: _al,
         // `forceMount` is bound explicitly onto BOTH the Portal and the Content so the
         // spring's mount-hold survives reka's logical close — never forwarded, or the
         // passthrough would clobber the hold.
@@ -159,7 +174,19 @@ const slideOpen = computed(() => !detented.value && dialogRoot.open.value);
 // sheet's engine rides (`bloom`, `detents/use.ts`), which lands dead. `panel` rebounds
 // by design, and on a surface docked to an edge the rebound carried the sheet past its
 // rest (12 to 16 px on a short sheet) and a tall sheet's top edge off the screen.
-const springMount = useSpringMount({ open: slideOpen, preset: "bloom" });
+// An element the content renders as its own child: the sheet's node for the clock's tree, the
+// focus hand-off and the title warning below.
+const contentAnchorEl = ref<HTMLElement | null>(null);
+const resolveContentEl = (): HTMLElement | null =>
+    (contentAnchorEl.value?.closest(
+        '[data-slot="sheet-content"]',
+    ) as HTMLElement | null) ?? null;
+// The sheet, or before it renders the layer it is drawn in: the tree its clock is read in. A
+// sheet opened by its `open` with no trigger, or mounted open (read during this setup), reads
+// it there from its first open.
+const teleportTarget = useTeleportTarget();
+const drawnIn = (): Node | null => contentAnchorEl.value ?? teleportTarget();
+const springMount = useSpringMount({ open: slideOpen, preset: "bloom", within: drawnIn });
 const reducedMotion = useReducedMotion();
 
 // The rung model. Self-controlled so an unbound sheet still has one, mirrored from the
@@ -205,6 +232,7 @@ const sheetDetents = useSheetSlide(
             };
         },
         scrim: scrimDetentRamp,
+        within: drawnIn,
     },
 );
 
@@ -238,7 +266,8 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     // The slide rides the `translate` LONGHAND: the position drives a
     // side-keyed off-edge offset. The offset is the box and its gap to the edge it leaves
     // by (`edgeGap`), so a sheet a site sets in from its edge is wholly past it at 1.
-    // `animation/transition: none` make the inline values the sole source. `transform`
+    // `animation: none` and a transition of the plate's weight legs alone (`PLATE_FADE`)
+    // make the inline values the sole source of the motion. `transform`
     // carries the entry shear on the same scalar (0 unless `--sheet-enter-skew` is
     // set); a reduced register (the OS setting or `motion="reduced"`) draws none.
     // Held at its rest: a sheet docks to an edge and never travels past it, whatever room
@@ -249,7 +278,7 @@ const springStyle = computed<CSSProperties | undefined>(() => {
         opacity,
         transform: motionAxis.resolved.value === "full" ? sheetEntryShear(props.side, p) : "none",
         animation: "none",
-        transition: "none",
+        transition: PLATE_FADE,
     };
 });
 
@@ -359,17 +388,20 @@ function onGripKeydown(event: KeyboardEvent) {
 // at the LOGICAL close, after the render that closes the sheet: until then reka's focus
 // trap still holds it and pulls a focus moved out straight back in. By then focus is
 // still in the sheet, or on `<body>` if the inert sheet has already dropped it.
-const contentAnchorEl = ref<HTMLElement | null>(null);
-const resolveContentEl = (): HTMLElement | null =>
-    (contentAnchorEl.value?.closest(
-        '[data-slot="sheet-content"]',
-    ) as HTMLElement | null) ?? null;
+// Render one title or the other: a site's development build names a DialogTitle drawn beside
+// `ariaLabel`, gated as DialogContent's is.
+try {
+    if (process.env.NODE_ENV !== "production")
+        warnTitleBeside("SheetContent", () => props.ariaLabel, contentAnchorEl);
+} catch {
+    // No replacement: no warning.
+}
 const shadow = useShadowModal({ modal: () => dialogRoot.modal.value, content: resolveContentEl });
 watch(
     () => dialogRoot.open.value,
     (open) => {
         if (!live.value || open !== false) return;
-        const active = document.activeElement;
+        const active = deepActive();
         if (!active || active === document.body || holdsFocus(resolveContentEl()))
             dialogRoot.triggerElement.value?.focus({ preventScroll: true });
     },
@@ -527,6 +559,7 @@ const contentStyle = computed<CSSProperties>(() => ({
              frost the middle of the page with nothing engaged inside it. -->
         <ModalOverlay
             v-bind="dock.portalAttrs.value"
+            :weight="props.scrim"
             :opacity="scrimAlpha"
             :force-mount="scrimForceMount"
             :layer="layer.index.value"
@@ -549,6 +582,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                 :class="contentClass"
                 :style="contentStyle"
                 :data-surface="props.surface"
+                :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
                 data-slot="sheet-content"
                 @close-auto-focus="onCloseAutoFocus"
                 @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event)"
@@ -566,6 +600,9 @@ const contentStyle = computed<CSSProperties>(() => ({
                 <!-- Hidden anchor — the focus-handoff watch resolves the live content root
                      via `closest`, never a Presence-transient `$el`. -->
                 <span ref="contentAnchorEl" hidden />
+                <RekaDialogTitle v-if="props.ariaLabel" class="sr-only">{{
+                    props.ariaLabel
+                }}</RekaDialogTitle>
                 <!-- THE ✕ — the fifth of the merge's five affordances, and it is the
                      SIBLING'S control, not a second one: the 44px target, the inset
                      capsule, the hover/press split and the focus ring are authored once in

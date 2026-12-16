@@ -23,6 +23,7 @@ import { frameStep } from "../../composables/motion/spring/exitClock";
 import { useOptionalDockContext } from "../dock/composables/dockContext";
 import { useDockHold } from "../dock/composables/useDockHold";
 import { resolveValueMarks } from "../_shared/field/valueDomain";
+import { deepActive } from "../_shared/focus";
 import { useHoldToken } from "../_shared/overlay";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import type { SliderProps, SliderSize, SliderVariant } from "./types";
@@ -589,7 +590,7 @@ function onKeyDownCapture(event: KeyboardEvent): void {
     const thumb = pressFocused;
     if (!thumb || KEYS_WITHOUT_RING.has(event.key)) return;
     pressFocused = null;
-    if (document.activeElement === thumb && !thumb.matches(":focus-visible")) {
+    if (deepActive() === thumb && !thumb.matches(":focus-visible")) {
         refocus(thumb, true);
     }
 }
@@ -603,7 +604,7 @@ function onKeyDownCapture(event: KeyboardEvent): void {
    `pointermove` at the press point: the offset is then the true grab, the value does
    not move, and every later move tracks the pointer 1:1 on the same frame. */
 function onPointerDown(event: PointerEvent): void {
-    quietPressFocus(document.activeElement);
+    quietPressFocus(deepActive());
     const thumb = (event.target as Element | null)?.closest?.<HTMLElement>(".slider-thumb");
     if (!thumb || !thumb.hasPointerCapture(event.pointerId)) return;
     thumb.dispatchEvent(
@@ -808,11 +809,11 @@ function thumbLabelledBy(index: number): string | undefined {
 /* The never-nameless floor's DX signal. reka's SliderThumbImpl names the thumb
    `$attrs['aria-label'] || getLabel(index, count)`, and getLabel returns UNDEFINED for
    a single-thumb slider. So a bare single-thumb <Slider> with no `aria-label` yields a
-   role="slider" thumb that is nameless to a screen reader. Warn in DEV only — no
-   runtime name is invented, because that would be a lie. */
+   role="slider" thumb that is nameless to a screen reader. Warn in a site's development
+   build only, gated as Button's warning is — no runtime name is invented, because that
+   would be a lie. */
 const attrs = useAttrs();
-onMounted(() => {
-    if (!import.meta.env.DEV) return;
+const warnNameless = () => {
     const named = attrs["aria-label"] != null || attrs["aria-labelledby"] != null;
     const values = props.modelValue ?? props.defaultValue ?? [0];
     const singleThumb = values.length <= 1;
@@ -824,7 +825,12 @@ onMounted(() => {
                 "<LabeledField>, or pass an explicit `aria-label`.",
         );
     }
-});
+};
+try {
+    if (process.env.NODE_ENV !== "production") onMounted(warnNameless);
+} catch {
+    // No replacement: no warning.
+}
 </script>
 
 <template>

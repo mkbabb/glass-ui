@@ -119,6 +119,8 @@
     --type-subheading: 1.272rem; /* 20.4px — √φ */
     --type-heading: 1.618rem; /* 25.9px — φ */
     --type-title: 2.058rem; /* 32.9px — φ^(3/2) */
+    /* A Card's title: √φ above the body, off the one fluid value (23.67px at 1440). */
+    --type-card-title: calc(var(--type-body) * 1.272);
     --type-display-1: clamp(1.618rem, 1.2rem + 1.6vw, 2.618rem); /* φ^2 */
     --type-display-2: clamp(2.058rem, 1.5rem + 2.2vw, 3.33rem); /* φ^(5/2) */
     /* A paired editorial interval. The kicker is derived from the headline's

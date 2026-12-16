@@ -87,6 +87,8 @@ export interface WebGLCanvasFrame {
     frame: (timeSec: number) => void;
     /** Demand-gate: is there live motion to render next frame? `false` → park. */
     shouldContinue: () => boolean;
+    /** A change still easing in; the loop draws until it lands (`CanvasFrameHooks`). */
+    settling?: () => boolean;
     /**
      * Upload the backing geometry to the viewport/uniforms. The leaf MEASURES + sizes
      * the backing and passes the live `BackingSize` here, so the consumer body is
@@ -182,6 +184,7 @@ export function createWebGLCanvas(
         return {
             frame: frameHooks.frame,
             shouldContinue: frameHooks.shouldContinue,
+            settling: frameHooks.settling,
             time: frameHooks.time,
             teardown: () => {
                 frameHooks?.teardown?.();

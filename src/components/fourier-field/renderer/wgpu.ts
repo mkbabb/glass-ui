@@ -69,6 +69,8 @@ export interface FourierRendererDeps {
     getHeadT: () => number;
     /** Demand-gate (the renderer's quiescence layer). */
     shouldContinue: () => boolean;
+    /** A change still easing in (`CanvasFrameHooks.settling`). */
+    settling?: () => boolean;
     /** The per-frame hook — the clock advances here, inside the substrate's own frame. */
     onFrame?: (timeSec: number) => void;
 }
@@ -81,8 +83,16 @@ export function createFourierWGPUSetup(
     context: GPUCanvasContext,
     format: GPUTextureFormat,
 ) => WebGPUCanvasFrame {
-    const { canvas, config, getSpectrum, getPalette, getHeadT, shouldContinue, onFrame } =
-        deps;
+    const {
+        canvas,
+        config,
+        getSpectrum,
+        getPalette,
+        getHeadT,
+        shouldContinue,
+        settling,
+        onFrame,
+    } = deps;
 
     return function setupWGPU(device, context, format) {
         const computeModule = device.createShaderModule({
@@ -351,6 +361,7 @@ export function createFourierWGPUSetup(
         return {
             frame,
             shouldContinue,
+            settling,
             resize,
             teardown: () => {
                 releaseSpectrumBuffers();

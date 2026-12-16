@@ -17,6 +17,10 @@ export interface SearchResult<T extends SearchableItem = SearchableItem> {
     score: number;
     /** Character positions in `item.label` that matched the query. */
     matchIndices: number[];
+    /** Character positions in `item.text` that matched the query. */
+    textIndices: number[];
+    /** Character positions in `item.type` that matched the query. */
+    typeIndices: number[];
 }
 
 /** Reactive state returned by `useFuzzySearch`. */

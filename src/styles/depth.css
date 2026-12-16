@@ -1,0 +1,175 @@
+/*
+ * depth.css — text behind and in front of a figure, and one layer that trails the page.
+ *
+ * A scene (`.depth`) is one stacking context holding three rungs: a run of text marked
+ * `behind`, one `figure`, a run marked `front`. Each run exists once, in reading order.
+ * One element per scene may trail the page under scroll: the figure (`data-depth-lag`)
+ * or the picture inside its window (`data-depth-lag="within"`). The words never move.
+ *
+ * A scene names one of three ruled placements (`data-depth-scene`) and writes no
+ * geometry: a title with the figure at the end of its lines, a figure with its caption
+ * on its lower edge, a stage with its name behind the instrument and its value on it.
+ * Each is sized in the scene's own width, and its cover is read from 360 to 1920.
+ *
+ * Scroll is the only driver (a view timeline on `translate`); there is no clock and no
+ * script. Under reduced motion, and on an engine without view timelines, the animation
+ * never binds and every layer rests where the composition was drawn: the cover stays,
+ * the travel stops.
+ */
+
+:root {
+    /* The travel's share of half the viewport. A scene may lower it. It is the route
+       push's ratio, an eighth, read from the one place that number is written. */
+    --depth-lag: var(--route-parallax);
+}
+
+@layer components {
+    .depth {
+        /* Each way. The house travel (the ratio over half the block viewport), held
+           to half the scene's own width so a narrow scene stays one picture. Declared
+           on the scene, not the root: an unregistered property resolves its var() where
+           it is declared, so a root declaration would never see a scene's lower lag. */
+        --depth-travel: calc(var(--depth-lag) * min(50lvb, 50cqi));
+        display: grid;
+        isolation: isolate;
+        container-type: inline-size;
+        view-timeline: --depth block;
+    }
+
+    /* A figure that trails whole keeps its travel's room inside its scene, above and
+       below, so it never leaves the scene's box and its rate never changes on screen.
+       The viewport term alone: it is never less than the travel. */
+    .depth:has(> [data-depth-lag]:not([data-depth-lag="within"])) {
+        padding-block: calc(var(--depth-lag) * 50lvb);
+    }
+
+    /* One cell. Each layer places itself in it (place-self, margin). */
+    :where(.depth) > * {
+        grid-area: 1 / 1;
+        min-inline-size: 0;
+    }
+
+    /* Every rule below that reads `data-depth` is scoped to a scene, so the attribute
+       means nothing outside one: a page's own `data-depth` (a tree's level) keeps its
+       box. The scope is `:where(.depth)`, so it adds no specificity. */
+
+    /* A run inside a heading is not a grid item, so it is positioned to take a
+       z-index. Zero specificity: a figure that positions itself keeps its own. */
+    :where(.depth [data-depth]) {
+        position: relative;
+    }
+
+    :where(.depth) [data-depth="behind"] {
+        z-index: var(--z-background);
+    }
+    :where(.depth) [data-depth="figure"] {
+        z-index: var(--z-content);
+    }
+    :where(.depth) [data-depth="front"] {
+        z-index: calc(var(--z-content) + 1);
+    }
+
+    /* The window of a picture that trails. */
+    :where(.depth) [data-depth="figure"]:has(> [data-depth-lag="within"]) {
+        overflow: clip;
+    }
+    :where(.depth) [data-depth-lag="within"] {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+    }
+
+    /* ── Placement 1: a title, the figure at the end of its lines ───────────────
+       One run a line, set to the end edge. The figure's centre sits on that edge,
+       below the first line's baseline: it takes the foot of the last letter above and
+       the last letters of the line below stand on its body. */
+    .depth[data-depth-scene="title"] {
+        /* A figure that crosses letters travels half as far: a letter is small. */
+        --depth-travel: calc(var(--depth-lag) * min(50lvb, 25cqi));
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+    }
+    :where(.depth[data-depth-scene="title"]) > :where(h1, h2, h3) {
+        grid-column: 2;
+        margin: 0;
+        font-size: 17cqi;
+        /* One em from baseline to baseline: a descender above (the "q" of "Liquid") and
+           an ascender below (the "l" of "glass") take about 0.95em together in a sans,
+           so a tighter leading lets the two lines touch. */
+        line-height: 1;
+    }
+    /* Each run is a line, as wide as its word and no wider: the box a run takes
+       from the pointer is its own. */
+    :where(.depth[data-depth-scene="title"]) > :where(h1, h2, h3) > [data-depth] {
+        display: block;
+        inline-size: fit-content;
+        margin-inline-start: auto;
+        white-space: nowrap;
+    }
+    :where(.depth[data-depth-scene="title"]) > [data-depth="figure"] {
+        grid-column: 3;
+        justify-self: start;
+        inline-size: var(--depth-figure, 20cqi);
+        margin-inline-start: calc(-0.5 * var(--depth-figure, 20cqi) - 1cqi);
+        margin-block-start: 16.5cqi;
+    }
+
+    /* ── Placement 2: a figure, its caption on the lower edge ───────────────────
+       The caption's plate laps the frame from inside its lower edge. */
+    :where(.depth[data-depth-scene="caption"]) > [data-depth="figure"] {
+        aspect-ratio: var(--depth-aspect, 4 / 3);
+    }
+    :where(.depth[data-depth-scene="caption"]) > [data-depth="front"] {
+        place-self: end start;
+        margin: 0 0 -1.5rem 1rem;
+        max-inline-size: 70%;
+    }
+
+    /* ── Placement 3: a stage, its name behind the instrument, its value on it ── */
+    .depth[data-depth-scene="stage"] {
+        justify-items: center;
+    }
+    :where(.depth[data-depth-scene="stage"]) > [data-depth="behind"] {
+        align-self: start;
+        margin: 0;
+        font-size: 19cqi;
+        line-height: 1;
+    }
+    :where(.depth[data-depth-scene="stage"]) > [data-depth="figure"] {
+        inline-size: 78cqi;
+        margin-block-start: 11.5cqi;
+    }
+    :where(.depth[data-depth-scene="stage"]) > [data-depth="front"] {
+        align-self: center;
+        margin-block: 11.5cqi 0;
+        font-size: 14cqi;
+        line-height: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        @supports ((animation-timeline: view()) and (animation-range: cover)) {
+            .depth [data-depth-lag] {
+                animation: depth-lag linear both;
+                animation-timeline: --depth;
+                animation-range: cover;
+            }
+            /* The picture is taller than its window by the travel, each way. */
+            .depth [data-depth-lag="within"] {
+                inset-block: calc(-1 * var(--depth-travel));
+                block-size: calc(100% + 2 * var(--depth-travel));
+            }
+        }
+    }
+
+    /* A far layer moves up less than the page, so it falls behind it. */
+    @keyframes depth-lag {
+        from {
+            translate: 0 calc(-1 * var(--depth-travel));
+        }
+        to {
+            translate: 0 var(--depth-travel);
+        }
+    }
+}

@@ -44,6 +44,7 @@ afterEach(() => {
     renderer.onFrame = null;
 });
 
+const SPECTRUM = { terms: [] } as never;
 const WIDTH = 400;
 const HEIGHT = 200;
 const DT = 1 / 60;
@@ -62,9 +63,8 @@ async function enter(enterX: number, drift: number): Promise<number[]> {
     const field = scope.run(() =>
         useFourierField(shallowRef(canvas), {
             config: { ...DEFAULT_FOURIER_CONFIG, respectReducedMotion: false },
-            getSpectrum: () => {
-                throw new Error("unused");
-            },
+            // Read each frame only to notice a new figure.
+            getSpectrum: () => SPECTRUM,
             getPalette: () => [],
             interactive: () => true,
         }),

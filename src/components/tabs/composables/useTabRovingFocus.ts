@@ -1,5 +1,6 @@
 import { computed, ref, watch } from "vue";
 import type { ComputedRef, Ref } from "vue";
+import { deepActive } from "../../_shared/focus";
 import type { SelectionValue } from "../../_shared/selection";
 
 const SCROLLS = new Set(["auto", "scroll", "overlay"]);
@@ -174,8 +175,7 @@ export function useTabRovingFocus<V extends SelectionValue = string>(
             // A controlled selection update must not steal manual focus already
             // inside the strip. Outside the strip, the next Tab entry follows the
             // newly-selected (or first enabled) item.
-            const activeElement =
-                typeof document === "undefined" ? null : document.activeElement;
+            const activeElement = deepActive();
             const domIndex = buttonRefs.value.findIndex(
                 (button, index) =>
                     button === activeElement && !stripOptions.value[index]?.disabled,

@@ -1,0 +1,16 @@
+/* A Blob that is a scene's figure rests flat: its own grounded shadow would fall on
+   the words. Its box is larger than its body, so its size is named. */
+.depth-blob {
+    --depth-figure: 46cqi;
+    --blob-shadow-ambient: 0 0 0 transparent;
+    --blob-shadow-contact: 0 0 0 transparent;
+    --blob-shadow-hover: 0 0 0 transparent;
+    --blob-shadow-contact-hover: 0 0 0 transparent;
+}
+
+.depth-title {
+    font-family: var(--font-display);
+    font-weight: var(--type-weight-display);
+    letter-spacing: var(--type-tracking-display);
+    color: var(--foreground);
+}

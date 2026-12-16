@@ -21,7 +21,11 @@ import {
 import { useFourierField } from "./useFourierField";
 import type { RendererStatus } from "../../composables/glass/webgpu/rendererStatus";
 
-const emit = defineEmits<{ rendererStatus: [status: RendererStatus] }>();
+const emit = defineEmits<{
+    rendererStatus: [status: RendererStatus];
+    /** The field cannot paint (no WebGPU, or its renderer failed): its stage stays blank. */
+    unpainted: [status: RendererStatus];
+}>();
 
 /**
  * FourierField — the drawing machine.
@@ -157,6 +161,13 @@ watch(renderer.rendererStatus, (status) => emit("rendererStatus", status), {
     immediate: true,
     flush: "sync",
 });
+// A field that cannot paint says so: the host carries `data-unpainted`, so a page can show
+// a word over the blank stage, and `unpainted` is sent each time the renderer fails.
+const unpainted = computed(() => renderer.rendererStatus.value.phase === "error");
+watch(unpainted, (failed) => failed && emit("unpainted", renderer.rendererStatus.value), {
+    immediate: true,
+    flush: "sync",
+});
 watch(() => props.config, () => renderer.wake(), { deep: true });
 watch([() => props.color, () => props.getPalette, isDark], refreshPalette, {
     immediate: true,
@@ -230,6 +241,7 @@ defineExpose({
         ref="hostRef"
         class="fourier-field"
         :class="{ 'fourier-field--interactive': props.interactive }"
+        :data-unpainted="unpainted ? '' : undefined"
         :role="props.interactive ? 'slider' : undefined"
         :tabindex="props.interactive ? 0 : undefined"
         :aria-label="props.interactive ? 'Fourier reconstruction parameter' : undefined"
