@@ -83,17 +83,15 @@
         --control-surface-bg: var(--input-on-glass);
 
         /* ── THE CLOCK ──
-           Liquid weight on every channel the field can change. `--spring-press`
-           is the house press curve (a `linear()` spring, not a bezier), on its own
-           clock `--spring-press-duration`. The invalid rung re-points BOTH below.
-           [2026-11-28 · 11.1.2] ~~"settling in `--duration-control` (0.12s)"~~ — a
-           curve replayed on another clock is a different curve; the press curve's
-           clock is the time its spring takes to come within 0.1 % (0.28s).
+           Liquid weight on every channel the field can change. Each channel is an
+           effect drawn on the page's thread (its fill, edge, shadow, ring and frost),
+           so it rides the effect clock, `--duration-fast` on `--ease-standard`: 200 ms,
+           five frames at 30 fps. The invalid rung re-points BOTH below.
            This register had NO transition, NO `:hover` and NO media query at all:
            the values were dropped when the pill register was re-homed and the
            de-animation shipped as a refactor. */
-        --field-control-duration: var(--spring-press-duration);
-        --field-control-ease: var(--spring-press);
+        --field-control-duration: var(--duration-fast);
+        --field-control-ease: var(--ease-standard);
 
         display: block;
         inline-size: 100%;

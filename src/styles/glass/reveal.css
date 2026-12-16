@@ -19,7 +19,7 @@
  *   (a) SCALE (the bloom — SPATIAL) rides the register's `--enter-*-spring` + its
  *       paired `--enter-*-clock` (the dedicated per-spring clock, NOT the
  *       generic `--duration-normal` that re-timed every spring to one wall clock).
- *       The overshoot interior of the spring `linear()` gives the canonical iOS
+ *       The spring curve gives the canonical iOS
  *       arrival. `transform-origin` anchors at the popper edge (`--reka-popper-
  *       transform-origin`) so the surface blooms FROM its anchor, not center.
  *   (b) OPACITY (the fade — EFFECTS) rides `--ease-out` (NO overshoot — a fade must
@@ -53,8 +53,8 @@
         --reveal-clock: var(--enter-overlay-clock);
         /* The fade's curve on the way in, and its clock: the register row's seen settle
            (the overlay's `panel` row, 0.45 s, scaled by `--motion-tempo`). The fade and
-           the blur are beziers, so they do not read the spring's clock, which is that
-           spring curve's horizon and runs until it is within 0.1 %. */
+           the blur are beziers, so they keep a length of their own and do not read the
+           spring's clock. */
         --reveal-fade: var(--ease-out);
         --reveal-fade-clock: calc(var(--duration-slow) * var(--motion-tempo));
         /* The named exit register: 0.6 × the ENTRY of the same job (bounded to a

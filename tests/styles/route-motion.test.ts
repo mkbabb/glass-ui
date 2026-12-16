@@ -475,14 +475,14 @@ describe("the route grammar — the world outlives the foreground", () => {
         // BK #26 and no row may own a second job, so the multiple is whatever the two
         // named rows produce — recorded here, never tuned to fit. `collapse` lands inside
         // the band; `zoom` sits below it. `lateral` has no world. Each entry clock is its
-        // curve's horizon (the spring within 0.1 %), so `zoom` reads 0.72 s over 0.67 s.
+        // row's band settle, so `zoom` reads 0.57 s over 0.45 s.
         const measured = Object.fromEntries(
             ROUTE_GRAMMAR.filter((r) => r.world).map((r) => [
                 r.nav,
                 Number((worldEnd(r) / foregroundEnd(r)).toFixed(3)),
             ]),
         );
-        expect(measured).toEqual({ zoom: 1.075, collapse: 2 });
+        expect(measured).toEqual({ zoom: 1.267, collapse: 2 });
     });
 });
 

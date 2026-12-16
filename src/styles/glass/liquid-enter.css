@@ -54,14 +54,14 @@
         /* The register's beat: the `present` spring's seen settle, scaled by
            `--motion-tempo`. The 1/φ overlap stagger keys off THIS, and so do the beziers
            that ride it (the display arm, the CEL register), so "launch beat N+1 as beat
-           N hits 62%" holds on each of them. The base spring reads its own clock (below),
-           which is the curve's horizon and runs until the spring is within 0.1 %. */
+           N hits 62%" holds on each of them. The base spring reads its own clock (below):
+           a spring curve plays on its own clock, and a bezier on its own length. */
         --lq-enter-duration: calc(var(--duration-fast) * var(--motion-tempo));
     }
 
     /* ── Base register (the graceful floor, on the anchored-entrance spring) ──
-       A 2-stop squish-grow: the spring's `linear()` overshoot interior supplies the
-       calibrated iOS bounce. ONE `scale:` longhand (the squish), ONE `translate:`
+       A 2-stop squish-grow on the present spring, which lands without passing its
+       rest. ONE `scale:` longhand (the squish), ONE `translate:`
        longhand (the rise) — NO `transform:` shorthand. */
     @media (prefers-reduced-motion: no-preference) {
         .liquid-enter {
@@ -199,10 +199,8 @@
     }
 }
 
-/* The Safari < 17.2 `linear()` cubic-bezier floor was removed because both
-   targets (current Chrome + current Safari)
-   parse `linear()` spring curves, so the `--spring-*` tokens are the sole
-   timing source; the bezier degrade arm served no target engine. */
+/* The `--spring-*` tokens are single cubic-beziers, which every target engine plays on
+   its compositor, so they are the sole timing source and no degrade arm is needed. */
 
 /* ── Reduced-motion carve (the vestibular floor — WCAG 2.3.3) ──
    Under `prefers-reduced-motion: reduce` the entrance keeps the FADE and drops the

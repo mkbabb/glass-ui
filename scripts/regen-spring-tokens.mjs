@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Regenerate the `--spring-*` CSS tokens in `src/styles/tokens/scheme-spring.css` from the
-// SpringProgress solver published by `@mkbabb/keyframes.js`.
+// (response, ζ) table: each curve is the closest single `cubic-bezier()` to the row's closed
+// form over the row's own settle clock, and the clock is written beside it.
 //
 // Before this script landed (AL.W9-γ), the tokens were hand-precomputed — there
 // was no in-repo source of truth tying ζ to the snappy stop list. Now the
 // (response, dampingFraction) pairs in `springPresets.ts` are the source of truth
-// and the `linear()` strings are derived: edit the PRESETS table, re-run
+// and the curves are derived: edit the PRESETS table, re-run
 // `node scripts/regen-spring-tokens.mjs`, commit. (BC.W-SPRING-EASE eased `snappy`
 // + `bouncy` and minted the `press` row off that ONE table — the count is the
 // table's length, never hardcoded.)
@@ -21,12 +22,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 // generation and Glass composables read the same semantic rows; engine callables
 // remain direct keyframes.js imports. Node imports the pure `.ts` data directly.
 import { SPRING_PRESETS } from "../src/composables/motion/spring/springPresets.ts";
-import {
-    springArrivalSeconds,
-    springBandSettleSeconds,
-    springProjection,
-    springSettleDurationSeconds,
-} from "../src/composables/motion/spring/springProjection.ts";
+import { springBandSettleSeconds } from "../src/composables/motion/spring/springProjection.ts";
 
 // Resolved from the module's own path as a STRING (the profile-bundle.mjs idiom):
 // `fileURLToPath` on a URL OBJECT reads the ambient `URL` constructor, which is the
@@ -34,7 +30,7 @@ import {
 // module at all. The string form is runtime-invariant.
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // AY.W-CSS1 — tokens.css was carved into thin @import root + tokens/* partials;
-// BD.W-CUT then carved scheme-motion.css's §2 EASING block (the spring linear()
+// BD.W-CUT then carved scheme-motion.css's §2 EASING block (the spring
 // curves + per-spring duration clocks + goo-flow curves + bezier cores/aliases)
 // into the adjacent tokens/scheme-spring.css partial to hold the 500-line bound.
 // The §2 EASING marker block + every `--spring-*` line moved there verbatim, so
@@ -44,48 +40,199 @@ export const tokensPath = resolve(root, "src/styles/tokens/scheme-spring.css");
 /** The shared (response, ζ) table — re-exported so the sync gate keeps its import. */
 export const PRESETS = SPRING_PRESETS;
 
-export function generateBlock() {
-    const lines = PRESETS.map((preset) => {
-        // BI.W-SPRING-PARITY (FAM-18/M1) — the linear() sample horizon MUST equal
-        // the paired `--spring-<name>-duration` clock (the SAME settle seconds),
-        // or the CSS `transition` replays a curve normalized over the wrong span.
-        // [2026-11-28 · 11.1.2] ~~"the SAME 2%-settle seconds"~~ — a horizon at the
-        // row's band left the last stop up to 2.7 % short of 1 (dock 0.97317 at
-        // 97.959 %) and the curve stepped there; the horizon now runs until the
-        // spring is within `EASING_SETTLE_BAND` (0.1 %).
-        // Default `maxDuration` is `4 × response` while the duration token is the
-        // row's own settle — a several-fold mismatch that front-loads
-        // the whole trajectory into the first ~10–16% of the clock (the measured
-        // ~5× CSS-vs-JS t90 compression). Passing the settle seconds here re-times
-        // the curve so CSS_t90 == JS SpringProgress t90 (<1ms, all presets).
-        const { stops } = springProjection(preset);
-        return `    --spring-${preset.name}: ${stops};`;
-    });
-    return lines.join("\n");
+// ── The curve ───────────────────────────────────────────────────────────────────────
+// Each `--spring-<name>` is one `cubic-bezier()`, the form WebKit's compositor takes in every
+// Safari glass supports (a `linear()` reaches it only from Safari 27.3, and never in an iOS 26
+// web view). The curve is fitted to the row's closed form over the row's own settle clock
+// (`--spring-<name>-settle`, the time the job is seen to take, LAW 0b), and it:
+//   · leaves rest at no speed (y1 = 0, x1 > 0), as a spring from rest does;
+//   · never passes its target, unless the row's own first peak is visible (LAW 0: the peak
+//     is outside the row's band), and then by no more than that peak;
+//   · lands on its target exactly, so it ends with no step at any clock.
+// The fit minimises the largest distance from the closed form (Nelder-Mead from fixed starts
+// over 201 points, so the result is the same on every run), rounded to three places, and
+// reports that distance over 401.
+// A single cubic stays within a few percent of a spring only over the time the spring is
+// seen to move (1 to 4 % over the band settle); over the 0.1 % settle a sampled curve needs,
+// the same fit misses by 6 to 12 %. So the clock is the band settle, and the curve and its
+// clock come from one row.
+
+/** The row's closed form from rest toward 1, `t` seconds in (keyframes.js's kernel). */
+export function springPosition(preset, t) {
+    const omega = (2 * Math.PI) / preset.response;
+    const zeta = preset.dampingFraction;
+    if (zeta < 1) {
+        const omegaD = omega * Math.sqrt(1 - zeta * zeta);
+        const decay = Math.exp(-zeta * omega * t);
+        return 1 - decay * (Math.cos(omegaD * t) + ((zeta * omega) / omegaD) * Math.sin(omegaD * t));
+    }
+    return 1 - Math.exp(-omega * t) * (1 + omega * t);
 }
 
-// IOS27-MICRO W-1 — the header MIRROR block (SPEC-SPINE-CONDUCTOR §9 row 2).
-//
-// Every figure is DERIVED: `response`/`dampingFraction` read from the row, `settle`
-// from the numeric solver over the row's own band (the time the job is seen to take,
-// which the exit clock is a ratio of), `clock` from the curve's horizon (the `-settle`
-// token), and `overshoot` from the
-// projection PEAK — the maximum the emitted `linear()` curve actually reaches, so the
-// documented overshoot is the shipped overshoot rather than a recollection of it.
-// The register text is the row's own `comment` (the ONE string the doc-table derives
-// from). The [0%,10%] fence stated in the header is checked against these same peaks by
-// the mirror gate, not by reading the prose.
+/** The row's first peak above 1 as a share of the travel (0 at and past critical damping). */
+export function closedFormPeak(preset) {
+    const zeta = preset.dampingFraction;
+    return zeta < 1 ? Math.exp((-zeta * Math.PI) / Math.sqrt(1 - zeta * zeta)) : 0;
+}
+
+const cubic = (p1, p2, s) => 3 * (1 - s) * (1 - s) * s * p1 + 3 * (1 - s) * s * s * p2 + s * s * s;
+
+/** A `cubic-bezier(x1, y1, x2, y2)` at progress `u` (x1 and x2 in [0, 1], so x is monotone):
+ *  Newton's method on x(s) = u, with bisection where the slope is too flat to trust. */
+export function bezierAt([x1, y1, x2, y2], u) {
+    if (u <= 0) return 0;
+    if (u >= 1) return 1;
+    let s = u;
+    for (let i = 0; i < 8; i++) {
+        const miss = cubic(x1, x2, s) - u;
+        if (Math.abs(miss) < 1e-12) return cubic(y1, y2, s);
+        const slope = 3 * (1 - s) * (1 - s) * x1 + 6 * (1 - s) * s * (x2 - x1) + 3 * s * s * (1 - x2);
+        if (Math.abs(slope) < 1e-6) break;
+        s -= miss / slope;
+        if (s <= 0 || s >= 1) break;
+    }
+    let lo = 0;
+    let hi = 1;
+    s = u;
+    for (let i = 0; i < 48; i++) {
+        if (cubic(x1, x2, s) < u) lo = s;
+        else hi = s;
+        s = (lo + hi) / 2;
+    }
+    return cubic(y1, y2, s);
+}
+
+/** The highest value a curve with y1 = 0 reaches: 1 unless y2 > 1, then its one maximum. */
+export function bezierPeak([, , , y2]) {
+    if (y2 <= 1) return 1;
+    const s = (2 * y2) / (3 * y2 - 1);
+    return 3 * (1 - s) * s * s * y2 + s * s * s;
+}
+
+const FIT_GRID = Array.from({ length: 401 }, (_, i) => i / 400);
+/** The search runs on every second point; the distance it reports is read on all 401. */
+const SEARCH_GRID = FIT_GRID.filter((_, i) => i % 2 === 0);
+const FIT_STARTS = [
+    [0.2, 0.2, 1],
+    [0.15, 0.05, 1],
+    [0.25, 0.25, 0.8],
+    [0.3, 0.1, 1.1],
+    [0.1, 0.3, 1],
+];
+
+function nelderMead(cost, start, iterations) {
+    let simplex = [start, ...start.map((_, i) => start.map((v, j) => (i === j ? v + 0.06 : v)))].map(
+        (p) => ({ p, c: cost(p) }),
+    );
+    const n = start.length;
+    for (let it = 0; it < iterations; it++) {
+        simplex.sort((a, b) => a.c - b.c);
+        const centre = Array(n).fill(0);
+        for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) centre[j] += simplex[i].p[j] / n;
+        const worst = simplex[n];
+        const at = (k) => centre.map((v, j) => v + k * (worst.p[j] - v));
+        const r = at(-1);
+        const rc = cost(r);
+        if (rc < simplex[0].c) {
+            const e = at(-2);
+            const ec = cost(e);
+            simplex[n] = ec < rc ? { p: e, c: ec } : { p: r, c: rc };
+        } else if (rc < simplex[n - 1].c) {
+            simplex[n] = { p: r, c: rc };
+        } else {
+            const k = at(0.5);
+            const kc = cost(k);
+            if (kc < worst.c) simplex[n] = { p: k, c: kc };
+            else {
+                const best = simplex[0].p;
+                simplex = simplex.map((v, i) => {
+                    if (i === 0) return v;
+                    const p = v.p.map((x, j) => best[j] + 0.5 * (x - best[j]));
+                    return { p, c: cost(p) };
+                });
+            }
+        }
+    }
+    simplex.sort((a, b) => a.c - b.c);
+    return simplex[0];
+}
+
+const curves = new Map();
+
+/**
+ * The row's curve: its `cubic-bezier()` control points, the clock it plays on, its largest
+ * distance from the closed form over that clock, the highest value it reaches, the closed
+ * form's own peak, and the time the curve comes within 1 % of its end and stays there
+ * (rounded up to 10 ms), which is the row's arrival clock.
+ */
+export function springCurve(preset) {
+    const key = `${preset.response}|${preset.dampingFraction}|${preset.settleBand}`;
+    const known = curves.get(key);
+    if (known) return known;
+    const settleSeconds = springBandSettleSeconds(preset);
+    const peakShare = closedFormPeak(preset);
+    const cap = peakShare > preset.settleBand ? 1 + peakShare : 1;
+    const distanceOver = (grid) => {
+        const target = grid.map((u) => springPosition(preset, u * settleSeconds));
+        return (curve) =>
+            grid.reduce((most, u, i) => Math.max(most, Math.abs(target[i] - bezierAt(curve, u))), 0);
+    };
+    const distance = distanceOver(FIT_GRID);
+    const searchDistance = distanceOver(SEARCH_GRID);
+    const toCurve = ([x1, x2, y2]) => [
+        Math.min(1, Math.max(0.01, x1)),
+        0,
+        Math.min(1, Math.max(0, x2)),
+        cap === 1 ? Math.min(1, y2) : y2,
+    ];
+    const cost = (p) => {
+        const curve = toCurve(p);
+        const over = bezierPeak(curve) - cap;
+        return searchDistance(curve) + (over > 0 ? 10 * over : 0);
+    };
+    let best = null;
+    for (const start of FIT_STARTS) {
+        const found = nelderMead(cost, start, 900);
+        if (!best || found.c < best.c) best = found;
+    }
+    const bezier = toCurve(best.p).map((v) => Number(v.toFixed(3)));
+    // Rounding may lift a capped peak past its cap by a thousandth: lower y2 until it holds.
+    while (bezierPeak(bezier) > cap + 1e-12) bezier[3] = Number((bezier[3] - 0.001).toFixed(3));
+    let lastOut = 0;
+    for (let i = 0; i <= 1000; i++) if (Math.abs(1 - bezierAt(bezier, i / 1000)) >= 0.01) lastOut = i / 1000;
+    const curve = {
+        bezier,
+        css: `cubic-bezier(${bezier.join(", ")})`,
+        settleSeconds,
+        distanceFromClosedForm: distance(bezier),
+        peak: bezierPeak(bezier),
+        closedFormPeak: 1 + peakShare,
+        arrivalSeconds: Math.ceil(lastOut * settleSeconds * 100 - 1e-9) / 100,
+    };
+    curves.set(key, curve);
+    return curve;
+}
+
+export function generateBlock() {
+    return PRESETS.map((preset) => `    --spring-${preset.name}: ${springCurve(preset).css};`).join("\n");
+}
+
+// The header MIRROR block. Every figure is DERIVED: `response`/`dampingFraction` read from
+// the row, `settle` is the clock the curve plays on (the row's band settle), `arrival` the
+// time the curve comes within 1 % of its end, `overshoot` the most the shipped curve passes
+// its target by, and `from its closed form` the curve's largest distance from the row's
+// closed form over its clock. The register text is the row's own `comment` (the ONE string
+// the doc-table derives from).
 export function mirrorRow(preset) {
-    const { settleSeconds, peak } = springProjection(preset);
-    const overshootPercent = (peak - 1) * 100;
+    const curve = springCurve(preset);
     return {
         name: preset.name,
         response: preset.response,
         dampingFraction: preset.dampingFraction,
-        bandSettleSeconds: springBandSettleSeconds(preset),
-        arrivalSeconds: springArrivalSeconds(preset),
-        settleSeconds,
-        overshootPercent,
+        settleSeconds: curve.settleSeconds,
+        arrivalSeconds: curve.arrivalSeconds,
+        overshootPercent: (curve.peak - 1) * 100,
+        distancePercent: curve.distanceFromClosedForm * 100,
     };
 }
 
@@ -97,55 +244,28 @@ export function generateMirrorBlock() {
     return rows
         .map((row, index) => {
             const label = `${row.name}:`.padEnd(width + 1);
-            const pair = `(${row.response.toFixed(2)}s, ζ=${row.dampingFraction.toFixed(2)}, settle ${row.bandSettleSeconds.toFixed(2)}s, arrival ${row.arrivalSeconds.toFixed(2)}s, clock ${row.settleSeconds.toFixed(2)}s, overshoot +${row.overshootPercent.toFixed(1)}%)`;
+            const pair = `(${row.response.toFixed(2)}s, ζ=${row.dampingFraction.toFixed(2)}, settle ${row.settleSeconds.toFixed(2)}s, arrival ${row.arrivalSeconds.toFixed(2)}s, overshoot +${row.overshootPercent.toFixed(1)}%, from its closed form ${row.distancePercent.toFixed(1)}%)`;
             return `         ${label} ${pair} — ${PRESETS[index].comment}`;
         })
         .join("\n");
 }
 
-// BA.W-GLASS-CAL Unit 3 — the per-spring DURATION clock.
+// ── The per-spring clock ────────────────────────────────────────────────────────────
 //
-// The `--spring-<name>` `linear()` curve is NORMALIZED to 0..1 and discards the
-// spring's settle time, so every CSS consumer that pairs it with a generic
-// `--duration-*` clock (0.2/0.3/0.45s) re-times EVERY spring to the same wall
-// clock regardless of which spring — snappy (response 0.35s) and smooth (0.5s)
-// both ran 300ms, so the crisp snappy register dragged a dead sub-pixel tail
-// while the JS `SpringProgress` path (settles by physics) felt right (the R10-2
-// read). `--spring-<name>-duration` re-derives the spring's OWN settle UNDER each
-// register, GENERATED from the (response, ζ) pair alone — never a hand value.
+// A `--spring-<name>` curve is normalized to 0..1 and carries no length, so a consumer that
+// pairs it with a generic `--duration-*` clock re-times every spring to one wall clock. Each
+// row's `--spring-<name>-settle` is the clock its curve was fitted over: the row's band
+// settle, the time the step response takes to come within its own `settleBand` and stay
+// there (ticked on the solver, not the analytic envelope, which underestimates
+// near-critical damping), rounded to 10 ms. A cubic-bezier lands on 1 by itself, so the
+// clock needs no stretch past the band to hide a last step.
 //
-// The metric is the 2%-band SETTLING TIME — the moment the residual travel decays
-// below 2% of unit span and STAYS there (the sub-pixel "dead tail" horizon the spec
-// names). BI.W-SPRING-PARITY (FAM-18/M1, RV-c rider) — this is the TRUE NUMERIC
-// settle (tick the SpringProgress step response until |1−x| last exits ±2%), NOT the
-// analytic underdamped-envelope approximation `-ln(0.02)/(ζ·ωₙ)`. Two reasons the
-// numeric metric is load-bearing now:
-//   1. It is the horizon `generateBlock()` feeds `springLinearStops` as `maxDuration`,
-//      so the linear() curve and this clock share ONE span — the parity fix.
-//   2. The analytic envelope formula UNDERESTIMATES near-critical/critical ζ (gentle
-//      ζ=1.0 carries the (1+ωₙt)e^(−ωₙt) polynomial tail the pure exponential misses):
-//      analytic gentle 0.51s vs numeric 0.76s. Sampling the linear() over the short
-//      analytic span left gentle's penultimate stop at 0.895 → a visible 10.5% endpoint
-//      snap; the numeric span lands it at ~0.978 (sub-perceptual, inside the 2% band).
-// Rounded to the nearest 10ms (sub-perceptual, token-clean).
-// BI.W-TEMPO — the `-settle`/reader SPLIT (M11). The raw analytic 2%-settle is
-// emitted under the RENAMED INTERNAL token `--spring-<name>-settle`; the PUBLIC name
-// `--spring-<name>-duration` is preserved as a generated READER that co-scales it by
-// the global `--motion-tempo` axis: `duration: calc(var(--<name>-settle) *
-// var(--motion-tempo))`. So all ~30 consumer sites + the `--tab-indicator-duration` /
-// `--dock-motion-resize` aliases inherit tempo with ZERO edits (the G4 round-trip —
-// NOT a clean-break rename; the public name stays the reader, `-settle` is internal).
-// At the `--motion-tempo: 1` identity default the reader resolves `settle * 1`,
-// byte-identical to the prior flat `-duration` value (the no-op-at-rest floor).
-// [2026-11-28 · 11.1.2] ~~"The metric is the 2%-band SETTLING TIME"~~ — `-settle` is
-// the curve's horizon: the time the spring takes to come within `EASING_SETTLE_BAND`
-// (0.1 %), stretched so the curve's last sample lands inside it
-// (`springSettleDurationSeconds`). Over the band settle the curve ended up to 2.7 %
-// short of 1 and stepped there. The row's band settle still names when the job is seen
-// to end; the exit clock below is its ratio.
+// The public `--spring-<name>-duration` is a generated reader that scales `-settle` by the
+// global `--motion-tempo` axis, so every consumer inherits tempo with no edit. At the
+// identity tempo the reader resolves `settle * 1`.
 export function generateDurationBlock() {
     const settleLines = PRESETS.map(
-        (preset) => `    --spring-${preset.name}-settle: ${springSettleDurationSeconds(preset)}s;`,
+        (preset) => `    --spring-${preset.name}-settle: ${springCurve(preset).settleSeconds}s;`,
     );
     const readerLines = PRESETS.map(
         (preset) =>
@@ -154,24 +274,18 @@ export function generateDurationBlock() {
     return [...settleLines, ...readerLines].join("\n");
 }
 
-// BK #26 W-SPRING-RETUNE — the per-spring EXIT clock, generated beside the entry one.
+// The per-spring EXIT clock, generated beside the entry one.
 //
 // An exit is 0.6 × the ENTRY of the same job: the departure is the same motion read
-// backwards and hurried, so it is a RATIO of the row's own settle, never a shared
-// literal. One flat `0.15s` served every overlay before this — a second authority in
-// seconds, wrong in both directions (it dragged a press and clipped a deploy).
-// The clamp keeps the ratio perceptible at both ends of the table; `--motion-tempo`
-// scales the whole clock OUTSIDE the clamp, exactly as the `-duration` reader does,
-// so the 0.6 entry:exit ratio survives every tempo. The exit CURVE is never a spring
-// (an exit must not overshoot past gone) — that stays the bezier its register names.
-// The ratio is of the row's band settle, the time the job is seen to take; the bezier
-// exit has no spring tail to wait for. It is written over `-settle` (the curve's 0.1 %
-// horizon), with the factor 0.6 × band ÷ horizon, so a page that re-declares a row's
-// `-settle` (a reduced-motion arm that sets it to 0s) still shortens that row's exit.
-// [2026-11-28 · 11.1.2] ~~`var(--spring-<name>-settle) * 0.6`~~ — `-settle` became the
-// curve's 0.1 % horizon, which would have lengthened every exit by up to twice.
+// backwards and hurried, so it is a RATIO of the row's own band settle, never a shared
+// literal. The clamp keeps the ratio perceptible at both ends of the table; `--motion-tempo`
+// scales the whole clock OUTSIDE the clamp, exactly as the `-duration` reader does, so the
+// ratio survives every tempo. The exit CURVE is never a spring (an exit must not overshoot
+// past gone) — that stays the bezier its register names. It is written over `-settle` with
+// its factor (0.6 × band ÷ clock), so a page that re-declares a row's `-settle` (the
+// reduced-motion arm sets it to 0s) still shortens that row's exit, to the clamp's floor.
 export function exitFactor(preset) {
-    const factor = (0.6 * springBandSettleSeconds(preset)) / springSettleDurationSeconds(preset);
+    const factor = (0.6 * springBandSettleSeconds(preset)) / springCurve(preset).settleSeconds;
     return Number(factor.toFixed(4));
 }
 export function generateExitDurationBlock() {
@@ -181,15 +295,14 @@ export function generateExitDurationBlock() {
     ).join("\n");
 }
 
-// The per-spring ARRIVAL clock, generated beside the exit one. A page that gates work on
-// a motion's end (a route that mounts its content once its arrival has played) waits for
-// the time the spring comes within 1 % of its end, not for the curve's 0.1 % horizon,
-// whose last 1 % of the travel takes up to 44 % of the clock (the dock row). Like the
-// exit clock it is written over `-settle` with its ratio (arrival ÷ horizon), so a page
-// that re-declares a row's `-settle` moves it too, and `--motion-tempo` scales it.
+// The per-spring ARRIVAL clock, generated beside the exit one. A page that gates work on a
+// motion's end (a route that mounts its content once its arrival has played) waits for the
+// time the curve comes within 1 % of its end, not for the curve's whole clock. Like the exit
+// clock it is written over `-settle` with its ratio (arrival ÷ clock), so a page that
+// re-declares a row's `-settle` moves it too, and `--motion-tempo` scales it.
 export function arrivalFactor(preset) {
-    const factor = springArrivalSeconds(preset) / springSettleDurationSeconds(preset);
-    return Number(factor.toFixed(4));
+    const curve = springCurve(preset);
+    return Number((curve.arrivalSeconds / curve.settleSeconds).toFixed(4));
 }
 export function generateArrivalDurationBlock() {
     return PRESETS.map(
@@ -228,7 +341,7 @@ export function generateInteractiveSpatialBlock() {
 // kind of second authority the mirror gate exists to kill. The marker matches the
 // header as it stands, and the regen-idempotence gate keeps the two from drifting again.
 export const BLOCK_START_MARKER =
-    "    /* ═══════════════════════════════════════════════\n       EASING — Spring curves via linear()";
+    "    /* ═══════════════════════════════════════════════\n       EASING — Spring curves as cubic-bezier()";
 // The name alternation is DERIVED from the PRESETS table, never enumerated by hand: a
 // hand list is a second roster that drifts the moment a row is minted or renamed — and
 // the eight-to-six collapse renamed two rows and deleted four in one cut, which is
@@ -239,11 +352,11 @@ const NAME_ALTERNATION = PRESETS.map((preset) =>
 ).join("|");
 
 export const SPRING_LINES_RE = new RegExp(
-    `(    --spring-(?:${NAME_ALTERNATION}): linear\\([^)]+\\);\\n?)+`,
+    `(    --spring-(?:${NAME_ALTERNATION}): cubic-bezier\\([^)]+\\);\\n?)+`,
     "m",
 );
 // BA.W-GLASS-CAL Unit 3 · BI.W-TEMPO — the per-spring DURATION block. A SEPARATE
-// contiguous block (immediately after the `linear()` easing block) so SPRING_LINES_RE
+// contiguous block (immediately after the curve block) so SPRING_LINES_RE
 // keeps matching only the easing lines; this regex owns BOTH the raw `-settle` lines
 // AND the `-duration: calc(…)` reader lines (the BI.W-TEMPO split). The value clause
 // is `[^;\n]+` so it matches a flat `0.35s` (pre-split) OR a `calc(…)` reader (post-
@@ -364,7 +477,7 @@ export function main() {
     );
     for (const preset of PRESETS) {
         console.log(
-            `  --spring-${preset.name}: response=${preset.response}s, ζ=${preset.dampingFraction}, settle=${springBandSettleSeconds(preset)}s, arrival=${springArrivalSeconds(preset)}s, clock=${springSettleDurationSeconds(preset)}s (${preset.comment})`,
+            `  --spring-${preset.name}: ${springCurve(preset).css} over ${springCurve(preset).settleSeconds}s, arrival=${springCurve(preset).arrivalSeconds}s, ${(springCurve(preset).distanceFromClosedForm * 100).toFixed(2)}% from its closed form (${preset.comment})`,
         );
     }
 }

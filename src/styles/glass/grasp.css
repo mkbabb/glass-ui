@@ -174,9 +174,8 @@
        rung — under the 1.25× bound at every rung, by the arithmetic above.
 
        The clock is the EFFECTS register's own: `--ease-standard` over 0.21 s, the dock
-       spring's seen settle, scaled by `--motion-tempo`. A bezier does not read a
-       spring's clock: that clock is the spring curve's horizon, which runs until the
-       spring is within 0.1 %, and a fade on it would last twice as long. The ink lerps across the same envelope and lands on
+       spring's seen settle, scaled by `--motion-tempo`. A bezier keeps a length of its
+       own and does not read a spring's clock. The ink lerps across the same envelope and lands on
        `--glass-veil-rest` — the SAME value the plate resolves once the carriers
        unmount, so the unmount is value-identical and there is no step at the end. */
     :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"])

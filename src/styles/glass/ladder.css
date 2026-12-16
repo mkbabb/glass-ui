@@ -46,10 +46,10 @@
        role axis) to tier (a prominence axis), and a `quiet` used as a presented
        card would then corner at control-10 against LAW B.
 
-       THE CLOCK: a material with no transition snaps between states. The house
-       idiom is the PAIR — `--spring-press` is a `linear()` EASING, so it needs
-       `--spring-press-duration` beside it; a bare `var(--spring-press)` in the
-       duration slot is invalid as written.
+       THE CLOCK: a material with no transition snaps between states. A rung's fill
+       and shadow are effects drawn on the page's thread, so they ride the effect
+       clock, `--duration-fast` on `--ease-standard`: 200 ms, which shows five frames
+       at 30 fps, and 150 ms under Reduce Motion, where a spring's clock is zero.
 
        Every rung is the SAME medium at a different THICKNESS. The plate paint comes
        from `@utility glass-plate` (glass/veil.css) — one recipe, composed at the
@@ -64,8 +64,8 @@
         @apply glass-plate;
         border-radius: var(--radius-ctx);
         transition:
-            background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press),
+            background-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-wash);
         /* The rung border ink feeds the accent-composed
@@ -91,8 +91,8 @@
         @apply glass-plate;
         border-radius: var(--radius-ctx);
         transition:
-            background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press),
+            background-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-quiet);
         --glass-border-rung: var(--glass-border-quiet);
@@ -108,8 +108,8 @@
         @apply glass-plate;
         border-radius: var(--radius-ctx);
         transition:
-            background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press),
+            background-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-resting);
         --glass-border-rung: var(--glass-border-resting);
@@ -137,8 +137,8 @@
         @apply glass-plate;
         border-radius: var(--radius-ctx);
         transition:
-            background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press),
+            background-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-floating);
         --glass-border-rung: var(--glass-border-floating);
@@ -157,8 +157,8 @@
         @apply glass-plate;
         border-radius: var(--radius-ctx);
         transition:
-            background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press),
+            background-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-overlay);
         --glass-border-rung: var(--glass-border-overlay);

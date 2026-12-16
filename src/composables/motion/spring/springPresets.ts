@@ -15,11 +15,9 @@
 // row bounces visibly or lands dead, and a visible peak that arrives in the last fifth
 // of the clock is a late tick — the worst read of the three. A row whose text promises
 // a rebound its own band cannot show is a text to delete, never a damping to lower.
-// [2026-11-28 · 11.1.2] ~~"appears in the shipped curve iff `M > settleBand`, because
-// the emitted `linear()` is normalized over that band's settle horizon"~~ — a curve cut
-// at the band hid the peak by stepping to 1 from up to 2.7 % short. Every curve now
-// runs until the spring is within 0.1 %, so it carries its physical peak (press +1.5 %,
-// dock +0.3 %, bloom +0.2 %, each inside its band) and ends with no step.
+// The CSS curve keeps a row's peak only where it is visible: each `--spring-*` is one
+// cubic-bezier over the row's band settle, and only a row whose peak is outside its band
+// passes its target, by no more than that peak.
 //
 // LAW 0b — the band is a property of the job's AMPLITUDE, not a constant. Two
 // percent of a press's scale delta is invisible; two percent of a long stroke is

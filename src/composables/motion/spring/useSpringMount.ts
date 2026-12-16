@@ -65,8 +65,8 @@ import { springPreset, type SpringPresetName } from "./springPresets";
 export type SpringPreset = Extract<SpringPresetName, "present" | "panel" | "bloom">;
 
 // The (response, ζ) pairs are single-sourced in `springPresets.ts`
-// (the SAME table `scripts/regen-spring-tokens.mjs` solves the CSS `--spring-*`
-// `linear()` strings from). This local table is the mount-relevant projection of
+// (the SAME table `scripts/regen-spring-tokens.mjs` fits the CSS `--spring-*`
+// curves from). This local table is the mount-relevant projection of
 // the shared rows — drift-proof by construction (no hand-kept second copy).
 const MOUNT_PRESETS: readonly SpringPreset[] = ["present", "panel", "bloom"];
 const SPRING_PRESETS: Record<SpringPreset, { response: number; dampingFraction: number }> =

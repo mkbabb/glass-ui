@@ -106,8 +106,7 @@
     --route-world-clock: var(--spring-world-duration);
     --route-world-exit-clock: var(--spring-world-exit-duration);
     /* The root pair's ALPHA is linear, so it is not its row's spring and does not read that
-       spring's clock: it keeps the length the clock had before each clock ran to its
-       curve's 0.1 % horizon, the cut 0.20 s and the world 0.57 s. */
+       spring's clock: it keeps a length of its own, the cut 0.20 s and the world 0.57 s. */
     --route-route-fade-clock: calc(var(--duration-fast) * var(--motion-tempo));
     --route-world-fade-clock: calc(0.57s * var(--motion-tempo));
 

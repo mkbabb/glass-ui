@@ -126,8 +126,8 @@ describe("useDockCtaReceive observables", () => {
         );
 
         // The clock is DERIVED from the register the receive rides — the runner's
-        // horizon is the row's settle, the clock its `--spring-<row>-settle` token
-        // carries, and the default register is the coordinated-travel `dock` row. A
+        // horizon is the row's sampled-easing settle (the spring within 0.1 %), and the
+        // default register is the coordinated-travel `dock` row. A
         // frozen millisecond literal here would be a second authority on the spring
         // table, wrong the moment the row is retuned (it was).
         const horizonMs = springSettleDurationSeconds(springPreset("dock")) * 1000;

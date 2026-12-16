@@ -47,10 +47,8 @@
  * consumed via `var(…, fallback)` so the recipes stay GREEN. */
 :root {
     /* The spring-shaped compositor cascade ease — `--spring-world`, the row that
-       owns substrate travel and scroll choreography (a `springLinearStops`
-       `linear()` stop-set), which SHIPS unconditionally. The Safari `--ease-out` degrade
-       arm was COLLAPSED — both targets parse
-       `linear()`, so the spring twin is the sole source. */
+       owns substrate travel and scroll choreography (a single cubic-bezier), which
+       SHIPS unconditionally: every target engine takes it, so it is the sole source. */
     --ease-scroll-spring: var(--spring-world);
 }
 
@@ -104,8 +102,8 @@
                    a scrubbed spring, which is correct here as the linear progress map).
 
                    The easing is the spring-shaped
-                   `--ease-scroll-spring` (a `springLinearStops` `linear()` twin of
-                   `--spring-world`) — each card's scroll-scrubbed entrance reads with
+                   `--ease-scroll-spring` (an alias of `--spring-world`) — each card's
+                   scroll-scrubbed entrance reads with
                    spring WEIGHT, ZERO JS (the platform carries it on the compositor);
                    the row is critically damped, because a world that overshoots reads
                    as an earthquake. The

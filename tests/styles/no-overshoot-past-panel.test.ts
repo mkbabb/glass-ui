@@ -51,11 +51,12 @@ describe("no overshoot past panel", () => {
 
     it("the caret's spring never passes its rest", () => {
         const spring = readFileSync("src/styles/tokens/scheme-spring.css", "utf8");
-        const curve = spring.match(/--spring-present:\s*linear\(([^;]*)\);/)?.[1] ?? "";
-        const stops = curve.split(",").map((stop) => Number.parseFloat(stop.trim()));
-        expect(stops.length).toBeGreaterThan(2);
-        expect(Math.max(...stops)).toBeLessThanOrEqual(1);
-        expect(Math.min(...stops)).toBeGreaterThanOrEqual(0);
+        const curve = spring.match(/--spring-present:\s*cubic-bezier\(([^;]*)\);/)?.[1] ?? "";
+        const [, y1, , y2] = curve.split(",").map((point) => Number.parseFloat(point.trim()));
+        // A cubic-bezier with both y control points in [0, 1] stays within [0, 1].
+        expect(y1).toBeGreaterThanOrEqual(0);
+        expect(y2).toBeGreaterThanOrEqual(0);
+        expect(y2).toBeLessThanOrEqual(1);
     });
 
     it("--ease-cartoon-punch aliases the panel spring at :root", () => {

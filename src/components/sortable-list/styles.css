@@ -44,7 +44,7 @@
         transition:
             min-block-size var(--spring-dock-duration) var(--spring-dock),
             padding-block-end var(--spring-dock-duration) var(--spring-dock),
-            background-color var(--spring-press-duration) var(--spring-press);
+            background-color var(--duration-fast) var(--ease-standard);
     }
 
     /* A list that is about to receive says so with the SELECTED fill — the same rung
@@ -142,7 +142,7 @@
         transition:
             transform var(--spring-dock-duration) var(--spring-dock),
             scale var(--spring-press-duration) var(--spring-press),
-            background-color var(--spring-press-duration) var(--spring-press);
+            background-color var(--duration-fast) var(--ease-standard);
     }
 
     /* THE VACANCY. The lifted row's slot is the indicator, so the row itself paints
@@ -156,7 +156,7 @@
     /* A drop lands where it is let go (drag.ts, `landStill`): the gap closes with no travel,
        and the receiving list's fill still fades. */
     .sortable-list[data-sortable-landing] {
-        transition: background-color var(--spring-press-duration) var(--spring-press);
+        transition: background-color var(--duration-fast) var(--ease-standard);
     }
 
     .sortable-list[data-sortable-landing] .sortable-item {
@@ -186,7 +186,7 @@
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
         outline-offset: 2px;
         transition:
-            color var(--spring-press-duration) var(--spring-press),
+            color var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard),
             scale var(--spring-press-duration) var(--spring-press);
     }
@@ -240,19 +240,20 @@
         border-radius: 0;
         overflow: clip;
         transition:
-            border-radius var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press),
-            backdrop-filter var(--spring-press-duration) var(--spring-press),
-            opacity var(--spring-press-duration) var(--spring-press);
+            border-radius var(--spring-present-duration) var(--spring-present),
+            backdrop-filter var(--spring-present-duration) var(--spring-present),
+            box-shadow var(--duration-fast) var(--ease-standard),
+            opacity var(--duration-fast) var(--ease-standard);
     }
 
     .sortable-ghost[data-lift] {
         border-radius: var(--radius-card);
     }
 
-    /* The landing cross-fade: the row is already home underneath. The fade is the press
-       spring on its own clock. The curve runs to its spring's 0.1 % horizon, so over the
-       shorter exit clock it would play that spring more than twice as fast. */
+    /* The landing cross-fade: the row is already home underneath. The fade and the lift's
+       shadow ride the effect clock (200 ms, 150 ms under Reduce Motion); the corner and the
+       frost are drawn on the page's thread, so they ride the present spring's 200 ms, which
+       is zero under Reduce Motion. */
     .sortable-ghost[data-done] {
         opacity: 0;
     }
