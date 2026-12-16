@@ -120,12 +120,12 @@ useOverlayOutside(
     () => dialogRoot.modal.value,
 );
 
-// THE ORIGIN. With one, the plate grows out of its opener's rect and returns to it: the
-// frame lerps the plate's centre and size between that rect and its own resting box on the
-// mount position. Both rects are read at each edge, the opener's at the open and again at
-// the close (it keeps the open's rect if it has left the page), the plate's own once it is
-// laid out. Without one, the plate blooms in place. The rule and the frame are the ones
-// every surface with an origin reads (`_shared/overlay/origin.ts`).
+// THE ORIGIN. With one, the plate grows out of its opener's rect: the frame lerps the
+// plate's centre and size between that rect and its own resting box on the mount position.
+// The opener's rect is read at the open, the plate's own once it is laid out. Without one,
+// the plate blooms in place. The rule and the frame are the ones every surface with an
+// origin reads (`_shared/overlay/origin.ts`). The way out does not retrace it: the plate
+// fades where it stands (`frameAt` below).
 type Box = OriginBox;
 const origin = inject(DIALOG_ORIGIN, () => null);
 const from = shallowRef<Box | null>(null);
@@ -158,16 +158,16 @@ const resolveContentEl = (): HTMLElement | null =>
         '[data-slot="dialog-content"]',
     ) as HTMLElement | null) ?? null;
 
-// Each edge is read in the flush the open changes in, before anything renders and before
-// the mount spring sees the open: the opener while the page under the plate is as it was,
-// the plate (on a close or a reopen) where its last frame stands.
+// The open is read in the flush it changes in, before anything renders and before the
+// mount spring sees it: the opener while the page under the plate is as it was, and on a
+// reopen the plate's resting box (it is still laid out). A close reads nothing: the plate
+// leaves where it is.
 watch(
     () => dialogRoot.open.value,
-    (open, was) => {
-        if (!open && was === undefined) return;
+    (open) => {
+        if (!open) return;
         const el = resolveContentEl();
-        const opener = readOrigin();
-        if (open || opener) from.value = opener;
+        from.value = readOrigin();
         rest.value = from.value && el ? restRect(el) : null;
     },
     { flush: "pre", immediate: true },
@@ -193,6 +193,38 @@ const springMount = useSpringMount({
 });
 const reducedMotion = useReducedMotion();
 
+// THE WAY OUT FADES WHERE IT STANDS. The frame (the plate's place and size) follows the
+// spring's position on a fresh entrance. A close holds it where it stands, and only the
+// opacity follows the exit, so the plate neither shrinks nor returns to its opener. A
+// reopen during the exit turns from that held frame and brings it home as the spring brings
+// the position home, in step and without the rebound, so a plate that never left its rest
+// does not pulse. A fresh open (the plate gone) grows from the opener again.
+const frameMode = shallowRef<"grow" | "held" | "turn">("grow");
+const heldFrame = shallowRef(0);
+const turnFrom = shallowRef(1);
+const frameAt = (p: number): number =>
+    frameMode.value === "grow"
+        ? p
+        : frameMode.value === "held"
+          ? heldFrame.value
+          : turnFrom.value > 0
+            ? heldFrame.value * Math.min(1, Math.max(0, p / turnFrom.value))
+            : 0;
+watch(
+    () => dialogRoot.open.value,
+    (open) => {
+        const p = springMount.position.value;
+        if (open && (!springMount.present.value || p >= 1)) {
+            frameMode.value = "grow";
+            return;
+        }
+        heldFrame.value = frameAt(p);
+        turnFrom.value = p;
+        frameMode.value = open ? "turn" : "held";
+    },
+    { flush: "sync" },
+);
+
 // In place, the plate squishes into its size on `scale:`. The centring rides `translate:`
 // (authored in styles.css so it survives motion="off"), each on its OWN longhand: a
 // `transform: translate() scale()` holding the centring would re-derive the −50% offset
@@ -210,6 +242,7 @@ const reducedMotion = useReducedMotion();
 const springStyle = computed<CSSProperties | undefined>(() => {
     if (!live.value) return undefined;
     const p = springMount.position.value; // 0 = mounted, 1 = dismissed
+    const frame = frameAt(p);
     // Under reduced motion the position is a fade's clock: the plate keeps its size and
     // its place, origin or not.
     if (reducedMotion.value)
@@ -219,7 +252,7 @@ const springStyle = computed<CSSProperties | undefined>(() => {
         if (!rest.value)
             return { transform: "none", scale: "1", opacity: "0", transition: PLATE_FADE };
         return {
-            transform: originFrame(from.value, rest.value, p),
+            transform: originFrame(from.value, rest.value, frame),
             transformOrigin: "50% 50%",
             scale: "1",
             opacity: String(1 - p),
@@ -228,7 +261,7 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     }
     return {
         transform: "none",
-        scale: String(1 - 0.05 * p),
+        scale: String(1 - 0.05 * frame),
         opacity: String(1 - p),
         transition: PLATE_FADE,
     };
