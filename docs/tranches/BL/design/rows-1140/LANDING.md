@@ -472,3 +472,13 @@ used sparingly).
 `SITES.md`: atlas, sci-report, fourier, value.js, keyframes, daraksha, Home Assistant and
 the invitation each get a note; gaggle takes no glass. Round 3 rewrote the invitation's
 row and note for the line it serves, and fixed the atlas note's corner and restore line.
+
+## The orchestrator's ruling at the close (2026-12-15 23:42)
+
+The run (`wf_8f9906ea-f14`) ended after three rounds, each holding after fixes. Round 3 left one blocking item. The rows go to the 11.4.0 landing, which builds it in F-17's place, with its witness red on the row and green on the fix in Chromium and Playwright WebKit:
+
+- **B1, the lift inside a slide's shadow root:** `hear()` listens on the touchstart's target as the strip sees it, which inside a slide's shadow root is the host. When the slide swaps the touched node inside its own shadow root as the strip moves, the lift reaches neither the host nor the strip, `start` stays set, and the strip commits nothing until the next touch.
+  - **Cure at the root:** listen on the touch's own composed target, `event.composedPath()[0]`, and also on the window for touchend and touchcancel. Or treat `start` as lifted once that node leaves the document. Round 2's fix for the light-DOM case stays.
+- **The critic's note on F-13's dip:** under Reduce Motion, `active && !moving` reads `[true, false, true]`. Raise `moving` in `dipTo()` and lower it in `reveal()` when no seat follows. Taken at the landing.
+- **Not built, with each row routed by this lane's LANDING:** the critic's B3 of round 1, the orphaned rows, was answered in round 2's table. G9 (the 1.25 touch scale) waits with LF-35's phone size as recorded.
+- The owner's questions in this file stand with their defaults.

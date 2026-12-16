@@ -1,0 +1,23 @@
+diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/deck/composables/useDeckSnap.ts
+index 258fa86..f0b3282 100644
+--- a/src/components/deck/composables/useDeckSnap.ts
++++ b/src/components/deck/composables/useDeckSnap.ts
+@@ -96,7 +96,8 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+     let start: Touch | undefined;
+     let along: boolean | null | undefined;
+     const TOUCH = ["touchstart", "touchmove", "touchend", "touchcancel"] as const;
+-    /** The node the finger came down on. Its touch events go to it even once the page has
++    /** The node the finger came down on, the first in the touch's path: inside a shadow
++        root the event's target is the host. Its touch events go to it even once the page has
+         taken it out of the strip (a slide that swaps its content as the strip moves), and
+         then they no longer reach the strip, so the lift is heard on the node as well. */
+     let touched: EventTarget | null = null;
+@@ -246,7 +247,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+             if (!t) return;
+             start = t;
+             along = null;
+-            hear(event.target);
++            hear(event.composedPath()[0] ?? event.target);
+             if (dip) settle(true);
+         } else if (held && along === null) {
+             const dx = Math.abs(held.clientX - start.clientX);

@@ -469,3 +469,227 @@ Stacking for the dock run to reread.
   instead.
 - On disk from this round: `critique-r2/` (about 1 MB). `trees/c2` and its three builds are
   deleted.
+
+## Round 3
+
+Critic: claude-opus-5-5, asserted from its own system identity. Begun 23:01 and written by
+23:41 on 2026-12-15 (times from `date`). A first round 3 critic seat began about 19:05 and
+was cut off by the usage limit; it left `critique-r3/` (its tools, one probe, readings to 22:57) and
+three trees: `trees/c3`, its own git root from `git archive v11.3.0` without `docs/` with
+`node_modules` a link to the main checkout's, and the builds `trees/c3-red` and
+`trees/c3-green`. I reused all three after checking them:
+
+- `c3`'s `master` has v11.3.0's `src`, `tests` and `demo` tree hashes (f4f316d1d).
+- Its `row-F-17`, `row-F-16`, `row-F-13`, `row-G7` and `cure` branches have exactly the trees of
+  those patches applied to `master` (`git apply --cached` on a scratch index, tree hash
+  against tree hash).
+- `c3-red` carries the 1.5 coarse scale and no dip; `c3-green` carries `changedTouches`,
+  `--ease-apple` in the Carousel's chunk and the 1.25 scale. Both were built after the branches
+  were committed.
+
+I reran the first seat's shadow cell myself and did not take its readings on trust. My files
+sit beside its files under `c3b` names. The main checkout was read with `git -C`, `git log`,
+`git show` and `git archive` only. The consumers were read with `git grep` and `git show` at
+the refs named below.
+
+I read in full: LANDING, ROOT, SITES, the CHANGELOG lines, `cure.patch`, the ten row patches
+(their sha256 prefixes match LANDING, and each applies alone on v11.3.0, as does `cure.patch`),
+the cure's `useDeckSnap.ts` and `SelectContent.vue` whole, `_shared/overlay/outside.ts`, the
+lane's `tools/` and rounds 1 and 2's critiques. I also read TOTALITY row 28,
+RELEASE-TRAIN's F-13 to F-18, RULINGS-10's Select and touch lines, and reka-ui 2.10.1's
+`SelectRoot` and `SelectContent`.
+
+**Verdict: holds after fixes.** Round 2's two blocking items are cured as LANDING says, and
+the ten rows apply, measure and film as claimed. One item blocks:
+
+- B1, a regression in F-17: a lift inside a slide's shadow root is still lost, and the
+  Carousel's index freezes, as in rounds 1 and 2.
+
+### Blocking
+
+**B1. A lift inside a slide's shadow root is lost, and the index freezes (F-17).**
+
+`hear()` listens on `event.target` as the strip's listener sees it at `touchstart`. For a
+touch inside a shadow root, that target is the shadow host, not the node the finger came down
+on. The lift goes to the inner node. If a component swaps that node inside its own shadow root
+as the strip moves, the lift's path ends at the detached inner node and reaches neither the
+host nor the strip. `start` then stays set, and the observer, `scrollsnapchange` and `rest()`
+commit nothing: not the drag's landing, a wheel, a trackpad or a keyboard scroll. That holds
+until the next touch on the strip. This is F-16's own case one level down: a web component
+that draws a live canvas while `active && !moving` and a still image otherwise, swapped
+inside its own shadow root.
+
+- Paint, Chromium, a real CDP touch (`critique-r3/readings/c3b-{red,green}-shadow.chromium.json`,
+  `critique-r3/tools/witness-c3.mjs`, cell `shadow`). An open shadow root fills the hero's
+  slide on show, and its inner node is swapped at the drag's fourth move. The finger carries
+  the strip 0.75 of a pitch, holds 300 ms and lifts, and then a wheel of one pitch follows.
+  Light and dark, 1440 and 390, motion allowed and reduced:
+  - RED (v11.3.0): 8 of 8.
+  - GREEN (the cure): 0 of 8. The strip rests on member 1 with member 0 active, and the wheel
+    takes it to member 2 with member 0 still active.
+  - Each cell's log shows the lift heard by the inner node alone, out of the document.
+- WebKit, the touch events in the page with identifiers and changed fingers, composed, as the
+  lane's cells send them (`c3b-{red,green}-shadow.webkit.json`): RED 8 of 8; GREEN 0 of 8,
+  resting on member 1 with member 0 active, and a wheel to member 3 leaving member 0 active.
+- happy-dom does not retarget across a shadow boundary. The unit probe
+  (`critique-r3/probe/critic-r3.test.ts`, second test) passes on the cure, so paint is this
+  row's witness.
+- The CHANGELOG line says "the lift counts even when the page has swapped out the element
+  the finger came down on." It does not when that element is inside a component's shadow root.
+
+**Fix.** Listen on the first node of the touch's path: `hear(event.composedPath()[0] ??
+event.target)`. `critique-r3/critic-trial.patch` (+2 −1 on the cure, one line of code and one
+of comment) does this. Results on the trial (built as `trees/c3-trial`, since deleted):
+
+- shadow: Chromium 8 of 8, WebKit 8 of 8, committing member 1 at the lift and the wheel's
+  member after it;
+- `thumb`, `thumb2` and `swap2`: Chromium 24 of 24, WebKit 24 of 24;
+- every cell of the lane's `witness.mjs`: Chromium 80 of 80, WebKit 80 of 80;
+- the deck and carousel unit tests: every lane test passes (53), and so does the first
+  seat's shadow probe;
+- vue-tsc (`tsconfig.src.json`): clean;
+- `useDeckSnap` 2094 → 2107 B.
+
+A closed shadow root hides its nodes from `composedPath()`, and there the lift is still lost
+until the next touch on the strip, which round 3's `touchstart` rule clears. LANDING should
+say so beside the fix.
+
+### Minor
+
+**M1. `moving` stays false through the dip's out leg, so a heavy slide starts, stops and
+starts again under Reduce Motion (F-16 with F-13).**
+
+The press sets the index at once, and `dipTo()` does not raise `moving`. `seat()` raises it
+100 ms later, and `rest()` lowers it. So the CHANGELOG's own recipe, `:running="active &&
+!moving"`, reads true for the pressed slide at the press, false at the seat and true at rest.
+With motion allowed it reads false, false, true, because `seat()` raises `moving` at the press.
+
+- Logic (`critique-r3/probe/critic-r3b.test.ts`): reduced motion gives `[true, false, true]`;
+  motion allowed gives `[false, false, true]`.
+- For a slide that mounts a `<video>` or a canvas on that recipe, this is two mounts and an
+  unmount per press under Reduce Motion, which is what F-16 is for preventing. The CHANGELOG
+  states when `moving` rises under Reduce Motion, but the recipe it shows does not hold there.
+
+**Fix.** Raise `moving` in `dipTo()`. Lower it in `reveal()` when no seat follows (a press
+back to the member on show, a finger, a wheel), since no scroll would end it there. The
+reduced clause in the F-16 line then goes.
+
+**M2. SITES' invitation row and letter.**
+
+- The served line moved after SITES was written. `refine` is now c7fa8a1 (23:03), which
+  merges `extras-1214` and was shipped on the owner's word of 23:00. Its served build
+  (`~/Programming/wedding/.worktrees/refine/dist`, 23:03) has the Extras page, and the RSVP card is off
+  (`src/rsvp-on.ts`: `RSVP_ON = false`). The letter's ask, "tell me if the buttons and the
+  RSVP card's choices still sit well", now points at a card guests do not see; the Extras
+  viewer's buttons are what a guest meets.
+- The RSVP form pins `--ui-scale: 1` on itself (`@utility rsvp-form`, `src/styles.css:2246`
+  on b170528 and on c7fa8a1; the served CSS has `.rsvp-form{--ui-scale:1;…}`). Glass's field
+  reads `--ui-scale` directly for its side padding and the textarea's padding
+  (`_shared/field/control.css:111` and `:186-191`), so inside the form those read 1 on any
+  pointer. The fields' side padding stays 12 px, and the note's height does not change. The
+  heights come from tokens resolved on `:root` and do change: the large fields go from 66 px
+  to 55 and the choices from 60 px to 50. The letter's "their side padding from 18 px to 15
+  and the note a few pixels shorter" is wrong on both lines.
+- The rest holds on the served line. The Extras viewer is the invitation's own scroll row,
+  not glass's Carousel. `ExtrasPop.vue` takes glass's Button and Card, and `src/styles.css`
+  still imports no Card sheet, so 205 does not reach the guests.
+
+**Fix.** Reread the invitation at `refine` c7fa8a1. Drop the padding and note figures, and
+point the ask at the Extras viewer's buttons and Home's.
+
+**M3. "Under a finger nothing commits" overstates a hand-off between two fingers (F-17).**
+
+When the strip's finger lifts while a second finger is still on the strip, the lift commits,
+and the second finger's carry then commits as it passes the middle of a member.
+`critique-r3/probe/critic-r3.test.ts`, first test, gives `[0, 1, 1]` against `[0, 0, 1]`,
+on the cure and on v11.3.0 alike, so this is no regression. Either follow a finger that is
+still on the strip, or say "the finger that came down on the slides" in the CHANGELOG line and
+in the row's comment.
+
+### Nits
+
+- Stacking says `bl/dock/wi8` changes `DialogContent.vue` and `SheetContent.vue`. It also
+  changes `SelectContent.vue` (a `hold` on the dock participation) and `tokens/sizing.css`
+  (dock tokens). Three-way merges over their common base (v11.2.2, 3dcbcec54) leave no
+  conflict from the rows in any of the four. SheetContent's one conflict is v11.3.0's own,
+  and neither dock change meets G7 or G9. Name both files.
+- RULINGS-10:556 (item 198) opens a popover, a menu and a Select from a dock seat at 1440 and
+  390, and reads every other seat at 0 ± 0.5 px. G7 changes the form of that Select at 390 if
+  it has seven options or fewer. Add it to the cells the dock run rereads.
+- `CarouselContext` is a public type, and F-16 adds a required field to it. A page that builds
+  the object itself (a test double, say) stops type-checking. No consumer at the refs below
+  names it. A line in the F-16 entry is enough.
+- SITES' heads have moved since 19:00: sci-report's newest line is e8c121b9 (a CSS change to
+  the report's year control) and Home Assistant `master` is bb4dbe8a6 (no `frontend/`
+  change). Their rows hold.
+- LANDING's WebKit `dip`, 12 of 12, does not repeat. In two WebKit films GREEN held 11 of 12
+  (`c3b-green-all.webkit.json`, `c3b-green-dip.webkit.json`). Each time one hero cell failed,
+  a different cell each time, with an ink step of 0.428 and then 0.492 against the bound of 0.4.
+  The trial, whose dip is the same code, held 12 of 12. Read from one frame to the next, the
+  largest step in every WebKit dip cell is 0.339, and 0.221 in Chromium. After the seat, WebKit
+  delivers frames 1 to 10 ms apart, and the judge's 17.5 ms window then spans two steps. The dip
+  holds. Judge consecutive frames, or give the bound with that reading.
+- The first seat's `hand` cell (two fingers on the slide, `critique-r3/readings/*-hand.*`)
+  never moved the strip (`moved: false` in every cell), so it shows nothing. M3 rests on the
+  logic probe instead.
+
+### What held
+
+- **Round 2's items.**
+  - B1: the second-finger cells hold on the cure. Chromium `thumb`, `thumb2` and `swap2`:
+    RED 24 of 24, GREEN 24 of 24 (`c3b-{red,green}-2f.chromium.json`). WebKit GREEN 24 of 24
+    (`c3b-green-2f.webkit.json`).
+  - B2 and round 2's M1 to M4 and nit: LANDING, SITES and the CHANGELOG carry them as LANDING
+    says, apart from the invitation's figures in M2 above.
+- **The lane's witness, on the first seat's builds.** Chromium RED 28 of 80 and GREEN 80 of
+  80 (`c3b-{red,green}-all.chromium.json`). WebKit GREEN 79 of 80; the one miss is the
+  judge's window, not the dip (Nits). Apart from that cell these are LANDING's figures.
+- **Bytes** (`tools/bytes.mjs` on extracts of `master`, `cure` and `row-F-17`): `useDeckSnap`
+  1664 → 2094 B (F-17 alone 1783), card CSS 1068 → 1080 B, SelectContent 2702 → 2757 B,
+  tokens 2052 → 2053 B. These are LANDING's figures.
+- **G7.** reka-ui 2.10.1 renders a closed Select's items into a `DocumentFragment`, so
+  `optionsSet` is filled before the list opens. The outside layer is keyed on touch, not on
+  width (`outside.ts`), so a short list anchored on a phone keeps it, as a menu does. Every
+  plate rule keys on `data-form`.
+- **LF-35.** `vite.utility-emit.ts` emits every class token in the built render chunks into
+  the shipped `/styles`, and Alert already ships `size-(--ui-glyph)`, so the ✕ is sized in a
+  consumer's build.
+- **205.** The four ladder rungs read `--radius-ctx` alone (`ladder.css`), so inside a Card on
+  the page they still read 16 px, and inside a Card in a Dialog they now read 16 where they
+  read 24, as the CHANGELOG says. value.js and keyframes name `--radius-ctx` nowhere in their
+  source.
+- **F-13's curves.** `--ease-in` and `--ease-apple` resolve to cubic-beziers
+  (`scheme-spring.css:187`, `:196`), within the 11.4.0 gate on spring tokens.
+- **Consumers at their refs** (atlas `u/lv-atlas` d581ebb, sci-report `origin/master`
+  bbcbd503, `u/lv-sci` 35ec72b3 and `u/o82-int5-sci` e8c121b9, value.js b447e4304, fourier
+  8fa4188, keyframes fae4b7c4, daraksha 33b37e7, Home Assistant bb4dbe8a6, the invitation
+  c7fa8a1 and 569f91e): none names `CarouselContext`, `useDeckSnap`, `DeckStage` or a
+  ToggleGroup `activation`.
+- **Writing.** The register lint finds nothing in this section, the trial patch or the probe.
+
+### Notes
+
+- G-F1 and G-F3 are in the brief and not built. LANDING sends them to a follow-on run, which
+  is the orchestrator's question 7, as round 2's notes said.
+
+### Files
+
+- `critique-r3/tools/film-c3b.sh`: this seat's films on `trees/c3-{red,green,trial}`, by
+  step. One browser per film, a context per cell, each closed in `finally`, and each film's
+  server stopped on exit.
+- `critique-r3/tools/witness-c3.mjs`: the first seat's `hand` and `shadow` cells, which I
+  read before running.
+- `critique-r3/critic-trial.patch`: the fix for B1, on the cure.
+- `critique-r3/probe/critic-r3.test.ts` (the first seat's: the hand-off and the shadow root)
+  and `critique-r3/probe/critic-r3b.test.ts` (mine: `moving` across a press).
+- Readings: `critique-r3/readings/c3b-*.{chromium,webkit}.json`, their logs
+  (`film-c3b-chromium.log`, `film-c3b-chromium-trial.log`, `film-c3b-webkit-{1,2,3}.log`) and
+  `build-trial.log`.
+- Every run went through `guarded`: films in its browser pool, WebKit under `--exclusive
+  webkit`, the trial's build in the heavy pool, unit runs and vue-tsc `--light`.
+- On disk from this round: `critique-r3/` (about 7 MB, the first seat's files with mine). Once
+  the readings were taken I deleted `trees/c3`, `c3-red`, `c3-green` and `c3-trial` (about 34 MB),
+  each logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. The lane's own `trees/t` is untouched.
+  To film again: archive v11.3.0 without `docs/` into `trees/c3` as its own git root, apply
+  `cure.patch` on a `cure` branch and `critique-r3/critic-trial.patch` over it on `trial`, then
+  run `critique-r3/tools/build.sh` for each label and `film-c3b.sh`.
