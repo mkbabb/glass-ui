@@ -9,19 +9,22 @@ A patch on 11.3.0. Nothing is removed or renamed.
 - **Playwright 1.61's WebKit crashes a page whose dock edge mixes two mixes.** The dock's
   edge mixes its open colour (`--dock-plate-expanded-border`, or `--glass-border-dock`)
   into its folded colour (`--dock-plate-collapsed-border`, or `--glass-border-floating`)
-  as it folds. In the WebKit build that Playwright 1.61.0 and 1.61.1 install (build
-  2311), the page crashes when both colours hold a `color-mix()` or `currentcolor`, on
-  load or at a theme turn that makes them so. A registered `<color>` or a relative colour
-  made from a mix holds one. Glass writes its two rings as relative colours of the root's
-  `--foreground`, so a root `--foreground` that is a `color-mix()` makes both rings mixes,
-  and a live dock's page crashes there with neither knob set. Chromium and the WebKit
-  builds of Playwright 1.60 and of 1.62 to 1.66 draw these pages. Safari has not been
-  tried, and 11.0.2's note that Safari was never affected was not read in Safari either.
-  The edge is unchanged: in that build a registered colour that holds your mix crashes
-  the page as well, so glass cannot settle the mix first. If your tests run on Playwright
-  1.61, move them to 1.62 or later, or keep your root's `--foreground` free of a mix and
-  at most one of the four colours a mix or `currentcolor`. The dock's README names the
-  colours the edge mixes in each state.
+  as it folds. In the WebKit build that Playwright 1.61.0 and 1.61.1 install (build 2311),
+  the page crashes when both colours hold a `color-mix()` or `currentcolor`, on load or at
+  a theme turn that makes them so. A colour holds one when it is one, or when it is a
+  relative colour, a registered `<color>` or a `light-dark()` made from one: so
+  `rgb(from currentcolor r g b / 0.5)` holds `currentcolor`, and a `light-dark()` holds a
+  mix when either arm does. A `light-dark()` of plain colours holds neither. Glass writes
+  its two rings as relative colours of the root's `--foreground`, so a root `--foreground`
+  that holds a `color-mix()`, as a mix or a `light-dark()` of mixes does, makes both rings
+  hold one, and a live dock's page crashes there with neither knob set. Chromium and the
+  WebKit builds of Playwright 1.60 and of 1.62 to 1.66 draw these pages. Safari has not
+  been tried, and 11.0.2's note that Safari was never affected was not read in Safari
+  either. The edge is unchanged: in that build a registered colour that holds your mix
+  crashes the page as well, so glass cannot settle the mix first. If your tests run on
+  Playwright 1.61, move them to 1.62 or later, or keep your root's `--foreground` free of
+  a mix and at most one of the four colours holding a mix or `currentcolor`. The dock's
+  README names the colours the edge mixes in each state.
 
 ## 11.3.0 — 2026-12-09
 
