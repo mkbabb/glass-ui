@@ -649,7 +649,7 @@ describe("Row 8 package falsifiers", () => {
     it("keeps the required peer and CSS manifest contract", () => {
         const manifest = JSON.parse(readFileSync("package.json", "utf8"));
         const lock = JSON.parse(readFileSync("package-lock.json", "utf8"));
-        expect(manifest.peerDependencies["@mkbabb/keyframes.js"]).toBe("^6.0.0");
+        expect(manifest.peerDependencies["@mkbabb/keyframes.js"]).toBe("^6.6.1");
         expect(manifest.peerDependenciesMeta).not.toHaveProperty("@mkbabb/keyframes.js");
         // [2026-08-25] The pencil peer is RETIRED: the hand voice derives its own
         // geometry from five closed-form laws, so the one subpath that named this peer

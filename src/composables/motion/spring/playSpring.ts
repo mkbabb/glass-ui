@@ -1,0 +1,243 @@
+// The settle player: a body that carries a speed (a release, a settle, a mark retargeted
+// mid-glide) plays its spring as keyframes keyframes.js samples from the row's closed form,
+// from the body's own position and speed, and the browser plays them with `element.animate()`.
+// No script runs per frame and no `linear()` easing is needed, so the settle rides the
+// compositor in every Safari glass supports. A retarget samples again from where the body is
+// drawn, at the speed it has, so nothing restarts from still. glass samples nothing itself:
+// keyframes.js computes, the browser plays.
+//
+// A state change that can turn round and starts from still is a CSS transition on its row's
+// token, not this.
+
+import { springKeyframes, type SpringKeyframes } from "@mkbabb/keyframes.js";
+import { motionTempo } from "../core/motionTempo";
+import { springPreset, type SpringPresetName } from "./springPresets";
+
+/** The properties a played settle moves: the ones every engine's compositor takes. */
+export type SpringPlayProperty = "translate" | "scale" | "opacity";
+
+export interface PlaySpringOptions {
+    /** The property the body moves on. */
+    readonly property: SpringPlayProperty;
+    /** Writes one value of the property, such as `(x) => `${x}px 0`` for a horizontal translate. */
+    readonly format: (value: number) => string;
+    /** The `SPRING_PRESETS` row the settle rides. */
+    readonly row: SpringPresetName;
+    /** Where the body is drawn now. */
+    readonly from: number;
+    /** The rest it travels to. */
+    readonly to: number;
+    /** The body's own speed as it sets out, in the property's units per second. */
+    readonly velocity?: number;
+    /** A control's settle: no frame passes the rest. */
+    readonly clamp?: boolean;
+}
+
+export interface SpringPlayback {
+    readonly animation: Animation;
+    /**
+     * The body's position and speed now, from the spring its keyframes were sampled from.
+     * Once the playback has ended it reads where the body was left, at speed 0: the rest it
+     * landed on, or the place `stop()` held it.
+     */
+    state(): { value: number; velocity: number };
+    /** Send the body to a new rest from where it is drawn now, at the speed it has. */
+    retarget(to: number): SpringPlayback;
+    /** Hold the body where it is drawn now (a press that starts a follow): commit and end. */
+    stop(): void;
+}
+
+/** A played `translate` ends within half a pixel of its rest, sampled to a quarter. */
+const PIXEL_REST = 0.5;
+/** Reduce Motion: a fade of an opacity change, and each half of the dip. */
+const REDUCED_FADE_MS = 150;
+const REDUCED_HALF_MS = 100;
+
+function reduced(): boolean {
+    return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function sample(options: PlaySpringOptions): SpringKeyframes {
+    const { row, from, to, property, velocity = 0 } = options;
+    const preset = springPreset(row);
+    const response = preset.response * motionTempo();
+    // A length rests within half a pixel; a scale or an opacity within its row's band of
+    // the motion's size (its travel, or the distance its speed alone would carry it).
+    const size = Math.max(Math.abs(to - from), (Math.abs(velocity) * response) / (2 * Math.PI), 1e-3);
+    const settleThreshold = property === "translate" ? PIXEL_REST : preset.settleBand * size;
+    return springKeyframes({
+        response,
+        dampingFraction: preset.dampingFraction,
+        initial: from,
+        initialVelocity: velocity,
+        target: to,
+        tolerance: settleThreshold / 2,
+        settleThreshold,
+        velocitySettleThreshold: Number.POSITIVE_INFINITY,
+    });
+}
+
+function commit(animation: Animation): void {
+    try {
+        animation.commitStyles();
+    } catch {
+        // A detached node has nothing on screen to keep.
+    }
+    animation.cancel();
+}
+
+/**
+ * Play `row`'s spring on `el` from `from` to `to`, leaving at `velocity`. The animation
+ * starts in this frame; when it finishes, its end value is committed to the node's own
+ * style and the animation is dropped, so it holds nothing and hides no later transition.
+ * Under Reduce Motion the movement is dropped and a fade kept: an opacity change fades over
+ * 150 ms, and a `translate` or `scale` change dips, fading out where it is, landing while
+ * hidden and fading back in, 100 ms each way.
+ */
+export function playSpring(el: HTMLElement, options: PlaySpringOptions): SpringPlayback {
+    if (reduced()) return playReduced(el, options);
+    const { property, format, to, from, clamp } = options;
+    const kf = sample(options);
+    const held = (value: number): number =>
+        !clamp ? value : to >= from ? Math.min(value, to) : Math.max(value, to);
+    const frames = kf.offsets.map((offset, i) => ({
+        offset,
+        [property]: format(held(kf.values[i]!)),
+    }));
+    const animation = el.animate(frames, {
+        duration: kf.duration * 1000,
+        easing: "linear",
+        fill: "forwards",
+    });
+    // Start in this frame, so `currentTime` reads the body's own time from the first call.
+    if (document.timeline) animation.startTime = document.timeline.currentTime;
+    // The animation is dropped once its value is committed, so from then on its clock reads
+    // nothing. The handle keeps where it left the body, still, and reads that instead.
+    let left: number | null = null;
+    const end = (value: number): void => {
+        left = value;
+        commit(animation);
+    };
+    void animation.finished.then(
+        () => end(held(kf.values[kf.values.length - 1]!)),
+        () => {},
+    );
+    // A control held at its rest is still: its speed reads zero there, so a retarget sets
+    // out from still and not at the speed of the spring the clamp is hiding.
+    const state = (): { value: number; velocity: number } => {
+        if (left !== null) return { value: left, velocity: 0 };
+        const at = kf.at(Number(animation.currentTime ?? 0) / 1000);
+        const value = held(at.value);
+        return { value, velocity: value === at.value ? at.velocity : 0 };
+    };
+    return {
+        animation,
+        state,
+        retarget(next: number) {
+            const now = state();
+            animation.cancel();
+            return playSpring(el, { ...options, from: now.value, to: next, velocity: now.velocity });
+        },
+        stop() {
+            if (left === null) end(state().value);
+        },
+    };
+}
+
+function playReduced(el: HTMLElement, options: PlaySpringOptions): SpringPlayback {
+    return options.property === "opacity" ? fadeReduced(el, options) : dipReduced(el, options);
+}
+
+/** An opacity change fades over 150 ms; a retarget fades on from the opacity drawn now. */
+function fadeReduced(el: HTMLElement, options: PlaySpringOptions): SpringPlayback {
+    const { format, from, to } = options;
+    const animation = el.animate([{ opacity: format(from) }, { opacity: format(to) }], {
+        duration: REDUCED_FADE_MS,
+        easing: "ease-out",
+        fill: "forwards",
+    });
+    void animation.finished.then(
+        () => commit(animation),
+        () => {},
+    );
+    const drawn = (): number => Number(getComputedStyle(el).opacity);
+    return {
+        animation,
+        state: () => ({ value: drawn(), velocity: 0 }),
+        retarget(next: number) {
+            const now = drawn();
+            animation.cancel();
+            return fadeReduced(el, { ...options, from: now, to: next });
+        },
+        stop: () => commit(animation),
+    };
+}
+
+/**
+ * A move dips: the body fades out where it is, lands while hidden and fades back in, 100 ms
+ * each way. The node's own opacity is never written: the dip fades out from the opacity
+ * drawn as it starts and back in to the node's own, whatever a class has made it by then,
+ * and its end commits the moved property alone. A dip that takes over mid-dip fades out
+ * from where the last one is drawn, at the place it is drawn, over the share of a half that
+ * is left.
+ */
+function dipReduced(
+    el: HTMLElement,
+    options: PlaySpringOptions,
+    shown = getComputedStyle(el).opacity || "1",
+    out = REDUCED_HALF_MS,
+): SpringPlayback {
+    const { property, format, from, to } = options;
+    const total = out + REDUCED_HALF_MS;
+    const swap = out / total;
+    const animation = el.animate(
+        [
+            { offset: 0, opacity: shown, [property]: format(from), easing: "ease-in-out" },
+            { offset: swap, opacity: 0, [property]: format(from) },
+            { offset: swap, opacity: 0, [property]: format(to), easing: "ease-in-out" },
+            { offset: 1, [property]: format(to) },
+        ],
+        { duration: total, fill: "forwards" },
+    );
+    // Where the dip left the body once it has ended: its rest, or where `stop()` held it.
+    let left: number | null = null;
+    // The fade back in that `stop()` plays where the body was held.
+    let back: Animation | null = null;
+    const place = (): number => left ?? (Number(animation.currentTime ?? total) < out ? from : to);
+    void animation.finished.then(
+        () => {
+            left = to;
+            el.style.setProperty(property, format(to));
+            animation.cancel();
+        },
+        () => {},
+    );
+    // Where the body is drawn now, how visible, and how visible the node is on its own.
+    const now = (): { at: number; drawn: number; own: number } => {
+        const at = place();
+        const drawn = Number(getComputedStyle(el).opacity);
+        animation.cancel();
+        back?.cancel();
+        const own = Number(getComputedStyle(el).opacity);
+        return { at, drawn, own };
+    };
+    return {
+        animation,
+        state: () => ({ value: place(), velocity: 0 }),
+        retarget(next: number) {
+            const { at, drawn, own } = now();
+            const share = own > 0 ? Math.min(1, drawn / own) : 0;
+            return dipReduced(el, { ...options, from: at, to: next }, String(drawn), REDUCED_HALF_MS * share);
+        },
+        stop() {
+            if (left !== null) return;
+            const { at, drawn, own } = now();
+            left = at;
+            el.style.setProperty(property, format(at));
+            if (own > 0 && drawn < own)
+                back = el.animate([{ offset: 0, opacity: String(drawn), easing: "ease-in-out" }], {
+                    duration: REDUCED_HALF_MS * (1 - drawn / own),
+                });
+        },
+    };
+}
