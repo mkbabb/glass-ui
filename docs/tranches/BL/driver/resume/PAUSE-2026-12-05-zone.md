@@ -560,3 +560,4 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - **Amended:** ORCH-LINES-11 item 8 says the ruling landed, so the twelfth pass's S4 builds to it.
   - **Waiting:** the four 11.4.0 lanes (shape, hint-strip, latch, glide) launch as seats free, shape first; glide waits for BM-5's close.
   - Glass holds 6.
+- **2026-12-16 01:30, BM-5 closed** (`wf_046fc070-422`, about 01:28) after four rounds. Round 4 held after fixes. Its close ruling at the end of `BM/build/bm-5/LANDING.md` sends two items to the 11.4.0 landing: three stale texts, and a readout wider than its slider. **o95-shape-1140 launched** in its seat (`wf_339bcd7e-8ba`, task `wfkxnwbak`). Its driver comes from the new generic `driver/tools/gen_lane.py`, with the brief in `driver/briefs/`. The hint-strip, latch and glide drivers are generated and dry-run green. They launch as seats free. Glass holds 6.

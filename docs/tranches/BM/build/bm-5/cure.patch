@@ -17,10 +17,10 @@ index 37cb332..e446de0 100644
  
  const controlProps = computed(() => {
 diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
-index 4bfcffb..d8e75b1 100644
+index 4bfcffb..444bc8e 100644
 --- a/src/components/slider/Slider.vue
 +++ b/src/components/slider/Slider.vue
-@@ -1,3 +1,27 @@
+@@ -1,8 +1,33 @@
 +<script lang="ts">
 +/* The page's last input, a key or a pointer: one pair of listeners for every Slider, so a
 +   focus a script hands over after a press (a dialog's first control, a window coming
@@ -48,7 +48,13 @@ index 4bfcffb..d8e75b1 100644
  <script setup lang="ts">
  import {
      computed,
-@@ -11,13 +35,11 @@ import {
+     nextTick,
+     onBeforeUnmount,
++    onDeactivated,
+     onMounted,
+     ref,
+     useAttrs,
+@@ -11,13 +36,11 @@ import {
      watch,
  } from "vue";
  import {
@@ -62,7 +68,7 @@ index 4bfcffb..d8e75b1 100644
  import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
  import { frameStep } from "../../composables/motion/spring/exitClock";
  import { useOptionalDockContext } from "../dock/composables/dockContext";
-@@ -33,6 +55,8 @@ const props = withDefaults(defineProps<SliderProps>(), {
+@@ -33,6 +56,8 @@ const props = withDefaults(defineProps<SliderProps>(), {
      size: "md",
      invalid: false,
      loupe: false,
@@ -71,7 +77,7 @@ index 4bfcffb..d8e75b1 100644
  });
  const emits = defineEmits<{
      "update:modelValue": [value: number[] | undefined];
-@@ -61,6 +85,8 @@ const delegatedProps = computed(() => {
+@@ -61,6 +86,8 @@ const delegatedProps = computed(() => {
          modelValue: ________,
          defaultValue: _________,
          loupe: __________,
@@ -80,7 +86,7 @@ index 4bfcffb..d8e75b1 100644
          ...delegated
      } = props;
      // The containment law: reka's `contain` alignment clamps the thumb's value-follow
-@@ -217,8 +243,8 @@ const stopped = new Set<number>();
+@@ -217,8 +244,8 @@ const stopped = new Set<number>();
   *  `touchstart` reaches the hold, which would show the hand for a page gesture. */
  let leftToPage = false;
  /** A finger on the slider is on its dock. While a press is held, the slider keeps its
@@ -91,7 +97,7 @@ index 4bfcffb..d8e75b1 100644
   *  given back when the press moves across or wanders, ends as a tap, or hands over
   *  to the hand's hold as the slide starts. A second finger leaves both fingers to
   *  the page, and the dock stays open under them until the last of them lifts. */
-@@ -245,11 +271,29 @@ function onPress(event: PointerEvent): void {
+@@ -245,11 +272,29 @@ function onPress(event: PointerEvent): void {
          event.stopPropagation();
          return;
      }
@@ -121,7 +127,7 @@ index 4bfcffb..d8e75b1 100644
          onGrab(event);
          return;
      }
-@@ -274,16 +318,26 @@ function onPress(event: PointerEvent): void {
+@@ -274,16 +319,26 @@ function onPress(event: PointerEvent): void {
      };
      listenForIntent(true);
      pressHold.acquire();
@@ -150,7 +156,7 @@ index 4bfcffb..d8e75b1 100644
      const vertical = props.orientation === "vertical";
      const at = vertical ? event.clientY : event.clientX;
      let nearest: Element | null = null;
-@@ -303,6 +357,7 @@ function nearestThumb(event: PointerEvent): Element | null {
+@@ -303,6 +358,7 @@ function nearestThumb(event: PointerEvent): Element | null {
  /** A second finger: it goes to the page, with the press it found still held. The two
   *  rest on the dock, and the window hears each one's end (`onIntentEnd`). */
  function leaveToPage(pointerId: number): void {
@@ -158,7 +164,7 @@ index 4bfcffb..d8e75b1 100644
      stopped.add(pointerId);
      leftToPage = true;
      if (!intent) return;
-@@ -454,10 +509,17 @@ function takeHeldPress(at: PointerEvent): Element | null {
+@@ -454,10 +510,17 @@ function takeHeldPress(at: PointerEvent): Element | null {
      intent = null;
      listenForIntent(false);
      if (!held) return null;
@@ -178,7 +184,7 @@ index 4bfcffb..d8e75b1 100644
              new PointerEvent("pointerdown", {
                  bubbles: true,
                  cancelable: true,
-@@ -479,9 +541,6 @@ function takeHeldPress(at: PointerEvent): Element | null {
+@@ -479,9 +542,6 @@ function takeHeldPress(at: PointerEvent): Element | null {
      } finally {
          replaying = false;
      }
@@ -188,7 +194,7 @@ index 4bfcffb..d8e75b1 100644
  }
  
  function onIntentMove(event: PointerEvent): void {
-@@ -499,7 +558,10 @@ function onIntentMove(event: PointerEvent): void {
+@@ -499,7 +559,10 @@ function onIntentMove(event: PointerEvent): void {
          }
          return;
      }
@@ -200,7 +206,7 @@ index 4bfcffb..d8e75b1 100644
      if (Math.max(dx, dy) >= INTENT_PX) held.moved = true;
  }
  
-@@ -512,13 +574,17 @@ function onIntentEnd(event: PointerEvent): void {
+@@ -512,13 +575,17 @@ function onIntentEnd(event: PointerEvent): void {
      }
      const held = intent;
      if (!held || event.pointerId !== held.press.pointerId) return;
@@ -222,7 +228,7 @@ index 4bfcffb..d8e75b1 100644
              if (own.value.join() !== before) onRekaCommit([...own.value]);
              onLetGo(event);
          }
-@@ -534,11 +600,25 @@ onMounted(() => {
+@@ -534,11 +601,25 @@ onMounted(() => {
      pressHost = getRootEl();
      pressHost?.addEventListener("pointerdown", onPress, true);
      for (const type of HELD_EVENTS) pressHost?.addEventListener(type, onHeldPointer, true);
@@ -248,7 +254,7 @@ index 4bfcffb..d8e75b1 100644
      pressHost = null;
      intent = null;
      listenForIntent(false);
-@@ -552,6 +632,524 @@ const { isHeld } = useDockHold(getRootEl, {
+@@ -552,6 +633,665 @@ const { isHeld } = useDockHold(getRootEl, {
      enabled: () => !props.disabled && intent === null && !leftToPage,
  });
  
@@ -258,25 +264,31 @@ index 4bfcffb..d8e75b1 100644
 +   press, and a swipe across folds it), Tab on it, or a mouse resting on it (the sheet
 +   waits 120 ms). Each is a mark on the root.
 +   - WHERE IT FLOATS. Where the engine anchors (`anchor()`), the body is anchored to the
-+     root's box as the page shows it, so the engine itself keeps it there through a
-+     scroll, on the thread that scrolls. A frame loop reads the root's rectangle while the
-+     body floats and writes the rest as the body's `translate` and `scale`: the root's
-+     border and padding, since the body rests in the content box and floats there, and
-+     the scale an ancestor's transform gives it. Where the engine does not anchor, and
-+     while an ancestor's transform animates (`moving`), the loop writes the whole place.
-+     It never reads the body's own rectangle, which an anchored layer reports a frame
-+     behind a scroll. It reads every frame and writes only on a frame where something
-+     changed.
++     root, so the engine itself keeps it there through a scroll, on the thread that
++     scrolls. A frame loop reads the root's rectangle while the body floats and writes the
++     rest as the body's `translate` and `scale`: the root's border and padding, since the
++     body rests in the content box and floats there, and the scale an ancestor's
++     transform gives it. The loop writes the whole place, from the root's box as the page
++     draws it, where the engine does not anchor, while an ancestor's transform animates
++     (`moving`), and under a transformed ancestor where the engine's anchor is the box
++     before transforms (`anchorReadsTransforms`, read once). It never reads the body's own
++     rectangle, which an anchored layer reports a frame behind a scroll. It reads every
++     frame and writes only on a frame where something changed. A turned or skewed group
++     keeps the slider in the page.
 +   - WHAT IT CARRIES. Out of the page the body composites through none of its ancestors,
 +     so it carries what they did: the product of their opacity, their filters innermost
 +     first, and their masks, each mask mapped from the masked element's box onto the
 +     body's, so a feather feathers and a pass-through passes. A mask paints only inside
 +     its element's border box, so a masked body takes a clear border as room for its
-+     ground and its readout (styles.css). Outside the masked box the
-+     mask is not a clip: a layer that does not change along an axis, and spans the box on
-+     it, carries on past the box on that axis. A blend mixes with what lies under its
-+     group in the page, which a layer in the top layer cannot reach, so a slider inside a
-+     blended group does not float.
++     ground and its readout (styles.css). Past the masked box a layer that does not change
++     along an axis, and spans the box on it, carries on along that axis; along a fade it
++     ends with the box. A blend mixes with what lies under its group in the page, which a
++     layer in the top layer cannot reach, so a slider inside a blended group does not
++     float.
++   - WHERE IT IS CUT. The page clips the slider to each scroll port and clipping group it
++     sits in, and the body carries that clip (`portClip`), let out by its growth and its
++     readout while the root is inside the port, and closing as the root passes the
++     port's edge, so a slider scrolled out of its panel shows nothing outside it.
 +   - WHO TAKES A PRESS. The floating body takes no pointer, so the page's own hit test
 +     answers at the root's box, which keeps its place in the page: a layer of the page
 +     over the slider (a sticky bar, a toast) takes its own presses. A press that reaches
@@ -287,7 +299,8 @@ index 4bfcffb..d8e75b1 100644
 +     the margin's reach (the ground with the root's box cut out), are cut as it floats
 +     and again on any frame its size changed.
 +   - It returns to the page when its ground has folded: when the shell's last transition
-+     ends, or at once where nothing is running (a mouse that left inside the dwell).
++     ends, or at once where nothing is running (a mouse that left inside the dwell), and at
++     once when a `KeepAlive` puts the slider away.
 +   - A finger's tap leaves no hover mark: the mark is a mouse's `pointerenter`, never
 +     `:hover`.
 +   - Tab is the mark only when the last input before the focus was a key, or once a step
@@ -317,12 +330,11 @@ index 4bfcffb..d8e75b1 100644
 +        (expandOn.value && props.valueText ? 1 : 0),
 +);
 +
-+/** A capsule's outline as path commands: its long axis is its longer side. */
-+function capsule(x: number, y: number, w: number, h: number): string {
-+    const r = Math.min(w, h) / 2;
-+    return w >= h
-+        ? `M${x + r},${y} H${x + w - r} A${r},${r} 0 0 1 ${x + w - r},${y + h} H${x + r} A${r},${r} 0 0 1 ${x + r},${y} Z`
-+        : `M${x},${y + r} A${r},${r} 0 0 1 ${x + w},${y + r} V${y + h - r} A${r},${r} 0 0 1 ${x},${y + h - r} Z`;
++/** A rounded box's outline as path commands, its corner `r` (at most half its short side). */
++function rounded(x: number, y: number, w: number, h: number, r: number): string {
++    r = Math.max(0, Math.min(r, w / 2, h / 2));
++    const arc = `A${r},${r} 0 0 1`;
++    return `M${x + r},${y} H${x + w - r} ${arc} ${x + w},${y + r} V${y + h - r} ${arc} ${x + w - r},${y + h} H${x + r} ${arc} ${x},${y + h - r} V${y + r} ${arc} ${x + r},${y} Z`;
 +}
 +
 +/** The element the page composites an element through: its slot, its parent, or its
@@ -425,9 +437,11 @@ index 4bfcffb..d8e75b1 100644
 +        const words = split(pick(repeats) || "repeat", " ");
 +        const rep =
 +            words[0] === "repeat-x" ? ["repeat", "no-repeat"] : words[0] === "repeat-y" ? ["no-repeat", "repeat"] : [words[0], words[1] ?? words[0]];
++        // A tile that spans the area on an axis is the whole mask there: past the box it
++        // repeats only where it does not change, and along a fade it ends with the box.
 +        const flat = flatAxes(image);
-+        if (flat[0] && Math.abs(sw - aw) < 0.5 && Math.abs(ox) < 0.5) rep[0] = "repeat";
-+        if (flat[1] && Math.abs(sh - ah) < 0.5 && Math.abs(oy) < 0.5) rep[1] = "repeat";
++        const spans = [Math.abs(sw - aw) < 0.5 && Math.abs(ox) < 0.5, Math.abs(sh - ah) < 0.5 && Math.abs(oy) < 0.5];
++        for (const n of [0, 1]) if (spans[n]) rep[n] = flat[n] ? "repeat" : "no-repeat";
 +        const s = k / scale;
 +        return {
 +            image,
@@ -453,6 +467,7 @@ index 4bfcffb..d8e75b1 100644
 +let sized = "";
 +let placed = "";
 +let painted = "";
++let clipped = "";
 +let following = 0;
 +/** A masked body's clear border, in px (styles.css): the room its mask paints in. */
 +let room = 0;
@@ -460,6 +475,40 @@ index 4bfcffb..d8e75b1 100644
 +const anchored = typeof CSS !== "undefined" && CSS.supports?.("anchor-name: --a") === true;
 +const BOX_MOVES = new Set(["transform", "translate", "scale", "rotate"]);
 +const movesBox = new WeakMap<Animation, boolean>();
++const moved = (style: CSSStyleDeclaration): boolean =>
++    [...BOX_MOVES].some((name) => !["", "none"].includes(style.getPropertyValue(name)));
++
++/** Whether the engine's anchor is the box as the page draws it, an ancestor's transform
++    included (Chromium from 144, Safari), or the box before transforms (Firefox, Chromium
++    125 to 143). Read once on the page, from a probe anchored to a box under a translated
++    parent, the first time a floating slider has a transformed ancestor. */
++let anchorSeesTransforms: boolean | null = null;
++function anchorReadsTransforms(): boolean {
++    if (anchorSeesTransforms !== null) return anchorSeesTransforms;
++    const name = "--glass-slider-probe";
++    const hidden = "opacity:0;pointer-events:none;margin:0;padding:0;border:0;inline-size:1px;block-size:1px";
++    const parent = document.createElement("div");
++    const anchor = document.createElement("div");
++    const probe = document.createElement("div");
++    parent.style.cssText = `position:fixed;left:0;top:0;translate:40px 40px;${hidden}`;
++    anchor.style.cssText = `anchor-name:${name};${hidden}`;
++    probe.style.cssText = `position:fixed;position-anchor:${name};inset:anchor(top) auto auto anchor(left);position-visibility:always;${hidden}`;
++    probe.popover = "manual";
++    parent.append(anchor);
++    document.body.append(parent, probe);
++    try {
++        probe.showPopover();
++        const at = probe.getBoundingClientRect();
++        const to = anchor.getBoundingClientRect();
++        anchorSeesTransforms = Math.abs(at.left - to.left) < 1 && Math.abs(at.top - to.top) < 1;
++    } catch {
++        anchorSeesTransforms = false;
++    } finally {
++        parent.remove();
++        probe.remove();
++    }
++    return anchorSeesTransforms;
++}
 +
 +/** Whether an element of the lineage runs an animation of its transform. WebKit leaves an
 +    anchored layer where such an animation started until it ends, so the body is placed by
@@ -481,6 +530,56 @@ index 4bfcffb..d8e75b1 100644
 +        if (moves) return true;
 +    }
 +    return false;
++}
++
++/** The box an out-of-flow element is placed in: the nearest ancestor that holds it. Only
++    that ancestor's clip, and those above it, cut it in the page. */
++const holdsFixed = (style: CSSStyleDeclaration): boolean =>
++    moved(style) ||
++    ["filter", "perspective"].some((name) => !["", "none"].includes(style.getPropertyValue(name))) ||
++    /paint|layout|strict|content/.test(style.getPropertyValue("contain")) ||
++    !["", "normal"].includes(style.getPropertyValue("container-type")) ||
++    /transform|filter|perspective/.test(style.getPropertyValue("will-change"));
++const outOfFlow = (style: CSSStyleDeclaration): string =>
++    style.position === "fixed" || style.position === "absolute" ? style.position : "";
++
++/** Where the page clips the slider: each scroll port or clipping group it is drawn in, as
++    one box in the viewport. Each side is let out by as far as the body reaches past the
++    root there (`reach`: the grown ground, the readout), and closes as the root passes that
++    side, so a slider that has left a port shows nothing outside it. The viewport is the
++    top layer's own clip, so the page's root boxes are not read. */
++function portClip(box: DOMRect, reach: number[]): number[] | null {
++    const page = document.documentElement;
++    const pageVisible = lineage.at(-1)?.[1].overflow === "visible";
++    const clip = [-Infinity, Infinity, Infinity, -Infinity];
++    let wants = outOfFlow(lineage[0][1]);
++    for (const [el, style] of lineage.slice(1)) {
++        if (wants === "top") break;
++        const holds = wants === "" || (wants === "absolute" && style.position !== "static") || holdsFixed(style);
++        if (!holds) continue;
++        wants = outOfFlow(style);
++        // A layer in the top layer is placed in the viewport: nothing above it clips it.
++        if (el.matches(":popover-open, :modal")) wants = "top";
++        if (el === page || (el === document.body && pageVisible) || !(el instanceof HTMLElement)) continue;
++        const paint = /paint|strict|content/.test(style.getPropertyValue("contain"));
++        const [cx, cy] = [paint || style.overflowX !== "visible", paint || style.overflowY !== "visible"];
++        if (!cx && !cy) continue;
++        const r = el.getBoundingClientRect();
++        const k = el.offsetWidth > 0 ? r.width / el.offsetWidth : 1;
++        const port = [r.top + el.clientTop * k, 0, 0, r.left + el.clientLeft * k];
++        port[1] = port[3] + el.clientWidth * k;
++        port[2] = port[0] + el.clientHeight * k;
++        // How far the root has passed each side, and how much of it is still inside.
++        const past = [port[0] - box.top, box.right - port[1], box.bottom - port[2], port[3] - box.left];
++        const size = [box.height, box.width, box.height, box.width];
++        for (let side = 0; side < 4; side++) {
++            if (!(side % 2 ? cx : cy)) continue;
++            const out = Math.min(reach[side], Math.max(0, Math.min(reach[side] - past[side], size[side] - past[side])));
++            const edge = port[side] + (side === 0 || side === 3 ? -out : out);
++            clip[side] = side === 0 || side === 3 ? Math.max(clip[side], edge) : Math.min(clip[side], edge);
++        }
++    }
++    return clip.some(Number.isFinite) ? clip : null;
 +}
 +
 +const blends = (style: CSSStyleDeclaration): boolean => !["", "normal"].includes(style.mixBlendMode);
@@ -509,12 +608,14 @@ index 4bfcffb..d8e75b1 100644
 +        cutPaths(l, t, r, b);
 +    }
 +    let opacity = 1;
++    let transformed = false;
 +    const filters: string[] = [];
 +    const layers: Layer[][] = [];
 +    for (const [el, style] of lineage) {
 +        opacity *= Number(style.opacity) || 0;
 +        if (style.filter && style.filter !== "none") filters.push(style.filter);
 +        if (masked(style)) layers.push(maskLayers(el, style, x, y, scale));
++        transformed ||= moved(style);
 +    }
 +    // One group's layers composite among themselves; each further group meets the rest by
 +    // `intersect`. The group with most layers goes at the bottom, so every other one has a
@@ -539,9 +640,11 @@ index 4bfcffb..d8e75b1 100644
 +        }
 +    }
 +    // Anchored, the sheet puts the body's border box on the root's as the page shows it, and
-+    // the shift is the root's border and padding; otherwise the shift is the whole place. A
-+    // masked body's own clear border (`room`) is taken off either way.
-+    const byScript = !anchored || moving();
++    // the shift is the root's border and padding; otherwise the shift is the whole place,
++    // the root's box as the page draws it. The script places it where the engine does not
++    // anchor, where its anchor leaves out an ancestor's transform, and while one animates.
++    // A masked body's own clear border (`room`) is taken off either way.
++    const byScript = !anchored || moving() || (transformed && !anchorReadsTransforms());
 +    const shift = byScript ? [x - room * scale, y - room * scale] : [(l - room) * scale, (t - room) * scale];
 +    const place = [...shift, scale, byScript].join("|");
 +    if (place !== placed) {
@@ -550,6 +653,30 @@ index 4bfcffb..d8e75b1 100644
 +        body.style.setProperty("--slider-body-x", `${shift[0]}px`);
 +        body.style.setProperty("--slider-body-y", `${shift[1]}px`);
 +        body.style.setProperty("--slider-body-scale", String(scale));
++    }
++    // How far the body reaches past the root's box on each side (its children's own boxes),
++    // and the page's clip, written in the body's own space.
++    const reach = [0, 0, 0, 0];
++    for (const child of body.children) {
++        if (!(child instanceof HTMLElement) || !child.offsetParent) continue;
++        const [cl, ct] = [child.offsetLeft, child.offsetTop];
++        reach[0] = Math.max(reach[0], (-ct - t) * scale);
++        reach[1] = Math.max(reach[1], (cl + child.offsetWidth - size[0] - r) * scale);
++        reach[2] = Math.max(reach[2], (ct + child.offsetHeight - size[1] - b) * scale);
++        reach[3] = Math.max(reach[3], (-cl - l) * scale);
++    }
++    const port = portClip(box, reach);
++    const near = (v: number): number => Math.round(Math.min(Math.max(v, -1e5), 1e5) * 100) / 100;
++    const [ox, oy] = [x - room * scale, y - room * scale];
++    const cut = port
++        ? (() => {
++              const [top, right, bottom, left] = [(port[0] - oy) / scale, (port[1] - ox) / scale, (port[2] - oy) / scale, (port[3] - ox) / scale].map(near);
++              return `polygon(${left}px ${top}px, ${right}px ${top}px, ${right}px ${bottom}px, ${left}px ${bottom}px)`;
++          })()
++        : "none";
++    if (cut !== clipped) {
++        clipped = cut;
++        body.style.setProperty("--slider-body-clip", cut);
 +    }
 +}
 +
@@ -575,16 +702,22 @@ index 4bfcffb..d8e75b1 100644
 +    const sw = shell.offsetWidth;
 +    const sh = shell.offsetHeight;
 +    const g = Math.max(0, (sw - tw) / 2);
++    // Each corner is the sheet's own: the band's and the ground's.
++    const band = px(getComputedStyle(track).borderTopLeftRadius);
++    const ground = px(getComputedStyle(shell).borderTopLeftRadius);
 +    const clamp = (v: number, max: number): number => Math.min(Math.max(v, 0), max);
 +    // The root's border box, from the shell's corner.
 +    const x0 = clamp(-l - shell.offsetLeft, sw);
 +    const y0 = clamp(-t - shell.offsetTop, sh);
 +    const x1 = clamp(body.clientWidth + r - shell.offsetLeft, sw);
 +    const y1 = clamp(body.clientHeight + b - shell.offsetTop, sh);
-+    shell.style.setProperty("--slider-ring", `path(evenodd, "${capsule(0, 0, sw, sh)} ${capsule(g, g, tw, th)}")`);
++    shell.style.setProperty(
++        "--slider-ring",
++        `path(evenodd, "${rounded(0, 0, sw, sh, ground)} ${rounded(g, g, tw, th, band)}")`,
++    );
 +    shell.style.setProperty(
 +        "--slider-reach",
-+        `path(evenodd, "${capsule(0, 0, sw, sh)} M${x0},${y0} H${x1} V${y1} H${x0} Z")`,
++        `path(evenodd, "${rounded(0, 0, sw, sh, ground)} M${x0},${y0} H${x1} V${y1} H${x0} Z")`,
 +    );
 +}
 +
@@ -646,12 +779,16 @@ index 4bfcffb..d8e75b1 100644
 +    for (let el: Element | null = root; el; el = flatParent(el)) {
 +        lineage.push([el, getComputedStyle(el)]);
 +    }
-+    if (lineage.some(([, style]) => blends(style))) {
++    // The body follows a move and an even scale. Under a turned or skewed group the root's
++    // drawn box is no longer its own shape, so the slider stays in the page there.
++    const box = root.getBoundingClientRect();
++    const even = Math.abs(box.width * root.offsetHeight - box.height * root.offsetWidth) <= box.width * root.offsetHeight * 0.01;
++    if (!even || lineage.some(([, style]) => blends(style))) {
 +        lineage = [];
 +        return;
 +    }
 +    readGround();
-+    sized = placed = painted = "";
++    sized = placed = painted = clipped = "";
 +    body.showPopover();
 +    placeBody();
 +    followRoot(true);
@@ -758,6 +895,16 @@ index 4bfcffb..d8e75b1 100644
 +    root?.addEventListener("pointerdown", onRootPress, true);
 +});
 +
++/* Put away by `KeepAlive` while in use: the slider leaves the page with no `pointerleave`
++   and, in WebKit, no `focusout`, so its marks are cleared and its body lands here. */
++onDeactivated(() => {
++    hovered.value = false;
++    focusKey.value = false;
++    fingerDown.value = false;
++    fingerId = null;
++    landBody();
++});
++
 +onBeforeUnmount(() => {
 +    watchInput(false);
 +    const root = getRootEl();
@@ -773,7 +920,7 @@ index 4bfcffb..d8e75b1 100644
  /* A PRESS LEAVES NO RING. reka focuses a thumb from script on a press, and both engines
     match a script focus as `:focus-visible` unless a mouse focused something just before
     it, so a released mouse, pen or touch press left the keyboard ring on the track, and on
-@@ -587,6 +1185,10 @@ function onFocusIn(event: FocusEvent): void {
+@@ -587,6 +1327,10 @@ function onFocusIn(event: FocusEvent): void {
  }
  
  function onKeyDownCapture(event: KeyboardEvent): void {
@@ -784,7 +931,7 @@ index 4bfcffb..d8e75b1 100644
      const thumb = pressFocused;
      if (!thumb || KEYS_WITHOUT_RING.has(event.key)) return;
      pressFocused = null;
-@@ -619,86 +1221,7 @@ function onPointerDown(event: PointerEvent): void {
+@@ -619,86 +1363,7 @@ function onPointerDown(event: PointerEvent): void {
      );
  }
  
@@ -871,7 +1018,7 @@ index 4bfcffb..d8e75b1 100644
  
  /** A value's place between min and max, from 0 to 1. */
  function fractionOf(value: number): number {
-@@ -708,82 +1231,89 @@ function fractionOf(value: number): number {
+@@ -708,82 +1373,89 @@ function fractionOf(value: number): number {
      return Math.min(1, Math.max(0, (value - min) / (max - min)));
  }
  
@@ -1029,7 +1176,7 @@ index 4bfcffb..d8e75b1 100644
  
  /* EACH END OF A RANGE IS NAMED. reka names an unlabelled range's thumbs "Minimum" and
     "Maximum", and a labelled one's both after the group, so a drawer with two range
-@@ -793,6 +1323,9 @@ const hostStyle = computed<Record<string, string> | undefined>(() => {
+@@ -793,6 +1465,9 @@ const hostStyle = computed<Record<string, string> | undefined>(() => {
     composed by reference, so the visible label stays the one source; one named by
     `aria-label` is composed as a string. A single thumb takes the group's name as given. */
  const isRange = computed(() => own.value.length > 1);
@@ -1039,7 +1186,7 @@ index 4bfcffb..d8e75b1 100644
  const endId = useId();
  function thumbLabel(index: number): string | undefined {
      const label = attrs["aria-label"] as string | undefined;
-@@ -842,11 +1375,16 @@ try {
+@@ -842,11 +1517,16 @@ try {
          :class="props.class"
          :data-variant="v"
          :data-range="isRange || undefined"
@@ -1057,7 +1204,7 @@ index 4bfcffb..d8e75b1 100644
          :data-motion="motionAxis.dataMotion.value"
          :data-touch="touched || undefined"
          :style="hostStyle"
-@@ -862,45 +1400,6 @@ try {
+@@ -862,45 +1542,6 @@ try {
          @focusin="onFocusIn"
          @keydown.capture="onKeyDownCapture"
      >
@@ -1103,7 +1250,7 @@ index 4bfcffb..d8e75b1 100644
          <!-- The two ends' names, referenced by each thumb's `aria-labelledby` after the
               group's own label (hidden nodes still name: accname computes from the text of
               a referenced node whether or not it renders). -->
-@@ -908,6 +1407,24 @@ try {
+@@ -908,6 +1549,24 @@ try {
              <span :id="`${endId}-0`" hidden>from</span>
              <span :id="`${endId}-1`" hidden>to</span>
          </template>
@@ -1128,7 +1275,7 @@ index 4bfcffb..d8e75b1 100644
          <SliderTrack class="slider-track track-well">
              <span
                  v-if="marks.length"
-@@ -924,27 +1441,13 @@ try {
+@@ -924,27 +1583,13 @@ try {
                  />
              </span>
              <!--
@@ -1161,7 +1308,7 @@ index 4bfcffb..d8e75b1 100644
              </span>
          </SliderTrack>
          <!--
-@@ -964,6 +1467,16 @@ try {
+@@ -964,6 +1609,16 @@ try {
              :aria-valuetext="props.valueText?.(value as number, key) ?? undefined"
              :style="{ '--slider-p': fractionOf(value as number) }"
              class="slider-thumb"
@@ -1180,7 +1327,7 @@ index 4bfcffb..d8e75b1 100644
      </SliderRoot>
  </template>
 diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
-index e39942b..e46e731 100644
+index e39942b..9b083a5 100644
 --- a/src/components/slider/styles.css
 +++ b/src/components/slider/styles.css
 @@ -1,13 +1,12 @@
@@ -1212,10 +1359,13 @@ index e39942b..e46e731 100644
  }
  
  .glass-slider[data-orientation="vertical"] {
-@@ -81,6 +80,13 @@
+@@ -81,11 +80,22 @@
      --slider-thumb-size: var(--slider-thumb-size-lg);
  }
  
+-/* ONE RADIUS, derived: half the band's height, read by the track, the fill and the thumb,
+-   so every end is a circle of the band's own height. `--radius-pill` (1rem) cannot draw
+-   a capsule above 32px and reshapes a fill narrower than it is tall. */
 +/* THE ROOT HOLDS ITS BOX. Its body (the track and the thumbs) floats above the page while
 +   the slider is in use (THE EXPANDED VIEW, below), and the root keeps the band's own
 +   size meanwhile, so nothing beside it moves. */
@@ -1223,10 +1373,20 @@ index e39942b..e46e731 100644
 +    min-block-size: var(--slider-track-height, 0.375rem);
 +}
 +
- /* ONE RADIUS, derived: half the band's height, read by the track, the fill and the thumb,
-    so every end is a circle of the band's own height. `--radius-pill` (1rem) cannot draw
-    a capsule above 32px and reshapes a fill narrower than it is tall. */
-@@ -147,8 +153,7 @@
++/* ONE CORNER, the band's, read by the track, the fill and the thumb: half the band's
++   height by default, so every end is a circle of the band's own height. `--radius-pill`
++   (1rem) cannot draw a capsule above 32px and reshapes a fill narrower than it is tall.
++   Geometry reads the band's half height (`--slider-half`), never the corner, so a corner
++   ruled apart from the height changes only the corners. The grown ground's corner is its
++   own token (`--slider-body-radius`, THE EXPANDED VIEW). */
+ .glass-slider {
+-    --slider-radius: calc(var(--slider-track-height, 0.375rem) / 2);
++    --slider-half: calc(var(--slider-track-height, 0.375rem) / 2);
++    --slider-radius: var(--slider-half);
+ }
+ 
+ .glass-slider .slider-track,
+@@ -147,8 +157,7 @@
      }
  
      .glass-slider .slider-thumb::after {
@@ -1236,7 +1396,7 @@ index e39942b..e46e731 100644
          content: "";
          position: absolute;
      }
-@@ -159,14 +164,16 @@
+@@ -159,14 +168,16 @@
  
      .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb::after,
      .glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb::after {
@@ -1257,7 +1417,7 @@ index e39942b..e46e731 100644
      }
  
      .glass-slider[data-orientation="vertical"] .slider-thumb::after {
-@@ -174,13 +181,15 @@
+@@ -174,13 +185,15 @@
      }
  
      .glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb::after {
@@ -1277,7 +1437,7 @@ index e39942b..e46e731 100644
      }
  }
  
-@@ -193,67 +202,118 @@
+@@ -193,67 +206,118 @@
      width: 100%;
      flex-grow: 1;
      height: var(--slider-track-height, 0.375rem);
@@ -1405,7 +1565,7 @@ index e39942b..e46e731 100644
 +    --slider-press-clock: var(--spring-press-duration) var(--spring-press);
 +    --slider-tuck: 0.25px;
 +    --slider-tuck0: 0px;
-+    --value-mark-inset: var(--slider-radius);
++    --value-mark-inset: var(--slider-half);
 +}
 +
 +.glass-slider[data-range] {
@@ -1443,7 +1603,7 @@ index e39942b..e46e731 100644
      /* A mark is a graphic a hand aims at, so it owes 3:1 on the track: the shared 34 %
         dot read 2.1:1 there in light and 2.7:1 in dark, and the full ink reads 13:1 and
         up in both. It is the register's default here, so a site's `--value-mark-color`
-@@ -261,90 +321,104 @@
+@@ -261,90 +325,104 @@
      --_value-mark-default: var(--foreground);
  }
  
@@ -1608,7 +1768,7 @@ index e39942b..e46e731 100644
  }
  
  /* The track carries the keyboard ring (below), so the UA outline is suppressed in the
-@@ -353,23 +427,6 @@
+@@ -353,23 +431,6 @@
      outline: none;
  }
  
@@ -1632,7 +1792,7 @@ index e39942b..e46e731 100644
  /* Keyboard focus rings the TRACK, not the thumb. `:focus-visible` and not
     `:focus-within`: the latter matches pointer focus too, so grabbing the track with a
     mouse painted the keyboard ring. No `:focus-within` fallback pairs with it — that
-@@ -397,58 +454,51 @@
+@@ -397,58 +458,51 @@
      outline-offset: 2px;
  }
  
@@ -1719,7 +1879,7 @@ index e39942b..e46e731 100644
  }
  
  /* The disabled register dims the scrubber's whole value: the fill and the disc
-@@ -473,12 +523,12 @@
+@@ -473,12 +527,12 @@
     The track's background is a consumer-supplied ramp, the range is transparent — the
     gradient itself IS the fill — and the thumb is a slim squircle spanning the full
     track height, a ring of the band's height under the same law as the scrubber's disc.
@@ -1735,7 +1895,7 @@ index e39942b..e46e731 100644
  }
  
  .glass-slider[data-variant="spectrum"] .slider-thumb {
-@@ -524,6 +574,378 @@
+@@ -524,6 +578,398 @@
      height: auto;
  }
  
@@ -1748,9 +1908,10 @@ index e39942b..e46e731 100644
 +   adds nothing to any scroller's scrollable width, and no ancestor's clip cuts it. The
 +   root's box never changes, so no neighbour moves.
 +   · g is `--slider-expand-outset` (0.5rem), never more than two thirds of the band.
-+   · THE GROUND is the shell, one capsule g out from the track on every side, radius
-+     H/2 + g, painting the track's ground (`--slider-ground`). It shows only while the
-+     body floats, from the band's own capsule, and `--slider-open` says how far it is
++   · THE GROUND is the shell, g out from the track on every side, its corner
++     `--slider-body-radius` (the band's corner plus g, concentric), painting the
++     track's ground (`--slider-ground`). It shows only while the body floats, from the
++     band's own capsule, and `--slider-open` says how far it is
 +     open: g/2 under a resting mouse (a hover edge moves 4 px), g on a press or Tab. One
 +     leg, `clip-path`, over `--duration-fast` (200 ms) on `--ease-out`, one clock both
 +     ways: a page-thread clip is an effect of 200 ms at most, and a spring curve rides
@@ -1783,17 +1944,19 @@ index e39942b..e46e731 100644
 +        var(--slider-expand-outset, 0.5rem),
 +        calc(var(--slider-track-height, 0.375rem) * 2 / 3)
 +    );
-+    --slider-open: 0px;
++    --slider-open-k: 0;
++    --slider-open: calc(var(--slider-g) * var(--slider-open-k));
++    --slider-body-radius: calc(var(--slider-radius) + var(--slider-g));
 +    --slider-grow-delay: 0s;
 +}
 +
 +.glass-slider[data-expand][data-hover] {
-+    --slider-open: calc(var(--slider-g) / 2);
++    --slider-open-k: 0.5;
 +    --slider-grow-delay: 120ms;
 +}
 +
 +.glass-slider[data-expand]:is([data-held], [data-pressed], [data-focus-key]) {
-+    --slider-open: var(--slider-g);
++    --slider-open-k: 1;
 +    --slider-grow-delay: 0s;
 +}
 +
@@ -1827,7 +1990,8 @@ index e39942b..e46e731 100644
 +   `scale`, and where the engine does not anchor, the whole place. It carries what the page
 +   composites the slider through: its ancestors' opacity, filters and masks, so a dimmed,
 +   fading or feathered group dims, fades or feathers it as it did in the page, and
-+   floating and landing change nothing on their own frame. It takes no pointer: the page's
++   floating and landing change nothing on their own frame; and the clip of each port it
++   sits in, let out by its growth (`--slider-body-clip`). It takes no pointer: the page's
 +   hit test answers at the root's box, and the margin past it reaches out (below). */
 +.slider-body:popover-open {
 +    position: fixed;
@@ -1840,6 +2004,7 @@ index e39942b..e46e731 100644
 +    isolation: isolate;
 +    opacity: var(--slider-body-opacity, 1);
 +    filter: var(--slider-body-filter, none);
++    clip-path: var(--slider-body-clip, none);
 +    pointer-events: none;
 +}
 +
@@ -1879,13 +2044,16 @@ index e39942b..e46e731 100644
 +    position: absolute;
 +    z-index: -1;
 +    inset-inline: calc(-1 * var(--slider-g));
-+    inset-block: calc(50% - var(--slider-radius) - var(--slider-g));
++    inset-block: calc(50% - var(--slider-half) - var(--slider-g));
 +    padding: var(--slider-g);
-+    border-radius: calc(var(--slider-radius) + var(--slider-g));
++    border-radius: var(--slider-body-radius);
 +    background: var(--slider-ground);
 +    clip-path: inset(
 +        calc(var(--slider-g) - var(--slider-open))
-+        round calc(var(--slider-radius) + var(--slider-open))
++        round calc(
++            var(--slider-radius) +
++                (var(--slider-body-radius) - var(--slider-radius)) * var(--slider-open-k)
++        )
 +    );
 +    transition: clip-path var(--duration-fast) var(--ease-out) var(--slider-grow-delay);
 +}
@@ -1908,7 +2076,7 @@ index e39942b..e46e731 100644
 +}
 +
 +.glass-slider[data-orientation="vertical"] .slider-body:popover-open > .slider-shell {
-+    inset-inline: calc(50% - var(--slider-radius) - var(--slider-g));
++    inset-inline: calc(50% - var(--slider-half) - var(--slider-g));
 +    inset-block: calc(-1 * var(--slider-g));
 +}
 +
@@ -2028,24 +2196,35 @@ index e39942b..e46e731 100644
 +   above the thumb being changed, riding it by the same fraction. It shows while held or
 +   under Tab, never on a hover, and only while the body floats, so no plate's clip cuts
 +   it. It enters from 0.9 with its fade and leaves by fading at scale 1; the scale is
-+   reset only once it is clear. Its box is a fixed size in `ch`, the widest text it has
-+   shown, and contained, so a text change is laid out inside it alone. It is
-+   `aria-hidden`: the thumb already says the same string as `aria-valuetext`. */
++   reset only once it is clear. It rides inside the slider's own box, so at either end it
++   stops at the band's end rather than crossing it. Its box is a fixed size in `ch`, the
++   widest text it has shown, and contained, so a text change is laid out inside it alone.
++   It is `aria-hidden`: the thumb already says the same string as `aria-valuetext`. */
 +.slider-readout {
 +    display: none;
 +}
 +
 +.slider-body:popover-open > .slider-readout {
++    --slider-readout-w: calc(var(--slider-readout-ch, 4) * 1ch + 1rem);
++    --slider-readout-len: var(--slider-readout-w);
++    /* The readout's start along the track, its centre on the thumb's, held between the
++       band's two ends. */
 +    --slider-ride: calc(
 +        var(--slider-sign) *
-+            (var(--slider-radius) + var(--slider-pa, 0) * var(--slider-travel) - 50%)
++            clamp(
++                0px,
++                var(--slider-half) + var(--slider-pa, 0) * var(--slider-travel) -
++                    var(--slider-readout-len) / 2,
++                var(--slider-travel) + var(--slider-track-height, 0.375rem) -
++                    var(--slider-readout-len)
++            )
 +    );
 +    display: block;
 +    position: absolute;
 +    left: 0;
-+    bottom: calc(50% + var(--slider-radius) + var(--slider-g) * 1.5);
++    bottom: calc(50% + var(--slider-half) + var(--slider-g) * 1.5);
 +    box-sizing: border-box;
-+    inline-size: calc(var(--slider-readout-ch, 4) * 1ch + 1rem);
++    inline-size: var(--slider-readout-w);
 +    block-size: 1.5rem;
 +    contain: layout size;
 +    border-radius: var(--radius-pill);
@@ -2076,7 +2255,8 @@ index e39942b..e46e731 100644
 +}
 +
 +.glass-slider[data-orientation="vertical"] .slider-body:popover-open > .slider-readout {
-+    left: calc(50% + var(--slider-radius) + var(--slider-g) * 1.5);
++    --slider-readout-len: 1.5rem;
++    left: calc(50% + var(--slider-half) + var(--slider-g) * 1.5);
 +    bottom: 0;
 +    transform-origin: 0 50%;
 +}
@@ -2114,7 +2294,7 @@ index e39942b..e46e731 100644
  /* Forced colours: the material band flattens, so the value must survive in system ink
     alone. The track becomes the system field, the fill the system highlight, and the
     spectrum handle keeps a CanvasText edge — the binary-triad form. */
-@@ -535,7 +957,7 @@
+@@ -535,7 +981,7 @@
      .slider-range {
          background: Highlight;
      }
@@ -2123,7 +2303,7 @@ index e39942b..e46e731 100644
          forced-color-adjust: none;
          background: Canvas;
          border: 1px solid CanvasText;
-@@ -547,175 +969,43 @@
+@@ -547,175 +993,43 @@
      }
      /* Under forced colours each ring is the system's `Highlight`: the focused track,
         the focused spectrum thumb and a range's focused end. The thumbs opt out of
@@ -2706,10 +2886,10 @@ index 698a132..bdcf53e 100644
  });
 diff --git a/tests/components/ui/slider/expand.test.ts b/tests/components/ui/slider/expand.test.ts
 new file mode 100644
-index 0000000..630292f
+index 0000000..ab6c54e
 --- /dev/null
 +++ b/tests/components/ui/slider/expand.test.ts
-@@ -0,0 +1,115 @@
+@@ -0,0 +1,177 @@
 +// The expanded view is on by default. Its body (the track and the thumbs) is a manual
 +// popover, so while the slider is in use it floats in the top layer over the root's box,
 +// and the shell, the track's ground, grows round the band there. `expand` false keeps the
@@ -2717,8 +2897,8 @@ index 0000000..630292f
 +// every case.
 +import { readFileSync } from "node:fs";
 +import { mount } from "@vue/test-utils";
-+import { nextTick } from "vue";
-+import { afterEach, describe, expect, it } from "vitest";
++import { KeepAlive, defineComponent, h, nextTick, ref } from "vue";
++import { afterEach, describe, expect, it, vi } from "vitest";
 +import { Slider } from "@glass/components/slider";
 +
 +const css = readFileSync("src/components/slider/styles.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -2779,6 +2959,12 @@ index 0000000..630292f
 +        }
 +    });
 +
++    it("holds the readout inside the slider's own box, so neither end puts it off the screen", () => {
++        expect(css).toMatch(
++            /--slider-ride: calc\(\s*var\(--slider-sign\) \*\s*clamp\(\s*0px,\s*var\(--slider-half\) \+ var\(--slider-pa, 0\) \* var\(--slider-travel\) -\s*var\(--slider-readout-len\) \/ 2,\s*var\(--slider-travel\) \+ var\(--slider-track-height, 0\.375rem\) -\s*var\(--slider-readout-len\)\s*\)/,
++        );
++    });
++
 +    it("a resting mouse marks the root, and a finger does not", async () => {
 +        const wrapper = mount(Slider, {
 +            props: { modelValue: [40], "aria-label": "Level" },
@@ -2799,8 +2985,9 @@ index 0000000..630292f
 +    });
 +
 +    it("grows g/2 under a resting mouse after 120 ms, and g on a press or Tab, on one 200 ms clock", () => {
-+        expect(css).toMatch(/\[data-hover\] \{[^}]*--slider-open: calc\(var\(--slider-g\) \/ 2\);[^}]*--slider-grow-delay: 120ms;/);
-+        expect(css).toMatch(/:is\(\[data-held\], \[data-pressed\], \[data-focus-key\]\) \{[^}]*--slider-open: var\(--slider-g\);/);
++        expect(css).toMatch(/--slider-open: calc\(var\(--slider-g\) \* var\(--slider-open-k\)\);/);
++        expect(css).toMatch(/\[data-hover\] \{[^}]*--slider-open-k: 0\.5;[^}]*--slider-grow-delay: 120ms;/);
++        expect(css).toMatch(/:is\(\[data-held\], \[data-pressed\], \[data-focus-key\]\) \{[^}]*--slider-open-k: 1;/);
 +        expect(css).toMatch(/transition: clip-path var\(--duration-fast\) var\(--ease-out\) var\(--slider-grow-delay\);/);
 +        // The floating body takes no pointer, so the page's hit test answers at the root's
 +        // box; the margin past the root takes the drag while in use, unless the page has a
@@ -2808,6 +2995,61 @@ index 0000000..630292f
 +        expect(css).toMatch(/\.slider-body:popover-open \{[^}]*pointer-events: none;/);
 +        expect(css).toMatch(/\.slider-body:popover-open > \.slider-shell::before \{[^}]*clip-path: var\(--slider-reach, inset\(50%\)\);/);
 +        expect(css).toMatch(/\[data-hover\]\):not\(\[data-reach-off\]\)\s*\.slider-body:popover-open\s*> \.slider-shell::before \{\s*pointer-events: auto;/);
++    });
++
++    it("keeps each corner in one token: the band's and the grown ground's", () => {
++        expect(css).toMatch(/--slider-radius: var\(--slider-half\);/);
++        expect(css).toMatch(/--slider-body-radius: calc\(var\(--slider-radius\) \+ var\(--slider-g\)\);/);
++        // Geometry reads the band's half height, never a corner.
++        const geometry = css.replace(/border-radius:[^;]*;|round calc\([^;]*;|round var\(--slider-radius\)\)|--slider-body-radius:[^;]*;|--slider-radius:[^;]*;/g, "");
++        expect(geometry).not.toMatch(/var\(--slider-(radius|body-radius)\)/);
++    });
++
++    it("lands when a KeepAlive puts it away in use, and floats again on its next hover", async () => {
++        const shown = ref(true);
++        const Other = defineComponent({ render: () => h("p", "other") });
++        const Host = defineComponent({
++            setup: () => () =>
++                h(KeepAlive, null, [shown.value ? h(Slider, { modelValue: [40], "aria-label": "Level" }) : h(Other)]),
++        });
++        const wrapper = mount(Host, { attachTo: document.body });
++        await nextTick();
++        const root = wrapper.find(".glass-slider").element as HTMLElement;
++        const body = root.querySelector(".slider-body") as HTMLElement;
++        // The test's DOM has no popover and no animation list: the body's popover is a flag.
++        const page = document as Document & { getAnimations?: () => Animation[] };
++        const listed = typeof page.getAnimations === "function";
++        if (!listed) page.getAnimations = () => [];
++        let open = false;
++        Object.assign(body, { showPopover: () => void (open = true), hidePopover: () => void (open = false) });
++        const matches = body.matches.bind(body);
++        body.matches = (selector: string) => (selector === ":popover-open" ? open : matches(selector));
++        const frames = vi.spyOn(window, "requestAnimationFrame");
++        const settle = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
++        root.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
++        await nextTick();
++        await settle(50);
++        expect(open).toBe(true);
++        shown.value = false;
++        await nextTick();
++        expect(open).toBe(false);
++        expect(root.hasAttribute("data-hover")).toBe(false);
++        // No frame loop runs on the slider while it is put away.
++        await settle(50);
++        const before = frames.mock.calls.length;
++        await settle(100);
++        expect(frames.mock.calls.length).toBe(before);
++        shown.value = true;
++        await nextTick();
++        expect(root.hasAttribute("data-hover")).toBe(false);
++        root.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
++        await nextTick();
++        await settle(50);
++        expect(root.hasAttribute("data-hover")).toBe(true);
++        expect(open).toBe(true);
++        frames.mockRestore();
++        if (!listed) delete page.getAnimations;
++        wrapper.unmount();
 +    });
 +
 +    it("anchors its body to its root where the engine anchors, with a name of its own", async () => {

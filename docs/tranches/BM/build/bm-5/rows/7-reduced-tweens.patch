@@ -1,5 +1,5 @@
 diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
-index c920456..e46e731 100644
+index 89e19f9..9b083a5 100644
 --- a/src/components/slider/styles.css
 +++ b/src/components/slider/styles.css
 @@ -31,7 +31,7 @@
@@ -11,7 +11,7 @@ index c920456..e46e731 100644
  }
  
  .glass-slider[data-orientation="vertical"] {
-@@ -207,7 +207,7 @@
+@@ -211,7 +211,7 @@
         grown ground round it carries no seam. */
      box-shadow: none;
      transition:
@@ -20,7 +20,7 @@ index c920456..e46e731 100644
          outline-color var(--duration-instant) var(--ease-standard);
  }
  
-@@ -268,8 +268,9 @@
+@@ -272,8 +272,9 @@
     component-only `./styles.css` entry (`scripts/gen-component-styles.mjs`).
     A STEP TRAVELS. A value the slider changes in one step (an arrow, Page, Home or End,
     a press on the track away from the thumb) travels on the present spring, which comes
@@ -32,7 +32,7 @@ index c920456..e46e731 100644
     The component marks the root for exactly the one value change the step makes
     (`data-travel`, Slider.vue). */
  .glass-slider {
-@@ -279,6 +280,9 @@
+@@ -283,6 +284,9 @@
      --slider-axis-y: 0;
      --slider-travel: calc(100cqi - var(--slider-track-height, 0.375rem));
      --slider-step-duration: 0s;
@@ -41,8 +41,8 @@ index c920456..e46e731 100644
 +    --slider-press-clock: var(--spring-press-duration) var(--spring-press);
      --slider-tuck: 0.25px;
      --slider-tuck0: 0px;
-     --value-mark-inset: var(--slider-radius);
-@@ -327,7 +331,7 @@
+     --value-mark-inset: var(--slider-half);
+@@ -331,7 +335,7 @@
      );
      translate: calc(var(--slider-axis-x) * var(--slider-shift))
          calc(var(--slider-axis-y) * var(--slider-shift));
@@ -51,7 +51,7 @@ index c920456..e46e731 100644
  }
  
  .glass-slider:not([data-variant="spectrum"]) .slider-range {
-@@ -346,8 +350,8 @@
+@@ -350,8 +354,8 @@
      /* A site that changes the fill colour (a range that leaves its bound under the hand)
         sees it ease on the fast clock. */
      transition:
@@ -62,7 +62,7 @@ index c920456..e46e731 100644
  }
  
  /* THE THUMB IS THE GRAB BOX, AND THE FILL'S END IS THE GRIP. reka's thumb node is a box
-@@ -366,8 +370,8 @@
+@@ -370,8 +374,8 @@
      /* A step's travel rides the present spring; the ring a hover or a hold draws on the
         thumb tweens on the fast clock. */
      transition:
@@ -73,7 +73,7 @@ index c920456..e46e731 100644
          outline-color var(--duration-instant) var(--ease-standard);
  }
  
-@@ -469,7 +473,7 @@
+@@ -473,7 +477,7 @@
          inset: 0;
          border-radius: inherit;
          mask-image: linear-gradient(#000, #000);
@@ -82,7 +82,7 @@ index c920456..e46e731 100644
      }
  
      .glass-slider:not([data-variant="spectrum"]) .slider-knob::before {
-@@ -896,7 +900,7 @@
+@@ -919,7 +923,7 @@
      transition:
          opacity var(--duration-fast) var(--ease-standard),
          scale 0s linear var(--duration-fast),
@@ -91,7 +91,7 @@ index c920456..e46e731 100644
  }
  
  .glass-slider:not([data-orientation="vertical"]):is([data-inverted]:not(:dir(rtl)), :dir(rtl):not([data-inverted]))
-@@ -923,19 +927,23 @@
+@@ -947,19 +951,23 @@
      transition:
          opacity var(--duration-fast) var(--ease-standard),
          scale var(--duration-fast) var(--ease-out),
@@ -118,7 +118,7 @@ index c920456..e46e731 100644
  }
  
  /* Forced colours: the material band flattens, so the value must survive in system ink
-@@ -974,23 +982,30 @@
+@@ -998,23 +1006,30 @@
      }
  }
  

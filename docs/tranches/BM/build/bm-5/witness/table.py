@@ -1,7 +1,7 @@
 """The witness table for LANDING.md, from the probe's results in both engines.
 
 One line per cell and engine: for each state, the count of forms (theme x width x reduced)
-that passed, and which forms did not. `python3 -I table.py results/chromium.json results/webkit.json`
+that passed, and which forms did not. `python3 -I table.py results/chromium.json results/webkit-a.json results/webkit-b.json`
 """
 import json
 import sys
@@ -16,12 +16,13 @@ ROW = {
     "readout": "5", "lens": "6",
     "endring": "4 (keep)", "labeled": "4", "follow": "4", "composite": "4",
     "masks": "4", "cover": "4 (keep)", "scroll": "4", "ringcut": "4", "padded": "4", "forced": "4", "idle": "4 (reading)",
+    "anchor": "4", "portout": "4", "ends": "5", "kept": "4",
 }
-NAMES = {"base": "v11.3.0", "r2": "round 2", "cure": "cure"}
+NAMES = {"base": "v11.3.0", "r2": "round 2", "r3": "round 3", "cure": "cure"}
 
 
 def form(r):
-    return f"{r['theme']} {r['width']}{' reduced' if r['reduced'] else ''}"
+    return f"{r['theme']} {r['width']}{' reduced' if r.get('reduced') else ''}"
 
 
 def main(paths):
@@ -44,7 +45,7 @@ def main(paths):
                 out.append("not run")
                 continue
             if all(r.get("pass") is None for r in rs):
-                out.append("no reading (" + str(rs[0].get("reading"))[:60] + ")")
+                out.append("no reading (" + str(rs[0].get("reading"))[:80] + ")")
                 continue
             green = [r for r in rs if r.get("pass") is True]
             red = [r for r in rs if r.get("pass") is not True]

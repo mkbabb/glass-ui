@@ -222,3 +222,95 @@ Method. A fresh `git archive` of v11.3.0 without `docs/` in `trees/critic-r3`, i
 ### Disk
 
 I deleted `trees/critic-r3` (my archive tree, with its fixture pages, probes, captures and readings; 38 MB) once every figure above was read from it, and logged it in `~/.dev-logs/disk-reclaim/DELETED.tsv`. The build seat's `trees/` and `witness/` are untouched; my re-run of its witness wrote only into my tree.
+
+## Round 4 (critic, claude-opus-5-5, 2026-12-16 01:27)
+
+Read in full: LANDING.md, CHANGELOG.md, SITES.md, ROOT.md, the seven row patches and `cure.patch`, the diff from `cure3` to `cure4` (Slider.vue, styles.css, expand.test.ts), and the cured Slider.vue, styles.css and types.ts. Round 3's five items first, then the cures' own edges, under the last round's rule: block only on a fault the rows add, read against v11.3.0 in the same scene, or on a claim the code or a reading contradicts.
+
+Method. A fresh `git archive` of v11.3.0 without `docs/` in `trees/critic-r4`, its own git root, with `node_modules` a symlink to the main checkout's. `cure.patch` passes `git apply --check`. The seven rows applied in order give the same tree as `cure.patch`, and the four slider sources match `cure4` byte for byte. I built a page of my own fixtures against both branches and read it through `guarded`, one browser per run and a context per cell, light and dark, in four engines:
+
+- headless Chromium 149;
+- Chromium 149 with `CSSAnchorWithTransforms` off;
+- Playwright Firefox 151;
+- Playwright WebKit 26.5 (`--exclusive webkit`).
+
+Placement is read from the screenshot: the fill is painted in magenta, and its box is set against the root's. I also re-ran the build's own `portout` cell in Chromium, writing only into my tree. It was refused once for low disk; I waited for the flag to clear and ran it once more.
+
+**Verdict: holds after fixes.** Round 3's five items are cured in every engine I read, and the code adds no fault in a scene a site has. Both blocking items are text. Three texts are left false by the rows, and the readout's "on the screen" claim does not hold for a slider narrower than its text.
+
+### Round 3's items, re-read
+
+1. **The transform: cured.** I read eight fixtures under Tab and under a resting mouse:
+   - glass's `Dialog` and `Popover`;
+   - a wrapper at `translate: 60px 40px`, and one at `scale: 0.8`;
+   - a translate set in one step while the slider floats;
+   - a sticky bar holding the slider, stuck after a 400 px scroll;
+   - a port scrolled 200 px, then 30 px more while the slider is in use;
+   - a plain page.
+
+   In every engine, theme and mode, the fill's left edge sits 0 px from the root's, and its centre line −0.5 to −0.6 px from the root's. v11.3.0 paints 0 to 1 px and −0.5 px in the page. Firefox and the old-anchor Chromium move to the script under every transform (`data-placed`) and stay anchored elsewhere. Chromium 149 and WebKit stay anchored throughout. The transform set in one step switches to the script on its own frame and reads 0 px after it. Under Tab the Popover floats in no engine: reka focuses its only control by script on open, and Tab leaves focus there, so no key comes before the focus. That is the Tab mark's rule, not a placement fault; the resting mouse reads the Popover at 0 px.
+2. **The ports: cured.** In all four engines and both themes:
+   - a slider tabbed to and scrolled until its root ends 34 px above a plain port's top shows no fill pixel above the port, and keeps focus;
+   - a port scrolled along x, the root's start 100 px past its left edge, shows no fill left of the port;
+   - with the root 3 px inside the top edge, the grown ground shows 2 px and 6 px past the edge (139,138,136 and 28,25,23 in light; 46,45,44 and 186,183,171 in dark, near alike in all four engines);
+   - an absolutely placed slider whose clipping parent is not its containing block is not cut (`--slider-body-clip: none`).
+
+   The build's `portout` (a plain port, `.card-scroll-host`, atlas's Filters body) re-run in Chromium is green on both v11.3.0 and the cure, at 1440 and 390. Its edge pixels, 14,73,112 and 37,138,204, are LANDING's.
+3. **The readout: cured, for a slider as wide as its text.** At 390 with a 16 px margin, under Tab, all four engines, both themes:
+
+   | Text | At 0 | At 100 |
+   |---|---|---|
+   | "0% written" / "100% written" | 16 to 116 | 274 to 374 |
+   | "0 milliseconds" / "1000 milliseconds" | 16 to 151 | 239 to 374 |
+
+   With `dir="rtl"` on the Slider the ends mirror: 274 to 374 at 0, 16 to 116 at 100. WebKit reads within 0.1 px. Blocking item 2 covers a narrower slider.
+4. **SITES: cured.** Each line cited reads as SITES gives it at the ref named:
+   - keyframes' six `value-text` sliders;
+   - fourier's three, and `var(--timeline-track-height, 0.5rem)` at `FourierTimeline.vue:291`;
+   - value.js's `GradientVisualizer.vue:331`.
+
+   The letters say what the readout does. Each site's Slider mounts, read by `git grep`, match SITES' lists. keyframes' `KeyframeTimeline.vue:19` and `SequenceLanes.vue:18` give `value-text` to LaneTrack, keyframes' own control, which SITES rightly leaves out.
+5. **KeepAlive: cured.** In all four engines and both themes, a slider floated by a resting mouse or by Tab and then swapped out asks for no frame over 650 ms away. It returns with no hover or Tab mark, and the next hover floats it. This includes WebKit's Tab case, where no `focusout` comes. `expand.test.ts` passes 10 of 10.
+
+### Blocking
+
+1. **Three texts the rows make false.**
+   - **README.md:64-66.** The cure leaves this paragraph as it was. It says `--slider-thumb-bg` paints "the scrubber's thumb (`--foreground` when unset)". On the cure the token paints the knob, `.slider-knob`, as `var(--slider-thumb-bg, var(--background))` (styles.css:392). A single-value scrubber draws no knob unless `knob` is set (row 3). v11.3.0's thumb read `var(--slider-thumb-bg, var(--foreground))`. A site following the README sets a token its default slider never paints, and expects the wrong colour where it does.
+   - **styles.css:587**, the expanded view's header, says "Floating, it takes no layout space, adds nothing to any scroller's scrollable width, and no ancestor's clip cuts it". Round 4 carries each port's clip onto the body (`clip-path: var(--slider-body-clip)` at styles.css:686; `portClip`, and Slider.vue's "WHERE IT IS CUT").
+   - **`useDragVelocity`'s texts.** Its JSDoc at `useDragVelocity.ts:87` says "The slider's loupe reads `--flex-vel`", and it ships in the package's types. Its comments at `:3`, `:45-46` and `:126`, and `composables/dom/index.ts:39`, name the slider's loupe as the reader too. After row 6 the Slider mounts no loupe and calls no `useDragVelocity`; LANDING says it has no caller in the library.
+
+   Cure: rewrite those sentences. For the README, say that `--slider-thumb-bg` colours the knob, which a range draws at each end and a single value draws with `knob`, with `--background` when unset.
+2. **The readout leaves the slider and the screen when the slider is narrower than its text.** A 110 px slider at the end of a row with a 16 px margin at 390, with "1000 milliseconds" (a 135 px capsule): the readout spans 264 to 399 at 0 and at 100. That is past the slider's end (374) and past the screen's (390), in all four engines and both themes.
+
+   Root: when the capsule is wider than the band, the maximum of `clamp(0px, …, travel + H − w)` falls below its minimum, and CSS `clamp` then takes 0. The capsule starts at the band's start and runs past its end.
+
+   Six texts say otherwise:
+   - the CHANGELOG's row 5 line: "riding it inside the slider's own box, so at either end of the travel it stops at the band's end and stays on the screen";
+   - LANDING item 3: "A slider on the screen keeps its readout on the screen";
+   - SITES item 5;
+   - SITES' keyframes note and letter: "kept inside the slider's width";
+   - the sheet's comment at styles.css:878-879;
+   - the unit cell's name.
+
+   No live slider I read is narrower than its text: keyframes' value sliders span their rows, fourier's wash is about 124 px against about 93 px for "100 percent", and Home Assistant's light-sheet rails span the sheet's line. Cure: say "when the slider is at least as wide as its text" in each of the six, or keep the capsule inside the band (cap its inline size at the band's length, or centre it on the band when it is wider), and add a narrow cell either way.
+
+### Notes (not blocking)
+
+- **An ancestor with no box of its own and a computed overflow hides the floating slider.** Under a `display: contents` element with `overflow: hidden`, a slider in use shows nothing: 3,293 fill pixels at rest, 0 in use, in all four engines. `portClip` takes the element's empty box (`getBoundingClientRect` and `clientWidth` are 0) for a port. The page gives a `display: contents` element no box and no clip, so v11.3.0 shows the slider. A non-replaced inline element's overflow is ignored the same way; my inline fixture was blockified by its grid parent, so it read nothing. No glass wrapper sets overflow on its `display: contents` hosts (Configurator's un-expandable host, the Sheet's root, ExpandableContainer's chrome; the dock's control run is `overflow: visible`). No site's template pairs `contents` or `inline` with an overflow class. One check cures it: skip an ancestor whose display is `contents` or inline.
+- **The owner-95 corner ruling now exists.** Its `VEHICLES.md` was written at 00:50 on 2026-12-16, after LANDING. It moves the Slider's readout to a new `--radius-mark` (4 px) and keeps the band and the grown ground round (its §1). The readout's corner is one line (styles.css:909), so it stacks as LANDING's corner note says. LANDING's "not written when this round began" is dated and stands.
+- **atlas's top-edge line holds only with the mask on.** SITES says that near the Filters body's top edge the growth "is cut at the edge, because the body's mask paints only inside the body". That holds while `data-more-below` puts the mask on. Without it the body is a plain port, and the growth shows past its top edge.
+- **One size in ROOT.** ROOT gives `cure.patch` as 192 KB; it is 176,519 bytes.
+
+### Read and holding
+
+- `vue-tsc --noEmit -p tsconfig.src.json` is clean on the cure.
+- The register lint is clean on LANDING, SITES, CHANGELOG and ROOT.
+- No internal id appears in an added `src` line, and no dock file is touched.
+- Stacking: BM-1's, BM-3's, BM-6's and BM-13's `cure.patch` and rows-1140's `cure.patch` each pass `git apply --check` on the cure, and all five do in sequence.
+- Semver: the only new public names are the brief's (`knob`, `expand`; `loupe` deprecated). The new custom properties (`--slider-half`, `--slider-open-k`, `--slider-body-radius`) appear in no CHANGELOG line.
+- ROOT's branches, commits and sizes match `trees/v1130` (`base` 609c81d to `cure4` be6bbd8, 27 commits, round 4 at 17fe9a0 and 4487517). Its `node_modules` is a symlink, and it has no `dist/`.
+- Bytes were not measured again.
+
+### Disk
+
+I deleted `trees/critic-r4` once every figure above was read from it. It held my archive tree, its fixture page and probe, the two builds and the readings: 33 MB. The deletion is logged in `~/.dev-logs/disk-reclaim/DELETED.tsv`. My run of the build's `portout` cell wrote only into that tree. The build seat's `trees/`, `witness/` and records are untouched.

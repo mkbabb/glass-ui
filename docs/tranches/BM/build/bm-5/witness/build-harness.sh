@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds the witness page against one branch of the lane tree into trees/harness-<name>:
-#   base (v11.3.0), r2 (the round-2 cure, branch `cure2`), cure (the round-3 cure, `cure3`).
+#   base (v11.3.0), r2 (the round-2 cure, branch `cure2`), r3 (the round-3 cure, `cure3`),
+#   cure (the round-4 cure, `cure4`; `r4-dev` while it was written).
 # Usage: build-harness.sh <branch> <name>   (run through guarded). The tree is returned to
 # the branch it was on.
 set -euo pipefail

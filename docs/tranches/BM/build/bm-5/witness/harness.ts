@@ -1,11 +1,13 @@
 // One fixture per page, chosen by the query string. Imports reach the lane's tree, so the
 // same file mounts on the base and on the cure.
 import "./harness.css";
-import { createApp, h, ref } from "vue";
+import { KeepAlive, createApp, defineComponent, h, ref } from "vue";
 import Slider from "../trees/v1130/src/components/slider/Slider.vue";
 import LabeledSlider from "../trees/v1130/src/components/labeled-field/LabeledSlider.vue";
 import { FadingScroll } from "../trees/v1130/src/components/fading-scroll";
 import { Configurator } from "../trees/v1130/src/components/configurator";
+import { Dialog, DialogContent } from "../trees/v1130/src/components/dialog";
+import { Popover, PopoverContent, PopoverTrigger } from "../trees/v1130/src/components/popover";
 
 const q = new URLSearchParams(location.search);
 const fx = q.get("fx") ?? "single";
@@ -22,9 +24,18 @@ declare global {
         __move: () => void;
         __fade: () => void;
         __narrow: () => void;
+        __swap: () => void;
+        __frames: number;
     }
 }
 window.__value = undefined;
+// Every animation frame the page asks for, the slider's frame loop among them.
+window.__frames = 0;
+const askFrame = window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame = (callback: FrameRequestCallback) => {
+    window.__frames += 1;
+    return askFrame(callback);
+};
 window.__commits = 0;
 window.__clicked = [];
 
@@ -220,7 +231,49 @@ const fixtures: Record<string, () => unknown> = {
     narrow: () => h("div", { class: "fx" }, [h("div", { id: "wrap", style: { width: "320px" } }, [slider()])]),
     // A root padded along its track.
     padded: () => h("div", { class: "fx" }, [slider({ class: "px-6" })]),
+    // Round 4. Glass's own Dialog (centred by a translate), glass's own Popover (placed by
+    // a transform) and a translated wrapper, each with a slider inside.
+    dialog: () =>
+        h(Dialog, { defaultOpen: true }, () =>
+            h(DialogContent, { ariaLabel: "Dialog", motion: "off" }, () => h("div", { style: { width: "320px" } }, [slider()])),
+        ),
+    popover: () =>
+        h("div", { class: "fx" }, [
+            h(Popover, { defaultOpen: true }, () => [
+                h(PopoverTrigger, null, () => h("button", { id: "trigger" }, "open")),
+                h(PopoverContent, { ariaLabel: "Popover" }, () => h("div", { style: { width: "280px" } }, [slider()])),
+            ]),
+        ]),
+    shifted: () =>
+        h("div", { class: "fx" }, [h("div", { id: "shifted", style: { translate: "60px 40px" } }, [slider()])]),
+    // A title bar over a 220 px panel, the slider in the panel: a plain scroller, glass's
+    // card scroll host and atlas's Filters body. `#port` scrolls the slider out.
+    portout: () => portOut("port-plain"),
+    cardout: () => portOut("card-scroll-host"),
+    atlasout: () => portOut("atlas-body"),
+    // At 390 with a 16 px margin, a slider whose value is said in words.
+    ends: () =>
+        h("div", { class: "ends" }, [
+            slider({ valueText: (v: number) => (q.get("text") === "ms" ? `${Math.round(v * 10)} milliseconds` : `${Math.round(v)}% written`) }),
+        ]),
+    // A slider in a kept-alive view, and a second view `__swap()` puts in its place.
+    kept: () => h(KeepAlive, null, [view.value === "a" ? h(ViewA) : h(ViewB)]),
 };
+
+function portOut(kind: string) {
+    return h("div", { class: "portout" }, [
+        h("div", { class: "title-bar", id: "title" }),
+        h("div", { class: `${kind} port`, id: "port", "data-more-below": kind === "atlas-body" ? "" : undefined }, [
+            h("div", { class: "rows" }, [h("div", { class: "gap" }), slider(), h("div", { class: "tall" })]),
+        ]),
+    ]);
+}
+
+const view = ref("a");
+// KeepAlive keeps components: each view is one.
+const ViewA = defineComponent({ name: "ViewA", setup: () => () => h("div", { class: "fx" }, [slider()]) });
+const ViewB = defineComponent({ name: "ViewB", setup: () => () => h("div", { class: "fx" }, [h("p", "the other view")]) });
+window.__swap = () => void (view.value = view.value === "a" ? "b" : "a");
 
 window.__move = () => {
     const el = document.getElementById("mover");

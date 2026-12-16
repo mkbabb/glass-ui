@@ -3,6 +3,9 @@
 @source "../trees/v1130/src/components/_shared/**/*.ts";
 @source "../trees/v1130/src/components/configurator/*.vue";
 @source "../trees/v1130/src/components/fading-scroll/*.vue";
+@source "../trees/v1130/src/components/dialog/*.vue";
+@source "../trees/v1130/src/components/popover/*.vue";
+@source "../trees/v1130/src/components/card/*.vue";
 @source "./harness.ts";
 @import "tw-animate-css";
 @import "../trees/v1130/src/styles/index.css";
@@ -27,3 +30,8 @@ body { background: var(--background); color: var(--foreground); }
 .bar-top { position: sticky; top: 0; z-index: 10; height: 60px; background: rgb(200 30 30); }
 .bar-top button { display: block; width: 100%; height: 100%; background: transparent; border: 0; color: transparent; }
 .mark { height: 6px; width: 320px; margin-left: 48px; background: rgb(0 160 0); }
+/* Round 4. */
+.portout { padding: 48px; }
+.title-bar { height: 64px; width: 320px; background: rgb(0 120 200); }
+.port-plain { overflow: auto; }
+.ends { padding: 48px 16px; }

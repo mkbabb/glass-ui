@@ -1,0 +1,17 @@
+## Witnesses
+
+Two probes, each one browser per run, a new context per cell, every context and the browser closed in a `finally`, the static server stopped on exit, the results written as each row comes. The pages are `witness/harness.{html,ts,css}`, built by `vite.config.mjs` against the tree's sources (`build-harness.sh <branch> <name>`, 2026-12-15, as quick runs): `base` from `base`, `r3` from `cure3` (round 3), `cure` from `r4-dev` at `85836df`, whose sources differ from `cure4`'s only by two comments reflowed after the build. Round 4 adds eight fixtures to the page: glass's own `Dialog` and `Popover`, a translated wrapper, three ports under a title bar, a slider at 390 with a 16 px margin and a value text, and a slider in a kept-alive view. The page counts every animation frame it is asked for (`window.__frames`).
+
+**Round 4's cells** (`witness/probe4.mjs`; `anchor`, `portout`, `ends`, `kept`) read v11.3.0, round 3's cure and round 4's, light and dark, at 1440 with a mouse and at 390 with touch (`ends` at 390 only, `kept` at 1440 only). Engines: Playwright's Chromium (@@VCHROMIUM@@), the same Chromium launched with `--disable-blink-features=CSSAnchorWithTransforms` (how Chromium 125 to 143 placed an anchored layer; `anchor` and `portout`), Playwright's WebKit (@@VWEBKIT@@, `guarded --exclusive webkit`) and Playwright's Firefox (@@VFIREFOX@@). Runs: `witness/r4-webkit.sh` and `witness/r4-runs.sh`, one guarded run at a time. Results: `results/r4-{chromium,chromium-old,webkit,firefox}.json` (2026-12-15 and 16; each count is forms passing, out of light and dark at each width the cell runs):
+
+@@R4TABLE@@
+
+- `anchor`: v11.3.0 is green because nothing floats there. Round 3 is red where the engine's anchor leaves out transforms (Firefox, and Chromium with the feature off): @@ANCHORR3@@. Round 4 reads 0 px in every fixture and engine, under Tab, under a resting mouse and on every frame of the slide.
+- `portout`: v11.3.0 is green, since it clips the slider in the page. Round 3 draws the slider over the title bar in every engine (the fill at the band's centre, its ground 4 px above it). Round 4 reads the bar's colour at all six points with focus still on the slider. With the root 3 px inside the port's top edge, the plain port shows the grown ground past the edge on a fine pointer (@@EDGEPLAIN@@), and the two masked ports end it at the edge with their mask; at 390 the coarse root is 44 px tall and its ground lies inside it, so nothing reaches past the edge there.
+- `ends`: v11.3.0 has no readout. Round 3's capsule runs off the screen at both ends (@@ENDSR3@@). Round 4's lies inside the slider's box at both ends: @@ENDSCURE@@.
+- `kept`: v11.3.0 has no expanded view, so its next hover floats nothing and the cell is red. Round 3 asks for a frame on every frame while the view is away (@@KEPTR3@@) and returns with its mark still set, so the next hover does not float it. Round 4 asks for none, returns with no mark, and floats on the next hover.
+
+**Rounds 1 to 3's cells** (`witness/probe.mjs`), re-run on v11.3.0 and round 4's cure, in Chromium (`results/chromium.json`) and WebKit (`results/webkit-a.json`, `results/webkit-b.json`, two shorter runs through the WebKit lock), 2026-12-15 and 16. Round 2 is not read again: its column is round 3's run, kept in `results/round-3/`. Each cell runs light and dark, at 1440 with a mouse and at 390 with touch, and under Reduce Motion where its row moves (a cell that only means something at one width says so):
+
+@@R3TABLE@@
+

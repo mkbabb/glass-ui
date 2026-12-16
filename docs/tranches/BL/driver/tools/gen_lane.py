@@ -1,0 +1,23 @@
+# Derives a build-then-critic lane driver from bl-1131-mix-crash.js (v11.3.0 base laws), with its brief read from a file.
+# usage: gen_lane.py NAME DIRNAME PREFIX SUBJECT DESCRIPTION BRIEF_FILE NOW
+import re, sys
+name, dirname, prefix, subject, desc, brief_file, now = sys.argv[1:8]
+DRV = "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/"
+src = open(DRV + "bl-1131-mix-crash.js").read()
+brief = open(brief_file).read().strip().replace("{NOW}", now)
+def js_dq(t): return t.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+def js_sq(t): return t.replace("\\", "\\\\").replace("'", "\\'")
+s = src
+s = s.replace("const DIR = BL + '/design/mix-crash-1131'", "const DIR = BL + '/design/" + dirname + "'")
+assert "/design/" + dirname + "'" in s
+s, n = re.subn(r'const BRIEF = ".*?"\n', lambda m: 'const BRIEF = "' + js_dq(brief) + '"\n', s, count=1, flags=re.S); assert n == 1
+s = s.replace("'mixcrash-build-'", "'" + prefix + "-build-'").replace("'mixcrash-critic-'", "'" + prefix + "-critic-'")
+old_subject = js_sq("glass-ui's dock edge-mix crash row for 11.3.1")
+assert old_subject in s
+s = s.replace(old_subject, js_sq(subject))
+s = s.replace("name: 'bl-1131-mix-crash'", "name: '" + name + "'")
+s, n = re.subn(r"description: '.*?',\n", lambda m: "description: '" + js_sq(desc) + "',\n", s, count=1); assert n == 1
+s = s.replace("return { item: 'bl-1131-mix-crash', rounds }", "return { item: '" + name + "', rounds }")
+assert "mixcrash-build" not in s and "'bl-1131-mix-crash'" not in s
+open(DRV + name + ".js", "w").write(s)
+print("ok", name)

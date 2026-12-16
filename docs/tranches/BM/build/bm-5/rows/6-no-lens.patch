@@ -1,8 +1,8 @@
 diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
-index 64c4040..d8e75b1 100644
+index d1822ae..444bc8e 100644
 --- a/src/components/slider/Slider.vue
 +++ b/src/components/slider/Slider.vue
-@@ -40,7 +40,6 @@ import {
+@@ -41,7 +41,6 @@ import {
      SliderTrack,
      useForwardPropsEmits,
  } from "reka-ui";
@@ -10,7 +10,7 @@ index 64c4040..d8e75b1 100644
  import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
  import { frameStep } from "../../composables/motion/spring/exitClock";
  import { useOptionalDockContext } from "../dock/composables/dockContext";
-@@ -244,8 +243,8 @@ const stopped = new Set<number>();
+@@ -245,8 +244,8 @@ const stopped = new Set<number>();
   *  `touchstart` reaches the hold, which would show the hand for a page gesture. */
  let leftToPage = false;
  /** A finger on the slider is on its dock. While a press is held, the slider keeps its
@@ -21,7 +21,7 @@ index 64c4040..d8e75b1 100644
   *  given back when the press moves across or wanders, ends as a tap, or hands over
   *  to the hand's hold as the slide starts. A second finger leaves both fingers to
   *  the page, and the dock stays open under them until the last of them lifts. */
-@@ -673,7 +672,7 @@ const { isHeld } = useDockHold(getRootEl, {
+@@ -681,7 +680,7 @@ const { isHeld } = useDockHold(getRootEl, {
       `:hover`.
     - Tab is the mark only when the last input before the focus was a key, or once a step
       key is pressed. */
@@ -30,7 +30,7 @@ index 64c4040..d8e75b1 100644
  const hovered = ref(false);
  const focusKey = ref(false);
  const fingerDown = ref(false);
-@@ -1222,86 +1221,7 @@ function onPointerDown(event: PointerEvent): void {
+@@ -1364,86 +1363,7 @@ function onPointerDown(event: PointerEvent): void {
      );
  }
  
@@ -117,7 +117,7 @@ index 64c4040..d8e75b1 100644
  
  /** A value's place between min and max, from 0 to 1. */
  function fractionOf(value: number): number {
-@@ -1311,87 +1231,13 @@ function fractionOf(value: number): number {
+@@ -1453,87 +1373,13 @@ function fractionOf(value: number): number {
      return Math.min(1, Math.max(0, (value - min) / (max - min)));
  }
  
@@ -206,7 +206,7 @@ index 64c4040..d8e75b1 100644
  });
  
  /* A STEP TRAVELS (styles.css). A key step, and a press on the track away from a thumb,
-@@ -1539,7 +1385,6 @@ try {
+@@ -1681,7 +1527,6 @@ try {
          :data-invalid="props.invalid || undefined"
          :data-held="isHeld || undefined"
          :data-inverted="props.inverted || undefined"
@@ -214,7 +214,7 @@ index 64c4040..d8e75b1 100644
          :data-motion="motionAxis.dataMotion.value"
          :data-touch="touched || undefined"
          :style="hostStyle"
-@@ -1555,45 +1400,6 @@ try {
+@@ -1697,45 +1542,6 @@ try {
          @focusin="onFocusIn"
          @keydown.capture="onKeyDownCapture"
      >
@@ -261,7 +261,7 @@ index 64c4040..d8e75b1 100644
               group's own label (hidden nodes still name: accname computes from the text of
               a referenced node whether or not it renders). -->
 diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
-index bd95c98..c920456 100644
+index a570452..89e19f9 100644
 --- a/src/components/slider/styles.css
 +++ b/src/components/slider/styles.css
 @@ -1,7 +1,7 @@
@@ -274,7 +274,7 @@ index bd95c98..c920456 100644
   *
   * UNLAYERED ON PURPOSE. `track-well.css` is an `@layer components` register this
   * recipe composes; an unlayered rule outranks a layered one whatever the specificity,
-@@ -230,9 +230,8 @@
+@@ -234,9 +234,8 @@
     `--accent-color` (the colour native controls take), at full strength in both themes,
     painted flat: no rim, no blur, no shadow. `--slider-range-bg` still wins, so a fill
     that takes its subject's colour keeps it. `--slider-fill` is the one name the fill,
@@ -286,7 +286,7 @@ index bd95c98..c920456 100644
      --slider-fill-ink: var(--accent-color);
      --slider-fill: var(--slider-range-bg, var(--slider-fill-ink));
  }
-@@ -969,150 +968,14 @@
+@@ -993,150 +992,14 @@
      .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
          outline: var(--focus-ring-width) solid Highlight;
      }
@@ -438,7 +438,7 @@ index bd95c98..c920456 100644
     fallback (`utilities/a11y-overrides.css`) is a layered rule, and this sheet is
     unlayered, so it cannot reach the transitions above; each rule that sets one is named
     again here, after it and at its own specificity. */
-@@ -1122,10 +985,7 @@
+@@ -1146,10 +1009,7 @@
      .slider-thumb,
      .slider-lane,
      .glass-slider:not([data-variant="spectrum"]) .slider-range,
@@ -450,7 +450,7 @@ index bd95c98..c920456 100644
          transition-duration: 0s;
      }
      /* A ring's ink still fades: it moves nothing. */
-@@ -1133,7 +993,4 @@
+@@ -1157,7 +1017,4 @@
      .slider-thumb {
          transition: outline-color var(--duration-instant) var(--ease-standard);
      }
@@ -588,7 +588,7 @@ index 698a132..bdcf53e 100644
 +    }
  });
 diff --git a/tests/components/ui/slider/expand.test.ts b/tests/components/ui/slider/expand.test.ts
-index 175c241..630292f 100644
+index a33beb4..ab6c54e 100644
 --- a/tests/components/ui/slider/expand.test.ts
 +++ b/tests/components/ui/slider/expand.test.ts
 @@ -1,8 +1,8 @@
@@ -601,7 +601,7 @@ index 175c241..630292f 100644
 +// every case.
  import { readFileSync } from "node:fs";
  import { mount } from "@vue/test-utils";
- import { nextTick } from "vue";
+ import { KeepAlive, defineComponent, h, nextTick, ref } from "vue";
 @@ -19,7 +19,7 @@ describe("the expanded view", () => {
      const cases: [string, Record<string, unknown>, boolean][] = [
          ["by default", {}, true],

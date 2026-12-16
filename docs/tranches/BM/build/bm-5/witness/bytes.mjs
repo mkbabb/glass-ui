@@ -49,10 +49,12 @@ const rows = [
     ["1", "591fc2d"],
     ["2", "bada7cd"],
     ["3", "f33e06b"],
-    ["4", "c5edc95"],
-    ["5", "ae0fb9c"],
-    ["6", "4972286"],
-    ["7", "1c31f10"],
+    ["4", "17fe9a0"],
+    ["5", "4487517"],
+    ["6", "854db91"],
+    ["7", "be6bbd8"],
+    // Round 3's cure, for round 4's own cost.
+    ["round 3", "1c31f10"],
 ];
 const result = [];
 let prev = null;
@@ -66,5 +68,5 @@ for (const [row, rev] of rows) {
     prev = r;
 }
 const first = result[0];
-const last = result.at(-1);
+const last = result.find((r) => r.row === "7");
 console.log(JSON.stringify({ rows: result, total: { sheet: last.sheetGz - first.sheetGz, script: last.scriptGz - first.scriptGz } }, null, 2));

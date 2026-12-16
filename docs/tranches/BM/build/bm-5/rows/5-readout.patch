@@ -1,8 +1,8 @@
 diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
-index 0393782..64c4040 100644
+index 0f31725..d1822ae 100644
 --- a/src/components/slider/Slider.vue
 +++ b/src/components/slider/Slider.vue
-@@ -688,10 +688,14 @@ const bodyRef = useTemplateRef<HTMLElement>("bodyRef");
+@@ -696,10 +696,14 @@ const bodyRef = useTemplateRef<HTMLElement>("bodyRef");
  const shellRef = useTemplateRef<HTMLElement>("shellRef");
  
  /* THE PRESS'S COUNT. A press starts the ground's growth and the press sign in the fill's
@@ -19,8 +19,8 @@ index 0393782..64c4040 100644
 +        (expandOn.value && props.valueText ? 1 : 0),
  );
  
- /** A capsule's outline as path commands: its long axis is its longer side. */
-@@ -1078,10 +1082,41 @@ function onRootLeave(): void {
+ /** A rounded box's outline as path commands, its corner `r` (at most half its short side). */
+@@ -1210,10 +1214,41 @@ function onRootLeave(): void {
      hovered.value = false;
  }
  
@@ -63,7 +63,7 @@ index 0393782..64c4040 100644
  function onRootFocusOut(event: FocusEvent): void {
      if (!getRootEl()?.contains(event.relatedTarget as Node | null)) focusKey.value = false;
  }
-@@ -1629,6 +1664,13 @@ try {
+@@ -1771,6 +1806,13 @@ try {
          >
              <span v-if="knobbed" class="slider-knob" aria-hidden="true" />
          </SliderThumb>
@@ -78,10 +78,10 @@ index 0393782..64c4040 100644
      </SliderRoot>
  </template>
 diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
-index b4eb1a3..bd95c98 100644
+index b59e757..a570452 100644
 --- a/src/components/slider/styles.css
 +++ b/src/components/slider/styles.css
-@@ -856,6 +856,89 @@
+@@ -868,6 +868,101 @@
      }
  }
  
@@ -89,24 +89,35 @@ index b4eb1a3..bd95c98 100644
 +   above the thumb being changed, riding it by the same fraction. It shows while held or
 +   under Tab, never on a hover, and only while the body floats, so no plate's clip cuts
 +   it. It enters from 0.9 with its fade and leaves by fading at scale 1; the scale is
-+   reset only once it is clear. Its box is a fixed size in `ch`, the widest text it has
-+   shown, and contained, so a text change is laid out inside it alone. It is
-+   `aria-hidden`: the thumb already says the same string as `aria-valuetext`. */
++   reset only once it is clear. It rides inside the slider's own box, so at either end it
++   stops at the band's end rather than crossing it. Its box is a fixed size in `ch`, the
++   widest text it has shown, and contained, so a text change is laid out inside it alone.
++   It is `aria-hidden`: the thumb already says the same string as `aria-valuetext`. */
 +.slider-readout {
 +    display: none;
 +}
 +
 +.slider-body:popover-open > .slider-readout {
++    --slider-readout-w: calc(var(--slider-readout-ch, 4) * 1ch + 1rem);
++    --slider-readout-len: var(--slider-readout-w);
++    /* The readout's start along the track, its centre on the thumb's, held between the
++       band's two ends. */
 +    --slider-ride: calc(
 +        var(--slider-sign) *
-+            (var(--slider-radius) + var(--slider-pa, 0) * var(--slider-travel) - 50%)
++            clamp(
++                0px,
++                var(--slider-half) + var(--slider-pa, 0) * var(--slider-travel) -
++                    var(--slider-readout-len) / 2,
++                var(--slider-travel) + var(--slider-track-height, 0.375rem) -
++                    var(--slider-readout-len)
++            )
 +    );
 +    display: block;
 +    position: absolute;
 +    left: 0;
-+    bottom: calc(50% + var(--slider-radius) + var(--slider-g) * 1.5);
++    bottom: calc(50% + var(--slider-half) + var(--slider-g) * 1.5);
 +    box-sizing: border-box;
-+    inline-size: calc(var(--slider-readout-ch, 4) * 1ch + 1rem);
++    inline-size: var(--slider-readout-w);
 +    block-size: 1.5rem;
 +    contain: layout size;
 +    border-radius: var(--radius-pill);
@@ -137,7 +148,8 @@ index b4eb1a3..bd95c98 100644
 +}
 +
 +.glass-slider[data-orientation="vertical"] .slider-body:popover-open > .slider-readout {
-+    left: calc(50% + var(--slider-radius) + var(--slider-g) * 1.5);
++    --slider-readout-len: 1.5rem;
++    left: calc(50% + var(--slider-half) + var(--slider-g) * 1.5);
 +    bottom: 0;
 +    transform-origin: 0 50%;
 +}
@@ -171,7 +183,7 @@ index b4eb1a3..bd95c98 100644
  /* Forced colours: the material band flattens, so the value must survive in system ink
     alone. The track becomes the system field, the fill the system highlight, and the
     spectrum handle keeps a CanvasText edge — the binary-triad form. */
-@@ -890,7 +973,7 @@
+@@ -902,7 +997,7 @@
          background: Canvas;
          border: 1px solid CanvasText;
      }
@@ -181,10 +193,10 @@ index b4eb1a3..bd95c98 100644
          border: 1px solid CanvasText;
      }
 diff --git a/tests/components/ui/slider/expand.test.ts b/tests/components/ui/slider/expand.test.ts
-index 55d24d8..175c241 100644
+index ab06f6a..a33beb4 100644
 --- a/tests/components/ui/slider/expand.test.ts
 +++ b/tests/components/ui/slider/expand.test.ts
-@@ -42,6 +42,31 @@ describe("the expanded view", () => {
+@@ -42,6 +42,37 @@ describe("the expanded view", () => {
          });
      }
  
@@ -211,6 +223,12 @@ index 55d24d8..175c241 100644
 +            }
 +            wrapper.unmount();
 +        }
++    });
++
++    it("holds the readout inside the slider's own box, so neither end puts it off the screen", () => {
++        expect(css).toMatch(
++            /--slider-ride: calc\(\s*var\(--slider-sign\) \*\s*clamp\(\s*0px,\s*var\(--slider-half\) \+ var\(--slider-pa, 0\) \* var\(--slider-travel\) -\s*var\(--slider-readout-len\) \/ 2,\s*var\(--slider-travel\) \+ var\(--slider-track-height, 0\.375rem\) -\s*var\(--slider-readout-len\)\s*\)/,
++        );
 +    });
 +
      it("a resting mouse marks the root, and a finger does not", async () => {
