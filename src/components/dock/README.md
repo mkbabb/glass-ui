@@ -260,35 +260,14 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
 - Portaled dropdowns, selects, and popovers keep the dock open through the typed dock
   context and retain their own focus and dismissal semantics.
 - Collapse, resize, and layer transitions share the dock spring. Under reduced motion the
-  dock lands in its new posture at once and fades over 140 ms: the plate holds its glass
-  where its two boxes overlap, its tint (a static plate's veil too) easing across, and
-  cross-fades outside it, each box in its own tint, the faces, the persistent
-  regions and anything placed in the dock's box (a border rim) fade out where they were
-  and in where they are, the run's selected plate fades from the seat it leaves to the
-  seat it reaches, and a run bringing its current seat to the middle eases on the same
-  clock. The fade leaves the opacity of the plate and
-  of each seat to the host: its own strength is an `opacity()` filter after the element's
-  own, so a host's fade of the dock (a veil), running at the change or begun during it,
-  goes on under the fade, which ends on the host's value. Where a persistent region now
-  stands the fade is set on each box its content makes, through a `display: contents`
-  wrapper; the region's own background and pseudo-elements, and text placed in it bare,
-  show there at once. What fades out at its old place
-  is a deep clone, kept for the fade with its ids and names dropped, and taken away with
-  every animation set on it. In it glass's own animations
-  (a rim's glide) and any not running hold where they stood; the page's running ones run
-  on, on the page's clock. A `<canvas>` in it copies blank, an `<iframe>` or `<video>`
-  loads again, and a custom element runs its connected callback. Changed back before the
-  fade ends, a region back at its old place takes up glass's own animation in it from
-  what its copy there showed, or from its start if it began since. The page's own are
-  never paused, played, finished or set to a time; the region shows them where the
-  page's clock has them, as its copy did. A write the page makes meanwhile is not copied.
-  While the fade runs the root carries `data-fading`, and its own shadow stands down by
-  a rule (the glass copies carry it), so the dock's `style` is never written: a
-  `box-shadow` you give it there is the dock's again when the fade ends, its
-  `!important` kept, as is a seat's own `filter` with its `!important`. A `box-shadow`
-  given there with `!important` outranks the rule, so it paints on the dock through the
-  fade, beside the copies'. One a stylesheet gives the dock stands down with its own and
-  rides the copies, `!important` or not, unless its cascade layer comes before glass's.
+  dock's box lands in its new posture at once, and its glass eases from the old outline
+  to the new on the dock's reduced clock (`--spring-dock-exit-duration` and
+  `--exit-curve`, at most 150 ms). It is one plate, so where the two outlines overlap the
+  glass holds at full strength. The faces cross-fade in place over 100 ms, a seat a
+  change of the run moves fades out where it was and in where it lands, and a run
+  bringing its current seat to the middle eases on the glass's clock. Where that clock
+  does not resolve in the dock's document or shadow root, the glass and the run land in
+  one frame and the dock warns once.
 - Interactive controls preserve a 44px coarse-pointer target floor and a complete
   focus-visible ring.
 

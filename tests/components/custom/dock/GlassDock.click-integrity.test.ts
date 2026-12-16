@@ -369,8 +369,9 @@ describe("GlassDock click integrity — a capsule menu seat as a hover opens the
     });
 });
 
-// Under Reduce Motion the dock lands open at once and the capsule's seats fade in where they
-// land (`data-fading`), with no morph: the capsule stays off the pointer for that fade too.
+// Under Reduce Motion the dock's glass eases open on the reduced clock and the capsule's seats
+// fade in where they land; the carrier marks that ease `data-morphing`, as it marks a morph, so
+// the capsule stays off the pointer for it too.
 // A finger never hovers, so a dock its long press pinned open is no hover's race: the
 // capsule stays live for the next tap, which is aimed. A dock with no capsule carries no
 // mark.
@@ -392,7 +393,7 @@ describe("GlassDock click integrity — the capsule's race under a fade and a fi
         el.dispatchEvent(event);
     }
 
-    it("takes the capsule off the pointer through the Reduce Motion fade of a hover open", async () => {
+    it("takes the capsule off the pointer through the Reduce Motion ease of a hover open", async () => {
         const dockRef = { value: null as null | { expand: () => void } };
         const Host = defineComponent({
             setup: () => () =>
@@ -412,11 +413,10 @@ describe("GlassDock click integrity — the capsule's race under a fade and a fi
         await wrapper.get(".glass-dock").trigger("pointermove", { clientX: 40, clientY: 10 });
         dockRef.value!.expand();
         await wrapper.vm.$nextTick();
-        root.removeAttribute("data-morphing");
-        root.setAttribute("data-fading", "");
+        root.setAttribute("data-morphing", "");
         const capsule = wrapper.get("[data-testid='cap']").element.closest(".dock-capsule")!;
         expect(capsule.matches(NO_POINTER)).toBe(true);
-        root.removeAttribute("data-fading");
+        root.removeAttribute("data-morphing");
         expect(capsule.matches(NO_POINTER)).toBe(false);
         wrapper.unmount();
     });

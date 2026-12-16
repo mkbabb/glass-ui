@@ -1142,10 +1142,10 @@ entry below:
   pointer went: over an embedded frame, or during a drag, a context menu, a native
   select's list, or time in another window or tab. Focus and a press stay instant.
 
-- **Under reduced motion a dock fades instead of cutting.** A collapsing dock lands in
-  its new size at once and fades over 140 ms. Where its closed and open shapes overlap
-  the glass holds at full strength and its tint eases across; outside, the old shape's
-  glass fades out as the new one's fades in. The leaving face, the persistent seats and
+- **Under reduced motion a dock fades instead of cutting.** A collapsing dock's box
+  lands in its new size at once, and its glass eases to the new outline over the reduced
+  clock while the faces fade. Where its closed and open shapes overlap the glass holds at
+  full strength. The leaving face, the persistent seats and
   anything placed in the dock's box fade out where they were and in where they are. What
   fades out at the old place is a copy that holds what it showed, and the page's own
   running animations run on in it on the page's clock. What a persistent region paints

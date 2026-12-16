@@ -245,11 +245,24 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     // when it folded, restored when it opens (RU-17: a face with no box loses its offset).
     const scrollQ: Q = { d: 0, v: 0 };
     let scrollRest: number | null = null;
-    /* RU-238: the offset's reduced ease at rest (its displacement at the start, its clock and
-       the time run), stepped by the loop in place of the spring; and the run's landing. */
-    let scrollEase: { d0: number; clock: ExitClock; ms: number; last: number | null } | null = null;
+    /* RU-238, RU-276: under reduced motion the run's offset at rest and the plate's edges in
+       every change ease on the dock's reduced clock, stepped by the loop in place of the
+       spring: per quantity its displacement at the start, its clock and the time run. */
+    const eases = new Map<Q, { d0: number; clock: ExitClock; ms: number; last: number | null }>();
     let scrollLand: (() => void) | null = null;
     let clockMissing = false;
+    function reducedClock(at: HTMLElement): ExitClock | null {
+        const clock = readExitClock("dock", true, 1, at);
+        if (!clock && !clockMissing) {
+            clockMissing = true;
+            console.warn(
+                "[GlassDock] Reduce Motion: `--spring-dock-exit-duration` and `--exit-curve` " +
+                    "do not resolve where the dock is mounted, so its glass and its run move in one frame. " +
+                    "Load glass-ui's stylesheet in the dock's document or shadow root.",
+            );
+        }
+        return clock;
+    }
     /* W-I.8 RU-210: THE DIP. Under reduced motion every seat a seat-set change moves fades out
        where it painted, lands while hidden and fades in, 100 ms each way (choice 8 A), so no
        two inks cross in one frame. The seats, their held displacements and the time run. */
@@ -836,6 +849,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             Math.abs(glass.b - layout.b) > 0.01;
 
         // The seats carry only when the open face stays on screen (a content change).
+        const painted0 = new Set(seats.keys());
         const seatsMoved = readSeats(!postureChanged && posture);
         if (!layout) {
             // RU-271: the regions are read before the first layout is held, so a region laid out at
@@ -938,14 +952,30 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             const room = roomChange && !postureChanged && !pendingLeaves.length;
             const seated = ((resized || room) && raf === null && !travelling) || !shown;
             const dipping = new Map<HTMLElement, { x: number; y: number }>();
-            if (reduce && !seated && seatsMoved) {
-                for (const [s, t] of seats) if (Math.abs(t.x.d) > 0.5 || Math.abs(t.y.d) > 0.5) dipping.set(s, { x: t.x.d, y: t.y.d });
+            if (reduce && !seated && !postureChanged && posture) {
+                // A seat that painted moves with its own place and with its region's (a dock that
+                // re-centres moves every seat it keeps, none of them in the run).
+                const g = regions.get("layers");
+                for (const [s, t] of seats) {
+                    if (!painted0.has(s)) continue;
+                    const x = t.x.d + (g?.x.d ?? 0);
+                    const y = t.y.d + (g?.y.d ?? 0);
+                    if (Math.abs(x) > 0.5 || Math.abs(y) > 0.5) dipping.set(s, { x, y });
+                }
             }
             if (reduce || seated) {
                 eq.v = 0;
                 if (seated) eq.d = u = uv = 0;
-                for (const q of quantities()) q.d = q.v = 0;
-                scrollEase = null;
+                // Under reduced motion the plate's edges ease from where they painted, folds and
+                // opens included; every other quantity is at its rest in this frame.
+                const clock = reduce && !seated ? reducedClock(el) : null;
+                const edges = Object.values(edge);
+                eases.clear();
+                for (const q of quantities()) {
+                    if (clock && edges.includes(q) && q.d !== 0) eases.set(q, { d0: q.d, clock, ms: 0, last: null });
+                    else q.d = 0;
+                    q.v = 0;
+                }
             }
             if (dipping.size) {
                 if (dip) for (const s of dip.seats.keys()) s.style.removeProperty("opacity");
@@ -1083,18 +1113,14 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const reduce = o.reducedMotion();
         let live = false;
         if (dt > 0) {
-            if (scrollEase) {
-                // RU-238: the offset eases on the reduced clock, landing at its end.
-                const ease = scrollEase;
+            // The reduced eases, each landing at its clock's end.
+            for (const [q, ease] of eases) {
                 ease.ms += ease.last === null ? dt * 1000 : frameStep(now, ease.last);
                 ease.last = now;
                 const k = Math.min(1, ease.ms / ease.clock.ms);
-                scrollQ.d = ease.d0 * (1 - ease.clock.ease(k));
-                scrollQ.v = 0;
-                if (k >= 1) {
-                    scrollQ.d = 0;
-                    scrollEase = null;
-                }
+                q.d = k >= 1 ? 0 : ease.d0 * (1 - ease.clock.ease(k));
+                q.v = 0;
+                if (k >= 1) eases.delete(q);
             }
             const dipped = new Set<Q>();
             if (dip) {
@@ -1114,7 +1140,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 }
             }
             for (const q of quantities()) {
-                if (q === scrollQ && scrollEase) continue;
+                if (eases.has(q)) continue;
                 if (dipped.has(q)) continue;
                 const d0 = q.d;
                 [q.d, q.v] = step(q.d, q.v, dt);
@@ -1320,7 +1346,9 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             else {
                 // The entering window; an early face reads the same window from the start
                 // of the exchange (1 at f = 0.55) instead of from 0.45 on.
-                const inW = face.early && !reduce ? clamp01(f / W_END) : win(1 - f);
+                // Under a dip a joining seat waits out the moved seats' fade and comes in with
+                // their return, so no two inks cross.
+                const inW = face.early && !reduce ? clamp01(f / W_END) : dip ? clamp01((dip.ms - 100) / 100) : win(1 - f);
                 op = clamp01(face.from + (1 - face.from) * inW);
                 if (face.q) face.el.style.translate = `${face.q.x.d.toFixed(3)}px ${face.q.y.d.toFixed(3)}px`;
                 // RU-11: the entering face arrives over 8 px from the side it lives on.
@@ -1382,7 +1410,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         if (rr && scrollRest !== null) writeScroll(rr, scrollRest);
         scrollRest = null;
         scrollQ.d = scrollQ.v = 0;
-        scrollEase = null;
+        eases.clear();
         const landed = scrollLand;
         scrollLand = null;
         for (const t of regions.values()) {
@@ -1579,7 +1607,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const from = scrollRest !== null ? scrollRest + scrollQ.d : readScroll(r);
         // A retarget hands the travel over: the landing it replaces is not called.
         scrollLand = land ?? null;
-        scrollEase = null;
+        eases.delete(scrollQ);
         scrollRest = to;
         scrollQ.d = from - to;
         // RU-211: from the current place and velocity, one whole leg.
@@ -1587,19 +1615,9 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         if (o.reducedMotion()) {
             scrollQ.v = 0;
             // R-11: in a posture travel the offset is seated with the geometry while the face fades.
-            const clock = postureTravel ? null : readExitClock("dock", true, 1, r);
-            if (clock) scrollEase = { d0: scrollQ.d, clock, ms: 0, last: null };
-            else {
-                if (!postureTravel && !clockMissing) {
-                    clockMissing = true;
-                    console.warn(
-                        "[GlassDock] Reduce Motion: `--spring-dock-exit-duration` and `--exit-curve` " +
-                            "do not resolve where the dock is mounted, so its run moves in one frame. " +
-                            "Load glass-ui's stylesheet in the dock's document or shadow root.",
-                    );
-                }
-                scrollQ.d = 0;
-            }
+            const clock = postureTravel ? null : reducedClock(r);
+            if (clock) eases.set(scrollQ, { d0: scrollQ.d, clock, ms: 0, last: null });
+            else scrollQ.d = 0;
         }
         if (scrollQ.d === 0 && scrollQ.v === 0 && raf === null && !travelling) {
             writeScroll(r, to);
@@ -1620,14 +1638,14 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         // The offset the engine shows, which drops the loop's fraction: a halt moves nothing.
         scrollRest = readScroll(r);
         scrollQ.d = scrollQ.v = 0;
-        scrollEase = null;
+        eases.delete(scrollQ);
         scrollLand = null;
         writeScroll(r, scrollRest);
     }
     function seatScroll(to: number): void {
         const r = runEl();
         if (!r) return;
-        scrollEase = null;
+        eases.delete(scrollQ);
         scrollLand = null;
         scrollQ.d = scrollQ.v = 0;
         if (scrollRest !== null) scrollRest = to;
