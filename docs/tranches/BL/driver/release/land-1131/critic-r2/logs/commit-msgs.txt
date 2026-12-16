@@ -1,0 +1,140 @@
+docs(dock): a light-dark() holds a mix only in a scheme whose arm does
+
+The note said a light-dark() holds a mix when either arm does. In the WebKit build that
+Playwright 1.61 installs, a page whose two edge colours are light-dark()s with a mix in one
+arm draws in the other scheme and crashes in the mix's own, on load or at the turn to it;
+a root --foreground of that form does the same with no knob set. The CHANGELOG's Dock entry
+and the dock's README now say so. No installed file changes.
+
+test(button): the toned arm's check counts the held-down inks as rules of their own
+
+The check found each destructive tone rule by a close at four spaces, so the two held-down
+inks nested under Reduce Motion ran on to the media block's close and counted as one. It
+now bounds each rule by its braces at any indent and counts four: the tone's rule, its light
+arm and the held-down ink in dark and in light. None paints a background or a shadow.
+
+chore(build): bundle-ratchet rebind 3350697 -> 3351839 (+1142 B: the destructive glass Button's words at rest, hovered and held down, +551 in its sheet; the selected pill's edge, +187 in segmented.css; the light Dialog's and the firm plate's red, +143 in surface-axis.css; the Command field's placeholder, +111; the DataTable header ink, +97 in components.css and +34 in its chunk; data-table.css, color-radius.css and light-dark.css +7 each; control.css -2; measured by npm pack after the build of the committed tree)
+
+chore(release): 11.3.1 — version and CHANGELOG entry
+
+The entry names each change by what a site sees, from the two lanes' drafts as their closing
+rulings correct them: the colour rows' figures in light at 4.6:1 or more, the press step a
+destructive glass Button's words take under Reduce Motion, and the dock's note on the edge
+mix with the forms that hold a mix.
+
+fix(button): a held destructive glass Button's words step with its plate under Reduce Motion
+
+Under Reduce Motion a press steps the glass plate past the hover: two veil rungs in light,
+16% toward the page's ink in dark. A destructive Button's words stayed at the hover's ink,
+so held down they read 3.7:1 in dark and 4.1:1 on a light card. They now take an ink
+measured on the held plate: in dark the red 60% of the way to the page's ink, in light the
+page's ink 45% of the way to black. Read by pixels in Chromium and Playwright's WebKit, light
+and dark, at 1440 with a mouse and 390 with touch, on the page, a card and a glass Dialog,
+over glass's paper and a warm cream one, they read 4.7:1 and up held down. The step rides
+the private ink seam, so a site that sets the Button's words keeps them, and it tweens on
+the colour leg. The quiet, text and chromeless arms are unchanged, and nothing changes
+without Reduce Motion, where a press is the squish.
+
+fix(button): the destructive glass arms' words take an ink set for the plate
+
+A destructive Button in a glass emphasis (secondary, the default, and
+primary) drew its words in the red at full chroma over the red-tinted
+plate: 1.4:1 to 3.1:1 in light and 3.6:1 to 5.6:1 in dark, at rest and
+hovered, on the page and a glass Card. The words now take an ink of their
+own through a private seam beside the quiet arm's. In light it is the
+page's ink, since the red drawn even 90% toward it read under 4.5:1 on a
+hovered plate over a card; in dark it is the quiet arm's engaged ink, 30%
+toward the page's ink. They read 4.7:1 and up in light (6.0:1 and up at
+rest) and 4.6:1 and up in dark, at rest and hovered, on the page, a card
+and a glass Dialog. The plate and its edge keep the red; the quiet, text
+and chromeless arms are unchanged.
+
+test(styles): hold the seated red against the seated muted ink
+
+The red the light Dialog and the firm plate seat is no lighter than the
+muted ink they seat. Needs row 5.
+
+test(styles): hold the colour rows' forms and the red on the resting plate
+
+The pill's edge and its light share, the DataTable's strong rung on its
+header cells and card labels, the placeholders' inks, and the error red
+on the resting plate by computation. The comment figures for the light
+red are restated and held, and the field placeholder leaves the table
+of registers that read the muted ink. Needs rows 1 to 4.
+
+fix(dialog): seat the error red beside the light plate's muted ink
+
+The light glass Dialog's plate sits over the scrim, so it is darker than
+the page, and the firm plate is set for the darkest ground it takes.
+Both already seat a deeper muted ink. They now seat the error red beside
+it, oklch(0.36 0.13 27.5), no lighter than that ink: a field's error
+line in a light glass Dialog reads 5.4:1 to 6.3:1, from 2.3:1 to 2.7:1.
+It is seated on the element, so it also stands over a red a site sets
+at its root.
+
+fix(tokens): darken the light error red so it reads at 4.5:1 on glass
+
+The light --destructive, hsl(0 72% 50%), read 3.6:1 as a field's error
+line on a resting glass card and 3.3:1 in a popover. It is now
+oklch(0.48 0.19 27.5), the same hue a step darker, in both declaring
+files: 4.6:1 or more on the page, the card and the popover, on glass's
+paper and on a warm cream one. The cream label on the destructive
+Badge's red fill goes from 4.7:1 to 6.9:1. The dark arm is unchanged.
+DESIGN.md's token table, a dark-arm comment and a visual test's message
+that quoted the old red follow.
+
+fix(field): placeholders take the on-glass muted ink
+
+A field's placeholder sits on the field's own fill but took the muted
+ink of the surface around the field: 4.62:1 in light and 4.55:1 in dark
+on glass's own page, 4.35:1 on a site's dark paper, the same on the
+resting, hovered and focused fill. It now takes the on-glass muted ink
+made for that fill: 5.6:1 in light and 6.0:1 in dark. The Command
+field's fill is the translucent quiet glass, which darkens what is under
+it, so its placeholder takes the strong rung of that surface's muted
+ink: 4.2:1 becomes 6.4:1 on the light page, and a light glass Dialog's
+seated ink still holds there. The palette's input is unchanged.
+
+fix(data-table): the card labels and the header cells take the strong muted ink
+
+A DataTable card's field labels and the header cells read the muted ink,
+under 4.5:1 in the header on glass's own page and in the labels over a
+tinted page. The labels and the header row now read the strong muted
+rung, and DataTable hands its header cells the strong rung's colour
+utility, which replaces the cells' own muted one; a column's headerClass
+still wins. The header row is the desktop table's too, so desktop table
+headers darken slightly.
+
+fix(tabs): edge the selected pill so the choice shows at 3:1
+
+The selected SegmentedTabs pill stood off its track by its fill alone,
+1.0:1 to 1.6:1 in light and dark. Its 1 px rim is now an edge of
+--foreground, one color-mix() deep, as a checkbox draws its edge: at the
+perimeter rung in dark, and at a 0.72 share in light, where a light glass
+Dialog's plate, darker than the page, read the perimeter rung at 1.9:1.
+Read by pixels against the track, on the page, a glass Card and a glass
+Dialog, in Chromium and WebKit, it stands at 3.3:1 or more in light and
+4.0:1 or more in dark. The pill keeps its size, its label weight and its
+clock; the edge replaces the rim it was drawn with.
+
+docs(dock): what holds a mix names a relative colour of currentcolor and a light-dark() of mixes
+
+The note on the dock edges
+
+docs(dock): name the colours the edge mixes, and the WebKit build that crashes on two mixes
+
+The dock's edge mixes its open colour into its folded colour as it folds.
+The WebKit build that Playwright 1.61.0 and 1.61.1 install (build 2311)
+crashes the page when both colours hold a color-mix() or currentcolor:
+on load, or at a theme turn that makes them so. Glass writes its two
+rings as relative colours of the root's --foreground, so a site whose
+root --foreground is a mix crashes a live dock's page there with no knob
+set. Chromium and the WebKit builds of Playwright 1.60 and of 1.62 to
+1.66 draw the same pages. In that build a registered colour that holds
+the mix crashes the page too, so the edge stays as it is.
+
+The dock's README names the colours the edge mixes in each state and
+the build that crashes on two mixes. The changelog says what a site
+sees, and corrects 11.0.2's note that Safari was never affected, which
+was not read in Safari.
+

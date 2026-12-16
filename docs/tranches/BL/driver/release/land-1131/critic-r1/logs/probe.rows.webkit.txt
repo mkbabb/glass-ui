@@ -1,0 +1,26 @@
+alive T dark coarse page-secondary
+alive T light coarse card-primary
+alive N dark coarse no-RM
+alive N light coarse no-RM
+alive N light fine no-RM
+alive N dark fine no-RM
+alive D dark coarse RM disabled
+alive D light coarse RM disabled
+alive S light coarse RM site ink
+alive S dark coarse RM site ink
+alive K dark fine RM Space
+alive M light coarse RM fg-mix
+CRASH M dark coarse RM fg-mix: Error: mouse.down: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /Users/mkbabb/Library/Caches/ms-playwright/webkit-2311/pw_run.sh -
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browser.newContext: Target page, context or browser has been closed
+    at async file:///Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/probe.mjs:125:21 {
+  log: []
+}
+
+Node.js v26.0.0

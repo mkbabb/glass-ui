@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/trees/c1
+
+ ❯ tests/components/button/Button.test.ts (28 tests | 1 failed) 76ms
+     × the toned arm paints no background, border or shadow of its own 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/button/Button.test.ts > Button §5 TONE — it tints, it never replaces > the toned arm paints no background, border or shadow of its own
+AssertionError: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ tests/components/button/Button.test.ts:473:31
+    471|             ) ?? [];
+    472|         // The tone's block, and its light arm for the words' ink.
+    473|         expect(blocks.length).toBe(2);
+       |                               ^
+    474|         // Not `background:` — the fill rides the capsule's own knob; …
+    475|         // — the capsule's rim and lift ARE the elevation channel; not…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 133 passed (134)
+   Start at  09:38:03
+   Duration  737ms (transform 273ms, setup 78ms, import 417ms, tests 106ms, environment 265ms)
+

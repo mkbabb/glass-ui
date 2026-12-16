@@ -1,0 +1,11 @@
+draws | none | light | t.5 color(srgb 0.109804 0.098039 0.090196 / 0.065)
+draws | none | dark | t.5 color(srgb 0.913726 0.901961 0.886275 / 0.065)
+draws | e+c light-dark(mix, plain), the mix not drawn | dark | t.5 color(srgb 0.317647 0.29902 0.283333 / 0.2)
+draws | e+c light-dark(plain, mix), the mix not drawn | light | t.5 color(srgb 0.317647 0.29902 0.283333 / 0.2)
+draws | root fg light-dark(mix, plain), no knob, the mix not drawn | dark | t.5 color(srgb 0.941177 0.901961 0.862745 / 0.065)
+draws | root fg light-dark(plain, mix), no knob, the mix not drawn | light | t.5 color(srgb 0.109804 0.098039 0.090196 / 0.065)
+CRASH | e+c mix (control) | light
+CRASH | e+c light-dark(mix, plain), the mix drawn | light
+CRASH | e+c light-dark(plain, mix), the mix drawn | dark
+CRASH | root fg light-dark(mix, plain), no knob, the mix drawn | light
+CRASH | root fg light-dark(plain, mix), no knob, the mix drawn | dark

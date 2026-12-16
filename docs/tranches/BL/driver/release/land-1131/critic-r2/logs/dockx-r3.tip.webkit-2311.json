@@ -1,0 +1,165 @@
+{
+ "engine": "webkit",
+ "build": null,
+ "version": "26.5",
+ "rows": [
+  {
+   "cell": "none",
+   "theme": "light",
+   "turn": null,
+   "crashed": false,
+   "crashedAt": null,
+   "error": null,
+   "atLoad": {
+    "scheme": "light",
+    "dark": false,
+    "t05": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.065)"
+    ]
+   },
+   "afterFold": [
+    {
+     "t": "0",
+     "top": "color(srgb 0.109804 0.098039 0.090196 / 0.05)"
+    }
+   ]
+  },
+  {
+   "cell": "e+c mix (control)",
+   "theme": "light",
+   "turn": null,
+   "crashed": true,
+   "crashedAt": "load",
+   "error": "Error: page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4895/tests-visual/h/crit-harness.html?e=color-mix%28in+srgb%2C+var%28--foreground%29+55%25%2C+transparent%29&c=color-mi"
+  },
+  {
+   "cell": "reg plain (control)",
+   "theme": "light",
+   "turn": null,
+   "crashed": false,
+   "crashedAt": null,
+   "error": null,
+   "atLoad": {
+    "scheme": "light",
+    "dark": false,
+    "t05": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.3)"
+    ]
+   },
+   "afterFold": [
+    {
+     "t": "0",
+     "top": "color(srgb 0.109804 0.098039 0.090196 / 0.3)"
+    }
+   ]
+  },
+  {
+   "cell": "reg light-dark(mix, plain), the mix not drawn",
+   "theme": "dark",
+   "turn": null,
+   "crashed": false,
+   "crashedAt": null,
+   "error": null,
+   "atLoad": {
+    "scheme": "dark",
+    "dark": true,
+    "t05": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.3)"
+    ]
+   },
+   "afterFold": [
+    {
+     "t": "0",
+     "top": "color(srgb 0.109804 0.098039 0.090196 / 0.3)"
+    }
+   ]
+  },
+  {
+   "cell": "reg light-dark(mix, plain), the mix drawn",
+   "theme": "light",
+   "turn": null,
+   "crashed": true,
+   "crashedAt": "load",
+   "error": "Error: page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4895/tests-visual/h/crit-harness.html?reg=light-dark%28color-mix%28in+srgb%2C+var%28--foreground%29+55%25%2C+transparen"
+  },
+  {
+   "cell": "reg light-dark(mix, plain), turned to the mix",
+   "theme": "dark",
+   "turn": "light",
+   "crashed": true,
+   "crashedAt": "turn",
+   "error": "Error: page.waitForTimeout: Page crashed",
+   "atLoad": {
+    "scheme": "dark",
+    "dark": true,
+    "t05": [
+     "color(srgb 0.109804 0.098039 0.090196 / 0.3)"
+    ]
+   },
+   "afterFold": [
+    {
+     "t": "0",
+     "top": "color(srgb 0.109804 0.098039 0.090196 / 0.3)"
+    }
+   ]
+  },
+  {
+   "cell": "e+c relative of light-dark(mix, plain), the mix not drawn",
+   "theme": "dark",
+   "turn": null,
+   "crashed": false,
+   "crashedAt": null,
+   "error": null,
+   "atLoad": {
+    "scheme": "dark",
+    "dark": true,
+    "t05": [
+     "color(srgb 0.52549 0.5 0.476471 / 0.5)"
+    ]
+   },
+   "afterFold": [
+    {
+     "t": "0",
+     "top": "color(srgb 0.941176 0.901961 0.862745 / 0.5)"
+    }
+   ]
+  },
+  {
+   "cell": "e+c relative of light-dark(mix, plain), the mix drawn",
+   "theme": "light",
+   "turn": null,
+   "crashed": true,
+   "crashedAt": "load",
+   "error": "Error: page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4895/tests-visual/h/crit-harness.html?e=rgb%28from+light-dark%28color-mix%28in+srgb%2C+var%28--foreground%29+55%25%2C+t"
+  },
+  {
+   "cell": "e+c light-dark(currentcolor, plain), currentcolor not drawn",
+   "theme": "dark",
+   "turn": null,
+   "crashed": false,
+   "crashedAt": null,
+   "error": null,
+   "atLoad": {
+    "scheme": "dark",
+    "dark": true,
+    "t05": [
+     "color(srgb 0.317647 0.29902 0.283333 / 0.2)"
+    ]
+   },
+   "afterFold": [
+    {
+     "t": "0",
+     "top": "color(srgb 0.941176 0.901961 0.862745 / 0.1)"
+    }
+   ]
+  },
+  {
+   "cell": "e+c light-dark(currentcolor, plain), currentcolor drawn",
+   "theme": "light",
+   "turn": null,
+   "crashed": true,
+   "crashedAt": "load",
+   "error": "Error: page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4895/tests-visual/h/crit-harness.html?e=light-dark%28currentcolor%2C+rgb%2828+25+23+%2F+0.3%29%29&c=light-dark%28curren"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+docs(dock): a light-dark() holds a mix only in a scheme whose arm does
+
+The note said a light-dark() holds a mix when either arm does. In the WebKit build that
+Playwright 1.61 installs, a page whose two edge colours are light-dark()s with a mix in one
+arm draws in the other scheme and crashes in the mix's own, on load or at the turn to it;
+a root --foreground of that form does the same with no knob set. The CHANGELOG's Dock entry
+and the dock's README now say so. No installed file changes.

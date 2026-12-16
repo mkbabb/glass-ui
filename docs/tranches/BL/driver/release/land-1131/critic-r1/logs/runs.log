@@ -1,0 +1,65 @@
+2026-12-16 09:34:46 critic round 1: builds rows (2490791) and tip
+2026-12-16 09:34:47 built dist-rows at 2490791 (2490791), 1004 KB
+2026-12-16 09:34:47 built dist-tip at tip (b339433), 1004 KB
+2026-12-16 09:35:19 queue webkit 2311 (guarded --exclusive webkit)
+2026-12-16 09:35:33 chromium: admitted, waiting on the seat lock
+2026-12-16 09:35:33 chromium: start
+2026-12-16 09:35:33 chromium: start
+2026-12-16 09:35:33 serve dist-rows :4893; run probe.mjs chromium rows 4893 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/probe.rows.chromium.json
+2026-12-16 09:36:28 done (probe.mjs chromium rows 4893 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/probe.rows.chromium.json)
+2026-12-16 09:36:29 serve dist-tip :4894; run probe.mjs chromium tip 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/probe.tip.chromium.json
+2026-12-16 09:37:24 done (probe.mjs chromium tip 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/probe.tip.chromium.json)
+2026-12-16 09:37:24 serve dist-rows :4893; run /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/tools/press.mjs chromium rows 4893 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/press.rows.chromium.json
+2026-12-16 09:37:44 webkit-2311: admitted, waiting on the seat lock
+2026-12-16 09:37:49 unit: two files at tip
+2026-12-16 09:38:11 unit: commit 11 and rows-css with the tip test read
+2026-12-16 09:39:29 done (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/tools/press.mjs chromium rows 4893 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/press.rows.chromium.json)
+2026-12-16 09:39:30 serve dist-tip :4894; run /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/tools/press.mjs chromium tip 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/press.tip.chromium.json
+2026-12-16 09:41:36 done (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/tools/press.mjs chromium tip 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/press.tip.chromium.json)
+2026-12-16 09:41:36 chromium: end
+2026-12-16 09:41:36 chromium: exit 0
+2026-12-16 09:41:40 webkit-2311: start
+2026-12-16 09:41:40 webkit: start
+2026-12-16 09:41:40 serve dist-rows :4893; run probe.mjs webkit rows 4893 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/probe.rows.webkit.json
+2026-12-16 09:42:56 queue webkit2 (guarded --exclusive webkit)
+2026-12-16 09:47:55 webkit-2311: exit 143
+2026-12-16 09:48:00 webkit-2311 run STOPPED by this seat: probe.mjs hung at 0% CPU after the rows page 'M light fg-mix red-mix' crashed in page.goto (09:43:15); killed engine.sh 73442 and its children; the tip probe and the press witness in WebKit not run in this batch
+2026-12-16 09:49:07 chromium2: admitted, waiting on the seat lock
+2026-12-16 09:49:07 chromium2: start
+2026-12-16 09:49:07 chromium2: start
+2026-12-16 09:49:07 serve dist-tip :4894; run dockx.mjs chromium 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/dockx.tip.chromium.json
+2026-12-16 09:49:34 done (dockx.mjs chromium 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/dockx.tip.chromium.json)
+2026-12-16 09:49:35 serve dist-tip :4894; run /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/tools/wcag-cells.mjs chromium tip 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/cells.mix.tip.chromium.json mix
+2026-12-16 09:49:51 done (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/tools/wcag-cells.mjs chromium tip 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/cells.mix.tip.chromium.json mix)
+2026-12-16 09:49:51 chromium2: end
+2026-12-16 09:49:51 chromium2: exit 0
+2026-12-16 09:54:34 pack: admitted, waiting on the seat lock
+2026-12-16 09:54:34 pack: start
+2026-12-16 09:54:34 pack: build at b339433
+version 11.3.1 files 954 unpacked 3351839 ratchet 3351839 equal
+2026-12-16 09:54:40 pack: exit 0
+2026-12-16 09:57:38 webkit2: admitted, waiting on the seat lock
+2026-12-16 09:57:38 webkit2: start
+2026-12-16 09:57:38 webkit2: start
+2026-12-16 09:57:38 serve dist-rows :4893; run probe.mjs webkit rows 4893 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/probe.rows.webkit.json
+probe rows 2311 exit 1
+2026-12-16 10:02:29 serve dist-tip :4894; run probe.mjs webkit tip 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/probe.tip.webkit.json
+2026-12-16 10:02:32 webkit2: the rows 2311 probe STOPPED by this seat (idle 4 min in 'M dark coarse RM fg-mix'; a page that dies mid-read leaves the read pending); probe.mjs and dockx.mjs patched with a 25 s per-cell watchdog and per-cell writes; the rows probe is read again at the batch's end
+2026-12-16 10:03:40 done (probe.mjs webkit tip 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/probe.tip.webkit.json)
+2026-12-16 10:03:40 serve dist-rows :4893; run /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/tools/press.mjs webkit rows 4893 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/press.rows.webkit.json
+2026-12-16 10:05:48 done (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/tools/press.mjs webkit rows 4893 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/press.rows.webkit.json)
+2026-12-16 10:05:48 serve dist-tip :4894; run /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/tools/press.mjs webkit tip 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/press.tip.webkit.json
+2026-12-16 10:07:56 done (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/tools/press.mjs webkit tip 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/press.tip.webkit.json)
+2026-12-16 10:07:57 serve dist-tip :4894; run dockx.mjs webkit 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/dockx.tip.webkit.json
+2026-12-16 10:08:13 done (dockx.mjs webkit 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/dockx.tip.webkit.json)
+2026-12-16 10:08:14 serve dist-tip :4894; run dockx.mjs webkit 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/dockx.tip.webkit-2370.json 2370
+2026-12-16 10:08:42 done (dockx.mjs webkit 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/dockx.tip.webkit-2370.json 2370)
+2026-12-16 10:08:43 serve dist-rows :4893; run probe.mjs webkit rows 4893 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/probe.rows.webkit-2370.json 2370
+2026-12-16 10:09:39 done (probe.mjs webkit rows 4893 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/probe.rows.webkit-2370.json 2370)
+2026-12-16 10:09:40 serve dist-tip :4894; run probe.mjs webkit tip 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/probe.tip.webkit-2370.json 2370
+2026-12-16 10:10:37 done (probe.mjs webkit tip 4894 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/probe.tip.webkit-2370.json 2370)
+2026-12-16 10:10:37 webkit2: end
+2026-12-16 10:10:38 serve dist-rows :4893; run probe.mjs webkit rows 4893 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/probe.rows.webkit.json
+2026-12-16 10:11:48 done (probe.mjs webkit rows 4893 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/logs/probe.rows.webkit.json)
+2026-12-16 10:11:48 webkit2: rows 2311 read again
+2026-12-16 10:11:48 webkit2: exit 0

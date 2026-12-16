@@ -1,0 +1,317 @@
+2026-12-16 07:45:00 build seat r1 start, claude-opus-5-5; release/11.3.1 at f4f316d1d (v11.3.0)
+2026-12-16 07:46:50 commit 16f78c837: the dock row by git am (rows/01, sha256 c99cdaeb), author date 03:18:52
+2026-12-16 07:46:50 commit fbb0b72af: B2 wording (mix-crash ruling item 1); its body was cut to 'The note on the dock edges' by a shell quoting error (an apostrophe); diff right; not amended (branch law)
+2026-12-16 07:47:07 commit f0dfb36d1: wcag row 1-pill-edge by git am (sha256 f1b9202c)
+2026-12-16 07:47:07 commit 4da7b5904: wcag row 2-table-ink by git am (sha256 ef19aa9d)
+2026-12-16 07:47:08 commit 2f195e439: wcag row 3-placeholder by git am (sha256 90b2a673)
+2026-12-16 07:47:08 commit 2721608f9: wcag row 4-error-red by git am (sha256 858216de)
+2026-12-16 07:47:08 commit 3a208c319: wcag row 5-dialog-red by git am (sha256 99c9b840)
+2026-12-16 07:47:08 commit fc7daabbe: wcag row 6-unit-rows by git am (sha256 3489a532)
+2026-12-16 07:47:09 commit c42afd0e1: wcag row 7-unit-dialog-red by git am (sha256 9abb129f)
+2026-12-16 07:47:09 commit 9fa168b88: wcag row 8-button-ink by git am (sha256 dbd728e3)
+2026-12-16 07:47:53 tree t: v11.3.0 imported (2398074)
+2026-12-16 07:47:53 tree t: rows = main 9fa168b88 (78b3b05)
+2026-12-16 07:49:24 built dist-rows at tree rows (78b3b05), 860 KB
+2026-12-16 07:50:24 queue webkit sweep (guarded --exclusive webkit)
+2026-12-16 07:50:24 sweep-webkit: guard admitted, waiting on the seat lock
+2026-12-16 07:50:24 sweep-webkit: start
+2026-12-16 07:50:25 serve dist-rows :4861; run sweep.mjs webkit 4861 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/logs/sweep.rows.webkit.json
+2026-12-16 07:55:21 run done (sweep.mjs webkit 4861 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/logs/sweep.rows.webkit.json)
+2026-12-16 07:55:21 sweep-webkit: exit 0
+2026-12-16 07:55:30 sweep-chromium: guard admitted, waiting on the seat lock
+2026-12-16 07:55:30 sweep-chromium: start
+2026-12-16 07:55:30 serve dist-rows :4862; run sweep.mjs chromium 4862 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/logs/sweep.rows.chromium.json
+2026-12-16 08:00:25 run done (sweep.mjs chromium 4862 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/logs/sweep.rows.chromium.json)
+2026-12-16 08:00:25 sweep-chromium: exit 0
+2026-12-16 08:01:31 commit c897e1ab7: the press step (wcag ruling B1), dark red 60%, light ink 45% toward black, measured by tools/sweep.mjs (logs/sweep.table.md)
+2026-12-16 08:01:53 tree t: fix = main c897e1ab7 (ec994b0)
+2026-12-16 08:02:00 builds: guard admitted, waiting on the seat lock
+2026-12-16 08:02:00 builds: start
+2026-12-16 08:02:00 built dist-base at tree v11.3.0 (2398074), 1004 KB
+2026-12-16 08:02:01 built dist-fix at tree fix (ec994b0), 1004 KB
+2026-12-16 08:02:01 builds: exit 0
+2026-12-16 08:02:59 firm-chromium: guard admitted, waiting on the seat lock
+2026-12-16 08:02:59 firm-chromium: start
+2026-12-16 08:02:59 serve dist-fix :4863; run firm.mjs chromium fix 4863 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/logs/firm.fix.chromium.json
+2026-12-16 08:03:16 run done (firm.mjs chromium fix 4863 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/logs/firm.fix.chromium.json)
+2026-12-16 08:03:16 firm-chromium: exit 0
+2026-12-16 08:03:56 queue webkit batch (guarded --exclusive webkit --timeout 90): press firm rows dock browser exits
+2026-12-16 08:04:42 commit 4dab8abb7: version 11.3.1 and the CHANGELOG section dated 2026-12-16
+2026-12-16 08:05:19 build: guard admitted, waiting on the seat lock
+2026-12-16 08:05:19 build: start
+2026-12-16 08:05:24 build: exit 0
+2026-12-16 08:05:28 head build exit 0 at 4dab8abb7
+2026-12-16 08:05:28 pack: guard admitted, waiting on the seat lock
+2026-12-16 08:05:28 pack: start
+2026-12-16 08:05:29 pack: exit 0
+2026-12-16 08:05:32 head pack exit 0 at 4dab8abb7
+2026-12-16 08:06:00 commit c5f8d67d1: ratchet 3350697 -> 3351839, npm pack of the build of 4dab8abb7 (readings/head/npm-pack-dry.json, ratchet-diff.txt)
+2026-12-16 08:06:07 typecheck: guard admitted, waiting on the seat lock
+2026-12-16 08:06:07 typecheck: start
+2026-12-16 08:06:11 tree t: head = main c5f8d67d1 (5fec8d2)
+2026-12-16 08:06:18 tree t: tag head renamed land-head (HEAD clash on a case-insensitive disk); tree at the head c5f8d67d1
+2026-12-16 08:06:23 typecheck: exit 0
+2026-12-16 08:06:27 head typecheck exit 0 at c5f8d67d1
+2026-12-16 08:06:27 demo: guard admitted, waiting on the seat lock
+2026-12-16 08:06:27 demo: start
+2026-12-16 08:06:29 demo: exit 0
+2026-12-16 08:06:33 head demo exit 0 at c5f8d67d1
+2026-12-16 08:06:33 vitest: guard admitted, waiting on the seat lock
+2026-12-16 08:06:33 vitest: start
+2026-12-16 08:08:39 vitest: exit 1
+2026-12-16 08:08:43 head vitest exit 0 at c5f8d67d1
+2026-12-16 08:08:43 verify: guard admitted, waiting on the seat lock
+2026-12-16 08:08:43 verify: start
+2026-12-16 08:09:05 verify: exit 0
+2026-12-16 08:09:10 head verify exit 0 at c5f8d67d1
+2026-12-16 08:09:10 regen: guard admitted, waiting on the seat lock
+2026-12-16 08:09:10 regen: start
+2026-12-16 08:09:10 regen: exit 0
+2026-12-16 08:09:14 head regen exit 0 at c5f8d67d1
+2026-12-16 08:10:34 unit-button: guard admitted, waiting on the seat lock
+2026-12-16 08:10:34 unit-button: start
+2026-12-16 08:10:36 unit-button: exit 0
+2026-12-16 08:10:46 full suite at c5f8d67d1: 1 failed (Button.test.ts toned-arm count 3 vs 2: the press rules nested in the media block; c897e1ab7 ran three files only). commit c403bf10c: the check bounds rules by braces, counts 4; button tests 134 passed
+2026-12-16 08:10:56 tree t: land-final = main c403bf10c (73c4c96)
+2026-12-16 08:11:03 typecheck: guard admitted, waiting on the seat lock
+2026-12-16 08:11:03 typecheck: start
+2026-12-16 08:11:18 typecheck: exit 0
+2026-12-16 08:11:23 head typecheck exit 0 at c403bf10c
+2026-12-16 08:11:23 vitest: guard admitted, waiting on the seat lock
+2026-12-16 08:11:23 vitest: start
+2026-12-16 08:13:15 vitest: exit 0
+2026-12-16 08:13:19 head vitest exit 0 at c403bf10c
+2026-12-16 08:13:19 verify: guard admitted, waiting on the seat lock
+2026-12-16 08:13:19 verify: start
+2026-12-16 08:13:38 verify: exit 0
+2026-12-16 08:13:43 head verify exit 0 at c403bf10c
+2026-12-16 08:14:13 chromium-press: guard admitted, waiting on the seat lock
+2026-12-16 08:14:13 chromium-press: start
+2026-12-16 08:14:13 chromium press start (land-final)
+2026-12-16 08:14:13 serve dist-rows :4881; run press.mjs chromium rows 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/press.rows.chromium.json
+2026-12-16 08:15:23 batch-webkit: guard admitted, waiting on the seat lock
+2026-12-16 08:16:19 run done (press.mjs chromium rows 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/press.rows.chromium.json)
+2026-12-16 08:16:20 serve dist-fix :4882; run press.mjs chromium fix 4882 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/press.fix.chromium.json
+2026-12-16 08:18:26 run done (press.mjs chromium fix 4882 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/press.fix.chromium.json)
+2026-12-16 08:18:26 chromium press done
+2026-12-16 08:18:26 chromium-press: exit 0
+2026-12-16 08:18:29 batch-webkit: start
+2026-12-16 08:18:29 webkit press start (land-final)
+2026-12-16 08:18:29 serve dist-rows :4871; run press.mjs webkit rows 4871 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/press.rows.webkit.json
+2026-12-16 08:18:30 chromium step press: guarded exit 0
+2026-12-16 08:20:38 run done (press.mjs webkit rows 4871 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/press.rows.webkit.json)
+2026-12-16 08:20:39 serve dist-fix :4872; run press.mjs webkit fix 4872 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/press.fix.webkit.json
+2026-12-16 08:22:47 run done (press.mjs webkit fix 4872 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/press.fix.webkit.json)
+2026-12-16 08:22:47 webkit press done
+2026-12-16 08:22:47 webkit firm start (land-final)
+2026-12-16 08:22:47 serve dist-base :4871; run firm.mjs webkit base 4871 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/firm.base.webkit.json
+2026-12-16 08:23:05 run done (firm.mjs webkit base 4871 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/firm.base.webkit.json)
+2026-12-16 08:23:06 serve dist-fix :4872; run firm.mjs webkit fix 4872 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/firm.fix.webkit.json
+2026-12-16 08:23:24 run done (firm.mjs webkit fix 4872 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/firm.fix.webkit.json)
+2026-12-16 08:23:24 webkit firm done
+2026-12-16 08:23:24 webkit rows start (land-final)
+2026-12-16 08:23:25 serve dist-fix :4871; run wcag-cells.mjs webkit fix 4871 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/cells.fix.all.webkit.json all
+2026-12-16 08:29:31 run done (wcag-cells.mjs webkit fix 4871 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/cells.fix.all.webkit.json all)
+2026-12-16 08:29:31 webkit rows done
+2026-12-16 08:29:31 webkit dock start (land-final)
+2026-12-16 08:29:32 serve dist-fix :4871; run dock-cells.mjs webkit 4871 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/dock.fix.webkit.json
+2026-12-16 08:31:56 run done (dock-cells.mjs webkit 4871 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/dock.fix.webkit.json)
+2026-12-16 08:31:57 serve dist-fix :4872; run dock-cells.mjs webkit-2370 4872 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/dock.fix.webkit-2370.json
+2026-12-16 08:35:34 run done (dock-cells.mjs webkit-2370 4872 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/dock.fix.webkit-2370.json)
+2026-12-16 08:35:34 webkit dock done
+2026-12-16 08:35:34 webkit browser start (land-final)
+2026-12-16 08:43:28 webkit browser done
+2026-12-16 08:43:28 webkit exits start (land-final)
+2026-12-16 08:44:12 webkit exits webkit-phone exit 0 (  2 skipped   16 passed (43.5s) )
+2026-12-16 08:45:09 webkit exits webkit-desktop exit 0 (  18 passed (56.7s) )
+2026-12-16 08:45:09 webkit exits done
+2026-12-16 08:45:09 batch-webkit: exit 0
+2026-12-16 08:45:17 chromium-firm: guard admitted, waiting on the seat lock
+2026-12-16 08:45:17 chromium-firm: start
+2026-12-16 08:45:17 chromium firm start (land-final)
+2026-12-16 08:45:18 serve dist-base :4881; run firm.mjs chromium base 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/firm.base.chromium.json
+2026-12-16 08:45:34 run done (firm.mjs chromium base 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/firm.base.chromium.json)
+2026-12-16 08:45:35 serve dist-fix :4882; run firm.mjs chromium fix 4882 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/firm.fix.chromium.json
+2026-12-16 08:45:52 run done (firm.mjs chromium fix 4882 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/firm.fix.chromium.json)
+2026-12-16 08:45:52 chromium firm done
+2026-12-16 08:45:52 chromium-firm: exit 0
+2026-12-16 08:45:56 chromium step firm: guarded exit 0
+2026-12-16 08:45:57 chromium-rows: guard admitted, waiting on the seat lock
+2026-12-16 08:45:57 chromium-rows: start
+2026-12-16 08:45:57 chromium rows start (land-final)
+2026-12-16 08:45:57 serve dist-fix :4881; run wcag-cells.mjs chromium fix 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/cells.fix.all.chromium.json all
+2026-12-16 08:52:03 run done (wcag-cells.mjs chromium fix 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/cells.fix.all.chromium.json all)
+2026-12-16 08:52:03 chromium rows done
+2026-12-16 08:52:03 chromium-rows: exit 0
+2026-12-16 08:52:09 chromium step rows: guarded exit 0
+2026-12-16 08:52:09 chromium-dock: guard admitted, waiting on the seat lock
+2026-12-16 08:52:09 chromium-dock: start
+2026-12-16 08:52:09 chromium dock start (land-final)
+2026-12-16 08:52:09 serve dist-fix :4881; run dock-cells.mjs chromium 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/dock.fix.chromium.json
+2026-12-16 08:55:38 run done (dock-cells.mjs chromium 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/dock.fix.chromium.json)
+2026-12-16 08:55:38 chromium dock done
+2026-12-16 08:55:38 chromium-dock: exit 0
+2026-12-16 08:55:42 chromium step dock: guarded exit 0
+2026-12-16 08:55:42 chromium-look: guard admitted, waiting on the seat lock
+2026-12-16 08:55:42 chromium-look: start
+2026-12-16 08:55:42 chromium look start (land-final)
+2026-12-16 08:55:42 serve dist-base :4881; run look.mjs base 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/crops
+2026-12-16 08:56:14 serve dist-fix :4882; run look.mjs after 4882 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/crops
+2026-12-16 08:56:46 chromium look done
+2026-12-16 08:56:46 chromium-look: exit 0
+2026-12-16 08:56:51 chromium step look: guarded exit 0
+2026-12-16 08:56:51 chromium-browser: guard admitted, waiting on the seat lock
+2026-12-16 08:56:51 chromium-browser: start
+2026-12-16 08:56:51 chromium browser start (land-final)
+2026-12-16 09:04:20 chromium browser done
+2026-12-16 09:04:20 chromium-browser: exit 0
+2026-12-16 09:04:25 chromium step browser: guarded exit 0
+2026-12-16 09:04:25 chromium-exits: guard admitted, waiting on the seat lock
+2026-12-16 09:04:25 chromium-exits: start
+2026-12-16 09:04:25 chromium exits start (land-final)
+2026-12-16 09:05:18 chromium exits chromium-phone exit 0 (  1 skipped   17 passed (52.7s) )
+2026-12-16 09:06:11 chromium exits chromium-desktop exit 0 (  18 passed (52.1s) )
+2026-12-16 09:06:11 chromium exits done
+2026-12-16 09:06:11 chromium-exits: exit 0
+2026-12-16 09:06:15 chromium step exits: guarded exit 0
+2026-12-16 09:06:24 chromium-look: guard admitted, waiting on the seat lock
+2026-12-16 09:06:24 chromium-look: start
+2026-12-16 09:06:24 chromium look start (land-final)
+2026-12-16 09:06:25 serve dist-base :4881; run look.mjs base 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/crops
+2026-12-16 09:06:44 run done (look.mjs base 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/crops)
+2026-12-16 09:06:45 serve dist-fix :4882; run look.mjs after 4882 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/crops
+2026-12-16 09:07:04 run done (look.mjs after 4882 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/crops)
+2026-12-16 09:07:04 chromium look done
+2026-12-16 09:07:04 chromium-look: exit 0
+2026-12-16 09:07:08 chromium step look: guarded exit 0
+2026-12-16 09:07:46 queue webkit sites (guarded --exclusive webkit --timeout 40): the wedding and atlas sets on dist-fix
+2026-12-16 09:08:01 chromium-sites: guard admitted, waiting on the seat lock
+2026-12-16 09:08:01 chromium-sites: start
+2026-12-16 09:08:01 chromium sites start (land-final)
+2026-12-16 09:08:02 serve dist-fix :4881; run wcag-cells.mjs chromium fix 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/cells.fix.wedding.chromium.json wedding
+2026-12-16 09:08:30 run done (wcag-cells.mjs chromium fix 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/cells.fix.wedding.chromium.json wedding)
+2026-12-16 09:08:31 serve dist-fix :4881; run wcag-cells.mjs chromium fix 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/cells.fix.atlas.chromium.json atlas
+2026-12-16 09:10:02 run done (wcag-cells.mjs chromium fix 4881 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/cells.fix.atlas.chromium.json atlas)
+2026-12-16 09:10:03 chromium sites done
+2026-12-16 09:10:03 chromium-sites: exit 0
+2026-12-16 09:10:07 chromium step sites: guarded exit 0
+2026-12-16 09:23:46 batch-webkit-sites: guard admitted, waiting on the seat lock
+2026-12-16 09:23:46 batch-webkit-sites: start
+2026-12-16 09:23:46 webkit sites start (land-final)
+2026-12-16 09:23:46 serve dist-fix :4871; run wcag-cells.mjs webkit fix 4871 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/cells.fix.wedding.webkit.json wedding
+2026-12-16 09:24:15 run done (wcag-cells.mjs webkit fix 4871 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/cells.fix.wedding.webkit.json wedding)
+2026-12-16 09:24:16 serve dist-fix :4871; run wcag-cells.mjs webkit fix 4871 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/cells.fix.atlas.webkit.json atlas
+2026-12-16 09:25:50 run done (wcag-cells.mjs webkit fix 4871 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/cells.fix.atlas.webkit.json atlas)
+2026-12-16 09:25:50 webkit sites done
+2026-12-16 09:25:50 batch-webkit-sites: exit 0
+2026-12-16 09:26:17 deleted trees/t (34M) and trees/vite-cache (10M), logged in DELETED.tsv; trees/ removed
+2026-12-16 10:17:42 round 2 (build seat): start; release/11.3.1 at c403bf10c; dist/ and dist-demo/ manifests of the round-1 builds taken (readings/r2/)
+2026-12-16 10:18:55 commit 6d061ebb1: B1, the dock note names the arm the page draws (tools/b1-text.py, message tools/msgs/b1-dock.txt), lint clean
+2026-12-16 10:20:10 tree t: v11.3.0 imported (6b2c86f)
+2026-12-16 10:20:15 tree t: r2head = main 6d061ebb1 (3e7ca6c)
+2026-12-16 10:20:24 build-head: guard admitted, waiting on the seat lock
+2026-12-16 10:20:24 build-head: start
+2026-12-16 10:20:25 built dist-head at tree r2head (3e7ca6c), 1004 KB
+2026-12-16 10:20:25 build-head: exit 0
+2026-12-16 10:20:33 r2: queue webkit batch (guarded --exclusive webkit --timeout 90): dockx dock press firm rows browser exits
+2026-12-16 10:20:33 r2-batch-webkit: guard admitted, waiting on the seat lock
+2026-12-16 10:20:33 r2-batch-webkit: start
+2026-12-16 10:20:33 r2 webkit dockx start (r2head)
+2026-12-16 10:20:34 serve dist-head :4875; run /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/dockx.mjs webkit 4875 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dockx.webkit.json
+2026-12-16 10:20:50 run done (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/dockx.mjs webkit 4875 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dockx.webkit.json)
+2026-12-16 10:20:51 serve dist-head :4876; run dockx-r2.mjs webkit 4876 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dockx-r2.webkit.json
+2026-12-16 10:21:29 run done (dockx-r2.mjs webkit 4876 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dockx-r2.webkit.json)
+2026-12-16 10:21:29 serve dist-head :4875; run /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/dockx.mjs webkit 4875 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dockx.webkit-2370.json 2370
+2026-12-16 10:21:58 run done (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/dockx.mjs webkit 4875 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dockx.webkit-2370.json 2370)
+2026-12-16 10:21:58 serve dist-head :4876; run dockx-r2.mjs webkit 4876 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dockx-r2.webkit-2370.json 2370
+2026-12-16 10:22:48 run done (dockx-r2.mjs webkit 4876 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dockx-r2.webkit-2370.json 2370)
+2026-12-16 10:22:48 r2 webkit dockx done
+2026-12-16 10:22:48 r2 webkit dock start (r2head)
+2026-12-16 10:22:48 serve dist-head :4875; run dock-cells.mjs webkit 4875 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dock.head.webkit.json
+2026-12-16 10:25:11 run done (dock-cells.mjs webkit 4875 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dock.head.webkit.json)
+2026-12-16 10:25:11 serve dist-head :4876; run dock-cells.mjs webkit-2370 4876 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dock.head.webkit-2370.json
+2026-12-16 10:28:47 run done (dock-cells.mjs webkit-2370 4876 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dock.head.webkit-2370.json)
+2026-12-16 10:28:47 r2 webkit dock done
+2026-12-16 10:28:47 r2 webkit press start (r2head)
+2026-12-16 10:28:48 serve dist-head :4875; run press.mjs webkit head 4875 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/press.head.webkit.json
+2026-12-16 10:30:55 run done (press.mjs webkit head 4875 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/press.head.webkit.json)
+2026-12-16 10:30:55 r2 webkit press done
+2026-12-16 10:30:55 r2 webkit firm start (r2head)
+2026-12-16 10:30:56 serve dist-head :4876; run firm.mjs webkit head 4876 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/firm.head.webkit.json
+2026-12-16 10:31:14 run done (firm.mjs webkit head 4876 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/firm.head.webkit.json)
+2026-12-16 10:31:14 r2 webkit firm done
+2026-12-16 10:31:14 r2 webkit rows start (r2head)
+2026-12-16 10:31:14 serve dist-head :4875; run wcag-cells.mjs webkit head 4875 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/cells.head.all.webkit.json all
+2026-12-16 10:37:22 run done (wcag-cells.mjs webkit head 4875 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/cells.head.all.webkit.json all)
+2026-12-16 10:37:22 r2 webkit rows done
+2026-12-16 10:37:22 r2 webkit browser start (r2head)
+2026-12-16 10:45:22 r2 webkit browser done
+2026-12-16 10:45:22 r2 webkit exits start (r2head)
+2026-12-16 10:46:08 r2 webkit exits webkit-phone exit 0 (  2 skipped   16 passed (45.4s) )
+2026-12-16 10:47:08 r2 webkit exits webkit-desktop exit 0 (  18 passed (58.4s) )
+2026-12-16 10:47:08 r2 webkit exits done
+2026-12-16 10:47:08 r2-batch-webkit: exit 0
+2026-12-16 10:47:13 r2 webkit batch: guarded exit 0
+2026-12-16 12:30:04 r2-rest: start; release/11.3.1 at 6d061ebb1
+2026-12-16 12:30:04 r2-batch-chromium: guard admitted, waiting on the seat lock
+2026-12-16 12:30:04 r2-batch-chromium: start
+2026-12-16 12:30:04 r2 chromium dockx start (r2head)
+2026-12-16 12:30:04 serve dist-head :4885; run /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/dockx.mjs chromium 4885 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dockx.chromium.json
+2026-12-16 12:30:32 run done (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/critic-r1/dockx.mjs chromium 4885 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dockx.chromium.json)
+2026-12-16 12:30:32 serve dist-head :4886; run dockx-r2.mjs chromium 4886 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dockx-r2.chromium.json
+2026-12-16 12:31:20 run done (dockx-r2.mjs chromium 4886 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dockx-r2.chromium.json)
+2026-12-16 12:31:20 r2 chromium dockx done
+2026-12-16 12:31:20 r2 chromium dock start (r2head)
+2026-12-16 12:31:21 serve dist-head :4885; run dock-cells.mjs chromium 4885 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dock.head.chromium.json
+2026-12-16 12:34:48 run done (dock-cells.mjs chromium 4885 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/dock.head.chromium.json)
+2026-12-16 12:34:48 r2 chromium dock done
+2026-12-16 12:34:48 r2 chromium press start (r2head)
+2026-12-16 12:34:49 serve dist-head :4885; run press.mjs chromium head 4885 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/press.head.chromium.json
+2026-12-16 12:36:55 run done (press.mjs chromium head 4885 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/press.head.chromium.json)
+2026-12-16 12:36:55 r2 chromium press done
+2026-12-16 12:36:55 r2 chromium firm start (r2head)
+2026-12-16 12:36:55 serve dist-head :4886; run firm.mjs chromium head 4886 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/firm.head.chromium.json
+2026-12-16 12:37:12 run done (firm.mjs chromium head 4886 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/firm.head.chromium.json)
+2026-12-16 12:37:12 r2 chromium firm done
+2026-12-16 12:37:12 r2 chromium rows start (r2head)
+2026-12-16 12:37:12 serve dist-head :4885; run wcag-cells.mjs chromium head 4885 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/cells.head.all.chromium.json all
+2026-12-16 12:43:19 run done (wcag-cells.mjs chromium head 4885 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1131/readings/r2/cells.head.all.chromium.json all)
+2026-12-16 12:43:19 r2 chromium rows done
+2026-12-16 12:43:19 r2 chromium browser start (r2head)
+2026-12-16 12:50:53 r2 chromium browser done
+2026-12-16 12:50:53 r2 chromium exits start (r2head)
+2026-12-16 12:51:47 r2 chromium exits chromium-phone exit 0 (  1 skipped   17 passed (53.3s) )
+2026-12-16 12:52:39 r2 chromium exits chromium-desktop exit 0 (  18 passed (52.2s) )
+2026-12-16 12:52:39 r2 chromium exits done
+2026-12-16 12:52:39 r2-batch-chromium: exit 0
+2026-12-16 12:52:44 r2 chromium batch: guarded exit 0
+2026-12-16 12:52:52 build: guard admitted, waiting on the seat lock
+2026-12-16 12:52:52 build: start
+2026-12-16 12:53:00 build: exit 0
+2026-12-16 12:53:04 head build exit 0 at 6d061ebb1
+2026-12-16 12:53:04 pack: guard admitted, waiting on the seat lock
+2026-12-16 12:53:04 pack: start
+2026-12-16 12:53:05 pack: exit 0
+2026-12-16 12:53:09 head pack exit 0 at 6d061ebb1
+2026-12-16 12:53:32 typecheck: guard admitted, waiting on the seat lock
+2026-12-16 12:53:32 typecheck: start
+2026-12-16 12:53:45 typecheck: exit 0
+2026-12-16 12:53:49 head typecheck exit 0 at 6d061ebb1
+2026-12-16 12:53:50 demo: guard admitted, waiting on the seat lock
+2026-12-16 12:53:50 demo: start
+2026-12-16 12:53:51 demo: exit 0
+2026-12-16 12:53:55 head demo exit 0 at 6d061ebb1
+2026-12-16 12:53:55 vitest: guard admitted, waiting on the seat lock
+2026-12-16 12:53:55 vitest: start
+2026-12-16 12:55:49 vitest: exit 0
+2026-12-16 12:55:53 head vitest exit 0 at 6d061ebb1
+2026-12-16 12:56:07 verify: guard admitted, waiting on the seat lock
+2026-12-16 12:56:07 verify: start
+2026-12-16 12:56:29 verify: exit 0
+2026-12-16 12:56:34 head verify exit 0 at 6d061ebb1
+2026-12-16 12:56:34 regen: guard admitted, waiting on the seat lock
+2026-12-16 12:56:34 regen: start
+2026-12-16 12:56:34 regen: exit 0
+2026-12-16 12:56:38 head regen exit 0 at 6d061ebb1
+2026-12-16 12:56:38 r2-rest: done; manifests taken
+2026-12-16 12:58:15 deleted trees/t (31M), trees/vite-cache (10M) and trees/step.diff (44K), logged in DELETED.tsv; trees/ removed
