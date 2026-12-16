@@ -25,7 +25,7 @@ const SCRUBBER = '.glass-slider:not([data-variant="spectrum"])';
 const PLATES = `${SCRUBBER} :is(.slider-range, .slider-knob)::before`;
 const HELD_FILL = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-range::before';
 const HELD_KNOB = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-knob::before';
-const PRESS_CLOCK = "var(--spring-press-duration) var(--spring-press)";
+const PRESS_CLOCK = "--slider-press-clock: var(--spring-press-duration) var(--spring-press)";
 const bodyOf = (part: string) => rules.filter((r) => r.parts.includes(part)).map((r) => r.body).join(" ");
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -54,10 +54,14 @@ describe("a held slider's ink", () => {
         for (const r of painters) for (const part of r.parts) expect(part).not.toContain(":active");
     });
 
-    it("eases in and out on the press clock, and on a zero clock under reduced motion", () => {
-        expect(bodyOf(PLATES)).toContain(`transition: background-color ${PRESS_CLOCK}`);
-        const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
-        expect(reduced).toMatch(new RegExp(`${esc(PLATES)}[^{]*\\{ ?transition-duration: 0s`));
+    it("eases in and out on the press clock, and fades on the short clock under reduced motion", () => {
+        expect(bodyOf(PLATES)).toContain("transition: background-color var(--slider-press-clock)");
+        expect(css).toContain(PRESS_CLOCK);
+        const reduced = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
+        const SHORT = "--slider-press-clock: var(--duration-instant) var(--ease-standard)";
+        expect(reduced).toContain(SHORT);
+        expect(bodyOf('.glass-slider:is([data-motion="reduced"], [data-motion="off"])')).toContain(SHORT);
+        expect(reduced).not.toContain("transition-duration: 0s");
     });
 
     it("keeps its shape: no state rule moves the fill, and its place comes from the value alone", () => {

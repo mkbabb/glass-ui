@@ -31,7 +31,7 @@
        touch-action governs only touch and pen, so a mouse is unchanged. */
     touch-action: pan-y;
     user-select: none;
-    transition: color var(--duration-fast) var(--ease-standard);
+    transition: color var(--slider-fade) var(--ease-standard);
 }
 
 .glass-slider[data-orientation="vertical"] {
@@ -211,7 +211,7 @@
        grown ground round it carries no seam. */
     box-shadow: none;
     transition:
-        border-color var(--duration-fast) var(--ease-standard),
+        border-color var(--slider-fade) var(--ease-standard),
         outline-color var(--duration-instant) var(--ease-standard);
 }
 
@@ -272,8 +272,9 @@
    component-only `./styles.css` entry (`scripts/gen-component-styles.mjs`).
    A STEP TRAVELS. A value the slider changes in one step (an arrow, Page, Home or End,
    a press on the track away from the thumb) travels on the present spring, which comes
-   to rest without passing it, so a step to an end never runs past the track; a dragged
-   value, or one written from outside (a playing clock), lands on the frame it arrives.
+   to rest without passing it, so a step to an end never runs past the track (under
+   Reduce Motion, on the short clock with no spring); a dragged value, or one written
+   from outside (a playing clock), lands on the frame it arrives.
    The component marks the root for exactly the one value change the step makes
    (`data-travel`, Slider.vue). */
 .glass-slider {
@@ -283,6 +284,9 @@
     --slider-axis-y: 0;
     --slider-travel: calc(100cqi - var(--slider-track-height, 0.375rem));
     --slider-step-duration: 0s;
+    --slider-step-curve: var(--spring-present);
+    --slider-fade: var(--duration-fast);
+    --slider-press-clock: var(--spring-press-duration) var(--spring-press);
     --slider-tuck: 0.25px;
     --slider-tuck0: 0px;
     --value-mark-inset: var(--slider-half);
@@ -331,7 +335,7 @@
     );
     translate: calc(var(--slider-axis-x) * var(--slider-shift))
         calc(var(--slider-axis-y) * var(--slider-shift));
-    transition: translate var(--slider-step-duration) var(--spring-present);
+    transition: translate var(--slider-step-duration) var(--slider-step-curve);
 }
 
 .glass-slider:not([data-variant="spectrum"]) .slider-range {
@@ -350,8 +354,8 @@
     /* A site that changes the fill colour (a range that leaves its bound under the hand)
        sees it ease on the fast clock. */
     transition:
-        translate var(--slider-step-duration) var(--spring-present),
-        background-color var(--duration-fast) var(--ease-standard);
+        translate var(--slider-step-duration) var(--slider-step-curve),
+        background-color var(--slider-fade) var(--ease-standard);
 }
 
 /* THE THUMB IS THE GRAB BOX, AND THE FILL'S END IS THE GRIP. reka's thumb node is a box
@@ -370,8 +374,8 @@
     /* A step's travel rides the present spring; the ring a hover or a hold draws on the
        thumb tweens on the fast clock. */
     transition:
-        translate var(--slider-step-duration) var(--spring-present),
-        box-shadow var(--duration-fast) var(--ease-standard),
+        translate var(--slider-step-duration) var(--slider-step-curve),
+        box-shadow var(--slider-fade) var(--ease-standard),
         outline-color var(--duration-instant) var(--ease-standard);
 }
 
@@ -473,7 +477,7 @@
         inset: 0;
         border-radius: inherit;
         mask-image: linear-gradient(#000, #000);
-        transition: background-color var(--spring-press-duration) var(--spring-press);
+        transition: background-color var(--slider-press-clock);
     }
 
     .glass-slider:not([data-variant="spectrum"]) .slider-knob::before {
@@ -919,7 +923,7 @@
     transition:
         opacity var(--duration-fast) var(--ease-standard),
         scale 0s linear var(--duration-fast),
-        translate var(--slider-step-duration) var(--spring-present);
+        translate var(--slider-step-duration) var(--slider-step-curve);
 }
 
 .glass-slider:not([data-orientation="vertical"]):is([data-inverted]:not(:dir(rtl)), :dir(rtl):not([data-inverted]))
@@ -947,19 +951,23 @@
     transition:
         opacity var(--duration-fast) var(--ease-standard),
         scale var(--duration-fast) var(--ease-out),
-        translate var(--slider-step-duration) var(--spring-present);
+        translate var(--slider-step-duration) var(--slider-step-curve);
 }
 
 @media (prefers-reduced-motion: reduce) {
     .slider-body:popover-open > .slider-readout {
         scale: 1 !important;
-        transition: opacity var(--duration-instant) var(--ease-standard) !important;
+        transition:
+            opacity var(--duration-instant) var(--ease-standard),
+            translate var(--slider-step-duration) var(--slider-step-curve) !important;
     }
 }
 
 .glass-slider:is([data-motion="reduced"], [data-motion="off"]) .slider-body:popover-open > .slider-readout {
     scale: 1 !important;
-    transition: opacity var(--duration-instant) var(--ease-standard) !important;
+    transition:
+        opacity var(--duration-instant) var(--ease-standard),
+        translate var(--slider-step-duration) var(--slider-step-curve) !important;
 }
 
 /* Forced colours: the material band flattens, so the value must survive in system ink
@@ -998,23 +1006,30 @@
     }
 }
 
-/* Under reduced motion the slider is still: every part changes on a zero clock, so the
-   press and the release's follow-through land at once. Glass's reduced-motion
-   fallback (`utilities/a11y-overrides.css`) is a layered rule, and this sheet is
-   unlayered, so it cannot reach the transitions above; each rule that sets one is named
-   again here, after it and at its own specificity. */
+/* Under Reduce Motion nothing lands in one frame and nothing slides past a short clock.
+   A step's travel is the value's own length, so it still tweens, over 100 ms on an
+   ease-out with no spring; every colour the slider changes (its ink, the press plate, a
+   site's fill colour, the spectrum's ring) fades on the same clock. Glass's
+   reduced-motion fallback (`utilities/a11y-overrides.css`) is a layered rule, and this
+   sheet is unlayered, so it cannot reach the transitions above: the clocks are set here,
+   by the system's setting or by `motion`. */
 @media (prefers-reduced-motion: reduce) {
-    .glass-slider,
-    .slider-track,
-    .slider-thumb,
-    .slider-lane,
-    .glass-slider:not([data-variant="spectrum"]) .slider-range,
-    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-knob)::before {
-        transition-duration: 0s;
+    .glass-slider {
+        --slider-step-curve: var(--ease-out);
+        --slider-fade: var(--duration-instant);
+        --slider-press-clock: var(--duration-instant) var(--ease-standard);
     }
-    /* A ring's ink still fades: it moves nothing. */
-    .slider-track,
-    .slider-thumb {
-        transition: outline-color var(--duration-instant) var(--ease-standard);
+    .glass-slider[data-travel] {
+        --slider-step-duration: var(--duration-instant);
     }
+}
+
+.glass-slider:is([data-motion="reduced"], [data-motion="off"]) {
+    --slider-step-curve: var(--ease-out);
+    --slider-fade: var(--duration-instant);
+    --slider-press-clock: var(--duration-instant) var(--ease-standard);
+}
+
+.glass-slider[data-travel]:is([data-motion="reduced"], [data-motion="off"]) {
+    --slider-step-duration: var(--duration-instant);
 }
