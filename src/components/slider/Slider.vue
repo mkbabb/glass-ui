@@ -696,10 +696,14 @@ const bodyRef = useTemplateRef<HTMLElement>("bodyRef");
 const shellRef = useTemplateRef<HTMLElement>("shellRef");
 
 /* THE PRESS'S COUNT. A press starts the ground's growth and the press sign in the fill's
-   ink; a knob's growth is one more. A slider whose press runs more than two says how many
-   on its root (`data-motion-count`). */
+   ink; a knob's growth is one more, and the readout's appearance another. A slider whose
+   press runs more than two says how many on its root (`data-motion-count`). */
 const pressMotions = computed(
-    () => (expandOn.value ? 1 : 0) + 1 + (expandOn.value && knobbed.value ? 1 : 0),
+    () =>
+        (expandOn.value ? 1 : 0) +
+        1 +
+        (expandOn.value && knobbed.value ? 1 : 0) +
+        (expandOn.value && props.valueText ? 1 : 0),
 );
 
 /** A rounded box's outline as path commands, its corner `r` (at most half its short side). */
@@ -1210,9 +1214,40 @@ function onRootLeave(): void {
     hovered.value = false;
 }
 
-function onRootFocusIn(): void {
+function onRootFocusIn(event: FocusEvent): void {
+    const thumb = (event.target as Element | null)?.closest?.(".slider-thumb");
+    const index = thumb ? [...(getRootEl()?.querySelectorAll(".slider-thumb") ?? [])].indexOf(thumb) : -1;
+    if (index >= 0) activeIndex.value = index;
     if (lastInputWasKey && !travelPressed) focusKey.value = true;
 }
+
+/* The readout's text, for the thumb being changed (the one focused last), and its width,
+   the widest text it has had to show, the ends' included. */
+const activeIndex = ref(0);
+const readoutText = computed(() => {
+    const values = own.value;
+    const index = Math.min(activeIndex.value, values.length - 1);
+    const value = values[index];
+    return value === undefined ? "" : (props.valueText?.(value, index) ?? "");
+});
+const readoutCh = ref(0);
+watch(
+    [readoutText, () => props.min, () => props.max, () => props.valueText],
+    () => {
+        const texts = [
+            readoutText.value,
+            props.valueText?.(props.min ?? 0, 0) ?? "",
+            props.valueText?.(props.max ?? 100, 0) ?? "",
+        ];
+        const widest = Math.max(...texts.map((text) => [...text].length));
+        if (widest > readoutCh.value) readoutCh.value = widest;
+    },
+    { immediate: true },
+);
+const readoutStyle = computed(() => ({
+    "--slider-readout-ch": String(readoutCh.value),
+    "--slider-pa": String(fractionOf(own.value[Math.min(activeIndex.value, own.value.length - 1)] ?? 0)),
+}));
 
 function onRootFocusOut(event: FocusEvent): void {
     if (!getRootEl()?.contains(event.relatedTarget as Node | null)) focusKey.value = false;
@@ -1771,6 +1806,13 @@ try {
         >
             <span v-if="knobbed" class="slider-knob" aria-hidden="true" />
         </SliderThumb>
+        <span
+            v-if="expandOn && props.valueText"
+            class="slider-readout"
+            aria-hidden="true"
+            :style="readoutStyle"
+            >{{ readoutText }}</span
+        >
         </span>
     </SliderRoot>
 </template>

@@ -42,6 +42,37 @@ describe("the expanded view", () => {
         });
     }
 
+    it("says the value while held when the site gives valueText, inside the floating body", async () => {
+        const text = (value: number) => `${value}%`;
+        for (const [props, readouts] of [
+            [{ valueText: text }, 1],
+            [{}, 0],
+            [{ valueText: text, expand: false }, 0],
+        ] as const) {
+            const wrapper = mount(Slider, {
+                props: { modelValue: [40], "aria-label": "Level", ...props },
+                attachTo: document.body,
+            });
+            await nextTick();
+            const root = wrapper.element as HTMLElement;
+            const readout = root.querySelectorAll(".slider-body > .slider-readout");
+            expect(readout).toHaveLength(readouts);
+            // The readout's appearance is a third motion on a press: the root says so.
+            expect(root.getAttribute("data-motion-count")).toBe(readouts ? "3" : null);
+            if (readouts) {
+                expect(readout[0].textContent).toBe("40%");
+                expect(readout[0].getAttribute("aria-hidden")).toBe("true");
+            }
+            wrapper.unmount();
+        }
+    });
+
+    it("holds the readout inside the slider's own box, so neither end puts it off the screen", () => {
+        expect(css).toMatch(
+            /--slider-ride: calc\(\s*var\(--slider-sign\) \*\s*clamp\(\s*0px,\s*var\(--slider-half\) \+ var\(--slider-pa, 0\) \* var\(--slider-travel\) -\s*var\(--slider-readout-len\) \/ 2,\s*var\(--slider-travel\) \+ var\(--slider-track-height, 0\.375rem\) -\s*var\(--slider-readout-len\)\s*\)/,
+        );
+    });
+
     it("a resting mouse marks the root, and a finger does not", async () => {
         const wrapper = mount(Slider, {
             props: { modelValue: [40], "aria-label": "Level" },

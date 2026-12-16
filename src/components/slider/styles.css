@@ -868,6 +868,101 @@
     }
 }
 
+/* THE READOUT, the value said while held: when a site gives `valueText`, a small capsule
+   above the thumb being changed, riding it by the same fraction. It shows while held or
+   under Tab, never on a hover, and only while the body floats, so no plate's clip cuts
+   it. It enters from 0.9 with its fade and leaves by fading at scale 1; the scale is
+   reset only once it is clear. It rides inside the slider's own box, so at either end it
+   stops at the band's end rather than crossing it. Its box is a fixed size in `ch`, the
+   widest text it has shown, and contained, so a text change is laid out inside it alone.
+   It is `aria-hidden`: the thumb already says the same string as `aria-valuetext`. */
+.slider-readout {
+    display: none;
+}
+
+.slider-body:popover-open > .slider-readout {
+    --slider-readout-w: calc(var(--slider-readout-ch, 4) * 1ch + 1rem);
+    --slider-readout-len: var(--slider-readout-w);
+    /* The readout's start along the track, its centre on the thumb's, held between the
+       band's two ends. */
+    --slider-ride: calc(
+        var(--slider-sign) *
+            clamp(
+                0px,
+                var(--slider-half) + var(--slider-pa, 0) * var(--slider-travel) -
+                    var(--slider-readout-len) / 2,
+                var(--slider-travel) + var(--slider-track-height, 0.375rem) -
+                    var(--slider-readout-len)
+            )
+    );
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: calc(50% + var(--slider-half) + var(--slider-g) * 1.5);
+    box-sizing: border-box;
+    inline-size: var(--slider-readout-w);
+    block-size: 1.5rem;
+    contain: layout size;
+    border-radius: var(--radius-pill);
+    background: color-mix(in oklab, currentColor 6%, var(--card));
+    color: var(--foreground);
+    box-shadow: var(--shadow-sm);
+    font: 500 0.75rem / 1.5rem var(--font-sans, system-ui);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    translate: calc(var(--slider-axis-x) * var(--slider-ride))
+        calc(var(--slider-axis-y) * var(--slider-ride));
+    transform-origin: 50% 100%;
+    opacity: 0;
+    scale: 0.9;
+    transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        scale 0s linear var(--duration-fast),
+        translate var(--slider-step-duration) var(--spring-present);
+}
+
+.glass-slider:not([data-orientation="vertical"]):is([data-inverted]:not(:dir(rtl)), :dir(rtl):not([data-inverted]))
+    .slider-body:popover-open
+    > .slider-readout {
+    left: auto;
+    right: 0;
+}
+
+.glass-slider[data-orientation="vertical"] .slider-body:popover-open > .slider-readout {
+    --slider-readout-len: 1.5rem;
+    left: calc(50% + var(--slider-half) + var(--slider-g) * 1.5);
+    bottom: 0;
+    transform-origin: 0 50%;
+}
+
+.glass-slider[data-orientation="vertical"][data-inverted] .slider-body:popover-open > .slider-readout {
+    top: 0;
+    bottom: auto;
+}
+
+.glass-slider[data-expand]:is([data-held], [data-focus-key]) .slider-body:popover-open > .slider-readout {
+    opacity: 1;
+    scale: 1;
+    transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        scale var(--duration-fast) var(--ease-out),
+        translate var(--slider-step-duration) var(--spring-present);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slider-body:popover-open > .slider-readout {
+        scale: 1 !important;
+        transition: opacity var(--duration-instant) var(--ease-standard) !important;
+    }
+}
+
+.glass-slider:is([data-motion="reduced"], [data-motion="off"]) .slider-body:popover-open > .slider-readout {
+    scale: 1 !important;
+    transition: opacity var(--duration-instant) var(--ease-standard) !important;
+}
+
 /* Forced colours: the material band flattens, so the value must survive in system ink
    alone. The track becomes the system field, the fill the system highlight, and the
    spectrum handle keeps a CanvasText edge — the binary-triad form. */
@@ -902,7 +997,7 @@
         background: Canvas;
         border: 1px solid CanvasText;
     }
-    .slider-body:popover-open > .slider-shell {
+    .slider-body:popover-open > :is(.slider-shell, .slider-readout) {
         background: Canvas;
         border: 1px solid CanvasText;
     }
