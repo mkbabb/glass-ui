@@ -276,10 +276,15 @@
     .glass-reveal[data-reveal="menu"] {
         --menu-grow-bleed: 2rem;
         --menu-clip-open: inset(calc(-1 * var(--menu-grow-bleed)) round var(--radius-ctx));
+        /* The strip the grow starts from: at least one row's height, so a menu never grows
+           from nothing. The anchor's height is not known on the first frame (the popper
+           measures it after the mount), and a menu opened at a point (a context menu) has
+           an anchor with no height. */
+        --menu-grow-from: max(var(--reka-popper-anchor-height, 0px), var(--touch-target, 2.75rem));
         --menu-clip-strip: inset(
             calc(-1 * var(--menu-grow-bleed))
                 calc(-1 * var(--menu-grow-bleed))
-                calc(100% - var(--reka-popper-anchor-height, 0px))
+                calc(100% - var(--menu-grow-from))
                 calc(-1 * var(--menu-grow-bleed))
                 round var(--radius-ctx)
         );
@@ -287,7 +292,7 @@
     /* A plate on the trigger's top side grows upward, so its travelling edge is the top. */
     .glass-reveal[data-reveal="menu"][data-side="top"] {
         --menu-clip-strip: inset(
-            calc(100% - var(--reka-popper-anchor-height, 0px))
+            calc(100% - var(--menu-grow-from))
                 calc(-1 * var(--menu-grow-bleed))
                 calc(-1 * var(--menu-grow-bleed))
                 calc(-1 * var(--menu-grow-bleed))
