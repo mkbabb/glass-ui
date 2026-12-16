@@ -196,6 +196,27 @@ describe("playSpring", () => {
         expect(el.style.getPropertyValue("opacity")).toBe("1");
     });
 
+    // WebKit starts a part's own transition from the style under the animation, the start.
+    it("ends the node's own transition on the property it settles on, and leaves the others", async () => {
+        const { el, own } = stage(true);
+        own.push({ transitionProperty: "translate", cancel: vi.fn() }, { transitionProperty: "opacity", cancel: vi.fn() });
+        playSpring(el, { property: "translate", format: px, row: "dock", from: 0, to: 240, velocity: 900 });
+        await Promise.resolve();
+        await Promise.resolve();
+        expect(own[0]!.cancel).toHaveBeenCalledTimes(1);
+        expect(own[1]!.cancel).not.toHaveBeenCalled();
+    });
+
+    it("ends the node's own transition on a dip's moved property at the dip's end", async () => {
+        vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("reduce") }));
+        const { el, own } = stage(true);
+        own.push({ transitionProperty: "translate", cancel: vi.fn() });
+        playSpring(el, { property: "translate", format: px, row: "dock", from: 0, to: 120 });
+        await Promise.resolve();
+        await Promise.resolve();
+        expect(own[0]!.cancel).toHaveBeenCalledTimes(1);
+    });
+
     it("reads a control held at its rest as still", () => {
         const { el, played } = stage();
         const run = playSpring(el, { property: "translate", format: px, row: "press", from: 0, to: 30, velocity: 900, clamp: true });

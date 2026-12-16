@@ -80,11 +80,16 @@ function sample(options: PlaySpringOptions): SpringKeyframes {
 /**
  * End a playback where it left the body: the value is written to the node's own style, so
  * it holds whether or not the node is rendered (`display: none`, a page a `KeepAlive` has
- * put away), and then the animation is dropped.
+ * put away), and then the animation is dropped. Writing the value starts the node's own
+ * transition on that property, if its sheet has one, from the style under the animation,
+ * which is where the playback began; that transition is ended in the same task, so the
+ * body does not travel again.
  */
 function keep(el: HTMLElement, property: SpringPlayProperty, value: string, animation: Animation): void {
     el.style.setProperty(property, value);
     animation.cancel();
+    for (const own of el.getAnimations())
+        if ((own as CSSTransition).transitionProperty === property) own.cancel();
 }
 
 /**
