@@ -1,0 +1,14 @@
+{
+    // The tree's tests config with the stack's pinned packages' types (tsconfig.stack.json).
+    "extends": "../trees/t/tsconfig.json",
+    "compilerOptions": {
+        "types": ["vite/client", "node", "vitest/globals"],
+        "noImplicitAny": false,
+        "paths": {
+            "@glass/*": ["../trees/t/src/*"],
+            "@mkbabb/keyframes.js": ["../pkgs/node_modules/@mkbabb/keyframes.js/dist/keyframes.d.ts"],
+            "@mkbabb/value.js/*": ["../pkgs/node_modules/@mkbabb/value.js/dist/subpaths/*.d.ts"]
+        }
+    },
+    "include": ["../trees/t/tests/", "../trees/t/src/", "../trees/t/tests/shims.d.ts"]
+}

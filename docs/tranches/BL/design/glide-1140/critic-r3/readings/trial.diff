@@ -1,0 +1,17 @@
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 8bc8b8d..71c8676 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -1557,9 +1557,11 @@ function settlePace(root: HTMLElement): void {
+ function startOnWriteFrame(root: HTMLElement): void {
+     const at = document.timeline?.currentTime;
+     if (typeof at !== "number" || typeof root.getAnimations !== "function") return;
++    // Never back further than a frame: after a long task the timeline's time is stale.
++    const start = Math.max(at, performance.now() - 1000 / 60);
+     for (const a of root.getAnimations({ subtree: true })) {
+         if ((a as CSSTransition).transitionProperty !== "translate") continue;
+-        if (a.playState === "running" && a.startTime === null) a.startTime = at;
++        if (a.playState === "running" && a.startTime === null) a.startTime = start;
+     }
+ }
+ 

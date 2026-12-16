@@ -1,0 +1,13 @@
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 32b5c12..1c964f0 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -1591,6 +1591,8 @@ function paceWrite(): void {
+         return;
+     }
+     const left = travelLeft(root);
++    // Trial: a value at a frame's pace with a longer glide in flight is caught, not landed.
++    if (!catching && Math.max(since, before) <= (paced ? 1.9 : 1.5) * frameMs && left > since) catching = true;
+     if (catching && left > since) {
+         // Catching a stream from rest: the quadratic ease-out when the turn has twice the
+         // write's interval or more left, linear as its time left comes down to it.

@@ -1,0 +1,11 @@
+@import "tailwindcss" source(none);
+@source "../../trees/t/src/components/slider/*.vue";
+@source "../../trees/t/src/components/_shared/**/*.ts";
+@source "./harness.ts";
+@source "./probe.ts";
+@import "tw-animate-css";
+@import "../../trees/t/src/styles/index.css";
+
+html, body { margin: 0; }
+body { background: var(--background); color: var(--foreground); }
+.fx { padding: 48px; display: grid; gap: 32px; width: 320px; }

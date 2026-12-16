@@ -1,0 +1,292 @@
+// One fixture per page, chosen by the query string. Imports reach the lane's tree, so the
+// same file mounts on the base and on the cure.
+import "./harness.css";
+import { KeepAlive, createApp, defineComponent, h, ref } from "vue";
+import Slider from "../../trees/t/src/components/slider/Slider.vue";
+import LabeledSlider from "../../trees/t/src/components/labeled-field/LabeledSlider.vue";
+import { FadingScroll } from "../../trees/t/src/components/fading-scroll";
+import { Configurator } from "../../trees/t/src/components/configurator";
+import { Dialog, DialogContent } from "../../trees/t/src/components/dialog";
+import { Popover, PopoverContent, PopoverTrigger } from "../../trees/t/src/components/popover";
+
+const q = new URLSearchParams(location.search);
+const fx = q.get("fx") ?? "single";
+const value = Number(q.get("v") ?? 50);
+if (q.has("dark")) document.documentElement.classList.add("dark");
+if (q.has("warm")) document.body.classList.add("warm");
+
+declare global {
+    interface Window {
+        __value: number[] | undefined;
+        __commits: number;
+        __play: (on: boolean) => void;
+        __clicked: string[];
+        __move: () => void;
+        __fade: () => void;
+        __narrow: () => void;
+        __swap: () => void;
+        __frames: number;
+    }
+}
+window.__value = undefined;
+// Every animation frame the page asks for, the slider's frame loop among them.
+window.__frames = 0;
+const askFrame = window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame = (callback: FrameRequestCallback) => {
+    window.__frames += 1;
+    return askFrame(callback);
+};
+window.__commits = 0;
+window.__clicked = [];
+
+const model = ref<number[]>(fx === "range" ? [20, 70] : [value]);
+const common = () => ({
+    modelValue: model.value,
+    "onUpdate:modelValue": (next: number[] | undefined) => {
+        if (next) model.value = next;
+        window.__value = next;
+    },
+    onValueCommit: () => void (window.__commits += 1),
+    "aria-label": `witness ${fx}`,
+    size: (q.get("size") as "sm" | "md" | "lg") ?? "md",
+});
+
+let raf = 0;
+let t0 = 0;
+window.__play = (on: boolean) => {
+    cancelAnimationFrame(raf);
+    if (!on) return;
+    t0 = performance.now();
+    const tick = (now: number) => {
+        model.value = [((now - t0) / 20) % 100];
+        raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+};
+
+function slider(extra: Record<string, unknown> = {}) {
+    return h(Slider, { id: "s", ...common(), ...extra });
+}
+
+const ramp =
+    "linear-gradient(to right, oklch(0.6 0.2 30), oklch(0.7 0.2 140), oklch(0.6 0.2 260))";
+
+const fixtures: Record<string, () => unknown> = {
+    single: () => h("div", { class: "fx" }, [slider()]),
+    knob: () => h("div", { class: "fx" }, [slider({ knob: true })]),
+    range: () => h("div", { class: "fx" }, [slider()]),
+    text: () => h("div", { class: "fx" }, [slider({ valueText: (v: number) => `${Math.round(v)}%` })]),
+    knobtext: () =>
+        h("div", { class: "fx" }, [slider({ knob: true, valueText: (v: number) => `${Math.round(v)}%` })]),
+    off: () => h("div", { class: "fx" }, [slider({ expand: false })]),
+    lens: () => h("div", { class: "fx" }, [slider({ loupe: true })]),
+    spectrum: () =>
+        h("div", { class: "fx" }, [
+            slider({ variant: "spectrum", style: { "--glass-slider-track-background": ramp } }),
+        ]),
+    gold: () =>
+        h("div", { class: "fx" }, [
+            slider({
+                style: {
+                    "--glass-slider-track-background": "rgb(190 150 40 / 0.35)",
+                    "--slider-range-bg": "rgb(176 132 24)",
+                },
+            }),
+        ]),
+    edge: () =>
+        h("div", { class: "fx" }, [
+            h("div", { class: "scroller", id: "scroller" }, [slider()]),
+        ]),
+    plate: () => h("div", { class: "fx" }, [h("div", { class: "plate", id: "plate" }, [slider()])]),
+    neighbour: () =>
+        h("div", { class: "fx" }, [
+            h("div", [
+                slider(),
+                h("button", {
+                    id: "below",
+                    class: "neighbour",
+                    onClick: () => window.__clicked.push("below"),
+                }, "below"),
+            ]),
+        ]),
+    form: () =>
+        h("form", { class: "fx", id: "form", onSubmit: (e: Event) => e.preventDefault() }, [
+            slider({ name: "level" }),
+        ]),
+    play: () => h("div", { class: "fx" }, [slider()]),
+    scroll: () => h("div", [h("div", { class: "fx" }, [slider()]), h("div", { class: "tall" })]),
+    // The wrapper's defaults reach the Slider.
+    labeled: () =>
+        h("div", { class: "fx" }, [
+            h(LabeledSlider, {
+                label: "Level",
+                modelValue: model.value[0],
+                "onUpdate:modelValue": (next: number) => void (model.value = [next]),
+            }),
+        ]),
+    // A block above the slider whose height is the value: a step moves the slider's root.
+    shift: () =>
+        h("div", { class: "fx" }, [
+            h("div", { id: "above", style: { height: `${model.value[0]}px`, background: "var(--muted)" } }),
+            slider(),
+        ]),
+    // A wrapper that slides up 40 px over 600 ms on `__move()`, as a dock or a sheet does.
+    mover: () =>
+        h("div", { class: "fx" }, [
+            h("div", { id: "mover", style: { transition: "translate 600ms ease-in-out" } }, [slider()]),
+        ]),
+    // A dimmed group, a filtered group with a coloured fill, a masked group, and a group
+    // that fades on `__fade()`.
+    dim: () => h("div", { class: "fx" }, [h("div", { id: "group", style: { opacity: "0.4" } }, [slider()])]),
+    gray: () =>
+        h("div", { class: "fx" }, [
+            h("div", { id: "group", style: { filter: "grayscale(1)" } }, [
+                slider({ style: { "--slider-range-bg": "rgb(176 132 24)" } }),
+            ]),
+        ]),
+    masked: () =>
+        h("div", { class: "fx" }, [
+            h("div", { id: "group", style: { maskImage: "linear-gradient(to right, #000 40%, rgb(0 0 0 / 0.3))" } }, [
+                slider(),
+            ]),
+        ]),
+    fade: () =>
+        h("div", { class: "fx" }, [
+            h("div", { id: "group", style: { transition: "opacity 400ms linear" } }, [slider()]),
+        ]),
+    // Glass's own scroll ports and atlas's Filters body, each with a slider in the middle
+    // (`#mid`) and, where the port overflows, one in its feathered foot (`#foot`).
+    fading: () =>
+        h("div", { class: "fx" }, [
+            h(FadingScroll, { axis: "y", class: "port", id: "port" }, () =>
+                h("div", { class: "rows" }, [slider({ id: "mid" })]),
+            ),
+        ]),
+    fadingover: () =>
+        h("div", { class: "fx" }, [
+            h(FadingScroll, { axis: "y", class: "port", id: "port" }, () =>
+                h("div", { class: "rows" }, [
+                    h("div", { class: "gap" }),
+                    slider({ id: "mid" }),
+                    h("div", { class: "gap2" }),
+                    slider({ id: "foot", modelValue: [80] }),
+                    h("div", { class: "tall" }),
+                ]),
+            ),
+        ]),
+    configurator: () =>
+        h("div", { class: "cfg" }, [
+            h(Configurator, {}, { default: () => h("div", { class: "rows" }, [slider({ id: "mid" })]) }),
+        ]),
+    cardscroll: () =>
+        h("div", { class: "fx" }, [
+            h("div", { class: "card-scroll-host port", id: "port" }, [
+                h("div", { class: "rows" }, [
+                    h("div", { class: "gap" }),
+                    slider({ id: "mid" }),
+                    h("div", { class: "gap2" }),
+                    slider({ id: "foot", modelValue: [80] }),
+                    h("div", { class: "tall" }),
+                ]),
+            ]),
+        ]),
+    atlas: () =>
+        h("div", { class: "fx" }, [
+            h("div", { class: "atlas-body port", id: "port", "data-more-below": "" }, [
+                h("div", { class: "rows" }, [
+                    h("div", { class: "gap" }),
+                    slider({ id: "mid" }),
+                    h("div", { class: "gap2" }),
+                    slider({ id: "foot", modelValue: [80] }),
+                    h("div", { class: "tall" }),
+                ]),
+            ]),
+        ]),
+    // A sticky bar with a button across it, over a slider once the page scrolls.
+    cover: () =>
+        h("div", [
+            h("header", { class: "bar-top" }, [
+                h("button", { id: "barbtn", onClick: () => window.__clicked.push("bar") }, "bar"),
+            ]),
+            h("div", { class: "fx" }, [slider()]),
+            h("div", { class: "tall" }),
+        ]),
+    // A 6 px mark 20 px above a slider with a ground of its own colour, for the
+    // composited frames of a scroll.
+    cast: () =>
+        h("div", [
+            h("div", { style: { height: "300px" } }),
+            h("div", { class: "mark" }),
+            h("div", { style: { width: "320px", marginLeft: "48px", marginTop: "20px" } }, [
+                slider({
+                    style: {
+                        "--glass-slider-track-background": "rgb(30 30 200)",
+                        "--slider-range-bg": "rgb(30 30 200)",
+                    },
+                }),
+            ]),
+            h("div", { class: "tall" }),
+        ]),
+    // A wrapper narrowed from 320 to 180 px on `__narrow()`.
+    narrow: () => h("div", { class: "fx" }, [h("div", { id: "wrap", style: { width: "320px" } }, [slider()])]),
+    // A root padded along its track.
+    padded: () => h("div", { class: "fx" }, [slider({ class: "px-6" })]),
+    // Round 4. Glass's own Dialog (centred by a translate), glass's own Popover (placed by
+    // a transform) and a translated wrapper, each with a slider inside.
+    dialog: () =>
+        h(Dialog, { defaultOpen: true }, () =>
+            h(DialogContent, { ariaLabel: "Dialog", motion: "off" }, () => h("div", { style: { width: "320px" } }, [slider()])),
+        ),
+    popover: () =>
+        h("div", { class: "fx" }, [
+            h(Popover, { defaultOpen: true }, () => [
+                h(PopoverTrigger, null, () => h("button", { id: "trigger" }, "open")),
+                h(PopoverContent, { ariaLabel: "Popover" }, () => h("div", { style: { width: "280px" } }, [slider()])),
+            ]),
+        ]),
+    shifted: () =>
+        h("div", { class: "fx" }, [h("div", { id: "shifted", style: { translate: "60px 40px" } }, [slider()])]),
+    // A title bar over a 220 px panel, the slider in the panel: a plain scroller, glass's
+    // card scroll host and atlas's Filters body. `#port` scrolls the slider out.
+    portout: () => portOut("port-plain"),
+    cardout: () => portOut("card-scroll-host"),
+    atlasout: () => portOut("atlas-body"),
+    // At 390 with a 16 px margin, a slider whose value is said in words.
+    ends: () =>
+        h("div", { class: "ends" }, [
+            slider({ valueText: (v: number) => (q.get("text") === "ms" ? `${Math.round(v * 10)} milliseconds` : `${Math.round(v)}% written`) }),
+        ]),
+    // A slider in a kept-alive view, and a second view `__swap()` puts in its place.
+    kept: () => h(KeepAlive, null, [view.value === "a" ? h(ViewA) : h(ViewB)]),
+};
+
+function portOut(kind: string) {
+    return h("div", { class: "portout" }, [
+        h("div", { class: "title-bar", id: "title" }),
+        h("div", { class: `${kind} port`, id: "port", "data-more-below": kind === "atlas-body" ? "" : undefined }, [
+            h("div", { class: "rows" }, [h("div", { class: "gap" }), slider(), h("div", { class: "tall" })]),
+        ]),
+    ]);
+}
+
+const view = ref("a");
+// KeepAlive keeps components: each view is one.
+const ViewA = defineComponent({ name: "ViewA", setup: () => () => h("div", { class: "fx" }, [slider()]) });
+const ViewB = defineComponent({ name: "ViewB", setup: () => () => h("div", { class: "fx" }, [h("p", "the other view")]) });
+window.__swap = () => void (view.value = view.value === "a" ? "b" : "a");
+
+window.__move = () => {
+    const el = document.getElementById("mover");
+    if (el) el.style.translate = "0 -40px";
+};
+window.__narrow = () => {
+    const el = document.getElementById("wrap");
+    if (el) el.style.width = "180px";
+};
+window.__fade = () => {
+    const el = document.getElementById("group");
+    if (el) el.style.opacity = "0.3";
+};
+
+createApp({ setup: () => () => (fixtures[fx] ?? fixtures.single)() }).mount("#app");
+document.body.dataset.ready = "1";

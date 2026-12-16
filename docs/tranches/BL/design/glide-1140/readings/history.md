@@ -1,0 +1,11 @@
+# Readings this round's later runs replaced
+
+The JSON of these runs was overwritten by the runs after them; the numbers are copied from their logs and printouts at the time.
+
+1. **First Chromium run of `glide.mjs`, cure at the round's first rule** (a set after a quiet of `D`; held turns on the quadratic ease-out; no stream cap). Green: (a) 8/8, (d) 8/8; red: (b)/(e) 8/8, (c) 8/8, (f) 4/8.
+   - (c) and part of (b): the witness's write times were rounded to 0.01 ms, so a third of a display-rate writer's writes fell a frame late (`16.67 > 16.6667`). The witness fault was fixed: write times are exact, frame matching has 1 µs of slack.
+   - (f): graded on the frame where the thumb came within 0.5 px of its value, which an ease-out reaches before its end. Fixed: graded on the turn's end time, read from its transition.
+   - (e) under Reduce Motion: the bound used the present spring's largest slope (2.21) where the set's curve is the ease-out (5). Fixed: the bound reads the set's own curve.
+   - **(b) under Reduce Motion, 10 Hz writer: a cure fault.** `D` is 100 ms there, so every write was a set: largest step 4.5 px against the 1.7 px advance at 60 Hz, and 2.69 px with 9 held frames at 120 Hz. Cured by the `2D` quiet and the stream cap.
+2. **Second Chromium run**, cure with the `2D` quiet: all green but (e) at 120 Hz for a 60 Hz writer, peak 2.00 px against 1.82. `tools/witness/frames.mjs` read that run's frames: they match the model frame for frame to 183.33 ms; at 191.67 ms the browser read 19.74 px from rest where the model read 19.07. The last turn's time left (16.6667 ms) was a float hair over its interval, so it eased out over one interval. Cured by evening the turn out to linear as its time left comes down to the interval. The model also showed the jitter case: with the writer's clock jittered by up to 1 ms, the quadratic turn peaked at 3.66 px at 30 Hz (2.94 without jitter); evened out, 2.92.
+3. **Third Chromium run**, the cure as landed: 40 of 40 green. Its table showed that frame 0 was read after the first write, so a first value that lands was never a step, and (e) read green on the stack by construction. The witness now reads the drawn place at rest before the first write and bounds the start by the frames up to `D`.

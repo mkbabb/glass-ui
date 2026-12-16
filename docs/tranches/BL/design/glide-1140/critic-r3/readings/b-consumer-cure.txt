@@ -1,0 +1,52 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/glide-1140/critic-r3/consumer
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: root.getAnimations is not a function
+ ❯ travelRunning ../../trees/c3/src/components/slider/Slider.vue:1421:10
+    1419| function travelRunning(root: HTMLElement): boolean {
+    1420|     return root
+    1421|         .getAnimations({ subtree: true })
+       |          ^
+    1422|         .some((a) => (a as CSSTransition).transitionProperty === "tran…
+    1423| }
+ ❯ ../../trees/c3/src/components/slider/Slider.vue:1433:38
+ ❯ Immediate.<anonymous> ../../../../../../../node_modules/happy-dom/lib/window/BrowserWindow.js:2118:17
+ ❯ processImmediate node:internal/timers:504:21
+
+This error originated in "slider.consumer.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "a value written from outside after quiet". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: root.getAnimations is not a function
+ ❯ travelRunning ../../trees/c3/src/components/slider/Slider.vue:1421:10
+    1419| function travelRunning(root: HTMLElement): boolean {
+    1420|     return root
+    1421|         .getAnimations({ subtree: true })
+       |          ^
+    1422|         .some((a) => (a as CSSTransition).transitionProperty === "tran…
+    1423| }
+ ❯ ../../trees/c3/src/components/slider/Slider.vue:1433:38
+ ❯ Immediate.<anonymous> ../../../../../../../node_modules/happy-dom/lib/window/BrowserWindow.js:2118:17
+ ❯ processImmediate node:internal/timers:504:21
+
+This error originated in "slider.consumer.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "a key step". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+     Errors  2 errors
+   Start at  12:39:23
+   Duration  1.70s (transform 362ms, setup 0ms, import 622ms, tests 829ms, environment 127ms)
+

@@ -1,0 +1,34 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/glide-1140/critic-r3/consumer
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: root.getAnimations is not a function
+ ❯ travelRunning ../../trees/c3/src/components/slider/Slider.vue:1411:10
+    1409| function travelRunning(root: HTMLElement): boolean {
+    1410|     return root
+    1411|         .getAnimations({ subtree: true })
+       |          ^
+    1412|         .some((a) => (a as CSSTransition).transitionProperty === "tran…
+    1413| }
+ ❯ ../../trees/c3/src/components/slider/Slider.vue:1422:38
+ ❯ Immediate.<anonymous> ../../../../../../../node_modules/happy-dom/lib/window/BrowserWindow.js:2118:17
+ ❯ processImmediate node:internal/timers:504:21
+
+This error originated in "slider.consumer.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "a key step". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+     Errors  1 error
+   Start at  12:39:21
+   Duration  1.80s (transform 359ms, setup 0ms, import 613ms, tests 827ms, environment 230ms)
+

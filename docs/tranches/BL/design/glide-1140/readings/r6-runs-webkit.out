@@ -1,0 +1,14 @@
+start 09:32:34
+glide webkit rc=0 09:37:44
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+seat 09:51:01 bash -c 
+  node probe.mjs webkit --states stack,cure4,shape4 --cells set,stream20,display,uneven,resume,accel --out ../../readings/r6-probe-webkit.json > ../../readings/r6-probe-webkit.log 2>&1; echo "motion rc=$?"
+  node probe.mjs webkit --states cure4 --cells back,backResize,hiddenResize,clampResize,resize,inplace,valuejs,edd,grab,keyAfterStream --out ../../readings/r6-probe-webkit-rest.json > ../../readings/r6-probe-webkit-rest.log 2>&1; echo "rest rc=$?"
+  node probe.mjs webkit --states cure4,shape4 --cells stream20,display,uneven,resume,accel --repeat 2 --themes light,dark --out ../../readings/r6-probe-webkit-repeat.json > ../../readings/r6-probe-webkit-repeat.log 2>&1; echo "repeat rc=$?"
+motion rc=0
+rest rc=0
+repeat rc=0
+probes webkit rc=0 09:55:45
+bm5 webkit rc=0 10:16:20
+end 10:16:20

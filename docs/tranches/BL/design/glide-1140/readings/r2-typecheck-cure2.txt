@@ -1,0 +1,9 @@
+== src and demo
+rc=0
+== tests
+tests/components/fourier-field/FourierField.smoke.test.ts(18,30): error TS2307: Cannot find module '@mkbabb/glass-ui/fourier-math' or its corresponding type declarations.
+tests/components/fourier-field/FourierField.smoke.test.ts(19,66): error TS2307: Cannot find module '@mkbabb/glass-ui/fourier-math' or its corresponding type declarations.
+tests/components/ui/slider/expand.test.ts(134,9): error TS2322: Type '(selector: string) => boolean' is not assignable to type '{ <K extends keyof HTMLElementTagNameMap>(selectors: K): this is HTMLElementTagNameMap[K]; <K extends keyof SVGElementTagNameMap>(selectors: K): this is SVGElementTagNameMap[K]; <K extends keyof MathMLElementTagNameMap>(selectors: K): this is MathMLElementTagNameMap[K]; (selectors: string): boolean; }'.
+  Signature '(selector: string): boolean' must be a type predicate.
+tests/components/ui/slider/expand.test.ts(159,29): error TS2790: The operand of a 'delete' operator must be optional.
+rc=2

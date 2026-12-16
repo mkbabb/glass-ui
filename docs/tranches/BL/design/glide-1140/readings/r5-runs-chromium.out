@@ -1,0 +1,26 @@
+start 09:05:29
+units rc=0 09:05:51
+typecheck rc=0 09:06:07
+build stack rc=0
+build cure4 rc=0
+build shape4 rc=0
+build bm5cure4 rc=0
+build bm5shape4 rc=0
+built stack from stack at 61ffb65
+built cure4 from cure4 at 48a7856
+built shape4 from shape4 at c6897b7
+built bm5cure4 from cure4 at 48a7856
+built bm5shape4 from shape4 at c6897b7
+glide chromium rc=0 09:08:14
+probe chromium motion rc=0 09:09:26
+probe chromium rest rc=0 09:11:29
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+seat 09:11:29 bash -c 
+  node probe.mjs chromium --states stack,cure4 --cells set,stream20,display,uneven,resume,accel --themes dark --out ../../readings/r5-probe-chromium-dark.json > ../../readings/r5-probe-chromium-dark.log 2>&1; echo "dark rc=$?"
+  node probe.mjs chromium --states cure4 --cells stream20,display,uneven,resume,accel --repeat 6 --motion no --out ../../readings/r5-probe-chromium-repeat.json > ../../readings/r5-probe-chromium-repeat.log 2>&1; echo "repeat rc=$?"
+dark rc=0
+repeat rc=0
+probe chromium dark+repeat rc=0 09:13:19
+bm5 chromium rc=0 09:19:12
+bm5 r4 chromium rc=0 09:21:30
+end 09:21:30

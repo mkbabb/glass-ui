@@ -1,0 +1,22 @@
+cure.patch --check clean on stack
+row am clean
+row tree ec47c9510c875b9f8b8ea6ce7801ff25794a2d41 cure tree ec47c9510c875b9f8b8ea6ce7801ff25794a2d41
+lane: stack a8e524170397492a844603ef3186860b24993db1 r13 ec47c9510c875b9f8b8ea6ce7801ff25794a2d41; mine: stack a8e524170397492a844603ef3186860b24993db1
+shape --check clean on stack
+cure.patch --check clean on shape
+Applied patch to 'src/components/slider/Slider.vue' cleanly.
+Applied patch to 'src/components/slider/styles.css' cleanly.
+Falling back to direct application...
+Applied patch to 'tests/components/ui/slider/travel.test.ts' cleanly.
+cure.patch --3way clean on shape
+* dcb6026 glide cure.patch on shape
+* 0bd6e6f shape-1140 latest
+| * 38b1321 glide cure.patch
+|/  
+| * 228051b feat(slider): a value written from outside glides there
+|/  
+* 3629b44 bm-6
+* 772983d bm-5
+* 4eb0cf9 bm-3
+* dd10a7b rows-1140
+* 79f7756 v11.3.0 archive without docs/
