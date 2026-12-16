@@ -1179,6 +1179,26 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             expect(light).toContain("--_button-plate-ink: var(--foreground);");
         });
 
+        // Under Reduce Motion a press steps the glass plate, and a destructive Button's words
+        // step with it, read by pixels on the held plate: in dark the red 60% toward the
+        // page's ink, in light the page's ink 45% toward black.
+        it("a held destructive glass Button's words take the ink set for the held plate", () => {
+            const css = stripComments(read("src/components/button/styles.css")).replace(/\s+/g, " ");
+            const reduce = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+            const held = (scheme: string) =>
+                reduce.match(
+                    new RegExp(
+                        `\\.button\\[data-tone="destructive"\\]:is\\( \\[data-emphasis="primary"\\], \\[data-emphasis="secondary"\\] \\)${scheme}:active:not\\(:disabled, \\[aria-disabled="true"\\]\\) \\{([^}]*)\\}`,
+                    ),
+                )?.[1];
+            expect(held("")).toContain(
+                "--_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 60%);",
+            );
+            expect(held(":not\\(\\.dark \\*\\)")).toContain(
+                "--_button-plate-ink: color-mix(in oklab, var(--foreground), black 45%);",
+            );
+        });
+
         // A-1 · the inactive PILL label over its own quiet track, on --card.
         for (const [arm, scope] of glassArms) {
             it(`A-1 · the inactive pill label clears ${TEXT_FLOOR}:1 over the quiet track on --card [${arm}]`, () => {

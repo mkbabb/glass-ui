@@ -467,6 +467,27 @@
                 var(--foreground) 16%
             );
         }
+
+        /* A destructive glass Button's words step with its plate. Held down, the words at
+           the hover's ink read 3.7:1 on the stepped plate in dark and 4.1:1 on a light
+           card, so they take an ink measured on that plate: in dark the red 60% of the way
+           to the page's ink, in light the page's ink 45% of the way to black. Both read
+           4.7:1 and up held down on the page, a card and a glass Dialog. The step tweens
+           on the colour leg, and on a coarse pointer, which has no hover, it is the only
+           one the words take. */
+        .button[data-tone="destructive"]:is(
+                [data-emphasis="primary"],
+                [data-emphasis="secondary"]
+            ):active:not(:disabled, [aria-disabled="true"]) {
+            --_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 60%);
+        }
+
+        .button[data-tone="destructive"]:is(
+                [data-emphasis="primary"],
+                [data-emphasis="secondary"]
+            ):not(.dark *):active:not(:disabled, [aria-disabled="true"]) {
+            --_button-plate-ink: color-mix(in oklab, var(--foreground), black 45%);
+        }
     }
 
     /* ── The box axis — four rungs, one derived pad, one gap pair, three type faces ── */
