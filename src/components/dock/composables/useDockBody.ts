@@ -315,6 +315,9 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     function restRadius(el: HTMLElement, w: number, h: number): number {
         const r = getComputedStyle(el).borderTopLeftRadius;
         cap = Number.isNaN(Number.parseFloat(r)) ? Infinity : pxOf(r, Math.min(w, h));
+        // RU-270: a one-line pill's corner is half the cross this sync writes later; read through
+        // the cross written before, its rest is the half of the box this sync holds.
+        if (el.matches(".shape-pill:not([data-dock-lines])") && Math.abs(cap - Number.parseFloat(outputs["--dock-plate-cross-px"] ?? "NaN") / 2) < 0.01) cap = Infinity;
         return Math.min(Math.min(w, h) / 2, cap);
     }
 
@@ -701,18 +704,22 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         put("--dock-plate-cross-px", v ? w : h);
     }
 
-    /** W-I.8 RU-213: THE LINE SENTENCE. A face is one line when every leaf box it shows (an
-     *  element with no element child; an `svg`, `img` or `picture` is one leaf) overlaps the
-     *  tallest one on the cross axis; then a pill rests as a capsule of its measured cross,
-     *  and a face of more than one line keeps the one-row corner (`data-dock-lines`, run.css).
-     *  Read on the frame a face changes, beside the layout that frame reads, never at rest. */
+    /** W-I.8 RU-213: THE LINE SENTENCE. A face is more than one line when two leaf boxes it
+     *  shows (an element with no element child; an `svg`, `img` or `picture` is one leaf) lie
+     *  wholly one above the other on the cross axis: the largest leaf start at or past the
+     *  smallest leaf end, so a tall leaf beside two rows does not join them. One line: a pill
+     *  rests as a capsule of its measured cross. More than one: the one-row corner
+     *  (`data-dock-lines`, run.css), from the token row, or the default row (2.5rem ×
+     *  `--dock-scale`) where the host's layer height is not a length. Read on the frame a face
+     *  changes, beside the layout that frame reads, never at rest. */
     function readLines(el: HTMLElement, open: boolean): void {
         const face = open ? openFace : closedFace;
         if (!face) return;
         const v = o.vertical();
-        const spans: Array<[number, number]> = [];
-        let lo = 0;
-        let hi = 0;
+        const row = v ? "" : getComputedStyle(el).getPropertyValue("--dock-layer-height").trim();
+        const fallback = row !== "" && typeof CSS !== "undefined" && !CSS.supports("width", `calc(${row} + 0px)`);
+        let start = -Infinity;
+        let end = Infinity;
         const walk = (n: Element): void => {
             for (const c of n.children) {
                 if (c.childElementCount > 0 && !c.matches("svg, img, picture")) {
@@ -721,14 +728,15 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 }
                 const r = c.getBoundingClientRect();
                 if (r.width === 0 || r.height === 0) continue;
-                const a = v ? r.left : r.top;
-                const b = v ? r.right : r.bottom;
-                spans.push([a, b]);
-                if (b - a > hi - lo) [lo, hi] = [a, b];
+                start = Math.max(start, v ? r.left : r.top);
+                end = Math.min(end, v ? r.right : r.bottom);
             }
         };
         walk(face);
-        el.toggleAttribute("data-dock-lines", spans.some(([a, b]) => b <= lo + 0.5 || a >= hi - 0.5));
+        const lines = start >= end - 0.5;
+        el.toggleAttribute("data-dock-lines", lines);
+        if (lines && fallback) el.style.setProperty("--dock-cross", "calc(2.5rem * var(--dock-scale) + 2 * var(--dock-padding-block))");
+        else el.style.removeProperty("--dock-cross");
     }
 
     /** W-I.8 RU-223: the capsule's plate, its length K (its region's laid length, the same
@@ -830,12 +838,14 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         // The seats carry only when the open face stays on screen (a content change).
         const seatsMoved = readSeats(!postureChanged && posture);
         if (!layout) {
+            // RU-271: the regions are read before the first layout is held, so a region laid out at
+            // rest is not taken for one mounted in a travel.
+            readRegions();
             layout = glass;
             layoutShed = shed;
             rFrom = rTo = rNext;
             restR[posture ? 1 : 0] = rNext;
             restR[posture ? 0 : 1] = rNext;
-            readRegions();
             readCapsule(el, posture);
             e = posture ? 1 : 0;
             writeExpandT();

@@ -417,6 +417,8 @@ const outerLeavingLayer = ref<string | null>(null);
    `[data-morphing]` is set after that read and before the posture class changes (RU-29):
    the attribute gives the hidden face its box, so a read after it ran on a layout the
    attribute had just dirtied, and the leaving face's rectangle does not depend on it. */
+// RU-272: the carrier reads the face that shows from mount (its line walk), not from the first posture change.
+onMounted(() => body.postureFaces(fullEl.value, summaryEl.value));
 watch(
     visualExpanded,
     (open) => {
