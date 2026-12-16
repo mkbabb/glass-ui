@@ -5,7 +5,7 @@
 
 /* The GLOBAL coarse-pointer comfort amplification. The WHOLE library
    — buttons, inputs, badges, toggles, the dock (a specialization that reads
-   `--ui-scale`) — grows ~1.5× on touch from this ONE place, the dock-only 1.5×
+   `--ui-scale`) — grows 1.25× on touch from this ONE place, the dock-only touch scale
    lifted to the master scalar so the touch scale is CONSISTENT across the library
    (without this the dock grows but the buttons do not — a three-scale split). The
    WCAG-2.5.5 44px touch floor is enforced HERE too: `--control-floor` lifts to
@@ -16,11 +16,11 @@
    retunes. */
 @media (pointer: coarse) {
     :root {
-        --ui-scale: var(--ui-coarse-scale, 1.5);
+        --ui-scale: var(--ui-coarse-scale, 1.25);
         --control-floor: var(--touch-target, 2.75rem);
-        /* THE TYPE TAKES THE NO-ZOOM FLOOR, NOT THE COMFORT SCALE. The coarse 1.5×
-           applied to the type would paint 21px field text in a 54px bar at 390, 1.72×
-           its pane subtitle against 1.14× on desktop. A touch target is BOX — the heights above keep the 1.5× — and the one type law touch
+        /* THE TYPE TAKES THE NO-ZOOM FLOOR, NOT THE COMFORT SCALE. The coarse scale
+           applied to the type would set field text far above its pane subtitle at 390,
+           where desktop keeps 1.14×. A touch target is BOX — the heights above keep the coarse scale — and the one type law touch
            adds is iOS Safari's: a focused field under 16px zooms the page. So the
            default rung floors at 16px over its unscaled fluid base. The caption step
            floors at 14px, and the `-sm` rung is the caption step, so menu
