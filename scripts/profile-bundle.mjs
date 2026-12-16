@@ -653,7 +653,8 @@ if (criticalPath.violations.length > 0) anyBudgetExceeded = true;
 //
 // The source externalization invariant requires every JS runtime peer the src/
 // graph imports is in `libraryExternal` (E1) and every entry there is a declared
-// peer (E2). Its build-side mirror runs in enforced bundle profiling: an
+// peer (E2), or `@mkbabb/fourier`, glass's one runtime dependency, external for the
+// same reason. Its build-side mirror runs in enforced bundle profiling: an
 // externalized peer must ship as an EXTERNAL `from "<peer>"` import in dist, NEVER
 // inlined. The @lucide/vue icon peer (39 src imports) was MISSING from
 // libraryExternal, so Vite BUNDLED it — the `createLucideIcon` factory + every icon
