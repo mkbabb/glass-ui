@@ -11,7 +11,6 @@ import {
     watch,
 } from "vue";
 import {
-    SliderRange,
     SliderRoot,
     SliderThumb,
     SliderTrack,
@@ -534,11 +533,25 @@ onMounted(() => {
     pressHost = getRootEl();
     pressHost?.addEventListener("pointerdown", onPress, true);
     for (const type of HELD_EVENTS) pressHost?.addEventListener(type, onHeldPointer, true);
+    // After the press's own listener, so a finger held for its axis marks nothing until
+    // its press is handed on.
+    pressHost?.addEventListener("pointerdown", onTravelPress, true);
+    pressHost?.addEventListener("pointermove", onTravelMove, { capture: true, passive: true });
+    pressHost?.addEventListener("transitionend", onTravelEnd);
+    pressHost?.addEventListener("transitioncancel", onTravelEnd);
+    window.addEventListener("pointerup", onTravelRelease, true);
+    window.addEventListener("pointercancel", onTravelRelease, true);
 });
 
 onBeforeUnmount(() => {
     pressHost?.removeEventListener("pointerdown", onPress, true);
     for (const type of HELD_EVENTS) pressHost?.removeEventListener(type, onHeldPointer, true);
+    pressHost?.removeEventListener("pointerdown", onTravelPress, true);
+    pressHost?.removeEventListener("pointermove", onTravelMove, true);
+    pressHost?.removeEventListener("transitionend", onTravelEnd);
+    pressHost?.removeEventListener("transitioncancel", onTravelEnd);
+    window.removeEventListener("pointerup", onTravelRelease, true);
+    window.removeEventListener("pointercancel", onTravelRelease, true);
     pressHost = null;
     intent = null;
     listenForIntent(false);
@@ -587,6 +600,7 @@ function onFocusIn(event: FocusEvent): void {
 }
 
 function onKeyDownCapture(event: KeyboardEvent): void {
+    if (STEP_KEYS.has(event.key)) markTravel();
     const thumb = pressFocused;
     if (!thumb || KEYS_WITHOUT_RING.has(event.key)) return;
     pressFocused = null;
@@ -780,10 +794,87 @@ onBeforeUnmount(() => trackViewport(false));
 // because a scoped attribute selector ties on specificity with any single-class
 // descendant rule a host writes over its own children, and source order then decides
 // the raise away silently. Inline has no tie to lose.
-const hostStyle = computed<Record<string, string> | undefined>(() => {
-    if (!veiled.value) return motionAxis.hostStyle.value;
-    return { ...(motionAxis.hostStyle.value ?? {}), zIndex: "var(--z-overlay)" };
+const hostStyle = computed<Record<string, string>>(() => {
+    const values = own.value;
+    const style: Record<string, string> = {
+        ...(motionAxis.hostStyle.value ?? {}),
+        "--slider-p": String(fractionOf(values[values.length - 1] ?? props.min ?? 0)),
+        "--slider-p0": String(values.length > 1 ? fractionOf(values[0] ?? 0) : 0),
+    };
+    if (veiled.value) style.zIndex = "var(--z-overlay)";
+    return style;
 });
+
+/* A STEP TRAVELS (styles.css). A key step, and a press on the track away from a thumb,
+   mark the root before the value they make reaches the DOM; the mark belongs to that one
+   value change and is dropped before any later value is written, when the travel ends,
+   and when the press turns into a drag. A step that moves nothing (a key at an end)
+   starts no travel, and its mark is dropped two frames on. So a playing scrubber, whose
+   clock writes a value every frame, never rides the travel's clock. */
+const STEP_KEYS = new Set([
+    "ArrowLeft",
+    "ArrowRight",
+    "ArrowUp",
+    "ArrowDown",
+    "PageUp",
+    "PageDown",
+    "Home",
+    "End",
+]);
+let travelOwed = 0;
+let travelPressed = false;
+
+function dropTravel(): void {
+    travelOwed = 0;
+    getRootEl()?.removeAttribute("data-travel");
+}
+
+function travelRunning(root: HTMLElement): boolean {
+    return root
+        .getAnimations({ subtree: true })
+        .some((a) => (a as CSSTransition).transitionProperty === "translate");
+}
+
+function markTravel(): void {
+    const root = getRootEl();
+    if (!root || props.disabled) return;
+    travelOwed = 1;
+    root.setAttribute("data-travel", "");
+    requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+            if (travelOwed === 0 && !travelRunning(root)) dropTravel();
+        }),
+    );
+}
+
+watch(
+    () => own.value.join(),
+    (next, prev) => {
+        if (next === prev || !getRootEl()?.hasAttribute("data-travel")) return;
+        if (travelOwed > 0) travelOwed -= 1;
+        else dropTravel();
+    },
+    { flush: "sync" },
+);
+
+function onTravelPress(event: PointerEvent): void {
+    travelPressed = true;
+    if (event.button > 0) return;
+    if ((event.target as Element | null)?.closest?.(".slider-thumb")) return;
+    markTravel();
+}
+
+function onTravelMove(): void {
+    if (travelPressed && travelOwed === 0) dropTravel();
+}
+
+function onTravelRelease(): void {
+    travelPressed = false;
+}
+
+function onTravelEnd(event: TransitionEvent): void {
+    if (event.propertyName === "translate" && travelOwed === 0) dropTravel();
+}
 
 /* EACH END OF A RANGE IS NAMED. reka names an unlabelled range's thumbs "Minimum" and
    "Maximum", and a labelled one's both after the group, so a drawer with two range
@@ -932,16 +1023,13 @@ try {
                 handle. A class that is never applied cannot be un-applied wrongly.
             -->
             <!--
-                THE LANE. reka places the range by percentages of its
-                containing block and the thumb by `contain` alignment, whose leading edge
-                travels `p·(track − thumb)`. The lane is the track less one thumb
-                diameter, so the range's percentages land on the thumb's travel, and the
-                range reaches one diameter past it (styles.css): the fill is exactly
-                `thumb + p·(track − thumb)` wide, never narrower than the thumb at min,
-                and the thumb sits inside its leading end at every value.
+                THE LANE AND THE FILL (styles.css). The fill is a capsule as long as the
+                track, moved inside the lane by the value's fraction so its end cap lands
+                on the thumb's centre; with two thumbs the lane moves by the lower one's.
+                A plain span: reka's range wrote two layout offsets on every value.
             -->
             <span class="slider-lane">
-                <SliderRange
+                <span
                     class="slider-range"
                     :class="v !== 'spectrum' && 'glass-liquid-fill'"
                 />

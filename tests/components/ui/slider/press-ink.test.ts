@@ -52,10 +52,14 @@ describe("a held slider's ink", () => {
         expect(reduced).toMatch(new RegExp(`${esc(PLATES)}[^{]*\\{ ?transition-duration: 0s`));
     });
 
-    it("keeps its shape: no rule on the fill moves it", () => {
+    it("keeps its shape: no state rule moves the fill, and its place comes from the value alone", () => {
         for (const r of rules) {
             if (!r.parts.some((part) => /\.slider-range(?:::before)?$/.test(part))) continue;
-            expect(r.body).not.toMatch(/(?:^|;) ?(?:transform|scale|translate|rotate) ?:/);
+            const state = r.parts.some((part) => /\[data-held\]|:active|:hover|:focus/.test(part));
+            if (state) expect(r.body).not.toMatch(/(?:^|;) ?(?:transform|scale|translate|rotate) ?:/);
+            expect(r.body).not.toMatch(/(?:^|;) ?(?:transform|scale|rotate) ?:/);
+            const moved = r.body.match(/(?:^|;) ?translate ?:([^;]*)/);
+            if (moved) expect(r.body).toMatch(/--slider-shift: calc\( ?var\(--slider-sign\)/);
         }
     });
 
