@@ -8,7 +8,10 @@
 //         else "a corner of N px".
 //   q23z  RU-317: one frame, Layers hovered beside Grid current on canvas tools, light, at 6.5 % and at 5 %; each label
 //         prints the hover's and the current's steps against each other and against the dock, from the frame's pixels.
-// The other sets the twelfth's order names (q29's pair, q23's grid-light frame, q24's toggle strip, q31's capn=4 frames and
+//   q23zpair RU-317: one frame, Layers hovered beside Grid current at 6.5 % and 5 %, labels from the frame's pixels.
+//   q29   RU-265: the films' composition (`w-films`, atlas's production header with its lift) folded, open, 1 s after
+//         the pointer leaves and folded by a press outside, light and dark; q14's set is the pair's first half.
+// The other sets the twelfth's order names (q23's grid-light frame, q24's toggle strip, q31's capn=4 frames and
 // titles, row 128 of the 184 px route, q33's (B)) are m12/owner12w.mjs's and m12/row128.mjs's.
 // owner11's header:
 // owner12.mjs: MEASURE-11 part H6, the owner's frames for the eleventh's strips (the measure seat shoots them on the
@@ -217,8 +220,10 @@ try {
             // RU-263 (M20): wait for the entry to finish (the title's opacity through its ancestors at 1), then label from the frame
             const titleAt = () => p.evaluate(() => { const t = document.querySelector("[data-testid=w-g8-dialog-content] h2, [data-testid=w-g8-dialog-content] [role=heading], [data-testid=w-g8-dialog-content] .dialog-title"); if (!t) return null; let o = 1; for (let n = t; n && n.nodeType === 1; n = n.parentElement) o *= +getComputedStyle(n).opacity; const r = t.getBoundingClientRect(); return { eop: +o.toFixed(3), box: [r.left, r.top, r.right, r.bottom].map((v) => +v.toFixed(1)), text: t.textContent.trim().slice(0, 40) }; });
             let ti = await titleAt(); for (let w8 = 0; w8 < 20 && ti && ti.eop < 0.999; w8++) { await sleep(50); ti = await titleAt(); }
-            let f = `${out}/q19.${LABEL}.${engine}.${k++}.png`; await stageShot(p, f); // RU-202: the dialog and the dock in one crop
-            const stage = await p.evaluate(() => { const s = document.querySelector("[data-story-stage], [data-testid=wi8-stage]") ?? document.body; const r = s.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; });
+            // RU-263: the crop is the union of the dialog's box and the dock's, 12 px around, inside the viewport (the stage's
+            // own box cut the dialog, so the title never showed)
+            const stage = await p.evaluate((d) => { const bs = [document.querySelector("[data-testid=w-g8-dialog-content]"), document.querySelector(d)].filter(Boolean).map((e) => e.getBoundingClientRect()); return [Math.max(0, Math.min(...bs.map((r) => r.left)) - 12), Math.max(0, Math.min(...bs.map((r) => r.top)) - 12), Math.min(innerWidth, Math.max(...bs.map((r) => r.right)) + 12), Math.min(innerHeight, Math.max(...bs.map((r) => r.bottom)) + 12)]; }, D);
+            let f = `${out}/q19.${LABEL}.${engine}.${k++}.png`; await p.screenshot({ path: f, clip: { x: stage[0], y: stage[1], width: stage[2] - stage[0], height: stage[3] - stage[1] } });
             const inCrop = ti && ti.box[0] >= stage[0] - 1 && ti.box[1] >= stage[1] - 1 && ti.box[2] <= stage[2] + 1 && ti.box[3] <= stage[3] + 1;
             if (ti && ti.eop >= 0.999 && inCrop) await push({ set: "q19", file: f, dock: D, wanted: "open", first: true, title: ti, label: `a dialog opened from a dock button, its title ("${ti.text}") at full strength in the frame; the page behind it is dimmed and the dock is open; ${scheme}` });
             else meta.push({ set: "q19", file: f, refused: true, title: ti, why: ti ? (ti.eop < 0.999 ? `the title at ${ti.eop} through its ancestors` : "the title's box is not inside the crop") : "no title in the frame" });
@@ -295,6 +300,48 @@ try {
                 else await p.mouse.move(4, 4);
                 await crop(p, `[data-story-stage] .glass-dock [aria-label=${seat}]`, file, 6, true);
                 await push({ set: "q23z", file, dock: DOCK, wanted: "open", seat, state, label: `${seat === "Draw" ? "the pencil (Draw)" : "the grid"} ${state}, enlarged: its fill is the whole button, a 40 px disc around its 36 px icon; light` });
+            });
+        }
+    }
+
+    k = 0;
+    if (want("q23zpair") && LABEL === "build") {
+        // RU-317: one frame, Layers hovered beside Grid current on canvas tools, light, the hover at 6.5 % and at 5 %; the
+        // label prints the hover's and the current's steps against each other and against the dock, from the frame's pixels
+        for (const [name, pct] of [["6.5 % (this build's in light)", 6.5], ["5 %", 5]]) {
+            const file = `${out}/q23zpair.${LABEL}.${engine}.${k++}.png`;
+            const css = `.glass-dock { --dock-control-hover-bg: color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) ${pct}%, transparent); }`;
+            await cell({ w: 1440, scheme: "light", url: `?c=dock-comp&page=canvas-tools&ground=field`, css }, async (p) => {
+                await openDock(p, DOCK, false);
+                await p.evaluate(() => { const d = document.querySelector("[data-story-stage] .glass-dock"); const w = d.querySelector("[aria-label=Draw][aria-pressed=true]"); if (w) w.click(); const g = d.querySelector("[aria-label=Grid]"); if (g && g.getAttribute("aria-pressed") !== "true") g.click(); });
+                await sleep(500);
+                await p.evaluate(() => { const d = document.querySelector("[data-story-stage] .glass-dock"); d.querySelector("[aria-label=Grid]")?.setAttribute("data-owner-current", ""); d.querySelector("[aria-label=Layers]")?.setAttribute("data-owner-hover", ""); });
+                const b = await p.locator("[data-story-stage] .glass-dock [aria-label=Layers]").first().boundingBox();
+                if (!b) { await push({ set: "q23zpair", pct, label: "no Layers seat on canvas tools" }); return; }
+                await p.mouse.move(b.x + b.width / 2, b.y - 40); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 3 }); await sleep(700);
+                const r = await fillsOf(p, "[data-owner-hover]", "[data-owner-current]");
+                const box = await p.evaluate(() => { const d = document.querySelector("[data-story-stage] .glass-dock"); const rs = ["Layers", "Grid"].map((l) => d.querySelector(`[aria-label=${l}]`)?.getBoundingClientRect()).filter(Boolean); const l = Math.min(...rs.map((q) => q.left)), t = Math.min(...rs.map((q) => q.top)), rr = Math.max(...rs.map((q) => q.right)), bb = Math.max(...rs.map((q) => q.bottom)); return { x: l - 8, y: t - 8, width: rr - l + 16, height: bb - t + 16 }; });
+                await p.screenshot({ path: file, clip: box });
+                await push({ set: "q23zpair", file, dock: DOCK, wanted: "open", pct, readings: r, label: `Layers hovered beside Grid, the current tool, in light, the hover at ${name}: the hover stands ${r?.againstCurrent ?? "?"}:1 from the current highlight and ${r?.againstGround ?? "?"}:1 from the dock; the grid's square icon covers most of its disc` });
+            });
+        }
+    }
+    k = 0;
+    if (want("q29") && LABEL === "build") {
+        // RU-265: question 29's pair, the films' composition (atlas's production header, its lift) at four moments,
+        // light and dark; its first half is q14's set (the dock left in a row with no lift)
+        for (const scheme of ["light", "dark"]) {
+            await cell({ w: 1440, scheme, url: "?c=dock-wi8&cell=w-films" }, async (p) => {
+                const D = "[data-testid=w-films]", ROW = "[data-testid=w-films-row]";
+                await p.mouse.move(4, 4); await sleep(900);
+                const shot = async (moment) => { const f = `${out}/q29.${LABEL}.${engine}.${k++}.png`; await crop(p, ROW, f, 16); await push({ set: "q29", file: f, dock: D, scheme, moment, label: `atlas's figure header as production builds it, its dock lifting out of the row, ${moment}; ${scheme}` }); };
+                await shot("folded");
+                const b = await p.locator(D).boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await sleep(900);
+                await shot("open");
+                await p.mouse.move(4, 4); await sleep(1000);
+                await shot("1 s after the pointer leaves");
+                await p.mouse.click(4, 4); await sleep(900);
+                await shot("folded by a press outside");
             });
         }
     }
