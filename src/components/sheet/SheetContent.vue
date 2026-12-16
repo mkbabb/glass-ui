@@ -607,7 +607,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                      DOM order and the family's one contract agree. -->
                 <RekaDialogClose data-slot="dialog-close">
                     <svg
-                        class="w-4 h-4"
+                        class="size-(--ui-glyph)"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"

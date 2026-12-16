@@ -477,7 +477,7 @@ const contentClass = computed(() =>
                  command palette, which sets `deliberate` and never renders a ✕ at all. -->
             <RekaDialogClose v-if="closeVisible" data-slot="dialog-close">
                 <svg
-                    class="w-4 h-4"
+                    class="size-(--ui-glyph)"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
