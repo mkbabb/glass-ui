@@ -659,3 +659,10 @@ The owner, 21:25, with a crop of the invitation's dock, verbatim: "the dock caro
   - `WCAG-AA-1215.md` G-1 to G-6: the SegmentedTabs pill cues, DataTable's phone labels, the dark placeholder at 4.35:1, the `.glass-control-edge` rim at 1.33 to 1.46:1, `--border` at 1.84:1, and `--destructive` (4.47:1) and `--accent-pink` (3.80:1) as text.
 - **It supersedes** the 2026-11-14 full-stadium dock rule and the dock redesign's "Rounded, always" premise. The twelfth pass holds its corner work (ORCH-LINES-11 item 8).
 - **Routed:** to the owner-95 lane (`driver/bl-1215-owner95.js`, `design/owner-95-1215/`). It assigns a vehicle to each of the 32 rows (an 11.3.x patch, 11.4.0, the dock-redesign minor or 12.0.0) and reshapes rows where glass's source or rulings say so. atlas's session gets the table back. It asks for no answer before Friday 12-18.
+
+## 2026-12-15 23:03: a WebKit page crash in the dock's edge mix ("Dec 13 reception venue search", the wedding desk)
+
+- **The fault, on the published line:** a consumer's dock border colour that is itself a `color-mix()` is mixed again inside the dock's edge mix, and the WebKit page dies. It was seen in Playwright WebKit 26.5 on every route of wedding.babb.dev on glass-ui 11.2.2. Its record is `~/Programming/wedding/design/owner-2026-12-14-extras/BUILD.md`, with crash reports in `~/Library/Logs/DiagnosticReports` (newest 12-14 16:38). It has not been tried in real Safari.
+- **The site's stopgap:** `@property --dock-line { syntax: "<color>"; ... }` feeds the dock a registered colour. A test forbids `color-mix` in its `--dock-*border`.
+- **Routed:** an 11.3.1 patch lane (`driver/bl-1131-mix-crash.js`, `design/mix-crash-1131/`, launched 23:03). It reproduces the crash on v11.3.0, cures it at the root (the edge carriers registered as `<color>`, or the edge at one level), and witnesses the page red on v11.3.0 and green on the cure in WebKit with the colours unchanged. The dock redesign takes the cure (RU-311, RU-246).
+- **Also from the desk:** wedding.babb.dev's Extras page deploys on 11.2.2 tonight, on the owner's word at 23:00. Nothing is needed from glass.
