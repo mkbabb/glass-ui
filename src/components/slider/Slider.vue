@@ -843,6 +843,7 @@ let sized = "";
 let placed = "";
 let painted = "";
 let clipped = "";
+let roomed = "";
 let following = 0;
 /** A masked body's clear border, in px (styles.css): the room its mask paints in. */
 let room = 0;
@@ -1032,6 +1033,7 @@ function placeBody(): void {
     // How far the body reaches past the root's box on each side (its children's own boxes),
     // and the page's clip, written in the body's own space.
     const reach = [0, 0, 0, 0];
+    const across = own.getPropertyValue("--slider-axis-x").trim() !== "0";
     for (const child of body.children) {
         if (!(child instanceof HTMLElement) || !child.offsetParent) continue;
         const [cl, ct] = [child.offsetLeft, child.offsetTop];
@@ -1039,9 +1041,45 @@ function placeBody(): void {
         reach[1] = Math.max(reach[1], (cl + child.offsetWidth - size[0] - r) * scale);
         reach[2] = Math.max(reach[2], (ct + child.offsetHeight - size[1] - b) * scale);
         reach[3] = Math.max(reach[3], (-cl - l) * scale);
+        // A readout wider than the band rides along it by `translate` and can stand past
+        // either end.
+        if (child.classList.contains("slider-readout")) {
+            const over = across ? child.offsetWidth - size[0] : child.offsetHeight - size[1];
+            const [a, z] = across ? [3, 1] : [0, 2];
+            reach[a] = Math.max(reach[a], (over - (across ? l : t)) * scale);
+            reach[z] = Math.max(reach[z], (over - (across ? r : b)) * scale);
+        }
     }
     const port = portClip(box, reach);
     const near = (v: number): number => Math.round(Math.min(Math.max(v, -1e5), 1e5) * 100) / 100;
+    // The room beside the band, for a readout wider than it: from each end of the content
+    // box to the slider's row, inside the viewport, along the axis. The row is the nearest
+    // ancestor longer than the slider on its axis (a wrapper of the slider's own size gives
+    // no room). The readout starts at the left (the top) where the sign is 1, at the right
+    // (the bottom) where it is -1.
+    const length = (r: DOMRect): number => (across ? r.width : r.height);
+    let rowBox: DOMRect | undefined;
+    for (const [el, style] of lineage.slice(1)) {
+        if (!(el instanceof HTMLElement) || style.display === "contents") continue;
+        const r = el.getBoundingClientRect();
+        if (length(r) > length(box) + 1) {
+            rowBox = r;
+            break;
+        }
+    }
+    const view = document.documentElement;
+    const [lo, hi] = across
+        ? [Math.max(rowBox?.left ?? 0, 0), Math.min(rowBox?.right ?? view.clientWidth, view.clientWidth)]
+        : [Math.max(rowBox?.top ?? 0, 0), Math.min(rowBox?.bottom ?? view.clientHeight, view.clientHeight)];
+    const [start, end] = across ? [x, x + size[0] * scale] : [y, y + size[1] * scale];
+    const before = near(Math.max(0, start - lo) / scale);
+    const after = near(Math.max(0, hi - end) / scale);
+    const rooms = Number(own.getPropertyValue("--slider-sign")) < 0 ? [after, before] : [before, after];
+    if (rooms.join() !== roomed) {
+        roomed = rooms.join();
+        body.style.setProperty("--slider-room-start", `${rooms[0]}px`);
+        body.style.setProperty("--slider-room-end", `${rooms[1]}px`);
+    }
     const [ox, oy] = [x - room * scale, y - room * scale];
     const cut = port
         ? (() => {
@@ -1163,7 +1201,7 @@ function floatBody(): void {
         return;
     }
     readGround();
-    sized = placed = painted = clipped = "";
+    sized = placed = painted = clipped = roomed = "";
     body.showPopover();
     placeBody();
     followRoot(true);

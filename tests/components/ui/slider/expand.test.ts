@@ -67,9 +67,14 @@ describe("the expanded view", () => {
         }
     });
 
-    it("holds the readout inside the slider's own box, so neither end puts it off the screen", () => {
+    it("rides the readout inside the slider's own box where it fits, and holds a wider one centred, inside the slider's row and the screen", () => {
         expect(css).toMatch(
-            /--slider-ride: calc\(\s*var\(--slider-sign\) \*\s*clamp\(\s*0px,\s*var\(--slider-half\) \+ var\(--slider-pa, 0\) \* var\(--slider-travel\) -\s*var\(--slider-readout-len\) \/ 2,\s*var\(--slider-travel\) \+ var\(--slider-track-height, 0\.375rem\) -\s*var\(--slider-readout-len\)\s*\)/,
+            /--slider-spare: calc\(\s*var\(--slider-travel\) \+ var\(--slider-track-height, 0\.375rem\) - var\(--slider-readout-len\)\s*\);/,
+        );
+        // Between the band's two ends where it fits; centred on the band where it is wider;
+        // then inside the room the script reads beside the band.
+        expect(css).toMatch(
+            /--slider-ride: calc\(\s*var\(--slider-sign\) \*\s*clamp\(\s*-1 \* var\(--slider-room-start, 0px\),\s*clamp\(\s*min\(0px, var\(--slider-spare\) \/ 2\),\s*var\(--slider-half\) \+ var\(--slider-pa, 0\) \* var\(--slider-travel\) -\s*var\(--slider-readout-len\) \/ 2,\s*max\(var\(--slider-spare\), var\(--slider-spare\) \/ 2\)\s*\),\s*var\(--slider-spare\) \+ var\(--slider-room-end, 0px\)\s*\)/,
         );
     });
 
