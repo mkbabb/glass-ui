@@ -160,6 +160,13 @@
     :where(.dark [data-plate="firm"]) {
         --muted-foreground: var(--on-glass-muted-strong);
     }
+    /* The firm plate and the light glass Dialog seat the error red beside their muted ink,
+       no lighter than it, so a field's error line and a quiet destructive Button's words
+       hold 4.5:1 wherever the muted line does. The page's red reads under 3.5:1 on the
+       light Dialog's plate. In dark the page's red holds as it stands. */
+    :where([data-plate="firm"]:not(.dark *), [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
+        --destructive: oklch(0.36 0.13 27.5);
+    }
     @media (prefers-contrast: more) {
         [data-plate="firm"] {
             --glass-level: 0.1;
