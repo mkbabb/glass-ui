@@ -355,7 +355,10 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
     /** Send the strip to member `index`: a press under reduced motion dips, anything else
         scrolls (at once under reduced motion). */
     function land(el: HTMLElement, index: number, behavior: ScrollBehavior): void {
-        if (!reduced.value) return seat(el, index, behavior);
+        if (!reduced.value) {
+            seat(el, index, behavior);
+            return;
+        }
         if (behavior === "smooth" && Math.abs(offset() - offsetOf(index)) >= 1) return dipTo(el);
         seat(el, index, "instant");
     }
@@ -367,39 +370,43 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         on `--ease-in`, whose steepest frame is its last. It holds the strip's reports from
         the press; at its end the strip seats on the last member pressed for and fades in.
         Each leg is made before the state it changes, so a curve that does not parse throws
-        with the strip live and on show. */
+        with the strip live and on show. The strip is moving from the press, as a scroll
+        would make it, so a slide waiting for rest starts once. */
     function dipTo(el: HTMLElement): void {
         const from = Number(getComputedStyle(el).opacity);
         const out = el.animate({ opacity: [from, 0] }, { duration: DIP_MS, easing: ease(el, "--ease-in"), fill: "forwards" });
         shown?.cancel();
         programmatic += 1;
         dip = out;
+        moving.value = true;
         out.finished.then(
             () => {
                 if (dip !== out) return;
-                seat(el, heading, "instant");
-                reveal(el);
+                reveal(el, seat(el, heading, "instant"));
             },
             () => {},
         );
     }
 
     /** The in leg, from the opacity on screen, on `--ease-apple`, which starts slowly
-        enough that no 60 Hz frame lands more than two fifths of it. */
-    function reveal(el: HTMLElement): void {
+        enough that no 60 Hz frame lands more than two fifths of it. Where no seat follows
+        (a press back to the member on show, a finger, a wheel), the strip rests here. */
+    function reveal(el: HTMLElement, seated = false): void {
         const out = dip;
         if (!out) return;
         dip = null;
         programmatic -= 1;
+        if (!seated) moving.value = false;
         const now = Number(getComputedStyle(el).opacity);
         out.cancel();
         shown = el.animate([{ opacity: now }, {}], { duration: DIP_MS, easing: ease(el, "--ease-apple") });
     }
 
-    /** Scroll the strip to member `index`, holding its reports until it rests. */
-    function seat(el: HTMLElement, index: number, behavior: ScrollBehavior): void {
+    /** Scroll the strip to member `index`, holding its reports until it rests. False where
+        the strip is there already. */
+    function seat(el: HTMLElement, index: number, behavior: ScrollBehavior): boolean {
         const to = offsetOf(index);
-        if (Math.abs(offset() - to) < 1) return;
+        if (Math.abs(offset() - to) < 1) return false;
         programmatic += 1;
         moving.value = true;
         el.scrollTo(
@@ -429,6 +436,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         };
         const floor = setTimeout(release, 900);
         el.addEventListener("scrollend", release);
+        return true;
     }
 
     // The index drives the strip and the strip commits the index. The strip moves only

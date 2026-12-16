@@ -1032,6 +1032,48 @@ describe("useDeckSnap — moving", () => {
         expect(moving.value).toBe(false);
     });
 
+    // A slide that starts its figure on `active && !moving` starts it once a press lands.
+    async function pressFor2(reduced: boolean): Promise<boolean[]> {
+        setReduced(reduced);
+        holdDips = true;
+        const { deck, el, moving } = movingHarness();
+        vi.advanceTimersByTime(200);
+        const running = () => deck.index.value === 2 && !moving.value;
+        deck.go(2);
+        await nextTick();
+        const seen = [running()];
+        for (const d of dips) d.finish();
+        await Promise.resolve();
+        await nextTick();
+        seen.push(running());
+        el.dispatchEvent(new Event("scroll"));
+        el.dispatchEvent(new Event("scrollend"));
+        await nextTick();
+        seen.push(running());
+        return seen;
+    }
+
+    it("with motion allowed, the slide pressed for runs once, at rest", async () => {
+        expect(await pressFor2(false)).toEqual([false, false, true]);
+    });
+
+    it("under reduced motion, rises at the press and holds through the seat, so the slide pressed for runs once, at rest", async () => {
+        expect(await pressFor2(true)).toEqual([false, false, true]);
+    });
+
+    it("under reduced motion falls when a press back to the member on show turns the dip round", async () => {
+        setReduced(true);
+        holdDips = true;
+        const { deck, moving } = movingHarness();
+        vi.advanceTimersByTime(200);
+        deck.go(2);
+        await nextTick();
+        expect(moving.value).toBe(true);
+        deck.go(0);
+        await nextTick();
+        expect(moving.value).toBe(false);
+    });
+
     it("hands each slide the strip's moving beside active", async () => {
         const seen: boolean[] = [];
         const Host = defineComponent({
