@@ -549,3 +549,4 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - the carousel rows (`w9tpoutsi`).
   - BM-3 closed with a ruling: its two settle-player items are built at the 11.4.0 landing. BM-1 goes on.
 - Glass holds 6: the owner-95 lane, the twelfth pass, BM-1, BM-5, BM-6 and the carousel rows.
+- **About 22:55, the gaggle session relayed the owner:** "Communicate to all sessions to restart and re-deploy all workflows". It also explained that `cswap auto` switches Claude accounts at 99.7% usage, and running seats die with "This session belongs to another account" (last switch 19:12). Glass's six runs, redeployed at 22:53, were all live at 22:55 with none of that text. Seat checks now grep for it as well.
