@@ -217,9 +217,13 @@
         grid-template-columns: subgrid;
     }
 
+    /* A card's field labels and the header row take the strong muted ink. The muted
+       ink read under 4.5:1 in the header row on glass's own page and in a card's labels
+       over a tinted page; the strong one holds 4.5:1 on both, light and dark. The header
+       cells carry their own colour utility, so DataTable hands them the strong one too. */
     .data-table-card-label,
     .data-table-header-row {
-        color: var(--muted-foreground);
+        color: var(--muted-foreground-strong);
     }
 
     .data-table-actions,
