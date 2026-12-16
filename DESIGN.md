@@ -1792,7 +1792,7 @@ carries the shipped values now.]
 --muted:               var(--neutral-1)               (same)
 --muted-foreground:    var(--neutral-5)               (same)
                        = hsl(30 22% 40%)              = hsl(34 14% 62%)
---destructive:         hsl(0 72% 50%)                 oklch(0.702 0.184 27.5)
+--destructive:         oklch(0.48 0.19 27.5)          oklch(0.702 0.184 27.5)
 --border, --input:     var(--neutral-4)               (same)
 --focus-ring-color:    hsl(24 10% 10%)                hsl(48 10% 70%)
 ```
