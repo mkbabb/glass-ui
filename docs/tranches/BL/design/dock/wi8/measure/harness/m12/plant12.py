@@ -226,6 +226,98 @@ REV = {
 for _sha, _what in REV.items():
     add(f"rev-{_sha}", f"RU-313 plant: 11.2.1's {_sha} reverted on the merged tree ({_what})", _hunks(os.path.join(H, "m12", "rev", f"{_sha}.patch")))
 
+# ---------------------------------------------------------------------------------------------------------------------
+# MEASURE-12 part H, the resume.
+# H.2 (RU-260): 11.2.2's arms re-expressed on the merged tree, read on its build. v11.2.2's run.css (:985-997, :1092-1152)
+# drew the plate's two leading corners by a scroll-driven animation on the run's timeline (`--dock-run`, which the tip
+# still names on the active run and scopes on the root): over the first pitch of travel the leading corners cut from the
+# rest corner to `--dock-cap-cut`, over the last pitch the trailing ones, each holding its end outside its range. The
+# tip deleted the keyframes, the cut tokens and the rule (RU-13); they come back here as 11.2.2 wrote them, less the
+# capsule's three private values (`--_dock-cap-lead`, `-seam`, `-m`: the carrier now draws the capsule's plates) and
+# under the same motion and support gates. An animation outranks the carrier's inline corner, as 11.2.2's outranked its
+# measure's.
+ARMS = """
+    /* MEASURE-12 H.2 PLANT ru260-arms: 11.2.2's cut-cap arms re-expressed (run.css :985-997, :1092-1152 at v11.2.2). */
+    .glass-dock { --dock-cap-cut: var(--radius-card); }
+    .glass-dock.shape-rounded { --dock-cap-cut: var(--radius-xs); }
+    .glass-dock.shape-card { --dock-cap-cut: var(--radius-lg); }
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: --dock-run) {
+            .glass-dock .dock-plate:not(.dock-capsule-plate) {
+                animation: gl-dock-cap-inline-start linear both, gl-dock-cap-inline-end linear both;
+                animation-timeline: --dock-run, --dock-run;
+                animation-range: 0 var(--dock-pitch), calc(100% - var(--dock-pitch)) 100%;
+                animation-direction: normal, reverse;
+            }
+            .glass-dock.vertical .dock-plate:not(.dock-capsule-plate) {
+                animation: gl-dock-cap-block-start linear both, gl-dock-cap-block-end linear both;
+                animation-timeline: --dock-run, --dock-run;
+                animation-range: 0 var(--dock-pitch), calc(100% - var(--dock-pitch)) 100%;
+                animation-direction: normal, reverse;
+            }
+        }
+    }
+    @keyframes gl-dock-cap-inline-start {
+        from { border-start-start-radius: var(--dock-cap-rest); border-end-start-radius: var(--dock-cap-rest); }
+        to { border-start-start-radius: var(--dock-cap-cut); border-end-start-radius: var(--dock-cap-cut); }
+    }
+    @keyframes gl-dock-cap-inline-end {
+        from { border-start-end-radius: var(--dock-cap-rest); border-end-end-radius: var(--dock-cap-rest); }
+        to { border-start-end-radius: var(--dock-cap-cut); border-end-end-radius: var(--dock-cap-cut); }
+    }
+    @keyframes gl-dock-cap-block-start {
+        from { border-start-start-radius: var(--dock-cap-rest); border-start-end-radius: var(--dock-cap-rest); }
+        to { border-start-start-radius: var(--dock-cap-cut); border-start-end-radius: var(--dock-cap-cut); }
+    }
+    @keyframes gl-dock-cap-block-end {
+        from { border-end-start-radius: var(--dock-cap-rest); border-end-end-radius: var(--dock-cap-rest); }
+        to { border-end-start-radius: var(--dock-cap-cut); border-end-end-radius: var(--dock-cap-cut); }
+    }
+"""
+CARD = "    .glass-dock.shape-card {\n        --dock-cap-rest: var(--dock-card-radius, var(--radius-dock-card));\n    }\n"
+add("ru260-arms", "RU-260 plant: 11.2.2's gl-dock-cap-* keyframes and cut tokens re-applied to the merged tree (the arms)",
+    [(RCSS, CARD, CARD + ARMS)])
+
+# H.2 (RU-297, RU-223): the capsule's plate by scale (11.2.x's form, G-12's fault): while the dock travels the capsule plate
+# takes `scale: T 1` from its outer end, on top of the box the carrier draws.
+CAPCSS = D + "styles/capsule.css"
+add("ru297-capscale", "RU-297 plant: the capsule plate drawn by scale on the morph axis while the dock travels (RU-223's fault)",
+    [(CAPCSS, "@layer components {\n", "@layer components {\n    /* MEASURE-12 PLANT ru297-capscale */\n    .glass-dock[data-morphing] > .dock-controls > .dock-capsule-plate { scale: max(var(--dock-expand-t, 1), 0.05) 1; transform-origin: 100% 50%; }\n")])
+
+# H.4 (RU-294 as amended R4): the unchanged-write skip, the cost reading's "in": `--dock-expand-t` and `--dock-morph-t` are
+# written only when their value differs from the carrier's last write of them.
+SKIP_E = '        el.style.setProperty("--dock-expand-t", e.toFixed(4));\n'
+SKIP_M = '        if (postureTravel) el.style.setProperty("--dock-morph-t", (lastPosture ? e : 1 - e).toFixed(4));\n'
+add("ru294-skip", "RU-294 (R4) cost reading: the carrier skips a write of --dock-expand-t or --dock-morph-t whose value equals its last write",
+    [(B, SKIP_E, '        { const v = e.toFixed(4); if ((globalThis as unknown as { __m12e?: string }).__m12e !== v) { (globalThis as unknown as { __m12e?: string }).__m12e = v; el.style.setProperty("--dock-expand-t", v); } }\n'),
+     (B, SKIP_M, '        if (postureTravel) { const v = (lastPosture ? e : 1 - e).toFixed(4); if ((globalThis as unknown as { __m12m?: string }).__m12m !== v) { (globalThis as unknown as { __m12m?: string }).__m12m = v; el.style.setProperty("--dock-morph-t", v); } }\n')])
+
+# H.2 (RU-313), the resume: the four 11.2.1 commits whose added lines the tree rewrote, each re-expressed on its reading
+# (RU-313: "re-expressed where the hunk no longer applies"), as `rex-<sha>`; the three that apply stay `rev-<sha>`.
+CAPRACE = ("    .glass-dock[data-capsule][data-press-race]:is([data-morphing], [data-fading])\n"
+           "        > .dock-controls\n"
+           "        > .dock-capsule {\n"
+           "        pointer-events: none;\n"
+           "    }\n")
+CI = D + "composables/useDockClickIntegrity.ts"
+add("rex-8ae5c93d2", "RU-313 plant, re-expressed: 8ae5c93d2 reverted (a hover-opened dock's capsule takes the press of its race: the race rule's pointer-events out; the mark stays and does nothing)",
+    [(D + "styles/capsule.css", CAPRACE, CAPRACE.replace("        pointer-events: none;\n", "        /* MEASURE-12 PLANT rex-8ae5c93d2: the race lets the press through */\n"))])
+add("rex-790b07b54", "RU-313 plant, re-expressed: 790b07b54 reverted to 8ae5c93d2's form (the race on the morph alone, not the Reduce Motion fade; a finger's long press and a capsule-less dock marked too)",
+    [(D + "styles/capsule.css", "    .glass-dock[data-capsule][data-press-race]:is([data-morphing], [data-fading])\n", "    .glass-dock[data-capsule][data-press-race][data-morphing]\n"),
+     (CI, "        markRace(\n            !flipByPress &&\n                !!flipAt &&\n                !pointerAtTouch &&\n                rootEl.value?.hasAttribute(\"data-capsule\") === true,\n        );\n", "        markRace(!flipByPress && !!flipAt);\n")])
+_r0f = [h for h in _hunks(os.path.join(H, "m12", "rev", "0f8134cdf.patch")) if not h[0].endswith("command/styles.css")]
+add("rex-0f8134cdf", "RU-313 plant, re-expressed: 0f8134cdf reverted in every file but the command palette's styles (rewritten since; not a dock ring): the rings at 48 % again, the dock's included",
+    _r0f)
+_rdc = [h for h in _hunks(os.path.join(H, "m12", "rev", "dcb0fa0c6.patch")) if h[0].endswith(("leaving-popper.ts", "SelectContent.vue"))]
+add("rex-dcb0fa0c6", "RU-313 plant, re-expressed: dcb0fa0c6 reverted on the dock's paths (the select arm records no pointer open; a Select's pointer pick hands focus back with its ring; a segmented tab's ring the browser's own, outside); FadingScroll's ring (base-misc.css) not reverted",
+    _rdc + [(D + "DockTrigger.vue", "    openInput?.mark(\"pointer\");\n", ""),
+            ("src/components/tabs/styles/segmented.css", "    .segmented-tab:focus-visible {\n        outline: var(--focus-ring-width) solid var(--focus-ring-color);\n        outline-offset: calc(-1 * var(--focus-ring-width));\n    }\n", "    .segmented-tab:focus-visible {\n        outline: revert;\n        outline-offset: revert;\n    }\n")])
+
+# H.4 (RU-268 (a)): the arrival walker out (0f76cef5b's summary observer still stamps `data-summary`, and no longer fades
+# what arrives on the folded face), read against 11.1.2's own arrival cells (dock-frames' critique3 and round4 probes).
+add("ru268-nowalk", "RU-268 (a) reading: the arrival walker out (the summary observer fades nothing that arrives on the folded face)",
+    [(GDV, '        if (outerCurrentLayer.value === "summary") fadeIn(arrivals(records, summary));\n', "")])
+
 if __name__ == "__main__":
     tree, name, act = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "list")
     if act == "list" or name == "-":
