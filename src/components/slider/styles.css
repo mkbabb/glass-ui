@@ -344,31 +344,40 @@
         background-color var(--duration-fast) var(--ease-standard);
 }
 
-/* THE INTEGRATED THUMB. The scrubber is ONE continuous glass segment and its handle is
-   the fill's leading end: a disc of the band's height on both axes, concentric with the
-   fill's end cap and, at 0 and at 100, with the track's end, centred on the cross axis
-   by the root's own `align-items: center`. It is the same object at
-   min, mid and max, so the value's end is visible at both extremes. It paints the page's
-   ink, `--foreground`, over `--shadow-sm`: a disc of the band's height covers the fill
-   whole at the minimum, so the thumb itself is the value's mark there, and the ink is
-   the one tone that stands apart from the light fill and the track in light and from
-   the quiet fill and the track in dark. A site recolours it with `--slider-thumb-bg`, as
-   it recolours the fill with `--slider-range-bg`. Keyboard
-   focus does not ring it — it ribbons the TRACK, below. The thumb is always painted:
-   without it, both extremes lose the handle. */
+/* THE THUMB IS THE GRAB BOX, AND THE FILL'S END IS THE GRIP. reka's thumb node is a box
+   of the band's height on both axes, concentric with the fill's end cap and, at 0 and at
+   100, with the track's end, centred on the cross axis by the root's own
+   `align-items: center`. On a slider with a fill it paints nothing: a single value is
+   thumbless by default, so the fill's capped end is what the hand takes, at the minimum
+   one disc of the band's height. Keyboard focus does not ring it: it rings the TRACK,
+   below. */
 .slider-thumb {
     display: block;
     width: var(--slider-track-height, 0.375rem);
     height: var(--slider-track-height, 0.375rem);
     border: none;
-    background: var(--slider-thumb-bg, var(--foreground));
-    box-shadow: var(--shadow-sm);
+    background: none;
     /* A step's travel rides the present spring; the ring a hover or a hold draws on the
        thumb tweens on the fast clock. */
     transition:
         translate var(--slider-step-duration) var(--spring-present),
         box-shadow var(--duration-fast) var(--ease-standard),
         outline-color var(--duration-instant) var(--ease-standard);
+}
+
+/* THE KNOB. A range draws one at each end, and a single value draws one when its site
+   sets `knob` (Slider.vue). It is a child of the thumb that takes no pointer, so a press
+   on it is the thumb's and reka's grab box never changes. It paints the page's colour,
+   `--background`, over `--shadow-sm`: the fill is the accent, so the page's colour reads
+   on it in both themes. A site recolours it with `--slider-thumb-bg`, as it recolours
+   the fill with `--slider-range-bg`. */
+.slider-knob {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--slider-thumb-bg, var(--background));
+    box-shadow: var(--shadow-sm);
+    pointer-events: none;
 }
 
 /* THE THUMB IS HELD AT THE TRAVEL'S START and moves by `translate` (above). reka places
@@ -440,16 +449,15 @@
    on a `::before` and eased on the press clock both ways: a dark fill (the accent in
    light) lightens and a light one darkens, so the press shows on any fill a site gives,
    in that fill's own hue. The shift is `--fill-selected` times 2.5 of the way to the
-   middle. The two plates move as one, so a thumb a site paints in the fill's colour
-   stays the fill's end on every frame, and the thumb's own background is never touched.
-   A thumb takes its plate where it paints its colour (the mask): glass's own thumb
-   names none, and a translucent thumb takes a share, since the fill's plate shows
-   through it. The fill's plate is masked whole, so both plates blend by the same path to
+   middle. The two plates move as one, so a knob a site paints in the fill's colour
+   stays the fill's end on every frame, and the knob's own background is never touched.
+   A knob takes its plate where it paints its colour (the mask): glass's own knob names
+   none, and a translucent knob takes a share, since the fill's plate shows through it. The fill's plate is masked whole, so both plates blend by the same path to
    the last bit. The plates follow `data-held`, which a mouse's main button sets at the
    press and a finger once its slide starts, and which a disabled slider never takes.
    Under forced colours the system colours stand, with no plate. */
 @media not (forced-colors: active) {
-    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before {
+    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-knob)::before {
         content: "";
         position: absolute;
         inset: 0;
@@ -458,7 +466,7 @@
         transition: background-color var(--spring-press-duration) var(--spring-press);
     }
 
-    .glass-slider:not([data-variant="spectrum"]) .slider-thumb::before {
+    .glass-slider:not([data-variant="spectrum"]) .slider-knob::before {
         mask-image: linear-gradient(
             var(--slider-thumb-bg, transparent),
             var(--slider-thumb-bg, transparent)
@@ -475,7 +483,7 @@
         );
     }
 
-    .glass-slider[data-held]:not([data-variant="spectrum"]) .slider-thumb::before {
+    .glass-slider[data-held]:not([data-variant="spectrum"]) .slider-knob::before {
         background-color: oklch(
             from var(--slider-thumb-bg, var(--slider-fill))
                 calc(l + (0.5 - l) * var(--slider-press-shift)) c h
@@ -567,7 +575,7 @@
     .slider-range {
         background: Highlight;
     }
-    .glass-slider:not([data-variant="spectrum"]) .slider-thumb {
+    .slider-knob {
         forced-color-adjust: none;
         background: Canvas;
         border: 1px solid CanvasText;
@@ -735,7 +743,7 @@
     .slider-thumb,
     .slider-lane,
     .glass-slider:not([data-variant="spectrum"]) .slider-range,
-    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before,
+    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-knob)::before,
     .glass-loupe,
     .glass-loupe:not([data-engaged]),
     .glass-loupe-clone {

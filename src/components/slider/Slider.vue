@@ -32,6 +32,7 @@ const props = withDefaults(defineProps<SliderProps>(), {
     size: "md",
     invalid: false,
     loupe: false,
+    knob: undefined,
 });
 const emits = defineEmits<{
     "update:modelValue": [value: number[] | undefined];
@@ -60,6 +61,7 @@ const delegatedProps = computed(() => {
         modelValue: ________,
         defaultValue: _________,
         loupe: __________,
+        knob: ___________,
         ...delegated
     } = props;
     // The containment law: reka's `contain` alignment clamps the thumb's value-follow
@@ -884,6 +886,9 @@ function onTravelEnd(event: TransitionEvent): void {
    composed by reference, so the visible label stays the one source; one named by
    `aria-label` is composed as a string. A single thumb takes the group's name as given. */
 const isRange = computed(() => own.value.length > 1);
+/** A knob at the fill's end: on each end of a range, and on a single value when the
+ *  site asks for one. The spectrum's ring is its own mark. */
+const knobbed = computed(() => v.value !== "spectrum" && (props.knob ?? isRange.value));
 const endId = useId();
 function thumbLabel(index: number): string | undefined {
     const label = attrs["aria-label"] as string | undefined;
@@ -933,6 +938,7 @@ try {
         :class="props.class"
         :data-variant="v"
         :data-range="isRange || undefined"
+        :data-thumbless="(v !== 'spectrum' && !knobbed) || undefined"
         :data-size="s"
         :data-invalid="props.invalid || undefined"
         :data-held="isHeld || undefined"
@@ -1041,6 +1047,8 @@ try {
             :aria-valuetext="props.valueText?.(value as number, key) ?? undefined"
             :style="{ '--slider-p': fractionOf(value as number) }"
             class="slider-thumb"
-        />
+        >
+            <span v-if="knobbed" class="slider-knob" aria-hidden="true" />
+        </SliderThumb>
     </SliderRoot>
 </template>

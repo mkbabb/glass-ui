@@ -1,8 +1,8 @@
 // A held slider shows the hand in its ink, never in its shape. While held, the fill and the
-// thumb each take a press plate of their own ink moved toward the middle of the lightness
+// knob each take a press plate of their own ink moved toward the middle of the lightness
 // scale (`--fill-selected` times 2.5 of the way), laid over them on a `::before`, eased in
-// and out on the press clock, so a dark fill lightens and a light one darkens. The thumb's own
-// background stays as the site set it; its plate is masked by the thumb's colour, so a thumb
+// and out on the press clock, so a dark fill lightens and a light one darkens. The knob's own
+// background stays as the site set it; its plate is masked by the knob's colour, so a knob
 // painted in the fill's colour stays one with the fill. The plates ride `data-held`, which a
 // mouse's main button sets at the press and a finger once its slide starts, and which a
 // disabled slider never takes; `:active` also matches a disabled press and a finger that has
@@ -22,9 +22,9 @@ const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]
     body: body.trim(),
 }));
 const SCRUBBER = '.glass-slider:not([data-variant="spectrum"])';
-const PLATES = `${SCRUBBER} :is(.slider-range, .slider-thumb)::before`;
+const PLATES = `${SCRUBBER} :is(.slider-range, .slider-knob)::before`;
 const HELD_FILL = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-range::before';
-const HELD_THUMB = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-thumb::before';
+const HELD_KNOB = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-knob::before';
 const PRESS_CLOCK = "var(--spring-press-duration) var(--spring-press)";
 const bodyOf = (part: string) => rules.filter((r) => r.parts.includes(part)).map((r) => r.body).join(" ");
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -35,9 +35,9 @@ describe("a held slider's ink", () => {
         expect(bodyOf(HELD_FILL)).toMatch(
             /background-color: oklch\( ?from var\(--slider-fill\) calc\(l \+ \(0\.5 - l\) \* var\(--slider-press-shift\)\) c h ?\)/,
         );
-        // A thumb a site paints takes the same step from its own colour, so a thumb in the
+        // A knob a site paints takes the same step from its own colour, so a knob in the
         // fill's colour stays one with the fill.
-        expect(bodyOf(HELD_THUMB)).toMatch(
+        expect(bodyOf(HELD_KNOB)).toMatch(
             /background-color: oklch\( ?from var\(--slider-thumb-bg, var\(--slider-fill\)\) calc\(l \+ \(0\.5 - l\) \* var\(--slider-press-shift\)\) c h ?\)/,
         );
         expect(bodyOf(PLATES)).toMatch(/content: ""; position: absolute; inset: 0; border-radius: inherit;/);
@@ -71,12 +71,12 @@ describe("a held slider's ink", () => {
         }
     });
 
-    it("leaves the thumb's own background as the site set it, and masks its plate by that colour", () => {
+    it("leaves the knob's own background as the site set it, and masks its plate by that colour", () => {
         for (const r of rules)
-            if (r.parts.some((part) => part.endsWith(".slider-thumb") && part.includes("[data-held]")))
+            if (r.parts.some((part) => /\.slider-(?:thumb|knob)$/.test(part) && part.includes("[data-held]")))
                 expect(r.body).not.toMatch(/background/);
-        expect(css).not.toMatch(/\.slider-thumb \{[^}]*background-image/);
-        expect(bodyOf(`${SCRUBBER} .slider-thumb::before`)).toMatch(
+        expect(css).not.toMatch(/\.slider-(?:thumb|knob) \{[^}]*background-image/);
+        expect(bodyOf(`${SCRUBBER} .slider-knob::before`)).toMatch(
             /mask-image: linear-gradient\( ?var\(--slider-thumb-bg, transparent\), var\(--slider-thumb-bg, transparent\) ?\)/,
         );
     });

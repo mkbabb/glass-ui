@@ -3,9 +3,9 @@ import type { Motion, Orientation } from "../_shared/axes";
 import type { Direction, FormFieldProps } from "../_shared/primitive";
 
 /**
- * `scrubber` is the continuous-cylinder recipe — one glass segment with a disc thumb
- * inscribed in its leading end, never narrower than that disc. `spectrum` is the gradient colour-picker
- * recipe with a visible slim squircle handle.
+ * `scrubber` is a track with a fill whose capped end is the grip, one disc of the band's
+ * height at the minimum (a knob at the end when `knob` is set, and on each end of a range).
+ * `spectrum` is the gradient colour-picker recipe, whose ring marks the value on the ramp.
  */
 export type SliderVariant = "scrubber" | "spectrum";
 export type SliderSize = "sm" | "md" | "lg";
@@ -33,6 +33,12 @@ export interface SliderProps extends FormFieldProps {
      * the raw number. Authored per thumb onto `aria-valuetext`; reka mints none.
      */
     valueText?: (value: number, index: number) => string;
+    /**
+     * Draw a knob at the fill's end. A single value is thumbless by default (the fill's
+     * capped end is the grip), and a range draws a knob at each end unless this is
+     * `false`. The spectrum always shows its ring.
+     */
+    knob?: boolean;
     /**
      * Raise the magnifying lens over a horizontal scrubber while it is held, and frost
      * the page around the held control. Off by default: without it a grasp changes
