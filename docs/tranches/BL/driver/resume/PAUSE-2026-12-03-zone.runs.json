@@ -717,14 +717,14 @@
     "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-pass-12.js",
     "launched": "2026-12-15 17:07",
     "runId": "wf_56217a21-cb2",
-    "taskId": "wy4bi33jn",
+    "taskId": "wv2m35lfa",
     "args": {
       "resume": {
         "harness-12": "RESUMED (the orchestrator, 2026-12-15 22:5x). Your first attempt built most of H1 to H5, pushed bl/dock/wi8 to 804f6829c and wrote part H of MEASURE-12.md, then returned measured=false with these not built. Read part H and git log first, keep every reading that stands, and build the rest now, each with its plant in every engine its gate claims: RU-261 (the films every way: press open, pick close, Escape with focus in the dock); RU-262 and RU-313 (the twelve cells wired to a build with a plant); RU-297 (capsule11); RU-290 (atlas's rail cells); RU-278 C3 (gregg's figure dock with its reduce branch in and out); RU-260 (the vertical reopen, and 11.2.2's arms re-expressed); G-10's overlap reader; RU-291 (hasym's ink reader, its 10 px of asymmetry read for cause); RU-283 (:443's phone crop and the three steps); RU-285 (5Y by the strip labeller on the same frame, and WebKit's three mark runs); RU-294 (the unchanged writes' cost on the GPU lane); RU-268 (a) and (c); RU-288 (the cause of WebKit's one-page-short rests); RU-284 (the cause of :1386's painted red); RU-305's grid-light frame in the strip tool and in WebKit; RU-277 (row 128's strip tool). H5's strips wait for the measure seat, as ordered, and do not block. An item that cannot be built after a real attempt is printed with its reason and does not block. Return measured=true when every other item is built and read. THE GUARD'S DISK RULE: when DISK-LOW is set, a new heavy run is refused, and adding work to a run already admitted is a way around that refusal; do not do it again. Wait in the foreground until ~/.claude/guard/DISK-LOW is gone, then run it as its own run. CORNERS ARE HELD: ORCH-LINES-11 item 8 (the owner's order of 2026-12-15 15:35) supersedes the full-capsule corner; build no new corner cell on a capsule, and print corner gates as held.",
-        "measure-12": "RESUMED (the orchestrator, 2026-12-16 16:2x). Your first attempt of this measure was cut at 14:40 by the 5-hour usage limit, not by a finding. Read what it left first: MEASURE-12.md's part for this measure, your logs and the runs under measure/harness/m12m/ in the wi8 worktree, and the guard's log for runs that finished after the cut. Keep every reading that is complete and was taken on the tip you measure; take again only what is missing or was cut mid-run, and say in MEASURE-12.md which readings came from which attempt. Check the tip has not moved since your first reading before you trust one. The kernel zone stands at about 13.3M of the 16M line where guarded refuses; if guarded refuses for the zone, stop, record where you are, and report it."
+        "measure-12": "RESUMED (the orchestrator, 2026-12-17 12:4x). Your earlier attempts of this measure were cut by the 5-hour usage limit, at 14:40 and at 19:24 on 2026-12-16, not by a finding. Read what they left first: MEASURE-12.md's part for this measure, your logs and the runs under measure/harness/m12m/ in the wi8 worktree, and the guard's log for runs that finished after a cut. Keep every reading that is complete and was taken on the tip you measure; take again only what is missing or was cut mid-run, and say in MEASURE-12.md which readings came from which attempt. Check the tip has not moved since your first reading before you trust one. The guard refuses heavy and browser runs while ~/.claude/guard/DISK-LOW is set (free disk was 54 GB at 12:41; it clears above 60 GB): wait in the foreground for the flag to clear, then run; a disk refusal is a wait, not a stop. The kernel-zone refusal line is 20M since 2026-12-17 (17.8M at 12:39); if guarded refuses for the zone, stop, record where you are, and report it."
       }
     },
-    "state": "measure-12 cut 14:40 on the 5-hour limit (reset 15:50); resumed 2026-12-16 16:22 with the exact args plus a measure-12 note (args recorded here verbatim)"
+    "state": "measure-12 cut again 2026-12-16 19:24 on the 5-hour limit; resumed 2026-12-17 12:42 (args verbatim here)"
   },
   "bm-1-toggle.js": {
     "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bm-1-toggle.js",
@@ -811,9 +811,13 @@
     "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-landing.js",
     "launched": "2026-12-16 13:24",
     "runId": "wf_d5b80443-ae2",
-    "taskId": "wdwcdiiuk",
-    "args": {},
-    "state": "build 1 cut 14:39 on the 5-hour limit; resumed 2026-12-16 16:22",
+    "taskId": "wfkhgvhju",
+    "args": {
+      "resume": {
+        "land1140-build-1": "RESUMED (the orchestrator, 2026-12-17 12:4x). Your earlier attempts of this round were cut by the 5-hour usage limit, at 14:39 and at 19:21 on 2026-12-16, not by a finding. Read your git log on release/11.4.0, this folder's LANDING.md and ROOT.md first; keep every commit and every complete reading, and continue from where they stop. The guard refuses heavy and browser runs while ~/.claude/guard/DISK-LOW is set (free disk was 54 GB at 12:41; it clears above 60 GB): wait in the foreground for the flag to clear, then run; a disk refusal is a wait, not a stop. The kernel-zone refusal line is 20M since 2026-12-17; if guarded refuses for the zone, stop, record where you are, and report it."
+      }
+    },
+    "state": "build 1 cut 2026-12-16 19:21 on the 5-hour limit; resumed 2026-12-17 12:42 with a resume note on build 1",
     "base": "release/11.4.0 @ ~/Programming/.glass-release-1140 cut from 6d061ebb1 (sparse)",
     "note": "release/11.4.0 was cut at 6d061ebb1, the v11.3.1 commit itself, so no tag merge is needed"
   }
