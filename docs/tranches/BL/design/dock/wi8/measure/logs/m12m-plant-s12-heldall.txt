@@ -1,0 +1,12 @@
+== s12-heldall [chromium] page demo 2026-12-16 18:38:32 (load { 6.48 6.92 8.78 })
+OK   s12-heldall
+applied s12-heldall - RU-282 (S1): the held-size guard answers from region sizes no sync read (regionsHeld always true)
+build rc=0
+reverted s12-heldall
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 18:38:39 (load { 7.95 7.23 8.87 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"label":"m12m-plant-s12-heldall","engine":"chromium","natural":342,"bad":4,"first":["356 short again: fits false, span 136, lifted 143, persistent 179","354 short again: fits false, span 136, lifted 141, persistent 179","352 short again: fits false, span 136, lifted 139, persistent 179","350 short again: fits false, span 136, lifted 137, persistent 179"]}
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+== done 2026-12-16 18:39:34

@@ -1,0 +1,28 @@
+== g2-facehalf [webkit] page demo 2026-12-16 21:48:30 (load { 2.80 4.24 4.31 })
+OK   g2-facehalf
+applied g2-facehalf - G-2/G-4 (RU-70): the content window halved, 0.55 to 0.275
+build rc=0
+reverted g2-facehalf
+tree clean: 715 src files equal 01bbb68e7
+-- webkit 21:48:36 (load { 2.67 4.17 4.28 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":124,"firstChange":232,"lastChange":1646,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-fold-rim-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":101,"firstChange":68,"lastChange":1269,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-fold-ctl-te-parent-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":101,"firstChange":61,"lastChange":1264,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+-- judge8 chromium
+-- judge8 webkit
+p3-fold-ctl-te-parent-coarse | wi8 | webkit | 390-coarse-light | load 2.94/2.7 | f4-f20 268ms | L 156px first 5.7% max 14% last 0.44px | op60 0.43 | out 0px | first row: summary leaving 0.00 px | FAIL: no face showing for 66 ms (4 rows; bound 17 ms); opacity 0.43 in 60 Hz at summary f5; summary fade lasts 49.3 ms interpolated (bound 66.7 ms)
+p3-fold-ctl-te-parent-coarse | wi8 | webkit | 390-coarse-light | load 2.94/2.7 | f53-f69 267ms | L 156px first 5.1% max 14% last 0.51px | op60 0.42 | out 0px | first row: full leaving 0.00 px | FAIL: no face showing for 67 ms (4 rows; bound 17 ms); opacity 0.42 in 60 Hz at full f55; full fade lasts 47.4 ms interpolated (bound 66.7 ms); seat#0 fade lasts 47.4 ms interpolated (bound 66.7 ms); seat#1 fade lasts 47.4 ms interpolated (bound 66.7 ms); seat#2 fade lasts 47.4 ms interpolated (bound 66.7 ms) (+1)
+p3-fold-pill-fine | wi8 | webkit | 1440-fine-light | load 2.67/2.67 | f14-f31 282ms | L 72px first 3.2% max 13.7% last 0.03px; R 72px first 3.2% max 13.7% last 0.03px | op60 0.5 | out 0px | first row: summary leaving 0.00 px | FAIL: no face showing for 84 ms (5 rows; bound 17 ms); opacity 0.50 in 60 Hz at summary f16; summary fade lasts 44.2 ms interpolated (bound 66.7 ms)
+p3-fold-pill-fine | wi8 | webkit | 1440-fine-light | load 2.67/2.67 | f76-f92 267ms | L 72px first 5.2% max 14% last 0.23px; R 72px first 5.2% max 14% last 0.24px | op60 0.42 | out 0px | first row: full leaving 0.00 px | FAIL: no face showing for 68 ms (4 rows; bound 17 ms); opacity 0.42 in 60 Hz at full f77; full fade lasts 47.4 ms interpolated (bound 66.7 ms); seat#0 fade lasts 47.4 ms interpolated (bound 66.7 ms); seat#1 fade lasts 47.4 ms interpolated (bound 66.7 ms); seat#2 fade lasts 47.4 ms interpolated (bound 66.7 ms) (+1)
+p3-fold-rim-coarse | wi8 | webkit | 390-coarse-light | load 2.94/2.94 | f4-f20 269ms | L 78px first 5.7% max 14% last 0.23px; R 78px first 5.7% max 14% last 0.24px | op60 0.4 | out 0px | first row: summary leaving 0.00 px | FAIL: no face showing for 66 ms (4 rows; bound 17 ms); opacity 0.40 in 60 Hz at summary f5; summary fade lasts 48.4 ms interpolated (bound 66.7 ms)
+p3-fold-rim-coarse | wi8 | webkit | 390-coarse-light | load 2.94/2.94 | f53-f69 267ms | L 78px first 5.2% max 14% last 0.23px; R 78px first 5.1% max 14% last 0.24px | op60 0.42 | out 0px | first row: full leaving 0.00 px | FAIL: no face showing for 66 ms (4 rows; bound 17 ms); opacity 0.42 in 60 Hz at full f54; full fade lasts 47.4 ms interpolated (bound 66.7 ms); seat#0 fade lasts 47.4 ms interpolated (bound 66.7 ms); seat#1 fade lasts 47.4 ms interpolated (bound 66.7 ms); seat#2 fade lasts 47.4 ms interpolated (bound 66.7 ms) (+1)
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-ctl-te-parent-coarse.wi8.webkit.390-coarse-light.rows.json webkit   rows  101  interval median 17 p90 17 max 19 ms  load 2.94,2.7  VOID (over 12 ms)
+p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json           webkit   rows  124  interval median 17 p90 18 max 20 ms  load 2.67,2.67  VOID (over 12 ms)
+p3-fold-rim-coarse.wi8.webkit.390-coarse-light.rows.json         webkit   rows  101  interval median 17 p90 19 max 20 ms  load 2.94,2.94  VOID (over 12 ms)
+clock10: 3 cells, 3 void
+== done 2026-12-16 21:48:52

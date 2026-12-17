@@ -1,0 +1,15 @@
+== tip-s6-words [webkit] page demo 2026-12-16 20:10:17 (load { 4.25 3.87 3.55 })
+-- webkit 20:10:17 (load { 4.25 3.87 3.55 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p6-words-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":118,"firstChange":360,"lastChange":1421,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+p6-words-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1374 glyph readings] | carriage held 0.33 GREEN over 2 windows
+p6-words-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [698 glyph readings] | carriage held 0.33 GREEN over 2 windows
+p6-words-fine | chromium | 1440-fine-light | curve 0 | held 93.32 | whole {"row":231,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":343.6,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 93.32 px in the window's first row (seat#1 row 138)
+p6-words-fine | webkit | 1440-fine-light | curve 0 | held 93.32 | whole {"row":117,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":343.6,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 93.32 px in the window's first row (seat#1 row 70)
+-- the WebKit row clock (RU-196: printed, judged by class)
+p6-words-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  118  interval median 17 p90 18 max 20 ms  load 4.07,4.07  VOID (over 12 ms)
+clock10: 1 cells, 1 void
+== done 2026-12-16 20:10:25

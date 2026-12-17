@@ -1,0 +1,58 @@
+== m12m-g14p [ru198-trig0] webkit release-11-0-1.config.ts webkit,webkit-touch release-10-1-5.spec.ts:409  2026-12-16 20:03:44 load { 2.83 3.00 3.28 }
+plant stopped
+plant up on 5594
+applied ru198-trig0 - RU-198 plant: a run trigger's gap back at 0 (S7's form) [re-anchored on 01bbb68e7: the comment under the gap moved]
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 2 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-5.spec.ts:409:1 › g5 the DropdownMenuItem icon-to-label gap is the icon-slot token, the dock trigger's own (2.4s)
+  ✘  2 [webkit-touch] › tests-visual/release-10-1-5.spec.ts:409:1 › g5 the DropdownMenuItem icon-to-label gap is the icon-slot token, the dock trigger's own (2.0s)
+
+
+  1) [webkit] › tests-visual/release-10-1-5.spec.ts:409:1 › g5 the DropdownMenuItem icon-to-label gap is the icon-slot token, the dock trigger's own 
+
+    Error: dock trigger gap 0 = menu gap
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    4
+
+      432 |         return label.left - icon.right;
+      433 |     });
+    > 434 |     expect(Math.abs(trigger - menu.gap), `dock trigger gap ${trigger} = menu gap`).toBeLessThanOrEqual(0.5);
+          |                                                                                    ^
+      435 | });
+      436 |
+      437 | /* ── critique round 1 ───────────────────────────────────────────────────────── */
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:434:84
+
+    Error Context: .pw-out/release-10-1-5-g5-the-Drop-0f319-oken-the-dock-trigger-s-own-webkit/error-context.md
+
+  2) [webkit-touch] › tests-visual/release-10-1-5.spec.ts:409:1 › g5 the DropdownMenuItem icon-to-label gap is the icon-slot token, the dock trigger's own 
+
+    Error: dock trigger gap 0 = menu gap
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    4
+
+      432 |         return label.left - icon.right;
+      433 |     });
+    > 434 |     expect(Math.abs(trigger - menu.gap), `dock trigger gap ${trigger} = menu gap`).toBeLessThanOrEqual(0.5);
+          |                                                                                    ^
+      435 | });
+      436 |
+      437 | /* ── critique round 1 ───────────────────────────────────────────────────────── */
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:434:84
+
+    Error Context: .pw-out/release-10-1-5-g5-the-Drop-0f319-oken-the-dock-trigger-s-own-webkit-touch/error-context.md
+
+  2 failed
+    [webkit] › tests-visual/release-10-1-5.spec.ts:409:1 › g5 the DropdownMenuItem icon-to-label gap is the icon-slot token, the dock trigger's own 
+    [webkit-touch] › tests-visual/release-10-1-5.spec.ts:409:1 › g5 the DropdownMenuItem icon-to-label gap is the icon-slot token, the dock trigger's own 
+rc=1 2026-12-16 20:03:57 | m12m-g14p.ru198-trig0.webkit#1 start load 3 (guard ac873adb6e) counts
+reverted ru198-trig0
+tree clean: 715 src files equal 01bbb68e7

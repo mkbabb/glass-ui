@@ -1,0 +1,20 @@
+== s12-halt [chromium] page demo 2026-12-16 18:40:57 (load { 11.57 9.48 9.56 })
+OK   s12-halt
+applied s12-halt - RU-287 (S1): the halt holds scrollRest + d (the loop's fraction), not the offset the engine shows
+build rc=0
+reverted s12-halt
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 18:41:03 (load { 11.21 9.43 9.54 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":374,"firstChange":75.8,"lastChange":2601.5,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p11-seat-long-key.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":389,"firstChange":73.2,"lastChange":2882.8,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+-- judge12 chromium
+p11-seat-long-key | wi8 | chromium | 390-coarse-light | load 11.67/12.34 | f9-f41 270ms | L 106px first 3.6% max 8.3% last 0.02px; R 106px first 3.6% max 8.3% last 0.01px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | FAIL: a seat that meets its lane is hidden in 8 unit-rows (seat#5 f35 meets its lane by 1.1 px)
+p3-seat-long-coarse | wi8 | chromium | 390-coarse-light | load 11.21/11.67 | f7-f39 265ms | L 106px first 0.4% max 6.1% last 0.2px; R 106px first 0.4% max 6.1% last 0.21px | op60 0.23 | out 0px | first row: summary leaving 0.00 px | FAIL: a seat that meets its lane is hidden in 6 unit-rows (seat#5 f35 meets its lane by 1.1 px)
+-- judge12 webkit
+p11-seat-long-key | chromium | 390-coarse-light | curve 0 | held 0 | whole {"row":388,"fits":false,"whole":5,"of":10,"partial":[],"absent":5,"ext":374,"over":205,"room":374,"offset":256,"focused":true,"leftover":[51,51]} | touch true | pass
+p3-seat-long-coarse | chromium | 390-coarse-light | curve 0.01 | held 0 | whole {"row":373,"fits":false,"whole":5,"of":10,"partial":[],"absent":5,"ext":374,"over":155,"room":374,"offset":50,"focused":false,"leftover":[51,51]} | touch true | openSeat 0 | pass
+== done 2026-12-16 18:41:22

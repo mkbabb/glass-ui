@@ -1,0 +1,17 @@
+== g2-rim [webkit] page demo 2026-12-16 21:47:58 (load { 3.39 4.48 4.39 })
+OK   g2-rim
+applied g2-rim - G-2 (the rim): the rim drawn on the root, not the plate
+build rc=0
+reverted g2-rim
+tree clean: 715 src files equal 01bbb68e7
+-- webkit 21:48:03 (load { 3.40 4.45 4.38 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-fold-rim-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":125,"firstChange":239,"lastChange":1650,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+p3-fold-rim-fine | webkit | 1440-fine-light | curve 0.02 | held 0 | rim {"dev":72,"fill":"Infinity..-Infinity%"} | whole {"row":75,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: rim 72.00 px off the plate's edge
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-rim-fine.wi8.webkit.1440-fine-light.rows.json            webkit   rows  125  interval median 17 p90 18 max 23 ms  load 3.4,3.4  VOID (over 12 ms)
+clock10: 1 cells, 1 void
+== done 2026-12-16 21:48:12

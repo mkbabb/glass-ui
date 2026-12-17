@@ -1,0 +1,20 @@
+== s12-legcross [chromium] page demo 2026-12-16 18:41:41 (load { 12.76 10.09 9.78 })
+OK   s12-legcross
+applied s12-legcross - RU-286 (S1): the leg floored to its crossing, not to its landing within half a pixel
+build rc=0
+reverted s12-legcross
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 18:41:47 (load { 11.63 9.94 9.73 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":398,"firstChange":94.2,"lastChange":2596.8,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p11-seat-long-key.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":445,"firstChange":83.1,"lastChange":2935.8,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+-- judge12 chromium
+p11-seat-long-key | wi8 | chromium | 390-coarse-light | load 11.34/11.23 | f11-f47 270ms | L 106px first 1.1% max 4.8% last 0.06px; R 106px first 1.1% max 4.8% last 0.06px | op60 0.23 | out 0px | first row: summary leaving 0.00 px | FAIL: a seat that meets its lane is hidden in 7 unit-rows (seat#5 f42 meets its lane by 1.7 px)
+p3-seat-long-coarse | wi8 | chromium | 390-coarse-light | load 11.63/11.34 | f11-f47 269ms | L 106px first 0.1% max 5.4% last 0.03px; R 106px first 0.1% max 5.4% last 0.03px | op60 0.22 | out 0px | first row: summary leaving 0.00 px | FAIL: a seat that meets its lane is hidden in 7 unit-rows (seat#5 f42 meets its lane by 1.4 px)
+-- judge12 webkit
+p11-seat-long-key | chromium | 390-coarse-light | curve 0.01 | held 0 | whole {"row":444,"fits":false,"whole":5,"of":10,"partial":[],"absent":5,"ext":374,"over":205,"room":374,"offset":256,"focused":true,"leftover":[51,51]} | touch true | pass
+p3-seat-long-coarse | chromium | 390-coarse-light | curve 0 | held 0 | whole {"row":397,"fits":false,"whole":5,"of":10,"partial":[],"absent":5,"ext":374,"over":155,"room":374,"offset":50,"focused":false,"leftover":[51,51]} | touch true | openSeat 0 | pass
+== done 2026-12-16 18:42:03

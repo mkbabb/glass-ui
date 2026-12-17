@@ -1,0 +1,345 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "tests-visual/release-11-0-2.config.ts",
+      "release-11-0-2.spec.ts:1400",
+      "--project=webkit",
+      "--project=webkit-touch",
+      "--workers=1",
+      "--retries=0",
+      "--reporter=list,json",
+      "--output=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-0-2.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-5.spec.ts",
+          "slider-forced-colors.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-touch",
+        "name": "webkit-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-0-2.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-5.spec.ts",
+          "slider-forced-colors.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-2311",
+        "name": "webkit-2311",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-0-2.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5199",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/",
+      "url": "http://127.0.0.1:5594",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-0-2.spec.ts",
+      "file": "release-11-0-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "radius · every dock seat's corner is half its block size, at 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "radius",
+                  "description": "{\"ground\":[227,218,208],\"cells\":{\"trigger\":{\"state\":\"hover\",\"geo\":{\"x\":504.890625,\"y\":728,\"w\":69.9375,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":50,\"areas\":[91.41999999999959,50.960000000000285,91.29999999999974,50.76000000000027],\"measured\":71.10999999999997,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"tab\":{\"state\":\"hover\",\"geo\":{\"x\":660.78125,\"y\":728,\"w\":67.703125,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":50,\"areas\":[91.35999999999957,55.78000000000027,91.23999999999971,55.56000000000026],\"measured\":73.48499999999996,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label\":{\"state\":\"hover\",\"geo\":{\"x\":799.109375,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":50,\"areas\":[74.63999999999977,74.67999999999977,74.4999999999999,74.4999999999999],\"measured\":74.57999999999983,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":582.828125,\"y\":728,\"w\":69.953125,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":73,\"areas\":[96.30136986301383,53.41095890410956,96.13698630136997,53.178082191780796],\"measured\":74.75684931506854,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":736.484375,\"y\":728,\"w\":54.625,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":73,\"areas\":[87.23287671232889,64.20547945205477,87.04109589041104,64.06849315068493],\"measured\":75.63698630136992,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":847.109375,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":73,\"areas\":[78.5753424657535,78.5753424657535,78.42465753424663,78.41095890410965],\"measured\":78.49657534246582,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":895.109375,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":73,\"areas\":[78.63013698630144,78.53424657534252,78.41095890410966,78.36986301369869],\"measured\":78.48630136986307,\"expected\":85.84073464102069,\"flat\":85.84073464102069}}}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8722,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T01:03:58.508Z",
+                  "annotations": [
+                    {
+                      "type": "radius",
+                      "description": "{\"ground\":[227,218,208],\"cells\":{\"trigger\":{\"state\":\"hover\",\"geo\":{\"x\":504.890625,\"y\":728,\"w\":69.9375,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":50,\"areas\":[91.41999999999959,50.960000000000285,91.29999999999974,50.76000000000027],\"measured\":71.10999999999997,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"tab\":{\"state\":\"hover\",\"geo\":{\"x\":660.78125,\"y\":728,\"w\":67.703125,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":50,\"areas\":[91.35999999999957,55.78000000000027,91.23999999999971,55.56000000000026],\"measured\":73.48499999999996,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label\":{\"state\":\"hover\",\"geo\":{\"x\":799.109375,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":50,\"areas\":[74.63999999999977,74.67999999999977,74.4999999999999,74.4999999999999],\"measured\":74.57999999999983,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":582.828125,\"y\":728,\"w\":69.953125,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":73,\"areas\":[96.30136986301383,53.41095890410956,96.13698630136997,53.178082191780796],\"measured\":74.75684931506854,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":736.484375,\"y\":728,\"w\":54.625,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":73,\"areas\":[87.23287671232889,64.20547945205477,87.04109589041104,64.06849315068493],\"measured\":75.63698630136992,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":847.109375,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":73,\"areas\":[78.5753424657535,78.5753424657535,78.42465753424663,78.41095890410965],\"measured\":78.49657534246582,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":895.109375,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":73,\"areas\":[78.63013698630144,78.53424657534252,78.41095890410966,78.36986301369869],\"measured\":78.48630136986307,\"expected\":85.84073464102069,\"flat\":85.84073464102069}}}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-9bf7ca6c979d45267740",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1400,
+          "column": 5
+        },
+        {
+          "title": "radius · every dock seat's corner is half its block size, at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "radius",
+                  "description": "{\"ground\":[227,218,208],\"cells\":{\"trigger\":{\"state\":\"hover\",\"geo\":{\"x\":8,\"y\":728,\"w\":63.21875,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":50,\"areas\":[74.45999999999978,74.75999999999978,74.29999999999993,74.53999999999989],\"measured\":74.51499999999984,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"tab\":{\"state\":\"hover\",\"geo\":{\"x\":150.4375,\"y\":728,\"w\":61.3125,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":50,\"areas\":[83.47999999999962,61.56000000000027,83.33999999999973,61.26000000000027],\"measured\":72.40999999999998,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label\":{\"state\":\"hover\",\"geo\":{\"x\":277.890625,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":50,\"areas\":[91.69999999999958,61.42000000000028,91.49999999999972,61.32000000000027],\"measured\":76.48499999999996,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":79.21875,\"y\":728,\"w\":63.21875,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":73,\"areas\":[78.79452054794527,71.16438356164387,78.63013698630142,71.041095890411],\"measured\":74.90753424657538,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":219.75,\"y\":728,\"w\":50.140625,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":73,\"areas\":[96.04109589041106,64.20547945205476,96.00000000000011,64.08219178082192],\"measured\":80.08219178082196,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":325.890625,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":73,\"areas\":[96.34246575342479,64.57534246575342,96.24657534246586,64.34246575342466],\"measured\":80.37671232876718,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":341.890625,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":73,\"areas\":[96.4383561643837,64.56164383561644,96.27397260273986,64.43835616438358],\"measured\":80.4280821917809,\"expected\":85.84073464102069,\"flat\":85.84073464102069}}}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8606,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T01:04:07.353Z",
+                  "annotations": [
+                    {
+                      "type": "radius",
+                      "description": "{\"ground\":[227,218,208],\"cells\":{\"trigger\":{\"state\":\"hover\",\"geo\":{\"x\":8,\"y\":728,\"w\":63.21875,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":50,\"areas\":[74.45999999999978,74.75999999999978,74.29999999999993,74.53999999999989],\"measured\":74.51499999999984,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"tab\":{\"state\":\"hover\",\"geo\":{\"x\":150.4375,\"y\":728,\"w\":61.3125,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":50,\"areas\":[83.47999999999962,61.56000000000027,83.33999999999973,61.26000000000027],\"measured\":72.40999999999998,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label\":{\"state\":\"hover\",\"geo\":{\"x\":277.890625,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":50,\"areas\":[91.69999999999958,61.42000000000028,91.49999999999972,61.32000000000027],\"measured\":76.48499999999996,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":79.21875,\"y\":728,\"w\":63.21875,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":73,\"areas\":[78.79452054794527,71.16438356164387,78.63013698630142,71.041095890411],\"measured\":74.90753424657538,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":219.75,\"y\":728,\"w\":50.140625,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":73,\"areas\":[96.04109589041106,64.20547945205476,96.00000000000011,64.08219178082192],\"measured\":80.08219178082196,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":325.890625,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":73,\"areas\":[96.34246575342479,64.57534246575342,96.24657534246586,64.34246575342466],\"measured\":80.37671232876718,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":341.890625,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":73,\"areas\":[96.4383561643837,64.56164383561644,96.27397260273986,64.43835616438358],\"measured\":80.4280821917809,\"expected\":85.84073464102069,\"flat\":85.84073464102069}}}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-a168624c090d756b4b1e",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1400,
+          "column": 5
+        },
+        {
+          "title": "radius · every dock seat's corner is half its block size, at 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "radius",
+                  "description": "{\"ground\":[227,218,208],\"cells\":{\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":576.828125,\"y\":724,\"w\":69.953125,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":75,\"areas\":[119.94666666666743,72.66666666666735,120.46666666666752,73.10666666666742],\"measured\":96.54666666666743,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":730.484375,\"y\":724,\"w\":54.625,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":73,\"areas\":[104.49315068493162,78.97260273972609,104.61643835616451,79.04109589041101],\"measured\":91.78082191780831,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":845.109375,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":73,\"areas\":[95.02739726027409,94.87671232876723,95.08219178082204,95.00000000000013],\"measured\":94.99657534246586,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":897.109375,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":73,\"areas\":[94.94520547945217,94.94520547945217,95.06849315068506,94.98630136986314],\"measured\":94.98630136986314,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"trigger\":{\"state\":\"open\",\"geo\":{\"x\":498.890625,\"y\":724,\"w\":69.9375,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":75,\"areas\":[119.97333333333407,72.69333333333401,120.49333333333419,73.13333333333408],\"measured\":96.57333333333408,\"expected\":103.86728891563503,\"flat\":103.86728891563503}}}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit-touch",
+              "projectName": "webkit-touch",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6522,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T01:04:16.212Z",
+                  "annotations": [
+                    {
+                      "type": "radius",
+                      "description": "{\"ground\":[227,218,208],\"cells\":{\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":576.828125,\"y\":724,\"w\":69.953125,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":75,\"areas\":[119.94666666666743,72.66666666666735,120.46666666666752,73.10666666666742],\"measured\":96.54666666666743,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":730.484375,\"y\":724,\"w\":54.625,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":73,\"areas\":[104.49315068493162,78.97260273972609,104.61643835616451,79.04109589041101],\"measured\":91.78082191780831,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":845.109375,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":73,\"areas\":[95.02739726027409,94.87671232876723,95.08219178082204,95.00000000000013],\"measured\":94.99657534246586,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":897.109375,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":73,\"areas\":[94.94520547945217,94.94520547945217,95.06849315068506,94.98630136986314],\"measured\":94.98630136986314,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"trigger\":{\"state\":\"open\",\"geo\":{\"x\":498.890625,\"y\":724,\"w\":69.9375,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":75,\"areas\":[119.97333333333407,72.69333333333401,120.49333333333419,73.13333333333408],\"measured\":96.57333333333408,\"expected\":103.86728891563503,\"flat\":103.86728891563503}}}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-c474095f02eac1b4ca64",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1400,
+          "column": 5
+        },
+        {
+          "title": "radius · every dock seat's corner is half its block size, at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "radius",
+                  "description": "{\"ground\":[227,218,208],\"cells\":{\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":79.21875,\"y\":724,\"w\":63.21875,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":73,\"areas\":[95.1917808219179,86.71232876712335,95.28767123287683,86.7671232876713],\"measured\":90.98972602739735,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":219.75,\"y\":724,\"w\":50.140625,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":73,\"areas\":[114.16438356164402,78.89041095890416,114.26027397260295,78.94520547945211],\"measured\":96.5650684931508,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":329.890625,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":73,\"areas\":[114.50684931506866,79.21917808219185,114.65753424657554,79.2602739726028],\"measured\":96.91095890410972,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":337.890625,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":73,\"areas\":[114.43835616438373,79.23287671232883,114.53424657534266,79.28767123287676],\"measured\":96.87328767123299,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"trigger\":{\"state\":\"open\",\"geo\":{\"x\":8,\"y\":724,\"w\":63.21875,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":73,\"areas\":[94.49315068493162,94.65753424657547,94.58904109589055,94.72602739726041],\"measured\":94.61643835616451,\"expected\":103.86728891563503,\"flat\":103.86728891563503}}}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit-touch",
+              "projectName": "webkit-touch",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6451,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T01:04:22.849Z",
+                  "annotations": [
+                    {
+                      "type": "radius",
+                      "description": "{\"ground\":[227,218,208],\"cells\":{\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":79.21875,\"y\":724,\"w\":63.21875,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":73,\"areas\":[95.1917808219179,86.71232876712335,95.28767123287683,86.7671232876713],\"measured\":90.98972602739735,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":219.75,\"y\":724,\"w\":50.140625,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":73,\"areas\":[114.16438356164402,78.89041095890416,114.26027397260295,78.94520547945211],\"measured\":96.5650684931508,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":329.890625,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":73,\"areas\":[114.50684931506866,79.21917808219185,114.65753424657554,79.2602739726028],\"measured\":96.91095890410972,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":337.890625,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":73,\"areas\":[114.43835616438373,79.23287671232883,114.53424657534266,79.28767123287676],\"measured\":96.87328767123299,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"trigger\":{\"state\":\"open\",\"geo\":{\"x\":8,\"y\":724,\"w\":63.21875,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":73,\"areas\":[94.49315068493162,94.65753424657547,94.58904109589055,94.72602739726041],\"measured\":94.61643835616451,\"expected\":103.86728891563503,\"flat\":103.86728891563503}}}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-cb1e41fe7576aad756bf",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1400,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T01:03:58.265Z",
+    "duration": 31085.934,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

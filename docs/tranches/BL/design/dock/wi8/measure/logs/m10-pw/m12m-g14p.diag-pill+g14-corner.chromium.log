@@ -1,0 +1,289 @@
+== m12m-g14p [diag-pill+g14-corner] chromium playwright.config.ts chromium-headless-new,coarse-touch release-10-1-5.spec.ts:217 release-10-1-5.spec.ts:318 release-11-0-1.spec.ts:105  2026-12-16 18:52:28 load { 9.39 11.68 10.98 }
+plant up on 5594 (0 min)
+applied diag-pill+g14-corner - diagnostic: the default shape back to pill (v11.3.0's), to read the published specs on the pill | G-14 corner: the pill's rest corner a fixed 16 px
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 12 tests using 1 worker
+
+  ✘   1 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 390: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (2.1s)
+  ✘   2 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 844: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (1.8s)
+  ✘   3 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:217:5 › g1 rest dock at 1280: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (1.8s)
+  ✘   4 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:318:1 › g2 collapsed: the plate is a circle, half its extent on both axes (1.3s)
+o2 open house tokens plate {"radii":["16px","16px","16px","16px"],"w":248,"h":56} root {"radii":["16px","16px","16px","16px"],"w":248,"h":56}
+  ✘   5 [chromium-headless-new] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, house tokens › o2 house tokens: open at rest, the plate and the box are round (562ms)
+o2 open radius-dock 1.875rem plate {"radii":["16px","16px","16px","16px"],"w":248,"h":56} root {"radii":["16px","16px","16px","16px"],"w":248,"h":56}
+  ✘   6 [chromium-headless-new] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open at rest, the plate and the box are round (553ms)
+  ✘   7 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 390: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (1.8s)
+  ✘   8 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 844: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (1.8s)
+  ✘   9 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › g1 rest dock at 1280: one corner = half its height, nothing to scroll, pointer off and on the trailing seat (1.8s)
+  ✘  10 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:318:1 › g2 collapsed: the plate is a circle, half its extent on both axes (1.3s)
+o2 open house tokens plate {"radii":["16px","16px","16px","16px"],"w":249,"h":60} root {"radii":["16px","16px","16px","16px"],"w":249,"h":60}
+  ✘  11 [coarse-touch] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, house tokens › o2 house tokens: open at rest, the plate and the box are round (577ms)
+o2 open radius-dock 1.875rem plate {"radii":["16px","16px","16px","16px"],"w":249,"h":60} root {"radii":["16px","16px","16px","16px"],"w":249,"h":60}
+  ✘  12 [coarse-touch] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open at rest, the plate and the box are round (578ms)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 390: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+
+    Error: 390 rest: corner 16px = half the block extent 30 ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":278.75,"h":60,"radii":["16px","16px","16px","16px"],"runs":[{"sw":271,"cw":271,"sh":52,"ch":52,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:233:9
+
+    Error Context: .pw-out/release-10-1-5-coarse-phon-a994e-ff-and-on-the-trailing-seat-chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 844: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+
+    Error: 844 rest: corner 16px = half the block extent 30 ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":282.515625,"h":60,"radii":["16px","16px","16px","16px"],"runs":[{"sw":275,"cw":275,"sh":52,"ch":52,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:233:9
+
+    Error Context: .pw-out/release-10-1-5-coarse-phon-2730d-ff-and-on-the-trailing-seat-chromium-headless-new/error-context.md
+
+  3) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:217:5 › g1 rest dock at 1280: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+
+    Error: 1280 rest: corner 16px = half the block extent 28 ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":275,"h":56,"radii":["16px","16px","16px","16px"],"runs":[{"sw":267,"cw":267,"sh":48,"ch":48,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    12
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:233:9
+
+    Error Context: .pw-out/release-10-1-5-g1-rest-doc-dccb9-ff-and-on-the-trailing-seat-chromium-headless-new/error-context.md
+
+  4) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:318:1 › g2 collapsed: the plate is a circle, half its extent on both axes 
+
+    Error: collapsed: corner 16px = half the block extent 28 ({"cls":"glass-dock horizontal shape-pill collapsed fit-content","w":56,"h":56,"radii":["16px","16px","16px","16px"],"runs":[{"sw":0,"cw":0,"sh":0,"ch":0,"active":false}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    12
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:327:5
+
+    Error Context: .pw-out/release-10-1-5-g2-collapse-09b64-alf-its-extent-on-both-axes-chromium-headless-new/error-context.md
+
+  5) [chromium-headless-new] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, house tokens › o2 house tokens: open at rest, the plate and the box are round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":248,"h":56}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      109 |             await shoot(page, page.locator(ROOT), `o2-open-${radius ? "rd" : "house"}-${info.project.name}`);
+      110 |             console.log(`o2 open ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)}`);
+    > 111 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      112 |             expect(root.radii).toEqual(plate.radii);
+      113 |         });
+      114 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:111:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-5effe-plate-and-the-box-are-round-chromium-headless-new/error-context.md
+
+  6) [chromium-headless-new] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open at rest, the plate and the box are round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":248,"h":56}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      109 |             await shoot(page, page.locator(ROOT), `o2-open-${radius ? "rd" : "house"}-${info.project.name}`);
+      110 |             console.log(`o2 open ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)}`);
+    > 111 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      112 |             expect(root.radii).toEqual(plate.radii);
+      113 |         });
+      114 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:111:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-ce341-plate-and-the-box-are-round-chromium-headless-new/error-context.md
+
+  7) [coarse-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 390: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+
+    Error: 390 rest: corner 16px = half the block extent 30 ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":278.75,"h":60,"radii":["16px","16px","16px","16px"],"runs":[{"sw":271,"cw":271,"sh":52,"ch":52,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:233:9
+
+    Error Context: .pw-out/release-10-1-5-coarse-phon-a994e-ff-and-on-the-trailing-seat-coarse-touch/error-context.md
+
+  8) [coarse-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 844: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+
+    Error: 844 rest: corner 16px = half the block extent 30 ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":282.515625,"h":60,"radii":["16px","16px","16px","16px"],"runs":[{"sw":275,"cw":275,"sh":52,"ch":52,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:233:9
+
+    Error Context: .pw-out/release-10-1-5-coarse-phon-2730d-ff-and-on-the-trailing-seat-coarse-touch/error-context.md
+
+  9) [coarse-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › g1 rest dock at 1280: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+
+    Error: 1280 rest: corner 16px = half the block extent 30 ({"cls":"glass-dock horizontal shape-pill expanded pinned fit-content always-expanded","w":287,"h":60,"radii":["16px","16px","16px","16px"],"runs":[{"sw":279,"cw":279,"sh":52,"ch":52,"active":true}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:233:9
+
+    Error Context: .pw-out/release-10-1-5-g1-rest-doc-dccb9-ff-and-on-the-trailing-seat-coarse-touch/error-context.md
+
+  10) [coarse-touch] › tests-visual/release-10-1-5.spec.ts:318:1 › g2 collapsed: the plate is a circle, half its extent on both axes 
+
+    Error: collapsed: corner 16px = half the block extent 30 ({"cls":"glass-dock horizontal shape-pill collapsed fit-content","w":60,"h":60,"radii":["16px","16px","16px","16px"],"runs":[{"sw":0,"cw":0,"sh":0,"ch":0,"active":false}]})
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    14
+
+      142 |             Math.abs(Number.parseFloat(r) - half),
+      143 |             `${cell}: corner ${r} = half the block extent ${half} (${JSON.stringify(read)})`,
+    > 144 |         ).toBeLessThanOrEqual(0.5);
+          |           ^
+      145 |     }
+      146 | }
+      147 |
+        at expectRestCorner (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:144:11)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-10-1-5.spec.ts:327:5
+
+    Error Context: .pw-out/release-10-1-5-g2-collapse-09b64-alf-its-extent-on-both-axes-coarse-touch/error-context.md
+
+  11) [coarse-touch] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, house tokens › o2 house tokens: open at rest, the plate and the box are round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":249,"h":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      109 |             await shoot(page, page.locator(ROOT), `o2-open-${radius ? "rd" : "house"}-${info.project.name}`);
+      110 |             console.log(`o2 open ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)}`);
+    > 111 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      112 |             expect(root.radii).toEqual(plate.radii);
+      113 |         });
+      114 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:111:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-5effe-plate-and-the-box-are-round-coarse-touch/error-context.md
+
+  12) [coarse-touch] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open at rest, the plate and the box are round 
+
+    Error: {"radii":["16px","16px","16px","16px"],"w":249,"h":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      109 |             await shoot(page, page.locator(ROOT), `o2-open-${radius ? "rd" : "house"}-${info.project.name}`);
+      110 |             console.log(`o2 open ${tag} plate ${JSON.stringify(plate)} root ${JSON.stringify(root)}`);
+    > 111 |             expect(round(plate), JSON.stringify(plate)).toBe(true);
+          |                                                         ^
+      112 |             expect(root.radii).toEqual(plate.radii);
+      113 |         });
+      114 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-1.spec.ts:111:57
+
+    Error Context: .pw-out/release-11-0-1-o2-the-dock-ce341-plate-and-the-box-are-round-coarse-touch/error-context.md
+
+  12 failed
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 390: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 844: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:217:5 › g1 rest dock at 1280: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:318:1 › g2 collapsed: the plate is a circle, half its extent on both axes 
+    [chromium-headless-new] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, house tokens › o2 house tokens: open at rest, the plate and the box are round 
+    [chromium-headless-new] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open at rest, the plate and the box are round 
+    [coarse-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 390: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+    [coarse-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › coarse phone › g1 rest dock at 844: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+    [coarse-touch] › tests-visual/release-10-1-5.spec.ts:217:5 › g1 rest dock at 1280: one corner = half its height, nothing to scroll, pointer off and on the trailing seat 
+    [coarse-touch] › tests-visual/release-10-1-5.spec.ts:318:1 › g2 collapsed: the plate is a circle, half its extent on both axes 
+    [coarse-touch] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, house tokens › o2 house tokens: open at rest, the plate and the box are round 
+    [coarse-touch] › tests-visual/release-11-0-1.spec.ts:105:9 › o2 the dock's end, radius-dock 1.875rem › o2 radius-dock 1.875rem: open at rest, the plate and the box are round 
+rc=1 2026-12-16 18:52:55 | m12m-g14p.diag-pill+g14-corner.chromium#1 start load 9 (guard aa0b612beb) counts
+reverted diag-pill+g14-corner
+tree clean: 715 src files equal 01bbb68e7

@@ -1,0 +1,12 @@
+== dwell-half [webkit] page demo 2026-12-16 23:31:02 (load { 18.68 11.54 8.40 })
+OK   dwell-half
+applied dwell-half - RU-221 plant (the dwell row): the fold before its wait ends, every wait halved
+build rc=0
+reverted dwell-half
+tree clean: 715 src files equal 01bbb68e7
+-- webkit 23:31:14 (load { 19.96 12.06 8.62 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"k":{"seat":"search","opened":true,"openAtLeave":true,"foldAfterLeaveMs":3011,"pass":false}}
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+== done 2026-12-16 23:37:02

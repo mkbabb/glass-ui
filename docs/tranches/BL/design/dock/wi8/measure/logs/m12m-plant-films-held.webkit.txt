@@ -1,0 +1,15 @@
+== films-held [webkit] page demo 2026-12-16 23:41:32 (load { 5.91 9.87 8.83 })
+OK   films-held
+applied films-held - RU-193 plant (hard cell 1, the second): the dock's box held at its open width until landing (10.1.2's)
+build rc=0
+reverted films-held
+tree clean: 715 src files equal 01bbb68e7
+-- webkit 23:41:38 (load { 5.76 9.78 8.80 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+films 1440 (&lift=expanded): open (hover) 129 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 123 | close (press outside) 129 frames, beside the dock 0 px, the seat 156 px off its rest width, lifted on 1 | open again 129 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 123 | close (Escape) 129 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 129 -> FAIL
+films 390 (&lift=expanded): open (hover) 130 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 123 | close (press outside) 129 frames, beside the dock 60 px (fig at 5 ms, 62 frames moved, 5 to 625 ms), the seat 156 px off its rest width, lifted on 0 | open again 129 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 123 | close (Escape) 129 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 129 -> FAIL
+films 1440: open (hover) 130 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 123 | close (press outside) 129 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 66 | open again 129 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 123 | close (Escape) 129 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 129 -> pass
+films 390: open (hover) 130 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 123 | close (press outside) 129 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 65 | open again 129 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 123 | close (Escape) 128 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 128 -> pass
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+== done 2026-12-16 23:42:13

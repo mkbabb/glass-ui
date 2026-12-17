@@ -1,0 +1,25 @@
+== g10-rm [chromium] page demo 2026-12-16 18:57:55 (load { 6.14 8.24 9.62 })
+OK   g10-rm
+applied g10-rm - G-10: reduced motion's seat removed (geometry glides on the spring; re-anchored on the three R-11 reads)
+build rc=0
+reverted g10-rm
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 18:58:01 (load { 5.89 8.15 9.58 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light-rm","rows":"p3-fold-pill-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":240,"firstChange":233.7,"lastChange":1413.3,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-swap-xf-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":316,"firstChange":62.2,"lastChange":1851,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-swap-layers-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":345,"firstChange":219.6,"lastChange":2086.1,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+-- judge8 chromium
+p3-fold-pill-rm | wi8 | chromium | 1440-fine-light-rm | load 5.98/5.98 | f30-f66 267ms | L 72px first 0.7% max 6.7% last 0.09px; R 72px first 0.7% max 6.7% last 0.1px | op60 0.13 | out 0px | first row: summary leaving 0.00 px | FAIL: geometry moves on 36 frames; full fade 28 values over 208 ms; summary fade 28 values over 208 ms; seat#0 fade 28 values over 208 ms; seat#1 fade 28 values over 208 ms; seat#2 fade 28 values over 208 ms (+1)
+p3-fold-pill-rm | wi8 | chromium | 1440-fine-light-rm | load 5.98/5.98 | f137-f173 271ms | L 72px first 0.6% max 7.2% last 0.03px; R 72px first 0.6% max 7.2% last 0.03px | op60 0.13 | out 0px | first row: full leaving 0.00 px | FAIL: geometry moves on 35 frames; full fade 30 values over 225 ms; summary fade 30 values over 225 ms; seat#0 fade 30 values over 225 ms; seat#1 fade 30 values over 225 ms; seat#2 fade 30 values over 225 ms (+1)
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 5.82/5.59 | f29-f65 271ms | L 99.5px first 1.4% max 7.3% last 0.05px; R 99.5px first 1.4% max 7.3% last 0.04px; T 26px first 1.4% max 7.3% last 0.05px; B 26px first 1.4% max 7.3% last 0.04px | op60 0.14 | out 0px | first row: summary leaving 0.00 px | FAIL: geometry moves on 35 frames; full fade 29 values over 218 ms; summary fade 29 values over 218 ms; face#0 fade 29 values over 218 ms
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 5.82/5.59 | f135-f170 259ms | L 6.1px first 1.5% max 6.7% last 0.01px; R 6.1px first 1.6% max 6.6% last 0.02px | op60 0.25 | out 0px | first row: full stays, 0.000 px off the plate's step | FAIL: geometry moves on 28 frames; face#0 fade 18 values over 217 ms
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 5.82/5.59 | f227-f275 366ms | L 3.8px first 0.1% max 0.4% last 0.02px; R 3.8px first 0.1% max 0.4% last 0.02px | op60 0.29 | out 0px | first row: full stays, 0.010 px off the plate's step | FAIL: key2: geometry on 13 rows; third: geometry on 26 rows; face#1 still fading 213 ms after third
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 5.98/5.82 | f8-f44 266ms | T 17.8px first 1.2% max 6.8% last 0.01px; B 17.8px first 1.2% max 6.8% last 0.02px | op60 0.28 | out 0px | first row: full stays, 0.010 px off the plate's step | FAIL: geometry moves on 33 frames; face#0 fade 18 values over 223 ms
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 5.98/5.82 | f102-f138 267ms | L 6.6px first 1.4% max 6.8% last 0.02px; R 6.6px first 1.5% max 6.9% last 0.01px; T 26.6px first 1.2% max 6.8% last 0.01px; B 26.6px first 1.2% max 6.8% last 0.02px | op60 0.28 | out 0px | first row: full stays, 0.020 px off the plate's step | FAIL: geometry moves on 35 frames; face#1 fade 17 values over 224 ms
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 5.98/5.82 | f193-f244 380ms | L 7.4px first 0.4% max 5.7% last 0.02px; R 7.4px first 0.4% max 5.7% last 0.01px; T 12.5px first 0.4% max 5.4% last 0.02px; B 12.5px first 0.4% max 5.4% last 0.01px | op60 0.29 | out 0px | first row: full stays, 0.010 px off the plate's step | FAIL: to3: geometry on 12 rows; third: geometry on 29 rows; face#0 still fading 200 ms after third
+-- judge8 webkit
+== done 2026-12-16 18:58:17

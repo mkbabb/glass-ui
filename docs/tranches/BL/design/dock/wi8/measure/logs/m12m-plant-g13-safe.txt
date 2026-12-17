@@ -1,0 +1,12 @@
+== g13-safe [chromium] page demo 2026-12-16 19:05:58 (load { 5.25 5.40 7.42 })
+OK   g13-safe
+applied g13-safe - G-13 (safe area): a viewport dock ignores the bottom inset
+build rc=0
+reverted g13-safe
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 19:06:03 (load { 5.15 5.38 7.40 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"safearea":{"viewport-0":{"override":true,"env":0,"fromViewportBottom":16,"fromHostBottom":-648,"fromViewportRight":16,"safeVar":"0px"},"viewport-34":{"override":true,"env":34,"fromViewportBottom":16,"fromHostBottom":-648,"fromViewportRight":16,"safeVar":"0px"},"parent-0":{"override":true,"env":0,"fromViewportBottom":516,"fromHostBottom":16,"fromViewportRight":31.61,"safeVar":""},"parent-34":{"override":true,"env":34,"fromViewportBottom":516,"fromHostBottom":16,"fromViewportRight":31.61,"safeVar":""}}}
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+== done 2026-12-16 19:06:14

@@ -1,0 +1,13 @@
+== ru195-contains [chromium] page wpage 2026-12-17 00:24:13 (load { 6.73 8.61 9.16 })
+OK   ru195-contains
+applied ru195-contains - RU-195 plant: pressIsInside by contains(target) again, in place of the composed path
+wbuild rc=0
+reverted ru195-contains
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 00:24:18 (load { 6.91 8.62 9.16 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+shadowpress st page: opened true; a press on page 3 -> open 800 ms later true, current 3 -> pass
+shadowpress st shadow root: opened true; a press on page 3 -> open 800 ms later false, current 1 -> FAIL
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+== done 2026-12-17 00:24:28

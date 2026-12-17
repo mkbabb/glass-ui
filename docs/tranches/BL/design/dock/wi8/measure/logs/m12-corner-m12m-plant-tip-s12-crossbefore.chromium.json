@@ -1,0 +1,167 @@
+{
+ "engine": "chromium",
+ "tag": "m12m-plant-tip-s12-crossbefore",
+ "bport": "5592",
+ "dport": "5592",
+ "cells": [
+  {
+   "name": "w-tallrow",
+   "want": "32 (a capsule of 64)",
+   "posture": "open",
+   "morphing": false,
+   "vertical": false,
+   "plate": [
+    344.94,
+    64
+   ],
+   "plateCross": 64,
+   "padBlock": 8,
+   "layerHeight": {
+    "raw": "max(calc(2.5rem * 1), 0px)",
+    "length": true,
+    "px": 40
+   },
+   "defaultRow": 40,
+   "row": {
+    "from": "token row (host's layer height)",
+    "block": 40
+   },
+   "cross": 56,
+   "corner": 28,
+   "cornerUsed": 28,
+   "class": "taller than one row",
+   "tip": {
+    "computed": "16px",
+    "used": 16,
+    "halfCross": 32
+   },
+   "outlineTip": {
+    "over": 0,
+    "at": null
+   },
+   "outlineSentence": {
+    "over": 0,
+    "at": null
+   },
+   "capsules": [],
+   "token": {
+    "shape": "rounded",
+    "name": "--radius-card",
+    "px": 16,
+    "want": 16,
+    "used": 16,
+    "ok": true
+   }
+  },
+  {
+   "name": "w-speedtest",
+   "want": "the default row, a px corner (not 0)",
+   "posture": "open",
+   "morphing": false,
+   "vertical": false,
+   "plate": [
+    324.3,
+    64.39
+   ],
+   "plateCross": 64.39,
+   "padBlock": 8,
+   "layerHeight": {
+    "raw": "auto",
+    "length": false,
+    "px": 0
+   },
+   "defaultRow": 40,
+   "row": {
+    "from": "capsule box",
+    "box": "span.wi8-st-pill[w-speedtest-pill]",
+    "block": 24
+   },
+   "cross": 40,
+   "corner": 20,
+   "cornerUsed": 20,
+   "class": "taller than one row",
+   "tip": {
+    "computed": "16px",
+    "used": 16,
+    "halfCross": 32.2
+   },
+   "outlineTip": {
+    "over": 0,
+    "at": null
+   },
+   "outlineSentence": {
+    "over": 0,
+    "at": null
+   },
+   "capsules": [
+    "span.wi8-st-pill[w-speedtest-pill] 24",
+    "span.wi8-st-pill[w-speedtest-pill] 24",
+    "span.wi8-st-pill[w-speedtest-pill] 24",
+    "span.wi8-st-pill[w-speedtest-pill] 24",
+    "i.wi8-st-bar 4",
+    "b. 4"
+   ],
+   "token": {
+    "shape": "rounded",
+    "name": "--radius-card",
+    "px": 16,
+    "want": 16,
+    "used": 16,
+    "ok": true
+   }
+  },
+  {
+   "name": "w-twoline",
+   "want": "the one-row corner (a face of two lines)",
+   "posture": "open",
+   "morphing": false,
+   "vertical": false,
+   "plate": [
+    275.97,
+    60.78
+   ],
+   "plateCross": 60.78,
+   "padBlock": 8,
+   "layerHeight": {
+    "raw": "max(calc(2.5rem * 1), 0px)",
+    "length": true,
+    "px": 40
+   },
+   "defaultRow": 40,
+   "row": {
+    "from": "capsule box",
+    "box": "button.dock-icon-button",
+    "block": 40
+   },
+   "cross": 56,
+   "corner": 28,
+   "cornerUsed": 28,
+   "class": "taller than one row",
+   "tip": {
+    "computed": "16px",
+    "used": 16,
+    "halfCross": 30.39
+   },
+   "outlineTip": {
+    "over": 0,
+    "at": null
+   },
+   "outlineSentence": {
+    "over": 0,
+    "at": null
+   },
+   "capsules": [
+    "button.dock-icon-button 40",
+    "button.dock-icon-button 40"
+   ],
+   "token": {
+    "shape": "rounded",
+    "name": "--radius-card",
+    "px": 16,
+    "want": 16,
+    "used": 16,
+    "ok": true
+   }
+  }
+ ]
+}

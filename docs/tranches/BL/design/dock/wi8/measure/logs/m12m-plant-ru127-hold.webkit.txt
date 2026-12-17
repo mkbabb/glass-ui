@@ -1,0 +1,12 @@
+== ru127-hold [webkit] page demo 2026-12-16 21:31:20 (load { 2.91 4.77 4.39 })
+OK   ru127-hold
+applied ru127-hold - RU-127 plant (S5's crossing taken back): R-2's rest holds the imperative pair (expand() and collapse() pin under restsOpen)
+build rc=0
+reverted ru127-hold
+tree clean: 715 src files equal 01bbb68e7
+-- webkit 21:33:50 (load { 3.25 4.78 4.40 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+rail w-arail (hover: none true): rest open 68.0x280.0 | collapse() open 68.0x280.0 | expand() open 68.0x280.0 | 6.5 s later open 68.0x280.0; want open, folded, open, open -> FAIL
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+== done 2026-12-16 21:34:06

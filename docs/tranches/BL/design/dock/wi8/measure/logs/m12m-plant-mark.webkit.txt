@@ -1,0 +1,16 @@
+== mark [webkit] page demo 2026-12-16 21:26:13 (load { 5.80 6.08 4.74 })
+OK   mark
+applied mark - RU-66: the run mark's move removed (the plate jumps)
+build rc=0
+reverted mark
+tree clean: 715 src files equal 01bbb68e7
+-- webkit 21:26:19 (load { 5.42 5.99 4.71 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"engine":"webkit","before":{"x":618.5,"w":40,"bg":"oklab(0 0 0 / 0.1)"},"firstPress":{"to":"w-std-library","markBefore":true,"after":[714.5,40],"seat":[714.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":59,"first":618.5,"last":714.5,"travel":96,"between":0,"largestStep":96,"stepShare":1,"onSeat":true,"glides":false},"secondPress":{"to":"w-std-marks","markBefore":true,"after":[762.5,40],"seat":[762.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":112,"first":714.5,"last":762.5,"travel":48,"between":0,"largestStep":48,"stepShare":1,"onSeat":true,"glides":false}}
+mark demo rail -> Substrates: travel 48 px over 52 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 9.11 px (19.0 %), leg 88 ms -> FAIL | hard cell 4: last step 48 against the median 0, 0 back step(s) -> FAIL
+mark demo rail -> Forms: travel 96 px over 56 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 26.28 px (27.4 %), leg 61 ms -> FAIL | hard cell 4: last step 96 against the median 0, 0 back step(s) -> FAIL
+mark w-std -> w-std-library: travel 96 px over 59 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 96 px (100.0 %), leg 15 ms -> FAIL | hard cell 4: last step 96 against the median 0, 0 back step(s) -> FAIL
+mark w-std -> w-std-marks: travel 48 px over 58 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 48 px (100.0 %), leg 15 ms -> FAIL | hard cell 4: last step 48 against the median 0, 0 back step(s) -> FAIL
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+== done 2026-12-16 21:26:41

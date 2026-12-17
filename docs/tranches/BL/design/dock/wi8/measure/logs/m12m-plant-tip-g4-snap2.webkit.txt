@@ -1,0 +1,17 @@
+== tip-g4-snap2 [webkit] page demo 2026-12-16 21:45:50 (load { 4.02 4.75 4.46 })
+-- webkit 21:45:50 (load { 4.02 4.75 4.46 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"390-coarse-light","rows":"p3-seat-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":189,"firstChange":85,"lastChange":2637,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":189,"firstChange":72,"lastChange":2637,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+p3-seat-coarse webkit 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]}]
+p3-seat-long-coarse webkit 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":10,"largestPx":256,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":10,"largestPx":256,"plateMovePx":0,"viol":[]}]
+p3-seat-coarse | webkit | 390-coarse-light | curve 0 | held 0 | whole {"row":188,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":343,"over":0,"room":374,"offset":0,"focused":false} | touch true | openSeat 0 | pass
+p3-seat-long-coarse | webkit | 390-coarse-light | curve 0 | held 0 | whole {"row":188,"fits":false,"whole":5,"of":10,"partial":[],"absent":5,"ext":374,"over":155,"room":374,"offset":50,"focused":false,"leftover":[51,51]} | touch true | openSeat 0 | pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-seat-coarse.wi8.webkit.390-coarse-light.rows.json             webkit   rows  189  interval median 17 p90 19 max 20 ms  load 4.34,4.34  VOID (over 12 ms)
+p3-seat-long-coarse.wi8.webkit.390-coarse-light.rows.json        webkit   rows  189  interval median 17 p90 19 max 23 ms  load 4.34,4.31  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-16 21:46:07

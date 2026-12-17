@@ -1,0 +1,26 @@
+== ru273-squaremark [webkit] page demo 2026-12-16 19:24:08 (load { 3.75 4.33 5.84 })
+OK   ru273-squaremark
+-- webkit 19:24:08 (load { 3.75 4.33 5.84 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"390-coarse-light","rows":"p3-fold-flow-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":162,"firstChange":63,"lastChange":1223,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-fold-layers-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":162,"firstChange":68,"lastChange":1236,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-swap-color-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":142,"firstChange":74,"lastChange":1049,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-fold-seat-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":164,"firstChange":76,"lastChange":1260,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+p3-fold-flow-coarse | chromium | 390-coarse-light | curve 0.02 | held 0 | touch true | pass
+p3-fold-flow-coarse | webkit | 390-coarse-light | curve 0.03 | held 0 | touch true | pass
+p3-fold-layers-coarse | chromium | 390-coarse-light | curve 0.02 | held 0 | touch true | pass
+p3-fold-layers-coarse | webkit | 390-coarse-light | curve 0.02 | held 0 | touch true | pass
+p3-fold-seat-coarse | chromium | 390-coarse-light | curve 0.01 | held 0 | whole {"row":109,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":343,"over":0,"room":374,"offset":0,"focused":false} | touch true | pass
+p3-fold-seat-coarse | webkit | 390-coarse-light | curve 0.02 | held 0 | whole {"row":84,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":343,"over":0,"room":374,"offset":0,"focused":false} | touch true | pass
+p3-swap-color-coarse | chromium | 390-coarse-light | curve 0 | held 0 | touch true | pass
+p3-swap-color-coarse | webkit | 390-coarse-light | curve 0 | held 0 | touch true | pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-flow-coarse.wi8.webkit.390-coarse-light.rows.json        webkit   rows  162  interval median 10 p90 12 max 16 ms  load 3.75,3.75  counts
+p3-fold-layers-coarse.wi8.webkit.390-coarse-light.rows.json      webkit   rows  162  interval median 10 p90 12 max 18 ms  load 3.77,3.77  counts
+p3-fold-seat-coarse.wi8.webkit.390-coarse-light.rows.json        webkit   rows  164  interval median 10 p90 12 max 20 ms  load 3.71,3.71  counts
+p3-swap-color-coarse.wi8.webkit.390-coarse-light.rows.json       webkit   rows  142  interval median 10 p90 12 max 22 ms  load 3.77,3.71  counts
+clock10: 4 cells, 0 void
+== done 2026-12-16 19:24:27

@@ -1,0 +1,35 @@
+== m12m-g14p [o268] chromium playwright.config.ts chromium-headless-new,coarse-touch release-11-0-2.spec.ts:741  2026-12-16 18:49:32 load { 11.18 11.60 10.71 }
+plant up on 5594 (58 min)
+applied o268 - RU-168 plant: O-268's writer back (rectOf in page coordinates inside a fixed layer)
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 2 tests using 1 worker
+
+  ✘  1 [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:741:1 › fold · an idle fold lays out once per morph frame on a scrolling page (8.2s)
+  -  2 [coarse-touch] › tests-visual/release-11-0-2.spec.ts:741:1 › fold · an idle fold lays out once per morph frame on a scrolling page
+
+
+  1) [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:741:1 › fold · an idle fold lays out once per morph frame on a scrolling page 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 49
+    Received:    249
+
+      778 |     expect(r.morphFrames).toBeGreaterThan(10);
+      779 |     // One layout per morph frame, and a few for the fold's arm and settle.
+    > 780 |     expect(count).toBeLessThanOrEqual(r.morphFrames + 12);
+          |                   ^
+      781 | });
+      782 |
+      783 | // A click Popover with `keep-dock-open`, rendered in the dock's own slot content: opened
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/tests-visual/release-11-0-2.spec.ts:780:19
+
+    Error Context: .pw-out/release-11-0-2-fold-·-an-i-ccd3a-h-frame-on-a-scrolling-page-chromium-headless-new/error-context.md
+
+  1 failed
+    [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:741:1 › fold · an idle fold lays out once per morph frame on a scrolling page 
+  1 skipped
+rc=1 2026-12-16 18:49:48 | m12m-g14p.o268.chromium#1 start load 11 (guard ac66d7e4e7) counts
+reverted o268
+tree clean: 715 src files equal 01bbb68e7

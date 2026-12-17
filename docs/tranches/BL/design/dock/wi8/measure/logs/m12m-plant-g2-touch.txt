@@ -1,0 +1,14 @@
+== g2-touch [chromium] page demo 2026-12-17 00:13:00 (load { 10.56 9.79 9.28 })
+OK   g2-touch
+applied g2-touch - G-2 (no folded face under touch): the rule removed (re-anchored on restsOpen)
+build rc=0
+reverted g2-touch
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 00:13:06 (load { 11.80 10.06 9.38 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"390-coarse-light","rows":"p3-fold-transport-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":424,"firstChange":76.6,"lastChange":3118.8,"screencast":null,"consoleErrors":0
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+p3-fold-transport-coarse | chromium | 390-coarse-light | curve 0 | held 0 | touch true | restsOpen false | FAIL: keyframes's transport is folded under touch (glass-dock horizontal shape-rounded collapsed)
+== done 2026-12-17 00:13:16

@@ -1,0 +1,17 @@
+== tip-g6-overflow [webkit] page demo 2026-12-16 20:12:42 (load { 2.88 3.53 3.46 })
+-- webkit 20:12:42 (load { 2.88 3.53 3.46 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p4-hover-key.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":199,"firstChange":76,"lastChange":3009,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p9-press-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":363,"firstChange":221,"lastChange":6032,"screencast":null,"consoleErrors":1}
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+pass p4-hover-key.wi8.chromium.1440-fine-light.rows.json: rows 291, largest box change 0.00 px (-), folded rows 0
+pass p4-hover-key.wi8.webkit.1440-fine-light.rows.json: rows 146, largest box change 0.00 px (-), folded rows 0
+pass p9-press-fine.wi8.chromium.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 542 to the lift; largest box change 0.01 px (seat#1 row 301 (press-search)); folded rows 0; per press read 0.00, search 0.01, library 0.01, marks 0.01, settings 0.01, home 0.00
+pass p9-press-fine.wi8.webkit.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 271 to the lift; largest box change 0.01 px (seat#4 row 297 (press-settings)); folded rows 0; per press read 0.00, search 0.01, library 0.01, marks 0.01, settings 0.01, home 0.00
+-- the WebKit row clock (RU-196: printed, judged by class)
+p4-hover-key.wi8.webkit.1440-fine-light.rows.json                webkit   rows  199  interval median 17 p90 17 max 21 ms  load 2.73,2.59  VOID (over 12 ms)
+p9-press-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  363  interval median 17 p90 18 max 20 ms  load 2.59,2.54  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-16 20:13:00

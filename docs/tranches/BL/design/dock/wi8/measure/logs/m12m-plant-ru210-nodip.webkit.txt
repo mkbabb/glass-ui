@@ -1,0 +1,22 @@
+== ru210-nodip [webkit] page demo 2026-12-17 00:00:47 (load { 11.86 10.03 9.42 })
+OK   ru210-nodip
+applied ru210-nodip - RU-210 plant: the reduced-motion dip off (seats a seat-set change moves are seated at once) [re-anchored on 01bbb68e7: S3's dip condition]
+build rc=0
+reverted ru210-nodip
+tree clean: 715 src files equal 01bbb68e7
+-- webkit 00:00:53 (load { 11.07 9.90 9.38 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light-rm","rows":"p3-seatset-rm.wi8.webkit.1440-fine-light-rm.rows.json","strips":[],"frames":242,"firstChange":222,"lastChange":2053,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":341,"firstChange":217,"lastChange":3072,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+p3-seatset-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [943 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-rm.wi8.webkit.1440-fine-light-rm | ink overlap 14.00 RED (seat#0 fill over seat#1 glyph, row 187) [905 glyph readings]
+p3-seatset-fine | webkit | 1440-fine-light | curve 0.02 | held 0 | overlap 3.08 | ghost {"rows":32,"hidden":0} | join {"step":0.31,"cuts":0,"fades":"in 184ms out 90ms"} | whole {"row":340,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 3.08 px (seat#3 over seat#4 row 193)
+p3-seatset-rm | webkit | 1440-fine-light-rm | curve 0.01 | held 0 | overlap 16 | ghost {"rows":39,"hidden":0} | join {"step":0.21,"cuts":0,"fades":"in 100ms out 102ms"} | whole {"row":241,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 16.00 px (seat#3 over seat#4 row 132)
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  341  interval median 10 p90 12 max 19 ms  load 10.27,9.92  counts
+p3-seatset-rm.wi8.webkit.1440-fine-light-rm.rows.json            webkit   rows  242  interval median 10 p90 12 max 19 ms  load 11.07,10.27  counts
+clock10: 2 cells, 0 void
+== done 2026-12-17 00:01:10

@@ -1,0 +1,24 @@
+== ru208-nofresh [chromium] page demo 2026-12-17 00:25:08 (load { 6.34 8.15 8.95 })
+OK   ru208-nofresh
+applied ru208-nofresh - RU-208 plant: S7's yield removed (the carrier's boundary without `fresh`)
+build rc=0
+reverted ru208-nofresh
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 00:25:14 (load { 6.07 8.06 8.91 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":562,"firstChange":221.7,"lastChange":4263.6,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-fold-outlet-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":218,"firstChange":234.9,"lastChange":1393.6,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+p3-fold-outlet-fine | wi8 | chromium | 1440-fine-light | load 6.68/6.68 | f28-f60 267ms | L 76px first 1.4% max 7.1% last 0.09px; R 76px first 1.4% max 7.1% last 0.1px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | pass
+p3-fold-outlet-fine | wi8 | chromium | 1440-fine-light | load 6.68/6.68 | f122-f154 267ms | L 76px first 1.4% max 7% last 0.09px; R 76px first 1.4% max 7% last 0.1px | op60 0.25 | out 0px | first row: full leaving 0.00 px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 6.07/6.31 | f26-f58 265ms | L 74px first 1.4% max 7% last 0.11px; R 74px first 1.4% max 7% last 0.11px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 6.07/6.31 | f124-f156 267ms | L 25px first 1.4% max 7.2% last 0.03px; R 25px first 1.4% max 7.3% last 0.03px | op60 0 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 6.07/6.31 | f207-f239 267ms | L 25px first 1.1% max 7% last 0.03px; R 25px first 1.1% max 7% last 0.03px | op60 0 | out 0px | first row: full stays, 0.010 px off the plate's step | FAIL: a region's clip is off its lane in 22 region-rows, up to 15.00 px (layers f207)
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 6.07/6.31 | f290-f322 265ms | L 74px first 1.4% max 7% last 0.09px; R 74px first 1.4% max 7% last 0.1px | op60 0.25 | out 0px | first row: full leaving 0.00 px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 6.07/6.31 | f397-f429 267ms | L 23px first 1.4% max 7.5% last 0.03px; R 23px first 1.4% max 7.5% last 0.03px | op60 0 | out 0px | first row: summary stays, 0.020 px off the plate's step | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 6.07/6.31 | f479-f511 267ms | L 23px first 1.4% max 7.6% last 0.03px; R 23px first 1.4% max 7.6% last 0.03px | op60 0 | out 0px | first row: summary stays, 0.010 px off the plate's step | FAIL: a region's clip is off its lane in 28 region-rows, up to 17.00 px (layers f479)
+p3-fold-outlet-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [369 glyph readings] | carriage held 0.00 GREEN over 2 windows
+p3-region-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1049 glyph readings] | carriage held 15.00 RED (seat#3 row 207) over 6 windows
+== done 2026-12-17 00:25:33

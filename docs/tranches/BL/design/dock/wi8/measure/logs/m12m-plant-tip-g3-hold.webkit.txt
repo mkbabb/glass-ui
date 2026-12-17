@@ -1,0 +1,27 @@
+== tip-g3-hold [webkit] page demo 2026-12-16 20:10:59 (load { 3.66 3.75 3.52 })
+-- webkit 20:10:59 (load { 3.66 3.75 3.52 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-rev-fold-25-ptr.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":121,"firstChange":219,"lastChange":1482,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-fold-50-ptr.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":134,"firstChange":213,"lastChange":1711,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-unfold-50-out.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":69,"firstChange":234,"lastChange":635,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+-- judge8 chromium
+p3-rev-fold-25-ptr | wi8 | chromium | 1440-fine-light | load 15.25/17.23 | f26-f58 267ms | L 72px first 1.4% max 6.9% last 0.08px; R 72px first 1.4% max 6.9% last 0.08px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | pass
+p3-rev-fold-25-ptr | wi8 | chromium | 1440-fine-light | load 15.25/17.23 | f124-f165 342ms | L 28.4px first 1.4% max 7.1% last 0.05px; R 28.4px first 1.4% max 7.1% last 0.04px | op60 0.24 | out 0px | first row: full stays, 1.020 px off the plate's step | FAIL: staying face full moves 0.00,0.00 px in the first row, 1.020 px off the plate's start edge (bound 0.05)
+p3-rev-fold-50-ptr | wi8 | chromium | 1440-fine-light | load 17.23/17.23 | f26-f58 267ms | L 72px first 1.4% max 7.3% last 0.09px; R 72px first 1.4% max 7.3% last 0.1px | op60 0.26 | out 0px | first row: summary leaving 0.00 px | pass
+p3-rev-fold-50-ptr | wi8 | chromium | 1440-fine-light | load 17.23/17.23 | f123-f167 367ms | L 44.4px first 1.3% max 6.9% last 0.08px; R 44.4px first 1.3% max 6.9% last 0.08px | op60 0.25 | out 0px | first row: full stays, 0.910 px off the plate's step | FAIL: staying face full moves 0.00,0.00 px in the first row, 0.910 px off the plate's start edge (bound 0.05)
+p3-rev-unfold-50-out | wi8 | chromium | 1440-fine-light | load 16.89/16.89 | f25-f70 375ms | L 44.3px first 1.3% max 7% last 0.02px; R 44.3px first 1.3% max 7% last 0.01px | op60 0.25 | out 0px | first row: summary stays, 0.910 px off the plate's step | FAIL: staying face summary moves 0.00,0.00 px in the first row, 0.910 px off the plate's start edge (bound 0.05)
+-- judge8 webkit
+p3-rev-fold-25-ptr | wi8 | webkit | 1440-fine-light | load 3.66/3.45 | f13-f30 280ms | L 72px first 3.6% max 14.1% last 0.02px; R 72px first 3.6% max 14.1% last 0.01px | op60 0.26 | out 0px | first row: summary leaving 0.00 px | pass
+p3-rev-fold-25-ptr | wi8 | webkit | 1440-fine-light | load 3.66/3.45 | f63-f84 350ms | L 28.1px first 4.6% max 13.1% last 0.06px; R 28.1px first 4.6% max 13.1% last 0.06px | op60 0.24 | out 0px | first row: full stays, 3.330 px off the plate's step | FAIL: staying face full moves 0.00,0.00 px in the first row, 3.330 px off the plate's start edge (bound 0.05)
+p3-rev-fold-50-ptr | wi8 | webkit | 1440-fine-light | load 3.45/3.45 | f13-f30 281ms | L 72px first 3.6% max 13.2% last 0.02px; R 72px first 3.6% max 13.2% last 0.01px | op60 0.24 | out 0px | first row: summary leaving 0.00 px | pass
+p3-rev-fold-50-ptr | wi8 | webkit | 1440-fine-light | load 3.45/3.45 | f63-f85 367ms | L 44.4px first 5.2% max 14% last 0.16px; R 44.4px first 5.2% max 14% last 0.15px | op60 0.25 | out 0px | first row: full stays, 3.720 px off the plate's step | FAIL: staying face full moves 0.00,0.00 px in the first row, 3.720 px off the plate's start edge (bound 0.05)
+p3-rev-unfold-50-out | wi8 | webkit | 1440-fine-light | load 4.22/4.22 | f14-f36 367ms | L 44.8px first 4.6% max 14% last 0.16px; R 44.8px first 4.6% max 14% last 0.15px | op60 0.25 | out 0px | first row: summary stays, 3.330 px off the plate's step | FAIL: staying face summary moves 0.00,0.00 px in the first row, 3.330 px off the plate's start edge (bound 0.05)
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-rev-fold-25-ptr.wi8.webkit.1440-fine-light.rows.json          webkit   rows  121  interval median 17 p90 18 max 20 ms  load 3.66,3.45  VOID (over 12 ms)
+p3-rev-fold-50-ptr.wi8.webkit.1440-fine-light.rows.json          webkit   rows  134  interval median 17 p90 17 max 19 ms  load 3.45,3.45  VOID (over 12 ms)
+p3-rev-unfold-50-out.wi8.webkit.1440-fine-light.rows.json        webkit   rows   69  interval median 17 p90 17 max 18 ms  load 4.22,4.22  VOID (over 12 ms)
+clock10: 3 cells, 3 void
+== done 2026-12-16 20:11:15

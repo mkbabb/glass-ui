@@ -1,0 +1,16 @@
+== tip-ru222-nohold [chromium] page wpage 2026-12-17 00:43:52 (load { 10.55 11.67 11.40 })
+-- chromium 00:43:52 (load { 10.55 11.67 11.40 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+pressglide st: the page's glide to page 12; page 6 read nearest the port's middle 60 ms in, page 7 under the pointer at the down, page 7 at the up; the pressed seat moved 0.45 px under the button (the first seat 0.36 px over 40 frames); current after the lift 7 -> held, chosen (gaps 7.8/15.7)
+   cause: the seat's box read at 2148.5 ms; under the pointer at the down {"t":2153.1,"seat":7,"seatLeft":194.86,"el":"a.dock-icon-button","pageLeft":146.86}, at the up {"t":2461.8,"seat":7,"seatLeft":194.41,"el":"a.dock-icon-button","pageLeft":194.41}
+   events: pointerdown/capture@2154.3 seat 7 a.dock-icon-button cur 12 | pointerdown/bubble@2154.8 seat 7 cur 12 | pointerup/capture@2462.8 seat 7 a.dock-icon-button cur 12 | pointerup/bubble@2464.8 seat 7 cur 12 | click/capture@2464.8 seat 7 a.dock-icon-button cur 12 | click/bubble@2470.2 seat 7 prevented cur 7
+pressglide st shadow: the page's glide to page 12; page 5 read nearest the port's middle 60 ms in, page 6 under the pointer at the down, page 6 at the up; the pressed seat moved 0.54 px under the button (the first seat 0.45 px over 39 frames); current after the lift 6 -> not held, chosen (gaps 8/12.1)
+   cause: the seat's box read at 2157.7 ms; under the pointer at the down {"t":2165.9,"seat":6,"seatLeft":156.95,"el":"a.dock-icon-button","pageLeft":108.95}, at the up {"t":2471.7,"seat":6,"seatLeft":156.41,"el":"a.dock-icon-button","pageLeft":156.41}
+   events: pointerdown/capture@2167.7 seat 6 a.dock-icon-button cur 12 | pointerdown/bubble@2168.2 seat 6 cur 12 | pointerup/capture@2473.2 seat 6 a.dock-icon-button cur 12 | pointerup/bubble@2475 seat 6 cur 12 | click/capture@2475 seat 6 a.dock-icon-button cur 12 | click/bubble@2479.2 seat 6 prevented cur 6
+press st: page 2 at 106.50 down, 106.41 held, 106.40 up (moves 0.10 px), current now 2 -> pass
+press st rm: page 2 at 106.50 down, 106.50 held, 107.27 up (moves 0.77 px), current now 2 -> FAIL
+press st shadow: page 2 at 106.50 down, 106.41 held, 106.40 up (moves 0.10 px), current now 2 -> pass
+press st shadow rm: page 2 at 106.50 down, 106.50 held, 106.50 up (moves 0.00 px), current now 2 -> pass
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+== done 2026-12-17 00:44:24

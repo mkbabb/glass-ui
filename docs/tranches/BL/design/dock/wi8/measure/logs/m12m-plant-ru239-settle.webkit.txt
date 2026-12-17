@@ -1,0 +1,15 @@
+== ru239-settle [webkit] page wpage 2026-12-16 23:58:58 (load { 7.08 8.79 8.97 })
+OK   ru239-settle
+applied ru239-settle - RU-239 plant: after a press that stopped a glide, the settle to the nearest seat (11.2.2's form) in place of the current seat's rest
+wbuild rc=0
+reverted ru239-settle
+tree clean: 715 src files equal 01bbb68e7
+-- webkit 23:59:02 (load { 7.07 8.76 8.95 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+pressmenu st: the page's glide to page 12, a menu seat (page 4) pressed 60 ms in and lifted (its menu closed while held, open (page 6) after the lift); while held the run moved 0.28 px over 30 frames; at rest the offset 190 against page 12's rest 428 (of 428; page 6 nearest the middle) -> off by 238 px (gaps 10/22)
+   events: pointerdown/cap seat 6 closed | pointerdown/bub seat 6 state closed expanded false | pointerup/cap seat 6 closed | pointerup/bub seat 6 state closed expanded false | click/cap seat 6 closed | click/bub seat 6 prevented state open expanded true
+pressmenu st shadow: the page's glide to page 12, a menu seat (page 4) pressed 60 ms in and lifted (its menu closed while held, closed after the lift); while held the run moved 0.18 px over 30 frames; at rest the offset 190 against page 12's rest 428 (of 428; page 6 nearest the middle) -> off by 238 px (gaps 10/18)
+   events: pointerdown/cap seat -  | pointerdown/bub seat - state  expanded  | pointerup/cap seat -  | pointerup/bub seat - state  expanded  | click/cap seat -  | click/bub seat - state  expanded 
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+== done 2026-12-16 23:59:21

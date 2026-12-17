@@ -1,0 +1,18 @@
+== g4-snap2 [chromium] page demo 2026-12-17 00:12:29 (load { 11.19 9.81 9.27 })
+OK   g4-snap2
+applied g4-snap2 - G-4 (the open seat changes in a scrolling run): the rest 9 px off its centre (re-anchored on centreFor)
+build rc=0
+reverted g4-snap2
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 00:12:35 (load { 11.26 9.84 9.28 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"390-coarse-light","rows":"p3-seat-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":373,"firstChange":83.4,"lastChange":2599.3,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":374,"firstChange":73.2,"lastChange":2614.5,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+p3-seat-coarse chromium 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]}]
+p3-seat-long-coarse chromium 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":10,"largestPx":256,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":10,"largestPx":256,"plateMovePx":0,"viol":["seat#0 last 9.03 px","seat#1 last 9.03 px","seat#2 last 9.03 px","seat#3 last 9.03 px","seat#4 last 9.03 px","seat#5 last 9.03 px"]}]
+p3-seat-coarse | chromium | 390-coarse-light | curve 0 | held 0 | whole {"row":372,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":343,"over":0,"room":374,"offset":0,"focused":false} | touch true | openSeat 0 | pass
+p3-seat-long-coarse | chromium | 390-coarse-light | curve 0 | held 0 | whole {"row":373,"fits":false,"whole":5,"of":10,"partial":[],"absent":5,"ext":374,"over":155,"room":374,"offset":50,"focused":false,"leftover":[51,51]} | touch true | openSeat 0 | pass
+== done 2026-12-17 00:12:52

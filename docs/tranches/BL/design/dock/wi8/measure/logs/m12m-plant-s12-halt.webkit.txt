@@ -1,0 +1,24 @@
+== s12-halt [webkit] page demo 2026-12-16 19:55:41 (load { 3.50 3.57 3.59 })
+OK   s12-halt
+-- webkit 19:55:41 (load { 3.50 3.57 3.59 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":190,"firstChange":66,"lastChange":2635,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p11-seat-long-key.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":199,"firstChange":71,"lastChange":2901,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+-- judge12 chromium
+p11-seat-long-key | wi8 | chromium | 390-coarse-light | load 11.67/12.34 | f9-f41 270ms | L 106px first 3.6% max 8.3% last 0.02px; R 106px first 3.6% max 8.3% last 0.01px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | FAIL: a seat that meets its lane is hidden in 8 unit-rows (seat#5 f35 meets its lane by 1.1 px)
+p3-seat-long-coarse | wi8 | chromium | 390-coarse-light | load 11.21/11.67 | f7-f39 265ms | L 106px first 0.4% max 6.1% last 0.2px; R 106px first 0.4% max 6.1% last 0.21px | op60 0.23 | out 0px | first row: summary leaving 0.00 px | FAIL: a seat that meets its lane is hidden in 6 unit-rows (seat#5 f35 meets its lane by 1.1 px)
+-- judge12 webkit
+p11-seat-long-key | wi8 | webkit | 390-coarse-light | load 3.35/3.35 | f4-f21 281ms | L 106px first 2.4% max 9.3% last 0.02px; R 106px first 2.5% max 9.3% last 0.01px | op60 0.24 | out 0px | first row: summary leaving 0.00 px | FAIL: a seat that meets its lane is hidden in 5 unit-rows (seat#5 f18 meets its lane by 1.3 px)
+p3-seat-long-coarse | wi8 | webkit | 390-coarse-light | load 3.38/3.38 | f4-f20 266ms | L 106px first 3.1% max 9.4% last 0.34px; R 106px first 3.1% max 9.4% last 0.35px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | FAIL: a seat that meets its lane is hidden in 4 unit-rows (seat#5 f18 meets its lane by 1.6 px)
+p11-seat-long-key | chromium | 390-coarse-light | curve 0 | held 0 | whole {"row":388,"fits":false,"whole":5,"of":10,"partial":[],"absent":5,"ext":374,"over":205,"room":374,"offset":256,"focused":true,"leftover":[51,51]} | touch true | pass
+p11-seat-long-key | webkit | 390-coarse-light | curve 0 | held 0 | whole {"row":198,"fits":false,"whole":5,"of":10,"partial":[],"absent":5,"ext":374,"over":205,"room":374,"offset":256,"focused":true,"leftover":[51,51]} | touch true | pass
+p3-seat-long-coarse | chromium | 390-coarse-light | curve 0.01 | held 0 | whole {"row":373,"fits":false,"whole":5,"of":10,"partial":[],"absent":5,"ext":374,"over":155,"room":374,"offset":50,"focused":false,"leftover":[51,51]} | touch true | openSeat 0 | pass
+p3-seat-long-coarse | webkit | 390-coarse-light | curve 0 | held 0 | whole {"row":189,"fits":false,"whole":5,"of":10,"partial":[],"absent":5,"ext":374,"over":155,"room":374,"offset":50,"focused":false,"leftover":[51,51]} | touch true | openSeat 0 | pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p11-seat-long-key.wi8.webkit.390-coarse-light.rows.json          webkit   rows  199  interval median 17 p90 18 max 22 ms  load 3.35,3.35  VOID (over 12 ms)
+p3-seat-long-coarse.wi8.webkit.390-coarse-light.rows.json        webkit   rows  190  interval median 17 p90 18 max 21 ms  load 3.38,3.38  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-16 19:55:57

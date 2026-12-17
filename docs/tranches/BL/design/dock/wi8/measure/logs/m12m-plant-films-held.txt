@@ -1,0 +1,15 @@
+== films-held [chromium] page demo 2026-12-17 00:27:08 (load { 9.61 8.98 9.18 })
+OK   films-held
+applied films-held - RU-193 plant (hard cell 1, the second): the dock's box held at its open width until landing (10.1.2's)
+build rc=0
+reverted films-held
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 00:27:15 (load { 9.56 8.98 9.18 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+films 1440 (&lift=expanded): open (hover) 157 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 149 | close (press outside) 156 frames, beside the dock 0 px, the seat 156 px off its rest width, lifted on 0 | open again 157 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 150 | close (Escape) 158 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 158 -> FAIL
+films 390 (&lift=expanded): open (hover) 157 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 149 | close (press outside) 158 frames, beside the dock 60 px (fig at 6 ms, 75 frames moved, 6 to 623 ms), the seat 156 px off its rest width, lifted on 1 | open again 157 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 150 | close (Escape) 157 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 157 -> FAIL
+films 1440: open (hover) 158 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 150 | close (press outside) 158 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 79 | open again 157 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 150 | close (Escape) 158 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 158 -> pass
+films 390: open (hover) 157 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 148 | close (press outside) 158 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 78 | open again 158 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 150 | close (Escape) 158 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 158 -> pass
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+== done 2026-12-17 00:27:50

@@ -1,0 +1,31 @@
+== s12-crossbefore [webkit] page demo 2026-12-16 19:58:05 (load { 3.67 3.48 3.54 })
+OK   s12-crossbefore
+-- webkit 19:58:05 (load { 3.67 3.48 3.54 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":125,"firstChange":235,"lastChange":1647,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p9-tallrow-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":112,"firstChange":236,"lastChange":1445,"screencast":null,"consoleErrors":0}
+w-tallrow [open] plate 344.94x64 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 16px used 16, half its cross 32 | outline at the tip's 0, at the sentence's 0 | want 32 (a capsule of 64) | token rounded --radius-card 16 want 16 used 16 ok
+w-speedtest [open] plate 324.3x64.39 | row 24 from capsule box span.wi8-st-pill[w-speedtest-pill] + 2 x 8 = cross 40 -> corner 20 px (used 20) | taller than one row | tip 16px used 16, half its cross 32.2 | outline at the tip's 0, at the sentence's 0 | want the default row, a px corner (not 0) | token rounded --radius-card 16 want 16 used 16 ok
+w-twoline [open] plate 275.97x60.78 | row 40 from capsule box button.dock-icon-button + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 16px used 16, half its cross 30.39 | outline at the tip's 0, at the sentence's 0 | want the one-row corner (a face of two lines) | token rounded --radius-card 16 want 16 used 16 ok
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+-- judge12 chromium
+p3-fold-pill-fine | wi8 | chromium | 1440-fine-light | load 8.84/8.84 | f32-f68 266ms | L 72px first 1.2% max 6.8% last 0.06px; R 72px first 1.2% max 6.8% last 0.06px | op60 0.24 | out 0px | first row: summary leaving 0.00 px | pass
+p3-fold-pill-fine | wi8 | chromium | 1440-fine-light | load 8.84/8.84 | f139-f175 268ms | L 72px first 1.2% max 7.4% last 0.03px; R 72px first 1.2% max 7.4% last 0.03px | op60 0.26 | out 0px | first row: full leaving 0.00 px | pass
+p9-tallrow-fine | wi8 | chromium | 1440-fine-light | load 8.29/8.29 | f31-f67 268ms | L 144.5px first 0.7% max 6.8% last 0.08px; R 144.5px first 0.7% max 6.8% last 0.08px; T 4px first 0.8% max 6.8% last 0.02px; B 4px first 0.8% max 6.8% last 0.01px | op60 0.24 | out 0px | first row: summary leaving 0.00 px | pass
+p9-tallrow-fine | wi8 | chromium | 1440-fine-light | load 8.29/8.29 | f136-f172 267ms | L 144.5px first 1.3% max 6.7% last 0.19px; R 144.5px first 1.3% max 6.7% last 0.19px; T 4px first 1.5% max 7% last 0.02px; B 4px first 1.5% max 7% last 0.01px | op60 0.23 | out 0px | first row: full leaving 0.00 px | pass
+-- judge12 webkit
+p3-fold-pill-fine | wi8 | webkit | 1440-fine-light | load 3.7/3.7 | f14-f31 277ms | L 72px first 2% max 14.1% last 0.06px; R 72px first 1.9% max 14.2% last 0.06px | op60 0.26 | out 0px | first row: summary leaving 0.00 px | pass
+p3-fold-pill-fine | wi8 | webkit | 1440-fine-light | load 3.7/3.7 | f76-f92 266ms | L 72px first 4.6% max 14% last 0.23px; R 72px first 4.6% max 14% last 0.24px | op60 0.25 | out 0px | first row: full leaving 0.00 px | pass
+p9-tallrow-fine | wi8 | webkit | 1440-fine-light | load 3.7/3.88 | f14-f31 277ms | L 144.5px first 2.3% max 14.1% last 0.1px; R 144.5px first 2.3% max 14.1% last 0.09px; T 4px first 2.3% max 14% last 0.02px; B 4px first 2.5% max 14.2% last 0.01px | op60 0.26 | out 0px | first row: summary leaving 0.00 px | pass
+p9-tallrow-fine | wi8 | webkit | 1440-fine-light | load 3.7/3.88 | f63-f79 267ms | L 144.5px first 5.1% max 14% last 0.44px; R 144.5px first 5.1% max 13.9% last 0.44px; T 4px first 5.5% max 14% last 0.03px; B 4px first 5.5% max 14.2% last 0.03px | op60 0.25 | out 0px | first row: full leaving 0.00 px | pass
+p3-fold-pill-fine | chromium | 1440-fine-light | curve 0.02 | held 0 | whole {"row":138,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":false} | pass
+p3-fold-pill-fine | webkit | 1440-fine-light | curve 0.01 | held 0 | whole {"row":75,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":false} | pass
+p9-tallrow-fine | chromium | 1440-fine-light | curve 0.02 | held 0 | whole {"row":135,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":344.9,"over":0,"room":1424,"offset":0,"focused":false} | pass
+p9-tallrow-fine | webkit | 1440-fine-light | curve 0.02 | held 0 | whole {"row":62,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":344.9,"over":0,"room":1424,"offset":0,"focused":false} | pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json           webkit   rows  125  interval median 17 p90 17 max 23 ms  load 3.7,3.7  VOID (over 12 ms)
+p9-tallrow-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  112  interval median 17 p90 17 max 23 ms  load 3.7,3.88  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-16 19:58:23

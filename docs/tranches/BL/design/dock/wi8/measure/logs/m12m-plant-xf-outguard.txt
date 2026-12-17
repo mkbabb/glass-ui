@@ -1,0 +1,12 @@
+== xf-outguard [chromium] page demo 2026-12-17 00:07:17 (load { 8.45 8.50 8.75 })
+OK   xf-outguard
+applied xf-outguard - RU-181 plant: RU-128's guard applied outside a dock too (the reserve 0; re-anchored on S4's guard)
+build rc=0
+reverted xf-outguard
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 00:07:22 (load { 8.54 8.52 8.76 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+xfout: rest host 59.56 px, reserve auto (faces 42, 187); to long: host 204.95..204.95 over 109 frames, reserve auto | to short: host 59.56..59.56 over 109 frames, reserve auto; largest change 145.39 px -> FAIL
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+== done 2026-12-17 00:07:31

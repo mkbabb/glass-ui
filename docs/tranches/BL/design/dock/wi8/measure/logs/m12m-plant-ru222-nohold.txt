@@ -1,0 +1,21 @@
+== ru222-nohold [chromium] page wpage 2026-12-17 00:44:24 (load { 10.15 11.45 11.33 })
+OK   ru222-nohold
+applied ru222-nohold - RU-222/RU-211 plant (B1): the press hold removed (a mouse or pen press no longer holds the run)
+wbuild rc=0
+reverted ru222-nohold
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 00:44:29 (load { 9.90 11.38 11.30 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+pressglide st: the page's glide to page 12; page 6 read nearest the port's middle 60 ms in, page 7 under the pointer at the down, page 7 at the up; the pressed seat moved 15.59 px under the button (the first seat 15.63 px over 41 frames); current after the lift 7 -> not held, chosen (gaps 7.7/16.2)
+   cause: the seat's box read at 2162.2 ms; under the pointer at the down {"t":2170.9,"seat":7,"seatLeft":171.16,"el":"a.dock-icon-button","pageLeft":123.16}, at the up {"t":2479.2,"seat":7,"seatLeft":155.57,"el":"span.w-glyph","pageLeft":155.57}
+   events: pointerdown/capture@2173.1 seat 7 a.dock-icon-button cur 12 | pointerdown/bubble@2173.7 seat 7 cur 12 | pointerup/capture@2482.3 seat 7 span.w-glyph cur 12 | pointerup/bubble@2482.7 seat 7 cur 12 | click/capture@2482.7 seat 7 a.dock-icon-button cur 12 | click/bubble@2487.4 seat 7 prevented cur 7
+pressglide st shadow: the page's glide to page 12; page 6 read nearest the port's middle 60 ms in, page 7 under the pointer at the down, page 7 at the up; the pressed seat moved 18.7 px under the button (the first seat 18.61 px over 42 frames); current after the lift 7 -> not held, chosen (gaps 7.8/13.5)
+   cause: the seat's box read at 2164.7 ms; under the pointer at the down {"t":2177.1,"seat":7,"seatLeft":174.65,"el":"span.w-glyph","pageLeft":126.65}, at the up {"t":2483.5,"seat":7,"seatLeft":155.95,"el":"a.dock-icon-button","pageLeft":155.95}
+   events: pointerdown/capture@2179.1 seat 7 span.w-glyph cur 12 | pointerdown/bubble@2179.6 seat 7 cur 12 | pointerup/capture@2487.5 seat 7 a.dock-icon-button cur 12 | pointerup/bubble@2487.9 seat 7 cur 12 | click/capture@2487.9 seat 7 a.dock-icon-button cur 12 | click/bubble@2492.1 seat 7 prevented cur 7
+press st: page 2 at 106.50 down, 106.41 held, 106.40 up (moves 0.10 px), current now 2 -> pass
+press st rm: page 2 at 106.50 down, 106.50 held, 107.54 up (moves 1.04 px), current now 2 -> FAIL
+press st shadow: page 2 at 106.50 down, 106.41 held, 106.40 up (moves 0.10 px), current now 2 -> pass
+press st shadow rm: page 2 at 106.50 down, 106.50 held, 106.50 up (moves 0.00 px), current now 2 -> pass
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+== done 2026-12-17 00:45:00

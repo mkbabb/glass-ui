@@ -1,0 +1,14 @@
+== g2-rim [chromium] page demo 2026-12-17 00:13:26 (load { 12.73 10.35 9.50 })
+OK   g2-rim
+applied g2-rim - G-2 (the rim): the rim drawn on the root, not the plate
+build rc=0
+reverted g2-rim
+tree clean: 715 src files equal 01bbb68e7
+-- chromium 00:13:32 (load { 12.43 10.33 9.49 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-fold-rim-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":221,"firstChange":231.8,"lastChange":1415.1,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+p3-fold-rim-fine | chromium | 1440-fine-light | curve 0.02 | held 0 | rim {"dev":72,"fill":"Infinity..-Infinity%"} | whole {"row":123,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: rim 72.00 px off the plate's edge
+== done 2026-12-17 00:13:41

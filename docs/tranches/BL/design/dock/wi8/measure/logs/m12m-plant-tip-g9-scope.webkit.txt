@@ -1,0 +1,19 @@
+== tip-g9-scope [webkit] page demo 2026-12-16 20:25:14 (load { 1.90 2.25 2.72 })
+-- webkit 20:25:14 (load { 1.90 2.25 2.72 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":111,"firstChange":237,"lastChange":1435,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p9-tiers-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":124,"firstChange":231,"lastChange":1643,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal 01bbb68e7
+-- judge
+-- op9 chromium
+p3-fold-pill-fine chromium 1440-fine-light: sample interval 8.30 ms (220 rows) | op60 0.24 at summary f35, shortest fade 75.0 ms | op60 0.26 at full f130, shortest fade 73.6 ms | root --dock-expand-t: 220 rows, largest 60 Hz move 0.138 at 1076 ms, travels 0.02-0.98 204.6, 204.7 ms -> root clause pass
+p9-tiers-fine chromium 1440-fine-light: sample interval 8.30 ms (221 rows) | op60 0.26 at summary f33, shortest fade 75.7 ms | op60 0.25 at full f133, shortest fade 74.6 ms | root --dock-expand-t: 221 rows, largest 60 Hz move 0.137 at 284 ms, travels 0.02-0.98 204.4, 204.7 ms -> root clause pass
+-- op9 webkit
+p3-fold-pill-fine webkit 1440-fine-light: sample interval 17.00 ms (111 rows) | op60 0.25 at summary f16, shortest fade 76.5 ms | op60 0.25 at full f66, shortest fade 77.8 ms | root --dock-expand-t: 111 rows, largest 60 Hz move 0.132 at 285 ms, travels 0.02-0.98 207.1, 208.1 ms -> root clause pass
+p9-tiers-fine webkit 1440-fine-light: sample interval 17.00 ms (124 rows) | op60 0.26 at summary f17, shortest fade 83.4 ms | op60 0.25 at full f79, shortest fade 78.7 ms | root --dock-expand-t: 124 rows, largest 60 Hz move 0.127 at 259 ms, travels 0.02-0.98 205.9, 208.2 ms -> root clause pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json           webkit   rows  111  interval median 17 p90 18 max 20 ms  load 1.83,1.83  VOID (over 12 ms)
+p9-tiers-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  124  interval median 17 p90 17 max 22 ms  load 1.84,1.84  VOID (over 12 ms)
+clock10: 2 cells, 2 void
+== done 2026-12-16 20:25:26

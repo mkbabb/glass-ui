@@ -7,7 +7,8 @@
 import glob, gzip, json, os, subprocess, sys
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = sys.argv[1]
-files = sorted(glob.glob(os.path.join(H, "..", "rows", "m12m-swap5", "take*", f"*.wi8.{E}.*.rows.json*")))
+# TURN_ROWS names another rows folder (a plant's: rows/m12m-plant-ru314-late), read in place of the five takes.
+files = sorted(glob.glob(os.path.join(H, "..", "rows", os.environ.get("TURN_ROWS", "m12m-swap5/take*"), f"p3-swap-xf*.wi8.{E}.*.rows.json*")))
 js = json.loads(subprocess.run(["node", os.path.join(H, "m11m", "judge11m.mjs"), *files, "--json"], capture_output=True, text=True).stdout or "[]")
 byfile = {}
 for f, r in zip(files, js):
