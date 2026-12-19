@@ -18,9 +18,10 @@
    `bloom` duration: `min(--motion-stagger-default, bloom / n)`. `useStagger` defaults
    to the same spacing in JS.
 
-   A mark lands by scale from its own centre (`transform-box: fill-box`, so an SVG
-   mark scales about itself, not the chart's origin) and does not fade. Under reduced
-   motion nothing animates: every mark is drawn where it rests.
+   A mark lands from 0.8 of its size about its own centre (`transform-box: fill-box`,
+   so an SVG mark scales about itself, not the chart's origin) as it fades in: it
+   never grows from nothing. Under reduced motion nothing animates: every mark is
+   drawn where it rests.
 
    @import-ed by glass.css after liquid-enter.css, in its own @layer components. */
 
@@ -62,7 +63,8 @@
 
 @keyframes gl-viz-land {
     from {
-        scale: 0;
+        scale: 0.8;
+        opacity: 0;
     }
 }
 
