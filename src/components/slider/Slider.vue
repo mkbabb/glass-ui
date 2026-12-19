@@ -1038,6 +1038,7 @@ function placeBody(): void {
     const reach = [0, 0, 0, 0];
     const across = own.getPropertyValue("--slider-axis-x").trim() !== "0";
     let readout = 0;
+    let over = 0;
     for (const child of body.children) {
         if (!(child instanceof HTMLElement) || !child.offsetParent) continue;
         const [cl, ct] = [child.offsetLeft, child.offsetTop];
@@ -1045,17 +1046,11 @@ function placeBody(): void {
         reach[1] = Math.max(reach[1], (cl + child.offsetWidth - size[0] - r) * scale);
         reach[2] = Math.max(reach[2], (ct + child.offsetHeight - size[1] - b) * scale);
         reach[3] = Math.max(reach[3], (-cl - l) * scale);
-        // A readout wider than the band rides along it by `translate` and can stand past
-        // either end.
         if (child.classList.contains("slider-readout")) {
             readout = (across ? child.offsetWidth : child.offsetHeight) * scale;
-            const over = across ? child.offsetWidth - size[0] : child.offsetHeight - size[1];
-            const [a, z] = across ? [3, 1] : [0, 2];
-            reach[a] = Math.max(reach[a], (over - (across ? l : t)) * scale);
-            reach[z] = Math.max(reach[z], (over - (across ? r : b)) * scale);
+            over = across ? child.offsetWidth - size[0] : child.offsetHeight - size[1];
         }
     }
-    const port = portClip(box, reach);
     const near = (v: number): number => Math.round(Math.min(Math.max(v, -1e5), 1e5) * 100) / 100;
     // The room beside the band, for a readout wider than it: from each end of the content
     // box to the slider's row, inside the viewport, along the axis. The row is the nearest
@@ -1093,6 +1088,15 @@ function placeBody(): void {
         body.style.setProperty("--slider-room-start", `${rooms[0]}px`);
         body.style.setProperty("--slider-room-end", `${rooms[1]}px`);
     }
+    // A readout rides along the band by `translate` and can stand past either end: as far
+    // as it is wider than the band, and further by the room a cut side lacks, toward the
+    // other side.
+    if (readout) {
+        const [a, z] = across ? [3, 1] : [0, 2];
+        reach[a] = Math.max(reach[a], (over + Math.max(0, -after) - (across ? l : t)) * scale);
+        reach[z] = Math.max(reach[z], (over + Math.max(0, -before) - (across ? r : b)) * scale);
+    }
+    const port = portClip(box, reach);
     const [ox, oy] = [x - room * scale, y - room * scale];
     const cut = port
         ? (() => {
