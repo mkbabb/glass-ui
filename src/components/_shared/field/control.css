@@ -186,6 +186,19 @@
         overflow: auto;
     }
 
+    /* SEATED (glass/glass-capsule.css): a field in a plate is one edge and no fill, rim,
+       well or backdrop. The edge is its own perimeter ink, at the rung the seat carries,
+       3:1 against the plate. The state rules below (invalid, read-only, disabled) come
+       later and keep their inks. A field shown with neither a placeholder nor an icon
+       relies on this edge to be seen. */
+    :is([data-seats], .glass-dock) .field-control {
+        --control-surface-bg: transparent;
+        --glass-rim-top: 0 0 #0000;
+        --glass-rim-bottom: 0 0 #0000;
+        --control-edge-inner: 0 0 #0000;
+        backdrop-filter: none;
+    }
+
     .field-control[data-size="sm"] {
         --field-control-height: var(--control-h-sm);
     }

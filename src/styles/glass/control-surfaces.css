@@ -136,6 +136,26 @@
         --control-surface-fill: var(--control-surface-bg-hover);
     }
 
+    /* SEATED (glass/glass-capsule.css): a control surface in a plate draws no fill, rim
+       or backdrop of its own, and its hover still steps the fill. Its edge is the
+       perimeter ink at the rung the seat carries, 3:1 against the plate: a Select
+       trigger's always, a toggle item's while on (it keeps its fill), none while off. */
+    :is([data-seats], .glass-dock) .control-surface {
+        --control-surface-bg: transparent;
+        --glass-floor-fill: transparent;
+        --control-surface-rim: color-mix(
+            in oklab,
+            var(--foreground) calc(var(--ink-perimeter) * 100%),
+            transparent
+        );
+        --glass-rim-top: 0 0 #0000;
+        --glass-rim-bottom: 0 0 #0000;
+        backdrop-filter: none;
+    }
+    :is([data-seats], .glass-dock) .control-surface[data-state="off"] {
+        --control-surface-rim: transparent;
+    }
+
     /* Keyboard-focus ring only. Was bare `:focus` (showed the
        accent ring on a mouse click); `:focus-visible` matches the
        `.focus-ring` / Button / dock-control discipline. Ordered BEFORE
