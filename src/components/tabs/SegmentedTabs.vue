@@ -120,8 +120,12 @@ const isActive = (value: T) => selection.isSelected(value);
 
 /* The strip scrolls only while its tabs run past it (segmented.css), and keeps the
  * selected tab in view while it does. */
-const strip = useStripReading(containerRef, buttonRefs, () =>
-    stripOptions.value.findIndex((option) => option.value === stripModel.value),
+const portRef = ref<HTMLElement | null>(null);
+const strip = useStripReading(
+    containerRef,
+    buttonRefs,
+    () => stripOptions.value.findIndex((option) => option.value === stripModel.value),
+    portRef,
 );
 
 // Function refs are index-aligned to the rendered options. Clear stale entries
@@ -229,6 +233,7 @@ function onMobileUpdate(value: unknown) {
              `left` runs a transition when the strip's direction turns (segmented.css),
              and the reading reads it again. -->
         <div
+            ref="portRef"
             class="segmented-tabs__port"
             :data-feather="strip.feather.value ? '' : undefined"
             :data-rtl="strip.rtl.value ? '' : undefined"

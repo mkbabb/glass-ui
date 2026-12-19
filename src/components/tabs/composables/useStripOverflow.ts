@@ -76,13 +76,17 @@ export function useStripOverflow(
  *    reading, each end that flips and each pan, and again whenever `readDirection()` is
  *    called: SegmentedTabs calls it when its port signals a turn;
  *  - `feather`, whether the feather is drawn: from the first reading that overflows until
- *    both ramps have narrowed to 0 after the strip stops overflowing, so the feather
- *    never leaves in one frame and a strip that fits has no mask at rest.
+ *    the ramps on `port` have narrowed to 0 after the strip stops overflowing, so the
+ *    feather never leaves in one frame and a strip that fits has no mask at rest. The
+ *    ramps are the port's own transitions of a custom property, so their names live in
+ *    segmented.css alone; with no port (the public reader) nothing is waited on and no
+ *    animation is read.
  *  The package exports `useStripOverflow` only, so these stay inside glass. */
 export function useStripReading(
     strip: Ref<HTMLElement | null>,
     tabs: Ref<HTMLElement[]>,
     selected: () => number = () => -1,
+    port?: Ref<HTMLElement | null>,
 ): StripOverflow & {
     width: Readonly<Ref<number>>;
     rtl: Readonly<Ref<boolean>>;
@@ -202,16 +206,18 @@ export function useStripReading(
     // When the strip stops overflowing, the ends' attributes leave at the same flush and
     // their ramps narrow over their transition; the feather goes once those transitions
     // end, or at once if no ramp was open. A strip that overflows again meanwhile keeps it.
+    // A ramp is a transition of a custom property on the port itself (its direction signal,
+    // `left`, is not one).
     let settling = 0;
     const isRamp = (a: Animation) =>
-        /^--fade-(start|end)$/.test((a as CSSTransition).transitionProperty ?? "");
+        ((a as CSSTransition).transitionProperty ?? "").startsWith("--");
     watch(
         overflow,
         (now) => {
             const token = ++settling;
             if (now === "" || !feather.value) return;
             // Reading the animations flushes the style, which starts the ramps' transitions.
-            const ramps = strip.value?.getAnimations?.({ subtree: true }).filter(isRamp) ?? [];
+            const ramps = port?.value?.getAnimations?.().filter(isRamp) ?? [];
             void Promise.allSettled(ramps.map((a) => a.finished)).then(() => {
                 if (token === settling) feather.value = false;
             });

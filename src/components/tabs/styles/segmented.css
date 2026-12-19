@@ -149,7 +149,8 @@
 
        The reading sets the port's attributes. `data-feather` holds from the first
        overflowing reading until the ramps have closed after the strip stops
-       overflowing, so the feather narrows at that flip as at any other and a strip
+       overflowing (the reader waits for the port's transitions of a custom property,
+       so the ramps are named here alone), so the feather narrows at that flip as at any other and a strip
        that fits has no mask at rest; between, the strip no longer scrolls and the
        window rests over the whole port. `data-rtl` is the direction the strip scrolls,
        read from its computed `direction`, so a `dir` attribute and a CSS `direction`

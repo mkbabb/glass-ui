@@ -182,13 +182,16 @@ describe("useStripReading: the feather's sides and its lifetime", () => {
 
     it("keeps the feather after the strip fits until both ramps have closed", async () => {
         const { scroller, members, resize } = strip();
+        // The ramps are the port's own transitions of a custom property; its direction
+        // signal (`left`) is not waited on.
+        const port = document.createElement("div");
         const start = ramp("--fade-start");
         const end = ramp("--fade-end");
-        const other = ramp("transform");
+        const other = ramp("left");
         const getAnimations = vi.fn(() => [start.animation, end.animation, other.animation]);
-        scroller.getAnimations = getAnimations as unknown as typeof scroller.getAnimations;
+        port.getAnimations = getAnimations as unknown as typeof port.getAnimations;
         const { result, unmount } = mountComposable(() =>
-            useStripReading(ref(scroller), ref(members)),
+            useStripReading(ref(scroller), ref(members), undefined, ref(port)),
         );
         await nextTick();
         expect(result.feather.value).toBe(false);
@@ -200,13 +203,13 @@ describe("useStripReading: the feather's sides and its lifetime", () => {
         resize(400);
         expect(result.overflow.value).toBeUndefined();
         await nextTick();
-        expect(getAnimations).toHaveBeenCalledWith({ subtree: true });
+        expect(getAnimations).toHaveBeenCalledWith();
         // One ramp closed: the feather holds.
         start.finish();
         await Promise.resolve();
         await Promise.resolve();
         expect(result.feather.value).toBe(true);
-        // Both closed; the transform's transition is not a ramp and is not waited on.
+        // Both closed; the signal's transition is not a ramp and is not waited on.
         end.finish();
         await new Promise((r) => setTimeout(r, 0));
         expect(result.feather.value).toBe(false);
@@ -215,11 +218,12 @@ describe("useStripReading: the feather's sides and its lifetime", () => {
 
     it("drops the feather at once when no ramp is open, and keeps it if the strip overflows again", async () => {
         const { scroller, members, resize } = strip();
+        const port = document.createElement("div");
         const end = ramp("--fade-end");
         let open = [end.animation];
-        scroller.getAnimations = (() => open) as unknown as typeof scroller.getAnimations;
+        port.getAnimations = (() => open) as unknown as typeof port.getAnimations;
         const { result, unmount } = mountComposable(() =>
-            useStripReading(ref(scroller), ref(members)),
+            useStripReading(ref(scroller), ref(members), undefined, ref(port)),
         );
         await nextTick();
         TestResizeObserver.deliverInitial();
@@ -241,6 +245,24 @@ describe("useStripReading: the feather's sides and its lifetime", () => {
         await nextTick();
         await new Promise((r) => setTimeout(r, 0));
         expect(result.feather.value).toBe(false);
+        unmount();
+    });
+
+    it("reads no animation for the public reader, which draws no feather", async () => {
+        const { scroller, members, resize } = strip();
+        const getAnimations = vi.fn(() => []);
+        scroller.getAnimations = getAnimations as unknown as typeof scroller.getAnimations;
+        const { result, unmount } = mountComposable(() =>
+            useStripOverflow(ref(scroller), ref(members)),
+        );
+        await nextTick();
+        TestResizeObserver.deliverInitial();
+        expect(result.overflow.value).toBe("");
+        resize(400);
+        await nextTick();
+        await new Promise((r) => setTimeout(r, 0));
+        expect(result.overflow.value).toBeUndefined();
+        expect(getAnimations).not.toHaveBeenCalled();
         unmount();
     });
 
