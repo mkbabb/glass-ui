@@ -144,9 +144,9 @@
     }
 
     /* ── GEOMETRY, per kind ──
-       A single-line field and a multi-line box both read the control role: the
-       Input through `--radius-control`, the Textarea through `--radius-field`, its
-       alias. */
+       A single-line field and a multi-line box both read the control role, by the one
+       name, so a theme set on a subtree reaches both fields of a form. (`--radius-field`
+       is resolved at the root, so a subtree's `--radius-control` would not reach it.) */
     .field-control[data-kind="input"] {
         block-size: var(--field-control-height);
         border-radius: var(--radius-control);
@@ -180,7 +180,7 @@
             var(--field-rows, 2) * 1lh + 2 * (0.75rem * var(--ui-scale)) + 2px
         );
         max-block-size: var(--textarea-content-max);
-        border-radius: var(--radius-field);
+        border-radius: var(--radius-control);
         padding-block: calc(0.75rem * var(--ui-scale));
         line-height: var(--type-leading-body);
         overflow: auto;

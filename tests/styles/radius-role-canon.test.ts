@@ -270,6 +270,14 @@ describe("3. exact W1 bindings", () => {
         );
         expect(field).not.toContain("--radius-media");
     });
+
+    it("reads one name on both fields, so a subtree's control corner reaches a whole form", () => {
+        const field = strip(read("src/components/_shared/field/control.css"));
+        const corner = (kind: string) =>
+            field.match(new RegExp(`\\.field-control\\[data-kind="${kind}"\\]\\s*\\{[^}]*?border-radius:\\s*([^;]+);`))?.[1];
+        expect(corner("textarea")).toBe(corner("input"));
+        expect(field).not.toContain("var(--radius-field)");
+    });
 });
 
 describe("4. canon truth — the executable inventory and the DESIGN.md human table agree", () => {
