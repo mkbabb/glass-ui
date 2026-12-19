@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import type { FunctionalComponent, HTMLAttributes } from "vue";
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
-import { TooltipProvider as RekaTooltipProvider } from "reka-ui";
 import { cn } from "../_shared/class-names";
 import { deepActive } from "../_shared/focus";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../tooltip";
 import { sequenceWindow, type SequenceWindowPolicy } from "../deck";
 import { usePagerWorm } from "./worm";
 
@@ -470,7 +469,7 @@ const liveMessage = computed(() => {
             <!-- With `slideLabel` each dot names its slide in a Tooltip: on hover, on a focus the
                  keyboard gave it, and on a touch or pen press held half a second. Without it the
                  wrappers render nothing of their own. -->
-            <component :is="named ? RekaTooltipProvider : Bare" ignore-non-keyboard-focus>
+            <component :is="named ? TooltipProvider : Bare">
                 <component
                     :is="named ? Tooltip : Bare"
                     v-for="(i, k) in shown"

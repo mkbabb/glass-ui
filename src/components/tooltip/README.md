@@ -22,3 +22,11 @@ new object.
     <TooltipContent :reference="datum">{{ label }}</TooltipContent>
 </Tooltip>
 ```
+
+## When a hint opens
+
+The first hint opens 300 ms after the pointer rests on its trigger. For 300 ms after a
+hint closes, the next one opens at once, so a pointer moving along a row of triggers
+reads each hint without waiting again. `TooltipProvider` takes both as
+`delayDuration` and `skipDelayDuration`, and a `Tooltip` can set its own
+`delayDuration`. A tap opens no hint; keyboard focus opens one at once.
