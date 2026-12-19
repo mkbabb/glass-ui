@@ -410,7 +410,7 @@ Your questions with strips from this build. Each has a default, and the work goe
 
     Default: 10 % in both themes, with those names in the README.
 
-23. **A hover beside the current page, in light.** At 6.5 % a hovered button stands 1.00 to 1.07 from the current page's highlight and 1.13 or more off the dock; at 5 % it stands further from the current page and still 1.1 off the dock.
+23. **A hover beside the current page, in light.** At 6.5 % a hovered button stands 1.06 to 1.09 from the current page's highlight and 1.13 or more off the dock (corrected on 16 December: the 1.00 first written here was the reader's error on the white grid page); at 5 % it stands further from the current page and still 1.1 off the dock.
 
     ![hover against the current page](fold/strip-q23-11.chromium.png)
 
@@ -459,3 +459,105 @@ Your questions with strips from this build. Each has a default, and the work goe
     ![the folded dock with and without Home](fold/strip-q33-11.chromium.png)
 
     Default: A.
+
+## Added 2026-12-16, after the twelfth build was measured
+
+The twelfth build carries this round's rulings and your order of 15 December on corners: a dock now rests on a rounded corner by default, folded and open, and `shape="pill"` keeps the round ends for a site that asks for them. The seats' corners that follow the dock's corner across its padding come with 11.4.0's corners and are not in this build, so its buttons are still discs. The build was measured in two browsers. Chromium is where the glass's blur can be judged. Headless WebKit without blur is the other browser we can run here, and it is not what Safari shows. The measure ran in three sittings on 16 December; the account's five-hour limit stopped it twice, and every sitting read the same build. 11.3.1 came out that afternoon, after the measure had started, so it is not in this build. It changes no dock code and is merged next.
+
+It isn't ready yet. These stand in the way, in both browsers unless named:
+
+- **The dock's code is 1,859 lines over its budget**: 6,600 against 11.1.0's 4,741. It is 293 lines smaller than 11.3.0's dock (question 26).
+- **A page that uses the dock loads 7,928 bytes more than on 11.1.0** (112,225 compressed against 104,297). It loads 4,438 bytes less than on 11.3.0.
+- **On a phone, a pale band shows beside the dock in light.** The glass is now as long as the pages it shows, but the dock's shadow is still drawn around the full width it used to take. So at each end a strip of plain page shows between the glass and the shadow: 7 px wide at 390, 18 at 360, 27 at 430 and 32 at 440. The strips for questions 31 and 33 show it. In dark it can hardly be seen. No test looked for it; I found it on your frames.
+- **The end buttons no longer sit evenly inside the dock's ends.** With the rounded corner, each end button's centre stands 10 to 16 px past the corner's centre on every default dock. The fix is the seats' corner that follows the dock's, which waits on 11.4.0.
+- **Some movements still jump or overlap.**
+  - When a fold is reversed partway, the face that stays sits up to about 1 px off the dock's edge for a frame, 2 px in WebKit.
+  - A dock with many pages hides one of them in its gap for a few frames as it folds, by 1.5 to 4 px.
+  - Swapping faces, the dock turns a little late in Chromium on 6 of 15 tries: 34.4 to 37.8 ms where it should turn within 34.
+  - When a row loses buttons and the rest slide to the middle, the last one that stays can pass over the first one leaving: for a moment its icon and its hover tint cross the fading icon by about 12 px (`fold/strip-row184-12.chromium.png`). It does not happen on a touch screen.
+- **Pressing.** A second quick press, 30 ms after the press that opened a dock, can reach a capsule button that is still hidden. A second quick reach on a phone settles in 152 to 172 ms in Chromium, where it should take at least 167; five of six tries were short. A press during a glide held the pressed button within half a pixel on 24 of 27 tries; the other three moved it 0.52 to 0.58 px.
+- **On a desktop the dock is narrower than 11.2.2's** at 1000 px and wider on the invitation's shape (475 px against 579 at 1000), because the current button is no longer widened and the ends are padded 8 px instead of 12. The rule asked for 11.2.2's box everywhere, so this needs a ruling.
+- **A long row of words** still cuts one or two words at its edge at 1280 px and wider, as it does today.
+- **Opening a dock with a long row** forces one extra layout just after it starts, on two of five opens with the processor slowed four times.
+- **A selected tab's fill on Home Assistant's row** sits up to 2.5 px off centre around its icon and word (Rooms; 3.1 px in WebKit).
+- **174 of the older releases' tests that 11.3.0 passes fail here** (116 in Chromium, 58 in WebKit). 162 of them ask for round ends on a dock that names no shape, and all 162 pass once the old default is put back, so they ask for what your order of 15 December changed. The other 12 ask that the glass fill the dock's full width, and that reduced motion move the dock in one frame; this round's rulings changed both.
+- **One of the dock's style rules sits outside the style layers** the house test asks for, a test 11.3.0 passes.
+- **The README's table of options** still names the pill as the default shape.
+
+These read well, in both browsers unless named:
+- A dock folds 6 s after you leave, and a controls dock 3 s. A held finger keeps it open until the lift; a menu holds it open.
+- atlas's figure header as production builds it: nothing beside the dock moves in any frame, opened by hover or a press and closed by a press outside, a pick or Escape, light and dark, at desktop and phone widths.
+- With reduced motion the dock's one plate eases its outline from old to new on every change, and the row eases to its page over about 125 ms. gregg's own reduced-motion code now makes the glass jump; with it out, the glass eases.
+- atlas's rail: with its rules that move the rail's width and inset taken out, the glass opens and folds with no jump and rests on the rail, so atlas can delete its four workarounds when it takes the release. With them in, the glass trails the rail's width by about 7 px a side.
+- On the invitation's shape with two capsule buttons: three whole pages at 390 to 440 px, two at 360 and one at 320, the current page in the middle where it can be, flush at either end, no page cut, and the open dock at least 8 px from the screen's sides.
+- The capsule parts from the dock as two plates with nothing scaled.
+- A selected button's ring is whole on every frame that shows it.
+- A static dock's edge takes the dock's hairline, and a host's edge colour paints on every frame whichever way it is written.
+- A link in a dock stays a link, with no button type.
+- The selected marks stand 1.2 off the dock by the median of three runs. 5Y reads just under 4.5 in Chromium and joins the names question 21 lists.
+- A page whose width changes while the dock opens or folds raises no browser warning any more, in both browsers, and a lifted width cap shows every page again. Both were faults of the eleventh build.
+- A press that lands while the row glides always ends on the button pressed, or on the current page if it landed between two.
+- 79 names a site can use, under the budget of 80.
+
+Your questions with strips from this build. Each has a default, and the work goes on with it unless you say otherwise. Questions 5, 12, 18, 19 and 20 stand with their defaults; their strips from this build are `fold/strip-q5-12.chromium.png`, `fold/strip-q12-names-12.png`, `fold/strip-q18-12.chromium.png`, `fold/strip-q19-12.chromium.png` (and `.webkit.png`) and `fold/strip-q20-12.chromium.png` (and `.webkit.png`). Question 25 is closed by your order: a dock rests on the same corner at any height (`fold/strip-q25-12.chromium.png`).
+
+10. **A firmer dock.** In dark the dock takes the third of five steps and stands 1.44 to 1 off the warm figure page, where today's stands 1.01; on daraksha's near-black ground 1.08, and in light 1.31. On the grid page about a tenth of the grid and its text still shows through, so it reads as smoked glass; on the warm page it reads as a darker brown card.
+
+    ![a firmer dock, on the grid page](fold/strip-q10-grid-12.chromium.png)
+
+    Also `fold/strip-q10-field-12.chromium.png` and `fold/strip-q10-daraksha-12.chromium.png`. The light toggle is today's; the release carries the coloured face.
+    Default: the third of five in dark, the first in light.
+
+21. **The selected tab in dark.** At 10 % Reports reads 4.24 to 1, Lin 4.37 and 5Y 4.48 to 4.52 on the warm figure page, under the 4.5 floor. At 8 % in dark they reach 4.5 and the highlight still stands 1.17 off the dock; in light 8 % is too faint, so it would be a dark-only step.
+
+    ![the selected tab in dark](fold/strip-q21-12.chromium.png)
+
+    Default: 10 % in both themes, with those names in the README.
+
+23. **A hover beside the current page, in light.** At 6.5 % a hovered button stands 1.06 to 1.09 from the current page's highlight and 1.14 or more off the dock; at 5 % it stands 1.09 to 1.13 from the current page and 1.1 or more off the dock. The white grid page reads the same (1.08 at 6.5 %); an earlier reading that put the two level there was the reader's error.
+
+    ![hover against the current page](fold/strip-q23-12.chromium.png)
+
+    Default: as you ratified, 6.5 % in light and 5 % in dark.
+
+24. **Icons at nine tenths in a rounded-square button** (your order's question 6). With square buttons a square icon at nine tenths covers most of the button, so the selected button would be shown by its mark, not its fill. In this build the buttons are still discs, and a folded dock is a rounded square, 64 px vertical and 56 horizontal.
+
+    ![the grid and the pencil, enlarged](fold/strip-q23z-12.chromium.png)
+
+    Also `fold/strip-q23zpair-12.chromium.png`, a hovered Layers beside the current Grid; `fold/strip-q24-12.chromium.png`, the folded docks side by side; and `fold/strip-q24t-12.chromium.png`, the light toggle beside two icons of the same size, in today's face and in its new one, drawn from its written design. The toggle's weight on the phone strips is answered by its new face.
+    Default: nine tenths stays.
+
+26. **The dock's size.** Counted the way the budget is, the dock was 4,741 lines in 11.1.0, 6,886 in 11.2.2 and 6,893 in 11.3.0; this build is 6,600, 1,859 over 11.1.0's and 293 under 11.3.0's. A page that uses the dock loads 112,225 bytes against 104,297 on 11.1.0 and 116,663 on 11.3.0. The choices: (A) the release waits until it is under 11.1.0's size; (B) you name behaviours to drop; (C) the apps' deletable lines count against the growth; (D) the budget becomes the published dock it replaces, 11.3.0's 6,893 lines.
+
+    Default: A.
+
+27. **More buttons than fit.** Default: no menu in this release.
+
+28. **A menu over a live stage.** Default: with the menu work.
+
+29. **A dock that sits in a row with other things** (your order's question 5). It opens over its row and moves nothing beside it; or it pushes its neighbours 33 px in one frame as it opens and folds, as today; or the row keeps an empty space. atlas's production figure docks lift themselves out of their row, and nothing beside them moves on this build. This build still pushes.
+
+    ![a dock left in a row, beside atlas's header that lifts](fold/strip-q29-12.chromium.png)
+
+    Default: it opens over its row.
+
+31. **The dock on a phone.** Home, a divider, the pages as a carousel, and day and night with the music parting off as the dock opens. With 44 px buttons and two capsule buttons, three whole pages show at 390 to 440 px, two at 360 and one at 320, the current one in the middle where it can be, flush at either end. With 48 px buttons two show at 390 and three at 430 and 440. 11.2.2 as published shows one whole page with the neighbours cut. With four capsule buttons the row has room for no whole page at 320 and one at 360, and it scrolls inside the glass as it does today. The pale band beside the glass on these strips is the fault named above.
+
+    ![the dock on a phone at 390](fold/strip-q31-390-12.chromium.png)
+
+    Also `fold/strip-q31-360-12.chromium.png`, `-430-`, `-440-` and `fold/strip-q31-cap4-12.chromium.png`, and the four widths in headless WebKit without blur (`.webkit.png`).
+    Default: 44 px buttons, an odd number of whole pages, the dock as long as what it shows.
+
+32. **How long a dock waits before it folds** (your order's question 4). This build waits 6 s for a site's dock and 3 s for a controls dock, every time. Your order asks it again: a dock a hover opened folds 2.4 s after the pointer leaves, and a dock a press opened keeps 6 s and 3 s; or 6 s and 3 s every time; or 11.2.1's wait that grows with how long you used the dock.
+
+    Default: this round's, 6 s and 3 s every time; your order's restated default is 2.4 s for a hover.
+
+33. **The folded dock with Home kept in it.** With Home in the dock's always-shown part, the folded dock shows Home and its divider beside the current page. The choices: (A) as built, and a site that wants the current page alone keeps Home out of that part; (B) where a site gives the dock a folded face of its own, the folded dock shows that face alone, and Home and the divider appear as it opens.
+
+    ![the folded dock with and without Home](fold/strip-q33-12.chromium.png)
+
+    Default: A.
+
+## Question 26, as sent to the owner (2026-12-19 16:08)
+
+The census (`census-q26-12.md`, with its refutation) found three parts no app uses at its live version: DockCrossfade outside a dock (about 84 lines), the current-page mark's right-to-left branch (about 3; Home Assistant could still reach it for a user whose language reads right to left), and its percentage-corner branch (about 3). That is about 90 lines in all, against 1,882 to 1,961 over the bound on the next build. Every other little-used part has a site that uses it. Choices A to D as RULINGS-12 question 26 states them; recommendation D; default A (the release waits).
