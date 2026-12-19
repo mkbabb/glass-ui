@@ -881,8 +881,10 @@
    stops at the band's end rather than crossing it. Wider than the band, it stands centred
    on the slider and is held inside the slider's row and the screen (`--slider-room-start`
    and `--slider-room-end`, the room Slider.vue reads beside the band while the body
-   floats), so it never leaves the screen. Its box is a fixed size in `ch`, the
-   widest text it has shown, and contained, so a text change is laid out inside it alone.
+   floats), so it never leaves the screen. Where the screen's edge cuts the slider, that
+   side's room is less than none, and any readout stops at the screen's edge. Its box is
+   a fixed size in `ch`, the widest text it has shown, and contained, so a text change is
+   laid out inside it alone.
    It is `aria-hidden`: the thumb already says the same string as `aria-valuetext`. */
 .slider-readout {
     display: none;

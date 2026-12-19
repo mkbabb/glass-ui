@@ -1061,8 +1061,11 @@ function placeBody(): void {
     // box to the slider's row, inside the viewport, along the axis. The row is the nearest
     // ancestor longer than the slider on its axis whose part on the screen holds the readout
     // (a wrapper of the slider's own size, or a card narrower than the readout, gives no
-    // room); with none, the screen. The readout starts at the left (the top) where the sign
-    // is 1, at the right (the bottom) where it is -1.
+    // room); with none, the screen. Where the screen's edge cuts the slider, the room on
+    // that side is less than none, so the readout stands back on the screen; the row's part
+    // on the screen holds the readout, so the sheet's clamp never takes a floor past its
+    // ceiling. The readout starts at the left (the top) where the sign is 1, at the right
+    // (the bottom) where it is -1.
     const view = document.documentElement;
     const length = (r: DOMRect): number => (across ? r.width : r.height);
     const shown = (r: DOMRect): number =>
@@ -1082,8 +1085,8 @@ function placeBody(): void {
         ? [Math.max(rowBox?.left ?? 0, 0), Math.min(rowBox?.right ?? view.clientWidth, view.clientWidth)]
         : [Math.max(rowBox?.top ?? 0, 0), Math.min(rowBox?.bottom ?? view.clientHeight, view.clientHeight)];
     const [start, end] = across ? [x, x + size[0] * scale] : [y, y + size[1] * scale];
-    const before = near(Math.max(0, start - lo) / scale);
-    const after = near(Math.max(0, hi - end) / scale);
+    const before = near((start - lo) / scale);
+    const after = near((hi - end) / scale);
     const rooms = Number(own.getPropertyValue("--slider-sign")) < 0 ? [after, before] : [before, after];
     if (rooms.join() !== roomed) {
         roomed = rooms.join();
