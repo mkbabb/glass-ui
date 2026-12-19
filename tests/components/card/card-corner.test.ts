@@ -31,10 +31,11 @@ describe("Card corner", () => {
         expect(card["--radius-ctx"]).toBe("var(--radius-card)");
         expect(card["--radius-inset"]).toBe("var(--card-pad)");
         expect(card["border-radius"]).toBe("var(--radius-ctx)");
-        expect(decls('.card[data-corner="room"]')["--radius-ctx"]).toBe("var(--radius-3xl)");
+        // The room draws the card's corner and keeps only its pad.
+        expect(decls('.card[data-corner="room"]')["--radius-ctx"]).toBeUndefined();
     });
 
-    it("pads the room one step under its corner, and a small room one rung down", () => {
+    it("pads the room one rung wider than the card, and a small room one rung down", () => {
         expect(decls('.card[data-corner="room"]')["--card-pad"]).toBe("var(--space-family)");
         expect(decls('.card[data-corner="room"][data-size="sm"]')["--card-pad"]).toBe("var(--space-body)");
     });

@@ -6,15 +6,10 @@ import { describe, expect, it } from "vitest";
 // follow each `var(--x)` chain to its terminal literal. The assertions read the alias
 // GRAPH, not a repainted pixel.
 //
-// SCOPE NOTE (W-DIALOG). The dialog SURFACE is a ROOM (24) now — `dialog/styles.css` and
-// `sheet/styles.css` read `--radius-3xl` directly, per PROPORTION:233, which binds room
-// to "dialog, sheet, drawer" BY NAME. The `--radius-dialog` ALIAS still binds card and
-// still governs its other readers (the configurator relay, the demo preset knob, the
-// radii story), so the two register seats below (`radius.dialog.card-bind`,
-// `radius.context.card-relay`) remain TRUE of the token graph they were authored for.
-// Retiring this file and re-pointing the alias is ONE act, it costs the batched roster
-// pin reserved to band close, and it is routed to W-GATE-COLLAPSE with its grounds —
-// spending that pin here would falsify the pinned roster sha for one file.
+// SCOPE NOTE. The dialog and sheet plates read `--radius-surface` directly, the role the
+// card reads too (11.4.0), so the dialog's corner and the card's are one value. The
+// `--radius-dialog` alias still binds the card and governs its other readers (the
+// configurator relay, the demo preset knob, the radii story).
 
 const read = (rel: string): string => readFileSync(join(process.cwd(), rel), "utf8");
 
@@ -69,7 +64,7 @@ describe("dialog-corner harmony — the card bind", () => {
 
     it("resolves the dialog corner to the same terminal as the card (default)", () => {
         expect(resolve(radius, "--radius-dialog")).toBe(resolve(radius, "--radius-card"));
-        expect(resolve(radius, "--radius-dialog")).toBe("1rem");
+        expect(resolve(radius, "--radius-dialog")).toBe("0.625rem");
     });
 
     it("stays value-equal under the demo neutral preset (both --radius-xl)", () => {
@@ -114,18 +109,19 @@ describe("dialog inner controls — the concentric inversion, cured by subtracti
         expect(modal).toBeUndefined();
     });
 
-    it("keeps the stadium pill on the single-line input at every scope", () => {
+    it("keeps the control corner on the single-line input at every scope", () => {
         const base = borderRadiusIn(
             fieldControl,
             /(?:^|\n)\s*\.field-control\[data-kind="input"\]\s*\{([^}]*)\}/,
         );
-        expect(base).toBe("var(--radius-pill)");
+        expect(base).toBe("var(--radius-control)");
     });
 
     it("keeps the plate strictly rounder than the control it contains", () => {
-        // The plate takes the ROOM rung (24) and the control the pill; the inversion is
-        // impossible by construction once the override is gone.
-        expect(resolve(radius, "--radius-3xl")).toBe("1.5rem");
-        expect(resolve(radius, "--radius-card")).toBe("1rem");
+        // The plate takes the surface role (10) and the control its own role (6); the
+        // inversion is impossible by construction once the override is gone.
+        expect(resolve(radius, "--radius-surface")).toBe("0.625rem");
+        expect(resolve(radius, "--radius-card")).toBe("0.625rem");
+        expect(resolve(radius, "--radius-control")).toBe("6px");
     });
 });
