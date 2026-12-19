@@ -250,7 +250,7 @@ Five of the six shadow rungs are bridged: `--glass-shadow-capsule` has no `--sha
 | `--shadow-color` | the colour every elevation shadow mixes from |
 | `--glass-shadow-wash`, `--glass-shadow-quiet`, `--glass-shadow-resting`, `--glass-shadow-floating`, `--glass-shadow-overlay` | the five glass tiers, one complete `box-shadow` list each |
 | `--glass-shadow-capsule` | capsule chrome (dock controls, segmented pills); it defaults to the floating tier |
-| `--glass-under-shadow-quiet`, `--glass-under-shadow-default`, `--glass-under-shadow-vivid` | the soft cast under a glass surface |
+| `--glass-under-shadow-quiet`, `--glass-under-shadow-default`, `--glass-under-shadow-vivid` | the soft cast under the liquid fill; a glass tier's shadow is its `--glass-shadow-<tier>` |
 | `--shadow-cartoon`, `--shadow-cartoon-hover`, `--shadow-cartoon-sm`, `--shadow-cartoon-md`, `--shadow-cartoon-lg` | the offset stamp of cartoon cards |
 | `--shadow-dock`, `--shadow-dock-collapsed` | the dock's glow, open and collapsed |
 | `--shadow-dock-override` | unset by default; set it on a dock to replace both dock shadows with one value |

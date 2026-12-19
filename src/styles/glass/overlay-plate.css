@@ -374,10 +374,8 @@
                 transparent
             );
 
-        /* The static cartoon under-stamp beneath the floating stack. */
-        box-shadow:
-            var(--glass-material-rim), var(--glass-under-shadow-vivid),
-            var(--glass-shadow-floating), var(--shadow-cartoon-lg);
+        /* The rim and the floating tier's one outer layer, as every anchored plate. */
+        box-shadow: var(--glass-material-rim), var(--glass-shadow-floating);
 
         /* THE COLLISION BOUND is the sizing law above (U/B7 D-3): the room reka
            measured below or above the trigger, less the 16px collision padding it

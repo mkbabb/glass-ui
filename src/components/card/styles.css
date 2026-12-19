@@ -80,21 +80,15 @@
         --glass-border-rung: oklch(from var(--foreground) l c h / var(--ink-edge));
     }
 
-    /* ── CAST — the role shadow COMPOSES; it never substitutes.
-       `[data-material][data-shadow]` (glass/material-roles.css, (0,2,0)) replaced
-       the rung's whole stack with the single role leg, so the DEFAULT card — the
-       one plate in the library that declares itself elevated — resolved one leg
-       and zero white channels: the elevated card was the deader material. The
-       list is stated ONCE here and composed twice (the focus rule appends to it),
-       and it is scoped to the resting rung because that is the rung `elevated`
-       resolves to; every other rung keeps the ladder's own stack untouched.
-       (W-SURFACE-MATERIAL deletes material-roles.css whole, which cures the
-       substitution for every non-card Surface a fortiori — C-2.) */
+    /* ── CAST — the rim and ONE outer layer, `--card-cast-rung`, which reads
+       `--shadow-card` (the resting tier's lift by default). A site sets its cards flat
+       with one line, `--shadow-card: 0 0 #0000`, and keeps the rim; it lifts one card
+       by re-pointing that card's `--card-cast-rung`, as a card whose face is one button
+       does on focus. The list is stated ONCE here and composed twice (the focus rule
+       appends to it). */
     .card {
-        --card-cast-rung: var(--glass-shadow-resting);
-        --card-cast:
-            var(--glass-material-rim), var(--glass-under-shadow-default),
-            var(--card-cast-rung), var(--shadow-card);
+        --card-cast-rung: var(--shadow-card);
+        --card-cast: var(--glass-material-rim), var(--card-cast-rung);
         /* The lift and the edge are the two channels that move; both are light,
            neither is spatial, so both ride the light clock. `.card[role="option"]`
            restates the whole coherent list rather than patching a duration —
