@@ -154,7 +154,10 @@ function playReduced(el: HTMLElement, options: PlaySpringOptions): SpringPlaybac
     return options.property === "opacity" ? fadeReduced(el, options) : dipReduced(el, options);
 }
 
-/** An opacity change fades over 150 ms; a retarget fades on from the opacity drawn now. */
+/**
+ * An opacity change fades over 150 ms; a retarget fades on from the opacity drawn now. Once it
+ * lands, or `stop()` holds it, the handle keeps where it left the body, as the spring's does.
+ */
 function fadeReduced(el: HTMLElement, options: PlaySpringOptions): SpringPlayback {
     const { format, from, to } = options;
     const animation = el.animate([{ opacity: format(from) }, { opacity: format(to) }], {
@@ -162,11 +165,20 @@ function fadeReduced(el: HTMLElement, options: PlaySpringOptions): SpringPlaybac
         easing: "ease-out",
         fill: "forwards",
     });
+    // Where the fade left the body once it has ended. Until then its opacity is read off the
+    // fade's own clock: the page's style of a node it does not render reads nothing (off the
+    // page) or the fade's end (WebKit, under `display: none`).
+    let left: number | null = null;
+    const end = (value: number): void => {
+        left = value;
+        keep(el, "opacity", format(value), animation);
+    };
     void animation.finished.then(
-        () => keep(el, "opacity", format(to), animation),
+        () => end(to),
         () => {},
     );
-    const drawn = (): number => Number(getComputedStyle(el).opacity);
+    const drawn = (): number =>
+        left ?? from + (to - from) * (animation.effect?.getComputedTiming().progress ?? 0);
     return {
         animation,
         state: () => ({ value: drawn(), velocity: 0 }),
@@ -175,7 +187,9 @@ function fadeReduced(el: HTMLElement, options: PlaySpringOptions): SpringPlaybac
             animation.cancel();
             return fadeReduced(el, { ...options, from: now, to: next });
         },
-        stop: () => keep(el, "opacity", format(drawn()), animation),
+        stop() {
+            if (left === null) end(drawn());
+        },
     };
 }
 

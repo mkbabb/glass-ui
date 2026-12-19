@@ -196,6 +196,23 @@ describe("playSpring", () => {
         expect(el.style.getPropertyValue("opacity")).toBe("1");
     });
 
+    // A browser's style reads nothing on a node off the page (a view a KeepAlive has put
+    // away); the stand-in reads "" there, as Chromium and WebKit do.
+    it("keeps a reduced fade where it landed when stop() comes off the page", async () => {
+        vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("reduce") }));
+        const read = window.getComputedStyle.bind(window);
+        vi.stubGlobal("getComputedStyle", (node: Element) =>
+            node.isConnected ? read(node) : ({ opacity: "", getPropertyValue: () => "" } as unknown as CSSStyleDeclaration),
+        );
+        const { el } = stage(true);
+        const run = playSpring(el, { property: "opacity", format: String, row: "present", from: 0, to: 1 });
+        await Promise.resolve();
+        await Promise.resolve();
+        run.stop();
+        expect(run.state()).toEqual({ value: 1, velocity: 0 });
+        expect(el.style.getPropertyValue("opacity")).toBe("1");
+    });
+
     // WebKit starts a part's own transition from the style under the animation, the start.
     it("ends the node's own transition on the property it settles on, and leaves the others", async () => {
         const { el, own } = stage(true);
