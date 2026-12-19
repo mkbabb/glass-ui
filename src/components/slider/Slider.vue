@@ -948,12 +948,16 @@ function portClip(box: DOMRect, reach: number[]): number[] | null {
         const port = [r.top + el.clientTop * k, 0, 0, r.left + el.clientLeft * k];
         port[1] = port[3] + el.clientWidth * k;
         port[2] = port[0] + el.clientHeight * k;
-        // How far the root has passed each side, and how much of it is still inside.
+        // How far the root has passed each side, and how much of it is still inside. The
+        // side closes as the root passes it, by the time the root has left; a reach longer
+        // than the root (a wide readout) closes in step with it, so the root inside the port
+        // lets out the whole reach.
         const past = [port[0] - box.top, box.right - port[1], box.bottom - port[2], port[3] - box.left];
         const size = [box.height, box.width, box.height, box.width];
         for (let side = 0; side < 4; side++) {
             if (!(side % 2 ? cx : cy)) continue;
-            const out = Math.min(reach[side], Math.max(0, Math.min(reach[side] - past[side], size[side] - past[side])));
+            const pace = Math.max(1, reach[side] / Math.max(size[side], 1e-3));
+            const out = Math.min(reach[side], Math.max(0, reach[side] - past[side] * pace));
             const edge = port[side] + (side === 0 || side === 3 ? -out : out);
             clip[side] = side === 0 || side === 3 ? Math.max(clip[side], edge) : Math.min(clip[side], edge);
         }
