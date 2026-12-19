@@ -46,7 +46,7 @@
     .command__input-wrapper[data-register="field"] {
         flex: none;
         block-size: var(--control-h-md);
-        border-radius: var(--radius-control);
+        border-radius: min(var(--radius-control), var(--radius-pill));
         /* The ring at rest (`.focus-ring`). Its tween rides the control surface's list. */
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
         outline-offset: 2px;

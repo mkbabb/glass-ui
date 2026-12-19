@@ -39,10 +39,13 @@
    `--radius-floor` read `--radius-mark`; `--radius-card`, `--radius-panel` and
    `--radius-media` read `--radius-surface`, and `--radius-dialog` follows
    `--radius-card`. A theme sets the three role tokens and reaches every corner
-   except a value named for the round shape. `--radius-control: var(--radius-pill)`
-   at a root rounds every control to 16 px: a full pill up to 32 px tall, a rounded
-   rectangle on a taller control, so the 40 px Button gets 16 px corners, not a
-   stadium. A menu row stays within its plate (utilities/base.css).
+   except a value named for the round shape. `--radius-control: var(--radius-stadium)`
+   at a root brings back 11.3's round ends: every Button, icon Button, toggle item and
+   the Dialog's close button draws half its own height, and a field (Input, Textarea,
+   the Select trigger, the Command field, `--radius-field`) is bounded at the pill, so
+   it keeps 16 px. A menu row and a Select option stay within their plate
+   (utilities/base.css). `--radius-control: var(--radius-pill)` instead gives 16 px
+   corners: a full pill only on a control 32 px tall or less.
 
    ROUND STAYS ROUND where the shape is the meaning: `--radius-pill`,
    `--radius-circle` and `--radius-stadium` keep their values for true capsules (the
@@ -145,9 +148,9 @@
     /* The media tile's corner (Skeleton, Avatar `shape="square"`): the surface role. */
     --radius-media:   var(--radius-surface);
     --radius-button:  var(--radius-control);
-    /* The multi-line field (Textarea) reads the control corner, as a single-line field
-       does. */
-    --radius-field:   var(--radius-control);
+    /* The field corner: the control corner, bounded at the pill, as glass's own fields
+       draw it at their element (_shared/field/control.css). */
+    --radius-field:   min(var(--radius-control), var(--radius-pill));
     /* The vertical SegmentedTabs strip's corner, the control corner unless a site
        sets it; the concentric track calc re-resolves the track's corner off it. */
     --radius-strip:   var(--radius-control);

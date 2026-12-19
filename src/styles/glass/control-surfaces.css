@@ -39,7 +39,8 @@
            the field height WITHOUT a recipe fork — ONE substitution rung, the
            cohort is still the source. */
         height: var(--control-pill-h, var(--control-h-md));
-        border-radius: var(--radius-control);
+        /* A field: the control corner, bounded at the pill (_shared/field/control.css). */
+        border-radius: min(var(--radius-control), var(--radius-pill));
         /* The resting field edge reads as an enclosed control at rest
            (~15%α — ~2× an 8% glass-wash floor, which vanishes on cream). The
            `:focus-visible` accent ring + the `:user-invalid`/`[aria-invalid]`
@@ -222,5 +223,11 @@
        surface. */
     .glass-wash[role="combobox"] {
         border-color: var(--surface-tint-15);
+    }
+
+    /* The Select trigger is a field: the control corner, bounded at the pill
+       (_shared/field/control.css). A class the site passes still wins. */
+    [data-slot="select-trigger"] {
+        border-radius: min(var(--radius-control), var(--radius-pill));
     }
 }

@@ -146,10 +146,13 @@
     /* ── GEOMETRY, per kind ──
        A single-line field and a multi-line box both read the control role, by the one
        name, so a theme set on a subtree reaches both fields of a form. (`--radius-field`
-       is resolved at the root, so a subtree's `--radius-control` would not reach it.) */
+       is resolved at the root, so a subtree's `--radius-control` would not reach it.)
+       A field is bounded at the pill corner: a site that sets the control corner to the
+       stadium gets round-ended buttons and keeps its fields at 16 px, as 11.3 drew them,
+       rather than a capsule Textarea. */
     .field-control[data-kind="input"] {
         block-size: var(--field-control-height);
-        border-radius: var(--radius-control);
+        border-radius: min(var(--radius-control), var(--radius-pill));
     }
 
     .field-control[data-kind="textarea"] {
@@ -180,7 +183,7 @@
             var(--field-rows, 2) * 1lh + 2 * (0.75rem * var(--ui-scale)) + 2px
         );
         max-block-size: var(--textarea-content-max);
-        border-radius: var(--radius-control);
+        border-radius: min(var(--radius-control), var(--radius-pill));
         padding-block: calc(0.75rem * var(--ui-scale));
         line-height: var(--type-leading-body);
         overflow: auto;

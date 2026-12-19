@@ -253,7 +253,7 @@ describe("3. exact W1 bindings", () => {
     // reason, as the tags-input strike below.
     it("Search input-bar → --radius-control (the recipe outlives its component)", () => {
         const bar = rule(read("src/styles/utilities/components.css"), "\\.input-bar");
-        expect(bar).toContain("border-radius: var(--radius-control)");
+        expect(bar).toContain("border-radius: min(var(--radius-control), var(--radius-pill))");
         expect(bar).not.toContain("--radius-2xl");
     });
 
@@ -266,9 +266,24 @@ describe("3. exact W1 bindings", () => {
     it("keeps the real Input on the control role, never on the tile rung", () => {
         const field = strip(read("src/components/_shared/field/control.css"));
         expect(field).toMatch(
-            /\.field-control\[data-kind="input"\]\s*\{[^}]*border-radius:\s*var\(--radius-control\)/,
+            /\.field-control\[data-kind="input"\]\s*\{[^}]*border-radius:\s*min\(var\(--radius-control\), var\(--radius-pill\)\)/,
         );
         expect(field).not.toContain("--radius-media");
+    });
+
+    it("bounds every field at the pill corner, so the stadium line keeps fields at 16 px", () => {
+        const B = "min(var(--radius-control), var(--radius-pill))";
+        const field = strip(read("src/components/_shared/field/control.css"));
+        for (const kind of ["input", "textarea"]) {
+            expect(field).toMatch(new RegExp(`\\.field-control\\[data-kind="${kind}"\\]\\s*\\{[^}]*?border-radius:\\s*min\\(var\\(--radius-control\\), var\\(--radius-pill\\)\\);`));
+        }
+        expect(strip(read("src/styles/glass/control-surfaces.css"))).toMatch(
+            /\[data-slot="select-trigger"\]\s*\{\s*border-radius:\s*min\(var\(--radius-control\), var\(--radius-pill\)\);/,
+        );
+        expect(read("src/components/select/SelectTrigger.vue")).not.toMatch(/["' ]rounded-control[ "']/);
+        expect(rule(read("src/components/command/styles.css"), '\\.command__input-wrapper\\[data-register="field"\\]')).toContain(`border-radius: ${B}`);
+        expect(rule(read("src/styles/glass/control-surfaces.css"), "\\.input-pill")).toContain(`border-radius: ${B}`);
+        expect(RADIUS_DECLS.get("--radius-field")).toBe(B);
     });
 
     it("reads one name on both fields, so a subtree's control corner reaches a whole form", () => {
@@ -339,6 +354,13 @@ const resolveAlias = (map: Map<string, string>, token: string): string => {
     while (map.has(cur) && !seen.has(cur)) {
         seen.add(cur);
         const value = map.get(cur)!;
+        // A field's corner is bounded at the pill: `min(var(--a), var(--b))` resolves
+        // to the smaller of the two.
+        const bound = value.match(/^min\(\s*var\(\s*(--[\w-]+)\s*\)\s*,\s*var\(\s*(--[\w-]+)\s*\)\s*\)$/);
+        if (bound) {
+            const [a, b] = [bound[1]!, bound[2]!].map((t) => px(resolveAlias(map, t)));
+            return `${Math.min(a!, b!)}px`;
+        }
         const alias = value.match(/^var\(\s*(--[\w-]+)\s*\)$/);
         if (!alias) return value;
         cur = alias[1]!;

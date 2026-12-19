@@ -109,12 +109,12 @@ describe("dialog inner controls — the concentric inversion, cured by subtracti
         expect(modal).toBeUndefined();
     });
 
-    it("keeps the control corner on the single-line input at every scope", () => {
+    it("keeps the control corner, bounded at the pill, on the single-line input at every scope", () => {
         const base = borderRadiusIn(
             fieldControl,
             /(?:^|\n)\s*\.field-control\[data-kind="input"\]\s*\{([^}]*)\}/,
         );
-        expect(base).toBe("var(--radius-control)");
+        expect(base).toBe("min(var(--radius-control), var(--radius-pill))");
     });
 
     it("keeps the plate strictly rounder than the control it contains", () => {
