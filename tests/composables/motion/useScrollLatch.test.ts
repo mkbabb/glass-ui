@@ -522,10 +522,19 @@ describe("a unit that takes the focus while it is out", () => {
         el.dispatchEvent(new FocusEvent("focusin", { bubbles: true, composed: true }));
     };
 
-    it("comes in where it is, with no room, and goes out once wholly out of view", async () => {
+    // happy-dom matches :focus-within on the focused element alone; a browser matches its
+    // ancestors too, as here.
+    const focusWithin = (card: Element): void => {
+        const matches = card.matches.bind(card);
+        vi.spyOn(card, "matches").mockImplementation((s) => (s === ":focus-within" ? card.contains(document.activeElement) : matches(s)));
+    };
+
+    it("is read again, comes in where any of it shows, with no room, and goes out once wholly out of view", async () => {
         const root = document.body.appendChild(document.createElement("section"));
         const card = root.appendChild(document.createElement("article"));
         const button = card.appendChild(document.createElement("button"));
+        const elsewhere = root.appendChild(document.createElement("button"));
+        focusWithin(card);
         const scope = effectScope();
         const before = TestIntersectionObserver.instances.length;
         const seen: ScrollLatchFlip[] = [];
@@ -538,9 +547,16 @@ describe("a unit that takes the focus while it is out", () => {
         await frame();
         expect(seen.map((f) => f.state)).toEqual(["out"]);
 
+        // The focus asks for a reading: the card is watched again, and the reading the
+        // observer then gives brings it in where it is.
+        edgeObserver!.observe.mockClear();
+        button.focus();
         focusIn(button);
+        expect(edgeObserver!.observe).toHaveBeenCalledWith(card);
+        deliver(edgeObserver!, [entry(card, 760, 200, edgeObserver!)]);
         await frame();
         expect(seen.slice(1)).toEqual([{ state: "in", from: "end", first: false, step: 0, room: 0 }]);
+        elsewhere.focus();
         // Held in at the same reading, and sent out only once wholly past the foot.
         deliver(edgeObserver!, [entry(card, 770, 200, edgeObserver!)]);
         await frame();
@@ -566,6 +582,8 @@ describe("a unit that takes the focus while it is out", () => {
         const root = document.body.appendChild(document.createElement("section"));
         const card = root.appendChild(document.createElement("article"));
         const link = card.appendChild(document.createElement("a"));
+        link.href = "#";
+        focusWithin(card);
         const scope = effectScope();
         const before = TestIntersectionObserver.instances.length;
         scope.run(() => useScrollLatch({ root, inset: 56 }));
@@ -582,7 +600,9 @@ describe("a unit that takes the focus while it is out", () => {
         await frame();
         await Promise.resolve();
         expect([card.getAttribute("data-latch"), card.getAttribute("data-latch-from")]).toEqual(["out", "start"]);
+        link.focus();
         focusIn(link);
+        deliver(edgeObserver!, [entry(card, 56 + 40 - 200, 200, edgeObserver!)]);
         await frame();
         await Promise.resolve();
         expect([card.getAttribute("data-latch"), card.getAttribute("data-latch-from")]).toEqual(["in", "start"]);
@@ -594,6 +614,85 @@ describe("a unit that takes the focus while it is out", () => {
 describe("a unit that holds the focus", () => {
     afterEach(() => {
         document.body.innerHTML = "";
+    });
+
+    const holding = () => {
+        const root = document.body.appendChild(document.createElement("section"));
+        const card = root.appendChild(document.createElement("article"));
+        const button = card.appendChild(document.createElement("button"));
+        const elsewhere = root.appendChild(document.createElement("button"));
+        const matches = card.matches.bind(card);
+        vi.spyOn(card, "matches").mockImplementation((s) => (s === ":focus-within" ? card.contains(document.activeElement) : matches(s)));
+        return { root, card, button, elsewhere };
+    };
+
+    it("is read again when the focus leaves it, so one wholly out of view goes out at once", async () => {
+        const { root, card, button, elsewhere } = holding();
+        const scope = effectScope();
+        const before = TestIntersectionObserver.instances.length;
+        const seen: string[] = [];
+        scope.run(() => useScrollLatch({ root, inset: 56 }).observe(card, (f) => seen.push(f.state)));
+        const [edgeObserver] = TestIntersectionObserver.instances.slice(before);
+        deliver(edgeObserver!, [entry(card, 300, 200, edgeObserver!)]);
+        await frame();
+        button.focus();
+        // Scrolled wholly below the fold, it is held in.
+        deliver(edgeObserver!, [entry(card, 900, 200, edgeObserver!)]);
+        await frame();
+        expect(seen).toEqual(["in"]);
+        // The focus leaves: the card is watched again, and the reading sends it out with no
+        // crossing of a line.
+        edgeObserver!.observe.mockClear();
+        elsewhere.focus();
+        card.dispatchEvent(new FocusEvent("focusout", { bubbles: true, composed: true }));
+        expect(edgeObserver!.observe).toHaveBeenCalledWith(card);
+        deliver(edgeObserver!, [entry(card, 900, 200, edgeObserver!)]);
+        await frame();
+        expect(seen).toEqual(["in", "out"]);
+        scope.stop();
+    });
+
+    it("hears the focus in the capture phase, so a handler that stops it inside the unit does not hide its control", async () => {
+        const { root, card, button } = holding();
+        card.addEventListener("focusin", (e) => e.stopPropagation());
+        const scope = effectScope();
+        const before = TestIntersectionObserver.instances.length;
+        const seen: string[] = [];
+        scope.run(() => useScrollLatch({ root, inset: 56 }).observe(card, (f) => seen.push(f.state)));
+        const [edgeObserver] = TestIntersectionObserver.instances.slice(before);
+        deliver(edgeObserver!, [entry(card, 900, 200, edgeObserver!)]);
+        await frame();
+        deliver(edgeObserver!, [entry(card, 760, 200, edgeObserver!)]);
+        await frame();
+        expect(seen).toEqual(["out"]);
+        button.focus();
+        button.dispatchEvent(new FocusEvent("focusin", { bubbles: true, composed: true }));
+        deliver(edgeObserver!, [entry(card, 760, 200, edgeObserver!)]);
+        await frame();
+        expect(seen).toEqual(["out", "in"]);
+        scope.stop();
+    });
+
+    it("stays out when the focus reaches it wholly out of view, and comes in once any of it shows", async () => {
+        const { root, card, button } = holding();
+        const scope = effectScope();
+        const before = TestIntersectionObserver.instances.length;
+        const seen: ScrollLatchFlip[] = [];
+        scope.run(() => useScrollLatch({ root, inset: 56 }).observe(card, (f) => seen.push(f)));
+        const [edgeObserver] = TestIntersectionObserver.instances.slice(before);
+        deliver(edgeObserver!, [entry(card, 900, 200, edgeObserver!)]);
+        await frame();
+        // A focus that does not scroll (an overlay's returning focus): read, still out.
+        button.focus();
+        button.dispatchEvent(new FocusEvent("focusin", { bubbles: true, composed: true }));
+        deliver(edgeObserver!, [entry(card, 900, 200, edgeObserver!)]);
+        await frame();
+        expect(seen.map((f) => f.state)).toEqual(["out"]);
+        // Seen: it comes in where it is.
+        deliver(edgeObserver!, [entry(card, 790, 200, edgeObserver!)]);
+        await frame();
+        expect(seen.slice(1)).toEqual([{ state: "in", from: "end", first: false, step: 0, room: 0 }]);
+        scope.stop();
     });
 
     it("stays in while it is wholly out of view, and goes out once the focus has left", async () => {

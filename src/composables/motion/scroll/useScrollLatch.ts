@@ -259,14 +259,18 @@ class LatchRoot implements ScrollLatch {
             rootMargin: `${-(inset + line)}px 0px -25% 0px`,
             threshold: 0,
         });
-        (this.root ?? document).addEventListener("focusin", this.focus);
+        // In the capture phase, so a handler inside a unit that stops the event does not
+        // keep its control hidden.
+        (this.root ?? document).addEventListener("focusin", this.focus, true);
+        (this.root ?? document).addEventListener("focusout", this.blur, true);
     }
 
     private disconnect(): void {
         this.edge?.disconnect();
         this.band?.disconnect();
         this.edge = this.band = null;
-        (this.root ?? document).removeEventListener("focusin", this.focus);
+        (this.root ?? document).removeEventListener("focusin", this.focus, true);
+        (this.root ?? document).removeEventListener("focusout", this.blur, true);
     }
 
     private watch(el: Element): void {
@@ -279,20 +283,25 @@ class LatchRoot implements ScrollLatch {
         this.band?.unobserve(el);
     }
 
-    /** A unit that takes the focus while it is out comes in where it is, by the edge it
-     *  was read at. It is in view or about to be scrolled there, so nothing moves it toward
-     *  an edge (no room). */
-    private readonly focus = (event: Event): void => {
-        const flips: Array<[Element, Unit, LatchStep]> = [];
+    /** The units on an event's path in `state`, read again: each observer reports them
+     *  afresh, and each reading goes through `read`. */
+    private reread(event: Event, state: ScrollLatchState): void {
         for (const node of event.composedPath()) {
-            for (const unit of this.units.get(node as Element) ?? []) {
-                if (unit.state !== "out") continue;
-                unit.state = "in";
-                flips.push([node as Element, unit, { state: "in", from: unit.from, first: false, room: 0 }]);
-            }
+            const units = this.units.get(node as Element);
+            if (!units || ![...units].some((unit) => unit.state === state)) continue;
+            this.unwatch(node as Element);
+            this.watch(node as Element);
         }
-        this.queue(flips);
-    };
+    }
+
+    /** A unit that takes the focus while it is out is read again, so it comes in where any
+     *  of it shows, and one wholly out of view (a focus that does not scroll, as an
+     *  overlay's returning focus is) arrives as any unit does once it is seen. */
+    private readonly focus = (event: Event): void => this.reread(event, "out");
+
+    /** A unit the focus leaves is read again, so one the hold kept in while wholly out of
+     *  view goes out, and arrives with its siblings when it comes back. */
+    private readonly blur = (event: Event): void => this.reread(event, "in");
 
     private read(observer: "edge" | "line", entries: IntersectionObserverEntry[]): void {
         const flips: Array<[Element, Unit, LatchStep]> = [];
@@ -318,10 +327,15 @@ class LatchRoot implements ScrollLatch {
                         ? rootBottom + (rootBottom - rootTop + this.rules.inset + this.rules.line) / 3
                         : rootBottom,
             };
+            const focused = (): boolean => entry.target.matches(":focus-within");
             for (const unit of units) {
                 let next = latchNext(unit, signal, this.rules);
-                // A unit that holds the focus stays in, and is in at its first reading.
-                if (next?.state === "out" && entry.target.matches(":focus-within")) next = next.first ? { ...next, state: "in" } : null;
+                // A unit that holds the focus stays in, and is in at its first reading. One
+                // that is out comes in as soon as any of it shows, where it is (no room), so
+                // the control that holds the focus is never hidden.
+                if (next?.state === "out" && focused()) next = next.first ? { ...next, state: "in" } : null;
+                else if (!next && observer === "edge" && unit.state === "out" && signal.intersecting && focused())
+                    next = { state: "in", from: unit.from, first: false, room: 0 };
                 if (!next) continue;
                 unit.state = next.state;
                 unit.from = next.from;

@@ -71,7 +71,10 @@ useScrollLatch({ inset: 56 });
 - A unit that is out is hidden and takes no pointer, nor does anything in it, whatever
   `pointer-events` it sets, so the part of it still on screen is neither hovered nor
   pressed. A control there that takes the keyboard focus brings its unit in where it
-  is, and a unit that holds the focus stays in. A unit in view at first paint is in at
+  is; a unit the focus reaches while wholly out of view (a focus that does not scroll,
+  as an overlay's returning focus is) comes in once any of it shows. A unit that holds
+  the focus stays in until the focus leaves; it is then read again, so one wholly out
+  of view goes out and arrives with its siblings. A unit in view at first paint is in at
   once; nothing moves. Under Reduce Motion, in print and in forced colours no unit is
   hidden.
 - The options belong to the scroll root. Each call sets the ones it passes, over those
