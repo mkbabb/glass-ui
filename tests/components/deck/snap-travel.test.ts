@@ -1074,6 +1074,34 @@ describe("useDeckSnap — moving", () => {
         expect(moving.value).toBe(false);
     });
 
+    // A second press made while the last seat settles: that seat's rest, read once its
+    // scroll has been still for the idle floor, comes during the new dip's out leg.
+    it("under reduced motion holds moving through a press made while the last seat settles, so the slide pressed for runs once, at rest", async () => {
+        setReduced(true);
+        holdDips = true;
+        const { deck, el, moving } = movingHarness();
+        vi.advanceTimersByTime(200);
+        const running = () => deck.index.value === 2 && !moving.value;
+        deck.go(1);
+        await nextTick();
+        dips[0]!.finish();
+        await Promise.resolve();
+        await nextTick();
+        deck.go(2);
+        await nextTick();
+        const seen = [running()];
+        vi.advanceTimersByTime(200);
+        seen.push(running());
+        for (const d of dips) d.finish();
+        await Promise.resolve();
+        await nextTick();
+        seen.push(running());
+        el.dispatchEvent(new Event("scrollend"));
+        await nextTick();
+        seen.push(running());
+        expect(seen).toEqual([false, false, false, true]);
+    });
+
     it("hands each slide the strip's moving beside active", async () => {
         const seen: boolean[] = [];
         const Host = defineComponent({

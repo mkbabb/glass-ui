@@ -56,7 +56,9 @@ export interface UseDeckSnap {
     /** Re-measure the member extent (a resize, a member count change). */
     measure(): void;
     /** The strip is moving: from its first scroll event, or a scroll call, until it
-        rests (its `scrollend`, or 150 ms with no scroll event). */
+        rests (its `scrollend`, or 150 ms with no scroll event). Under reduced motion a
+        press raises it as its dip starts, and a rest heard during the dip's out leg is an
+        earlier seat's, which leaves it raised. */
     moving: Readonly<Ref<boolean>>;
 }
 
@@ -218,7 +220,10 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         on, and the continuous channel reads its position, still. While a wheel is armed or
         a finger is down, the wheel's pause commits instead, and so does the lift. */
     function rest(): void {
-        moving.value = false;
+        // A rest heard while a dip's out leg runs is an earlier seat's (its `scrollend`, or
+        // the idle floor its scroll armed): the strip is still moving for the press, until
+        // the dip's own seat rests or `reveal()` finds no seat to make.
+        if (!dip) moving.value = false;
         lastTime = 0;
         settle();
         if (!wheeling && !start) commit(restingOn());
