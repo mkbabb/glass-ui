@@ -370,9 +370,13 @@ corner except a value named for the round shape.
 | control | `--radius-control` | var(--radius-md) | 6 px | Button (its icon arm too), ToggleGroup item, a SegmentedTabs tab and indicator, Input, Textarea, SelectTrigger, the Command field, the Chip's `rounded` and `icon` shapes, `.glass-capsule`, `.input-pill`; a menu row, bounded by the relay so it never rounds past its plate (4 px in a menu) |
 | surface | `--radius-surface` | var(--radius)  | 10 px | Card, the room card, Dialog, Sheet, Popover, menu, Select listbox, hint, Toast, a table's card, panel, a media tile, the Chip's `cell` shape |
 
-A site that wants rounder controls sets `--radius-control: var(--radius-pill)` at its root:
-every control rounds to 16 px, a full pill up to 32 px tall and a rounded rectangle on a taller
-one (the 40 px Button, a 44 px touch Button), and a menu row stays within its plate. Round stays round where the shape is the meaning: `--radius-pill`,
+A site that wants 11.3's round ends back sets `--radius-control: var(--radius-stadium)` at its
+root: every Button, icon Button, toggle item and the Dialog's close button draws half its own
+height, and every field (Input, Textarea, NumberField, SelectTrigger, the Command field,
+`.input-pill`, `.input-bar`) reads `min(var(--radius-control), var(--radius-pill))` at its
+element, so it keeps 16 px. A menu row and a Select option stay within their plate.
+`--radius-control: var(--radius-pill)` instead rounds every control to 16 px, a full pill up to
+32 px tall and a rounded rectangle on a taller one. Round stays round where the shape is the meaning: `--radius-pill`,
 `--radius-circle` and `--radius-stadium` keep their values for true capsules (the Slider's band,
 pager dots, the status dot, scrollbars, a sheet's grip, avatars with `shape="circle"`, the
 Chip's `shape="pill"`, the dock's `shape="pill"`).
@@ -401,7 +405,7 @@ Chip's `shape="pill"`, the dock's `shape="pill"`).
 | `--radius-control`  | var(--radius-md)   | 6 px  | The control role                                           |
 | `--radius-surface`  | var(--radius)      | 10 px | The surface role                                           |
 | `--radius-media`    | var(--radius-surface) | 10 px | Media tile — Skeleton default, Avatar square             |
-| `--radius-field`    | var(--radius-control) | 6 px | Input, Textarea, a dialog-nested field                    |
+| `--radius-field`    | min(var(--radius-control), var(--radius-pill)) | 6 px | The field corner, for a field of a site's own; glass's fields read the same bound at their element |
 | `--radius-card`     | var(--radius-surface) | 10 px | Content card, the room card                              |
 | `--radius-dialog`   | var(--radius-card) | 10 px | Follows the card; no part reads it (the Dialog reads `--radius-surface`) |
 | `--radius-panel`    | var(--radius-surface) | 10 px | Panel, configurator, Command panel, the hint            |
