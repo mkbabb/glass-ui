@@ -16,8 +16,11 @@ independent from geometry:
 - `mode: static | selectable | action | removable` — `static` is the noninteractive
   default; selectable uses Toggle and `aria-pressed`; action is a native button;
   removable is static content with one separately named remove button.
-- `shape: pill | cell | icon` — geometry only. It never changes role, focus, state,
-  or events.
+- `shape: rounded | pill | cell | icon` — geometry only. It never changes role, focus,
+  state, or events. `rounded`, the default, takes the control corner
+  (`--radius-control`); `pill` keeps `--radius-pill`, 16 px, round ends up to 32 px
+  tall; `icon` is a square box sized to its glyph, on the control corner; `cell` is a
+  column chip on the card corner (`--radius-card`).
 - `size: xs | sm | md | lg`, `tone`, and `surface` remain orthogonal visual axes.
   `xs` is the static micro-pill rung (4/2px pads, fixed 11px roman type); `md` is the
   default. On a coarse pointer an INTERACTIVE chip still takes the 44px touch floor

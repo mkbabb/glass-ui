@@ -144,17 +144,12 @@
     }
 
     /* ── GEOMETRY, per kind ──
-       Two geometries, four shells, and the radius rungs are #23 W-RADIUS-ROLE's
-       to name: a single-line field keeps the stadium (`--radius-pill`, clamped by
-       the engine to half its own block-size), a multi-line box does not (a box is
-       not a stadium — `--radius-field`). This lane's spec drafted "10px
-       everywhere"; the landed 7-role spine — which §9 routes this exact question
-       to — ruled otherwise and deleted the third fork (a dialog-ancestry override
-       with a nine-line apologia) on the way. The spine wins; nothing here
-       re-litigates it. */
+       A single-line field and a multi-line box both read the control role: the
+       Input through `--radius-control`, the Textarea through `--radius-field`, its
+       alias. */
     .field-control[data-kind="input"] {
         block-size: var(--field-control-height);
-        border-radius: var(--radius-pill);
+        border-radius: var(--radius-control);
     }
 
     .field-control[data-kind="textarea"] {

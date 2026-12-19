@@ -224,7 +224,16 @@
     .interactive-item {
         /* identity base */
         scale: 1;
-        border-radius: var(--radius-lg);
+        /* A row is pressed like a control, so it reads the control role, bounded by the
+           relay (theme/radius.css): never rounder than the plate that holds it less that
+           plate's pad, so a theme that rounds its controls cannot round a row past its
+           menu. In a menu (10 px, a 12 px pad) that is the 4 px floor; with no plate it is
+           the control corner. The Select's options read their plate's corner less the
+           viewport's inset (glass/overlay-plate.css). */
+        border-radius: min(
+            var(--radius-control),
+            max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))
+        );
         user-select: none;
         /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
         --_transition-reduced:

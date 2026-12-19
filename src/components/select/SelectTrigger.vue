@@ -68,7 +68,7 @@ const forwardedAttrs = computed(() => {
                 // no inline re-spell. The FOCUS ring itself is `.focus-ring`'s
                 // outline (base.css), which coexists with the rim rather than
                 // replacing it the way a box-shadow ring did.
-                'tap-squish focus-ring flex w-full cursor-pointer items-center justify-between rounded-pill px-3 py-2 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled [&>span]:line-clamp-1 transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
+                'tap-squish focus-ring flex w-full cursor-pointer items-center justify-between rounded-control px-3 py-2 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled [&>span]:line-clamp-1 transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
                 props.class,
             )
         "

@@ -11,6 +11,10 @@
            same time as a dropdown disagree with it by 4px. */
         border-radius: var(--radius-card);
         color: var(--popover-foreground);
+        /* It publishes that corner and its list's pad to the relay, so a row inside it
+           stays concentric with it, as a row in a menu does. */
+        --radius-ctx: var(--radius-card);
+        --radius-inset: var(--overlay-pad);
     }
 
     /* THE PALETTE HANGS FROM A FIXED TOP. Centred on its own height, the field moved as
@@ -37,14 +41,14 @@
         padding-inline: 0.75rem;
     }
 
-    /* THE TWO ROWS (register.ts). A field takes the Select trigger's height and stadium
+    /* THE TWO ROWS (register.ts). A field takes the Select trigger's height and control
        corner beside the paper and rim it composes (CommandInput.vue), so a finder and a
        select in one drawer are one field style, flush with the column. It does not shrink:
        a height-bounded command column took the row below `--control-h-md`. */
     .command__input-wrapper[data-register="field"] {
         flex: none;
         block-size: var(--control-h-md);
-        border-radius: var(--radius-pill);
+        border-radius: var(--radius-control);
         /* The ring at rest (`.focus-ring`). Its tween rides the control surface's list. */
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
         outline-offset: 2px;

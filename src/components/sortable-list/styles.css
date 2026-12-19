@@ -170,8 +170,8 @@
     }
 
     /* ── the grip ───────────────────────────────────────────────────────────────
-       32 = the glyph plus its own padding on both sides, a pill because §4 binds the
-       "grip" role to the stadium. The coarse floor arrives through the existing
+       32 = the glyph plus its own padding on both sides, on the control role, as an
+       icon-only Button. The coarse floor arrives through the existing
        `[data-control-target]` responsive block (44), which is why no 44 appears here. */
     .sortable-handle {
         --sortable-grip-glyph: var(--icon-md);
@@ -180,7 +180,7 @@
         justify-content: center;
         inline-size: calc(var(--sortable-grip-glyph) + var(--space-atom) * 2);
         block-size: calc(var(--sortable-grip-glyph) + var(--space-atom) * 2);
-        border-radius: var(--radius-pill);
+        border-radius: var(--radius-control);
         color: oklch(from var(--foreground) l c h / var(--ink-perimeter));
         /* The ring at rest (`.focus-ring`). */
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;

@@ -183,7 +183,7 @@
     }
 
     /* THE ✕. 44×44 hit box via the button's own padding, glyph `--ui-glyph` (16 at a 16 px
-     * root on a fine pointer, as a Button's glyph), capsule on an inset
+     * root on a fine pointer, as a Button's glyph), the control corner on an inset
      * ::before. Rest ink is `--foreground` at ≥3:1 — the shipped `opacity-70` compounded
      * every state into the same wash. */
     :where([data-slot="dialog-close"]) {
@@ -195,7 +195,7 @@
         justify-content: center;
         inline-size: var(--touch-target);
         block-size: var(--touch-target);
-        border-radius: var(--radius-circle);
+        border-radius: var(--radius-control);
         color: var(--foreground);
         cursor: pointer;
         isolation: isolate;

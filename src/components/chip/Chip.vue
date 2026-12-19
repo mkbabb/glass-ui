@@ -32,7 +32,7 @@ const emit = defineEmits<{
 
 const attrs = useAttrs();
 const mode = computed<ChipMode>(() => props.mode ?? "static");
-const shape = computed(() => props.shape ?? "pill");
+const shape = computed(() => props.shape ?? "rounded");
 const size = computed(() => props.size ?? "md");
 const controlAttrs = computed(() =>
     Object.fromEntries(
