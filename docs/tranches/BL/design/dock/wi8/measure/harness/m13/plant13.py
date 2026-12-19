@@ -167,6 +167,15 @@ add("diag13", "H.3's cause readings (RU-341, RU-344, RU-338, the flip), logged i
     (GDV, '        dockEl.value?.setAttribute("data-morphing", "");\n', '        dockEl.value?.setAttribute("data-morphing", "");\n        ' + LOG + '({ k: "flip", t: performance.now(), open });\n'),
 ])
 
+# RU-352 form (1) as amended R8: each plate casts the dock's one shadow and the root none. The capsule's plate is a
+# second `.dock-plate` (capsule.css:218-223), so it already takes the plate's one cast (dock.css:96-98); the root's own
+# cast on an open capsule dock (capsule.css:169-171) is the second, and the prototype takes it out.
+CAPCSS = D + "styles/capsule.css"
+add("proto13-cast", "RU-352 form (1): the root's cast on an open capsule dock out (capsule.css:169-171); each plate keeps the plate's cast", [
+    (CAPCSS, "    .glass-dock[data-capsule]:not(.collapsed) {\n        box-shadow: var(--shadow-dock-override, var(--shadow-dock));\n    }\n",
+             "    /* MEASURE-13 PROTOTYPE proto13-cast (RU-352 form (1)): the root casts none; each plate casts its own. */\n"),
+])
+
 def stage(tree, names):
     files, bad = {}, []
     for n in names:
