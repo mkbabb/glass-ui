@@ -45,17 +45,11 @@
            `z-index: 1` fixed header paints over the strip whatever material it wears. */
         isolation: isolate;
         --bouncy-track-trim: 0.1875rem;
-        /* The pill reads the role-bearing `--radius-tab` (= `--radius-pill`, 1rem): on
-           a strip up to 32px tall it clamps to half-height, a true stadium end-cap; a
-           taller strip takes 16px corners. The TRACK corner is CONCENTRIC with the pill (Apple's
-           `.containerConcentric`): the pill radius + the trim inset, so a stadium pill
-           sits inside a near-stadium track. No breakpoint radius bump — a stadium does
-           not change radius across viewports (clean break, the 640px radius lines gone).
-           Under a coarse pointer a tab grows to `--control-floor` (44px); the radius
-           follows it to half that height, so the tab, the indicator and the track stay
-           capsules at the touch floor. On a fine pointer the floor is 0 and the radius is
-           `--radius-tab` as before. */
-        --bouncy-slider-radius: max(var(--radius-tab), calc(var(--control-floor) / 2));
+        /* A tab and the indicator read `--radius-tab`, the control corner, at every
+           pointer: under a coarse pointer a tab grows to `--control-floor` (44px) and
+           keeps the desktop tab's corner. The TRACK corner is CONCENTRIC with the tab
+           (Apple's `.containerConcentric`): the tab's corner plus the trim inset. */
+        --bouncy-slider-radius: var(--radius-tab);
         --bouncy-track-radius: calc(var(--bouncy-slider-radius) + var(--bouncy-track-trim));
         position: relative;
         display: inline-grid;
@@ -120,11 +114,9 @@
 
     /* Past 20rem the horizontal strip is a bar (U/B7 G1-7, `useBarShape`): the one
        radius seam re-binds to `--radius-bar`, so the tabs, the indicator and the
-       concentric track follow it. Under a coarse pointer the bar keeps round ends: the
-       radius takes half the touch floor, as the stadium arm above does, so a 44 px tab
-       is a capsule and the strip round it (44 px and its trim, 50 px) is one too. */
+       concentric track follow it, under a coarse pointer too. */
     .segmented-tabs[data-shape="bar"]:not(.segmented-tabs--vertical) {
-        --bouncy-slider-radius: max(var(--radius-bar), calc(var(--control-floor) / 2));
+        --bouncy-slider-radius: var(--radius-bar);
     }
 
     /* ── The vertical orientation axis (the block stack) ── */
@@ -134,13 +126,9 @@
         grid-auto-flow: unset;
         grid-auto-columns: unset;
         align-items: stretch;
-        /* (Law 2 — capsule-vs-card). A COLUMN-STACK track cannot
-           wear the horizontal arm's `--radius-tab`: a multi-row box needs the bounded
-           strip corner. The vertical arm
-           re-binds the family radius var onto the BOUNDED `--radius-strip` (≈12px); the
-           shipped concentric track calc (`--bouncy-track-radius`, above) re-resolves the
-           track corner off it for free. The horizontal `.segmented-tabs` is byte-untouched
-           (its single-row pill stays a legal stadium — the pill-in-pill exemption). */
+        /* The vertical arm reads `--radius-strip`, the control corner unless a site
+           sets it; the concentric track calc (`--bouncy-track-radius`, above)
+           re-resolves the track corner off it. */
         --bouncy-slider-radius: var(--radius-strip);
         /* Law 1 — the concentric relay. The vertical track is the concentric CONTAINER:
            it publishes its resolved outer radius as `--radius-ctx` + its trim inset as
@@ -164,9 +152,9 @@
 
     @media (min-width: 640px) {
         .segmented-tabs {
-            /* Only the trim (pad) axis bumps at the wider breakpoint; the
-               radius is the viewport-invariant stadium (--radius-tab), so the corner
-               track-radius re-resolves concentric off the bigger trim by construction. */
+            /* Only the trim (pad) axis bumps at the wider breakpoint; the tab's
+               corner is viewport-invariant (--radius-tab), so the track's corner
+               re-resolves concentric off the bigger trim by construction. */
             --bouncy-track-trim: 0.25rem;
         }
     }
