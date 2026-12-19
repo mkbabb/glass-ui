@@ -29,7 +29,7 @@ import {
 import { useSelectionGroup } from "../../composables/motion/morph/useSelectionGroup";
 import { useTabDragMorph } from "./composables/useTabDragMorph";
 import { useTabResponsive } from "./composables/useTabResponsive";
-import { useStripOverflow } from "./composables/useStripOverflow";
+import { useStripReading } from "./composables/useStripOverflow";
 import type { SegmentedTabOption, SegmentedTabsProps } from "./types";
 // Motion weight is the sole drag-enrichment axis.
 import { useMotionAxis } from "../_shared/useMotionAxis";
@@ -120,7 +120,7 @@ const isActive = (value: T) => selection.isSelected(value);
 
 /* The strip scrolls only while its tabs run past it (segmented.css), and keeps the
  * selected tab in view while it does. */
-const strip = useStripOverflow(containerRef, buttonRefs, () =>
+const strip = useStripReading(containerRef, buttonRefs, () =>
     stripOptions.value.findIndex((option) => option.value === stripModel.value),
 );
 
@@ -218,68 +218,94 @@ function onMobileUpdate(value: unknown) {
         "
         @keydown="onStripKeydown"
     >
-        <!-- THE ONE indicator node — both materials, every engine, always present.
-             `aria-hidden` because it is pure decoration and would otherwise be a
-             non-`tab` element child of a `role="tablist"`. When draggable it carries
-             the `.glass-drag-grabbable` rest affordance + the `.glass-drag-lift`
-             grabbed state; the shared morph engine owns its compositor offset. -->
+        <!-- The port holds the indicator and the tabs, and takes their layout. The strip
+             around it keeps its role, its class and a site's attributes, paints the
+             track and scrolls; the port is not positioned, so the tabs and the
+             indicator are still placed and measured against the strip. While the strip
+             pans, the port carries the edge's feather (segmented.css), which fades its
+             own content only, so the track stays whole at both ends. The reading gives
+             the feather its sides (the direction the strip scrolls) and its lifetime
+             (until its ramps close after the strip stops overflowing); the port's
+             `left` runs a transition when the strip's direction turns (segmented.css),
+             and the reading reads it again. -->
         <div
-            ref="indicatorRef"
-            aria-hidden="true"
-            :class="[
-                'segmented-indicator',
-                // The measured writer paints on every engine.
-                'segmented-indicator--js',
-                // The material composes onto the measured box, so geometry,
-                // clipping, and motion share one owner and one settled scale. The
-                // pill is glass; the underline composes the shared paper ink-mark
-                // register, which this makes its FIRST real class consumer.
-                isUnderline ? 'paper-ink-mark' : 'glass-capsule',
-                dragEnabled && 'glass-drag-grabbable',
-                dragEnabled && drag.dragging.value && 'glass-drag-lift',
-            ]"
-            :style="singleSliderStyle"
-        />
+            class="segmented-tabs__port"
+            :data-feather="strip.feather.value ? '' : undefined"
+            :data-rtl="strip.rtl.value ? '' : undefined"
+            :data-fade-start="strip.start.value ? '' : undefined"
+            :data-fade-end="strip.end.value ? '' : undefined"
+            :style="
+                strip.feather.value ? { '--_strip-window': `${strip.width.value}px` } : undefined
+            "
+            @transitionrun.self="
+                (event: TransitionEvent) => {
+                    if (event.propertyName === 'left') strip.readDirection();
+                }
+            "
+        >
+            <!-- THE ONE indicator node — both materials, every engine, always present.
+                 `aria-hidden` because it is pure decoration and would otherwise be a
+                 non-`tab` element child of a `role="tablist"`. When draggable it carries
+                 the `.glass-drag-grabbable` rest affordance + the `.glass-drag-lift`
+                 grabbed state; the shared morph engine owns its compositor offset. -->
+            <div
+                ref="indicatorRef"
+                aria-hidden="true"
+                :class="[
+                    'segmented-indicator',
+                    // The measured writer paints on every engine.
+                    'segmented-indicator--js',
+                    // The material composes onto the measured box, so geometry,
+                    // clipping, and motion share one owner and one settled scale. The
+                    // pill is glass; the underline composes the shared paper ink-mark
+                    // register, which this makes its FIRST real class consumer.
+                    isUnderline ? 'paper-ink-mark' : 'glass-capsule',
+                    dragEnabled && 'glass-drag-grabbable',
+                    dragEnabled && drag.dragging.value && 'glass-drag-lift',
+                ]"
+                :style="singleSliderStyle"
+            />
 
-        <!-- Buttons. ONE branch — the tooltip fork is gone (a tab whose label needs
-             an explanatory tooltip has the wrong label), so nine duplicated
-             attributes and a three-prop slot cannot diverge. `data-active` is
-             PRESENCE-gated (`|| undefined`), the house emit form; it is the styling
-             hook for both semantics, because `[aria-pressed]` and `[aria-selected]`
-             are two spellings of one state and paint may not know which. The ARIA
-             attributes themselves are untouched. -->
-        <template v-for="(option, idx) in stripOptions" :key="option.value">
-            <button
-                type="button"
-                :ref="
-                    (el) => {
-                        if (el) buttonRefs[idx] = el as HTMLElement;
-                    }
-                "
-                class="segmented-tab"
-                :role="isTabsSemantic ? 'tab' : undefined"
-                :tabindex="rovingTabindex(idx)"
-                v-bind="{
-                    // Presence-gated, in the house form the landed emit sites use
-                    // (`DockControl.vue:113`, `PagerDots.vue`): the empty string when
-                    // on, the key absent when off. `data-active=&quot;false&quot;` would make
-                    // `[data-active]` match every tab in the strip.
-                    ...(isActive(option.value) ? { 'data-active': '' } : {}),
-                    ...(isTabsSemantic
-                        ? {
-                              'aria-selected': isActive(option.value) ? 'true' : 'false',
-                              'aria-controls': option.controls || undefined,
-                          }
-                        : { 'aria-pressed': isActive(option.value) ? 'true' : 'false' }),
-                }"
-                :disabled="option.disabled"
-                :class="[option.disabled && 'is-disabled']"
-                @click="select(option.value, idx)"
-            >
-                <slot name="option" :option="option" :active="isActive(option.value)">
-                    {{ option.label }}
-                </slot>
-            </button>
-        </template>
+            <!-- Buttons. ONE branch — the tooltip fork is gone (a tab whose label needs
+                 an explanatory tooltip has the wrong label), so nine duplicated
+                 attributes and a three-prop slot cannot diverge. `data-active` is
+                 PRESENCE-gated (`|| undefined`), the house emit form; it is the styling
+                 hook for both semantics, because `[aria-pressed]` and `[aria-selected]`
+                 are two spellings of one state and paint may not know which. The ARIA
+                 attributes themselves are untouched. -->
+            <template v-for="(option, idx) in stripOptions" :key="option.value">
+                <button
+                    type="button"
+                    :ref="
+                        (el) => {
+                            if (el) buttonRefs[idx] = el as HTMLElement;
+                        }
+                    "
+                    class="segmented-tab"
+                    :role="isTabsSemantic ? 'tab' : undefined"
+                    :tabindex="rovingTabindex(idx)"
+                    v-bind="{
+                        // Presence-gated, in the house form the landed emit sites use
+                        // (`DockControl.vue:113`, `PagerDots.vue`): the empty string when
+                        // on, the key absent when off. `data-active=&quot;false&quot;` would make
+                        // `[data-active]` match every tab in the strip.
+                        ...(isActive(option.value) ? { 'data-active': '' } : {}),
+                        ...(isTabsSemantic
+                            ? {
+                                  'aria-selected': isActive(option.value) ? 'true' : 'false',
+                                  'aria-controls': option.controls || undefined,
+                              }
+                            : { 'aria-pressed': isActive(option.value) ? 'true' : 'false' }),
+                    }"
+                    :disabled="option.disabled"
+                    :class="[option.disabled && 'is-disabled']"
+                    @click="select(option.value, idx)"
+                >
+                    <slot name="option" :option="option" :active="isActive(option.value)">
+                        {{ option.label }}
+                    </slot>
+                </button>
+            </template>
+        </div>
     </div>
 </template>

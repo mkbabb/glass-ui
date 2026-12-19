@@ -83,6 +83,29 @@ themselves are untouched: they are the accessibility contract, not the paint hoo
 
 ---
 
+## A strip that pans
+
+A strip is no wider than its container. Past it, the strip scrolls its tabs and keeps
+the selected one in view. Its edge feathers on each side that hides tabs, and only
+there: at the start only the end feathers, midway both, at the end only the start. A
+side's feather widens over 120 ms when that side starts to hide tabs and narrows when
+it stops, also when the strip widens until its tabs fit. Where the strip runs right to
+left, by a `dir` attribute or a CSS `direction`, the start is the right.
+`--fade-scroll-width` (1rem) sets its width; `0` gives a hard edge.
+
+The strip is two boxes. The outer one (`.segmented-tabs`) keeps the role, the ARIA,
+your class and attributes, draws the track and scrolls; its `scrollWidth` is still the
+width the tabs need. The inner one (`.segmented-tabs__port`) holds the indicator and the
+tabs and carries the feather, so the track's fill and rim stay whole at both ends. The
+port is not positioned: the indicator and the tabs are placed and measured against the
+strip, and no tab moves when the strip starts to scroll. A mark drawn on the selected
+tab belongs in the port, where it scrolls with its tab.
+
+The feather needs scroll-driven animation (Chrome 115, Safari 26). Elsewhere the edge
+is hard.
+
+---
+
 ## A strip of your own: `useStripOverflow`
 
 `useStripOverflow(scroller, members, selected?)`, on `@mkbabb/glass-ui/motion-core`, is
