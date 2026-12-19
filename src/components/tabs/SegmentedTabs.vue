@@ -120,7 +120,7 @@ const isActive = (value: T) => selection.isSelected(value);
 
 /* The strip scrolls only while its tabs run past it (segmented.css), and keeps the
  * selected tab in view while it does. */
-const overflow = useStripOverflow(containerRef, buttonRefs, () =>
+const strip = useStripOverflow(containerRef, buttonRefs, () =>
     stripOptions.value.findIndex((option) => option.value === stripModel.value),
 );
 
@@ -202,7 +202,7 @@ function onMobileUpdate(value: unknown) {
         "
         :data-motion="motionAxis.dataMotion.value"
         :data-shape="barShape"
-        :data-overflow="overflow"
+        :data-overflow="strip.overflow.value"
         :style="motionAxis.hostStyle.value"
         :class="
             cn(

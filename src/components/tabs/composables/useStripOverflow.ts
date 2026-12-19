@@ -1,7 +1,7 @@
-import { nextTick, onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
 
 /* WHETHER THE STRIP'S TABS RUN PAST ITS BOX, and the selected tab kept in view while they
- * do. Bind the result to `data-overflow`; segmented.css makes the strip a scroller only
+ * do. Bind `overflow` to `data-overflow`; segmented.css makes the strip a scroller only
  * while it holds, because a scroll container ends the `touch-action` its ancestors set
  * (Pointer Events read it only up to the nearest scroll container), and a strip with
  * nothing to scroll must not lift a `touch-action: none` box's or a detented Sheet
@@ -31,18 +31,80 @@ import { nextTick, onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
  * `display: none`) is at its tab from its first frame; one already on screen glides there
  * (`behavior: "auto"` takes segmented.css's `scroll-behavior`, smooth unless motion is
  * reduced). A tab already in view moves nothing, so a strip the reader has panned stays
- * where it is until its choice changes or it or one of its tabs resizes. */
+ * where it is until its choice changes or it or one of its tabs resizes.
+ *
+ * EACH END. `start` and `end` say whether members are hidden past that end of the scroller,
+ * its inline start and end, so where the scroller runs right to left (by a `dir` attribute
+ * or a CSS `direction`) the start is the right. An
+ * IntersectionObserver rooted on the scroller watches the first and the last member, so no
+ * scroll listener runs and an end is written only when it flips. Its root margin of 1 px is
+ * the same slack the overflow reading keeps: a member within a pixel of the edge is in
+ * view. `pan(n)` brings the member n places past the first one wholly in view to the
+ * scroller's start (n < 0 goes back), on the scroller's own `scroll-behavior`. The
+ * members' offsets are read against the scroller, so the scroller is their offset parent
+ * (`position: relative`).
+ *
+ * `selected` is optional for a scroller with no selection to keep in view. */
+export interface StripOverflow {
+    /** `""` while the members run past the scroller, `undefined` otherwise: bind it to
+     *  `data-overflow`. */
+    overflow: Readonly<Ref<"" | undefined>>;
+    /** Whether members are hidden past the scroller's inline start. */
+    start: Readonly<Ref<boolean>>;
+    /** Whether members are hidden past the scroller's inline end. */
+    end: Readonly<Ref<boolean>>;
+    /** Pan by `n` members, toward the end for n > 0 and toward the start for n < 0. */
+    pan: (n: number) => void;
+}
+
+/** The members' overflow past the scroller, each end apart, and the pan. */
 export function useStripOverflow(
     strip: Ref<HTMLElement | null>,
     tabs: Ref<HTMLElement[]>,
-    selected: () => number,
-): Readonly<Ref<"" | undefined>> {
+    selected?: () => number,
+): StripOverflow {
+    const { overflow, start, end, pan } = useStripReading(strip, tabs, selected);
+    return { overflow, start, end, pan };
+}
+
+/** The reading SegmentedTabs' feather draws from: the same reading, with
+ *  - `width`, the scroller's visible width (`clientWidth`, 0 before the first reading),
+ *    which sizes the mask's window;
+ *  - `rtl`, whether the scroll runs from the right, from the scroller's computed
+ *    `direction`. It is the one reading of direction the feather's sides and `pan()`
+ *    share, so a `dir` attribute and a CSS `direction` read alike. It is read at each
+ *    reading, each end that flips and each pan, and again whenever `readDirection()` is
+ *    called: SegmentedTabs calls it when its port signals a turn;
+ *  - `feather`, whether the feather is drawn: from the first reading that overflows until
+ *    both ramps have narrowed to 0 after the strip stops overflowing, so the feather
+ *    never leaves in one frame and a strip that fits has no mask at rest.
+ *  The package exports `useStripOverflow` only, so these stay inside glass. */
+export function useStripReading(
+    strip: Ref<HTMLElement | null>,
+    tabs: Ref<HTMLElement[]>,
+    selected: () => number = () => -1,
+): StripOverflow & {
+    width: Readonly<Ref<number>>;
+    rtl: Readonly<Ref<boolean>>;
+    feather: Readonly<Ref<boolean>>;
+    readDirection: () => void;
+} {
     const overflow = shallowRef<"" | undefined>(undefined);
+    const width = shallowRef(0);
+    const rtl = shallowRef(false);
+    const feather = shallowRef(false);
+    // Whether the first and the last member are wholly in view, by the end observer.
+    const firstWhole = shallowRef(true);
+    const lastWhole = shallowRef(true);
     let observer: ResizeObserver | null = null;
+    let ends: IntersectionObserver | null = null;
     let observedStrip: HTMLElement | null = null;
     let observed: HTMLElement[] = [];
     // The strip's width at the last reading: 0 before the first and while it has no layout.
     let laidOut = 0;
+
+    const readDirection = (el: HTMLElement, style = getComputedStyle(el)) =>
+        (rtl.value = style.direction === "rtl");
 
     const reveal = (behavior: ScrollBehavior) => {
         const el = strip.value;
@@ -74,8 +136,12 @@ export function useStripOverflow(
         // Each layout length is whole pixels, rounded, so a span within 1 px of the room
         // fits: the tabs then reach at most a pixel into the trim.
         overflow.value = end - start > room + 1 ? "" : undefined;
+        // The feather lands with the first overflowing reading; it leaves below.
+        if (overflow.value === "") feather.value = true;
         const behavior: ScrollBehavior = laidOut > 0 ? "auto" : "instant";
         laidOut = el.clientWidth;
+        width.value = laidOut;
+        readDirection(el, style);
         // The attribute, and the scroller with it, lands at Vue's next flush.
         if (overflow.value === "") void nextTick(() => reveal(behavior));
     };
@@ -92,23 +158,99 @@ export function useStripOverflow(
             if (same) return;
             observer?.disconnect();
             observer = null;
+            ends?.disconnect();
+            ends = null;
             if (el !== observedStrip) laidOut = 0;
             observedStrip = el;
             observed = list;
-            if (!el || typeof ResizeObserver === "undefined") return;
-            observer = new ResizeObserver(measure);
-            observer.observe(el);
-            for (const tab of list) observer.observe(tab);
+            if (!el) return;
+            if (typeof ResizeObserver !== "undefined") {
+                observer = new ResizeObserver(measure);
+                observer.observe(el);
+                for (const tab of list) observer.observe(tab);
+            }
+            const first = list[0];
+            const last = list[list.length - 1];
+            if (!first || !last || typeof IntersectionObserver === "undefined") return;
+            ends = new IntersectionObserver(
+                (entries) => {
+                    readDirection(el);
+                    for (const entry of entries) {
+                        const whole = entry.isIntersecting && entry.intersectionRatio >= 1;
+                        if (entry.target === first) firstWhole.value = whole;
+                        if (entry.target === last) lastWhole.value = whole;
+                    }
+                },
+                { root: el, rootMargin: "1px", threshold: 1 },
+            );
+            ends.observe(first);
+            if (last !== first) ends.observe(last);
         },
         { flush: "post", immediate: true },
     );
 
     watch(selected, () => reveal("auto"), { flush: "post" });
 
+    // When the strip stops overflowing, the ends' attributes leave at the same flush and
+    // their ramps narrow over their transition; the feather goes once those transitions
+    // end, or at once if no ramp was open. A strip that overflows again meanwhile keeps it.
+    let settling = 0;
+    const isRamp = (a: Animation) =>
+        /^--fade-(start|end)$/.test((a as CSSTransition).transitionProperty ?? "");
+    watch(
+        overflow,
+        (now) => {
+            const token = ++settling;
+            if (now === "" || !feather.value) return;
+            // Reading the animations flushes the style, which starts the ramps' transitions.
+            const ramps = strip.value?.getAnimations?.({ subtree: true }).filter(isRamp) ?? [];
+            void Promise.allSettled(ramps.map((a) => a.finished)).then(() => {
+                if (token === settling) feather.value = false;
+            });
+        },
+        { flush: "post" },
+    );
+
+    const pan = (n: number) => {
+        const el = strip.value;
+        const list = observed.filter((tab) => tab.isConnected);
+        if (!el || !list.length || !n) return;
+        const style = getComputedStyle(el);
+        // Read along the inline axis from the scroller's start edge. Offsets and the scroll
+        // position are physical, and the scrollport is [scrollLeft, scrollLeft +
+        // clientWidth] in offset space either way (under rtl `scrollLeft` runs from 0 down),
+        // so rtl mirrors both about the scrollport.
+        const rtl = readDirection(el, style);
+        const pad = parseFloat(rtl ? style.scrollPaddingRight : style.scrollPaddingLeft) || 0;
+        const startOf = (tab: HTMLElement) =>
+            rtl ? el.clientWidth - tab.offsetLeft - tab.offsetWidth : tab.offsetLeft;
+        const at = (rtl ? -el.scrollLeft : el.scrollLeft) + pad - 0.5;
+        let from = list.findIndex((tab) => startOf(tab) >= at);
+        if (from < 0) from = list.length - 1;
+        const to = list[Math.max(0, Math.min(list.length - 1, from + n))]!;
+        const left = startOf(to) - pad;
+        el.scrollTo({ left: rtl ? -left : left, behavior: "auto" });
+    };
+
     onBeforeUnmount(() => {
         observer?.disconnect();
         observer = null;
+        ends?.disconnect();
+        ends = null;
     });
 
-    return overflow;
+    return {
+        overflow,
+        // An end hides members only while the strip runs past its box, so a strip that is
+        // out of layout reads no cut end.
+        start: computed(() => overflow.value === "" && !firstWhole.value),
+        end: computed(() => overflow.value === "" && !lastWhole.value),
+        width,
+        rtl,
+        feather,
+        readDirection: () => {
+            if (strip.value) readDirection(strip.value);
+        },
+        pan,
+    };
 }

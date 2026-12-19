@@ -397,6 +397,8 @@ const subpathRuntimeExports = [
     { subpath: "motion-core", surface: MotionCore, name: "useIntersectionPause" },
     // The INP-under-load lever. Engine-free (`/motion-core`).
     { subpath: "motion-core", surface: MotionCore, name: "useYieldToMain" },
+    // The strip's overflow reading, each end apart, with its pan.
+    { subpath: "motion-core", surface: MotionCore, name: "useStripOverflow" },
     { subpath: "motion-core", surface: MotionCore, name: "yieldToMain" },
     { subpath: "motion", surface: Motion, name: "DAMPING" },
     { subpath: "motion", surface: Motion, name: "SNAP_THRESHOLD" },

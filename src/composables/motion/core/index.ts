@@ -114,3 +114,10 @@ export * from "./writeVelocityWeight";
 // the scrollIntoView recenter, reka-free.
 export * from "../morph/useSelectionIndicator";
 export * from "../morph/useSelectionGroup";
+// The strip's overflow reading, each end apart, and its pan by members: SegmentedTabs'
+// own, and a site's door for a strip of its own on `useSelectionGroup`. It imports `vue`
+// only. Named, so the reader SegmentedTabs sizes its feather with stays inside glass.
+export {
+    useStripOverflow,
+    type StripOverflow,
+} from "../../../components/tabs/composables/useStripOverflow";
