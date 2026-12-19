@@ -666,3 +666,8 @@ The owner, 21:25, with a crop of the invitation's dock, verbatim: "the dock caro
 - **The site's stopgap:** `@property --dock-line { syntax: "<color>"; ... }` feeds the dock a registered colour. A test forbids `color-mix` in its `--dock-*border`.
 - **Routed:** an 11.3.1 patch lane (`driver/bl-1131-mix-crash.js`, `design/mix-crash-1131/`, launched 23:03). It reproduces the crash on v11.3.0, cures it at the root (the edge carriers registered as `<color>`, or the edge at one level), and witnesses the page red on v11.3.0 and green on the cure in WebKit with the colours unchanged. The dock redesign takes the cure (RU-311, RU-246).
 - **Also from the desk:** wedding.babb.dev's Extras page deploys on 11.2.2 tonight, on the owner's word at 23:00. Nothing is needed from glass.
+
+## 2026-12-19 15:14: four published tests booked for 11.4.1 (RULINGS-12 RU-364, RU-373; ORCH-LINES-12 item 1)
+
+- **The failing tests:** `release-10-1-3.spec.ts:545` fails at its own set-up on v11.2.2 and v11.3.0. `release-10-1-2.spec.ts:591` fails on v11.3.0's build in WebKit at both widths. `release-10-1-5.spec.ts:683` and `:732` fail on v11.3.0 at a focused end seat's ring, cut 4.1 to 4.2 px at the run's end; master's snapshot at `aeb6f3ee7` passed them, and the twelfth harness names the release on v11.2.2's build.
+- **Routed:** rows for the patch after 11.4.0 (11.4.1), outside the dock redesign, each cured at its cause or its test restated with the reason. `:683` and `:732` leave this booking if the thirteenth dock build passes them once their first clauses are cured or restated (RU-373).
