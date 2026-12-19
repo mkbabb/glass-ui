@@ -1476,6 +1476,9 @@ function dropTravel(): void {
 }
 
 function travelRunning(root: HTMLElement): boolean {
+    // A page with no Web Animations (a site's unit test in happy-dom or jsdom) runs no
+    // transition to wait for.
+    if (typeof root.getAnimations !== "function") return false;
     return root
         .getAnimations({ subtree: true })
         .some((a) => (a as CSSTransition).transitionProperty === "translate");
