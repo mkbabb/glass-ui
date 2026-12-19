@@ -140,6 +140,33 @@ _diag = [(f, o, n.replace("    const g = Math.max(0, el.getBoundingClientRect().
                      .replace("    h13Folded = pre.w; h13Pin = [pre.s, pre.e];", "    ((globalThis as unknown as { __h13?: unknown[] }).__h13 ??= []).push({ t: performance.now(), read: pre, side, wNow: el.getBoundingClientRect().width });\n    h13Folded = pre.w; h13Pin = [pre.s, pre.e];")) for f, o, n in _diag]
 add("diag13-b", "proto13 with B's writes logged into window.__h13 (a cause read; no behaviour of its own)", _diag)
 
+# diag13: readings for H.3's causes, written into window.__h12 (m12/probe12.mjs banks it with the rows); no behaviour of
+# its own (each read the source already makes is kept, and timed). RU-341 (M1): each record list that reaches
+# followCurrent and watchCurrent, and each currentSeatOf read's duration on that path (a read that lays out takes
+# longer). RU-344 (M3): at a retarget's trigger, whether a frame is pending and the loop's `last`; at the next frame,
+# `now` and its `dt`. RU-338: each face's role and placement before and after a reversal, and the returned face's box.
+# The posture flip's time (GlassDock's pre-flush watch).
+RUNTS, BODY = D + "composables/useDockRun.ts", D + "composables/useDockBody.ts"
+LOG = "((globalThis as unknown as { __h12?: unknown[] }).__h12 ??= []).push"
+TAG = "(n: Node) => ((n as Element).className?.toString?.() || n.nodeName).slice(0, 48)"
+add("diag13", "H.3's cause readings (RU-341, RU-344, RU-338, the flip), logged into window.__h12; no behaviour", [
+    (RUNTS, "            if (records.some((record) => record.type === \"childList\" || record.attributeName === \"aria-current\")) {\n                followCurrent();\n",
+            "            if (records.some((record) => record.type === \"childList\" || record.attributeName === \"aria-current\")) {\n                { const tag = " + TAG + "; " + LOG + "({ k: \"mo\", t: performance.now(), open, recs: records.map((r) => ({ type: r.type, attr: r.attributeName, tgt: tag(r.target), add: [...r.addedNodes].map(tag), rem: [...r.removedNodes].map(tag) })) }); }\n                followCurrent();\n"),
+    (RUNTS, "        if (currentSeatOf(run) !== current) centreCurrent(true);\n",
+            "        const h13t = performance.now(); const h13s = currentSeatOf(run); " + LOG + "({ k: \"fc\", t: h13t, ms: performance.now() - h13t, changed: h13s !== current });\n        if (h13s !== current) centreCurrent(true);\n"),
+    (RUNTS, "    function watchCurrent(run: HTMLElement): void {\n        const seat = currentSeatOf(run);\n",
+            "    function watchCurrent(run: HTMLElement): void {\n        const h13t = performance.now();\n        const seat = currentSeatOf(run);\n        " + LOG + "({ k: \"wc\", t: h13t, ms: performance.now() - h13t, sizes: !!sizes });\n"),
+    (BODY, "        if (raf === null) {\n            last = inFrame ? (document.timeline.currentTime as number | null) : null;\n",
+           "        " + LOG + "({ k: \"trig\", t: performance.now(), pending: raf !== null, last, inFrame });\n        h13First = true;\n        if (raf === null) {\n            last = inFrame ? (document.timeline.currentTime as number | null) : null;\n"),
+    (BODY, "    function frame(now: number): void {\n        raf = null;\n        const dt = last === null ? 0 : Math.min(now - last, MAX_DT * 1000) / 1000;\n",
+           "    let h13First = false;\n    function frame(now: number): void {\n        raf = null;\n        const dt = last === null ? 0 : Math.min(now - last, MAX_DT * 1000) / 1000;\n        if (h13First) { " + LOG + "({ k: \"frame\", t: performance.now(), now, prevLast: last, dt }); h13First = false; }\n"),
+    (BODY, "            if ((k < 0.999 || a > 0.999) && (m > 0.001 || b < 0.001)) {\n                const ret = place ? rectOf(enter) : undefined;\n",
+           "            if ((k < 0.999 || a > 0.999) && (m > 0.001 || b < 0.001)) {\n                const h13b = faces.map((f) => [f.el.className.slice(0, 40), f.role, !!f.placed]);\n                const ret = place ? rectOf(enter) : undefined;\n"),
+    (BODY, "                u = 1 - u;\n                uv = -uv;\n                return;\n",
+           "                " + LOG + "({ k: \"rev\", t: performance.now(), enter: enter.className.slice(0, 40), leave: leave.className.slice(0, 40), before: h13b, after: faces.map((f) => [f.el.className.slice(0, 40), f.role, !!f.placed]), ret: ret ?? null, k, m });\n                u = 1 - u;\n                uv = -uv;\n                return;\n"),
+    (GDV, '        dockEl.value?.setAttribute("data-morphing", "");\n', '        dockEl.value?.setAttribute("data-morphing", "");\n        ' + LOG + '({ k: "flip", t: performance.now(), open });\n'),
+])
+
 def stage(tree, names):
     files, bad = {}, []
     for n in names:
