@@ -7,7 +7,7 @@
 #   items: build:<state>:<out>   wbuild:<state>:<out>   cells:<tag>:<dist>:<cells>[:<query>]   probe:<tag>:<dist>:<scenario,...>[:takes]
 #          wb:<lab>:<state> (m13/w1121b13.sh build)   wr:<cells>:<trees> (its run, each engine in its own guarded run)
 #          node:<tag>:<engines>:<cmd, {E} the engine>   (a browser run on its own)
-#          srv:<tag>:<dist>:<cmd, {E} the engine, {P} the port>   (a browser run against <dist> served by run13.sh)
+#          srv:<tag>:<dist>[@engines]:<cmd, {E} the engine, {P} the port>   (a browser run against <dist> served by run13.sh)
 set -uo pipefail
 H="$(cd "$(dirname "$0")/.." && pwd)"; L="$H/../logs"; QL="$L/m13-q13.log"
 say() { echo "$(date '+%F %T') $*" | tee -a "$QL"; }
@@ -31,7 +31,7 @@ for it in "$@"; do
     wb) run "w1121 build $a $b" bash "$H/m13/w1121b13.sh" build "$a" "$b";;
     wr) for E in chromium webkit; do case "$E" in webkit) FL=(--exclusive webkit --timeout 60);; *) FL=(--cpu-cores 0 --timeout 60);; esac; run "w1121 run $a [$b] $E" ~/.claude/guard/guarded "${FL[@]}" -- bash "$H/m13/w1121b13.sh" run "$E" "$a" "$b" >> "$L/m13-w1121-run.txt" 2>&1; done;;
     node) for E in ${b//,/ }; do case "$E" in webkit) FL=(--exclusive webkit --timeout 60);; *) FL=(--cpu-cores 0 --timeout 60);; esac; cmd="${c}${d:+:$d}"; cmd="${cmd//\{E\}/$E}"; run "node $a $E" ~/.claude/guard/guarded "${FL[@]}" -- bash -c "cd '$H' && $cmd" >> "$L/m13-node-$a.$E.txt" 2>&1; done;;
-    srv) for E in chromium webkit; do cmd="${c}${d:+:$d}"; cmd="${cmd//\{E\}/$E}"; cmd="${cmd//\{P\}/$P}"; run "srv $a $E ($b)" bash "$H/m13/run13.sh" "srv13-$a" "$E" "$b" "$P" -- bash -c "$cmd" >> "$L/m13-srv-$a.$E.txt" 2>&1; done;;
+    srv) DD="${b%@*}"; ENGS="chromium webkit"; [ "$DD" != "$b" ] && ENGS="${b#*@}"; ENGS="${ENGS//,/ }"; b="$DD"; for E in $ENGS; do cmd="${c}${d:+:$d}"; cmd="${cmd//\{E\}/$E}"; cmd="${cmd//\{P\}/$P}"; run "srv $a $E ($b)" bash "$H/m13/run13.sh" "srv13-$a" "$E" "$b" "$P" -- bash -c "$cmd" >> "$L/m13-srv-$a.$E.txt" 2>&1; done;;
     *) say "unknown item $it";;
   esac
 done

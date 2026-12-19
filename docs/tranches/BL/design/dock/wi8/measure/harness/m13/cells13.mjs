@@ -30,7 +30,8 @@
 //           plant: the rims go).
 //   bscope  RU-356 (R1, C1): w-kf (keyframes's transport), w-greggfig (gregg's figure dock), w-valuejs (value.js's band
 //           dock, centred alone) and w-kfcode (a controls dock in its own bar): every frame of a hover open and a press
-//           outside, the dock's root box and the boxes of its row's siblings, light, 1440 and 390.
+//           outside, the dock's root box and the boxes of its row's siblings, light, 1440 and 390; and the demo's own
+//           pager dock (`pager`, demo/shell's `.demo-bottom-dock`, which lies over `main` from its grid cell).
 //   corners RU-324: the plate's used corner on every frame of an open by hover and a fold by a press outside, against
 //           its shape's token (VEHICLES §1.2) resolved in px by a probe inside the root the plate's size: rounded
 //           `--radius-card`, card `--dock-card-radius`, pill `min(--radius-dock, half the plate's cross)`; each cut to
@@ -277,10 +278,13 @@ try {
     if (only.includes("bscope")) {
         out.bscope = [];
         const FR = ({ sel, ms }) => new Promise((res) => { const d = document.querySelector(sel); let item = d; while (item.parentElement && item.parentElement.children.length < 2 && item.parentElement !== document.body) item = item.parentElement; const sibs = item.parentElement ? [...item.parentElement.children].filter((e) => e !== item) : []; const rows = [], t0 = performance.now(); const tick = () => { const r = d.getBoundingClientRect(); rows.push({ t: performance.now() - t0, d: [r.left, r.right], s: sibs.map((e) => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.right]; }), bs: getComputedStyle(d.querySelector(":scope > .dock-plate") ?? d).boxShadow }); if (performance.now() - t0 < ms) requestAnimationFrame(tick); else res(rows); }; requestAnimationFrame(tick); });
-        for (const id of ["w-kf", "w-greggfig", "w-valuejs", "w-kfcode"]) for (const w of [1440, 390]) {
+        for (const id of ["w-kf", "w-greggfig", "w-valuejs", "w-kfcode", "pager"]) for (const w of [1440, 390]) {
             const [c, p] = await ctx({ viewport: { width: w, height: 900 } });
             try {
-                const sel = `[data-testid=${id}]`; await load(p, U(id), sel);
+                // `pager`: the demo's own pager dock (demo/shell, `.demo-bottom-dock`), on the demo's first page
+                const sel = id === "pager" ? ".demo-bottom-dock .glass-dock" : `[data-testid=${id}]`;
+                if (id === "pager") { await p.goto(`http://127.0.0.1:${port}/`); const ok = await p.waitForSelector(sel, { timeout: 15000 }).then(() => true).catch(() => false); if (!ok) { log(`bscope pager ${w}: no pager dock on the demo's first page`); continue; } await p.mouse.move(4, 890); await sleep(900); }
+                else await load(p, U(id), sel);
                 const b = await p.locator(sel).boundingBox(); if (!b) { log(`bscope ${id} ${w}: no box`); continue; }
                 const rp = p.evaluate(FR, { sel, ms: 1400 }); await sleep(30); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await sleep(900); await p.mouse.click(4, 890); const rows = await rp;
                 const r0 = rows[0]; let moved = 0; for (const r of rows) r.s.forEach((s, i) => { for (let k = 0; k < 3; k++) moved = Math.max(moved, Math.abs(s[k] - r0.s[i][k])); });
