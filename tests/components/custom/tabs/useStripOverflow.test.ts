@@ -243,4 +243,33 @@ describe("useStripReading: the feather's sides and its lifetime", () => {
         expect(result.feather.value).toBe(false);
         unmount();
     });
+
+    it("gives no reading while the strip has no layout, so a strip shown again keeps its last", async () => {
+        const { scroller, members, resize } = strip();
+        scroller.getAnimations = (() => []) as unknown as typeof scroller.getAnimations;
+        const { result, unmount } = mountComposable(() =>
+            useStripReading(ref(scroller), ref(members)),
+        );
+        await nextTick();
+        // Fitting at 400 px: no overflow, no feather, both ends whole.
+        resize(400);
+        await nextTick();
+        await new Promise((r) => setTimeout(r, 0));
+        expect([result.overflow.value, result.feather.value, result.start.value, result.end.value])
+            .toEqual([undefined, false, false, false]);
+        // Hidden (`display: none`): no width, every offset 0, both members out of view. The
+        // strip's padding stays, so a reading would find the tabs' span (0) past its room.
+        scroller.style.paddingLeft = "4px";
+        scroller.style.paddingRight = "4px";
+        for (const m of members) Object.defineProperty(m, "offsetLeft", { configurable: true, get: () => 0 });
+        for (const m of members) Object.defineProperty(m, "offsetWidth", { configurable: true, get: () => 0 });
+        resize(0);
+        const io = TestIntersectionObserver.instances.find((o) => o.options?.root === scroller)!;
+        io.trigger(members[0]!, false);
+        io.trigger(members[4]!, false);
+        await nextTick();
+        expect([result.overflow.value, result.feather.value, result.start.value, result.end.value])
+            .toEqual([undefined, false, false, false]);
+        unmount();
+    });
 });

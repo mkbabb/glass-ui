@@ -124,6 +124,12 @@ export function useStripReading(
     const measure = () => {
         const el = strip.value;
         if (!el) return;
+        // A strip with no layout (under `display: none`, or out of the document) has no
+        // width and no offsets to read: its last reading stands until it is laid out again.
+        if (el.clientWidth === 0) {
+            laidOut = 0;
+            return;
+        }
         let start = Infinity;
         let end = -Infinity;
         for (const tab of observed) {
@@ -174,6 +180,8 @@ export function useStripReading(
             if (!first || !last || typeof IntersectionObserver === "undefined") return;
             ends = new IntersectionObserver(
                 (entries) => {
+                    // Hidden, every member reads out of view; the ends keep their last reading.
+                    if (el.clientWidth === 0) return;
                     readDirection(el);
                     for (const entry of entries) {
                         const whole = entry.isIntersecting && entry.intersectionRatio >= 1;
