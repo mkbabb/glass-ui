@@ -237,10 +237,14 @@ describe("ModalOverlay", () => {
         expect(scrimClock).toBe("var(--duration-normal) var(--ease-standard)");
         const legs = css.match(/--_plate-fade:([^;]*);/)?.[1] ?? "";
         const named = legs.split(",").map((leg) => leg.trim().split(/\s+/));
+        // The edge and the frost ride with them, so a site's runtime `data-glass="opaque"`
+        // firms the plate over the same clock.
         expect(named.map(([property]) => property)).toEqual([
             "--glass-level",
             "--_plate-muted",
             "--_plate-muted-strong",
+            "border-color",
+            "backdrop-filter",
         ]);
         for (const [, ...clock] of named) expect(clock.join(" ")).toBe(scrimClock);
         // The carriers interpolate: registered colours, each the sheet's own.

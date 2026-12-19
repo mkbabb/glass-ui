@@ -46,10 +46,13 @@
        role axis) to tier (a prominence axis), and a `quiet` used as a presented
        card would then corner at control-10 against LAW B.
 
-       THE CLOCK: a material with no transition snaps between states. A rung's fill
-       and shadow are effects drawn on the page's thread, so they ride the effect
-       clock, `--duration-fast` on `--ease-standard`: 200 ms, which shows five frames
-       at 30 fps, and 150 ms under Reduce Motion, where a spring's clock is zero.
+       THE CLOCK: a material with no transition snaps between states. A rung's fill,
+       edge, frost and shadow are effects drawn on the page's thread, so they ride the
+       effect clock, `--duration-fast` on `--ease-standard`: 200 ms, which shows five
+       frames at 30 fps, and 150 ms under Reduce Motion, where a spring's clock is zero.
+       So a site that flips `data-glass="opaque"` at run time (glass/a11y-fallback.css)
+       sees each plate firm and its blur clear over that clock: a filter list
+       interpolates to `none` through its identity functions.
 
        Every rung is the SAME medium at a different THICKNESS. The plate paint comes
        from `@utility glass-plate` (glass/veil.css) — one recipe, composed at the
@@ -65,6 +68,8 @@
         border-radius: var(--radius-ctx);
         transition:
             background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard),
             box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-wash);
@@ -85,6 +90,8 @@
         border-radius: var(--radius-ctx);
         transition:
             background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard),
             box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-quiet);
@@ -99,6 +106,8 @@
         border-radius: var(--radius-ctx);
         transition:
             background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard),
             box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-resting);
@@ -125,6 +134,8 @@
         border-radius: var(--radius-ctx);
         transition:
             background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard),
             box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-floating);
@@ -142,6 +153,8 @@
         border-radius: var(--radius-ctx);
         transition:
             background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard),
             box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-overlay);

@@ -95,7 +95,11 @@
            a shorthand is a shorthand. */
         transition:
             box-shadow var(--engage-control-engage-release) var(--ease-standard),
-            border-color var(--engage-control-engage-release) var(--ease-standard);
+            border-color var(--engage-control-engage-release) var(--ease-standard),
+            /* the plate's fill and frost, which `data-glass="opaque"` moves, on the
+               rung's effect clock (glass/ladder.css) */
+            background-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard);
     }
 
     .card.glass-resting[data-shadow] {
@@ -127,6 +131,8 @@
             --card-fill var(--engage-control-engage-release) var(--ease-standard),
             box-shadow var(--engage-control-engage-release) var(--ease-standard),
             border-color var(--engage-control-engage-release) var(--ease-standard),
+            background-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard),
             /* the SPATIAL leg rides the press spring, never the light clock */
             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
@@ -168,6 +174,8 @@
                 --card-fill var(--engage-control-engage-attack) var(--ease-standard),
                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
                 border-color var(--engage-control-engage-attack) var(--ease-standard),
+                background-color var(--duration-fast) var(--ease-standard),
+                backdrop-filter var(--duration-fast) var(--ease-standard),
                 scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
         }
 

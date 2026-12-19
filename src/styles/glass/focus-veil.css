@@ -172,7 +172,11 @@
             display: none;
         }
     }
-    :where(:root[data-glass="opaque"]) .glass-focus-veil {
-        display: none;
+    /* The site's switch can flip while a veil is up, so the veil leaves as it does when
+       its control lets go: its opacity, on its out clock. */
+    :where(:root[data-glass="opaque"]) .glass-focus-veil,
+    :where(:root[data-glass="opaque"]) .glass-focus-veil[data-engaged] {
+        opacity: 0;
+        transition: opacity var(--duration-fast) var(--ease-standard);
     }
 }

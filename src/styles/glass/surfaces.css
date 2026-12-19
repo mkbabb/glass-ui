@@ -39,6 +39,8 @@
            containing block for abs/fixed descendants). Do NOT re-declare `contain`
            here — the single register is the clip home. */
         transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard),
             box-shadow var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard);
     }
