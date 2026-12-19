@@ -144,8 +144,9 @@ its own entry below:
   glass part uses that class). The page's own background does not change. A page that sets
   or clears the attribute while it is shown sees each plate firm or clear, its edge change
   and its blur ease out or in over 200 ms (150 ms under Reduce Motion), and a modal
-  Dialog's frost fade out, never in one frame. On any element but `<html>` the attribute
-  does nothing. A GlassDock is left to the dock redesign.
+  Dialog's frost fade out, rather than in one frame; a strong-scrim Sheet's edge halo still
+  leaves at once. On any element but `<html>` the attribute does nothing. A GlassDock is left
+  to the dock redesign.
 - **`--border` and `--input` are documented as hairlines**, about 1.9:1 on the page and
   never a control's only edge; a control's edge is the perimeter ink, 3:1 on the page.
 
@@ -606,8 +607,7 @@ its own entry below:
 
 - **A page that draws the aurora's still ground at boot loads about 44 KB more script
   there.** keyframes.js 6.6.1 pins value.js 4.3.0, whose colour conversions share a module
-  with its CSS colour reader, and the still ground converts a colour at boot. Glass's own
-  demo boots 562,544 B of script where 11.3.1 booted 517,246.
+  with its CSS colour reader, and the still ground converts a colour at boot.
 
 ## 11.3.1 — 2026-12-16
 
