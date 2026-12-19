@@ -137,8 +137,9 @@
     --radius-panel:   var(--radius-xl);
     /* The bar: a Button, ToggleGroupItem or SegmentedTabs past its rung (a wrapped
        label, a box taller than its rung, or wider than 20rem) carries
-       `data-shape="bar"` and takes this corner (U/B7 G1-7). */
-    --radius-bar:     var(--radius-panel);
+       `data-shape="bar"` and takes this corner, the control corner unless a site sets
+       it. */
+    --radius-bar:     var(--radius-control);
     /* The dialog SURFACE is a ROOM (24), not a card — `dialog/styles.css` and
        `sheet/styles.css` read the room rung directly. This ALIAS still binds card, and
        moving it is not W-DIALOG's byte: two active register seats state the card bind by
@@ -156,13 +157,9 @@
     /* The multi-line field (Textarea) reads the control corner, as a single-line field
        does. */
     --radius-field:   var(--radius-control);
-    /* (Law 2 — capsule-vs-card) — the BOUNDED strip rung a
-       COLUMN-STACK variant of a stadium base re-binds onto. A multi-row segmented
-       track cannot wear the pill rung, which is a 16px corner on a tall box. ≈12px sits between
-       --radius-control (the stadium pill) and --radius-card (1rem) — a soft
-       rounded-rect, never a stadium. The vertical SegmentedTabs track reads it;
-       the shipped concentric track calc re-resolves the corner off it for free. */
-    --radius-strip:   0.75rem;
+    /* The vertical SegmentedTabs strip's corner, the control corner unless a site
+       sets it; the concentric track calc re-resolves the track's corner off it. */
+    --radius-strip:   var(--radius-control);
     /* The control role: a finite corner on every control at every height, the
        touch floor included. A badge is a count or a tag, so it reads the mark role. */
     --radius-control: var(--radius-md);
