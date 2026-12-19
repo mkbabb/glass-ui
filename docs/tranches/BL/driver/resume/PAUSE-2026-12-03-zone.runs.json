@@ -724,7 +724,7 @@
         "measure-12": "RESUMED (the orchestrator, 2026-12-19 12:34). Your earlier attempts of this measure were cut by usage limits (14:40 and 19:24 on 2026-12-16, and 13:18 on 2026-12-17), not by a finding, and the Mac has rebooted since. Read what they left first: MEASURE-12.md's part for this measure, your logs and the runs under measure/harness/m12m/ in the wi8 worktree, and the guard's log. Keep every reading that is complete and was taken on the tip you measure; take again only what is missing or was cut mid-run, and say in MEASURE-12.md which readings came from which attempt. Check the tip has not moved since your first reading before you trust one. A disk refusal (DISK-LOW, set below 40 GB free, cleared above 60) is a wait, not a stop. The kernel-zone refusal line is 20M; if guarded refuses for the zone, stop, record where you are, and report it."
       }
     },
-    "state": "measure-12 cut 2026-12-17 13:18 on the weekly limit; resumed 2026-12-19 12:34 (args verbatim here)"
+    "state": "done 2026-12-19 ~13:05: harness, source, measure (NOT READY) and verify (claim holds, four corrections); bl/dock/wi8 at d79caf8cc"
   },
   "bm-1-toggle.js": {
     "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bm-1-toggle.js",
@@ -821,5 +821,13 @@
     "state": "build 1 done; critic 1 cut 2026-12-17 19:36 on the 5-hour limit; resumed 2026-12-19 12:34 (args verbatim here)",
     "base": "release/11.4.0 @ ~/Programming/.glass-release-1140 cut from 6d061ebb1 (sparse)",
     "note": "release/11.4.0 was cut at 6d061ebb1, the v11.3.1 commit itself, so no tag merge is needed"
+  },
+  "dock-rulings-12.js": {
+    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-rulings-12.js",
+    "launched": "2026-12-19 13:10",
+    "runId": "wf_c89a1c82-0a8",
+    "taskId": "w4muklvux",
+    "args": {},
+    "state": "running"
   }
 }
