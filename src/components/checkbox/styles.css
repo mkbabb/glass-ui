@@ -3,19 +3,10 @@
      * checkbox used to declare for itself (target, press, focus, invalid, disabled,
      * forced-colors, material, clock) is the `.control-bit` register's, composed.
      *
-     * THE TICK RUNG. `r = 0.30 × h` at h = 20 is 6 EXACTLY (PROPORTION §4; its `h=18`
-     * row is corrected to h=20 by this lane's ADJ-2, at which point the law and the
-     * rung agree without rounding). This is the silhouette law D1 convicts: with
-     * `--radius-control` resolving to `--radius-pill`, a checkbox was a CIRCLE and
-     * therefore silhouette-identical to an unchecked radio — many-of-N and one-of-N
-     * indistinguishable at rest, which is the one thing the two shapes exist to say.
-     *
-     * SEAM (routed, not minted): PROPORTION §8:329 books `--radius-md` → `--radius-tick`
-     * as a value-unchanged RENAME, and spec §9 item 1 routes it to the token wave
-     * (#68). `--radius-md` has readers outside this lane, so renaming it here would be
-     * a library-wide cut wearing a component lane's fence. The rung is read; the name
-     * is owed. */
+     * The box is 16 to 20 px, and its square corner is what tells it from a radio, so
+     * it reads the mark role: on the control role a larger control value would draw a
+     * circle, and the mark role never reaches half its side. */
     .checkbox {
-        --control-bit-radius: var(--radius-md); /* 6 — the tick corner */
+        --control-bit-radius: var(--radius-mark); /* 4 — the mark role */
     }
 }

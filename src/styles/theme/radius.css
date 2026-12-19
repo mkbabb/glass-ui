@@ -152,17 +152,10 @@
        stadium) per `_shared/field/control.css`. Renamed clean-break (no
        legacy alias) so retuning tile rounding never silently reshapes the Input. */
     --radius-media:   var(--radius);
-    --radius-button:  var(--radius);
-    /* Form-radius unification. `--radius-field` is the non-pill field
-       rung the multi-line / stepper form atoms (Textarea, NumberFieldInput)
-       resolve so a multi-line box stops inheriting the stadium pill;
-       single-line controls (Input, SelectTrigger) keep the pill — INCLUDING inside a
-       dialog: the former modal-scoped `field/control.css` override was the operative
-       producer of the concentric inversion and is deleted. `--radius-control`
-       is the semantic control-corner rung that retires the raw `rounded-sm` (4px)
-       on Checkbox + base Tabs onto a softer, named radius. One geometry language
-       across the form family — token + class only, no new primitive. */
-    --radius-field:   var(--radius-2xl);
+    --radius-button:  var(--radius-control);
+    /* The multi-line field (Textarea) reads the control corner, as a single-line field
+       does. */
+    --radius-field:   var(--radius-control);
     /* (Law 2 — capsule-vs-card) — the BOUNDED strip rung a
        COLUMN-STACK variant of a stadium base re-binds onto. A multi-row segmented
        track cannot wear the pill rung, which is a 16px corner on a tall box. ≈12px sits between
@@ -170,29 +163,18 @@
        rounded-rect, never a stadium. The vertical SegmentedTabs track reads it;
        the shipped concentric track calc re-resolves the corner off it for free. */
     --radius-strip:   0.75rem;
-    /* The small-inline-control corner rung is a STADIUM, not a
-       fixed small px. A fixed `--radius-md` (6px) reads SQUARE on a 16-24px control
-       (6px on a 16px box = 0.38-of-height — a rounded-rect, not a pill); the iOS-27
-       small-control silhouette is a near-stadium pill where the radius SCALES with the
-       control (clamped to half-height by the engine, so a 16px control reads an
-       8px-radius pill — soft at every size). This retires the raw
-       `rounded-sm` (4px) on Checkbox + base Tabs AND the small-control square class in
-       ONE rung. The `card` toggle TILE keeps `--radius-card` (the large glass surface
-       keeps its 1rem squircle — only the small inline controls re-round). The corner-
-       SHAPE squircle axis reads at LARGE radius only (ROUND set = card+pill for small),
-       so the small pills stay ROUND (no regression). */
-    --radius-control: var(--radius-pill);
-    --radius-badge:   var(--radius-pill);
+    /* The control role: a finite corner on every control at every height, the
+       touch floor included. A badge is a count or a tag, so it reads the mark role. */
+    --radius-control: var(--radius-md);
+    --radius-badge:   var(--radius-mark);
     /* The dock rests as a capsule: its corner is half its cross extent in every
        posture (a stadium open, a circle collapsed square, a capsule collapsed wide), so
        the morph between postures changes no silhouette. A host that wants the bar
        corner sets `--radius-dock: 1rem` on itself. */
     --radius-dock:    var(--radius-stadium);
-    /* The segmented-control register. On a strip up to 32px tall the pill rung
-       clamps to half-height (a true end-cap); a taller strip takes 16px corners. The
-       value.js DESIGN.md idiom: the role-bearing pill token, NOT a hand-rolled
-       `rounded-full`. A consumer retunes the tab geometry via `:root { --radius-tab }`. */
-    --radius-tab:     var(--radius-pill);
+    /* A SegmentedTabs tab and its indicator. A consumer retunes the tab geometry
+       via `:root { --radius-tab }`. */
+    --radius-tab:     var(--radius-control);
     /* The big-dock card shell's default (comfortable-density) radius.
        The density-scaled --dock-card-radius (dock.css) resolves through this. */
     --radius-dock-card: var(--radius-3xl);
@@ -216,9 +198,9 @@
        is Chrome-only / non-Baseline — BOOKED, never a masking fallback. These are
        the DEFAULT (root) channel values a container overrides per-scope: the
        identity default `--radius-inset: 0px` makes an un-nested card read
-       `--radius-ctx` (= --radius-card) unchanged, and `--radius-floor` (4px) is the
-       minimum a nested corner never rounds below. */
-    --radius-floor:   var(--radius-xs);
+       `--radius-ctx` (= --radius-card) unchanged, and `--radius-floor` (the mark
+       role, 4px) is the minimum a nested corner never rounds below. */
+    --radius-floor:   var(--radius-mark);
     --radius-ctx:     var(--radius-card);
     --radius-inset:   0px;
 
