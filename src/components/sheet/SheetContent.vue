@@ -534,7 +534,7 @@ const CONGEAL_TIER =
 
 const contentStyle = computed<CSSProperties>(() => ({
     "--glass-veil-tier": detented.value ? CONGEAL_TIER : "var(--glass-veil-dialog)",
-    "--radius-ctx": "var(--radius-3xl)",
+    "--radius-ctx": "var(--radius-surface)",
     "--radius-inset": "var(--space-family)",
     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
     ...(springStyle.value ?? {}),

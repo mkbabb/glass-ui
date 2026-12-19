@@ -11,15 +11,14 @@
  * whole plate transposes for free — no width query is authored here, and none may be.
  */
 
-/* THE ROOM. The plate is a ROOM (radius.css's room role, 24px): `§4:233` binds
- * room to "dialog, sheet, drawer" by name, and `room = 1.5 × card` with `r − pad = 4`
- * IS the consistency F48 asked for. The inline gutter clamp is load-bearing — at 393
+/* THE PLATE. Its corner is the surface role (`--radius-surface`), the card's, as every
+ * glass surface's is. The inline gutter clamp is load-bearing — at 393
  * the plate sat flush to both viewport edges (x 0, w 393), and two consumers hand-rolled
  * their own gutter and disagreed. `--space-section` is 32 desktop / 20 mobile, so the
  * clamp yields 512px capped at wide widths and a real 20px gutter per side at 393. */
 @layer components {
     :where([data-slot="dialog-content"]) {
-        border-radius: var(--radius-3xl);
+        border-radius: var(--radius-surface);
         display: grid;
         /* One column the plate's width: an implicit `auto` column takes the widest
            child's min-content (a long file name in a description) and runs past the

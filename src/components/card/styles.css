@@ -40,16 +40,16 @@
         --card-pad: var(--space-body); /* 12 */
         --card-gap: var(--space-atom); /* 8 — intra-group */
         --card-group-gap: var(--space-body); /* 12 — group ↔ group */
-        --radius-ctx: var(--radius-card); /* 16 */
+        --radius-ctx: var(--radius-card); /* the surface role, 10 */
         --radius-inset: var(--card-pad);
         border-radius: var(--radius-ctx);
         color: var(--card-foreground);
     }
 
-    /* The room's corner, the rung Dialog and Sheet read. */
+    /* The room keeps its pad and draws the card's corner, the surface role that
+       Dialog and Sheet read too. */
     .card[data-corner="room"] {
-        --card-pad: var(--space-family); /* 20: the pairing law's one rung under 24 */
-        --radius-ctx: var(--radius-3xl); /* 24 */
+        --card-pad: var(--space-family); /* 20 */
     }
 
     .card[data-size="sm"] {

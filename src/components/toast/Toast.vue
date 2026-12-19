@@ -127,11 +127,9 @@ const leave = useLeaveFinished({
                 // block axis sqrt-phi *1.272) is the ONLY inline padding: the close mark
                 // straddles the corner rather than sitting inside the box, so the
                 // right-hand clearance an inset × needed is struck with it (below).
-                // Toast wears the CARD role (16px), not the panel rung (12px). A toast
-                // is a presented plate floating ABOVE the card band; at `rounded-panel` it
-                // sat on a 16px card at 0.75:1 — the more elevated surface the LESS
-                // rounded, the exact inversion the radius canon exists to forbid. Both are
-                // 16 now, and they move together off `--radius-card`.
+                // Toast wears the card corner (`--radius-card`, the surface role). A toast
+                // is a presented plate floating above the card band, so it is never less
+                // rounded than the card it floats over; the two move together.
                 // The DISMISSAL is the vaporize (BK #30): the toast enters on the
                 // overlay reveal register and leaves by releasing its backdrop in three
                 // desynchronised channels while its ink drops first. WAVES:662 names

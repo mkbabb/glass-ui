@@ -584,23 +584,23 @@
      * a second set that could diverge from it under `direction: rtl`. */
     :where([data-slot="glass-graded-halo"][data-side="top"]) {
         --sheet-edge-direction: to top;
-        border-end-start-radius: var(--radius-3xl);
-        border-end-end-radius: var(--radius-3xl);
+        border-end-start-radius: var(--radius-surface);
+        border-end-end-radius: var(--radius-surface);
     }
     :where([data-slot="glass-graded-halo"][data-side="bottom"]) {
         --sheet-edge-direction: to bottom;
-        border-start-start-radius: var(--radius-3xl);
-        border-start-end-radius: var(--radius-3xl);
+        border-start-start-radius: var(--radius-surface);
+        border-start-end-radius: var(--radius-surface);
     }
     :where([data-slot="glass-graded-halo"][data-side="left"]) {
         --sheet-edge-direction: to left;
-        border-start-end-radius: var(--radius-3xl);
-        border-end-end-radius: var(--radius-3xl);
+        border-start-end-radius: var(--radius-surface);
+        border-end-end-radius: var(--radius-surface);
     }
     :where([data-slot="glass-graded-halo"][data-side="right"]) {
         --sheet-edge-direction: to right;
-        border-start-start-radius: var(--radius-3xl);
-        border-end-start-radius: var(--radius-3xl);
+        border-start-start-radius: var(--radius-surface);
+        border-end-start-radius: var(--radius-surface);
     }
 
     /* THE SAMPLER'S SIZE IS CONSTANT ON THE DETENTED ARM — and only its SIZE.
@@ -824,20 +824,20 @@
     }
 
     :where([data-slot="sheet-content"][data-side="top"]) {
-        border-end-start-radius: var(--radius-3xl);
-        border-end-end-radius: var(--radius-3xl);
+        border-end-start-radius: var(--radius-surface);
+        border-end-end-radius: var(--radius-surface);
     }
     :where([data-slot="sheet-content"][data-side="bottom"]) {
-        border-start-start-radius: var(--radius-3xl);
-        border-start-end-radius: var(--radius-3xl);
+        border-start-start-radius: var(--radius-surface);
+        border-start-end-radius: var(--radius-surface);
     }
     :where([data-slot="sheet-content"][data-side="left"]) {
-        border-start-end-radius: var(--radius-3xl);
-        border-end-end-radius: var(--radius-3xl);
+        border-start-end-radius: var(--radius-surface);
+        border-end-end-radius: var(--radius-surface);
     }
     :where([data-slot="sheet-content"][data-side="right"]) {
-        border-start-start-radius: var(--radius-3xl);
-        border-end-start-radius: var(--radius-3xl);
+        border-start-start-radius: var(--radius-surface);
+        border-end-start-radius: var(--radius-surface);
     }
 
     /* A plate flush with the viewport's edge (`data-flush`, read by the sheet as it opens

@@ -440,13 +440,13 @@ const exitPress = useExitPress(
 // `@utility glass-plate`), so there is no second plate recipe and no double-named token.
 // `surface="opaque"` still reaches `--glass-level: 0` — the same machinery, zeroed.
 //
-// The room corner rides the relay, as the sheet's does: the floating rung paints
-// `var(--radius-ctx)`, which outranks the 24 px the stylesheet states at `:where()`
-// weight, so the plate published nothing and painted the card's 16. Publishing the
-// corner and the pad also lets a nested surface derive a corner concentric with it.
+// The surface corner rides the relay, as the sheet's does: the floating rung paints
+// `var(--radius-ctx)`, which outranks the corner the stylesheet states at `:where()`
+// weight. Publishing the corner and the pad also lets a nested surface derive a corner
+// concentric with it, down to the relay's floor.
 const contentStyle = computed<CSSProperties>(() => ({
     "--glass-veil-tier": "var(--glass-veil-dialog)",
-    "--radius-ctx": "var(--radius-3xl)",
+    "--radius-ctx": "var(--radius-surface)",
     "--radius-inset": "var(--space-family)",
     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
     ...(springStyle.value ?? {}),
