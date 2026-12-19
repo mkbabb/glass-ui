@@ -1,0 +1,49 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140/trees/t
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/critic-r3.browser.test.ts (40 tests | 8 failed | 24 skipped) 38336ms
+     × command, chromium light 1440 no-preference 2402ms
+     × command, chromium light 1440 reduce 2369ms
+     × command, chromium light 390 no-preference 2382ms
+     × command, chromium light 390 reduce 2366ms
+     × command, chromium dark 1440 no-preference 2370ms
+     × command, chromium dark 1440 reduce 2366ms
+     × command, chromium dark 390 no-preference 2364ms
+     × command, chromium dark 390 reduce 2361ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, chromium light 1440 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, chromium light 1440 reduce
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, chromium light 390 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, chromium light 390 reduce
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, chromium dark 1440 reduce
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, chromium dark 390 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, chromium dark 390 reduce
+AssertionError: shorter: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/critic-r3.browser.test.ts:173:72
+    171|                     readings[`A ${kind} ${cellName(cell)}`] = steps;
+    172|                     expect(covered(steps.rest as never), "rest").toBe(…
+    173|                     expect(covered(steps.shorter as never), "shorter")…
+       |                                                                        ^
+    174|                     if (steps.under) expect((steps.under as { worst: n…
+    175|                 } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 8 passed | 24 skipped (40)
+   Start at  14:22:03
+   Duration  38.82s (transform 31ms, setup 39ms, import 205ms, tests 38.34s, environment 144ms)
+
+rc=1

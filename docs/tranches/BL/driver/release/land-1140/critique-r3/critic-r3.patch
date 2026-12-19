@@ -1,0 +1,114 @@
+From 83e3e2cadb923e8ddb973f6748338d71a122a4ba Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Sat, 19 Dec 2026 17:23:23 -0500
+Subject: [PATCH 1/2] fix(slider): a readout that stands back from the screen's
+ edge is let out by every clip it stands past
+
+Where the screen's edge cuts a slider, the room on that side is negative and the readout stands
+back on the screen, further past the slider's other end than it is wider than the band. The
+body's reach on that side, which each clipping box round the slider lets out, still stopped at
+the readout's width less the band's. So in a card that clips its overflow (a rounded plate in a
+row that scrolls across, or on a page that clips its overflow) the card cut the readout's far
+side by as much as the cut passes the card's padding: 18 px of 135 where the screen cuts 28 px
+of a 90 px slider, 20 px where it cuts 30 px of a 100 px slider in a row that scrolls, 48 px
+at 58. The reach on each side now takes the room the other side lacks, and the clip is read
+after the rooms.
+---
+ src/components/slider/Slider.vue | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index f3053d6..b6b94c0 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -1038,6 +1038,7 @@ function placeBody(): void {
+     const reach = [0, 0, 0, 0];
+     const across = own.getPropertyValue("--slider-axis-x").trim() !== "0";
+     let readout = 0;
++    let over = 0;
+     for (const child of body.children) {
+         if (!(child instanceof HTMLElement) || !child.offsetParent) continue;
+         const [cl, ct] = [child.offsetLeft, child.offsetTop];
+@@ -1045,17 +1046,11 @@ function placeBody(): void {
+         reach[1] = Math.max(reach[1], (cl + child.offsetWidth - size[0] - r) * scale);
+         reach[2] = Math.max(reach[2], (ct + child.offsetHeight - size[1] - b) * scale);
+         reach[3] = Math.max(reach[3], (-cl - l) * scale);
+-        // A readout wider than the band rides along it by `translate` and can stand past
+-        // either end.
+         if (child.classList.contains("slider-readout")) {
+             readout = (across ? child.offsetWidth : child.offsetHeight) * scale;
+-            const over = across ? child.offsetWidth - size[0] : child.offsetHeight - size[1];
+-            const [a, z] = across ? [3, 1] : [0, 2];
+-            reach[a] = Math.max(reach[a], (over - (across ? l : t)) * scale);
+-            reach[z] = Math.max(reach[z], (over - (across ? r : b)) * scale);
++            over = across ? child.offsetWidth - size[0] : child.offsetHeight - size[1];
+         }
+     }
+-    const port = portClip(box, reach);
+     const near = (v: number): number => Math.round(Math.min(Math.max(v, -1e5), 1e5) * 100) / 100;
+     // The room beside the band, for a readout wider than it: from each end of the content
+     // box to the slider's row, inside the viewport, along the axis. The row is the nearest
+@@ -1093,6 +1088,15 @@ function placeBody(): void {
+         body.style.setProperty("--slider-room-start", `${rooms[0]}px`);
+         body.style.setProperty("--slider-room-end", `${rooms[1]}px`);
+     }
++    // A readout rides along the band by `translate` and can stand past either end: as far
++    // as it is wider than the band, and further by the room a cut side lacks, toward the
++    // other side.
++    if (readout) {
++        const [a, z] = across ? [3, 1] : [0, 2];
++        reach[a] = Math.max(reach[a], (over + Math.max(0, -after) - (across ? l : t)) * scale);
++        reach[z] = Math.max(reach[z], (over + Math.max(0, -before) - (across ? r : b)) * scale);
++    }
++    const port = portClip(box, reach);
+     const [ox, oy] = [x - room * scale, y - room * scale];
+     const cut = port
+         ? (() => {
+-- 
+2.50.1 (Apple Git-155)
+
+
+From acb71670a7cba772ea42910a15aff1498ce4f293 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Sat, 19 Dec 2026 17:23:23 -0500
+Subject: [PATCH 2/2] fix(slider): a clipping box lets out the whole of a
+ readout longer than its slider while the slider is inside it
+
+A clipping box lets the floating body out on each side by as far as the body reaches past the
+slider, and closes that side as the slider passes it. The closing was capped at the slider's
+own size plus its distance from the box's edge, so a reach longer than the slider (a readout
+wider than a short slider, or one that stands back from a deep cut, or the readout beside a
+vertical slider) was cut while the slider was still inside: 5 px where the screen cuts 70 px of
+a 90 px slider, and 83 of the 135 px of a vertical slider's readout in a 60 px card. Such a reach
+now closes in step with the slider, from the whole reach while the slider is inside to none
+once it has left; a reach no longer than the slider closes as before.
+---
+ src/components/slider/Slider.vue | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index b6b94c0..2c8fea8 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -948,12 +948,16 @@ function portClip(box: DOMRect, reach: number[]): number[] | null {
+         const port = [r.top + el.clientTop * k, 0, 0, r.left + el.clientLeft * k];
+         port[1] = port[3] + el.clientWidth * k;
+         port[2] = port[0] + el.clientHeight * k;
+-        // How far the root has passed each side, and how much of it is still inside.
++        // How far the root has passed each side, and how much of it is still inside. The
++        // side closes as the root passes it, by the time the root has left; a reach longer
++        // than the root (a wide readout) closes in step with it, so the root inside the port
++        // lets out the whole reach.
+         const past = [port[0] - box.top, box.right - port[1], box.bottom - port[2], port[3] - box.left];
+         const size = [box.height, box.width, box.height, box.width];
+         for (let side = 0; side < 4; side++) {
+             if (!(side % 2 ? cx : cy)) continue;
+-            const out = Math.min(reach[side], Math.max(0, Math.min(reach[side] - past[side], size[side] - past[side])));
++            const pace = Math.max(1, reach[side] / Math.max(size[side], 1e-3));
++            const out = Math.min(reach[side], Math.max(0, reach[side] - past[side] * pace));
+             const edge = port[side] + (side === 0 || side === 3 ? -out : out);
+             clip[side] = side === 0 || side === 3 ? Math.max(clip[side], edge) : Math.min(clip[side], edge);
+         }
+-- 
+2.50.1 (Apple Git-155)
+

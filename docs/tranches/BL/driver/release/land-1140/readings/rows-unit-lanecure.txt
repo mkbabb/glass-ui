@@ -1,0 +1,98 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140/trees/t
+
+ ❯ tests/components/deck/snap-travel.test.ts (52 tests | 4 failed) 95ms
+     × hears the lift on the window when the node the finger came down on stops it there 5ms
+     × stops hearing the window once its finger has lifted 2ms
+     × under reduced motion, rises at the press and holds through the seat, so the slide pressed for runs once, at rest 1ms
+     × under reduced motion falls when a press back to the member on show turns the dip round 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/deck/snap-travel.test.ts > useDeckSnap — the strip and the index > hears the lift on the window when the node the finger came down on stops it there
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/components/deck/snap-travel.test.ts:751:34
+    749|         fire(kid, "touchend", [], [finger(40)]);
+    750|         await nextTick();
+    751|         expect(deck.index.value).toBe(1);
+       |                                  ^
+    752|         el.dispatchEvent(new WheelEvent("wheel", { deltaX: 400 }));
+    753|         el.scrollLeft = 800;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/deck/snap-travel.test.ts > useDeckSnap — the strip and the index > stops hearing the window once its finger has lifted
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/components/deck/snap-travel.test.ts:767:107
+    765|         touchAt(el, "touchstart", 300, 100);
+    766|         touchAt(el, "touchend", 300, 100);
+    767|         expect(removed.mock.calls.filter(([type, , capture]) => type =…
+       |                                                                                                           ^
+    768|         removed.mockRestore();
+    769|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/deck/snap-travel.test.ts > useDeckSnap — moving > under reduced motion, rises at the press and holds through the seat, so the slide pressed for runs once, at rest
+AssertionError: expected [ true, false, true ] to deeply equal [ false, false, true ]
+
+- Expected
++ Received
+
+  [
+-   false,
++   true,
+    false,
+    true,
+  ]
+
+ ❯ tests/components/deck/snap-travel.test.ts:1061:39
+    1059|
+    1060|     it("under reduced motion, rises at the press and holds through the…
+    1061|         expect(await pressFor2(true)).toEqual([false, false, true]);
+       |                                       ^
+    1062|     });
+    1063|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/deck/snap-travel.test.ts > useDeckSnap — moving > under reduced motion falls when a press back to the member on show turns the dip round
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/deck/snap-travel.test.ts:1071:30
+    1069|         deck.go(2);
+    1070|         await nextTick();
+    1071|         expect(moving.value).toBe(true);
+       |                              ^
+    1072|         deck.go(0);
+    1073|         await nextTick();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 failed | 54 passed (58)
+   Start at  13:29:38
+   Duration  3.20s (transform 1.90s, setup 141ms, import 3.20s, tests 137ms, environment 477ms)
+

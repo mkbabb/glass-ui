@@ -1,0 +1,97 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140/trees/t
+
+ ❯ tests/composables/motion/playSpring.test.ts (14 tests | 5 failed) 15ms
+     × writes the rest it lands on to the node's own style, whether or not the node is rendered 2ms
+     × writes the place stop() held the body to the node's own style 1ms
+     × writes a reduced fade's end to the node's own opacity 0ms
+     × ends the node's own transition on the property it settles on, and leaves the others 0ms
+     × ends the node's own transition on a dip's moved property at the dip's end 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/playSpring.test.ts > playSpring > writes the rest it lands on to the node's own style, whether or not the node is rendered
+AssertionError: expected '' to be '240px 0' // Object.is equality
+
+- Expected
++ Received
+
+- 240px 0
+
+ ❯ tests/composables/motion/playSpring.test.ts:176:56
+    174|         await Promise.resolve();
+    175|         await Promise.resolve();
+    176|         expect(el.style.getPropertyValue("translate")).toBe("240px 0");
+       |                                                        ^
+    177|         expect(played[0]!.animation.currentTime).toBeNull();
+    178|         expect(run.state()).toEqual({ value: 240, velocity: 0 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/composables/motion/playSpring.test.ts > playSpring > writes the place stop() held the body to the node's own style
+AssertionError: expected '' to be '145.36910985505727px 0' // Object.is equality
+
+- Expected
++ Received
+
+- 145.36910985505727px 0
+
+ ❯ tests/composables/motion/playSpring.test.ts:187:56
+    185|         const drawn = run.state().value;
+    186|         run.stop();
+    187|         expect(el.style.getPropertyValue("translate")).toBe(px(drawn));
+       |                                                        ^
+    188|     });
+    189|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/composables/motion/playSpring.test.ts > playSpring > writes a reduced fade's end to the node's own opacity
+AssertionError: expected '' to be '1' // Object.is equality
+
+- Expected
++ Received
+
+- 1
+
+ ❯ tests/composables/motion/playSpring.test.ts:196:54
+    194|         await Promise.resolve();
+    195|         await Promise.resolve();
+    196|         expect(el.style.getPropertyValue("opacity")).toBe("1");
+       |                                                      ^
+    197|     });
+    198|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/composables/motion/playSpring.test.ts > playSpring > ends the node's own transition on the property it settles on, and leaves the others
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ tests/composables/motion/playSpring.test.ts:206:32
+    204|         await Promise.resolve();
+    205|         await Promise.resolve();
+    206|         expect(own[0]!.cancel).toHaveBeenCalledTimes(1);
+       |                                ^
+    207|         expect(own[1]!.cancel).not.toHaveBeenCalled();
+    208|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/composables/motion/playSpring.test.ts > playSpring > ends the node's own transition on a dip's moved property at the dip's end
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ tests/composables/motion/playSpring.test.ts:217:32
+    215|         await Promise.resolve();
+    216|         await Promise.resolve();
+    217|         expect(own[0]!.cancel).toHaveBeenCalledTimes(1);
+       |                                ^
+    218|     });
+    219|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 9 passed (14)
+   Start at  13:32:42
+   Duration  311ms (transform 25ms, setup 34ms, import 19ms, tests 15ms, environment 121ms)
+

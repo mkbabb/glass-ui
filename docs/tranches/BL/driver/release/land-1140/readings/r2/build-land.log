@@ -1,0 +1,31 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+a:b referenced in a:b didn't resolve at build time, it will remain unchanged to be resolved at runtime
+built land -> /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140/trees/dist-rows-land (1.0M)
+-rw-r--r--  1 mkbabb  staff  45955 Dec 19 13:26 player-land.css
+-rw-r--r--  1 mkbabb  staff  19526 Dec 19 13:26 player-land.js
+
+a:b referenced in a:b didn't resolve at build time, it will remain unchanged to be resolved at runtime
+built harness-land from land at ee27f17
+✗ Build failed in 38ms
+error during build:
+Build failed with 1 error:
+
+Error: [vite]: Rolldown failed to resolve import "B/src/components/fourier-field/math" from "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140/tools/bm13/fit-entry.ts".
+This is most likely unintended because it can break your application at runtime.
+If you do want to externalize this module explicitly add it to
+`build.rolldownOptions.external`
+    at viteLog (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:33154:57)
+    at onRollupLog (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:33186:7)
+    at onLog (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:32953:4)
+    at file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/rolldown-build-CtPvmZgJ.mjs:50:26
+    at logger (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/rolldown-build-CtPvmZgJ.mjs:41:3)
+    at aggregateBindingErrorsIntoJsError (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:48:18)
+    at unwrapBindingResult (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:18:128)
+    at #build (file:///Users/mkbabb/Programming/glass-ui/node_modules/rolldown/dist/shared/rolldown-build-CtPvmZgJ.mjs:3276:34)
+    at async buildEnvironment (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:33061:66)
+    at async Object.build (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:33483:19)
+    at async Object.buildApp (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/chunks/node.js:33480:153)
+    at async CAC.<anonymous> (file:///Users/mkbabb/Programming/glass-ui/node_modules/vite/dist/node/cli.js:776:3) {
+  errors: [Getter/Setter]
+}

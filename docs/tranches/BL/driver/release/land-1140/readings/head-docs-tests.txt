@@ -1,0 +1,68 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797366959 slope=33.9/s inuse=35262 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140/trees/t
+
+ ❯ tests/gates/gate-register.test.ts (22 tests | 3 failed) 773ms
+     × every seat and every rostered row resolves to an executable 65ms
+     × BITE — a `describe.skip(` block leaves every rostered row beneath it ABSENT 3ms
+     × BITE — a live `it.only(` leaves its rostered siblings ABSENT, itself bound 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > every seat and every rostered row resolves to an executable
+AssertionError: active spring.projection.byte-sync: sourcePath missing — tests/composables/motion/springProjection.test.ts
+active spring.projection.peak-overshoot: sourcePath missing — tests/composables/motion/springProjection.test.ts: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "active spring.projection.byte-sync: sourcePath missing — tests/composables/motion/springProjection.test.ts",
++   "active spring.projection.peak-overshoot: sourcePath missing — tests/composables/motion/springProjection.test.ts",
++ ]
+
+ ❯ tests/gates/gate-register.test.ts:113:65
+    111|     it("every seat and every rostered row resolves to an executable", …
+    112|         const report = verifyGateRegister(realIo);
+    113|         expect(report.violations, report.violations.join("\n")).toEqua…
+       |                                                                 ^
+    114|     });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a `describe.skip(` block leaves every rostered row beneath it ABSENT
+Error: ENOENT: no such file or directory, open 'tests/composables/motion/springProjection.test.ts'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ blockVictim tests/gates/gate-register.test.ts:88:31
+ ❯ tests/gates/gate-register.test.ts:321:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a live `it.only(` leaves its rostered siblings ABSENT, itself bound
+Error: ENOENT: no such file or directory, open 'tests/composables/motion/springProjection.test.ts'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ blockVictim tests/gates/gate-register.test.ts:88:31
+ ❯ tests/gates/gate-register.test.ts:344:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 9 passed (10)
+      Tests  3 failed | 112 passed | 1 skipped (116)
+   Start at  16:29:55
+   Duration  7.19s (transform 2.76s, setup 990ms, import 4.40s, tests 2.75s, environment 3.91s)
+

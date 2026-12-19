@@ -1,0 +1,13 @@
+== land 4f6978e
+ Test Files  2 passed (2)
+      Tests  68 passed (68)
+== r1head a3862c6 with the cures' two test files
+     × keeps a reduced fade where it landed when stop() comes off the page 5ms
+     × under reduced motion holds moving through a press made while the last seat settles, so the slide pressed for runs once, at rest 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/composables/motion/playSpring.test.ts > playSpring > keeps a reduced fade where it landed when stop() comes off the page
+AssertionError: expected { value: +0, velocity: +0 } to deeply equal { value: 1, velocity: +0 }
+ FAIL  tests/components/deck/snap-travel.test.ts > useDeckSnap — moving > under reduced motion holds moving through a press made while the last seat settles, so the slide pressed for runs once, at rest
+AssertionError: expected [ false, true, false, true ] to deeply equal [ false, false, false, true ]
+ Test Files  2 failed (2)
+      Tests  2 failed | 66 passed (68)

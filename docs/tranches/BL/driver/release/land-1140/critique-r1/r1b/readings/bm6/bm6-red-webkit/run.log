@@ -1,0 +1,49 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140/trees/c-head
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/critic-r3.browser.test.ts (40 tests | 8 failed | 24 skipped) 35812ms
+     × command, webkit light 1440 no-preference 2355ms
+     × command, webkit light 1440 reduce 2179ms
+     × command, webkit light 390 no-preference 2185ms
+     × command, webkit light 390 reduce 2204ms
+     × command, webkit dark 1440 no-preference 2174ms
+     × command, webkit dark 1440 reduce 2200ms
+     × command, webkit dark 390 no-preference 2178ms
+     × command, webkit dark 390 reduce 2189ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit light 1440 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit light 1440 reduce
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit light 390 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit light 390 reduce
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit dark 1440 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit dark 1440 reduce
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit dark 390 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > A: the veil's seat after the viewport changes height alone > command, webkit dark 390 reduce
+AssertionError: shorter: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/presentations/critic-r3.browser.test.ts:173:72
+    171|                     readings[`A ${kind} ${cellName(cell)}`] = steps;
+    172|                     expect(covered(steps.rest as never), "rest").toBe(…
+    173|                     expect(covered(steps.shorter as never), "shorter")…
+       |                                                                        ^
+    174|                     if (steps.under) expect((steps.under as { worst: n…
+    175|                 } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 8 passed | 24 skipped (40)
+   Start at  12:43:48
+   Duration  37.45s (transform 1.04s, setup 1.02s, import 297ms, tests 35.81s, environment 198ms)
+
+rc=1

@@ -1,0 +1,15 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== land 0a4d5f9
+     × keeps a reduced fade where it landed when stop() comes off the page 5ms
+     × under reduced motion holds moving through a press made while the last seat settles, so the slide pressed for runs once, at rest 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/deck/snap-travel.test.ts > useDeckSnap — moving > under reduced motion holds moving through a press made while the last seat settles, so the slide pressed for runs once, at rest
+AssertionError: expected [ false, true, false, true ] to deeply equal [ false, false, false, true ]
+ FAIL  tests/composables/motion/playSpring.test.ts > playSpring > keeps a reduced fade where it landed when stop() comes off the page
+AssertionError: expected { value: +0, velocity: +0 } to deeply equal { value: 1, velocity: +0 }
+ Test Files  2 failed (2)
+      Tests  2 failed | 66 passed (68)
+== critic-trial 4cddbdd
+ Test Files  2 passed (2)
+      Tests  68 passed (68)
+exit 0

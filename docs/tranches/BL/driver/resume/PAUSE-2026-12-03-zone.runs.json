@@ -818,7 +818,7 @@
         "land1140-critic-1": "RESUMED (the orchestrator, 2026-12-19 12:34). An earlier attempt of this critic seat was cut by the 5-hour usage limit at 19:36 on 2026-12-17, not by a finding, and the Mac has rebooted since. If this folder's critique.md or a critic tree holds its partial work, read it first and keep what holds. A disk refusal (DISK-LOW) is a wait, not a stop; if guarded refuses for the kernel zone (20M), stop and report it."
       }
     },
-    "state": "build 1 done; critic 1 cut 2026-12-17 19:36 on the 5-hour limit; resumed 2026-12-19 12:34 (args verbatim here)",
+    "state": "closed 2026-12-19 ~17:25 after three rounds (each holds after fixes); release/11.4.0 at fc7dbd380 (48 commits on v11.3.1); one item to part 2",
     "base": "release/11.4.0 @ ~/Programming/.glass-release-1140 cut from 6d061ebb1 (sparse)",
     "note": "release/11.4.0 was cut at 6d061ebb1, the v11.3.1 commit itself, so no tag merge is needed"
   },
@@ -849,5 +849,14 @@
       }
     },
     "state": "harness-13 returned measured=false (H4 strips and H5 tools built); resumed 2026-12-19 17:23 with a note to build the rest"
+  },
+  "bl-1140-landing-2.js": {
+    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-landing-2.js",
+    "launched": "2026-12-19 17:26",
+    "runId": "wf_4c45fc94-c4f",
+    "taskId": "wli1k6ok1",
+    "args": {},
+    "state": "running (part 2: part 1 close item, owner-95 lanes, release work)",
+    "base": "release/11.4.0 @ fc7dbd380"
   }
 }

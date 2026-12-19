@@ -1,0 +1,29 @@
+From: critic (round 2)
+Subject: [PATCH] fix(slider): where the screen's edge cuts a slider, its readout's room on that side is negative, so the readout stays on the screen
+
+A readout wider than its slider stands centred on it, held between the slider's two ends let
+out by the room beside each (--slider-room-start, --slider-room-end). Each room was floored at
+0, so where the screen's edge cuts the slider itself (a card that peeks past the edge of a
+row that scrolls across, or past a page that clips its overflow) the readout could stand no
+further in than the slider's cut end, and ran off the screen by the slider's cut part (28 to
+30 px in the critic's fixtures, at 390 and at 1440). The room on a cut side is now negative,
+so the readout stands back on the screen. The row the walk picks already holds the readout on
+the screen, so the clamp's floor never passes its ceiling.
+
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index c039ea9..32df6d8 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -1082,8 +1082,10 @@ function placeBody(): void {
+         ? [Math.max(rowBox?.left ?? 0, 0), Math.min(rowBox?.right ?? view.clientWidth, view.clientWidth)]
+         : [Math.max(rowBox?.top ?? 0, 0), Math.min(rowBox?.bottom ?? view.clientHeight, view.clientHeight)];
+     const [start, end] = across ? [x, x + size[0] * scale] : [y, y + size[1] * scale];
+-    const before = near(Math.max(0, start - lo) / scale);
+-    const after = near(Math.max(0, hi - end) / scale);
++    // Where the screen's edge cuts the slider, the room on that side is less than none, so
++    // the readout stands back on the screen.
++    const before = near((start - lo) / scale);
++    const after = near((hi - end) / scale);
+     const rooms = Number(own.getPropertyValue("--slider-sign")) < 0 ? [after, before] : [before, after];
+     if (rooms.join() !== roomed) {
+         roomed = rooms.join();

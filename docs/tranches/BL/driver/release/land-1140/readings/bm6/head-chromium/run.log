@@ -1,0 +1,82 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140/trees/t
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/presentations/critic-r3.browser.test.ts (40 tests | 8 failed) 75394ms
+     × chromium light 1440 no-preference 1475ms
+     × chromium light 1440 reduce 1475ms
+     × chromium light 390 no-preference 1481ms
+     × chromium light 390 reduce 1481ms
+     × chromium dark 1440 no-preference 1474ms
+     × chromium dark 1440 reduce 1468ms
+     × chromium dark 390 no-preference 1483ms
+     × chromium dark 390 reduce 1482ms
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > chromium light 1440 no-preference
+AssertionError: expected 1240 to be less than or equal to 1
+ ❯ tests/components/presentations/critic-r3.browser.test.ts:238:47
+    236|                 readings[`C ${cellName(cell)}`] = reading;
+    237|                 const [w, hgt] = reading.media as number[];
+    238|                 expect(Math.abs(w - rest[0])).toBeLessThanOrEqual(1);
+       |                                               ^
+    239|                 expect(Math.abs(hgt - rest[1])).toBeLessThanOrEqual(1);
+    240|                 expect(Math.abs((reading.gap as number) - 24)).toBeLes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > chromium light 1440 reduce
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > chromium dark 1440 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > chromium dark 1440 reduce
+AssertionError: expected 1240 to be less than or equal to 1
+ ❯ tests/components/presentations/critic-r3.browser.test.ts:238:47
+    236|                 readings[`C ${cellName(cell)}`] = reading;
+    237|                 const [w, hgt] = reading.media as number[];
+    238|                 expect(Math.abs(w - rest[0])).toBeLessThanOrEqual(1);
+       |                                               ^
+    239|                 expect(Math.abs(hgt - rest[1])).toBeLessThanOrEqual(1);
+    240|                 expect(Math.abs((reading.gap as number) - 24)).toBeLes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > chromium light 390 no-preference
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > chromium light 390 reduce
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > chromium dark 390 reduce
+AssertionError: expected 190 to be less than or equal to 1
+ ❯ tests/components/presentations/critic-r3.browser.test.ts:238:47
+    236|                 readings[`C ${cellName(cell)}`] = reading;
+    237|                 const [w, hgt] = reading.media as number[];
+    238|                 expect(Math.abs(w - rest[0])).toBeLessThanOrEqual(1);
+       |                                               ^
+    239|                 expect(Math.abs(hgt - rest[1])).toBeLessThanOrEqual(1);
+    240|                 expect(Math.abs((reading.gap as number) - 24)).toBeLes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/components/presentations/critic-r3.browser.test.ts > C: a site's own positioned close in the chrome slot over content sized by itself > chromium dark 390 no-preference
+AssertionError: expected 190 to be less than or equal to 1
+ ❯ tests/components/presentations/critic-r3.browser.test.ts:238:47
+    236|                 readings[`C ${cellName(cell)}`] = reading;
+    237|                 const [w, hgt] = reading.media as number[];
+    238|                 expect(Math.abs(w - rest[0])).toBeLessThanOrEqual(1);
+       |                                               ^
+    239|                 expect(Math.abs(hgt - rest[1])).toBeLessThanOrEqual(1);
+    240|                 expect(Math.abs((reading.gap as number) - 24)).toBeLes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+
+ Test Files  1 failed | 9 passed (10)
+      Tests  8 failed | 424 passed (432)
+   Start at  18:07:45
+   Duration  730.71s (transform 97ms, setup 312ms, import 2.24s, tests 725.71s, environment 1.38s)
+
+rc=1

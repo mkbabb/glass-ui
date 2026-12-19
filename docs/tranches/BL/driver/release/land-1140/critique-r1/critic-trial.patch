@@ -1,0 +1,92 @@
+diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/deck/composables/useDeckSnap.ts
+index 822c902..7ff7e60 100644
+--- a/src/components/deck/composables/useDeckSnap.ts
++++ b/src/components/deck/composables/useDeckSnap.ts
+@@ -218,7 +218,9 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         on, and the continuous channel reads its position, still. While a wheel is armed or
+         a finger is down, the wheel's pause commits instead, and so does the lift. */
+     function rest(): void {
+-        moving.value = false;
++        // A rest reported while a dip's out leg runs is an earlier seat's: its `scrollend`, or
++        // the idle floor its scroll armed. The strip is still moving for the press.
++        if (!dip) moving.value = false;
+         lastTime = 0;
+         settle();
+         if (!wheeling && !start) commit(restingOn());
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index a1776b5..1e61de9 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -1037,6 +1037,7 @@ function placeBody(): void {
+     // and the page's clip, written in the body's own space.
+     const reach = [0, 0, 0, 0];
+     const across = own.getPropertyValue("--slider-axis-x").trim() !== "0";
++    let readout = 0;
+     for (const child of body.children) {
+         if (!(child instanceof HTMLElement) || !child.offsetParent) continue;
+         const [cl, ct] = [child.offsetLeft, child.offsetTop];
+@@ -1047,6 +1048,7 @@ function placeBody(): void {
+         // A readout wider than the band rides along it by `translate` and can stand past
+         // either end.
+         if (child.classList.contains("slider-readout")) {
++            readout = (across ? child.offsetWidth : child.offsetHeight) * scale;
+             const over = across ? child.offsetWidth - size[0] : child.offsetHeight - size[1];
+             const [a, z] = across ? [3, 1] : [0, 2];
+             reach[a] = Math.max(reach[a], (over - (across ? l : t)) * scale);
+@@ -1057,15 +1059,16 @@ function placeBody(): void {
+     const near = (v: number): number => Math.round(Math.min(Math.max(v, -1e5), 1e5) * 100) / 100;
+     // The room beside the band, for a readout wider than it: from each end of the content
+     // box to the slider's row, inside the viewport, along the axis. The row is the nearest
+-    // ancestor longer than the slider on its axis (a wrapper of the slider's own size gives
+-    // no room). The readout starts at the left (the top) where the sign is 1, at the right
++    // ancestor longer than the slider and long enough for the readout on that axis (a wrapper
++    // of the slider's own size, or a card narrower than the readout, gives no room). The
++    // readout starts at the left (the top) where the sign is 1, at the right
+     // (the bottom) where it is -1.
+     const length = (r: DOMRect): number => (across ? r.width : r.height);
+     let rowBox: DOMRect | undefined;
+     for (const [el, style] of lineage.slice(1)) {
+         if (!(el instanceof HTMLElement) || style.display === "contents") continue;
+         const r = el.getBoundingClientRect();
+-        if (length(r) > length(box) + 1) {
++        if (length(r) > length(box) + 1 && length(r) >= readout) {
+             rowBox = r;
+             break;
+         }
+diff --git a/src/composables/motion/spring/playSpring.ts b/src/composables/motion/spring/playSpring.ts
+index af0aac7..be67918 100644
+--- a/src/composables/motion/spring/playSpring.ts
++++ b/src/composables/motion/spring/playSpring.ts
+@@ -162,11 +162,19 @@ function fadeReduced(el: HTMLElement, options: PlaySpringOptions): SpringPlaybac
+         easing: "ease-out",
+         fill: "forwards",
+     });
++    // Where the fade left the body once it has ended. Until then the opacity is read off the
++    // fade's own clock: the page's style reads nothing on a node it does not render.
++    let left: number | null = null;
++    const end = (value: number): void => {
++        left = value;
++        keep(el, "opacity", format(value), animation);
++    };
+     void animation.finished.then(
+-        () => keep(el, "opacity", format(to), animation),
++        () => end(to),
+         () => {},
+     );
+-    const drawn = (): number => Number(getComputedStyle(el).opacity);
++    const drawn = (): number =>
++        left ?? from + (to - from) * (animation.effect?.getComputedTiming().progress ?? 0);
+     return {
+         animation,
+         state: () => ({ value: drawn(), velocity: 0 }),
+@@ -175,7 +183,9 @@ function fadeReduced(el: HTMLElement, options: PlaySpringOptions): SpringPlaybac
+             animation.cancel();
+             return fadeReduced(el, { ...options, from: now, to: next });
+         },
+-        stop: () => keep(el, "opacity", format(drawn()), animation),
++        stop() {
++            if (left === null) end(drawn());
++        },
+     };
+ }
+ 
