@@ -1,0 +1,664 @@
+diff --git a/src/components/_shared/overlay/origin.ts b/src/components/_shared/overlay/origin.ts
+index 8c36ee0..f898d2d 100644
+--- a/src/components/_shared/overlay/origin.ts
++++ b/src/components/_shared/overlay/origin.ts
+@@ -1,18 +1,20 @@
+ /**
+- * THE ORIGIN: where a surface grows from and returns to, by one rule and one frame, so
+- * every surface given an origin opens from its opener the same way. A surface that
+- * travels by it fades in as `1 − p` on the same `p` as its frame.
++ * THE ORIGIN: where a surface grows from, by one rule and one frame, so every surface
++ * given an origin opens from its opener the same way. A surface that travels by it fades
++ * in as `1 − p` on the same `p` as its frame. A Dialog leaves by its fade where it stands;
++ * an ExpandableContainer, whose content goes back to its place in the page, returns to its
++ * origin by the same frame.
+  *
+- * An element is read at each edge, the open and the close, so the surface returns to
+- * where its opener is at that moment; a rect is used as given. Either under a pixel is no
+- * origin, so a caller keeps the rect it read at the open when its opener has left the
+- * page. The frame lays the surface's resting box over the origin's rect: its centre moves
+- * by the gap between the two centres and its size scales about that centre, both linear in
+- * `p`, so a step in `p` moves every edge by a fixed share of its travel.
++ * An element is read at each edge the surface uses, so the surface meets its opener where
++ * it is at that moment; a rect is used as given. Either under a pixel is no origin, so a
++ * caller keeps the rect it read at the open when its opener has left the page. The frame
++ * lays the surface's resting box over the origin's rect: its centre moves by the gap
++ * between the two centres and its size scales about that centre, both linear in `p`, so a
++ * step in `p` moves every edge by a fixed share of its travel.
+  */
+ 
+-/** Where a surface grows from and returns to: the control that opened it, or a rect in
+- *  viewport coordinates. `null` when nothing on the page opened it. */
++/** Where a surface grows from: the control that opened it, or a rect in viewport
++ *  coordinates. `null` when nothing on the page opened it. */
+ export type OriginSource = Element | DOMRectReadOnly | null;
+ 
+ /** A rect in viewport coordinates. */
+diff --git a/src/components/dialog/Dialog.vue b/src/components/dialog/Dialog.vue
+index d8be7e2..6e8886c 100644
+--- a/src/components/dialog/Dialog.vue
++++ b/src/components/dialog/Dialog.vue
+@@ -10,12 +10,11 @@ export interface DialogProps {
+     modal?: boolean;
+     unmountOnHide?: boolean;
+     /**
+-     * Where the content grows from and returns to: the control that opened it (the
+-     * button the reader pressed, taken from its click), or a rect in viewport
+-     * coordinates. Pass `null` when no control opened it (a link loaded with the dialog
+-     * open, a history step), and the plate blooms in place. A control is read as the
+-     * dialog opens and again as it closes, so the plate lands where the control is then;
+-     * one that has left the page keeps the rect read at the open.
++     * Where the content grows from: the control that opened it (the button the reader
++     * pressed, taken from its click), or a rect in viewport coordinates. Pass `null` when
++     * no control opened it (a link loaded with the dialog open, a history step), and the
++     * plate blooms in place. A control is read as the dialog opens. The plate leaves by
++     * its fade where it stands, as every floating surface does.
+      */
+     origin?: DialogOrigin;
+ }
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index e5d45ad..dbe480f 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -120,12 +120,16 @@ useOverlayOutside(
+     () => dialogRoot.modal.value,
+ );
+ 
+-// THE ORIGIN. With one, the plate grows out of its opener's rect and returns to it: the
+-// frame lerps the plate's centre and size between that rect and its own resting box on the
+-// mount position. Both rects are read at each edge, the opener's at the open and again at
+-// the close (it keeps the open's rect if it has left the page), the plate's own once it is
+-// laid out. Without one, the plate blooms in place. The rule and the frame are the ones
+-// every surface with an origin reads (`_shared/overlay/origin.ts`).
++// THE ORIGIN. With one, the plate grows out of its opener's rect: the frame lerps the
++// plate's centre and size between that rect and its own resting box on the mount position.
++// The opener's rect is read at the open, the plate's own once it is laid out. Without one,
++// the plate blooms in place. The rule and the frame are the ones every surface with an
++// origin reads (`_shared/overlay/origin.ts`). The way out does not retrace it: the plate
++// fades where it stands (`frameAt` below).
++//
++// THE RESTING BOX is read for every plate, origin or not: the focus veil under a modal
++// plate centres and sizes its frost on it, so the one blur covers the whole plate wherever
++// it is seated (the command palette hangs from a fixed top).
+ type Box = OriginBox;
+ const origin = inject(DIALOG_ORIGIN, () => null);
+ const from = shallowRef<Box | null>(null);
+@@ -133,12 +137,14 @@ const rest = shallowRef<Box | null>(null);
+ 
+ const readOrigin = (): Box | null => readOriginBox(origin());
+ 
+-/** The plate's own box, without the frame this component writes on `transform`. */
++/** The plate's own box, without the frame and the squish this component writes. */
+ function restRect(el: HTMLElement): Box | null {
+-    const written = el.style.transform;
++    const { transform, scale } = el.style;
+     el.style.transform = "none";
++    el.style.scale = "1";
+     const rect = el.getBoundingClientRect();
+-    el.style.transform = written;
++    el.style.transform = transform;
++    el.style.scale = scale;
+     return rect.width >= 1 && rect.height >= 1 ? rect : null;
+ }
+ 
+@@ -158,17 +164,17 @@ const resolveContentEl = (): HTMLElement | null =>
+         '[data-slot="dialog-content"]',
+     ) as HTMLElement | null) ?? null;
+ 
+-// Each edge is read in the flush the open changes in, before anything renders and before
+-// the mount spring sees the open: the opener while the page under the plate is as it was,
+-// the plate (on a close or a reopen) where its last frame stands.
++// The open is read in the flush it changes in, before anything renders and before the
++// mount spring sees it: the opener while the page under the plate is as it was, and on a
++// reopen the plate's resting box (it is still laid out). A close reads nothing: the plate
++// leaves where it is.
+ watch(
+     () => dialogRoot.open.value,
+-    (open, was) => {
+-        if (!open && was === undefined) return;
++    (open) => {
++        if (!open) return;
+         const el = resolveContentEl();
+-        const opener = readOrigin();
+-        if (open || opener) from.value = opener;
+-        rest.value = from.value && el ? restRect(el) : null;
++        from.value = readOrigin();
++        rest.value = el ? restRect(el) : null;
+     },
+     { flush: "pre", immediate: true },
+ );
+@@ -197,6 +203,38 @@ const springMount = useSpringMount({
+ });
+ const reducedMotion = useReducedMotion();
+ 
++// THE WAY OUT FADES WHERE IT STANDS. The frame (the plate's place and size) follows the
++// spring's position on a fresh entrance. A close holds it where it stands, and only the
++// opacity follows the exit, so the plate neither shrinks nor returns to its opener. A
++// reopen during the exit turns from that held frame and brings it home as the spring brings
++// the position home, in step and without the rebound, so a plate that never left its rest
++// does not pulse. A fresh open (the plate gone) grows from the opener again.
++const frameMode = shallowRef<"grow" | "held" | "turn">("grow");
++const heldFrame = shallowRef(0);
++const turnFrom = shallowRef(1);
++const frameAt = (p: number): number =>
++    frameMode.value === "grow"
++        ? p
++        : frameMode.value === "held"
++          ? heldFrame.value
++          : turnFrom.value > 0
++            ? heldFrame.value * Math.min(1, Math.max(0, p / turnFrom.value))
++            : 0;
++watch(
++    () => dialogRoot.open.value,
++    (open) => {
++        const p = springMount.position.value;
++        if (open && (!springMount.present.value || p >= 1)) {
++            frameMode.value = "grow";
++            return;
++        }
++        heldFrame.value = frameAt(p);
++        turnFrom.value = p;
++        frameMode.value = open ? "turn" : "held";
++    },
++    { flush: "sync" },
++);
++
+ // In place, the plate squishes into its size on `scale:`. The centring rides `translate:`
+ // (authored in styles.css so it survives motion="off"), each on its OWN longhand: a
+ // `transform: translate() scale()` holding the centring would re-derive the −50% offset
+@@ -214,6 +252,7 @@ const reducedMotion = useReducedMotion();
+ const springStyle = computed<CSSProperties | undefined>(() => {
+     if (!live.value) return undefined;
+     const p = springMount.position.value; // 0 = mounted, 1 = dismissed
++    const frame = frameAt(p);
+     // Under reduced motion the position is a fade's clock: the plate keeps its size and
+     // its place, origin or not.
+     if (reducedMotion.value)
+@@ -223,7 +262,7 @@ const springStyle = computed<CSSProperties | undefined>(() => {
+         if (!rest.value)
+             return { transform: "none", scale: "1", opacity: "0", transition: PLATE_FADE };
+         return {
+-            transform: originFrame(from.value, rest.value, p),
++            transform: originFrame(from.value, rest.value, frame),
+             transformOrigin: "50% 50%",
+             scale: "1",
+             opacity: String(1 - p),
+@@ -232,7 +271,7 @@ const springStyle = computed<CSSProperties | undefined>(() => {
+     }
+     return {
+         transform: "none",
+-        scale: String(1 - 0.05 * p),
++        scale: String(1 - 0.05 * frame),
+         opacity: String(1 - p),
+         transition: PLATE_FADE,
+     };
+@@ -288,41 +327,30 @@ const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.valu
+ watch(
+     [() => dialogRoot.open.value, contentAnchorEl],
+     ([open]) => {
+-        if (!open || !from.value || rest.value) return;
++        if (!open || rest.value) return;
+         const el = resolveContentEl();
+         if (el) rest.value = restRect(el);
+     },
+     { flush: "post" },
+ );
+-// Content that arrives after the open (an async body) grows the plate. It stays centred,
+-// so its resting box keeps its centre and takes the new size from the observer's entry.
+-// A plate first laid out at under a pixel (a host's body not yet rendered) is measured
+-// here once it has a size, which lets its held entrance go. A box under a pixel is no box:
+-// a plate whose body goes (a loading state swapped in) holds again at its opener.
++// The resting box follows the plate's size, read again where the plate is seated: content
++// that arrives after the open (an async body) grows the plate, and the palette's list
++// shrinks under the reader's typing below its fixed top. A plate first laid out at under a
++// pixel (a host's body not yet rendered) is measured here once it has a size, which lets
++// its held entrance go. A box under a pixel is no box: a plate whose body goes (a loading
++// state swapped in) holds again at its opener.
+ const contentEl = computed(() => (contentAnchorEl.value ? resolveContentEl() : null));
+ useResizeObserver(
+     contentEl,
+     (_rect, entry) => {
+-        const box = rest.value;
+         const size = entry.borderBoxSize?.[0];
+         if (!size) return;
+         if (size.inlineSize < 1 || size.blockSize < 1) {
+-            if (box) rest.value = null;
+-            return;
+-        }
+-        if (!box) {
+-            const el = contentEl.value;
+-            if (dialogRoot.open.value && from.value && el) rest.value = restRect(el);
++            rest.value = null;
+             return;
+         }
+-        const cx = box.x + box.width / 2;
+-        const cy = box.y + box.height / 2;
+-        rest.value = {
+-            x: cx - size.inlineSize / 2,
+-            y: cy - size.blockSize / 2,
+-            width: size.inlineSize,
+-            height: size.blockSize,
+-        };
++        const el = contentEl.value;
++        if (dialogRoot.open.value && el) rest.value = restRect(el);
+     },
+     { box: "border-box", rafBatch: false },
+ );
+@@ -413,6 +441,11 @@ const contentStyle = computed<CSSProperties>(() => ({
+     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
+ }));
+ 
++// What a live open and a live leave run: the plate, and on a modal one its dim and its veil.
++const motionCount = computed(() =>
++    live.value ? (dialogRoot.modal.value ? 3 : 1) : undefined,
++);
++
+ // Geometry is authored ONCE, in `dialog/styles.css`, off named space rungs — there is
+ // no inline structural string left to disagree with it. What stays here is identity:
+ // position, layer, the surface tier and the room corner.
+@@ -428,11 +461,12 @@ const contentClass = computed(() =>
+ 
+ <template>
+     <RekaDialogPortal :force-mount="contentForceMount">
+-        <!-- `veil` is passed HERE and nowhere else: the centred plate sits inside the
+-             focus veil's own fixed core, which is the only geometry that mask is true
+-             for. `sheet/SheetContent.vue` composes the same scrim and passes none. -->
++        <!-- `veil` is passed HERE and nowhere else, with the plate's resting box: the
++             veil's frost is centred and sized on the plate, wherever it is seated.
++             `sheet/SheetContent.vue` composes the same scrim and passes none. -->
+         <ModalOverlay
+             veil
++            :veil-box="rest"
+             :weight="props.scrim"
+             :opacity="scrimAlpha"
+             :force-mount="scrimForceMount"
+@@ -453,6 +487,8 @@ const contentClass = computed(() =>
+             :data-surface="props.surface"
+             :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
+             data-slot="dialog-content"
++            :data-origin="from ? '' : undefined"
++            :data-motion-count="motionCount"
+             @close-auto-focus="onCloseAutoFocus"
+             :data-dismiss="props.dismiss"
+             :data-rebuff="rebuffRung"
+diff --git a/src/components/dialog/ModalOverlay.vue b/src/components/dialog/ModalOverlay.vue
+index 1d0060b..56ba11f 100644
+--- a/src/components/dialog/ModalOverlay.vue
++++ b/src/components/dialog/ModalOverlay.vue
+@@ -6,6 +6,7 @@ import { scrimZ } from "../_shared/overlay/modal-layers";
+ import ModalScrim from "./ModalScrim.vue";
+ import { useDialogRoot } from "../_shared/overlay/shadow-modal";
+ import type { DialogScrim } from "./DialogContent.vue";
++import type { OriginBox } from "../_shared/overlay/origin";
+ 
+ /**
+  * The modal scrim — DIM ONLY.
+@@ -21,13 +22,15 @@ import type { DialogScrim } from "./DialogContent.vue";
+  *
+  * THE FOCUS VEIL IS GEOMETRY, so it is a decision the CALLER makes, not a constant.
+  * `.glass-focus-veil` (styles/glass/focus-veil.css, MOTION-CANON §5) is a centre-weighted
+- * frost mask: a fixed `--glass-focus-veil-core-x/-y` 13rem core plus a 7rem bloom, sited
+- * at `--veil-x`/`--veil-y`'s 50% rest. A CENTRED plate sits inside that core and IS the
+- * definitional focus event. A SIDE SHEET does not: the engaged surface is anchored at an
+- * edge, so an unconditional veil paints a ~640×640 frost pool in the middle of the
+- * viewport with nothing engaged inside it — the pool measured against a 384-wide sheet at
+- * the far right of a 1440 viewport. Slide-gating cannot save it either, because the sheet
+- * drives `slideT` and the centre-path plate leaves it null.
++ * frost mask: a `--glass-focus-veil-core-x/-y` core plus a 7rem bloom, centred at
++ * `--veil-x`/`--veil-y`. The Dialog hands it the plate's resting box, and the core is
++ * that box, so the frost holds full under the whole plate wherever it is seated and eases
++ * off around it; with no box yet it keeps the 13rem core at the viewport's centre. A
++ * SIDE SHEET is not a centred plate: the engaged surface is anchored at an edge, so an
++ * unconditional veil paints a ~640×640 frost pool in the middle of the viewport with
++ * nothing engaged inside it — the pool measured against a 384-wide sheet at the far right
++ * of a 1440 viewport. Slide-gating cannot save it either, because the sheet drives
++ * `slideT` and the centre-path plate leaves it null.
+  *
+  * So the veil takes an explicit boolean and `DialogContent` is its ONE passer. This is not
+  * the retired graded-overlay opt-in coming back — that one gated a private brightening
+@@ -50,11 +53,13 @@ interface ModalOverlayProps {
+     /** Hold the scrim mounted through the spring exit (mirrors the content forceMount). */
+     forceMount?: boolean;
+     /**
+-     * Paint the centre-weighted focus veil. TRUE only where the engaged surface sits at
+-     * the veil's own centre — i.e. the centred modal. An edge-anchored surface passes
+-     * nothing and gets the dim alone.
++     * Paint the centre-weighted focus veil. TRUE only for the centred modal's plate. An
++     * edge-anchored surface passes nothing and gets the dim alone.
+      */
+     veil?: boolean;
++    /** The plate's resting box in viewport coordinates: the veil's frost is centred and
++     *  sized on it. */
++    veilBox?: OriginBox | null;
+     /**
+      * The surface's place in the modal order (`useModalLayer`). Above the first open
+      * layer the scrim rises with it, so it dims every plate that opened before it.
+@@ -68,6 +73,7 @@ interface ModalOverlayProps {
+ const props = withDefaults(defineProps<ModalOverlayProps>(), {
+     opacity: null,
+     veil: false,
++    veilBox: null,
+     layer: 0,
+     weight: "default",
+ });
+@@ -91,6 +97,28 @@ const scrimStyle = computed(() =>
+    force-mounted through the spring exit), shown while present. The element is
+    `ModalScrim`, which holds the page through the root lock rather than `body`. */
+ const root = useDialogRoot();
++
++/* The veil stands beside the scrim, not inside it, and takes the scrim's opacity as its
++   own. An ancestor below full opacity bounds what a `backdrop-filter` samples, so a veil
++   inside a fading scrim blurred nothing until the scrim landed, then all at once; on its
++   own opacity the blur fades in and out with the dim. It follows the scrim on the scrim's
++   rung, so its frost lies over the dim and over whatever the page raises to that rung. Its
++   frost is seated on the plate's resting box: the centre as a share of the viewport the
++   veil covers, the core as the box's half size. */
++const veilSeat = (box: OriginBox) => {
++    const { clientWidth, clientHeight } = document.documentElement;
++    return {
++        "--veil-x": `${((box.x + box.width / 2) / clientWidth) * 100}%`,
++        "--veil-y": `${((box.y + box.height / 2) / clientHeight) * 100}%`,
++        "--glass-focus-veil-core-x": `${box.width / 2}px`,
++        "--glass-focus-veil-core-y": `${box.height / 2}px`,
++    };
++};
++const veilStyle = computed(() => ({
++    ...(props.veilBox ? veilSeat(props.veilBox) : {}),
++    ...(props.opacity == null ? {} : { opacity: props.opacity, transition: "none" }),
++    zIndex: scrimZ(props.layer),
++}));
+ </script>
+ 
+ <template>
+@@ -112,8 +140,14 @@ const root = useDialogRoot();
+             "
+             :style="scrimStyle"
+         >
+-            <span v-if="props.veil" class="glass-focus-veil" data-engaged aria-hidden="true" />
+             <slot />
+         </ModalScrim>
+     </Presence>
++    <span
++        v-if="root.modal.value && props.veil && (props.forceMount || root.open.value)"
++        class="glass-focus-veil"
++        data-engaged
++        aria-hidden="true"
++        :style="veilStyle"
++    />
+ </template>
+diff --git a/src/components/dialog/origin.ts b/src/components/dialog/origin.ts
+index 4519bae..74df311 100644
+--- a/src/components/dialog/origin.ts
++++ b/src/components/dialog/origin.ts
+@@ -1,8 +1,8 @@
+ import type { InjectionKey } from "vue";
+ import type { OriginSource } from "../_shared/overlay/origin";
+ 
+-/** Where a dialog grows from and returns to: the control that opened it, or a rect in
+- *  viewport coordinates. `null` when nothing on the page opened it. The rule is the one
++/** Where a dialog grows from: the control that opened it, or a rect in viewport
++ *  coordinates. `null` when nothing on the page opened it. The rule is the one
+  *  every surface with an origin reads (`_shared/overlay/origin.ts`). */
+ export type DialogOrigin = OriginSource;
+ 
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 017d4b8..b548d49 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -44,6 +44,15 @@
+         top: 50%;
+         translate: -50% -50%;
+     }
++    /* ONE BLUR UNDER A MODAL DIALOG. The focus veil's frost is seated on the plate's
++       resting box (DialogContent hands it over), so it is already the blur under every
++       part of the plate, and the plate samples nothing: its tint over the veil, one live
++       `backdrop-filter` per modal, not two. A plate with no veil under it (a dialog that
++       is not modal) keeps its own, and so does one grown from its opener, which crosses
++       the page outside the veil on its way in. */
++    [data-slot="dialog-content"][aria-modal="true"]:not([data-origin]) {
++        backdrop-filter: none;
++    }
+ 
+     /* Header: term ↔ value is the ATOM rung, and the alignment does not flip per viewport
+      * (a per-viewport alignment flip is on no series). */
+diff --git a/src/components/expandable-container/ExpandableContainer.vue b/src/components/expandable-container/ExpandableContainer.vue
+index 3f3ce22..a48899a 100644
+--- a/src/components/expandable-container/ExpandableContainer.vue
++++ b/src/components/expandable-container/ExpandableContainer.vue
+@@ -42,28 +42,27 @@
+                     </slot>
+                 </div>
+ 
+-                <div class="expandable-container__chrome" :hidden="!placed">
+-                    <slot
+-                        name="fullscreen-chrome"
+-                        :collapse="collapse"
+-                        :label="collapseLabel"
+-                        :fullscreen="true"
+-                    >
+-                        <button
+-                            type="button"
+-                            data-part="trigger"
+-                            data-control-target
+-                            data-mode="collapse"
+-                            :data-position="buttonPosition"
+-                            :aria-label="collapseLabel"
+-                            @click="collapse"
+-                        >
+-                            <Minimize2 class="expandable-container__icon" aria-hidden="true" />
+-                        </button>
+-                    </slot>
+-                </div>
+-
+                 <div ref="panelEl" data-part="panel">
++                    <div class="expandable-container__chrome" :hidden="!placed">
++                        <slot
++                            name="fullscreen-chrome"
++                            :collapse="collapse"
++                            :label="collapseLabel"
++                            :fullscreen="true"
++                        >
++                            <button
++                                type="button"
++                                data-part="trigger"
++                                data-control-target
++                                data-mode="collapse"
++                                :data-position="buttonPosition"
++                                :aria-label="collapseLabel"
++                                @click="collapse"
++                            >
++                                <Minimize2 class="expandable-container__icon" aria-hidden="true" />
++                            </button>
++                        </slot>
++                    </div>
+                     <slot :fullscreen="placed" />
+                 </div>
+             </div>
+@@ -94,7 +93,10 @@ defineOptions({ inheritAttrs: false });
+  * (`configurator/styles.css` §0: "the stage remains outside every filtered
+  * ancestor"), and the scrim takes no rung on the glass ladder in any case. It paints
+  * `--overlay-scrim` and nothing else; a consumer's own plate paints INSIDE
+- * `[data-part="panel"]`, where it belongs.
++ * `[data-part="panel"]`, where it belongs. The fullscreen chrome sits inside the panel
++ * too, ahead of the content, so a plate on the panel holds a head row and the content
++ * together, and the chrome comes and goes with the panel; with a head row there, the
++ * expanded panel lays the two out as a column (`styles.css`).
+  *
+  * The template below is comment-free on purpose: `<FocusScope as-child>` merges a
+  * SINGLE child vnode, and a template comment is a vnode. One added comment cost this
+diff --git a/src/components/expandable-container/README.md b/src/components/expandable-container/README.md
+index 761a5e9..f9a5fe1 100644
+--- a/src/components/expandable-container/README.md
++++ b/src/components/expandable-container/README.md
+@@ -26,6 +26,15 @@ overlay through a disabled/enabled Teleport.
+ Use `data-part="trigger|panel"`, `data-mode="expand|collapse"`, and the
+ `#expand-trigger`/`#fullscreen-chrome` slots to repaint or replace chrome. These hooks
+ share the same `v-model:open`; Teleport, locking, Escape, and focus remain component-owned.
++The `#fullscreen-chrome` slot renders inside `[data-part="panel"]`, ahead of the content,
++so a plate painted on the panel holds the head row and the content as one, and the chrome
++enters and leaves with the panel. A head row in the slot (anything but a positioned
++`data-part="trigger"`) makes the expanded panel a column: the row keeps its own height,
++and content sized to the panel (`block-size: 100%`) takes the rest, its foot at the
++viewport's foot. The panel's direct children are then the column's items, so one with no
++width of its own spans the panel and their margins do not collapse. With the default
++button, or a site's own `data-part="trigger"`, the panel stays a block. The default
++collapse button is positioned over the panel's corner and stays above the content.
+ 
+ ## The origin, the settle and the phase
+ 
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index 982ff61..722ca2d 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -169,6 +169,29 @@
+         block-size: 100%;
+     }
+ 
++    /* A HEAD ROW. When a site puts a row in flow in `#fullscreen-chrome` (anything there
++       but a positioned `data-part="trigger"`), the expanded panel is a column: the head
++       row at its own height, then the content, and content sized to the panel
++       (`block-size: 100%`) gives up the row's height, so its foot stays at the viewport's
++       foot. The panel's direct children are then the column's items: one with no width of
++       its own spans the panel, and their margins do not collapse. glass's own button, or a
++       site's own `data-part="trigger"`, takes no row, and the panel stays a block. */
++    .expandable-container[data-state="expanded"]
++        > [data-part="panel"]:has(> .expandable-container__chrome > :not([data-part="trigger"])) {
++        display: flex;
++        flex-direction: column;
++    }
++
++    .expandable-container[data-state="expanded"] > [data-part="panel"] > .expandable-container__chrome > * {
++        flex: none;
++    }
++
++    /* The collapse button stays above the content it sits in, as it stood above the panel
++       before the chrome moved inside it. */
++    .expandable-container[data-state="expanded"] > [data-part="panel"] > .expandable-container__chrome > [data-part="trigger"] {
++        z-index: var(--z-controls);
++    }
++
+     .expandable-container__icon {
+         inline-size: var(--icon-sm);
+         block-size: var(--icon-sm);
+diff --git a/src/styles/glass/reveal.css b/src/styles/glass/reveal.css
+index acac678..4c9b2dd 100644
+--- a/src/styles/glass/reveal.css
++++ b/src/styles/glass/reveal.css
+@@ -171,7 +171,7 @@
+            top-layer grammar to the data-state recipe lets the entrance
+            interpolate FROM the closed values on the register's own clock (≥6 intermediate
+            frames). The from-state is the bloom; the exit below does not retrace it, it
+-           only fades and slides. The transition/timing is inherited
++           only fades where it is. The transition/timing is inherited
+            from the base `.glass-reveal` rule (the register spring on the SPATIAL legs,
+            ease-out on the EFFECTS legs); the
+            closed rule's fast un-sprung exit clock is NOT reached on enter. Under PRM
+@@ -189,9 +189,10 @@
+        `--exit-curve` (a bezier, NO overshoot — a closing surface must never overshoot
+        past gone); NO `--spring-*` token on the exit. */
+     .glass-reveal[data-state="closed"] {
+-        /* The exit is opacity and the side's few pixels of slide, nothing else: the
+-           surface keeps its size and its focus as it goes. The bloom (scale, squish and
+-           blur) belongs to the entrance alone, in the open rule's `@starting-style`. */
++        /* The exit is opacity alone: the surface fades where it is, keeping its place,
++           its size and its focus as it goes. The bloom (scale, squish and blur) and the
++           side's slide belong to the entrance alone, in the open rules' `@starting-style`.
++           A sheet leaves the way it came (the sheet form's rule below). */
+         scale: 1 1;
+         opacity: 0;
+         filter: blur(0);
+@@ -233,8 +234,8 @@
+     /* Each side-anchored open variant seats `translate: 0 0` (slid home) AND carries an
+        `@starting-style` translate from-state at its edge — so the enter SLIDES in from
+        the anchor edge (reka mounts already `open`, so without the from-state the side
+-       popover would pop in place). The from-state MIRRORS the matching closed exit-slide
+-       below (enter blooms from where the exit recedes to). */
++       popover would pop in place). The way out has no slide: a closing surface fades
++       where it stands, and one closed mid-entrance settles home as it fades. */
+     .glass-reveal[data-side="top"][data-state$="open"] {
+         translate: 0 0;
+         @starting-style {
+@@ -259,18 +260,6 @@
+             translate: calc(-1 * var(--glass-reveal-slide)) 0;
+         }
+     }
+-    .glass-reveal[data-state="closed"][data-side="top"] {
+-        translate: 0 var(--glass-reveal-slide);
+-    }
+-    .glass-reveal[data-state="closed"][data-side="bottom"] {
+-        translate: 0 calc(-1 * var(--glass-reveal-slide));
+-    }
+-    .glass-reveal[data-state="closed"][data-side="left"] {
+-        translate: var(--glass-reveal-slide) 0;
+-    }
+-    .glass-reveal[data-state="closed"][data-side="right"] {
+-        translate: calc(-1 * var(--glass-reveal-slide)) 0;
+-    }
+     .glass-reveal[data-form="sheet"][data-state="closed"] {
+         translate: 0 100%;
+     }
+@@ -280,17 +269,22 @@
+        plate from the edge facing the trigger, from a strip the trigger's height to the
+        whole plate, on the `bloom` spring. The rows are at their final size from the
+        first frame and only the plate's far edge travels. There is no blur and no fade
+-       in: opacity is 1 from the first frame. On close the clip runs back into the strip
+-       as the plate fades, on the exit clock. Both legs are transitions, so a menu
+-       reversed mid-way turns from the edge where it stands. The open clip reaches past
++       in: opacity is 1 from the first frame. On close the plate fades where it is, its
++       clip held open: nothing runs back into the strip. Both legs are transitions, so a
++       menu turned back mid-way goes on from where it stands. The open clip reaches past
+        the plate by `--menu-grow-bleed` on every side, so the plate's shadow is inside it. */
+     .glass-reveal[data-reveal="menu"] {
+         --menu-grow-bleed: 2rem;
+         --menu-clip-open: inset(calc(-1 * var(--menu-grow-bleed)) round var(--radius-ctx));
++        /* The strip the grow starts from: at least one row's height, so a menu never grows
++           from nothing. The anchor's height is not known on the first frame (the popper
++           measures it after the mount), and a menu opened at a point (a context menu) has
++           an anchor with no height. */
++        --menu-grow-from: max(var(--reka-popper-anchor-height, 0px), var(--touch-target, 2.75rem));
+         --menu-clip-strip: inset(
+             calc(-1 * var(--menu-grow-bleed))
+                 calc(-1 * var(--menu-grow-bleed))
+-                calc(100% - var(--reka-popper-anchor-height, 0px))
++                calc(100% - var(--menu-grow-from))
+                 calc(-1 * var(--menu-grow-bleed))
+                 round var(--radius-ctx)
+         );
+@@ -298,7 +292,7 @@
+     /* A plate on the trigger's top side grows upward, so its travelling edge is the top. */
+     .glass-reveal[data-reveal="menu"][data-side="top"] {
+         --menu-clip-strip: inset(
+-            calc(100% - var(--reka-popper-anchor-height, 0px))
++            calc(100% - var(--menu-grow-from))
+                 calc(-1 * var(--menu-grow-bleed))
+                 calc(-1 * var(--menu-grow-bleed))
+                 calc(-1 * var(--menu-grow-bleed))
+@@ -322,14 +316,11 @@
+             clip-path: var(--menu-clip-strip);
+         }
+     }
++    /* The way out is the fade alone, with the whole plate uncovered to the last frame.
++       The sheet form leaves the way a sheet does: it slides down past the foot of the
++       screen as it fades, on the exit clock, and keeps its full width and its material
++       (the closed state's `translate`, above). */
+     .glass-reveal[data-reveal="menu"][data-state="closed"] {
+-        clip-path: var(--menu-clip-strip);
+-    }
+-    /* The sheet form leaves the way a sheet does: it slides down past the foot of the
+-       screen as it fades, on the exit clock, and keeps its full width, its material and
+-       its whole plate to the last frame. The slide is the closed state's `translate`,
+-       after the side rules it replaces. */
+-    .glass-reveal[data-reveal="menu"][data-form="sheet"][data-state="closed"] {
+         clip-path: var(--menu-clip-open);
+     }
+ 
+@@ -415,9 +406,6 @@
+             transition-timing-function: var(--exit-curve) !important;
+             animation-duration: min(var(--reveal-exit-clock), 150ms) !important;
+         }
+-        .glass-reveal[data-state="closed"][data-side] {
+-            translate: none;
+-        }
+         /* The menu keeps no geometry under reduced motion: it fades in and out on the
+            same short clock as every reveal, its whole plate uncovered. */
+         .glass-reveal.glass-reveal.glass-reveal[data-reveal="menu"][data-state] {
