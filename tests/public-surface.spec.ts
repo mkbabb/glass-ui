@@ -395,6 +395,9 @@ const subpathRuntimeExports = [
     { subpath: "motion-core", surface: MotionCore, name: "useReducedMotion" },
     { subpath: "motion-core", surface: MotionCore, name: "readReducedMotion" },
     { subpath: "motion-core", surface: MotionCore, name: "useIntersectionPause" },
+    // The two-way scroll latch: the headless observer and the directive.
+    { subpath: "motion-core", surface: MotionCore, name: "useScrollLatch" },
+    { subpath: "motion-core", surface: MotionCore, name: "vLatch" },
     // The INP-under-load lever. Engine-free (`/motion-core`).
     { subpath: "motion-core", surface: MotionCore, name: "useYieldToMain" },
     // The strip's overflow reading, each end apart, with its pan.

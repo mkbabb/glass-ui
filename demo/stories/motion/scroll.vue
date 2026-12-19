@@ -8,7 +8,7 @@ import StoryVariantRow from "../../chassis/variants/StoryVariantRow.vue";
 import StoryCode from "../../chassis/code/StoryCode.vue";
 import ScrollStage from "./scroll.stage.vue";
 
-const mode = ref<"bar" | "rim" | "reveal">("rim");
+const mode = ref<"bar" | "rim" | "reveal" | "latch">("rim");
 
 const snippet = `<script setup>
 import { ref } from "vue";
@@ -23,6 +23,20 @@ const onScroll = ({ target: el }) =>
     <div class="relative">
         <div class="h-80 overflow-y-auto" @scroll="onScroll"><slot /></div>
         <ScrollProgressRim :value="progress" />
+    </div>
+</template>`;
+
+const latchSnippet = `<script setup>
+import { ref } from "vue";
+import { useScrollLatch, vLatch } from "@mkbabb/glass-ui/motion-core";
+
+const column = ref(null);
+useScrollLatch({ root: column });
+<\/script>
+
+<template>
+    <div ref="column" class="h-80 overflow-y-auto">
+        <section v-for="c in chapters" :key="c.id" v-latch>…</section>
     </div>
 </template>`;
 </script>
@@ -46,13 +60,14 @@ const onScroll = ({ target: el }) =>
                         { value: 'bar', label: 'Bar' },
                         { value: 'rim', label: 'Rim' },
                         { value: 'reveal', label: 'Reveal' },
+                        { value: 'latch', label: 'Latch' },
                     ]"
                 />
             </StoryVariants>
         </template>
 
         <template #code>
-            <StoryCode :code="snippet" />
+            <StoryCode :code="mode === 'latch' ? latchSnippet : snippet" />
         </template>
     </StoryPage>
 </template>

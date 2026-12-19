@@ -10,8 +10,10 @@
  *                           The `useScrollProgress` composable replacement.
  *   [data-scroll-reveal]  — fade + lift on entry, one `view()` timeline PER
  *                           child (the stagger is implicit — no setTimeout
- *                           cascade). It replaced the JS stagger composable
- *                           outright; there is no JS writer left on this axis.
+ *                           cascade). It plays with the scroll, on the way in
+ *                           only. The two-way reveal, a unit shown at a line and
+ *                           hidden once it is out of view, is `v-latch`
+ *                           (scroll-choreography.css).
  *
  * THESE RECIPES ARE THE WHOLE AXIS — there is no JS twin gating itself off behind
  * them (BK #19 W-SHIM-PURGE). The prior arrangement called itself "dual-path with a
@@ -21,7 +23,8 @@
  * fallback, and its one consumer opted out of it. The composable now always attaches
  * and is simply a DIFFERENT instrument: a caller who wants the NUMBER in JS asks for
  * the number; a caller who wants the compositor axis writes the class here and no JS
- * runs at all. The reveal axis has no JS writer in either direction.
+ * runs at all. This reveal has no JS writer; `v-latch`'s is an observer that writes a
+ * unit's state when it flips, and no frame of the scroll runs script.
  *
  * Baseline: `scroll-driven-animations` = Newly Available.
  *
@@ -79,7 +82,7 @@
     }
 }
 
-/* ── View-driven entry (view() timeline) — the sole reveal writer.
+/* ── View-driven entry (view() timeline) — the reveal bound to the scroll.
  * Each child of a `[data-scroll-reveal]` scroller fades + lifts on entry. The
  * stagger is implicit in the per-element view-timeline (each child owns its
  * own timeline), so NO setTimeout cascade is needed. Horizontal scrollers add
