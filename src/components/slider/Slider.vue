@@ -1609,16 +1609,21 @@ function settlePace(root: HTMLElement): void {
 }
 
 /** Starts the glides a write began at the document timeline's current time: the latest
- *  frame's time in Chromium, and a time between that frame and the write in WebKit. A
- *  glide sets out from where the thumb was last drawn; an engine that starts it only on
- *  the next frame (WebKit, for a value written between frames) draws that next frame
- *  where the last one was, a frame held still at each value a timer writes. */
+ *  frame's time in Chromium, and a time between that frame and the write in WebKit, but
+ *  never more than a frame before the write. A glide sets out from where the thumb was
+ *  last drawn; an engine that starts it only on the next frame (WebKit, for a value
+ *  written between frames) draws that next frame where the last one was, a frame held
+ *  still at each value a timer writes. */
 function startOnWriteFrame(root: HTMLElement): void {
     const at = document.timeline?.currentTime;
     if (typeof at !== "number" || typeof root.getAnimations !== "function") return;
+    // Never further back than a frame before the write: while a page asks for frames,
+    // Chromium's timeline keeps the last frame's time through a long task, so a value
+    // written in or after one would start its glide most of the way through.
+    const start = Math.max(at, performance.now() - 1000 / 60);
     for (const a of root.getAnimations({ subtree: true })) {
         if ((a as CSSTransition).transitionProperty !== "translate") continue;
-        if (a.playState === "running" && a.startTime === null) a.startTime = at;
+        if (a.playState === "running" && a.startTime === null) a.startTime = start;
     }
 }
 
