@@ -184,16 +184,19 @@
  * [data-latch] — the two-way scroll latch (`v-latch`, `useScrollLatch`).
  *
  * An observer writes each unit's state, `in` or `out`, when it flips; this hides a
- * unit that is out and takes the pointer from it and from everything in it, so the part
- * of it still on screen (less than a quarter at the foot, less than the line under the
- * bar at the top) is neither seen nor hovered nor pressed. A descendant's own
- * `pointer-events` yields to the unit's while it is out. Its motion is the directive's,
- * played on the element from the value on screen. Under Reduce Motion, in print and in
- * forced colours no unit is hidden.
+ * unit that is out and takes the pointer from it and from every box in it, its own and
+ * its descendants' `::before` and `::after` included, so the part of it still on screen
+ * (less than a quarter at the foot, less than the line under the bar at the top) is
+ * neither seen nor hovered nor pressed. A descendant's own `pointer-events` yields to
+ * the unit's while it is out. Its motion is the directive's, played on the element from
+ * the value on screen. Under Reduce Motion, in print and in forced colours no unit is
+ * hidden.
  *
  * In `@layer components` with the register's other reveals, so a site's own `opacity`
  * on a unit, unlayered or in `utilities`, shows it while it is out, and its own
- * `pointer-events` on the unit reaches everything in it.
+ * `pointer-events: auto` on the unit keeps it live: `v-latch` reads that at the flip and
+ * marks the unit `data-latch-live`, and every part of a live unit keeps its own
+ * `pointer-events`, so a layer that lets clicks through still does.
  * ─────────────────────────────────────────────────────────────────────────── */
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     @layer components {
@@ -201,7 +204,11 @@
             opacity: 0;
             pointer-events: none;
         }
-        [data-latch="out"] * {
+        [data-latch="out"]:not([data-latch-live]) *,
+        [data-latch="out"]:not([data-latch-live]) *::before,
+        [data-latch="out"]:not([data-latch-live]) *::after,
+        [data-latch="out"]:not([data-latch-live])::before,
+        [data-latch="out"]:not([data-latch-live])::after {
             pointer-events: inherit !important;
         }
     }

@@ -82,6 +82,7 @@ function play(): void {
             rise: cs.getPropertyValue("--scroll-reveal-rise").trim(),
         };
     });
+    const out: HTMLElement[] = [];
     batch.forEach(([el, flip], i) => {
         const unit = units.get(el);
         if (!unit) return;
@@ -89,6 +90,8 @@ function play(): void {
         unit.motion = null;
         write(el, "data-latch-from", flip.from);
         write(el, "data-latch", flip.state);
+        if (flip.state === "out" && move) out.push(el);
+        else if (el.hasAttribute("data-latch-live")) el.removeAttribute("data-latch-live");
         const read = reads[i];
         if (!read) return;
         // A curve the page set wrong throws here; it is reported, and the units after this
@@ -116,6 +119,17 @@ function play(): void {
         } catch (error) {
             reportLatchError(error);
         }
+    });
+    // A unit out that still takes the pointer under glass's sheet has `pointer-events` of the
+    // site's own, which keeps it live; every part of it then keeps its own
+    // (scroll-choreography.css). One read for the batch, after its writes.
+    const live = out.map((el) => {
+        const cs = getComputedStyle(el);
+        return cs.pointerEvents !== "none" && cs.getPropertyValue("--exit-curve").trim() !== "";
+    });
+    out.forEach((el, i) => {
+        if (live[i]) write(el, "data-latch-live", "");
+        else if (el.hasAttribute("data-latch-live")) el.removeAttribute("data-latch-live");
     });
 }
 

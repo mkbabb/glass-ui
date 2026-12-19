@@ -69,7 +69,8 @@ useScrollLatch({ inset: 56 });
 - The state is `data-latch="in"` or `"out"`, and `data-latch-from` names the edge
   (`start` or `end`). Each is written once a flip, never while the page merely scrolls.
 - A unit that is out is hidden and takes no pointer, nor does anything in it, whatever
-  `pointer-events` it sets, so the part of it still on screen is neither hovered nor
+  `pointer-events` a part inside sets, `::before` and `::after` included, so the part
+  of it still on screen is neither hovered nor
   pressed. A control there that takes the keyboard focus brings its unit in where it
   is; a unit the focus reaches while wholly out of view (a focus that does not scroll,
   as an overlay's returning focus is) comes in once any of it shows. A unit that holds
@@ -88,8 +89,10 @@ useScrollLatch({ inset: 56 });
   `utilities`, shows it while it is out, as does an entrance that holds its opacity
   (an Alert's). Such a unit is on screen while it is out, so the latch neither fades
   nor moves it, and it still takes no pointer while out; `pointer-events: auto` of its
-  own on the unit keeps it and its content live. To reveal an Alert, latch a box
-  around it.
+  own on the unit keeps it live, and then each part of it keeps its own
+  `pointer-events`, so a layer that lets clicks through still does (`v-latch` reads
+  this at the flip and marks the unit `data-latch-live`). To reveal an Alert, latch a
+  box around it.
 - Headless: `useScrollLatch().observe(el, ({ state, from, first, step, room }) => …)`
   gives the same flips to a motion of your own, under the root the unit belongs to, as
   `v-latch` finds it (pass `root` to choose one). `room` is how far a unit that comes in
