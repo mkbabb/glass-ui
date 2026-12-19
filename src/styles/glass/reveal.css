@@ -136,13 +136,12 @@
         --reveal-spring: var(--enter-tooltip-spring);
         --reveal-clock: var(--enter-tooltip-clock);
         --reveal-fade-clock: var(--enter-tooltip-clock);
-        /* The hint enters on a BEZIER, so it owns no row of its own to derive from;
-           it borrows the anchored-entrance row's exit reader, which is the shortest
-           the table ships and stays inside the hint's own arrival. */
-        --reveal-exit-clock: var(--spring-present-exit-duration);
+        /* The hint enters on a BEZIER, so it owns no row of its own to derive from. It
+           leaves on the instant clock, 100 ms, shorter than its 120 ms arrival. */
+        --reveal-exit-clock: var(--duration-instant);
         /* A hint is all fade: it keeps its size and its focus both ways, and it comes in
-           on the exit's own even curve, so no frame of its short clock carries more than
-           a tenth of its light, and a hint turned back mid-way retraces at the same pace. */
+           on the exit's own even curve, so a hint turned back mid-way retraces at the
+           same pace. */
         --reveal-fade: var(--exit-curve);
         --glass-reveal-enter-scale: 1;
         --lq-stretch-x: 1;

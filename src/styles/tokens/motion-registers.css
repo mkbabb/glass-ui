@@ -81,9 +81,12 @@
     --enter-menu-blur: 2px;
     --enter-menu-slide: 0.5rem;
 
-    /* ── enter-tooltip — tooltip / hover-card (NO overshoot, fastest) ── */
+    /* ── enter-tooltip — tooltip / hover-card (NO overshoot, fastest) ──
+       A hint arrives on the control clock, 120 ms, and leaves on the instant clock,
+       100 ms (glass/reveal.css), so it is there as the pointer settles and gone as it
+       moves on. */
     --enter-tooltip-spring: var(--ease-out-expo);
-    --enter-tooltip-clock: var(--duration-fast);
+    --enter-tooltip-clock: var(--duration-control);
     --enter-tooltip-scale: 0.97;
     --enter-tooltip-blur: 0px;
     --enter-tooltip-slide: 0px;
