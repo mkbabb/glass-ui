@@ -53,4 +53,32 @@ describe("a Slider where the page has no getAnimations", () => {
         expect(run).not.toThrow();
         wrapper.unmount();
     });
+
+    it("is hovered by a mouse and left, and lets go of a key's focus, without throwing", async () => {
+        const wrapper = mount(Slider, {
+            props: { modelValue: [20], "aria-label": "Level" },
+            attachTo: document.body,
+        });
+        await nextTick();
+        run();
+        const root = wrapper.element as HTMLElement;
+        // In use while a mouse rests on it; once it leaves, the body lands when its fold ends.
+        root.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
+        await nextTick();
+        expect(run).not.toThrow();
+        root.dispatchEvent(new PointerEvent("pointerleave", { pointerType: "mouse" }));
+        await nextTick();
+        expect(run).not.toThrow();
+        // In use from a key, then the focus leaves.
+        const thumb = root.querySelector<HTMLElement>(".slider-thumb")!;
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
+        thumb.focus();
+        thumb.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+        await nextTick();
+        expect(run).not.toThrow();
+        thumb.dispatchEvent(new FocusEvent("focusout", { bubbles: true, relatedTarget: null }));
+        await nextTick();
+        expect(run).not.toThrow();
+        wrapper.unmount();
+    });
 });

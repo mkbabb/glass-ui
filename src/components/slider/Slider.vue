@@ -897,7 +897,8 @@ function anchorReadsTransforms(): boolean {
     script while one runs. */
 function moving(): boolean {
     const els = new Set(lineage.map(([el]) => el));
-    for (const animation of document.getAnimations()) {
+    // A page with no Web Animations (a site's unit test) runs nothing to wait on.
+    for (const animation of document.getAnimations?.() ?? []) {
         const effect = animation.effect as KeyframeEffect | null;
         if (animation.playState !== "running" || !effect?.target || !els.has(effect.target)) continue;
         let moves = movesBox.get(animation);
@@ -1248,7 +1249,7 @@ function landBody(): void {
 function landWhenFolded(): void {
     requestAnimationFrame(() => {
         if (inUse.value) return;
-        if (!shellRef.value?.getAnimations().length) landBody();
+        if (!shellRef.value?.getAnimations?.().length) landBody();
     });
 }
 
@@ -1258,7 +1259,7 @@ function onShellEnd(event: TransitionEvent): void {
     const shell = shellRef.value;
     if (event.target !== shell || inUse.value) return;
     if (event.propertyName !== "clip-path" && event.propertyName !== "opacity") return;
-    if (!shell?.getAnimations().length) landBody();
+    if (!shell?.getAnimations?.().length) landBody();
 }
 
 watch(
