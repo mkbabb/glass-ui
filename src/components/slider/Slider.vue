@@ -1037,6 +1037,7 @@ function placeBody(): void {
     // and the page's clip, written in the body's own space.
     const reach = [0, 0, 0, 0];
     const across = own.getPropertyValue("--slider-axis-x").trim() !== "0";
+    let readout = 0;
     for (const child of body.children) {
         if (!(child instanceof HTMLElement) || !child.offsetParent) continue;
         const [cl, ct] = [child.offsetLeft, child.offsetTop];
@@ -1047,6 +1048,7 @@ function placeBody(): void {
         // A readout wider than the band rides along it by `translate` and can stand past
         // either end.
         if (child.classList.contains("slider-readout")) {
+            readout = (across ? child.offsetWidth : child.offsetHeight) * scale;
             const over = across ? child.offsetWidth - size[0] : child.offsetHeight - size[1];
             const [a, z] = across ? [3, 1] : [0, 2];
             reach[a] = Math.max(reach[a], (over - (across ? l : t)) * scale);
@@ -1057,20 +1059,25 @@ function placeBody(): void {
     const near = (v: number): number => Math.round(Math.min(Math.max(v, -1e5), 1e5) * 100) / 100;
     // The room beside the band, for a readout wider than it: from each end of the content
     // box to the slider's row, inside the viewport, along the axis. The row is the nearest
-    // ancestor longer than the slider on its axis (a wrapper of the slider's own size gives
-    // no room). The readout starts at the left (the top) where the sign is 1, at the right
-    // (the bottom) where it is -1.
+    // ancestor longer than the slider on its axis whose part on the screen holds the readout
+    // (a wrapper of the slider's own size, or a card narrower than the readout, gives no
+    // room); with none, the screen. The readout starts at the left (the top) where the sign
+    // is 1, at the right (the bottom) where it is -1.
+    const view = document.documentElement;
     const length = (r: DOMRect): number => (across ? r.width : r.height);
+    const shown = (r: DOMRect): number =>
+        across
+            ? Math.min(r.right, view.clientWidth) - Math.max(r.left, 0)
+            : Math.min(r.bottom, view.clientHeight) - Math.max(r.top, 0);
     let rowBox: DOMRect | undefined;
     for (const [el, style] of lineage.slice(1)) {
         if (!(el instanceof HTMLElement) || style.display === "contents") continue;
         const r = el.getBoundingClientRect();
-        if (length(r) > length(box) + 1) {
+        if (length(r) > length(box) + 1 && shown(r) >= readout) {
             rowBox = r;
             break;
         }
     }
-    const view = document.documentElement;
     const [lo, hi] = across
         ? [Math.max(rowBox?.left ?? 0, 0), Math.min(rowBox?.right ?? view.clientWidth, view.clientWidth)]
         : [Math.max(rowBox?.top ?? 0, 0), Math.min(rowBox?.bottom ?? view.clientHeight, view.clientHeight)];
