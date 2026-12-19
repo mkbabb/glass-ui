@@ -339,15 +339,18 @@
     [data-slot="select-content"] {
         --glass-veil-tier: var(--glass-veil-overlay);
 
-        /* THE INSET IS THE LAW'S ONE INPUT. A rounded box inside a rounded box is
-           concentric only when outer = inner + inset — so the option corner is not
-           a taste, it is `--radius-card` minus the inset the viewport actually
-           pads by (4), and it is written as that subtraction so retuning either end
-           keeps the two concentric instead of silently breaking them. The former
-           hand-set 10 implied an inset of 6 the same listbox never had. */
+        /* An option is a list row, so it takes the row's rule (utilities/base.css): the
+           control corner, never rounder than the list's corner less the inset the
+           viewport pads by (4), and never under the floor. The list publishes both to the
+           relay, so the option reads them as a menu's or a Command's row does: 6 px by
+           default, and a theme that rounds its controls cannot round an option past
+           its list. */
         --overlay-viewport-inset: 4px;
-        --overlay-option-radius: calc(
-            var(--radius-card) - var(--overlay-viewport-inset)
+        --radius-ctx: var(--radius-card);
+        --radius-inset: var(--overlay-viewport-inset);
+        --overlay-option-radius: min(
+            var(--radius-control),
+            max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))
         );
         background-image: linear-gradient(
             color-mix(

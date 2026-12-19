@@ -228,8 +228,8 @@
            relay (theme/radius.css): never rounder than the plate that holds it less that
            plate's pad, so a theme that rounds its controls cannot round a row past its
            menu. In a menu (10 px, a 12 px pad) that is the 4 px floor; with no plate it is
-           the control corner. The Select's options read their plate's corner less the
-           viewport's inset (glass/overlay-plate.css). */
+           the control corner. A Select's options take the same rule, against their list's
+           corner and its 4 px inset (glass/overlay-plate.css). */
         border-radius: min(
             var(--radius-control),
             max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))

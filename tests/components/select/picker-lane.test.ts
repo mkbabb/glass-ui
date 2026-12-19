@@ -234,13 +234,15 @@ describe("W-PICKER lane battery", () => {
         expect(read("src/styles/tokens/offsets.css")).toContain("--overlay-pad: 12px");
     });
 
-    it("G4 — the option radius is the LAW, not a literal", () => {
-        // outer = inner + inset. Written as the subtraction, so retuning either end
-        // keeps the corners concentric instead of silently breaking them.
+    it("G4 — the option radius is the list row's rule, not a literal", () => {
+        // The control corner, bounded by the list's corner less its inset, as a menu's
+        // and a Command's rows are: the list publishes both to the relay.
         const plate = read("src/styles/glass/overlay-plate.css");
         expect(plate).toMatch(
-            /--overlay-option-radius:\s*calc\(\s*var\(--radius-card\)\s*-\s*var\(--overlay-viewport-inset\)\s*\)/,
+            /--overlay-option-radius:\s*min\(\s*var\(--radius-control\),\s*max\(var\(--radius-floor\),\s*calc\(var\(--radius-ctx\)\s*-\s*var\(--radius-inset\)\)\)\s*\)/,
         );
+        expect(plate).toContain("--radius-ctx: var(--radius-card);");
+        expect(plate).toContain("--radius-inset: var(--overlay-viewport-inset);");
         expect(plate).toContain("--overlay-viewport-inset: 4px");
     });
 
