@@ -94,12 +94,11 @@
        pads in the family. */
     --overlay-pad-hint: 8px;
     /* The tooltip type rung. Read as font-size by the tooltip arm of
-       glass/overlay-plate.css, which pairs it with `--type-leading-caption`; defaults
-       to `--type-caption` so the chip reads the house caption rung; a consumer
-       retunes it from `:root`. [2026-09-22 · O-23 L-6: rewritten—TooltipContent
-       has carried no `text-sm` since 7.0.0, and the caption rung is not on the √φ
-       ladder.] */
-    --tooltip-text: var(--type-caption);
+       glass/overlay-plate.css, which pairs it with `--type-leading-caption`. It reads
+       the house caption rung and never falls under 14 px, on any pointer and at any
+       width: the caption's own floor is 12 px on a fine pointer, and a hint is read in
+       passing. A consumer retunes it from `:root`. */
+    --tooltip-text: max(0.875rem, var(--type-caption));
     /* The Select trigger chevron opacity — the token-backing of the bare
        `opacity-50` so a consumer retunes the affordance prominence from `:root`. */
     --select-chevron-opacity: 0.5;
