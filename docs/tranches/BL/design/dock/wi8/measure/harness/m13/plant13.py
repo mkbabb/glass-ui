@@ -176,6 +176,95 @@ add("proto13-cast", "RU-352 form (1): the root's cast on an open capsule dock ou
              "    /* MEASURE-13 PROTOTYPE proto13-cast (RU-352 form (1)): the root casts none; each plate casts its own. */\n"),
 ])
 
+# --- MEASURE-13 part H, the resumed seat (2026-12-19 evening): the plants and prototypes of H1's and H2's cells ---
+B13 = D + "composables/useDockBody.ts"
+# RU-339 (M13): ru314-late (m12/plant12.py's, unchanged: the content sync deferred a frame) bites clause (1); the target
+# two frames late is clause (2)'s plant.
+add("ru314-late", "RU-339 (1)'s plant: the new target taken one frame after the content record (the content sync deferred a frame)", [
+    (B13, "            mo = new MutationObserver((recs) => {\n                onRunRecords(recs);\n                sync(\"content\");\n            });",
+          "            mo = new MutationObserver((recs) => {\n                onRunRecords(recs);\n                requestAnimationFrame(() => sync(\"content\"));\n            });")])
+add("ru339-late2", "RU-339 (2)'s plant: the new target taken two frames after the content record", [
+    (B13, "            mo = new MutationObserver((recs) => {\n                onRunRecords(recs);\n                sync(\"content\");\n            });",
+          "            mo = new MutationObserver((recs) => {\n                onRunRecords(recs);\n                requestAnimationFrame(() => requestAnimationFrame(() => sync(\"content\")));\n            });")])
+# RU-337: the lane clip pulled 4 px inside the port at both ends of the layers region.
+add("ru337-lane4", "RU-337's plant: the layers region's lane clip pulled 4 px inside at its inline ends", [
+    (B13, "                l: box.l - left,\n                r: left + t.w - box.r,\n",
+          "                l: box.l - left + (t.el.classList.contains(\"dock-layers\") ? 4 : 0),\n                r: left + t.w - box.r + (t.el.classList.contains(\"dock-layers\") ? 4 : 0),\n")])
+# RU-354: the dock's fills on the control clock (the cure's one line, a prototype read beside the tip's 200 ms plant).
+add("clock13", "RU-354 prototype: --dock-motion-fast reads --duration-control (120 ms)", [
+    (D + "styles/index.css", "        --dock-motion-fast: var(--duration-fast) var(--ease-standard);\n", "        --dock-motion-fast: var(--duration-control) var(--ease-standard);\n")])
+# RU-368: the dock's current step in dark at 8 % and at 7 % (a dark arm; light keeps 10 %).
+for _pct in ("8", "7"):
+    add(f"dark{_pct}", f"RU-368 prototype: the dock's current fill at {_pct} % in dark", [
+        (DCSS, "    .glass-dock {\n        pointer-events: none;\n",
+               f"    /* MEASURE-13 PROTOTYPE dark{_pct} (RU-368) */\n    .dark .glass-dock {{\n        --dock-control-active-bg: color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) {_pct}%, transparent);\n    }}\n    .glass-dock {{\n        pointer-events: none;\n")])
+# RU-353's plant on proto13: the edge on the old selector (`[aria-expanded="true"]` and a bare `[aria-pressed="true"]`).
+add("edge-oldsel", "RU-353's plant (applied after proto13): the edge on icon-button.css's published selector, [aria-expanded=true] and a bare [aria-pressed=true]", [
+    (DCSS, ":is([aria-current]:not([aria-current=\"false\"]), [data-active], .is-active, .active) {\n        box-shadow: var(--dock-active-shadow,",
+           ":is([aria-current]:not([aria-current=\"false\"]), [data-active], .is-active, .active, [aria-expanded=\"true\"], [aria-pressed=\"true\"]) {\n        box-shadow: var(--dock-active-shadow,")])
+# RU-342 (M7)'s plants on proto13: the seats at the floor whatever the dock, and the seats at the dock's own corner.
+add("ru342-floor", "RU-342's plant (after proto13): the seats at the control floor whatever the dock", [
+    (DCSS, "    .glass-dock.shape-rounded {\n        --_h13-seat-corner: max(var(--radius-md), calc(var(--radius-card) - var(--dock-padding-block)));\n    }\n",
+           "    .glass-dock.shape-rounded {\n        --_h13-seat-corner: var(--radius-md);\n    }\n")])
+add("ru342-dock", "RU-342's plant (after proto13): the seats at the dock's own corner, not less its padding", [
+    (DCSS, "    .glass-dock.shape-rounded {\n        --_h13-seat-corner: max(var(--radius-md), calc(var(--radius-card) - var(--dock-padding-block)));\n    }\n",
+           "    .glass-dock.shape-rounded {\n        --_h13-seat-corner: var(--radius-card);\n    }\n")])
+# RU-346 (M8): (1)'s plant, the root shrunk to the window (the ghosts' track at zero); (2)'s, the ghosts given a definite
+# basis (H's proto-shed form).
+GH = "        grid-template-columns: minmax(0, var(--_dock-ghost, 0px));\n"
+add("ru346-window", "RU-346 (1)'s plant: the root shrunk to the window (the end ghosts' track 0)", [(RCSS, GH, "        grid-template-columns: 0px;\n")])
+add("ru346-ghosts", "RU-346 (2)'s plant: the end ghosts given a definite basis (proto-shed's form)", [(RCSS, GH, "        grid-template-columns: var(--_dock-ghost, 0px);\n        flex: 0 0 var(--_dock-ghost, 0px);\n")])
+
+# RU-324 (CAPSULE-RADIUS)'s plant: each plate's outer corners inherited from the root (054a547f6's cure reverted).
+CAP13 = D + "styles/capsule.css"
+add("ru324-capinherit", "RU-324's CAPSULE-RADIUS plant: both plates' outer corners inherited from the root (054a547f6's cure reverted)", [
+    (CAP13, "    .glass-dock[data-capsule]:not(.vertical) > .dock-plate {\n        border-radius: var(--_dock-capsule-lead);\n    }\n",
+            "    .glass-dock[data-capsule]:not(.vertical) > .dock-plate {\n        border-radius: inherit;\n    }\n"),
+    (CAP13, "        border-start-end-radius: var(--_dock-capsule-lead);\n        border-end-end-radius: var(--_dock-capsule-lead);\n        border-inline-start-color: var(--_dock-capsule-edge);\n",
+            "        border-start-end-radius: inherit;\n        border-end-end-radius: inherit;\n        border-inline-start-color: var(--_dock-capsule-edge);\n")])
+
+# RU-324's corner plants (the corners ruled on VEHICLES §1.2's table).
+SHC = D + "styles/shell.css"
+RND = "    .glass-dock:not(.vertical).shape-rounded {\n        border-radius: var(--radius-card);\n    }\n"
+add("ru324-circle", "RU-324's rounded plant: S4's folded circle back (c0bd3a0ad's morph.css hunk: a folded finite dock drawn as a circle)", [
+    (SHC, RND, RND + "    /* MEASURE-13 PLANT ru324-circle */\n    .glass-dock.collapsed:not(.vertical):not(.shape-pill) {\n        border-radius: var(--radius-circle);\n    }\n")])
+add("ru324-literal", "RU-324's rounded host plant: the rest written as a literal 16 px, not the token", [
+    (SHC, RND, "    .glass-dock:not(.vertical).shape-rounded {\n        border-radius: 16px;\n    }\n"),
+    (RCSS, "    .glass-dock.shape-rounded {\n        --dock-cap-rest: var(--radius-card);\n    }\n", "    .glass-dock.shape-rounded {\n        --dock-cap-rest: 16px;\n    }\n")])
+add("ru324-cardpill", "RU-324's card plant: S4's folded --radius-pill rest back (shell.css)", [
+    (SHC, "    .glass-dock:not(.vertical).shape-card {\n        border-radius: var(--dock-card-radius);\n    }\n",
+          "    .glass-dock:not(.vertical).shape-card {\n        border-radius: var(--dock-card-radius);\n    }\n    /* MEASURE-13 PLANT ru324-cardpill */\n    .glass-dock:not(.vertical).shape-card.collapsed {\n        border-radius: var(--radius-pill);\n    }\n")])
+add("ru324-nomin", "RU-324's pill host plant: the one-row rule without min() (S4's restored bound reverted)", [
+    (RCSS, "        --dock-cap-rest: min(var(--radius-dock), calc(var(--dock-cross) / 2));\n", "        --dock-cap-rest: calc(var(--dock-cross) / 2);\n")])
+
+# RU-351: capsule.css:161-163 (811cee56e's folded capsule root corner) out; the race rule out (rex-8ae5c93d2, as S3 keys
+# it); 6414dddec's click guard out (the capsule back inside the persistent pass).
+add("ru351-caprule", "RU-351: capsule.css:161-163 out (the folded capsule root's corner, that hunk of 811cee56e)", [
+    (CAP13, "    .glass-dock[data-capsule].collapsed:not([data-morphing]):not(.vertical):not(.shape-pill) {\n        border-radius: var(--_dock-capsule-lead);\n    }\n",
+            "    /* MEASURE-13 PLANT ru351-caprule: the folded capsule root's corner rule out */\n")])
+add("rex-8ae5c93d2", "RU-351's path out: the capsule's race rule lets the press through (8ae5c93d2 re-expressed as S3 keys it)", [
+    (CAP13, "    .glass-dock[data-capsule][data-press-race][data-morphing]\n        > .dock-controls\n        > .dock-capsule {\n        pointer-events: none;\n    }\n",
+            "    .glass-dock[data-capsule][data-press-race][data-morphing]\n        > .dock-controls\n        > .dock-capsule {\n        /* MEASURE-13 PLANT rex-8ae5c93d2: the race lets the press through */\n    }\n")])
+add("rev-6414dddec", "RU-351: 6414dddec's click guard out (a press inside the capsule passes as any persistent seat's)", [
+    (D + "composables/useDockClickIntegrity.ts", '            pressTarget.closest(".dock-persistent:not(.dock-capsule)") !== null;\n', '            pressTarget.closest(".dock-persistent") !== null;\n')])
+
+# RU-347's plant (m12/plant12.py's, unchanged): LF-14's seat, three pitches wide with its content at its start.
+add("ru291-lf14", "RU-347's plant: LF-14's seat (11.2.0's open seat), a run's current seat three pitches wide with its content at its start", [
+    (RCSS, "        --dock-open-seat: calc(\n            var(--dock-open-pitches) * var(--dock-pitch) - var(--dock-run-gap)\n        );\n",
+           "        --dock-open-seat: calc(\n            var(--dock-open-pitches) * var(--dock-pitch) - var(--dock-run-gap)\n        );\n        & :where(.dock-layers) > .dock-run > [aria-current]:not([aria-current=\"false\"]) { inline-size: var(--dock-open-seat); justify-content: flex-start; }\n")])
+
+# RU-345 (M4): the halt's offset logged (the loop's with its fraction, the one written, the one shown after), no behaviour.
+add("diag13-halt", "RU-345's cause read: the halt's offsets logged into window.__h12 (no behaviour)", [
+    (B13, "        // The offset the engine shows, which drops the loop's fraction: a halt moves nothing.\n        scrollRest = readScroll(r);\n        scrollQ.d = scrollQ.v = 0;\n        eases.delete(scrollQ);\n        scrollLand = null;\n        writeScroll(r, scrollRest);\n",
+          "        const h13loop = scrollRest + scrollQ.d;\n        // The offset the engine shows, which drops the loop's fraction: a halt moves nothing.\n        scrollRest = readScroll(r);\n        scrollQ.d = scrollQ.v = 0;\n        eases.delete(scrollQ);\n        scrollLand = null;\n        writeScroll(r, scrollRest);\n        " + LOG + "({ k: \"halt\", t: performance.now(), loop: h13loop, written: scrollRest, shown: readScroll(r) });\n")])
+
+# RU-338's offset path: per frame, each region track's translate as written (its spring), beside the reversal's own log
+# (diag13's `rev`, applied with it): which write gives the staying posture face its place in the reversal's first row.
+add("diag13-face", "RU-338's offset path read: each region track's translate per frame (k reg), with the plate's painted box at each sync's start (k pp); no behaviour", [
+    (B13, "        for (const t of order) {\n            t.tx = t.x.d;\n            t.ty = t.y.d;\n            t.el.style.translate = `${t.tx}px ${t.ty}px`;\n        }\n",
+          "        for (const t of order) {\n            t.tx = t.x.d;\n            t.ty = t.y.d;\n            t.el.style.translate = `${t.tx}px ${t.ty}px`;\n            " + LOG + "({ k: \"reg\", t: performance.now(), key: t.key, cls: t.el.className.slice(0, 30), tx: t.tx, ty: t.ty, vx: t.x.v });\n        }\n"),
+    (B13, "        const prevPainted = painted();\n", "        const prevPainted = painted();\n        " + LOG + "({ k: \"pp\", t: performance.now(), pp: prevPainted ? { ...prevPainted } : null });\n")])
+
 def stage(tree, names):
     files, bad = {}, []
     for n in names:

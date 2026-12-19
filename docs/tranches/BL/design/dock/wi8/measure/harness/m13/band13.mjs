@@ -11,6 +11,8 @@
 //            the clause: every pixel beyond the cast's reach of the glass (its 12 px blur and 2 px) within 1.02:1;
 //   neck     at 1440, the median colour of the gap between the two plates on the middle row (printed per build; the
 //            label compares it with the tip's, the pair cast 11.3.0 and 11.3.1 ship, the dock unchanged in 11.3.1).
+// BAND_Q (env) appends to the page's query: `&shadow=1` mounts the dock in Home Assistant's open shadow root (RU-357's
+// shadow-root host composition, the resumed seat).
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { extname, join } from "node:path";
 import { createRequire } from "node:module";
@@ -48,7 +50,7 @@ try {
         await c.route("http://w.test/**", (r) => { const p = new URL(r.request().url()).pathname.replace(/^\//, "") || "index.html"; const f = join(dist, p); if (!existsSync(f)) return r.fulfill({ status: 404, body: "" }); return r.fulfill({ status: 200, contentType: TYPES[extname(f)] ?? "application/octet-stream", body: readFileSync(f) }); });
         try {
             const p = await c.newPage();
-            await p.goto(`http://w.test/?n=6&mount=open&compact=0&cur=1${scheme === "dark" ? "&scheme=dark" : ""}`);
+            await p.goto(`http://w.test/?n=6&mount=open&compact=0&cur=1${scheme === "dark" ? "&scheme=dark" : ""}${process.env.BAND_Q ?? ""}`);
             await p.waitForFunction(() => !!window.__root?.querySelector(".glass-dock"), null, { timeout: 15000 });
             if (scheme === "dark") await p.evaluate(() => document.documentElement.classList.add("dark"));
             await sleep(1800);
