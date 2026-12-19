@@ -178,6 +178,12 @@
             backdrop-filter: none;
         }
     }
+    /* The site's opaque tier (glass/a11y-fallback.css): the root qualifier adds no
+       weight, so the twin ranks as the bracket above does. */
+    :where(:root[data-glass="opaque"]) [data-plate="firm"] {
+        --glass-level: 0;
+        backdrop-filter: none;
+    }
 
     /* ── static — the plate that samples no backdrop (the `backdropMode` axis) ──
        A plate in the page flow over a still field: nothing passes behind it but the

@@ -110,6 +110,20 @@
         --glass-blur-overlay: var(--glass-blur-deep);
     }
 
+    /* The site's opaque tier (glass/a11y-fallback.css) sets the five blur tokens to
+       `none` at the root, which two plates never read: the deep rung re-declares them
+       here, and the veil computes its own (glass/surface-axis.css). So the switch
+       reaches both at the element. The root qualifier adds no weight, and the rule
+       comes after both, in either scheme. */
+    :where(:root[data-glass="opaque"]) :is(.glass-deep, [data-surface="veil"]) {
+        --glass-blur-wash: none;
+        --glass-blur-quiet: none;
+        --glass-blur-resting: none;
+        --glass-blur-floating: none;
+        --glass-blur-overlay: none;
+        --veil-clarity: none;
+    }
+
     /* ── The tier-ladder MAP ────────────────────────────
        Each rung publishes TWO things the deep decoration reads off the same element:
        its named depth GRADE, and its OWN blur radius. The grade makes thickness track

@@ -23,6 +23,30 @@
         --glass-grain-opacity: 0;
     }
 }
+/* ── The opaque tier, chosen by the site ──────────
+   `data-glass="opaque"` on `<html>` is the reduced-transparency path a site chooses for
+   every reader. It sets what the bracket above sets, and also the five blur tokens to
+   `none`, as `.glass-opaque` does, so no plate samples a backdrop at level 0, and the
+   three under-shadow tokens to a clear zero layer (each is read inside a shadow list,
+   where `none` would void the list). It sets custom properties only, so the root paints
+   what it painted. The rule sits on `:root`, where the plate tokens are declared, so they
+   re-resolve at level 0; on any other element the attribute does nothing. The surfaces
+   that answer the media query with a bracket of their own answer the attribute with a
+   twin of it, and the deep rung and the veil, which hold their blur at their own
+   element, read it there (glass/deep.css). `data-surface="opaque"` is a different
+   thing: it paints the one element that carries it as a card. */
+:root[data-glass="opaque"] {
+    --glass-level: 0;
+    --glass-grain-opacity: 0;
+    --glass-blur-wash: none;
+    --glass-blur-quiet: none;
+    --glass-blur-resting: none;
+    --glass-blur-floating: none;
+    --glass-blur-overlay: none;
+    --glass-under-shadow-quiet: 0 0 0 0 transparent;
+    --glass-under-shadow-default: 0 0 0 0 transparent;
+    --glass-under-shadow-vivid: 0 0 0 0 transparent;
+}
 
 /* ── Accessibility: high contrast ─────────────────
    A single bounded `--glass-level: 0.3` (mostly-solid, not fully flat)

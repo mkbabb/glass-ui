@@ -545,6 +545,10 @@
             --glass-level: 0;
         }
     }
+    /* The site's opaque tier (glass/a11y-fallback.css), at the same weight. */
+    :where(:root[data-glass="opaque"] [data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
+        --glass-level: 0;
+    }
 
     :where([data-slot="glass-graded-halo"]) {
         position: fixed;
@@ -647,6 +651,9 @@
         :where([data-slot="glass-graded-halo"]) {
             display: none;
         }
+    }
+    :where(:root[data-glass="opaque"] [data-slot="glass-graded-halo"]) {
+        display: none;
     }
 
     /* Top/bottom sheets span the full width and anchor to their edge. */

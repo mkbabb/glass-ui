@@ -221,6 +221,8 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
 | Floating | `.glass-floating` | Popovers, tooltips, dropdowns                 |
 | Overlay  | `.glass-overlay`  | Dialogs, command palette, modals              |
 
+**The opaque tier.** `data-glass="opaque"` on `<html>` (`document.documentElement`) turns every glass surface outside a dock solid, with no backdrop blur and no under-shadow, through the rules a reader's reduced-transparency setting uses; the deep rung and the veil, which that setting leaves a zero-radius blur, lose their backdrop filter too. A GlassDock's plate is left as it is until the dock redesign. It sets custom properties only, so the page's own background stays as it is. Set it on the root element: the plate tokens are declared there, and on any other element the attribute does nothing. It differs from `data-surface="opaque"`, which paints the one element that carries it as a card.
+
 Convenience classes bundle a tier with a shape: `.glass-card` (resting + `--radius-card` + offset card shadow) and `.glass-pill` (resting + pill radius + press feedback). Commands use `<Button>` so geometry, semantics, focus, and press behavior retain one owner. See [`docs/canon/glass-system.md`](./docs/canon/glass-system.md) for the adaptive-legibility axes (`--glass-tint-*`, `--glass-accent`, the dark transmissive-material arm).
 
 ## Design Tokens

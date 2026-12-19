@@ -129,6 +129,10 @@
             --glass-level: 0;
         }
     }
+    /* The site's opaque tier (glass/a11y-fallback.css), at the same weight. */
+    :where(:root[data-glass="opaque"] [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
+        --glass-level: 0;
+    }
 
     /* Footer: peer ↔ peer is the BODY rung, a row at EVERY viewport. The reversed column
      * put the destructive action topmost, full-width and flush (gap 0.00); Cancel precedes
