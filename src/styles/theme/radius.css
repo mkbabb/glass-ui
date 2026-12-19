@@ -142,12 +142,8 @@
     --radius-bar:     var(--radius-control);
     /* The dialog's corner follows the card's. */
     --radius-dialog:  var(--radius-card);
-    /* Media-tile corner rung (Skeleton / Avatar-square / Command input). This is
-       the true role of the rung formerly misnamed `--radius-input`: its consumers
-       are media/tile surfaces, NOT the Input — which reads `--radius-pill` (the
-       stadium) per `_shared/field/control.css`. Renamed clean-break (no
-       legacy alias) so retuning tile rounding never silently reshapes the Input. */
-    --radius-media:   var(--radius);
+    /* The media tile's corner (Skeleton, Avatar `shape="square"`): the surface role. */
+    --radius-media:   var(--radius-surface);
     --radius-button:  var(--radius-control);
     /* The multi-line field (Textarea) reads the control corner, as a single-line field
        does. */

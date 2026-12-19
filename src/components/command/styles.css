@@ -5,10 +5,8 @@
         height: 100%;
         flex-direction: column;
         overflow: hidden;
-        /* The palette is a PLATE, so it takes the plate rung — the same
-           `--radius-card` 16 the Select listbox and the menu family read. It used to
-           take `--radius-panel` 12, which made the one corner a consumer sees at the
-           same time as a dropdown disagree with it by 4px. */
+        /* The palette is a PLATE, so it takes the surface role through `--radius-card`,
+           the corner the Select listbox and the menu family read. */
         border-radius: var(--radius-card);
         color: var(--popover-foreground);
         /* It publishes that corner and its list's pad to the relay, so a row inside it
