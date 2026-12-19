@@ -42,7 +42,8 @@ defineOptions({ name: "TooltipContent", inheritAttrs: false });
 
 const props = withDefaults(defineProps<TooltipContentProps>(), {
     side: "top",
-    sideOffset: 4,
+    // The gap between the trigger and the hint, in px.
+    sideOffset: 8,
     align: "center",
     alignOffset: 0,
     collisionPadding: 16,
